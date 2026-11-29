@@ -153,7 +153,6 @@ api:
 
 # Install the pinned Stripe CLI locally and forward card-registration webhooks.
 stripe: dev/bin/stripe
-	@umask 077; cp --update=none api/.env.sample api/.env
 	dev/bin/stripe listen --events checkout.session.completed --forward-to http://localhost:8000/api/v1/stripe/webhook
 
 dev/bin/stripe:

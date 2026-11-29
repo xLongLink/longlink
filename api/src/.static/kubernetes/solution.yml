@@ -72,7 +72,6 @@ spec:
     template:
         metadata:
             annotations:
-                longlink.io/runtime-revision: '$runtime_revision'
                 autoscaling.knative.dev/min-scale: '0'
                 autoscaling.knative.dev/max-scale: '1'
                 autoscaling.knative.dev/window: '60s'

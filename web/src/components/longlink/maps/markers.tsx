@@ -3,12 +3,10 @@ import { coordinateError } from './data';
 import * as mapcn from '@/components/mapcn/map';
 import type { MapMarker, MapOptions } from './types';
 
+type MarkerLayerProps = { data: readonly MapMarker[]; onSelect?: (marker: MapMarker) => void; interactive?: boolean };
+
 /** Displays named locations with keyboard-accessible markers and optional popups. */
-export function MarkerMap({
-    data,
-    onSelect,
-    ...props
-}: MapOptions & { data: readonly MapMarker[]; onSelect?: (marker: MapMarker) => void }) {
+export function MarkerMap({ data, onSelect, ...props }: MapOptions & Omit<MarkerLayerProps, 'interactive'>) {
     const error = coordinateError(data.map((marker) => marker.coordinates));
 
     return (
@@ -19,15 +17,7 @@ export function MarkerMap({
 }
 
 /** Renders named locations inside an existing map. */
-export function MarkerLayer({
-    data,
-    onSelect,
-    interactive = true
-}: {
-    data: readonly MapMarker[];
-    onSelect?: (marker: MapMarker) => void;
-    interactive?: boolean;
-}) {
+export function MarkerLayer({ data, onSelect, interactive = true }: MarkerLayerProps) {
     return (
         <>
             {data.map((marker) => (

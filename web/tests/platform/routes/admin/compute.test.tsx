@@ -57,6 +57,35 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
                 if (!register) throw new Error('Expected the registration action');
                 await act(async () => user.click(register));
 
+                // Arrange a read that outlives dismissal and a fresh registration attempt.
+                let finishDismissed: (value: string) => void = () => undefined;
+                const dismissed = new Promise<string>((resolve) => {
+                    finishDismissed = resolve;
+                });
+
+                class DismissedFile extends File {
+                    override async text() {
+                        return await dismissed;
+                    }
+                }
+
+                const dismissedUpload = document.querySelector<HTMLInputElement>('input[type="file"]');
+                const cancel = [...document.querySelectorAll('button')].find(
+                    (button) => button.textContent === 'Cancel'
+                );
+
+                if (!dismissedUpload || !cancel) throw new Error('Expected the registration controls');
+
+                // Act: dismiss with the read pending, then reopen before it completes.
+                await act(async () => user.upload(dismissedUpload, new DismissedFile([], 'dismissed.yaml')));
+                await act(async () => user.click(cancel));
+
+                // Assert that dismissal does not submit or retain the dialog.
+                expect(document.querySelector('[role="dialog"]')).toBeNull();
+                expect(writes).toEqual([]);
+                await act(async () => user.click(register));
+                expect(document.querySelector('textarea')?.value).toBe('');
+
                 // Populate otherwise-valid metadata before exercising file-read recovery.
                 for (const [name, value] of [
                     ['name', 'Fixture Compute'],
@@ -87,6 +116,12 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
                 expect(submit.disabled).toBe(true);
                 await act(async () => user.type(textarea, 'must not race the file'));
                 expect(textarea.value).toBe('');
+
+                await act(async () => finishDismissed('dismissed credentials'));
+                expect(textarea.value).toBe('');
+                expect(textarea.disabled).toBe(true);
+                expect(submit.disabled).toBe(true);
+                expect(document.querySelector('#compute-file-error')).toBeNull();
 
                 // The read result retains indentation and trailing newlines, with spellcheck still suppressed.
                 await act(async () => resolveRead(yaml));

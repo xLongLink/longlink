@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
-import { useEffect, useState } from 'react';
 import { Input } from '@/components/shadcn/input';
 import { useSubmit } from '@/lib/hooks/use-submit';
+import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Textarea } from '@/components/shadcn/textarea';
@@ -28,43 +28,60 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
     });
 
     const kubeconfig = useWatch({ control: form.control, name: 'kubeconfig' });
-    const { setValue } = form;
+    const readAttempt = useRef<symbol | null>(null);
     const [fileRead, setFileRead] = useState<
-        { kind: 'idle' } | { kind: 'reading'; file: File } | { kind: 'error'; message: string }
+        { kind: 'idle' } | { kind: 'reading' } | { kind: 'error'; message: string }
     >({ kind: 'idle' });
 
-    // Ignore an obsolete read after replacing, clearing, or dismissing the selected file.
     useEffect(() => {
-        if (fileRead.kind !== 'reading') return;
-        let canceled = false;
+        return () => {
+            readAttempt.current = null;
+        };
+    }, []);
 
-        async function readKubeconfig(selected: File) {
-            try {
-                const kubeconfig = await selected.text();
+    function close() {
+        readAttempt.current = null;
+        onClose();
+    }
 
-                if (canceled) return;
+    async function selectKubeconfig(selected: File | undefined) {
+        const attempt = Symbol();
+        readAttempt.current = attempt;
+        form.setValue('kubeconfig', '');
 
-                if (!kubeconfig.trim()) {
-                    setFileRead({ kind: 'error', message: 'The kubeconfig file is empty.' });
+        if (!selected) {
+            setFileRead({ kind: 'idle' });
 
-                    return;
-                }
-
-                setValue('kubeconfig', kubeconfig);
-                setFileRead({ kind: 'idle' });
-            } catch {
-                if (!canceled) {
-                    setFileRead({ kind: 'error', message: 'Unable to read the kubeconfig file. Choose another file.' });
-                }
-            }
+            return;
         }
 
-        void readKubeconfig(fileRead.file);
+        if (!/\.ya?ml$/i.test(selected.name)) {
+            setFileRead({ kind: 'error', message: `"${selected.name}" is not an accepted file type` });
 
-        return () => {
-            canceled = true;
-        };
-    }, [fileRead, setValue]);
+            return;
+        }
+
+        setFileRead({ kind: 'reading' });
+
+        try {
+            const kubeconfig = await selected.text();
+
+            if (attempt !== readAttempt.current) return;
+
+            if (!kubeconfig.trim()) {
+                setFileRead({ kind: 'error', message: 'The kubeconfig file is empty.' });
+
+                return;
+            }
+
+            form.setValue('kubeconfig', kubeconfig);
+            setFileRead({ kind: 'idle' });
+        } catch {
+            if (attempt !== readAttempt.current) return;
+
+            setFileRead({ kind: 'error', message: 'Unable to read the kubeconfig file. Choose another file.' });
+        }
+    }
 
     async function registerCompute(data: z.output<typeof registrationSchema>) {
         if (fileRead.kind === 'reading') return;
@@ -81,7 +98,7 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
         <Dialog
             open
             onOpenChange={(open) => {
-                if (!open) onClose();
+                if (!open) close();
             }}
             title="Register Compute"
             showHeader={false}
@@ -122,21 +139,8 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
                             accept=".yaml,.yml"
                             aria-invalid={fileRead.kind === 'error'}
                             aria-describedby={fileRead.kind === 'error' ? 'compute-file-error' : undefined}
-                            onChange={(event) => {
-                                // Replacing a file invalidates both the previous read and its YAML.
-                                const selected = event.target.files?.[0] ?? null;
-                                form.setValue('kubeconfig', '');
-
-                                if (selected && !/\.ya?ml$/i.test(selected.name)) {
-                                    setFileRead({
-                                        kind: 'error',
-                                        message: `"${selected.name}" is not an accepted file type`
-                                    });
-
-                                    return;
-                                }
-
-                                setFileRead(selected ? { kind: 'reading', file: selected } : { kind: 'idle' });
+                            onChange={async (event) => {
+                                await selectKubeconfig(event.target.files?.[0]);
                             }}
                         />
                         {fileRead.kind === 'error' && (
@@ -165,7 +169,7 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
                     </Field>
                     <FieldError errors={[form.formState.errors.root]} />
                     <Stack direction="horizontal" gap={2} align="center" justify="between">
-                        <Button type="button" variant="link" disabled={form.formState.isSubmitting} onClick={onClose}>
+                        <Button type="button" variant="link" disabled={form.formState.isSubmitting} onClick={close}>
                             Cancel
                         </Button>
                         <Button

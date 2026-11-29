@@ -20,16 +20,7 @@ type ImageProps = Omit<ComponentProps<'img'>, 'src' | 'alt'> & {
 
 /** Resolves images through the isolated runtime's scoped file capability. */
 export function Image(props: ImageProps) {
-    return props.src.startsWith('data:image/') || props.src.startsWith('blob:') ? (
-        <ImageContent key={props.src} {...props} />
-    ) : (
-        <ScopedImage key={props.src} {...props} />
-    );
-}
-
-function ScopedImage(props: ImageProps) {
-    const resource = useImageResource(props.src);
-    return <ImageContent {...props} src={undefined} {...resource} />;
+    return <ImageContent key={props.src} {...props} />;
 }
 
 function ImageContent({
@@ -39,21 +30,20 @@ function ImageContent({
     className,
     onError,
     ref,
-    body,
-    unavailable = false,
     srcSet: _srcSet,
     srcset: _srcset,
     children: _children,
     dangerouslySetInnerHTML: _html,
     ...props
-}: Omit<ImageProps, 'src'> & { src?: string; body?: Blob; unavailable?: boolean }) {
+}: ImageProps) {
+    const { src: localSrc, body, unavailable } = useImageResource(src);
     const image = useImageBody(body);
     const mergedRef = useMergedRefs(image, ref);
     const [broken, setBroken] = useState<Blob | string>();
 
     // Keep framing opt-in and prevent native source overrides from bypassing the host.
     const content =
-        unavailable || (broken !== undefined && broken === (body ?? src)) ? (
+        unavailable || (broken !== undefined && broken === (body ?? localSrc)) ? (
             <div
                 className="flex size-full items-center justify-center text-sm text-muted-foreground"
                 role="status"
@@ -61,17 +51,17 @@ function ImageContent({
             >
                 Photo unavailable
             </div>
-        ) : src === undefined && body === undefined ? (
+        ) : localSrc === undefined && body === undefined ? (
             <Skeleton className={ratio === undefined ? 'h-24 w-full' : 'size-full'} aria-hidden="true" />
         ) : (
             <img
                 {...props}
                 ref={mergedRef}
-                src={src}
+                src={localSrc}
                 alt={alt}
                 className={cn(ratio === undefined ? 'h-auto max-w-full' : 'size-full object-cover', className)}
                 onError={(event) => {
-                    setBroken(body ?? src);
+                    setBroken(body ?? localSrc);
                     onError?.(event);
                 }}
             />

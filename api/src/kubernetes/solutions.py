@@ -178,7 +178,6 @@ async def apply(
         image=json.dumps(image),
         cpu_millicores=cpu_millicores,
         namespace=compute_namespace,
-        runtime_revision=revision_id.hex,
         migration_id=migration_id,
         # Each release owns its migration and runtime credential references.
         secret_id=secret_id,

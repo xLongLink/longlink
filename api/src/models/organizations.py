@@ -1,6 +1,5 @@
 from enum import StrEnum
 from uuid import UUID
-from typing import Literal
 from datetime import datetime
 from pydantic import Field, BaseModel, ConfigDict, model_validator
 from src.models import pricing
@@ -90,22 +89,6 @@ class OrganizationByteUsage(BaseModel):
 
     # Capacity
     quota_bytes: int = Field(ge=0)
-
-
-class OrganizationQuotasResponse(BaseModel):
-    """Represent per-Organization quotas in administrator responses."""
-
-    model_config = ConfigDict(from_attributes=True)
-
-    # Identifier
-    id: UUID
-
-    # Database
-    database_size_mib: int
-    database_instances: Literal[1] = 1
-
-    # Storage
-    storage_quota_bytes: int = Field(validation_alias="storage_bytes")
 
 
 class OrganizationInvitationCreate(BaseModel):

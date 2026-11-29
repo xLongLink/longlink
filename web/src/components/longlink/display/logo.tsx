@@ -22,37 +22,23 @@ export function Logo({
         <span
             className={`relative inline-flex ${detail ? 'size-18' : 'size-10'} shrink-0 items-center justify-center overflow-hidden rounded-lg border border-muted bg-muted align-middle`}
         >
-            {!source ? (
-                <LogoContent alt={alt} detail={detail} unavailable />
-            ) : source.startsWith('data:image/') || source.startsWith('blob:') ? (
-                <LogoContent key={source} src={source} alt={alt} detail={detail} padded={padding === 'default'} />
-            ) : (
-                <ScopedLogo key={source} src={source} alt={alt} detail={detail} padded={padding === 'default'} />
-            )}
+            <LogoContent key={source} src={source} alt={alt} detail={detail} padded={padding === 'default'} />
         </span>
     );
 }
 
-function ScopedLogo({ src, alt, detail, padded }: { src: string; alt: string; detail: boolean; padded: boolean }) {
-    const resource = useImageResource(src);
-    return <LogoContent alt={alt} detail={detail} padded={padded} {...resource} />;
-}
-
 function LogoContent({
-    src,
+    src: path,
     alt,
     detail,
-    padded = false,
-    body,
-    unavailable = false
+    padded
 }: {
     src?: string;
     alt: string;
     detail: boolean;
-    padded?: boolean;
-    body?: Blob;
-    unavailable?: boolean;
+    padded: boolean;
 }) {
+    const { src, body, unavailable } = useImageResource(path);
     const image = useImageBody(body);
     const [decoded, setDecoded] = useState<{ source: Blob | string; status: 'loaded' | 'error' }>();
     const source = body ?? src;

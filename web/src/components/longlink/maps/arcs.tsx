@@ -3,13 +3,15 @@ import { coordinateError } from './data';
 import * as mapcn from '@/components/mapcn/map';
 import type { MapArc, MapOptions } from './types';
 
+type ArcLayerProps = {
+    data: readonly MapArc[];
+    curvature?: number;
+    onSelect?: (arc: MapArc) => void;
+    interactive?: boolean;
+};
+
 /** Connects supplied origin and destination pairs with curved lines. */
-export function ArcMap({
-    data,
-    onSelect,
-    curvature = 0.2,
-    ...props
-}: MapOptions & { data: readonly MapArc[]; curvature?: number; onSelect?: (arc: MapArc) => void }) {
+export function ArcMap({ data, onSelect, curvature = 0.2, ...props }: MapOptions & Omit<ArcLayerProps, 'interactive'>) {
     const error =
         coordinateError(data.flatMap((arc) => [arc.from, arc.to])) ??
         (!Number.isFinite(curvature) ? 'Arc curvature must be finite.' : undefined);
@@ -22,17 +24,7 @@ export function ArcMap({
 }
 
 /** Renders origin and destination connections inside an existing map. */
-export function ArcLayer({
-    data,
-    onSelect,
-    curvature = 0.2,
-    interactive = true
-}: {
-    data: readonly MapArc[];
-    curvature?: number;
-    onSelect?: (arc: MapArc) => void;
-    interactive?: boolean;
-}) {
+export function ArcLayer({ data, onSelect, curvature = 0.2, interactive = true }: ArcLayerProps) {
     return (
         <mapcn.MapArc
             data={[...data]}

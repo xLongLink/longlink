@@ -57,16 +57,12 @@ async def authuser(
 CurrentUser = Annotated[User, Depends(authuser)]
 
 
-def authadmin(user: CurrentUser) -> User:
+def authadmin(user: CurrentUser) -> None:
     """Authenticate a platform administrator."""
 
     # Only administrator accounts can continue past this check.
     if not user.administrator:
         raise HTTPException(status_code=403, detail="Permission required")
-    return user
-
-
-PlatformAdmin = Annotated[User, Depends(authadmin)]
 
 
 async def authmember(organization_id: UUID, user: CurrentUser, session: Session) -> UserOrganization:
