@@ -71,12 +71,6 @@ class Organization(AuditTable, table=True):
         ),
     )
 
-    @property
-    def database_size_mib(self) -> int:
-        """Legacy provisioner size, rounded up without losing allocated bytes."""
-
-        return (self.database_storage_bytes + 1024**2 - 1) // 1024**2
-
 
 class OrganizationActivity(PlatformModel, table=True):
     """Persist one exclusive database transition lease per Organization."""

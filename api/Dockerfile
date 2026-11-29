@@ -33,15 +33,15 @@ RUN /usr/local/bin/python -m pip uninstall --yes pip \
         libblkid1 liblastlog2-2 libmount1 libsmartcols1 mount ncurses-bin util-linux \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.4@sha256:9f130421e930bfbdc563c00740466603f8723158e90297d07957c2294640262b /uv /usr/local/bin/uv
-
 COPY api/pyproject.toml api/uv.lock /app/
 COPY sdk/pyproject.toml sdk/README.md sdk/LICENSE /sdk/
-RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-editable --no-install-local --no-install-project \
+RUN --mount=from=ghcr.io/astral-sh/uv:0.13.4@sha256:9f130421e930bfbdc563c00740466603f8723158e90297d07957c2294640262b,source=/uv,target=/usr/local/bin/uv \
+    --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-editable --no-install-local --no-install-project \
     && groupadd --system --gid 10001 longlink \
     && useradd --system --uid 10001 --gid 10001 --home-dir /tmp --shell /usr/sbin/nologin longlink
 COPY sdk/ /sdk/
-RUN --mount=type=cache,target=/root/.cache/uv SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK=${VERSION} uv sync --frozen --no-dev --no-editable --no-install-project
+RUN --mount=from=ghcr.io/astral-sh/uv:0.13.4@sha256:9f130421e930bfbdc563c00740466603f8723158e90297d07957c2294640262b,source=/uv,target=/usr/local/bin/uv \
+    --mount=type=cache,target=/root/.cache/uv SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK=${VERSION} uv sync --frozen --no-dev --no-editable --no-install-project
 COPY api/ /app/
 COPY --chown=10001:10001 --from=web-builder /repo/api/src/.static/web /app/src/.static/web
 

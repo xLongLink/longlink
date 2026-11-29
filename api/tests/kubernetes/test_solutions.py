@@ -54,7 +54,6 @@ def test_solution_template_constrains_workloads() -> None:
         image='"ghcr.io/longlink/dashboard:latest"',
         cpu_millicores=250,
         namespace="acme",
-        runtime_revision="revision",
         migration_id="solution-migration",
         secret_id=f"revision-{uuid4().hex}",
         pull_secrets="[]",
@@ -153,6 +152,7 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
 
     # Arrange
     applied: list[str] = []
+    pod_templates: list[dict[str, object]] = []
 
     client = kubernetes_client()
     interrupted = solutions.Job({"metadata": {"name": "interrupted"}, "status": {}}, api=await client.api())
@@ -193,7 +193,8 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
         if resource.raw.get("apiVersion") == "serving.knative.dev/v1":
             spec = resource.raw["spec"]
             assert isinstance(spec, dict)
-            assert spec["template"]["spec"]["containers"][0]["envFrom"] == [{"secretRef": {"name": f"revision-{UUID(int=1)}"}}]
+            pod_templates.append(spec["template"])
+            assert spec["template"]["spec"]["containers"][0]["envFrom"] == [{"secretRef": {"name": f"revision-{revision_id}"}}]
         if resource.kind in {"Job", "Service"}:
             resources = resource.raw["spec"]["template"]["spec"]["containers"][0]["resources"]
             assert resources["limits"]["cpu"] == f"{cpu_millicores}m"
@@ -207,19 +208,21 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
     monkeypatch.setattr(solutions.utils, "apply", apply)
 
     # Act
-    await solutions.apply(
-        client,
-        ORGANIZATION_ID,
-        UUID("00000000-0000-4000-8000-000000000001"),
-        "ghcr.io/longlink/dashboard:latest",
-        {},
-        revision_id=UUID(int=1),
-        migrate=migrate,
-        cpu_millicores=cpu_millicores,
-    )
+    for revision_id in (UUID(int=1), UUID(int=2)):
+        await solutions.apply(
+            client,
+            ORGANIZATION_ID,
+            UUID("00000000-0000-4000-8000-000000000001"),
+            "ghcr.io/longlink/dashboard:latest",
+            {},
+            revision_id=revision_id,
+            migrate=migrate,
+            cpu_millicores=cpu_millicores,
+        )
 
     # Assert
-    assert applied == ["suspend", "suspended", "Secret", *(["Job"] if migrate else []), "Service"]
+    assert applied == ["suspend", "suspended", "Secret", *(["Job"] if migrate else []), "Service"] * 2
+    assert pod_templates[0] != pod_templates[1]
 
 
 @pytest.mark.usefixtures("listed_jobs")

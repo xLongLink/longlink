@@ -5,13 +5,20 @@ import * as mapcn from '@/components/mapcn/map';
 import type { MapMarker, MapOptions } from './types';
 import type { FeatureCollection, Point } from 'geojson';
 
+type ClusterLayerProps = {
+    data: readonly MapMarker[];
+    radius?: number;
+    onSelect?: (marker: MapMarker) => void;
+    interactive?: boolean;
+};
+
 /** Groups nearby locations on the map and expands clusters when activated. */
 export function ClusterMap({
     data,
     onSelect,
     radius = 50,
     ...props
-}: MapOptions & { data: readonly MapMarker[]; radius?: number; onSelect?: (marker: MapMarker) => void }) {
+}: MapOptions & Omit<ClusterLayerProps, 'interactive'>) {
     const error =
         coordinateError(data.map((marker) => marker.coordinates)) ??
         (!Number.isFinite(radius) || radius <= 0 ? 'Cluster radius must be positive.' : undefined);
@@ -24,17 +31,7 @@ export function ClusterMap({
 }
 
 /** Renders clustered locations inside an existing map. */
-export function ClusterLayer({
-    data,
-    onSelect,
-    radius = 50,
-    interactive = true
-}: {
-    data: readonly MapMarker[];
-    radius?: number;
-    onSelect?: (marker: MapMarker) => void;
-    interactive?: boolean;
-}) {
+export function ClusterLayer({ data, onSelect, radius = 50, interactive = true }: ClusterLayerProps) {
     const points = useMemo<FeatureCollection<Point, { id: string }>>(
         () => ({
             type: 'FeatureCollection',
