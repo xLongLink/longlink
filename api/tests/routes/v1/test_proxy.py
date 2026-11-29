@@ -1090,13 +1090,10 @@ def request_scope(monkeypatch: pytest.MonkeyPatch, password_hash: str) -> Simple
 
         return solution, registry
 
-    async def get(model: object, _key: object, **_kwargs: object) -> object:
-        """Supply persisted permission records at the database boundary."""
+    async def execute(_statement: object) -> SimpleNamespace:
+        """Supply the persisted permission projection at the database boundary."""
 
-        if model is PermissionCatalog:
-            return PermissionCatalog(revision_id=solution.deployed_revision_id, catalog=Catalog(endpoints=[]).model_dump(mode="json"))
-        assert model is SolutionMemberAccess
-        return SolutionMemberAccess(user_id=user.id, solution_id=solution.id, organization_id=solution.organization_id, role="write")
+        return SimpleNamespace(one_or_none=lambda: SimpleNamespace(catalog=Catalog(endpoints=[]).model_dump(mode="json"), role="write"))
 
     async def commit() -> None:
         """Release the authorization snapshot."""
@@ -1124,7 +1121,7 @@ def request_scope(monkeypatch: pytest.MonkeyPatch, password_hash: str) -> Simple
             "solution_id": solution.id,
             "path": "health/status",
             "user": user,
-            "session": SimpleNamespace(commit=commit, get=get),
+            "session": SimpleNamespace(commit=commit, execute=execute),
         },
     )
 

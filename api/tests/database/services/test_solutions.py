@@ -7,7 +7,7 @@ from conftest import create_client
 from sqlmodel import col
 from factories import add_member, create_solution, create_organization
 from src.utils import images
-from sqlalchemy import delete, update
+from sqlalchemy import delete, select, update
 from src.database import session as database_session
 from alembic.config import Config
 from sqlalchemy.exc import IntegrityError
@@ -25,6 +25,37 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from src.database.models.users import User
 from src.database.models.solutions import Revision, Solution
 from src.database.models.association import UserOrganization
+from src.database.models.permissions import SolutionMemberAccess
+
+
+@pytest.mark.parametrize("member_role", [OrganizationRoles.read, OrganizationRoles.maintain])
+async def test_create_grants_write_access_only_to_organization_administrators(
+    users: tuple[User, User, User], member_role: OrganizationRoles
+) -> None:
+    """Grant local owners and administrators write access with the creator's audit identity."""
+
+    # Arrange
+    owner, administrator, member = users
+    organization = await create_organization(owner)
+    await add_member(user=administrator, organization=organization, role=OrganizationRoles.admin)
+    await add_member(user=member, organization=organization, role=member_role)
+    await create_organization(member)
+    payload = SolutionCreate(name="Dashboard", image=Image("ghcr.io/longlink/dashboard:latest"))
+    metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))
+
+    # Act
+    async with session_scope() as session:
+        solution = await solutions.create(session, organization.id, metadata=metadata, payload=payload, user_id=administrator.id)
+        await session.commit()
+
+    # Assert
+    async with session_scope() as session:
+        result = await session.scalars(select(SolutionMemberAccess).where(col(SolutionMemberAccess.solution_id) == solution.id))
+        grants = result.all()
+    assert {(grant.user_id, grant.role, grant.organization_id, grant.created_id) for grant in grants} == {
+        (owner.id, "write", organization.id, administrator.id),
+        (administrator.id, "write", organization.id, administrator.id),
+    }
 
 
 async def test_create_rejects_tombstoned_organization(users: tuple[User, User, User]) -> None:

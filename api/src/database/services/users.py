@@ -4,12 +4,12 @@ from pwdlib import PasswordHash
 from typing import cast
 from datetime import UTC, datetime
 from sqlmodel import col
+from src.utils import oauth
 from sqlalchemy import or_, func, select, update
 from longlink.types import Email
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import load_only
 from collections.abc import Sequence
-from src.utils.oauth import OAuthProvider
 from src.environments import env
 from sqlalchemy.engine import CursorResult
 from src.database.types import attr
@@ -51,12 +51,45 @@ async def by_email(session: AsyncSession, email: Email) -> User | None:
     return await session.scalar(select(User).where(col(User.email) == email))
 
 
-async def by_oauth_identity(session: AsyncSession, provider: OAuthProvider, subject: str) -> User | None:
+async def by_oauth_identity(session: AsyncSession, provider: oauth.OAuthProvider, subject: str) -> User | None:
     """Return one user by a stable external OAuth provider identity."""
 
     # Provider subjects remain stable when an account's primary email address changes.
     identity_column = col(User.google_id) if provider == "google" else col(User.github_id)
     return await session.scalar(select(User).where(identity_column == subject))
+
+
+async def resolve_oauth_user(session: AsyncSession, provider: oauth.OAuthProvider, identity: oauth.OAuthIdentity) -> User | None:
+    """Resolve or link one verified provider identity without committing."""
+
+    # Resolve a stable provider identity before safely linking verified email ownership.
+    user = await by_oauth_identity(session, provider, identity.subject)
+    if user is not None:
+        if getattr(user, f"{provider}_id") != identity.subject:
+            return None
+
+        # Older administrator handovers could leave the previous owner linked.
+        if user.administrator and user.email != identity.email:
+            return None
+    if user is None:
+        user = await by_email(session, identity.email)
+
+        # A database collation can match distinct canonical mailboxes.
+        if user is not None and user.email != identity.email:
+            return None
+        if user is None:
+            user = await register(session, identity.name, identity.email, secrets.token_urlsafe(48), identity.avatar)
+
+        # Persist the provider subject only after resolving the local account.
+        if provider == "google":
+            user.google_id = identity.subject
+        else:
+            user.github_id = identity.subject
+
+    # Deleted accounts remain inaccessible even if their provider identity is still valid.
+    if user.deleted_at is not None:
+        return None
+    return user
 
 
 async def register(session: AsyncSession, name: str, email: str, password: str, avatar: str = "") -> User:

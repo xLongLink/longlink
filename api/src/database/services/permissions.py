@@ -10,7 +10,9 @@ from src.database.types import attr
 from src.database.services import organizations
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.solutions import Solution
+from src.database.models.association import UserOrganization
 from src.database.models.permissions import PermissionCatalog, SolutionMemberAccess
+from src.database.models.organizations import Organization
 
 
 async def load_solution(session: AsyncSession, solution_id: UUID, user_id: UUID) -> Solution:
@@ -44,7 +46,7 @@ async def load_solution(session: AsyncSession, solution_id: UUID, user_id: UUID)
 def _parse_catalog(catalog: dict[str, object]) -> permissions.Catalog:
     """Reject legacy manifests before validating deployed endpoint permissions."""
 
-    # Legacy runtime guards use a different digest; never normalize their catalogs.
+    # Check legacy fields before validation, which can hide extras behind the endpoint limit.
     endpoints = catalog.get("endpoints")
     if isinstance(endpoints, list) and any(
         isinstance(endpoint, dict) and ("key" in endpoint or "summary" in endpoint) for endpoint in endpoints
@@ -63,18 +65,25 @@ async def catalog(session: AsyncSession, solution: Solution) -> permissions.Cata
 async def member(session: AsyncSession, solution: Solution, user_id: UUID) -> dict[str, object]:
     """Return the saved role and the deployed revision used to review it."""
 
-    await organizations.require_membership(session, user_id, solution.organization_id)
-
-    # Read the deployed catalog and this member's assignment without identity-map state.
+    # Require active tenant membership while reading deployed permissions without identity-map state.
     result = await session.execute(
         select(col(PermissionCatalog.revision_id), col(PermissionCatalog.catalog), col(SolutionMemberAccess.role))
+        .select_from(UserOrganization)
+        .join(Organization, col(Organization.id) == col(UserOrganization.organization_id))
+        .outerjoin(PermissionCatalog, col(PermissionCatalog.revision_id) == solution.deployed_revision_id)
         .outerjoin(
             SolutionMemberAccess, (col(SolutionMemberAccess.user_id) == user_id) & (col(SolutionMemberAccess.solution_id) == solution.id)
         )
-        .where(col(PermissionCatalog.revision_id) == solution.deployed_revision_id)
+        .where(
+            col(UserOrganization.user_id) == user_id,
+            col(UserOrganization.organization_id) == solution.organization_id,
+            col(Organization.deleted_at).is_(None),
+        )
     )
     access = result.one_or_none()
     if access is None:
+        raise HTTPException(status_code=403, detail="Access required")
+    if access.revision_id is None:
         raise HTTPException(status_code=409, detail="Rebuild and deploy the Solution to load endpoint permissions")
     _parse_catalog(access.catalog)
     return {"role": access.role, "revision_id": access.revision_id}
@@ -103,9 +112,22 @@ async def update_member(session: AsyncSession, solution: Solution, member_id: UU
 async def runtime_role(session: AsyncSession, solution: Solution, user_id: UUID) -> tuple[permissions.Catalog, str]:
     """Resolve the deployed catalog and assigned role for browser and MCP requests."""
 
-    definition = await catalog(session, solution)
-    access = await session.get(SolutionMemberAccess, (user_id, solution.id), populate_existing=True)
-    if definition is None or access is None or access.role is None or solution.deployed_revision_id is None:
+    # Read only the deployed catalog and the exact caller's assignment.
+    result = await session.execute(
+        select(col(PermissionCatalog.catalog), col(SolutionMemberAccess.role))
+        .select_from(PermissionCatalog)
+        .outerjoin(
+            SolutionMemberAccess, (col(SolutionMemberAccess.user_id) == user_id) & (col(SolutionMemberAccess.solution_id) == solution.id)
+        )
+        .where(col(PermissionCatalog.revision_id) == solution.deployed_revision_id)
+    )
+    access = result.one_or_none()
+    if access is None:
+        raise HTTPException(status_code=403, detail="Solution access required")
+
+    # Reject invalid deployed catalogs before checking the assignment.
+    definition = _parse_catalog(access.catalog)
+    if access.role is None:
         raise HTTPException(status_code=403, detail="Solution access required")
 
     return definition, access.role
