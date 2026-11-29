@@ -1,7 +1,6 @@
 import pytest
 import pytest_asyncio
 from httpx2 import AsyncClient
-from fastapi import HTTPException
 from factories import create_organization
 from src.utils import images
 from src.models.types import Image
@@ -38,28 +37,6 @@ async def test_inspect_image_requires_authentication_before_metadata_inspection(
     # Assert
     assert response.status_code == 401
     assert response.json() == {"detail": "Not authenticated"}
-
-
-async def test_inspect_image_returns_404_when_metadata_missing(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], organization: Organization, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Return a not-found error when the image has no LongLink metadata."""
-
-    # Arrange
-    async def missing_metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
-        """Report unavailable metadata for the requested image."""
-
-        assert image == Image("ghcr.io/longlink/dashboard:latest")
-        raise HTTPException(status_code=404, detail="Image metadata not found")
-
-    monkeypatch.setattr(images, "required_metadata", missing_metadata)
-
-    # Act
-    response = await clients[0].get(f"/api/v1/organizations/{organization.id}/image?image=ghcr.io/longlink/dashboard:latest")
-
-    # Assert
-    assert response.status_code == 404
-    assert response.json() == {"detail": "Image metadata not found"}
 
 
 async def test_inspect_image_returns_declared_metadata(

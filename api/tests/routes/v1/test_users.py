@@ -1,6 +1,7 @@
 import pytest
 from httpx2 import AsyncClient
 from datetime import UTC, datetime, timedelta
+from sqlmodel import col, select
 from factories import create_organization
 from src.models.roles import OrganizationRoles
 from src.database.session import session_scope
@@ -285,16 +286,15 @@ async def test_my_invitation_actions_reject_other_accounts(
     assert membership is None
 
 
+@pytest.mark.usefixtures("captured_mail")
 async def test_accept_my_invitation_has_no_cardless_member_limit(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
-    """Admit an invited sixth member without requiring a payment method."""
+    """Invite and admit a sixth member without requiring a payment method."""
 
     # Arrange
     owner, invitee = users[0], users[1]
     organization = await create_organization(owner)
-    invitation = OrganizationInvitation(organization_id=organization.id, email=invitee.email, role=OrganizationRoles.write)
-    invitation_id = invitation.id
     async with session_scope() as session:
         for index in range(4):
             member = User(name=f"Member {index}", email=f"member-{index}@example.com", password=owner.password)
@@ -302,10 +302,23 @@ async def test_accept_my_invitation_has_no_cardless_member_limit(
             # Persist each member before returning paginated membership summaries.
             session.add(member)
             session.add(UserOrganization(user_id=member.id, organization_id=organization.id, role=OrganizationRoles.read))
-        session.add(invitation)
         await session.commit()
 
     # Act
+    invitation_response = await clients[0].post(
+        f"/api/v1/organizations/{organization.id}/invitations", json={"email": invitee.email, "role": "write"}
+    )
+    assert invitation_response.status_code == 204
+    async with session_scope() as session:
+        invitation = await session.scalar(
+            select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id)
+        )
+        assert invitation is not None
+        assert invitation.email == invitee.email
+        assert invitation.role == OrganizationRoles.write
+        invitation_id = invitation.id
+
+    # Accept the grant persisted by the owner's invitation request.
     response = await clients[1].post(f"/api/v1/me/invitations/{invitation_id}/accept")
     async with session_scope() as session:
         remaining_invitation = await session.get(OrganizationInvitation, invitation_id)

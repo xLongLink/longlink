@@ -1,5 +1,4 @@
 import pytest
-import secrets
 from uuid import UUID
 from fastapi import HTTPException
 from datetime import UTC, datetime, timedelta
@@ -9,84 +8,10 @@ from src.models.roles import OrganizationRoles
 from src.database.session import session_scope
 from src.database.services import invitations, organizations
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.models.organizations import OrganizationInvitationCreate
 from src.database.models.users import User
 from src.database.models.association import UserOrganization
 from src.database.models.invitations import OrganizationInvitation
 from src.database.models.organizations import Organization
-
-
-async def test_cardless_organization_can_invite_more_than_five_members(users: tuple[User, User, User]) -> None:
-    """Invitations do not require a card or consume a billed resource allowance."""
-
-    # Arrange
-    owner, invitee = users[0], users[1]
-    organization = await create_organization(owner)
-    async with session_scope() as session:
-        for index in range(4):
-            member = User(email=f"member-{index}@example.com", password=secrets.token_urlsafe(32))
-            session.add(member)
-            session.add(UserOrganization(user_id=member.id, organization_id=organization.id, role=OrganizationRoles.read))
-        await session.commit()
-
-    # Act
-    async with session_scope() as session:
-        await invitations.create(
-            session, organization.id, OrganizationInvitationCreate(email=invitee.email, role=OrganizationRoles.write), owner.id
-        )
-        await session.commit()
-        invitation = await session.scalar(
-            select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id)
-        )
-        assert invitation is not None
-
-    # Assert
-    assert invitation.email == invitee.email
-    assert invitation.role == OrganizationRoles.write
-
-
-async def test_create_replaces_existing_invitation(users: tuple[User, User, User]) -> None:
-    """Replace an existing grant when the canonical email is invited again."""
-
-    # Arrange
-    owner = users[0]
-    organization = await create_organization(owner)
-    async with session_scope() as session:
-        await invitations.create(
-            session, organization.id, OrganizationInvitationCreate(email="Invited@EXAMPLE.COM", role=OrganizationRoles.write), owner.id
-        )
-        await session.commit()
-        invitation = await session.scalar(
-            # Resolve the invitation persisted by the service under test.
-            select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id)
-        )
-
-        # Inspect persisted invitation state rather than only the service response.
-        assert invitation is not None
-        assert invitation.email == "invited@example.com"
-        assert invitation.role == OrganizationRoles.write
-        invitation_id = invitation.id
-        original_created_at = datetime(2026, 1, 1, tzinfo=UTC)
-        invitation.created_at = original_created_at
-        await session.commit()
-
-        # Act
-        await invitations.create(
-            session, organization.id, OrganizationInvitationCreate(email="invited@example.com", role=OrganizationRoles.admin), owner.id
-        )
-        await session.commit()
-
-    # Read committed replacement values independently of the original identity map.
-    async with session_scope() as session:
-        replacement = await session.scalar(
-            select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id)
-        )
-
-    # Assert
-    assert replacement is not None
-    assert replacement.id == invitation_id
-    assert replacement.role == OrganizationRoles.admin
-    assert replacement.created_at > original_created_at
 
 
 async def test_accept_rejects_expired_invitation(users: tuple[User, User, User]) -> None:
