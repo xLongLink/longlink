@@ -1,5 +1,7 @@
 import pytest
+import asyncio
 import secrets
+from kr8s import ServerError, NotFoundError
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient
 from conftest import CONTROLLER_CREDENTIALS, RegistryKubernetes
@@ -222,6 +224,30 @@ async def test_compute_registry_rejects_exec_authentication_before_constructing_
 
 COMPUTE_VERIFICATION_CASES = [
     pytest.param(
+        "Storage.controller_credentials",
+        OSError("private-cluster-credential"),
+        503,
+        "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates",
+        id="discovery-unavailable",
+    ),
+    *(
+        pytest.param(
+            "Kubernetes.cluster_uid",
+            error("private-cluster-credential"),
+            503,
+            "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates",
+            id=f"cluster-identity-{error.__name__}",
+        )
+        for error in (NotFoundError, ServerError, TimeoutError, OSError)
+    ),
+    pytest.param(
+        "Kubernetes.cluster_uid",
+        None,
+        503,
+        "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates",
+        id="overall-timeout",
+    ),
+    pytest.param(
         "gateway.verify",
         RuntimeError("infrastructure unavailable"),
         503,
@@ -251,7 +277,7 @@ async def test_compute_registry_creation_rejects_failed_inline_verification(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     monkeypatch: pytest.MonkeyPatch,
     verification_boundary: str,
-    error: Exception,
+    error: Exception | None,
     status_code: int,
     detail: str,
 ) -> None:
@@ -261,7 +287,12 @@ async def test_compute_registry_creation_rejects_failed_inline_verification(
     async def failed_verification(*_args: object, **_kwargs: object) -> None:
         """Report inline verification failure."""
 
-        raise error
+        if error is not None:
+            raise error
+
+        # Let the route's overall deadline expire while cluster discovery remains blocked.
+        discovery = asyncio.Event()
+        await discovery.wait()
 
     monkeypatch.setattr(f"src.routes.v1.admin.computes.{verification_boundary}", failed_verification)
     name = "Unready Compute"

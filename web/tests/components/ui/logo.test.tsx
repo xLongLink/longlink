@@ -1,9 +1,82 @@
 // @vitest-environment happy-dom
-import { act, useState } from 'react';
+
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
+import { act, useEffect, useState } from 'react';
 import { RequestContext } from '@/lib/view-capabilities';
 import { Logo } from '@/components/longlink/display/logo';
+import { useQueryClient, type QueryClient } from '@tanstack/react-query';
+
+it.each(['load', 'error'])('decodes a new Blob at the same URL after the previous image emits %s', async (event) => {
+    // Arrange
+    const complete = vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
+    const create = vi
+        .spyOn(URL, 'createObjectURL')
+        .mockReturnValueOnce('blob:first')
+        .mockReturnValueOnce('blob:replacement');
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    const request = vi.fn(async () => new Blob(['first'], { type: 'image/svg+xml' }));
+    let client: QueryClient | undefined;
+    function Supplier() {
+        const queryClient = useQueryClient();
+        useEffect(() => {
+            client = queryClient;
+        }, [queryClient]);
+        return (
+            <RequestContext value={request}>
+                <Logo src="/logo" alt="Supplier" padding="default" />
+            </RequestContext>
+        );
+    }
+
+    try {
+        await withMounted(<Supplier />, async (output) => {
+            await vi.waitFor(async () => {
+                await act(async () => {});
+                expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:first');
+            });
+            const image = output.querySelector('img');
+            if (!image || !client) throw new Error('Expected logo and query client');
+            const frame = image.parentElement;
+            await act(async () => image.dispatchEvent(new Event(event)));
+            expect(output.querySelector('[role="status"]')).toBeNull();
+            if (event === 'load') expect(image.classList.contains('invisible')).toBe(false);
+            else expect(output.querySelector('img')).toBeNull();
+
+            // Act
+            await act(async () => {
+                client?.setQueryData(['api', '/logo', 'binary'], new Blob(['replacement'], { type: 'image/svg+xml' }));
+            });
+            await vi.waitFor(async () => {
+                await act(async () => {});
+                expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:replacement');
+            });
+
+            // Assert
+            const replacement = output.querySelector('img');
+            if (!replacement) throw new Error('Expected replacement logo');
+            expect(replacement.parentElement).toBe(frame);
+            expect(replacement.getAttribute('src')).toBe('blob:replacement');
+            expect(replacement.classList.contains('invisible')).toBe(true);
+            expect(replacement.classList.contains('p-1.5')).toBe(true);
+            expect(output.querySelector('[role="status"]')).not.toBeNull();
+            expect(revoke).toHaveBeenCalledExactlyOnceWith('blob:first');
+
+            // Act
+            await act(async () => replacement.dispatchEvent(new Event('load')));
+
+            // Assert
+            expect(replacement.classList.contains('invisible')).toBe(false);
+            expect(output.querySelector('[role="status"]')).toBeNull();
+        });
+        expect(revoke).toHaveBeenCalledWith('blob:first');
+        expect(revoke).toHaveBeenCalledWith('blob:replacement');
+    } finally {
+        complete.mockRestore();
+        create.mockRestore();
+        revoke.mockRestore();
+    }
+});
 
 it.each(['table', 'detail'] as const)(
     'preserves loaded %s images when padding changes and hides a new source until it loads',

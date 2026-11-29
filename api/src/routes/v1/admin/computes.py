@@ -37,12 +37,6 @@ async def create_compute_registry(session: auth.Session, payload: ComputeRegistr
             except ValueError as exc:
                 raise HTTPException(status_code=422, detail=str(exc)) from exc
 
-            # Missing or unreachable cluster services reject the candidate Compute.
-            except (NotFoundError, ServerError, TimeoutError, OSError) as exc:
-                raise HTTPException(
-                    status_code=503, detail="Compute infrastructure is unavailable; verify endpoints, credentials, and certificates"
-                ) from exc
-
             # Retain verified endpoint metadata for the remaining infrastructure checks.
             candidate = ComputeRegistry(
                 **payload.model_dump(),
@@ -68,8 +62,8 @@ async def create_compute_registry(session: auth.Session, payload: ComputeRegistr
                     status_code=503, detail="Compute infrastructure is unavailable; verify endpoints, credentials, and certificates"
                 ) from exc
 
-    # Bound candidate verification independently of individual service timeouts.
-    except TimeoutError as exc:
+    # Missing or unreachable cluster services and overall timeouts reject the candidate Compute.
+    except (NotFoundError, ServerError, TimeoutError, OSError) as exc:
         raise HTTPException(
             status_code=503, detail="Compute infrastructure is unavailable; verify endpoints, credentials, and certificates"
         ) from exc
