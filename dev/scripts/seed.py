@@ -203,7 +203,7 @@ async def create_sample(client: httpx2.AsyncClient, settings: SeedSettings, orga
                     break
             await asyncio.sleep(1)
 
-    print(f"Sample ready: {env.PUBLIC_URL}/explore/solutions/{created.id}")
+    print(f"Sample ready: {env.PUBLIC_URL}/{organization.id}/{created.id}")
 
 
 async def create_invited_organization() -> None:

@@ -61,6 +61,25 @@ async def detail(session: AsyncSession, solution_id: UUID) -> Solution:
     return solution
 
 
+async def is_published(session: AsyncSession, organization_id: UUID, solution_id: UUID) -> bool:
+    """Check publication and ownership before serving a public browser route."""
+
+    # Select only the identifier; browser admission needs no runtime or display metadata.
+    statement = (
+        select(col(Solution.id))
+        .join(Organization, col(Organization.id) == col(Solution.organization_id))
+        .where(
+            col(Solution.id) == solution_id,
+            col(Solution.organization_id) == organization_id,
+            col(Solution.public).is_(True),
+            col(Solution.deleted_at).is_(None),
+            col(Organization.deleted_at).is_(None),
+        )
+    )
+    result = await session.scalar(statement)
+    return result is not None
+
+
 async def runtime(session: AsyncSession, solution_id: UUID) -> tuple[Solution, ComputeRegistry]:
     """Resolve a published runtime without borrowing any member's authority."""
 
