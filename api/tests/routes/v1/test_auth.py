@@ -420,8 +420,15 @@ async def test_oauth_first_login_commits_regular_account_and_repeat_login_reuses
 
     # Arrange
     email = "new-oauth-user@example.com"
-    oauth_responses[oauth.GOOGLE_USERINFO_URL] = {"sub": "67890", "email": email, "email_verified": True, "name": "New OAuth User"}
-    oauth_responses[oauth.GITHUB_USER_URL] = {"id": 67890, "email": email, "name": "New OAuth User"}
+    avatar = "https://avatars.example.com/new-user"
+    oauth_responses[oauth.GOOGLE_USERINFO_URL] = {
+        "sub": "67890",
+        "email": email,
+        "email_verified": True,
+        "name": "New OAuth User",
+        "picture": avatar,
+    }
+    oauth_responses[oauth.GITHUB_USER_URL] = {"id": 67890, "email": email, "name": "New OAuth User", "avatar_url": avatar}
     oauth_responses[oauth.GITHUB_EMAILS_URL] = [{"email": email, "primary": True, "verified": True}]
     identity_column = col(User.google_id) if provider == "google" else col(User.github_id)
     matching_accounts = select(User).where(or_(col(User.email) == email, identity_column == "67890"))
@@ -452,6 +459,7 @@ async def test_oauth_first_login_commits_regular_account_and_repeat_login_reuses
     assert str(created_user.id) == profile_response.json()["id"]
     assert created_user.email == email
     assert created_user.name == "New OAuth User"
+    assert created_user.avatar == avatar
     assert created_user.administrator is False
     assert created_user.deleted_at is None
     assert created_user.google_id == ("67890" if provider == "google" else None)

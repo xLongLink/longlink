@@ -47,7 +47,6 @@ async def deploy(revision_id: UUID) -> None:
 
     # Organization reconciliation owns bucket provisioning and quota admission.
     cluster = Kubernetes(compute.kubeconfig)
-    storage = Storage(compute, cluster)
 
     # Use one current CA snapshot for SQL provisioning and workload rendering in this attempt.
     database_certificate = await database_resources.certificate(cluster, organization.id)
@@ -59,7 +58,7 @@ async def deploy(revision_id: UUID) -> None:
         "LONGLINK_DATABASE_NAME": organization.id.hex,
         "LONGLINK_DATABASE_PORT": "5432",
         "LONGLINK_DATABASE_SCHEMA": solution.id.hex,
-        "LONGLINK_STORAGE_BUCKET": storage.bucket_name(organization.id),
+        "LONGLINK_STORAGE_BUCKET": Storage.bucket_name(organization.id),
         "LONGLINK_STORAGE_PREFIX": s3.solution_prefix(solution.id),
         "LONGLINK_STORAGE_REGION": "us-east-1",
         # Workloads always reach object storage through the cluster-local TLS proxy.
@@ -73,6 +72,7 @@ async def deploy(revision_id: UUID) -> None:
     # Reuse generated credentials; new RustFS accounts remain scoped to this Solution.
     if "LONGLINK_DATABASE_PASSWORD" not in runtime_secrets:
         database_password = secrets.token_urlsafe(24)
+        storage = Storage(compute, cluster)
         credentials = await storage.service_account(organization.id, solution.id)
         async with database_resources.connection(organization, cluster, certificate=database_certificate) as database:
             database_username = await database.solution_schema(organization.id, solution.id, database_password)

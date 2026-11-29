@@ -1,16 +1,12 @@
-import asyncio
 from src import auth
-from kr8s import ServerError, NotFoundError
 from uuid import UUID
 from fastapi import Query, Depends, APIRouter, HTTPException
 from sqlalchemy.exc import IntegrityError
-from src.kubernetes import tls, gateway, storageclasses
+from src.operations import computes
 from collections.abc import Sequence
 from src.models.computes import ComputeRegistryCreate, ComputeRegistryResponse
 from src.database.services import compute
-from src.kubernetes.client import Kubernetes
 from src.models.pagination import Page, Pagination
-from src.kubernetes.storage import Storage
 from src.database.models.computes import ComputeRegistry
 
 router = APIRouter()
@@ -20,53 +16,8 @@ router = APIRouter()
 async def create_compute_registry(session: auth.Session, payload: ComputeRegistryCreate) -> ComputeRegistry:
     """Register a compute target after verifying its infrastructure inline."""
 
-    # Bound cluster discovery, verification, and connection cleanup so failures return before the browser times out.
-    cluster = Kubernetes(payload.kubeconfig)
-    try:
-        async with asyncio.timeout(7):
-            # Verify the cluster identity before accepting its service endpoints.
-            cluster_uid = await cluster.cluster_uid()
-            try:
-                # Reject unusable storage and trust configuration before persisting a Compute.
-                database_storage_class = await storageclasses.resolve(cluster)
-                credentials = await Storage.controller_credentials(cluster)
-                gateway_certificate = await tls.certificate(cluster, "knative-serving", "longlink-gateway-tls")
-                storage_certificate = await tls.certificate(cluster, "rustfs", "longlink-storage-tls")
-
-            # Invalid candidate configuration is a validation error, not a connectivity outage.
-            except ValueError as exc:
-                raise HTTPException(status_code=422, detail=str(exc)) from exc
-
-            # Retain verified endpoint metadata for the remaining infrastructure checks.
-            candidate = ComputeRegistry(
-                **payload.model_dump(),
-                database_storage_class=database_storage_class,
-                gateway_certificate=gateway_certificate,
-                storage_certificate=storage_certificate,
-                storage_access_key=credentials.access_key,
-                storage_secret_key=credentials.secret_key,
-                cluster_uid=cluster_uid,
-            )
-
-            # Report failed checks as unavailable infrastructure; the administrator can retry registration.
-            try:
-                await gateway.verify(cluster, candidate.gateway_url, candidate.gateway_certificate)
-                storage = Storage(candidate, cluster)
-
-                # Storage must be reachable through the candidate cluster too.
-                await storage.verify()
-
-            # Any verification failure means unreachable infrastructure.
-            except Exception as exc:
-                raise HTTPException(
-                    status_code=503, detail="Compute infrastructure is unavailable; verify endpoints, credentials, and certificates"
-                ) from exc
-
-    # Missing or unreachable cluster services and overall timeouts reject the candidate Compute.
-    except (NotFoundError, ServerError, TimeoutError, OSError) as exc:
-        raise HTTPException(
-            status_code=503, detail="Compute infrastructure is unavailable; verify endpoints, credentials, and certificates"
-        ) from exc
+    # Discover and verify infrastructure without writing an unverified registration.
+    candidate = await computes.prepare(payload)
 
     # Persist the verified connection as immediately assignable.
     session.add(candidate)

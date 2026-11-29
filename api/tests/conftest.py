@@ -256,11 +256,12 @@ def compute_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
     """Replace external infrastructure discovery and verification for Compute registration."""
 
     # Keep provider replacements local to tests that explicitly register Compute infrastructure.
-    monkeypatch.setattr("src.routes.v1.admin.computes.Kubernetes", RegistryKubernetes)
-    monkeypatch.setattr("src.routes.v1.admin.computes.tls.certificate", tls_certificate)
-    monkeypatch.setattr("src.routes.v1.admin.computes.gateway.verify", verify_compute_gateway)
-    monkeypatch.setattr("src.routes.v1.admin.computes.storageclasses.resolve", database_storage_class)
-    monkeypatch.setattr("src.routes.v1.admin.computes.Storage", StorageKubernetes)
+    monkeypatch.setattr("src.kubernetes.client.Kubernetes.cluster_uid", RegistryKubernetes.cluster_uid)
+    monkeypatch.setattr("src.kubernetes.tls.certificate", tls_certificate)
+    monkeypatch.setattr("src.kubernetes.gateway.verify", verify_compute_gateway)
+    monkeypatch.setattr("src.kubernetes.storageclasses.resolve", database_storage_class)
+    monkeypatch.setattr("src.kubernetes.storage.Storage.controller_credentials", StorageKubernetes.controller_credentials)
+    monkeypatch.setattr("src.kubernetes.storage.Storage.verify", StorageKubernetes.verify)
 
 
 @pytest.fixture

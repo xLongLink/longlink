@@ -78,14 +78,20 @@ async def test_registry_creation_rejects_maintainer_demoted_during_github_lookup
 async def test_registry_list_is_tenant_scoped_and_redacts_credentials(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
-    """Return only the selected Organization's connection identities to a read member."""
+    """Return ordered connection identities for a read member without exposing credentials."""
 
     # Arrange
     organization = await create_organization(users[0])
     foreign_organization = await create_organization(users[2], name="foreign")
     await add_member(user=users[1], organization=organization, role=OrganizationRoles.read)
     connection = RegistryConnection(
-        organization_id=organization.id, username="selected-account", credential="selected-credential-must-not-leak"
+        id=UUID(int=3), organization_id=organization.id, username="selected-account", credential="selected-credential-must-not-leak"
+    )
+    earlier_connection = RegistryConnection(
+        id=UUID(int=2), organization_id=organization.id, username="selected-account", credential="earlier-credential-must-not-leak"
+    )
+    first_connection = RegistryConnection(
+        id=UUID(int=4), organization_id=organization.id, username="first-account", credential="first-credential-must-not-leak"
     )
     foreign_connection = RegistryConnection(
         organization_id=foreign_organization.id, username="foreign-account", credential="foreign-credential-must-not-leak"
@@ -93,7 +99,7 @@ async def test_registry_list_is_tenant_scoped_and_redacts_credentials(
 
     # Persist both tenant-owned and foreign credentials before the lookup.
     async with session_scope() as session:
-        session.add_all([connection, foreign_connection])
+        session.add_all([connection, foreign_connection, earlier_connection, first_connection])
         await session.commit()
 
     # Act
@@ -102,7 +108,11 @@ async def test_registry_list_is_tenant_scoped_and_redacts_credentials(
 
     # Assert
     assert response.status_code == 200
-    assert response.json() == [{"id": str(connection.id), "host": "ghcr.io", "provider": "ghcr", "username": "selected-account"}]
+    assert response.json() == [
+        {"id": str(first_connection.id), "host": "ghcr.io", "provider": "ghcr", "username": "first-account"},
+        {"id": str(earlier_connection.id), "host": "ghcr.io", "provider": "ghcr", "username": "selected-account"},
+        {"id": str(connection.id), "host": "ghcr.io", "provider": "ghcr", "username": "selected-account"},
+    ]
     assert foreign_response.status_code == 200
     assert foreign_response.json() == [
         {"id": str(foreign_connection.id), "host": "ghcr.io", "provider": "ghcr", "username": "foreign-account"}

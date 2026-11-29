@@ -1,15 +1,18 @@
 from uuid import UUID
 from fastapi import HTTPException
+from pydantic import SecretStr
 from sqlmodel import col
 from src.utils import images
 from sqlalchemy import select
+from sqlalchemy.orm import defer
+from collections.abc import Sequence
 from src.models.roles import OrganizationRoles
 from src.models.types import Image
+from src.database.types import attr
 from src.models.metadata import LongLinkMetadata
 from src.database.session import session_scope
 from src.database.services import operations, organizations
 from src.models.operations import OperationKind
-from src.models.registries import RegistryCreate
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.solutions import Revision
 from src.database.models.registries import RegistryConnection
@@ -24,7 +27,20 @@ async def lock(session: AsyncSession, organization_id: UUID) -> None:
         raise HTTPException(status_code=409, detail="Organization is not available")
 
 
-async def create(session: AsyncSession, organization_id: UUID, payload: RegistryCreate, user_id: UUID, username: str) -> RegistryConnection:
+async def fetch(session: AsyncSession, organization_id: UUID) -> Sequence[RegistryConnection]:
+    """List organization-owned connection identities without loading credentials."""
+
+    # Load only connection metadata belonging to the authorized Organization.
+    result = await session.scalars(
+        select(RegistryConnection)
+        .options(defer(attr(RegistryConnection.credential)))
+        .where(col(RegistryConnection.organization_id) == organization_id)
+        .order_by(col(RegistryConnection.username), col(RegistryConnection.id))
+    )
+    return result.all()
+
+
+async def create(session: AsyncSession, organization_id: UUID, credential: SecretStr, user_id: UUID, username: str) -> RegistryConnection:
     """Authorize a registry connection and queue secret synchronization in the caller's final transaction."""
 
     # Revalidate access after the external lookup and serialize creation with secret synchronization.
@@ -32,7 +48,7 @@ async def create(session: AsyncSession, organization_id: UUID, payload: Registry
     await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
 
     # Store new credentials within the authorized Organization.
-    connection = RegistryConnection(organization_id=organization_id, username=username, credential=payload.credential.get_secret_value())
+    connection = RegistryConnection(organization_id=organization_id, username=username, credential=credential.get_secret_value())
     session.add(connection)
 
     # Always queue fresh work: active reconciliation may have synchronized older credentials.

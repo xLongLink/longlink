@@ -103,15 +103,15 @@ async def create(
     await session.flush()
 
     # Default Organization administrators and owners to write access for the new Solution.
-    administrators = await session.scalars(
-        select(UserOrganization).where(
+    administrator_ids = await session.scalars(
+        select(col(UserOrganization.user_id)).where(
             col(UserOrganization.organization_id) == organization_id,
             col(UserOrganization.role).in_((OrganizationRoles.admin, OrganizationRoles.owner)),
         )
     )
-    for administrator in administrators.all():
+    for administrator_id in administrator_ids:
         access = SolutionMemberAccess(
-            role="write", user_id=administrator.user_id, solution_id=solution.id, organization_id=organization_id, created_id=user_id
+            role="write", user_id=administrator_id, solution_id=solution.id, organization_id=organization_id, created_id=user_id
         )
         session.add(access)
 

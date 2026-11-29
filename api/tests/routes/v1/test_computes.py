@@ -4,7 +4,7 @@ import secrets
 from kr8s import ServerError, NotFoundError
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient
-from conftest import CONTROLLER_CREDENTIALS, RegistryKubernetes
+from conftest import CONTROLLER_CREDENTIALS
 from factories import create_compute, fetch_operations, create_organization
 from sqlalchemy import select
 from src.database.session import session_scope
@@ -138,15 +138,12 @@ async def test_create_rejects_duplicate_compute_clusters(
     """Translate duplicate physical clusters into the stable HTTP conflict."""
 
     # Arrange a single physical cluster behind differently named registrations.
-    class FixedClusterKubernetes(RegistryKubernetes):
-        """Reuse one physical cluster identity without external Kubernetes I/O."""
+    async def cluster_uid(_cluster: object) -> str:
+        """Return the same physical cluster identity for each registration."""
 
-        async def cluster_uid(self) -> str:
-            """Return the same physical cluster identity for each registration."""
+        return "cluster-uid"
 
-            return "cluster-uid"
-
-    monkeypatch.setattr("src.routes.v1.admin.computes.Kubernetes", FixedClusterKubernetes)
+    monkeypatch.setattr("src.kubernetes.client.Kubernetes.cluster_uid", cluster_uid)
     payload = {
         "name": "Duplicate Compute",
         "kubeconfig": {
@@ -200,7 +197,7 @@ async def test_compute_registry_rejects_exec_authentication_before_constructing_
 
         raise AssertionError("Kubernetes must not be constructed")
 
-    monkeypatch.setattr("src.routes.v1.admin.computes.Kubernetes", unexpected_kubernetes)
+    monkeypatch.setattr("src.kubernetes.client.Kubernetes.__init__", unexpected_kubernetes)
     payload = {
         "name": "Unsafe Compute",
         "gateway_url": "https://gateway.example",
@@ -224,7 +221,7 @@ async def test_compute_registry_rejects_exec_authentication_before_constructing_
 
 COMPUTE_VERIFICATION_CASES = [
     pytest.param(
-        "Storage.controller_credentials",
+        "storage.Storage.controller_credentials",
         OSError("private-cluster-credential"),
         503,
         "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates",
@@ -232,7 +229,7 @@ COMPUTE_VERIFICATION_CASES = [
     ),
     *(
         pytest.param(
-            "Kubernetes.cluster_uid",
+            "client.Kubernetes.cluster_uid",
             error("private-cluster-credential"),
             503,
             "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates",
@@ -241,7 +238,7 @@ COMPUTE_VERIFICATION_CASES = [
         for error in (NotFoundError, ServerError, TimeoutError, OSError)
     ),
     pytest.param(
-        "Kubernetes.cluster_uid",
+        "client.Kubernetes.cluster_uid",
         None,
         503,
         "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates",
@@ -255,18 +252,26 @@ COMPUTE_VERIFICATION_CASES = [
         id="gateway-verification-unavailable",
     ),
     pytest.param(
-        "Storage.verify",
+        "gateway.verify",
+        ValueError("private-gateway-certificate"),
+        503,
+        "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates",
+        id="invalid-gateway-verification",
+    ),
+    pytest.param(
+        "storage.Storage.verify",
         RuntimeError("infrastructure unavailable"),
         503,
         "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates",
         id="storage-verification-unavailable",
     ),
-    pytest.param(
-        "storageclasses.resolve",
-        ValueError("Compute cluster has multiple storage classes without a default"),
-        422,
-        "Compute cluster has multiple storage classes without a default",
-        id="ambiguous-storage-classes",
+    *(
+        pytest.param(boundary, ValueError(detail), 422, detail, id=f"invalid-{boundary}")
+        for boundary, detail in (
+            ("storageclasses.resolve", "Compute cluster has multiple storage classes without a default"),
+            ("storage.Storage.controller_credentials", "Compute storage controller credentials are unavailable"),
+            ("tls.certificate", "Compute service certificate is invalid"),
+        )
     ),
 ]
 
@@ -290,11 +295,11 @@ async def test_compute_registry_creation_rejects_failed_inline_verification(
         if error is not None:
             raise error
 
-        # Let the route's overall deadline expire while cluster discovery remains blocked.
+        # Let the overall deadline expire while cluster discovery remains blocked.
         discovery = asyncio.Event()
         await discovery.wait()
 
-    monkeypatch.setattr(f"src.routes.v1.admin.computes.{verification_boundary}", failed_verification)
+    monkeypatch.setattr(f"src.kubernetes.{verification_boundary}", failed_verification)
     name = "Unready Compute"
     payload = {
         "name": name,
