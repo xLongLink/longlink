@@ -1,4 +1,5 @@
 import { ApiError } from '@/lib/api';
+import { ReportedError } from '@/lib/reported';
 import { createContext, useContext } from 'react';
 import { isNetworkError, isTimeoutError } from 'ky';
 import { isCancelledError } from '@tanstack/react-query';
@@ -6,6 +7,23 @@ import { isCancelledError } from '@tanstack/react-query';
 type ErrorReporter = (cause: unknown) => void;
 
 export const ApiErrorContext = createContext<ErrorReporter | null>(null);
+
+/** Preserves Error identity while normalizing thrown submission values. */
+export function submissionError(cause: unknown): Error {
+    return cause instanceof Error ? cause : new Error('Submission failed', { cause });
+}
+
+/** Reports a submission failure and rejects unless the caller handles it. */
+export async function handleSubmissionError(
+    error: Error,
+    reportError: ErrorReporter | null,
+    onError?: (error: Error) => void | Promise<void>
+): Promise<Error> {
+    if (!(error instanceof ReportedError)) reportError?.(error);
+    if (!onError) throw error;
+    await onError(error);
+    return error;
+}
 
 /** Returns the root-owned reporter for requests outside TanStack Query. */
 export function useApiError(): ErrorReporter {

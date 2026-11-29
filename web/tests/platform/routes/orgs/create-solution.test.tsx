@@ -15,6 +15,10 @@ it('gates creation on inspection and validation, retaining configuration through
     const metadata = { image, description: 'Sample Solution', environments: [{ name: 'API_KEY', required: true }] };
     const submissions: unknown[] = [];
     let resolveInspection: (response: Response) => void = () => undefined;
+    let finishSuccess: () => void = () => undefined;
+    const success = new Promise<void>((resolve) => {
+        finishSuccess = resolve;
+    });
 
     const inspectionResponse = new Promise<Response>((resolve) => {
         resolveInspection = resolve;
@@ -45,8 +49,9 @@ it('gates creation on inspection and validation, retaining configuration through
         await withMounted(
             <CreateSolution
                 organizationId="organization"
-                onSuccess={() => {
+                onSuccess={async () => {
                     completions.push('created');
+                    await success;
                 }}
                 onClose={() => undefined}
             />,
@@ -65,7 +70,7 @@ it('gates creation on inspection and validation, retaining configuration through
                 if (!input || !inspect) throw new Error('Expected image inspection controls');
 
                 // Act
-                await act(async () => events.type(input, image));
+                await act(async () => events.type(input, ` ${image} `));
                 await act(async () => events.click(inspect));
 
                 // Assert
@@ -142,11 +147,139 @@ it('gates creation on inspection and validation, retaining configuration through
                 ]);
                 await act(async () => events.click(retry));
                 await vi.waitFor(() => expect(completions).toEqual(['created']));
+                expect(retry.disabled).toBe(true);
+                expect(dialog?.querySelector('form')?.getAttribute('aria-busy')).toBe('true');
+                await act(async () => {
+                    retry.closest('form')?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+                });
                 expect(submissions).toHaveLength(2);
+                await act(async () => finishSuccess());
+                await vi.waitFor(() => expect(retry.disabled).toBe(false));
             }
         );
     } finally {
         resolveInspection(Response.json(metadata));
+        finishSuccess();
+        transport.mockRestore();
+    }
+});
+
+it.each(['success', 'failure'] as const)('ignores late inspection %s after closing', async (outcome) => {
+    // Arrange
+    const onClose = vi.fn();
+    const onSuccess = vi.fn();
+    const reportError = vi.fn();
+    const requests: Request[] = [];
+    let finishInspection: (response: Response) => void = () => undefined;
+    const response = new Promise<Response>((resolve) => {
+        finishInspection = resolve;
+    });
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        requests.push(input instanceof Request ? input : new Request(input, options));
+        return await response;
+    });
+
+    try {
+        await withMounted(
+            <ApiErrorContext value={reportError}>
+                <CreateSolution organizationId="organization" onSuccess={onSuccess} onClose={onClose} />
+            </ApiErrorContext>,
+            async () => {
+                const events = userEvent.setup();
+                const dialog = document.querySelector('[role="dialog"]');
+                const image = dialog?.querySelector<HTMLInputElement>('input[name="image"]');
+                const form = image?.closest('form');
+                if (!dialog || !image || !form) throw new Error('Expected inspection controls');
+
+                // Act
+                await act(async () => events.type(image, 'ghcr.io/xlonglink/sample:latest'));
+                await act(async () => {
+                    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+                    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+                });
+                await vi.waitFor(() => expect(requests).toHaveLength(1));
+                await act(async () => events.keyboard('{Escape}'));
+
+                // Assert
+                expect(onClose).toHaveBeenCalledOnce();
+                expect(requests[0]?.signal.aborted).toBe(true);
+
+                // Act
+                await act(async () =>
+                    finishInspection(
+                        Response.json(
+                            outcome === 'success'
+                                ? { image: 'normalized:image', description: 'Late metadata' }
+                                : { environments: 'invalid' }
+                        )
+                    )
+                );
+
+                // Assert
+                await vi.waitFor(() => expect(form.getAttribute('aria-busy')).toBe('false'));
+                expect(dialog.querySelector('input[name="name"]')).toBeNull();
+                expect(dialog.textContent).not.toContain('Could not inspect');
+                expect(reportError).not.toHaveBeenCalled();
+                expect(onSuccess).not.toHaveBeenCalled();
+            }
+        );
+    } finally {
+        finishInspection(Response.json({ image: 'unused' }));
+        transport.mockRestore();
+    }
+});
+
+it('completes an admitted creation after the dialog unmounts', async () => {
+    // Arrange
+    const onSuccess = vi.fn();
+    const requests: Request[] = [];
+    let finishCreation: (response: Response) => void = () => undefined;
+    const creation = new Promise<Response>((resolve) => {
+        finishCreation = resolve;
+    });
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        requests.push(request);
+        if (request.method === 'GET') return Response.json({ image: 'sample:image' });
+        return await creation;
+    });
+
+    try {
+        await withMounted(
+            <CreateSolution organizationId="organization" onSuccess={onSuccess} onClose={() => undefined} />,
+            async () => {
+                const events = userEvent.setup();
+                const image = document.querySelector<HTMLInputElement>('input[name="image"]');
+                const inspect = document.querySelector<HTMLButtonElement>('button[type="submit"]');
+                if (!image || !inspect) throw new Error('Expected inspection controls');
+
+                // Act
+                await act(async () => events.type(image, 'sample:image'));
+                await act(async () => events.click(inspect));
+                const name = document.querySelector<HTMLInputElement>('input[name="name"]');
+                const create = document.querySelector<HTMLButtonElement>('button[type="submit"]');
+                if (!name || !create) throw new Error('Expected configuration controls');
+                await act(async () => events.type(name, 'Sample'));
+                await act(async () => events.click(create));
+
+                // Assert
+                await vi.waitFor(() => expect(requests.filter((request) => request.method === 'POST')).toHaveLength(1));
+                expect(onSuccess).not.toHaveBeenCalled();
+            }
+        );
+
+        // Assert
+        const request = requests.find((request) => request.method === 'POST');
+        if (!request) throw new Error('Expected pending creation');
+        expect(request.signal.aborted).toBe(false);
+
+        // Act
+        finishCreation(new Response(null, { status: 204 }));
+
+        // Assert
+        await vi.waitFor(() => expect(onSuccess).toHaveBeenCalledOnce());
+    } finally {
+        finishCreation(new Response(null, { status: 204 }));
         transport.mockRestore();
     }
 });

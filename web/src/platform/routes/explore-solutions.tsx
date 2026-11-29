@@ -34,9 +34,7 @@ function SolutionBanner({ src }: { src: string }) {
 export default function ExploreSolutions() {
     const [page, setPage] = useState(1);
     const path = `/api/v1/public/solutions?page=${page}&page_size=${pageSize}`;
-    const { data, isPending, isError, refetch } = useQuery(apiQueryOptions(path, zPagePublicSolution));
-    const solutions = isError ? [] : (data?.items ?? []);
-    const total = data?.total ?? 0;
+    const { data, isPending, refetch } = useQuery(apiQueryOptions(path, zPagePublicSolution));
 
     return (
         <Stack
@@ -45,35 +43,10 @@ export default function ExploreSolutions() {
             padding={6}
             className="mx-auto w-full min-w-0 max-w-[800px]"
             aria-label="Public solutions"
-            aria-busy={isPending}
         >
             {isPending ? (
-                <Stack gap={4} className="min-w-0" role="status" aria-label="Loading solutions">
-                    {[0, 1, 2].map((index) => (
-                        <Stack
-                            key={index}
-                            gap={4}
-                            padding={6}
-                            className="min-w-0 overflow-clip border border-border bg-card"
-                        >
-                            <Stack direction="horizontal" align="start" justify="between" gap={4} className="min-w-0">
-                                <Stack gap={2} className="w-2/3 min-w-0">
-                                    <Skeleton className="h-7 w-full" />
-                                    <Stack direction="horizontal" align="center" gap={2}>
-                                        <Skeleton className="size-6 shrink-0 rounded-lg" />
-                                        <Skeleton className="h-5 w-1/2" />
-                                    </Stack>
-                                </Stack>
-                                <Skeleton className="h-4 w-12" />
-                            </Stack>
-                            <Stack gap={2}>
-                                <Skeleton className="h-5 w-full" />
-                                <Skeleton className="h-5 w-3/4" />
-                            </Stack>
-                        </Stack>
-                    ))}
-                </Stack>
-            ) : isError ? (
+                <SolutionsLoading />
+            ) : !data ? (
                 <div className="min-w-0 overflow-clip border border-border bg-transparent p-4" role="status">
                     <Empty title="Unable to load solutions">
                         <Button type="button" size="sm" variant="outline" onClick={() => void refetch()}>
@@ -81,7 +54,7 @@ export default function ExploreSolutions() {
                         </Button>
                     </Empty>
                 </div>
-            ) : solutions.length === 0 ? (
+            ) : data.items.length === 0 ? (
                 <div className="min-w-0 overflow-clip border border-border bg-transparent p-4" role="status">
                     <Empty title="No public solutions">
                         <Button
@@ -105,7 +78,7 @@ export default function ExploreSolutions() {
             ) : (
                 <>
                     <ul className="flex min-w-0 flex-col gap-4">
-                        {solutions.map((solution) => {
+                        {data.items.map((solution) => {
                             const { banner } = solution;
 
                             return (
@@ -166,11 +139,36 @@ export default function ExploreSolutions() {
                             );
                         })}
                     </ul>
-                    {total > pageSize && (
-                        <Pagination page={page} pageSize={pageSize} totalItems={total} onPageChange={setPage} />
+                    {data.total > pageSize && (
+                        <Pagination page={page} pageSize={pageSize} totalItems={data.total} onPageChange={setPage} />
                     )}
                 </>
             )}
+        </Stack>
+    );
+}
+
+function SolutionsLoading() {
+    return (
+        <Stack gap={4} className="min-w-0" role="status" aria-label="Loading solutions" aria-busy>
+            {[0, 1, 2].map((index) => (
+                <Stack key={index} gap={4} padding={6} className="min-w-0 overflow-clip border border-border bg-card">
+                    <Stack direction="horizontal" align="start" justify="between" gap={4} className="min-w-0">
+                        <Stack gap={2} className="w-2/3 min-w-0">
+                            <Skeleton className="h-7 w-full" />
+                            <Stack direction="horizontal" align="center" gap={2}>
+                                <Skeleton className="size-6 shrink-0 rounded-lg" />
+                                <Skeleton className="h-5 w-1/2" />
+                            </Stack>
+                        </Stack>
+                        <Skeleton className="h-4 w-12" />
+                    </Stack>
+                    <Stack gap={2}>
+                        <Skeleton className="h-5 w-full" />
+                        <Skeleton className="h-5 w-3/4" />
+                    </Stack>
+                </Stack>
+            ))}
         </Stack>
     );
 }

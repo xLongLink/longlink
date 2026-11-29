@@ -28,9 +28,11 @@ it('withholds approval actions until the server has validated the consent reques
 
     try {
         await withMounted(
-            <AccountProvider>
-                <Page />
-            </AccountProvider>,
+            <ApiErrorContext value={vi.fn()}>
+                <AccountProvider>
+                    <Page />
+                </AccountProvider>
+            </ApiErrorContext>,
             async (output) => {
                 await act(async () => {
                     await vi.waitFor(() => expect(resolveConsent).toBeDefined());
@@ -116,9 +118,11 @@ it.each([
 
             try {
                 await withMounted(
-                    <AccountProvider>
-                        <Page />
-                    </AccountProvider>,
+                    <ApiErrorContext value={vi.fn()}>
+                        <AccountProvider>
+                            <Page />
+                        </AccountProvider>
+                    </ApiErrorContext>,
                     async (output) => {
                         await act(async () => {
                             await vi.waitFor(() =>

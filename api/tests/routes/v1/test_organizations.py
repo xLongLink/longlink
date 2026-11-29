@@ -927,6 +927,9 @@ async def test_organization_storage_endpoint_allows_members(
     organization = await create_organization(owner)
 
     async with session_scope() as session:
+        persisted = await session.get(Organization, organization.id)
+        assert persisted is not None
+        persisted.storage_bytes = 1_000_000_001
         session.add(UserOrganization(user_id=regular_member.id, organization_id=organization.id, role=OrganizationRoles.write))
         await session.commit()
 
@@ -945,7 +948,7 @@ async def test_organization_storage_endpoint_allows_members(
 
     # Assert
     assert response.status_code == 200
-    assert response.json() == {"space_used": 0, "quota_bytes": organization.storage_bytes}
+    assert response.json() == {"space_used": 0, "quota_bytes": 1_000_000_001}
 
 
 async def test_organization_storage_endpoint_rejects_non_members(

@@ -127,7 +127,9 @@ it('reports a failed post-revocation refresh without trapping the list busy and 
 it('guards revocation through deletion and refresh, reports failure, and permits retry', async () => {
     // Arrange
     const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
+    const client = new QueryClient({
+        defaultOptions: { queries: { retry: false, refetchOnMount: false }, mutations: { retry: 2, retryDelay: 0 } }
+    });
     const reportError = vi.fn();
     const invitations = schemas.zOrganizationInvitationResponse.array().parse([
         {
@@ -193,8 +195,11 @@ it('guards revocation through deletion and refresh, reports failure, and permits
                 });
 
                 // Assert
-                await vi.waitFor(() => expect(requests).toHaveLength(1));
-                expect(buttons.every((button) => button.disabled)).toBe(true);
+                await act(async () => {
+                    await vi.waitFor(() => expect(requests).toHaveLength(1));
+                    await vi.waitFor(() => expect(buttons.every((button) => button.disabled)).toBe(true));
+                });
+                expect(requests[0]).toBe(`DELETE ${base}/invitations/${invitations[0].id}`);
                 expect(first.getAttribute('aria-busy')).toBe('true');
                 expect(output.querySelector('[role="status"]')?.textContent).toBe('Loading');
 
@@ -211,8 +216,10 @@ it('guards revocation through deletion and refresh, reports failure, and permits
                 await act(async () => first.click());
 
                 // Assert
-                await vi.waitFor(() => expect(requests).toHaveLength(2));
-                expect(buttons.every((button) => button.disabled)).toBe(true);
+                await act(async () => {
+                    await vi.waitFor(() => expect(requests).toHaveLength(2));
+                    await vi.waitFor(() => expect(buttons.every((button) => button.disabled)).toBe(true));
+                });
 
                 // Act
                 await act(async () => finishDelete(new Response(null, { status: 204 })));

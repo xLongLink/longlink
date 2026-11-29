@@ -39,8 +39,8 @@ describe('DeploymentReview', () => {
                 // Act
                 await act(async () => user.click(button('Next')));
                 await act(async () => user.type(input('NEW_SECRET'), 'draft-value'));
-                await act(async () => user.click(button('Next')));
                 await act(async () => user.click(button('Back')));
+                await act(async () => user.click(button('Next')));
 
                 // Assert
                 expect(document.querySelector('[role="dialog"]')).not.toBeNull();
@@ -109,10 +109,7 @@ describe('DeploymentReview', () => {
                 // Act
                 await act(async () => button('Next').click());
                 expect(submissions).toEqual([]);
-                expect(document.body.textContent).toContain('No required environments.');
-                await act(async () => button('Next').click());
-                expect(submissions).toEqual([]);
-                expect(document.body.textContent).toContain('No optional environments.');
+                expect(document.body.textContent).toContain('No environments.');
                 await act(async () => vi.waitFor(() => expect(button('Update solution').disabled).toBe(false)));
                 await act(async () => button('Update solution').click());
 
@@ -131,7 +128,7 @@ describe('DeploymentReview', () => {
         );
     });
 
-    it('validates required secrets, preserves drafts across steps, and submits only on the final step', async () => {
+    it('validates required secrets and preserves all configuration drafts across version review', async () => {
         // Arrange
         await withReview(
             () => Response.json(secretCandidate),
@@ -141,43 +138,29 @@ describe('DeploymentReview', () => {
                 // Act
                 await act(async () => user.click(button('Next')));
                 expect(input('REQUIRED_SECRET').value).toBe('');
-                expect(document.body.textContent).not.toContain('OPTIONAL_SECRET');
-                await act(async () => button('Next').click());
+                expect(input('OPTIONAL_SECRET').value).toBe('');
+                await act(async () => user.click(button('Update solution')));
                 expect(document.activeElement).toBe(input('NEW_SECRET'));
                 expect(submissions).toEqual([]);
                 await act(async () => user.type(input('NEW_SECRET'), '   '));
                 await act(async () => user.click(input('NEW_SECRET')));
                 await act(async () => user.keyboard('{Enter}'));
                 expect(submissions).toEqual([]);
-                const form = input('NEW_SECRET').form;
-
-                if (!form) throw new Error('Expected the deployment form');
-
-                await act(async () => form.requestSubmit());
+                await act(async () => user.click(button('Update solution')));
                 expect(input('NEW_SECRET').getAttribute('aria-invalid')).toBe('true');
                 expect(document.activeElement).toBe(input('NEW_SECRET'));
                 expect(document.body.textContent).toContain('Please complete this field.');
                 expect(submissions).toEqual([]);
                 await act(async () => user.clear(input('NEW_SECRET')));
                 await act(async () => user.type(input('NEW_SECRET'), 'new-fixture-value'));
-                await act(async () => user.keyboard('{Enter}'));
-                expect(submissions).toEqual([]);
-                await act(async () => {
-                    form.requestSubmit();
-                    form.requestSubmit();
-                });
-                expect(document.body.textContent).not.toContain('REQUIRED_SECRET');
                 expect(submissions).toEqual([]);
                 await act(async () => user.type(input('OPTIONAL_SECRET'), 'replacement-fixture-value'));
                 await act(async () => user.click(label('Remove OPTIONAL_SECRET')));
                 await act(async () => user.click(button('Back')));
-                expect(input('NEW_SECRET').value).toBe('new-fixture-value');
-                expect(input('REQUIRED_SECRET').value).toBe('');
-                await act(async () => user.click(button('Back')));
                 expect(document.body.textContent).toContain('sha256:bbbbbbbbbbbb');
                 await act(async () => user.click(button('Next')));
                 expect(input('NEW_SECRET').value).toBe('new-fixture-value');
-                await act(async () => user.click(button('Next')));
+                expect(input('REQUIRED_SECRET').value).toBe('');
                 expect(input('OPTIONAL_SECRET').value).toBe('replacement-fixture-value');
                 expect(input('OPTIONAL_SECRET').disabled).toBe(true);
                 expect(submissions).toEqual([]);
@@ -216,7 +199,6 @@ describe('DeploymentReview', () => {
                 // Act
                 await act(async () => user.click(button('Next')));
                 await act(async () => user.type(input('NEW_SECRET'), 'first-value'));
-                await act(async () => user.click(button('Next')));
                 await act(async () => user.type(input('OPTIONAL_SECRET'), 'optional-value'));
                 await act(async () => user.click(button('Update solution')));
 
@@ -228,12 +210,11 @@ describe('DeploymentReview', () => {
                 expect(onSuccess).not.toHaveBeenCalled();
 
                 // Act
-                await act(async () => user.click(button('Back')));
                 expect(input('NEW_SECRET').value).toBe('first-value');
                 expect(input('REQUIRED_SECRET').value).toBe('');
                 await act(async () => user.clear(input('NEW_SECRET')));
                 await act(async () => user.type(input('NEW_SECRET'), '   '));
-                await act(async () => user.click(button('Next')));
+                await act(async () => user.click(button('Update solution')));
 
                 // Assert
                 expect(document.activeElement).toBe(input('NEW_SECRET'));
@@ -243,7 +224,6 @@ describe('DeploymentReview', () => {
                 // Act
                 await act(async () => user.clear(input('NEW_SECRET')));
                 await act(async () => user.type(input('NEW_SECRET'), 'retry-value'));
-                await act(async () => user.click(button('Next')));
                 expect(input('OPTIONAL_SECRET').value).toBe('optional-value');
                 await act(async () => user.click(button('Update solution')));
 
@@ -272,6 +252,45 @@ describe('DeploymentReview', () => {
         );
     });
 
+    it('keeps one deployment in flight until success handling finishes', async () => {
+        // Arrange
+        let finishSuccess = () => {};
+        const successPending = new Promise<void>((resolve) => {
+            finishSuccess = resolve;
+        });
+        const onSuccess = vi.fn(async () => await successPending);
+
+        await withReview(
+            () => Response.json(candidate),
+            async (submissions) => {
+                await act(async () => button('Next').click());
+                const form = button('Update solution').form;
+
+                if (!form) throw new Error('Expected the deployment form');
+
+                try {
+                    // Act
+                    await act(async () => {
+                        form.requestSubmit();
+                        form.requestSubmit();
+                    });
+                    await vi.waitFor(() => expect(onSuccess).toHaveBeenCalledOnce());
+                    await act(async () => form.requestSubmit());
+
+                    // Assert
+                    expect(submissions).toHaveLength(1);
+                    expect(button('Update solution').disabled).toBe(true);
+                    expect(button('Back').disabled).toBe(true);
+                } finally {
+                    await act(async () => finishSuccess());
+                }
+
+                expect(button('Update solution').disabled).toBe(false);
+            },
+            onSuccess
+        );
+    });
+
     it('deploys an environment-only change and retains the edit when removal is toggled off', async () => {
         // Arrange
         await withReview(
@@ -283,7 +302,6 @@ describe('DeploymentReview', () => {
                 }),
             async (submissions) => {
                 const user = userEvent.setup();
-                await act(async () => button('Next').click());
                 await act(async () => button('Next').click());
                 expect(button('Update solution').disabled).toBe(true);
 
@@ -313,7 +331,7 @@ describe('DeploymentReview', () => {
     async function withReview(
         inspect: () => Response,
         check: (submissions: { path: string; body: unknown }[]) => Promise<void>,
-        onSuccess: () => void = () => {},
+        onSuccess: () => void | Promise<void> = () => {},
         deploy: () => Response = () => new Response(null, { status: 204 })
     ) {
         const submissions: { path: string; body: unknown }[] = [];
@@ -373,7 +391,7 @@ describe('DeploymentReview', () => {
     }
 });
 
-function ReviewHost({ onSuccess }: { onSuccess: () => void }) {
+function ReviewHost({ onSuccess }: { onSuccess: () => void | Promise<void> }) {
     const [open, setOpen] = useState(true);
 
     return open ? (

@@ -80,15 +80,15 @@ async def update_organization_usage(
 async def get_organization_storage_usage(session: auth.Session, membership: auth.OrganizationMember) -> dict[str, int]:
     """Return live logical object bytes against the Organization bucket's quota."""
 
-    # Load the Organization's immutable storage assignment.
-    compute = await organizations.storage_infrastructure(session, membership.organization_id)
+    # Load the Organization's immutable storage assignment and current quota.
+    compute, quota_bytes = await organizations.storage_infrastructure(session, membership.organization_id)
     await session.commit()
 
     # Measure outside the read transaction.
     usage = await organizations.storage_usage(compute, membership.organization_id)
 
     # Report the measured usage alongside the tenant's configured quota.
-    return {"space_used": usage, "quota_bytes": membership.organization.storage_bytes}
+    return {"space_used": usage, "quota_bytes": quota_bytes}
 
 
 @router.get("/organizations/{organization_id}/database", response_model=OrganizationByteUsage)

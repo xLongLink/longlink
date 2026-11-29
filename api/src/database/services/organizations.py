@@ -45,10 +45,8 @@ def _membership_query(user_id: UUID) -> Select[UserOrganization]:
             contains_eager(attr(UserOrganization.organization)).load_only(
                 attr(Organization.id),
                 attr(Organization.name),
-                # Include lifecycle and quota data without decrypting infrastructure credentials.
+                # Include lifecycle data without decrypting infrastructure credentials.
                 attr(Organization.status),
-                attr(Organization.storage_bytes),
-                attr(Organization.database_storage_bytes),
             )
         )
         .where(col(UserOrganization.user_id) == user_id, col(Organization.deleted_at).is_(None))
@@ -149,12 +147,12 @@ async def solution_logs_access(session: AsyncSession, user_id: UUID, solution_id
     return organization_id, kubeconfig
 
 
-async def storage_infrastructure(session: AsyncSession, organization_id: UUID) -> ComputeRegistry:
-    """Return one Organization's assigned storage connection without lifecycle credentials."""
+async def storage_infrastructure(session: AsyncSession, organization_id: UUID) -> tuple[ComputeRegistry, int]:
+    """Return one Organization's storage connection and quota without lifecycle credentials."""
 
-    # Load only the Compute fields needed to inspect the Organization bucket.
-    compute = await session.scalar(
-        select(ComputeRegistry)
+    # Load only the connection and quota needed to inspect the Organization bucket.
+    result = await session.execute(
+        select(ComputeRegistry, col(Organization.storage_bytes))
         .options(
             load_only(
                 attr(ComputeRegistry.id),
@@ -169,9 +167,10 @@ async def storage_infrastructure(session: AsyncSession, organization_id: UUID) -
         # Resolve infrastructure only through the owning Organization.
         .where(col(Organization.id) == organization_id)
     )
-    if compute is None:
+    storage = result.one_or_none()
+    if storage is None:
         raise HTTPException(status_code=404, detail="Organization not found")
-    return compute
+    return storage
 
 
 async def storage_usage(compute: ComputeRegistry, organization_id: UUID) -> int:

@@ -2,12 +2,11 @@ import type { z } from 'zod';
 import type { FormEvent } from 'react';
 import * as forms from 'react-hook-form';
 import { useContext, useRef } from 'react';
-import { ApiErrorContext } from '@/lib/errors';
-import { ReportedError } from '@/lib/reported';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { ViewData } from '@/lib/view-capabilities';
 import { RequestContext } from '@/lib/view-capabilities';
 import { useSingleFlight } from '@/lib/hooks/use-single-flight';
+import { ApiErrorContext, handleSubmissionError, submissionError } from '@/lib/errors';
 
 export type FormOptions<T extends forms.FieldValues = forms.FieldValues, U extends forms.FieldValues = T> = {
     schema?: z.ZodType<U, T>;
@@ -83,12 +82,9 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
     const form = forms.useForm<T, unknown, U>({ defaultValues: options?.defaultValues, resolver });
 
     const fail = async (cause: unknown): Promise<Error> => {
-        const error = cause instanceof Error ? cause : new Error('Submission failed', { cause });
+        const error = submissionError(cause);
         form.setError('root', { type: 'submission', message: error.message });
-        if (!(error instanceof ReportedError)) reportError?.(error);
-        if (!options?.onError) throw error;
-        await options.onError(error);
-        return error;
+        return await handleSubmissionError(error, reportError, options?.onError);
     };
 
     const send = async (values: U): Promise<void> => {

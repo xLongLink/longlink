@@ -1,7 +1,6 @@
 import { useContext } from 'react';
-import { ApiErrorContext } from '@/lib/errors';
-import { ReportedError } from '@/lib/reported';
 import { useSingleFlight } from '@/lib/hooks/use-single-flight';
+import { ApiErrorContext, handleSubmissionError, submissionError } from '@/lib/errors';
 
 export type SubmitOptions = { onError?: (error: Error) => void | Promise<void> };
 
@@ -17,12 +16,7 @@ export function useSubmit<T>(
         try {
             await action(data);
         } catch (cause) {
-            const error = cause instanceof Error ? cause : new Error('Submission failed', { cause });
-
-            if (!(error instanceof ReportedError)) reportError?.(error);
-
-            if (!onError) throw error;
-            await onError(error);
+            await handleSubmissionError(submissionError(cause), reportError, onError);
         }
     });
 }

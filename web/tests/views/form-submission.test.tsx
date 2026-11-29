@@ -10,6 +10,45 @@ import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/lib/view-capabilities';
 import { Controller, Form, useForm } from '@/components/longlink';
 
+it.each(['callback', 'form'] as const)(
+    'preserves unhandled %s failure identity and sets form root before reporting',
+    async (kind) => {
+        // Arrange
+        const cause = new Error('Unavailable');
+        const action = vi.fn().mockRejectedValue(cause);
+        let submit: (() => Promise<void>) | undefined;
+        let form: ReturnType<typeof useForm> | undefined;
+        const reportError = vi.fn((error: unknown) => {
+            expect(error).toBe(cause);
+            if (kind === 'form') expect(form?.getFieldState('root').error?.message).toBe(cause.message);
+        });
+
+        function Example() {
+            form = useForm('/api/tasks');
+            const callback = useSubmit(action);
+            submit = kind === 'form' ? form.submit : () => callback(undefined);
+            return null;
+        }
+
+        await withMounted(
+            <ApiErrorContext value={reportError}>
+                <RequestContext value={action}>
+                    <Example />
+                </RequestContext>
+            </ApiErrorContext>,
+            async () => {
+                if (!submit) throw new Error('Expected submission');
+
+                // Act
+                await expect(submit()).rejects.toBe(cause);
+
+                // Assert
+                expect(reportError).toHaveBeenCalledExactlyOnceWith(cause);
+            }
+        );
+    }
+);
+
 it('submits a controlled field through a public View form', async () => {
     // Arrange
     const request = vi.fn().mockResolvedValue(null);

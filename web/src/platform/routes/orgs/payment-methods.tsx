@@ -9,8 +9,8 @@ import { Badge } from '@/components/longlink/display/badge';
 import { Empty } from '@/components/longlink/display/empty';
 import { Button } from '@/components/longlink/action/button';
 import { Heading } from '@/components/longlink/display/heading';
-import { useConfirmAction } from '@/lib/hooks/use-confirm-action';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Table, TableBody, TableRow, TableCell } from '@/components/longlink/display/table';
 
 /** Owns card registration and saved-card reads only while Payment Methods is active. */
@@ -18,20 +18,25 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
     const [usage] = useApi(`${base}/usage`, schemas.zOrganizationUsage);
 
     const reportError = useApiError();
-    const { isPending: pending, run } = useConfirmAction();
+    const queryClient = useQueryClient();
+    const mutationKey = ['register-card', base];
+    const registration = useMutation({
+        mutationKey,
+        networkMode: 'always',
+        retry: false,
+        mutationFn: async () => await api.post(`${base}/cards/checkout`).json(schemas.zPaymentRedirect),
+        onSuccess: (response) => {
+            // Redirect only after validating the API's hosted URL.
+            window.location.assign(response.url);
+        },
+        onError: reportError
+    });
+    const pending = registration.isPending;
 
     /** Opens owner-authorized Stripe card registration without an immediate payment. */
     function registerCard() {
-        run(async () => {
-            try {
-                const response = await api.post(`${base}/cards/checkout`).json(schemas.zPaymentRedirect);
-
-                // Redirect only after validating the API's hosted URL.
-                window.location.assign(response.url);
-            } catch (cause) {
-                reportError(cause);
-            }
-        });
+        if (queryClient.isMutating({ mutationKey, exact: true })) return;
+        registration.mutate();
     }
 
     return (

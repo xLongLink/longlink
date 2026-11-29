@@ -128,14 +128,20 @@ it('loads cards only with management access and hides them even when a refresh f
     }
 });
 
-it('attempts checkout offline, guards rapid activation, and permits retry after a failed registration', async () => {
+it('attempts checkout offline, guards rapid activation, and completes a retry after section unmount', async () => {
     // Arrange
     const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
+    const client = new QueryClient({
+        defaultOptions: { queries: { retry: false, refetchOnMount: false }, mutations: { retry: 2, retryDelay: 0 } }
+    });
     const reportError = vi.fn();
     let finish: (response: Response) => void = () => {};
     const checkout = new Promise<Response>((resolve) => {
         finish = resolve;
+    });
+    let finishRetry: (response: Response) => void = () => {};
+    const retry = new Promise<Response>((resolve) => {
+        finishRetry = resolve;
     });
     const requests: string[] = [];
     const destination = 'https://checkout.stripe.com/c/setup_123';
@@ -151,7 +157,7 @@ it('attempts checkout offline, guards rapid activation, and permits retry after 
         }
 
         requests.push(path);
-        return requests.length === 1 ? checkout : Response.json({ url: destination });
+        return requests.length === 1 ? checkout : retry;
     });
     const navigate = vi.spyOn(window.location, 'assign').mockImplementation(() => {});
 
@@ -209,14 +215,26 @@ it('attempts checkout offline, guards rapid activation, and permits retry after 
                 expect(navigate).not.toHaveBeenCalled();
 
                 await act(async () => register.click());
-                await vi.waitFor(() => expect(navigate).toHaveBeenCalledExactlyOnceWith(destination));
-                expect(requests).toHaveLength(2);
+                await act(async () => {
+                    await vi.waitFor(() => expect(requests).toHaveLength(2));
+                    await vi.waitFor(() => expect(register.disabled).toBe(true));
+                });
+                expect(navigate).not.toHaveBeenCalled();
                 expect(reportError).toHaveBeenCalledOnce();
             }
         );
+
+        // Act
+        await act(async () => finishRetry(Response.json({ url: destination })));
+
+        // Assert
+        await vi.waitFor(() => expect(navigate).toHaveBeenCalledExactlyOnceWith(destination));
+        expect(requests).toHaveLength(2);
+        expect(reportError).toHaveBeenCalledOnce();
     } finally {
         onlineManager.setOnline(wasOnline);
         finish(Response.json({ detail: 'Checkout unavailable' }, { status: 503 }));
+        finishRetry(Response.json({ url: destination }));
         transport.mockRestore();
         navigate.mockRestore();
         client.clear();

@@ -3,13 +3,13 @@ import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
 import { Input } from '@/components/shadcn/input';
 import { useSubmit } from '@/lib/hooks/use-submit';
+import { useEffect, useRef, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@/components/longlink/layout/stack';
 import { Button } from '@/components/longlink/action/button';
 import { Dialog } from '@/components/longlink/layout/dialog';
 import { Heading } from '@/components/longlink/display/heading';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useEffect, useRef, useState, useTransition } from 'react';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import { Field, FieldError, FieldLabel } from '@/components/shadcn/field';
 
@@ -28,12 +28,23 @@ export default function CreateSolution({
         source: string;
         metadata: z.output<typeof schemas.zLongLinkMetadata>;
     }>();
-    const [inspecting, startInspection] = useTransition();
     const request = useRef<AbortController | null>(null);
+    const closed = useRef(false);
 
-    // Cancel an unfinished inspection when the dialog's attempt ends.
-    useEffect(() => () => request.current?.abort(), []);
+    useEffect(() => {
+        closed.current = false;
+        return () => {
+            closed.current = true;
+            request.current?.abort();
+        };
+    }, []);
 
+    const imageSchema = z.object({
+        image: z.string().trim().min(1),
+        name: z.string(),
+        description: z.string(),
+        envs: z.record(z.string(), z.string())
+    });
     const schema = schemas.zSolutionCreate
         .extend({
             image: z.string().trim().min(1),
@@ -54,18 +65,17 @@ export default function CreateSolution({
         });
 
     const form = useForm({
-        resolver: zodResolver(schema),
+        resolver: zodResolver(stage === 'image' ? imageSchema : schema),
         defaultValues: { image: '', name: '', description: '', envs: {} }
     });
 
-    // Validate only the image before fetching the configuration it defines.
-    const inspect = useSubmit(
-        async () => {
+    const submit = useSubmit(
+        async (data: z.output<typeof schema>) => {
+            if (closed.current) return;
             form.clearErrors('root');
 
-            try {
-                if (!(await form.trigger('image', { shouldFocus: true }))) return;
-                const image = form.getValues('image').trim();
+            if (stage === 'image') {
+                const image = data.image;
 
                 if (inspection?.source === image) {
                     setStage('configure');
@@ -74,29 +84,29 @@ export default function CreateSolution({
 
                 const controller = new AbortController();
                 request.current = controller;
-                const metadata = await api(`/api/v1/organizations/${organizationId}/image`, {
-                    searchParams: { image },
-                    signal: controller.signal
-                }).json(schemas.zLongLinkMetadata);
+                try {
+                    const metadata = await api(`/api/v1/organizations/${organizationId}/image`, {
+                        searchParams: { image },
+                        signal: controller.signal
+                    }).json(schemas.zLongLinkMetadata);
 
-                if (controller.signal.aborted) return;
+                    if (controller.signal.aborted) return;
 
-                form.setValue('image', image);
-                form.setValue('description', metadata.description ?? '');
-                form.setValue('envs', Object.fromEntries((metadata.environments ?? []).map(({ name }) => [name, ''])));
-                form.clearErrors();
-                setInspection({ source: image, metadata });
-                setStage('configure');
-            } catch (error) {
-                if (!request.current?.signal.aborted) throw error;
+                    form.setValue('image', image);
+                    form.setValue('description', metadata.description ?? '');
+                    form.setValue(
+                        'envs',
+                        Object.fromEntries((metadata.environments ?? []).map(({ name }) => [name, '']))
+                    );
+                    form.clearErrors();
+                    setInspection({ source: image, metadata });
+                    setStage('configure');
+                } catch (error) {
+                    if (!controller.signal.aborted) throw error;
+                }
+                return;
             }
-        },
-        { onError: () => form.setError('root', { message: 'Could not inspect the image. Please try again.' }) }
-    );
 
-    // Create only the inspected configuration; omit blank optional environments.
-    const submit = useSubmit(
-        async (data: z.output<typeof schema>) => {
             if (!inspection || data.image !== inspection.source) return;
             const json = {
                 ...data,
@@ -107,16 +117,31 @@ export default function CreateSolution({
             await api.post(`/api/v1/organizations/${organizationId}/solutions`, { json });
             await onSuccess();
         },
-        { onError: () => form.setError('root', { message: 'Could not create the Solution. Please try again.' }) }
+        {
+            onError: () => {
+                if (closed.current) return;
+                form.setError('root', {
+                    message:
+                        stage === 'image'
+                            ? 'Could not inspect the image. Please try again.'
+                            : 'Could not create the Solution. Please try again.'
+                });
+            }
+        }
     );
 
-    const pending = inspecting || form.formState.isSubmitting;
+    const pending = form.formState.isSubmitting;
+    const close = () => {
+        closed.current = true;
+        request.current?.abort();
+        onClose();
+    };
 
     return (
         <Dialog
             open
             onOpenChange={(open) => {
-                if (!open) onClose();
+                if (!open) close();
             }}
             title="Create solution"
             showHeader={false}
@@ -128,16 +153,7 @@ export default function CreateSolution({
                     width: stage === 'image' ? 272 : 1448,
                     height: stage === 'image' ? 279 : 1086
                 }}
-                onSubmit={(event) => {
-                    if (stage === 'image') {
-                        event.preventDefault();
-                        startInspection(async () => {
-                            await inspect(undefined);
-                        });
-                    } else {
-                        void form.handleSubmit(submit)(event);
-                    }
-                }}
+                onSubmit={form.handleSubmit(submit)}
                 noValidate
                 aria-busy={pending}
             >
@@ -205,7 +221,7 @@ export default function CreateSolution({
                     )}
                     <FieldError errors={[form.formState.errors.root]} />
                     <Stack direction="horizontal" align="center" justify="between" gap={2}>
-                        <Button type="button" variant="link" disabled={pending} onClick={onClose}>
+                        <Button type="button" variant="link" disabled={pending} onClick={close}>
                             Cancel
                         </Button>
                         <Stack direction="horizontal" align="center" gap={2}>
