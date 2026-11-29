@@ -28,6 +28,7 @@ type AdminUserSummary = z.infer<typeof zAdminUserSummary>;
 /** Lists Platform users with server-side pagination. */
 export default function Users() {
     const { search, pagination, suffix, setSearch, setPagination } = useFilters();
+    // Keep search logic page-local so each page stays self-contained, like Views.
     const input = useRef<HTMLInputElement>(null);
     const searchField = (
         <Stack direction="horizontal" gap={1} align="center">

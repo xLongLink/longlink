@@ -3,15 +3,15 @@ import { ApiErrorContext } from '@/lib/errors';
 import { ReportedError } from '@/lib/reported';
 import { useSingleFlight } from '@/lib/hooks/use-single-flight';
 
-export type SubmitOptions = { onError?: (error: Error) => void | Promise<void> };
+export type SubmitOptions = { onError: (error: Error) => void | Promise<void> };
 
 /** Protects a callback from duplicate activation until its work and error handling finish. */
 export function useSubmit<T>(
     action: (data: T) => void | Promise<void>,
-    options?: SubmitOptions
+    options: SubmitOptions
 ): (data: T) => Promise<void> {
     const reportError = useContext(ApiErrorContext);
-    const onError = options?.onError;
+    const onError = options.onError;
 
     return useSingleFlight(async (data: T) => {
         try {
@@ -21,7 +21,6 @@ export function useSubmit<T>(
 
             if (!(error instanceof ReportedError)) reportError?.(error);
 
-            if (!onError) throw error;
             await onError(error);
         }
     });

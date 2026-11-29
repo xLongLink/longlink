@@ -34,6 +34,7 @@ type SolutionResponse = z.infer<typeof zSolutionResponse>;
 /** Lists Solutions and manages administrator metadata and deletion dialogs. */
 export default function Solutions() {
     const { search, pagination, suffix, setSearch, setPagination } = useFilters();
+    // Keep search logic page-local so each page stays self-contained, like Views.
     const input = useRef<HTMLInputElement>(null);
     const searchField = (
         <Stack direction="horizontal" gap={1} align="center">

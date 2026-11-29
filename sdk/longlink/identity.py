@@ -53,9 +53,6 @@ def development_users(catalog: permissions.Catalog) -> list[DevelopmentIdentity]
 def create_identity_token(user: User | None, secret: str, access: permissions.Access) -> str:
     """Create one short-lived Platform identity assertion for a Solution request."""
 
-    # Every signed principal carries validated endpoint grants.
-    access = permissions.Access.model_validate(access)
-
     # Bind the assertion to one user and a fixed runtime-only token purpose.
     issued_at = datetime.now(UTC)
     return jwt.encode(

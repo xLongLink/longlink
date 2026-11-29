@@ -8,7 +8,6 @@ from src.models.types import Image
 from src.models.metadata import LongLinkMetadata
 from longlink.permissions import Catalog
 from src.database.session import session_scope
-from src.models.solutions import SolutionCreate
 from src.database.services import solutions, operations
 from src.models.operations import OperationKind
 from src.database.models.users import User
@@ -144,14 +143,15 @@ async def create_solution(
     if organization.created_id is None:
         raise ValueError("Test organization must have a creator")
 
-    payload = SolutionCreate(name=name, image=parsed_image, envs=envs or {})
     metadata = LongLinkMetadata(image=resolved_image, permissions=catalog if catalog is not None else Catalog(endpoints=[]))
 
     async with session_scope() as session:
         solution = await solutions.create(
             session,
             organization.id,
-            payload=payload,
+            name=name,
+            description=None,
+            envs=envs or {},
             # Attribute release creation to the fixture Organization's actual creator.
             user_id=organization.created_id,
             metadata=metadata,

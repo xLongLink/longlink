@@ -1,13 +1,14 @@
+import { useContext } from 'react';
 import { Card } from '@/components/longlink/layout/card';
 import { Text } from '@/components/longlink/display/text';
 import { useUpdateUser } from '@/platform/hooks/use-user';
 import { Stack } from '@/components/longlink/layout/stack';
-import { useAppearance } from '@/lib/hooks/use-appearance';
+import { AppearanceContext } from '@/lib/hooks/use-appearance';
 import { Heading } from '@/components/longlink/display/heading';
 
 /** Previews and saves personal appearance without changing any Solution configuration. */
 export default function AppearanceSettings() {
-    const appearance = useAppearance();
+    const appearance = useContext(AppearanceContext);
     const userUpdate = useUpdateUser();
 
     return (

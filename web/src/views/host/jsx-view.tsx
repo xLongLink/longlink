@@ -6,10 +6,10 @@ import { useNavigate } from 'react-router';
 import type { Appearance } from '@/lib/appearance';
 import { sha256Hex } from '@/views/host/integrity';
 import type { ViewRuntime } from '@/views/manifest';
-import { useAppearance } from '@/lib/hooks/use-appearance';
 import { useScrollLock } from '@base-ui/utils/useScrollLock';
 import { PageError, PageLoading } from '@/components/ui/utils';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { AppearanceContext } from '@/lib/hooks/use-appearance';
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { requestUrl, resolveExternalUrl, resolveScopedNavigationUrl } from '@/lib/url';
 import { commandSchema, iconDataSchema, moduleRequestSchema, type ViewData } from '@/views/protocol';
 
@@ -40,7 +40,7 @@ export function JsxView({
 }) {
     const frame = useRef<HTMLIFrameElement>(null);
 
-    const { theme } = useAppearance();
+    const { theme } = useContext(AppearanceContext);
 
     const currentAppearance = useRef<Appearance>({ theme });
 
