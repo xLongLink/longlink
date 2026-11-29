@@ -6,6 +6,7 @@ PRINCIPLES:
 - High cohesion / Low coupling: Keep related behavior together and reduce unnecessary dependencies.
 - YAGNI: Avoid features, abstractions, configuration, and extension points needed only for hypothetical future use.
 - DRY: Avoid duplicated knowledge or business rules. AVOID abstractions that only remove superficial similarity.
+- Keep it Human: A human will review the code, ensure quality and simplicity 
 
 GENERAL RULES:
 - DO validate inputs at system boundaries.
