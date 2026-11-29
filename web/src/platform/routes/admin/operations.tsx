@@ -40,6 +40,7 @@ const statuses = { scheduled: 'Planned', active: 'Active', completed: 'Completed
 /** Lists operation history and exposes its metadata. */
 export default function Operations() {
     const { search, pagination, suffix, setSearch, setPagination } = useFilters();
+    // Keep search logic page-local so each page stays self-contained, like Views.
     const input = useRef<HTMLInputElement>(null);
     const searchField = (
         <Stack direction="horizontal" gap={1} align="center">

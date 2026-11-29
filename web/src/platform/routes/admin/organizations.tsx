@@ -33,6 +33,7 @@ type OrganizationIdentity = z.infer<typeof zOrganizationIdentity>;
 /** Lists organizations and confirms administrator deletion. */
 export default function Organizations() {
     const { search, pagination, suffix, setSearch, setPagination } = useFilters();
+    // Keep search logic page-local so each page stays self-contained, like Views.
     const input = useRef<HTMLInputElement>(null);
     const searchField = (
         <Stack direction="horizontal" gap={1} align="center">

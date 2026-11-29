@@ -31,6 +31,7 @@ type ComputeRegistryResponse = z.infer<typeof schemas.zComputeRegistryResponse>;
 /** Lists registered Compute infrastructure and manages registration and removal. */
 export default function Compute() {
     const { search, pagination, suffix, setSearch, setPagination } = useFilters();
+    // Keep search logic page-local so each page stays self-contained, like Views.
     const input = useRef<HTMLInputElement>(null);
     const searchField = (
         <Stack direction="horizontal" gap={1} align="center">

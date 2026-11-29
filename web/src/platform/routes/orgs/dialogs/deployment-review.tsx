@@ -4,10 +4,10 @@ import { ArrowRight } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Input } from '@/components/shadcn/input';
 import { useSubmit } from '@/lib/hooks/use-submit';
+import { useEffect, useId, useState } from 'react';
 import { Checkbox } from '@/components/shadcn/checkbox';
 import { Text } from '@/components/longlink/display/text';
 import { Stack } from '@/components/longlink/layout/stack';
-import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/longlink/action/button';
 import { Dialog } from '@/components/longlink/layout/dialog';
 import { Heading } from '@/components/longlink/display/heading';
@@ -33,7 +33,6 @@ function imageDigest(image: string) {
 export default function DeploymentReview({ item, onSuccess, onClose }: DeploymentReviewProps) {
     const formId = useId();
     const [step, setStep] = useState(0);
-    const advancing = useRef(false);
 
     // Keep inspection attempt-local, cancel on unmount, and never refresh beneath an edited draft.
     const path = `/api/v1/solutions/${item.id}/update`;
@@ -118,9 +117,18 @@ export default function DeploymentReview({ item, onSuccess, onClose }: Deploymen
         await onSuccess();
     }
 
-    const submit = useSubmit(updateSolution, {
-        onError: () => form.setError('root', { message: 'Could not update the Solution. Please try again.' })
-    });
+    const submit = useSubmit<void>(
+        async () => {
+            if (step === 0) {
+                setStep(1);
+            } else if (step === 1) {
+                if (await form.trigger(requiredFieldPaths, { shouldFocus: true })) setStep(2);
+            } else {
+                await form.handleSubmit(updateSolution, () => setStep(1))();
+            }
+        },
+        { onError: () => form.setError('root', { message: 'Could not update the Solution. Please try again.' }) }
+    );
 
     // Keep version review and environment edits in the same revision-fenced form.
     return (
@@ -148,19 +156,7 @@ export default function DeploymentReview({ item, onSuccess, onClose }: Deploymen
                             className="flex min-h-0 flex-col gap-4"
                             onSubmit={async (event) => {
                                 event.preventDefault();
-                                if (advancing.current || form.formState.isSubmitting) return;
-                                advancing.current = true;
-                                try {
-                                    if (step === 0) {
-                                        setStep(1);
-                                    } else if (step === 1) {
-                                        if (await form.trigger(requiredFieldPaths, { shouldFocus: true })) setStep(2);
-                                    } else {
-                                        await form.handleSubmit(submit, () => setStep(1))(event);
-                                    }
-                                } finally {
-                                    advancing.current = false;
-                                }
+                                await submit();
                             }}
                             noValidate
                             aria-busy={form.formState.isSubmitting}
