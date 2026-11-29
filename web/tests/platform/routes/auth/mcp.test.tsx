@@ -1,19 +1,71 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
+import { user } from '../../render';
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import Page from '@/platform/routes/auth/mcp';
 import { ApiErrorContext } from '@/lib/errors';
-import { renderPlatform, user } from '../../render';
 import { AccountProvider } from '@/platform/account';
 
-it('withholds approval actions until the server has validated the consent request', () => {
-    // Act
-    const output = renderPlatform(<Page />, '/mcp/authorize', [['/api/v1/me', user]]);
+it('withholds approval actions until the server has validated the consent request', async () => {
+    // Arrange
+    let resolveConsent: ((response: Response) => void) | undefined;
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        const pathname = new URL(request.url).pathname;
 
-    // Assert
-    expect(output.querySelector('[name="decision"]')).toBeNull();
+        if (request.method === 'GET' && pathname === '/api/v1/me') return Response.json(user);
+
+        if (request.method === 'GET' && pathname === '/api/v1/mcp/consent') {
+            return await new Promise<Response>((resolve) => {
+                resolveConsent = resolve;
+            });
+        }
+
+        throw new Error(`Unexpected request: ${request.method} ${request.url}`);
+    });
+
+    try {
+        await withMounted(
+            <AccountProvider>
+                <Page />
+            </AccountProvider>,
+            async (output) => {
+                await act(async () => {
+                    await vi.waitFor(() => expect(resolveConsent).toBeDefined());
+                });
+                expect(output.querySelector('[name="decision"]')).toBeNull();
+
+                const respond = resolveConsent;
+
+                if (!respond) throw new Error('Expected the pending consent request');
+
+                // Act
+                await act(async () =>
+                    respond(
+                        Response.json({
+                            client_name: 'MCP client',
+                            redirect_uri: 'https://client.example/callback',
+                            solution_name: 'Invoices',
+                            expires_in: 2592000
+                        })
+                    )
+                );
+
+                // Assert
+                await vi.waitFor(() => {
+                    expect(output.querySelector('button[name="decision"][value="allow"]')?.textContent).toBe(
+                        'Allow access'
+                    );
+                    expect(output.querySelector('button[name="decision"][value="deny"]')?.textContent).toBe('Deny');
+                });
+            },
+            '/mcp/authorize'
+        );
+    } finally {
+        transport.mockRestore();
+    }
 });
 
 it.each([

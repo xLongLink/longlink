@@ -110,7 +110,7 @@ def test_solution_template_constrains_workloads() -> None:
 
 @pytest.mark.usefixtures("listed_jobs")
 async def test_solution_apply_stops_after_failed_migration_job(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Avoid creating runtime resources when the Solution migration fails."""
+    """Reject a failed migration even when Kubernetes also reports completion."""
 
     # Arrange
     applied: list[str] = []
@@ -118,7 +118,7 @@ async def test_solution_apply_stops_after_failed_migration_job(monkeypatch: pyte
     async def refresh(job: solutions.Job) -> None:
         """Supply the failed status returned by Kubernetes."""
 
-        job.raw["status"] = {"conditions": [{"type": "Failed", "status": "True"}]}
+        job.raw["status"] = {"conditions": [{"type": "Complete", "status": "True"}, {"type": "Failed", "status": "True"}]}
 
     async def apply(resource: solutions.APIObject) -> None:
         """Record the resources accepted by Kubernetes."""

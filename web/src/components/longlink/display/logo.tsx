@@ -54,20 +54,17 @@ function LogoContent({
     unavailable?: boolean;
 }) {
     const image = useImageBody(body);
-    const [broken, setBroken] = useState<Blob | string>();
-    const [loaded, setLoaded] = useState<Blob | string>();
+    const [decoded, setDecoded] = useState<{ source: Blob | string; status: 'loaded' | 'error' }>();
+    const source = body ?? src;
+    const status = decoded?.source === source ? decoded?.status : undefined;
 
     useEffect(() => {
         const element = image.current;
         if (!element || body || !src || !element.complete) return;
-        if (element.naturalWidth === 0) {
-            setBroken(src);
-        } else {
-            setLoaded(src);
-        }
+        setDecoded({ source: src, status: element.naturalWidth === 0 ? 'error' : 'loaded' });
     }, [body, src, image]);
 
-    if (unavailable || (broken !== undefined && broken === (body ?? src))) {
+    if (unavailable || status === 'error') {
         return (
             <ImageOff
                 className={`size-full bg-muted ${detail ? 'p-4.5' : 'p-2.5'} text-muted-foreground`}
@@ -83,20 +80,20 @@ function LogoContent({
             aria-label={alt ? `Loading ${alt}` : 'Loading logo'}
         />
     );
-    if (src === undefined && body === undefined) return loading;
+    if (source === undefined) return loading;
 
     return (
         <>
-            {loaded !== (body ?? src) && loading}
+            {status !== 'loaded' && loading}
             <img
                 ref={image}
                 src={src}
                 alt={alt}
                 width={detail ? 72 : 40}
                 height={detail ? 72 : 40}
-                className={`block size-full object-contain object-center${padded ? (detail ? ' p-3' : ' p-1.5') : ''}${loaded === (body ?? src) ? '' : ' invisible'}`}
-                onLoad={() => setLoaded(body ?? src)}
-                onError={() => setBroken(body ?? src)}
+                className={`block size-full object-contain object-center${padded ? (detail ? ' p-3' : ' p-1.5') : ''}${status === 'loaded' ? '' : ' invisible'}`}
+                onLoad={() => setDecoded({ source, status: 'loaded' })}
+                onError={() => setDecoded({ source, status: 'error' })}
             />
         </>
     );

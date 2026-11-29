@@ -68,9 +68,13 @@ export default function SolutionPermissions({
             {settings.roles.length === 0 ? (
                 <span>Rebuild and deploy the Solution to load its roles.</span>
             ) : (
-                <ApiBoundary key={`${solutionId}:${settings.revision_id}`}>
-                    <MemberPermissions base={base} members={members} settings={settings} onClose={onClose} />
-                </ApiBoundary>
+                <MemberPermissions
+                    key={`${solutionId}:${settings.revision_id}`}
+                    base={base}
+                    members={members}
+                    settings={settings}
+                    onClose={onClose}
+                />
             )}
         </Stack>
     );

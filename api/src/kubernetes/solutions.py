@@ -42,7 +42,7 @@ async def _delete_resources(resources: AsyncIterator[APIObject]) -> bool:
     return remaining
 
 
-async def _wait_for_job_condition(job: Job, wanted: set[str]) -> None:
+async def _wait_for_job_condition(job: Job, wanted: set[str]) -> set[str]:
     """Poll one Job until Kubernetes reports a wanted condition as true."""
 
     # Poll with refresh so a dropped watch stream cannot fail the operation.
@@ -60,9 +60,13 @@ async def _wait_for_job_condition(job: Job, wanted: set[str]) -> None:
             continue
 
         # Treat only explicit true conditions as terminal acknowledgement.
-        conditions = job.raw.get("status", {}).get("conditions", [])
-        if any(condition.get("type") in wanted and condition.get("status") == "True" for condition in conditions):
-            return
+        conditions = {
+            condition["type"]
+            for condition in job.raw.get("status", {}).get("conditions", [])
+            if condition.get("status") == "True" and isinstance(condition.get("type"), str)
+        }
+        if conditions & wanted:
+            return conditions
         await asyncio.sleep(5)
 
 
@@ -200,11 +204,10 @@ async def apply(
     if migrate:
         migration_job = Job(migration, api=api)
         await utils.apply(migration_job)
-        await _wait_for_job_condition(migration_job, {"Complete", "Failed"})
+        conditions = await _wait_for_job_condition(migration_job, {"Complete", "Failed"})
 
         # Treat the Kubernetes terminal condition as the authoritative Job outcome.
-        conditions = migration_job.raw.get("status", {}).get("conditions", [])
-        if any(condition.get("type") == "Failed" and condition.get("status") == "True" for condition in conditions):
+        if "Failed" in conditions:
             raise RuntimeError(f"Solution migration Job '{migration_id}' failed")
 
     # Knative owns revision Deployments, Services, routing, and scale-to-zero activation.

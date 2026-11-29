@@ -3,8 +3,9 @@
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
-import { act, Suspense, useState } from 'react';
 import userEvent from '@testing-library/user-event';
+import { act, Suspense, useEffect, useState } from 'react';
+import { useQueryClient, type QueryClient } from '@tanstack/react-query';
 import SolutionPermissions, { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
 
 function PermissionsHost() {
@@ -55,6 +56,148 @@ it.each(['Cancel', 'Escape', 'Close'])('dismisses the permissions dialog with %s
 
                 // Assert
                 expect(document.querySelector('[role="dialog"]')).toBeNull();
+            }
+        );
+    } finally {
+        transport.mockRestore();
+    }
+});
+
+it('retries a failed assignment read within the permissions dialog', async () => {
+    // Arrange
+    const revision = '00000000-0000-4000-8000-000000000001';
+    const member = '00000000-0000-4000-8000-000000000002';
+    const reportError = vi.fn();
+    const user = userEvent.setup();
+    let assignmentReads = 0;
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        const path = new URL(request.url).pathname;
+        if (path === '/api/v1/solutions/orders/permissions') {
+            return Response.json({ roles: ['read', 'write'], revision_id: revision });
+        }
+        if (path === '/api/v1/organizations/acme/members') {
+            return Response.json([
+                { user: { id: member, name: 'Alex', email: 'alex@example.com', avatar: '' }, role: 'read' }
+            ]);
+        }
+        if (path === `/api/v1/solutions/orders/members/${member}/access`) {
+            assignmentReads += 1;
+            return assignmentReads === 1
+                ? Response.json({ detail: 'Unavailable' }, { status: 503 })
+                : Response.json({ role: 'read', revision_id: revision });
+        }
+        throw new Error(`Unexpected request: ${request.method} ${path}`);
+    });
+
+    try {
+        await withMounted(
+            <ApiErrorContext value={reportError}>
+                <PermissionsHost />
+            </ApiErrorContext>,
+            async () => {
+                await act(async () => vi.waitFor(() => expect(reportError).toHaveBeenCalledOnce()));
+                const dialog = document.querySelector('[role="dialog"]');
+                const retry = [...(dialog?.querySelectorAll('button') ?? [])].find(
+                    (button) => button.textContent === 'Retry'
+                );
+                if (!retry) throw new Error('Expected dialog retry control');
+                expect(dialog?.querySelector('[aria-label="Role for Alex"]')).toBeNull();
+
+                // Act
+                await act(async () => user.click(retry));
+
+                // Assert
+                await act(async () =>
+                    vi.waitFor(() =>
+                        expect(dialog?.querySelector('[aria-label="Role for Alex"]')?.textContent).toBe('read')
+                    )
+                );
+                expect(document.querySelector('[role="dialog"]')).toBe(dialog);
+                expect(dialog?.textContent).not.toContain('Retry');
+            }
+        );
+    } finally {
+        transport.mockRestore();
+    }
+});
+
+it('discards edited drafts when the deployed permissions revision changes', async () => {
+    // Arrange
+    const revision = '00000000-0000-4000-8000-000000000001';
+    const nextRevision = '00000000-0000-4000-8000-000000000003';
+    const member = '00000000-0000-4000-8000-000000000002';
+    const user = userEvent.setup();
+    let client: QueryClient | undefined;
+    function Host() {
+        const queryClient = useQueryClient();
+        useEffect(() => {
+            client = queryClient;
+        }, [queryClient]);
+        return <PermissionsHost />;
+    }
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        const path = new URL(request.url).pathname;
+        if (path === '/api/v1/solutions/orders/permissions') {
+            return Response.json({ roles: ['read', 'write'], revision_id: revision });
+        }
+        if (path === '/api/v1/organizations/acme/members') {
+            return Response.json([
+                { user: { id: member, name: 'Alex', email: 'alex@example.com', avatar: '' }, role: 'read' }
+            ]);
+        }
+        if (request.method === 'GET' && path === `/api/v1/solutions/orders/members/${member}/access`) {
+            return Response.json({ role: 'read', revision_id: revision });
+        }
+        throw new Error(`Unexpected request: ${request.method} ${path}`);
+    });
+
+    try {
+        await withMounted(
+            <ApiErrorContext value={vi.fn()}>
+                <Host />
+            </ApiErrorContext>,
+            async () => {
+                await act(async () =>
+                    vi.waitFor(() =>
+                        expect(document.querySelector('[aria-label="Role for Alex"]')?.textContent).toBe('read')
+                    )
+                );
+                const dialog = document.querySelector('[role="dialog"]');
+                const trigger = dialog?.querySelector<HTMLButtonElement>('[aria-label="Role for Alex"]');
+                if (!trigger) throw new Error('Expected role control');
+                await act(async () => user.click(trigger));
+                const option = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(
+                    (item) => item.textContent === 'write'
+                );
+                if (!option) throw new Error('Expected write option');
+                await act(async () => user.click(option));
+                const save = [...(dialog?.querySelectorAll('button') ?? [])].find(
+                    (button) => button.textContent === 'Save'
+                );
+                if (!save || !client) throw new Error('Expected permissions controls and query client');
+                expect(trigger.textContent).toBe('write');
+                expect(save.disabled).toBe(false);
+
+                // Act
+                await act(async () => {
+                    client?.setQueryData(['api', '/api/v1/solutions/orders/permissions'], {
+                        roles: ['read', 'write'],
+                        revision_id: nextRevision
+                    });
+                });
+
+                // Assert
+                await vi.waitFor(async () => {
+                    await act(async () => {});
+                    expect(dialog?.querySelector('[aria-label="Role for Alex"]')?.textContent).toBe('read');
+                });
+                expect(document.querySelector('[role="dialog"]')).toBe(dialog);
+                const resetSave = [...(dialog?.querySelectorAll('button') ?? [])].find(
+                    (button) => button.textContent === 'Save'
+                );
+                expect(resetSave?.disabled).toBe(true);
             }
         );
     } finally {
