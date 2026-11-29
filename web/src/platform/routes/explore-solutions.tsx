@@ -111,7 +111,7 @@ export default function ExploreSolutions() {
                             return (
                                 <li key={solution.id} className="min-w-0">
                                     <Link
-                                        to={`/orgs/${solution.organization.id}/solutions/${solution.id}`}
+                                        to={`/${solution.organization.id}/${solution.id}`}
                                         className="group flex min-w-0 flex-col overflow-hidden border border-border bg-card text-foreground hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                                     >
                                         {banner && <SolutionBanner key={banner} src={banner} />}

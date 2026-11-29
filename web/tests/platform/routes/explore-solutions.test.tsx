@@ -67,7 +67,7 @@ it('isolates failures for cards sharing a banner URL and keeps the failed card n
     await withMounted(
         <Routes>
             <Route path="/" element={<ExploreSolutions />} />
-            <Route path="/orgs/:organization/solutions/:solution" element={<p>Solution opened</p>} />
+            <Route path="/:organization/:solution" element={<p>Solution opened</p>} />
         </Routes>,
         async (output) => {
             await vi.waitFor(() => expect(output.querySelectorAll('li a > img')).toHaveLength(2));
@@ -83,6 +83,7 @@ it('isolates failures for cards sharing a banner URL and keeps the failed card n
             expect(cards[0].textContent).toContain('Manage orders');
             const link = cards[0].querySelector('a');
             if (!link) throw new Error('Expected the failed banner card to remain navigable');
+            expect(link.getAttribute('href')).toBe(`/${initialSolutions[0].organization.id}/${initialSolutions[0].id}`);
             await act(async () => link.click());
             expect(output.textContent).toBe('Solution opened');
         }

@@ -26,3 +26,27 @@ it('keeps unknown documentation URLs inside the documentation layout', () => {
     expect(matches?.at(-2)?.route).toMatchObject({ file: './layouts/documentation.tsx' });
     expect(matches?.at(-1)?.route).toMatchObject({ id: 'docs-not-found' });
 });
+
+it.each(['/explore/solutions', '/explore/solutions/old', '/explore/solutions/old/orders'])(
+    'retires %s without mounting the public application',
+    (path) => {
+        // Act
+        const route = matchRoutes(routes, path)?.at(-1)?.route;
+
+        // Assert
+        expect(route).toMatchObject({ file: '../components/layouts/not-found.tsx', id: 'retired-solutions' });
+    }
+);
+
+it.each(['', '/orders/123'])('resolves UUID public solution routes with suffix %s', (suffix) => {
+    // Arrange
+    const organization = '00000000-0000-4000-8000-000000000004';
+    const solution = '00000000-0000-4000-8000-000000000003';
+
+    // Act
+    const match = matchRoutes(routes, `/${organization}/${solution}${suffix}`)?.at(-1);
+
+    // Assert
+    expect(match?.route).toMatchObject({ file: './routes/public-solution.tsx' });
+    expect(match?.params).toMatchObject({ organization, solution });
+});
