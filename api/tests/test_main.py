@@ -1,9 +1,11 @@
 import main
 import runpy
 import pytest
+from uuid import uuid4
 from httpx2 import AsyncClient
 from pathlib import Path
 from conftest import UNTRUSTED_ORIGINS, assert_origin_rejected, untrusted_origin_headers
+from datetime import UTC, datetime
 from sqlmodel import col, select
 from factories import add_member, create_compute, create_solution, fetch_operations, create_organization, assert_no_new_operations
 from src.utils import images
@@ -263,6 +265,97 @@ def test_static_web_bundle_serves_root() -> None:
 
 
 @pytest.mark.no_db
+@pytest.mark.parametrize(
+    ("path", "status"),
+    [
+        ("/auth/register", 200),
+        ("/docs/api", 200),
+        ("/favicon.ico", 200),
+        ("/explore", 200),
+        ("/explore/catalog", 200),
+        ("/api/v1/unknown", 404),
+        ("/api/unknown", 404),
+        ("/assets/missing.js", 404),
+        ("/unknown/unknown", 404),
+        ("/explore/solutions", 404),
+        ("/explore/solutions/", 404),
+        ("/explore/solutions/00000000-0000-0000-0000-000000000001", 404),
+        ("/explore/solutions/00000000-0000-0000-0000-000000000001/nested/view", 404),
+    ],
+)
+def test_frontend_namespaces_and_retired_public_routes(path: str, status: int) -> None:
+    """Keep specific frontend routes and missing namespaces outside public UUID matching."""
+
+    # Arrange
+    client = TestClient(main.app)
+
+    # Act
+    response = client.get(path)
+
+    # Assert
+    assert response.status_code == status
+    if path.startswith("/explore/solutions"):
+        assert response.headers["x-robots-tag"] == "noindex"
+
+
+async def test_public_browser_route_checks_ownership_and_current_publication(client: AsyncClient, users: tuple[User, User, User]) -> None:
+    """Serve public deep links without admitting wrong owners or unpublished targets."""
+
+    # Arrange
+    organization = await create_organization(users[0])
+    solution = await create_solution(organization)
+    path = f"/{organization.id}/{solution.id}"
+    async with session_scope() as session:
+        persisted = await session.get(Solution, solution.id)
+        assert persisted is not None
+        persisted.public = True
+        await session.commit()
+
+    # Act and assert public roots, trailing slashes, deep links, and HEAD all reach the SPA.
+    for suffix in ("", "/", "/nested/view"):
+        for method in ("GET", "HEAD"):
+            response = await client.request(method, f"{path}{suffix}")
+            assert response.status_code == 200
+            assert response.headers["content-type"].startswith("text/html")
+            assert response.headers["cache-control"] == "no-store"
+    for missing in (f"/{uuid4()}/{solution.id}", f"/{organization.id}/{uuid4()}", "/organization/solution"):
+        response = await client.get(missing)
+        assert response.status_code == 404
+
+    # Act and assert unpublishing revokes an existing deep link immediately.
+    async with session_scope() as session:
+        persisted = await session.get(Solution, solution.id)
+        assert persisted is not None
+        persisted.public = False
+        await session.commit()
+    response = await client.get(f"{path}/nested/view")
+    assert response.status_code == 404
+    assert response.headers["x-robots-tag"] == "noindex"
+
+    # Act and assert a public tombstoned Solution cannot regain browser access.
+    async with session_scope() as session:
+        persisted = await session.get(Solution, solution.id)
+        assert persisted is not None
+        persisted.public = True
+        persisted.deleted_at = datetime.now(UTC)
+        await session.commit()
+    response = await client.get(path)
+    assert response.status_code == 404
+
+    # Act and assert tombstoning the Organization also revokes a published Solution.
+    async with session_scope() as session:
+        persisted = await session.get(Solution, solution.id)
+        owner = await session.get(Organization, organization.id)
+        assert persisted is not None
+        assert owner is not None
+        persisted.deleted_at = None
+        owner.deleted_at = datetime.now(UTC)
+        await session.commit()
+    response = await client.get(path)
+    assert response.status_code == 404
+
+
+@pytest.mark.no_db
 def test_main_skips_static_routes_when_web_bundle_is_absent(monkeypatch: pytest.MonkeyPatch) -> None:
     """Construct the API without frontend routes when the bundle is unavailable."""
 
@@ -304,7 +397,6 @@ async def test_lifespan_starts_and_stops_background_jobs(monkeypatch: pytest.Mon
             try:
                 await main.asyncio.Event().wait()
             except main.asyncio.CancelledError:
-
                 # Record cancellation before propagating it to the lifespan owner.
                 events.append(f"{name} cancel")
                 raise

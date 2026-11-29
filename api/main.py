@@ -1,6 +1,8 @@
 import asyncio
 import logging
 import contextlib
+from src import auth
+from uuid import UUID
 from fastapi import FastAPI, Request, Response
 from pathlib import Path
 from src.mcp import MCPMiddleware
@@ -17,6 +19,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from src.utils.cookies import AUTH_COOKIE, RESET_COOKIE, OAUTH_STATE_COOKIE, REGISTRATION_COOKIE
 from longlink.middleware import FrontendMiddleware
 from src.database.session import dispose_engine
+from src.database.services import public
 
 # Keep successful Kubernetes probes out of the Platform API access log.
 logging.getLogger("uvicorn.access").addFilter(ApiAccessFilter())
@@ -138,6 +141,9 @@ if static_dir.exists():
         return FileResponse(static_dir / "index.html")
 
     for spa_path in spa_paths:
+        # Retired links must stay missing, and root UUID routes need publication checks.
+        if spa_path.startswith(("/explore/solutions", "/{organization}/{solution}")):
+            continue
         app.add_api_route(spa_path, frontend_spa, methods=["GET", "HEAD"], include_in_schema=False)
         app.add_api_route(f"{spa_path}/", frontend_spa, methods=["GET", "HEAD"], include_in_schema=False)
 
@@ -145,9 +151,21 @@ if static_dir.exists():
     @app.api_route("/404.html", methods=["GET", "HEAD"], include_in_schema=False)
     @app.api_route("/404", methods=["GET", "HEAD"], include_in_schema=False)
     @app.api_route("/404/", methods=["GET", "HEAD"], include_in_schema=False)
+    @app.api_route("/explore/solutions", methods=["GET", "HEAD"], include_in_schema=False)
+    @app.api_route("/explore/solutions/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     def frontend_not_found() -> FileResponse:
         """Return the prerendered missing-page document without indexing it."""
 
         return FileResponse(static_dir / "404.html", status_code=404)
+
+    @app.api_route("/{organization:uuid}/{solution:uuid}", methods=["GET", "HEAD"], include_in_schema=False)
+    @app.api_route("/{organization:uuid}/{solution:uuid}/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
+    async def frontend_public_solution(organization: UUID, solution: UUID, session: auth.Session) -> FileResponse:
+        """Serve published Solution views only under their owning Organization."""
+
+        # UUID converters keep reserved namespaces and static assets out of this route.
+        if not await public.is_published(session, organization, solution):
+            return frontend_not_found()
+        return FileResponse(static_dir / "index.html", headers={"Cache-Control": "no-store"})
 
     app.frontend("/", directory=static_dir, fallback="404.html")
