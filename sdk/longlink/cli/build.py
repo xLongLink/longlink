@@ -7,7 +7,7 @@ import tomllib
 import tempfile
 import subprocess
 from pathlib import Path
-from longlink import metadata, permissions
+from longlink import images, metadata, permissions
 from pydantic import TypeAdapter, ValidationError
 from longlink.cli import errors
 from collections.abc import Mapping, Sequence
@@ -15,8 +15,6 @@ from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as package_version
 from importlib.resources import files
 
-DOCKER_NAME_COMPONENT_PATTERN = re.compile(r"^[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*$")
-DOCKER_TAG_PATTERN = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$")
 CONTEXT_IGNORE_PATTERNS = (
     ".git",
     ".hg",
@@ -583,11 +581,11 @@ def resolve_image_tag(solution_name: str, version: str, registry: str | None = N
     registry_prefix = (registry or "").strip().rstrip("/")
 
     # Reject generated names Docker cannot accept.
-    if not DOCKER_NAME_COMPONENT_PATTERN.fullmatch(image_name):
+    if not images.DOCKER_NAME_COMPONENT_PATTERN.fullmatch(image_name):
         raise errors.Error(f"Invalid Docker image name '{image_name}' generated from project name '{solution_name}'")
 
     # Reject invalid Docker tags.
-    if not DOCKER_TAG_PATTERN.fullmatch(version):
+    if not images.DOCKER_TAG_PATTERN.fullmatch(version):
         raise errors.Error(f"Invalid Docker image tag '{version}'")
 
     # Add a registry prefix when requested.
@@ -604,7 +602,7 @@ def resolve_image_tag(solution_name: str, version: str, registry: str | None = N
             raise errors.Error("Docker registry must be ghcr.io/<owner> or localhost")
 
         # Validate registry namespace components.
-        if any(not DOCKER_NAME_COMPONENT_PATTERN.fullmatch(component) for component in registry_parts[1:]):
+        if any(not images.DOCKER_NAME_COMPONENT_PATTERN.fullmatch(component) for component in registry_parts[1:]):
             raise errors.Error(f"Invalid Docker image path '{registry_prefix}/{image_name}'")
         return f"{registry_prefix}/{image_name}:{version}"
 

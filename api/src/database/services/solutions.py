@@ -223,7 +223,5 @@ async def delete(session: AsyncSession, solution_id: UUID, user_id: UUID) -> Non
         now = datetime.now(UTC)
         solution.deleted_at = now
         solution.deleted_id = user_id
-        solution.updated_at = now
-        solution.updated_id = user_id
 
     await operations.enqueue(session, kind=OperationKind.solution_delete, target_id=solution.id)

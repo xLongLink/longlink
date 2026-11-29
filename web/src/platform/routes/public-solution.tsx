@@ -17,7 +17,7 @@ export default function PublicSolution() {
             breadcrumb={
                 <Breadcrumbs items={[{ label: 'Solutions', href: '/explore/solutions' }, { label: solution.name }]} />
             }
-            formatTitle={(title) => `${title ?? solution.name} | LongLink`}
+            fallbackTitle={solution.name}
             navigationBaseUrl={`/explore/solutions/${solution.id}`}
             viewsUrl={`/api/v1/public/solutions/${solution.id}/proxy/views.json`}
         />

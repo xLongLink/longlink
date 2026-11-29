@@ -31,5 +31,5 @@ async def update_access(
     """Assign an SDK-defined role or remove one member's Solution access with null."""
 
     solution = await permissions.load_solution(session, solution_id, user.id)
-    await permissions.update_member(session, solution, member_id, payload, user.id)
+    await permissions.update_member(session, solution, member_id, payload)
     await session.commit()

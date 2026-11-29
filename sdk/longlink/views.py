@@ -86,10 +86,6 @@ def view_stem_route(view_stem: str) -> str:
             route_segments.append(f":{parameter_name}")
             continue
 
-        # Static file names cannot introduce browser route parameters or wildcards.
-        if segment.startswith(":") or "*" in segment or "{" in segment or "}" in segment:
-            raise ValueError("Static View route segments cannot contain route parameters or wildcards")
-
         # Static routes must satisfy the web manifest's normalized path grammar.
         if segment in {".", ".."} or STATIC_ROUTE_SEGMENT_PATTERN.fullmatch(segment) is None:
             raise ValueError("Static View route segments must use URL-safe file names")

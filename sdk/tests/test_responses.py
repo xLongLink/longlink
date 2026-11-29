@@ -65,8 +65,6 @@ async def stored_file(
             handles.append(cast(BinaryIO, reader.wrapped))
             yield handle
 
-    # Resolve storage paths relative to the isolated Solution directory.
-    monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("LONGLINK_ENV", "testing")
     monkeypatch.setattr(storage, "open", observe_open)
     app = LongLink()

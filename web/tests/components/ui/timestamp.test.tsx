@@ -84,7 +84,8 @@ it.each([
 
 it('copies through the keyboard, announces success, resets feedback, and never submits the surrounding form', async () => {
     // user-event supplies the clipboard boundary; focus, Tab, Enter, and the copy operation remain real.
-    const user = userEvent.setup();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const user = userEvent.setup({ advanceTimers: async (delay) => await vi.advanceTimersByTimeAsync(delay) });
     const submitted = vi.fn();
     const date = new Date(Date.now() - 120_000);
     const fullOptions: Intl.DateTimeFormatOptions = {
@@ -98,58 +99,63 @@ it('copies through the keyboard, announces success, resets feedback, and never s
         timeZoneName: 'short'
     };
 
-    await withMounted(
-        <form
-            onSubmit={(event) => {
-                event.preventDefault();
-                submitted();
-            }}
-        >
-            <Timestamp value={date.toISOString()} format="relative" />
-            <button type="submit">Save</button>
-        </form>,
-        async (output) => {
-            const time = output.querySelector('time');
-            expect(time?.textContent).toBe('2 minutes ago');
-            expect(time?.getAttribute('tabindex')).toBe('0');
-            expect(time?.getAttribute('aria-label')).toBe(
-                new Intl.DateTimeFormat('en', { ...fullOptions, timeZoneName: 'long' }).format(date)
-            );
-            await act(async () => await user.tab());
-            expect(document.activeElement).toBe(time);
+    try {
+        await withMounted(
+            <form
+                onSubmit={(event) => {
+                    event.preventDefault();
+                    submitted();
+                }}
+            >
+                <Timestamp value={date.toISOString()} format="relative" />
+                <button type="submit">Save</button>
+            </form>,
+            async (output) => {
+                const time = output.querySelector('time');
+                expect(time?.textContent).toBe('2 minutes ago');
+                expect(time?.getAttribute('tabindex')).toBe('0');
+                expect(time?.getAttribute('aria-label')).toBe(
+                    new Intl.DateTimeFormat('en', { ...fullOptions, timeZoneName: 'long' }).format(date)
+                );
+                await act(async () => await user.tab());
+                expect(document.activeElement).toBe(time);
 
-            await vi.waitFor(() => expect(document.querySelector('[role="dialog"] button')).not.toBeNull());
-            expect(document.querySelector('[role="dialog"] dd span')?.textContent).toBe(
-                new Intl.DateTimeFormat('en', fullOptions).format(date)
-            );
-            expect(time?.getAttribute('aria-controls')).toBe(document.querySelector('[role="dialog"]')?.id);
-            expect(time?.hasAttribute('role')).toBe(false);
-            expect(time?.hasAttribute('aria-haspopup')).toBe(false);
-            expect(document.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('Timestamp details');
-            expect(document.querySelector('[role="tooltip"]')).toBeNull();
-            await act(async () => await user.tab());
-            const copyButton = document.querySelector('[role="dialog"] button');
-            expect(document.activeElement).toBe(copyButton);
+                expect(document.querySelector('[role="dialog"] button')).not.toBeNull();
+                expect(document.querySelector('[role="dialog"] dd span')?.textContent).toBe(
+                    new Intl.DateTimeFormat('en', fullOptions).format(date)
+                );
+                expect(time?.getAttribute('aria-controls')).toBe(document.querySelector('[role="dialog"]')?.id);
+                expect(time?.hasAttribute('role')).toBe(false);
+                expect(time?.hasAttribute('aria-haspopup')).toBe(false);
+                expect(document.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('Timestamp details');
+                expect(document.querySelector('[role="tooltip"]')).toBeNull();
+                await act(async () => await user.tab());
+                const copyButton = document.querySelector('[role="dialog"] button');
+                expect(document.activeElement).toBe(copyButton);
 
-            const fullDate = document.querySelector('[role="dialog"] dd span')?.textContent;
-            await act(async () => await user.keyboard('{Enter}'));
+                const fullDate = document.querySelector('[role="dialog"] dd span')?.textContent;
+                await act(async () => await user.keyboard('{Enter}'));
 
-            expect(await navigator.clipboard.readText()).toBe(fullDate);
-            expect(copyButton?.getAttribute('aria-label')).toBe('Copied');
-            expect(document.querySelector('[role="status"]')?.textContent).toBe('Copied');
-            expect(submitted).not.toHaveBeenCalled();
+                expect(await navigator.clipboard.readText()).toBe(fullDate);
+                expect(copyButton?.getAttribute('aria-label')).toBe('Copied');
+                expect(document.querySelector('[role="status"]')?.textContent).toBe('Copied');
+                expect(submitted).not.toHaveBeenCalled();
 
-            await act(async () => {
-                await new Promise((resolve) => setTimeout(resolve, 1500));
-            });
-            expect(copyButton?.getAttribute('aria-label')).toBe(`Copy ${fullDate}`);
-            expect(document.querySelector('[role="status"]')?.textContent).toBe('');
+                await act(async () => {
+                    await vi.advanceTimersByTimeAsync(1500);
+                });
+                expect(copyButton?.getAttribute('aria-label')).toBe(`Copy ${fullDate}`);
+                expect(document.querySelector('[role="status"]')?.textContent).toBe('');
 
-            await act(async () => await user.keyboard('{Escape}'));
-            await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
-            expect(document.activeElement).toBe(time);
-        }
-    );
+                await act(async () => await user.keyboard('{Escape}'));
+                await act(async () => await vi.advanceTimersByTimeAsync(0));
+                expect(document.querySelector('[role="dialog"]')).toBeNull();
+                expect(document.activeElement).toBe(time);
+            }
+        );
+    } finally {
+        vi.useRealTimers();
+    }
 });
 
 it('keeps clipboard rejection silent instead of reporting a false copy success', async () => {
@@ -176,28 +182,33 @@ it('keeps clipboard rejection silent instead of reporting a false copy success',
 });
 
 it('keeps hovered timestamp details open while the pointer moves onto its copy action', async () => {
-    const user = userEvent.setup();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const user = userEvent.setup({ advanceTimers: async (delay) => await vi.advanceTimersByTimeAsync(delay) });
 
-    await withMounted(<Timestamp value={new Date().toISOString()} format="relative" />, async (output) => {
-        const time = output.querySelector('time');
+    try {
+        await withMounted(<Timestamp value={new Date().toISOString()} format="relative" />, async (output) => {
+            const time = output.querySelector('time');
 
-        if (!time) throw new Error('Missing timestamp');
+            if (!time) throw new Error('Missing timestamp');
 
-        await act(async () => {
-            await user.hover(time);
-            await new Promise((resolve) => setTimeout(resolve, 350));
+            await act(async () => {
+                await user.hover(time);
+                await vi.advanceTimersByTimeAsync(350);
+            });
+
+            const copyButton = document.querySelector('[role="dialog"] button');
+
+            if (!(copyButton instanceof HTMLElement)) throw new Error('Missing copy action');
+
+            await act(async () => {
+                await user.hover(copyButton);
+                await vi.advanceTimersByTimeAsync(250);
+            });
+
+            expect(document.querySelector('[role="dialog"] button')).toBe(copyButton);
+            expect(document.querySelector('[role="tooltip"]')).toBeNull();
         });
-
-        const copyButton = document.querySelector('[role="dialog"] button');
-
-        if (!(copyButton instanceof HTMLElement)) throw new Error('Missing copy action');
-
-        await act(async () => {
-            await user.hover(copyButton);
-            await new Promise((resolve) => setTimeout(resolve, 250));
-        });
-
-        expect(document.querySelector('[role="dialog"] button')).toBe(copyButton);
-        expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    });
+    } finally {
+        vi.useRealTimers();
+    }
 });

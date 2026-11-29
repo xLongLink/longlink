@@ -669,8 +669,6 @@ async def soft_delete(session: AsyncSession, organization_id: UUID, user: User) 
         now = datetime.now(UTC)
         organization.deleted_at = now
         organization.deleted_id = user.id
-        organization.updated_at = now
-        organization.updated_id = user.id
 
         # Tombstone every active Solution without loading each object.
         await session.execute(

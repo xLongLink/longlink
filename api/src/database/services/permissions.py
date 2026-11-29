@@ -80,7 +80,7 @@ async def member(session: AsyncSession, solution: Solution, user_id: UUID) -> di
     return {"role": access.role, "revision_id": access.revision_id}
 
 
-async def update_member(session: AsyncSession, solution: Solution, member_id: UUID, payload: models.AccessUpdate, actor_id: UUID) -> None:
+async def update_member(session: AsyncSession, solution: Solution, member_id: UUID, payload: models.AccessUpdate) -> None:
     """Save a reviewed assignment atomically under the Solution management lock."""
 
     await organizations.require_membership(session, member_id, solution.organization_id)
@@ -94,11 +94,10 @@ async def update_member(session: AsyncSession, solution: Solution, member_id: UU
     access = await session.get(SolutionMemberAccess, (member_id, solution.id), populate_existing=True)
     if access is None:
         access = SolutionMemberAccess(
-            role=payload.role, user_id=member_id, solution_id=solution.id, organization_id=solution.organization_id, created_id=actor_id
+            role=payload.role, user_id=member_id, solution_id=solution.id, organization_id=solution.organization_id
         )
         session.add(access)
     access.role = payload.role
-    access.updated_id = actor_id
 
 
 async def runtime_role(session: AsyncSession, solution: Solution, user_id: UUID) -> tuple[permissions.Catalog, str]:

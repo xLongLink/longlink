@@ -21,9 +21,9 @@ def test_view_stem_route_preserves_nested_index_parent() -> None:
         pytest.param("", "include a file name", id="empty"),
         pytest.param("issues/[]", "cannot be empty", id="empty-parameter"),
         pytest.param("issues/[issue-id]", "valid identifier names", id="invalid-parameter"),
-        pytest.param(":settings", "cannot contain route parameters", id="static-parameter"),
-        pytest.param("issues/{id}", "cannot contain route parameters", id="brace-parameter"),
-        pytest.param("files/*", "cannot contain route parameters", id="wildcard"),
+        pytest.param(":settings", "URL-safe file names", id="static-parameter"),
+        pytest.param("issues/{id}", "URL-safe file names", id="brace-parameter"),
+        pytest.param("files/*", "URL-safe file names", id="wildcard"),
         # File routes cannot hide separators through encoding or platform-specific syntax.
         pytest.param("encoded%2Fsegment", "URL-safe file names", id="percent-encoding"),
         pytest.param("admin\\settings", "URL-safe file names", id="backslash"),

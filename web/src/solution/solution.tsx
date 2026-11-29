@@ -17,7 +17,6 @@ export default function Solution() {
             }
             breadcrumb={<PathBreadcrumb />}
             developmentAction={(users) => <DevelopmentProfile users={users} />}
-            formatTitle={(title) => (title ? `${title} | LongLink` : 'LongLink')}
         />
     );
 }
