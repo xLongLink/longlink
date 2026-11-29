@@ -89,59 +89,17 @@ it('opens failed operation metadata with its failure reason and creation and com
         created_at: '2026-10-16T12:00:00Z',
         finished_at: '2026-10-16T12:01:00Z'
     });
-    const transport = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ items: [operation], total: 1 }));
-
-    try {
-        await withMounted(
-            <ApiProvider platformSession>
-                <ApiBoundary>
-                    <Page />
-                </ApiBoundary>
-            </ApiProvider>,
-            async (output) => {
-                await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain('Orders'));
-                const metadata = [...output.querySelectorAll('button')].find(
-                    (button) => button.getAttribute('aria-label') === 'Metadata'
-                );
-
-                if (!metadata) throw new Error('Expected metadata action');
-
-                // Act
-                await act(async () => actor.click(metadata));
-
-                // Assert
-                const dialog = document.querySelector('[role="dialog"]');
-                if (!dialog) throw new Error('Expected operation metadata dialog');
-                expect(dialog.textContent).toContain('Deployment unavailable');
-                expect(dialog.querySelector('[data-slot="badge"]')?.textContent).toBe('failed');
-                expect([...dialog.querySelectorAll('time')].map((time) => time.dateTime)).toEqual([
-                    '2026-10-16T12:00:00.000Z',
-                    '2026-10-16T12:01:00.000Z'
-                ]);
-                expect(output.querySelector('tbody time')?.getAttribute('datetime')).toBe('2026-10-16T12:01:00.000Z');
-            },
-            '/admin/operations'
-        );
-    } finally {
-        transport.mockRestore();
-    }
-});
-
-it('keeps metadata accessible for the last operation on a full server page', async () => {
-    // Arrange
-    const actor = userEvent.setup();
-    const operations = Array.from({ length: 25 }, (_, index) =>
-        zOperationResponse.parse({
-            id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
-            kind: 'solution.deploy',
-            target_id: '00000000-0000-4000-8000-000000000099',
+    const operations = [
+        ...Array.from({ length: 24 }, (_, index) => ({
+            ...operation,
+            id: `00000000-0000-4000-8000-${String(index + 10).padStart(12, '0')}`,
             resource_name: `Deployment ${index + 1}`,
             status: 'scheduled',
             failed: null,
-            created_at: '2026-10-16T12:00:00Z',
             finished_at: null
-        })
-    );
+        })),
+        operation
+    ];
     const transport = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ items: operations, total: 50 }));
 
     try {
@@ -152,12 +110,11 @@ it('keeps metadata accessible for the last operation on a full server page', asy
                 </ApiBoundary>
             </ApiProvider>,
             async (output) => {
-                await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain('Deployment 25'));
-                const row = [...output.querySelectorAll('tbody tr')].find((row) =>
-                    row.textContent?.includes('Deployment 25')
-                );
-                const metadata = row?.querySelector('button');
-                if (!metadata) throw new Error('Expected last operation metadata action');
+                await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain('Orders'));
+                const row = [...output.querySelectorAll('tbody tr')].find((row) => row.textContent?.includes('Orders'));
+                const metadata = row?.querySelector('button[aria-label="Metadata"]');
+
+                if (!metadata) throw new Error('Expected metadata action');
 
                 // Act
                 await act(async () => actor.click(metadata));
@@ -165,7 +122,14 @@ it('keeps metadata accessible for the last operation on a full server page', asy
                 // Assert
                 const dialog = document.querySelector('[role="dialog"]');
                 if (!dialog) throw new Error('Expected operation metadata dialog');
-                expect(dialog.textContent).toContain(operations[24].id);
+                expect(dialog.textContent).toContain(operation.id);
+                expect(dialog.textContent).toContain('Deployment unavailable');
+                expect(dialog.querySelector('[data-slot="badge"]')?.textContent).toBe('failed');
+                expect([...dialog.querySelectorAll('time')].map((time) => time.dateTime)).toEqual([
+                    '2026-10-16T12:00:00.000Z',
+                    '2026-10-16T12:01:00.000Z'
+                ]);
+                expect(row?.querySelector('time')?.getAttribute('datetime')).toBe('2026-10-16T12:01:00.000Z');
                 const request = transport.mock.calls[0][0];
                 const url = new URL(request instanceof Request ? request.url : String(request), location.origin);
                 expect(url.searchParams.get('page')).toBe('1');

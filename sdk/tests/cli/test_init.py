@@ -241,7 +241,7 @@ def test_init_rejects_invalid_project_name_without_creating_folder(
 
 
 def test_initialized_project_applies_bundled_migration_through_deployment_entrypoint(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Apply a generated project's initial migration through the deployment entrypoint."""
 
@@ -269,3 +269,11 @@ def test_initialized_project_applies_bundled_migration_through_deployment_entryp
             revision = connection.execute("SELECT version_num FROM alembic_version").fetchone()
         assert tables == [("alembic_version",), ("task",), ("users",)]
         assert revision == ("20260713_0001",)
+
+        # Keep the bundled revision when the scaffold schema is unchanged.
+        with chdir(target):
+            revisions = set(Path("migrations").glob("*.py"))
+            capsys.readouterr()
+            main(["migrate"])
+            assert set(Path("migrations").glob("*.py")) == revisions
+            assert "No migrations were created" in capsys.readouterr().out

@@ -1245,8 +1245,24 @@ async def test_reinviting_email_replaces_pending_organization_role(
 
     # Act
     first_response = await clients[0].post(
-        f"/api/v1/organizations/{organization.id}/invitations", json={"email": invitee.email, "role": "read"}
+        f"/api/v1/organizations/{organization.id}/invitations", json={"email": invitee.email.upper(), "role": "read"}
     )
+    assert first_response.status_code == 204
+
+    # Backdate the persisted grant before renewing it through the same endpoint.
+    async with session_scope() as session:
+        invitation = await session.scalar(
+            select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id)
+        )
+        assert invitation is not None
+        assert invitation.email == invitee.email
+        assert invitation.role == OrganizationRoles.read
+        invitation_id = invitation.id
+        original_created_at = datetime(2026, 1, 1, tzinfo=UTC)
+        invitation.created_at = original_created_at
+        await session.commit()
+
+    # Act
     second_response = await clients[0].post(
         f"/api/v1/organizations/{organization.id}/invitations", json={"email": invitee.email, "role": "write"}
     )
@@ -1254,9 +1270,9 @@ async def test_reinviting_email_replaces_pending_organization_role(
         invitations_list = await invitations.fetch(session, organization.id)
 
     # Assert
-    assert first_response.status_code == 204
     assert second_response.status_code == 204
-    assert [(item.email, item.role) for item in invitations_list] == [(invitee.email, OrganizationRoles.write)]
+    assert [(item.id, item.email, item.role) for item in invitations_list] == [(invitation_id, invitee.email, OrganizationRoles.write)]
+    assert invitations_list[0].created_at > original_created_at
     assert [item[0] for item in captured_mail] == [invitee.email, invitee.email]
 
 
