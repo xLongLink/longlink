@@ -52,35 +52,39 @@ def test_storage_requires_safe_bucket_scope(bucket: str | None, prefix: str, mes
 
 
 @pytest.mark.parametrize("backend", ["memory", "local"])
-async def test_storage_isolates_reads_writes_and_deletions(backend: str, tmp_path: Path) -> None:
+@pytest.mark.parametrize("path", ["reports/report.bin", "reports/report[1].bin"])
+async def test_storage_isolates_reads_writes_and_deletions(backend: str, path: str, tmp_path: Path) -> None:
     """Keep binary updates and deletions inside their owning storage instance."""
 
     # Arrange
     first = scoped_storage(backend, tmp_path / "first")
     second = scoped_storage(backend, tmp_path / "second")
     content = bytes(range(256)) * 8193
+    await first.write("reports/report1.bin", b"neighbor")
 
     # Act
-    await first.write("reports/report.bin", content)
-    await second.write("reports/report.bin", b"another Solution")
-    async with first.open("reports/report.bin") as reader:
+    await first.write(path, content)
+    await second.write(path, b"another Solution")
+    async with first.open(path) as reader:
         initial = await reader.read(1024 * 1024)
         remaining = await reader.read()
-    await first.write("reports/report.bin", b"replacement")
-    async with first.open("reports/report.bin") as reader:
+    await first.write(path, b"replacement")
+    async with first.open(path) as reader:
         replacement = await reader.read()
-    await first.remove("reports/report.bin")
-    await first.remove("reports/report.bin")
+    await first.remove(path)
+    await first.remove(path)
 
     # Assert
     assert initial + remaining == content
     assert len(initial) == 1024 * 1024
     assert replacement == b"replacement"
-    assert not await first.exists("reports/report.bin")
-    async with second.open("reports/report.bin") as reader:
+    assert not await first.exists(path)
+    async with first.open("reports/report1.bin") as reader:
+        assert await reader.read() == b"neighbor"
+    async with second.open(path) as reader:
         assert await reader.read() == b"another Solution"
     with pytest.raises(storage.MissingFileError):
-        async with first.open("reports/report.bin"):
+        async with first.open(path):
             pytest.fail("Missing files must fail before yielding a reader")
 
 
@@ -332,6 +336,10 @@ async def test_s3_distinguishes_missing_objects_from_access_denied(
                 pytest.fail("Denied objects must never expose a reader")
         with pytest.raises(PermissionError):
             await objects.exists("denied")
+        with pytest.raises(PermissionError):
+            await objects.write("denied", b"overwrite")
+        with pytest.raises(PermissionError):
+            await objects.remove("denied")
     finally:
         await objects.close()
 

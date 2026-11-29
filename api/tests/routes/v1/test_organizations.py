@@ -2,21 +2,22 @@ import pytest
 import aiosmtplib
 from kr8s import NotFoundError
 from uuid import UUID, uuid4
-from httpx2 import AsyncClient
+from httpx2 import AsyncClient, ASGITransport
 from datetime import UTC, datetime
 from sqlmodel import col, select
 from factories import create_compute, create_solution, fetch_operations, create_organization, assert_no_new_operations
 from src.utils import s3, mail, postgres
 from contextlib import asynccontextmanager
-from sqlalchemy import func, update, literal_column
+from sqlalchemy import func, event, update, literal_column
 from urllib.parse import urlencode
 from unittest.mock import AsyncMock
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import object_session
+from sqlalchemy.orm import Mapper, object_session
 from src.kubernetes import databases
 from collections.abc import AsyncGenerator
 from src.models.tags import TagKind
 from src.models.roles import OrganizationRoles
+from sqlalchemy.engine import Connection
 from botocore.exceptions import ClientError, BotoCoreError
 from src.models.statuses import Status
 from src.database.session import session_scope
@@ -27,6 +28,7 @@ from src.database.models.tags import OrganizationTag
 from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.solutions import Solution
+from src.database.models.operations import Operation
 from src.database.models.association import UserOrganization
 from src.database.models.invitations import OrganizationInvitation
 from src.database.models.organizations import Organization
@@ -76,6 +78,61 @@ async def test_create_organization_persists_desired_state_and_queues_creation(
     assert len(operations) == 1
     assert operations[0].kind == OperationKind.organization_create
     assert operations[0].target_id == organization.id
+
+
+async def test_create_organization_rolls_back_after_queue_insert_failure(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+) -> None:
+    """Roll back Organization creation and owner access when the final queue write fails."""
+
+    from main import app
+
+    # Arrange
+    await create_compute()
+    inserted_targets: list[UUID] = []
+
+    def fail_insert(_mapper: Mapper[Operation], connection: Connection, operation: Operation) -> None:
+        """Interrupt the transaction after the real Organization, owner, and queue writes."""
+
+        # Confirm the failure occurs after persisted tenant state and the actual queue INSERT.
+        assert operation.kind == OperationKind.organization_create
+        assert connection.scalar(select(col(Organization.id)).where(col(Organization.id) == operation.target_id)) == operation.target_id
+        assert (
+            connection.scalar(
+                select(col(UserOrganization.role)).where(
+                    col(UserOrganization.user_id) == users[0].id, col(UserOrganization.organization_id) == operation.target_id
+                )
+            )
+            == OrganizationRoles.owner
+        )
+        assert connection.scalar(select(col(Operation.id)).where(col(Operation.id) == operation.id)) == operation.id
+        inserted_targets.append(operation.target_id)
+        raise RuntimeError("queue INSERT failed")
+
+    client = AsyncClient(
+        transport=ASGITransport(app=app, raise_app_exceptions=False),
+        base_url="http://testserver",
+        cookies=clients[0].cookies,
+        headers=clients[0].headers,
+    )
+    event.listen(Operation, "after_insert", fail_insert)
+    try:
+        # Act
+        async with client:
+            response = await client.post("/api/v1/organizations", json={"name": "acme"})
+    finally:
+        # Restore the SQLAlchemy listener even if the request fails unexpectedly.
+        event.remove(Operation, "after_insert", fail_insert)
+
+    # Assert
+    assert response.status_code == 500
+    assert response.json() == {"detail": "An unexpected error occurred. Please try again later."}
+    assert len(inserted_targets) == 1
+    async with session_scope() as session:
+        assert await session.scalar(select(col(Organization.id))) is None
+        assert await session.scalar(select(col(UserOrganization.organization_id))) is None
+        assert await session.scalar(select(col(OrganizationTag.id))) is None
+    assert await fetch_operations() == []
 
 
 async def test_usage_edit_revalidates_ownership_and_payment_authorization(

@@ -1057,8 +1057,12 @@ def test_build_version_override_changes_only_the_embedded_version(
 
 @pytest.mark.parametrize(
     # Docker build and push failures preserve their command-specific exit status.
-    ("failed_command", "exit_code", "expected_commands"),
-    [pytest.param("build", 23, ["build"], id="build"), pytest.param("push", 24, ["build", "push"], id="push")],
+    ("failed_command", "exit_code", "arguments", "expected_commands"),
+    [
+        pytest.param("build", 23, [], ["build"], id="build"),
+        pytest.param("push", 24, [], ["build", "push"], id="push"),
+        pytest.param("push", 24, ["--latest"], ["build", "push"], id="push-before-latest"),
+    ],
 )
 @pytest.mark.usefixtures("chdir_project")
 def test_build_command_reports_docker_failure(
@@ -1066,6 +1070,7 @@ def test_build_command_reports_docker_failure(
     capsys: pytest.CaptureFixture[str],
     failed_command: str,
     exit_code: int,
+    arguments: list[str],
     expected_commands: list[str],
 ) -> None:
     """Translate Docker build and push failures into CLI errors in command order."""
@@ -1075,12 +1080,15 @@ def test_build_command_reports_docker_failure(
 
     # Act
     with pytest.raises(SystemExit) as failure:
-        main(["build", "--push"])
+        main(["build", "--tag", "candidate", "--push", *arguments])
 
     # Assert
     assert failure.value.code == 1
     assert f"Docker command failed with exit code {exit_code}" in capsys.readouterr().err
     assert [command[1] for command in capture.commands] == expected_commands
+    assert [command for command in capture.commands if command[1] == "push"] == (
+        [["/usr/bin/docker", "push", "demo:candidate"]] if failed_command == "push" else []
+    )
     assert not Path(capture.commands[0][-1]).exists()
 
 
