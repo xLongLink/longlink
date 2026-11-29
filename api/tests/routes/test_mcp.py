@@ -8,7 +8,7 @@ import pytest_asyncio
 from uuid import UUID
 from pathlib import Path
 from datetime import UTC, datetime, timedelta
-from factories import create_compute, create_solution, create_organization
+from factories import create_solution, create_organization
 from sqlalchemy import delete, select
 from longlink.app import LongLink
 from urllib.parse import parse_qs, urlsplit
@@ -34,8 +34,7 @@ async def authorization_request(
     """Register a real client and prepare a Solution authorization request without granting access."""
 
     # Create current Organization access and a public client without granting anything at registration.
-    compute = await create_compute()
-    organization = await create_organization(users[0], compute=compute)
+    organization = await create_organization(users[0])
     solution = await create_solution(organization, catalog=IDENTITY_CATALOG)
     registration = await clients[0].post(
         "/api/v1/mcp/register", json={"client_name": "Test client", "redirect_uris": ["https://client.example/callback?keep=1"]}

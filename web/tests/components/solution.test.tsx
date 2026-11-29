@@ -86,6 +86,54 @@ describe('SolutionPage', () => {
         expect(output.querySelector('iframe')).toBeNull();
     });
 
+    it.each([
+        { fallbackTitle: undefined, label: 'Home', pendingTitle: 'LongLink', loadedTitle: 'Home | LongLink' },
+        { fallbackTitle: undefined, label: '', pendingTitle: 'LongLink', loadedTitle: 'LongLink' },
+        { fallbackTitle: 'Orders', label: '', pendingTitle: 'Orders | LongLink', loadedTitle: ' | LongLink' },
+        { fallbackTitle: '', label: 'Home', pendingTitle: ' | LongLink', loadedTitle: 'Home | LongLink' }
+    ])(
+        'updates titles from fallback $fallbackTitle to tab "$label" and then not found',
+        async ({ fallbackTitle, label, pendingTitle, loadedTitle }) => {
+            // Arrange
+            const manifest = pendingResponse();
+            let removed = false;
+            stubFetch((url) =>
+                url.endsWith('/views.json')
+                    ? removed
+                        ? manifestResponse([])
+                        : manifest.promise
+                    : sourceResponse('export default function Home() { return null; }')
+            );
+            const output = await renderPage('/home', '/views.json', fallbackTitle);
+            expect(document.querySelector('title')?.textContent).toBe(pendingTitle);
+
+            // Act
+            await act(async () =>
+                manifest.resolve(
+                    manifestResponse(
+                        [{ path: label ? 'home.jsx' : '.jsx', route: '/home' }],
+                        [{ route: '/home', label: label || undefined }]
+                    )
+                )
+            );
+
+            // Assert
+            await act(async () =>
+                vi.waitFor(() => expect(document.querySelector('title')?.textContent).toBe(loadedTitle))
+            );
+
+            // Act
+            removed = true;
+            await act(async () => {
+                await mountedClient?.invalidateQueries({ queryKey: ['api', '/views.json'] });
+            });
+
+            // Assert
+            await act(async () => vi.waitFor(() => expect(document.title).toBe('Page Not Found | LongLink')));
+            expect(output.querySelector('h1')?.textContent).toBe("We can't find that page");
+        }
+    );
+
     it('redirects the solution base to the first tab', async () => {
         // Arrange
         stubFetch((url) =>
@@ -170,7 +218,7 @@ describe('SolutionPage', () => {
             expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/orders');
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
-        expect(document.title).toBe('Purchase Orders | Solution');
+        expect(document.title).toBe('Purchase Orders | LongLink');
     });
 
     it('does not infer navigation or redirect when the manifest explicitly disables tabs', async () => {
@@ -247,7 +295,7 @@ describe('SolutionPage', () => {
         );
         expect(transfer).toHaveBeenCalledOnce();
         expect(transfer.mock.calls[0]?.[0]).toHaveProperty('params', { issueId: '42' });
-        expect(document.title).toBe('Item | Solution');
+        expect(document.title).toBe('Item | LongLink');
 
         // A successful handshake cancels the startup deadline without removing the frame.
         await act(async () => vi.advanceTimersByTimeAsync(10_000));
@@ -912,7 +960,11 @@ describe('SolutionPage', () => {
     }
 
     /** Mounts the real page with isolated queries and routing. */
-    async function renderPage(initialPath = '/', viewsUrl = '/views.json'): Promise<HTMLDivElement> {
+    async function renderPage(
+        initialPath = '/',
+        viewsUrl = '/views.json',
+        fallbackTitle?: string
+    ): Promise<HTMLDivElement> {
         const container = document.createElement('div');
         mountedContainer = container;
         document.body.append(container);
@@ -936,7 +988,7 @@ describe('SolutionPage', () => {
                                                 action={null}
                                                 developmentAction={(users) => <DevelopmentProfile users={users} />}
                                                 breadcrumb={null}
-                                                formatTitle={(title) => `${title ?? 'Untitled'} | Solution`}
+                                                fallbackTitle={fallbackTitle}
                                                 viewsUrl={viewsUrl}
                                             />
                                         </>

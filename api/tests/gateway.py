@@ -47,11 +47,5 @@ def create_runtime(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, secret: str)
 
     # Replace only gateway network I/O; retain actual proxy, MCP, and SDK route behavior.
     transport = httpx2.ASGITransport(app=sdk)
-
-    async def send(_transport: object, request: httpx2.Request) -> httpx2.Response:
-        """Deliver the actual signed gateway request to the real SDK application."""
-
-        return await transport.handle_async_request(request)
-
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", send)
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", transport.handle_async_request)
     return sdk

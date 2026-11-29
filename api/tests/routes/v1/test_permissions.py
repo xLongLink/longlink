@@ -92,9 +92,9 @@ async def test_permission_management_requires_administration_in_the_solution_org
 
 
 async def test_administrator_can_assign_declared_role_and_explicitly_disable_member_access(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], permission_solution: tuple[Solution, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], permission_solution: tuple[Solution, User, User]
 ) -> None:
-    """Commit declared roles, preserve them on invalid writes, and retain explicit disabled assignments."""
+    """Attribute changed assignments to their administrators and preserve audit history on unchanged saves."""
 
     # Arrange
     solution, member, _foreign_owner = permission_solution
@@ -102,6 +102,10 @@ async def test_administrator_can_assign_declared_role_and_explicitly_disable_mem
     access_url = f"/api/v1/solutions/{solution.id}/members/{member.id}/access"
     client = clients[1]
     async with session_scope() as session:
+        membership = await session.get(UserOrganization, (users[2].id, solution.organization_id))
+        assert membership is not None
+        membership.role = OrganizationRoles.admin
+        await session.commit()
         initial_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
         assert initial_access is None
 
@@ -118,6 +122,24 @@ async def test_administrator_can_assign_declared_role_and_explicitly_disable_mem
         saved_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
         assert saved_access is not None
         assert saved_access.role == "approver"
+        assert saved_access.created_id == users[1].id
+        assert saved_access.updated_id == users[1].id
+        created_at = saved_access.created_at
+        updated_at = saved_access.updated_at
+
+    # Act
+    unchanged = await clients[2].put(access_url, json={"role": "approver", "revision_id": revision_id})
+
+    # Assert
+    assert unchanged.status_code == 204
+    async with session_scope() as session:
+        unchanged_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
+        assert unchanged_access is not None
+        assert unchanged_access.role == "approver"
+        assert unchanged_access.created_id == users[1].id
+        assert unchanged_access.updated_id == users[1].id
+        assert unchanged_access.created_at == created_at
+        assert unchanged_access.updated_at == updated_at
 
     # Act
     rejected = await client.put(access_url, json={"role": "unknown", "revision_id": revision_id})
@@ -131,7 +153,7 @@ async def test_administrator_can_assign_declared_role_and_explicitly_disable_mem
         assert unchanged_access.role == "approver"
 
     # Act
-    disabled = await client.put(access_url, json={"role": None, "revision_id": revision_id})
+    disabled = await clients[2].put(access_url, json={"role": None, "revision_id": revision_id})
     access = await client.get(access_url)
 
     # Assert
@@ -143,6 +165,9 @@ async def test_administrator_can_assign_declared_role_and_explicitly_disable_mem
         disabled_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
         assert disabled_access is not None
         assert disabled_access.role is None
+        assert disabled_access.created_id == users[1].id
+        assert disabled_access.updated_id == users[2].id
+        assert disabled_access.created_at == created_at
 
 
 async def test_unassigned_member_does_not_inherit_other_user_or_solution_access(

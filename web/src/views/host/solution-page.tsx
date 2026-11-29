@@ -31,7 +31,7 @@ export function SolutionPage({
     action,
     breadcrumb,
     developmentAction,
-    formatTitle,
+    fallbackTitle,
     navigationBaseUrl = '/',
     sidebarHeader,
     viewsUrl = '/views.json'
@@ -39,7 +39,7 @@ export function SolutionPage({
     action: ReactNode;
     breadcrumb: ReactNode;
     developmentAction?: (users: readonly DevelopmentUser[]) => ReactNode;
-    formatTitle: (title: string | undefined) => string;
+    fallbackTitle?: string;
     navigationBaseUrl?: string;
     sidebarHeader?: ReactNode;
     viewsUrl?: string;
@@ -84,6 +84,8 @@ export function SolutionPage({
         : undefined;
 
     const isNotFound = manifest !== undefined && routePath.length > 0 && match == null;
+    const title = isNotFound ? 'Page Not Found' : activeViewTitle;
+    const brandedTitle = fallbackTitle !== undefined || title ? `${title ?? fallbackTitle} | LongLink` : 'LongLink';
 
     // Build one static navigation target per solution tab.
     const tabs = navigationTabs.map((view) => ({
@@ -163,7 +165,7 @@ export function SolutionPage({
             sidebarHeader={sidebarHeader}
             tabs={tabs}
         >
-            <title>{formatTitle(isNotFound ? 'Page Not Found' : activeViewTitle)}</title>
+            <title>{brandedTitle}</title>
             <PageContainer fill wide={activeView?.width === 'wide'}>
                 {content}
             </PageContainer>

@@ -75,11 +75,9 @@ class DatabasePostgres:
         """Accept the private Organization connection settings."""
 
     @asynccontextmanager
-    async def connection(self, database: str) -> AsyncGenerator["DatabasePostgres"]:
+    async def connection(self, _database: str) -> AsyncGenerator["DatabasePostgres"]:
         """Scope readiness probes to their Organization database."""
 
-        # Record the connection target forwarded by database coordination.
-        self.database = database
         yield self
 
     async def execute(self, statement: object) -> None:
@@ -321,22 +319,18 @@ async def reset_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request: pyt
         await engine.dispose()
 
 
-def authenticated_cookies(user: User) -> Cookies:
-    """Build browser authentication cookies for a persisted test user."""
-
-    # Match the signed browser credential used by authenticated API clients.
-    cookies = Cookies()
-    cookies.set("longlink_auth", token.create_auth_token(user), domain="testserver.local", path="/")
-    return cookies
-
-
 def create_client(user: User | None = None) -> AsyncClient:
     """Build an in-process API client with optional authentication cookies."""
 
     # Unit and model tests do not need to import the composed API application.
     from main import app
 
-    cookies = authenticated_cookies(user) if user is not None else None
+    # Match the signed browser credential used by authenticated API clients.
+    cookies = None
+    if user is not None:
+        cookies = Cookies()
+        cookies.set("longlink_auth", token.create_auth_token(user), domain="testserver.local", path="/")
+
     headers = {"origin": env.PUBLIC_URL}
 
     return AsyncClient(

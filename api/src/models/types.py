@@ -1,6 +1,7 @@
 import re
 import urllib.parse
 from typing import Self
+from longlink import images
 from pydantic import GetCoreSchemaHandler
 from pydantic_core import CoreSchema, core_schema
 
@@ -53,7 +54,7 @@ class Image(str):
             repository, separator, tag_or_digest = remainder.rpartition(":")
             if not separator:
                 raise ValueError("Image reference tag or digest is required")
-            if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}", tag_or_digest):
+            if not images.DOCKER_TAG_PATTERN.fullmatch(tag_or_digest):
                 raise ValueError("Image tag is invalid")
 
         # Validate the registry authority separately from the image selector.
@@ -68,7 +69,7 @@ class Image(str):
             raise ValueError("Image registry port is invalid") from exc
 
         # Require valid repository path components.
-        if any(not re.fullmatch(r"[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*", component) for component in repository.split("/")):
+        if any(not images.DOCKER_NAME_COMPONENT_PATTERN.fullmatch(component) for component in repository.split("/")):
             raise ValueError("Image repository is invalid")
 
         reference = str.__new__(cls, value)

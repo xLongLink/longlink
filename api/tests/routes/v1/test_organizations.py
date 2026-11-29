@@ -766,6 +766,13 @@ async def test_delete_organization_soft_deletes_and_returns_reconciliation_opera
     deletion = next(item for item in recorded_operations if item.kind == OperationKind.organization_delete)
     assert deletion.target_id == organization.id
 
+    # Retain the original deletion attribution when another owner retries cleanup.
+    async with session_scope() as session:
+        deleted_organization = await session.get(Organization, organization.id)
+        assert deleted_organization is not None
+        assert deleted_organization.deleted_at is not None
+        assert (deleted_organization.deleted_id, deleted_organization.updated_id) == (owner.id, owner.id)
+
 
 async def test_delete_organization_rejects_tombstone_retry_from_another_user(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]

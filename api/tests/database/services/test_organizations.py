@@ -263,6 +263,7 @@ async def test_soft_delete_tombstones_solutions_and_retains_memberships(users: t
 
     # Parent deletion also tombstones the owned Solution exactly once.
     assert deleted_solution.deleted_at is not None
+    assert (deleted_solution.deleted_id, deleted_solution.updated_id) == (owner.id, owner.id)
     assert second_delete is not None
     assert second_delete.id == result.id
     assert missing_delete.value.status_code == 404
