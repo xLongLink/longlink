@@ -1,5 +1,6 @@
 import pytest
 import pytest_asyncio
+from uuid import uuid4
 from httpx2 import AsyncClient
 from conftest import create_client
 from factories import add_member, create_solution, create_organization
@@ -89,6 +90,77 @@ async def test_permission_management_requires_administration_in_the_solution_org
         saved_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
         assert saved_access is not None
         assert saved_access.role == "read"
+
+
+async def test_administrator_cannot_manage_access_for_a_foreign_organization_member(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient], permission_solution: tuple[Solution, User, User]
+) -> None:
+    """Reject foreign target members even when the caller can administer the Solution."""
+
+    # Arrange
+    solution, member, foreign_owner = permission_solution
+    revision_id = str(solution.deployed_revision_id)
+    access_url = f"/api/v1/solutions/{solution.id}/members/{foreign_owner.id}/access"
+    client = clients[1]
+    local_access = await client.get(f"/api/v1/solutions/{solution.id}/members/{member.id}/access")
+    assert local_access.status_code == 200
+    assert local_access.json() == {"role": None, "revision_id": revision_id}
+    async with session_scope() as session:
+        assignment = await session.get(SolutionMemberAccess, (foreign_owner.id, solution.id))
+        assert assignment is None
+
+    # Act
+    access = await client.get(access_url)
+    update = await client.put(access_url, json={"role": "approver", "revision_id": revision_id})
+
+    # Assert
+    for response in (access, update):
+        assert response.status_code == 403
+        assert response.json() == {"detail": "Access required"}
+    async with session_scope() as session:
+        assignment = await session.get(SolutionMemberAccess, (foreign_owner.id, solution.id))
+        assert assignment is None
+
+
+async def test_stale_revision_cannot_change_member_role_or_audit_history(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], permission_solution: tuple[Solution, User, User]
+) -> None:
+    """Reject an otherwise-valid role change reviewed against an outdated catalog."""
+
+    # Arrange
+    solution, member, _foreign_owner = permission_solution
+    stale_revision_id = uuid4()
+    assert stale_revision_id != solution.deployed_revision_id
+    async with session_scope() as session:
+        assignment = SolutionMemberAccess(
+            role="read",
+            user_id=member.id,
+            created_id=users[2].id,
+            updated_id=users[2].id,
+            solution_id=solution.id,
+            organization_id=solution.organization_id,
+        )
+        session.add(assignment)
+        await session.commit()
+        created_at = assignment.created_at
+        updated_at = assignment.updated_at
+
+    # Act
+    response = await clients[1].put(
+        f"/api/v1/solutions/{solution.id}/members/{member.id}/access", json={"role": "approver", "revision_id": str(stale_revision_id)}
+    )
+
+    # Assert
+    assert response.status_code == 409
+    assert response.json() == {"detail": "Permission catalog changed; reload before saving"}
+    async with session_scope() as session:
+        saved_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
+        assert saved_access is not None
+        assert saved_access.role == "read"
+        assert saved_access.created_id == users[2].id
+        assert saved_access.updated_id == users[2].id
+        assert saved_access.created_at == created_at
+        assert saved_access.updated_at == updated_at
 
 
 async def test_administrator_can_assign_declared_role_and_explicitly_disable_member_access(

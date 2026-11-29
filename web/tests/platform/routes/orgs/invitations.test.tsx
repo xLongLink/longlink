@@ -4,9 +4,125 @@ import { act } from 'react';
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
+import { ApiBoundary, ApiProvider } from '@/components/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import InvitationsSection from '@/platform/routes/orgs/invitations';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+it('reports a failed post-revocation refresh without trapping the list busy and recovers on the next refresh', async () => {
+    // Arrange
+    const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
+    const invitations = [
+        {
+            id: '00000000-0000-4000-8000-000000000003',
+            email: 'first@example.com',
+            role: 'read',
+            created_at: '2026-01-01T00:00:00Z'
+        },
+        {
+            id: '00000000-0000-4000-8000-000000000004',
+            email: 'second@example.com',
+            role: 'read',
+            created_at: '2026-01-01T00:00:00Z'
+        }
+    ];
+    const requests: string[] = [];
+    let reads = 0;
+    let finishRefresh: (response: Response) => void = () => {};
+    const refresh = new Promise<Response>((resolve) => {
+        finishRefresh = resolve;
+    });
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        const path = new URL(request.url).pathname;
+        requests.push(`${request.method} ${path}`);
+
+        if (request.method === 'GET' && path === `${base}/invitations`) {
+            reads++;
+            if (reads === 1) return Response.json(invitations);
+            if (reads === 2) return refresh;
+            return Response.json([]);
+        }
+        if (
+            request.method === 'DELETE' &&
+            invitations.some((invitation) => path === `${base}/invitations/${invitation.id}`)
+        ) {
+            return new Response(null, { status: 204 });
+        }
+        throw new Error(`Unexpected request: ${request.method} ${path}`);
+    });
+
+    try {
+        await withMounted(
+            <ApiProvider platformSession={false}>
+                <ApiBoundary>
+                    <InvitationsSection base={base} role="owner" />
+                </ApiBoundary>
+            </ApiProvider>,
+            async (output) => {
+                await vi.waitFor(() => expect(output.textContent).toContain('first@example.com'));
+                const buttons = Array.from(output.querySelectorAll('button')).filter(
+                    (button) => button.textContent === 'Revoke'
+                );
+                expect(buttons).toHaveLength(2);
+                const [first, second] = buttons;
+
+                // Act
+                await act(async () => first.click());
+
+                // Assert
+                await vi.waitFor(() => expect(reads).toBe(2));
+                expect(first.disabled).toBe(true);
+                expect(second.disabled).toBe(true);
+
+                // Act
+                await act(async () =>
+                    finishRefresh(Response.json({ detail: 'Invitation list unavailable' }, { status: 503 }))
+                );
+
+                // Assert
+                await vi.waitFor(() =>
+                    expect(output.querySelector('[data-sonner-toast]')?.textContent).toContain(
+                        'Invitation list unavailable'
+                    )
+                );
+                await vi.waitFor(() => expect(first.disabled).toBe(false));
+                expect(second.disabled).toBe(false);
+                expect(first.hasAttribute('aria-busy')).toBe(false);
+                expect(output.querySelector('[role="status"]')?.textContent).toBe('');
+                expect(output.textContent).toContain('first@example.com');
+                expect(output.textContent).toContain('second@example.com');
+                expect(output.textContent).not.toContain('Unable to load this page.');
+                expect(requests).toEqual([
+                    `GET ${base}/invitations`,
+                    `DELETE ${base}/invitations/${invitations[0].id}`,
+                    `GET ${base}/invitations`
+                ]);
+
+                // Act
+                await act(async () => second.click());
+
+                // Assert
+                await vi.waitFor(() => expect(output.textContent).toContain('No data'));
+                expect(output.textContent).not.toContain('first@example.com');
+                expect(output.textContent).not.toContain('second@example.com');
+                expect(output.querySelector('[aria-busy="true"]')).toBeNull();
+                expect(output.querySelector('[role="status"]')?.textContent).toBe('');
+                expect(requests).toEqual([
+                    `GET ${base}/invitations`,
+                    `DELETE ${base}/invitations/${invitations[0].id}`,
+                    `GET ${base}/invitations`,
+                    `DELETE ${base}/invitations/${invitations[1].id}`,
+                    `GET ${base}/invitations`
+                ]);
+                expect(output.querySelectorAll('[data-sonner-toast][data-type="error"]')).toHaveLength(1);
+            }
+        );
+    } finally {
+        finishRefresh(Response.json([]));
+        transport.mockRestore();
+    }
+});
 
 it('guards revocation through deletion and refresh, reports failure, and permits retry', async () => {
     // Arrange

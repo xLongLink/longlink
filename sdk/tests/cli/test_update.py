@@ -22,7 +22,15 @@ def test_instruction_update_preserves_project_owned_content(tmp_path: Path, monk
     assert instructions.read_text(encoding="utf-8") == "Before\n<!-- LONGLINK:START -->new<!-- LONGLINK:END -->\nAfter\n"
 
 
-@pytest.mark.parametrize("content", ["Unmanaged instructions", "<!-- LONGLINK:END --><!-- LONGLINK:START -->"])
+@pytest.mark.parametrize(
+    "content",
+    [
+        pytest.param("Unmanaged instructions", id="missing"),
+        pytest.param("<!-- LONGLINK:END --><!-- LONGLINK:START -->", id="reversed"),
+        pytest.param("<!-- LONGLINK:START --><!-- LONGLINK:START --><!-- LONGLINK:END -->", id="duplicate-start"),
+        pytest.param("<!-- LONGLINK:START --><!-- LONGLINK:END --><!-- LONGLINK:END -->", id="duplicate-end"),
+    ],
+)
 def test_invalid_instruction_markers_leave_file_unchanged(tmp_path: Path, content: str) -> None:
     """Reject ambiguous ownership without destroying handwritten instructions."""
 

@@ -11,7 +11,10 @@ from longlink.cli.main import main
 from uvicorn.supervisors import basereload
 
 
-def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+@pytest.mark.parametrize("interrupted", [pytest.param(False, id="normal"), pytest.param(True, id="keyboard-interrupt")])
+def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, interrupted: bool
+) -> None:
     """Keep an OS-selected port reserved throughout reload supervision and release it afterward."""
 
     # Arrange
@@ -27,6 +30,10 @@ def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(monke
         assert selected.getsockname()[1] > 0
         with socket.socket() as competitor, pytest.raises(OSError, check=lambda error: error.errno == errno.EADDRINUSE):
             competitor.bind(selected.getsockname())
+
+        # Interrupt only after verifying that the supervisor retains the bound socket.
+        if interrupted:
+            raise KeyboardInterrupt
 
     monkeypatch.setattr(dev.ChangeReload, "run", run)
 
