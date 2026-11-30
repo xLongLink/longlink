@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
+import { act } from 'react';
 import { it, expect, vi, beforeAll } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { commandSchema, type ViewReply } from '@/views/protocol';
+import { commandSchema, type ViewReply, type MenuNavigationMessage, type UrlStateMessage } from '@/views/protocol';
 
 // Finish cold module loading before any test can replace the session or reset the module cache.
 beforeAll(async () => {
@@ -326,7 +327,7 @@ it('renders file bytes inside the View and releases them with authored effects o
 });
 
 /** Admits real authored source and restores the sandbox-owned document after each regression. */
-async function initializeRuntime(source: string) {
+async function initializeRuntime(source: string, hash = '') {
     vi.resetModules();
     const previousSession = window.__VIEW_SESSION__;
     const previousTheme = document.documentElement.getAttribute('data-theme');
@@ -342,6 +343,7 @@ async function initializeRuntime(source: string) {
             ports: [channel.port1],
             data: {
                 source,
+                hash,
                 session: 'appearance-test-session',
                 params: {},
                 navigationBaseUrl: 'https://platform.example/',
@@ -353,7 +355,13 @@ async function initializeRuntime(source: string) {
     return {
         mount,
         channel,
-        send(data: ViewReply | { type: 'appearance'; appearance: { theme: string } }) {
+        send(
+            data:
+                | ViewReply
+                | MenuNavigationMessage
+                | UrlStateMessage
+                | { type: 'appearance'; appearance: { theme: string } }
+        ) {
             channel.port1.onmessage?.call(channel.port1, new MessageEvent('message', { data }));
         },
         close() {
@@ -526,6 +534,314 @@ it('loads tab data locally without hiding the View shell and reuses it on return
         expect(runtime.mount.querySelector('[role="status"]')).toBeNull();
         expect(heading.checkVisibility()).toBe(true);
         expect(navigation.checkVisibility()).toBe(true);
+    } finally {
+        runtime.close();
+    }
+});
+
+it('restores independent tab groups and follows history without losing authored drafts', async () => {
+    // Arrange
+    const runtime = await initializeRuntime(
+        `export default function View() {
+        const items = [
+            { value: 'overview', label: 'Overview', content: 'Overview panel' },
+            { value: 'history', label: 'History', content: 'History panel' },
+            { value: 'blocked', label: 'Blocked', disabled: true, content: 'Blocked panel' }
+        ];
+        return <><input aria-label="Draft" defaultValue="Unsaved" />
+            <Tabs id="orders" defaultValue="history" items={items} />
+            <Tabs id="billing" items={items} /></>;
+    }`
+    );
+    const commands: unknown[] = [];
+    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+        if (commandSchema.parse(event.data).type === 'url-select') commands.push(event.data);
+    };
+
+    try {
+        await vi.waitFor(() => expect(runtime.mount.querySelectorAll('[role="tabpanel"]')).toHaveLength(2));
+        runtime.send({ type: 'url-state', keys: ['orders', 'billing'], search: 'orders=overview&billing=history' });
+        await vi.waitFor(() =>
+            expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('Overview panel')
+        );
+        const groups = runtime.mount.querySelectorAll('[data-slot="tabs"]');
+        const input = runtime.mount.querySelector('input');
+        const history = groups[0]?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[1];
+        if (!input || !history) throw new Error('Expected authored tabs and draft');
+        expect(groups[0]?.textContent).toContain('Overview panel');
+        expect(groups[1]?.textContent).toContain('History panel');
+        const user = userEvent.setup();
+        await user.type(input, ' draft');
+
+        // Act
+        await user.click(history);
+
+        // Assert
+        await vi.waitFor(() => expect(commands).toEqual([{ type: 'url-select', key: 'orders', value: null }]));
+        expect(history.getAttribute('aria-selected')).toBe('true');
+        runtime.send({ type: 'url-state', keys: ['orders', 'billing'], search: 'orders=overview&billing=history' });
+        await vi.waitFor(() => expect(groups[0]?.textContent).toContain('Overview panel'));
+        expect(groups[1]?.textContent).toContain('History panel');
+        runtime.send({ type: 'url-state', keys: ['orders', 'billing'], search: 'orders=blocked&billing=unknown' });
+        await vi.waitFor(() => {
+            expect(groups[0]?.textContent).toContain('History panel');
+            expect(groups[1]?.textContent).toContain('Overview panel');
+        });
+        runtime.send({ type: 'url-state', keys: ['orders', 'billing'], search: '' });
+        await vi.waitFor(() => expect(groups[0]?.textContent).toContain('History panel'));
+        expect(runtime.mount.querySelector('input')).toBe(input);
+        expect(input.value).toBe('Unsaved draft');
+        expect(commands).toHaveLength(1);
+    } finally {
+        runtime.close();
+    }
+});
+
+it('restores host menu fragments and selects optimistically without navigating the sandbox', async () => {
+    // Arrange
+    const sandboxUrl = window.location.href;
+    const runtime = await initializeRuntime(
+        `export default function View() {
+            return <><input aria-label="Draft" defaultValue="Keep this" />
+                <Menu sections={[{ title: 'Settings', entries: [
+                    { kind: 'item', label: 'General', content: <p>General settings</p> },
+                    { kind: 'item', label: 'Approvals', content: <p>Approval settings</p> }
+                ]}]} /></>;
+        }`,
+        '#approvals'
+    );
+    const commands: unknown[] = [];
+    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+        const command = commandSchema.parse(event.data);
+        if (command.type === 'menu') commands.push(command);
+    };
+
+    try {
+        await vi.waitFor(() => expect(runtime.mount.textContent).toContain('Approval settings'));
+        const draft = runtime.mount.querySelector('input');
+        const general = runtime.mount.querySelector('a[href="#general"]');
+        if (!draft || !general) throw new Error('Expected settings menu and draft');
+        draft.value = 'Unsaved draft';
+
+        // Act
+        await userEvent.setup().click(general);
+
+        // Assert
+        expect(runtime.mount.textContent).toContain('General settings');
+        await vi.waitFor(() => expect(commands).toEqual([{ type: 'menu', slug: 'general' }]));
+        expect(window.location.href).toBe(sandboxUrl);
+        runtime.send({ type: 'menu', hash: '#approvals' });
+        await vi.waitFor(() => expect(runtime.mount.textContent).toContain('Approval settings'));
+        runtime.send({ type: 'menu', hash: '#unknown' });
+        await vi.waitFor(() => expect(runtime.mount.textContent).toContain('General settings'));
+        runtime.send({ type: 'menu', hash: '' });
+        await vi.waitFor(() => expect(runtime.mount.textContent).toContain('General settings'));
+        expect(runtime.mount.querySelector('input')).toBe(draft);
+        expect(draft.value).toBe('Unsaved draft');
+        expect(commands).toHaveLength(1);
+        expect(window.location.href).toBe(sandboxUrl);
+    } finally {
+        runtime.close();
+    }
+});
+
+it('restores ID-keyed filters and tabs without losing drafts or controlled ownership', async () => {
+    // Arrange
+    const runtime = await initializeRuntime(`export default function View() {
+        const [query, setQuery] = useState(createFilterQuery());
+        const [reason, setReason] = useState('');
+        return <><input aria-label="Draft" defaultValue="Unsaved" />
+            <Tabs id="section" items={[
+                { value: 'overview', label: 'Overview', content: 'Overview panel' },
+                { value: 'activity', label: 'Activity', content: 'Activity panel' }
+            ]} />
+            <Filters id="inventory" fields={[{ id: 'city', label: 'City' }]}
+                query={query} onQueryChange={(next, details) => { setQuery(next); setReason(details.reason); }} />
+            <output>{JSON.stringify({ query, reason })}</output></>;
+    }`);
+    const commands: unknown[] = [];
+    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => commands.push(commandSchema.parse(event.data));
+    const nested = {
+        id: 'root',
+        type: 'group',
+        combinator: 'or',
+        rules: [
+            { id: 'a', type: 'rule', path: ['city'], operator: 'contains', value: 'Rome', negated: true },
+            {
+                id: 'nested',
+                type: 'group',
+                combinator: 'and',
+                rules: [{ id: 'b', type: 'rule', path: ['city'], operator: '', value: ['Paris', 'Berlin'] }]
+            }
+        ]
+    };
+    const restoredSearch = new URLSearchParams({ section: 'activity', inventory: JSON.stringify(nested) }).toString();
+
+    try {
+        await vi.waitFor(() =>
+            expect(commands).toContainEqual({ type: 'url-subscribe', keys: ['section', 'inventory'] })
+        );
+        const draft = runtime.mount.querySelector('input');
+        if (!draft) throw new Error('Expected draft');
+        draft.value = 'Keep this';
+
+        // Act
+        runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: restoredSearch });
+
+        // Assert
+        await vi.waitFor(() => {
+            expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('Activity panel');
+            expect(JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '{}')).toEqual({
+                query: nested,
+                reason: 'restore'
+            });
+        });
+        const overview = runtime.mount.querySelector<HTMLButtonElement>('[role="tab"]');
+        if (!overview) throw new Error('Expected overview');
+        await userEvent.setup().click(overview);
+        await vi.waitFor(() => expect(commands).toContainEqual({ type: 'url-select', key: 'section', value: null }));
+        runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: '' });
+        await vi.waitFor(() => {
+            const state = JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '{}') as {
+                query: { rules: unknown[] };
+            };
+            expect(state.query.rules).toEqual([]);
+        });
+        runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: restoredSearch });
+        await vi.waitFor(() => expect(runtime.mount.querySelector('output')?.textContent).toContain('Rome'));
+        runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: 'inventory=%7Binvalid' });
+        await vi.waitFor(() => {
+            const state = JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '{}') as {
+                query: { rules: unknown[] };
+            };
+            expect(state.query.rules).toEqual([]);
+        });
+        expect(runtime.mount.querySelector('input')).toBe(draft);
+        expect(draft.value).toBe('Keep this');
+        expect(commands.filter((command) => (command as { type: string }).type === 'url-select')).toHaveLength(1);
+    } finally {
+        runtime.close();
+    }
+});
+
+it.each(['', 'section=history'])(
+    'keeps controlled tab ownership and reports restored selections once for %s',
+    async (search) => {
+        // Arrange
+        const runtime = await initializeRuntime(
+            `export default function View() {
+        const [value, setValue] = useState('${search ? 'overview' : 'history'}');
+        const [changes, setChanges] = useState(0);
+        return <><output>{changes}</output><Tabs id="section" value={value} onValueChange={next => {
+            setChanges(count => count + 1);
+            setValue(next);
+        }} items={[
+            { value: 'overview', label: 'Overview', content: 'Overview panel' },
+            { value: 'history', label: 'History', content: 'History panel' }
+        ]} /></>;
+    }`
+        );
+
+        try {
+            await vi.waitFor(() => expect(runtime.mount.querySelector('[role="tab"]')).not.toBeNull());
+            runtime.send({ type: 'url-state', keys: ['section'], search });
+            await vi.waitFor(() =>
+                expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('History panel')
+            );
+            await vi.waitFor(() => expect(runtime.mount.querySelector('output')?.textContent).toBe(search ? '1' : '0'));
+            const overview = runtime.mount.querySelector<HTMLButtonElement>('[role="tab"]');
+            if (!overview) throw new Error('Expected overview tab');
+
+            // Act
+            await userEvent.setup().click(overview);
+            runtime.send({ type: 'url-state', keys: ['section'], search: '' });
+
+            // Assert
+            await vi.waitFor(() =>
+                expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('Overview panel')
+            );
+            expect(runtime.mount.querySelector('output')?.textContent).toBe(search ? '2' : '1');
+            runtime.send({ type: 'url-state', keys: ['section'], search: 'section=history' });
+            await vi.waitFor(() =>
+                expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('History panel')
+            );
+            expect(runtime.mount.querySelector('output')?.textContent).toBe(search ? '3' : '2');
+        } finally {
+            runtime.close();
+        }
+    }
+);
+
+it('restores controlled tabs only when their ready URL key changes, including ID changes and removal', async () => {
+    // Arrange
+    const runtime = await initializeRuntime(`export default function View() {
+        const [id, setId] = useState('section');
+        const [changes, setChanges] = useState([]);
+        return <><output>{JSON.stringify(changes)}</output>
+            <button onClick={() => setId('billing')}>Switch group</button>
+            <Tabs id={id} value="history" onValueChange={next => setChanges(values => [...values, next])}
+                items={[
+                    { value: 'overview', label: 'Overview', content: 'Overview panel' },
+                    { value: 'history', label: 'History', content: 'History panel' }
+                ]} /></>;
+    }`);
+    const commands: unknown[] = [];
+    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => commands.push(commandSchema.parse(event.data));
+    const changes = () => JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '[]');
+
+    try {
+        await vi.waitFor(() => expect(commands).toContainEqual({ type: 'url-subscribe', keys: ['section'] }));
+
+        // Act
+        await act(async () => {
+            runtime.send({ type: 'url-state', keys: ['inventory'], search: 'section=overview' });
+        });
+        expect(changes()).toEqual([]);
+        await act(async () => {
+            runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: '' });
+        });
+        expect(changes()).toEqual([]);
+        const overview = runtime.mount.querySelector<HTMLButtonElement>('[role="tab"]');
+        if (!overview) throw new Error('Expected overview tab');
+        await userEvent.setup().click(overview);
+        await act(async () => {
+            runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: '' });
+        });
+
+        // Assert
+        await vi.waitFor(() => expect(changes()).toEqual(['overview']));
+        expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('History panel');
+        await act(async () => {
+            runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: 'inventory=changed' });
+        });
+        await vi.waitFor(() => expect(commands).toContainEqual({ type: 'url-select', key: 'section', value: null }));
+        expect(changes()).toEqual(['overview']);
+
+        // Act
+        runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: 'section=overview' });
+        await vi.waitFor(() => expect(changes()).toEqual(['overview', 'overview']));
+        await act(async () => {
+            runtime.send({
+                type: 'url-state',
+                keys: ['section', 'inventory'],
+                search: 'section=overview&inventory=changed'
+            });
+        });
+        const switchGroup = runtime.mount.querySelector('button');
+        if (!switchGroup) throw new Error('Expected group switch');
+        await userEvent.setup().click(switchGroup);
+        await vi.waitFor(() => expect(commands).toContainEqual({ type: 'url-subscribe', keys: ['billing'] }));
+        runtime.send({ type: 'url-state', keys: ['billing'], search: '' });
+
+        // Assert
+        await vi.waitFor(() => expect(runtime.mount.querySelector('[data-slot="tabs"]')?.id).toBe('billing'));
+        expect(changes()).toEqual(['overview', 'overview']);
+        await act(async () => {
+            runtime.send({ type: 'url-state', keys: ['billing'], search: 'billing=history' });
+        });
+        runtime.send({ type: 'url-state', keys: ['billing'], search: '' });
+        await vi.waitFor(() => expect(changes()).toEqual(['overview', 'overview', 'overview']));
+        expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('History panel');
     } finally {
         runtime.close();
     }

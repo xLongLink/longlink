@@ -16,5 +16,5 @@ app.include_view(
 )
 app.include_view("list.jsx", label="List", icon="list")
 app.include_view("maps.jsx", label="Maps", icon="map", width="wide")
-app.include_view("tasks.jsx", label="Tasks", icon="list-todo")
+app.include_view("items.jsx", label="Items", icon="list-todo")
 app.include_view("settings.jsx", label="Settings", icon="settings")
