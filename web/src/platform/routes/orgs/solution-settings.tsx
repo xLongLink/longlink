@@ -193,9 +193,7 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                     </TableBody>
                 </Table>
             </Stack>
-            {selected?.kind === 'create' && (
-                <CreateSolution organizationId={organization.id} onSuccess={onSuccess} onClose={closeSelected} />
-            )}
+            {selected?.kind === 'create' && <CreateSolution organizationId={organization.id} onClose={closeSelected} />}
             {selected?.kind === 'permissions' && (
                 <SolutionPermissionsDialog
                     solutionId={selected.id}

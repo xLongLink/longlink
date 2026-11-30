@@ -5,6 +5,7 @@ import { Input } from '@/components/shadcn/input';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { Button } from '@/components/shadcn/button';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { Link } from '@/components/longlink/action/link';
 import { Stack } from '@/components/longlink/layout/stack';
 import { Dialog } from '@/components/longlink/layout/dialog';
@@ -17,21 +18,14 @@ const organizationSchema = zOrganizationCreate.extend({
     name: z.string().trim().min(1, 'Please complete this field.').pipe(zOrganizationCreate.shape.name)
 });
 
-/** Notifies the parent after a successful organization creation request. */
-export default function CreateOrganization({
-    onSuccess,
-    onClose
-}: {
-    onClose: () => void;
-    onSuccess: () => Promise<void>;
-}) {
+export default function CreateOrganization({ onClose }: { onClose: () => void }) {
+    const client = useQueryClient();
     const form = useForm({ resolver: zodResolver(organizationSchema), defaultValues: { name: '' } });
 
-    /** Creates the organization before awaiting the parent's success workflow. */
     async function createOrganization(data: z.output<typeof organizationSchema>) {
-        // Let the parent handle the successful creation.
         await api.post('/api/v1/organizations', { json: data });
-        await onSuccess();
+        await client.invalidateQueries({ queryKey: ['api', '/api/v1/me/organizations'], exact: true });
+        onClose();
     }
 
     const submit = useSubmit(createOrganization, {

@@ -1,11 +1,15 @@
 // @vitest-environment happy-dom
+import { z } from 'zod';
 import { act } from 'react';
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
+import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
+import { QueryClient, QueryClientProvider, QueryObserver } from '@tanstack/react-query';
 
 it('validates and retries organization creation without losing the name', async () => {
+    // Arrange
     const writes: unknown[] = [];
     const complete = vi.fn(async () => {});
     const user = userEvent.setup();
@@ -21,16 +25,17 @@ it('validates and retries organization creation without losing the name', async 
     });
 
     try {
-        await withMounted(<CreateOrganization onClose={() => undefined} onSuccess={complete} />, async () => {
+        await withMounted(<CreateOrganization onClose={complete} />, async () => {
             const dialog = document.querySelector('[role="dialog"]');
 
             const input = dialog?.querySelector<HTMLInputElement>('input[name="name"]');
             const submit = dialog?.querySelector<HTMLButtonElement>('form button[type="submit"]');
             if (!input || !submit) throw new Error('Expected organization form and submit button');
 
-            // Submission must validate before issuing any write.
+            // Act
             await act(async () => user.click(submit));
 
+            // Assert
             expect(dialog?.querySelector('[role="alert"]')?.textContent).toBe('Please complete this field.');
             expect(writes).toEqual([]);
             expect(complete).not.toHaveBeenCalled();
@@ -51,61 +56,79 @@ it('validates and retries organization creation without losing the name', async 
     }
 });
 
-it('keeps submission pending until the request and parent success workflow finish', async () => {
+it('keeps submission pending until the request and memberships refresh finish', async () => {
     // Arrange
     let finishRequest: (response: Response) => void = () => undefined;
-    let finishSuccess: () => void = () => undefined;
+    let finishRefresh: (response: Response) => void = () => undefined;
     const response = new Promise<Response>((resolve) => {
         finishRequest = resolve;
     });
-    const success = new Promise<void>((resolve) => {
-        finishSuccess = resolve;
+    const refresh = new Promise<Response>((resolve) => {
+        finishRefresh = resolve;
     });
-    const complete = vi.fn(async () => {
-        await success;
+    const path = '/api/v1/me/organizations';
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+    client.setQueryData(['api', path], []);
+    const observer = new QueryObserver(client, {
+        ...apiQueryOptions(path, z.array(z.unknown())),
+        refetchOnMount: false
     });
+    const unsubscribe = observer.subscribe(() => undefined);
     const close = vi.fn();
     const user = userEvent.setup();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => response);
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        if (request.method === 'POST' && new URL(request.url).pathname === '/api/v1/organizations') return response;
+        if (request.method === 'GET' && new URL(request.url).pathname === path) return refresh;
+        throw new Error(`Unexpected request: ${request.method} ${request.url}`);
+    });
 
     try {
-        await withMounted(<CreateOrganization onClose={close} onSuccess={complete} />, async () => {
-            const dialog = document.querySelector('[role="dialog"]');
-            const input = dialog?.querySelector<HTMLInputElement>('input[name="name"]');
-            const submit = dialog?.querySelector<HTMLButtonElement>('form button[type="submit"]');
-            const fieldset = dialog?.querySelector('fieldset');
-            if (!input || !submit || !fieldset) throw new Error('Expected the organization form');
+        await withMounted(
+            <QueryClientProvider client={client}>
+                <CreateOrganization onClose={close} />
+            </QueryClientProvider>,
+            async () => {
+                const dialog = document.querySelector('[role="dialog"]');
+                const input = dialog?.querySelector<HTMLInputElement>('input[name="name"]');
+                const submit = dialog?.querySelector<HTMLButtonElement>('form button[type="submit"]');
+                const fieldset = dialog?.querySelector('fieldset');
+                if (!input || !submit || !fieldset) throw new Error('Expected the organization form');
 
-            // Act
-            await act(async () => user.type(input, 'Operations'));
-            await act(async () => user.click(submit));
+                // Act
+                await act(async () => user.type(input, 'Operations'));
+                await act(async () => user.click(submit));
 
-            // Assert
-            expect(transport).toHaveBeenCalledOnce();
-            expect(complete).not.toHaveBeenCalled();
-            expect(fieldset.disabled).toBe(true);
+                // Assert
+                expect(transport).toHaveBeenCalledOnce();
+                expect(close).not.toHaveBeenCalled();
+                expect(fieldset.disabled).toBe(true);
 
-            // Act
-            await act(async () => finishRequest(new Response(null, { status: 204 })));
-            await vi.waitFor(() => expect(complete).toHaveBeenCalledOnce());
-            await act(async () => user.click(submit));
+                // Act
+                await act(async () => finishRequest(new Response(null, { status: 204 })));
+                await vi.waitFor(() => expect(observer.getCurrentResult().isFetching).toBe(true));
+                await act(async () => user.click(submit));
 
-            // Assert
-            expect(fieldset.disabled).toBe(true);
-            expect(input.value).toBe('Operations');
-            expect(transport).toHaveBeenCalledOnce();
-            expect(close).not.toHaveBeenCalled();
+                // Assert
+                expect(fieldset.disabled).toBe(true);
+                expect(input.value).toBe('Operations');
+                expect(transport).toHaveBeenCalledTimes(2);
+                expect(close).not.toHaveBeenCalled();
 
-            // Act
-            await act(async () => finishSuccess());
+                // Act
+                await act(async () => finishRefresh(Response.json([{ id: 'created' }])));
 
-            // Assert
-            await vi.waitFor(() => expect(fieldset.disabled).toBe(false));
-            expect(close).not.toHaveBeenCalled();
-        });
+                // Assert
+                await vi.waitFor(() => expect(fieldset.disabled).toBe(false));
+                expect(close).toHaveBeenCalledOnce();
+                expect(client.getQueryData(['api', path])).toEqual([{ id: 'created' }]);
+            }
+        );
     } finally {
         finishRequest(new Response(null, { status: 204 }));
-        finishSuccess();
+        finishRefresh(Response.json([]));
+        unsubscribe();
+        client.clear();
         transport.mockRestore();
     }
 });

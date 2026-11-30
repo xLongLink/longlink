@@ -42,7 +42,6 @@ longlink = { path = "../sdk", editable = true }
 
 [project.optional-dependencies]
 dev = [
-    'jsonschema>=4.26.0',
     'ty>=0.0.69',
     'ruff>=0.16.2',
     'pytest>=9.0.3',

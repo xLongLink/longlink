@@ -11,7 +11,7 @@ import viewCatalog from '../../../../../../../sdk/longlink/.static/jsx/component
 import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/longlink/display/table';
 
-type ViewProperty = { name: string; type: string; description?: string; default?: unknown };
+type ViewProperty = { name: string; type: string; default?: unknown };
 
 type ViewExample = { title: string; code: string; preview: ReactNode };
 

@@ -11,7 +11,6 @@
         "lint": "vp lint",
         "typecheck": "tsc -b",
         "build:api": "vp run typecheck && react-router build --mode api",
-        "build:api:bundle": "react-router build --mode api",
         "build:sdk": "vp run build:views && vp run typecheck && react-router build --mode sdk",
         "build:sdk:bundle": "vp run build:views && react-router build --mode sdk",
         "export:platform-api": "uv --directory ../api run --env-file .env.sample python -m scripts.openapi",

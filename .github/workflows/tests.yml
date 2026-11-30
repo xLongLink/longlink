@@ -185,10 +185,6 @@ jobs:
                   uv run --locked ruff check .
                   uv run --locked ruff check --config longlink/.static/new/pyproject.toml longlink/.static/new
 
-            - name: Verify Docker daemon
-              if: matrix.python-version == '3.14.6'
-              run: docker info
-
             - name: Run tests
               working-directory: sdk
               run: uv run --locked pytest tests --cov --cov-report=term-missing

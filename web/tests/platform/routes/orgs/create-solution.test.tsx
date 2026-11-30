@@ -1,11 +1,14 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { z } from 'zod';
 import { act } from 'react';
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
+import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
+import { QueryClient, QueryClientProvider, QueryObserver } from '@tanstack/react-query';
 
 it('gates creation on inspection and validation, retaining configuration through Back and a failed submission', async () => {
     // Arrange
@@ -14,6 +17,18 @@ it('gates creation on inspection and validation, retaining configuration through
     const image = 'ghcr.io/xlonglink/sample:latest';
     const metadata = { image, description: 'Sample Solution', environments: [{ name: 'API_KEY', required: true }] };
     const submissions: unknown[] = [];
+    const path = '/api/v1/organizations/organization/solutions';
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+    client.setQueryData(['api', path], []);
+    const observer = new QueryObserver(client, {
+        ...apiQueryOptions(path, z.array(z.unknown())),
+        refetchOnMount: false
+    });
+    const unsubscribe = observer.subscribe(() => undefined);
+    let finishRefresh: (response: Response) => void = () => undefined;
+    const refresh = new Promise<Response>((resolve) => {
+        finishRefresh = resolve;
+    });
     let resolveInspection: (response: Response) => void = () => undefined;
 
     const inspectionResponse = new Promise<Response>((resolve) => {
@@ -23,6 +38,7 @@ it('gates creation on inspection and validation, retaining configuration through
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         requests.push(request);
+        if (request.method === 'GET' && new URL(request.url).pathname === path) return refresh;
 
         if (request.method === 'GET' && new URL(request.url).pathname === '/api/v1/organizations/organization/image') {
             return inspectionResponse;
@@ -43,13 +59,9 @@ it('gates creation on inspection and validation, retaining configuration through
 
     try {
         await withMounted(
-            <CreateSolution
-                organizationId="organization"
-                onSuccess={() => {
-                    completions.push('created');
-                }}
-                onClose={() => undefined}
-            />,
+            <QueryClientProvider client={client}>
+                <CreateSolution organizationId="organization" onClose={() => completions.push('created')} />
+            </QueryClientProvider>,
             async () => {
                 const events = userEvent.setup();
                 const dialog = document.querySelector('[role="dialog"]');
@@ -141,12 +153,20 @@ it('gates creation on inspection and validation, retaining configuration through
                     { image, name: 'Sample', description: 'Approvals dashboard', envs: { API_KEY: 'fixture-api-key' } }
                 ]);
                 await act(async () => events.click(retry));
+                await vi.waitFor(() => expect(observer.getCurrentResult().isFetching).toBe(true));
+                expect(completions).toEqual([]);
+                expect(dialog?.querySelector('fieldset')?.disabled).toBe(true);
+                await act(async () => finishRefresh(Response.json([{ id: 'created' }])));
                 await vi.waitFor(() => expect(completions).toEqual(['created']));
+                expect(client.getQueryData(['api', path])).toEqual([{ id: 'created' }]);
                 expect(submissions).toHaveLength(2);
             }
         );
     } finally {
         resolveInspection(Response.json(metadata));
+        finishRefresh(Response.json([]));
+        unsubscribe();
+        client.clear();
         transport.mockRestore();
     }
 });
@@ -156,7 +176,7 @@ it('reports failed inspection and allows retrying the same image without losing 
     const image = 'ghcr.io/xlonglink/sample:latest';
     const responses: Array<(response: Response) => void> = [];
     const reportError = vi.fn();
-    const onSuccess = vi.fn();
+    const onClose = vi.fn();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
 
@@ -171,7 +191,7 @@ it('reports failed inspection and allows retrying the same image without losing 
     try {
         await withMounted(
             <ApiErrorContext value={reportError}>
-                <CreateSolution organizationId="organization" onSuccess={onSuccess} onClose={() => undefined} />
+                <CreateSolution organizationId="organization" onClose={onClose} />
             </ApiErrorContext>,
             async () => {
                 const events = userEvent.setup();
@@ -200,7 +220,7 @@ it('reports failed inspection and allows retrying the same image without losing 
                 expect(input.value).toBe(image);
                 expect(inspect.disabled).toBe(false);
                 expect(dialog.querySelector('input[name="name"]')).toBeNull();
-                expect(onSuccess).not.toHaveBeenCalled();
+                expect(onClose).not.toHaveBeenCalled();
 
                 // Act
                 await act(async () => events.click(inspect));
@@ -219,7 +239,7 @@ it('reports failed inspection and allows retrying the same image without losing 
                     'Inspected draft'
                 );
                 expect(reportError).toHaveBeenCalledOnce();
-                expect(onSuccess).not.toHaveBeenCalled();
+                expect(onClose).not.toHaveBeenCalled();
             }
         );
     } finally {

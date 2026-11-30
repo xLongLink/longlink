@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Input } from '@/components/shadcn/input';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { Stack } from '@/components/longlink/layout/stack';
 import { Button } from '@/components/longlink/action/button';
 import { Dialog } from '@/components/longlink/layout/dialog';
@@ -14,15 +15,8 @@ import { IllustratedForm } from '@/platform/components/illustrated-form';
 import { Field, FieldError, FieldLabel } from '@/components/shadcn/field';
 
 /** Owns image inspection and configuration for one creation attempt. */
-export default function CreateSolution({
-    organizationId,
-    onSuccess,
-    onClose
-}: {
-    organizationId: string;
-    onClose: () => void;
-    onSuccess: () => void | Promise<void>;
-}) {
+export default function CreateSolution({ organizationId, onClose }: { organizationId: string; onClose: () => void }) {
+    const client = useQueryClient();
     const [stage, setStage] = useState<'image' | 'configure'>('image');
     const [inspection, setInspection] = useState<{
         source: string;
@@ -105,7 +99,11 @@ export default function CreateSolution({
             };
 
             await api.post(`/api/v1/organizations/${organizationId}/solutions`, { json });
-            await onSuccess();
+            await client.invalidateQueries({
+                queryKey: ['api', `/api/v1/organizations/${organizationId}/solutions`],
+                exact: true
+            });
+            onClose();
         },
         { onError: () => form.setError('root', { message: 'Could not create the Solution. Please try again.' }) }
     );

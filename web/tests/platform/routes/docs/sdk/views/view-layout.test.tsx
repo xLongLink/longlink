@@ -45,7 +45,7 @@ it('shows authored hook properties without copying them to an absent companion r
             name="useApi"
             relatedComponents={['MissingCompanion']}
             properties={[
-                { name: 'path', type: 'string', description: 'The Solution endpoint to query.' },
+                { name: 'path', type: 'string' },
                 { name: 'data', type: 'ViewData', default: [] }
             ]}
         >
