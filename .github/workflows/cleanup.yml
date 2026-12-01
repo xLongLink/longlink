@@ -2,8 +2,6 @@ name: cleanup
 
 on:
     workflow_dispatch:
-    schedule:
-        - cron: '0 */12 * * *'
 
 permissions:
     contents: write
@@ -15,6 +13,7 @@ concurrency:
 
 jobs:
     cleanup:
+        if: ${{ false }}
         runs-on: ubuntu-latest
         timeout-minutes: 60
         defaults:
