@@ -24,7 +24,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                component: [cloudnative-pg, knative, kourier]
+                component: [cloudnative-pg, knative-stack]
 
         permissions:
             contents: write

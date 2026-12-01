@@ -14,7 +14,7 @@ import urllib.request
 from typing import Any
 
 CHART = pathlib.Path("k8s/chart")
-COMPONENTS = ("cloudnative-pg", "knative", "kourier")
+COMPONENTS = ("cloudnative-pg", "knative-stack")
 MISSING = object()
 
 
@@ -60,23 +60,19 @@ def releases(repository: str) -> list[dict[str, Any]]:
 
 
 def registry(repository: str) -> tuple[str, dict[str, str]]:
-    """Resolve public registry authentication without Docker."""
-    # Validate the authority and repository before requesting registry credentials.
-    parsed = urllib.parse.urlsplit(f"//{repository}")
-    if parsed.netloc != parsed.hostname or parsed.query or parsed.fragment or repository != f"{parsed.netloc}{parsed.path}":
-        raise ValueError(f"Invalid image repository: {repository}")
-    if parsed.hostname == "ghcr.io":
-        host = parsed.hostname
-        name = parsed.path.removeprefix("/")
-    else:
-        if "." in parsed.netloc:
-            raise ValueError(f"Unsupported registry: {parsed.netloc}")
+    """Authenticate only the two supported public image repositories."""
+    if repository == "ghcr.io/cloudnative-pg/cloudnative-pg":
+        host = "ghcr.io"
+        name = "cloudnative-pg/cloudnative-pg"
+        service = "ghcr.io"
+        endpoint = "https://ghcr.io/token"
+    elif repository == "envoyproxy/envoy":
         host = "registry-1.docker.io"
-        name = repository
-    if not re.fullmatch(r"[a-z0-9]+(?:[._-][a-z0-9]+)*(?:/[a-z0-9]+(?:[._-][a-z0-9]+)*)+", name):
-        raise ValueError(f"Invalid image repository: {repository}")
-    service = "ghcr.io" if host == "ghcr.io" else "registry.docker.io"
-    endpoint = "https://ghcr.io/token" if host == "ghcr.io" else "https://auth.docker.io/token"
+        name = "envoyproxy/envoy"
+        service = "registry.docker.io"
+        endpoint = "https://auth.docker.io/token"
+    else:
+        raise ValueError(f"Unsupported image repository: {repository}")
     query = urllib.parse.urlencode({"service": service, "scope": f"repository:{name}:pull"})
     token = json.loads(download(f"{endpoint}?{query}"))["token"]
     return f"{host}/{name}", {"Authorization": f"Bearer {token}"}
@@ -209,9 +205,11 @@ def update_manifests(component: str, candidate: pathlib.Path) -> str:
     changed = []
     envoy_changes = []
     for local_path, upstream_filename in files.items():
-        base = documents(asset(repository, previous, upstream_filename))
+        baseline = asset(repository, previous, upstream_filename)
+        base = documents(baseline)
         local = documents((CHART / local_path).read_text())
-        remote = documents(asset(repository, latest, upstream_filename))
+        upstream = baseline if previous["tag_name"] == latest["tag_name"] else asset(repository, latest, upstream_filename)
+        remote = documents(upstream)
         pin_upstream(base, local, remote)
         # Version-only label changes must not restore intentionally omitted resources.
         for identity in base.keys() - local.keys():
@@ -244,7 +242,7 @@ def update_manifests(component: str, candidate: pathlib.Path) -> str:
     return "; ".join([report, *envoy_changes])
 
 
-def update_cnpg(candidate: pathlib.Path, *, check: bool) -> str:
+def update_cnpg(candidate: pathlib.Path) -> str:
     """Keep the official archive and matching operator image in sync."""
     index = yaml.safe_load(download("https://cloudnative-pg.github.io/charts/index.yaml"))
     stable = [
@@ -270,29 +268,28 @@ def update_cnpg(candidate: pathlib.Path, *, check: bool) -> str:
         raise ValueError("Expected an immutable CloudNativePG image override")
     (candidate / "Chart.yaml").write_text(dependency.sub(lambda match: match[1] + release["version"] + match[3], metadata))
     (candidate / "values.yaml").write_text(image.sub(lambda match: match[1] + tag, values))
-    if not check:
-        subprocess.run(
-            [
-                "helm",
-                "pull",
-                "cloudnative-pg",
-                "--repo",
-                "https://cloudnative-pg.github.io/charts",
-                "--version",
-                release["version"],
-                "--destination",
-                str(candidate.parent),
-            ],
-            check=True,
-        )
-        upstream = candidate.parent / f"cloudnative-pg-{release['version']}.tgz"
-        result = subprocess.run(["helm", "show", "chart", str(upstream)], check=True, capture_output=True, text=True)
-        downloaded = yaml.safe_load(result.stdout)
-        if downloaded["version"] != release["version"] or str(downloaded["appVersion"]) != app_version:
-            raise ValueError("Downloaded chart has unexpected version or appVersion")
-        for archive in (candidate / "charts").glob("cloudnative-pg-*.tgz"):
-            archive.unlink()
-        shutil.copyfile(upstream, candidate / "charts" / upstream.name)
+    subprocess.run(
+        [
+            "helm",
+            "pull",
+            "cloudnative-pg",
+            "--repo",
+            "https://cloudnative-pg.github.io/charts",
+            "--version",
+            release["version"],
+            "--destination",
+            str(candidate.parent),
+        ],
+        check=True,
+    )
+    upstream = candidate.parent / f"cloudnative-pg-{release['version']}.tgz"
+    result = subprocess.run(["helm", "show", "chart", str(upstream)], check=True, capture_output=True, text=True)
+    downloaded = yaml.safe_load(result.stdout)
+    if downloaded["version"] != release["version"] or str(downloaded["appVersion"]) != app_version:
+        raise ValueError("Downloaded chart has unexpected version or appVersion")
+    for archive in (candidate / "charts").glob("cloudnative-pg-*.tgz"):
+        archive.unlink()
+    shutil.copyfile(upstream, candidate / "charts" / upstream.name)
     return f"CloudNativePG chart {current[2]} -> {release['version']}, operator {tag}"
 
 
@@ -345,15 +342,17 @@ def validate(candidate: pathlib.Path) -> None:
     subprocess.run(["helm", "package", str(candidate), "--destination", str(candidate.parent)], check=True)
 
 
-def run(component: str, *, check: bool) -> None:
+def run(component: str) -> None:
     """Stage every change and publish only after all validation succeeds."""
     with tempfile.TemporaryDirectory() as directory:
         candidate = pathlib.Path(directory) / "chart"
         shutil.copytree(CHART, candidate)
         if component == "cloudnative-pg":
-            report = update_cnpg(candidate, check=check)
+            report = update_cnpg(candidate)
         else:
-            report = update_manifests(component, candidate)
+            serving = update_manifests("knative", candidate)
+            kourier = update_manifests("kourier", candidate)
+            report = f"{serving}; {kourier}"
         changed = [
             path
             for path in candidate.rglob("*")
@@ -363,7 +362,7 @@ def run(component: str, *, check: bool) -> None:
                 or path.read_bytes() != (CHART / path.relative_to(candidate)).read_bytes()
             )
         ]
-        if changed and not check:
+        if changed:
             validate(candidate)
             for path in changed:
                 shutil.copyfile(path, CHART / path.relative_to(candidate))
@@ -374,12 +373,11 @@ def run(component: str, *, check: bool) -> None:
 
 
 def main() -> None:
-    """Refresh one vendored component or report available updates."""
+    """Refresh one vendored dependency unit."""
     parser = argparse.ArgumentParser(description="Refresh vendored Kubernetes dependencies.")
     parser.add_argument("--component", choices=COMPONENTS, default="cloudnative-pg")
-    parser.add_argument("--check", action="store_true", help="Report updates without changing tracked files or invoking Helm.")
     arguments = parser.parse_args()
-    run(arguments.component, check=arguments.check)
+    run(arguments.component)
 
 
 if __name__ == "__main__":
