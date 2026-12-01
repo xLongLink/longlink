@@ -148,10 +148,3 @@ updates:
           interval: 'weekly'
       cooldown:
           default-days: 3
-
-    - package-ecosystem: 'helm'
-      directory: '/k8s/chart'
-      schedule:
-          interval: 'weekly'
-      cooldown:
-          default-days: 3

@@ -1,21 +1,30 @@
-name: Refresh CloudNativePG chart
+name: Refresh Compute dependencies
 
 on:
     schedule:
         - cron: '23 7 * * 1'
     workflow_dispatch:
+        inputs:
+            publish:
+                description: Open dependency update pull requests
+                type: boolean
+                default: false
 
 permissions:
     contents: read
 
 concurrency:
-    group: refresh-cloudnative-pg-chart
+    group: refresh-compute-dependencies
     cancel-in-progress: false
 
 jobs:
     refresh:
         runs-on: ubuntu-24.04
         timeout-minutes: 15
+        strategy:
+            fail-fast: false
+            matrix:
+                component: [cloudnative-pg, rustfs, nginx, knative, kourier, agnhost]
 
         permissions:
             actions: write
@@ -23,10 +32,9 @@ jobs:
             pull-requests: write
 
         steps:
-            - name: Checkout default branch
+            - name: Checkout repository
               uses: actions/checkout@v7.0.1
               with:
-                  ref: ${{ github.event.repository.default_branch }}
                   persist-credentials: false
 
             - name: Set up Helm
@@ -34,37 +42,42 @@ jobs:
               with:
                   version: v4.3.0
 
-            - name: Setup Docker Buildx
-              uses: docker/setup-buildx-action@v4.4.1
+            - name: Install updater dependency
+              run: |
+                  python3 -m venv "$RUNNER_TEMP/updater"
+                  "$RUNNER_TEMP/updater/bin/pip" install PyYAML==6.0.3
+                  echo "$RUNNER_TEMP/updater/bin" >> "$GITHUB_PATH"
 
-            - name: Refresh and validate vendored chart
+            - name: Refresh and validate dependency
               env:
                   TMPDIR: ${{ runner.temp }}
-              run: python3 .github/scripts/chart.py
+                  GH_TOKEN: ${{ github.token }}
+              run: python3 .github/scripts/chart.py --component '${{ matrix.component }}'
 
             - name: Open update pull request
+              if: github.event_name == 'schedule' || inputs.publish
               id: pull-request
               uses: peter-evans/create-pull-request@v8.1.3
               with:
                   token: ${{ github.token }}
-                  branch: automation/cloudnative-pg-chart
+                  branch: automation/${{ matrix.component }}-chart
                   delete-branch: true
                   author: longlink-bot <bot@longlink.dev>
                   committer: longlink-bot <bot@longlink.dev>
-                  commit-message: 'chore: refresh vendored CloudNativePG chart'
-                  title: 'chore: refresh vendored CloudNativePG chart'
+                  commit-message: 'chore: refresh ${{ matrix.component }} dependency'
+                  title: 'chore: refresh ${{ matrix.component }} dependency'
                   labels: improvement
                   body: |
-                      Refresh the unchanged chart archive from the official CloudNativePG Helm repository, preserving self-contained packaging and pinning the matching operator image by digest.
+                      Refresh ${{ matrix.component }} from its official upstream, preserving self-contained packaging, local manifest changes, and immutable image references.
 
-                      Validation: helm lint, helm template with the matching immutable operator image, and helm package without dependency downloads. Existing checks must pass before merging.
+                      Validation: helm lint, helm template, and helm package without dependency downloads. Existing checks must pass before merging.
+
+                      Review CRD changes separately: Helm does not upgrade existing CRDs from `crds/`.
                   add-paths: |
-                      k8s/chart/Chart.yaml
-                      k8s/chart/values.yaml
-                      k8s/chart/charts/cloudnative-pg-*.tgz
+                      k8s/chart
 
             - name: Run checks on the update branch
-              if: steps.pull-request.outputs.pull-request-operation == 'created' || steps.pull-request.outputs.pull-request-operation == 'updated'
+              if: (github.event_name == 'schedule' || inputs.publish) && (steps.pull-request.outputs.pull-request-operation == 'created' || steps.pull-request.outputs.pull-request-operation == 'updated')
               env:
                   GH_TOKEN: ${{ github.token }}
-              run: gh workflow run tests.yml --ref automation/cloudnative-pg-chart
+              run: gh workflow run tests.yml --ref 'automation/${{ matrix.component }}-chart'
