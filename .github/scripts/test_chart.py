@@ -15,15 +15,6 @@ from contextlib import redirect_stdout
 class ChartTests(unittest.TestCase):
     """Exercise selection, preservation, and staging without external services."""
 
-    def test_stable_image_selection(self) -> None:
-        """Ignore prereleases and retain the mainline Alpine image family."""
-        self.assertEqual(chart.select_tag("rustfs", ["1.0.6-rc1", "1.0.4", "1.0.6", "latest"], "1.0.5"), "1.0.6")
-        self.assertEqual(
-            chart.select_tag("nginx", ["1.32.0-alpine", "1.33.1-alpine", "1.33.2", "1.33.2-alpine-slim"], "1.31.8-alpine"), "1.33.1-alpine"
-        )
-        self.assertEqual(chart.select_tag("nginx", ["1.29.1-alpine"], "1.31.8-alpine"), "1.31.8-alpine")
-        self.assertEqual(chart.select_tag("agnhost", ["2.54", "2.55-rc1", "latest"], "2.53"), "2.54")
-
     def test_release_filtering(self) -> None:
         """Discard draft, prerelease, and non-version releases."""
         payload = [
@@ -84,7 +75,7 @@ class ChartTests(unittest.TestCase):
             "ghcr.io/image#",
             "ghcr.io\\@evil.test/image",
             "ghcr.io/\nimage",
-            "rustfs/rustfs/../../image",
+            "envoyproxy/envoy/../../image",
         )
 
         # Act and assert.
@@ -98,9 +89,9 @@ class ChartTests(unittest.TestCase):
 
     def test_multiarch_digest_rejects_single_arch(self) -> None:
         """Reject image manifests that cannot run on both supported architectures."""
-        with mock.patch.object(chart, "download", return_value=b'{"schemaVersion": 2}'):
+        with mock.patch.object(chart, "download", side_effect=[b'{"token": "token"}', b'{"schemaVersion": 2}']):
             with self.assertRaisesRegex(ValueError, "amd64/arm64"):
-                chart.image_digest("registry.k8s.io/e2e-test-images/agnhost", "2.54")
+                chart.image_digest("envoyproxy/envoy", "v1.37-latest")
 
     def test_download_timeout_and_token_scope(self) -> None:
         """Send GitHub tokens only for explicit API requests with a timeout."""
@@ -124,29 +115,50 @@ class ChartTests(unittest.TestCase):
         # Arrange.
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory) / "chart"
-            root.mkdir()
-            values = root / "values.yaml"
-            original = f"rustfs:\n    image:\n        repository: rustfs/rustfs\n        tag: 1.0.5@sha256:{'a' * 64}\n"
-            values.write_text(original)
+            (root / "files").mkdir(parents=True)
+            upstream = (
+                "apiVersion: v1\nkind: Pod\nmetadata:\n  name: envoy\n"
+                "  labels:\n    app.kubernetes.io/version: 1.24.0\n"
+                "spec:\n  containers:\n  - name: envoy\n    image: docker.io/envoyproxy/envoy:v1.37-latest\n"
+            )
+            manifest = root / "files/kourier.yaml"
+            original = upstream.replace(":v1.37-latest", f"@sha256:{'a' * 64}")
+            manifest.write_text(original)
+            (root / "files/serving.yaml").write_text(original)
             responses = [
-                {"token": "token"},
-                {"tags": ["1.0.5", "1.0.6-rc1"]},
-                {"token": "token"},
-                {"manifests": [{"platform": {"architecture": "amd64"}}, {"platform": {"architecture": "arm64"}}]},
+                json.dumps(
+                    [
+                        {
+                            "tag_name": "knative-v1.24.0",
+                            "draft": False,
+                            "prerelease": False,
+                            "assets": [
+                                {
+                                    "name": "kourier.yaml",
+                                    "browser_download_url": "https://github.com/knative-extensions/net-kourier/releases/download/knative-v1.24.0/kourier.yaml",
+                                }
+                            ],
+                        }
+                    ]
+                ).encode(),
+                upstream.encode(),
+                upstream.encode(),
+                b'{"token": "token"}',
+                b'{"manifests": [{"platform": {"architecture": "amd64"}}, {"platform": {"architecture": "arm64"}}]}',
             ]
             with (
                 mock.patch.object(chart, "CHART", root),
-                mock.patch.object(chart, "download", side_effect=[json.dumps(value).encode() for value in responses]),
+                mock.patch.object(chart, "download", side_effect=responses),
                 mock.patch.object(chart.subprocess, "run") as command,
                 redirect_stdout(io.StringIO()) as output,
             ):
                 # Act.
-                chart.run("rustfs", check=True)
+                chart.run("kourier", check=True)
 
                 # Assert.
                 command.assert_not_called()
-                self.assertEqual(values.read_text(), original)
-                self.assertIn(" -> 1.0.5@sha256:", output.getvalue())
+                self.assertEqual(manifest.read_text(), original)
+                self.assertIn(f"Envoy docker.io/envoyproxy/envoy@sha256:{'a' * 64} -> ", output.getvalue())
 
     def test_failed_validation_leaves_checkout_unchanged(self) -> None:
         """Keep staged candidates out of the checkout when Helm rejects them."""
@@ -154,27 +166,42 @@ class ChartTests(unittest.TestCase):
         # Arrange.
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory) / "chart"
-            root.mkdir()
-            values = root / "values.yaml"
-            original = f"rustfs:\n    image:\n        repository: rustfs/rustfs\n        tag: 1.0.5@sha256:{'a' * 64}\n"
-            values.write_text(original)
+            (root / "files").mkdir(parents=True)
+            original = "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: config\n  labels:\n    app.kubernetes.io/version: 1.24.0\n"
+            manifest = root / "files/kourier.yaml"
+            manifest.write_text(original)
+            (root / "files/serving.yaml").write_text(original)
             responses = [
-                {"token": "token"},
-                {"tags": ["1.0.6"]},
-                {"token": "token"},
-                {"manifests": [{"platform": {"architecture": "amd64"}}, {"platform": {"architecture": "arm64"}}]},
+                json.dumps(
+                    [
+                        {
+                            "tag_name": tag,
+                            "draft": False,
+                            "prerelease": False,
+                            "assets": [
+                                {
+                                    "name": "kourier.yaml",
+                                    "browser_download_url": f"https://github.com/knative-extensions/net-kourier/releases/download/{tag}/kourier.yaml",
+                                }
+                            ],
+                        }
+                        for tag in ("knative-v1.24.0", "knative-v1.24.1")
+                    ]
+                ).encode(),
+                original.encode(),
+                original.replace("1.24.0", "1.24.1").encode(),
             ]
             with (
                 mock.patch.object(chart, "CHART", root),
-                mock.patch.object(chart, "download", side_effect=[json.dumps(value).encode() for value in responses]),
+                mock.patch.object(chart, "download", side_effect=responses),
                 mock.patch.object(chart.subprocess, "run", side_effect=subprocess.CalledProcessError(1, "helm")),
             ):
                 # Act.
                 with self.assertRaises(subprocess.CalledProcessError):
-                    chart.run("rustfs", check=False)
+                    chart.run("kourier", check=False)
 
                 # Assert.
-                self.assertEqual(values.read_text(), original)
+                self.assertEqual(manifest.read_text(), original)
 
     def test_envoy_refresh_on_unchanged_upstream_release(self) -> None:
         """Replace the previous Envoy pin using the upstream-supported image tag."""

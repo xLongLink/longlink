@@ -148,3 +148,16 @@ updates:
           interval: 'weekly'
       cooldown:
           default-days: 3
+
+    - package-ecosystem: 'docker'
+      directories:
+          - '/k8s/chart'
+          - '/k8s/chart/tests'
+      schedule:
+          interval: 'weekly'
+      cooldown:
+          default-days: 3
+      allow:
+          - dependency-name: 'nginx'
+          - dependency-name: 'rustfs/rustfs'
+          - dependency-name: 'e2e-test-images/agnhost'

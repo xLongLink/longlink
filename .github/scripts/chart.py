@@ -14,7 +14,7 @@ import urllib.request
 from typing import Any
 
 CHART = pathlib.Path("k8s/chart")
-COMPONENTS = ("cloudnative-pg", "rustfs", "nginx", "knative", "kourier", "agnhost")
+COMPONENTS = ("cloudnative-pg", "knative", "kourier")
 MISSING = object()
 
 
@@ -65,7 +65,7 @@ def registry(repository: str) -> tuple[str, dict[str, str]]:
     parsed = urllib.parse.urlsplit(f"//{repository}")
     if parsed.netloc != parsed.hostname or parsed.query or parsed.fragment or repository != f"{parsed.netloc}{parsed.path}":
         raise ValueError(f"Invalid image repository: {repository}")
-    if parsed.hostname in ("registry.k8s.io", "ghcr.io"):
+    if parsed.hostname == "ghcr.io":
         host = parsed.hostname
         name = parsed.path.removeprefix("/")
     else:
@@ -73,12 +73,8 @@ def registry(repository: str) -> tuple[str, dict[str, str]]:
             raise ValueError(f"Unsupported registry: {parsed.netloc}")
         host = "registry-1.docker.io"
         name = repository
-    if not re.fullmatch(r"[a-z0-9]+(?:[._-][a-z0-9]+)*(?:/[a-z0-9]+(?:[._-][a-z0-9]+)*)*", name):
+    if not re.fullmatch(r"[a-z0-9]+(?:[._-][a-z0-9]+)*(?:/[a-z0-9]+(?:[._-][a-z0-9]+)*)+", name):
         raise ValueError(f"Invalid image repository: {repository}")
-    if host == "registry.k8s.io":
-        return repository, {}
-    if "/" not in name:
-        name = f"library/{name}"
     service = "ghcr.io" if host == "ghcr.io" else "registry.docker.io"
     endpoint = "https://ghcr.io/token" if host == "ghcr.io" else "https://auth.docker.io/token"
     query = urllib.parse.urlencode({"service": service, "scope": f"repository:{name}:pull"})
@@ -97,30 +93,6 @@ def image_digest(repository: str, tag: str) -> str:
     if not {"amd64", "arm64"} <= platforms:
         raise ValueError(f"{repository}:{tag} is not an amd64/arm64 image index")
     return f"sha256:{hashlib.sha256(payload).hexdigest()}"
-
-
-def image_tags(repository: str) -> list[str]:
-    """Read published tags from a public registry."""
-    target, headers = registry(repository)
-    host, name = target.split("/", 1)
-    # Registry tag listing without a page size returns the full public catalog.
-    payload = json.loads(download(f"https://{host}/v2/{name}/tags/list", headers=headers))
-    return payload["tags"]
-
-
-def select_tag(component: str, tags: list[str], current: str) -> str:
-    """Select stable tags without changing the NGINX mainline Alpine variant."""
-    pattern = r"\d+\.\d+\.\d+"
-    if component == "nginx":
-        pattern += "-alpine"
-    if component == "agnhost":
-        pattern = r"\d+\.\d+"
-    candidates = [tag for tag in tags if re.fullmatch(pattern, tag)]
-    if component == "nginx":
-        candidates = [tag for tag in candidates if int(tag.split(".")[1]) % 2 == 1]
-    if not candidates:
-        raise ValueError(f"No stable tags found for {component}")
-    return max([current, *candidates], key=lambda tag: tuple(map(int, tag.removesuffix("-alpine").split("."))))
 
 
 def merge(base: Any, local: Any, remote: Any, path: str = "") -> Any:
@@ -272,30 +244,6 @@ def update_manifests(component: str, candidate: pathlib.Path) -> str:
     return "; ".join([report, *envoy_changes])
 
 
-def update_image(component: str, candidate: pathlib.Path) -> str:
-    """Refresh the selected stable image, including same-tag digest changes."""
-    repositories = {"rustfs": "rustfs/rustfs", "nginx": "nginx", "agnhost": "registry.k8s.io/e2e-test-images/agnhost"}
-    repository = repositories[component]
-    path = pathlib.Path("tests/knative-service.yaml" if component == "agnhost" else "values.yaml")
-    content = (CHART / path).read_text()
-    if component == "agnhost":
-        pattern = re.compile(r"(image: registry\.k8s\.io/e2e-test-images/agnhost:)([^\s'\"]+)")
-    else:
-        section = "storage" if component == "nginx" else "rustfs"
-        pattern = re.compile(
-            rf"(^{section}:\n    image:\n        repository: {re.escape(repository)}\n        tag: )([^\s'\"]+)", re.MULTILINE
-        )
-    match = pattern.search(content)
-    if match is None:
-        raise ValueError(f"Expected {component} image reference")
-    current = match[2]
-    tag = select_tag(component, image_tags(repository), current.split("@")[0])
-    selected = f"{tag}@{image_digest(repository, tag)}"
-    if current != selected:
-        (candidate / path).write_text(pattern.sub(lambda found: found[1] + selected, content))
-    return f"{component} {current} -> {selected}" if current != selected else f"{component} {current} is current"
-
-
 def update_cnpg(candidate: pathlib.Path, *, check: bool) -> str:
     """Keep the official archive and matching operator image in sync."""
     index = yaml.safe_load(download("https://cloudnative-pg.github.io/charts/index.yaml"))
@@ -404,10 +352,8 @@ def run(component: str, *, check: bool) -> None:
         shutil.copytree(CHART, candidate)
         if component == "cloudnative-pg":
             report = update_cnpg(candidate, check=check)
-        elif component in ("knative", "kourier"):
-            report = update_manifests(component, candidate)
         else:
-            report = update_image(component, candidate)
+            report = update_manifests(component, candidate)
         changed = [
             path
             for path in candidate.rglob("*")

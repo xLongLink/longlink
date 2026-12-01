@@ -24,10 +24,9 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                component: [cloudnative-pg, rustfs, nginx, knative, kourier, agnhost]
+                component: [cloudnative-pg, knative, kourier]
 
         permissions:
-            actions: write
             contents: write
             pull-requests: write
 
@@ -56,7 +55,6 @@ jobs:
 
             - name: Open update pull request
               if: github.event_name == 'schedule' || inputs.publish
-              id: pull-request
               uses: peter-evans/create-pull-request@v8.1.3
               with:
                   token: ${{ github.token }}
@@ -75,9 +73,3 @@ jobs:
                       Review CRD changes separately: Helm does not upgrade existing CRDs from `crds/`.
                   add-paths: |
                       k8s/chart
-
-            - name: Run checks on the update branch
-              if: (github.event_name == 'schedule' || inputs.publish) && (steps.pull-request.outputs.pull-request-operation == 'created' || steps.pull-request.outputs.pull-request-operation == 'updated')
-              env:
-                  GH_TOKEN: ${{ github.token }}
-              run: gh workflow run tests.yml --ref 'automation/${{ matrix.component }}-chart'
