@@ -4,7 +4,7 @@ import { Separator } from '@/components/shadcn/separator';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { TooltipProvider } from '@/components/shadcn/tooltip';
 import { Link as RouterLink, useLocation } from 'react-router';
-import { useId, useRef, type ReactElement, type ReactNode } from 'react';
+import { useId, useRef, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import {
     Sidebar,
     SidebarContent,
@@ -57,7 +57,10 @@ function findActiveTab(tabs: readonly NavigationTab[], pathname: string): Naviga
 export default function Platform(props: PlatformProps) {
     return (
         <TooltipProvider>
-            <SidebarProvider className="relative min-h-dvh bg-background">
+            <SidebarProvider
+                className="relative min-h-dvh bg-background"
+                style={{ '--sidebar-width': '14.375rem' } as CSSProperties}
+            >
                 <PlatformLayout {...props} />
             </SidebarProvider>
         </TooltipProvider>
@@ -94,7 +97,7 @@ function PlatformLayout({
                 collapsible="icon"
                 className="top-0 h-dvh group-data-[side=left]:border-r-0 group-data-[side=right]:border-l-0"
             >
-                <SidebarHeader>
+                <SidebarHeader className="px-2 pt-2.5 pb-2">
                     <SidebarMenu>
                         <SidebarMenuItem>
                             {sidebarHeader ?? (
@@ -129,6 +132,7 @@ function PlatformLayout({
                                 {tabs.map((tab) => (
                                     <SidebarMenuItem key={tab.href}>
                                         <SidebarMenuButton
+                                            className="h-7 rounded-lg"
                                             isActive={selectedTab?.href === tab.href}
                                             tooltip={{ children: tab.label, className: '[&[hidden]]:hidden' }}
                                             aria-label={tab.label}
@@ -164,7 +168,7 @@ function PlatformLayout({
                     </SidebarGroup>
                 </SidebarContent>
                 <SidebarSeparator />
-                <SidebarFooter>
+                <SidebarFooter className="p-3">
                     <SidebarMenu>
                         <SidebarMenuItem>{action}</SidebarMenuItem>
                     </SidebarMenu>
@@ -178,7 +182,7 @@ function PlatformLayout({
             >
                 <Content
                     toolbar={
-                        <section className="flex h-(--platform-toolbar-height) items-center gap-3 p-3">
+                        <section className="flex h-(--platform-toolbar-height) items-center gap-2 px-4 text-muted-foreground">
                             <SidebarTrigger
                                 type="button"
                                 aria-controls={navId}
