@@ -59,12 +59,41 @@ class ChartTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Conflicting"):
             chart.merge({"namespace": {"label": "old"}}, {}, {"namespace": {"label": "new"}})
 
-    def test_untrusted_asset_rejected_before_download(self) -> None:
-        """Reject release assets pointing outside the exact upstream release."""
+    def test_untrusted_sources_rejected_before_download(self) -> None:
+        """Reject untrusted release assets and malformed image repositories."""
+
+        # Arrange.
         release = {"tag_name": "v1.24.0", "assets": [{"name": "kourier.yaml", "browser_download_url": "https://evil.test/kourier.yaml"}]}
+        repositories = (
+            "registry.k8s.io.evil.test/image",
+            "ghcr.io.evil.test/image",
+            "registry.k8s.io@evil.test/image",
+            "ghcr.io@evil.test/image",
+            "user@ghcr.io/image",
+            "ghcr.io:443/image",
+            "ghcr.io:/image",
+            "https://ghcr.io/image",
+            "//ghcr.io/image",
+            "ghcr.io",
+            "ghcr.io/",
+            "ghcr.io/../image",
+            "ghcr.io//image",
+            "ghcr.io/image?scope=other",
+            "ghcr.io/image#fragment",
+            "ghcr.io/image?",
+            "ghcr.io/image#",
+            "ghcr.io\\@evil.test/image",
+            "ghcr.io/\nimage",
+            "rustfs/rustfs/../../image",
+        )
+
+        # Act and assert.
         with mock.patch.object(chart, "download") as download:
             with self.assertRaisesRegex(ValueError, "Missing trusted"):
                 chart.asset("knative-extensions/net-kourier", release, "kourier.yaml")
+            for repository in repositories:
+                with self.subTest(repository=repository), self.assertRaises(ValueError):
+                    chart.image_digest(repository, "1.0.0")
             download.assert_not_called()
 
     def test_multiarch_digest_rejects_single_arch(self) -> None:

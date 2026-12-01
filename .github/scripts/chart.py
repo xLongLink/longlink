@@ -61,10 +61,22 @@ def releases(repository: str) -> list[dict[str, Any]]:
 
 def registry(repository: str) -> tuple[str, dict[str, str]]:
     """Resolve public registry authentication without Docker."""
-    if repository.startswith("registry.k8s.io/"):
+    # Validate the authority and repository before requesting registry credentials.
+    parsed = urllib.parse.urlsplit(f"//{repository}")
+    if parsed.netloc != parsed.hostname or parsed.query or parsed.fragment or repository != f"{parsed.netloc}{parsed.path}":
+        raise ValueError(f"Invalid image repository: {repository}")
+    if parsed.hostname in ("registry.k8s.io", "ghcr.io"):
+        host = parsed.hostname
+        name = parsed.path.removeprefix("/")
+    else:
+        if "." in parsed.netloc:
+            raise ValueError(f"Unsupported registry: {parsed.netloc}")
+        host = "registry-1.docker.io"
+        name = repository
+    if not re.fullmatch(r"[a-z0-9]+(?:[._-][a-z0-9]+)*(?:/[a-z0-9]+(?:[._-][a-z0-9]+)*)*", name):
+        raise ValueError(f"Invalid image repository: {repository}")
+    if host == "registry.k8s.io":
         return repository, {}
-    host = "ghcr.io" if repository.startswith("ghcr.io/") else "registry-1.docker.io"
-    name = repository.removeprefix("ghcr.io/") if host == "ghcr.io" else repository
     if "/" not in name:
         name = f"library/{name}"
     service = "ghcr.io" if host == "ghcr.io" else "registry.docker.io"
