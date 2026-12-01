@@ -58,6 +58,25 @@ jobs:
                   filters: |
                       compute:
                           - 'k8s/**'
+                          - '.github/scripts/**'
+                          - '.github/workflows/chart.yml'
+
+    chart-updater-tests:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7.0.1
+
+            - name: Install updater dependency
+              run: |
+                  python3 -m venv "$RUNNER_TEMP/updater"
+                  "$RUNNER_TEMP/updater/bin/pip" install PyYAML==6.0.3
+                  echo "$RUNNER_TEMP/updater/bin" >> "$GITHUB_PATH"
+
+            - name: Test dependency updater
+              run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 
     # The API is packaged into a container, so test it on the supported Python runtime.
     api-tests:
