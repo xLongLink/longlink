@@ -1555,7 +1555,6 @@ dependencies = [
 [package.optional-dependencies]
 dev = [
     { name = "docker" },
-    { name = "jsonschema" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "pytest-cov" },
@@ -1578,7 +1577,6 @@ requires-dist = [
     { name = "docker", marker = "extra == 'dev'", specifier = ">=7.2.0" },
     { name = "fastapi", specifier = ">=0.141.1" },
     { name = "httpx2", specifier = ">=2.9.1" },
-    { name = "jsonschema", marker = "extra == 'dev'", specifier = ">=4.26.0" },
     { name = "kr8s", specifier = ">=0.20.15" },
     { name = "longlink", editable = "../sdk" },
     { name = "mjml", specifier = ">=0.12.0" },

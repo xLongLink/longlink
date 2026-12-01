@@ -185,16 +185,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
                     </Table>
                 )}
             </Stack>
-            {selected?.type === 'create' && (
-                <CreateOrganization
-                    onClose={closeSelected}
-                    onSuccess={async () => {
-                        // Refresh memberships before closing only this creation attempt.
-                        await invalidateMemberships();
-                        closeSelected();
-                    }}
-                />
-            )}
+            {selected?.type === 'create' && <CreateOrganization onClose={closeSelected} />}
             {selected && selected.type !== 'create' && (
                 <MembershipConfirmation
                     destructive={selected.type === 'decline'}

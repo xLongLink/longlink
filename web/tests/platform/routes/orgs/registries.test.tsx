@@ -50,6 +50,11 @@ it('preserves a replacement credential draft when an earlier registry save compl
     const pendingSave = new Promise<Response>((resolve) => {
         finishSave = resolve;
     });
+    let finishRefresh: (response: Response) => void = () => undefined;
+    const pendingRefresh = new Promise<Response>((resolve) => {
+        finishRefresh = resolve;
+    });
+    const reads: string[] = [];
 
     const client = new QueryClient({
         queryCache: new QueryCache({ onError: (error) => errors.push(error) }),
@@ -68,7 +73,10 @@ it('preserves a replacement credential draft when an earlier registry save compl
             return pendingSave;
         }
 
-        if (request.method === 'GET' && pathname === path) return Response.json([connection]);
+        if (request.method === 'GET' && pathname === path) {
+            reads.push(pathname);
+            return pendingRefresh;
+        }
 
         throw new Error(`Unexpected request: ${request.method} ${pathname}`);
     });
@@ -118,6 +126,10 @@ it('preserves a replacement credential draft when an earlier registry save compl
                     expect(cancel.getAttribute('aria-disabled')).toBe('true');
                     await act(async () => cancel.click());
                     expect(document.querySelector('[role="dialog"]')).not.toBeNull();
+                    await act(async () => finishSave(new Response(null, { status: 204 })));
+                    await vi.waitFor(() => expect(reads).toEqual([path]));
+                    expect(document.querySelector('[role="dialog"] form')?.getAttribute('aria-busy')).toBe('true');
+                    expect(output.querySelector('tbody')?.textContent).not.toContain('ghcr.io');
 
                     const close = document.querySelector<HTMLButtonElement>(
                         '[role="dialog"] [data-slot="dialog-close"]'
@@ -137,7 +149,7 @@ it('preserves a replacement credential draft when an earlier registry save compl
 
                     expect(replacementCredential.value).toBe('');
                     await act(async () => events.type(replacementCredential, 'ghp_credential_B'));
-                    await act(async () => finishSave(new Response(null, { status: 204 })));
+                    await act(async () => finishRefresh(Response.json([connection])));
 
                     // Assert
                     await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain('ghcr.io'));
@@ -160,12 +172,14 @@ it('preserves a replacement credential draft when an earlier registry save compl
                     expect(credentials).toHaveLength(1);
                 } finally {
                     await act(async () => finishSave(new Response(null, { status: 204 })));
+                    await act(async () => finishRefresh(Response.json([connection])));
                 }
             }
         );
         expect(errors).toEqual([]);
     } finally {
         finishSave(new Response(null, { status: 204 }));
+        finishRefresh(Response.json([connection]));
         client.clear();
         transport.mockRestore();
     }

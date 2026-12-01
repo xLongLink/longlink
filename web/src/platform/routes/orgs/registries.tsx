@@ -17,12 +17,6 @@ export default function Registries({ base, canMaintain }: { base: string; canMai
     const [action, setAction, closeAction] = useSelection<symbol>();
     const confirmation = useConfirm();
 
-    async function onSuccess() {
-        // Keep the active dialog and its draft when refreshing fails.
-        await invalidate();
-        closeAction();
-    }
-
     // Retain the settings shell's 260px navigation and show dense, edge-to-edge rows.
     return (
         <>
@@ -80,7 +74,7 @@ export default function Registries({ base, canMaintain }: { base: string; canMai
                     </TableBody>
                 </Table>
             </Stack>
-            {action && <RegistryForm base={base} onSuccess={onSuccess} onClose={closeAction} />}
+            {action && <RegistryForm base={base} onClose={closeAction} />}
             {confirmation.element}
         </>
     );
