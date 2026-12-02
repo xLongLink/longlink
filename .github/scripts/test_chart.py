@@ -263,31 +263,70 @@ class ChartTests(unittest.TestCase):
         old_core = """apiVersion: v1
 kind: Namespace
 metadata:
-  name: serving
-  labels:
-    app.kubernetes.io/version: 1.24.0
+    labels:
+        app.kubernetes.io/version: 1.24.0
+    name: serving
 ---
 apiVersion: v1
+data:
+    _example: |
+        # Retain this example.
+        quoted: "value → retained"
+
+        nested:
+          enabled: true
+    ingress: upstream
+    setting: old
 kind: ConfigMap
 metadata:
-  name: config
-  labels:
-    app.kubernetes.io/version: 1.24.0
-data:
-  ingress: upstream
-  setting: old
+    labels:
+        app.kubernetes.io/version: 1.24.0
+    name: config
 """
         local_core = old_core.split("---\n")[1].replace("ingress: upstream", "ingress: kourier")
         new_core = old_core.replace("1.24.0", "1.24.1").replace("setting: old", "setting: new")
+        new_core = new_core.replace(
+            "    labels:\n        app.kubernetes.io/version: 1.24.1\n    name: config",
+            "    name: config\n    labels:\n        app.kubernetes.io/version: 1.24.1",
+        ).replace("    ingress: upstream\n    setting: new", "    setting: new\n    ingress: upstream")
         old_crd = """apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: services.example.com
+    name: services.example.com
 spec:
-  version: old
+    version: old
+    versions:
+        - name: v1
+          schema:
+              openAPIV3Schema:
+                  description: |-
+                      First line.
+
+                      Last line without a trailing newline.
+                  enum:
+                      - first
+                      - second
+                  properties:
+                      obsolete:
+                          type: string
+                      retained:
+                          type: integer
+                  required:
+                      - obsolete
+                  title: "Keep these quotes."
+                  x-folded: >-
+                      Keep this folded
+                      description and  double spaces.
+                  x-plain: Keep this long plain description wrapped exactly here with  double spaces
+                      and its continuation unchanged.
+                  x-quoted: 'Keep single quotes too.'
 """
-        local_crd = old_crd.replace("  name:", "  annotations:\n    helm.sh/resource-policy: keep\n  name:")
-        new_crd = old_crd.replace("version: old", "version: new")
+        local_crd = old_crd.replace("    name:", "    annotations:\n        helm.sh/resource-policy: keep\n    name:")
+        new_crd = (
+            old_crd.replace("version: old", "version: new")
+            .replace("obsolete:", "added:")
+            .replace("- obsolete", "- added\n                      - retained")
+        )
         upstream = {
             ("knative-v1.24.0", "serving-core.yaml"): old_core,
             ("knative-v1.24.1", "serving-core.yaml"): new_core,
@@ -329,16 +368,86 @@ spec:
                 report = chart.update_manifests("knative", candidate)
 
             # Assert.
-            core = list(yaml.safe_load_all((candidate / "files/serving.yaml").read_text()))
+            core_text = (candidate / "files/serving.yaml").read_text()
+            crd_text = (candidate / "crds/serving-crds.yaml").read_text()
+            self.assertEqual(core_text, local_core.replace("1.24.0", "1.24.1").replace("setting: old", "setting: new"))
+            self.assertEqual(
+                crd_text,
+                local_crd.replace("version: old", "version: new")
+                .replace("obsolete:", "added:")
+                .replace("- obsolete", "- added\n                      - retained"),
+            )
+            core = list(yaml.safe_load_all(core_text))
             self.assertEqual(len(core), 1)
-            self.assertEqual(core[0]["data"], {"ingress": "kourier", "setting": "new"})
+            self.assertEqual(core[0]["data"]["ingress"], "kourier")
+            self.assertEqual(core[0]["data"]["setting"], "new")
+            self.assertEqual(
+                core[0]["data"]["_example"], '# Retain this example.\nquoted: "value → retained"\n\nnested:\n  enabled: true\n'
+            )
             self.assertEqual(core[0]["metadata"]["labels"]["app.kubernetes.io/version"], "1.24.1")
-            crd = yaml.safe_load((candidate / "crds/serving-crds.yaml").read_text())
+            crd = yaml.safe_load(crd_text)
             self.assertEqual(crd["metadata"]["annotations"]["helm.sh/resource-policy"], "keep")
             self.assertEqual(crd["spec"]["version"], "new")
+            self.assertEqual(
+                crd["spec"]["versions"][0]["schema"]["openAPIV3Schema"]["description"],
+                "First line.\n\nLast line without a trailing newline.",
+            )
             self.assertIn("knative-v1.24.1", report)
             self.assertIn("blocked knative-v1.25.0: requires coordinated Serving/Kourier upgrade", report)
             self.assertEqual((root / "files/serving.yaml").read_text(), local_core)
+
+    def test_source_edits_add_and_remove_resources_without_changing_neighbors(self) -> None:
+        """Keep empty documents and untouched resources exact while deleting and appending."""
+
+        # Arrange.
+        retained = 'apiVersion: v1\nkind: ConfigMap\nmetadata:\n    name: keep\ndata:\n    text: "Keep  these quotes."\n'
+        removed = "apiVersion: v1\nkind: ConfigMap\nmetadata:\n    name: remove\n"
+        leading = "---\n# Leading empty document.\n"
+        middle = "---\n# Intermediate empty document.\n"
+        trailing = "---\n# Trailing empty document.\n"
+        original = leading + "---\n" + removed + "...\n" + middle + "---\n" + retained + "...\n" + trailing
+        merged = chart.documents(retained)
+        added = {"apiVersion": "v1", "kind": "ConfigMap", "metadata": {"name": "added"}, "data": {"enabled": "true"}}
+        merged["v1/ConfigMap//added"] = added
+
+        # Act.
+        unchanged = chart.format_manifests(original, chart.documents(original))
+        updated = chart.format_manifests(original, merged)
+
+        # Assert.
+        self.assertEqual(unchanged, original)
+        self.assertTrue(updated.startswith(leading + middle + "---\n" + retained + "...\n" + trailing + "---\n"))
+        self.assertEqual(chart.documents(updated), merged)
+
+    def test_source_edits_replace_implicit_null_values(self) -> None:
+        """Separate newly populated values from an existing colon without changing neighbors."""
+
+        # Arrange.
+        original = 'apiVersion: v1\nkind: ConfigMap\nmetadata:\n    name: config\ndata:\nnext: "Keep  these quotes."\n'
+        replacements = (("hello", "hello"), ({"setting": "new"}, "{setting: new}"), (["one", "two"], "[one, two]"))
+        for value, text in replacements:
+            with self.subTest(value=value):
+                merged = chart.documents(original)
+                merged["v1/ConfigMap//config"]["data"] = value
+
+                # Act.
+                updated = chart.format_manifests(original, merged)
+
+                # Assert.
+                self.assertEqual(updated, original.replace("\ndata:\n", f"\ndata: {text}\n"))
+                self.assertEqual(chart.documents(updated), merged)
+
+    def test_source_edits_reject_semantic_mismatch(self) -> None:
+        """Reject malformed source-edit output rather than silently publishing it."""
+
+        # Arrange.
+        original = "apiVersion: v1\nkind: ConfigMap\nmetadata:\n    name: config\ndata:\n    setting: old\n"
+        merged = chart.documents(original.replace("setting: old", "setting: new"))
+
+        # Act and assert.
+        with mock.patch.object(chart.yaml, "serialize", return_value="'wrong'\n"):
+            with self.assertRaisesRegex(ValueError, "do not match the merged"):
+                chart.format_manifests(original, merged)
 
     def test_reports_blocked_new_release_line_when_compatible_version_is_current(self) -> None:
         """Report a newer incompatible release even when no safe update exists."""

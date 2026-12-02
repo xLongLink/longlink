@@ -8,6 +8,7 @@ import hashlib
 import pathlib
 import argparse
 import tempfile
+import textwrap
 import subprocess
 import urllib.parse
 import urllib.request
@@ -16,6 +17,22 @@ from typing import Any
 CHART = pathlib.Path("k8s/chart")
 COMPONENTS = ("cloudnative-pg", "knative-stack")
 MISSING = object()
+
+
+class ManifestDumper(yaml.SafeDumper):
+    """Match the vendored manifests' indented lists and literal multiline strings."""
+
+    def increase_indent(self, flow: bool = False, indentless: bool = False) -> None:  # noqa: ARG002 - Always indent manifest sequences.
+        """Indent sequences beneath keys, keeping one space after each dash."""
+        super().increase_indent(flow, indentless=False)
+        if self.sequence_context and self.indent is not None:
+            self.indent -= self.best_indent - 2
+
+    def represent_scalar(self, tag: str, value: str, style: str | None = None) -> yaml.nodes.ScalarNode:
+        """Keep multiline string values readable without changing their contents."""
+        if tag == "tag:yaml.org,2002:str" and "\n" in value:
+            style = "|"
+        return super().represent_scalar(tag, value, style)
 
 
 def download(url: str, *, api: bool = False, headers: dict[str, str] | None = None) -> bytes:
@@ -131,6 +148,77 @@ def documents(payload: bytes | str) -> dict[str, Any]:
     return result
 
 
+def manifest_edits(node: yaml.Node, local: Any, merged: Any, indent: int = 0) -> list[tuple[int, int, str]]:
+    """Replace changed leaves, serializing only structurally changed subtrees."""
+    if local == merged:
+        return []
+    if isinstance(node, yaml.MappingNode) and isinstance(merged, dict) and local.keys() == merged.keys():
+        edits = []
+        for key, value in node.value:
+            edits.extend(manifest_edits(value, local[key.value], merged[key.value], key.start_mark.column))
+        return edits
+    if isinstance(node, yaml.SequenceNode) and isinstance(merged, list) and len(local) == len(merged):
+        edits = []
+        for value, before, after in zip(node.value, local, merged, strict=True):
+            edits.extend(manifest_edits(value, before, after, max(0, value.start_mark.column - 2)))
+        return edits
+
+    # Preserve scalar quoting; inline collection replacements must remain valid after their key.
+    start = node.start_mark
+    end = node.end_mark
+    if start is None or end is None:
+        raise ValueError("Manifest source marks are required for formatting")
+    replacement = yaml.compose(yaml.safe_dump(merged))
+    if isinstance(node, yaml.ScalarNode) and isinstance(replacement, yaml.ScalarNode) and isinstance(merged, str):
+        replacement.style = node.style
+    if isinstance(replacement, (yaml.MappingNode, yaml.SequenceNode)):
+        replacement.flow_style = node.flow_style if isinstance(node, (yaml.MappingNode, yaml.SequenceNode)) else True
+    text = yaml.serialize(replacement, Dumper=ManifestDumper, indent=4, width=100, allow_unicode=True).removesuffix("...\n")
+    padding = start.column if isinstance(node, (yaml.MappingNode, yaml.SequenceNode)) else indent
+    text = textwrap.indent(text, " " * padding)[padding:]
+    if isinstance(node, (yaml.MappingNode, yaml.SequenceNode)) and not node.flow_style:
+        text += " " * end.column
+    elif end.column != 0:
+        text = text.removesuffix("\n")
+
+    # Implicit nulls occupy no source text after their colon or dash.
+    if start.index == end.index:
+        text = " " + text
+    return [(start.index, end.index, text)]
+
+
+def format_manifests(original: str, merged: dict[str, Any]) -> str:
+    """Apply source edits without reformatting unchanged documents or scalar values."""
+    local = documents(original)
+    nodes = [
+        (index, node) for index, node in enumerate(yaml.compose_all(original)) if node is not None and node.tag != "tag:yaml.org,2002:null"
+    ]
+    starts = [event.start_mark.index for event in yaml.parse(original) if isinstance(event, yaml.DocumentStartEvent)]
+    starts[0] = 0
+    starts.append(len(original))
+    edits = []
+    for identity, (index, node) in zip(local, nodes, strict=True):
+        if identity in merged:
+            edits.extend(manifest_edits(node, local[identity], merged[identity]))
+        else:
+            edits.append((starts[index], starts[index + 1], ""))
+    formatted = original
+    for start, end, text in sorted(edits, reverse=True):
+        formatted = formatted[:start] + text + formatted[end:]
+
+    # Append new resources and reject any source edit that changes the intended YAML values.
+    added = [document for identity, document in merged.items() if identity not in local]
+    if added:
+        if formatted and not formatted.endswith("\n"):
+            formatted += "\n"
+        formatted += yaml.dump_all(
+            added, Dumper=ManifestDumper, explicit_start=True, sort_keys=True, indent=4, width=100, allow_unicode=True
+        )
+    if documents(formatted) != merged:
+        raise ValueError("Formatted manifests do not match the merged resources")
+    return formatted
+
+
 def asset(repository: str, release: dict[str, Any], filename: str) -> bytes:
     """Download an exact release asset from its trusted upstream URL."""
     expected = f"https://github.com/{repository}/releases/download/{release['tag_name']}/{filename}"
@@ -207,7 +295,8 @@ def update_manifests(component: str, candidate: pathlib.Path) -> str:
     for local_path, upstream_filename in files.items():
         baseline = asset(repository, previous, upstream_filename)
         base = documents(baseline)
-        local = documents((CHART / local_path).read_text())
+        original = (CHART / local_path).read_text()
+        local = documents(original)
         upstream = baseline if previous["tag_name"] == latest["tag_name"] else asset(repository, latest, upstream_filename)
         remote = documents(upstream)
         pin_upstream(base, local, remote)
@@ -225,7 +314,7 @@ def update_manifests(component: str, candidate: pathlib.Path) -> str:
             if not re.search(r"@sha256:[0-9a-f]{64}$", parent[key]):
                 raise ValueError(f"Mutable merged image: {parent[key]}")
         if merged != local:
-            (candidate / local_path).write_text(yaml.safe_dump_all(merged.values(), sort_keys=False, indent=4, width=140))
+            (candidate / local_path).write_text(format_manifests(original, merged))
             changed.append(local_path)
             old_envoy = {parent[key] for parent, key in images(local) if "envoyproxy/envoy@" in parent[key]}
             new_envoy = {parent[key] for parent, key in images(merged) if "envoyproxy/envoy@" in parent[key]}
