@@ -5,6 +5,7 @@ import { useSubmit } from '@/lib/hooks/use-submit';
 import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { Textarea } from '@/components/shadcn/textarea';
 import { Stack } from '@/components/longlink/layout/stack';
 import { Button } from '@/components/longlink/action/button';
@@ -21,7 +22,8 @@ const registrationSchema = schemas.zComputeRegistryCreate.extend({
     kubeconfig: z.string().refine((value) => value.trim().length > 0)
 });
 
-export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => void; onSuccess: () => Promise<void> }) {
+export function ComputeRegistration({ onClose }: { onClose: () => void }) {
+    const client = useQueryClient();
     const form = useForm({
         resolver: zodResolver(registrationSchema),
         defaultValues: { name: '', gateway_url: '', storage_endpoint: '', kubeconfig: '' }
@@ -87,7 +89,13 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
         if (fileRead.kind === 'reading') return;
 
         await api.post('/api/v1/computes', { json: data });
-        await onSuccess();
+        await client.invalidateQueries({
+            predicate: ({ queryKey }) =>
+                queryKey[0] === 'api' &&
+                typeof queryKey[1] === 'string' &&
+                queryKey[1].split('?')[0] === '/api/v1/computes'
+        });
+        onClose();
     }
 
     const submit = useSubmit(registerCompute, {

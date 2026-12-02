@@ -25,9 +25,18 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
 
     const file = new KubeconfigFile([], 'config.yaml', { type: 'application/yaml' });
 
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0, refetchOnMount: false } } });
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
 
     client.setQueryData(['api', '/api/v1/computes?page=1&page_size=25&search='], { items: [], total: 0 });
+    const filteredKey = ['api', '/api/v1/computes?page=2&page_size=25&search=fixture'];
+    const detailKey = ['api', '/api/v1/computes/fixture'];
+    client.setQueryData(filteredKey, { items: [], total: 0 });
+    client.setQueryData(detailKey, { name: 'Fixture Compute' });
+    let finishRefresh: (response: Response) => void = () => undefined;
+    const refresh = new Promise<Response>((resolve) => {
+        finishRefresh = resolve;
+    });
+    let refreshing = false;
     const writes: unknown[] = [];
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -38,7 +47,10 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
                 return new Response(null, { status: 204 });
             }
 
-            if (request.method === 'GET') return Response.json({ items: [], total: 0 });
+            if (request.method === 'GET') {
+                refreshing = true;
+                return await refresh;
+            }
         }
 
         throw new Error(`Unexpected request: ${request.method} ${request.url}`);
@@ -192,7 +204,30 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
                 // Submit through the footer after recovery, preserving every YAML byte.
                 expect(writes).toEqual([]);
                 await act(async () => user.click(submit));
-                await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+                await vi.waitFor(() => expect(refreshing).toBe(true));
+                expect(document.querySelector('[role="dialog"]')).not.toBeNull();
+                expect(submit.disabled).toBe(true);
+                expect(textarea.value).toBe(yaml);
+                expect(client.getQueryState(filteredKey)?.isInvalidated).toBe(true);
+                expect(client.getQueryData(filteredKey)).toEqual({ items: [], total: 0 });
+                expect(client.getQueryState(detailKey)?.isInvalidated).toBe(false);
+
+                // A completed registration must not dismiss a replacement attempt.
+                await act(async () => user.keyboard('{Escape}'));
+                expect(document.querySelector('[role="dialog"]')).toBeNull();
+                await act(async () => user.click(register));
+                const replacement = document.querySelector<HTMLInputElement>('input[name="name"]');
+
+                if (!replacement) throw new Error('Expected a fresh registration');
+                await act(async () => user.type(replacement, 'Replacement Compute'));
+                await act(async () => finishRefresh(Response.json({ items: [], total: 0 })));
+                await vi.waitFor(() =>
+                    expect(
+                        client.getQueryState(['api', '/api/v1/computes?page=1&page_size=25&search='])?.fetchStatus
+                    ).toBe('idle')
+                );
+                expect(document.querySelector('[role="dialog"]')).not.toBeNull();
+                expect(replacement.value).toBe('Replacement Compute');
                 expect(writes).toEqual([
                     {
                         name: 'Fixture Compute',
@@ -205,6 +240,7 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
             '/admin/compute'
         );
     } finally {
+        finishRefresh(Response.json({ items: [], total: 0 }));
         transport.mockRestore();
         client.clear();
     }

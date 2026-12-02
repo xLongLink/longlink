@@ -156,12 +156,7 @@ it.each(['create', 'edit'] as const)(
 
         try {
             await withMounted(
-                <TagForm
-                    base={`/api/v1/organizations/${membership.organization.id}`}
-                    tag={tag}
-                    onSuccess={completed}
-                    onClose={() => undefined}
-                />,
+                <TagForm base={`/api/v1/organizations/${membership.organization.id}`} tag={tag} onClose={completed} />,
                 async () => {
                     const dialog = document.querySelector('[role="dialog"]');
                     const input = dialog?.querySelector<HTMLInputElement>('input[name="name"]');
@@ -216,6 +211,98 @@ it.each(['create', 'edit'] as const)(
         }
     }
 );
+
+it('keeps the saved tab pending during refresh without closing a replacement selection', async () => {
+    // Arrange
+    const base = `/api/v1/organizations/${membership.organization.id}`;
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
+    client.setQueryData(['api', `${base}/tags`], tags);
+    const detailKey = ['api', `${base}/tags/${tags[0].id}`];
+    client.setQueryData(detailKey, tags[0]);
+    const user = userEvent.setup();
+    let finishRefresh: (response: Response) => void = () => undefined;
+    const refresh = new Promise<Response>((resolve) => {
+        finishRefresh = resolve;
+    });
+    let refreshing = false;
+    const writes: unknown[] = [];
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        const path = new URL(request.url).pathname;
+
+        if (request.method === 'POST' && path === `${base}/tags`) {
+            writes.push(await request.json());
+            return new Response(null, { status: 204 });
+        }
+        if (request.method === 'GET' && path === `${base}/tags`) {
+            refreshing = true;
+            return await refresh;
+        }
+        throw new Error(`Unexpected request: ${request.method} ${request.url}`);
+    });
+
+    try {
+        await withMounted(
+            <QueryClientProvider client={client}>
+                <ApiErrorContext
+                    value={(error) => {
+                        throw error;
+                    }}
+                >
+                    <SharedTabs base={base} />
+                </ApiErrorContext>
+            </QueryClientProvider>,
+            async (output) => {
+                const create = [...output.querySelectorAll('button')].find(
+                    (button) => button.textContent === 'New tab'
+                );
+
+                if (!create) throw new Error('Expected the new tab action');
+
+                // Act
+                await act(async () => user.click(create));
+                const input = document.querySelector<HTMLInputElement>('input[name="name"]');
+                const submit = document.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+                if (!input || !submit) throw new Error('Expected the tab form');
+                await act(async () => user.type(input, 'Finance'));
+                await act(async () => user.click(submit));
+
+                // Assert
+                await vi.waitFor(() => expect(refreshing).toBe(true));
+                expect(document.querySelector('[role="dialog"]')).not.toBeNull();
+                expect(submit.disabled).toBe(true);
+                expect(input.value).toBe('Finance');
+                expect(writes).toEqual([{ name: 'Finance', icon: 'tag' }]);
+                expect(client.getQueryState(detailKey)?.isInvalidated).toBe(false);
+
+                // Act
+                await act(async () => user.keyboard('{Escape}'));
+                expect(document.querySelector('[role="dialog"]')).toBeNull();
+                const actions = output.querySelector<HTMLButtonElement>('button[aria-label="Actions for Operations"]');
+
+                if (!actions) throw new Error('Expected Operations actions');
+                await act(async () => user.click(actions));
+                const edit = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
+                    (item) => item.textContent === 'Edit'
+                );
+
+                if (!edit) throw new Error('Expected the edit action');
+                await act(async () => user.click(edit));
+                await act(async () => finishRefresh(Response.json(tags)));
+
+                // Assert
+                await vi.waitFor(() => expect(client.getQueryState(['api', `${base}/tags`])?.fetchStatus).toBe('idle'));
+                expect(document.querySelector('[role="dialog"]')).not.toBeNull();
+                expect(document.querySelector<HTMLInputElement>('input[name="name"]')?.value).toBe('Operations');
+            }
+        );
+    } finally {
+        finishRefresh(Response.json(tags));
+        transport.mockRestore();
+        client.clear();
+    }
+});
 
 it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag edits: %s', async (edit) => {
     // Arrange an existing assignment and observe only the external write boundary.

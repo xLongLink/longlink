@@ -9,6 +9,7 @@ from src.kubernetes import utils, namespace, organizations
 from src.kubernetes import databases as database_resources
 from src.operations import invoices, databases, registries
 from src.models.statuses import Status
+from kr8s.asyncio.objects import Namespace
 from src.database.session import session_scope
 from src.kubernetes.client import Kubernetes
 from src.models.operations import OperationKind
@@ -20,7 +21,7 @@ from src.database.models.organizations import Organization
 
 
 async def reconcile(operation: Operation) -> None:
-    """Provision the Organization database, then reconcile its boundary and publish it."""
+    """Synchronize registries or reconcile and publish an explicit allocation."""
 
     # Read only this claimed request, never another request's desired allocation.
     async with session_scope() as session:
@@ -50,27 +51,37 @@ async def reconcile(operation: Operation) -> None:
         organization, compute = target
         if organization.deleted_at is not None:
             return
-        desired = allocation or OrganizationUsageUpdate.model_validate(organization, from_attributes=True)
-
-        # Prepare confirmed database defaults before applying purchased capacity.
         cluster = Kubernetes(compute.kubeconfig)
-        await databases.prepare(lease, organization, cluster, compute.database_storage_class)
 
-        # Reconcile independent pools using only the frozen desired snapshot.
+        # Registry-only work requires an existing boundary and never repairs unrelated providers.
+        if allocation is None:
+            await lease.check()
+            boundary = Namespace(namespace.compute(organization.id), api=await cluster.api())
+            await boundary.refresh()
+            if boundary.raw.get("status", {}).get("phase") != "Active" or boundary.raw.get("metadata", {}).get("deletionTimestamp"):
+                raise RuntimeError("Organization namespace is not active")
+        else:
+            # Prepare confirmed database defaults before applying purchased capacity.
+            await databases.prepare(lease, organization, cluster, compute.database_storage_class)
+
+            # Reconcile independent pools using only the frozen desired snapshot.
+            await lease.check()
+            await organizations.apply(
+                cluster, organization.id, cpu_millicores=allocation.compute_cpu_millicores, ram_bytes=allocation.compute_ram_bytes
+            )
+            storage = Storage(compute, cluster)
+            await storage.apply(organization.id, quota_bytes=allocation.storage_bytes)
+            await database_resources.resize(
+                cluster,
+                organization.id,
+                storage_bytes=allocation.database_storage_bytes,
+                cpu_millicores=allocation.database_cpu_millicores,
+                ram_bytes=allocation.database_ram_bytes,
+            )
+            await database_resources.wait_ready(cluster, organization.id)
+
+        # Check ownership immediately before reading and applying locked registry credentials.
         await lease.check()
-        await organizations.apply(
-            cluster, organization.id, cpu_millicores=desired.compute_cpu_millicores, ram_bytes=desired.compute_ram_bytes
-        )
-        storage = Storage(compute, cluster)
-        await storage.apply(organization.id, quota_bytes=desired.storage_bytes)
-        await database_resources.resize(
-            cluster,
-            organization.id,
-            storage_bytes=desired.database_storage_bytes,
-            cpu_millicores=desired.database_cpu_millicores,
-            ram_bytes=desired.database_ram_bytes,
-        )
-        await database_resources.wait_ready(cluster, organization.id)
         await registries.synchronize(cluster, organization.id)
 
         # Lock both ownership records before publishing any confirmed capacity.
@@ -89,22 +100,21 @@ async def reconcile(operation: Operation) -> None:
             ):
                 raise RuntimeError("Operation lease was lost")
 
+            # Registry synchronization does not publish capacity, readiness, or billing state.
+            if allocation is None:
+                return
+
             # A different allocation request supersedes these provider results without lending its payload.
             pending_statement = select(col(Operation.id)).where(
                 col(Operation.id) != operation.id,
                 col(Operation.target_id) == organization.id,
                 col(Operation.kind) == OperationKind.organization_create,
                 col(Operation.allocation).is_not(None),
+                or_(
+                    col(Operation.created_at) > claimed.created_at,
+                    (col(Operation.created_at) == claimed.created_at) & (col(Operation.id) > claimed.id),
+                ),
             )
-            if allocation is not None:
-                pending_statement = pending_statement.where(
-                    or_(
-                        col(Operation.created_at) > claimed.created_at,
-                        (col(Operation.created_at) == claimed.created_at) & (col(Operation.id) > claimed.id),
-                    )
-                )
-            else:
-                pending_statement = pending_statement.where(col(Operation.finished_at).is_(None))
             pending = await session.scalar(pending_statement.limit(1))
             if pending is not None:
                 return
@@ -112,14 +122,11 @@ async def reconcile(operation: Operation) -> None:
             # Close elapsed billing periods using the old confirmed allocation.
             period_end = datetime.now(UTC).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
             invoices.capture(session, current, period_end)
-            if allocation is not None:
-                for name, value in allocation.model_dump().items():
-                    setattr(current, name, value)
+            for name, value in allocation.model_dump().items():
+                setattr(current, name, value)
             if current.provisioned_at is None:
                 current.provisioned_at = datetime.now(UTC)
-                current.status = Status.running
-            elif allocation is not None:
-                current.status = Status.running
+            current.status = Status.running
             await session.commit()
 
 

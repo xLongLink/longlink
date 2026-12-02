@@ -6,6 +6,7 @@ import { Button } from '@/components/shadcn/button';
 import * as permissions from '@/platform/permissions';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
+import { useQueryClient } from '@tanstack/react-query';
 import { Stack } from '@/components/longlink/layout/stack';
 import { Dialog } from '@/components/longlink/layout/dialog';
 import { Heading } from '@/components/longlink/display/heading';
@@ -18,14 +19,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 export function InviteMember({
     base,
     canInviteAdmin,
-    onSettled,
     onClose
 }: {
     base: string;
     onClose: () => void;
     canInviteAdmin: boolean;
-    onSettled: () => Promise<void>;
 }) {
+    const client = useQueryClient();
     const roleSchema = canInviteAdmin
         ? permissions.assignableRoleSchema
         : permissions.assignableRoleSchema.exclude(['admin']);
@@ -50,7 +50,7 @@ export function InviteMember({
             onClose();
         } finally {
             // Failed email delivery can still persist the invitation.
-            await onSettled();
+            await client.invalidateQueries({ queryKey: ['api', `${base}/invitations`], exact: true });
         }
     }
 

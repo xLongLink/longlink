@@ -258,8 +258,8 @@ async def fail(session: AsyncSession, operation: Operation, reason: str) -> bool
     if result.rowcount != 1:
         return False
 
-    # Expose failed creation on its target without changing deletion lifecycle state.
-    if operation.kind == OperationKind.organization_create:
+    # Only allocation failures can change initial provisioning state.
+    if operation.kind == OperationKind.organization_create and operation.allocation is not None:
         if not await has_pending_allocation(session, operation.target_id):
             await session.execute(
                 update(Organization)

@@ -2,6 +2,7 @@ import json
 import pytest
 import stripe
 import asyncio
+from kr8s import NotFoundError
 from uuid import UUID, uuid4
 from fastapi import HTTPException
 from conftest import DatabasePostgres, StorageKubernetes, DatabaseKubernetes, reject_provider_construction
@@ -9,8 +10,9 @@ from datetime import UTC, datetime, timedelta
 from pydantic import ValidationError
 from factories import create_compute, claim_operation, create_solution, queue_operation, create_organization
 from urllib.parse import parse_qs, urlsplit
+from src.operations import registries
 from src.operations import organizations as organization_operations
-from collections.abc import Sequence
+from collections.abc import Sequence, AsyncIterator
 from src.environments import env
 from src.models.statuses import Status
 from src.database.session import session_scope
@@ -21,6 +23,168 @@ from src.database.models.solutions import Revision, Solution
 from src.database.models.operations import Operation
 from src.database.models.registries import RegistryConnection
 from src.database.models.organizations import Organization, OrganizationActivity
+
+
+@pytest.fixture
+def registry_namespace(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Provide an existing active Namespace at the Kubernetes boundary."""
+
+    async def refresh(boundary: organization_operations.Namespace) -> None:
+        """Return namespace readiness without contacting Kubernetes."""
+
+        boundary.raw["status"] = {"phase": "Active"}
+
+    monkeypatch.setattr(organization_operations.Namespace, "refresh", refresh)
+
+
+@pytest.mark.usefixtures("registry_namespace")
+async def test_registry_only_reconciliation_publishes_credentials_despite_provider_outages(
+    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Synchronize saved credentials without repairing failed database or storage infrastructure."""
+
+    # Arrange a queued allocation-free request and failed unrelated providers.
+    organization = await create_organization(users[0])
+    connection = RegistryConnection(organization_id=organization.id, username="acme", credential="rotated-token")
+    async with session_scope() as session:
+        session.add(connection)
+        await session.commit()
+    await queue_operation(target_id=organization.id)
+    operation = await claim_operation()
+    assert operation is not None
+    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    reject_provider_construction(
+        monkeypatch,
+        (organization_operations.database_resources, "wait_ready"),
+        (organization_operations.database_resources, "apply"),
+        (organization_operations.database_resources, "resize"),
+        (organization_operations.database_resources.postgres, "Postgres"),
+        (organization_operations.organizations, "apply"),
+        (organization_operations, "Storage"),
+    )
+    applied: list[dict] = []
+
+    async def apply(secret: registries.Secret) -> None:
+        """Record real credential serialization at the external write boundary."""
+
+        applied.append(secret.to_dict())
+
+    async def listed(**_kwargs: object) -> AsyncIterator[registries.Secret]:
+        """Return no stale registry secrets."""
+
+        for secret in ():
+            yield secret
+
+    monkeypatch.setattr(registries, "apply", apply)
+    monkeypatch.setattr(registries.Secret, "list", listed)
+
+    # Act
+    await organization_operations.reconcile(operation)
+
+    # Assert secret publication does not falsely publish initial provisioning or repair database state.
+    assert len(applied) == 1
+    assert applied[0]["metadata"]["name"] == f"registry-{connection.id}"
+    assert json.loads(applied[0]["stringData"][".dockerconfigjson"])["auths"]["ghcr.io"]["auth"] == "YWNtZTpyb3RhdGVkLXRva2Vu"
+    async with session_scope() as session:
+        current = await session.get(Organization, organization.id)
+        assert current is not None
+        assert current.status == Status.creating
+        assert current.provisioned_at is None
+        assert current.database_state == DatabaseState.failed
+        assert current.compute_cpu_millicores == organization.compute_cpu_millicores
+        assert await session.get(OrganizationActivity, organization.id) is None
+
+
+@pytest.mark.parametrize("phase", [None, "Terminating"])
+async def test_registry_only_reconciliation_requires_existing_active_namespace(
+    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, phase: str | None
+) -> None:
+    """Fail registry work rather than recreating a missing or terminating tenant boundary."""
+
+    # Arrange
+    organization = await create_organization(users[0])
+    await queue_operation(target_id=organization.id)
+    operation = await claim_operation()
+    assert operation is not None
+    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+
+    async def refresh(boundary: organization_operations.Namespace) -> None:
+        """Expose the missing or deleting external Namespace."""
+
+        if phase is None:
+            raise NotFoundError("Namespace missing")
+        boundary.raw["status"] = {"phase": phase}
+
+    monkeypatch.setattr(organization_operations.Namespace, "refresh", refresh)
+    reject_provider_construction(
+        monkeypatch, (organization_operations.registries, "synchronize"), (organization_operations.organizations, "apply")
+    )
+
+    # Act
+    with pytest.raises(NotFoundError if phase is None else RuntimeError, match="Namespace missing|namespace is not active"):
+        await organization_operations.reconcile(operation)
+
+    # Assert
+    async with session_scope() as session:
+        assert await session.get(OrganizationActivity, organization.id) is None
+        current = await session.get(Organization, organization.id)
+        assert current is not None
+        assert current.provisioned_at is None
+
+
+@pytest.mark.parametrize("change", ["deletion", "activity", "operation"])
+async def test_registry_only_reconciliation_rejects_lost_ownership(
+    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, change: str
+) -> None:
+    """Reject deletion and replacement leases without reporting synchronization as successful."""
+
+    # Arrange
+    organization = await create_organization(users[0])
+    await queue_operation(target_id=organization.id)
+    operation = await claim_operation()
+    assert operation is not None
+    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+
+    async def refresh(boundary: organization_operations.Namespace) -> None:
+        """Race namespace inspection with a persisted ownership transition."""
+
+        boundary.raw["status"] = {"phase": "Active"}
+        async with session_scope() as session:
+            current = await session.get(Organization, organization.id)
+            activity = await session.get(OrganizationActivity, organization.id)
+            claimed = await session.get(Operation, operation.id)
+            assert current is not None
+            assert activity is not None
+            assert claimed is not None
+            if change == "deletion":
+                current.deleted_at = datetime.now(UTC)
+            elif change == "activity":
+                activity.expires_at = datetime.now(UTC) + timedelta(hours=1)
+            else:
+                claimed.lease_expires_at = datetime.now(UTC) + timedelta(hours=1)
+            await session.commit()
+
+    monkeypatch.setattr(organization_operations.Namespace, "refresh", refresh)
+    if change != "operation":
+        reject_provider_construction(monkeypatch, (organization_operations.registries, "synchronize"))
+
+    async def listed(**_kwargs: object) -> AsyncIterator[registries.Secret]:
+        """Return no external secrets for the reclaimed operation."""
+
+        for secret in ():
+            yield secret
+
+    monkeypatch.setattr(registries.Secret, "list", listed)
+
+    # Act
+    with pytest.raises(RuntimeError, match="lease was lost"):
+        await organization_operations.reconcile(operation)
+
+    # Assert
+    async with session_scope() as session:
+        current = await session.get(Organization, organization.id)
+        assert current is not None
+        assert current.provisioned_at is None
 
 
 @pytest.mark.usefixtures("database_runtime")
@@ -346,11 +510,11 @@ async def test_reconcile_skips_deleted_organization_without_constructing_provide
     await organization_operations.reconcile(operation)
 
 
-@pytest.mark.usefixtures("database_runtime")
+@pytest.mark.usefixtures("registry_namespace")
 async def test_reconcile_generic_request_does_not_publish_pending_allocation(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Keep a distinct allocation pending after generic infrastructure reconciliation."""
+    """Keep a distinct allocation pending after registry-only reconciliation."""
 
     # Arrange
     organization = await create_organization(users[0])
@@ -365,7 +529,7 @@ async def test_reconcile_generic_request_does_not_publish_pending_allocation(
         """Accept external registry synchronization."""
 
     monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
-    monkeypatch.setattr(organization_operations, "Storage", StorageKubernetes)
+    reject_provider_construction(monkeypatch, (organization_operations, "Storage"))
     monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
 
     # Act

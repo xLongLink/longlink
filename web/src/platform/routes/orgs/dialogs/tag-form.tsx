@@ -5,6 +5,7 @@ import { Input } from '@/components/shadcn/input';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
+import { useQueryClient } from '@tanstack/react-query';
 import { Stack } from '@/components/longlink/layout/stack';
 import { Button } from '@/components/longlink/action/button';
 import { Dialog } from '@/components/longlink/layout/dialog';
@@ -28,14 +29,13 @@ const tagSchema = schemas.zOrganizationTagWrite.extend({
 export function TagForm({
     base,
     tag,
-    onSuccess,
     onClose
 }: {
     onClose: () => void;
     base: string;
     tag: z.output<typeof schemas.zOrganizationTagResponse> | null;
-    onSuccess: () => Promise<void>;
 }) {
+    const client = useQueryClient();
     const form = useForm({
         resolver: zodResolver(tagSchema),
         defaultValues: { name: tag?.name ?? '', icon: tag?.icon ?? 'tag' }
@@ -49,7 +49,8 @@ export function TagForm({
                 await api.post(`${base}/tags`, { json });
             }
 
-            await onSuccess();
+            await client.invalidateQueries({ queryKey: ['api', `${base}/tags`], exact: true });
+            onClose();
         },
         { onError: () => form.setError('root', { message: 'Could not save the tab. Please try again.' }) }
     );

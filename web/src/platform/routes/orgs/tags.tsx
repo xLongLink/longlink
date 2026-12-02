@@ -160,11 +160,6 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
                     base={base}
                     tag={action.kind === 'create' ? null : action.tag}
                     onClose={closeAction}
-                    onSuccess={async () => {
-                        // Refresh shared data before dismissing only the completed edit.
-                        await queryClient.invalidateQueries({ queryKey: ['api', `${base}/tags`], exact: true });
-                        closeAction();
-                    }}
                 />
             )}
             {confirmation.element}

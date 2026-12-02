@@ -14,6 +14,7 @@ from src.database.services import operations
 from src.models.operations import OperationKind, OperationStatus
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from src.models.organizations import OrganizationUsageUpdate
 from src.database.models.users import User
 from src.database.models.solutions import Revision, Solution
 from src.database.models.operations import Operation
@@ -201,6 +202,34 @@ async def test_failed_creation_waits_for_other_unfinished_allocation() -> None:
         assert persisted.status == Status.failed
 
 
+async def test_registry_failure_does_not_change_initial_provisioning_state() -> None:
+    """Keep allocation-free synchronization failures separate from initial provisioning."""
+
+    # Arrange
+    compute = await create_compute()
+    async with session_scope() as session:
+        organization = Organization(name="Acme", compute_id=compute.id)
+        session.add(organization)
+        await session.commit()
+    await queue(target_id=organization.id)
+    claimed = await claim_operation()
+    assert claimed is not None
+
+    # Act
+    assert await fail_operation(claimed, "Registry unavailable") is True
+
+    # Assert
+    async with session_scope() as session:
+        current = await session.get(Organization, organization.id)
+        finished = await session.get(Operation, claimed.id)
+        assert current is not None
+        assert finished is not None
+        assert current.status == Status.creating
+        assert current.provisioned_at is None
+        assert finished.finished_at is not None
+        assert finished.failed == "Registry unavailable"
+
+
 async def test_operations_service_failed_creation_updates_targets_and_resolves_resource_names() -> None:
     """Expose failed creation work with its concrete failed resource names."""
 
@@ -221,7 +250,10 @@ async def test_operations_service_failed_creation_updates_targets_and_resolves_r
         solution.desired_revision_id = revision.id
         await session.commit()
 
-    organization_operation = await queue(kind=OperationKind.organization_create, target_id=organization.id)
+    allocation = OrganizationUsageUpdate.model_validate(organization, from_attributes=True)
+    organization_operation = await queue(
+        kind=OperationKind.organization_create, target_id=organization.id, allocation=allocation.model_dump()
+    )
     organization_claim = await claim_operation()
     assert organization_claim is not None
     assert organization_claim.id == organization_operation.id

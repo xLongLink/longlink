@@ -1,9 +1,18 @@
 import pytest
+import asyncio
+import src.database.session
 from uuid import uuid4
+from alembic import command
 from fastapi import HTTPException
+from datetime import UTC, datetime
 from factories import add_member, create_compute, fetch_operations, create_organization
+from sqlalchemy import text, inspect
+from alembic.config import Config
+from sqlalchemy.exc import DBAPIError
+from src.environments import env
 from src.models.roles import OrganizationRoles
 from src.models.types import Image
+from sqlalchemy.engine import URL
 from src.models.metadata import LongLinkMetadata
 from src.models.statuses import Status
 from longlink.permissions import Catalog
@@ -11,6 +20,7 @@ from src.database.session import session_scope
 from src.database.services import solutions, invitations, organizations
 from src.models.operations import OperationKind
 from src.models.pagination import Pagination
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from src.models.organizations import OrganizationUsageUpdate, OrganizationInvitationCreate
 from src.database.models.users import User
 from src.database.models.solutions import Solution
@@ -18,6 +28,70 @@ from src.database.models.operations import Operation
 from src.database.models.association import UserOrganization
 from src.database.models.invitations import OrganizationInvitation
 from src.database.models.organizations import Organization
+
+
+@pytest.mark.integration
+@pytest.mark.no_db
+@pytest.mark.parametrize("backend", ["postgresql", "mysql"])
+async def test_organization_lock_serializes_transactions_and_refreshes_tombstones(
+    monkeypatch: pytest.MonkeyPatch, backend: str, request: pytest.FixtureRequest, password_hash: str
+) -> None:
+    """Keep real backend writers serialized without committing or loading database credentials."""
+
+    # Arrange a migrated backend and independent application sessions.
+    if backend == "postgresql":
+        database_url: URL = request.getfixturevalue("postgres_url")
+        database_url = database_url.set(drivername="postgresql+asyncpg")
+        migration_url = database_url.update_query_dict({"ssl": "disable"})
+    else:
+        database_url = request.getfixturevalue("mysql_url")
+        database_url = database_url.set(drivername="mysql+aiomysql")
+        migration_url = database_url.update_query_dict({"ssl-mode": "DISABLED"})
+    monkeypatch.setattr(env, "DATABASE_URL", migration_url.render_as_string(hide_password=False))
+    config = Config("alembic.ini")
+    await asyncio.to_thread(command.upgrade, config, "head")
+    engine = create_async_engine(database_url)
+    try:
+        session_factory = async_sessionmaker(engine, expire_on_commit=False)
+        monkeypatch.setattr(src.database.session, "Session", session_factory)
+        async with session_factory() as session:
+            owner = User(name="Owner", email="owner@example.com", password=password_hash)
+            session.add(owner)
+            await session.commit()
+        organization = await create_organization(owner)
+        async with session_factory() as first, session_factory() as second:
+            cached = await second.get(Organization, organization.id)
+            assert cached is not None
+            await second.rollback()
+
+            # Act: the caller retains the row lock until its transaction ends.
+            locked = await organizations.lock_row(first, organization.id)
+            assert locked is not None
+            assert "database_password" in inspect(locked).unloaded
+            locked.name = "uncommitted"
+            await first.flush()
+            if backend == "postgresql":
+                await second.execute(text("SET LOCAL lock_timeout = '200ms'"))
+            else:
+                await second.execute(text("SET SESSION innodb_lock_wait_timeout = 1"))
+            async with asyncio.timeout(10):
+                with pytest.raises(DBAPIError, match="lock timeout|Lock wait timeout"):
+                    await organizations.lock_row(second, organization.id)
+            await second.rollback()
+            await first.rollback()
+
+            # Assert rollback belongs to the caller, and refreshed locks retain deletion tombstones.
+            current = await organizations.lock_row(first, organization.id)
+            assert current is not None
+            assert current.name == organization.name
+            current.deleted_at = datetime.now(UTC)
+            await first.commit()
+            refreshed = await organizations.lock_row(second, organization.id)
+            assert refreshed is cached
+            assert refreshed.deleted_at is not None
+            assert "database_password" in inspect(refreshed).unloaded
+    finally:
+        await engine.dispose()
 
 
 async def test_usage_edit_rejects_unleased_allocation_after_nonallocation_work(users: tuple[User, User, User]) -> None:

@@ -96,12 +96,7 @@ export default function InvitationsSection({ base, role }: { base: string; role:
                 {revoking ? 'Loading' : ''}
             </span>
             {invitationAttempt !== null && (
-                <InviteMember
-                    base={base}
-                    canInviteAdmin={canInviteAdmin}
-                    onSettled={invalidateInvitations}
-                    onClose={closeInvitation}
-                />
+                <InviteMember base={base} canInviteAdmin={canInviteAdmin} onClose={closeInvitation} />
             )}
         </>
     );

@@ -140,16 +140,7 @@ export default function Compute() {
                     </DataGridScrollArea>
                 </Frame>
             </DataGrid>
-            {dialog?.kind === 'registration' && (
-                <ComputeRegistration
-                    onSuccess={async () => {
-                        // Refresh the list before closing only this registration attempt.
-                        await invalidate();
-                        closeDialog();
-                    }}
-                    onClose={closeDialog}
-                />
-            )}
+            {dialog?.kind === 'registration' && <ComputeRegistration onClose={closeDialog} />}
             {metadata && (
                 <Dialog
                     open

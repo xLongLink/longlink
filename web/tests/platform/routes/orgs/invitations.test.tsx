@@ -4,10 +4,115 @@ import { act } from 'react';
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
+import userEvent from '@testing-library/user-event';
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import InvitationsSection from '@/platform/routes/orgs/invitations';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+it.each(['success', 'delivery failure'] as const)(
+    'refreshes settled invitations after %s, retaining close and error ordering',
+    async (result) => {
+        // Arrange
+        const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
+        const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
+        client.setQueryData(['api', `${base}/invitations`], []);
+        const otherKey = ['api', `${base}/invitations/other`];
+        client.setQueryData(otherKey, { email: 'other@example.com' });
+        const reportError = vi.fn();
+        const user = userEvent.setup();
+        const requests: string[] = [];
+        let finishRefresh: (response: Response) => void = () => undefined;
+        const refresh = new Promise<Response>((resolve) => {
+            finishRefresh = resolve;
+        });
+        const invitation = {
+            id: '00000000-0000-4000-8000-000000000003',
+            email: 'new@example.com',
+            role: 'write',
+            created_at: '2026-01-01T00:00:00Z'
+        };
+        const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+            const request = input instanceof Request ? input : new Request(input, options);
+            const path = new URL(request.url).pathname;
+            requests.push(`${request.method} ${path}`);
+
+            if (path === `${base}/invitations`) {
+                if (request.method === 'POST') {
+                    expect(await request.json()).toEqual({ email: invitation.email, role: 'write' });
+                    return result === 'success'
+                        ? new Response(null, { status: 204 })
+                        : Response.json({ detail: 'Email delivery failed' }, { status: 503 });
+                }
+                if (request.method === 'GET') return await refresh;
+            }
+            throw new Error(`Unexpected request: ${request.method} ${request.url}`);
+        });
+
+        try {
+            await withMounted(
+                <QueryClientProvider client={client}>
+                    <ApiErrorContext value={reportError}>
+                        <InvitationsSection base={base} role="owner" />
+                    </ApiErrorContext>
+                </QueryClientProvider>,
+                async (output) => {
+                    const invite = [...output.querySelectorAll('button')].find(
+                        (button) => button.textContent === 'Invite'
+                    );
+
+                    if (!invite) throw new Error('Expected the invitation action');
+
+                    // Act
+                    await act(async () => user.click(invite));
+                    const email = document.querySelector<HTMLInputElement>('input[name="email"]');
+                    const submit = document.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+                    if (!email || !submit) throw new Error('Expected the invitation form');
+                    await act(async () => user.type(email, invitation.email));
+                    await act(async () => user.click(submit));
+
+                    // Assert
+                    await vi.waitFor(() =>
+                        expect(requests).toEqual([`POST ${base}/invitations`, `GET ${base}/invitations`])
+                    );
+                    expect(client.getQueryState(otherKey)?.isInvalidated).toBe(false);
+                    expect(reportError).not.toHaveBeenCalled();
+                    if (result === 'success') {
+                        expect(document.querySelector('[role="dialog"]')).toBeNull();
+                    } else {
+                        expect(document.querySelector('[role="dialog"]')).not.toBeNull();
+                        expect(submit.closest('fieldset')?.disabled).toBe(true);
+                        expect(email.value).toBe(invitation.email);
+                    }
+
+                    // Act
+                    await act(async () => finishRefresh(Response.json([invitation])));
+
+                    // Assert
+                    await vi.waitFor(() => expect(output.textContent).toContain(invitation.email));
+                    if (result === 'delivery failure') {
+                        await vi.waitFor(() =>
+                            expect(document.querySelector('[role="dialog"]')?.textContent).toContain(
+                                'Could not send the invitation.'
+                            )
+                        );
+                        expect(submit.closest('fieldset')?.disabled).toBe(false);
+                        expect(email.value).toBe(invitation.email);
+                        expect(reportError).toHaveBeenCalledOnce();
+                    } else {
+                        expect(document.querySelector('[role="dialog"]')).toBeNull();
+                        expect(reportError).not.toHaveBeenCalled();
+                    }
+                }
+            );
+        } finally {
+            finishRefresh(Response.json([invitation]));
+            transport.mockRestore();
+            client.clear();
+        }
+    }
+);
 
 it('reports a failed post-revocation refresh without trapping the list busy and recovers on the next refresh', async () => {
     // Arrange
