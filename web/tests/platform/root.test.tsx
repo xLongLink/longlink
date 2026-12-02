@@ -2,8 +2,8 @@
 import { act } from 'react';
 import { user } from './render';
 import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
 import PlatformRoot from '@/platform/root';
+import { it, expect, vi } from 'vite-plus/test';
 import { Link, Route, Routes } from 'react-router';
 
 it('keeps the homepage dark without fetching account data or following personal appearance updates', async () => {

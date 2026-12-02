@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-import { it, expect } from 'vitest';
 import { act, useState } from 'react';
 import { withMounted } from '../../render';
+import { it, expect } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { filterFn_includesString } from '@tanstack/react-table';
 import { useTable } from '@/components/longlink/hooks/use-table';

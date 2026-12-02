@@ -2,13 +2,13 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
 import { user } from '../../render';
-import { it, expect, vi } from 'vitest';
 import PlatformRoot from '@/platform/root';
 import Brand from '@/platform/layouts/brand';
 import { Route, Routes } from 'react-router';
 import { withMounted } from '../../../render';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
+import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { AccountProvider } from '@/platform/account';
 import Page from '@/platform/routes/auth/verify-email';

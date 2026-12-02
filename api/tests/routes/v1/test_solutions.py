@@ -27,6 +27,7 @@ from src.models.operations import OperationKind
 from src.database.models.users import User
 from src.database.models.solutions import Revision, Solution
 from src.database.models.operations import Operation
+from src.database.models.registries import RegistryConnection
 from src.database.models.association import UserOrganization
 from src.database.models.organizations import Organization
 
@@ -1157,13 +1158,25 @@ async def test_update_check_rejects_callers_without_maintain_access(
 async def test_update_check_allows_maintainer_without_registry_oracle(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Allow maintainers to inspect the desired release source."""
+    """Inspect a private release without waiting for unrelated command locks."""
 
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
     async with session_scope() as session:
         session.add(UserOrganization(user_id=users[1].id, organization_id=organization.id, role=OrganizationRoles.maintain))
+        connection = RegistryConnection(organization_id=organization.id, username="maintainer", credential="registry-secret")
+        session.add(connection)
+        await session.flush()
+        current = await solutions.access(session, solution.id, users[0].id)
+        await solutions.deploy(
+            session,
+            current,
+            users[0].id,
+            LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:private"), permissions=Catalog(endpoints=[])),
+            {},
+            registry_connection_id=connection.id,
+        )
         await session.commit()
     url = f"/api/v1/solutions/{solution.id}/update"
 
@@ -1175,7 +1188,9 @@ async def test_update_check_allows_maintainer_without_registry_oracle(
     monkeypatch.setattr(images, "required_metadata", metadata)
 
     # Act
-    response = await clients[1].get(url)
+    async with session_scope() as session:
+        await solutions.access(session, solution.id, users[0].id)
+        response = await asyncio.wait_for(clients[1].get(url), timeout=2)
 
     # Assert
     assert response.status_code == 200

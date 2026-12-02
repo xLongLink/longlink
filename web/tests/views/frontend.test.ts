@@ -1,6 +1,6 @@
 import ts from 'typescript';
-import { it, expect } from 'vitest';
 import { fileURLToPath } from 'node:url';
+import { it, expect } from 'vite-plus/test';
 
 it('checks packaged bare JSX props, native constructors, and schema types', () => {
     // Arrange

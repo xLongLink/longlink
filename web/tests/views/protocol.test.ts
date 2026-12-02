@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
 import { commandSchema } from '@/views/protocol';
+import { describe, expect, it } from 'vite-plus/test';
 
 describe('Solution request body admission', () => {
     it.each([

@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import * as tabs from '@/platform/tabs';
+import { Settings } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
@@ -7,8 +8,8 @@ import { ProfileMenu } from '@/platform/profile';
 import { Button } from '@/components/shadcn/button';
 import Platform from '@/components/layouts/platform';
 import { PageContainer } from '@/components/layouts/page-container';
+import { organizationSettings } from '@/platform/organization-settings';
 import { Link, Outlet, useLocation, useOutletContext } from 'react-router';
-import { Boxes, Building2, CreditCard, Settings, Users } from 'lucide-react';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { OrganizationSwitcher, type OrganizationIdentity } from '@/components/ui/organization-switcher';
 import { zOrganizationTagResponse, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
@@ -52,34 +53,16 @@ export function OrganizationFrame({ organization, showSwitcher, activeTab, tabs,
                             <DropdownMenuLabel className="px-2 py-1.5">Settings</DropdownMenuLabel>
                         </DropdownMenuGroup>
                         <DropdownMenuGroup>
-                            <DropdownMenuItem
-                                className="gap-2 px-2 py-2"
-                                render={<Link to={`/orgs/${organization.id}/settings#general`} />}
-                            >
-                                <Building2 aria-hidden="true" className="text-muted-foreground" size={16} />
-                                Organization
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                                className="gap-2 px-2 py-2"
-                                render={<Link to={`/orgs/${organization.id}/settings#usage`} />}
-                            >
-                                <CreditCard aria-hidden="true" className="text-muted-foreground" size={16} />
-                                Billing
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                                className="gap-2 px-2 py-2"
-                                render={<Link to={`/orgs/${organization.id}/settings#members`} />}
-                            >
-                                <Users aria-hidden="true" className="text-muted-foreground" size={16} />
-                                People
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                                className="gap-2 px-2 py-2"
-                                render={<Link to={`/orgs/${organization.id}/settings#solutions`} />}
-                            >
-                                <Boxes aria-hidden="true" className="text-muted-foreground" size={16} />
-                                Solutions
-                            </DropdownMenuItem>
+                            {Object.values(organizationSettings).map((item) => (
+                                <DropdownMenuItem
+                                    key={item.id}
+                                    className="gap-2 px-2 py-2"
+                                    render={<Link to={`/orgs/${organization.id}/settings#${item.id}`} />}
+                                >
+                                    <item.icon aria-hidden="true" className="text-muted-foreground" size={16} />
+                                    {item.label}
+                                </DropdownMenuItem>
+                            ))}
                         </DropdownMenuGroup>
                     </DropdownMenuContent>
                 </DropdownMenu>

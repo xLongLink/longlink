@@ -4,6 +4,7 @@ import TabsSection from './tags';
 import Invoices from './invoices';
 import Registries from './registries';
 import MembersSection from './members';
+import { ChevronDown } from 'lucide-react';
 import InvitationsSection from './invitations';
 import PaymentMethods from './payment-methods';
 import { ApiBoundary } from '@/components/api';
@@ -17,9 +18,9 @@ import { useLocation, useOutletContext } from 'react-router';
 import { Avatar } from '@/components/longlink/display/avatar';
 import { Heading } from '@/components/longlink/display/heading';
 import { useConfirm } from '@/components/longlink/hooks/use-confirm';
+import { organizationSettings } from '@/platform/organization-settings';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
-import { Boxes, Building2, ChevronDown, CreditCard, Users } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/shadcn/collapsible';
 
 /** Shares organization identity and permissions while sections own resource lifetimes. */
@@ -32,7 +33,7 @@ export default function OrganizationSettings() {
     const isOwner = role === 'owner';
 
     const general = {
-        id: 'general',
+        id: organizationSettings.organization.id,
         label: 'General',
         content: (
             <GeneralSection
@@ -46,8 +47,7 @@ export default function OrganizationSettings() {
     };
     const groups = [
         {
-            label: 'Organization',
-            icon: Building2,
+            ...organizationSettings.organization,
             sections: [
                 general,
                 {
@@ -58,10 +58,13 @@ export default function OrganizationSettings() {
             ]
         },
         {
-            label: 'Billing',
-            icon: CreditCard,
+            ...organizationSettings.billing,
             sections: [
-                { id: 'usage', label: 'Usage', content: <Usage base={base} canManage={isOwner} /> },
+                {
+                    id: organizationSettings.billing.id,
+                    label: 'Usage',
+                    content: <Usage base={base} canManage={isOwner} />
+                },
                 {
                     id: 'payment-methods',
                     label: 'Payment Methods',
@@ -71,15 +74,18 @@ export default function OrganizationSettings() {
             ]
         },
         {
-            label: 'People',
-            icon: Users,
+            ...organizationSettings.people,
             sections: [
-                { id: 'members', label: 'Members', content: <MembersSection base={base} role={role} /> },
+                {
+                    id: organizationSettings.people.id,
+                    label: 'Members',
+                    content: <MembersSection base={base} role={role} />
+                },
                 { id: 'invitations', label: 'Invitations', content: <InvitationsSection base={base} role={role} /> }
             ]
         }
     ];
-    const solutions = { id: 'solutions', content: <SolutionSettings membership={membership} /> };
+    const solutions = { ...organizationSettings.solutions, content: <SolutionSettings membership={membership} /> };
     const section =
         [solutions, ...groups.flatMap((group) => group.sections)].find((item) => item.id === requested) ?? general;
 
@@ -127,8 +133,8 @@ export default function OrganizationSettings() {
                             </Collapsible>
                         ))}
                         <SettingsLink active={section.id} id={solutions.id}>
-                            <Boxes className="size-4" aria-hidden="true" />
-                            Solutions
+                            <solutions.icon className="size-4" aria-hidden="true" />
+                            {solutions.label}
                         </SettingsLink>
                     </>
                 }

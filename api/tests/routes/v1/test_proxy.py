@@ -8,6 +8,7 @@ from httpx2 import AsyncClient
 from fastapi import Request
 from conftest import UNTRUSTED_ORIGINS, assert_origin_rejected, untrusted_origin_headers
 from longlink import identity
+from pydantic import ValidationError
 from factories import create_compute, create_solution, create_organization
 from contextlib import AsyncExitStack, asynccontextmanager
 from src.routes.v1 import proxy as proxy_routes
@@ -19,7 +20,7 @@ from src.database.session import session_scope
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry
-from src.database.models.solutions import Solution
+from src.database.models.solutions import Revision, Solution
 from src.database.models.association import UserOrganization
 from src.database.models.permissions import PermissionCatalog, SolutionMemberAccess
 
@@ -746,6 +747,13 @@ async def test_solution_proxy_allows_organization_read_members(
         record = await session.get(PermissionCatalog, solution.deployed_revision_id)
         assert record is not None
         record.catalog = definition.model_dump(mode="json")
+        pending = Revision(solution_id=solution.id, image="ghcr.io/longlink/dashboard:pending", envs={})
+        session.add(pending)
+        await session.flush()
+        session.add(PermissionCatalog(revision_id=pending.id, catalog={"endpoints": [{"key": "GET /api/tasks"}]}))
+        persisted = await session.get(Solution, solution.id)
+        assert persisted is not None
+        persisted.desired_revision_id = pending.id
         session.add(UserOrganization(user_id=user.id, organization_id=solution.organization_id, role=OrganizationRoles.read))
         session.add(SolutionMemberAccess(user_id=user.id, solution_id=solution.id, organization_id=solution.organization_id, role="read"))
         await session.commit()
@@ -835,7 +843,9 @@ async def test_solution_proxy_rejects_membership_revoked_before_access_lookup(
     # Revoke the grant immediately before the real access lookup reads it.
     real_access = proxy_routes.organizations.solution_runtime_access
 
-    async def access(session: AsyncSession, user_id: UUID, solution_id: UUID) -> tuple[Solution, ComputeRegistry]:
+    async def access(
+        session: AsyncSession, user_id: UUID, solution_id: UUID
+    ) -> tuple[Solution, ComputeRegistry, dict[str, object] | None, str | None]:
         """Delete the member grant before resolving current access."""
 
         async with session_scope() as revocation_session:
@@ -1013,6 +1023,63 @@ async def test_solution_proxy_shows_loading_when_solution_is_not_ready(
     assert response.headers["cache-control"] == "no-store"
 
 
+@pytest.mark.parametrize("running", [False, True])
+@pytest.mark.parametrize("missing", ["assignment", "catalog", "revision", "legacy", "malformed"])
+async def test_solution_proxy_checks_readiness_before_deployed_permissions(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
+    running: bool,
+    missing: str,
+) -> None:
+    """Preserve readiness precedence while requiring exact deployed permissions for admission."""
+
+    # Arrange
+    solution, _ = await create_running_solution(users[0])
+    async with session_scope() as session:
+        persisted = await session.get(Solution, solution.id)
+        assert persisted is not None
+        persisted.status = Status.running if running else Status.creating
+        if missing == "assignment":
+            assignment = await session.get(SolutionMemberAccess, (users[0].id, solution.id))
+            assert assignment is not None
+            await session.delete(assignment)
+            session.add(UserOrganization(user_id=users[1].id, organization_id=solution.organization_id, role=OrganizationRoles.read))
+            session.add(
+                SolutionMemberAccess(user_id=users[1].id, solution_id=solution.id, organization_id=solution.organization_id, role="write")
+            )
+        elif missing == "revision":
+            persisted.deployed_revision_id = None
+        else:
+            record = await session.get(PermissionCatalog, solution.deployed_revision_id)
+            assert record is not None
+            if missing == "catalog":
+                await session.delete(record)
+            else:
+                record.catalog = {"endpoints": [{"key": "GET /api/tasks"}]} if missing == "legacy" else {"endpoints": "invalid"}
+        await session.commit()
+    reject_gateway_access(monkeypatch)
+
+    # Act
+    if running and missing == "malformed":
+        with pytest.raises(ValidationError):
+            await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy/views.json")
+        return
+    response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy/views.json")
+
+    # Assert
+    if not running:
+        assert response.status_code == 503
+        assert response.json() == {"detail": "Solution is not ready yet. Please try again shortly."}
+        assert response.headers["cache-control"] == "no-store"
+    elif missing == "legacy":
+        assert response.status_code == 409
+        assert response.json() == {"detail": "Rebuild and deploy the Solution to load endpoint permissions"}
+    else:
+        assert response.status_code == 403
+        assert response.json() == {"detail": "Solution access required"}
+
+
 async def test_solution_proxy_returns_unavailable_when_gateway_requirement_is_missing(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -1085,15 +1152,10 @@ def request_scope(monkeypatch: pytest.MonkeyPatch, password_hash: str) -> Simple
     registry = SimpleNamespace(gateway_url="https://gateway.example/", gateway_certificate=None)
     user = User(id=uuid4(), name="Gateway User", email="gateway@example.com", password=password_hash)
 
-    async def access(*_args: object) -> tuple[SimpleNamespace, SimpleNamespace]:
+    async def access(*_args: object) -> tuple[SimpleNamespace, SimpleNamespace, dict[str, object], str]:
         """Return the authorized running Solution before and after admission."""
 
-        return solution, registry
-
-    async def execute(_statement: object) -> SimpleNamespace:
-        """Supply the persisted permission projection at the database boundary."""
-
-        return SimpleNamespace(one_or_none=lambda: SimpleNamespace(catalog=Catalog(endpoints=[]).model_dump(mode="json"), role="write"))
+        return solution, registry, Catalog(endpoints=[]).model_dump(mode="json"), "write"
 
     async def commit() -> None:
         """Release the authorization snapshot."""
@@ -1121,7 +1183,7 @@ def request_scope(monkeypatch: pytest.MonkeyPatch, password_hash: str) -> Simple
             "solution_id": solution.id,
             "path": "health/status",
             "user": user,
-            "session": SimpleNamespace(commit=commit, execute=execute),
+            "session": SimpleNamespace(commit=commit),
         },
     )
 

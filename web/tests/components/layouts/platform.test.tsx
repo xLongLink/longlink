@@ -6,7 +6,7 @@ import { withMounted } from '../../render';
 import userEvent from '@testing-library/user-event';
 import Platform from '@/components/layouts/platform';
 import { useLocation, useNavigate } from 'react-router';
-import { it, expect, afterEach, beforeEach } from 'vitest';
+import { it, expect, afterEach, beforeEach } from 'vite-plus/test';
 
 // SAFETY: The configured happy-dom environment supplies this viewport API on its window.
 const viewport = (window as typeof window & Pick<Window, 'happyDOM'>).happyDOM;

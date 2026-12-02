@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import * as React from 'react';
-import { it, expect } from 'vitest';
 import { withMounted } from '../../render';
+import { it, expect } from 'vite-plus/test';
 import { compileView } from '@/views/compiler';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes, useParams } from 'react-router';

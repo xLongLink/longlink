@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-import { it, expect } from 'vitest';
 import { renderStatic } from '../../render';
+import { it, expect } from 'vite-plus/test';
 import { FileType } from '@/components/longlink/display/file-type';
 
 it('distinguishes normalized extensions from glyph-only families', () => {

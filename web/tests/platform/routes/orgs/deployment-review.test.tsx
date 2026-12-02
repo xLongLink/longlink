@@ -2,9 +2,9 @@
 import { z } from 'zod';
 import { act, useState } from 'react';
 import { withMounted } from '../../../render';
-import { describe, expect, it, vi } from 'vitest';
 import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vite-plus/test';
 import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
 import { QueryClient, QueryClientProvider, QueryObserver } from '@tanstack/react-query';
 
@@ -306,7 +306,7 @@ describe('DeploymentReview', () => {
         );
     });
 
-    it('deploys an environment-only change and retains the edit when removal is toggled off', async () => {
+    it('retains an edit when removal is toggled off and deploys an explicit empty environment-only change', async () => {
         // Arrange
         await withReview(
             () =>
@@ -325,6 +325,9 @@ describe('DeploymentReview', () => {
                 await act(async () => user.type(input('OPTIONAL_SECRET'), 'replacement-fixture-value'));
                 await act(async () => user.click(label('Remove OPTIONAL_SECRET')));
                 await act(async () => user.click(label('Remove OPTIONAL_SECRET')));
+                expect(input('OPTIONAL_SECRET').value).toBe('replacement-fixture-value');
+                await act(async () => user.clear(input('OPTIONAL_SECRET')));
+                expect(button('Update solution').disabled).toBe(false);
                 await act(async () => button('Update solution').click());
 
                 // Assert
@@ -332,10 +335,7 @@ describe('DeploymentReview', () => {
                     expect(submissions).toEqual([
                         {
                             path: `/api/v1/solutions/${solutionId}/update`,
-                            body: {
-                                envs: { OPTIONAL_SECRET: 'replacement-fixture-value' },
-                                expected_revision_id: revisionId
-                            }
+                            body: { envs: { OPTIONAL_SECRET: '' }, expected_revision_id: revisionId }
                         }
                     ])
                 );

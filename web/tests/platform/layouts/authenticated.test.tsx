@@ -2,10 +2,10 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { user } from '../render';
 import { act, useEffect } from 'react';
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
 import { Route, Routes } from 'react-router';
 import { ApiProvider } from '@/components/api';
+import { it, expect, vi } from 'vite-plus/test';
 import { AccountProvider } from '@/platform/account';
 import Layout from '@/platform/layouts/authenticated';
 

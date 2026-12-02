@@ -4,8 +4,8 @@ import { act } from 'react';
 import { withMounted } from '../../render';
 import { Route, Routes } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import ExploreSolutions from '@/platform/routes/explore-solutions';
+import { afterEach, beforeEach, expect, it, vi } from 'vite-plus/test';
 
 const banner = 'https://example.com/banner.png';
 const initialSolutions = [

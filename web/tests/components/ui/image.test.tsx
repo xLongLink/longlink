@@ -1,4 +1,4 @@
-import { it, expect, vi } from 'vitest';
+import { it, expect, vi } from 'vite-plus/test';
 // @vitest-environment happy-dom
 import { act, createRef, useState } from 'react';
 import { renderStatic, withMounted } from '../../render';

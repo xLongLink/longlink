@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { it, expect } from 'vitest';
+import { it, expect } from 'vite-plus/test';
 import { withMounted } from '../../../render';
 import { useFilters } from '@/platform/routes/admin/use-filters';
 

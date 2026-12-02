@@ -2,11 +2,11 @@
 import { act } from 'react';
 import * as host from '@/views/host';
 import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import { ApiErrorContext } from '@/lib/errors';
 import * as workers from 'node:worker_threads';
 import { JsxView } from '@/views/host/jsx-view';
+import { it, expect, vi } from 'vite-plus/test';
 import { useLocation, useNavigate } from 'react-router';
 
 it.each([

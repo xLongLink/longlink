@@ -2,11 +2,11 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
 import { user } from '../../render';
-import { it, expect, vi } from 'vitest';
 import { Route, Routes } from 'react-router';
 import { withMounted } from '../../../render';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
+import { it, expect, vi } from 'vite-plus/test';
 import UserLayout from '@/platform/layouts/user';
 import { useQuery } from '@tanstack/react-query';
 import Page from '@/platform/routes/user/settings';

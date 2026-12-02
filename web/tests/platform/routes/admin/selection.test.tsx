@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
 import { withMounted } from '../../../render';
+import { expect, it, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { useQueryClient } from '@tanstack/react-query';
 import Solutions from '@/platform/routes/admin/solutions';

@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
-import { expect, it, vi } from 'vitest';
 import { withMounted } from '../../render';
+import { expect, it, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { UrlStateContext } from '@/lib/view-capabilities';
 import { Filters } from '@/components/longlink/display/filters';

@@ -1,5 +1,5 @@
 from uuid import UUID
-from pydantic import Field, HttpUrl, BaseModel, ConfigDict, AliasChoices, field_validator
+from pydantic import Field, HttpUrl, BaseModel, ConfigDict, field_validator
 from src.models.pagination import Page
 
 
@@ -31,7 +31,7 @@ class CompanySummary(BaseModel):
     id: UUID
     uid: str = Field(pattern=r"^CHE\d{9}$")
     ehra: str | None = Field(default=None, pattern=r"^[0-9]+$", max_length=20)
-    logo: str | None = Field(default=None, validation_alias=AliasChoices("logo_url", "logo"))
+    logo: str | None = Field(default=None, validation_alias="logo_url")
     name: str = Field(min_length=1, max_length=255)
     slug: str = Field(min_length=1, max_length=255)
     canton: str | None = Field(default=None, max_length=2)
@@ -55,7 +55,7 @@ class CompanyProfile(CompanySummary):
     phone: str | None = Field(default=None, max_length=100)
     address: str | None = Field(default=None, max_length=2000)
     locations: list[CompanyLocation] = Field(default_factory=list)
-    legal_form: str | None = Field(default=None, max_length=255, validation_alias=AliasChoices("resolved_legal_form", "legal_form"))
+    legal_form: str | None = Field(default=None, max_length=255, validation_alias="resolved_legal_form")
     registry_url: str | None = Field(default=None, max_length=255)
 
     @field_validator("registry_url")

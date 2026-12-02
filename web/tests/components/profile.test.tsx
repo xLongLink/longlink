@@ -2,8 +2,8 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
 import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
 import { useLocation } from 'react-router';
+import { it, expect, vi } from 'vite-plus/test';
 import { ProfileMenu } from '@/platform/profile';
 import userEvent from '@testing-library/user-event';
 import { ErrorBoundary } from 'react-error-boundary';

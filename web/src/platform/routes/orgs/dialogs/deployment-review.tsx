@@ -19,6 +19,15 @@ type DeploymentReviewProps = { item: { id: string; name: string }; organizationI
 
 type DeploymentDraft = { envs: Record<string, { value?: string; removed?: boolean }> };
 
+function environmentEdits(envs: DeploymentDraft['envs']): Record<string, string | null> {
+    const edits: [string, string | null][] = [];
+    for (const [name, { value, removed }] of Object.entries(envs)) {
+        if (removed === true) edits.push([name, null]);
+        else if (value !== undefined) edits.push([name, value]);
+    }
+    return Object.fromEntries(edits);
+}
+
 /** Abbreviates digest references for release comparison while preserving tag-only images. */
 function imageDigest(image: string) {
     // Keep the first twelve digest characters without changing authoritative image values.
@@ -97,20 +106,13 @@ export default function DeploymentReview({ item, organizationId, onClose }: Depl
     }, [step, candidate, form]);
 
     const hasChanges =
-        candidate?.metadata.image !== candidate?.current_image ||
-        Object.values(envs).some(({ value, removed }) => removed === true || value !== undefined);
+        candidate?.metadata.image !== candidate?.current_image || Object.keys(environmentEdits(envs)).length > 0;
 
     async function updateSolution(values: DeploymentDraft) {
         if (!candidate) return;
-        const edits: [string, string | null][] = [];
-        for (const [name, { value, removed }] of Object.entries(values.envs)) {
-            if (removed === true) edits.push([name, null]);
-            else if (value !== undefined) edits.push([name, value]);
-        }
-        if (candidate.metadata.image === candidate.current_image && edits.length === 0) return;
-        await api.post(path, {
-            json: { envs: Object.fromEntries(edits), expected_revision_id: candidate.revision_id }
-        });
+        const edits = environmentEdits(values.envs);
+        if (candidate.metadata.image === candidate.current_image && Object.keys(edits).length === 0) return;
+        await api.post(path, { json: { envs: edits, expected_revision_id: candidate.revision_id } });
         await client.invalidateQueries({
             queryKey: ['api', `/api/v1/organizations/${organizationId}/solutions`],
             exact: true

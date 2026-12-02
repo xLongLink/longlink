@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
+import { it, expect, vi } from 'vite-plus/test';
 import { RequestContext } from '@/lib/view-capabilities';
 import { useForm } from '@/components/longlink/hooks/use-form';
 import type { FormOptions } from '@/components/longlink/hooks/use-form';

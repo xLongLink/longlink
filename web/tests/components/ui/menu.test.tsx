@@ -1,5 +1,5 @@
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
+import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { Menu } from '@/components/longlink/layout/menu';
 import { MenuNavigationContext } from '@/lib/view-capabilities';

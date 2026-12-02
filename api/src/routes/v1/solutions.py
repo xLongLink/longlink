@@ -43,9 +43,7 @@ async def _inspect_update(
     metadata = await images.required_metadata(source, connection)
 
     # Revalidate permissions and the source after inspection before returning a candidate.
-    if revision.registry_connection_id is not None:
-        await registries.lock(session, solution.organization_id)
-    solution = await solutions.access(session, solution_id, user_id)
+    solution = await solutions.access(session, solution_id, user_id, lock=False)
     if solution.desired_revision_id != revision_id:
         raise HTTPException(status_code=409, detail="Desired revision changed during inspection. Check again.")
     return solution, revision, metadata
@@ -84,6 +82,13 @@ async def apply_update(session: auth.Session, user: auth.CurrentUser, solution: 
 
     # Inspect without command locks, then revalidate the desired state and maintenance access.
     solution, revision, metadata = await _inspect_update(session, solution, user.id, payload.expected_revision_id)
+
+    # Lock registry state before the Solution and fence concurrent deployment commands.
+    if revision.registry_connection_id is not None:
+        await registries.lock(session, solution.organization_id)
+    solution = await solutions.access(session, solution.id, user.id)
+    if solution.desired_revision_id != revision.id:
+        raise HTTPException(status_code=409, detail="Desired revision changed during inspection. Check again.")
 
     # Apply explicit environment edits while preserving untouched secrets.
     environment = dict(revision.envs)

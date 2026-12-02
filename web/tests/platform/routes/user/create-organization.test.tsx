@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { z } from 'zod';
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
+import { it, expect, vi } from 'vite-plus/test';
 import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';

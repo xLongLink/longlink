@@ -6,7 +6,7 @@ import userEvent from '@testing-library/user-event';
 import NotFound from '@/components/layouts/not-found';
 import Publication from '@/platform/layouts/publication';
 import { Route, Routes, useNavigate } from 'react-router';
-import { it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { it, expect, vi, beforeEach, afterEach } from 'vite-plus/test';
 
 const initialWidth = window.innerWidth;
 

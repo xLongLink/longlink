@@ -7,8 +7,8 @@ import { MessagePort } from 'node:worker_threads';
 import { DevelopmentProfile } from '@/solution/profile';
 import { SolutionPage } from '@/views/host/solution-page';
 import { developmentCookie } from '@/solution/development';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ApiErrorContext, createErrorReporter } from '@/lib/errors';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
