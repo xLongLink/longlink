@@ -39,7 +39,7 @@ export function Avatar({ className, src, name, size = 'md', children, shape = 'c
     const seed = name?.trim() || 'avatar';
     const imageSrc = useMemo(() => {
         if (primarySrc && primarySrc !== erroredSrc) return primarySrc;
-        const avatar = new dicebear.Avatar(style, { seed });
+        const avatar = new dicebear.Avatar<typeof waves | typeof glyphs>(style, { seed });
 
         return avatar.toDataUri();
     }, [primarySrc, erroredSrc, style, seed]);

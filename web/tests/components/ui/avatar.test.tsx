@@ -5,6 +5,44 @@ import * as dicebear from '@dicebear/core';
 import { act, useRef, useState } from 'react';
 import { Avatar } from '@/components/longlink/display/avatar';
 
+it('keeps fallback artwork stable by name while switching between Glyphs and Waves', async () => {
+    // Arrange
+    function Owner() {
+        const [shape, setShape] = useState<'circle' | 'rounded' | 'square'>('circle');
+        const [name, setName] = useState('ACME Studio');
+
+        return (
+            <>
+                <Avatar name={name} shape={shape} />
+                <button onClick={() => setShape('rounded')}>Rounded</button>
+                <button onClick={() => setShape('square')}>Square</button>
+                <button onClick={() => setName('ACME Ink')}>Rename</button>
+                <button onClick={() => setName(' ACME Studio ')}>Restore name</button>
+            </>
+        );
+    }
+
+    // Act
+    await withMounted(<Owner />, async (output) => {
+        const image = output.querySelector('img');
+        const buttons = output.querySelectorAll('button');
+        const glyphsSrc = image?.getAttribute('src');
+        await act(async () => buttons[0]?.click());
+        const wavesSrc = image?.getAttribute('src');
+        await act(async () => buttons[1]?.click());
+
+        // Assert
+        expect(glyphsSrc).toMatch(/^data:image\/svg\+xml[;,]/);
+        expect(wavesSrc).toMatch(/^data:image\/svg\+xml[;,]/);
+        expect(wavesSrc).not.toBe(glyphsSrc);
+        expect(image?.getAttribute('src')).toBe(glyphsSrc);
+        await act(async () => buttons[2]?.click());
+        expect(image?.getAttribute('src')).not.toBe(glyphsSrc);
+        await act(async () => buttons[3]?.click());
+        expect(image?.getAttribute('src')).toBe(glyphsSrc);
+    });
+});
+
 it('defers artwork until failure, uses the latest profile, and retries a newly supplied source', async () => {
     // Arrange
     function Owner() {
