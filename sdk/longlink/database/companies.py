@@ -13,6 +13,7 @@ class Company(PlatformModel, table=True):
 
     __tablename__: ClassVar[str] = "companies"
     has_logo: ClassVar[Mapped[bool]]
+    MAX_LOGO_BYTES: ClassVar[int] = 65535
 
     # Identity
     id: UUID = Field(default_factory=uuid4, primary_key=True)
@@ -51,10 +52,35 @@ class Company(PlatformModel, table=True):
 
         return str(HttpUrl(value)) if value is not None else None
 
+    @field_validator("legal_form", mode="before")
+    @classmethod
+    def validate_legal_form(cls, value: object) -> LegalForm | None:
+        """Resolve SDK codes and exact official English labels."""
+
+        if value is None:
+            return None
+        if isinstance(value, str):
+            for form in LegalForm:
+                if value in (form.value, form.label):
+                    return form
+        raise ValueError(f"Unknown legal form {value!r}; use a supported SDK legal-form code")
+
+    @field_validator("description")
+    @classmethod
+    def validate_description(cls, value: str | None) -> str | None:
+        """Keep descriptions within the database TEXT byte capacity."""
+
+        if value is not None and len(value.encode("utf-8")) > 65535:
+            raise ValueError("description exceeds database byte capacity 65535")
+        return value
+
     @field_validator("logo")
     @classmethod
     def validate_logo(cls, value: bytes | None) -> bytes | None:
-        """Accept only bytes with a WebP container signature."""
+        """Limit image bytes to the database capacity and require a WebP container."""
+
+        if value is not None and len(value) > cls.MAX_LOGO_BYTES:
+            raise ValueError(f"Logo must contain at most {cls.MAX_LOGO_BYTES} bytes of image data")
 
         # Reject other image formats without adding an image decoder dependency.
         if value is not None and (

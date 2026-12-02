@@ -105,16 +105,127 @@ def test_company_collector_rejects_invalid_name_lengths(name: str) -> None:
         Company.model_validate(profile)
 
 
-@pytest.mark.parametrize("code", ["106", "00106", "x106", "٠١٠٦", "9999", "CORPORATION"])
-def test_company_collector_rejects_invalid_legal_form_codes(code: str) -> None:
-    """Require a known official code rather than a name or arbitrary four digits."""
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("0106", LegalForm.CORPORATION),
+        ("Corporation (Ltd)", LegalForm.CORPORATION),
+        (LegalForm.CORPORATION, LegalForm.CORPORATION),
+        (None, None),
+    ],
+)
+def test_company_collector_resolves_legal_forms(value: str | None, expected: LegalForm | None) -> None:
+    """Resolve supported input forms and preserve explicit null overrides."""
 
     # Arrange
-    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "legal_form": code}
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "legal_form": value}
+
+    # Act
+    company = Company.model_validate(profile)
+
+    # Assert
+    assert company.legal_form is expected
+    assert "legal_form" in company.model_fields_set
+    assert company.model_dump()["legal_form"] is expected
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "106",
+        "00106",
+        "x106",
+        "٠١٠٦",
+        "9999",
+        "CORPORATION",
+        "Aktiengesellschaft",
+        "Limited liability company",
+        "corporation (ltd)",
+        "Corporation (Ltd) ",
+        "",
+        106,
+        True,
+        b"0106",
+        ["0106"],
+        {"code": "0106"},
+    ],
+)
+def test_company_collector_rejects_invalid_legal_forms(value: object) -> None:
+    """Reject unknown codes, legacy labels, and values that require coercion."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "legal_form": value}
 
     # Act and assert
-    with pytest.raises(ValidationError, match="legal_form"):
+    with pytest.raises(ValidationError, match="Unknown legal form"):
         Company.model_validate(profile)
+
+
+@pytest.mark.parametrize(
+    "description",
+    [
+        pytest.param(None, id="null"),
+        pytest.param("", id="empty"),
+        pytest.param("a" * 65535, id="ascii-boundary"),
+        pytest.param("😀" * 16383 + "éx", id="multibyte-boundary"),
+    ],
+)
+def test_company_collector_preserves_descriptions_within_byte_capacity(description: str | None) -> None:
+    """Preserve optional descriptions and exact UTF-8 storage boundaries."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "description": description}
+
+    # Act
+    company = Company.model_validate(profile)
+
+    # Assert
+    assert company.description == description
+
+
+@pytest.mark.parametrize(
+    "description", [pytest.param("a" * 65536, id="ascii-overflow"), pytest.param("😀" * 16383 + "éxx", id="multibyte-overflow")]
+)
+def test_company_collector_rejects_descriptions_exceeding_byte_capacity(description: str) -> None:
+    """Reject UTF-8 byte overflow even when the character count fits."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "description": description}
+
+    # Act and assert
+    with pytest.raises(ValidationError, match="description exceeds database byte capacity 65535"):
+        Company.model_validate(profile)
+
+
+@pytest.mark.parametrize("size", [None, 65535])
+def test_company_collector_preserves_logos_within_byte_capacity(size: int | None) -> None:
+    """Preserve nulls and signature-correct bytes at the storage boundary."""
+
+    # Arrange
+    image = b"RIFF" + (size - 8).to_bytes(4, "little") + b"WEBP" + bytes(size - 12) if size is not None else None
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "logo": image}
+
+    # Act
+    company = Company.model_validate(profile)
+    validated = Company.validate_logo(image)
+
+    # Assert
+    assert company.logo == image
+    assert validated is image
+
+
+def test_company_collector_rejects_logo_byte_overflow() -> None:
+    """Reject oversized images through model and direct boundary validation."""
+
+    # Arrange
+    image = b"RIFF" + (65536 - 8).to_bytes(4, "little") + b"WEBP" + bytes(65536 - 12)
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "logo": image}
+
+    # Act and assert
+    with pytest.raises(ValidationError, match="Logo must contain at most 65535 bytes of image data"):
+        Company.model_validate(profile)
+    with pytest.raises(ValueError, match="Logo must contain at most 65535 bytes of image data"):
+        Company.validate_logo(image)
 
 
 @pytest.mark.parametrize("image", [b"\x89PNG\r\n\x1a\n", b"<svg/>", b"random bytes", b"RIFF\x00\x00\x00\x00WEBP"])
