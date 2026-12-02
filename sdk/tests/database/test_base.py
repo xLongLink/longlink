@@ -105,16 +105,207 @@ def test_company_collector_rejects_invalid_name_lengths(name: str) -> None:
         Company.model_validate(profile)
 
 
-@pytest.mark.parametrize("code", ["106", "00106", "x106", "٠١٠٦", "9999", "CORPORATION"])
-def test_company_collector_rejects_invalid_legal_form_codes(code: str) -> None:
-    """Require a known official code rather than a name or arbitrary four digits."""
+@pytest.mark.parametrize(
+    ("name", "ehra", "expected"),
+    [
+        ("Example & Company AG", "123", "example-company-ag-123"),
+        ("École Zürich SA", "0042", "ecole-zurich-sa-0042"),
+        ("東京", "456", "company-456"),
+        ("x" * 255, "12345678901234567890", "x" * 234 + "-12345678901234567890"),
+        ("x" * 233 + " & Company", "12345678901234567890", "x" * 233 + "-12345678901234567890"),
+    ],
+)
+def test_company_generates_omitted_slug(name: str, ehra: str, expected: str) -> None:
+    """Generate bounded ASCII slugs without changing caller-owned profiles."""
 
     # Arrange
-    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "legal_form": code}
+    profile = {"uid": "CHE123456789", "name": name, "ehra": ehra}
+
+    # Act
+    company = Company.model_validate(profile)
+
+    # Assert
+    assert company.slug == expected
+    assert "slug" not in profile
+
+
+def test_company_preserves_existing_identity_and_slug() -> None:
+    """Retain row identity and a supplied slug when the company name changes."""
+
+    # Arrange
+    original = Company.model_validate({"uid": "CHE123456789", "name": "Original Company", "ehra": "123"})
+    profile = original.model_dump() | {"name": "Renamed Company"}
+
+    # Act
+    company = Company.model_validate(profile)
+
+    # Assert
+    assert company.id == original.id
+    assert company.slug == "original-company-123"
+
+
+@pytest.mark.parametrize("slug", ["", None, "x" * 256])
+def test_company_rejects_invalid_supplied_slug(slug: str | None) -> None:
+    """Validate supplied slugs instead of replacing invalid values."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "ehra": "123", "slug": slug}
 
     # Act and assert
-    with pytest.raises(ValidationError, match="legal_form"):
+    with pytest.raises(ValidationError, match="slug"):
         Company.model_validate(profile)
+
+
+@pytest.mark.parametrize(
+    ("source", "field"),
+    [
+        ({"ehra": "123"}, "name"),
+        ({"name": None, "ehra": "123"}, "name"),
+        ({"name": 123, "ehra": "123"}, "name"),
+        ({"name": "", "ehra": "123"}, "name"),
+        ({"name": "x" * 256, "ehra": "123"}, "name"),
+        ({"name": "Company"}, "slug"),
+        ({"name": "Company", "ehra": None}, "slug"),
+        ({"name": "Company", "ehra": ""}, "slug"),
+        ({"name": "Company", "ehra": "../123"}, "slug"),
+        ({"name": "Company", "ehra": "١٢٣"}, "slug"),
+        ({"name": "Company", "ehra": 123}, "ehra"),
+        ({"name": "Company", "ehra": "1" * 21}, "ehra"),
+    ],
+)
+def test_company_rejects_invalid_slug_sources(source: dict[str, object], field: str) -> None:
+    """Report field validation errors for missing or invalid slug source data."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", **source}
+
+    # Act and assert
+    with pytest.raises(ValidationError) as error:
+        Company.model_validate(profile)
+    assert field in {issue["loc"][0] for issue in error.value.errors()}
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("0106", LegalForm.CORPORATION),
+        ("Corporation (Ltd)", LegalForm.CORPORATION),
+        (LegalForm.CORPORATION, LegalForm.CORPORATION),
+        (None, None),
+    ],
+)
+def test_company_collector_resolves_legal_forms(value: str | None, expected: LegalForm | None) -> None:
+    """Resolve supported input forms and preserve explicit null overrides."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "legal_form": value}
+
+    # Act
+    company = Company.model_validate(profile)
+
+    # Assert
+    assert company.legal_form is expected
+    assert "legal_form" in company.model_fields_set
+    assert company.model_dump()["legal_form"] is expected
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "106",
+        "00106",
+        "x106",
+        "٠١٠٦",
+        "9999",
+        "CORPORATION",
+        "Aktiengesellschaft",
+        "Limited liability company",
+        "corporation (ltd)",
+        "Corporation (Ltd) ",
+        "",
+        106,
+        True,
+        b"0106",
+        ["0106"],
+        {"code": "0106"},
+    ],
+)
+def test_company_collector_rejects_invalid_legal_forms(value: object) -> None:
+    """Reject unknown codes, legacy labels, and values that require coercion."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "legal_form": value}
+
+    # Act and assert
+    with pytest.raises(ValidationError, match="Unknown legal form"):
+        Company.model_validate(profile)
+
+
+@pytest.mark.parametrize(
+    "description",
+    [
+        pytest.param(None, id="null"),
+        pytest.param("", id="empty"),
+        pytest.param("a" * 65535, id="ascii-boundary"),
+        pytest.param("😀" * 16383 + "éx", id="multibyte-boundary"),
+    ],
+)
+def test_company_collector_preserves_descriptions_within_byte_capacity(description: str | None) -> None:
+    """Preserve optional descriptions and exact UTF-8 storage boundaries."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "description": description}
+
+    # Act
+    company = Company.model_validate(profile)
+
+    # Assert
+    assert company.description == description
+
+
+@pytest.mark.parametrize(
+    "description", [pytest.param("a" * 65536, id="ascii-overflow"), pytest.param("😀" * 16383 + "éxx", id="multibyte-overflow")]
+)
+def test_company_collector_rejects_descriptions_exceeding_byte_capacity(description: str) -> None:
+    """Reject UTF-8 byte overflow even when the character count fits."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "description": description}
+
+    # Act and assert
+    with pytest.raises(ValidationError, match="description exceeds database byte capacity 65535"):
+        Company.model_validate(profile)
+
+
+@pytest.mark.parametrize("size", [None, 65535])
+def test_company_collector_preserves_logos_within_byte_capacity(size: int | None) -> None:
+    """Preserve nulls and signature-correct bytes at the storage boundary."""
+
+    # Arrange
+    image = b"RIFF" + (size - 8).to_bytes(4, "little") + b"WEBP" + bytes(size - 12) if size is not None else None
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "logo": image}
+
+    # Act
+    company = Company.model_validate(profile)
+    validated = Company.validate_logo(image)
+
+    # Assert
+    assert company.logo == image
+    assert validated is image
+
+
+def test_company_collector_rejects_logo_byte_overflow() -> None:
+    """Reject oversized images through model and direct boundary validation."""
+
+    # Arrange
+    image = b"RIFF" + (65536 - 8).to_bytes(4, "little") + b"WEBP" + bytes(65536 - 12)
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "logo": image}
+
+    # Act and assert
+    with pytest.raises(ValidationError, match="Logo must contain at most 65535 bytes of image data"):
+        Company.model_validate(profile)
+    with pytest.raises(ValueError, match="Logo must contain at most 65535 bytes of image data"):
+        Company.validate_logo(image)
 
 
 @pytest.mark.parametrize("image", [b"\x89PNG\r\n\x1a\n", b"<svg/>", b"random bytes", b"RIFF\x00\x00\x00\x00WEBP"])
