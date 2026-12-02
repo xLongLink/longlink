@@ -1,6 +1,9 @@
 import pytest
+import asyncio
+import secrets
 from uuid import uuid4
 from contextlib import asynccontextmanager
+from kr8s.asyncio import Api
 from src.kubernetes import client as kubernetes_client
 from src.kubernetes import databases
 from collections.abc import AsyncGenerator
@@ -9,42 +12,56 @@ from src.database.models.organizations import Organization
 pytestmark = pytest.mark.no_db
 
 
-async def test_kubernetes_api_is_lazy_and_cached(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Create one cluster client only when a lifecycle component needs it."""
+def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Share real factory clients within each loop without network I/O or cross-loop reuse."""
 
     # Arrange
-    kubeconfig = {"apiVersion": "v1", "clusters": []}
-    created: list[dict[str, object]] = []
+    credential = secrets.token_urlsafe(32)
+    kubeconfig = {
+        "apiVersion": "v1",
+        "clusters": [{"name": "test", "cluster": {"server": "https://cluster.example"}}],
+        "contexts": [{"name": "test", "context": {"cluster": "test", "user": "test"}}],
+        "current-context": "test",
+        "users": [{"name": "test", "user": {"token": credential}}],
+    }
+    version_requests: list[Api] = []
 
-    class Api:
-        """Represent an acquired API before it opens an HTTP session."""
+    async def version(api: Api) -> dict[str, str]:
+        """Replace only the external Kubernetes version endpoint."""
 
-        _session = None
+        version_requests.append(api)
+        return {"gitVersion": "v1.35.0"}
 
-    api = Api()
-
-    async def create_api(**kwargs: object) -> object:
-        """Record one kr8s client construction."""
-
-        created.append(kwargs)
-        return api
-
-    monkeypatch.setattr(kubernetes_client.kr8s.asyncio, "api", create_api)
+    monkeypatch.setattr(Api, "async_version", version)
     kubernetes = kubernetes_client.Kubernetes(kubeconfig)
-    assert created == []
+    other = kubernetes_client.Kubernetes(kubeconfig)
+    assert version_requests == []
+
+    async def borrow() -> Api:
+        """Borrow concurrently and release ownership before this event loop shuts down."""
+
+        # Act
+        try:
+            first, second, third = await asyncio.gather(kubernetes.api(), kubernetes.api(), other.api())
+            repeated = await kubernetes.api()
+
+            # Assert
+            assert first is second is third is repeated
+            assert first.auth.server == "https://cluster.example"
+            assert first.auth.token == credential
+            assert first._session is None
+            return first
+        finally:
+            # Release this test loop's acquired client through the Platform lifespan owner.
+            await kubernetes_client.dispose_clients()
 
     # Act
-    try:
-        first = await kubernetes.api()
-        second = await kubernetes.api()
+    with asyncio.Runner() as first_runner, asyncio.Runner() as second_runner:
+        first_loop = first_runner.run(borrow())
+        second_loop = second_runner.run(borrow())
 
-        # Assert
-        assert first is api
-        assert second is api
-        assert created == [{"kubeconfig": kubeconfig, "serviceaccount": ""}]
-    finally:
-        # Release this test loop's acquired client through the same owner as the Platform lifespan.
-        await kubernetes_client.dispose_clients()
+    # Assert
+    assert first_loop is not second_loop
 
 
 @pytest.mark.parametrize("metadata", [None, {"uid": ""}, {"uid": 123}])

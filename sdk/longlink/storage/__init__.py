@@ -13,11 +13,14 @@ def create_storage(settings: Envs) -> Storage:
     """Select an async backend with an isolated Solution storage scope."""
 
     # Validate configured scopes before constructing a backend.
-    bucket = PurePosixPath(settings.STORAGE_BUCKET) if settings.STORAGE_BUCKET else None
-    if bucket is not None and (
-        bucket.is_absolute() or len(bucket.parts) != 1 or ".." in bucket.parts or "\\" in str(bucket) or "\x00" in str(bucket)
-    ):
-        raise ValueError("Storage buckets must be bucket names")
+    bucket = None
+    if settings.STORAGE_BUCKET:
+        try:
+            bucket = PurePosixPath(relative_path(settings.STORAGE_BUCKET))
+        except ValueError as exc:
+            raise ValueError("Storage buckets must be bucket names") from exc
+        if len(bucket.parts) != 1:
+            raise ValueError("Storage buckets must be bucket names")
     prefix = None
     if settings.STORAGE_PREFIX:
         try:

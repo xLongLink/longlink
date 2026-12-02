@@ -24,7 +24,7 @@ export function apiQueryOptions<Schema extends StandardSchemaV1>(path: string, s
 export function createQueryRuntime(
     notify: (message: string) => void,
     platformSession: boolean,
-    resetNotifications?: () => void
+    resetNotifications: () => void
 ) {
     let client: QueryClient;
     const notifyError = createErrorReporter(notify);
@@ -108,7 +108,7 @@ export function createQueryRuntime(
             const changedAccount = userId !== null && nextUserId !== null && userId !== nextUserId;
 
             // Drop previous-account feedback on identity replacement or logout, without changing session policy.
-            if (userId !== null && userId !== nextUserId) resetNotifications?.();
+            if (userId !== null && userId !== nextUserId) resetNotifications();
             userId = nextUserId;
 
             if (changedAccount) void clearSessionQueries(client, true).catch(notifyError);

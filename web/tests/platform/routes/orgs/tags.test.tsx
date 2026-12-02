@@ -251,10 +251,7 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
                         tag_ids:
                             edit === 'unknown' ? [tags[0].id, '00000000-0000-4000-8000-000000000099'] : [tags[0].id]
                     }}
-                    onSuccess={async () => {
-                        completed();
-                    }}
-                    onClose={() => undefined}
+                    onClose={completed}
                 />
             </>,
             async () => {

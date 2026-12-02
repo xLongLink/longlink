@@ -58,13 +58,9 @@ def registration_claims(token: str) -> Email:
     # Reject invalid, expired, or wrong-purpose tokens before account setup.
     data = jwt.decode(token, env.SESSION_KEY, audience=REGISTRATION_AUDIENCE, algorithms=[JWT_ALGORITHM])
 
-    email = data.get("email")
-    if not isinstance(email, str) or not email:
-        raise jwt.InvalidTokenError("Invalid registration token claims")
-
     # Signed claims still need domain-level email validation.
     try:
-        return EMAIL_ADAPTER.validate_python(email)
+        return EMAIL_ADAPTER.validate_python(data.get("email"))
     except ValidationError as exc:
         raise jwt.InvalidTokenError("Invalid registration token claims") from exc
 

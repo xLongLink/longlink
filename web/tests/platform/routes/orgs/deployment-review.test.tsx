@@ -1,9 +1,12 @@
 // @vitest-environment happy-dom
+import { z } from 'zod';
 import { act, useState } from 'react';
 import { withMounted } from '../../../render';
 import { describe, expect, it, vi } from 'vitest';
+import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
 import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
+import { QueryClient, QueryClientProvider, QueryObserver } from '@tanstack/react-query';
 
 const solutionId = '00000000-0000-4000-8000-000000000002';
 
@@ -30,6 +33,75 @@ const secretCandidate = {
 };
 
 describe('DeploymentReview', () => {
+    it('waits for the organization solution refresh before closing and suppresses duplicate deployment', async () => {
+        // Arrange
+        const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+        const path = '/api/v1/organizations/organization/solutions';
+        const onClose = vi.fn();
+        let finishRefresh: () => void = () => undefined;
+        const refresh = new Promise<Response>((resolve) => {
+            finishRefresh = () => resolve(Response.json([{ id: solutionId }]));
+        });
+        client.setQueryData(['api', path], []);
+        const observer = new QueryObserver(client, {
+            ...apiQueryOptions(path, z.array(z.unknown())),
+            refetchOnMount: false
+        });
+        const unsubscribe = observer.subscribe(() => undefined);
+        const deploy = vi.fn(() => new Response(null, { status: 204 }));
+        const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+            const request = input instanceof Request ? input : new Request(input, init);
+            if (request.method === 'GET' && new URL(request.url).pathname === path) return await refresh;
+            if (new URL(request.url).pathname !== `/api/v1/solutions/${solutionId}/update`) {
+                throw new Error(`Unexpected request ${request.method} ${request.url}`);
+            }
+            return request.method === 'POST' ? deploy() : Response.json(candidate);
+        });
+
+        try {
+            await withMounted(
+                <QueryClientProvider client={client}>
+                    <DeploymentReview
+                        item={{ id: solutionId, name: 'Sample' }}
+                        organizationId="organization"
+                        onClose={onClose}
+                    />
+                </QueryClientProvider>,
+                async () => {
+                    await act(async () => vi.waitFor(() => button('Next')));
+
+                    // Act
+                    await act(async () => button('Next').click());
+                    await act(async () => button('Next').click());
+                    const form = document.querySelector('form');
+                    if (!form) throw new Error('Expected deployment form');
+                    await act(async () => {
+                        form.requestSubmit();
+                        form.requestSubmit();
+                    });
+
+                    // Assert
+                    await vi.waitFor(() => expect(observer.getCurrentResult().isFetching).toBe(true));
+                    expect(deploy).toHaveBeenCalledOnce();
+                    expect(onClose).not.toHaveBeenCalled();
+                    expect(button('Update solution').disabled).toBe(true);
+
+                    // Act
+                    await act(async () => finishRefresh());
+
+                    // Assert
+                    await vi.waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+                    expect(client.getQueryData(['api', path])).toEqual([{ id: solutionId }]);
+                }
+            );
+        } finally {
+            finishRefresh();
+            unsubscribe();
+            client.clear();
+            transport.mockRestore();
+        }
+    });
+
     it('retries a failed inspection and deploys the recovered reviewed revision', async () => {
         // Arrange
         const recoveredRevisionId = '00000000-0000-4000-8000-000000000003';
@@ -40,7 +112,7 @@ describe('DeploymentReview', () => {
             .mockImplementationOnce(() => Response.json({ detail: 'Image inspection unavailable' }, { status: 503 }))
             .mockImplementation(() => Response.json(recoveredCandidate));
 
-        const onSuccess = vi.fn();
+        const onClose = vi.fn();
         await withReview(
             inspect,
             async (submissions) => {
@@ -55,7 +127,7 @@ describe('DeploymentReview', () => {
                 );
                 expect(inspect).toHaveBeenCalledTimes(1);
                 expect(submissions).toEqual([]);
-                expect(onSuccess).not.toHaveBeenCalled();
+                expect(onClose).not.toHaveBeenCalled();
 
                 // Act
                 await act(async () => button('Retry').click());
@@ -66,7 +138,7 @@ describe('DeploymentReview', () => {
                 expect(document.body.textContent).not.toContain('Could not check for updates.');
                 expect(inspect).toHaveBeenCalledTimes(2);
                 expect(submissions).toEqual([]);
-                expect(onSuccess).not.toHaveBeenCalled();
+                expect(onClose).not.toHaveBeenCalled();
 
                 // Act
                 await act(async () => button('Next').click());
@@ -86,10 +158,10 @@ describe('DeploymentReview', () => {
                             body: { envs: {}, expected_revision_id: recoveredRevisionId }
                         }
                     ]);
-                    expect(onSuccess).toHaveBeenCalledTimes(1);
+                    expect(onClose).toHaveBeenCalledTimes(1);
                 });
             },
-            onSuccess
+            onClose
         );
     });
 
@@ -168,7 +240,7 @@ describe('DeploymentReview', () => {
             .fn<() => Response>()
             .mockImplementationOnce(() => Response.json({ detail: 'Try again' }, { status: 409 }))
             .mockImplementation(() => new Response(null, { status: 204 }));
-        const onSuccess = vi.fn();
+        const onClose = vi.fn();
 
         await withReview(
             inspect,
@@ -187,7 +259,7 @@ describe('DeploymentReview', () => {
                     expect(document.body.textContent).toContain('Could not update the Solution. Please try again.')
                 );
                 expect(input('OPTIONAL_SECRET').value).toBe('optional-value');
-                expect(onSuccess).not.toHaveBeenCalled();
+                expect(onClose).not.toHaveBeenCalled();
 
                 // Act
                 await act(async () => user.click(button('Back')));
@@ -210,7 +282,7 @@ describe('DeploymentReview', () => {
                 await act(async () => user.click(button('Update solution')));
 
                 // Assert
-                await vi.waitFor(() => expect(onSuccess).toHaveBeenCalledOnce());
+                await vi.waitFor(() => expect(onClose).toHaveBeenCalledOnce());
                 expect(submissions).toEqual([
                     {
                         path: `/api/v1/solutions/${solutionId}/update`,
@@ -229,7 +301,7 @@ describe('DeploymentReview', () => {
                 ]);
                 expect(inspect).toHaveBeenCalledOnce();
             },
-            onSuccess,
+            onClose,
             deploy
         );
     });
@@ -275,7 +347,7 @@ describe('DeploymentReview', () => {
     async function withReview(
         inspect: () => Response,
         check: (submissions: { path: string; body: unknown }[]) => Promise<void>,
-        onSuccess: () => void = () => {},
+        onClose: () => void = () => {},
         deploy: () => Response = () => new Response(null, { status: 204 })
     ) {
         const submissions: { path: string; body: unknown }[] = [];
@@ -295,7 +367,7 @@ describe('DeploymentReview', () => {
             return inspect();
         });
         try {
-            await withMounted(<ReviewHost onSuccess={onSuccess} />, async () => {
+            await withMounted(<ReviewHost onClose={onClose} />, async () => {
                 await act(async () =>
                     vi.waitFor(() => expect(document.body.textContent).not.toContain('Checking for updates…'))
                 );
@@ -335,14 +407,17 @@ describe('DeploymentReview', () => {
     }
 });
 
-function ReviewHost({ onSuccess }: { onSuccess: () => void }) {
+function ReviewHost({ onClose }: { onClose: () => void }) {
     const [open, setOpen] = useState(true);
 
     return open ? (
         <DeploymentReview
             item={{ id: solutionId, name: 'Sample' }}
-            onSuccess={onSuccess}
-            onClose={() => setOpen(false)}
+            organizationId="organization"
+            onClose={() => {
+                onClose();
+                setOpen(false);
+            }}
         />
     ) : null;
 }

@@ -38,13 +38,34 @@ it('opens an item from the shipped list, switches detail sections, and returns t
             expect(output.querySelector('h1')?.textContent).toBe('Desk lamp');
             expect(output.querySelector('[role="tabpanel"]')?.textContent).toContain('A dimmable desk lamp');
 
-            const details = [...output.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(
-                (tab) => tab.textContent === 'Details'
-            );
-            if (!details) throw new Error('Expected the details tab');
-            await React.act(async () => user.click(details));
-            expect(details.getAttribute('aria-selected')).toBe('true');
-            expect(output.querySelector('[role="tabpanel"]')?.textContent).toContain('Location: Meeting room');
+            for (const [section, content] of [
+                ['Activity', 'Assigned to the meeting room on 28 November 2026.'],
+                ['Overview', 'A dimmable desk lamp with an adjustable arm for focused work.']
+            ]) {
+                const tab = [...output.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(
+                    (tab) => tab.textContent === section
+                );
+                if (!tab) throw new Error(`Expected the ${section} tab`);
+
+                // Act
+                await React.act(async () => user.click(tab));
+
+                // Assert
+                expect(tab.getAttribute('aria-selected')).toBe('true');
+                expect(output.querySelector('[role="tabpanel"]')?.textContent).toBe(content);
+                for (const [label, value] of [
+                    ['Category', 'Lighting'],
+                    ['Status', 'In use'],
+                    ['Location', 'Meeting room'],
+                    ['Item ID', 'desk-lamp']
+                ]) {
+                    const detail = [...output.querySelectorAll('[data-slot="text"]')].find(
+                        (text) => text.textContent === label
+                    );
+                    expect(detail?.closest('[role="tabpanel"]')).toBeNull();
+                    expect(detail?.nextElementSibling?.textContent).toBe(value);
+                }
+            }
 
             const back = output.querySelector('a');
             if (!back) throw new Error('Expected the items link');

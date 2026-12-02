@@ -8,7 +8,11 @@ import { QueryObserver, isCancelledError } from '@tanstack/react-query';
 
 it('automatically cancels and removes prior-account API queries when a new identity is published', async () => {
     // Arrange
-    const runtime = createQueryRuntime(() => undefined, true);
+    const runtime = createQueryRuntime(
+        () => undefined,
+        true,
+        () => undefined
+    );
     const identityKey = ['api', '/api/v1/me'];
     const privateKey = ['api', '/api/v1/organizations'];
     const pendingKey = ['api', 'solution-view', '/api/v1/solutions/private-id/proxy/views.json', 'index.jsx'];
@@ -97,7 +101,11 @@ it('automatically cancels and removes prior-account API queries when a new ident
 it('revalidates resource 401s without losing a valid session, but clears private data on an identity 401', async () => {
     // Arrange
     const messages: string[] = [];
-    const runtime = createQueryRuntime((message) => messages.push(message), true);
+    const runtime = createQueryRuntime(
+        (message) => messages.push(message),
+        true,
+        () => undefined
+    );
     const identityOptions = apiQueryOptions('/api/v1/me', z.object({ id: z.string() }).nullable());
     const privateKey = ['api', '/api/v1/organizations'];
     const publicKey = apiQueryOptions('/api/v1/public/solutions', z.string().array()).queryKey;
@@ -188,7 +196,11 @@ it('revalidates resource 401s without losing a valid session, but clears private
 it('reports a polling incident once until success resets it, even beyond generic message deduplication', async () => {
     // Arrange
     const messages: string[] = [];
-    const runtime = createQueryRuntime((message) => messages.push(message), false);
+    const runtime = createQueryRuntime(
+        (message) => messages.push(message),
+        false,
+        () => undefined
+    );
     const clock = vi.spyOn(Date, 'now').mockReturnValue(10_000);
     const firstFailure = new ApiError('Deployment unavailable', 503);
     const repeatedFailure = new ApiError('Deployment unavailable', 503);
