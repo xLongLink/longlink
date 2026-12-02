@@ -150,6 +150,33 @@ def test_token_claims_reject_missing_required_fields(claims: dict[str, str], fun
         function(encoded)
 
 
+@pytest.mark.no_db
+@pytest.mark.parametrize("email", ["", 123, ["member@example.com"], "not-an-email", None])
+def test_registration_claims_reject_invalid_signed_email(email: object) -> None:
+    """Translate invalid signed email claims into the authentication error contract."""
+
+    # Arrange
+    encoded = signed_token({"email": email, "aud": token.REGISTRATION_AUDIENCE})
+
+    # Act and assert
+    with pytest.raises(jwt.InvalidTokenError, match="Invalid registration token claims"):
+        token.registration_claims(encoded)
+
+
+@pytest.mark.no_db
+def test_registration_claims_normalize_valid_signed_email() -> None:
+    """Return the canonical identity rather than the unvalidated signed text."""
+
+    # Arrange
+    encoded = signed_token({"email": "  Member@EXAMPLE.COM  ", "aud": token.REGISTRATION_AUDIENCE})
+
+    # Act
+    email = token.registration_claims(encoded)
+
+    # Assert
+    assert email == "member@example.com"
+
+
 INVALID_PASSWORD_RESET_CLAIMS = [
     pytest.param(
         {"sub": "not-a-uuid", "password_fingerprint": "fingerprint", "aud": token.RESET_AUDIENCE},

@@ -71,17 +71,6 @@ export default function Item({ params }) {
                                 variant="line"
                                 items={[
                                     { value: 'overview', label: 'Overview', content: <Text>{item.description}</Text> },
-                                    {
-                                        value: 'details',
-                                        label: 'Details',
-                                        content: (
-                                            <Stack gap={2}>
-                                                <Text>Category: {item.category}</Text>
-                                                <Text>Status: {item.status}</Text>
-                                                <Text>Location: {item.location}</Text>
-                                            </Stack>
-                                        )
-                                    },
                                     { value: 'activity', label: 'Activity', content: <Text>{item.activity}</Text> }
                                 ]}
                             />

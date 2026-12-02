@@ -15,9 +15,14 @@ class AuditRecord(Protocol):
 
     created_at: datetime | None
     updated_at: datetime | None
-    deleted_at: datetime | None
     created_id: UUID | None
     updated_id: UUID | None
+
+
+class SoftDeleteRecord(Protocol):
+    """Describe optional deletion fields supplied by soft-delete models."""
+
+    deleted_at: datetime | None
     deleted_id: UUID | None
 
 
@@ -71,5 +76,7 @@ def install_listener(session_type: type[SyncSession], audit_type: type[object]) 
             record.updated_id = user_id
 
             # Attribute explicit soft deletes only on models that support them.
-            if getattr(record, "deleted_at", None) is not None and record.deleted_id is None:
-                record.deleted_id = user_id
+            if getattr(record, "deleted_at", None) is not None:
+                deleted_record = cast(SoftDeleteRecord, obj)
+                if deleted_record.deleted_id is None:
+                    deleted_record.deleted_id = user_id

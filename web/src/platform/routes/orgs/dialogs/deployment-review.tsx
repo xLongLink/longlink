@@ -1,7 +1,6 @@
 import type { z } from 'zod';
 import { api } from '@/lib/api';
 import { ArrowRight } from 'lucide-react';
-import { useQuery } from '@tanstack/react-query';
 import { Input } from '@/components/shadcn/input';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { useEffect, useId, useState } from 'react';
@@ -11,15 +10,12 @@ import { Stack } from '@/components/longlink/layout/stack';
 import { Button } from '@/components/longlink/action/button';
 import { Dialog } from '@/components/longlink/layout/dialog';
 import { Heading } from '@/components/longlink/display/heading';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { Controller, useForm, useWatch, type ResolverResult } from 'react-hook-form';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/shadcn/field';
 
-type DeploymentReviewProps = {
-    item: { id: string; name: string };
-    onClose: () => void;
-    onSuccess: () => void | Promise<void>;
-};
+type DeploymentReviewProps = { item: { id: string; name: string }; organizationId: string; onClose: () => void };
 
 type DeploymentDraft = { envs: Record<string, { value?: string; removed?: boolean }> };
 
@@ -30,7 +26,8 @@ function imageDigest(image: string) {
 }
 
 /** Owns fresh inspection, the deployment draft, and submission for one review attempt. */
-export default function DeploymentReview({ item, onSuccess, onClose }: DeploymentReviewProps) {
+export default function DeploymentReview({ item, organizationId, onClose }: DeploymentReviewProps) {
+    const client = useQueryClient();
     const formId = useId();
     const [step, setStep] = useState(0);
 
@@ -114,7 +111,11 @@ export default function DeploymentReview({ item, onSuccess, onClose }: Deploymen
         await api.post(path, {
             json: { envs: Object.fromEntries(edits), expected_revision_id: candidate.revision_id }
         });
-        await onSuccess();
+        await client.invalidateQueries({
+            queryKey: ['api', `/api/v1/organizations/${organizationId}/solutions`],
+            exact: true
+        });
+        onClose();
     }
 
     const submit = useSubmit<void>(

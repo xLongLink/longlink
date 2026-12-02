@@ -53,13 +53,6 @@ export default function SolutionSettings({ membership }: { membership: Organizat
         setSelected((current) => (current?.kind === 'create' ? current : { kind: 'create' }));
     }
 
-    /** Refreshes Solutions before closing only the attempt that completed successfully. */
-    async function onSuccess() {
-        // Keep refresh failures in the submitting workflow and leave any replacement dialog untouched.
-        await invalidateSolutions();
-        closeSelected();
-    }
-
     return (
         <>
             <Stack gap={0}>
@@ -207,7 +200,6 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                     base={base}
                     tags={tags}
                     solution={selected.solution}
-                    onSuccess={onSuccess}
                     onClose={closeSelected}
                 />
             )}
@@ -215,7 +207,7 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                 <DeploymentReview
                     key={selected.item.id}
                     item={selected.item}
-                    onSuccess={onSuccess}
+                    organizationId={organization.id}
                     onClose={closeSelected}
                 />
             )}

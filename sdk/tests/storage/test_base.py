@@ -19,6 +19,7 @@ from fsspec.implementations.local import LocalFileSystem
 
 UNSAFE_STORAGE_SCOPES = [
     pytest.param(None, "generated", "Storage prefixes require a bucket", id="missing-bucket"),
+    pytest.param("", "generated", "Storage prefixes require a bucket", id="empty-bucket"),
     ("acme", "../shared/", "Storage prefixes must be relative paths inside a bucket"),
     ("acme", "/shared/", "Storage prefixes must be relative paths inside a bucket"),
     ("acme", ".", "Storage prefixes must be relative paths inside a bucket"),
@@ -27,6 +28,9 @@ UNSAFE_STORAGE_SCOPES = [
     (".", "solutions/dashboard", "Storage buckets must be bucket names"),
     ("/acme", "solutions/dashboard", "Storage buckets must be bucket names"),
     ("acme/../shared", "solutions/dashboard", "Storage buckets must be bucket names"),
+    ("acme/shared", "solutions/dashboard", "Storage buckets must be bucket names"),
+    ("acme\\shared", "solutions/dashboard", "Storage buckets must be bucket names"),
+    ("acme\x00shared", "solutions/dashboard", "Storage buckets must be bucket names"),
 ]
 
 
@@ -49,6 +53,28 @@ def test_storage_requires_safe_bucket_scope(bucket: str | None, prefix: str, mes
     # Act and assert
     with pytest.raises(ValueError, match=message):
         storage.create_storage(settings)
+
+
+@pytest.mark.parametrize(
+    ("bucket", "prefix", "location"),
+    [(None, None, "report"), ("", "", "report"), ("./acme//", "./solutions//dashboard/", "acme/solutions/dashboard/report")],
+)
+async def test_development_storage_normalizes_optional_scopes(
+    bucket: str | None, prefix: str | None, location: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Write to the normalized local scope while retaining unscoped storage support."""
+
+    # Arrange
+    monkeypatch.chdir(tmp_path)
+    settings = Envs(ENV="development", STORAGE_BUCKET=bucket, STORAGE_PREFIX=prefix)
+    objects = storage.create_storage(settings)
+
+    # Act
+    await objects.write("report", b"report contents")
+    await objects.close()
+
+    # Assert
+    assert (tmp_path / ".storage" / location).read_bytes() == b"report contents"
 
 
 @pytest.mark.parametrize("backend", ["memory", "local"])
