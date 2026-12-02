@@ -253,6 +253,38 @@ it('keeps a replacement member confirmation open when an older action completes'
     }
 });
 
+it('opens organization settings sections from the toolbar menu on the first selection', async () => {
+    await withOrganizationSettings(membership, members, async (output) => {
+        const trigger = output.querySelector<HTMLButtonElement>('button[aria-label="Settings"]');
+
+        if (!trigger) throw new Error('Expected the organization settings menu');
+
+        await act(async () => trigger.click());
+
+        const organization = Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
+            (item) => item.textContent === 'Organization'
+        );
+
+        if (!organization) throw new Error('Expected the Organization menu item');
+
+        await act(async () => organization.click());
+        expect(output.querySelector('h2')?.textContent).toBe('General');
+        expect(output.querySelector('nav a[aria-current="location"]')?.getAttribute('href')).toContain('#general');
+
+        await act(async () => trigger.click());
+
+        const people = Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
+            (item) => item.textContent === 'People'
+        );
+
+        if (!people) throw new Error('Expected the People menu item');
+
+        await act(async () => people.click());
+        expect(output.querySelector('h2')?.textContent).toBe('Members');
+        expect(output.querySelector('nav a[aria-current="location"]')?.getAttribute('href')).toContain('#members');
+    });
+});
+
 it('falls back to General and loads the destination only after keyboard navigation', async () => {
     const requests: string[] = [];
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {

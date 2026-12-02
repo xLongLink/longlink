@@ -91,7 +91,7 @@ export function ProfileMenu() {
                     size={16}
                 />
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="min-w-56" side="top" align="end" sideOffset={4} aria-label={user.name}>
+            <DropdownMenuContent className="min-w-56" side="top" align="start" sideOffset={4} aria-label={user.name}>
                 <DropdownMenuGroup>
                     <DropdownMenuLabel className="flex min-w-0 items-center gap-2">{identity}</DropdownMenuLabel>
                 </DropdownMenuGroup>
@@ -109,7 +109,7 @@ export function ProfileMenu() {
                     <DropdownMenuItem render={<a href="/docs/" target="_blank" rel="noopener noreferrer" />}>
                         <BookOpen aria-hidden="true" className="text-muted-foreground" size={16} />
                         Documentation
-                        <ExternalLink aria-hidden="true" className="ms-auto text-muted-foreground" size={12} />
+                        <ExternalLink aria-hidden="true" className="ms-auto size-3 text-muted-foreground" />
                     </DropdownMenuItem>
                 </DropdownMenuGroup>
                 {user.administrator ? (
