@@ -25,7 +25,7 @@
     "dependencies": {
         "@base-ui/react": "^1.9.0",
         "@base-ui/utils": "0.5.0",
-        "@dicebear/core": "^10.7.0",
+        "@dicebear/core": "^11.0.0",
         "@dicebear/styles": "^10.6.0",
         "@fontsource-variable/geist": "^5.3.0",
         "@fontsource-variable/geist-mono": "^5.3.0",
