@@ -250,8 +250,13 @@
             "source": "reui",
             "reference": "https://reui.io/docs/components/base/filters",
             "introduction": "Native ReUI filter builder with caller-owned query state.",
-            "guidance": "Initialize with createFilterQuery(). Callers own evaluation and persistence. flattenFilterConditions(query) drops group structure; traverse the original query for mixed AND/OR groups. Basic mode displays flat chips and cannot express group structure. Use advanced mode for nested queries. Field IDs must be unique among siblings and full field paths unique.",
+            "guidance": "Initialize with createFilterQuery(). Callers own evaluation. In JSX Views, an explicit id persists the full JSON query tree under that URL query key; empty queries remove the parameter. Without id, persistence remains caller-owned. IDs must be unique, 1–64 letters/digits/underscores/hyphens. Shared URLs, reloads, and history restore queries; missing/invalid values use defaultQuery or empty. Initially missing parameters preserve controlled state. Values must be JSON-safe; unsupported values retain live state but remove stale URL state. Limits: 8192 JSON characters, 128 nodes, eight nesting levels. flattenFilterConditions(query) drops group structure; traverse the original query for mixed AND/OR groups. Basic mode displays flat chips and cannot express group structure. Use advanced mode for nested queries. Field IDs must be unique among siblings and full field paths unique.",
             "properties": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "description": "Opt-in URL query key for the full filter tree, for example inventory."
+                },
                 {
                     "name": "fields",
                     "type": "FilterField[]",
@@ -261,8 +266,8 @@
                 { "name": "defaultQuery", "type": "FilterQuery", "description": "Initial uncontrolled query." },
                 {
                     "name": "onQueryChange",
-                    "type": "(query: FilterQuery, details: FilterChangeDetails) => void",
-                    "description": "Receives the proposed query and action details."
+                    "type": "(query: FilterQuery, details: FilterChangeDetails | { reason: 'restore'; rule: null; field: null }) => void",
+                    "description": "Receives UI changes and URL restorations. Controlled callers retain query ownership and should accept restored queries here."
                 },
                 {
                     "name": "onBeforeQueryChange",
@@ -2581,9 +2586,14 @@
             "name": "Tabs",
             "category": "Layouts",
             "introduction": "Switches between related content panels.",
-            "guidance": "Pass tab records through items. Each item supplies a stable string value, a label, and its panel content. The first enabled item is selected when defaultValue is omitted.",
+            "guidance": "Pass tab records through items. Each item supplies a stable string value, a label, and its panel content. The first enabled item is selected when defaultValue is omitted. In JSX Views, id=\"section\" persists selection as ?section=activity, omitting the default. Use unique IDs with 1–64 letters/digits/underscores/hyphens. Without id, selection stays local or controlled. Shared URLs and browser history restore enabled tabs. Controlled callers retain value ownership and receive URL selections through onValueChange.",
             "keywords": ["tabs", "panels", "sections"],
             "properties": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "description": "URL query key for this tab group, for example section."
+                },
                 {
                     "name": "items",
                     "type": "readonly TabItem[]",

@@ -14,6 +14,7 @@ import {
     RequestContext,
     LinkNavigationContext,
     MenuNavigationContext,
+    UrlStateContext,
     DialogActivityContext
 } from '@/lib/view-capabilities';
 import {
@@ -27,6 +28,13 @@ import {
     type ViewReply,
     type ViewData,
     appearanceMessageSchema,
+    menuNavigationSchema,
+    menuSelectionSchema,
+    type MenuNavigationMessage,
+    urlSubscriptionSchema,
+    urlSelectionSchema,
+    urlStateSchema,
+    type UrlStateMessage,
     type AppearanceMessage
 } from './protocol';
 import '../theme.css';
@@ -38,32 +46,6 @@ declare global {
 }
 
 const session = window.__VIEW_SESSION__;
-
-/** Subscribes only to fragment changes inside this sandbox. */
-function subscribeToHash(notify: () => void): () => void {
-    window.addEventListener('hashchange', notify);
-
-    return () => window.removeEventListener('hashchange', notify);
-}
-
-/** Supplies the shared Menu with sandbox-owned fragment navigation. */
-function MenuNavigationProvider({ children }: { children: React.ReactNode }) {
-    const hash = React.useSyncExternalStore(subscribeToHash, () => window.location.hash);
-
-    // Fragment selection never acquires a host navigation capability.
-    return (
-        <MenuNavigationContext
-            value={{
-                hash,
-                select: (id) => {
-                    window.location.hash = id;
-                }
-            }}
-        >
-            {children}
-        </MenuNavigationContext>
-    );
-}
 
 /** Presents bounded diagnostics without interpreting authored error text as markup. */
 function ViewFailure({ title, message, retry }: { title: string; message: string; retry?: () => void }) {
@@ -93,6 +75,7 @@ const initialization = z
         source: z.string(),
         params: parametersSchema,
         appearance: appearanceSchema,
+        hash: z.string().max(257).default(''),
         navigationBaseUrl: z.url({ protocol: /^https?$/ })
     })
     .strict();
@@ -123,6 +106,91 @@ function initialize(event: MessageEvent<unknown>): void {
     >();
 
     let sequence = 0;
+    let hash = parsed.data.hash;
+    const menuListeners = new Set<() => void>();
+    let urlSnapshot: { search: string; keys: readonly string[] } = { search: '', keys: [] };
+    const urlListeners = new Set<() => void>();
+    const subscriptions = new Map<string, number>();
+
+    function updateUrlState(next: typeof urlSnapshot): void {
+        if (
+            next.search === urlSnapshot.search &&
+            next.keys.length === urlSnapshot.keys.length &&
+            next.keys.every((key, index) => key === urlSnapshot.keys[index])
+        )
+            return;
+        urlSnapshot = next;
+        for (const notify of urlListeners) notify();
+    }
+
+    function subscribeUrlKey(key: string): () => void {
+        const command = urlSubscriptionSchema.safeParse({
+            type: 'url-subscribe',
+            keys: [...new Set([...subscriptions.keys(), key])]
+        });
+        if (!command.success) return () => {};
+        subscriptions.set(key, (subscriptions.get(key) ?? 0) + 1);
+        port.postMessage({ ...command.data, keys: [...subscriptions.keys()] });
+        return () => {
+            const count = subscriptions.get(key) ?? 0;
+            if (count > 1) subscriptions.set(key, count - 1);
+            else subscriptions.delete(key);
+            port.postMessage({ type: 'url-subscribe', keys: [...subscriptions.keys()] });
+        };
+    }
+
+    function selectUrlKey(key: string, value: string | null): void {
+        const command = urlSelectionSchema.safeParse({ type: 'url-select', key, value });
+        if (!command.success || !subscriptions.has(key)) return;
+        const params = new URLSearchParams(urlSnapshot.search);
+        if (value === null) params.delete(key);
+        else params.set(key, value);
+        updateUrlState({ ...urlSnapshot, search: params.toString() });
+        port.postMessage(command.data);
+    }
+
+    function MenuNavigationProvider({ children }: { children: React.ReactNode }) {
+        const currentHash = React.useSyncExternalStore(
+            (notify) => {
+                menuListeners.add(notify);
+                return () => menuListeners.delete(notify);
+            },
+            () => hash
+        );
+
+        return (
+            <MenuNavigationContext
+                value={{
+                    hash: currentHash,
+                    select: (slug) => {
+                        const command = menuSelectionSchema.safeParse({ type: 'menu', slug });
+                        if (!command.success) return;
+                        hash = `#${command.data.slug}`;
+                        for (const notify of menuListeners) notify();
+                        port.postMessage(command.data);
+                    }
+                }}
+            >
+                {children}
+            </MenuNavigationContext>
+        );
+    }
+
+    function UrlStateProvider({ children }: { children: React.ReactNode }) {
+        const currentUrl = React.useSyncExternalStore(
+            (notify) => {
+                urlListeners.add(notify);
+                return () => urlListeners.delete(notify);
+            },
+            () => urlSnapshot
+        );
+
+        return (
+            <UrlStateContext value={{ ...currentUrl, subscribe: subscribeUrlKey, select: selectUrlKey }}>
+                {children}
+            </UrlStateContext>
+        );
+    }
 
     /** Requests a scoped Solution operation and refreshes cached data after successful writes. */
     async function request(path: string, options: RequestOptions = {}): Promise<ViewData> {
@@ -187,9 +255,24 @@ function initialize(event: MessageEvent<unknown>): void {
         port.postMessage({ type: 'navigate', path });
     }
 
-    port.onmessage = (reply: MessageEvent<ViewReply | AppearanceMessage>) => {
+    port.onmessage = (reply: MessageEvent<ViewReply | AppearanceMessage | MenuNavigationMessage | UrlStateMessage>) => {
         // Appearance updates are separate from replies to pending Solution operations.
         if ('type' in reply.data) {
+            if (reply.data.type === 'menu') {
+                const navigation = menuNavigationSchema.safeParse(reply.data);
+                if (navigation.success) {
+                    hash = navigation.data.hash;
+                    for (const notify of menuListeners) notify();
+                }
+                return;
+            }
+            if (reply.data.type === 'url-state') {
+                const state = urlStateSchema.safeParse(reply.data);
+                if (state.success) {
+                    updateUrlState({ search: state.data.search, keys: state.data.keys });
+                }
+                return;
+            }
             const appearance = appearanceMessageSchema.safeParse(reply.data);
 
             if (appearance.success) renderAppearance(appearance.data.appearance);
@@ -287,13 +370,15 @@ function initialize(event: MessageEvent<unknown>): void {
                                 <LinkNavigationContext
                                     value={{ baseUrl: parsed.data.navigationBaseUrl, navigate, download }}
                                 >
-                                    <MenuNavigationProvider>
-                                        <DialogActivityContext value={modalActivity}>
-                                            <RequestContext value={request}>
-                                                <View params={params} />
-                                            </RequestContext>
-                                        </DialogActivityContext>
-                                    </MenuNavigationProvider>
+                                    <UrlStateProvider>
+                                        <MenuNavigationProvider>
+                                            <DialogActivityContext value={modalActivity}>
+                                                <RequestContext value={request}>
+                                                    <View params={params} />
+                                                </RequestContext>
+                                            </DialogActivityContext>
+                                        </MenuNavigationProvider>
+                                    </UrlStateProvider>
                                 </LinkNavigationContext>
                             </React.Suspense>
                         </ErrorBoundary>

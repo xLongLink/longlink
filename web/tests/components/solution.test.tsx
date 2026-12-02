@@ -333,6 +333,7 @@ describe('SolutionPage', () => {
             session,
             source,
             params: {},
+            hash: '',
             navigationBaseUrl: 'http://localhost:3000/',
             appearance: { theme: 'system' }
         });

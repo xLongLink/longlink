@@ -7,6 +7,45 @@ export const appearanceMessageSchema = z
 
 export type AppearanceMessage = z.output<typeof appearanceMessageSchema>;
 
+export const menuSelectionSchema = z
+    .object({
+        type: z.literal('menu'),
+        slug: z
+            .string()
+            .min(1)
+            .max(256)
+            .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    })
+    .strict();
+
+export const menuNavigationSchema = z.object({ type: z.literal('menu'), hash: z.string().max(257) }).strict();
+
+export type MenuNavigationMessage = z.output<typeof menuNavigationSchema>;
+
+const urlStateKeySchema = z
+    .string()
+    .min(1)
+    .max(64)
+    .regex(/^[a-zA-Z0-9_-]+$/);
+
+export const urlSubscriptionSchema = z
+    .object({ type: z.literal('url-subscribe'), keys: z.array(urlStateKeySchema).max(32) })
+    .strict();
+
+export const urlSelectionSchema = z
+    .object({ type: z.literal('url-select'), key: urlStateKeySchema, value: z.string().max(8192).nullable() })
+    .strict();
+
+export const urlStateSchema = z
+    .object({
+        type: z.literal('url-state'),
+        keys: z.array(urlStateKeySchema).max(32),
+        search: z.string().max(2_400_000)
+    })
+    .strict();
+
+export type UrlStateMessage = z.output<typeof urlStateSchema>;
+
 // Allow the Platform's 120-second Solution proxy timeout to finish, including cold starts.
 export const REQUEST_TIMEOUT = 130_000;
 
@@ -92,6 +131,9 @@ export const iconDataSchema = z.object({
 
 export const commandSchema = z.discriminatedUnion('type', [
     requestSchema,
+    menuSelectionSchema,
+    urlSubscriptionSchema,
+    urlSelectionSchema,
     // Only bounded dimensions cross the sandbox boundary; the host owns page scrolling.
     z.object({ type: z.literal('resize'), height: z.number().int().min(1).max(1_000_000) }).strict(),
     z.object({ type: z.literal('modal'), open: z.boolean() }).strict(),

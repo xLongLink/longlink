@@ -1,14 +1,138 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
+import { act, Suspense } from 'react';
 import { withMounted } from '../render';
 import { it, expect, vi } from 'vitest';
 import type { ContextType } from 'react';
 import { ApiErrorContext } from '@/lib/errors';
 import { ReportedError } from '@/lib/reported';
+import { compileView } from '@/views/compiler';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/lib/view-capabilities';
 import { Controller, Form, useForm } from '@/components/longlink';
+
+const AttachmentForm = compileView(`
+const schema = z.object({
+    title: z.string().trim().min(1, 'Enter a title.'),
+    attachment: z.instanceof(File).nullable()
+        .refine((file) => file !== null, 'Choose an attachment.')
+        .refine((file) => file === null || file.size <= 10485760, 'Choose a file smaller than 10 MB.')
+});
+
+function Draft({ onSuccess }) {
+    const form = useForm('/api/items', {
+        schema,
+        defaultValues: { title: '', attachment: null },
+        onSuccess
+    });
+    return (
+        <form onSubmit={form.onSubmit} noValidate>
+            <Input {...form.register('title')} label="Title" error={form.formState.errors.title?.message} />
+            <Controller name="attachment" control={form.control} render={({ field, fieldState }) => (
+                <Input name={field.name} type="file" ref={field.ref} onBlur={field.onBlur}
+                    onChange={(event) => field.onChange(event.target.files?.[0] ?? null)}
+                    label="Attachment" error={fieldState.error?.message} />
+            )} />
+            <Button type="submit">Create item</Button>
+            {form.formState.errors.root?.message && <Text role="alert">{form.formState.errors.root.message}</Text>}
+        </form>
+    );
+}
+
+export default function AttachmentForm() {
+    const [open, setOpen] = useState(false);
+    return (
+        <>
+            <Button onClick={() => setOpen(true)}>Add item</Button>
+            <Dialog title="Add item" open={open} onOpenChange={setOpen}>
+                {open && <Draft onSuccess={() => setOpen(false)} />}
+            </Dialog>
+        </>
+    );
+}
+`);
+
+it('validates a compiled form, retains the file and draft on failure, and closes only after a successful retry', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    const file = new File(['invoice'], 'invoice.pdf', { type: 'application/pdf' });
+    const writes: [string, string | Blob][][] = [];
+
+    await withMounted(
+        <RequestContext
+            value={async (path, options) => {
+                if (!options?.form) throw new Error('Expected a write request');
+                expect(path).toBe('/api/items');
+                expect(options.method).toBe('POST');
+                writes.push(options.form);
+
+                if (writes.length === 1) throw new ReportedError('Unavailable');
+
+                return null;
+            }}
+        >
+            <Suspense>
+                <AttachmentForm params={{}} />
+            </Suspense>
+        </RequestContext>,
+        async (output) => {
+            const add = [...output.querySelectorAll('button')].find((button) =>
+                button.textContent?.includes('Add item')
+            );
+
+            if (!add) throw new Error('Expected the item action');
+
+            // Act
+            await act(async () => user.click(add));
+
+            const form = document.querySelector('form');
+            const title = document.querySelector<HTMLInputElement>('input[name="title"]');
+            const upload = document.querySelector<HTMLInputElement>('input[type="file"]');
+
+            if (!form || !title || !upload) throw new Error('Expected the item dialog form');
+
+            await act(async () => form.requestSubmit());
+
+            // Assert
+            expect(writes).toEqual([]);
+            expect(document.querySelectorAll('[role="alert"]').length).toBeGreaterThan(0);
+
+            await act(async () => user.type(title, 'Review invoice'));
+
+            // Native file inputs leave size validation to the form schema before any scoped write.
+            await act(async () => user.upload(upload, new File([new Uint8Array(10485761)], 'oversized.pdf')));
+            await act(async () => form.requestSubmit());
+            expect(writes).toEqual([]);
+            expect(form.textContent).toContain('Choose a file smaller than 10 MB.');
+
+            await act(async () => user.upload(upload, file));
+            await act(async () => form.requestSubmit());
+            expect(writes).toEqual([
+                [
+                    ['title', 'Review invoice'],
+                    ['attachment', file]
+                ]
+            ]);
+            expect(document.contains(form)).toBe(true);
+            expect(title.value).toBe('Review invoice');
+            expect(upload.files?.[0]).toBe(file);
+            expect(form.textContent).toContain('Unavailable');
+
+            await act(async () => form.requestSubmit());
+            expect(writes).toEqual([
+                [
+                    ['title', 'Review invoice'],
+                    ['attachment', file]
+                ],
+                [
+                    ['title', 'Review invoice'],
+                    ['attachment', file]
+                ]
+            ]);
+            expect(document.querySelector('[role="dialog"]')).toBeNull();
+        }
+    );
+});
 
 it('submits a controlled field through a public View form', async () => {
     // Arrange
