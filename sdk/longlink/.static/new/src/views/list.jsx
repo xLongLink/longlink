@@ -11,12 +11,33 @@ const files = [
     'example.yaml'
 ].map((filename) => ({ filename, type: filename.split('.').at(-1) }));
 
+const fields = [
+    {
+        id: 'type',
+        label: 'Type',
+        type: 'multiselect',
+        operators: [{ value: 'in', label: 'is any of', arity: 'many' }],
+        options: files.map((file) => ({ value: file.type, label: file.type.toUpperCase() }))
+    }
+];
+
 /** Lists bundled file types with on-demand preview dialogs. */
 export default function List() {
     const [search, setSearch] = useState('');
     const [preview, setPreview] = useState(null);
+    const [query, setQuery] = useState(() => createFilterQuery());
     const term = search.trim().toLowerCase();
-    const filtered = useMemo(() => files.filter((file) => file.filename.includes(term)), [term]);
+    const filtered = useMemo(() => {
+        const conditions = flattenFilterConditions(query);
+        return files.filter(
+            (file) =>
+                file.filename.includes(term) &&
+                conditions.every(
+                    (condition) =>
+                        condition.values.length === 0 || condition.values.includes(file.type) !== condition.negated
+                )
+        );
+    }, [term, query]);
 
     const columns = [
         {
@@ -66,17 +87,29 @@ export default function List() {
                     spacing="sm"
                     padding="none"
                     action={
-                        <Box width={384} maxWidth="100%">
-                            <Input
-                                aria-label="Search files"
-                                placeholder="Search files"
-                                value={search}
-                                onChange={(event) => {
-                                    setSearch(event.target.value);
+                        <Stack direction="horizontal" align="center" justify="between" wrap="wrap" gap={3}>
+                            <Filters
+                                id="list-filter"
+                                fields={fields}
+                                query={query}
+                                onQueryChange={(next) => {
+                                    setQuery(next);
                                     table.setPageIndex(0);
                                 }}
+                                showClear
                             />
-                        </Box>
+                            <Box width={384} maxWidth="100%">
+                                <Input
+                                    aria-label="Search files"
+                                    placeholder="Search files"
+                                    value={search}
+                                    onChange={(event) => {
+                                        setSearch(event.target.value);
+                                        table.setPageIndex(0);
+                                    }}
+                                />
+                            </Box>
+                        </Stack>
                     }
                     footer={<DataGridPagination sizes={[5, 10, 25]} />}
                 >

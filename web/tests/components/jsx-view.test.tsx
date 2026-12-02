@@ -4,10 +4,10 @@ import * as host from '@/views/host';
 import { withMounted } from '../render';
 import { it, expect, vi } from 'vitest';
 import { createHash } from 'node:crypto';
-import { useLocation } from 'react-router';
 import { ApiErrorContext } from '@/lib/errors';
 import * as workers from 'node:worker_threads';
 import { JsxView } from '@/views/host/jsx-view';
+import { useLocation, useNavigate } from 'react-router';
 
 it.each([
     { chunked: false, failTransfer: false },
@@ -314,6 +314,154 @@ it('accepts v0.9.6 navigation commands with newTab:false and navigates within th
                 transfer.mockRestore();
             }
         }
+    );
+});
+
+it('updates menu fragments and query keys independently and restores history over the same sandbox channel', async () => {
+    // Arrange
+    function Navigation() {
+        const location = useLocation();
+        const navigate = useNavigate();
+        return (
+            <>
+                <output>
+                    {location.pathname}
+                    {location.search}
+                    {location.hash}
+                </output>
+                <button onClick={() => void navigate(-1)}>Back</button>
+                <button onClick={() => void navigate(1)}>Forward</button>
+            </>
+        );
+    }
+
+    await withMounted(
+        <ApiErrorContext value={() => undefined}>
+            <JsxView
+                source=""
+                params={{}}
+                requestBaseUrl="/proxy/"
+                navigationBaseUrl="/solutions/orders/"
+                runtime={{ version: 'a'.repeat(64) }}
+                kernel={{ script: '', styles: '' }}
+            />
+            <Navigation />
+        </ApiErrorContext>,
+        async (mounted) => {
+            await vi.waitFor(async () => {
+                await act(async () => {});
+                expect(mounted.querySelector('iframe')).not.toBeNull();
+            });
+            const frame = mounted.querySelector('iframe');
+            const contentWindow = frame?.contentWindow;
+            if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
+            const document = frame.srcdoc;
+            const session = /__VIEW_SESSION__=("[^"]+");/.exec(document)?.[1];
+            if (!session) throw new Error('Expected bootstrap session');
+            const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
+
+            try {
+                await act(async () => {
+                    window.dispatchEvent(
+                        new MessageEvent('message', {
+                            source: contentWindow,
+                            origin: 'null',
+                            data: JSON.parse(session) as unknown
+                        })
+                    );
+                });
+                const calls: readonly (readonly unknown[])[] = transfer.mock.calls;
+                const ports = calls[0]?.[2];
+                if (!Array.isArray(ports) || !(ports[0] instanceof workers.MessagePort)) {
+                    throw new Error('Expected command transport');
+                }
+                expect(calls[0]?.[0]).toMatchObject({ hash: '#details' });
+                expect(calls[0]?.[0]).not.toHaveProperty('search');
+                const hashes: string[] = [];
+                const states: { keys: string[]; search: string }[] = [];
+                ports[0].on('message', (message: { type: string; search: string; keys: string[]; hash: string }) => {
+                    if (message.type === 'menu') hashes.push(message.hash);
+                    if (message.type === 'url-state') states.push(message);
+                });
+
+                // Act
+                ports[0].postMessage({ type: 'url-select', key: 'filter', value: 'private' });
+                ports[0].postMessage({ type: 'url-subscribe', keys: ['section', 'inventory'] });
+
+                // Assert
+                await vi.waitFor(() =>
+                    expect(states.at(-1)).toEqual({
+                        type: 'url-state',
+                        keys: ['section', 'inventory'],
+                        search: 'section=overview'
+                    })
+                );
+                ports[0].postMessage({ type: 'url-select', key: 'section', value: 'a'.repeat(8193) });
+                ports[0].postMessage({ type: 'url-select', key: 'section', value: 'bad', extra: true });
+                ports[0].postMessage({ type: 'url-subscribe', keys: ['filter&admin'] });
+                ports[0].postMessage({ type: 'url-subscribe', keys: ['section', 'inventory'] });
+                await vi.waitFor(() => expect(states).toHaveLength(2));
+                expect(states.at(-1)).toEqual({
+                    type: 'url-state',
+                    keys: ['section', 'inventory'],
+                    search: 'section=overview'
+                });
+                ports[0].postMessage({ type: 'url-select', key: 'section', value: 'activity' });
+                await vi.waitFor(() =>
+                    expect(mounted.querySelector('output')?.textContent).toBe(
+                        '/solutions/orders/?filter=open&section=activity#details'
+                    )
+                );
+                ports[0].postMessage({ type: 'url-select', key: 'inventory', value: '{"type":"group","rules":[]}' });
+                await vi.waitFor(() =>
+                    expect(new URLSearchParams(states.at(-1)?.search).get('inventory')).toBe(
+                        '{"type":"group","rules":[]}'
+                    )
+                );
+                ports[0].postMessage({ type: 'url-select', key: 'section', value: null });
+                await vi.waitFor(() => expect(new URLSearchParams(states.at(-1)?.search).has('section')).toBe(false));
+                expect(new URLSearchParams(states.at(-1)?.search).has('filter')).toBe(false);
+                expect(mounted.querySelector('output')?.textContent).toContain('filter=open');
+                await act(async () => mounted.querySelectorAll('button')[0]?.click());
+                await vi.waitFor(() =>
+                    expect(new URLSearchParams(states.at(-1)?.search).get('section')).toBe('activity')
+                );
+                expect(new URLSearchParams(states.at(-1)?.search).get('inventory')).toBe('{"type":"group","rules":[]}');
+                await act(async () => mounted.querySelectorAll('button')[0]?.click());
+                await vi.waitFor(() => expect(new URLSearchParams(states.at(-1)?.search).has('inventory')).toBe(false));
+                await act(async () => mounted.querySelectorAll('button')[1]?.click());
+                await vi.waitFor(() =>
+                    expect(new URLSearchParams(states.at(-1)?.search).get('inventory')).toBe(
+                        '{"type":"group","rules":[]}'
+                    )
+                );
+                const previousUrl = mounted.querySelector('output')?.textContent;
+                if (!previousUrl) throw new Error('Expected current URL');
+                ports[0].postMessage({ type: 'menu', slug: '' });
+                ports[0].postMessage({ type: 'menu', slug: '../admin?filter=private' });
+                ports[0].postMessage({ type: 'menu', slug: 'a'.repeat(257) });
+                ports[0].postMessage({ type: 'menu', slug: 'approvals' });
+                await vi.waitFor(() => {
+                    expect(mounted.querySelector('output')?.textContent).toBe(
+                        previousUrl.replace('#details', '#approvals')
+                    );
+                    expect(hashes.at(-1)).toBe('#approvals');
+                });
+                await act(async () => mounted.querySelectorAll('button')[0]?.click());
+                await vi.waitFor(() => {
+                    expect(mounted.querySelector('output')?.textContent).toBe(previousUrl);
+                    expect(hashes.at(-1)).toBe('#details');
+                });
+                await act(async () => mounted.querySelectorAll('button')[1]?.click());
+                await vi.waitFor(() => expect(hashes.at(-1)).toBe('#approvals'));
+                expect(mounted.querySelector('iframe')).toBe(frame);
+                expect(frame.srcdoc).toBe(document);
+                expect(transfer).toHaveBeenCalledOnce();
+            } finally {
+                transfer.mockRestore();
+            }
+        },
+        '/solutions/orders/?filter=open&section=overview#details'
     );
 });
 

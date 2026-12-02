@@ -18,3 +18,10 @@ export const LinkNavigationContext = createContext<{
 
 // Each runtime supplies its own fragment navigation without exposing a router to Views.
 export const MenuNavigationContext = createContext<{ hash: string; select: (id: string) => void } | null>(null);
+
+export const UrlStateContext = createContext<{
+    search: string;
+    keys: readonly string[];
+    subscribe: (key: string) => () => void;
+    select: (key: string, value: string | null) => void;
+} | null>(null);
