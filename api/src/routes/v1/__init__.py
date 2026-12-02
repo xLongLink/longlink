@@ -1,4 +1,4 @@
-from . import mcp, auth, admin, proxy, users, health, public, payments, solutions, permissions, organization, organizations
+from . import mcp, auth, admin, proxy, users, health, public, payments, companies, solutions, permissions, organization, organizations
 from fastapi import APIRouter
 
 router = APIRouter(prefix="/api/v1")
@@ -16,3 +16,4 @@ router.include_router(organizations.router)
 router.include_router(users.router)
 router.include_router(organization.router)
 router.include_router(payments.router)
+router.include_router(companies.router)

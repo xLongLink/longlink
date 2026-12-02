@@ -5,7 +5,8 @@ import { PublicationSectionLinks } from './publication-navigation';
 
 const groups = [
     { path: '/explore', label: 'Solutions' },
-    { path: '/explore/catalog', label: 'Catalog' }
+    { path: '/explore/catalog', label: 'Catalog' },
+    { path: '/explore/companies', label: 'Companies' }
 ];
 
 export default function Explore() {
@@ -13,7 +14,7 @@ export default function Explore() {
     const normalizedPath = pathname.replace(/\/+$/, '');
 
     return (
-        <Page title="Explore | LongLink" description="Explore LongLink solutions and catalog.">
+        <Page title="Explore | LongLink" description="Explore LongLink solutions, catalog, and companies.">
             <Publication
                 navigation={
                     <PublicationSectionLinks groups={groups} activePath={normalizedPath} label="Explore sections" />

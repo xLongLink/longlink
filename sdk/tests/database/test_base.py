@@ -4,6 +4,8 @@ import asyncio
 import sqlite3
 from typing import Literal
 from pathlib import Path
+from longlink import Company, LegalForm, PlatformModel
+from pydantic import ValidationError
 from sqlmodel import SQLModel, select
 from sqlalchemy import text, event, literal
 from sqlalchemy.exc import OperationalError
@@ -11,6 +13,120 @@ from longlink.database import base as database_base
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncConnection, create_async_engine
 from longlink.utils.settings import Envs
+from sqlmodel.ext.asyncio.session import AsyncSession
+
+
+async def test_company_collector_persists_profile_outside_solution_metadata() -> None:
+    """Use the shared model with a collector-owned session without changing Solution tables."""
+
+    # Arrange
+    engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+    image = bytes.fromhex("52494646220000005745425056503820160000003001009d012a010001000ec0fe25a400037000000000")
+    company = Company.model_validate(
+        {
+            "uid": "CHE123456789",
+            "name": "Collected company",
+            "slug": "collected-company",
+            "ehra": "123",
+            "logo": image,
+            "website": "https://example.com",
+            "canton": "ZH",
+            "address": "Bahnhofstrasse 1, 8001 Zürich",
+            "locations": [{"kind": "office", "address": "Bundesplatz 1, 3011 Bern"}],
+            "legal_form": "0106",
+        }
+    )
+    assert company.logo_url == "/api/v1/companies/collected-company/logo"
+    assert company.legal_form is LegalForm.CORPORATION
+    assert company.model_dump(mode="json", include={"legal_form"})["legal_form"] == "0106"
+
+    try:
+        # Act
+        async with engine.begin() as connection:
+            await connection.execute(text("PRAGMA foreign_keys=ON"))
+            await connection.run_sync(PlatformModel.metadata.create_all)
+        async with AsyncSession(engine, expire_on_commit=False) as session:
+            session.add(company)
+            await session.commit()
+        async with AsyncSession(engine) as session:
+            result = await session.exec(select(Company).where(Company.legal_form == LegalForm.CORPORATION))
+            persisted = result.one()
+            result = await session.exec(select(Company).where(Company.legal_form == "0106"))
+            assert result.one() is persisted
+            assert await session.scalar(text("SELECT legal_form FROM companies")) == "0106"
+
+        # Assert
+        assert persisted is not None
+        assert persisted.name == "Collected company"
+        assert persisted.logo == image
+        assert persisted.logo_url == "/api/v1/companies/collected-company/logo"
+        assert persisted.website == "https://example.com/"
+        assert persisted.registry_url == "https://www.zefix.admin.ch/en/search/entity/list/firm/123"
+        assert "registry_url" not in PlatformModel.metadata.tables["companies"].columns
+        assert Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": "company"}).registry_url is None
+        assert persisted.legal_form is LegalForm.CORPORATION
+        assert persisted.canton == "ZH"
+        assert persisted.address == "Bahnhofstrasse 1, 8001 Zürich"
+        assert persisted.locations == [{"kind": "office", "address": "Bundesplatz 1, 3011 Bern"}]
+        assert "legal_seat" not in persisted.model_dump()
+        assert "legal_seat" not in PlatformModel.metadata.tables["companies"].columns
+        assert persisted.resolved_legal_form == "Corporation (Ltd)"
+        assert issubclass(Company, PlatformModel)
+        assert Company.metadata is PlatformModel.metadata
+        assert PlatformModel.metadata is not SQLModel.metadata
+        assert set(PlatformModel.metadata.tables) == {"companies"}
+        assert not {"companies", "legal_forms", "municipalities"} & SQLModel.metadata.tables.keys()
+        assert Company.model_validate({"uid": "CHE123456789", "name": "x" * 255, "slug": "boundary-company"}).name == "x" * 255
+        assert Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": "x" * 255}).slug == "x" * 255
+        for slug in ("", "x" * 256):
+            with pytest.raises(ValidationError, match="slug"):
+                Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": slug})
+        website = "https://example.com/" + "x" * 235
+        assert Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": "company", "website": website}).website == website
+        for invalid_website in (website + "x", "https://" + ".".join(["a" * 60] * 4) + ".com"):
+            with pytest.raises(ValidationError, match="website"):
+                Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": "company", "website": invalid_website})
+        with pytest.raises(ValidationError):
+            Company.model_validate({"uid": "x" * 13, "name": "Invalid company", "slug": "invalid-company"})
+    finally:
+        # Release the collector-owned engine.
+        await engine.dispose()
+
+
+@pytest.mark.parametrize("name", ["", "x" * 256])
+def test_company_collector_rejects_invalid_name_lengths(name: str) -> None:
+    """Reject company names outside the eCH-0108 unitNameType range."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": name, "slug": "company"}
+
+    # Act and assert
+    with pytest.raises(ValidationError, match="name"):
+        Company.model_validate(profile)
+
+
+@pytest.mark.parametrize("code", ["106", "00106", "x106", "٠١٠٦", "9999", "CORPORATION"])
+def test_company_collector_rejects_invalid_legal_form_codes(code: str) -> None:
+    """Require a known official code rather than a name or arbitrary four digits."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "legal_form": code}
+
+    # Act and assert
+    with pytest.raises(ValidationError, match="legal_form"):
+        Company.model_validate(profile)
+
+
+@pytest.mark.parametrize("image", [b"\x89PNG\r\n\x1a\n", b"<svg/>", b"random bytes", b"RIFF\x00\x00\x00\x00WEBP"])
+def test_company_collector_rejects_non_webp_images(image: bytes) -> None:
+    """Reject other formats and inconsistent WebP container lengths."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "logo": image}
+
+    # Act and assert
+    with pytest.raises(ValidationError, match="WebP"):
+        Company.model_validate(profile)
 
 
 @pytest.mark.parametrize(

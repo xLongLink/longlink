@@ -50,3 +50,26 @@ it.each(['', '/orders/123'])('resolves UUID public solution routes with suffix %
     expect(match?.route).toMatchObject({ file: './routes/public-solution.tsx' });
     expect(match?.params).toMatchObject({ organization, solution });
 });
+
+it.each(['/de', '/de/example-company', '/unknown'])('does not treat %s as a supported company route', (path) => {
+    // Act
+    const matches = matchRoutes(routes, path);
+
+    // Assert
+    expect(matches?.some(({ route }) => 'id' in route && ['companies', 'company'].includes(route.id ?? ''))).toBe(
+        false
+    );
+});
+
+it.each(['/login', '/pricing', '/docs', '/explore', '/explore/companies'])(
+    'keeps %s outside the standalone company directory',
+    (path) => {
+        // Act
+        const matches = matchRoutes(routes, path);
+
+        // Assert
+        expect(matches?.some(({ route }) => 'id' in route && ['companies', 'company'].includes(route.id ?? ''))).toBe(
+            false
+        );
+    }
+);
