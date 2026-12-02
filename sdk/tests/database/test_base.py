@@ -106,6 +106,86 @@ def test_company_collector_rejects_invalid_name_lengths(name: str) -> None:
 
 
 @pytest.mark.parametrize(
+    ("name", "ehra", "expected"),
+    [
+        ("Example & Company AG", "123", "example-company-ag-123"),
+        ("École Zürich SA", "0042", "ecole-zurich-sa-0042"),
+        ("東京", "456", "company-456"),
+        ("x" * 255, "12345678901234567890", "x" * 234 + "-12345678901234567890"),
+        ("x" * 233 + " & Company", "12345678901234567890", "x" * 233 + "-12345678901234567890"),
+    ],
+)
+def test_company_generates_omitted_slug(name: str, ehra: str, expected: str) -> None:
+    """Generate bounded ASCII slugs without changing caller-owned profiles."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": name, "ehra": ehra}
+
+    # Act
+    company = Company.model_validate(profile)
+
+    # Assert
+    assert company.slug == expected
+    assert "slug" not in profile
+
+
+def test_company_preserves_existing_identity_and_slug() -> None:
+    """Retain row identity and a supplied slug when the company name changes."""
+
+    # Arrange
+    original = Company.model_validate({"uid": "CHE123456789", "name": "Original Company", "ehra": "123"})
+    profile = original.model_dump() | {"name": "Renamed Company"}
+
+    # Act
+    company = Company.model_validate(profile)
+
+    # Assert
+    assert company.id == original.id
+    assert company.slug == "original-company-123"
+
+
+@pytest.mark.parametrize("slug", ["", None, "x" * 256])
+def test_company_rejects_invalid_supplied_slug(slug: str | None) -> None:
+    """Validate supplied slugs instead of replacing invalid values."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "ehra": "123", "slug": slug}
+
+    # Act and assert
+    with pytest.raises(ValidationError, match="slug"):
+        Company.model_validate(profile)
+
+
+@pytest.mark.parametrize(
+    ("source", "field"),
+    [
+        ({"ehra": "123"}, "name"),
+        ({"name": None, "ehra": "123"}, "name"),
+        ({"name": 123, "ehra": "123"}, "name"),
+        ({"name": "", "ehra": "123"}, "name"),
+        ({"name": "x" * 256, "ehra": "123"}, "name"),
+        ({"name": "Company"}, "slug"),
+        ({"name": "Company", "ehra": None}, "slug"),
+        ({"name": "Company", "ehra": ""}, "slug"),
+        ({"name": "Company", "ehra": "../123"}, "slug"),
+        ({"name": "Company", "ehra": "١٢٣"}, "slug"),
+        ({"name": "Company", "ehra": 123}, "ehra"),
+        ({"name": "Company", "ehra": "1" * 21}, "ehra"),
+    ],
+)
+def test_company_rejects_invalid_slug_sources(source: dict[str, object], field: str) -> None:
+    """Report field validation errors for missing or invalid slug source data."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", **source}
+
+    # Act and assert
+    with pytest.raises(ValidationError) as error:
+        Company.model_validate(profile)
+    assert field in {issue["loc"][0] for issue in error.value.errors()}
+
+
+@pytest.mark.parametrize(
     ("value", "expected"),
     [
         ("0106", LegalForm.CORPORATION),

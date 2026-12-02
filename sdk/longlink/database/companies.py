@@ -1,6 +1,8 @@
+import re
+import unicodedata
 from uuid import UUID, uuid4
 from typing import ClassVar
-from pydantic import HttpUrl, field_validator
+from pydantic import HttpUrl, field_validator, model_validator
 from sqlmodel import Field, col
 from sqlalchemy import JSON, Enum, Text, Column, LargeBinary
 from sqlalchemy.orm import Mapped, column_property, add_mapped_attribute
@@ -14,13 +16,14 @@ class Company(PlatformModel, table=True):
     __tablename__: ClassVar[str] = "companies"
     has_logo: ClassVar[Mapped[bool]]
     MAX_LOGO_BYTES: ClassVar[int] = 65535
+    MAX_SLUG_LENGTH: ClassVar[int] = 255
 
     # Identity
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     uid: str = Field(max_length=12, index=True)
     ehra: str | None = Field(default=None, max_length=20, unique=True)
     name: str = Field(min_length=1, max_length=255, index=True)
-    slug: str = Field(min_length=1, max_length=255, unique=True)
+    slug: str = Field(min_length=1, max_length=MAX_SLUG_LENGTH, unique=True)
 
     # Import ownership
     source: str | None = Field(default=None, max_length=100, index=True)
@@ -44,6 +47,25 @@ class Company(PlatformModel, table=True):
 
     # Imported image
     logo: bytes | None = Field(default=None, sa_column=Column(LargeBinary, nullable=True), repr=False)
+
+    @model_validator(mode="before")
+    @classmethod
+    def generate_slug(cls, value: object) -> object:
+        """Generate omitted slugs from company names and complete EHRA identifiers."""
+
+        # Preserve supplied slugs and leave invalid source values to field validation.
+        if not isinstance(value, dict) or "slug" in value:
+            return value
+        name = value.get("name")
+        ehra = value.get("ehra")
+        if not isinstance(name, str) or not name or not isinstance(ehra, str) or not ehra.isascii() or not ehra.isdecimal():
+            return value
+
+        # ASCII slugs avoid collation-dependent differences in unique indexes.
+        normalized = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
+        stem = re.sub(r"[^a-z0-9]+", "-", normalized.lower()).strip("-") or "company"
+        slug = f"{stem[: cls.MAX_SLUG_LENGTH - len(ehra) - 1].rstrip('-')}-{ehra}"
+        return {**value, "slug": slug}
 
     @field_validator("website", mode="before")
     @classmethod
