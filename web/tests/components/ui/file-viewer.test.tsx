@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
+import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { getDocument, PDFWorker } from 'pdfjs-dist';
 import { useQueryClient } from '@tanstack/react-query';

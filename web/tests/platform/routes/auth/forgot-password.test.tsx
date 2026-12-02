@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
+import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import Page from '@/platform/routes/auth/forgot-password';
 

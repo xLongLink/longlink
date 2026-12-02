@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { it, expect } from 'vitest';
 import { withMounted } from '../../render';
+import { it, expect } from 'vite-plus/test';
 import { Link as RouterLink, useNavigate } from 'react-router';
 import { buildBreadcrumbs, PathBreadcrumb } from '@/components/ui/breadcrumbs';
 

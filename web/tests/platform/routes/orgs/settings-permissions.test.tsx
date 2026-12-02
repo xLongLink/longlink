@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
-import { it, expect } from 'vitest';
+import { it, expect } from 'vite-plus/test';
 import { ApiErrorContext } from '@/lib/errors';
 import { Outlet, Route, Routes } from 'react-router';
 import Settings from '@/platform/routes/orgs/settings';

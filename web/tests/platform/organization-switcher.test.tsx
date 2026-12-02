@@ -3,8 +3,8 @@
 import { act } from 'react';
 import { membership } from './render';
 import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
 import { useLocation } from 'react-router';
+import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { SidebarProvider } from '@/components/shadcn/sidebar';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';

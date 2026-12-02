@@ -4,7 +4,7 @@ import { withMounted } from '../../render';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { Link, MemoryRouter } from 'react-router';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vite-plus/test';
 import { ArticleBody, PublicArticle } from '@/components/layouts/article';
 
 const article = {

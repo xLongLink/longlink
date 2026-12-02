@@ -2,9 +2,9 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { z } from 'zod';
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
+import { it, expect, vi } from 'vite-plus/test';
 import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';

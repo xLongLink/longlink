@@ -122,12 +122,19 @@ async def runtime_role(session: AsyncSession, solution: Solution, user_id: UUID)
         .where(col(PermissionCatalog.revision_id) == solution.deployed_revision_id)
     )
     access = result.one_or_none()
-    if access is None:
+    return validate_runtime_role(access.catalog if access is not None else None, access.role if access is not None else None)
+
+
+def validate_runtime_role(catalog: dict[str, object] | None, role: str | None) -> tuple[permissions.Catalog, str]:
+    """Validate deployed permissions shared by browser and MCP admission."""
+
+    # Missing deployed catalogs cannot authorize runtime access.
+    if catalog is None:
         raise HTTPException(status_code=403, detail="Solution access required")
 
     # Reject invalid deployed catalogs before checking the assignment.
-    definition = _parse_catalog(access.catalog)
-    if access.role is None:
+    definition = _parse_catalog(catalog)
+    if role is None:
         raise HTTPException(status_code=403, detail="Solution access required")
 
-    return definition, access.role
+    return definition, role

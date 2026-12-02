@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-import { it, expect, vi } from 'vitest';
 import { useLocation } from 'react-router';
 import { ReportedError } from '@/lib/reported';
+import { it, expect, vi } from 'vite-plus/test';
 import { act, createRef, useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { renderStatic, withMounted } from '../../render';

@@ -3,8 +3,8 @@ import * as vm from 'node:vm';
 // @vitest-environment-options {"url":"http://localhost"}
 import { withMounted } from '../render';
 import { act, StrictMode } from 'react';
-import { expect, it, vi } from 'vitest';
 import { hydrateRoot } from 'react-dom/client';
+import { expect, it, vi } from 'vite-plus/test';
 import { renderToString } from 'react-dom/server';
 import { appearanceBootstrap } from '@/lib/appearance';
 import { AppearanceProvider, CachedAppearanceProvider } from '@/components/appearance';

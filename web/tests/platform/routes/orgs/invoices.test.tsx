@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { flushSync } from 'react-dom';
-import { it, vi, expect } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import { createRoot } from 'react-dom/client';
 import { ApiErrorContext } from '@/lib/errors';
+import { it, vi, expect } from 'vite-plus/test';
 import Invoices from '@/platform/routes/orgs/invoices';
 import { AppearanceProvider } from '@/components/appearance';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';

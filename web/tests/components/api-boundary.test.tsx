@@ -3,10 +3,10 @@
 import { z } from 'zod';
 import { act } from 'react';
 import { withMounted } from '../render';
-import { it, vi, expect } from 'vitest';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
+import { it, vi, expect } from 'vite-plus/test';
 import { Link, Route, Routes } from 'react-router';
 
 it('resets the failed read when navigating to another page', async () => {

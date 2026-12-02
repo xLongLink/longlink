@@ -2,7 +2,7 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { z } from 'zod';
 import { ApiError } from '@/lib/api';
-import { it, expect, vi } from 'vitest';
+import { it, expect, vi } from 'vite-plus/test';
 import { apiQueryOptions, createQueryRuntime } from '@/lib/react-query';
 import { QueryObserver, isCancelledError } from '@tanstack/react-query';
 

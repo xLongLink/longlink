@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
-import { it, vi, expect } from 'vitest';
 import { withMounted } from '../../render';
+import { it, vi, expect } from 'vite-plus/test';
 import {
     CodeBlock,
     CodeBlockCopyButton,

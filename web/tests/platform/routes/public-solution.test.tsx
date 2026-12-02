@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
 import PlatformRoot from '@/platform/root';
 import { Route, Routes } from 'react-router';
+import { it, expect, vi } from 'vite-plus/test';
 import Page from '@/platform/routes/public-solution';
 
 it('recovers a failed public metadata read through the root boundary without requiring an account', async () => {
