@@ -30,6 +30,7 @@ type PlatformProps = {
     homeHref?: string;
     sidebarHeader?: ReactNode;
     tabs?: readonly NavigationTab[];
+    toolbarAction?: ReactNode;
 };
 
 /** Finds the longest platform tab path that matches a pathname. */
@@ -74,7 +75,8 @@ function PlatformLayout({
     children,
     homeHref = '/',
     sidebarHeader,
-    tabs = []
+    tabs = [],
+    toolbarAction
 }: PlatformProps) {
     const { pathname } = useLocation();
     const selectedTab =
@@ -168,7 +170,7 @@ function PlatformLayout({
                     </SidebarGroup>
                 </SidebarContent>
                 <SidebarSeparator />
-                <SidebarFooter className="p-3">
+                <SidebarFooter className="px-2 py-3">
                     <SidebarMenu>
                         <SidebarMenuItem>{action}</SidebarMenuItem>
                     </SidebarMenu>
@@ -191,6 +193,7 @@ function PlatformLayout({
                             />
                             <Separator className="h-5 data-[orientation=vertical]:self-center" orientation="vertical" />
                             {breadcrumb ?? <Breadcrumbs items={[{ label: selectedTab?.label }]} />}
+                            {toolbarAction && <div className="ms-auto shrink-0">{toolbarAction}</div>}
                         </section>
                     }
                 >
