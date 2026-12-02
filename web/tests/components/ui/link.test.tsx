@@ -85,6 +85,49 @@ it('opens validated external destinations outside the frame without an opener', 
     expect(anchor?.getAttribute('rel')).toBe('noopener noreferrer');
 });
 
+it.each([
+    ['mailto:info@longlink.dev?subject=Hello', false],
+    ['tel:+41441234567', false],
+    ['mailto:info@longlink.dev?subject=Hello', true],
+    ['tel:+41441234567', true]
+] as const)('leaves scoped contact navigation to the browser: %s (external: %s)', async (href, isExternalLink) => {
+    // Arrange
+    const navigate = vi.fn();
+    const download = vi.fn();
+
+    await withMounted(
+        <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download }}>
+            <Link href={href} isExternalLink={isExternalLink}>
+                Contact
+            </Link>
+        </LinkNavigationContext>,
+        async (output) => {
+            const anchor = output.querySelector('a');
+            if (!anchor) throw new Error('Expected contact link');
+            let preventedByApp = true;
+            output.addEventListener(
+                'click',
+                (event) => {
+                    preventedByApp = event.defaultPrevented;
+                    event.preventDefault();
+                },
+                { once: true }
+            );
+
+            // Act
+            await act(async () => anchor.click());
+
+            // Assert
+            expect(anchor.getAttribute('href')).toBe(href);
+            expect(anchor.hasAttribute('target')).toBe(false);
+            expect(anchor.textContent).toBe('Contact');
+            expect(preventedByApp).toBe(false);
+            expect(navigate).not.toHaveBeenCalled();
+            expect(download).not.toHaveBeenCalled();
+        }
+    );
+});
+
 it('leaves downloads, mail targets and new tabs to the browser inside the Platform router', async () => {
     function Location() {
         const { pathname } = useLocation();
@@ -452,35 +495,39 @@ it.each(['invoice.pdf', true] as const)(
     }
 );
 
-it.each(['https://example.com/invoice.pdf', '//example.com/invoice.pdf', '../invoice.pdf', 'javascript:alert(1)'])(
-    'blocks native fallback for unsupported scoped downloads: %s',
-    async (href) => {
-        // Arrange
-        const download = vi.fn();
-        const navigate = vi.fn();
-        await withMounted(
-            <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download }}>
-                <Link href={href} download="invoice.pdf">
-                    Invoice
-                </Link>
-            </LinkNavigationContext>,
-            async (output) => {
-                const anchor = output.querySelector('a');
-                if (!anchor) throw new Error('Expected attachment link');
-                const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+it.each([
+    'https://example.com/invoice.pdf',
+    '//example.com/invoice.pdf',
+    '../invoice.pdf',
+    'javascript:alert(1)',
+    'mailto:info@longlink.dev',
+    'tel:+41441234567'
+])('blocks native fallback for unsupported scoped downloads: %s', async (href) => {
+    // Arrange
+    const download = vi.fn();
+    const navigate = vi.fn();
+    await withMounted(
+        <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download }}>
+            <Link href={href} download="invoice.pdf">
+                Invoice
+            </Link>
+        </LinkNavigationContext>,
+        async (output) => {
+            const anchor = output.querySelector('a');
+            if (!anchor) throw new Error('Expected attachment link');
+            const event = new MouseEvent('click', { bubbles: true, cancelable: true });
 
-                // Act
-                await act(async () => anchor.dispatchEvent(event));
+            // Act
+            await act(async () => anchor.dispatchEvent(event));
 
-                // Assert
-                expect(event.defaultPrevented).toBe(true);
-                expect(anchor.hasAttribute('href')).toBe(false);
-                expect(download).not.toHaveBeenCalled();
-                expect(navigate).not.toHaveBeenCalled();
-            }
-        );
-    }
-);
+            // Assert
+            expect(event.defaultPrevented).toBe(true);
+            expect(anchor.hasAttribute('href')).toBe(false);
+            expect(download).not.toHaveBeenCalled();
+            expect(navigate).not.toHaveBeenCalled();
+        }
+    );
+});
 
 it.each([new ReportedError('Already reported'), new DOMException('Canceled', 'AbortError')])(
     'recovers from a handled scoped download failure: %s',

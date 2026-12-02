@@ -92,19 +92,22 @@ function NavigationLink({
     const blocked = disabled || isPending;
     const href = blocked ? undefined : suppliedHref;
     const isDownload = download !== undefined && download !== false;
-    const target = isExternalLink ? '_blank' : suppliedTarget;
+    const url = href && URL.canParse(href) ? new URL(href) : undefined;
+    const isContactLink = url?.protocol === 'mailto:' || url?.protocol === 'tel:';
+    const opensNewTab = isExternalLink && !isContactLink;
+    const target = opensNewTab ? '_blank' : suppliedTarget;
     const external = href !== undefined && /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href.trim());
     const internalHref = navigationContext && href ? resolveScopedNavigationUrl(navigationContext.baseUrl, href) : '';
     let destination = navigationContext ? internalHref || undefined : href;
 
     if (navigationContext && href && !internalHref && !isDownload)
-        destination = resolveExternalUrl(document.baseURI, href);
+        destination = isContactLink ? url.href : resolveExternalUrl(document.baseURI, href);
 
     const anchorProps = {
         ...anchor,
         ref: elementRef,
         style: undefined,
-        target: navigationContext && !internalHref ? '_blank' : target,
+        target: navigationContext && !internalHref && !isContactLink ? '_blank' : target,
         rel:
             navigationContext || target === '_blank'
                 ? [...new Set(`${rel ?? ''} noopener noreferrer`.trim().split(/\s+/))].join(' ')
@@ -168,8 +171,8 @@ function NavigationLink({
             <>
                 {isPending && <Spinner aria-label="Loading" className="motion-reduce:animate-none" />}
                 {children}
-                {isExternalLink && <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />}
-                {isExternalLink && <span className="sr-only">(opens in new tab)</span>}
+                {opensNewTab && <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />}
+                {opensNewTab && <span className="sr-only">(opens in new tab)</span>}
             </>
         )
     };

@@ -2,10 +2,10 @@ import { ApiError } from '@/lib/api';
 import * as icons from '@/lib/icons';
 import * as host from '@/views/host';
 import { useApiError } from '@/lib/errors';
-import { useNavigate } from 'react-router';
 import type { Appearance } from '@/lib/appearance';
 import { sha256Hex } from '@/views/host/integrity';
 import type { ViewRuntime } from '@/views/manifest';
+import { useLocation, useNavigate } from 'react-router';
 import { useScrollLock } from '@base-ui/utils/useScrollLock';
 import { PageError, PageLoading } from '@/components/ui/utils';
 import { AppearanceContext } from '@/lib/hooks/use-appearance';
@@ -21,6 +21,17 @@ const STARTUP_FAILURES = {
     transfer: 'The isolated View could not receive its startup capabilities.',
     readiness: 'The isolated View did not become ready within 10 seconds.'
 } as const;
+
+/** Exposes only keys explicitly declared by this sandbox. */
+function urlState(search: string, keys: readonly string[]) {
+    const source = new URLSearchParams(search);
+    const selected = new URLSearchParams();
+    for (const key of keys) {
+        const value = source.get(key);
+        if (value !== null && value.length <= 8192) selected.set(key, value);
+    }
+    return { type: 'url-state', keys, search: selected.toString() };
+}
 
 /** Renders Solution code only in a credential-free, opaque-origin sandbox. */
 export function JsxView({
@@ -45,7 +56,10 @@ export function JsxView({
     const currentAppearance = useRef<Appearance>({ theme });
 
     const appearancePort = useRef<MessagePort | null>(null);
+    const urlKeys = useRef<readonly string[]>([]);
     const navigate = useNavigate();
+    const location = useLocation();
+    const currentLocation = useRef(location);
     const reportError = useApiError();
     const [height, setHeight] = useState(1);
     const [modalOpen, setModalOpen] = useState(false);
@@ -102,6 +116,12 @@ export function JsxView({
 
     const parameters = JSON.stringify(params);
 
+    useEffect(() => {
+        currentLocation.current = location;
+        appearancePort.current?.postMessage({ type: 'menu', hash: location.hash.length <= 257 ? location.hash : '' });
+        appearancePort.current?.postMessage(urlState(location.search, urlKeys.current));
+    }, [location]);
+
     // Update the mounted View without replacing its document or losing authored state.
     useEffect(() => {
         currentAppearance.current = { theme };
@@ -115,6 +135,7 @@ export function JsxView({
         const assets = runtime.modules ? new MessageChannel() : undefined;
         const session = crypto.randomUUID();
         const pending = new Set<number>();
+        urlKeys.current = [];
         let handshakeTimer: ReturnType<typeof setTimeout> | undefined;
 
         /** Revokes the attempt's capabilities and startup deadline on failure or unmount. */
@@ -158,7 +179,8 @@ export function JsxView({
                         source,
                         params: JSON.parse(parameters) as unknown,
                         navigationBaseUrl: new URL(navigationBaseUrl, window.location.origin).href,
-                        appearance: currentAppearance.current
+                        appearance: currentAppearance.current,
+                        hash: currentLocation.current.hash.length <= 257 ? currentLocation.current.hash : ''
                     },
                     '*',
                     assets ? [channel.port2, assets.port2] : [channel.port2]
@@ -229,6 +251,33 @@ export function JsxView({
 
             if (!parsed.success || controller.signal.aborted) return;
             const command = parsed.data;
+
+            if (command.type === 'menu') {
+                const current = currentLocation.current;
+                const hash = `#${command.slug}`;
+                if (current.hash === hash) return;
+                currentLocation.current = { ...current, hash };
+                await navigate(`${current.pathname}${current.search}${hash}`, { preventScrollReset: true });
+                return;
+            }
+
+            if (command.type === 'url-subscribe') {
+                urlKeys.current = [...new Set(command.keys)];
+                channel.port1.postMessage(urlState(currentLocation.current.search, urlKeys.current));
+                return;
+            }
+
+            if (command.type === 'url-select') {
+                if (!urlKeys.current.includes(command.key)) return;
+                const current = currentLocation.current;
+                const url = new URL(`${current.pathname}${current.search}${current.hash}`, window.location.origin);
+                if (url.searchParams.get(command.key) === command.value) return;
+                if (command.value === null) url.searchParams.delete(command.key);
+                else url.searchParams.set(command.key, command.value);
+                currentLocation.current = { ...current, search: url.search };
+                await navigate(`${url.pathname}${url.search}${url.hash}`, { preventScrollReset: true });
+                return;
+            }
 
             // Size the isolated document without creating a second page scrollport.
             if (command.type === 'resize') {
