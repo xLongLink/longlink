@@ -6,14 +6,17 @@ export default [
         file: './layouts/page.tsx',
         children: [
             { index: true, file: './routes/index.tsx' },
-            { path: 'pricing', file: './routes/pricing.tsx' }
+            { path: 'pricing', file: './routes/pricing.tsx' },
+            { path: 'ch', file: './routes/companies.tsx', id: 'companies' },
+            { path: 'ch/:slug', file: './routes/company.tsx', id: 'company' }
         ]
     },
     {
         file: './layouts/explore.tsx',
         children: [
             { path: 'explore', file: './routes/explore-solutions.tsx', id: 'explore' },
-            { path: 'explore/catalog', file: './routes/explore.tsx', id: 'explore-catalog' }
+            { path: 'explore/catalog', file: './routes/explore.tsx', id: 'explore-catalog' },
+            { path: 'explore/companies', file: './routes/explore-companies.tsx', id: 'explore-companies' }
         ]
     },
     { path: 'explore/solutions/*', file: '../components/layouts/not-found.tsx', id: 'retired-solutions' },

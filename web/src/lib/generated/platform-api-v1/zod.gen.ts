@@ -100,6 +100,74 @@ export const zClientRegistration = z.object({
 });
 
 /**
+ * CompanyLocation
+ *
+ * Public contact information for one company location.
+ */
+export const zCompanyLocation = z.object({
+    kind: z.string().max(100),
+    email: z.string().max(320).nullish(),
+    phone: z.string().max(100).nullish(),
+    address: z.string().max(2000).nullish(),
+    map_url: z.string().max(2083).nullish(),
+    source_url: z.string().max(2048).nullish()
+});
+
+/**
+ * CompanyProfile
+ *
+ * Public company profile without collection evidence.
+ */
+export const zCompanyProfile = z.object({
+    id: z.uuid(),
+    uid: z.string().regex(/^CHE\d{9}$/),
+    ehra: z.string().max(20).regex(/^[0-9]+$/).nullish(),
+    logo: z.string().nullish(),
+    name: z.string().min(1).max(255),
+    slug: z.string().min(1).max(255),
+    canton: z.string().max(2).nullish(),
+    sector: z.string().min(1).max(100).nullish(),
+    website: z.string().max(255).nullish(),
+    description: z.string().max(20000).nullish(),
+    email: z.string().max(320).nullish(),
+    phone: z.string().max(100).nullish(),
+    address: z.string().max(2000).nullish(),
+    locations: z.array(zCompanyLocation).optional(),
+    legal_form: z.string().max(255).nullish(),
+    registry_url: z.string().max(255).nullish()
+});
+
+/**
+ * CompanySummary
+ *
+ * Public company directory entry.
+ */
+export const zCompanySummary = z.object({
+    id: z.uuid(),
+    uid: z.string().regex(/^CHE\d{9}$/),
+    ehra: z.string().max(20).regex(/^[0-9]+$/).nullish(),
+    logo: z.string().nullish(),
+    name: z.string().min(1).max(255),
+    slug: z.string().min(1).max(255),
+    canton: z.string().max(2).nullish(),
+    sector: z.string().min(1).max(100).nullish(),
+    website: z.string().max(255).nullish(),
+    description: z.string().max(20000).nullish()
+});
+
+/**
+ * CompanyPage
+ *
+ * Company results with the effective pagination bounds.
+ */
+export const zCompanyPage = z.object({
+    items: z.array(zCompanySummary),
+    total: z.int().gte(0),
+    page: z.int(),
+    page_size: z.int()
+});
+
+/**
  * ComputeRegistryCreate
  *
  * Validate one compute registry creation payload.

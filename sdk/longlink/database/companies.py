@@ -1,0 +1,88 @@
+from uuid import UUID, uuid4
+from typing import ClassVar
+from pydantic import HttpUrl, field_validator
+from sqlmodel import Field, col
+from sqlalchemy import JSON, Enum, Text, Column, LargeBinary
+from sqlalchemy.orm import Mapped, column_property, add_mapped_attribute
+from longlink.database.platform import PlatformModel
+from longlink.database.legalforms import LegalForm
+
+
+class Company(PlatformModel, table=True):
+    """Persist public company profiles independently of collection systems."""
+
+    __tablename__: ClassVar[str] = "companies"
+    has_logo: ClassVar[Mapped[bool]]
+
+    # Identity
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    uid: str = Field(max_length=12, index=True)
+    ehra: str | None = Field(default=None, max_length=20, unique=True)
+    name: str = Field(min_length=1, max_length=255, index=True)
+    slug: str = Field(min_length=1, max_length=255, unique=True)
+
+    # Import ownership
+    source: str | None = Field(default=None, max_length=100, index=True)
+
+    # Public profile
+    email: str | None = Field(default=None, max_length=320)
+    phone: str | None = Field(default=None, max_length=100)
+    canton: str | None = Field(default=None, max_length=2)
+    sector: str | None = Field(default=None, min_length=1, max_length=100)
+    address: str | None = Field(default=None, max_length=2000)
+    website: str | None = Field(default=None, max_length=255)
+    locations: list[dict[str, str | None]] = Field(default_factory=list, sa_column=Column(JSON, nullable=False))
+    legal_form: LegalForm | None = Field(
+        default=None,
+        sa_column=Column(
+            Enum(LegalForm, native_enum=False, values_callable=lambda legal_forms: [form.value for form in legal_forms], length=4),
+            nullable=True,
+        ),
+    )
+    description: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
+
+    # Imported image
+    logo: bytes | None = Field(default=None, sa_column=Column(LargeBinary, nullable=True), repr=False)
+
+    @field_validator("website", mode="before")
+    @classmethod
+    def validate_website(cls, value: str | None) -> str | None:
+        """Normalize HTTP websites before enforcing the storage limit."""
+
+        return str(HttpUrl(value)) if value is not None else None
+
+    @field_validator("logo")
+    @classmethod
+    def validate_logo(cls, value: bytes | None) -> bytes | None:
+        """Accept only bytes with a WebP container signature."""
+
+        # Reject other image formats without adding an image decoder dependency.
+        if value is not None and (
+            len(value) < 12 or value[:4] != b"RIFF" or value[8:12] != b"WEBP" or int.from_bytes(value[4:8], "little") != len(value) - 8
+        ):
+            raise ValueError("Company logos must use the WebP format")
+        return value
+
+    @property
+    def logo_url(self) -> str | None:
+        """Derive the public image endpoint without loading image bytes."""
+
+        # New collector objects already hold bytes; deferred profiles use the SQL expression.
+        present = self.__dict__["logo"] is not None if "logo" in self.__dict__ else self.has_logo
+        return f"/api/v1/companies/{self.slug}/logo" if present else None
+
+    @property
+    def registry_url(self) -> str | None:
+        """Derive the canonical registry link from the official identifier."""
+
+        return f"https://www.zefix.admin.ch/en/search/entity/list/firm/{self.ehra}" if self.ehra else None
+
+    @property
+    def resolved_legal_form(self) -> str | None:
+        """Official English label for a verified legal form."""
+
+        return LegalForm(self.legal_form).label if self.legal_form is not None else None
+
+
+# Project image presence without selecting the deferred binary payload.
+add_mapped_attribute(Company, "has_logo", column_property(col(Company.logo).is_not(None)))
