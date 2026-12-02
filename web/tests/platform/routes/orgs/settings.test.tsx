@@ -2,12 +2,12 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
 import type { z } from 'zod';
-import { it, expect, vi } from 'vitest';
 import { useApi } from '@/lib/hooks/use-api';
 import { Route, Routes } from 'react-router';
 import { withMounted } from '../../../render';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
+import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import Settings from '@/platform/routes/orgs/settings';
 import Organization from '@/platform/layouts/organization';
@@ -251,6 +251,38 @@ it('keeps a replacement member confirmation open when an older action completes'
         finishChange(new Response(null, { status: 204 }));
         transport.mockRestore();
     }
+});
+
+it('opens organization settings sections from the toolbar menu on the first selection', async () => {
+    await withOrganizationSettings(membership, members, async (output) => {
+        const trigger = output.querySelector<HTMLButtonElement>('button[aria-label="Settings"]');
+
+        if (!trigger) throw new Error('Expected the organization settings menu');
+
+        await act(async () => trigger.click());
+
+        const organization = Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
+            (item) => item.textContent === 'Organization'
+        );
+
+        if (!organization) throw new Error('Expected the Organization menu item');
+
+        await act(async () => organization.click());
+        expect(output.querySelector('h2')?.textContent).toBe('General');
+        expect(output.querySelector('nav a[aria-current="location"]')?.getAttribute('href')).toContain('#general');
+
+        await act(async () => trigger.click());
+
+        const people = Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
+            (item) => item.textContent === 'People'
+        );
+
+        if (!people) throw new Error('Expected the People menu item');
+
+        await act(async () => people.click());
+        expect(output.querySelector('h2')?.textContent).toBe('Members');
+        expect(output.querySelector('nav a[aria-current="location"]')?.getAttribute('href')).toContain('#members');
+    });
 });
 
 it('falls back to General and loads the destination only after keyboard navigation', async () => {

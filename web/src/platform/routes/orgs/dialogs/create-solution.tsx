@@ -22,7 +22,7 @@ export default function CreateSolution({ organizationId, onClose }: { organizati
         source: string;
         metadata: z.output<typeof schemas.zLongLinkMetadata>;
     }>();
-    const [inspecting, startInspection] = useTransition();
+    const [pending, startSubmission] = useTransition();
     const request = useRef<AbortController | null>(null);
 
     // Cancel an unfinished inspection when the dialog's attempt ends.
@@ -52,10 +52,28 @@ export default function CreateSolution({ organizationId, onClose }: { organizati
         defaultValues: { image: '', name: '', description: '', envs: {} }
     });
 
-    // Validate only the image before fetching the configuration it defines.
-    const inspect = useSubmit(
+    const submit = useSubmit<void>(
         async () => {
             form.clearErrors('root');
+
+            if (stage === 'configure') {
+                await form.handleSubmit(async (data) => {
+                    if (!inspection || data.image !== inspection.source) return;
+                    const json = {
+                        ...data,
+                        description: data.description || null,
+                        envs: Object.fromEntries(Object.entries(data.envs).filter(([, value]) => value !== ''))
+                    };
+
+                    await api.post(`/api/v1/organizations/${organizationId}/solutions`, { json });
+                    await client.invalidateQueries({
+                        queryKey: ['api', `/api/v1/organizations/${organizationId}/solutions`],
+                        exact: true
+                    });
+                    onClose();
+                })();
+                return;
+            }
 
             try {
                 if (!(await form.trigger('image', { shouldFocus: true }))) return;
@@ -85,30 +103,16 @@ export default function CreateSolution({ organizationId, onClose }: { organizati
                 if (!request.current?.signal.aborted) throw error;
             }
         },
-        { onError: () => form.setError('root', { message: 'Could not inspect the image. Please try again.' }) }
+        {
+            onError: () =>
+                form.setError('root', {
+                    message:
+                        stage === 'image'
+                            ? 'Could not inspect the image. Please try again.'
+                            : 'Could not create the Solution. Please try again.'
+                })
+        }
     );
-
-    // Create only the inspected configuration; omit blank optional environments.
-    const submit = useSubmit(
-        async (data: z.output<typeof schema>) => {
-            if (!inspection || data.image !== inspection.source) return;
-            const json = {
-                ...data,
-                description: data.description || null,
-                envs: Object.fromEntries(Object.entries(data.envs).filter(([, value]) => value !== ''))
-            };
-
-            await api.post(`/api/v1/organizations/${organizationId}/solutions`, { json });
-            await client.invalidateQueries({
-                queryKey: ['api', `/api/v1/organizations/${organizationId}/solutions`],
-                exact: true
-            });
-            onClose();
-        },
-        { onError: () => form.setError('root', { message: 'Could not create the Solution. Please try again.' }) }
-    );
-
-    const pending = inspecting || form.formState.isSubmitting;
 
     return (
         <Dialog
@@ -127,14 +131,10 @@ export default function CreateSolution({ organizationId, onClose }: { organizati
                     height: stage === 'image' ? 279 : 1086
                 }}
                 onSubmit={(event) => {
-                    if (stage === 'image') {
-                        event.preventDefault();
-                        startInspection(async () => {
-                            await inspect(undefined);
-                        });
-                    } else {
-                        void form.handleSubmit(submit)(event);
-                    }
+                    event.preventDefault();
+                    startSubmission(async () => {
+                        await submit();
+                    });
                 }}
                 noValidate
                 aria-busy={pending}

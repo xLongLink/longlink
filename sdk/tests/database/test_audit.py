@@ -199,3 +199,58 @@ async def test_audit_hook_preserves_ordinary_model_inserts_and_updates(audit_eng
         item = await session.get(PlainLifecycleItem, item_id)
         assert item is not None
         assert item.name == "published"
+
+
+async def test_audit_hook_attributes_custom_soft_deletes(audit_engine: database_base.Database) -> None:
+    """Attribute custom soft deletes without replacing an explicit deletion actor."""
+
+    # Arrange
+    class SoftDeleteItem(database_base.Audit, table=True):
+        """Temporary application model that opts into deletion attribution."""
+
+        # Table metadata
+        __tablename__: ClassVar[str] = "soft_delete_items"
+
+        # Item fields
+        id: int | None = Field(default=None, primary_key=True)
+
+        # Deletion metadata
+        deleted_at: datetime | None = None
+        deleted_id: UUID | None = None
+
+    creator_id = UUID("00000000-0000-0000-0000-000000000002")
+    deleter_id = UUID("00000000-0000-0000-0000-000000000003")
+    explicit_actor = UUID("00000000-0000-0000-0000-000000000004")
+    deleted_at = datetime(2026, 7, 14, 12, 0, tzinfo=UTC)
+    async with audit_engine.session() as session:
+        item = SoftDeleteItem()
+        explicit_item = SoftDeleteItem()
+        with audit.actor(creator_id):
+            session.add_all([item, explicit_item])
+            await session.commit()
+        assert item.id is not None
+        assert explicit_item.id is not None
+        item_id = item.id
+        explicit_item_id = explicit_item.id
+
+    # Act
+    async with audit_engine.session() as session:
+        item = await session.get(SoftDeleteItem, item_id)
+        assert item is not None
+        explicit_item = await session.get(SoftDeleteItem, explicit_item_id)
+        assert explicit_item is not None
+        with audit.actor(deleter_id):
+            item.deleted_at = deleted_at
+            explicit_item.deleted_at = deleted_at
+            explicit_item.deleted_id = explicit_actor
+            await session.commit()
+
+    # Assert
+    async with audit_engine.session() as session:
+        for persisted_id, expected_actor in [(item_id, deleter_id), (explicit_item_id, explicit_actor)]:
+            persisted_item = await session.get(SoftDeleteItem, persisted_id)
+            assert persisted_item is not None
+            assert persisted_item.deleted_at == deleted_at
+            assert persisted_item.deleted_id == expected_actor
+            assert persisted_item.created_id == creator_id
+            assert persisted_item.updated_id == deleter_id

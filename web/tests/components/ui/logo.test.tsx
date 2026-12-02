@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
+import { it, expect, vi } from 'vite-plus/test';
 import { act, useEffect, useState } from 'react';
 import { RequestContext } from '@/lib/view-capabilities';
 import { Logo } from '@/components/longlink/display/logo';

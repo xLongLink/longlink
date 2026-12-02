@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import * as React from 'react';
-import { it, expect, vi } from 'vitest';
 import { compileView } from '@/views/compiler';
+import { it, expect, vi } from 'vite-plus/test';
 import { withMounted } from '../../../../../render';
 import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/lib/view-capabilities';

@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { renderPlatform } from '../../render';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
+import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import Registries from '@/platform/routes/orgs/registries';
 import { zRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';

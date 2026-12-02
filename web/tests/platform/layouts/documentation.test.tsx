@@ -2,9 +2,9 @@
 import { act } from 'react';
 import type { Window } from 'happy-dom';
 import { withMounted } from '../../render';
-import { it, expect, afterEach } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import Layout from '@/platform/layouts/documentation';
+import { it, expect, afterEach } from 'vite-plus/test';
 import { Link, Route, Routes, useLocation } from 'react-router';
 
 // SAFETY: the happy-dom test environment provides its viewport controller on window.

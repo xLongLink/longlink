@@ -4,7 +4,7 @@ metadata:
     labels:
         app.kubernetes.io/component: net-kourier
         app.kubernetes.io/name: knative-serving
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.2
         networking.knative.dev/ingress-provider: kourier
     name: net-kourier
     namespace: knative-serving
@@ -15,7 +15,7 @@ metadata:
     labels:
         app.kubernetes.io/component: net-kourier
         app.kubernetes.io/name: knative-serving
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.2
         networking.knative.dev/ingress-provider: kourier
     name: net-kourier
 rules:
@@ -87,7 +87,7 @@ metadata:
     labels:
         app.kubernetes.io/component: net-kourier
         app.kubernetes.io/name: knative-serving
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.2
         networking.knative.dev/ingress-provider: kourier
     name: net-kourier
 roleRef:
@@ -116,6 +116,12 @@ data:
         # These sample configuration options may be copied out of
         # this example block and unindented to be in the data block
         # to actually change the configuration.
+
+        # Comma-separated IP addresses for gateway listeners, including the stats
+        # listener on port 9000. Defaults to IPv4; use "::" for IPv6 or
+        # "0.0.0.0,::" for dual-stack. IPv6 addresses require kernel IPv6 support.
+        # Stats become available after the gateway receives its LDS configuration.
+        listen-ip-addresses: "0.0.0.0"
 
         # Specifies whether requests reaching the Kourier gateway
         # in the context of services should be logged. Readiness
@@ -231,7 +237,7 @@ metadata:
     labels:
         app.kubernetes.io/component: net-kourier
         app.kubernetes.io/name: knative-serving
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.2
         networking.knative.dev/ingress-provider: kourier
     name: config-kourier
     namespace: knative-serving
@@ -256,47 +262,8 @@ data:
           cluster: kourier-knative
           id: 3scale-kourier-gateway
         static_resources:
-          listeners:
-            - name: stats_listener
-              address:
-                socket_address:
-                  address: "::"
-                  port_value: 9000
-                  ipv4_compat: true
-              filter_chains:
-                - filters:
-                    - name: envoy.filters.network.http_connection_manager
-                      typed_config:
-                        "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
-                        stat_prefix: stats_server
-                        http_filters:
-                          - name: envoy.filters.http.router
-                            typed_config:
-                              "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
-                        route_config:
-                          virtual_hosts:
-                            - name: admin_interface
-                              domains:
-                                - "*"
-                              routes:
-                                - match:
-                                    safe_regex:
-                                      regex: '/(certs|stats(/prometheus)?|server_info|clusters|listeners|ready)?'
-                                    headers:
-                                      - name: ':method'
-                                        string_match:
-                                          exact: GET
-                                  route:
-                                    cluster: service_stats
-                                - match:
-                                    safe_regex:
-                                      regex: '/drain_listeners'
-                                    headers:
-                                      - name: ':method'
-                                        string_match:
-                                          exact: POST
-                                  route:
-                                    cluster: service_stats
+          # The stats listener is delivered through LDS so it can honor
+          # config-kourier's listen-ip-addresses without requiring kernel IPv6 support.
           clusters:
             - name: service_stats
               connect_timeout: 0.250s
@@ -346,7 +313,7 @@ metadata:
     labels:
         app.kubernetes.io/component: net-kourier
         app.kubernetes.io/name: knative-serving
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.2
         networking.knative.dev/ingress-provider: kourier
     name: kourier-bootstrap
     namespace: kourier-system
@@ -357,7 +324,7 @@ metadata:
     labels:
         app.kubernetes.io/component: net-kourier
         app.kubernetes.io/name: knative-serving
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.2
         networking.knative.dev/ingress-provider: kourier
     name: net-kourier-controller
     namespace: knative-serving
@@ -381,7 +348,7 @@ metadata:
     labels:
         app.kubernetes.io/component: net-kourier
         app.kubernetes.io/name: knative-serving
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.2
         networking.knative.dev/ingress-provider: kourier
     name: kourier-internal
     namespace: kourier-system
@@ -405,7 +372,7 @@ metadata:
     labels:
         app.kubernetes.io/component: net-kourier
         app.kubernetes.io/name: knative-serving
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.2
         networking.knative.dev/ingress-provider: kourier
     name: net-kourier-controller
     namespace: knative-serving
@@ -448,7 +415,7 @@ spec:
                         value: '200'
                       - name: KUBE_API_QPS
                         value: '200'
-                  image: gcr.io/knative-releases/knative.dev/net-kourier/cmd/kourier@sha256:a9ff08c14d74c42e0ceda0dfd00e338a752d410f5ed74a269fd147b3f57c6453
+                  image: gcr.io/knative-releases/knative.dev/net-kourier/cmd/kourier@sha256:e5515379fa35ebf9243a82b61e7dd5661e6233a8018425491bb2a9bf1a0edc25
                   livenessProbe:
                       failureThreshold: 6
                       grpc:
@@ -492,7 +459,7 @@ metadata:
     labels:
         app.kubernetes.io/component: net-kourier
         app.kubernetes.io/name: knative-serving
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.2
         networking.knative.dev/ingress-provider: kourier
     name: 3scale-kourier-gateway
     namespace: kourier-system
@@ -614,7 +581,7 @@ metadata:
     labels:
         app.kubernetes.io/component: net-kourier
         app.kubernetes.io/name: knative-serving
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.2
         networking.knative.dev/ingress-provider: kourier
     name: 3scale-kourier-gateway-pdb
     namespace: kourier-system
@@ -630,7 +597,7 @@ metadata:
     labels:
         app.kubernetes.io/component: net-kourier
         app.kubernetes.io/name: knative-serving
-        app.kubernetes.io/version: 1.24.0
+        app.kubernetes.io/version: 1.24.2
         networking.knative.dev/ingress-provider: kourier
     name: 3scale-kourier-gateway
     namespace: kourier-system

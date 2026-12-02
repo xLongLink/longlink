@@ -2,9 +2,9 @@
 import { z } from 'zod';
 import { act } from 'react';
 import * as React from 'react';
-import { expect, it, vi } from 'vitest';
 import { withMounted } from '../../render';
 import { compileView } from '@/views/compiler';
+import { expect, it, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/lib/view-capabilities';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';

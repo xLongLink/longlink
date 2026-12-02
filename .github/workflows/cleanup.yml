@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
     cleanup:
+        # Intentionally disabled; retain this workflow and do not remove it.
         if: ${{ false }}
         runs-on: ubuntu-latest
         timeout-minutes: 60

@@ -35,18 +35,16 @@ class Kubernetes:
         """Initialize one lazy cluster connection."""
 
         self._kubeconfig = kubeconfig
-        self._api_client: Api | None = None
 
     async def api(self) -> Api:
         """Return the cached kr8s client for the configured cluster."""
 
-        # Lazily connect so clients that only construct lifecycle objects open no cluster connection.
-        if self._api_client is None:
-            self._api_client = await kr8s.asyncio.api(kubeconfig=cast(str, self._kubeconfig), serviceaccount="")
+        # Lazily borrow the loop-local connection from kr8s rather than caching it in this wrapper.
+        api = await kr8s.asyncio.api(kubeconfig=cast(str, self._kubeconfig), serviceaccount="")
 
-            # The kr8s factory shares clients within a loop; only the Platform lifespan owns their transport.
-            _api_clients.setdefault(asyncio.get_running_loop(), set()).add(self._api_client)
-        return self._api_client
+        # Only the Platform lifespan owns the borrowed transport.
+        _api_clients.setdefault(asyncio.get_running_loop(), set()).add(api)
+        return api
 
     async def cluster_uid(self) -> str:
         """Return the stable UID of the configured Kubernetes cluster."""

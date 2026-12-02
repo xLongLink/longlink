@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
-import { it, expect, vi } from 'vitest';
+import { it, expect, vi } from 'vite-plus/test';
 import { Pagination } from '@/components/longlink';
 import userEvent from '@testing-library/user-event';
 import { renderStatic, withMounted } from '../../render';

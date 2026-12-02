@@ -637,11 +637,19 @@ async def test_registration_request_does_not_enumerate_existing_accounts(
 
 
 @pytest.mark.no_db
-async def test_verify_email_rejects_invalid_token_without_cookie(client: AsyncClient) -> None:
+@pytest.mark.parametrize("claims", [None, {}, {"email": ""}, {"email": 123}, {"email": ["member@example.com"]}, {"email": "invalid"}])
+async def test_verify_email_rejects_invalid_token_without_cookie(client: AsyncClient, claims: dict[str, object] | None) -> None:
     """Reject an invalid verification token without creating a browser session."""
 
+    # Arrange
+    encoded = (
+        jwt.encode({**claims, "aud": token.REGISTRATION_AUDIENCE}, env.SESSION_KEY, algorithm=token.JWT_ALGORITHM)
+        if claims is not None
+        else "not-a-valid-token"
+    )
+
     # Act
-    response = await client.post("/api/v1/auth/verify", json={"token": "not-a-valid-token"})
+    response = await client.post("/api/v1/auth/verify", json={"token": encoded})
 
     # Assert
     assert response.status_code == 400

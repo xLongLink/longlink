@@ -2,7 +2,7 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { act, useEffect } from 'react';
 import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
+import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { DevelopmentProfile } from '@/solution/profile';
 import type { DevelopmentUser } from '@/views/manifest';

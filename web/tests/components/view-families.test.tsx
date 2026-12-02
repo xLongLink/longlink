@@ -1,5 +1,5 @@
 import { withMounted } from '../render';
-import { expect, it, vi } from 'vitest';
+import { expect, it, vi } from 'vite-plus/test';
 import type { MapRef } from '@/components/mapcn/map';
 // @vitest-environment happy-dom
 import { act, createContext, createRef, useContext, useImperativeHandle, type ReactNode } from 'react';

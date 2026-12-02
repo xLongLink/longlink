@@ -1,16 +1,26 @@
 import type { z } from 'zod';
 import * as tabs from '@/platform/tabs';
-import { Settings2 } from 'lucide-react';
+import { Settings } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
+import { Button } from '@/components/shadcn/button';
 import Platform from '@/components/layouts/platform';
 import { PageContainer } from '@/components/layouts/page-container';
-import { Outlet, useLocation, useOutletContext } from 'react-router';
+import { organizationSettings } from '@/platform/organization-settings';
+import { Link, Outlet, useLocation, useOutletContext } from 'react-router';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { OrganizationSwitcher, type OrganizationIdentity } from '@/components/ui/organization-switcher';
 import { zOrganizationTagResponse, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import {
+    DropdownMenu,
+    DropdownMenuGroup,
+    DropdownMenuLabel,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger
+} from '@/components/shadcn/dropdown-menu';
 
 export type OrganizationContext = z.output<typeof zUserOrganizationMembership> & {
     tags: z.output<typeof zOrganizationTagResponse>[];
@@ -30,6 +40,33 @@ export function OrganizationFrame({ organization, showSwitcher, activeTab, tabs,
             sidebarHeader={showSwitcher ? <OrganizationSwitcher organization={organization} /> : undefined}
             activeTab={activeTab}
             tabs={tabs}
+            toolbarAction={
+                <DropdownMenu>
+                    <DropdownMenuTrigger
+                        render={<Button variant="outline" size="icon" className="text-foreground" />}
+                        aria-label="Settings"
+                    >
+                        <Settings aria-hidden="true" />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="min-w-56" align="end" sideOffset={4} aria-label="Settings">
+                        <DropdownMenuGroup>
+                            <DropdownMenuLabel className="px-2 py-1.5">Settings</DropdownMenuLabel>
+                        </DropdownMenuGroup>
+                        <DropdownMenuGroup>
+                            {Object.values(organizationSettings).map((item) => (
+                                <DropdownMenuItem
+                                    key={item.id}
+                                    className="gap-2 px-2 py-2"
+                                    render={<Link to={`/orgs/${organization.id}/settings#${item.id}`} />}
+                                >
+                                    <item.icon aria-hidden="true" className="text-muted-foreground" size={16} />
+                                    {item.label}
+                                </DropdownMenuItem>
+                            ))}
+                        </DropdownMenuGroup>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            }
         >
             <PageContainer gap={8}>{children}</PageContainer>
         </Platform>
@@ -60,18 +97,15 @@ export default function OrganizationLayout() {
             organization={membership.organization}
             showSwitcher
             activeTab={activeTab}
-            tabs={[
-                ...tags.map((tag, index) => {
-                    const Icon = tabs.icons[tag.icon].component;
+            tabs={tags.map((tag, index) => {
+                const Icon = tabs.icons[tag.icon].component;
 
-                    return {
-                        href: index === 0 ? base : `${base}?tag=${tag.id}`,
-                        icon: <Icon aria-hidden="true" size={16} />,
-                        label: tag.name
-                    };
-                }),
-                { href: `${base}/settings`, icon: <Settings2 aria-hidden="true" size={16} />, label: 'Settings' }
-            ]}
+                return {
+                    href: index === 0 ? base : `${base}?tag=${tag.id}`,
+                    icon: <Icon aria-hidden="true" size={16} />,
+                    label: tag.name
+                };
+            })}
         >
             <ApiBoundary>
                 <Outlet context={{ ...membership, tags, activeTag } satisfies OrganizationContext} />

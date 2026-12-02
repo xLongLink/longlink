@@ -1,8 +1,8 @@
 import * as icons from '@/lib/icons';
 // @vitest-environment happy-dom
 import { withMounted } from '../../render';
-import { it, expect, vi, afterEach } from 'vitest';
 import { Icon } from '@/components/longlink/display/icon';
+import { it, expect, vi, afterEach } from 'vite-plus/test';
 
 afterEach(() => {
     vi.restoreAllMocks();

@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
 import { act, type ReactNode } from 'react';
+import { it, expect, vi } from 'vite-plus/test';
 import { ArticleFooter } from '@/components/layouts/article';
 import { Link as RouterLink, useLocation } from 'react-router';
 

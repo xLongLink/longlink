@@ -1,5 +1,5 @@
 import { load } from '@/lib/icons';
-import { it, expect } from 'vitest';
+import { it, expect } from 'vite-plus/test';
 import { iconDataSchema } from '@/views/protocol';
 
 it('returns transferable glyph data only for installed icon names', async () => {

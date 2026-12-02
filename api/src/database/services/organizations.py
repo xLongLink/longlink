@@ -32,6 +32,7 @@ from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
 from src.database.models.operations import Operation
 from src.database.models.association import UserOrganization
+from src.database.models.permissions import PermissionCatalog, SolutionMemberAccess
 from src.database.models.organizations import Organization
 
 
@@ -85,12 +86,14 @@ async def memberships(session: AsyncSession, user_id: UUID) -> Sequence[UserOrga
     return result.all()
 
 
-async def solution_runtime_access(session: AsyncSession, user_id: UUID, solution_id: UUID) -> tuple[Solution, ComputeRegistry]:
-    """Return one user's active Solution access with its gateway connection."""
+async def solution_runtime_access(
+    session: AsyncSession, user_id: UUID, solution_id: UUID
+) -> tuple[Solution, ComputeRegistry, dict[str, object] | None, str | None]:
+    """Return active Solution access, gateway connection, and deployed permissions."""
 
-    # Load Solution access and its gateway secret in one query.
+    # Load admission state together without hiding unready Solutions that lack deployed permissions.
     result = await session.execute(
-        select(Solution, ComputeRegistry)
+        select(Solution, ComputeRegistry, col(PermissionCatalog.catalog), col(SolutionMemberAccess.role))
         .execution_options(populate_existing=True)
         .options(
             load_only(
@@ -105,6 +108,11 @@ async def solution_runtime_access(session: AsyncSession, user_id: UUID, solution
         .join(Organization, col(Organization.id) == col(Solution.organization_id))
         .join(UserOrganization, col(UserOrganization.organization_id) == col(Organization.id))
         .join(ComputeRegistry, col(ComputeRegistry.id) == col(Organization.compute_id))
+        .outerjoin(PermissionCatalog, col(PermissionCatalog.revision_id) == col(Solution.deployed_revision_id))
+        .outerjoin(
+            SolutionMemberAccess,
+            (col(SolutionMemberAccess.user_id) == user_id) & (col(SolutionMemberAccess.solution_id) == col(Solution.id)),
+        )
         # Require active tenant resources and the caller's membership.
         .where(
             col(Solution.id) == solution_id,

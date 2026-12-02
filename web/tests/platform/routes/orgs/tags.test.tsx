@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
 import { membership } from '../../render';
 import { useApi } from '@/lib/hooks/use-api';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
+import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import TabsSection from '@/platform/routes/orgs/tags';
 import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
@@ -338,10 +338,7 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
                         tag_ids:
                             edit === 'unknown' ? [tags[0].id, '00000000-0000-4000-8000-000000000099'] : [tags[0].id]
                     }}
-                    onSuccess={async () => {
-                        completed();
-                    }}
-                    onClose={() => undefined}
+                    onClose={completed}
                 />
             </>,
             async () => {

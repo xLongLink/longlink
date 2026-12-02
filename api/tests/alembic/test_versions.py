@@ -160,19 +160,20 @@ async def test_company_creation_preserves_public_profiles_and_images(monkeypatch
             assert public.logo == "/api/v1/companies/retained-company-123/logo"
             assert public.model_dump(mode="json")["logo"] == public.logo
             assert "logo_url" not in public.model_dump(mode="json")
-            assert CompanySummary.model_validate(public.model_dump() | {"name": "x" * 255}).name == "x" * 255
+            summary_input = public.model_dump(exclude={"logo"}) | {"logo_url": public.logo}
+            assert CompanySummary.model_validate(summary_input | {"name": "x" * 255}).name == "x" * 255
             with pytest.raises(ValidationError, match="name"):
-                CompanySummary.model_validate(public.model_dump() | {"name": "x" * 256})
-            assert CompanySummary.model_validate(public.model_dump() | {"slug": "x" * 255}).slug == "x" * 255
+                CompanySummary.model_validate(summary_input | {"name": "x" * 256})
+            assert CompanySummary.model_validate(summary_input | {"slug": "x" * 255}).slug == "x" * 255
             for slug in ("", "x" * 256):
                 with pytest.raises(ValidationError, match="slug"):
-                    CompanySummary.model_validate(public.model_dump() | {"slug": slug})
+                    CompanySummary.model_validate(summary_input | {"slug": slug})
             website = "https://example.com/" + "x" * 235
-            assert CompanySummary.model_validate(public.model_dump() | {"website": website}).website == website
-            assert CompanySummary.model_validate(public.model_dump() | {"website": "https://example.com"}).website == "https://example.com/"
+            assert CompanySummary.model_validate(summary_input | {"website": website}).website == website
+            assert CompanySummary.model_validate(summary_input | {"website": "https://example.com"}).website == "https://example.com/"
             for invalid_website in (website + "x", "https://" + ".".join(["a" * 60] * 4) + ".com"):
                 with pytest.raises(ValidationError, match="website"):
-                    CompanySummary.model_validate(public.model_dump() | {"website": invalid_website})
+                    CompanySummary.model_validate(summary_input | {"website": invalid_website})
             with pytest.raises(sqlalchemy.exc.InvalidRequestError):
                 _ = company.logo
             pagination = Pagination(page_size=1)

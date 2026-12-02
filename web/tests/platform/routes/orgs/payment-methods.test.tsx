@@ -2,12 +2,12 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
 import { flushSync } from 'react-dom';
-import { it, expect, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import { withMounted } from '../../../render';
 import { createRoot } from 'react-dom/client';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
+import { it, expect, vi } from 'vite-plus/test';
 import { AppearanceProvider } from '@/components/appearance';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import PaymentMethods from '@/platform/routes/orgs/payment-methods';

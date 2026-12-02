@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
 import { viewsSchema } from '@/views/manifest';
+import { describe, expect, it } from 'vite-plus/test';
 
 describe('viewsSchema', () => {
     it.each(['home', '/%2e%2e/admin', '/items/../admin', '/items/*', '/items?view=all'])(

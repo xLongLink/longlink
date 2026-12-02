@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { useEffect } from 'react';
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
 import { Route, Routes } from 'react-router';
 import Layout from '@/platform/layouts/admin';
+import { it, expect, vi } from 'vite-plus/test';
 import { ErrorBoundary } from 'react-error-boundary';
 import { TestAccountProvider, user } from '../render';
 

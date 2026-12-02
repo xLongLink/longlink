@@ -15,12 +15,11 @@ async def fetch(session: AsyncSession, pagination: Pagination, query: str | None
     # Search literal text rather than interpreting SQL wildcard input.
     statement = select(Company).options(defer(attr(Company.logo), raiseload=True))
     if query:
-        text = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         statement = statement.where(
             or_(
-                col(Company.name).ilike(f"%{text}%", escape="\\"),
-                col(Company.uid).ilike(f"%{text}%", escape="\\"),
-                col(Company.sector).ilike(f"%{text}%", escape="\\"),
+                col(Company.name).icontains(query, autoescape=True),
+                col(Company.uid).icontains(query, autoescape=True),
+                col(Company.sector).icontains(query, autoescape=True),
             )
         )
 

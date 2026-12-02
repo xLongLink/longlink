@@ -4,6 +4,7 @@ import * as tabs from '@/platform/tabs';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
+import { useQueryClient } from '@tanstack/react-query';
 import { Stack } from '@/components/longlink/layout/stack';
 import { Button } from '@/components/longlink/action/button';
 import { Dialog } from '@/components/longlink/layout/dialog';
@@ -27,15 +28,14 @@ export function SolutionTags({
     base,
     tags,
     solution,
-    onSuccess,
     onClose
 }: {
     onClose: () => void;
     base: string;
     tags: z.output<typeof schemas.zOrganizationTagResponse>[];
     solution: Pick<z.output<typeof schemas.zOrganizationSolutionSummary>, 'id' | 'name' | 'tag_ids'>;
-    onSuccess: () => Promise<void>;
 }) {
+    const client = useQueryClient();
     const anchor = useComboboxAnchor();
     const availableTags = tags.filter((tag) => tag.kind === 'tag');
     const tagsById = new Map(availableTags.map((tag) => [tag.id, tag]));
@@ -48,7 +48,8 @@ export function SolutionTags({
     const submit = useSubmit(
         async (data: z.output<typeof schemas.zSolutionTagsWrite>) => {
             await api.patch(`${base}/solutions/${solution.id}/tags`, { json: data });
-            await onSuccess();
+            await client.invalidateQueries({ queryKey: ['api', `${base}/solutions`], exact: true });
+            onClose();
         },
         { onError: () => form.setError('root', { message: 'Could not save the tags. Please try again.' }) }
     );

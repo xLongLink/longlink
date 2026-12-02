@@ -2,9 +2,9 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { z } from 'zod';
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
+import { it, expect, vi } from 'vite-plus/test';
 import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
@@ -152,7 +152,12 @@ it('gates creation on inspection and validation, retaining configuration through
                 expect(submissions).toEqual([
                     { image, name: 'Sample', description: 'Approvals dashboard', envs: { API_KEY: 'fixture-api-key' } }
                 ]);
-                await act(async () => events.click(retry));
+                const form = retry.form;
+                if (!form) throw new Error('Expected the creation form');
+                await act(async () => {
+                    form.requestSubmit(retry);
+                    form.requestSubmit(retry);
+                });
                 await vi.waitFor(() => expect(observer.getCurrentResult().isFetching).toBe(true));
                 expect(completions).toEqual([]);
                 expect(dialog?.querySelector('fieldset')?.disabled).toBe(true);
@@ -244,6 +249,46 @@ it('reports failed inspection and allows retrying the same image without losing 
         );
     } finally {
         for (const resolve of responses) resolve(Response.json({ image }));
+        transport.mockRestore();
+    }
+});
+
+it('cancels inspection when its creation attempt unmounts without reporting an error', async () => {
+    // Arrange
+    const reportError = vi.fn();
+    const onClose = vi.fn();
+    const requests: Request[] = [];
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        requests.push(request);
+        return await new Promise<Response>((_, reject) => {
+            request.signal.addEventListener('abort', () => reject(request.signal.reason), { once: true });
+        });
+    });
+
+    try {
+        await withMounted(
+            <ApiErrorContext value={reportError}>
+                <CreateSolution organizationId="organization" onClose={onClose} />
+            </ApiErrorContext>,
+            async () => {
+                const events = userEvent.setup();
+                const input = document.querySelector<HTMLInputElement>('input[name="image"]');
+                const inspect = document.querySelector<HTMLButtonElement>('[role="dialog"] button[type="submit"]');
+                if (!input || !inspect) throw new Error('Expected inspection controls');
+
+                // Act
+                await act(async () => events.type(input, 'ghcr.io/xlonglink/sample:latest'));
+                await act(async () => events.click(inspect));
+                await vi.waitFor(() => expect(requests).toHaveLength(1));
+            }
+        );
+
+        // Assert
+        expect(requests[0]?.signal.aborted).toBe(true);
+        expect(reportError).not.toHaveBeenCalled();
+        expect(onClose).not.toHaveBeenCalled();
+    } finally {
         transport.mockRestore();
     }
 });

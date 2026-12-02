@@ -3,8 +3,8 @@ import { ApiError } from '@/lib/api';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { REQUEST_TIMEOUT } from '@/views/protocol';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { download, load, request, requestError } from '@/views/host';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 afterEach(() => {
     // Restore the HTTP transport after each response-loading test.

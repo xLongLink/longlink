@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { it, expect, vi } from 'vitest';
 import { membership } from '../../render';
 import { withMounted } from '../../../render';
 import { ApiProvider } from '@/components/api';
 import { act, Suspense, useState } from 'react';
+import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { Outlet, Route, Routes } from 'react-router';
 import Organization from '@/platform/routes/orgs/organization';
@@ -331,11 +331,16 @@ it('opens row tags with the existing assignment and saves edits before closing',
     const base = `/api/v1/organizations/${membership.organization.id}`;
     const writes: unknown[] = [];
     let tagIds = [tagId];
+    let finishRefresh: (response: Response) => void = () => undefined;
+    const refresh = new Promise<Response>((resolve) => {
+        finishRefresh = resolve;
+    });
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         const path = new URL(request.url).pathname;
 
         if (request.method === 'GET' && path === `${base}/solutions`) {
+            if (writes.length) return refresh;
             return Response.json([{ ...solution, tag_ids: tagIds }]);
         }
         if (request.method === 'PATCH' && path === `${base}/solutions/${solution.id}/tags`) {
@@ -382,11 +387,19 @@ it('opens row tags with the existing assignment and saves edits before closing',
                 await act(async () => events.click(save));
 
                 // Assert
+                await vi.waitFor(() => expect(writes).toEqual([{ tag_ids: [] }]));
+                expect(document.querySelector('[role="dialog"]')).toBe(dialog);
+                expect(save.disabled).toBe(true);
+
+                // Act
+                await act(async () => finishRefresh(Response.json([{ ...solution, tag_ids: tagIds }])));
+
+                // Assert
                 await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
-                expect(writes).toEqual([{ tag_ids: [] }]);
             }
         );
     } finally {
+        finishRefresh(Response.json([solution]));
         transport.mockRestore();
     }
 });

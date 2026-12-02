@@ -2,10 +2,10 @@
 // @vitest-environment-options {"url":"http://localhost","settings":{"navigation":{"disableChildPageNavigation":true}}}
 import { user } from '../../render';
 import { act, useState } from 'react';
-import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
 import Page from '@/platform/routes/auth/login';
+import { it, expect, vi } from 'vite-plus/test';
 import BrandLayout from '@/platform/layouts/brand';
 import userEvent from '@testing-library/user-event';
 import { AccountProvider } from '@/platform/account';

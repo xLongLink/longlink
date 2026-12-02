@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { it, expect, vi, beforeAll } from 'vitest';
 import userEvent from '@testing-library/user-event';
+import { it, expect, vi, beforeAll } from 'vite-plus/test';
 import { commandSchema, type ViewReply, type MenuNavigationMessage, type UrlStateMessage } from '@/views/protocol';
 
 // Finish cold module loading before any test can replace the session or reset the module cache.

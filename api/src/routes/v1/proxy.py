@@ -52,14 +52,14 @@ async def proxy_solution_request(
     await session.commit()
 
     # Resolve fresh Solution access immediately before runtime admission; never reuse a stale snapshot.
-    solution, registry = await organizations.solution_runtime_access(session, user.id, solution_id)
+    solution, registry, catalog, role = await organizations.solution_runtime_access(session, user.id, solution_id)
 
     # Report readiness explicitly; the frontend owns its loading presentation.
     if solution.status != Status.running:
         raise HTTPException(
             status_code=503, detail="Solution is not ready yet. Please try again shortly.", headers={"cache-control": "no-store"}
         )
-    definition, role = await permissions.runtime_role(session, solution, user.id)
+    definition, role = permissions.validate_runtime_role(catalog, role)
     access = definition.access(role)
     await session.commit()
 

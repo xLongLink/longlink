@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it } from 'vite-plus/test';
 import { coordinateError, routeError } from '@/components/longlink/maps/data';
 import type { MapCoordinate, MapRoute } from '@/components/longlink/maps/types';
 
