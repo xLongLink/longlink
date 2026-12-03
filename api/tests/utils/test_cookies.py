@@ -1,10 +1,29 @@
 import pytest
+from main import app
+from httpx2 import AsyncClient, ASGITransport
 from fastapi import Response
 from src.utils import cookies
 from http.cookies import SimpleCookie
 from src.environments import env
 
 pytestmark = pytest.mark.no_db
+
+
+@pytest.mark.parametrize("credential", [cookies.AUTH_COOKIE, cookies.OAUTH_STATE_COOKIE, cookies.RESET_COOKIE, cookies.REGISTRATION_COOKIE])
+async def test_browser_credential_rejects_untrusted_origin_write(credential: str) -> None:
+    """Reject writes carrying any browser credential before authentication or route handling."""
+
+    # Arrange
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        # Act
+        response = await client.post(
+            "/api/v1/organizations", headers={"cookie": f"{credential}=credential", "origin": "https://attacker.example"}, json={}
+        )
+
+    # Assert
+    assert response.status_code == 403
+    assert response.json() == {"detail": "Origin required"}
 
 
 @pytest.mark.parametrize(("public_url", "expected_secure"), [("https://app.example.com", True), ("http://localhost:5173", False)])

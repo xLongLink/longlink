@@ -1,7 +1,8 @@
 from src import auth
 from fastapi import APIRouter
+from src.operations import registries
 from src.models.solutions import SolutionCreate
-from src.database.services import solutions, registries
+from src.database.services import solutions
 
 router = APIRouter()
 

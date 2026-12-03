@@ -1,6 +1,9 @@
+import pytest
+import threading
 from pwdlib import PasswordHash
 from datetime import UTC, datetime
 from sqlmodel import col
+from src.utils import passwords
 from sqlalchemy import select
 from src.environments import env
 from src.database.session import session_scope
@@ -14,7 +17,6 @@ async def test_replace_password_preserves_snapshot_and_caller_transaction(users:
 
     # Arrange
     original = users[1]
-    password_hash = PasswordHash.recommended()
     async with session_scope() as session:
         user = await session.get(User, original.id)
         assert user is not None
@@ -30,7 +32,7 @@ async def test_replace_password_preserves_snapshot_and_caller_transaction(users:
         assert replaced
         assert not repeated
         assert user.password == original.password
-        assert password_hash.verify("replacement-password", persisted.password)
+        assert await passwords.verify_password("replacement-password", persisted.password)
         assert persisted.name == "Pending rename"
         assert persisted.updated_id == original.id
         assert persisted.updated_at.replace(tzinfo=UTC) > original.updated_at.replace(tzinfo=UTC)
@@ -70,9 +72,6 @@ async def test_replace_password_rejects_pending_account_deletion(users: tuple[Us
 async def test_ensure_administrator_creates_absent_configured_user() -> None:
     """Create the configured administrator and preserve its ID and credential hash on repeated reconciliation."""
 
-    # Arrange
-    password_hash = PasswordHash.recommended()
-
     # Act
     async with session_scope() as session:
         await user_service.ensure_administrator(session)
@@ -84,7 +83,7 @@ async def test_ensure_administrator_creates_absent_configured_user() -> None:
         administrator = result.one()
     assert administrator.name == "Administrator"
     assert administrator.email == env.ADMIN_EMAIL
-    assert password_hash.verify(env.ADMIN_PASSWORD, administrator.password)
+    assert await passwords.verify_password(env.ADMIN_PASSWORD, administrator.password)
     assert administrator.deleted_at is None
 
     # Arrange
@@ -133,8 +132,7 @@ async def test_ensure_administrator_replaces_stale_configured_password() -> None
     """Replace a configured administrator password that no longer matches settings."""
 
     # Arrange
-    password_hash = PasswordHash.recommended()
-    stale_password = password_hash.hash("stale-password")
+    stale_password = await passwords.hash_password("stale-password")
     async with session_scope() as session:
         administrator = User(name="Administrator", email=env.ADMIN_EMAIL, password=stale_password, administrator=True)
         session.add(administrator)
@@ -151,7 +149,7 @@ async def test_ensure_administrator_replaces_stale_configured_password() -> None
         persisted_administrator = await session.get(User, administrator_id)
     assert persisted_administrator is not None
     assert persisted_administrator.password != stale_password
-    assert password_hash.verify(env.ADMIN_PASSWORD, persisted_administrator.password)
+    assert await passwords.verify_password(env.ADMIN_PASSWORD, persisted_administrator.password)
 
 
 async def test_user_service_retains_deleted_accounts_in_email_lookups_and_administrator_lists(users: tuple[User, User, User]) -> None:
@@ -209,3 +207,55 @@ async def test_administrator_handover_keeps_provider_links_on_demoted_account(pa
         assert replacement.administrator
         assert replacement.google_id is None
         assert replacement.github_id is None
+
+
+@pytest.mark.parametrize("handover", [False, True], ids=["create", "handover"])
+async def test_administrator_password_work_runs_outside_event_loop(monkeypatch: pytest.MonkeyPatch, handover: bool) -> None:
+    """Keep administrator creation, password rotation, and verification off the event-loop thread."""
+
+    # Arrange
+    event_loop_thread = threading.get_ident()
+    operations: list[tuple[str, int]] = []
+    stale_hash = "stale-credential"
+    retired_hash = "retired-credential"
+    configured_hash = "configured-credential"
+
+    def hash_password(_self: PasswordHash, password: str) -> str:
+        """Record the hashing thread at the credential-library boundary."""
+
+        operations.append(("hash", threading.get_ident()))
+        return configured_hash if password == env.ADMIN_PASSWORD else retired_hash
+
+    def verify_password(_self: PasswordHash, _password: str | bytes, _hashed_password: str | bytes) -> bool:
+        """Record the verification thread and reject the stale credential."""
+
+        operations.append(("verify", threading.get_ident()))
+        return False
+
+    monkeypatch.setattr(PasswordHash, "hash", hash_password)
+    monkeypatch.setattr(PasswordHash, "verify", verify_password)
+    if handover:
+        async with session_scope() as session:
+            former = User(email="former@example.com", password=stale_hash, administrator=True)
+            incoming = User(email=env.ADMIN_EMAIL, password=stale_hash)
+            session.add_all([former, incoming])
+            await session.commit()
+
+    # Act
+    async with session_scope() as session:
+        await user_service.ensure_administrator(session)
+        await session.commit()
+
+    # Assert
+    assert {operation for operation, _thread in operations} == ({"hash", "verify"} if handover else {"hash"})
+    assert all(thread != event_loop_thread for _operation, thread in operations)
+    async with session_scope() as session:
+        administrator = await user_service.by_email(session, env.ADMIN_EMAIL)
+        assert administrator is not None
+        assert administrator.administrator
+        assert administrator.password == configured_hash
+        if handover:
+            retired = await user_service.by_email(session, "former@example.com")
+            assert retired is not None
+            assert not retired.administrator
+            assert retired.password == retired_hash

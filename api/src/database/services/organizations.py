@@ -1,29 +1,25 @@
-import httpx
-import asyncio
-from kr8s import ServerError, NotFoundError, APITimeoutError, ConnectionClosedError
+import src.operations.usage
+from kr8s import NotFoundError
 from uuid import UUID
 from typing import cast
 from fastapi import HTTPException
 from datetime import UTC, datetime
 from sqlmodel import col
-from src.utils import s3, roles
+from src.utils import roles
 from sqlalchemy import Select, func, delete, select
 from sqlalchemy import update as sql_update
 from sqlalchemy.orm import defer, load_only, joinedload, selectinload, contains_eager
-from src.kubernetes import client, databases
 from collections.abc import Sequence
 from src.models.tags import TagIcon, TagKind
 from src.environments import env
 from src.models.roles import OrganizationRoles
 from sqlalchemy.engine import RowMapping, CursorResult
 from src.database.types import attr
-from botocore.exceptions import ClientError, BotoCoreError
 from src.models.statuses import Status
 from src.database.services import operations
 from src.models.operations import OperationKind
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.kubernetes.storage import Storage
 from src.database.models.tags import OrganizationTag
 from src.models.organizations import OrganizationUsageUpdate
 from src.database.models.users import User
@@ -179,19 +175,6 @@ async def storage_infrastructure(session: AsyncSession, organization_id: UUID) -
     if compute is None:
         raise HTTPException(status_code=404, detail="Organization not found")
     return compute
-
-
-async def storage_usage(compute: ComputeRegistry, organization_id: UUID) -> int:
-    """Measure one Organization bucket with bounded I/O and stable availability errors."""
-
-    # Bound provider construction and the complete bucket scan.
-    try:
-        async with asyncio.timeout(15):
-            credentials = s3.Credentials(compute.storage_access_key, compute.storage_secret_key)
-            storage = s3.S3(compute.storage_endpoint, credentials, compute.storage_certificate)
-            return await storage.usage(Storage.bucket_name(organization_id))
-    except (TimeoutError, BotoCoreError, ClientError) as exc:
-        raise HTTPException(status_code=503, detail="Storage resources unavailable") from exc
 
 
 async def database_infrastructure(session: AsyncSession, organization_id: UUID) -> tuple[Organization, ComputeRegistry]:
@@ -468,22 +451,18 @@ async def update_usage(session: AsyncSession, organization_id: UUID, user_id: UU
     if compute is None:
         raise HTTPException(status_code=404, detail="Organization not found")
     try:
-        async with asyncio.timeout(15):
-            cluster = await client.api(compute.kubeconfig)
-            provisioned = await databases.provisioned_storage_bytes(cluster, organization_id)
+        provisioned = await src.operations.usage.provisioned_database_storage(compute, organization_id)
     except NotFoundError as exc:
         if organization.status != Status.failed or organization.provisioned_at is not None:
             raise HTTPException(status_code=503, detail="Database resources unavailable") from exc
         provisioned = 0
-    except (TimeoutError, OSError, ServerError, APITimeoutError, ConnectionClosedError, httpx.HTTPError) as exc:
-        raise HTTPException(status_code=503, detail="Database resources unavailable") from exc
     if payload.database_storage_bytes < provisioned:
         raise HTTPException(status_code=409, detail="Database storage cannot be reduced below provisioned capacity")
 
     # File downsizing must retain every currently stored object.
     quota_bytes = payload.storage_bytes
     if quota_bytes < organization.storage_bytes:
-        used_bytes = await storage_usage(compute, organization_id)
+        used_bytes = await src.operations.usage.storage_usage(compute, organization_id)
         if quota_bytes < used_bytes:
             raise HTTPException(status_code=409, detail="Storage capacity cannot be reduced below current usage")
 

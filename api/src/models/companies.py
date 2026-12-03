@@ -54,13 +54,6 @@ class CompanyProfile(CompanySummary):
     legal_form: str | None = Field(default=None, max_length=255, validation_alias="resolved_legal_form")
     registry_url: str | None = Field(default=None, max_length=255)
 
-    @field_validator("registry_url")
-    @classmethod
-    def validate_registry_url(cls, value: str | None) -> str | None:
-        """Allow only HTTP registry links."""
-
-        return str(HttpUrl(value)) if value else None
-
 
 class CompanyPage(Page[CompanySummary]):
     """Company results with the effective pagination bounds."""

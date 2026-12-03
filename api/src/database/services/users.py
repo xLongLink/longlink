@@ -1,10 +1,8 @@
-import asyncio
 import secrets
-from pwdlib import PasswordHash
 from typing import cast
 from datetime import UTC, datetime
 from sqlmodel import col
-from src.utils import oauth
+from src.utils import oauth, passwords
 from sqlalchemy import or_, func, select, update
 from longlink.types import Email
 from sqlalchemy.exc import IntegrityError
@@ -16,8 +14,6 @@ from src.database.types import attr
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.users import User
-
-PASSWORD_HASH = PasswordHash.recommended()
 
 
 async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[User], int]:
@@ -96,7 +92,7 @@ async def register(session: AsyncSession, name: str, email: str, password: str, 
     """Add one user and assign its database-generated state without committing."""
 
     # Keep expensive credential hashing outside the request event loop.
-    hashed_password = await asyncio.to_thread(PASSWORD_HASH.hash, password)
+    hashed_password = await passwords.hash_password(password)
     user = User(name=name, email=email, avatar=avatar, password=hashed_password)
 
     # Flush so callers can handle uniqueness errors within their existing transaction.
@@ -109,7 +105,7 @@ async def replace_password(session: AsyncSession, user: User, password: str) -> 
     """Replace an active user's password only while its validated credential snapshot remains current, without committing."""
 
     # Keep expensive credential hashing outside the request event loop.
-    hashed_password = await asyncio.to_thread(PASSWORD_HASH.hash, password)
+    hashed_password = await passwords.hash_password(password)
 
     # Consume proof atomically and preserve audit fields that bulk updates do not populate.
     result = cast(
@@ -131,12 +127,13 @@ async def ensure_administrator(session: AsyncSession) -> None:
     administrator = await session.scalar(select(User).where(col(User.administrator).is_(True)).with_for_update())
     if administrator is not None and administrator.email != env.ADMIN_EMAIL:
         administrator.administrator = False
-        administrator.password = PASSWORD_HASH.hash(secrets.token_urlsafe(48))
+        administrator.password = await passwords.hash_password(secrets.token_urlsafe(48))
 
     statement = select(User).where(col(User.email) == env.ADMIN_EMAIL).with_for_update()
     user = await session.scalar(statement)
     if user is None:
-        user = User(name="Administrator", email=env.ADMIN_EMAIL, password=PASSWORD_HASH.hash(env.ADMIN_PASSWORD), administrator=True)
+        hashed_password = await passwords.hash_password(env.ADMIN_PASSWORD)
+        user = User(name="Administrator", email=env.ADMIN_EMAIL, password=hashed_password, administrator=True)
 
         # Concurrent Platform startup may create the configured administrator first.
         try:
@@ -159,8 +156,8 @@ async def ensure_administrator(session: AsyncSession) -> None:
         return
 
     # Reconcile the configured account, including one created concurrently by another replica.
-    if not PASSWORD_HASH.verify(env.ADMIN_PASSWORD, user.password):
-        user.password = PASSWORD_HASH.hash(env.ADMIN_PASSWORD)
+    if not await passwords.verify_password(env.ADMIN_PASSWORD, user.password):
+        user.password = await passwords.hash_password(env.ADMIN_PASSWORD)
     user.name = "Administrator"
     user.email = env.ADMIN_EMAIL
     user.administrator = True

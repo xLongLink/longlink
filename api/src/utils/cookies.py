@@ -13,6 +13,7 @@ _COOKIE_PATHS = {
     RESET_COOKIE: "/api/v1/auth/reset-password",
     REGISTRATION_COOKIE: "/api/v1/auth/register",
 }
+AUTHENTICATION_COOKIES = frozenset(_COOKIE_PATHS)
 
 
 # Share the same policy between cookie creation and deletion.
