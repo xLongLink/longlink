@@ -16,7 +16,7 @@ from longlink.routes import router
 from longlink.routing import RouteDecorators
 from longlink.storage import Storage, create_storage
 from fastapi.responses import Response, RedirectResponse
-from starlette.routing import Match, Mount
+from starlette.routing import Match, Mount, Route
 from longlink.constants import ROOT
 from longlink.middleware import FrontendMiddleware
 from fastapi.openapi.utils import get_openapi
@@ -100,9 +100,12 @@ class LongLink(RouteDecorators, FastAPI):
             if not any(isinstance(item, ApiAccessFilter) for item in access_logger.filters):
                 access_logger.addFilter(ApiAccessFilter())
 
-        # Mount SDK-managed routes before user-facing assets.
-        runtime_router = router(view_manifest)
-        self.include_router(runtime_router)
+        # Own framework documentation and SDK endpoints in one private router branch.
+        self._runtime_router = APIRouter(routes=self.router.routes[:])
+        self.router.routes.clear()
+        self._runtime_router.include_router(router(view_manifest))
+        self.include_router(self._runtime_router)
+        self._runtime_branch = self.router.routes[-1]
 
         # Only production requests with a valid Platform identity may reach Solution routes.
         self.add_middleware(IdentityMiddleware, identity_secret=settings.IDENTITY_SECRET, mode=settings.ENV)
@@ -111,11 +114,11 @@ class LongLink(RouteDecorators, FastAPI):
 
         # Views are registered once before the frontend mount is installed.
         for definition, content in discovered_views:
-            self.add_api_route(f"/{definition.path}", _view_handler(content), methods=["GET"], include_in_schema=False)
+            self._runtime_router.add_api_route(f"/{definition.path}", _view_handler(content), methods=["GET"], include_in_schema=False)
 
         # Reserve the root redirect only when automatic navigation has a target.
         if view_manifest.resolved_tabs():
-            self.add_api_route("/", self._redirect_root, methods=["GET"], include_in_schema=False)
+            self._runtime_router.add_api_route("/", self._redirect_root, methods=["GET"], include_in_schema=False)
 
         # Share the manifest catalog after registering Views so they cannot collide with themselves.
         self._view_manifest = view_manifest
@@ -174,11 +177,15 @@ class LongLink(RouteDecorators, FastAPI):
                 await stack.enter_async_context(client)
                 mcp = FastMCP.from_openapi(openapi_spec=schema, client=client, name=self.title)
 
-                # Close MCP and remove its temporary routes before closing the client and application.
+                # Close MCP and remove its exact endpoint before closing the client and application.
                 mcp_app = mcp.http_app(path="/mcp", json_response=True)
-                self.router.routes[0:0] = mcp_app.routes
-                for route in mcp_app.routes:
-                    stack.callback(self.router.routes.remove, route)
+                mcp_route = Route("/mcp", endpoint=mcp_app)
+
+                # Invalidate FastAPI's included-router cache on both insertion and removal.
+                self._runtime_router.routes.insert(0, mcp_route)
+                self._runtime_router._mark_routes_changed()
+                stack.callback(self._runtime_router._mark_routes_changed)
+                stack.callback(self._runtime_router.routes.remove, mcp_route)
                 await stack.enter_async_context(mcp_app.lifespan(mcp_app))
                 yield state or {}
 
@@ -186,7 +193,6 @@ class LongLink(RouteDecorators, FastAPI):
 
         # Serve the embedded frontend as low-priority routes so Solution routes take precedence.
         self.frontend("/", directory=frontend_directory)
-        self._runtime_routes = {id(route.original_route) for route in iter_route_contexts(self.routes)}
 
     def permission_routes(self) -> list[RouteContext]:
         """Select the same registered business routes during build inspection and startup."""
@@ -195,9 +201,8 @@ class LongLink(RouteDecorators, FastAPI):
         # Static assets use application-wide identity admission, not business endpoint grants.
         routes = [
             route
-            for route in iter_route_contexts(self.routes)
-            if id(route.original_route) not in self._runtime_routes
-            and not (isinstance(route.original_route, Mount) and isinstance(route.original_route.app, StaticFiles))
+            for route in iter_route_contexts([branch for branch in self.routes if branch is not self._runtime_branch])
+            if not (isinstance(route.original_route, Mount) and isinstance(route.original_route.app, StaticFiles))
         ]
         if any(not isinstance(route.original_route, APIRoute) for route in routes):
             raise ValueError("Solution permissions require FastAPI API routes; only StaticFiles mounts are supported")
@@ -245,8 +250,7 @@ class LongLink(RouteDecorators, FastAPI):
 
         # Explicit nested tabs need a redirect even when there were no automatic root tabs.
         if needs_root_redirect:
-            self.add_api_route("/", self._redirect_root, methods=["GET"], include_in_schema=False)
-            self._runtime_routes.add(id(self.routes[-1]))
+            self._runtime_router.add_api_route("/", self._redirect_root, methods=["GET"], include_in_schema=False)
 
     async def _redirect_root(self) -> RedirectResponse:
         """Resolve the first tab after Solution navigation registration is complete."""

@@ -1,10 +1,10 @@
 from src import auth
 from typing import Annotated
 from fastapi import Path, Query, Depends, Response, APIRouter
+from longlink import CompanyDB
 from src.models.companies import CompanyPage, CompanyProfile
 from src.database.services import companies
 from src.models.pagination import Pagination
-from src.database.models.companies import CompanyDB
 
 router = APIRouter(prefix="/companies")
 

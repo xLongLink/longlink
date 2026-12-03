@@ -1,25 +1,24 @@
-from __future__ import annotations
-
 import pytest
 from uuid import UUID
 from typing import ClassVar
-from longlink import User, Model, UserRelationship
-from sqlmodel import Field, SQLModel
+from longlink import User, Audit
+from sqlmodel import Field, SQLModel, Relationship
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import registry
 from longlink.database import base as database_base
+from longlink.database import audit
 from longlink.utils.settings import Envs
 
 
 async def test_user_relationships_persist_required_and_optional_roles() -> None:
-    """Persist distinct user roles and reject a missing required owner."""
+    """Persist independent user roles alongside audit identities and require an owner."""
 
     # Own cleanup before any declaration or constructor can configure a failing mapper.
     mapper_registry = registry(metadata=SQLModel.metadata, class_registry={"User": User})
     database = database_base.Database(Envs(ENV="testing"))
     try:
-        # Arrange postponed annotations for both required and optional user roles.
-        class RelationshipModel(Model, registry=mapper_registry):
+        # Arrange explicit user roles alongside inherited audit relationships.
+        class RelationshipModel(Audit, registry=mapper_registry):
             """Own only this test's temporary mapper while sharing real table metadata."""
 
         class UserRoleItem(RelationshipModel, table=True):
@@ -31,9 +30,15 @@ async def test_user_relationships_persist_required_and_optional_roles() -> None:
             # Identifier
             id: int | None = Field(default=None, primary_key=True)
 
-            # User roles
-            owner: User = UserRelationship()
-            approved_by: User | None = UserRelationship()
+            # User identifiers
+            owner_id: UUID = Field(foreign_key="users.id")
+            approved_by_id: UUID | None = Field(default=None, foreign_key="users.id")
+
+            # User relationships
+            owner: User = Relationship(sa_relationship_kwargs={"foreign_keys": "[UserRoleItem.owner_id]", "lazy": "selectin"})
+            approved_by: User | None = Relationship(
+                sa_relationship_kwargs={"foreign_keys": "[UserRoleItem.approved_by_id]", "lazy": "selectin"}
+            )
 
         owner = User(id=UUID("00000000-0000-0000-0000-000000000002"), name="Owner", email="owner@example.com")
         approver = User(id=UUID("00000000-0000-0000-0000-000000000003"), name="Approver", email="approver@example.com")
@@ -41,10 +46,11 @@ async def test_user_relationships_persist_required_and_optional_roles() -> None:
         # Act
         async with database.session() as session:
             session.add_all([owner, approver])
-            unapproved = UserRoleItem(owner=owner)
-            approved = UserRoleItem(owner=owner, approved_by=approver)
+            unapproved = UserRoleItem(owner_id=owner.id, owner=owner)
+            approved = UserRoleItem(owner_id=owner.id, owner=owner, approved_by=approver)
             session.add_all([unapproved, approved])
-            await session.commit()
+            with audit.actor(database_base.LOCAL_USER_ID):
+                await session.commit()
             unapproved_id = unapproved.id
             approved_id = approved.id
 
@@ -52,29 +58,34 @@ async def test_user_relationships_persist_required_and_optional_roles() -> None:
         async with database.session() as session:
             unapproved = await session.get(UserRoleItem, unapproved_id)
             assert unapproved is not None
-            assert getattr(unapproved, "owner_id") == owner.id
+            assert unapproved.owner_id == owner.id
             assert unapproved.owner.id == owner.id
-            assert getattr(unapproved, "approved_by_id") is None
+            assert unapproved.approved_by_id is None
             assert unapproved.approved_by is None
 
             # Inspect a second row with an explicitly assigned optional approver.
             approved = await session.get(UserRoleItem, approved_id)
             assert approved is not None
 
-            # Generated foreign keys must retain their independently assigned user identities.
-            assert getattr(approved, "owner_id") == owner.id
+            # Explicit roles must not overwrite the audit identities.
+            assert approved.owner_id == owner.id
             assert approved.owner.id == owner.id
-            assert getattr(approved, "approved_by_id") == approver.id
+            assert approved.approved_by_id == approver.id
             assert approved.approved_by is not None
             assert approved.approved_by.id == approver.id
+            assert approved.created_id == database_base.LOCAL_USER_ID
+            assert approved.updated_id == database_base.LOCAL_USER_ID
+            assert approved.created_by.id == database_base.LOCAL_USER_ID
+            assert approved.updated_by.id == database_base.LOCAL_USER_ID
 
         # Verify required relations through actual persistence.
         async with database.session() as session:
-            session.add(UserRoleItem())
+            session.add(UserRoleItem())  # ty: ignore[missing-argument]
 
             # Required user relations remain enforced by the database.
             with pytest.raises(IntegrityError, match="NOT NULL constraint failed: test_user_role_items.owner_id"):
-                await session.commit()
+                with audit.actor(database_base.LOCAL_USER_ID):
+                    await session.commit()
             await session.rollback()
     finally:
         # Release each local resource even if another cleanup step fails.

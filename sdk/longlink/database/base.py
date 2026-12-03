@@ -13,13 +13,12 @@ from sqlalchemy.dialects import sqlite, postgresql
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from longlink.database.users import User
 from longlink.utils.settings import Envs
-from longlink.database.relations import Model
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 LOCAL_USER_ID = UUID("00000000-0000-0000-0000-000000000001")
 
 
-class Audit(Model):
+class Audit(SQLModel):
     """Base SQLModel for Solution tables that track Platform users."""
 
     model_config = SQLModelConfig(ignored_types=(declared_attr,))

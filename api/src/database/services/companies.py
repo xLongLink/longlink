@@ -1,4 +1,5 @@
 from fastapi import HTTPException
+from longlink import CompanyDB
 from sqlmodel import col
 from sqlalchemy import or_, func, select
 from sqlalchemy.orm import defer
@@ -6,7 +7,6 @@ from collections.abc import Sequence
 from src.database.types import attr
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.database.models.companies import CompanyDB
 
 
 async def fetch(session: AsyncSession, pagination: Pagination, query: str | None) -> tuple[Sequence[CompanyDB], int]:

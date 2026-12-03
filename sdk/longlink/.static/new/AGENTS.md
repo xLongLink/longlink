@@ -1,8 +1,10 @@
 <!-- LONGLINK:START -->
+
 LongLink v<version>
 CLI: run every command as `uv run longlink <cmd>` (shown below as `longlink ...`).
 
 PRINCIPLES:
+
 - KISS: Choose the simplest correct implementation.
 - SRP / Separation of concerns: Keep responsibilities focused and ownership clear.
 - High cohesion / Low coupling: Keep related behavior together and reduce unnecessary dependencies.
@@ -10,6 +12,7 @@ PRINCIPLES:
 - DRY: Avoid duplicated knowledge or business rules. AVOID abstractions that only remove superficial code similarity.
 
 STRUCTURE:
+
 ```t
 ├── src/
 │   ├── assets/       # Repository static assets (JSON, files, loogs, ...)
@@ -25,14 +28,15 @@ STRUCTURE:
 ```
 
 RULES:
+
 - USE `ctx.database` to access the database session.
 - USE `ctx.storage` to access the storage filesystem.
 - USE `longlink.Audit` for Platform-user attribution.
-- USE `UserRelationship()` to save users into a table.
 - USE `ctx.user` to access the current user informations
 - DO run formatting, linting, type checking, and relevant existing tests.
 
 SERVICES AND UTILS:
+
 - USE `src/services/` for business logic and integrations, with one module per domain or service (`tasks.py`, `mail.py`, `s3.py`).
 - USE `src/utils/` for generic reusable helpers (`dates.py`); AVOID business logic, integrations, and catch-all modules.
 - REUSE existing modules; keep single-use logic with its caller unless extraction improves clarity.
@@ -40,6 +44,7 @@ SERVICES AND UTILS:
 - KEEP services and utilities independent of routes and views, with explicit inputs; PREFER functions unless state or resource lifecycles require classes.
 
 PYTHON:
+
 - AVOID renaming imports.
 - DO use clear domain names.
 - DO FOLLOW the zen of python.
@@ -62,6 +67,7 @@ PYTHON:
 - DO store asynchronous query results in a named variable before calling `.all()`, `.one_or_none()`.
 
 TESTING:
+
 - DO use Arrange, Act, and Assert sections.
 - DO mock external boundaries, not business logic.
 - DO use `longlink.testclient.TestClient` for route tests.
@@ -70,6 +76,7 @@ TESTING:
 - Where practical, PREFER real implementations and explicit dependency boundaries to mocks or global runtime-state changes.
 
 VIEWS:
+
 - PREFER explicit async/await.
 - DO add JSDoc to JavaScript functions.
 - MINIMIZE comment to the bare minimun.
@@ -79,9 +86,9 @@ VIEWS:
 - DO extract components only for meaningful UI boundaries.
 - AVOID unnecessary UI microcopy or decorative text elements.
 - Each view IDEALLY have one scope and one primary presentation
-  - Table view: one table for one dataset.
-  - Menu view: one menu for related options or sections.
-  - Card view: one card-based presentation for one scope.
+    - Table view: one table for one dataset.
+    - Menu view: one menu for related options or sections.
+    - Card view: one card-based presentation for one scope.
 - USE the exposed LongLink View components for layout and presentation. Use native HTML for semantics such as forms. Keep custom components for functionality unavailable through the exposed API.
 - AVOID duplicated derived state and effects that do not synchronize with external systems.
 - DON'T add standalone explanatory, onboarding, or empty-state sentences around the primary content.
@@ -89,10 +96,12 @@ VIEWS:
 - FOLLOW a prop-driven component philosophy: configure layout, alignment, spacing, and styling through component props rather than utility classes or custom CSS. Exposed components do not accept `className` or `style`; preserve their default styling.
 
 DOCS:
+
 - USE `longlink migrate` to generate migrations
 - USE `longlink docs --help` to lists documentation commands:
 - USE `longlink docs group <name>` to browse a component group
 - USE `longlink docs build "<idea>"` for implementation outline and relevant APIs
 - USE `longlink docs search "<query>"` to find supported components and runtime APIs
 - USE `longlink docs component <Name>` to get props, runtime members, and usage guidance
+
 <!-- LONGLINK:END -->
