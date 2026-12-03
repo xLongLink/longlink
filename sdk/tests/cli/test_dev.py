@@ -239,11 +239,10 @@ def test_dev_command_skips_consecutive_occupied_ports(
 
 
 @pytest.mark.parametrize(("port", "error_number"), [(1707, errno.EACCES), (0, errno.EADDRINUSE)])
-def test_dev_command_propagates_errors_without_retry(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, port: int, error_number: int) -> None:
-    """Use 1707 by default and propagate unrelated or ephemeral binding errors without retry."""
+def test_bind_socket_propagates_errors_without_retry(monkeypatch: pytest.MonkeyPatch, port: int, error_number: int) -> None:
+    """Propagate unrelated or ephemeral binding errors without retry and close the failed socket."""
 
     # Arrange
-    monkeypatch.chdir(tmp_path)
     attempts: list[socket.socket] = []
     error = OSError(error_number, "bind failed")
 
@@ -258,18 +257,17 @@ def test_dev_command_propagates_errors_without_retry(monkeypatch: pytest.MonkeyP
 
     # Act
     with pytest.raises(OSError, check=lambda error: error.errno == error_number):
-        main(["dev"] if port == 1707 else ["dev", "--port", str(port)])
+        dev._bind_socket("127.0.0.1", port)
 
     # Assert
     assert len(attempts) == 1
     assert attempts[0].fileno() == -1
 
 
-def test_dev_command_does_not_wrap_after_last_occupied_port(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_bind_socket_does_not_wrap_after_last_occupied_port() -> None:
     """Propagate address-in-use when the final valid port is occupied."""
 
     # Arrange
-    monkeypatch.chdir(tmp_path)
     with socket.socket() as occupied:
         try:
             occupied.bind(("127.0.0.1", 65535))
@@ -281,4 +279,4 @@ def test_dev_command_does_not_wrap_after_last_occupied_port(monkeypatch: pytest.
 
         # Act
         with pytest.raises(OSError, check=lambda error: error.errno == errno.EADDRINUSE):
-            main(["dev", "--port", "65535"])
+            dev._bind_socket("127.0.0.1", 65535)

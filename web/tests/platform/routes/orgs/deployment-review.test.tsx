@@ -5,8 +5,8 @@ import { withMounted } from '../../../render';
 import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vite-plus/test';
+import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
-import { QueryClient, QueryClientProvider, QueryObserver } from '@tanstack/react-query';
 
 const solutionId = '00000000-0000-4000-8000-000000000002';
 
@@ -60,13 +60,11 @@ describe('DeploymentReview', () => {
 
         try {
             await withMounted(
-                <QueryClientProvider client={client}>
-                    <DeploymentReview
-                        item={{ id: solutionId, name: 'Sample' }}
-                        organizationId="organization"
-                        onClose={onClose}
-                    />
-                </QueryClientProvider>,
+                <DeploymentReview
+                    item={{ id: solutionId, name: 'Sample' }}
+                    organizationId="organization"
+                    onClose={onClose}
+                />,
                 async () => {
                     await act(async () => vi.waitFor(() => button('Next')));
 
@@ -92,12 +90,13 @@ describe('DeploymentReview', () => {
                     // Assert
                     await vi.waitFor(() => expect(onClose).toHaveBeenCalledOnce());
                     expect(client.getQueryData(['api', path])).toEqual([{ id: solutionId }]);
-                }
+                },
+                '/',
+                client
             );
         } finally {
             finishRefresh();
             unsubscribe();
-            client.clear();
             transport.mockRestore();
         }
     });

@@ -12,9 +12,9 @@ import userEvent from '@testing-library/user-event';
 import Settings from '@/platform/routes/orgs/settings';
 import Organization from '@/platform/layouts/organization';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { onlineManager, QueryClient } from '@tanstack/react-query';
 import { membership, user, TestAccountProvider } from '../../render';
 import OrganizationAccess from '@/platform/layouts/organization-access';
-import { onlineManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 type OrganizationMemberAccessResponse = z.output<typeof schemas.zOrganizationMemberAccessResponse>;
 
@@ -60,32 +60,27 @@ async function withOrganizationSettings(
     client.setQueryData(['api', `${base}/invitations`], []);
     client.setQueryData(['api', '/api/v1/me/organizations'], [access]);
 
-    try {
-        await withMounted(
-            <QueryClientProvider client={client}>
-                <ApiErrorContext value={(error) => errors.push(error)}>
-                    <TestAccountProvider>
-                        <ApiBoundary>
-                            <AccountRole />
-                        </ApiBoundary>
-                        <Routes>
-                            <Route path="/user/organizations" element={<h1>Organizations overview</h1>} />
-                            <Route element={<OrganizationAccess />}>
-                                <Route element={<Organization />}>
-                                    <Route path="/orgs/:organization/settings" element={<Settings />} />
-                                </Route>
-                            </Route>
-                        </Routes>
-                    </TestAccountProvider>
-                </ApiErrorContext>
-            </QueryClientProvider>,
-            async (output) => check(output, client),
-            `/orgs/${access.organization.id}/settings${search}#${fragment}`
-        );
-        expect(errors).toEqual(expectedErrors);
-    } finally {
-        client.clear();
-    }
+    await withMounted(
+        <ApiErrorContext value={(error) => errors.push(error)}>
+            <TestAccountProvider>
+                <ApiBoundary>
+                    <AccountRole />
+                </ApiBoundary>
+                <Routes>
+                    <Route path="/user/organizations" element={<h1>Organizations overview</h1>} />
+                    <Route element={<OrganizationAccess />}>
+                        <Route element={<Organization />}>
+                            <Route path="/orgs/:organization/settings" element={<Settings />} />
+                        </Route>
+                    </Route>
+                </Routes>
+            </TestAccountProvider>
+        </ApiErrorContext>,
+        async (output) => check(output, client),
+        `/orgs/${access.organization.id}/settings${search}#${fragment}`,
+        client
+    );
+    expect(errors).toEqual(expectedErrors);
 }
 
 /** Chooses a member action through its row menu rather than invoking callbacks directly. */

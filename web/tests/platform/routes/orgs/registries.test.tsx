@@ -8,8 +8,8 @@ import { ApiErrorContext } from '@/lib/errors';
 import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import Registries from '@/platform/routes/orgs/registries';
+import { QueryCache, QueryClient } from '@tanstack/react-query';
 import { zRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 it('shows connection identity without maintenance actions for readers', () => {
     // Arrange
@@ -83,13 +83,11 @@ it('preserves a replacement credential draft when an earlier registry save compl
 
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <ApiErrorContext value={(error) => errors.push(error)}>
-                    <ApiBoundary>
-                        <Registries base="/api/v1/organizations/acme" canMaintain />
-                    </ApiBoundary>
-                </ApiErrorContext>
-            </QueryClientProvider>,
+            <ApiErrorContext value={(error) => errors.push(error)}>
+                <ApiBoundary>
+                    <Registries base="/api/v1/organizations/acme" canMaintain />
+                </ApiBoundary>
+            </ApiErrorContext>,
             async (output) => {
                 const events = userEvent.setup();
 
@@ -174,13 +172,14 @@ it('preserves a replacement credential draft when an earlier registry save compl
                     await act(async () => finishSave(new Response(null, { status: 204 })));
                     await act(async () => finishRefresh(Response.json([connection])));
                 }
-            }
+            },
+            '/',
+            client
         );
         expect(errors).toEqual([]);
     } finally {
         finishSave(new Response(null, { status: 204 }));
         finishRefresh(Response.json([connection]));
-        client.clear();
         transport.mockRestore();
     }
 });

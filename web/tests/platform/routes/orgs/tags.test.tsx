@@ -6,10 +6,10 @@ import { useApi } from '@/lib/hooks/use-api';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
 import { it, expect, vi } from 'vite-plus/test';
+import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import TabsSection from '@/platform/routes/orgs/tags';
 import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SolutionTags } from '@/platform/routes/orgs/dialogs/solution-tags';
 import { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 
@@ -59,15 +59,13 @@ it.each([
 
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <ApiErrorContext
-                    value={(error) => {
-                        throw error;
-                    }}
-                >
-                    <SharedTabs base={base} />
-                </ApiErrorContext>
-            </QueryClientProvider>,
+            <ApiErrorContext
+                value={(error) => {
+                    throw error;
+                }}
+            >
+                <SharedTabs base={base} />
+            </ApiErrorContext>,
             async (output) => {
                 /** Opens a real row menu and returns its requested action. */
                 async function action(name: string, label: string) {
@@ -121,12 +119,13 @@ it.each([
                 ]);
                 const newFirstUp = await action('Operations', 'Move Up');
                 expect(newFirstUp.getAttribute('aria-disabled')).toBe('true');
-            }
+            },
+            '/',
+            client
         );
     } finally {
         finishRefresh(Response.json(tags));
         transport.mockRestore();
-        client.clear();
     }
 });
 

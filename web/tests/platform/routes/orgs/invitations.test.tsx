@@ -4,10 +4,10 @@ import { act } from 'react';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
 import { it, expect, vi } from 'vite-plus/test';
+import { QueryClient } from '@tanstack/react-query';
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import InvitationsSection from '@/platform/routes/orgs/invitations';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 it('reports a failed post-revocation refresh without trapping the list busy and recovers on the next refresh', async () => {
     // Arrange
@@ -174,11 +174,9 @@ it('guards revocation through deletion and refresh, reports failure, and permits
 
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <ApiErrorContext value={reportError}>
-                    <InvitationsSection base={base} role="owner" />
-                </ApiErrorContext>
-            </QueryClientProvider>,
+            <ApiErrorContext value={reportError}>
+                <InvitationsSection base={base} role="owner" />
+            </ApiErrorContext>,
             async (output) => {
                 const buttons = Array.from(output.querySelectorAll('button')).filter(
                     (button) => button.textContent === 'Revoke'
@@ -239,13 +237,14 @@ it('guards revocation through deletion and refresh, reports failure, and permits
                 expect(second.hasAttribute('aria-busy')).toBe(false);
                 expect(output.querySelector('[role="status"]')?.textContent).toBe('');
                 expect(reportError).toHaveBeenCalledOnce();
-            }
+            },
+            '/',
+            client
         );
     } finally {
         failDelete(Response.json({ detail: 'Cannot revoke' }, { status: 503 }));
         finishDelete(new Response(null, { status: 204 }));
         finishRefresh(Response.json([]));
         transport.mockRestore();
-        client.clear();
     }
 });

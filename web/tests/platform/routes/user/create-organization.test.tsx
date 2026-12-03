@@ -5,8 +5,8 @@ import { withMounted } from '../../../render';
 import { it, expect, vi } from 'vite-plus/test';
 import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
+import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
-import { QueryClient, QueryClientProvider, QueryObserver } from '@tanstack/react-query';
 
 it('validates and retries organization creation without losing the name', async () => {
     // Arrange
@@ -85,9 +85,7 @@ it('keeps submission pending until the request and memberships refresh finish', 
 
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <CreateOrganization onClose={close} />
-            </QueryClientProvider>,
+            <CreateOrganization onClose={close} />,
             async () => {
                 const dialog = document.querySelector('[role="dialog"]');
                 const input = dialog?.querySelector<HTMLInputElement>('input[name="name"]');
@@ -122,13 +120,14 @@ it('keeps submission pending until the request and memberships refresh finish', 
                 await vi.waitFor(() => expect(fieldset.disabled).toBe(false));
                 expect(close).toHaveBeenCalledOnce();
                 expect(client.getQueryData(['api', path])).toEqual([{ id: 'created' }]);
-            }
+            },
+            '/',
+            client
         );
     } finally {
         finishRequest(new Response(null, { status: 204 }));
         finishRefresh(Response.json([]));
         unsubscribe();
-        client.clear();
         transport.mockRestore();
     }
 });

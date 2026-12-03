@@ -4,9 +4,9 @@ import { act } from 'react';
 import { withMounted } from '../../render';
 import { ApiErrorContext } from '@/lib/errors';
 import { it, expect, vi } from 'vite-plus/test';
+import { QueryClient } from '@tanstack/react-query';
 import { TestAccountProvider } from '../../platform/render';
 import { zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useUpdateUser, useAuthenticatedUser } from '@/platform/hooks/use-user';
 
 const userKey = ['api', '/api/v1/me'];
@@ -94,66 +94,72 @@ it('serializes independent account controls and publishes canonical responses be
 
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <ApiErrorContext value={() => undefined}>
-                    <AccountControls />
-                </ApiErrorContext>
-            </QueryClientProvider>,
+            <ApiErrorContext value={() => undefined}>
+                <AccountControls />
+            </ApiErrorContext>,
             async (output) => {
-                // Act
-                await act(async () => output.querySelector<HTMLButtonElement>('button[name="profile"]')?.click());
-                await vi.waitFor(() => expect(requests).toHaveLength(1));
-                await act(async () => output.querySelector<HTMLButtonElement>('button[name="appearance"]')?.click());
+                try {
+                    // Act
+                    await act(async () => output.querySelector<HTMLButtonElement>('button[name="profile"]')?.click());
+                    await vi.waitFor(() => expect(requests).toHaveLength(1));
+                    await act(async () =>
+                        output.querySelector<HTMLButtonElement>('button[name="appearance"]')?.click()
+                    );
 
-                // Assert
-                await vi.waitFor(() =>
-                    expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe('pending:queued')
-                );
-                expect(requests).toHaveLength(1);
-                expect(await requests[0]?.clone().json()).toEqual({ name: 'Updated Owner' });
-                expect(client.getQueryData(userKey)).toEqual(user);
-                expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(user));
-                expect(snapshots).toEqual([]);
+                    // Assert
+                    await vi.waitFor(() =>
+                        expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe(
+                            'pending:queued'
+                        )
+                    );
+                    expect(requests).toHaveLength(1);
+                    expect(await requests[0]?.clone().json()).toEqual({ name: 'Updated Owner' });
+                    expect(client.getQueryData(userKey)).toEqual(user);
+                    expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(user));
+                    expect(snapshots).toEqual([]);
 
-                // Act
-                await act(async () => nameResponse.resolve(Response.json(canonicalName)));
-                await vi.waitFor(() => expect(requests).toHaveLength(2));
+                    // Act
+                    await act(async () => nameResponse.resolve(Response.json(canonicalName)));
+                    await vi.waitFor(() => expect(requests).toHaveLength(2));
 
-                // Assert
-                expect(await requests[1]?.clone().json()).toEqual({ theme: 'dark' });
-                expect(snapshots).toEqual([canonicalName, preview]);
-                expect(client.getQueryData(userKey)).toEqual(preview);
-                await vi.waitFor(() =>
-                    expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(preview))
-                );
+                    // Assert
+                    expect(await requests[1]?.clone().json()).toEqual({ theme: 'dark' });
+                    expect(snapshots).toEqual([canonicalName, preview]);
+                    expect(client.getQueryData(userKey)).toEqual(preview);
+                    await vi.waitFor(() =>
+                        expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(
+                            JSON.stringify(preview)
+                        )
+                    );
 
-                // Act
-                await act(async () => appearanceResponse.resolve(Response.json(canonicalAppearance)));
+                    // Act
+                    await act(async () => appearanceResponse.resolve(Response.json(canonicalAppearance)));
 
-                // Assert
-                await vi.waitFor(() =>
-                    expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe('success:active')
-                );
-                expect(client.isMutating()).toBe(0);
-                expect(requests).toHaveLength(2);
-                expect(snapshots).toEqual([canonicalName, preview, canonicalAppearance]);
-                expect(client.getQueryData(userKey)).toEqual(canonicalAppearance);
-                expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(
-                    JSON.stringify(canonicalAppearance)
-                );
-            }
+                    // Assert
+                    await vi.waitFor(() =>
+                        expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe(
+                            'success:active'
+                        )
+                    );
+                    expect(client.isMutating()).toBe(0);
+                    expect(requests).toHaveLength(2);
+                    expect(snapshots).toEqual([canonicalName, preview, canonicalAppearance]);
+                    expect(client.getQueryData(userKey)).toEqual(canonicalAppearance);
+                    expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(
+                        JSON.stringify(canonicalAppearance)
+                    );
+                } finally {
+                    nameResponse.resolve(Response.json(user));
+                    appearanceResponse.resolve(Response.json(user));
+                    await vi.waitFor(() => expect(client.isMutating()).toBe(0));
+                }
+            },
+            '/',
+            client
         );
     } finally {
-        nameResponse.resolve(Response.json(user));
-        appearanceResponse.resolve(Response.json(user));
-
-        try {
-            await vi.waitFor(() => expect(client.isMutating()).toBe(0));
-        } finally {
-            unsubscribe();
-            client.clear();
-            transport.mockRestore();
-        }
+        unsubscribe();
+        transport.mockRestore();
     }
 });
 
@@ -184,47 +190,51 @@ it.each([
 
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <ApiErrorContext value={() => undefined}>
-                    <AccountControls />
-                </ApiErrorContext>
-            </QueryClientProvider>,
+            <ApiErrorContext value={() => undefined}>
+                <AccountControls />
+            </ApiErrorContext>,
             async (output) => {
-                // Act
-                await act(async () => output.querySelector<HTMLButtonElement>('button[name="appearance"]')?.click());
-                await vi.waitFor(() => expect(requests).toHaveLength(1));
+                try {
+                    // Act
+                    await act(async () =>
+                        output.querySelector<HTMLButtonElement>('button[name="appearance"]')?.click()
+                    );
+                    await vi.waitFor(() => expect(requests).toHaveLength(1));
 
-                // Assert
-                const preview = { ...user, theme: 'dark' };
-                expect(client.getQueryData(userKey)).toEqual(preview);
-                await vi.waitFor(() =>
-                    expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(preview))
-                );
+                    // Assert
+                    const preview = { ...user, theme: 'dark' };
+                    expect(client.getQueryData(userKey)).toEqual(preview);
+                    await vi.waitFor(() =>
+                        expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(
+                            JSON.stringify(preview)
+                        )
+                    );
 
-                // Act
-                await act(async () => {
-                    if (refresh) client.setQueryData(userKey, refresh);
-                    response.resolve(Response.json({ detail: 'Appearance could not be saved' }, { status: 500 }));
-                });
+                    // Act
+                    await act(async () => {
+                        if (refresh) client.setQueryData(userKey, refresh);
+                        response.resolve(Response.json({ detail: 'Appearance could not be saved' }, { status: 500 }));
+                    });
 
-                // Assert
-                await vi.waitFor(() =>
-                    expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe('error:active')
-                );
-                expect(client.isMutating()).toBe(0);
-                expect(requests).toHaveLength(1);
-                expect(client.getQueryData(userKey)).toEqual(expected);
-                expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(expected));
-            }
+                    // Assert
+                    await vi.waitFor(() =>
+                        expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe(
+                            'error:active'
+                        )
+                    );
+                    expect(client.isMutating()).toBe(0);
+                    expect(requests).toHaveLength(1);
+                    expect(client.getQueryData(userKey)).toEqual(expected);
+                    expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(expected));
+                } finally {
+                    response.resolve(Response.json(user));
+                    await vi.waitFor(() => expect(client.isMutating()).toBe(0));
+                }
+            },
+            '/',
+            client
         );
     } finally {
-        response.resolve(Response.json(user));
-
-        try {
-            await vi.waitFor(() => expect(client.isMutating()).toBe(0));
-        } finally {
-            client.clear();
-            transport.mockRestore();
-        }
+        transport.mockRestore();
     }
 });

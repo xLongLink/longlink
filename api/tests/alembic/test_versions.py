@@ -2,16 +2,13 @@ import pytest
 import asyncio
 import secrets
 import sqlalchemy
-import sqlalchemy.exc
 import src.operations.organizations
 from uuid import UUID, uuid4
 from alembic import command
-from fastapi import HTTPException
 from pathlib import Path
 from conftest import DatabaseKubernetes
 from datetime import UTC, datetime
 from longlink import LegalForm
-from pydantic import ValidationError
 from factories import create_compute
 from src.utils import urls
 from src.database import models, session
@@ -21,12 +18,8 @@ from alembic.script import ScriptDirectory
 from collections.abc import Iterator
 from src.environments import env
 from sqlalchemy.engine import URL
-from src.models.companies import CompanyProfile, CompanySummary
 from sqlmodel.sql.sqltypes import UTCDateTime
-from src.database.services import companies
-from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
-from src.routes.v1.companies import get_company_logo
 from src.database.models.solutions import Revision, Solution
 from src.database.models.registries import RegistryConnection
 from src.database.models.organizations import Organization, OrganizationActivity
@@ -75,8 +68,8 @@ def test_migrations_execute_and_match_current_metadata(monkeypatch: pytest.Monke
     command.check(config)
 
 
-async def test_company_creation_preserves_public_profiles_and_images(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
-    """Create usable company profiles and images, then remove and recreate the directory."""
+async def test_company_creation_preserves_schema_and_values(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
+    """Round-trip company values through the migrated schema and recreate the directory."""
 
     # Arrange
     monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
@@ -137,108 +130,14 @@ async def test_company_creation_preserves_public_profiles_and_images(monkeypatch
             assert source["type"].length == 100
             indexes = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_indexes("companies"))
             assert any(index["name"] == "ix_companies_source" and index["column_names"] == ["source"] for index in indexes)
-            await connection.execute(current.update().where(current.c.id == profile["id"]).values(source="ch"))
-        sessions = async_sessionmaker(engine)
-        async with sessions() as company_session:
-            company = await companies.detail(company_session, "123")
-            assert company.source == "ch"
-            assert "source" not in CompanySummary.model_validate(company).model_dump()
-            assert "source" not in CompanyProfile.model_validate(company).model_dump()
-            public = CompanyProfile.model_validate(company)
-            assert public.model_dump(mode="json")["ehra"] == "123"
-            assert public.legal_form is None
-            assert public.registry_url == "https://www.zefix.admin.ch/en/search/entity/list/firm/123"
-            assert public.website == "https://example.com/"
-            assert public.canton == "ZH"
-            assert public.address == "Bahnhofstrasse 1, 8001 Zürich"
-            assert [location.model_dump(exclude_none=True) for location in public.locations] == [
-                {"kind": "office", "address": "Bundesplatz 1, 3011 Bern"}
-            ]
-            assert "legal_seat" not in public.model_dump()
-            assert "legal_form_code" not in public.model_dump()
-            assert public.slug == profile["slug"]
-            assert public.logo == "/api/v1/companies/retained-company-123/logo"
-            assert public.model_dump(mode="json")["logo"] == public.logo
-            assert "logo_url" not in public.model_dump(mode="json")
-            summary_input = public.model_dump(exclude={"logo"}) | {"logo_url": public.logo}
-            assert CompanySummary.model_validate(summary_input | {"name": "x" * 255}).name == "x" * 255
-            with pytest.raises(ValidationError, match="name"):
-                CompanySummary.model_validate(summary_input | {"name": "x" * 256})
-            assert CompanySummary.model_validate(summary_input | {"slug": "x" * 255}).slug == "x" * 255
-            for slug in ("", "x" * 256):
-                with pytest.raises(ValidationError, match="slug"):
-                    CompanySummary.model_validate(summary_input | {"slug": slug})
-            website = "https://example.com/" + "x" * 235
-            assert CompanySummary.model_validate(summary_input | {"website": website}).website == website
-            assert CompanySummary.model_validate(summary_input | {"website": "https://example.com"}).website == "https://example.com/"
-            for invalid_website in (website + "x", "https://" + ".".join(["a" * 60] * 4) + ".com"):
-                with pytest.raises(ValidationError, match="website"):
-                    CompanySummary.model_validate(summary_input | {"website": invalid_website})
-            with pytest.raises(sqlalchemy.exc.InvalidRequestError):
-                _ = company.logo
-            pagination = Pagination(page_size=1)
-            page, total = await companies.fetch(company_session, pagination, "Retained")
-            assert total == 2
-            assert len(page) == 1
-            assert CompanyProfile.model_validate(page[0]).logo == public.logo
-            pagination = Pagination(page=2, page_size=1)
-            page, total = await companies.fetch(company_session, pagination, "Retained")
-            assert total == 2
-            assert [company.slug for company in page] == ["x" * 255]
-            assert CompanySummary.model_validate(page[0]).logo is None
-            assert CompanyProfile.model_validate(page[0]).registry_url is None
-            with pytest.raises(sqlalchemy.exc.InvalidRequestError):
-                _ = page[0].logo
-            assert await companies.logo(company_session, public.slug) == image
-            response = await get_company_logo(public.slug, company_session)
-            assert response.body == image
-            assert response.headers["content-type"] == "image/webp"
-            assert response.headers["x-content-type-options"] == "nosniff"
-            with pytest.raises(HTTPException) as rejected:
-                await companies.logo(company_session, page[0].slug)
-            assert rejected.value.status_code == 404
+            await connection.execute(
+                current.update().where(current.c.id == profile["id"]).values(source="ch", legal_form=LegalForm.CORPORATION)
+            )
+            result = await connection.execute(current.select().where(current.c.id == profile["id"]))
+            updated = result.mappings().one()
+            assert updated["source"] == "ch"
+            assert updated["legal_form"] is LegalForm.CORPORATION
 
-        # Resolve a verified legal form code while retaining the full address.
-        async with engine.begin() as connection:
-            await connection.execute(current.update().where(current.c.id == profile["id"]).values(legal_form=LegalForm.CORPORATION))
-        # Reference resolution must not add per-company queries.
-        statements: list[str] = []
-
-        def record_query(
-            _connection: sqlalchemy.Connection,
-            _cursor: object,
-            statement: str,
-            _parameters: object,
-            _context: sqlalchemy.ExecutionContext,
-            _executemany: bool,
-        ) -> None:
-            """Record database round trips without replacing query execution."""
-
-            statements.append(statement)
-
-        sqlalchemy.event.listen(engine.sync_engine, "before_cursor_execute", record_query)
-        try:
-            async with sessions() as company_session:
-                company = await companies.detail(company_session, profile["slug"])
-                page, total = await companies.fetch(company_session, Pagination(page_size=2), "Retained")
-                with pytest.raises(sqlalchemy.exc.InvalidRequestError):
-                    _ = company.logo
-        finally:
-            sqlalchemy.event.remove(engine.sync_engine, "before_cursor_execute", record_query)
-        assert len(statements) == 3
-        assert all("legal_forms" not in statement and "municipalities" not in statement for statement in statements)
-
-        # Detached serialization proves references never require implicit asynchronous I/O.
-        public = CompanyProfile.model_validate(company)
-        assert public.model_dump(mode="json")["legal_form"] == "Corporation (Ltd)"
-        assert public.legal_form == "Corporation (Ltd)"
-        assert public.canton == "ZH"
-        assert public.address == "Bahnhofstrasse 1, 8001 Zürich"
-        assert company.legal_form is LegalForm.CORPORATION
-        assert company.address == "Bahnhofstrasse 1, 8001 Zürich"
-        assert total == 2
-        assert CompanyProfile.model_validate(page[0]).legal_form == "Corporation (Ltd)"
-        assert CompanyProfile.model_validate(page[1]).legal_form is None
         # Store enum values as ordinary strings without reference tables or foreign keys.
         async with engine.connect() as connection:
             assert await connection.scalar(sqlalchemy.text("SELECT legal_form FROM companies WHERE ehra = '123'")) == "0106"

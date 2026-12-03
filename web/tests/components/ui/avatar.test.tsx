@@ -92,7 +92,10 @@ it('defers artwork until failure, uses the latest profile, and retries a newly s
 
             // Assert
             expect(serialize).toHaveBeenCalledOnce();
-            expect(output.querySelector('img')?.getAttribute('src')).toMatch(/^data:image\/svg\+xml[;,]/);
+            const fallbackSrc = image?.getAttribute('src');
+            await withMounted(<Avatar name="ACME Ink" shape="rounded" />, async (fallback) => {
+                expect(fallbackSrc).toBe(fallback.querySelector('img')?.getAttribute('src'));
+            });
             expect(root?.getAttribute('aria-label')).toBe('ACME Ink');
             expect(output.querySelector('img')).toBe(image);
             await act(async () => buttons[1]?.click());

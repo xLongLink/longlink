@@ -5,9 +5,9 @@ import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
 import { it, expect, vi } from 'vite-plus/test';
 import Usage from '@/platform/routes/orgs/usage';
+import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 it('edits independent pools atomically, validates steps, and preserves failed edits for retry', async () => {
     // Arrange
@@ -60,11 +60,9 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
 
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <ApiErrorContext value={reportError}>
-                    <Usage base={base} canManage />
-                </ApiErrorContext>
-            </QueryClientProvider>,
+            <ApiErrorContext value={reportError}>
+                <Usage base={base} canManage />
+            </ApiErrorContext>,
             async (output) => {
                 const cards = Array.from(output.querySelectorAll('[data-slot="card"]'));
                 const compute = cards.find((card) => card.textContent?.includes('Compute'));
@@ -212,11 +210,12 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
                     database_ram_bytes: 2147483648,
                     database_storage_bytes: 21474836480
                 });
-            }
+            },
+            '/',
+            client
         );
     } finally {
         transport.mockRestore();
-        client.clear();
     }
 });
 
@@ -249,11 +248,9 @@ it('keeps database editing available with failed metrics and cancels without sav
     });
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <ApiErrorContext value={() => {}}>
-                    <Usage base={base} canManage />
-                </ApiErrorContext>
-            </QueryClientProvider>,
+            <ApiErrorContext value={() => {}}>
+                <Usage base={base} canManage />
+            </ApiErrorContext>,
             async (output) => {
                 await vi.waitFor(() => expect(output.textContent).toContain('Database usage unavailable.'));
                 const edit = Array.from(output.querySelectorAll('button')).find(
@@ -292,10 +289,11 @@ it('keeps database editing available with failed metrics and cancels without sav
                 expect(document.querySelector('[role="dialog"]')).toBeNull();
                 expect(patches).not.toHaveBeenCalled();
                 expect(client.getQueryData(['api', `${base}/usage`])).toEqual(usage);
-            }
+            },
+            '/',
+            client
         );
     } finally {
         transport.mockRestore();
-        client.clear();
     }
 });
