@@ -1,14 +1,13 @@
 import { Plug } from 'lucide-react';
-import { useApiError } from '@/lib/errors';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
 import { OpenAI } from '@/components/svg/openai';
 import { Button } from '@/components/shadcn/button';
 import { useNotification } from '@/lib/notifications';
+import { useAction } from '@/platform/hooks/use-action';
 import { Link } from '@/components/longlink/action/link';
 import { Stack } from '@/components/longlink/layout/stack';
 import { Dialog } from '@/components/longlink/layout/dialog';
-import { useConfirmAction } from '@/lib/hooks/use-confirm-action';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 
 export function SolutionMcpDialog({ solutionId, onClose }: { solutionId: string; onClose: () => void }) {
@@ -36,8 +35,7 @@ export function SolutionMcpDialog({ solutionId, onClose }: { solutionId: string;
 
 function SolutionMcpUrl({ solutionId, onClose }: { solutionId: string; onClose: () => void }) {
     const showNotification = useNotification();
-    const reportError = useApiError();
-    const { isPending, run } = useConfirmAction();
+    const { isPending, run } = useAction();
 
     const [{ resource }] = useApi(
         `/.well-known/oauth-protected-resource/api/v1/solutions/${solutionId}/proxy/mcp`,
@@ -54,13 +52,9 @@ function SolutionMcpUrl({ solutionId, onClose }: { solutionId: string; onClose: 
                 onClick={() => {
                     // Start clipboard access within the user gesture and close only after success.
                     run(async () => {
-                        try {
-                            await navigator.clipboard.writeText(resource);
-                            showNotification('Copied');
-                            onClose();
-                        } catch (cause) {
-                            reportError(cause);
-                        }
+                        await navigator.clipboard.writeText(resource);
+                        showNotification('Copied');
+                        onClose();
                     });
                 }}
             >

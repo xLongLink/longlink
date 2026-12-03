@@ -19,7 +19,6 @@
         "cn": "^0.5.2",
         "es-module-shims": "^2.8.4",
         "es-toolkit": "^1.53.2",
-        "isbot": "^5",
         "ky": "^2.2.0",
         "lucide-react": "^1.73.0",
         "maplibre-gl": "^6",

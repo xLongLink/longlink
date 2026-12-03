@@ -30,15 +30,6 @@ type RegistrationCompleteValues = z.infer<typeof registrationCompleteSchema>;
 
 /** Verifies an emailed registration link before collecting account credentials. */
 export default function VerifyEmail() {
-    const navigate = useNavigate();
-    const queryClient = useQueryClient();
-    const { refetch } = useCurrentUser();
-
-    const form = useForm<RegistrationCompleteValues>({
-        defaultValues: { name: '', password: '' },
-        resolver: zodResolver(registrationCompleteSchema)
-    });
-
     const { verification, startVerification } = useVerification(
         REGISTRATION_TOKEN_KEY,
         async ({ signal, token: registrationToken }) =>
@@ -48,7 +39,51 @@ export default function VerifyEmail() {
                   )
                 : await api('/api/v1/auth/register/setup', { signal }).json(zEmailPayload)
     );
-    const verifiedEmail = verification?.status === 'verified' ? verification.data.email : null;
+
+    if (verification?.status === 'verified') {
+        return (
+            <RegistrationForm
+                email={verification.data.email}
+                onExpired={() => {
+                    void startVerification('');
+                }}
+            />
+        );
+    }
+
+    return (
+        <AuthLayout
+            title="Verify your email"
+            description={
+                verification?.status === 'error'
+                    ? 'Request a new registration link to continue.'
+                    : 'Verifying your email...'
+            }
+        >
+            <title>Verify Your Email | LongLink</title>
+            {verification?.status === 'error' ? (
+                <Stack gap={3}>
+                    <Link href="/auth/register" variant="primary">
+                        Request a new registration link
+                    </Link>
+                </Stack>
+            ) : (
+                <Button disabled aria-busy="true">
+                    Verifying your email...
+                </Button>
+            )}
+        </AuthLayout>
+    );
+}
+
+function RegistrationForm({ email, onExpired }: { email: string; onExpired: () => void }) {
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
+    const { refetch } = useCurrentUser();
+    const form = useForm<RegistrationCompleteValues>({
+        defaultValues: { name: '', password: '' },
+        resolver: zodResolver(registrationCompleteSchema)
+    });
 
     /** Creates the account and clears the previous session's cached data. */
     async function handleComplete(payload: RegistrationCompleteValues) {
@@ -61,7 +96,7 @@ export default function VerifyEmail() {
             if (cause.status === 409) form.setError('root.accountConflict', { type: 'conflict' });
 
             // Expired setup cookies require recovering or replacing the registration link.
-            if (cause.status === 400) void startVerification('');
+            if (cause.status === 400) onExpired();
 
             return;
         }
@@ -73,33 +108,14 @@ export default function VerifyEmail() {
     }
     const save = useSubmit(handleComplete, { onError: (error) => form.setError('root', { message: error.message }) });
 
-    const recoveryRegisterHref = verifiedEmail
-        ? `/auth/register?${new URLSearchParams({ email: verifiedEmail })}`
-        : '/auth/register';
+    const recoveryRegisterHref = `/auth/register?${new URLSearchParams({ email })}`;
 
-    let title: ReactNode = 'Verify your email';
+    let title: ReactNode;
     let description: string | null = 'Request a new registration link to continue.';
     let headingSize: 3 | undefined;
     let body: ReactNode;
 
-    // Invalid credentials require a replacement registration link.
-    if (verification?.status === 'error') {
-        body = (
-            <Stack gap={3}>
-                <Link href={recoveryRegisterHref} variant="primary">
-                    Request a new registration link
-                </Link>
-            </Stack>
-        );
-    } else if (verification?.status !== 'verified') {
-        // Wait for the server to authenticate the signed email claim.
-        description = 'Verifying your email...';
-        body = (
-            <Button disabled aria-busy="true">
-                Verifying your email...
-            </Button>
-        );
-    } else if (form.formState.errors.root?.accountConflict) {
+    if (form.formState.errors.root?.accountConflict) {
         // Account races cannot succeed by resubmitting the same form.
         title = 'Complete your account';
         body = (

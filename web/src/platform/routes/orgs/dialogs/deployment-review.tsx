@@ -1,10 +1,10 @@
 import type { z } from 'zod';
+import { useId } from 'react';
 import { api } from '@/lib/api';
 import { ArrowRight } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Input } from '@/components/shadcn/input';
 import { useSubmit } from '@/lib/hooks/use-submit';
-import { useEffect, useId, useState } from 'react';
 import { Checkbox } from '@/components/shadcn/checkbox';
 import { Text } from '@/components/longlink/display/text';
 import { Stack } from '@/components/longlink/layout/stack';
@@ -37,7 +37,6 @@ function imageDigest(image: string) {
 /** Owns fresh inspection, the deployment draft, and submission for one review attempt. */
 export default function DeploymentReview({ item, onSaved, onClose }: DeploymentReviewProps) {
     const formId = useId();
-    const [step, setStep] = useState(0);
 
     // Keep inspection attempt-local, cancel on unmount, and never refresh beneath an edited draft.
     const path = `/api/v1/solutions/${item.id}/update`;
@@ -86,23 +85,9 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
         }
     });
     const envs = useWatch({ control: form.control, name: 'envs' });
-    const requiredFieldPaths = (candidate?.metadata.environments ?? [])
-        .filter((environment) => environment.required)
-        .map((environment) => `envs.${environment.name}.value` as const);
     const missingRequired = (candidate?.metadata.environments ?? []).some((environment) =>
         isMissingRequired(environment, envs[environment.name])
     );
-    const environments = (candidate?.metadata.environments ?? []).filter((environment) =>
-        step === 1 ? environment.required : !environment.required
-    );
-
-    useEffect(() => {
-        if (step !== 1) return;
-        const invalid = candidate?.metadata.environments?.find(
-            (environment) => environment.required && form.getFieldState(`envs.${environment.name}.value`).error
-        );
-        if (invalid) form.setFocus(`envs.${invalid.name}.value`);
-    }, [step, candidate, form]);
 
     const hasChanges =
         candidate?.metadata.image !== candidate?.current_image || Object.keys(environmentEdits(envs)).length > 0;
@@ -118,13 +103,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
 
     const submit = useSubmit<void>(
         async () => {
-            if (step === 0) {
-                setStep(1);
-            } else if (step === 1) {
-                if (await form.trigger(requiredFieldPaths, { shouldFocus: true })) setStep(2);
-            } else {
-                await form.handleSubmit(updateSolution, () => setStep(1))();
-            }
+            await form.handleSubmit(updateSolution)();
         },
         { onError: () => form.setError('root', { message: 'Could not update the Solution. Please try again.' }) }
     );
@@ -160,27 +139,21 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                             noValidate
                             aria-busy={form.formState.isSubmitting}
                         >
-                            {step === 0 ? (
-                                <Stack direction="horizontal" align="center" gap={3} className="min-w-0">
-                                    <span className="min-w-0 flex-1 break-all text-center font-mono text-sm text-muted-foreground">
-                                        {candidate.current_version || imageDigest(candidate.current_image)}
-                                    </span>
-                                    <ArrowRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                                    <span className="min-w-0 flex-1 break-all text-center font-mono text-sm">
-                                        {candidate.metadata.version || imageDigest(candidate.metadata.image)}
-                                    </span>
-                                </Stack>
-                            ) : (
+                            <Stack direction="horizontal" align="center" gap={3} className="min-w-0">
+                                <span className="min-w-0 flex-1 break-all text-center font-mono text-sm text-muted-foreground">
+                                    {candidate.current_version || imageDigest(candidate.current_image)}
+                                </span>
+                                <ArrowRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                                <span className="min-w-0 flex-1 break-all text-center font-mono text-sm">
+                                    {candidate.metadata.version || imageDigest(candidate.metadata.image)}
+                                </span>
+                            </Stack>
+                            {!!candidate.metadata.environments?.length && (
                                 <fieldset
                                     disabled={form.formState.isSubmitting}
                                     className="flex min-w-0 flex-col gap-4 border-0 p-0"
                                 >
-                                    {environments.length === 0 && (
-                                        <Text as="p" size="sm" tone="muted">
-                                            No {step === 1 ? 'required' : 'optional'} environments.
-                                        </Text>
-                                    )}
-                                    {environments.map((environment) => {
+                                    {candidate.metadata.environments?.map((environment) => {
                                         // Resolve the configured secret and its local draft without exposing its value.
                                         const configured = candidate.configured_envs.includes(environment.name);
 
@@ -288,29 +261,17 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                         </form>
                     )}
                     <Stack direction="horizontal" align="center" justify="between" gap={2}>
-                        <Button
-                            type="button"
-                            variant="link"
-                            disabled={form.formState.isSubmitting}
-                            onClick={() => {
-                                if (candidate && step > 0) setStep(step - 1);
-                                else onClose();
-                            }}
-                        >
-                            {candidate && step > 0 ? 'Back' : 'Cancel'}
+                        <Button type="button" variant="link" disabled={form.formState.isSubmitting} onClick={onClose}>
+                            Cancel
                         </Button>
                         {candidate ? (
-                            <Stack direction="horizontal" align="center" gap={2}>
-                                <Button
-                                    type="submit"
-                                    form={formId}
-                                    disabled={
-                                        form.formState.isSubmitting || (step === 2 && (missingRequired || !hasChanges))
-                                    }
-                                >
-                                    {step === 2 ? 'Update solution' : 'Next'}
-                                </Button>
-                            </Stack>
+                            <Button
+                                type="submit"
+                                form={formId}
+                                disabled={form.formState.isSubmitting || missingRequired || !hasChanges}
+                            >
+                                Update solution
+                            </Button>
                         ) : (
                             !isPending && (
                                 <Button type="button" onClick={() => void refetch()}>

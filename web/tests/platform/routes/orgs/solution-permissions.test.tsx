@@ -3,10 +3,10 @@
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
 import { it, expect, vi } from 'vite-plus/test';
+import { act, useEffect, useState } from 'react';
 import userEvent from '@testing-library/user-event';
-import { act, Suspense, useEffect, useState } from 'react';
 import { useQueryClient, type QueryClient } from '@tanstack/react-query';
-import SolutionPermissions, { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
+import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
 
 function PermissionsHost() {
     const [open, setOpen] = useState(true);
@@ -241,18 +241,18 @@ it.each(['read', null])('discards a reverted role draft when the saved role is %
     try {
         await withMounted(
             <ApiErrorContext value={reportError}>
-                <Suspense fallback="Loading permissions">
-                    <SolutionPermissions organizationId="acme" solutionId="orders" onClose={close} />
-                </Suspense>
+                <SolutionPermissionsDialog organizationId="acme" solutionId="orders" onClose={close} />
             </ApiErrorContext>,
-            async (output) => {
+            async () => {
+                const dialog = document.querySelector('[role="dialog"]');
+                if (!dialog) throw new Error('Expected permissions dialog');
                 await vi.waitFor(() =>
-                    expect(output.querySelector('[aria-label="Role for Alex"]')?.textContent).toBe(
+                    expect(dialog.querySelector('[aria-label="Role for Alex"]')?.textContent).toBe(
                         savedRole ?? 'No access'
                     )
                 );
-                const trigger = output.querySelector<HTMLButtonElement>('[aria-label="Role for Alex"]');
-                const save = Array.from(output.querySelectorAll('button')).find(
+                const trigger = dialog.querySelector<HTMLButtonElement>('[aria-label="Role for Alex"]');
+                const save = Array.from(dialog.querySelectorAll('button')).find(
                     (button) => button.textContent === 'Save'
                 );
                 if (!trigger || !save) throw new Error('Expected permissions controls');
@@ -331,24 +331,24 @@ it('retains an explicit no-access draft after save failure and retries against t
     try {
         await withMounted(
             <ApiErrorContext value={reportError}>
-                <Suspense fallback="Loading permissions">
-                    <SolutionPermissions organizationId="acme" solutionId="orders" onClose={close} />
-                </Suspense>
+                <SolutionPermissionsDialog organizationId="acme" solutionId="orders" onClose={close} />
             </ApiErrorContext>,
-            async (output) => {
+            async () => {
+                const dialog = document.querySelector('[role="dialog"]');
+                if (!dialog) throw new Error('Expected permissions dialog');
                 await vi.waitFor(() =>
-                    expect(output.querySelector('button[aria-haspopup="listbox"]')?.textContent).toBe('read')
+                    expect(dialog.querySelector('button[aria-haspopup="listbox"]')?.textContent).toBe('read')
                 );
-                const trigger = output.querySelector<HTMLButtonElement>('button[aria-haspopup="listbox"]');
+                const trigger = dialog.querySelector<HTMLButtonElement>('button[aria-haspopup="listbox"]');
 
-                const save = Array.from(output.querySelectorAll('button')).find(
+                const save = Array.from(dialog.querySelectorAll('button')).find(
                     (button) => button.textContent === 'Save'
                 );
 
                 if (!trigger || !save) throw new Error('Expected permissions controls');
 
                 expect(trigger.getAttribute('aria-label')).toBe('Role for Alex');
-                expect(output.querySelector('[aria-label^="Clear"]')).toBeNull();
+                expect(dialog.querySelector('[aria-label^="Clear"]')).toBeNull();
                 expect(save.disabled || save.getAttribute('aria-disabled') === 'true').toBe(true);
                 await act(async () => user.click(trigger));
 
@@ -445,13 +445,13 @@ it('retries only the outstanding member draft after a partially successful save'
     try {
         await withMounted(
             <ApiErrorContext value={reportError}>
-                <Suspense fallback="Loading permissions">
-                    <SolutionPermissions organizationId="acme" solutionId="orders" onClose={close} />
-                </Suspense>
+                <SolutionPermissionsDialog organizationId="acme" solutionId="orders" onClose={close} />
             </ApiErrorContext>,
-            async (output) => {
+            async () => {
+                const dialog = document.querySelector('[role="dialog"]');
+                if (!dialog) throw new Error('Expected permissions dialog');
                 await vi.waitFor(() =>
-                    expect(output.querySelectorAll('button[aria-haspopup="listbox"]').length).toBe(3)
+                    expect(dialog.querySelectorAll('button[aria-haspopup="listbox"]').length).toBe(3)
                 );
 
                 // Act
@@ -459,7 +459,7 @@ it('retries only the outstanding member draft after a partially successful save'
                     ['Alex', 'write'],
                     ['Blair', 'No access']
                 ]) {
-                    const trigger = output.querySelector<HTMLButtonElement>(`[aria-label="Role for ${name}"]`);
+                    const trigger = dialog.querySelector<HTMLButtonElement>(`[aria-label="Role for ${name}"]`);
                     if (!trigger) throw new Error(`Expected role control for ${name}`);
                     await act(async () => user.click(trigger));
 
@@ -471,7 +471,7 @@ it('retries only the outstanding member draft after a partially successful save'
                     await act(async () => user.click(option));
                 }
 
-                const save = Array.from(output.querySelectorAll('button')).find(
+                const save = Array.from(dialog.querySelectorAll('button')).find(
                     (button) => button.textContent === 'Save'
                 );
                 if (!save) throw new Error('Expected save control');
@@ -484,9 +484,9 @@ it('retries only the outstanding member draft after a partially successful save'
                     { memberId: members[0].id, body: { role: 'write', revision_id: revision } },
                     { memberId: members[1].id, body: { role: null, revision_id: revision } }
                 ]);
-                expect(output.querySelector('[aria-label="Role for Alex"]')?.textContent).toBe('write');
-                expect(output.querySelector('[aria-label="Role for Blair"]')?.textContent).toBe('No access');
-                expect(output.querySelector('[aria-label="Role for Casey"]')?.textContent).toBe('read');
+                expect(dialog.querySelector('[aria-label="Role for Alex"]')?.textContent).toBe('write');
+                expect(dialog.querySelector('[aria-label="Role for Blair"]')?.textContent).toBe('No access');
+                expect(dialog.querySelector('[aria-label="Role for Casey"]')?.textContent).toBe('read');
                 expect(assignmentReads).toHaveLength(members.length);
 
                 // Act

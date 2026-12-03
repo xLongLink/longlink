@@ -27,13 +27,6 @@ function isBadTokenError(cause: unknown): boolean {
 
 /** Accepts a password reset token and saves a new password. */
 export default function ResetPassword() {
-    const form = useForm<ResetPasswordValues>({
-        defaultValues: { password: '' },
-        resolver: zodResolver(resetPasswordSchema)
-    });
-
-    const confirmation = 'Your password has been reset. You can now sign in.';
-
     const { verification } = useVerification(PASSWORD_RESET_TOKEN_KEY, async ({ signal, token: resetToken }) => {
         if (resetToken) {
             await api('/api/v1/auth/reset-password/verify', { json: { token: resetToken }, method: 'POST', signal });
@@ -41,6 +34,41 @@ export default function ResetPassword() {
             await api('/api/v1/auth/reset-password/setup', { signal });
         }
     });
+
+    if (verification?.status === 'verified') return <ResetPasswordForm />;
+
+    return (
+        <AuthLayout
+            title="Set a new password"
+            description={
+                verification?.status === 'error'
+                    ? 'This password reset link is invalid or expired. Request a new link to continue.'
+                    : 'Choose a new password for your LongLink account.'
+            }
+        >
+            <title>Set a New Password | LongLink</title>
+            <Separator />
+            {verification?.status === 'error' ? (
+                <Link href="/auth/forgot-password" variant="primary">
+                    Request another reset link
+                </Link>
+            ) : (
+                <Button disabled aria-busy="true">
+                    Reset password
+                </Button>
+            )}
+        </AuthLayout>
+    );
+}
+
+function ResetPasswordForm() {
+    const form = useForm<ResetPasswordValues>({
+        defaultValues: { password: '' },
+        resolver: zodResolver(resetPasswordSchema)
+    });
+
+    const confirmation = 'Your password has been reset. You can now sign in.';
+
     const save = useSubmit(
         async (payload: ResetPasswordValues) => {
             try {
@@ -57,18 +85,12 @@ export default function ResetPassword() {
     let body: ReactNode;
 
     // Invalid and expired credentials require a replacement email.
-    if (verification?.status === 'error' || form.formState.errors.root?.credential) {
+    if (form.formState.errors.root?.credential) {
         description = 'This password reset link is invalid or expired. Request a new link to continue.';
         body = (
             <Link href="/auth/forgot-password" variant="primary">
                 Request another reset link
             </Link>
-        );
-    } else if (verification?.status !== 'verified') {
-        body = (
-            <Button disabled aria-busy="true">
-                Reset password
-            </Button>
         );
     } else if (form.formState.isSubmitSuccessful) {
         body = (

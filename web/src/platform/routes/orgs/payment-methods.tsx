@@ -1,7 +1,7 @@
 import { api } from '@/lib/api';
-import { useApiError } from '@/lib/errors';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
+import { useAction } from '@/platform/hooks/use-action';
 import { Text } from '@/components/longlink/display/text';
 import { Separator } from '@/components/shadcn/separator';
 import { Stack } from '@/components/longlink/layout/stack';
@@ -9,7 +9,6 @@ import { Badge } from '@/components/longlink/display/badge';
 import { Empty } from '@/components/longlink/display/empty';
 import { Button } from '@/components/longlink/action/button';
 import { Heading } from '@/components/longlink/display/heading';
-import { useConfirmAction } from '@/lib/hooks/use-confirm-action';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { Table, TableBody, TableRow, TableCell } from '@/components/longlink/display/table';
 
@@ -17,20 +16,15 @@ import { Table, TableBody, TableRow, TableCell } from '@/components/longlink/dis
 export default function PaymentMethods({ base, canManage }: { base: string; canManage: boolean }) {
     const [usage] = useApi(`${base}/usage`, schemas.zOrganizationUsage);
 
-    const reportError = useApiError();
-    const { isPending: pending, run } = useConfirmAction();
+    const { isPending: pending, run } = useAction();
 
     /** Opens owner-authorized Stripe card registration without an immediate payment. */
     function registerCard() {
         run(async () => {
-            try {
-                const response = await api.post(`${base}/cards/checkout`).json(schemas.zPaymentRedirect);
+            const response = await api.post(`${base}/cards/checkout`).json(schemas.zPaymentRedirect);
 
-                // Redirect only after validating the API's hosted URL.
-                window.location.assign(response.url);
-            } catch (cause) {
-                reportError(cause);
-            }
+            // Redirect only after validating the API's hosted URL.
+            window.location.assign(response.url);
         });
     }
 

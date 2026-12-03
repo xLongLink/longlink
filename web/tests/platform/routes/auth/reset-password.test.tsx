@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
+import { Link } from 'react-router';
 import { withMounted } from '../../../render';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
@@ -8,10 +9,14 @@ import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import Page from '@/platform/routes/auth/reset-password';
 
-it.each([204, 400])('handles password reset submission status %s after valid admission', async (status) => {
+it.each([204, 400])('admits a replacement reset link after submission status %s', async (status) => {
     // Arrange an accepted setup whose credential may expire before submission.
     const passwords: unknown[] = [];
     const errors: unknown[] = [];
+    let resolveVerification: (response: Response) => void = () => undefined;
+    const verificationResponse = new Promise<Response>((resolve) => {
+        resolveVerification = resolve;
+    });
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -24,10 +29,12 @@ it.each([204, 400])('handles password reset submission status %s after valid adm
         if (request.method === 'POST' && path === '/api/v1/auth/reset-password') {
             passwords.push(await request.json());
 
-            return status === 204
-                ? new Response(null, { status })
+            return status === 204 || passwords.length > 1
+                ? new Response(null, { status: 204 })
                 : Response.json({ detail: 'Expired setup' }, { status });
         }
+
+        if (path === '/api/v1/auth/reset-password/verify') return verificationResponse;
 
         throw new Error(`Unexpected request: ${request.method} ${path}`);
     });
@@ -37,6 +44,7 @@ it.each([204, 400])('handles password reset submission status %s after valid adm
             <ApiErrorContext value={(error) => errors.push(error)}>
                 <ApiBoundary>
                     <Page />
+                    <Link to="/auth/reset-password#token=replacement-proof">Use replacement link</Link>
                 </ApiBoundary>
             </ApiErrorContext>,
             async (output) => {
@@ -92,6 +100,28 @@ it.each([204, 400])('handles password reset submission status %s after valid adm
                 }
 
                 observer.disconnect();
+
+                // Act: replace the token without unmounting the route after expiry or completion.
+                const replacement = output.querySelector<HTMLAnchorElement>('a[href*="#token="]');
+                if (!replacement) throw new Error('Expected replacement link');
+                await act(async () => events.click(replacement));
+                expect(output.querySelector('input[type="password"]')).toBeNull();
+                await act(async () => resolveVerification(new Response(null, { status: 204 })));
+
+                // Assert: the new admission owns fresh credentials and can complete.
+                const nextPassword = output.querySelector<HTMLInputElement>('input[type="password"]');
+                const nextSubmit = output.querySelector<HTMLButtonElement>('button[type="submit"]');
+                if (!nextPassword || !nextSubmit) throw new Error('Expected fresh password form');
+                expect(nextPassword.value).toBe('');
+                await act(async () => {
+                    await events.type(nextPassword, 'Replacement-password-456');
+                    await events.click(nextSubmit);
+                });
+                await vi.waitFor(() => expect(output.querySelector('a[href="/login"]')).not.toBeNull());
+                expect(passwords).toEqual([
+                    { password: 'Strong-password-123' },
+                    { password: 'Replacement-password-456' }
+                ]);
             },
             '/auth/reset-password'
         );
