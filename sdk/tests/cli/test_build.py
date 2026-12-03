@@ -368,13 +368,7 @@ def test_read_env_spec_rejects_malformed_child_response(build_project: Path, mon
     """Reject corrupted subprocess responses rather than using them as image labels."""
 
     # Arrange
-    def run_child(command: list[str], *, check: bool) -> subprocess.CompletedProcess[bytes]:
-        """Emulate an inspector that exits successfully but returns malformed metadata."""
-
-        Path(command[-1]).write_bytes(response)
-        return subprocess.CompletedProcess(command, 0)
-
-    monkeypatch.setattr(build.subprocess, "run", run_child)
+    monkeypatch.setattr(build, "_inspect", lambda *_args: response)
     config = build.read_pyproject(build_project)
 
     # Act and assert

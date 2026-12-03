@@ -109,8 +109,6 @@ def discover(routes: Sequence[RouteContext]) -> Catalog:
     for route in routes:
         declared = (route.openapi_extra or {}).get("x-longlink-roles")
         for method in sorted(route.methods or set()):
-            if method not in METHODS:
-                raise ValueError(f"Unsupported permission method: {method}")
             defaults = ["read", "write"] if method in READ_ONLY_METHODS else ["write"]
             endpoint = Endpoint.model_validate(
                 {"path": route.path, "method": method, "roles": declared if declared is not None else defaults}
