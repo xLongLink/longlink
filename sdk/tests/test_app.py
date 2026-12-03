@@ -4,7 +4,7 @@ import logging
 import longlink
 from uuid import UUID
 from typing import Annotated
-from fastapi import Header, Depends, Response, APIRouter, HTTPException
+from fastapi import Header, Depends, Request, Response, APIRouter, HTTPException
 from pathlib import Path
 from longlink import User, Context, identity, permissions
 from longlink import app as longlink_app
@@ -17,6 +17,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from longlink.database import audit, migrations
 from sqlalchemy.engine import Engine
 from fastapi.testclient import TestClient
+from starlette.staticfiles import StaticFiles
 from longlink.database.base import Database
 from longlink.utils.settings import Envs
 
@@ -404,6 +405,54 @@ def test_solution_router_serves_prefixed_route_before_frontend_fallback() -> Non
     assert root_response.status_code == 404
 
 
+def test_late_nested_tab_redirect_stays_outside_business_permissions(solution_source: Path) -> None:
+    """Serve an explicitly included nested tab without discovering runtime endpoints as business routes."""
+
+    # Arrange
+    directory = solution_source / "views" / "admin"
+    directory.mkdir()
+    (directory / "dashboard.jsx").write_text("export default function Dashboard() { return <Text>Dashboard</Text>; }", encoding="utf-8")
+    app = LongLink()
+    client = TestClient(app)
+    assert client.get("/", follow_redirects=False).status_code == 200
+
+    # Act
+    app.include_view("admin/dashboard.jsx")
+    with client:
+        response = client.get("/", follow_redirects=False)
+        manifest = client.get("/views.json")
+        documentation = client.get("/openapi.json")
+        catalog = app.state.permission_catalog
+
+    # Assert
+    assert response.status_code == 307
+    assert response.headers["location"] == "/admin/dashboard"
+    assert manifest.json()["tabs"] == [{"route": "/admin/dashboard"}]
+    assert documentation.status_code == 200
+    assert catalog.endpoints == []
+    assert app.permission_routes() == []
+
+
+@pytest.mark.usefixtures("solution_source")
+def test_permission_discovery_admits_static_files_but_rejects_unguarded_routes(tmp_path: Path) -> None:
+    """Keep static admission separate from business guards without admitting arbitrary ASGI handlers."""
+
+    # Arrange
+    app = LongLink()
+    app.mount("/files", StaticFiles(directory=tmp_path))
+
+    async def unguarded_endpoint(request: Request) -> Response:
+        """Represent a handler outside FastAPI's permission contract."""
+
+        return Response("unguarded")
+
+    # Act and assert
+    assert app.permission_routes() == []
+    app.add_route("/unguarded", unguarded_endpoint)
+    with pytest.raises(ValueError, match="Solution permissions require FastAPI API routes"):
+        app.permission_routes()
+
+
 @pytest.mark.usefixtures("solution_source")
 def test_solution_add_api_route_rejects_view_endpoint_overlap(solution_source: Path) -> None:
     """Reject a direct Solution route that would overlap a registered View endpoint."""
@@ -762,10 +811,13 @@ def test_empty_mcp_catalog_does_not_allow_internal_tools() -> None:
             "/mcp",
             json={"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "get_views_views_json_get", "arguments": {}}},
         )
+        slash = client.post("/mcp/", json={"jsonrpc": "2.0", "id": 4, "method": "tools/list"}, follow_redirects=False)
 
     # Excluding a tool applies to execution, not only discovery.
     assert discovery.json()["result"]["tools"] == []
     assert invocation.json()["result"]["isError"] is True
+    assert slash.status_code == 307
+    assert slash.headers["location"].endswith("/mcp")
 
 
 @pytest.mark.usefixtures("solution_source")

@@ -2,12 +2,11 @@ import pytest
 import sqlalchemy
 import sqlalchemy.exc
 import sqlalchemy.event
-from longlink import LegalForm
+from longlink import CompanyDB, LegalForm
 from src.database.session import session_scope
 from src.models.companies import CompanyProfile, CompanySummary
 from src.database.services import companies
 from src.models.pagination import Pagination
-from src.database.models.companies import CompanyDB
 
 
 async def test_company_profiles_serialize_detached_without_loading_logos_or_references() -> None:

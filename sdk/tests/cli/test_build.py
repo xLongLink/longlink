@@ -444,17 +444,11 @@ def test_build_solution_generates_docker_artifacts_from_project_metadata(
         project = chdir_project / "pyproject.toml"
         project.write_text(project.read_text(encoding="utf-8") + f"banner = {json.dumps(banner)}\n", encoding="utf-8")
     pyproject_data = build.read_pyproject(chdir_project)
-    _, project_version, project_description = build.read_project_metadata(pyproject_data)
+    _, project_version = build.read_project_metadata(pyproject_data)
 
     # Act
     with chdir(chdir_project.parent):
-        build.build_solution(
-            chdir_project,
-            build_context,
-            pyproject_data=pyproject_data,
-            project_version=project_version,
-            project_description=project_description,
-        )
+        build.build_solution(chdir_project, build_context, pyproject_data=pyproject_data, version=project_version)
 
     # Assert
     dockerfile = build_context.joinpath("Dockerfile").read_text(encoding="utf-8")
@@ -539,16 +533,10 @@ def test_build_solution_filters_symlinks_by_resolved_target(chdir_project: Path)
 
     # Read project metadata before rendering the build artifacts.
     pyproject_data = build.read_pyproject(chdir_project)
-    _, project_version, project_description = build.read_project_metadata(pyproject_data)
+    _, project_version = build.read_project_metadata(pyproject_data)
 
     # Act
-    build.build_solution(
-        chdir_project,
-        build_context,
-        pyproject_data=pyproject_data,
-        project_version=project_version,
-        project_description=project_description,
-    )
+    build.build_solution(chdir_project, build_context, pyproject_data=pyproject_data, version=project_version)
 
     # Assert
     assert build_context.joinpath("linked-envs.py").readlink() == Path("src/envs.py")
@@ -707,16 +695,10 @@ def test_build_solution_filters_expanded_context(chdir_project: Path) -> None:
 
     # Read project metadata before rendering the build artifacts.
     pyproject_data = build.read_pyproject(chdir_project)
-    _, project_version, project_description = build.read_project_metadata(pyproject_data)
+    _, project_version = build.read_project_metadata(pyproject_data)
 
     # Act
-    build.build_solution(
-        chdir_project,
-        build_context,
-        pyproject_data=pyproject_data,
-        project_version=project_version,
-        project_description=project_description,
-    )
+    build.build_solution(chdir_project, build_context, pyproject_data=pyproject_data, version=project_version)
 
     # Assert
     assert not build_context.joinpath("solution", ".env").exists()
@@ -794,12 +776,10 @@ def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
     )
     context = workspace / "context"
     metadata = build.read_pyproject(build_project)
-    _, project_version, project_description = build.read_project_metadata(metadata)
+    _, project_version = build.read_project_metadata(metadata)
 
     # Act
-    build.build_solution(
-        build_project, context, pyproject_data=metadata, project_version=project_version, project_description=project_description
-    )
+    build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
 
     # Assert
     dockerfile = context.joinpath("Dockerfile").read_text(encoding="utf-8")
@@ -831,12 +811,10 @@ def test_build_solution_copies_literal_manifest_only_paths(build_project: Path, 
     member.joinpath("source.py").write_text("VALUE = 1\n", encoding="utf-8")
     context = workspace / "context"
     metadata = build.read_pyproject(build_project)
-    _, project_version, project_description = build.read_project_metadata(metadata)
+    _, project_version = build.read_project_metadata(metadata)
 
     # Act
-    build.build_solution(
-        build_project, context, pyproject_data=metadata, project_version=project_version, project_description=project_description
-    )
+    build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
 
     # Assert
     copied_member = context / "members" / member_name
@@ -852,14 +830,12 @@ def test_build_solution_requires_workspace_lockfile(build_project: Path) -> None
     workspace = build_project.parent
     workspace.joinpath("pyproject.toml").write_text('[tool.uv.workspace]\nmembers = ["solution"]\n', encoding="utf-8")
     metadata = build.read_pyproject(build_project)
-    _, project_version, project_description = build.read_project_metadata(metadata)
+    _, project_version = build.read_project_metadata(metadata)
     context = workspace / "context"
 
     # Act and assert
     with pytest.raises(errors.Error, match="Lockfile not found"):
-        build.build_solution(
-            build_project, context, pyproject_data=metadata, project_version=project_version, project_description=project_description
-        )
+        build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
     assert not context.exists()
 
 
@@ -878,7 +854,7 @@ def test_build_solution_rechecks_lockfile_after_model_import(build_project: Path
         encoding="utf-8",
     )
     metadata = build.read_pyproject(build_project)
-    _, project_version, project_description = build.read_project_metadata(metadata)
+    _, project_version = build.read_project_metadata(metadata)
 
     # Keep generated build context separate from the source project.
     context = build_project.parent / "context"
@@ -888,9 +864,7 @@ def test_build_solution_rechecks_lockfile_after_model_import(build_project: Path
 
     # Reject the changed lockfile after inspection and before the explicit metadata copy.
     with pytest.raises(errors.Error, match=message):
-        build.build_solution(
-            build_project, context, pyproject_data=metadata, project_version=project_version, project_description=project_description
-        )
+        build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
     assert not context.joinpath("uv.lock").exists()
 
 
@@ -915,14 +889,12 @@ def test_build_solution_rejects_unsafe_solution_paths(build_project: Path, direc
     )
     workspace.joinpath("uv.lock").write_text("workspace lock", encoding="utf-8")
     metadata = build.read_pyproject(build_project)
-    _, project_version, project_description = build.read_project_metadata(metadata)
+    _, project_version = build.read_project_metadata(metadata)
     context = workspace / "context"
 
     # Act and assert
     with pytest.raises(errors.Error, match=f"must not contain {message}"):
-        build.build_solution(
-            build_project, context, pyproject_data=metadata, project_version=project_version, project_description=project_description
-        )
+        build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
     assert not context.exists()
 
 
@@ -933,7 +905,7 @@ def test_build_solution_rejects_unsafe_metadata_symlinks(build_project: Path, fi
 
     # Arrange
     metadata = build.read_pyproject(build_project)
-    _, project_version, project_description = build.read_project_metadata(metadata)
+    _, project_version = build.read_project_metadata(metadata)
     original = build_project / filename
     content = original.read_text(encoding="utf-8") if original.exists() else "private lockfile"
     target = build_project.parent / "outside.toml" if target_kind == "outside" else build_project / ".env"
@@ -945,9 +917,7 @@ def test_build_solution_rejects_unsafe_metadata_symlinks(build_project: Path, fi
 
     # Act and assert
     with pytest.raises(errors.Error, match=message):
-        build.build_solution(
-            build_project, context, pyproject_data=metadata, project_version=project_version, project_description=project_description
-        )
+        build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
     assert not context.joinpath(filename).exists()
 
 
@@ -1163,10 +1133,8 @@ def test_generated_python_matches_inspector_and_is_available_in_uv_catalog(build
         ["uv", "lock", "--project", str(build_project), "--python", sys.executable, "--offline"], capture_output=True, text=True, check=True
     )
     metadata = build.read_pyproject(build_project)
-    _, project_version, project_description = build.read_project_metadata(metadata)
-    build.build_solution(
-        build_project, context, pyproject_data=metadata, project_version=project_version, project_description=project_description
-    )
+    _, project_version = build.read_project_metadata(metadata)
+    build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
     instructions = context.joinpath("Dockerfile").read_text(encoding="utf-8").splitlines()
     python_version = next(line.removeprefix("RUN uv python install ") for line in instructions if line.startswith("RUN uv python install "))
 
@@ -1256,10 +1224,8 @@ def test_generated_context_copy_preserves_literal_workspace_paths(tmp_path: Path
     # Generate the actual context and retain copy instructions verbatim, not reconstructed arguments.
     context = tmp_path / "context"
     metadata = build.read_pyproject(solution)
-    _, project_version, project_description = build.read_project_metadata(metadata)
-    build.build_solution(
-        solution, context, pyproject_data=metadata, project_version=project_version, project_description=project_description
-    )
+    _, project_version = build.read_project_metadata(metadata)
+    build.build_solution(solution, context, pyproject_data=metadata, version=project_version)
     assert not context.joinpath("unrelated", "private.txt").exists()
     assert context.joinpath("shared", "source.py").is_file()
     generated_lines = context.joinpath("Dockerfile").read_text(encoding="utf-8").splitlines()

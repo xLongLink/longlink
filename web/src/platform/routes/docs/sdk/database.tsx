@@ -70,36 +70,39 @@ async def create_project(ctx: Context) -> None:
                     email, avatar, and profile update timestamp. Authenticated requests refresh the requesting
                     user&apos;s profile before your route runs. Profiles remain at their last-seen values until the user
                     returns; this table is not an organization membership directory. Use <InlineCode>Audit</InlineCode>{' '}
-                    for automatic attribution or
-                    <InlineCode>UserRelationship()</InlineCode> to add a named user relationship.
+                    for automatic attribution or standard SQLModel fields and relationships for named user roles.
                 </p>
                 <p>
-                    <InlineCode>Audit</InlineCode> adds creation, update, and deletion timestamps; matching Platform
-                    user IDs; and relationships to local users. Use it only for tables that need this history.
+                    <InlineCode>Audit</InlineCode> adds creation and update timestamps, matching Platform user IDs, and
+                    relationships to local users. Use it only for tables that need this history.
                 </p>
                 <p>
-                    <InlineCode>UserRelationship()</InlineCode> gives <InlineCode>owner</InlineCode> its own required
-                    foreign key to the local user table. Use <InlineCode>Model</InlineCode> instead of{' '}
-                    <InlineCode>Audit</InlineCode> if you do not need audit history. Annotate a relationship as{' '}
-                    <InlineCode>User | None</InlineCode> for an optional role, such as an invoice approver; its
-                    generated foreign key defaults to null.
+                    Declare <InlineCode>owner_id</InlineCode> with{' '}
+                    <InlineCode>Field(foreign_key="users.id")</InlineCode> and <InlineCode>owner</InlineCode> with{' '}
+                    <InlineCode>Relationship</InlineCode>. Set <InlineCode>foreign_keys</InlineCode> to distinguish the
+                    owner from audit relationships and <InlineCode>lazy="selectin"</InlineCode> to load the user for
+                    async access. Inherit from <InlineCode>SQLModel</InlineCode> instead of{' '}
+                    <InlineCode>Audit</InlineCode> if you do not need audit history.
                 </p>
                 <CodeBlock
                     code={`from uuid import UUID, uuid4
-from sqlmodel import Field
-from longlink import Audit, Context, User, UserRelationship
+from sqlmodel import Field, Relationship
+from longlink import Audit, Context, User
 
 
 class Project(Audit, table=True):
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     name: str
-    owner: User = UserRelationship()
+    owner_id: UUID = Field(foreign_key="users.id")
+    owner: User = Relationship(
+        sa_relationship_kwargs={"foreign_keys": "[Project.owner_id]", "lazy": "selectin"}
+    )
 
 
 async def create_project(ctx: Context, owner: User) -> Project:
     """Create a project owned by an existing local user."""
 
-    project = Project(name="Launch", owner=owner)
+    project = Project(name="Launch", owner_id=owner.id, owner=owner)
     ctx.database.add(project)
     await ctx.database.flush()
     return project

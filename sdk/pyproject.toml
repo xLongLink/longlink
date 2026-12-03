@@ -124,9 +124,6 @@ ignore = ["D100", "D104", "D202"]
 # JWT algorithm and audience names are public protocol constants.
 "longlink/identity.py" = ["S105"]
 
-[tool.ruff.lint.pep8-naming]
-ignore-names = ["UserRelationship"]
-
 [tool.ruff.lint.isort]
 no-sections = true
 length-sort = true
