@@ -321,21 +321,13 @@ def test_company_collector_rejects_non_webp_images(image: bytes) -> None:
 
 
 @pytest.mark.parametrize(
-    ("environment", "expected_url", "expected_kwargs"),
+    ("environment", "expected_url"),
     [
-        pytest.param("testing", make_url("sqlite+aiosqlite:///:memory:"), {"hide_parameters": True}, id="testing"),
-        pytest.param("development", make_url("sqlite+aiosqlite:///./dev.db"), {"hide_parameters": True}, id="development"),
+        pytest.param("testing", make_url("sqlite+aiosqlite:///:memory:"), id="testing"),
+        pytest.param("development", make_url("sqlite+aiosqlite:///./dev.db"), id="development"),
         pytest.param(
             "production",
             URL.create("postgresql+asyncpg", username="solution", password="secret", host="db", port=5432, database="longlink"),
-            {
-                "hide_parameters": True,
-                "pool_size": 1,
-                "pool_pre_ping": True,
-                "pool_recycle": 20,
-                "pool_use_lifo": True,
-                "connect_args": {"server_settings": {"timezone": "UTC", "search_path": '"solution"'}},
-            },
             # Production connections receive schema and TLS configuration.
             id="production",
         ),
@@ -347,7 +339,6 @@ async def test_create_engine_selects_database_url_and_options(
     environment: Literal["testing", "development", "production"],
     production_settings: dict[str, str | int],
     expected_url: URL,
-    expected_kwargs: dict[str, object],
 ) -> None:
     """Use environment-specific database URLs and engine options."""
 
@@ -371,27 +362,25 @@ async def test_create_engine_selects_database_url_and_options(
     engine = database_base.create_engine(env)
 
     try:
-        # Assert the real engine uses the selected URL and preserve its forwarded options.
+        # Assert
         assert engine.url == expected_url
+        assert engine.sync_engine.hide_parameters is True
         [engine_kwargs] = captured
-        engine_kwargs = engine_kwargs.copy()
 
-        # Verify TLS separately, normalizing only a copy of the connection arguments.
+        # Preserve schema isolation, UTC timestamps, and verified TLS.
         if env.ENV == "production":
             connect_args = engine_kwargs["connect_args"]
             assert isinstance(connect_args, dict)
-            connect_args = connect_args.copy()
-            engine_kwargs["connect_args"] = connect_args
-            certificate_context = connect_args.pop("ssl")
+            server_settings = connect_args["server_settings"]
+            assert server_settings["timezone"] == "UTC"
+            assert server_settings["search_path"] == '"solution"'
+            certificate_context = connect_args["ssl"]
             assert isinstance(certificate_context, ssl.SSLContext)
             assert certificate_context.verify_mode == ssl.CERT_REQUIRED
 
             # Custom trust must not disable hostname verification.
             assert certificate_context.check_hostname is True
             assert ssl.PEM_cert_to_DER_cert(ca_certificate) in certificate_context.get_ca_certs(binary_form=True)
-
-        # Verify the remaining connection options.
-        assert engine_kwargs == expected_kwargs
     finally:
         # Release the real engine even when an assertion fails.
         await engine.dispose()

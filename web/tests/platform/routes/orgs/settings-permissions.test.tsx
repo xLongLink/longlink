@@ -3,11 +3,11 @@
 import { act } from 'react';
 import { it, expect } from 'vite-plus/test';
 import { ApiErrorContext } from '@/lib/errors';
+import { QueryClient } from '@tanstack/react-query';
 import { Outlet, Route, Routes } from 'react-router';
 import Settings from '@/platform/routes/orgs/settings';
 import { renderStatic, withMounted } from '../../../render';
 import { membership, user, TestAccountProvider } from '../../render';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 
 const base = `/api/v1/organizations/${membership.organization.id}`;
@@ -127,40 +127,37 @@ it.each([
 
     client.setQueryData(['api', `${base}/invitations`], []);
 
-    try {
-        await withMounted(
-            <QueryClientProvider client={client}>{settingsFor(role)}</QueryClientProvider>,
-            async (output) => {
-                // Act
-                const invite = Array.from(output.querySelectorAll('button')).find(
-                    (button) => button.textContent === 'Invite' && !button.closest('[role="dialog"]')
-                );
+    await withMounted(
+        settingsFor(role),
+        async (output) => {
+            // Act
+            const invite = Array.from(output.querySelectorAll('button')).find(
+                (button) => button.textContent === 'Invite' && !button.closest('[role="dialog"]')
+            );
 
-                if (!invite) throw new Error('Expected the invitation button');
+            if (!invite) throw new Error('Expected the invitation button');
 
-                await act(async () => invite.click());
+            await act(async () => invite.click());
 
-                const selector = document.querySelector<HTMLButtonElement>('[role="dialog"] [role="combobox"]');
+            const selector = document.querySelector<HTMLButtonElement>('[role="dialog"] [role="combobox"]');
 
-                if (!selector) throw new Error('Expected the invitation role selector');
+            if (!selector) throw new Error('Expected the invitation role selector');
 
-                await act(async () => selector.click());
+            await act(async () => selector.click());
 
-                const listbox = document.getElementById(selector.getAttribute('aria-controls') ?? '');
+            const listbox = document.getElementById(selector.getAttribute('aria-controls') ?? '');
 
-                if (!listbox) throw new Error('Expected the open role options');
+            if (!listbox) throw new Error('Expected the open role options');
 
-                // Assert
-                expect(selector.getAttribute('aria-expanded')).toBe('true');
-                expect(
-                    Array.from(listbox.querySelectorAll('[role="option"]'), (option) => option.textContent?.trim())
-                ).toEqual(options);
-            },
-            `${path}#invitations`
-        );
-    } finally {
-        client.clear();
-    }
+            // Assert
+            expect(selector.getAttribute('aria-expanded')).toBe('true');
+            expect(
+                Array.from(listbox.querySelectorAll('[role="option"]'), (option) => option.textContent?.trim())
+            ).toEqual(options);
+        },
+        `${path}#invitations`,
+        client
+    );
 });
 
 it.each(['read', 'write'] as const)('does not offer invitations to %s callers', (role) => {

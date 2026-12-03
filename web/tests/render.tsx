@@ -37,12 +37,16 @@ export function renderStatic(
     }
 }
 
-/** Runs DOM-level interaction checks with deterministic mounting and cleanup. */
-export async function withMounted(children: ReactNode, check: (output: HTMLElement) => Promise<void>, path = '/') {
+/** Unmounts the interaction fixture, then clears its supplied or default query client. */
+export async function withMounted(
+    children: ReactNode,
+    check: (output: HTMLElement) => Promise<void>,
+    path = '/',
+    client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
+) {
     const output = document.createElement('section');
     document.body.append(output);
     const root = createRoot(output);
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
     const actEnvironment = Object.getOwnPropertyDescriptor(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
     Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { configurable: true, writable: true, value: true });
 

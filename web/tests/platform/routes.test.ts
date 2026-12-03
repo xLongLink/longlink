@@ -2,6 +2,8 @@ import routes from '@/platform/routes';
 import { matchRoutes } from 'react-router';
 import { it, expect } from 'vite-plus/test';
 import { brandingPaths } from '@/platform/publications';
+import { clientLoader } from '@/platform/routes/companies';
+import type { ClientLoaderFunctionArgs } from 'react-router';
 
 it('keeps the legacy Communication URL routable and published', () => {
     // Arrange
@@ -51,25 +53,32 @@ it.each(['', '/orders/123'])('resolves UUID public solution routes with suffix %
     expect(match?.params).toMatchObject({ organization, solution });
 });
 
-it.each(['/de', '/de/example-company', '/unknown'])('does not treat %s as a supported company route', (path) => {
+it.each([
+    { path: '/ch', file: './routes/companies.tsx', params: {} },
+    { path: '/ch/example-company', file: './routes/company.tsx', params: { slug: 'example-company' } },
+    { path: '/explore/companies', file: './routes/explore-companies.tsx', params: {} }
+])('resolves $path to its company entry point', ({ path, file, params }) => {
     // Act
-    const matches = matchRoutes(routes, path);
+    const match = matchRoutes(routes, path)?.at(-1);
 
     // Assert
-    expect(matches?.some(({ route }) => 'id' in route && ['companies', 'company'].includes(route.id ?? ''))).toBe(
-        false
-    );
+    expect(match?.route).toMatchObject({ file });
+    expect(match?.params).toEqual(params);
 });
 
-it.each(['/login', '/pricing', '/docs', '/explore', '/explore/companies'])(
-    'keeps %s outside the standalone company directory',
-    (path) => {
-        // Act
-        const matches = matchRoutes(routes, path);
+it('preserves directory filters when redirecting the legacy company entry point', () => {
+    // Arrange
+    const request = new Request('https://longlink.example/ch?search=ACME%20Ink&page=2');
 
-        // Assert
-        expect(matches?.some(({ route }) => 'id' in route && ['companies', 'company'].includes(route.id ?? ''))).toBe(
-            false
-        );
+    // Act
+    let redirect: unknown;
+    try {
+        clientLoader({ request } as ClientLoaderFunctionArgs);
+    } catch (error) {
+        redirect = error;
     }
-);
+
+    // Assert
+    expect(redirect).toBeInstanceOf(Response);
+    expect((redirect as Response).headers.get('Location')).toBe('/explore/companies/?search=ACME%20Ink&page=2');
+});

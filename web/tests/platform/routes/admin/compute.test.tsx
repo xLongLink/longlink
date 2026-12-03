@@ -3,8 +3,8 @@ import { act } from 'react';
 import { withMounted } from '../../../render';
 import { it, expect, vi } from 'vite-plus/test';
 import Page from '@/platform/routes/admin/compute';
+import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 it('submits exact secret YAML and metadata after file-read recovery without accepting obsolete credentials', async () => {
     // A pending file must not submit stale pasted credentials or let a manual edit race its result.
@@ -46,9 +46,7 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
 
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <Page />
-            </QueryClientProvider>,
+            <Page />,
             async (output) => {
                 const register = [...output.querySelectorAll('button')].find(
                     (button) => button.textContent === 'Register Compute'
@@ -202,10 +200,10 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
                     }
                 ]);
             },
-            '/admin/compute'
+            '/admin/compute',
+            client
         );
     } finally {
         transport.mockRestore();
-        client.clear();
     }
 });

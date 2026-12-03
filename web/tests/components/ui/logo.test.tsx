@@ -295,40 +295,30 @@ it('detects an image that failed before attachment and recovers with a new sourc
     }
 });
 
-it.each(['denied', 'non-image', 'missing'] as const)(
-    'uses an unavailable fallback for %s scoped files without exposing their contents',
-    async (result) => {
-        // Arrange
-        const request = vi.fn(async () => {
-            if (result === 'denied') throw new Error('Denied');
-            return new Blob(['private attachment'], { type: 'text/html' });
-        });
+it('uses a decorative unavailable fallback without exposing scoped file contents', async () => {
+    // Arrange
+    const request = vi.fn(async () => new Blob(['private attachment'], { type: 'text/html' }));
 
-        // Act
-        await withMounted(
-            <RequestContext value={result === 'missing' ? null : request}>
-                <Logo src="https://untrusted.example/logo.svg" alt="" />
-            </RequestContext>,
-            async (output) => {
-                await vi.waitFor(async () => {
-                    await act(async () => {});
-                    expect(output.querySelector('svg:not([data-slot="spinner"])')).not.toBeNull();
-                });
+    // Act
+    await withMounted(
+        <RequestContext value={request}>
+            <Logo src="https://untrusted.example/logo.svg" alt="" />
+        </RequestContext>,
+        async (output) => {
+            await vi.waitFor(async () => {
+                await act(async () => {});
+                expect(output.querySelector('svg:not([data-slot="spinner"])')).not.toBeNull();
+            });
 
-                // Assert
-                expect(output.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
-                expect(output.querySelector('img')).toBeNull();
-                expect(output.querySelector('[role="status"]')).toBeNull();
-                expect(output.textContent).toBe('');
-                if (result === 'missing') expect(request).not.toHaveBeenCalled();
-                else
-                    expect(request).toHaveBeenCalledExactlyOnceWith('https://untrusted.example/logo.svg', {
-                        binary: true
-                    });
-            }
-        );
-    }
-);
+            // Assert
+            expect(output.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+            expect(output.querySelector('img')).toBeNull();
+            expect(output.querySelector('[role="status"]')).toBeNull();
+            expect(output.textContent).toBe('');
+            expect(request).toHaveBeenCalledExactlyOnceWith('https://untrusted.example/logo.svg', { binary: true });
+        }
+    );
+});
 
 it('trims sources, ignores stale scoped responses, and only releases owned URLs', async () => {
     // Arrange

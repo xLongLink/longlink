@@ -78,6 +78,7 @@ test:
 	cd web && vp run build:views
 	cd web && vp exec react-router build --mode api --logLevel warn
 	cd web && vp exec react-router build --mode sdk --logLevel warn
+	cd web && vp run typecheck:views
 	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
 	cd sdk && uv run --locked --group dev pytest --cov --cov-report=term-missing
 	cd web && vp test run

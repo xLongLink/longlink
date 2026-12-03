@@ -5,9 +5,9 @@ import * as React from 'react';
 import { withMounted } from '../../render';
 import { compileView } from '@/views/compiler';
 import { expect, it, vi } from 'vite-plus/test';
+import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/lib/view-capabilities';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import source from '../../../../sdk/longlink/.static/new/src/views/list.jsx?raw';
 import modelSource from '../../../../sdk/longlink/.static/new/src/views/models.jsx?raw';
 import geographyFixture from '../../../../sdk/longlink/.static/new/src/assets/world.json';
@@ -153,19 +153,17 @@ it('switches the shipped usage period with keyboard controls and clears stale re
 
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <RequestContext
-                    value={async (path) => {
-                        if (path === '/assets/analytics.json') return z.json().parse(analytics);
-                        if (path === '/assets/world.json') return z.json().parse(geographyFixture);
-                        throw new Error(`Unexpected request: ${path}`);
-                    }}
-                >
-                    <React.Suspense>
-                        <Models params={{}} />
-                    </React.Suspense>
-                </RequestContext>
-            </QueryClientProvider>,
+            <RequestContext
+                value={async (path) => {
+                    if (path === '/assets/analytics.json') return z.json().parse(analytics);
+                    if (path === '/assets/world.json') return z.json().parse(geographyFixture);
+                    throw new Error(`Unexpected request: ${path}`);
+                }}
+            >
+                <React.Suspense>
+                    <Models params={{}} />
+                </React.Suspense>
+            </RequestContext>,
             async (output) => {
                 await act(async () => {
                     await import('@/views/charts');
@@ -207,10 +205,11 @@ it('switches the shipped usage period with keyboard controls and clears stale re
                 await act(async () => user.click(option));
                 expect(usageCard.querySelector('[role="status"]')?.textContent).toBe('No data');
                 expect(usageCard.querySelector('[data-slot="chart-legend"]')?.textContent).toBe('Claude—GPT—Gemini—');
-            }
+            },
+            '/',
+            client
         );
     } finally {
-        client.clear();
         bounds.mockRestore();
     }
 });

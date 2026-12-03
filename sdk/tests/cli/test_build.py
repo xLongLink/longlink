@@ -55,33 +55,39 @@ class DockerCapture:
 
 
 @pytest.fixture
-def docker_commands(monkeypatch: pytest.MonkeyPatch) -> Callable[[tuple[str, int] | None], DockerCapture]:
-    """Record Docker commands, optionally failing one, while keeping inspection real."""
+def inspector_response(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Skip inspector subprocesses when a test concerns only build artifacts or Docker."""
 
-    # Arrange
-    run_process = subprocess.run
+    # Keep metadata validation and permission determinism checks in the build path.
+    def inspect(root: Path, script: str, arguments: list[str]) -> bytes:
+        """Return valid metadata for the minimal Solution."""
+
+        return {"environments": b"[]", "permissions": b'{"endpoints":[]}'}[script]
+
+    monkeypatch.setattr(build, "_inspect", inspect)
+
+
+@pytest.fixture
+def docker_commands(monkeypatch: pytest.MonkeyPatch, inspector_response: None) -> Callable[[tuple[str, int] | None], DockerCapture]:
+    """Record Docker commands, optionally failing one."""
 
     def configure(failure: tuple[str, int] | None = None) -> DockerCapture:
         """Install the Docker boundary for one command scenario."""
 
-        # Record only Docker commands; Solution inspection still runs in a real child.
+        # Record commands and artifacts before temporary context cleanup.
         capture = DockerCapture(commands=[], dockerfiles=[])
 
-        def run_docker(command: list[str], check: bool) -> subprocess.CompletedProcess[bytes] | None:
+        def run_docker(command: list[str], check: bool) -> None:
             """Inspect the live context and simulate the selected Docker outcome."""
 
-            # Forward environment inspection without replacing its behavior.
-            if command[0] != "/usr/bin/docker":
-                return run_process(command, check=check)
-
             # Check artifacts before the CLI releases its temporary directory.
+            assert command[0] == "/usr/bin/docker"
             assert check is True
             capture.commands.append(command)
             if command[1] == "build":
                 capture.dockerfiles.append(Path(command[-1], "Dockerfile").read_text(encoding="utf-8"))
             if failure is not None and command[1] == failure[0]:
                 raise subprocess.CalledProcessError(failure[1], command)
-            return None
 
         # Replace only Docker discovery and process execution.
         monkeypatch.setattr(build.shutil, "which", lambda command: "/usr/bin/docker" if command == "docker" else None)
@@ -509,6 +515,7 @@ def test_build_rejects_invalid_project_metadata_before_generating_artifacts(
     assert message in capsys.readouterr().err
 
 
+@pytest.mark.usefixtures("inspector_response")
 def test_build_solution_filters_symlinks_by_resolved_target(chdir_project: Path) -> None:
     """Preserve allowed in-tree links while excluding unsafe and ignored targets."""
 
@@ -666,6 +673,7 @@ def test_resolve_docker_paths_rejects_local_dependencies_outside_workspace(
         build.resolve_docker_paths(build_project, build.read_pyproject(build_project))
 
 
+@pytest.mark.usefixtures("inspector_response")
 def test_build_solution_filters_expanded_context(chdir_project: Path) -> None:
     """Apply the fixed exclusion policy across an expanded context."""
 
@@ -753,6 +761,7 @@ WORKSPACE_SOURCE_CASES = [
 
 
 @pytest.mark.parametrize(("workspace_source", "project_configuration", "directory_suffix", "shared_source_present"), WORKSPACE_SOURCE_CASES)
+@pytest.mark.usefixtures("inspector_response")
 def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
     build_project: Path, workspace_source: str, project_configuration: str, directory_suffix: str, shared_source_present: bool
 ) -> None:
@@ -807,6 +816,7 @@ def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
 
 
 @pytest.mark.parametrize("member_name", ["unrelated[member]", "unrelated\nmember"])
+@pytest.mark.usefixtures("inspector_response")
 def test_build_solution_copies_literal_manifest_only_paths(build_project: Path, member_name: str) -> None:
     """Copy unrelated manifests literally without admitting their source files."""
 

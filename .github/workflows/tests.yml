@@ -195,6 +195,13 @@ jobs:
               working-directory: sdk
               run: uv run --locked pytest tests --cov --cov-report=term-missing
 
+            - name: Test Docker workspace paths
+              if: matrix.python-version == '3.14.6'
+              working-directory: sdk
+              env:
+                  LONGLINK_DOCKER_TESTS: '1'
+              run: uv run --locked pytest tests/cli/test_build.py::test_generated_context_copy_preserves_literal_workspace_paths
+
             - name: Run type checks
               working-directory: sdk
               run: uv run --locked --group dev ty check

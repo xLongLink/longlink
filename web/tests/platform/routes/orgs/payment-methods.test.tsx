@@ -178,11 +178,9 @@ it('attempts checkout offline, guards rapid activation, and permits retry after 
 
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <ApiErrorContext value={reportError}>
-                    <PaymentMethods base={base} canManage />
-                </ApiErrorContext>
-            </QueryClientProvider>,
+            <ApiErrorContext value={reportError}>
+                <PaymentMethods base={base} canManage />
+            </ApiErrorContext>,
             async (output) => {
                 const register = Array.from(output.querySelectorAll('button')).find(
                     (button) => button.textContent === 'Add card'
@@ -212,13 +210,14 @@ it('attempts checkout offline, guards rapid activation, and permits retry after 
                 await vi.waitFor(() => expect(navigate).toHaveBeenCalledExactlyOnceWith(destination));
                 expect(requests).toHaveLength(2);
                 expect(reportError).toHaveBeenCalledOnce();
-            }
+            },
+            '/',
+            client
         );
     } finally {
         onlineManager.setOnline(wasOnline);
         finish(Response.json({ detail: 'Checkout unavailable' }, { status: 503 }));
         transport.mockRestore();
         navigate.mockRestore();
-        client.clear();
     }
 });

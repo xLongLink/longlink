@@ -7,8 +7,8 @@ import { ApiErrorContext } from '@/lib/errors';
 import { it, expect, vi } from 'vite-plus/test';
 import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
+import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
-import { QueryClient, QueryClientProvider, QueryObserver } from '@tanstack/react-query';
 
 it('gates creation on inspection and validation, retaining configuration through Back and a failed submission', async () => {
     // Arrange
@@ -59,9 +59,7 @@ it('gates creation on inspection and validation, retaining configuration through
 
     try {
         await withMounted(
-            <QueryClientProvider client={client}>
-                <CreateSolution organizationId="organization" onClose={() => completions.push('created')} />
-            </QueryClientProvider>,
+            <CreateSolution organizationId="organization" onClose={() => completions.push('created')} />,
             async () => {
                 const events = userEvent.setup();
                 const dialog = document.querySelector('[role="dialog"]');
@@ -165,13 +163,14 @@ it('gates creation on inspection and validation, retaining configuration through
                 await vi.waitFor(() => expect(completions).toEqual(['created']));
                 expect(client.getQueryData(['api', path])).toEqual([{ id: 'created' }]);
                 expect(submissions).toHaveLength(2);
-            }
+            },
+            '/',
+            client
         );
     } finally {
         resolveInspection(Response.json(metadata));
         finishRefresh(Response.json([]));
         unsubscribe();
-        client.clear();
         transport.mockRestore();
     }
 });
