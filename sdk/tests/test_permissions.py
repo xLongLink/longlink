@@ -6,6 +6,24 @@ from longlink.app import LongLink
 
 
 @pytest.mark.usefixtures("solution_source")
+def test_discovery_rejects_unsupported_route_methods() -> None:
+    """Reject routes that cannot be represented by the permission contract."""
+
+    # Arrange
+    app = LongLink()
+
+    @app.api_route("/items", methods=["TRACE"], response_model=int)
+    async def endpoint() -> int:
+        """Return a business response."""
+
+        return 1
+
+    # Act and assert
+    with pytest.raises(ValueError, match="TRACE"):
+        permissions.discover(app.permission_routes())
+
+
+@pytest.mark.usefixtures("solution_source")
 @pytest.mark.parametrize("declaration", ["decorator", "openapi"])
 @pytest.mark.parametrize(
     "roles",

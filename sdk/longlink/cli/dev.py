@@ -73,13 +73,17 @@ def dev_command(
 
     # Keep the selected socket bound while Uvicorn supervises reloads.
     with _bind_socket(host, port) as server_socket:
-        sys.path.insert(0, str(Path.cwd()))
-        config = uvicorn.Config("main:app", host=host, port=server_socket.getsockname()[1], reload=True, reload_includes=["*.jsx"])
-        server = uvicorn.Server(config=config)
-        supervisor = ChangeReload(config, target=server.run, sockets=[server_socket])
-        address = f"[{host}]" if ":" in host else host
-        logger.info("Development server running on http://%s:%s", address, config.port)
+        original_path = sys.path.copy()
         try:
-            supervisor.run()
-        except KeyboardInterrupt:
-            pass
+            sys.path.insert(0, str(Path.cwd()))
+            config = uvicorn.Config("main:app", host=host, port=server_socket.getsockname()[1], reload=True, reload_includes=["*.jsx"])
+            server = uvicorn.Server(config=config)
+            supervisor = ChangeReload(config, target=server.run, sockets=[server_socket])
+            address = f"[{host}]" if ":" in host else host
+            logger.info("Development server running on http://%s:%s", address, config.port)
+            try:
+                supervisor.run()
+            except KeyboardInterrupt:
+                pass
+        finally:
+            sys.path[:] = original_path

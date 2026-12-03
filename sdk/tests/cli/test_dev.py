@@ -1,3 +1,4 @@
+import sys
 import errno
 import pytest
 import shutil
@@ -20,11 +21,12 @@ def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(
     # Arrange
     sockets: list[socket.socket] = []
     monkeypatch.chdir(tmp_path)
-    monkeypatch.syspath_prepend(str(tmp_path))
+    original_path = sys.path.copy()
 
     def run(supervisor: basereload.BaseReload) -> None:
         """Attempt a competing bind while the real reload supervisor owns the socket."""
 
+        assert sys.path[0] == str(tmp_path)
         selected = supervisor.sockets[0]
         sockets.append(selected)
         assert selected.getsockname()[1] > 0
@@ -41,6 +43,7 @@ def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(
     main(["dev", "--port", "0"])
 
     # Assert
+    assert sys.path == original_path
     assert len(sockets) == 1
     assert sockets[0].fileno() == -1
 
@@ -89,7 +92,6 @@ def test_dev_command_warns_only_for_public_hosts(
 
     # Arrange
     monkeypatch.chdir(tmp_path)
-    monkeypatch.syspath_prepend(str(tmp_path))
     monkeypatch.setenv("LONGLINK_ENV", "development")
 
     def run(supervisor: basereload.BaseReload) -> None:
@@ -117,7 +119,6 @@ def test_dev_command_applies_migrations_and_refreshes_declarations_before_servin
 
     # Arrange
     monkeypatch.chdir(tmp_path)
-    monkeypatch.syspath_prepend(str(tmp_path))
     monkeypatch.setenv("LONGLINK_ENV", "development")
     migrations_path = tmp_path / "migrations"
     migrations_path.mkdir()
@@ -186,7 +187,6 @@ def test_dev_command_skips_consecutive_occupied_ports(
 
     # Arrange
     monkeypatch.chdir(tmp_path)
-    monkeypatch.syspath_prepend(str(tmp_path))
     if family == socket.AF_INET6 and not socket.has_ipv6:
         pytest.skip("IPv6 is unavailable")
     for _attempt in range(100):

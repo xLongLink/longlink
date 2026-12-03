@@ -3,7 +3,6 @@ import asyncio
 from uuid import UUID
 from datetime import UTC, datetime
 from sqlmodel import Field, SQLModel
-from sqlmodel import Session as SyncSession
 from contextlib import asynccontextmanager
 from sqlalchemy.orm import relationship, declared_attr
 from collections.abc import AsyncGenerator
@@ -156,13 +155,14 @@ class Database:
         # Upserts serialize concurrent first requests and ignore equal or older profile snapshots.
         engine = await self._get_engine()
         users = SQLModel.metadata.tables["users"]
+        profile = user.model_dump()
         statement = postgresql.insert(users) if engine.dialect.name == "postgresql" else sqlite.insert(users)
-        statement = statement.values(user.model_dump())
+        statement = statement.values(profile)
         async with engine.begin() as connection:
             await connection.execute(
                 statement.on_conflict_do_update(
                     index_elements=[users.c.id],
-                    set_={name: statement.excluded[name] for name in ("name", "email", "avatar", "updated_at")},
+                    set_={name: statement.excluded[name] for name in profile if name != "id"},
                     # Older assertions must not overwrite a newer local profile.
                     where=users.c.updated_at < statement.excluded.updated_at,
                 )
@@ -172,4 +172,4 @@ class Database:
 # Register audit listeners after Audit is fully defined.
 from longlink.database import audit
 
-audit.install_listener(SyncSession, Audit)
+audit.install_listener(Audit)

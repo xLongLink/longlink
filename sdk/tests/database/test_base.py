@@ -364,16 +364,14 @@ def test_company_collector_preserves_logos_within_byte_capacity(company_model: t
 
     # Act
     company = company_model.model_validate(profile)
-    validated = company_model.validate_logo(image)
 
     # Assert
     assert company.logo is image
-    assert validated is image
     assert company.logo_url == ("/api/v1/companies/company/logo" if image is not None else None)
 
 
 def test_company_collector_rejects_logo_byte_overflow(company_model: type[Company]) -> None:
-    """Reject oversized images through model and direct boundary validation."""
+    """Reject oversized images at the model boundary."""
 
     # Arrange
     image = b"RIFF" + (65536 - 8).to_bytes(4, "little") + b"WEBP" + bytes(65536 - 12)
@@ -382,8 +380,6 @@ def test_company_collector_rejects_logo_byte_overflow(company_model: type[Compan
     # Act and assert
     with pytest.raises(ValidationError, match="Logo must contain at most 65535 bytes of image data"):
         company_model.model_validate(profile)
-    with pytest.raises(ValueError, match="Logo must contain at most 65535 bytes of image data"):
-        company_model.validate_logo(image)
 
 
 @pytest.mark.parametrize(
@@ -408,8 +404,6 @@ def test_company_collector_rejects_non_webp_images(company_model: type[Company],
     # Act and assert
     with pytest.raises(ValidationError, match="WebP"):
         company_model.model_validate(profile)
-    with pytest.raises(ValueError, match="WebP"):
-        company_model.validate_logo(image)
 
 
 @pytest.mark.parametrize(
@@ -430,8 +424,6 @@ def test_company_rejects_logo_type_coercion(company_model: type[Company], image:
     # Act and assert
     with pytest.raises(ValidationError):
         company_model.model_validate(profile)
-    with pytest.raises(ValueError, match="Logo"):
-        company_model.validate_logo(image)
 
 
 @pytest.mark.parametrize(

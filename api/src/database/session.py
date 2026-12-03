@@ -2,7 +2,6 @@ import contextlib
 from typing import Protocol
 from src.utils import urls
 from sqlalchemy import event
-from sqlalchemy.orm import Session as SyncSession
 from collections.abc import AsyncGenerator
 from src.environments import env
 from longlink.database import audit
@@ -92,4 +91,4 @@ session_scope = contextlib.asynccontextmanager(session_dependency)
 
 
 # Register shared audit listeners after the Platform audit models are available.
-audit.install_listener(SyncSession, AuditTable)
+audit.install_listener(AuditTable)

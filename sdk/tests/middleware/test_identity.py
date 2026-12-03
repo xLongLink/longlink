@@ -64,11 +64,7 @@ def identity_headers(user_id: UUID) -> dict[str, str]:
 
 @pytest.mark.parametrize(
     ("secret", "identity_header", "actor_id"),
-    [
-        (IDENTITY_SECRET, "invalid-token", str(LOCAL_USER_ID)),
-        ("", None, str(LOCAL_USER_ID)),
-        (IDENTITY_SECRET, identity.create_identity_token(None, IDENTITY_SECRET, permissions.Access(catalog="a" * 64, endpoints=[])), None),
-    ],
+    [(IDENTITY_SECRET, "invalid-token", str(LOCAL_USER_ID)), ("", None, str(LOCAL_USER_ID)), (IDENTITY_SECRET, "guest", None)],
 )
 def test_context_middleware_distinguishes_signed_guests_from_untrusted_identity(
     secret: str, identity_header: str | None, actor_id: str | None
@@ -88,10 +84,14 @@ def test_context_middleware_distinguishes_signed_guests_from_untrusted_identity(
 
     client = TestClient(app)
 
-    # Act
+    # Arrange
+    if identity_header == "guest":
+        identity_header = identity.create_identity_token(None, IDENTITY_SECRET, permissions.Access(catalog="a" * 64, endpoints=[]))
     headers = {} if identity_header is None else {"x-longlink-identity": identity_header}
     if not secret:
         headers = identity_headers(UUID("00000000-0000-0000-0000-000000000001"))
+
+    # Act
     with client:
         response = client.get("/", headers=headers)
 
@@ -143,28 +143,24 @@ def production_client() -> Iterator[TestClient]:
 HTTP_IDENTITY_CASES = [
     pytest.param({}, None, 401, {"detail": "Authentication required"}, id="missing"),
     pytest.param({"x-longlink-identity": "invalid-token"}, None, 401, {"detail": "Authentication required"}, id="malformed"),
-    pytest.param({}, "wrong-identity-secret-01234567890", 401, {"detail": "Authentication required"}, id="wrong-key"),
-    pytest.param({}, IDENTITY_SECRET, 200, {"authenticated": True}, id="valid"),
-    pytest.param(
-        {"x-longlink-identity": identity.create_identity_token(None, IDENTITY_SECRET, permissions.Access(catalog="a" * 64, endpoints=[]))},
-        None,
-        200,
-        {"authenticated": False},
-        id="guest",
-    ),
+    pytest.param({}, "wrong-key", 401, {"detail": "Authentication required"}, id="wrong-key"),
+    pytest.param({}, "user", 200, {"authenticated": True}, id="valid"),
+    pytest.param({}, "guest", 200, {"authenticated": False}, id="guest"),
 ]
 
 
-@pytest.mark.parametrize(("headers", "signing_secret", "status", "payload"), HTTP_IDENTITY_CASES)
+@pytest.mark.parametrize(("headers", "identity_case", "status", "payload"), HTTP_IDENTITY_CASES)
 def test_production_context_requires_signed_http_identity(
-    production_client: TestClient, headers: dict[str, str], signing_secret: str | None, status: int, payload: dict[str, str | bool]
+    production_client: TestClient, headers: dict[str, str], identity_case: str | None, status: int, payload: dict[str, str | bool]
 ) -> None:
     """Admit protected HTTP requests only with a valid Platform assertion."""
 
     # Arrange
-    if signing_secret is not None:
+    if identity_case is not None:
+        signing_secret = "wrong-identity-secret-01234567890" if identity_case == "wrong-key" else IDENTITY_SECRET
+        user = None if identity_case == "guest" else User(id=UUID(int=1), name="Test User", email="test@example.com")
         access = permissions.Access(catalog="a" * 64, endpoints=[])
-        token = identity.create_identity_token(User(id=UUID(int=1), name="Test User", email="test@example.com"), signing_secret, access)
+        token = identity.create_identity_token(user, signing_secret, access)
         headers = {"x-longlink-identity": token}
 
     # Act

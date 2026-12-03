@@ -37,10 +37,10 @@ def actor(user_id: UUID | None) -> Generator[None]:
         current_actor.reset(token)
 
 
-def install_listener(session_type: type[SyncSession], audit_type: type[object]) -> None:
+def install_listener(audit_type: type[object]) -> None:
     """Register audit attribution for one application's ORM session and model bases."""
 
-    @event.listens_for(session_type, "before_flush")
+    @event.listens_for(SyncSession, "before_flush")
     def apply_audit_fields(session: SyncSession, _flush_context: object, _instances: object) -> None:
         """Apply request-scoped audit fields before ORM flushes changes."""
 
