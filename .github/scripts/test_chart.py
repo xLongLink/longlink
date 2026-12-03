@@ -340,6 +340,31 @@ spec:
             self.assertIn("blocked knative-v1.25.0: requires coordinated Serving/Kourier upgrade", report)
             self.assertEqual((root / "files/serving.yaml").read_text(), local_core)
 
+    def test_format_manifests_preserves_unchanged_content(self) -> None:
+        """Change a value without reformatting quotes or multiline content."""
+
+        # Arrange.
+        original = """apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: config
+data:
+    setting: old
+    quoted: "Keep  these quotes."
+    example: |
+        first line
+
+        last line
+"""
+        merged = chart.documents(original)
+        merged["v1/ConfigMap//config"]["data"]["setting"] = "new"
+
+        # Act.
+        updated = chart.format_manifests(original, merged)
+
+        # Assert.
+        self.assertEqual(updated, original.replace("setting: old", "setting: new"))
+
     def test_reports_blocked_new_release_line_when_compatible_version_is_current(self) -> None:
         """Report a newer incompatible release even when no safe update exists."""
 
