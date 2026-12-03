@@ -372,7 +372,7 @@ def test_main_skips_static_routes_when_web_bundle_is_absent(monkeypatch: pytest.
 
 @pytest.mark.no_db
 async def test_lifespan_starts_and_stops_background_jobs(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Start administrator reconciliation and scheduler work without delaying serving."""
+    """Start background jobs without delaying serving and stop them before shared cleanup."""
 
     # Arrange
     events: list[str] = []
@@ -403,8 +403,11 @@ async def test_lifespan_starts_and_stops_background_jobs(monkeypatch: pytest.Mon
 
         return background_task
 
+    monkeypatch.setattr(main.env, "STRIPE_SECRET_KEY", "sk_test_lifespan")
+    monkeypatch.setattr(main.env, "STRIPE_WEBHOOK_SECRET", "whsec_test_lifespan")
     monkeypatch.setattr(main.jobs, "run_administrator_reconciler", run_background_task("administrator"))
     monkeypatch.setattr(main.jobs, "run_operation_scheduler", run_background_task("scheduler"))
+    monkeypatch.setattr(main.invoices, "run", run_background_task("invoices"))
     monkeypatch.setattr(main.client, "dispose_clients", dispose_clients)
     monkeypatch.setattr(main, "dispose_engine", dispose_engine)
 
@@ -413,8 +416,8 @@ async def test_lifespan_starts_and_stops_background_jobs(monkeypatch: pytest.Mon
         await main.asyncio.sleep(0)
         events.append("serving")
 
-    # Assert both jobs stop before the shared Kubernetes transport and database pool are disposed.
-    assert set(events[:2]) == {"administrator start", "scheduler start"}
-    assert events[2] == "serving"
-    assert set(events[3:5]) == {"administrator cancel", "scheduler cancel"}
-    assert events[5:] == ["kubernetes dispose", "dispose"]
+    # Assert all jobs stop before the shared Kubernetes transport and database pool are disposed.
+    assert set(events[:3]) == {"administrator start", "scheduler start", "invoices start"}
+    assert events[3] == "serving"
+    assert set(events[4:7]) == {"administrator cancel", "scheduler cancel", "invoices cancel"}
+    assert events[7:] == ["kubernetes dispose", "dispose"]

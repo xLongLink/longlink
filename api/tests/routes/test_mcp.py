@@ -9,6 +9,7 @@ from uuid import UUID
 from pathlib import Path
 from datetime import UTC, datetime, timedelta
 from factories import create_solution, create_organization
+from src.utils import passwords
 from sqlalchemy import delete, select
 from longlink.app import LongLink
 from urllib.parse import parse_qs, urlsplit
@@ -19,7 +20,6 @@ from src.database.session import session_scope
 from src.database.services import mcp
 from src.database.models.mcp import MCPCode, MCPToken
 from src.database.models.users import User
-from src.database.services.users import PASSWORD_HASH
 from src.database.models.solutions import Solution
 from src.database.models.association import UserOrganization
 from src.database.models.organizations import Organization
@@ -219,7 +219,7 @@ async def test_mcp_code_exchange_rechecks_identity_and_membership(
 
             # Change account state after authorization proof has already been issued.
             if invalidation == "password":
-                user.password = PASSWORD_HASH.hash(secrets.token_urlsafe(32))
+                user.password = await passwords.hash_password(secrets.token_urlsafe(32))
             else:
                 user.deleted_at = datetime.now(UTC)
         await session.commit()
@@ -459,7 +459,7 @@ async def test_mcp_grants_recheck_expiry_revocation_identity_and_permissions(
 
                 # Password replacement invalidates the grant's captured fingerprint.
                 if invalidation == "password":
-                    user.password = PASSWORD_HASH.hash(secrets.token_urlsafe(32))
+                    user.password = await passwords.hash_password(secrets.token_urlsafe(32))
                 else:
                     user.deleted_at = datetime.now(UTC)
             await session.commit()

@@ -1,8 +1,8 @@
 from src import auth
 from fastapi import APIRouter
+from src.operations import registries
 from src.models.types import Image
 from src.models.metadata import LongLinkMetadata
-from src.database.services import registries
 
 router = APIRouter()
 

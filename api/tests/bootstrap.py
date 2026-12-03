@@ -23,6 +23,8 @@ def pytest_load_initial_conftests() -> None:
             "SMTP_TRANSPORT": "starttls",
             "SMTP_PASSWORD": "null",
             "SMTP_USERNAME": "null",
+            "STRIPE_SECRET_KEY": "null",
+            "STRIPE_WEBHOOK_SECRET": "null",
             "GITHUB_OAUTH_CLIENT_ID": "null",
             "GOOGLE_OAUTH_CLIENT_ID": "null",
             "GITHUB_OAUTH_CLIENT_SECRET": "null",

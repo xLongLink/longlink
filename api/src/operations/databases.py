@@ -16,6 +16,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.models.organizations import DatabaseState
 from src.database.models.organizations import Organization, OrganizationActivity
 
+TRANSITION_LEASE_DURATION = timedelta(seconds=180)
+
 
 @dataclass
 class Lease:
@@ -66,7 +68,7 @@ class Lease:
                         # Renewal must not extend a replacement owner's lease.
                         if not await self.owned(session):
                             raise RuntimeError("Organization activity lease was lost")
-                        expires_at = datetime.now(UTC).replace(microsecond=0) + timedelta(seconds=180)
+                        expires_at = datetime.now(UTC).replace(microsecond=0) + TRANSITION_LEASE_DURATION
                         await session.execute(
                             update(OrganizationActivity)
                             .where(col(OrganizationActivity.organization_id) == self.organization_id)
@@ -122,7 +124,7 @@ async def _claim(session: AsyncSession, organization_id: UUID) -> Lease | None:
         return None
 
     # Reserve the transition after removing expired activity.
-    row = OrganizationActivity(organization_id=organization_id, expires_at=now.replace(microsecond=0) + timedelta(seconds=180))
+    row = OrganizationActivity(organization_id=organization_id, expires_at=now.replace(microsecond=0) + TRANSITION_LEASE_DURATION)
     session.add(row)
     await session.flush()
     return Lease(organization_id, row.expires_at)

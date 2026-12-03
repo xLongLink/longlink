@@ -1,6 +1,7 @@
 import hmac
 import json
 import time
+import httpx2
 import pytest
 import stripe
 import hashlib
@@ -135,7 +136,8 @@ async def test_payment_endpoints_require_the_organizations_owner_before_stripe(
                         # Provider invoices expose their display and download links.
                         "invoice_pdf": "https://stripe.example/invoice.pdf",
                         "hosted_invoice_url": "https://stripe.example/invoice",
-                    }
+                    },
+                    {"id": "in_draft", "object": "invoice", "status": "draft"},
                 ],
             },
             None,
@@ -189,6 +191,66 @@ async def test_payment_endpoints_require_the_organizations_owner_before_stripe(
         assert persisted.stripe_checkout_key is None
         assert persisted.stripe_payment_method_id is None
     await assert_no_new_operations(previous_operations)
+
+
+@pytest.mark.usefixtures("configured_stripe")
+@pytest.mark.parametrize(
+    ("status", "customer", "pdf_url", "expected_status"),
+    [
+        pytest.param("paid", "cus_acme", "https://invoice.stripe.com/acme.pdf", 200, id="issued-customer-invoice"),
+        pytest.param("draft", "cus_acme", "https://invoice.stripe.com/acme.pdf", 404, id="draft"),
+        pytest.param("paid", "cus_other", "https://invoice.stripe.com/acme.pdf", 404, id="other-customer"),
+        pytest.param("paid", "cus_acme", "https://example.com/acme.pdf", 502, id="untrusted-pdf-host"),
+    ],
+)
+async def test_invoice_pdf_only_downloads_issued_customer_documents(
+    status: str,
+    customer: str,
+    pdf_url: str,
+    expected_status: int,
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    card_organization: Organization,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Serve issued customer PDFs and reject unsafe downloads before HTTP access."""
+
+    # Arrange
+    connection = MagicMock()
+    connection.v1.invoices.retrieve_async = AsyncMock(
+        return_value=stripe.Invoice.construct_from(
+            {"id": "in_acme", "object": "invoice", "status": status, "customer": customer, "invoice_pdf": pdf_url}, None
+        )
+    )
+    provider = MagicMock()
+    provider.return_value.__aenter__.return_value = connection
+    monkeypatch.setattr(stripe_provider, "client", provider)
+    document = b"%PDF-1.7\ninvoice document"
+    requests: list[httpx2.Request] = []
+
+    def fetch_pdf(request: httpx2.Request) -> httpx2.Response:
+        """Record external access and return a provider PDF."""
+
+        requests.append(request)
+        return httpx2.Response(200, content=document)
+
+    transport = httpx2.MockTransport(fetch_pdf)
+    http_client = AsyncClient(transport=transport)
+    monkeypatch.setattr(httpx2, "AsyncClient", MagicMock(return_value=http_client))
+
+    # Act
+    response = await clients[1].get(f"/api/v1/organizations/{card_organization.id}/invoices/in_acme/pdf")
+
+    # Assert
+    assert response.status_code == expected_status
+    if expected_status == 200:
+        assert response.content == document
+        assert response.headers["content-type"] == "application/pdf"
+        assert response.headers["content-disposition"] == 'inline; filename="invoice.pdf"'
+        assert response.headers["cache-control"] == "private, no-store"
+        assert [str(request.url) for request in requests] == [pdf_url]
+    else:
+        assert response.json() == {"detail": "Invoice PDF unavailable"}
+        assert requests == []
 
 
 def signed_webhook(secret: str, *, livemode: bool = False) -> tuple[bytes, str]:

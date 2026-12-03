@@ -1,20 +1,15 @@
-import httpx
-import asyncio
 import aiosmtplib
 from src import auth
-from kr8s import ServerError, NotFoundError, APITimeoutError, ConnectionClosedError
 from uuid import UUID
 from fastapi import APIRouter, HTTPException
 from src.utils import mail, roles
-from sqlalchemy.exc import SQLAlchemyError
-from src.kubernetes import client, databases
+from src.operations import usage
 from collections.abc import Sequence
 from src.environments import env
 from src.models.roles import OrganizationRoles
 from src.models.resources import OrganizationSolutionSummary
 from src.database.services import invitations, organizations
 from src.models.organizations import (
-    DatabaseState,
     OrganizationUsage,
     OrganizationByteUsage,
     OrganizationUsageUpdate,
@@ -84,10 +79,10 @@ async def get_organization_storage_usage(session: auth.Session, membership: auth
     await session.commit()
 
     # Measure outside the read transaction.
-    usage = await organizations.storage_usage(compute, membership.organization_id)
+    used_bytes = await usage.storage_usage(compute, membership.organization_id)
 
     # Report the measured usage alongside the tenant's configured quota.
-    return {"space_used": usage, "quota_bytes": membership.organization.storage_bytes}
+    return {"space_used": used_bytes, "quota_bytes": membership.organization.storage_bytes}
 
 
 @router.get("/organizations/{organization_id}/database", response_model=OrganizationByteUsage)
@@ -98,31 +93,11 @@ async def get_organization_database_usage(session: auth.Session, membership: aut
     organization, compute = await organizations.database_infrastructure(session, membership.organization_id)
     await session.commit()
 
-    # Usage reads never provision or repair an unavailable database.
-    if organization.database_state != DatabaseState.available:
-        raise HTTPException(status_code=503, detail="Database usage unavailable")
-
-    # Bound tunnel establishment and measurement, releasing connections on every outcome.
-    try:
-        async with asyncio.timeout(15):
-            cluster = await client.api(compute.kubeconfig)
-            async with databases.connection(organization, cluster) as database:
-                usage = await database.usage(organization.id)
-    except (
-        TimeoutError,
-        OSError,
-        RuntimeError,
-        SQLAlchemyError,
-        ServerError,
-        NotFoundError,
-        APITimeoutError,
-        ConnectionClosedError,
-        httpx.HTTPError,
-    ) as exc:
-        raise HTTPException(status_code=503, detail="Database usage unavailable") from exc
+    # Measure outside the read transaction without provisioning.
+    used_bytes = await usage.database_usage(organization, compute)
 
     # Report the configured byte capacity without legacy MiB rounding.
-    return {"space_used": usage, "quota_bytes": organization.database_storage_bytes}
+    return {"space_used": used_bytes, "quota_bytes": organization.database_storage_bytes}
 
 
 @router.post("/organizations/{organization_id}/invitations", status_code=204)

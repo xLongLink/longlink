@@ -6,6 +6,8 @@ from src.models.computes import ComputeRegistryCreate
 from src.kubernetes.storage import Storage
 from src.database.models.computes import ComputeRegistry
 
+COMPUTE_INFRASTRUCTURE_UNAVAILABLE = "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates"
+
 
 async def prepare(payload: ComputeRegistryCreate) -> ComputeRegistry:
     """Discover and verify an unpersisted Compute registration."""
@@ -42,13 +44,9 @@ async def prepare(payload: ComputeRegistryCreate) -> ComputeRegistry:
                 storage = Storage(candidate, cluster)
                 await storage.verify()
             except Exception as exc:
-                raise HTTPException(
-                    status_code=503, detail="Compute infrastructure is unavailable; verify endpoints, credentials, and certificates"
-                ) from exc
+                raise HTTPException(status_code=503, detail=COMPUTE_INFRASTRUCTURE_UNAVAILABLE) from exc
 
     # Discovery failures and the overall deadline use the same unavailable response.
     except (NotFoundError, ServerError, TimeoutError, OSError) as exc:
-        raise HTTPException(
-            status_code=503, detail="Compute infrastructure is unavailable; verify endpoints, credentials, and certificates"
-        ) from exc
+        raise HTTPException(status_code=503, detail=COMPUTE_INFRASTRUCTURE_UNAVAILABLE) from exc
     return candidate

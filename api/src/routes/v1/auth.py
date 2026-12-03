@@ -1,11 +1,10 @@
 import jwt
 import hmac
-import asyncio
 import secrets
 from src import auth
 from typing import Annotated
 from fastapi import Body, Query, Cookie, Header, Response, APIRouter, HTTPException, BackgroundTasks
-from src.utils import mail, oauth, token, cookies
+from src.utils import mail, oauth, token, cookies, passwords
 from longlink.types import Email
 from sqlalchemy.exc import IntegrityError
 from src.models.auth import EmailPayload, TokenPayload, PasswordLogin, OAuthAvailability, RegistrationComplete, PasswordResetComplete
@@ -142,11 +141,11 @@ async def password_login(session: auth.Session, response: Response, payload: Pas
     # Load the canonical account identity before verifying its credential.
     user = await users.by_email(session, payload.email)
     if user is None:
-        await asyncio.to_thread(users.PASSWORD_HASH.hash, payload.password)
+        await passwords.hash_password(payload.password)
         raise HTTPException(status_code=400, detail="Invalid email or password.")
 
     # Verify the supplied password before issuing a session.
-    password_matches = await asyncio.to_thread(users.PASSWORD_HASH.verify, payload.password, user.password)
+    password_matches = await passwords.verify_password(payload.password, user.password)
     if not password_matches or user.deleted_at is not None:
         raise HTTPException(status_code=400, detail="Invalid email or password.")
 
