@@ -45,6 +45,10 @@ it('mounts protected content only after the identity request succeeds', async ()
             async (output) => {
                 // Assert
                 expect(output.querySelector('[role="status"]')).not.toBeNull();
+                expect(output.querySelectorAll('main')).toHaveLength(1);
+                expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
+                expect(output.querySelector('[aria-label="Loading account"] [data-slot="skeleton"]')).not.toBeNull();
+                expect(output.textContent).not.toContain(user.name);
                 expect(mounted).not.toHaveBeenCalled();
                 expect(output.querySelector('output')).toBeNull();
                 expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(

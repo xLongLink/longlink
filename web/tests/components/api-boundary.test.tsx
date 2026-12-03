@@ -8,6 +8,54 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { it, vi, expect } from 'vite-plus/test';
 import { Link, Route, Routes } from 'react-router';
+import Platform from '@/components/layouts/platform';
+
+it('keeps a pending read inside the existing shell and replaces its skeleton when data arrives', async () => {
+    // Arrange
+    let respond!: (response: Response) => void;
+    const pending = new Promise<Response>((resolve) => {
+        respond = resolve;
+    });
+    const transport = vi.spyOn(globalThis, 'fetch').mockReturnValue(pending);
+    const reportError = vi.fn();
+    function Orders() {
+        const [orders] = useApi('/api/orders', z.object({ name: z.string() }));
+        return <p>{orders.name}</p>;
+    }
+
+    try {
+        // Act
+        await withMounted(
+            <ApiErrorContext value={reportError}>
+                <Platform action={<button>Account</button>}>
+                    <ApiBoundary>
+                        <Orders />
+                    </ApiBoundary>
+                </Platform>
+            </ApiErrorContext>,
+            async (output) => {
+                // Assert
+                expect(output.querySelectorAll('main')).toHaveLength(1);
+                expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
+                expect(output.querySelector('main [role="status"] [data-slot="skeleton"]')).not.toBeNull();
+                expect(output.querySelector('[data-slot="spinner"]')).toBeNull();
+                expect(output.textContent).toContain('Account');
+                expect(reportError).not.toHaveBeenCalled();
+
+                // Act
+                await act(async () => respond(Response.json({ name: 'Orders loaded' })));
+
+                // Assert
+                await vi.waitFor(() => expect(output.querySelector('main p')?.textContent).toBe('Orders loaded'));
+                expect(output.querySelectorAll('main')).toHaveLength(1);
+                expect(output.querySelector('[role="status"]')).toBeNull();
+                expect(output.textContent).toContain('Account');
+            }
+        );
+    } finally {
+        transport.mockRestore();
+    }
+});
 
 it('resets the failed read when navigating to another page', async () => {
     // Arrange

@@ -3,6 +3,7 @@ import { ChevronsUpDown } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Link as RouterLink } from 'react-router';
 import { apiQueryOptions } from '@/lib/react-query';
+import { Skeleton } from '@/components/shadcn/skeleton';
 import { Button } from '@/components/longlink/action/button';
 import { Avatar } from '@/components/longlink/display/avatar';
 import { SidebarMenuButton } from '@/components/shadcn/sidebar';
@@ -34,17 +35,18 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
         staleTime: 60_000
     });
 
-    const name =
-        organization.name ??
-        memberships?.find((item) => item.organization.id === organization.id)?.organization.name ??
-        'Organization';
+    const resolvedName =
+        organization.name ?? memberships?.find((item) => item.organization.id === organization.id)?.organization.name;
+    const name = resolvedName ?? 'Organization';
 
     return (
         <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
             <DropdownMenuTrigger type="button" render={<SidebarMenuButton size="lg" />} aria-label={name}>
                 <Avatar shape="rounded" name={name} />
                 <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-                    <span className="truncate text-sm leading-4">{name}</span>
+                    <span className="truncate text-sm leading-4">
+                        {resolvedName ?? <Skeleton className="h-4 w-24 motion-reduce:animate-none" />}
+                    </span>
                     <span className="truncate text-xs leading-4 text-muted-foreground">Organization</span>
                 </span>
                 <ChevronsUpDown

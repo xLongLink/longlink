@@ -1,14 +1,24 @@
 import type { ReactNode } from 'react';
+import Content from '@/components/layouts/content';
 import { PageLoading } from '@/components/ui/utils';
 import { AccountProvider } from '@/platform/account';
 import { appearanceBootstrap } from '@/lib/appearance';
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { AppearanceProvider } from '@/components/appearance';
+import { PlatformLoading } from '@/platform/layouts/loading';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router';
 import '@/index.css';
 
 /** Shows the themed loading state while the initial route modules load. */
 export function HydrateFallback() {
+    const { pathname } = useLocation();
+    if (/^\/(user|admin|orgs)(\/|$)/.test(pathname)) return <PlatformLoading />;
+    if (/^\/(login|auth)(\/|$)/.test(pathname))
+        return (
+            <Content>
+                <PageLoading label="Loading" />
+            </Content>
+        );
     // The document's startup theme styles the fallback before providers mount.
     return <PageLoading label="Loading" />;
 }
@@ -26,7 +36,7 @@ export default function PlatformRoot() {
     ) : (
         <ApiProvider platformSession>
             <AccountProvider>
-                <ApiBoundary>
+                <ApiBoundary fallback={<HydrateFallback />}>
                     <Outlet />
                 </ApiBoundary>
             </AccountProvider>

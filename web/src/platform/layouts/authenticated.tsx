@@ -2,9 +2,10 @@ import { ApiError } from '@/lib/api';
 import type { ReactNode } from 'react';
 import Brand from '@/platform/layouts/brand';
 import { Navigate, Outlet } from 'react-router';
+import { PageError } from '@/components/ui/utils';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { Button } from '@/components/longlink/action/button';
-import { PageError, PageLoading } from '@/components/ui/utils';
+import { PlatformLoading } from '@/platform/layouts/loading';
 
 /** Guards all nested Platform routes behind the shared authentication UI. */
 export default function AuthenticatedLayout() {
@@ -16,7 +17,7 @@ export default function AuthenticatedLayout() {
         content = (
             <>
                 <title>LongLink</title>
-                <PageLoading label="Loading account" />
+                <PlatformLoading label="Loading account" />
             </>
         );
     } else if (error && !(error instanceof ApiError && error.status === 401)) {
