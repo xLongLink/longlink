@@ -6,7 +6,6 @@ import zipfile
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient, ASGITransport
 from fastapi import HTTPException
-from conftest import DatabaseKubernetes
 from datetime import UTC, datetime
 from sqlmodel import col
 from factories import add_member, create_solution, fetch_operations, create_organization, assert_no_new_operations
@@ -549,7 +548,12 @@ async def test_get_app_logs_returns_pod_logs(
         captured["organization"] = organization_id
         return ["line 1", "line 2"]
 
-    monkeypatch.setattr("src.routes.v1.solutions.Kubernetes", DatabaseKubernetes)
+    async def cluster_api(_kubeconfig: object) -> object:
+        """Return an opaque cluster connection for log retrieval."""
+
+        return object()
+
+    monkeypatch.setattr("src.routes.v1.solutions.client.api", cluster_api)
     monkeypatch.setattr("src.routes.v1.solutions.solution_resources.logs", logs)
 
     # Act
@@ -587,12 +591,12 @@ async def test_app_logs_reject_non_maintainers_before_constructing_kubernetes(
     if role is not None:
         await add_member(user=member, organization=organization, role=role)
 
-    def unexpected_kubernetes(*_args: object) -> object:
+    async def unexpected_kubernetes(*_args: object) -> object:
         """Fail if authorization reaches the external cluster boundary."""
 
         raise AssertionError("Kubernetes client was constructed")
 
-    monkeypatch.setattr("src.routes.v1.solutions.Kubernetes", unexpected_kubernetes)
+    monkeypatch.setattr("src.routes.v1.solutions.client.api", unexpected_kubernetes)
 
     # Act
     response = await clients[1].get(f"/api/v1/solutions/{app.id}/logs")
@@ -616,20 +620,20 @@ async def test_app_logs_return_unavailable_when_backend_fails(
     organization = await create_organization(owner)
     app = await create_solution(organization)
 
-    def unavailable_kubernetes(_kubeconfig: object) -> DatabaseKubernetes:
+    async def unavailable_kubernetes(_kubeconfig: object) -> object:
         """Fail at the configured Kubernetes boundary."""
 
         # Keep construction and retrieval failures as distinct provider scenarios.
         if failure_stage == "construction":
             raise RuntimeError("cluster credential unavailable")
-        return DatabaseKubernetes({})
+        return object()
 
     async def unavailable_logs(_client: object, _organization_id: UUID, _solution_id: UUID) -> list[str]:
         """Fail retrieval separately from client construction."""
 
         raise RuntimeError("logs unavailable")
 
-    monkeypatch.setattr("src.routes.v1.solutions.Kubernetes", unavailable_kubernetes)
+    monkeypatch.setattr("src.routes.v1.solutions.client.api", unavailable_kubernetes)
     monkeypatch.setattr("src.routes.v1.solutions.solution_resources.logs", unavailable_logs)
 
     # Act
@@ -652,12 +656,12 @@ async def test_solution_logs_reject_deleted_solution_before_constructing_kuberne
     delete_response = await clients[0].delete(f"/api/v1/solutions/{solution.id}")
     assert delete_response.status_code == 204
 
-    def unexpected_kubernetes(*_args: object) -> object:
+    async def unexpected_kubernetes(*_args: object) -> object:
         """Fail if a deleted Solution reaches the cluster boundary."""
 
         raise AssertionError("Kubernetes client was constructed")
 
-    monkeypatch.setattr("src.routes.v1.solutions.Kubernetes", unexpected_kubernetes)
+    monkeypatch.setattr("src.routes.v1.solutions.client.api", unexpected_kubernetes)
 
     # Act
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/logs")
@@ -1295,6 +1299,75 @@ async def test_release_inspection_rejects_demotion_during_metadata_wait(
         assert set(result.all()) == previous_revisions
 
     # Revision conflicts cannot schedule deployment work.
+    await assert_no_new_operations(previous_operations)
+
+
+@pytest.mark.parametrize(("method", "status", "detail"), [("GET", 403, "Access required"), ("POST", 409, "Organization is not available")])
+async def test_release_inspection_rejects_organization_deletion_during_metadata_wait(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
+    method: str,
+    status: int,
+    detail: str,
+) -> None:
+    """Reject a private release after its Organization is deleted without changing deployment state."""
+
+    # Arrange
+    organization = await create_organization(users[0])
+    solution = await create_solution(organization, envs={"KEEP": "private-value"})
+    async with session_scope() as session:
+        connection = RegistryConnection(organization_id=organization.id, username="maintainer", credential="registry-secret")
+        session.add(connection)
+        await session.flush()
+        current = await solutions.access(session, solution.id, users[0].id)
+        await solutions.deploy(
+            session,
+            current,
+            users[0].id,
+            LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:private"), permissions=Catalog(endpoints=[])),
+            {"KEEP": "private-value"},
+            registry_connection_id=connection.id,
+        )
+        await session.commit()
+        previous_revision_id = current.desired_revision_id
+        previous_status = current.status
+        previous_deployed_id = current.deployed_revision_id
+        result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
+        previous_revisions = set(result.all())
+    previous_operations = await fetch_operations()
+
+    async def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
+        """Tombstone the parent during the unlocked registry wait."""
+
+        async with session_scope() as session:
+            parent = await session.get(Organization, organization.id)
+            assert parent is not None
+            parent.deleted_at = datetime.now(UTC)
+            await session.commit()
+        return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:candidate"), permissions=Catalog(endpoints=[]))
+
+    monkeypatch.setattr(images, "required_metadata", metadata)
+
+    # Act
+    response = await clients[0].request(
+        method,
+        f"/api/v1/solutions/{solution.id}/update",
+        json={"expected_revision_id": str(previous_revision_id), "envs": {"NEW": "new-value"}},
+    )
+
+    # Assert
+    assert response.status_code == status
+    assert response.json() == {"detail": detail}
+    async with session_scope() as session:
+        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        assert current is not None
+        assert current.status == previous_status
+        assert current.deployed_revision_id == previous_deployed_id
+        assert current.desired_revision_id == previous_revision_id
+        assert current.desired_revision.envs == {"KEEP": "private-value"}
+        result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
+        assert set(result.all()) == previous_revisions
     await assert_no_new_operations(previous_operations)
 
 

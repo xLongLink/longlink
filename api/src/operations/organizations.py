@@ -5,12 +5,11 @@ from sqlmodel import col
 from src.utils import stripe
 from sqlalchemy import or_, select, update
 from sqlalchemy import delete as sql_delete
-from src.kubernetes import utils, namespace, organizations
+from src.kubernetes import utils, client, namespace, organizations
 from src.kubernetes import databases as database_resources
 from src.operations import invoices, databases, registries
 from src.models.statuses import Status
 from src.database.session import session_scope
-from src.kubernetes.client import Kubernetes
 from src.models.operations import OperationKind
 from src.kubernetes.storage import Storage
 from src.models.organizations import OrganizationUsageUpdate
@@ -53,7 +52,8 @@ async def reconcile(operation: Operation) -> None:
         desired = allocation or OrganizationUsageUpdate.model_validate(organization, from_attributes=True)
 
         # Prepare confirmed database defaults before applying purchased capacity.
-        cluster = Kubernetes(compute.kubeconfig)
+        await lease.check()
+        cluster = await client.api(compute.kubeconfig)
         await databases.prepare(lease, organization, cluster, compute.database_storage_class)
 
         # Reconcile independent pools using only the frozen desired snapshot.
@@ -152,13 +152,13 @@ async def delete(organization_id: UUID) -> None:
                         await connection.v1.checkout.sessions.expire_async(hosted.id)
 
         # Release the read session before acquiring external cleanup resources.
-        cluster = Kubernetes(compute.kubeconfig)
+        cluster = await client.api(compute.kubeconfig)
 
         # Namespace deletion cascades every Solution Kubernetes resource and waits for all Pods to terminate.
-        await utils.delete_namespace(await cluster.api(), namespace.compute(organization.id))
+        await utils.delete_namespace(cluster, namespace.compute(organization.id))
 
         # Delete the dedicated CNPG boundary only after compute Pods have terminated.
-        await utils.delete_namespace(await cluster.api(), namespace.database(organization.id))
+        await utils.delete_namespace(cluster, namespace.database(organization.id))
         storage = Storage(compute, cluster)
         await storage.delete(organization.id, solution_ids)
 

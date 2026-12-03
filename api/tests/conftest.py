@@ -20,8 +20,6 @@ from src.kubernetes import storage
 from src.kubernetes import databases as database_resources
 from collections.abc import AsyncIterator, AsyncGenerator
 from src.environments import env
-from src.kubernetes.client import Kubernetes
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from src.database.models.users import User
 
 pytest_plugins = ["containers"]
@@ -59,13 +57,10 @@ class StorageKubernetes:
         """Accept revocation and private-object cleanup without storage I/O."""
 
 
-class DatabaseKubernetes(Kubernetes):
-    """Provide the CNPG provider boundary without opening Kubernetes connections."""
+async def database_api(_kubeconfig: dict[str, object]) -> Api:
+    """Return an opaque API client consumed only by infrastructure fakes."""
 
-    async def api(self) -> Api:
-        """Return an opaque API client consumed only by the Service fake."""
-
-        return cast(Api, object())
+    return cast(Api, object())
 
 
 class DatabasePostgres:
@@ -136,7 +131,6 @@ def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
     """Replace only external CNPG and SQL I/O for request and lifecycle tests."""
 
     from src.kubernetes import organizations
-    from src.operations import databases
 
     class Service:
         """Provide the external database tunnel without Kubernetes I/O."""
@@ -172,7 +166,7 @@ def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
 
         return "test-database-ca"
 
-    monkeypatch.setattr(databases, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr("src.kubernetes.client.api", database_api)
     monkeypatch.setattr(database_resources, "Service", Service)
     monkeypatch.setattr(database_resources, "apply", apply)
     monkeypatch.setattr(database_resources, "resize", resize)
@@ -216,20 +210,17 @@ def reject_provider_construction(monkeypatch: pytest.MonkeyPatch, *targets: tupl
         monkeypatch.setattr(holder, name, unexpected_provider)
 
 
-def kubernetes_client() -> Kubernetes:
-    """Return a lazy Kubernetes client with an opaque external API boundary."""
+def kubernetes_client() -> Api:
+    """Return an opaque Kubernetes API boundary."""
 
-    # Initialize the real lifecycle without opening a cluster connection.
-    return DatabaseKubernetes({})
+    # Resource fakes consume this boundary without opening a cluster connection.
+    return cast(Api, object())
 
 
-class RegistryKubernetes(Kubernetes):
-    """Supply independent synthetic cluster identities without Kubernetes I/O."""
+async def cluster_uid(_api: Api) -> str:
+    """Return an independent identity for each registered test cluster."""
 
-    async def cluster_uid(self) -> str:
-        """Return an independent identity for each registered test cluster."""
-
-        return str(uuid4())
+    return str(uuid4())
 
 
 async def verify_compute_gateway(_cluster: object, _url: str, _certificate: str | None, **_kwargs: object) -> None:
@@ -256,7 +247,8 @@ def compute_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
     """Replace external infrastructure discovery and verification for Compute registration."""
 
     # Keep provider replacements local to tests that explicitly register Compute infrastructure.
-    monkeypatch.setattr("src.kubernetes.client.Kubernetes.cluster_uid", RegistryKubernetes.cluster_uid)
+    monkeypatch.setattr("src.kubernetes.client.api", database_api)
+    monkeypatch.setattr("src.kubernetes.client.cluster_uid", cluster_uid)
     monkeypatch.setattr("src.kubernetes.tls.certificate", tls_certificate)
     monkeypatch.setattr("src.kubernetes.gateway.verify", verify_compute_gateway)
     monkeypatch.setattr("src.kubernetes.storageclasses.resolve", database_storage_class)
@@ -309,15 +301,14 @@ async def reset_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request: pyt
     db_url = f"sqlite+aiosqlite:///{path}"
     monkeypatch.setattr(env, "DATABASE_URL", db_url)
 
-    engine = create_async_engine(db_url)
-    session.enable_sqlite_foreign_keys(engine)
-    monkeypatch.setattr(session, "Session", async_sessionmaker(engine, expire_on_commit=False))
+    await session.dispose_engine()
+    session.get_session()
 
     try:
         # Keep shared test services bound for the complete test lifecycle.
         yield
     finally:
-        await engine.dispose()
+        await session.dispose_engine()
 
 
 def create_client(user: User | None = None) -> AsyncClient:

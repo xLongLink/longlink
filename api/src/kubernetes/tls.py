@@ -4,14 +4,14 @@ from typing import TYPE_CHECKING
 from kr8s.asyncio.objects import Secret
 
 if TYPE_CHECKING:
-    from src.kubernetes.client import Kubernetes
+    from kr8s.asyncio import Api
 
 
-async def certificate(client: "Kubernetes", namespace: str, name: str, *, entry: str = "tls.crt") -> str:
+async def certificate(api: "Api", namespace: str, name: str, *, entry: str = "tls.crt") -> str:
     """Read one valid TLS certificate from a Kubernetes Secret."""
 
     # Decode the Kubernetes TLS Secret into the PEM trust data used by Platform clients.
-    secret = Secret(name, namespace=namespace, api=await client.api())
+    secret = Secret(name, namespace=namespace, api=api)
     await secret.refresh()
     data = secret.raw.get("data", {})
     encoded_certificate = data.get(entry) if isinstance(data, dict) else None

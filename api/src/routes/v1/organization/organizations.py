@@ -7,13 +7,12 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException
 from src.utils import mail, roles
 from sqlalchemy.exc import SQLAlchemyError
-from src.kubernetes import databases
+from src.kubernetes import client, databases
 from collections.abc import Sequence
 from src.environments import env
 from src.models.roles import OrganizationRoles
 from src.models.resources import OrganizationSolutionSummary
 from src.database.services import invitations, organizations
-from src.kubernetes.client import Kubernetes
 from src.models.organizations import (
     DatabaseState,
     OrganizationUsage,
@@ -106,7 +105,7 @@ async def get_organization_database_usage(session: auth.Session, membership: aut
     # Bound tunnel establishment and measurement, releasing connections on every outcome.
     try:
         async with asyncio.timeout(15):
-            cluster = Kubernetes(compute.kubeconfig)
+            cluster = await client.api(compute.kubeconfig)
             async with databases.connection(organization, cluster) as database:
                 usage = await database.usage(organization.id)
     except (

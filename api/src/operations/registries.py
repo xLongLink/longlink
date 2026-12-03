@@ -4,18 +4,18 @@ from uuid import UUID
 from typing import cast
 from sqlmodel import col
 from sqlalchemy import select
+from kr8s.asyncio import Api
 from src.kubernetes import namespace
 from kr8s.asyncio.objects import Secret
 from src.database.session import session_scope
 from src.kubernetes.utils import apply
 from src.database.services import registries
-from src.kubernetes.client import Kubernetes
 from src.database.models.registries import RegistryConnection
 
 REGISTRY_LABEL = "longlink.io/registry-connection-id"
 
 
-async def synchronize(cluster: Kubernetes, organization_id: UUID) -> None:
+async def synchronize(api: Api, organization_id: UUID) -> None:
     """Own the transaction that serializes registry credentials and shared pull secrets."""
 
     # Never let an older deployment overwrite a newly rotated registry credential.
@@ -23,7 +23,6 @@ async def synchronize(cluster: Kubernetes, organization_id: UUID) -> None:
         await registries.lock(session, organization_id)
         result = await session.scalars(select(RegistryConnection).where(col(RegistryConnection.organization_id) == organization_id))
         connections = result.all()
-        api = await cluster.api()
         compute_namespace = namespace.compute(organization_id)
 
         # Shared connection names let retained Knative revisions use rotated credentials.

@@ -5,12 +5,12 @@ from src import auth
 from uuid import UUID
 from fastapi import Response, APIRouter, HTTPException
 from src.utils import images
+from src.kubernetes import client
 from src.kubernetes import solutions as solution_resources
 from src.models.types import Image
 from src.models.metadata import LongLinkMetadata
 from src.models.solutions import SolutionPatch, SolutionVisibility, SolutionUpdateCheck
 from src.database.services import mcp, solutions, registries
-from src.kubernetes.client import Kubernetes
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.solutions import Revision, Solution
 
@@ -18,12 +18,11 @@ router = APIRouter()
 
 
 async def _inspect_update(
-    session: AsyncSession, solution: Solution, user_id: UUID, expected_revision_id: UUID | None = None
-) -> tuple[Solution, Revision, LongLinkMetadata]:
-    """Inspect the repository's latest image and revalidate the desired revision."""
+    session: AsyncSession, solution: Solution, expected_revision_id: UUID | None = None
+) -> tuple[Revision, LongLinkMetadata]:
+    """Inspect the repository's latest image for the authorized desired revision."""
 
     # Reuse authorized Solution access without holding command locks across registry calls.
-    solution_id = solution.id
     if expected_revision_id is not None and expected_revision_id != solution.desired_revision_id:
         raise HTTPException(status_code=409, detail="Desired revision changed since review. Check again.")
     revision = (
@@ -37,16 +36,11 @@ async def _inspect_update(
     # Follow latest for updates, including Solutions created with a version tag or digest.
     source = Image(revision.image)
     source = Image(f"{source.registry}/{source.repository}:latest")
-    revision_id = revision.id
     connection = await registries.resolve(session, solution.organization_id, revision.registry_connection_id, source)
     await session.commit()
     metadata = await images.required_metadata(source, connection)
 
-    # Revalidate permissions and the source after inspection before returning a candidate.
-    solution = await solutions.access(session, solution_id, user_id, lock=False)
-    if solution.desired_revision_id != revision_id:
-        raise HTTPException(status_code=409, detail="Desired revision changed during inspection. Check again.")
-    return solution, revision, metadata
+    return revision, metadata
 
 
 @router.patch("/solutions/{solution_id}/visibility", response_model=SolutionVisibility)
@@ -65,8 +59,13 @@ async def update_visibility(solution_id: UUID, payload: SolutionVisibility, sess
 async def check_update(session: auth.Session, user: auth.CurrentUser, solution: auth.SolutionMaintainer) -> dict[str, object]:
     """Inspect the repository's latest image without changing deployment state."""
 
+    # Revalidate maintenance access and the source after unlocked inspection.
+    revision, metadata = await _inspect_update(session, solution)
+    solution = await solutions.access(session, solution.id, user.id, lock=False)
+    if solution.desired_revision_id != revision.id:
+        raise HTTPException(status_code=409, detail="Desired revision changed during inspection. Check again.")
+
     # Expose the reviewed revision and configured names, never environment values.
-    _, revision, metadata = await _inspect_update(session, solution, user.id)
     return {
         "current_image": revision.image,
         "current_version": revision.version,
@@ -81,7 +80,7 @@ async def apply_update(session: auth.Session, user: auth.CurrentUser, solution: 
     """Re-resolve latest and deploy a changed immutable image or configuration."""
 
     # Inspect without command locks, then revalidate the desired state and maintenance access.
-    solution, revision, metadata = await _inspect_update(session, solution, user.id, payload.expected_revision_id)
+    revision, metadata = await _inspect_update(session, solution, payload.expected_revision_id)
 
     # Lock registry state before the Solution and fence concurrent deployment commands.
     if revision.registry_connection_id is not None:
@@ -167,7 +166,7 @@ async def get_solution_logs(solution_id: UUID, access: auth.SolutionLogAccess) -
 
     # Map expected cluster log failures to a service-unavailable response.
     try:
-        cluster = Kubernetes(kubeconfig)
+        cluster = await client.api(kubeconfig)
         return await solution_resources.logs(cluster, organization_id, solution_id)
 
     # Do not expose cluster diagnostics through the public log endpoint.

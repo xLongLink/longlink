@@ -24,8 +24,7 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
     async with session_scope() as session:
         session.add_all([connection, foreign_connection])
         await session.commit()
-    cluster = kubernetes_client()
-    api = await cluster.api()
+    api = kubernetes_client()
     active_name = f"registry-{connection.id}"
 
     # Record Secret reconciliation without connecting to a cluster.
@@ -55,7 +54,7 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
     monkeypatch.setattr(registries.Secret, "delete", delete)
 
     # Act
-    await registries.synchronize(cluster, organization.id)
+    await registries.synchronize(api, organization.id)
 
     # Assert
     assert len(applied) == 1
@@ -86,8 +85,7 @@ async def test_registry_synchronization_preserves_secrets_when_publication_fails
     async with session_scope() as session:
         session.add(connection)
         await session.commit()
-    cluster = kubernetes_client()
-    api = await cluster.api()
+    api = kubernetes_client()
     failure = RuntimeError("Secret publication failed")
     deleted: list[str] = []
 
@@ -115,7 +113,7 @@ async def test_registry_synchronization_preserves_secrets_when_publication_fails
 
     # Act
     with pytest.raises(RuntimeError, match="Secret publication failed") as error:
-        await registries.synchronize(cluster, organization.id)
+        await registries.synchronize(api, organization.id)
 
     # Assert
     assert error.value is failure

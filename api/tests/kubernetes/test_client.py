@@ -2,6 +2,7 @@ import pytest
 import asyncio
 import secrets
 from uuid import uuid4
+from typing import cast
 from contextlib import asynccontextmanager
 from kr8s.asyncio import Api
 from src.kubernetes import client as kubernetes_client
@@ -24,26 +25,23 @@ def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pyte
         "current-context": "test",
         "users": [{"name": "test", "user": {"token": credential}}],
     }
-    version_requests: list[Api] = []
 
-    async def version(api: Api) -> dict[str, str]:
+    async def version(_api: Api) -> dict[str, str]:
         """Replace only the external Kubernetes version endpoint."""
 
-        version_requests.append(api)
         return {"gitVersion": "v1.35.0"}
 
     monkeypatch.setattr(Api, "async_version", version)
-    kubernetes = kubernetes_client.Kubernetes(kubeconfig)
-    other = kubernetes_client.Kubernetes(kubeconfig)
-    assert version_requests == []
 
     async def borrow() -> Api:
         """Borrow concurrently and release ownership before this event loop shuts down."""
 
         # Act
         try:
-            first, second, third = await asyncio.gather(kubernetes.api(), kubernetes.api(), other.api())
-            repeated = await kubernetes.api()
+            first, second, third = await asyncio.gather(
+                kubernetes_client.api(kubeconfig), kubernetes_client.api(kubeconfig), kubernetes_client.api(kubeconfig)
+            )
+            repeated = await kubernetes_client.api(kubeconfig)
 
             # Assert
             assert first is second is third is repeated
@@ -81,18 +79,11 @@ async def test_cluster_uid_rejects_unavailable_namespace_identity(monkeypatch: p
         async def refresh(self) -> None:
             """Return the configured namespace metadata."""
 
-    async def api() -> object:
-        """Provide a local Kubernetes API boundary."""
-
-        return object()
-
-    kubernetes = kubernetes_client.Kubernetes({"apiVersion": "v1"})
-    monkeypatch.setattr(kubernetes, "api", api)
     monkeypatch.setattr(kubernetes_client, "Namespace", SystemNamespace)
 
     # Act and assert
     with pytest.raises(RuntimeError, match="Kubernetes cluster identity is unavailable"):
-        await kubernetes.cluster_uid()
+        await kubernetes_client.cluster_uid(cast(Api, object()))
 
 
 async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -136,16 +127,14 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
                 closed.append("tunnel")
 
     async def create_api(**_kwargs: object) -> Api:
-        """Share the same API between wrappers, matching the kr8s factory."""
+        """Share the same API between borrowers, matching the kr8s factory."""
 
         return api
 
     monkeypatch.setattr(kubernetes_client.kr8s.asyncio, "api", create_api)
     monkeypatch.setattr(databases, "Service", Service)
-    kubernetes = kubernetes_client.Kubernetes({"apiVersion": "v1"})
-    other = kubernetes_client.Kubernetes({"apiVersion": "v1"})
-    await kubernetes.api()
-    assert await other.api() is api
+    kubernetes = await kubernetes_client.api({"apiVersion": "v1"})
+    assert await kubernetes_client.api({"apiVersion": "v1"}) is api
 
     organization = Organization(name="test", compute_id=uuid4())
 
@@ -155,7 +144,7 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
 
     # Assert
     assert closed == ["tunnel"]
-    assert await other.api() is api
+    assert await kubernetes_client.api({"apiVersion": "v1"}) is api
 
     # Shut down only after both borrowers have finished, then repeat disposal to check idempotency.
     await kubernetes_client.dispose_clients()

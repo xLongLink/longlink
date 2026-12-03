@@ -207,7 +207,7 @@ async def test_authenticated_compute_creation_rejects_untrusted_origin_before_ve
 
         raise AssertionError("untrusted Compute write must not verify infrastructure")
 
-    monkeypatch.setattr("src.kubernetes.client.Kubernetes.__init__", unexpected_kubernetes)
+    monkeypatch.setattr("src.kubernetes.client.api", unexpected_kubernetes)
     headers = untrusted_origin_headers(clients[0], origin)
 
     # Act

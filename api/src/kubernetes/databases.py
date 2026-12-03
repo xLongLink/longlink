@@ -12,7 +12,7 @@ from kr8s.asyncio.objects import Pod, Secret, Service, ResourceQuota, new_class,
 from src.database.models.organizations import Organization
 
 if TYPE_CHECKING:
-    from src.kubernetes.client import Kubernetes
+    from kr8s.asyncio import Api
 
 ClusterResource = new_class("Cluster", "postgresql.cnpg.io/v1", asyncio=True, plural="clusters")
 
@@ -36,14 +36,7 @@ def _allocation(storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> tupl
 
 
 async def apply(
-    client: "Kubernetes",
-    organization_id: UUID,
-    password: str,
-    storage_class: str,
-    *,
-    storage_bytes: int,
-    cpu_millicores: int,
-    ram_bytes: int,
+    api: "Api", organization_id: UUID, password: str, storage_class: str, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int
 ) -> None:
     """Create the database boundary and submit the PostgreSQL cluster."""
 
@@ -51,7 +44,7 @@ async def apply(
     if min(storage_bytes, cpu_millicores, ram_bytes) <= 0:
         raise ValueError("Database storage, CPU and RAM capacity must be positive")
     database_namespace = namespace.database(organization_id)
-    existing = ClusterResource("database", namespace=database_namespace, api=await client.api())
+    existing = ClusterResource("database", namespace=database_namespace, api=api)
     try:
         await existing.refresh()
     except NotFoundError:
@@ -74,7 +67,6 @@ async def apply(
         quota=json.dumps({"pods": "3", "persistentvolumeclaims": "2", **quota}),
         resources=json.dumps(resources),
     )
-    api = await client.api()
 
     # Establish independent database quota and ingress before CNPG creates any Pods.
     cluster_document = next(document for document in documents if document.get("kind") == "Cluster")
@@ -99,13 +91,12 @@ async def apply(
     await utils.apply(cluster)
 
 
-async def resize(client: "Kubernetes", organization_id: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:
+async def resize(api: "Api", organization_id: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:
     """Reconcile running database resources without shrinking persistent storage."""
 
     # Reject unsafe PVC shrink before mutating any quota or database configuration.
     if min(storage_bytes, cpu_millicores, ram_bytes) <= 0:
         raise ValueError("Database storage, CPU and RAM capacity must be positive")
-    api = await client.api()
     database_namespace = namespace.database(organization_id)
     cluster = ClusterResource("database", namespace=database_namespace, api=api)
     await cluster.refresh()
@@ -119,21 +110,19 @@ async def resize(client: "Kubernetes", organization_id: UUID, *, storage_bytes: 
     await cluster.patch({"spec": {"storage": {"size": str(storage_bytes)}, "resources": resources}})
 
 
-async def provisioned_storage_bytes(client: "Kubernetes", organization_id: UUID) -> int:
+async def provisioned_storage_bytes(api: "Api", organization_id: UUID) -> int:
     """Read the current persistent allocation before accepting a capacity update."""
 
     # Preserve historic binary allocations exactly when validating decimal-byte requests.
-    api = await client.api()
     cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
     await cluster.refresh()
     return int(utils.quantity(cluster.spec["storage"]["size"]))
 
 
-async def wait_ready(client: "Kubernetes", organization_id: UUID) -> None:
+async def wait_ready(api: "Api", organization_id: UUID) -> None:
     """Wait for cluster readiness and the expected ready, nonterminating database Pods."""
 
     # Observe readiness without changing externally managed hibernation.
-    api = await client.api()
     database_namespace = namespace.database(organization_id)
     cluster = ClusterResource("database", namespace=database_namespace, api=api)
     async with asyncio.timeout(2 * 60):
@@ -194,18 +183,16 @@ async def wait_ready(client: "Kubernetes", organization_id: UUID) -> None:
 
 
 @asynccontextmanager
-async def connection(
-    organization: Organization, cluster: "Kubernetes", *, certificate: str | None = None
-) -> AsyncGenerator[postgres.Postgres]:
+async def connection(organization: Organization, api: "Api", *, certificate: str | None = None) -> AsyncGenerator[postgres.Postgres]:
     """Own a private PostgreSQL tunnel using the caller's CA snapshot or a fresh cluster lookup."""
 
     # Refresh the selector before kr8s resolves a ready Pod for the private database tunnel.
-    service = Service("database-rw", namespace=namespace.database(organization.id), api=await cluster.api())
+    service = Service("database-rw", namespace=namespace.database(organization.id), api=api)
     await service.refresh()
     async with service.portforward(5432, local_port="auto") as port:
         # Preserve the cluster DNS hostname for certificate verification even through a local tunnel.
         if certificate is None:
-            certificate = await databases.certificate(cluster, organization.id)
+            certificate = await databases.certificate(api, organization.id)
         database = postgres.Postgres(
             host=namespace.database_hostname(organization.id),
             port=port,
@@ -218,8 +205,8 @@ async def connection(
         yield database
 
 
-async def certificate(client: "Kubernetes", organization_id: UUID) -> str:
+async def certificate(api: "Api", organization_id: UUID) -> str:
     """Read the CNPG-generated server CA as PEM text, not a filesystem path."""
 
     # CNPG's default server CA Secret is named after its Cluster.
-    return await tls.certificate(client, namespace.database(organization_id), "database-ca", entry="ca.crt")
+    return await tls.certificate(api, namespace.database(organization_id), "database-ca", entry="ca.crt")

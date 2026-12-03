@@ -2,19 +2,19 @@ from typing import TYPE_CHECKING, cast
 from kr8s.asyncio.objects import APIObject, new_class
 
 if TYPE_CHECKING:
-    from src.kubernetes.client import Kubernetes
+    from kr8s.asyncio import Api
 
 
 DEFAULT_CLASS_ANNOTATION = "storageclass.kubernetes.io/is-default-class"
 StorageClassResource = new_class("StorageClass", "storage.k8s.io/v1", asyncio=True, namespaced=False, plural="storageclasses")
 
 
-async def resolve(cluster: "Kubernetes") -> str:
+async def resolve(cluster: "Api") -> str:
     """Return the sole or default StorageClass configured in a Compute cluster."""
 
     # A single class needs no administrator choice; multiple classes require the Kubernetes default marker.
     classes: list[tuple[str, bool]] = []
-    async for candidate in StorageClassResource.list(api=await cluster.api()):
+    async for candidate in StorageClassResource.list(api=cluster):
         storage_class = cast(APIObject, candidate)
         name = storage_class.metadata.get("name")
         annotations = storage_class.metadata.get("annotations", {})

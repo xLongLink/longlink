@@ -2,7 +2,7 @@ import pytest
 import asyncio
 from uuid import UUID, uuid4
 from types import SimpleNamespace
-from conftest import DatabasePostgres, reject_provider_construction
+from conftest import DatabasePostgres, kubernetes_client, reject_provider_construction
 from datetime import UTC, datetime, timedelta
 from factories import create_organization
 from src.operations import databases
@@ -76,7 +76,7 @@ async def test_prepare_verifies_readiness_before_opening_postgres(
         target = await organizations.infrastructure(session, organization.id)
         assert target is not None
         snapshot, compute = target
-    cluster = databases.Kubernetes(compute.kubeconfig)
+    cluster = kubernetes_client()
     verified = False
 
     async def wait_ready(_client: object, _organization: UUID) -> None:
@@ -124,7 +124,7 @@ async def test_prepare_available_database_checks_readiness_without_reinitializin
         target = await organizations.infrastructure(session, organization.id)
         assert target is not None
         snapshot, compute = target
-    cluster = databases.Kubernetes(compute.kubeconfig)
+    cluster = kubernetes_client()
     verified = False
 
     async def wait_ready(client: object, organization_id: UUID) -> None:
@@ -170,7 +170,7 @@ async def test_prepare_interrupts_provisioning_without_releasing_replacement_lea
         target = await organizations.infrastructure(session, organization.id)
         assert target is not None
         snapshot, compute = target
-    cluster = databases.Kubernetes(compute.kubeconfig)
+    cluster = kubernetes_client()
     started = asyncio.Event()
     interrupted = asyncio.Event()
     renew = asyncio.Event()
@@ -250,7 +250,7 @@ async def test_prepare_cancellation_releases_owned_lease_and_allows_retry(
         target = await organizations.infrastructure(session, organization.id)
         assert target is not None
         snapshot, compute = target
-    cluster = databases.Kubernetes(compute.kubeconfig)
+    cluster = kubernetes_client()
     started = asyncio.Event()
     interrupted = asyncio.Event()
 

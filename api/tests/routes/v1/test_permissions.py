@@ -96,33 +96,40 @@ async def test_permission_management_requires_administration_in_the_solution_org
         assert saved_access.role == "read"
 
 
-async def test_administrator_cannot_manage_access_for_a_foreign_organization_member(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], permission_solution: tuple[Solution, User, User]
+@pytest.mark.parametrize("membership", ["foreign", "removed"])
+async def test_administrator_cannot_manage_access_without_target_membership(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient], permission_solution: tuple[Solution, User, User], membership: str
 ) -> None:
-    """Reject foreign target members even when the caller can administer the Solution."""
+    """Reject foreign and removed members before checking catalog revisions or saving access."""
 
     # Arrange
     solution, member, foreign_owner = permission_solution
     revision_id = str(solution.deployed_revision_id)
-    access_url = f"/api/v1/solutions/{solution.id}/members/{foreign_owner.id}/access"
+    target = foreign_owner if membership == "foreign" else member
+    access_url = f"/api/v1/solutions/{solution.id}/members/{target.id}/access"
     client = clients[1]
     local_access = await client.get(f"/api/v1/solutions/{solution.id}/members/{member.id}/access")
     assert local_access.status_code == 200
     assert local_access.json() == {"role": None, "revision_id": revision_id}
     async with session_scope() as session:
-        assignment = await session.get(SolutionMemberAccess, (foreign_owner.id, solution.id))
+        if membership == "removed":
+            access = await session.get(UserOrganization, (member.id, solution.organization_id))
+            assert access is not None
+            await session.delete(access)
+            await session.commit()
+        assignment = await session.get(SolutionMemberAccess, (target.id, solution.id))
         assert assignment is None
 
     # Act
     access = await client.get(access_url)
-    update = await client.put(access_url, json={"role": "approver", "revision_id": revision_id})
+    update = await client.put(access_url, json={"role": "approver", "revision_id": str(uuid4())})
 
     # Assert
     for response in (access, update):
         assert response.status_code == 403
         assert response.json() == {"detail": "Access required"}
     async with session_scope() as session:
-        assignment = await session.get(SolutionMemberAccess, (foreign_owner.id, solution.id))
+        assignment = await session.get(SolutionMemberAccess, (target.id, solution.id))
         assert assignment is None
 
 

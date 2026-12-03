@@ -65,15 +65,9 @@ def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
                 assert clients
                 assert all(client.is_closed for client in clients)
 
-    class Cluster:
-        async def api(self) -> object:
-            """Return the borrowed cluster connection."""
-
-            return api
-
     monkeypatch.setattr(storage, "Service", Service)
     monkeypatch.setattr(storage.httpx2, "AsyncClient", Client)
-    return Cluster()
+    return api
 
 
 async def test_storage_administration_uses_cluster_tunnel(
