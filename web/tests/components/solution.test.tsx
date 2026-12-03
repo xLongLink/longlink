@@ -86,53 +86,42 @@ describe('SolutionPage', () => {
         expect(output.querySelector('iframe')).toBeNull();
     });
 
-    it.each([
-        { fallbackTitle: undefined, label: 'Home', pendingTitle: 'LongLink', loadedTitle: 'Home | LongLink' },
-        { fallbackTitle: undefined, label: '', pendingTitle: 'LongLink', loadedTitle: 'LongLink' },
-        { fallbackTitle: 'Orders', label: '', pendingTitle: 'Orders | LongLink', loadedTitle: ' | LongLink' },
-        { fallbackTitle: '', label: 'Home', pendingTitle: ' | LongLink', loadedTitle: 'Home | LongLink' }
-    ])(
-        'updates titles from fallback $fallbackTitle to tab "$label" and then not found',
-        async ({ fallbackTitle, label, pendingTitle, loadedTitle }) => {
-            // Arrange
-            const manifest = pendingResponse();
-            let removed = false;
-            stubFetch((url) =>
-                url.endsWith('/views.json')
-                    ? removed
-                        ? manifestResponse([])
-                        : manifest.promise
-                    : sourceResponse('export default function Home() { return null; }')
-            );
-            const output = await renderPage('/home', '/views.json', fallbackTitle);
-            expect(document.querySelector('title')?.textContent).toBe(pendingTitle);
+    it('updates titles from a pending manifest to Home and then not found', async () => {
+        // Arrange
+        const manifest = pendingResponse();
+        let removed = false;
+        stubFetch((url) =>
+            url.endsWith('/views.json')
+                ? removed
+                    ? manifestResponse([])
+                    : manifest.promise
+                : sourceResponse('export default function Home() { return null; }')
+        );
+        const output = await renderPage('/home');
+        expect(document.querySelector('title')?.textContent).toBe('LongLink');
 
-            // Act
-            await act(async () =>
-                manifest.resolve(
-                    manifestResponse(
-                        [{ path: label ? 'home.jsx' : '.jsx', route: '/home' }],
-                        [{ route: '/home', label: label || undefined }]
-                    )
-                )
-            );
+        // Act
+        await act(async () =>
+            manifest.resolve(
+                manifestResponse([{ path: 'home.jsx', route: '/home' }], [{ route: '/home', label: 'Home' }])
+            )
+        );
 
-            // Assert
-            await act(async () =>
-                vi.waitFor(() => expect(document.querySelector('title')?.textContent).toBe(loadedTitle))
-            );
+        // Assert
+        await act(async () =>
+            vi.waitFor(() => expect(document.querySelector('title')?.textContent).toBe('Home | LongLink'))
+        );
 
-            // Act
-            removed = true;
-            await act(async () => {
-                await mountedClient?.invalidateQueries({ queryKey: ['api', '/views.json'] });
-            });
+        // Act
+        removed = true;
+        await act(async () => {
+            await mountedClient?.invalidateQueries({ queryKey: ['api', '/views.json'] });
+        });
 
-            // Assert
-            await act(async () => vi.waitFor(() => expect(document.title).toBe('Page Not Found | LongLink')));
-            expect(output.querySelector('h1')?.textContent).toBe("We can't find that page");
-        }
-    );
+        // Assert
+        await act(async () => vi.waitFor(() => expect(document.title).toBe('Page Not Found | LongLink')));
+        expect(output.querySelector('h1')?.textContent).toBe("We can't find that page");
+    });
 
     it('redirects the solution base to the first tab', async () => {
         // Arrange

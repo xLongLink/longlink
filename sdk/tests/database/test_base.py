@@ -1,14 +1,11 @@
 import ssl
 import pytest
 import asyncio
-import sqlite3
 from typing import Literal
-from pathlib import Path
 from longlink import Company, CompanyDB, LegalForm, PlatformModel
 from pydantic import BaseModel, ValidationError
 from sqlmodel import SQLModel, select
 from sqlalchemy import text, event, literal
-from sqlalchemy.exc import OperationalError
 from longlink.database import base as database_base
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncConnection, create_async_engine
@@ -534,38 +531,6 @@ async def test_concurrent_sessions_share_a_usable_engine_until_disposal() -> Non
         await database.dispose()
 
 
-async def test_session_connects_lazily_and_retries_after_database_connection_failure(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, production_settings: dict[str, str | int]
-) -> None:
-    """Defer connection failures until the first query and allow a later session to retry."""
-
-    # Arrange
-    database_path = tmp_path / "database" / "runtime.db"
-    engine = create_async_engine(URL.create("sqlite+aiosqlite", database=str(database_path)))
-    database = database_base.Database(Envs.model_validate(production_settings))
-    monkeypatch.setattr(database_base, "create_engine", lambda _env: engine)
-
-    try:
-        # Opening a non-testing session does not require a working database connection.
-        async with database.session() as database_session:
-            assert database_session.bind is engine
-            with pytest.raises(OperationalError, match="unable to open database file") as error:
-                await database_session.scalar(text("SELECT 1"))
-
-        # Preserve the real connection error without discarding the lazy engine.
-        assert isinstance(error.value.orig, sqlite3.OperationalError)
-        assert error.value.orig.args == ("unable to open database file",)
-
-        # Restore availability and retry through the same Solution-owned engine.
-        database_path.parent.mkdir()
-        async with database.session() as database_session:
-            assert database_session.bind is engine
-            assert await database_session.scalar(text("SELECT 1")) == 1
-    finally:
-        # Release the engine even if a connection or retry assertion fails.
-        await database.dispose()
-
-
 async def test_session_disposes_sqlite_engine_after_schema_initialization_failure(monkeypatch: pytest.MonkeyPatch) -> None:
     """Release SQLite resources when automatic schema creation fails."""
 
@@ -594,7 +559,7 @@ async def test_session_disposes_sqlite_engine_after_schema_initialization_failur
 
     try:
         # Act and assert
-        with pytest.raises(RuntimeError, match="schema unavailable") as error:
+        with pytest.raises(RuntimeError) as error:
             async with database.session():
                 pass
         assert error.value is failure

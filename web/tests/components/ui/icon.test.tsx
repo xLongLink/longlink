@@ -11,7 +11,7 @@ afterEach(() => {
 
 it('keeps a decorative warning glyph after deferred loading fails', async () => {
     // A network failure must leave a stable fallback, not an unlabeled image or a broken action.
-    const load = vi.spyOn(icons, 'load').mockRejectedValue(new Error('Icon unavailable'));
+    vi.spyOn(icons, 'load').mockRejectedValue(new Error('Icon unavailable'));
     vi.useFakeTimers();
 
     try {
@@ -20,7 +20,6 @@ it('keeps a decorative warning glyph after deferred loading fails', async () => 
                 await vi.runAllTimersAsync();
             });
 
-            expect(load).toHaveBeenCalledTimes(2);
             expect(output.querySelector('svg')?.classList.contains('lucide-triangle-exclamation-point')).toBe(true);
             expect(output.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
         });

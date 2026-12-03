@@ -153,16 +153,17 @@ it('revalidates resource 401s without losing a valid session, but clears private
         await expect(resource).rejects.toBeInstanceOf(ApiError);
         await expect(resource).rejects.toMatchObject({ status: 401, message: 'Resource credentials expired' });
         await vi.waitFor(() => {
-            expect(transport).toHaveBeenCalledTimes(4);
+            expect(
+                transport.mock.calls.map(([input]) => (input instanceof Request ? input.url : String(input)))
+            ).toEqual([
+                'http://localhost/api/v1/me',
+                'http://localhost/api/v1/me',
+                'http://localhost/api/v1/protected',
+                'http://localhost/api/v1/me'
+            ]);
             expect(observer.getCurrentResult().fetchStatus).toBe('idle');
         });
         expect(observer.getCurrentResult().data).toEqual({ id: 'account-a' });
-        expect(transport.mock.calls.map(([input]) => (input instanceof Request ? input.url : String(input)))).toEqual([
-            'http://localhost/api/v1/me',
-            'http://localhost/api/v1/me',
-            'http://localhost/api/v1/protected',
-            'http://localhost/api/v1/me'
-        ]);
         expect(runtime.client.getQueryData(privateKey)).toEqual(['private-a']);
         expect(messages).toEqual(['Resource credentials expired']);
 

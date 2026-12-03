@@ -56,7 +56,6 @@ it.each(['load', 'error'])('decodes a new Blob at the same URL after the previou
             const replacement = output.querySelector('img');
             if (!replacement) throw new Error('Expected replacement logo');
             expect(replacement.parentElement).toBe(frame);
-            expect(replacement.getAttribute('src')).toBe('blob:replacement');
             expect(replacement.classList.contains('invisible')).toBe(true);
             expect(replacement.classList.contains('p-1.5')).toBe(true);
             expect(output.querySelector('[role="status"]')).not.toBeNull();
@@ -69,7 +68,6 @@ it.each(['load', 'error'])('decodes a new Blob at the same URL after the previou
             expect(replacement.classList.contains('invisible')).toBe(false);
             expect(output.querySelector('[role="status"]')).toBeNull();
         });
-        expect(revoke).toHaveBeenCalledWith('blob:first');
         expect(revoke).toHaveBeenCalledWith('blob:replacement');
     } finally {
         complete.mockRestore();

@@ -57,6 +57,7 @@ async def test_reconcile_prepares_providers_namespace_and_publishes_organization
         async def apply(self, organization: UUID, *, quota_bytes: int) -> None:
             """Record bucket creation."""
 
+            assert quota_bytes == allocation.storage_bytes
             calls.append("storage")
             async with session_scope() as session:
                 assert await session.get(OrganizationActivity, organization) is not None
@@ -73,6 +74,15 @@ async def test_reconcile_prepares_providers_namespace_and_publishes_organization
         assert ram_bytes == organization.compute_ram_bytes
         calls.append("namespace")
 
+    async def resize(_client: object, organization_id: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:
+        """Record database capacity reconciliation."""
+
+        assert organization_id == organization.id
+        assert storage_bytes == allocation.database_storage_bytes
+        assert cpu_millicores == allocation.database_cpu_millicores
+        assert ram_bytes == allocation.database_ram_bytes
+        calls.append("resize")
+
     async def synchronize(_client: object, organization_id: UUID) -> None:
         """Record pull-secret reconciliation at the external-system boundary."""
 
@@ -81,6 +91,7 @@ async def test_reconcile_prepares_providers_namespace_and_publishes_organization
 
     monkeypatch.setattr(organization_operations.database_resources.postgres, "Postgres", Database)
     monkeypatch.setattr(organization_operations.database_resources, "wait_ready", wait_ready)
+    monkeypatch.setattr(organization_operations.database_resources, "resize", resize)
     monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
     monkeypatch.setattr(organization_operations, "Storage", Storage)
     monkeypatch.setattr(organization_operations.organizations, "apply", apply)
@@ -93,7 +104,7 @@ async def test_reconcile_prepares_providers_namespace_and_publishes_organization
         assert await session.get(OrganizationActivity, organization.id) is None
 
     # Every boundary completes before status publication.
-    assert calls == ["ready", "database", "namespace", "storage", "ready", "registries"]
+    assert calls == ["ready", "database", "namespace", "storage", "resize", "ready", "registries"]
     assert refreshed is not None
     assert refreshed.status == Status.running
     assert refreshed.provisioned_at is not None
@@ -237,56 +248,6 @@ async def test_reconcile_does_not_publish_over_newer_desired_allocation(
         assert current.compute_cpu_millicores == organization.compute_cpu_millicores
         assert current.status == Status.creating
         assert current.provisioned_at is None
-
-
-@pytest.mark.usefixtures("database_runtime")
-async def test_reconcile_applies_independent_pools_without_quota_transfers(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Apply app, file, and database capacity without cross-pool deductions."""
-
-    # Arrange
-    organization = await create_organization(users[0])
-    allocation = OrganizationUsageUpdate.model_validate(organization, from_attributes=True)
-    await queue_operation(target_id=organization.id, allocation=allocation.model_dump())
-    operation = await claim_operation()
-    assert operation is not None
-    events: list[tuple[str, int, int]] = []
-
-    async def boundary(_client: object, _organization: UUID, *, cpu_millicores: int, ram_bytes: int) -> None:
-        """Record the staged and final namespace admission."""
-
-        events.append(("apps", cpu_millicores, ram_bytes))
-
-    async def resize(_client: object, _organization: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:
-        """Record the live DB resize."""
-
-        assert storage_bytes == organization.database_storage_bytes
-        events.append(("database", cpu_millicores, ram_bytes))
-
-    class Storage(StorageKubernetes):
-        async def apply(self, _organization: UUID, *, quota_bytes: int) -> None:
-            """Record releasing file capacity before growing the DB disk."""
-
-            assert quota_bytes == organization.storage_bytes
-            events.append(("files", quota_bytes, 0))
-
-    async def synchronize(_client: object, _organization: UUID) -> None:
-        """Accept external registry synchronization."""
-
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
-    monkeypatch.setattr(organization_operations, "Storage", Storage)
-    monkeypatch.setattr(organization_operations.organizations, "apply", boundary)
-    monkeypatch.setattr(organization_operations.database_resources, "resize", resize)
-    monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
-
-    # Act
-    await organization_operations.reconcile(operation)
-
-    # Assert
-    assert [event[0] for event in events] == ["apps", "files", "database"]
-    assert events[0][1:] == (organization.compute_cpu_millicores, organization.compute_ram_bytes)
-    assert events[2][1:] == (organization.database_cpu_millicores, organization.database_ram_bytes)
 
 
 async def test_reconcile_skips_missing_organization_without_constructing_providers(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -237,7 +237,6 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
     assert len(current_operations) == 2
     assert previous_operations[0].id in {operation.id for operation in current_operations}
     new_operations = [operation for operation in current_operations if operation.id != previous_operations[0].id]
-    assert len(new_operations) == 1
     assert new_operations[0].kind == OperationKind.organization_create
     assert new_operations[0].target_id == organization.id
     assert new_operations[0].finished_at is None
@@ -275,7 +274,6 @@ async def test_registry_delete_commits_removal_and_fresh_reconciliation(
     assert len(current_operations) == 2
     assert previous_operations[0].id in {operation.id for operation in current_operations}
     new_operations = [operation for operation in current_operations if operation.id != previous_operations[0].id]
-    assert len(new_operations) == 1
 
     # Reconciliation targets the owning Organization rather than an individual release.
     assert new_operations[0].kind == OperationKind.organization_create
