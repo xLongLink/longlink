@@ -78,11 +78,6 @@ export default function Organization() {
                     </Empty>
                 ) : (
                     <div className="flex flex-col gap-6">
-                        {visibleSolutions.length === 0 && (
-                            <p className="text-sm text-muted-foreground" role="status">
-                                No solutions in this tab
-                            </p>
-                        )}
                         <ul aria-label="Solutions" className="flex flex-wrap items-start gap-x-10.5 gap-y-7">
                             {visibleSolutions.map((solution) => (
                                 <li key={solution.id} className="w-24">
