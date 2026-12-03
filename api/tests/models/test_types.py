@@ -65,6 +65,7 @@ def test_company_summary_validates_public_profile_limits_and_normalizes_websites
             CompanySummary.model_validate(profile | {"slug": slug})
     assert CompanySummary.model_validate(profile | {"website": website}).website == website
     assert CompanySummary.model_validate(profile | {"website": "https://example.com"}).website == "https://example.com/"
-    for invalid_website in (website + "x", "https://" + ".".join(["a" * 60] * 4) + ".com"):
+    assert CompanySummary.model_validate(profile | {"website": None}).website is None
+    for invalid_website in ("", "ftp://example.com", website + "x", "https://" + ".".join(["a" * 60] * 4) + ".com"):
         with pytest.raises(ValidationError, match="website"):
             CompanySummary.model_validate(profile | {"website": invalid_website})

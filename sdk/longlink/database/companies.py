@@ -10,6 +10,12 @@ from longlink.database.platform import PlatformModel
 from longlink.database.legalforms import LegalForm
 
 
+def normalize_website(value: str | None) -> str | None:
+    """Normalize nullable company websites before enforcing field length limits."""
+
+    return str(HttpUrl(value)) if value is not None else None
+
+
 class Company(PlatformModel, table=True):
     """Persist public company profiles independently of collection systems."""
 
@@ -67,12 +73,7 @@ class Company(PlatformModel, table=True):
         slug = f"{stem[: cls.MAX_SLUG_LENGTH - len(ehra) - 1].rstrip('-')}-{ehra}"
         return {**value, "slug": slug}
 
-    @field_validator("website", mode="before")
-    @classmethod
-    def validate_website(cls, value: str | None) -> str | None:
-        """Normalize HTTP websites before enforcing the storage limit."""
-
-        return str(HttpUrl(value)) if value is not None else None
+    validate_website = field_validator("website", mode="before")(normalize_website)
 
     @field_validator("legal_form", mode="before")
     @classmethod

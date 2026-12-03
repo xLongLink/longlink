@@ -59,7 +59,13 @@ it('gates creation on inspection and validation, retaining configuration through
 
     try {
         await withMounted(
-            <CreateSolution organizationId="organization" onClose={() => completions.push('created')} />,
+            <CreateSolution
+                organizationId="organization"
+                onSaved={async () => {
+                    await client.invalidateQueries({ queryKey: ['api', path], exact: true });
+                }}
+                onClose={() => completions.push('created')}
+            />,
             async () => {
                 const events = userEvent.setup();
                 const dialog = document.querySelector('[role="dialog"]');
@@ -195,7 +201,7 @@ it('reports failed inspection and allows retrying the same image without losing 
     try {
         await withMounted(
             <ApiErrorContext value={reportError}>
-                <CreateSolution organizationId="organization" onClose={onClose} />
+                <CreateSolution organizationId="organization" onSaved={async () => {}} onClose={onClose} />
             </ApiErrorContext>,
             async () => {
                 const events = userEvent.setup();
@@ -268,7 +274,7 @@ it('cancels inspection when its creation attempt unmounts without reporting an e
     try {
         await withMounted(
             <ApiErrorContext value={reportError}>
-                <CreateSolution organizationId="organization" onClose={onClose} />
+                <CreateSolution organizationId="organization" onSaved={async () => {}} onClose={onClose} />
             </ApiErrorContext>,
             async () => {
                 const events = userEvent.setup();

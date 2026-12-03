@@ -181,10 +181,10 @@ async def test_usage_edit_revalidates_ownership_and_payment_authorization(
     assert split.status_code == 402
 
 
-async def test_usage_counts_only_active_members_and_solutions_in_the_organization(
+async def test_usage_counts_only_active_solutions_in_the_organization(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
-    """Exclude other tenants, pending invitations, and deleted users and Solutions."""
+    """Exclude deleted and other tenants' Solutions without reporting member counts."""
 
     # Arrange
     organization = await create_organization(users[0])
@@ -193,18 +193,9 @@ async def test_usage_counts_only_active_members_and_solutions_in_the_organizatio
     deleted_solution = await create_solution(organization, name="deleted")
     await create_solution(foreign, name="foreign")
     async with session_scope() as session:
-        deleted_user = await session.get(User, users[2].id)
         persisted_solution = await session.get(Solution, deleted_solution.id)
-        assert deleted_user is not None
         assert persisted_solution is not None
-        deleted_user.deleted_at = datetime.now(UTC)
         persisted_solution.deleted_at = datetime.now(UTC)
-        session.add_all(
-            [
-                UserOrganization(user_id=users[2].id, organization_id=organization.id, role=OrganizationRoles.read),
-                OrganizationInvitation(organization_id=organization.id, email="pending@example.com", role=OrganizationRoles.read),
-            ]
-        )
         await session.commit()
 
     # Act
@@ -212,7 +203,7 @@ async def test_usage_counts_only_active_members_and_solutions_in_the_organizatio
 
     # Assert
     assert response.status_code == 200
-    assert response.json()["users"] == 1
+    assert "users" not in response.json()
     assert response.json()["solutions"] == 1
 
 

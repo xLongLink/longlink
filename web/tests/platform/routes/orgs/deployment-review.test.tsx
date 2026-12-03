@@ -62,7 +62,9 @@ describe('DeploymentReview', () => {
             await withMounted(
                 <DeploymentReview
                     item={{ id: solutionId, name: 'Sample' }}
-                    organizationId="organization"
+                    onSaved={async () => {
+                        await client.invalidateQueries({ queryKey: ['api', path], exact: true });
+                    }}
                     onClose={onClose}
                 />,
                 async () => {
@@ -412,7 +414,7 @@ function ReviewHost({ onClose }: { onClose: () => void }) {
     return open ? (
         <DeploymentReview
             item={{ id: solutionId, name: 'Sample' }}
-            organizationId="organization"
+            onSaved={async () => {}}
             onClose={() => {
                 onClose();
                 setOpen(false);

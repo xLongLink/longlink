@@ -25,7 +25,7 @@ async def test_company_profiles_serialize_detached_without_loading_logos_or_refe
         sector="Technology",
         source="ch",
         address="Bahnhofstrasse 1, 8001 Zürich",
-        website="https://example.com/",
+        website="https://example.com",
         legal_form=LegalForm.CORPORATION,
         description="Retained description",
         locations=[{"kind": "office", "address": "Bundesplatz 1, 3011 Bern"}],

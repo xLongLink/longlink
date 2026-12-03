@@ -83,7 +83,8 @@ async def test_company_collector_persists_profile_outside_solution_metadata() ->
                 Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": slug})
         website = "https://example.com/" + "x" * 235
         assert Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": "company", "website": website}).website == website
-        for invalid_website in (website + "x", "https://" + ".".join(["a" * 60] * 4) + ".com"):
+        assert Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": "company", "website": None}).website is None
+        for invalid_website in ("", "ftp://example.com", website + "x", "https://" + ".".join(["a" * 60] * 4) + ".com"):
             with pytest.raises(ValidationError, match="website"):
                 Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": "company", "website": invalid_website})
         with pytest.raises(ValidationError):

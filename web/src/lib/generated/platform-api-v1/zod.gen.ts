@@ -719,7 +719,6 @@ export const zOrganizationUsage = z.object({
     cpu_monthly_price: z.int().optional().default(1000),
     ram_gib_monthly_price: z.int().optional().default(500),
     storage_gib_monthly_price: z.int().optional().default(1),
-    users: z.int().gte(0),
     status: zStatus,
     solutions: z.int().gte(0),
     max_solutions: z.int().optional().default(9),

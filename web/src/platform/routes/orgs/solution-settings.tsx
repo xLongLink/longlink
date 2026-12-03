@@ -186,7 +186,13 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                     </TableBody>
                 </Table>
             </Stack>
-            {selected?.kind === 'create' && <CreateSolution organizationId={organization.id} onClose={closeSelected} />}
+            {selected?.kind === 'create' && (
+                <CreateSolution
+                    organizationId={organization.id}
+                    onSaved={invalidateSolutions}
+                    onClose={closeSelected}
+                />
+            )}
             {selected?.kind === 'permissions' && (
                 <SolutionPermissionsDialog
                     solutionId={selected.id}
@@ -200,6 +206,7 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                     base={base}
                     tags={tags}
                     solution={selected.solution}
+                    onSaved={invalidateSolutions}
                     onClose={closeSelected}
                 />
             )}
@@ -207,7 +214,7 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                 <DeploymentReview
                     key={selected.item.id}
                     item={selected.item}
-                    organizationId={organization.id}
+                    onSaved={invalidateSolutions}
                     onClose={closeSelected}
                 />
             )}

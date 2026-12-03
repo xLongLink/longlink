@@ -32,7 +32,6 @@ it('loads cards only with management access and hides them even when a refresh f
 
         if (request.method === 'GET' && path === `${base}/usage`) {
             return Response.json({
-                users: 1,
                 status: 'running',
                 solutions: 1,
                 stripe_enabled: true,
@@ -158,7 +157,6 @@ it('attempts checkout offline, guards rapid activation, and permits retry after 
     client.setQueryData(
         ['api', `${base}/usage`],
         schemas.zOrganizationUsage.parse({
-            users: 1,
             status: 'running',
             solutions: 1,
             stripe_enabled: true,

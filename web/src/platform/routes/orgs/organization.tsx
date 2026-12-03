@@ -15,7 +15,7 @@ import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solu
 /** Lists an organization's Solutions; the layout owns organization-scoped state resets. */
 export default function Organization() {
     const membership = useOutletContext<OrganizationContext>();
-    const [solutions] = useOrganizationSolutions(membership.organization.id);
+    const [solutions, invalidateSolutions] = useOrganizationSolutions(membership.organization.id);
     const [creation, setCreation, closeCreation] = useSelection<{ kind: 'create' }>();
     const { organization, tags, activeTag, role } = membership;
     const canMaintain = permissions.canMaintain(role);
@@ -123,7 +123,13 @@ export default function Organization() {
                     </div>
                 )}
             </Stack>
-            {creation && <CreateSolution organizationId={organization.id} onClose={closeCreation} />}
+            {creation && (
+                <CreateSolution
+                    organizationId={organization.id}
+                    onSaved={invalidateSolutions}
+                    onClose={closeCreation}
+                />
+            )}
         </>
     );
 }
