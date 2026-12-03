@@ -1,7 +1,7 @@
 import pytest
 from httpx2 import AsyncClient
 from src.database.session import session_scope
-from src.database.models.companies import Company
+from src.database.models.companies import CompanyDB
 
 
 async def test_company_logo_serves_stored_webp_from_public_profile(client: AsyncClient) -> None:
@@ -9,7 +9,7 @@ async def test_company_logo_serves_stored_webp_from_public_profile(client: Async
 
     # Arrange
     image = bytes.fromhex("52494646220000005745425056503820160000003001009d012a010001000ec0fe25a400037000000000")
-    company = Company(uid="CHE123456789", name="Company", slug="company-123", ehra="123", logo=image)
+    company = CompanyDB(uid="CHE123456789", name="Company", slug="company-123", ehra="123", logo=image)
     async with session_scope() as session:
         session.add(company)
         await session.commit()
@@ -34,7 +34,7 @@ async def test_company_logo_returns_not_found_for_absent_images(client: AsyncCli
     """Give the same not-found response for absent companies and absent logos."""
 
     # Arrange
-    company = Company(uid="CHE123456789", name="Without logo", slug="without-logo")
+    company = CompanyDB(uid="CHE123456789", name="Without logo", slug="without-logo")
     async with session_scope() as session:
         session.add(company)
         await session.commit()

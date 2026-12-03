@@ -2,7 +2,7 @@ import re
 import unicodedata
 from uuid import UUID, uuid4
 from typing import ClassVar
-from pydantic import HttpUrl, field_validator, model_validator
+from pydantic import HttpUrl, BaseModel, field_validator, model_validator
 from sqlmodel import Field, col
 from sqlalchemy import JSON, Enum, Text, Column, LargeBinary
 from sqlalchemy.orm import Mapped, column_property, add_mapped_attribute
@@ -16,11 +16,9 @@ def normalize_website(value: str | None) -> str | None:
     return str(HttpUrl(value)) if value is not None else None
 
 
-class Company(PlatformModel, table=True):
-    """Persist public company profiles independently of collection systems."""
+class Company(BaseModel):
+    """Validate public company profiles without creating ORM objects."""
 
-    __tablename__: ClassVar[str] = "companies"
-    has_logo: ClassVar[Mapped[bool]]
     MAX_LOGO_BYTES: ClassVar[int] = 65535
     MAX_SLUG_LENGTH: ClassVar[int] = 255
 
@@ -118,11 +116,9 @@ class Company(PlatformModel, table=True):
 
     @property
     def logo_url(self) -> str | None:
-        """Derive the public image endpoint without loading image bytes."""
+        """Derive the public image endpoint from validated image bytes."""
 
-        # New collector objects already hold bytes; deferred profiles use the SQL expression.
-        present = self.__dict__["logo"] is not None if "logo" in self.__dict__ else self.has_logo
-        return f"/api/v1/companies/{self.slug}/logo" if present else None
+        return f"/api/v1/companies/{self.slug}/logo" if self.logo is not None else None
 
     @property
     def registry_url(self) -> str | None:
@@ -137,5 +133,20 @@ class Company(PlatformModel, table=True):
         return LegalForm(self.legal_form).label if self.legal_form is not None else None
 
 
+class CompanyDB(Company, PlatformModel, table=True):
+    """Persist public company profiles independently of collection systems."""
+
+    __tablename__: ClassVar[str] = "companies"
+    has_logo: ClassVar[Mapped[bool]]
+
+    @property
+    def logo_url(self) -> str | None:
+        """Derive the public image endpoint without loading image bytes."""
+
+        # New collector objects already hold bytes; deferred profiles use the SQL expression.
+        present = self.__dict__["logo"] is not None if "logo" in self.__dict__ else self.has_logo
+        return f"/api/v1/companies/{self.slug}/logo" if present else None
+
+
 # Project image presence without selecting the deferred binary payload.
-add_mapped_attribute(Company, "has_logo", column_property(col(Company.logo).is_not(None)))
+add_mapped_attribute(CompanyDB, "has_logo", column_property(col(CompanyDB.logo).is_not(None)))

@@ -4,7 +4,7 @@ from fastapi import Path, Query, Depends, Response, APIRouter
 from src.models.companies import CompanyPage, CompanyProfile
 from src.database.services import companies
 from src.models.pagination import Pagination
-from src.database.models.companies import Company
+from src.database.models.companies import CompanyDB
 
 router = APIRouter(prefix="/companies")
 
@@ -21,7 +21,7 @@ async def list_companies(
 
 
 @router.get("/{slug}", response_model=CompanyProfile)
-async def get_company(slug: Annotated[str, Path(max_length=255)], session: auth.Session) -> Company:
+async def get_company(slug: Annotated[str, Path(max_length=255)], session: auth.Session) -> CompanyDB:
     """Return a public profile and its canonical name-based slug."""
 
     return await companies.detail(session, slug)
