@@ -28,6 +28,7 @@ type PlatformProps = {
     breadcrumb?: ReactNode;
     children: ReactNode;
     homeHref?: string;
+    navigationFallback?: ReactNode;
     sidebarHeader?: ReactNode;
     tabs?: readonly NavigationTab[];
     toolbarAction?: ReactNode;
@@ -74,6 +75,7 @@ function PlatformLayout({
     breadcrumb,
     children,
     homeHref = '/',
+    navigationFallback,
     sidebarHeader,
     tabs = [],
     toolbarAction
@@ -131,6 +133,7 @@ function PlatformLayout({
                     <SidebarGroup>
                         <nav aria-label="Section navigation" id={navId}>
                             <SidebarMenu>
+                                {tabs.length === 0 && navigationFallback}
                                 {tabs.map((tab) => (
                                     <SidebarMenuItem key={tab.href}>
                                         <SidebarMenuButton
@@ -183,6 +186,7 @@ function PlatformLayout({
                 tabIndex={-1}
             >
                 <Content
+                    flushStart={isCollapsed}
                     toolbar={
                         <section className="flex h-(--platform-toolbar-height) items-center gap-2 px-4 text-muted-foreground">
                             <SidebarTrigger

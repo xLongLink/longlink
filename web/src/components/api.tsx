@@ -1,9 +1,10 @@
 import { useLocation } from 'react-router';
+import { PageError } from '@/components/ui/utils';
 import { Toaster } from '@/components/shadcn/sonner';
 import { createQueryRuntime } from '@/lib/react-query';
+import { ViewLoading } from '@/components/layouts/loading';
 import { ApiErrorContext, useApiError } from '@/lib/errors';
 import { Button } from '@/components/longlink/action/button';
-import { PageError, PageLoading } from '@/components/ui/utils';
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 import { Suspense, useEffect, useId, useState, type ReactNode } from 'react';
 import { createNotifications, NotificationContext } from '@/lib/notifications';
@@ -41,7 +42,7 @@ export function ApiProvider({ children, platformSession }: { children: ReactNode
 /** Shares loading and recoverable errors, resetting failed reads on retry or navigation. */
 export function ApiBoundary({
     children,
-    fallback = <PageLoading label="Loading page" />,
+    fallback = <ViewLoading />,
     fallbackRender
 }: {
     children: ReactNode;

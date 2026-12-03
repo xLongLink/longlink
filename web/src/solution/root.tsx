@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { PageLoading } from '@/components/ui/utils';
 import { appearanceBootstrap } from '@/lib/appearance';
+import { AppLoading } from '@/components/layouts/loading';
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { CachedAppearanceProvider } from '@/components/appearance';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
@@ -9,7 +9,7 @@ import '@/index.css';
 /** Shows the themed loading state while the initial route modules load. */
 export function HydrateFallback() {
     // The document's startup theme styles the fallback before providers mount.
-    return <PageLoading label="Loading" />;
+    return <AppLoading label="Loading solution" />;
 }
 
 /** Provides isolated runtime state around the active Solution route. */
@@ -18,7 +18,7 @@ export default function SolutionRoot() {
     return (
         <CachedAppearanceProvider>
             <ApiProvider platformSession={false}>
-                <ApiBoundary>
+                <ApiBoundary fallback={<HydrateFallback />}>
                     <Outlet />
                 </ApiBoundary>
             </ApiProvider>

@@ -3,12 +3,15 @@
 import { ApiError } from '@/lib/api';
 import { act, useEffect } from 'react';
 import { withMounted } from '../../render';
+import { useNavigate } from 'react-router';
 import { Route, Routes } from 'react-router';
 import { ApiErrorContext } from '@/lib/errors';
 import { it, expect, vi } from 'vite-plus/test';
+import { QueryClient } from '@tanstack/react-query';
 import Organization from '@/platform/layouts/organization';
 import { membership, TestAccountProvider } from '../render';
 import Layout from '@/platform/layouts/organization-access';
+import Solutions from '@/platform/routes/orgs/organization';
 
 function ProtectedContent({ onMount, label }: { onMount: () => void; label: string }) {
     useEffect(onMount, [onMount]);
@@ -48,7 +51,9 @@ it.each([
                 // Assert
                 expect(output.querySelector('[aria-label="Loading solution"]')).not.toBeNull();
                 expect(mounted).not.toHaveBeenCalled();
-                expect(output.querySelector('nav[aria-label="Section navigation"]')).toBeNull();
+                expect(output.querySelectorAll('main')).toHaveLength(1);
+                expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
+                expect(output.querySelector('nav a')).toBeNull();
 
                 // Act
                 await act(async () => respond(Response.json({ detail: 'Denied' }, { status })));
@@ -63,6 +68,121 @@ it.each([
                 expect(errors[0]).toMatchObject({ status });
             },
             `/orgs/${membership.organization.id}/solutions/solution/nested`
+        );
+    } finally {
+        transport.mockRestore();
+    }
+});
+
+it('keeps the shell and current content during refresh, but clears content when switching organizations', async () => {
+    // Arrange
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+    const other = '00000000-0000-4000-8000-000000000005';
+    const base = `/api/v1/organizations/${membership.organization.id}`;
+    const pending = new Map<string, (response: Response) => void>();
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation((input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        return new Promise<Response>((resolve) => pending.set(new URL(request.url).pathname, resolve));
+    });
+    const tags = [{ id: '00000000-0000-4000-8000-000000000003', name: 'Company', kind: 'all', icon: 'app-window' }];
+    const solution = {
+        id: '00000000-0000-4000-8000-000000000004',
+        name: 'Orders',
+        status: 'running',
+        deployment_pending: false,
+        desired_revision_id: null,
+        deployed_version: null
+    };
+    function Navigation() {
+        const navigate = useNavigate();
+        return <button onClick={() => void navigate(`/orgs/${other}`)}>Switch test organization</button>;
+    }
+    async function respond(path: string, data: object) {
+        await vi.waitFor(() => expect(pending.has(path)).toBe(true));
+        await act(async () => {
+            pending.get(path)?.(Response.json(data));
+            pending.delete(path);
+        });
+    }
+
+    try {
+        // Act
+        await withMounted(
+            <ApiErrorContext value={() => undefined}>
+                <TestAccountProvider>
+                    <Navigation />
+                    <Routes>
+                        <Route element={<Layout />}>
+                            <Route element={<Organization />}>
+                                <Route path="/orgs/:organization" element={<Solutions />} />
+                            </Route>
+                        </Route>
+                    </Routes>
+                </TestAccountProvider>
+            </ApiErrorContext>,
+            async (output) => {
+                const main = output.querySelector('main');
+                const settings = output.querySelector('button[aria-label="Settings"]');
+
+                // Assert
+                expect(output.querySelectorAll('main')).toHaveLength(1);
+                expect(output.querySelector('[aria-label="Loading organization"]')).not.toBeNull();
+
+                // Act
+                await respond(base, membership);
+                await respond(`${base}/tags`, tags);
+
+                // Assert
+                expect(output.querySelector('main')).toBe(main);
+                expect(output.querySelector('button[aria-label="Settings"]')).toBe(settings);
+                expect(output.querySelector('[aria-label="Loading organization"]')).not.toBeNull();
+
+                // Act
+                await respond(`${base}/solutions`, [solution]);
+                await vi.waitFor(() => expect(output.textContent).toContain('Orders'));
+                await act(async () => {
+                    void client.invalidateQueries({ queryKey: ['api', `${base}/solutions`] });
+                });
+
+                // Assert
+                await vi.waitFor(() =>
+                    expect(output.querySelector('[aria-label="Refreshing organization"]')).not.toBeNull()
+                );
+                expect(output.textContent).toContain('Orders');
+                expect(output.querySelector('[aria-label="Loading organization"]')).toBeNull();
+                expect(output.querySelector('main')).toBe(main);
+
+                // Act
+                await respond(`${base}/solutions`, [{ ...solution, name: 'Updated orders' }]);
+                await vi.waitFor(() => expect(output.textContent).toContain('Updated orders'));
+                await act(async () =>
+                    Array.from(output.querySelectorAll('button'))
+                        .find((button) => button.textContent === 'Switch test organization')
+                        ?.click()
+                );
+
+                // Assert
+                await vi.waitFor(() => expect(pending.has(`/api/v1/organizations/${other}`)).toBe(true));
+                expect(output.textContent).not.toContain('Updated orders');
+                expect(output.textContent).not.toContain('Acme');
+                expect(output.querySelector('[aria-label="Loading organization"]')).not.toBeNull();
+                expect(output.querySelectorAll('main')).toHaveLength(1);
+
+                // Act
+                await respond(`/api/v1/organizations/${other}`, {
+                    ...membership,
+                    organization: { ...membership.organization, id: other, name: 'Other company' }
+                });
+                await respond(`/api/v1/organizations/${other}/tags`, tags);
+                await respond(`/api/v1/organizations/${other}/solutions`, []);
+
+                // Assert
+                await vi.waitFor(() => expect(output.textContent).toContain('Your Solutions'));
+                expect(output.textContent).not.toContain('Updated orders');
+                expect(output.textContent).toContain('Other company');
+            },
+            `/orgs/${membership.organization.id}`,
+            client
         );
     } finally {
         transport.mockRestore();
@@ -120,8 +240,18 @@ it.each([
                 // Assert
                 expect(output.querySelector('[aria-label="Loading organization"]')).not.toBeNull();
                 expect(mounted).not.toHaveBeenCalled();
-                expect(output.querySelector('button[aria-label="Organization"]')).not.toBeNull();
+                expect(
+                    output.querySelector(
+                        '[data-sidebar="header"] [role="status"][aria-label="Loading organization"] [data-slot="skeleton"]'
+                    )
+                ).not.toBeNull();
+                expect(output.querySelector('[data-sidebar="header"] button')).toBeNull();
+                expect(
+                    output.querySelector('nav[aria-label="Section navigation"] [data-slot="skeleton"]')
+                ).not.toBeNull();
+                expect(output.textContent).not.toContain('Protected organization content');
                 expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
+                expect(output.querySelectorAll('main')).toHaveLength(1);
 
                 // Act
                 await act(async () =>
@@ -140,7 +270,10 @@ it.each([
                 expect(output.textContent).not.toContain('Protected organization content');
                 expect(output.querySelector('[aria-label="Loading organization"]')).toBeNull();
                 expect(output.querySelector('button[aria-label="Organization"]')).toBeNull();
+                expect(output.querySelector('[data-sidebar="header"] [data-slot="skeleton"]')).toBeNull();
+                expect(output.querySelector('nav[aria-label="Section navigation"] [data-slot="skeleton"]')).toBeNull();
                 expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
+                expect(output.querySelectorAll('main')).toHaveLength(1);
                 expect(requests).toEqual([`GET ${base}`]);
                 expect(errors).toHaveLength(1);
                 expect(errors[0]).toBeInstanceOf(ApiError);

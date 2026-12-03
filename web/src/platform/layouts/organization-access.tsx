@@ -1,11 +1,18 @@
 import { ApiError } from '@/lib/api';
-import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
+import { useQuery } from '@tanstack/react-query';
 import { Outlet, useParams } from 'react-router';
+import { PageError } from '@/components/ui/utils';
+import { apiQueryOptions } from '@/lib/react-query';
+import { AppLoading } from '@/components/layouts/loading';
 import NotFoundLayout from '@/components/layouts/not-found';
-import { PageError, PageLoading } from '@/components/ui/utils';
 import { OrganizationFrame } from '@/platform/layouts/organization';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import {
+    OrganizationHeaderLoading,
+    OrganizationLoading,
+    OrganizationNavigationLoading
+} from '@/platform/layouts/loading';
 
 /** Resolves organization access before either organization or Solution pages mount. */
 export default function OrganizationAccess() {
@@ -20,11 +27,16 @@ export default function OrganizationAccess() {
                 solutionRoute ? (
                     <>
                         <title>Solution | LongLink</title>
-                        <PageLoading label="Loading solution" />
+                        <AppLoading label="Loading solution" />
                     </>
                 ) : (
-                    <OrganizationFrame organization={{ id: organization }} showSwitcher>
-                        <PageLoading label="Loading organization" />
+                    <OrganizationFrame
+                        organization={{ id: organization }}
+                        showSwitcher
+                        sidebarHeader={<OrganizationHeaderLoading />}
+                        navigationFallback={<OrganizationNavigationLoading />}
+                    >
+                        <OrganizationLoading />
                     </OrganizationFrame>
                 )
             }
@@ -58,10 +70,14 @@ export default function OrganizationAccess() {
 
 /** Supplies the resolved membership to the active route branch. */
 function OrganizationMembership({ organization }: { organization: string }) {
-    const [membership] = useApi(
-        `/api/v1/organizations/${encodeURIComponent(organization)}`,
-        zUserOrganizationMembership
-    );
+    const { solution } = useParams();
+    const { data: membership } = useQuery({
+        ...apiQueryOptions(`/api/v1/organizations/${encodeURIComponent(organization)}`, zUserOrganizationMembership),
+        staleTime: 1000,
+        throwOnError: (_error, query) => query.state.data === undefined
+    });
+
+    if (solution !== undefined && !membership) return <AppLoading label="Loading solution" />;
 
     return <Outlet context={membership} />;
 }
