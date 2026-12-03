@@ -1,5 +1,5 @@
 import pytest
-from longlink import Company, PlatformModel
+from longlink import CompanyDB, PlatformModel
 from sqlmodel import SQLModel
 from src.database import models
 from src.database.models import base, companies
@@ -14,8 +14,8 @@ def test_platform_metadata_is_isolated_from_solution_metadata() -> None:
     assert models.metadata is not SQLModel.metadata
     assert base.PlatformModel is PlatformModel
     assert models.metadata is PlatformModel.metadata
-    assert Company.__table__.metadata is PlatformModel.metadata
-    assert issubclass(Company, PlatformModel)
-    assert companies.Company is Company
-    assert models.metadata.tables["companies"] is Company.__table__
+    assert CompanyDB.__table__.metadata is PlatformModel.metadata
+    assert issubclass(CompanyDB, PlatformModel)
+    assert companies.CompanyDB is CompanyDB
+    assert models.metadata.tables["companies"] is CompanyDB.__table__
     assert "companies" not in SQLModel.metadata.tables

@@ -4,8 +4,8 @@ import asyncio
 import sqlite3
 from typing import Literal
 from pathlib import Path
-from longlink import Company, LegalForm, PlatformModel
-from pydantic import ValidationError
+from longlink import Company, CompanyDB, LegalForm, PlatformModel
+from pydantic import BaseModel, ValidationError
 from sqlmodel import SQLModel, select
 from sqlalchemy import text, event, literal
 from sqlalchemy.exc import OperationalError
@@ -16,13 +16,55 @@ from longlink.utils.settings import Envs
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 
+@pytest.fixture(params=[Company, CompanyDB])
+def company_model(request: pytest.FixtureRequest) -> type[Company]:
+    """Exercise company rules with and without ORM instrumentation."""
+
+    return request.param
+
+
+def test_company_profile_has_no_orm_state() -> None:
+    """Validate collector data without acquiring SQLModel or SQLAlchemy state."""
+
+    # Arrange
+    data = {"uid": "CHE123456789", "name": "Company", "ehra": "123"}
+
+    # Act
+    profile = Company.model_validate(data)
+
+    # Assert
+    assert isinstance(profile, BaseModel)
+    assert not isinstance(profile, SQLModel)
+    assert not hasattr(profile, "_sa_instance_state")
+    assert not hasattr(Company, "metadata")
+    assert profile.slug == "company-123"
+    assert profile.logo_url is None
+    assert profile.registry_url == "https://www.zefix.admin.ch/en/search/entity/list/firm/123"
+    assert profile.resolved_legal_form is None
+    assert profile.locations == []
+    assert profile.model_fields_set == {"uid", "name", "ehra", "slug"}
+
+
+def test_company_constructor_retains_sqlmodel_validation_semantics() -> None:
+    """Keep direct table construction distinct from explicit profile validation."""
+
+    # Arrange and act
+    company = CompanyDB(uid="CHE123456789", name="", ehra="123", slug="company", website="not a URL")
+
+    # Assert
+    assert company.name == ""
+    assert company.website == "not a URL"
+    with pytest.raises(ValidationError):
+        CompanyDB.model_validate(company.model_dump())
+
+
 async def test_company_collector_persists_profile_outside_solution_metadata() -> None:
     """Use the shared model with a collector-owned session without changing Solution tables."""
 
     # Arrange
     engine = create_async_engine("sqlite+aiosqlite:///:memory:")
     image = bytes.fromhex("52494646220000005745425056503820160000003001009d012a010001000ec0fe25a400037000000000")
-    company = Company.model_validate(
+    company = CompanyDB.model_validate(
         {
             "uid": "CHE123456789",
             "name": "Collected company",
@@ -49,9 +91,9 @@ async def test_company_collector_persists_profile_outside_solution_metadata() ->
             session.add(company)
             await session.commit()
         async with AsyncSession(engine) as session:
-            result = await session.exec(select(Company).where(Company.legal_form == LegalForm.CORPORATION))
+            result = await session.exec(select(CompanyDB).where(CompanyDB.legal_form == LegalForm.CORPORATION))
             persisted = result.one()
-            result = await session.exec(select(Company).where(Company.legal_form == "0106"))
+            result = await session.exec(select(CompanyDB).where(CompanyDB.legal_form == "0106"))
             assert result.one() is persisted
             assert await session.scalar(text("SELECT legal_form FROM companies")) == "0106"
 
@@ -71,31 +113,18 @@ async def test_company_collector_persists_profile_outside_solution_metadata() ->
         assert "legal_seat" not in persisted.model_dump()
         assert "legal_seat" not in PlatformModel.metadata.tables["companies"].columns
         assert persisted.resolved_legal_form == "Corporation (Ltd)"
-        assert issubclass(Company, PlatformModel)
-        assert Company.metadata is PlatformModel.metadata
+        assert issubclass(CompanyDB, PlatformModel)
+        assert CompanyDB.metadata is PlatformModel.metadata
         assert PlatformModel.metadata is not SQLModel.metadata
         assert set(PlatformModel.metadata.tables) == {"companies"}
         assert not {"companies", "legal_forms", "municipalities"} & SQLModel.metadata.tables.keys()
-        assert Company.model_validate({"uid": "CHE123456789", "name": "x" * 255, "slug": "boundary-company"}).name == "x" * 255
-        assert Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": "x" * 255}).slug == "x" * 255
-        for slug in ("", "x" * 256):
-            with pytest.raises(ValidationError, match="slug"):
-                Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": slug})
-        website = "https://example.com/" + "x" * 235
-        assert Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": "company", "website": website}).website == website
-        assert Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": "company", "website": None}).website is None
-        for invalid_website in ("", "ftp://example.com", website + "x", "https://" + ".".join(["a" * 60] * 4) + ".com"):
-            with pytest.raises(ValidationError, match="website"):
-                Company.model_validate({"uid": "CHE123456789", "name": "Company", "slug": "company", "website": invalid_website})
-        with pytest.raises(ValidationError):
-            Company.model_validate({"uid": "x" * 13, "name": "Invalid company", "slug": "invalid-company"})
     finally:
         # Release the collector-owned engine.
         await engine.dispose()
 
 
 @pytest.mark.parametrize("name", ["", "x" * 256])
-def test_company_collector_rejects_invalid_name_lengths(name: str) -> None:
+def test_company_collector_rejects_invalid_name_lengths(company_model: type[Company], name: str) -> None:
     """Reject company names outside the eCH-0108 unitNameType range."""
 
     # Arrange
@@ -103,7 +132,56 @@ def test_company_collector_rejects_invalid_name_lengths(name: str) -> None:
 
     # Act and assert
     with pytest.raises(ValidationError, match="name"):
-        Company.model_validate(profile)
+        company_model.model_validate(profile)
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "expected"),
+    [
+        ("name", "x" * 255, "x" * 255),
+        ("slug", "x" * 255, "x" * 255),
+        ("website", "https://example.com/" + "x" * 235, "https://example.com/" + "x" * 235),
+        ("website", "https://example.com", "https://example.com/"),
+        ("website", None, None),
+        ("locations", [{"address": None, "kind": "office"}], [{"address": None, "kind": "office"}]),
+    ],
+)
+def test_company_profile_preserves_valid_fields(company_model: type[Company], field: str, value: object, expected: object) -> None:
+    """Retain boundary values, explicit nulls, and normalized public data."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", field: value}
+
+    # Act
+    company = company_model.model_validate(profile)
+
+    # Assert
+    assert getattr(company, field) == expected
+    assert field in company.model_fields_set
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("uid", "x" * 13),
+        ("website", ""),
+        ("website", "ftp://example.com"),
+        ("website", "https://example.com/" + "x" * 236),
+        ("website", "https://" + ".".join(["a" * 60] * 4) + ".com"),
+        ("locations", None),
+        ("locations", [{"address": 123}]),
+    ],
+)
+def test_company_profile_rejects_invalid_fields(company_model: type[Company], field: str, value: object) -> None:
+    """Reject malformed public data through both validation entry points."""
+
+    # Arrange
+    profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", field: value}
+
+    # Act and assert
+    with pytest.raises(ValidationError) as error:
+        company_model.model_validate(profile)
+    assert field in {issue["loc"][0] for issue in error.value.errors()}
 
 
 @pytest.mark.parametrize(
@@ -116,29 +194,29 @@ def test_company_collector_rejects_invalid_name_lengths(name: str) -> None:
         ("x" * 233 + " & Company", "12345678901234567890", "x" * 233 + "-12345678901234567890"),
     ],
 )
-def test_company_generates_omitted_slug(name: str, ehra: str, expected: str) -> None:
+def test_company_generates_omitted_slug(company_model: type[Company], name: str, ehra: str, expected: str) -> None:
     """Generate bounded ASCII slugs without changing caller-owned profiles."""
 
     # Arrange
     profile = {"uid": "CHE123456789", "name": name, "ehra": ehra}
 
     # Act
-    company = Company.model_validate(profile)
+    company = company_model.model_validate(profile)
 
     # Assert
     assert company.slug == expected
     assert "slug" not in profile
 
 
-def test_company_preserves_existing_identity_and_slug() -> None:
+def test_company_preserves_existing_identity_and_slug(company_model: type[Company]) -> None:
     """Retain row identity and a supplied slug when the company name changes."""
 
     # Arrange
-    original = Company.model_validate({"uid": "CHE123456789", "name": "Original Company", "ehra": "123"})
+    original = company_model.model_validate({"uid": "CHE123456789", "name": "Original Company", "ehra": "123"})
     profile = original.model_dump() | {"name": "Renamed Company"}
 
     # Act
-    company = Company.model_validate(profile)
+    company = company_model.model_validate(profile)
 
     # Assert
     assert company.id == original.id
@@ -146,7 +224,7 @@ def test_company_preserves_existing_identity_and_slug() -> None:
 
 
 @pytest.mark.parametrize("slug", ["", None, "x" * 256])
-def test_company_rejects_invalid_supplied_slug(slug: str | None) -> None:
+def test_company_rejects_invalid_supplied_slug(company_model: type[Company], slug: str | None) -> None:
     """Validate supplied slugs instead of replacing invalid values."""
 
     # Arrange
@@ -154,7 +232,7 @@ def test_company_rejects_invalid_supplied_slug(slug: str | None) -> None:
 
     # Act and assert
     with pytest.raises(ValidationError, match="slug"):
-        Company.model_validate(profile)
+        company_model.model_validate(profile)
 
 
 @pytest.mark.parametrize(
@@ -174,7 +252,7 @@ def test_company_rejects_invalid_supplied_slug(slug: str | None) -> None:
         ({"name": "Company", "ehra": "1" * 21}, "ehra"),
     ],
 )
-def test_company_rejects_invalid_slug_sources(source: dict[str, object], field: str) -> None:
+def test_company_rejects_invalid_slug_sources(company_model: type[Company], source: dict[str, object], field: str) -> None:
     """Report field validation errors for missing or invalid slug source data."""
 
     # Arrange
@@ -182,7 +260,7 @@ def test_company_rejects_invalid_slug_sources(source: dict[str, object], field: 
 
     # Act and assert
     with pytest.raises(ValidationError) as error:
-        Company.model_validate(profile)
+        company_model.model_validate(profile)
     assert field in {issue["loc"][0] for issue in error.value.errors()}
 
 
@@ -195,19 +273,20 @@ def test_company_rejects_invalid_slug_sources(source: dict[str, object], field: 
         (None, None),
     ],
 )
-def test_company_collector_resolves_legal_forms(value: str | None, expected: LegalForm | None) -> None:
+def test_company_collector_resolves_legal_forms(company_model: type[Company], value: str | None, expected: LegalForm | None) -> None:
     """Resolve supported input forms and preserve explicit null overrides."""
 
     # Arrange
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "legal_form": value}
 
     # Act
-    company = Company.model_validate(profile)
+    company = company_model.model_validate(profile)
 
     # Assert
     assert company.legal_form is expected
     assert "legal_form" in company.model_fields_set
     assert company.model_dump()["legal_form"] is expected
+    assert company.resolved_legal_form == ("Corporation (Ltd)" if expected is not None else None)
 
 
 @pytest.mark.parametrize(
@@ -231,7 +310,7 @@ def test_company_collector_resolves_legal_forms(value: str | None, expected: Leg
         {"code": "0106"},
     ],
 )
-def test_company_collector_rejects_invalid_legal_forms(value: object) -> None:
+def test_company_collector_rejects_invalid_legal_forms(company_model: type[Company], value: object) -> None:
     """Reject unknown codes, legacy labels, and values that require coercion."""
 
     # Arrange
@@ -239,7 +318,7 @@ def test_company_collector_rejects_invalid_legal_forms(value: object) -> None:
 
     # Act and assert
     with pytest.raises(ValidationError, match="Unknown legal form"):
-        Company.model_validate(profile)
+        company_model.model_validate(profile)
 
 
 @pytest.mark.parametrize(
@@ -251,14 +330,14 @@ def test_company_collector_rejects_invalid_legal_forms(value: object) -> None:
         pytest.param("😀" * 16383 + "éx", id="multibyte-boundary"),
     ],
 )
-def test_company_collector_preserves_descriptions_within_byte_capacity(description: str | None) -> None:
+def test_company_collector_preserves_descriptions_within_byte_capacity(company_model: type[Company], description: str | None) -> None:
     """Preserve optional descriptions and exact UTF-8 storage boundaries."""
 
     # Arrange
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "description": description}
 
     # Act
-    company = Company.model_validate(profile)
+    company = company_model.model_validate(profile)
 
     # Assert
     assert company.description == description
@@ -267,7 +346,7 @@ def test_company_collector_preserves_descriptions_within_byte_capacity(descripti
 @pytest.mark.parametrize(
     "description", [pytest.param("a" * 65536, id="ascii-overflow"), pytest.param("😀" * 16383 + "éxx", id="multibyte-overflow")]
 )
-def test_company_collector_rejects_descriptions_exceeding_byte_capacity(description: str) -> None:
+def test_company_collector_rejects_descriptions_exceeding_byte_capacity(company_model: type[Company], description: str) -> None:
     """Reject UTF-8 byte overflow even when the character count fits."""
 
     # Arrange
@@ -275,11 +354,11 @@ def test_company_collector_rejects_descriptions_exceeding_byte_capacity(descript
 
     # Act and assert
     with pytest.raises(ValidationError, match="description exceeds database byte capacity 65535"):
-        Company.model_validate(profile)
+        company_model.model_validate(profile)
 
 
 @pytest.mark.parametrize("size", [None, 12, 65534, 65535])
-def test_company_collector_preserves_logos_within_byte_capacity(size: int | None) -> None:
+def test_company_collector_preserves_logos_within_byte_capacity(company_model: type[Company], size: int | None) -> None:
     """Preserve nulls and signature-correct bytes at the storage boundary."""
 
     # Arrange
@@ -287,15 +366,16 @@ def test_company_collector_preserves_logos_within_byte_capacity(size: int | None
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "logo": image}
 
     # Act
-    company = Company.model_validate(profile)
-    validated = Company.validate_logo(image)
+    company = company_model.model_validate(profile)
+    validated = company_model.validate_logo(image)
 
     # Assert
     assert company.logo is image
     assert validated is image
+    assert company.logo_url == ("/api/v1/companies/company/logo" if image is not None else None)
 
 
-def test_company_collector_rejects_logo_byte_overflow() -> None:
+def test_company_collector_rejects_logo_byte_overflow(company_model: type[Company]) -> None:
     """Reject oversized images through model and direct boundary validation."""
 
     # Arrange
@@ -304,9 +384,9 @@ def test_company_collector_rejects_logo_byte_overflow() -> None:
 
     # Act and assert
     with pytest.raises(ValidationError, match="Logo must contain at most 65535 bytes of image data"):
-        Company.model_validate(profile)
+        company_model.model_validate(profile)
     with pytest.raises(ValueError, match="Logo must contain at most 65535 bytes of image data"):
-        Company.validate_logo(image)
+        company_model.validate_logo(image)
 
 
 @pytest.mark.parametrize(
@@ -322,7 +402,7 @@ def test_company_collector_rejects_logo_byte_overflow() -> None:
         pytest.param(b"RIFF\x04\x00\x00\x00WEBPjunk", id="trailing-junk"),
     ],
 )
-def test_company_collector_rejects_non_webp_images(image: bytes) -> None:
+def test_company_collector_rejects_non_webp_images(company_model: type[Company], image: bytes) -> None:
     """Reject other formats and inconsistent WebP container lengths."""
 
     # Arrange
@@ -330,9 +410,9 @@ def test_company_collector_rejects_non_webp_images(image: bytes) -> None:
 
     # Act and assert
     with pytest.raises(ValidationError, match="WebP"):
-        Company.model_validate(profile)
+        company_model.model_validate(profile)
     with pytest.raises(ValueError, match="WebP"):
-        Company.validate_logo(image)
+        company_model.validate_logo(image)
 
 
 @pytest.mark.parametrize(
@@ -344,7 +424,7 @@ def test_company_collector_rejects_non_webp_images(image: bytes) -> None:
         pytest.param(42, id="integer"),
     ],
 )
-def test_company_rejects_logo_type_coercion(image: object) -> None:
+def test_company_rejects_logo_type_coercion(company_model: type[Company], image: object) -> None:
     """Require bytes before Pydantic can coerce strings or mutable buffers."""
 
     # Arrange
@@ -352,9 +432,9 @@ def test_company_rejects_logo_type_coercion(image: object) -> None:
 
     # Act and assert
     with pytest.raises(ValidationError):
-        Company.model_validate(profile)
+        company_model.model_validate(profile)
     with pytest.raises(ValueError, match="Logo"):
-        Company.validate_logo(image)
+        company_model.validate_logo(image)
 
 
 @pytest.mark.parametrize(

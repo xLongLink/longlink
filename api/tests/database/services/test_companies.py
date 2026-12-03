@@ -7,14 +7,14 @@ from src.database.session import session_scope
 from src.models.companies import CompanyProfile, CompanySummary
 from src.database.services import companies
 from src.models.pagination import Pagination
-from src.database.models.companies import Company
+from src.database.models.companies import CompanyDB
 
 
 async def test_company_profiles_serialize_detached_without_loading_logos_or_references() -> None:
     """Read public profiles with bounded queries and no implicit serialization I/O."""
 
     # Arrange
-    company = Company(
+    company = CompanyDB(
         uid="CHE123456789",
         name="Retained company",
         slug="retained-company-123",
@@ -33,7 +33,7 @@ async def test_company_profiles_serialize_detached_without_loading_logos_or_refe
     )
     async with session_scope() as session:
         session.add_all(
-            [company, Company(uid="CHE987654321", name="Retained second company", slug="retained-second-company", locations=[])]
+            [company, CompanyDB(uid="CHE987654321", name="Retained second company", slug="retained-second-company", locations=[])]
         )
         await session.commit()
     statements: list[str] = []
@@ -100,12 +100,12 @@ async def test_company_search_matches_literal_text_across_paginated_fields(query
 
     # Arrange
     matches = [
-        Company(name=f"Alpha {query} Company", uid="CHE100", slug="alpha"),
-        Company(name="Bravo Company", uid=f"CHE{query}200", slug="bravo"),
-        Company(name="Charlie Company", uid="CHE300", sector=f"Sector {query} services", slug="charlie"),
+        CompanyDB(name=f"Alpha {query} Company", uid="CHE100", slug="alpha"),
+        CompanyDB(name="Bravo Company", uid=f"CHE{query}200", slug="bravo"),
+        CompanyDB(name="Charlie Company", uid="CHE300", sector=f"Sector {query} services", slug="charlie"),
     ]
     async with session_scope() as session:
-        session.add_all([*matches, Company(name="Delta Company", uid="CHE400", sector="Other services", slug="delta")])
+        session.add_all([*matches, CompanyDB(name="Delta Company", uid="CHE400", sector="Other services", slug="delta")])
         await session.commit()
 
     # Act

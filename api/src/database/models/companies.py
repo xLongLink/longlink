@@ -1,3 +1,3 @@
-from longlink import Company
+from longlink import CompanyDB
 
-__all__ = ["Company"]
+__all__ = ["CompanyDB"]

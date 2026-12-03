@@ -42,6 +42,19 @@ longlink docs build "approval queue"
 Search runs locally with keyword ranking and typo-tolerant matching. Build returns
 authored implementation guidance and relevant APIs, not code or templates.
 
+### Company model migration
+
+```python
+from longlink import Company, CompanyDB
+
+profile = Company.model_validate({"uid": "CHE123456789", "name": "Example", "slug": "example"})
+```
+
+`Company` is now a plain Pydantic `BaseModel` for `Company.model_validate`.
+Replace imports and uses of the former ORM `Company` with `CompanyDB` for database
+persistence, queries, sessions, and SQLModel metadata. No compatibility aliases
+are provided. No database schema migration is required.
+
 <br/>
 
 ## Development
