@@ -3,7 +3,7 @@ import { ApiErrorContext } from '@/lib/errors';
 import { ReportedError } from '@/lib/reported';
 import { useSingleFlight } from '@/lib/hooks/use-single-flight';
 
-export type SubmitOptions = { onError: (error: Error) => void | Promise<void> };
+type SubmitOptions = { onError: (error: Error) => void | Promise<void> };
 
 /** Protects a callback from duplicate activation until its work and error handling finish. */
 export function useSubmit<T>(

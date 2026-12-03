@@ -1,7 +1,7 @@
 import { createContext } from 'react';
 import type { ViewData, RequestOptions } from '@/views/protocol';
 
-export type { ViewData, RequestOptions } from '@/views/protocol';
+export type { ViewData } from '@/views/protocol';
 
 export const RequestContext = createContext<((path: string, options?: RequestOptions) => Promise<ViewData>) | null>(
     null

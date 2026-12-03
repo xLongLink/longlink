@@ -41,13 +41,7 @@ const sections = {
     storage: { title: 'Storage', fields: { storage: 'storage_bytes' }, color: 'bg-emerald-500/10' }
 } as const;
 
-const capacitySchema = z.object({
-    cpu: z.number({ error: 'Enter a valid CPU amount.' }),
-    ram: z.number({ error: 'Enter a valid RAM amount.' }),
-    storage: z.number({ error: 'Enter a valid storage amount.' })
-});
-
-type Capacity = z.output<typeof capacitySchema>;
+type ResourceKey = (typeof resources)[number]['key'];
 type OrganizationUsage = z.output<typeof schemas.zOrganizationUsage>;
 type CapacitySection = keyof typeof sections;
 type CapacityField = keyof z.output<typeof schemas.zOrganizationUsageUpdate>;
@@ -78,7 +72,7 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
             <Stack gap={4}>
                 {(['compute', 'database', 'storage'] as const).map((section) => {
                     const { title, color } = sections[section];
-                    const cardFields: Partial<Record<keyof Capacity, CapacityField>> = sections[section].fields;
+                    const cardFields: Partial<Record<ResourceKey, CapacityField>> = sections[section].fields;
                     return (
                         <Card key={section} className="pt-0">
                             <CardHeader
@@ -203,22 +197,25 @@ function CapacityEditor({
     onSaved: () => Promise<void>;
     onClose: () => void;
 }) {
-    const fields: Partial<Record<keyof Capacity, CapacityField>> = sections[section].fields;
-    const defaults = { cpu: 0, ram: 0, storage: 0 };
-    for (const { key, scale, units } of resources) {
-        const field = fields[key];
-        if (!field) continue;
-        const minimum = capacityMinimum(field, units, scale);
-        defaults[key] = Math.max(minimum, Math.ceil(usage[field] / (scale / units)) / units);
-    }
+    const fields: Partial<Record<ResourceKey, CapacityField>> = sections[section].fields;
+    const activeResources = resources.flatMap((resource) => {
+        const field = fields[resource.key];
+        if (!field) return [];
+        return [{ ...resource, field, minimum: capacityMinimum(field, resource.units, resource.scale) }];
+    });
+    const capacitySchema = z.object(
+        Object.fromEntries(
+            activeResources.map(({ key, label }) => [
+                key,
+                z.number({ error: `Enter a valid ${key === 'storage' ? 'storage' : label} amount.` })
+            ])
+        )
+    );
     const form = useForm({
         resolver: zodResolver(
             capacitySchema.superRefine((values, context) => {
-                for (const { key, label, unit, units, scale } of resources) {
-                    const field = fields[key];
-                    if (!field) continue;
+                for (const { key, label, unit, units, scale, field, minimum } of activeResources) {
                     const schema = schemas.zOrganizationUsageUpdate.shape[field];
-                    const minimum = capacityMinimum(field, units, scale);
                     const value = values[key];
                     if (value < minimum) {
                         context.addIssue({ code: 'custom', path: [key], message: `Minimum ${minimum} ${unit}.` });
@@ -234,14 +231,18 @@ function CapacityEditor({
                 }
             })
         ),
-        defaultValues: defaults
+        defaultValues: Object.fromEntries(
+            activeResources.map(({ key, field, minimum, scale, units }) => [
+                key,
+                Math.max(minimum, Math.ceil(usage[field] / (scale / units)) / units)
+            ])
+        )
     });
     const submit = useSubmit(
-        async (capacity: Capacity) => {
+        async (capacity: z.output<typeof capacitySchema>) => {
             const allocation = { ...usage };
-            for (const { key, scale } of resources) {
-                const field = fields[key];
-                if (field) allocation[field] = capacity[key] * scale;
+            for (const { key, scale, field } of activeResources) {
+                allocation[field] = capacity[key] * scale;
             }
             const json = schemas.zOrganizationUsageUpdate.parse(allocation);
             await api.patch(`${base}/usage`, { json });
@@ -281,10 +282,7 @@ function CapacityEditor({
                     <Heading level={2} size={4}>
                         Edit {sections[section].title.toLowerCase()} capacity
                     </Heading>
-                    {resources.map(({ key, label, unit, units, scale }) => {
-                        const field = fields[key];
-                        if (!field) return null;
-                        const minimum = capacityMinimum(field, units, scale);
+                    {activeResources.map(({ key, label, unit, units, minimum }) => {
                         const name = `${section}_${key}`;
                         return (
                             <Field key={name} data-invalid={Boolean(form.formState.errors[key])}>

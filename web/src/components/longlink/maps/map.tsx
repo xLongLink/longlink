@@ -13,7 +13,7 @@ export function ViewMap(props: PublicProps<Omit<mapcn.MapProps, 'theme'> & RefAt
     return (
         <ErrorBoundary
             fallbackRender={({ resetErrorBoundary }) => (
-                <div role="alert" className="flex min-w-0 flex-1">
+                <div role="alert" className="flex h-full min-w-0 flex-1 items-center justify-center">
                     <Empty title="Unable to load map">
                         <Button type="button" size="sm" variant="outline" onClick={resetErrorBoundary}>
                             Retry

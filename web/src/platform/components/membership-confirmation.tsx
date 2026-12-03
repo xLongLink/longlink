@@ -1,7 +1,6 @@
-import { useApiError } from '@/lib/errors';
+import { useAction } from '@/platform/hooks/use-action';
 import { Button } from '@/components/longlink/action/button';
 import { Dialog } from '@/components/longlink/layout/dialog';
-import { useConfirmAction } from '@/lib/hooks/use-confirm-action';
 import {
     AlertDialog,
     AlertDialogContent,
@@ -26,8 +25,7 @@ export function MembershipConfirmation({
     onClose: () => void;
     onConfirm: () => Promise<void>;
 }) {
-    const reportError = useApiError();
-    const { isPending: pending, inFlight, run } = useConfirmAction();
+    const { isPending: pending, inFlight, run } = useAction();
 
     const footer = (
         <>
@@ -39,15 +37,7 @@ export function MembershipConfirmation({
                 variant={destructive ? 'destructive' : 'primary'}
                 disabled={pending}
                 aria-busy={pending || undefined}
-                onClick={() => {
-                    run(async () => {
-                        try {
-                            await onConfirm();
-                        } catch (cause) {
-                            reportError(cause);
-                        }
-                    });
-                }}
+                onClick={() => run(onConfirm)}
             >
                 {actionLabel}
             </Button>

@@ -1,7 +1,7 @@
 import { ImageOff } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Spinner } from '@/components/shadcn/spinner';
-import { useImageBody, useImageResource } from './use-image-resource';
+import { useImageResource } from './use-image-resource';
 
 /** Displays contained artwork in a fixed frame with a missing-image fallback. */
 export function Logo({
@@ -38,8 +38,7 @@ function LogoContent({
     detail: boolean;
     padded: boolean;
 }) {
-    const { src, body, unavailable } = useImageResource(path);
-    const image = useImageBody(body);
+    const { src, body, image, unavailable } = useImageResource(path);
     const [decoded, setDecoded] = useState<{ source: Blob | string; status: 'loaded' | 'error' }>();
     const source = body ?? src;
     const status = decoded?.source === source ? decoded?.status : undefined;

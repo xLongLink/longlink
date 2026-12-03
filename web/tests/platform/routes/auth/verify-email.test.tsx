@@ -4,11 +4,11 @@ import { act } from 'react';
 import { user } from '../../render';
 import PlatformRoot from '@/platform/root';
 import Brand from '@/platform/layouts/brand';
-import { Route, Routes } from 'react-router';
 import { withMounted } from '../../../render';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { it, expect, vi } from 'vite-plus/test';
+import { Link, Route, Routes } from 'react-router';
 import userEvent from '@testing-library/user-event';
 import { AccountProvider } from '@/platform/account';
 import Page from '@/platform/routes/auth/verify-email';
@@ -236,11 +236,16 @@ it.each(['transport failure', 'invalid response'])('retains email proof for retr
     }
 });
 
-it.each([400, 409])('recovers from completion status %s without publishing an account', async (status) => {
+it.each([400, 409])('admits replacement proof after completion status %s', async (status) => {
     // Arrange valid admission followed by an expired setup or an account-creation race.
     const credentials: unknown[] = [];
     let setupRequests = 0;
     let identityRequests = 0;
+    let registered = false;
+    let resolveVerification: (response: Response) => void = () => undefined;
+    const verificationResponse = new Promise<Response>((resolve) => {
+        resolveVerification = resolve;
+    });
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -249,7 +254,7 @@ it.each([400, 409])('recovers from completion status %s without publishing an ac
         if (path === '/api/v1/me') {
             identityRequests += 1;
 
-            return Response.json({ detail: 'Not authenticated' }, { status: 401 });
+            return registered ? Response.json(user) : Response.json({ detail: 'Not authenticated' }, { status: 401 });
         }
 
         if (path === '/api/v1/auth/register/setup') {
@@ -263,8 +268,15 @@ it.each([400, 409])('recovers from completion status %s without publishing an ac
         if (path === '/api/v1/auth/register/complete' && request.method === 'POST') {
             credentials.push(await request.json());
 
+            if (credentials.length > 1) {
+                registered = true;
+                return new Response(null, { status: 204 });
+            }
+
             return Response.json({ detail: 'Cannot complete registration' }, { status });
         }
+
+        if (path === '/api/v1/auth/verify') return verificationResponse;
 
         throw new Error(`Unexpected request: ${request.method} ${path}`);
     });
@@ -273,8 +285,16 @@ it.each([400, 409])('recovers from completion status %s without publishing an ac
         await withMounted(
             <Routes>
                 <Route element={<PlatformRoot />}>
-                    <Route path="/auth/verify-email" element={<Page />} />
-                    <Route path="/user/organizations" element={<p>Unexpected account navigation</p>} />
+                    <Route
+                        path="/auth/verify-email"
+                        element={
+                            <>
+                                <Page />
+                                <Link to="/auth/verify-email#token=replacement-proof">Use replacement link</Link>
+                            </>
+                        }
+                    />
+                    <Route path="/user/organizations" element={<p>Registered account organizations</p>} />
                 </Route>
             </Routes>,
             async (output) => {
@@ -312,7 +332,33 @@ it.each([400, 409])('recovers from completion status %s without publishing an ac
                 expect(credentials).toEqual([{ name: 'New Owner', password: 'Strong-password-123' }]);
                 expect(identityRequests).toBe(initialIdentityRequests);
                 expect(output.querySelector('input[name="password"]')).toBeNull();
-                expect(output.textContent).not.toContain('Unexpected account navigation');
+                expect(output.textContent).not.toContain('Registered account organizations');
+
+                // Act: replace the proof on the same mounted route after rejected completion.
+                const replacement = output.querySelector<HTMLAnchorElement>('a[href*="#token="]');
+                if (!replacement) throw new Error('Expected replacement link');
+                await act(async () => events.click(replacement));
+                expect(output.querySelector('input[name="password"]')).toBeNull();
+                await act(async () => resolveVerification(Response.json({ email: 'replacement@example.com' })));
+
+                // Assert: old conflict and credentials cannot block the new account.
+                const nextName = output.querySelector<HTMLInputElement>('input[name="name"]');
+                const nextPassword = output.querySelector<HTMLInputElement>('input[name="password"]');
+                const nextSubmit = output.querySelector<HTMLButtonElement>('button[type="submit"]');
+                if (!nextName || !nextPassword || !nextSubmit) throw new Error('Expected fresh account form');
+                expect(nextName.value).toBe('');
+                expect(nextPassword.value).toBe('');
+                await act(async () => {
+                    await events.type(nextName, 'Replacement Owner');
+                    await events.type(nextPassword, 'Replacement-password-456');
+                    await events.click(nextSubmit);
+                });
+                await vi.waitFor(() => expect(output.textContent).toContain('Registered account organizations'));
+                expect(credentials).toEqual([
+                    { name: 'New Owner', password: 'Strong-password-123' },
+                    { name: 'Replacement Owner', password: 'Replacement-password-456' }
+                ]);
+                expect(identityRequests).toBeGreaterThan(initialIdentityRequests);
             },
             '/auth/verify-email'
         );

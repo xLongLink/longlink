@@ -185,6 +185,11 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
                 expect(files.min).toBe('1');
                 await act(async () => {
                     await events.clear(files);
+                    saveStorage.click();
+                });
+                await vi.waitFor(() => expect(storageDialog?.textContent).toContain('Enter a valid storage amount.'));
+                expect(requests).toHaveLength(3);
+                await act(async () => {
                     await events.type(files, '0');
                     saveStorage.click();
                 });

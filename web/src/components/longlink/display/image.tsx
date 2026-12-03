@@ -1,9 +1,9 @@
 import { cn } from 'cn';
 import { useState, type ComponentProps } from 'react';
+import { useImageResource } from './use-image-resource';
 import { Skeleton } from '@/components/shadcn/skeleton';
 import { useMergedRefs } from '@base-ui/utils/useMergedRefs';
 import { AspectRatio } from '@/components/shadcn/aspect-ratio';
-import { useImageBody, useImageResource } from './use-image-resource';
 
 type ImageProps = Omit<ComponentProps<'img'>, 'src' | 'alt'> & {
     /** Scoped Solution image path, or an image data/blob URL. */
@@ -36,8 +36,7 @@ function ImageContent({
     dangerouslySetInnerHTML: _html,
     ...props
 }: ImageProps) {
-    const { src: localSrc, body, unavailable } = useImageResource(src);
-    const image = useImageBody(body);
+    const { src: localSrc, body, image, unavailable } = useImageResource(src);
     const mergedRef = useMergedRefs(image, ref);
     const [broken, setBroken] = useState<Blob | string>();
 

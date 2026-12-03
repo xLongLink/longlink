@@ -1,9 +1,9 @@
+import { ViewMap } from './map';
 import { coordinateError } from './data';
 import type { MapOptions } from './types';
 import * as mapcn from '@/components/mapcn/map';
 import { useEffect, type ReactNode } from 'react';
-import { Button } from '@/components/shadcn/button';
-import { ErrorBoundary, useErrorBoundary } from 'react-error-boundary';
+import { useErrorBoundary } from 'react-error-boundary';
 
 /** Reports asynchronous map resource failures inside the map region. */
 function MapStatus() {
@@ -69,33 +69,22 @@ export function MapCanvas({
                     {message ?? 'No map data'}
                 </div>
             ) : (
-                <ErrorBoundary
-                    fallbackRender={({ resetErrorBoundary }) => (
-                        <div role="alert" className="flex h-full flex-col items-center justify-center gap-3 text-sm">
-                            <span>Unable to load map</span>
-                            <Button type="button" size="sm" variant="outline" onClick={resetErrorBoundary}>
-                                Retry
-                            </Button>
-                        </div>
-                    )}
+                <ViewMap
+                    center={center}
+                    zoom={zoom}
+                    interactive={interactive}
+                    blank={blank}
+                    projection={{ type: projection }}
+                    viewport={viewport}
+                    onViewportChange={onViewportChange}
+                    transformRequest={(url) => ({ url, credentials: 'same-origin' })}
                 >
-                    <mapcn.Map
-                        center={center}
-                        zoom={zoom}
-                        interactive={interactive}
-                        blank={blank}
-                        projection={{ type: projection }}
-                        viewport={viewport}
-                        onViewportChange={onViewportChange}
-                        transformRequest={(url) => ({ url, credentials: 'same-origin' })}
-                    >
-                        <MapStatus />
-                        {controls && interactive && (
-                            <mapcn.MapControls {...(typeof controls === 'object' ? controls : {})} />
-                        )}
-                        {children}
-                    </mapcn.Map>
-                </ErrorBoundary>
+                    <MapStatus />
+                    {controls && interactive && (
+                        <mapcn.MapControls {...(typeof controls === 'object' ? controls : {})} />
+                    )}
+                    {children}
+                </ViewMap>
             )}
         </div>
     );

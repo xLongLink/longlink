@@ -41,7 +41,7 @@ export function SolutionPermissionsDialog({
 }
 
 /** Assigns SDK-defined Solution roles without changing organization roles. */
-export default function SolutionPermissions({
+function SolutionPermissions({
     solutionId,
     organizationId,
     onClose
