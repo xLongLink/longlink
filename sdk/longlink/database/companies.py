@@ -97,19 +97,23 @@ class Company(PlatformModel, table=True):
             raise ValueError("description exceeds database byte capacity 65535")
         return value
 
-    @field_validator("logo")
+    @field_validator("logo", mode="before")
     @classmethod
-    def validate_logo(cls, value: bytes | None) -> bytes | None:
-        """Limit image bytes to the database capacity and require a WebP container."""
+    def validate_logo(cls, value: object) -> bytes | None:
+        """Check optional WebP container signatures and byte limits without decoding."""
 
-        if value is not None and len(value) > cls.MAX_LOGO_BYTES:
+        # Reject coercible values before inspecting image contents.
+        if value is None:
+            return None
+        if not isinstance(value, bytes):
+            raise ValueError("Logo must contain valid bytes")
+        if len(value) > cls.MAX_LOGO_BYTES:
             raise ValueError(f"Logo must contain at most {cls.MAX_LOGO_BYTES} bytes of image data")
 
-        # Reject other image formats without adding an image decoder dependency.
-        if value is not None and (
-            len(value) < 12 or value[:4] != b"RIFF" or value[8:12] != b"WEBP" or int.from_bytes(value[4:8], "little") != len(value) - 8
-        ):
+        # Match the WebP signature and declared container size, excluding trailing bytes.
+        if len(value) < 12 or value[:4] != b"RIFF" or value[8:12] != b"WEBP" or int.from_bytes(value[4:8], "little") != len(value) - 8:
             raise ValueError("Company logos must use the WebP format")
+
         return value
 
     @property
