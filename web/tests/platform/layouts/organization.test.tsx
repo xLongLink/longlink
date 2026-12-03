@@ -15,7 +15,7 @@ it('selects the query category and updates it when following organization links'
     const base = `/orgs/${membership.organization.id}`;
 
     const tags = zOrganizationTagResponse.array().parse([
-        { id: '00000000-0000-4000-8000-000000000003', name: 'All', kind: 'all', icon: 'app-window' },
+        { id: '00000000-0000-4000-8000-000000000003', name: 'Company', kind: 'all', icon: 'app-window' },
         { id: '00000000-0000-4000-8000-000000000004', name: 'Finance', kind: 'tag', icon: 'app-window' }
     ]);
 

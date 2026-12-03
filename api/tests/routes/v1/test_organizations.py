@@ -64,7 +64,7 @@ async def test_create_organization_persists_desired_state_and_queues_creation(
     assert organization.storage_bytes == 1024**3
     assert organization.database_storage_bytes == 1024**3
     assert default_tag is not None
-    assert default_tag.name == "All"
+    assert default_tag.name == "Company"
 
     # Creation persists an active Organization before asynchronous provisioning.
     assert organization.deleted_at is None

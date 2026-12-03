@@ -635,8 +635,8 @@ async def create(session: AsyncSession, name: str, user: User) -> Organization:
     session.add(organization)
     await session.flush()
 
-    # Store the All filter once so later renames and deletions remain permanent.
-    session.add(OrganizationTag(organization_id=organization.id, name="All", kind=TagKind.all, icon=TagIcon.app_window))
+    # Store the Company filter once so later renames and deletions remain permanent.
+    session.add(OrganizationTag(organization_id=organization.id, name="Company", kind=TagKind.all, icon=TagIcon.app_window))
 
     # Queue infrastructure creation in the caller's transaction after persisting the Organization.
     allocation = OrganizationUsageUpdate.model_validate(organization, from_attributes=True)
