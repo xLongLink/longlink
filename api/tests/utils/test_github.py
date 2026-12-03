@@ -44,12 +44,9 @@ async def test_github_rejects_invalid_credentials_before_transport(token: str) -
     """Reject malformed bearer credentials with the stable format error before HTTP access."""
 
     # Arrange
-    requests: list[httpx2.Request] = []
-
-    async def send(request: httpx2.Request) -> httpx2.Response:
+    async def send(_request: httpx2.Request) -> httpx2.Response:
         """Reject any attempt to send malformed credentials to the provider."""
 
-        requests.append(request)
         pytest.fail("Invalid credentials must not reach the transport")
 
     transport = httpx2.MockTransport(send)
@@ -61,7 +58,6 @@ async def test_github_rejects_invalid_credentials_before_transport(token: str) -
     # Assert
     assert raised.value.status_code == 422
     assert raised.value.detail == "GitHub token has an invalid format"
-    assert requests == []
 
 
 @pytest.mark.parametrize(("status", "payload", "error_status", "message"), PROVIDER_FAILURES)

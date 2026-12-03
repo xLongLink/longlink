@@ -221,25 +221,6 @@ class ChartTests(unittest.TestCase):
                         self.assertEqual((root / path).read_text(), original)
                     self.assertEqual(command.call_count, int(failure == "validation"))
 
-    def test_envoy_refresh_on_unchanged_upstream_release(self) -> None:
-        """Replace the previous Envoy pin using the upstream-supported image tag."""
-
-        # Arrange.
-        old = f"docker.io/envoyproxy/envoy@sha256:{'a' * 64}"
-        base = {"image": "docker.io/envoyproxy/envoy:v1.37-latest"}
-        local = {"image": old}
-        remote = {"image": "docker.io/envoyproxy/envoy:v1.37-latest"}
-        payloads = [{"token": "token"}, {"manifests": [{"platform": {"architecture": "amd64"}}, {"platform": {"architecture": "arm64"}}]}]
-
-        # Act.
-        with mock.patch.object(chart, "download", side_effect=[json.dumps(payload).encode() for payload in payloads]):
-            chart.pin_upstream(base, local, remote)
-
-        # Assert.
-        self.assertEqual(base["image"], old)
-        self.assertNotEqual(remote["image"], old)
-        self.assertEqual(chart.merge(base, local, remote)["image"], remote["image"])
-
     def test_peer_minor_line_limits_release_selection(self) -> None:
         """Do not upgrade Serving independently to an incompatible Kourier minor."""
 

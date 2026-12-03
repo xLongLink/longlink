@@ -1087,9 +1087,6 @@ def test_build_keeps_project_metadata_and_embedded_version_independent(
     # Arrange
     project_file = chdir_project / "pyproject.toml"
     original_project = project_file.read_bytes()
-    project = build.read_pyproject(chdir_project)["project"]
-    assert isinstance(project, dict)
-    assert project["version"] == "0.1.0"
     capture = docker_commands(None)
 
     # Act

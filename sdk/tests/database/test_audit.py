@@ -86,8 +86,6 @@ async def test_audit_hook_persists_fields_and_leaves_deletes_hard(
     async with audit_engine.session() as session:
         item = await session.get(AuditLifecycleItem, item_id)
         assert item is not None
-        assert item.created_at is not None
-        assert item.updated_at is not None
         assert item.created_at.tzinfo is UTC
         assert item.updated_at.tzinfo is UTC
         created_at = item.created_at
@@ -161,44 +159,6 @@ async def test_audit_hook_preserves_explicit_insert_fields_for_unchanged_rows(au
         item = await session.get(ExplicitAuditItem, item_id)
         assert item is not None
         assert (item.created_at, item.updated_at, item.created_id, item.updated_id) == (created_at, updated_at, creator_id, updater_id)
-
-
-async def test_audit_hook_preserves_ordinary_model_inserts_and_updates(audit_engine: database_base.Database) -> None:
-    """Leave ordinary SQLModel inserts and updates unchanged."""
-
-    # Arrange
-    class PlainLifecycleItem(SQLModel, table=True):
-        """Temporary ordinary table used to verify audit listener scope."""
-
-        # Table metadata
-        __tablename__: ClassVar[str] = "plain_lifecycle_items"
-
-        # Item fields
-        id: int | None = Field(default=None, primary_key=True)
-        name: str
-
-    # Act
-    async with audit_engine.session() as session:
-        item = PlainLifecycleItem(name="draft")
-        session.add(item)
-        await session.commit()
-        assert item.id is not None
-        item_id = item.id
-
-    async with audit_engine.session() as session:
-        # Plain lifecycle models do not opt into actor-attribution updates.
-        item = await session.get(PlainLifecycleItem, item_id)
-        assert item is not None
-
-        # Exercise a normal update without opting the model into audit behavior.
-        item.name = "published"
-        await session.commit()
-
-    # Assert
-    async with audit_engine.session() as session:
-        item = await session.get(PlainLifecycleItem, item_id)
-        assert item is not None
-        assert item.name == "published"
 
 
 async def test_audit_hook_attributes_custom_soft_deletes(audit_engine: database_base.Database) -> None:

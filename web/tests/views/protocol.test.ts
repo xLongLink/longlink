@@ -82,7 +82,6 @@ describe('Solution download filename admission', () => {
             const result = commandSchema.safeParse(command);
 
             // Assert
-            expect(result.success).toBe(false);
             expect(result.error?.issues.map((issue) => issue.path)).toContainEqual(['filename']);
         }
     );

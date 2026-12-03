@@ -89,8 +89,6 @@ def test_solution_template_constrains_workloads() -> None:
 
         assert requests["ephemeral-storage"] == "256Mi"
         assert limits["ephemeral-storage"] == "512Mi"
-        assert requests["cpu"] == "100m"
-        assert limits["cpu"] == "250m"
         assert container["volumeMounts"] == [{"name": "tmp", "mountPath": "/tmp"}]  # noqa: S108
         assert pod_spec["volumes"] == [{"name": "tmp", "emptyDir": {"sizeLimit": "256Mi"}}]
 

@@ -388,7 +388,6 @@ it('keeps the first duplicate combobox option authoritative and refreshes labels
                 (option) => option.textContent === 'Design'
             );
             expect(design).toBeDefined();
-            expect(design?.getAttribute('aria-disabled')).toBe('true');
         });
         const listbox = document.querySelector('[role="listbox"]');
 

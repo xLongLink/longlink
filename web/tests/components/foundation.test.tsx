@@ -84,7 +84,6 @@ it('exposes each row once and lets keyboard users focus the described pause regi
             expect(rowLists.filter((rowList) => rowList.getAttribute('aria-hidden') !== 'true')).toEqual([list]);
 
             for (const duplicate of rowLists.filter((rowList) => rowList !== list)) {
-                expect(duplicate.getAttribute('aria-hidden')).toBe('true');
                 expect(duplicate.hasAttribute('aria-label')).toBe(false);
                 expect(duplicate.hasAttribute('aria-labelledby')).toBe(false);
             }
