@@ -117,6 +117,56 @@ it.each([
     expect(memberActions(output, email)).not.toBeNull();
 });
 
+it('revokes an open member confirmation when its target becomes an owner', async () => {
+    // Arrange
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0, refetchOnMount: false } } });
+    client.setQueryData(
+        ['api', `${base}/members`],
+        [
+            { user: caller, role: 'admin' },
+            { user: owner, role: 'write' }
+        ]
+    );
+
+    await withMounted(
+        settingsFor('admin'),
+        async (output) => {
+            const actions = memberActions(output, owner.email);
+
+            if (!actions) throw new Error('Expected member actions');
+
+            // Act
+            await act(async () => actions.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+
+            const remove = Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
+                (item) => item.textContent === 'Remove member'
+            );
+
+            if (!remove) throw new Error('Expected the remove member action');
+
+            await act(async () => remove.click());
+            expect(document.querySelector('[role="alertdialog"]')?.textContent).toContain(owner.name);
+
+            await act(async () => {
+                client.setQueryData(
+                    ['api', `${base}/members`],
+                    [
+                        { user: caller, role: 'admin' },
+                        { user: owner, role: 'owner' }
+                    ]
+                );
+                await new Promise((resolve) => window.setTimeout(resolve, 0));
+            });
+
+            // Assert
+            expect(document.querySelector('[role="alertdialog"]')).toBeNull();
+            expect(memberActions(output, owner.email)).toBeNull();
+        },
+        `${path}#members`,
+        client
+    );
+});
+
 it.each([
     { role: 'maintain', options: ['read', 'write', 'maintain'] },
     { role: 'admin', options: ['read', 'write', 'maintain', 'admin'] },

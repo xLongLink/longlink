@@ -30,7 +30,6 @@ export default function MembersSection({ base, role }: { base: string; role: Org
     const client = useQueryClient();
     const navigate = useNavigate();
     const canAdminister = permissions.canAdminister(role);
-    const canManageOwners = role === 'owner';
 
     const [member, setMember, closeMember] = useSelection<{
         id: string;
@@ -44,7 +43,7 @@ export default function MembersSection({ base, role }: { base: string; role: Org
     const selectedMember = members.find((row) => row.user.id === member?.id);
 
     const canManageSelectedMember =
-        canAdminister && selectedMember !== undefined && (canManageOwners || selectedMember.role !== 'owner');
+        selectedMember !== undefined && permissions.canManageMember(role, selectedMember.role);
 
     return (
         <>
@@ -79,7 +78,7 @@ export default function MembersSection({ base, role }: { base: string; role: Org
                                 </TableCell>
                                 {canAdminister && (
                                     <TableCell align="end">
-                                        {row.role === 'owner' && !canManageOwners ? null : (
+                                        {permissions.canManageMember(role, row.role) && (
                                             <DropdownMenu>
                                                 <DropdownMenuTrigger
                                                     render={

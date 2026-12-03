@@ -1,5 +1,6 @@
 from uuid import UUID
 from pydantic import Field, HttpUrl, BaseModel, ConfigDict, field_validator
+from longlink.database import companies
 from src.models.pagination import Page
 
 
@@ -39,12 +40,7 @@ class CompanySummary(BaseModel):
     website: str | None = Field(default=None, max_length=255)
     description: str | None = Field(default=None, max_length=20000)
 
-    @field_validator("website", mode="before")
-    @classmethod
-    def validate_url(cls, value: str | None) -> str | None:
-        """Allow only HTTP company websites."""
-
-        return str(HttpUrl(value)) if value is not None else None
+    validate_website = field_validator("website", mode="before")(companies.normalize_website)
 
 
 class CompanyProfile(CompanySummary):

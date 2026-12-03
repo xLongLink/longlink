@@ -13,7 +13,6 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
     // Arrange
     const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
     const usage = schemas.zOrganizationUsage.parse({
-        users: 1,
         status: 'running',
         solutions: 1,
         stripe_enabled: true,
@@ -223,7 +222,6 @@ it('keeps database editing available with failed metrics and cancels without sav
     // Arrange
     const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
     const usage = schemas.zOrganizationUsage.parse({
-        users: 1,
         status: 'running',
         solutions: 1,
         stripe_enabled: true,

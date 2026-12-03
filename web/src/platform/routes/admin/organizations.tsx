@@ -129,7 +129,7 @@ export default function Organizations() {
                     spacing="sm"
                     padding="none"
                     action={searchField}
-                    footer={<DataGridPagination sizes={[25]} />}
+                    footer={<DataGridPagination sizes={[pagination.pageSize]} />}
                 >
                     <DataGridScrollArea orientation="horizontal">
                         <DataGridTable />

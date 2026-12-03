@@ -159,7 +159,7 @@ async def apply(
     secrets: dict[str, str],
     *,
     revision_id: UUID,
-    cpu_millicores: int = 500,
+    cpu_millicores: int,
     migrate: bool = True,
     # Private images use the Organization's retained registry connection.
     registry_connection_id: UUID | None = None,

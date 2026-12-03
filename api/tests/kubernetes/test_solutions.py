@@ -136,6 +136,7 @@ async def test_solution_apply_stops_after_failed_migration_job(monkeypatch: pyte
             "ghcr.io/longlink/dashboard:latest",
             {},
             revision_id=UUID(int=1),
+            cpu_millicores=500,
         )
 
     # A failed migration must prevent application Service publication.
@@ -256,6 +257,7 @@ async def test_solution_apply_reports_quota_admission_failure(monkeypatch: pytes
                 {},
                 # Keep the rendered release identity deterministic.
                 revision_id=UUID(int=1),
+                cpu_millicores=500,
                 migrate=False,
             )
 
@@ -285,6 +287,7 @@ async def test_solution_apply_reports_disappeared_deployment(monkeypatch: pytest
             "ghcr.io/longlink/dashboard:latest",
             {},
             revision_id=UUID(int=1),
+            cpu_millicores=500,
             # Recovery of an already-migrated release must not rerun its Job.
             migrate=False,
         )
@@ -349,6 +352,7 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
         "ghcr.io/longlink/dashboard:latest",
         {},
         revision_id=UUID(int=1),
+        cpu_millicores=500,
         migrate=False,
     )
 

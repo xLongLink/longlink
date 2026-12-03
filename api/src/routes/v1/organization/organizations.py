@@ -57,7 +57,7 @@ async def get_organization_solutions(session: auth.Session, membership: auth.Org
 
 @router.get("/organizations/{organization_id}/usage", response_model=OrganizationUsage)
 async def get_organization_usage(session: auth.Session, membership: auth.OrganizationMember) -> dict[str, int | bool | str | None]:
-    """Show current users, Solutions, and the same monthly rates used for invoicing."""
+    """Show current Solutions, capacity, and the same monthly rates used for invoicing."""
 
     usage = await organizations.usage(session, membership.organization_id)
     return {**usage, "stripe_enabled": env.stripe_enabled}

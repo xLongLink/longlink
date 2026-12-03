@@ -35,7 +35,6 @@ class OrganizationUsage(BaseModel):
     storage_gib_monthly_price: int = int(pricing.STORAGE_GIB_MONTHLY_PRICE)
 
     # Usage and payments
-    users: int = Field(ge=0)
     status: Status
     solutions: int = Field(ge=0)
     max_solutions: int = MAX_SOLUTIONS

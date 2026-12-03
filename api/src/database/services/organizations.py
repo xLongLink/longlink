@@ -403,16 +403,9 @@ async def lock_active_access(
 
 
 async def usage(session: AsyncSession, organization_id: UUID) -> RowMapping:
-    """Read member counts, active Solutions, and capacity in one snapshot."""
+    """Read active Solutions and capacity in one snapshot."""
 
-    # Scope accepted active members and active Solutions to this Organization.
-    users = (
-        select(func.count())
-        .select_from(UserOrganization)
-        .join(User, col(User.id) == col(UserOrganization.user_id))
-        .where(col(UserOrganization.organization_id) == organization_id, col(User.deleted_at).is_(None))
-        .scalar_subquery()
-    )
+    # Scope active Solutions to this Organization.
     solutions = (
         select(func.count())
         .select_from(Solution)
@@ -420,10 +413,9 @@ async def usage(session: AsyncSession, organization_id: UUID) -> RowMapping:
         .scalar_subquery()
     )
 
-    # Read counts, capacity, and payment authorization in one database snapshot.
+    # Read the Solution count, capacity, and payment authorization in one database snapshot.
     capacity = await session.execute(
         select(
-            users.label("users"),
             solutions.label("solutions"),
             col(Organization.compute_ram_bytes),
             col(Organization.storage_bytes),

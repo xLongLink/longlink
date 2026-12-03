@@ -3906,7 +3906,7 @@
     "/api/v1/organizations/{organization_id}/usage": {
       "get": {
         "summary": "Get Organization Usage",
-        "description": "Show current users, Solutions, and the same monthly rates used for invoicing.",
+        "description": "Show current Solutions, capacity, and the same monthly rates used for invoicing.",
         "operationId": "get_organization_usage_api_v1_organizations__organization_id__usage_get",
         "parameters": [
           {
@@ -6063,11 +6063,6 @@
             "title": "Storage Gib Monthly Price",
             "default": 1
           },
-          "users": {
-            "type": "integer",
-            "minimum": 0.0,
-            "title": "Users"
-          },
           "status": {
             "$ref": "#/components/schemas/Status"
           },
@@ -6116,7 +6111,6 @@
         },
         "type": "object",
         "required": [
-          "users",
           "status",
           "solutions",
           "stripe_enabled",
