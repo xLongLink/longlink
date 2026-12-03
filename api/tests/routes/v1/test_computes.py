@@ -143,7 +143,7 @@ async def test_create_rejects_duplicate_compute_clusters(
 
         return "cluster-uid"
 
-    monkeypatch.setattr("src.kubernetes.client.Kubernetes.cluster_uid", cluster_uid)
+    monkeypatch.setattr("src.kubernetes.client.cluster_uid", cluster_uid)
     payload = {
         "name": "Duplicate Compute",
         "kubeconfig": {
@@ -197,7 +197,7 @@ async def test_compute_registry_rejects_exec_authentication_before_constructing_
 
         raise AssertionError("Kubernetes must not be constructed")
 
-    monkeypatch.setattr("src.kubernetes.client.Kubernetes.__init__", unexpected_kubernetes)
+    monkeypatch.setattr("src.kubernetes.client.api", unexpected_kubernetes)
     payload = {
         "name": "Unsafe Compute",
         "gateway_url": "https://gateway.example",
@@ -229,7 +229,7 @@ COMPUTE_VERIFICATION_CASES = [
     ),
     *(
         pytest.param(
-            "client.Kubernetes.cluster_uid",
+            "client.cluster_uid",
             error("private-cluster-credential"),
             503,
             "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates",
@@ -238,7 +238,7 @@ COMPUTE_VERIFICATION_CASES = [
         for error in (NotFoundError, ServerError, TimeoutError, OSError)
     ),
     pytest.param(
-        "client.Kubernetes.cluster_uid",
+        "client.cluster_uid",
         None,
         503,
         "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates",

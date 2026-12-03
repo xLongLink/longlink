@@ -154,7 +154,7 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
     pod_templates: list[dict[str, object]] = []
 
     client = kubernetes_client()
-    interrupted = solutions.Job({"metadata": {"name": "interrupted"}, "status": {}}, api=await client.api())
+    interrupted = solutions.Job({"metadata": {"name": "interrupted"}, "status": {}}, api=client)
     listed_jobs.append(interrupted)
 
     async def patch(job: solutions.Job, patch: dict[str, object]) -> None:
@@ -396,8 +396,7 @@ async def test_solution_logs_returns_pod_output(
     # Arrange
     client = kubernetes_client()
     pod = solutions.Pod(
-        {"metadata": {"labels": {"longlink.io/component": component}, "name": "migration-123"}, "status": {"phase": phase}},
-        api=await client.api(),
+        {"metadata": {"labels": {"longlink.io/component": component}, "name": "migration-123"}, "status": {"phase": phase}}, api=client
     )
     listed_pods.append(pod)
 
@@ -423,7 +422,7 @@ async def test_solution_logs_reports_completed_migration_when_solution_pod_is_un
     client = kubernetes_client()
     pod = solutions.Pod(
         {"metadata": {"labels": {"longlink.io/component": "migration"}, "name": "migration-123"}, "status": {"phase": "Succeeded"}},
-        api=await client.api(),
+        api=client,
     )
     listed_pods.append(pod)
 
@@ -441,9 +440,7 @@ async def test_solution_logs_reports_unavailable_without_usable_pods(listed_pods
     # Arrange
     client = kubernetes_client()
     if phase is not None:
-        pod = solutions.Pod(
-            {"metadata": {"labels": {"longlink.io/component": "solution"}}, "status": {"phase": phase}}, api=await client.api()
-        )
+        pod = solutions.Pod({"metadata": {"labels": {"longlink.io/component": "solution"}}, "status": {"phase": phase}}, api=client)
         listed_pods.append(pod)
 
     # Act and assert

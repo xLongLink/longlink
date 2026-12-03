@@ -1,7 +1,7 @@
 import pytest
 import asyncio
 from uuid import UUID, uuid4
-from conftest import DatabasePostgres, StorageKubernetes, DatabaseKubernetes, reject_provider_construction
+from conftest import DatabasePostgres, StorageKubernetes, database_api, reject_provider_construction
 from factories import claim_operation, create_solution, fetch_operations, complete_operation, create_organization
 from src.utils import jobs
 from contextlib import asynccontextmanager
@@ -72,7 +72,7 @@ async def test_solution_delete_failure_stops_before_provider_credential_cleanup(
         provider_attempts.append(args)
         raise AssertionError("provider cleanup ran before Kubernetes deletion completed")
 
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations.solution_resources, "delete", delete)
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", unexpected_provider)
 
@@ -148,7 +148,7 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
         assert bucket == f"longlink-{organization.id.hex}"
         calls.append(("prefix", prefix))
 
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(storage, "Service", Service)
     monkeypatch.setattr(solution_operations.solution_resources, "delete", delete)
     monkeypatch.setattr(solution_operations, "Storage", storage.Storage)
@@ -236,7 +236,7 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
         assert organization_id == organization.id
         calls.append(("storage", solution_id))
 
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations.solution_resources, "delete", delete)
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", Postgres)
     monkeypatch.setattr(solution_operations, "Storage", StorageKubernetes)
@@ -338,7 +338,7 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
 
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", FakePostgres)
     monkeypatch.setattr(solution_operations.database_resources, "Service", Service)
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
     monkeypatch.setattr(solution_operations, "Storage", Storage)
 
@@ -442,7 +442,7 @@ async def test_solution_creation_preserves_schema_failure_before_storage_authori
             raise RuntimeError("database unavailable")
 
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", FailingPostgres)
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations, "Storage", StorageKubernetes)
 
     async def service_account(_self: StorageKubernetes, _organization: UUID, _solution: UUID) -> Credentials:
@@ -537,7 +537,7 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
     monkeypatch.setattr(StorageKubernetes, "service_account", unexpected_provider)
 
     # Control only deployment boundaries while exercising real worker transitions.
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
     monkeypatch.setattr(solution_operations, "Storage", StorageKubernetes)
 
@@ -594,7 +594,7 @@ async def test_solution_creation_skips_removed_solution_provider_construction(
     # Arrange
     _, solution = await create_deleted_solution(users[0])
     reject_provider_construction(
-        monkeypatch, (solution_operations.database_resources.postgres, "Postgres"), (solution_operations, "Kubernetes")
+        monkeypatch, (solution_operations.database_resources.postgres, "Postgres"), (solution_operations.client, "api")
     )
 
     # Act
@@ -630,7 +630,7 @@ async def test_initial_deployment_failure_does_not_schedule_recovery(
         raise RuntimeError("rollout failed")
 
     # Run the real queue worker against the controlled rollout boundary.
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
     initial = await claim_operation()
     assert initial is not None
@@ -680,7 +680,7 @@ async def test_shutdown_keeps_deployment_resumable(users: tuple[User, User, User
         if image.endswith("@sha256:new") and migrate:
             raise asyncio.CancelledError
 
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
 
     # Execute the initial immutable snapshot before scheduling its replacement.
@@ -771,7 +771,7 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
         raise RuntimeError("rollout failed")
 
     # Execute the real worker with deterministic rollout failure and recovery boundaries.
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
 
     # Execute the initial claim before observing replacement recovery.
@@ -947,7 +947,7 @@ async def test_successful_rollout_cannot_publish_after_deletion(users: tuple[Use
             await solutions.delete(session, solution.id, owner.id)
             await session.commit()
 
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
     await execute(operation)
 
@@ -1043,7 +1043,7 @@ async def test_queued_deployments_keep_exact_targets(users: tuple[User, User, Us
                 await session.commit()
                 third_id = current.desired_revision_id
 
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
 
     # Exercise queue transitions with the controlled rollout boundary.
     monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
@@ -1096,7 +1096,7 @@ async def test_solution_lifecycle_skips_missing_target_without_constructing_prov
 
     # Arrange
     reject_provider_construction(
-        monkeypatch, (solution_operations.database_resources.postgres, "Postgres"), (solution_operations, "Kubernetes")
+        monkeypatch, (solution_operations.database_resources.postgres, "Postgres"), (solution_operations.client, "api")
     )
 
     # Act and assert
@@ -1128,7 +1128,7 @@ async def test_solution_creation_skips_deployment_when_deleted_before_credential
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", Postgres)
 
     # Replace only cluster and storage boundaries for deletion cleanup.
-    monkeypatch.setattr(solution_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations, "Storage", StorageKubernetes)
 
     # Act

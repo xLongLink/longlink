@@ -92,7 +92,16 @@ async def member(session: AsyncSession, solution: Solution, user_id: UUID) -> di
 async def update_member(session: AsyncSession, solution: Solution, member_id: UUID, payload: models.AccessUpdate) -> None:
     """Save a reviewed assignment atomically under the Solution management lock."""
 
-    await organizations.require_membership(session, member_id, solution.organization_id)
+    # The caller holds the active Organization lock; only target membership remains to check.
+    membership = await session.scalar(
+        select(col(UserOrganization.user_id)).where(
+            col(UserOrganization.user_id) == member_id, col(UserOrganization.organization_id) == solution.organization_id
+        )
+    )
+    if membership is None:
+        raise HTTPException(status_code=403, detail="Access required")
+
+    # Reject stale catalog reviews before changing assignments.
     definition = await catalog(session, solution)
     if definition is None or payload.revision_id != solution.deployed_revision_id:
         raise HTTPException(status_code=409, detail="Permission catalog changed; reload before saving")

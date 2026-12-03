@@ -6,15 +6,14 @@ from sqlmodel import col
 from src.utils import s3
 from sqlalchemy import delete as sql_delete
 from sqlalchemy import update
+from src.kubernetes import client, namespace
 from src.kubernetes import databases as database_resources
-from src.kubernetes import namespace
 from src.kubernetes import solutions as solution_resources
 from src.operations import registries
 from sqlalchemy.engine import CursorResult
 from src.models.statuses import Status
 from src.database.session import session_scope
 from src.database.services import organizations
-from src.kubernetes.client import Kubernetes
 from src.kubernetes.storage import Storage
 from src.models.organizations import MAX_SOLUTION_CPU_MILLICORES
 from src.database.models.solutions import Revision, Solution
@@ -46,7 +45,7 @@ async def deploy(revision_id: UUID) -> None:
         runtime_secrets = dict(solution.secrets)
 
     # Organization reconciliation owns bucket provisioning and quota admission.
-    cluster = Kubernetes(compute.kubeconfig)
+    cluster = await client.api(compute.kubeconfig)
 
     # Use one current CA snapshot for SQL provisioning and workload rendering in this attempt.
     database_certificate = await database_resources.certificate(cluster, organization.id)
@@ -165,7 +164,7 @@ async def delete(solution_id: UUID) -> None:
             return
 
     # Remove Solution Kubernetes resources before revoking provider credentials.
-    cluster = Kubernetes(compute.kubeconfig)
+    cluster = await client.api(compute.kubeconfig)
     await solution_resources.delete(cluster, organization.id, solution_id)
     async with database_resources.connection(organization, cluster) as database:
         await database.delete_solution_schema(organization.id, solution_id)

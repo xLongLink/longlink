@@ -1,9 +1,8 @@
 import asyncio
 from kr8s import ServerError, NotFoundError
 from fastapi import HTTPException
-from src.kubernetes import tls, gateway, storageclasses
+from src.kubernetes import tls, client, gateway, storageclasses
 from src.models.computes import ComputeRegistryCreate
-from src.kubernetes.client import Kubernetes
 from src.kubernetes.storage import Storage
 from src.database.models.computes import ComputeRegistry
 
@@ -12,11 +11,11 @@ async def prepare(payload: ComputeRegistryCreate) -> ComputeRegistry:
     """Discover and verify an unpersisted Compute registration."""
 
     # Include cluster discovery and verification in the same deadline.
-    cluster = Kubernetes(payload.kubeconfig)
     try:
         async with asyncio.timeout(7):
             # Verify cluster identity before accepting its service endpoints.
-            cluster_uid = await cluster.cluster_uid()
+            cluster = await client.api(payload.kubeconfig)
+            cluster_uid = await client.cluster_uid(cluster)
             try:
                 # Reject invalid storage and trust configuration before endpoint verification.
                 database_storage_class = await storageclasses.resolve(cluster)

@@ -3,12 +3,14 @@ import aiosmtplib
 from kr8s import NotFoundError
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient, ASGITransport
+from conftest import database_api
 from datetime import UTC, datetime
 from sqlmodel import col, select
 from factories import create_compute, create_solution, fetch_operations, create_organization, assert_no_new_operations
 from src.utils import s3, mail, postgres
 from contextlib import asynccontextmanager
 from sqlalchemy import func, event, update, literal_column
+from kr8s.asyncio import Api
 from urllib.parse import urlencode
 from unittest.mock import AsyncMock
 from sqlalchemy.exc import SQLAlchemyError
@@ -22,7 +24,6 @@ from botocore.exceptions import ClientError, BotoCoreError
 from src.models.statuses import Status
 from src.database.session import session_scope
 from src.database.services import operations, invitations, organizations
-from src.kubernetes.client import Kubernetes
 from src.models.operations import OperationKind
 from src.database.models.tags import OrganizationTag
 from src.models.organizations import DatabaseState
@@ -281,6 +282,7 @@ async def test_usage_edit_accepts_database_pools_larger_than_compute_and_files(
         "database_storage_bytes": organization.database_storage_bytes,
         "database_cpu_millicores": 1000,
     }
+    monkeypatch.setattr("src.kubernetes.client.api", database_api)
     monkeypatch.setattr(databases, "provisioned_storage_bytes", AsyncMock(return_value=organization.database_storage_bytes))
     monkeypatch.setattr(s3.S3, "usage", AsyncMock(return_value=17))
 
@@ -324,6 +326,7 @@ async def test_usage_edit_rejects_desired_and_provisioned_database_shrinking(
         )
     }
     provisioned = AsyncMock(return_value=capacity["database_storage_bytes"] * 2)
+    monkeypatch.setattr("src.kubernetes.client.api", database_api)
     monkeypatch.setattr(databases, "provisioned_storage_bytes", provisioned)
     smaller = {**capacity, "database_storage_bytes": capacity["database_storage_bytes"] // 2}
     same_disk = {**capacity, "compute_cpu_millicores": capacity["compute_cpu_millicores"] - 250}
@@ -382,6 +385,7 @@ async def test_usage_edit_preserves_current_files_on_downsize(
     capacity["storage_bytes"] //= 2
     quota = capacity["storage_bytes"]
     provisioned = AsyncMock(return_value=capacity["database_storage_bytes"])
+    monkeypatch.setattr("src.kubernetes.client.api", database_api)
     monkeypatch.setattr(databases, "provisioned_storage_bytes", provisioned)
     measurement = AsyncMock(side_effect=[TimeoutError(), quota + 1, quota, quota])
     monkeypatch.setattr(s3.S3, "usage", measurement)
@@ -492,6 +496,7 @@ async def test_usage_edit_accepts_minimum_workload_capacity_and_positive_file_sh
         "database_ram_bytes": 256 * 1024**2,
         "database_storage_bytes": 100 * 1024**2,
     }
+    monkeypatch.setattr("src.kubernetes.client.api", database_api)
     monkeypatch.setattr(databases, "provisioned_storage_bytes", AsyncMock(return_value=capacity["database_storage_bytes"]))
     monkeypatch.setattr(s3.S3, "usage", AsyncMock(return_value=0))
 
@@ -538,6 +543,7 @@ async def test_usage_edit_can_update_desired_capacity_before_month_end_snapshot(
         )
     }
     capacity["storage_bytes"] //= 2
+    monkeypatch.setattr("src.kubernetes.client.api", database_api)
     monkeypatch.setattr(databases, "provisioned_storage_bytes", AsyncMock(return_value=capacity["database_storage_bytes"]))
     monkeypatch.setattr(s3.S3, "usage", AsyncMock(return_value=0))
 
@@ -991,7 +997,7 @@ async def test_organization_database_usage_measures_after_commit_and_releases_tu
         return usage
 
     @asynccontextmanager
-    async def connection(target: Organization, _cluster: Kubernetes) -> AsyncGenerator[postgres.Postgres]:
+    async def connection(target: Organization, _cluster: Api) -> AsyncGenerator[postgres.Postgres]:
         """Provide the external tunnel while checking the caller released its transaction."""
 
         assert target.id == organization.id
@@ -1004,6 +1010,7 @@ async def test_organization_database_usage_measures_after_commit_and_releases_tu
         finally:
             released.append(target.id)
 
+    monkeypatch.setattr("src.kubernetes.client.api", database_api)
     monkeypatch.setattr(databases, "connection", connection)
     monkeypatch.setattr(postgres.Postgres, "usage", measure)
 
@@ -1034,7 +1041,7 @@ async def test_organization_database_usage_rejects_nonmembers_and_unavailable_st
 
         raise AssertionError("database usage reached a provider")
 
-    monkeypatch.setattr("src.routes.v1.organization.organizations.Kubernetes", unexpected_provider)
+    monkeypatch.setattr("src.kubernetes.client.api", unexpected_provider)
 
     # Act
     denied = await clients[1].get(f"/api/v1/organizations/{organization.id}/database")

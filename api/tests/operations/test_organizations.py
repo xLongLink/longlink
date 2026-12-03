@@ -4,7 +4,7 @@ import stripe
 import asyncio
 from uuid import UUID, uuid4
 from fastapi import HTTPException
-from conftest import DatabasePostgres, StorageKubernetes, DatabaseKubernetes, reject_provider_construction
+from conftest import DatabasePostgres, StorageKubernetes, database_api, reject_provider_construction
 from datetime import UTC, datetime, timedelta
 from pydantic import ValidationError
 from factories import create_compute, claim_operation, create_solution, queue_operation, create_organization
@@ -92,7 +92,7 @@ async def test_reconcile_prepares_providers_namespace_and_publishes_organization
     monkeypatch.setattr(organization_operations.database_resources.postgres, "Postgres", Database)
     monkeypatch.setattr(organization_operations.database_resources, "wait_ready", wait_ready)
     monkeypatch.setattr(organization_operations.database_resources, "resize", resize)
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations, "Storage", Storage)
     monkeypatch.setattr(organization_operations.organizations, "apply", apply)
     monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
@@ -138,7 +138,7 @@ async def test_reconcile_available_database_requires_readiness_before_provider_w
         assert organization_id == organization.id
         raise RuntimeError("database is unready")
 
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations.database_resources, "wait_ready", wait_ready)
     reject_provider_construction(
         monkeypatch,
@@ -187,7 +187,7 @@ async def test_reconcile_rolls_back_publication_when_storage_fails(users: tuple[
 
             raise RuntimeError("storage failed")
 
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations, "Storage", Storage)
 
     # Act and assert
@@ -233,7 +233,7 @@ async def test_reconcile_does_not_publish_over_newer_desired_allocation(
     async def synchronize(_client: object, _organization_id: UUID) -> None:
         """Accept the external registry synchronization."""
 
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations, "Storage", StorageKubernetes)
     monkeypatch.setattr(organization_operations.organizations, "apply", boundary)
     monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
@@ -255,7 +255,7 @@ async def test_reconcile_skips_missing_organization_without_constructing_provide
 
     # Arrange
     reject_provider_construction(
-        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations, "Kubernetes")
+        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations.client, "api")
     )
 
     # Act and assert
@@ -276,7 +276,7 @@ async def test_reconcile_validates_stored_allocation_before_provider_work(
     operation = await claim_operation()
     assert operation is not None
     reject_provider_construction(
-        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations, "Kubernetes")
+        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations.client, "api")
     )
 
     # Act and assert
@@ -300,7 +300,7 @@ async def test_reconcile_skips_deleted_organization_without_constructing_provide
         persisted.deleted_at = datetime.now(UTC)
         await session.commit()
     reject_provider_construction(
-        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations, "Kubernetes")
+        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations.client, "api")
     )
 
     # Act and assert
@@ -325,7 +325,7 @@ async def test_reconcile_generic_request_does_not_publish_pending_allocation(
     async def synchronize(_client: object, _organization_id: UUID) -> None:
         """Accept external registry synchronization."""
 
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations, "Storage", StorageKubernetes)
     monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
 
@@ -371,7 +371,7 @@ async def test_reconcile_rejects_reclaimed_operation_before_publication(
             current.lease_expires_at = datetime.now(UTC) + timedelta(hours=1)
             await session.commit()
 
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations, "Storage", StorageKubernetes)
     monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
 
@@ -419,7 +419,7 @@ async def test_reconcile_resumes_frozen_allocation_after_partial_failure(
     async def synchronize(_client: object, _organization_id: UUID) -> None:
         """Accept external registry synchronization."""
 
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations, "Storage", Storage)
     monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
 
@@ -459,7 +459,7 @@ async def test_delete_rejects_active_organization_without_external_cleanup(
     # Arrange
     organization = await create_organization(users[0])
     reject_provider_construction(
-        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations, "Kubernetes")
+        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations.client, "api")
     )
 
     # Act and assert
@@ -472,7 +472,7 @@ async def test_delete_skips_missing_organization_without_external_cleanup(monkey
 
     # Arrange
     reject_provider_construction(
-        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations, "Kubernetes")
+        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations.client, "api")
     )
 
     # Act and assert
@@ -500,7 +500,7 @@ async def test_delete_stops_when_namespace_deletion_fails(users: tuple[User, Use
         assert name == f"longlink-compute-{organization.id.hex}"
         raise RuntimeError("namespace deletion failed")
 
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations.utils, "delete_namespace", delete)
     reject_provider_construction(monkeypatch, (organization_operations, "Storage"))
 
@@ -564,7 +564,7 @@ async def test_delete_tears_down_organization_boundaries_in_order(users: tuple[U
             assert name == f"longlink-database-{organization.id.hex}"
             calls.append("database")
 
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations, "Storage", Storage)
     monkeypatch.setattr(organization_operations.utils, "delete_namespace", delete)
 
@@ -628,7 +628,7 @@ async def test_delete_retains_tombstones_and_releases_lease_after_storage_failur
         calls.append("storage failed")
         raise OSError("storage deletion unavailable")
 
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations.utils, "delete_namespace", delete_namespace)
     monkeypatch.setattr(organization_operations.Storage, "delete", delete_storage)
 
@@ -727,7 +727,7 @@ async def test_delete_expires_only_open_checkouts_across_pages_before_namespaces
         calls.append("storage")
 
     monkeypatch.setattr(stripe.HTTPXClient, "request_async", request)
-    monkeypatch.setattr(organization_operations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations.utils, "delete_namespace", delete_namespace)
     monkeypatch.setattr(organization_operations.Storage, "delete", delete_storage)
 

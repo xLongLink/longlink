@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 from kr8s.asyncio.objects import ConfigMap, Deployment
 
 if TYPE_CHECKING:
-    from src.kubernetes.client import Kubernetes
+    from kr8s.asyncio import Api
 
 
 def _deployment_is_ready(deployment: Deployment) -> bool:
@@ -28,12 +28,11 @@ def _deployment_is_ready(deployment: Deployment) -> bool:
     )
 
 
-async def verify(client: "Kubernetes", gateway_url: str, gateway_certificate: str | None = None) -> None:
+async def verify(api: "Api", gateway_url: str, gateway_certificate: str | None = None) -> None:
     """Inspect package compatibility and readiness without changing infrastructure."""
 
     # Configure trust before opening the operator-configured endpoint.
     context = ssl.create_default_context(cadata=gateway_certificate)
-    api = await client.api()
 
     # The deployment owner applies the release contract only after shared infrastructure.
     release = ConfigMap("compute-release", namespace="longlink-system", api=api)
@@ -63,7 +62,6 @@ async def verify(client: "Kubernetes", gateway_url: str, gateway_certificate: st
     http_client = httpx2.AsyncClient(verify=context, trust_env=False, timeout=10, follow_redirects=False)
     async with http_client:
         while True:
-
             # Probe routing only after the deployment checks succeed.
             try:
                 response = await http_client.get(f"{gateway_url.rstrip('/')}/ready", headers={"Host": "internalkourier"})

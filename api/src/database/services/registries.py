@@ -4,7 +4,7 @@ from pydantic import SecretStr
 from sqlmodel import col
 from src.utils import images
 from sqlalchemy import select
-from sqlalchemy.orm import defer
+from sqlalchemy.orm import defer, load_only
 from collections.abc import Sequence
 from src.models.roles import OrganizationRoles
 from src.models.types import Image
@@ -63,9 +63,13 @@ async def delete(session: AsyncSession, organization_id: UUID, connection_id: UU
     await lock(session, organization_id)
     await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
 
-    # Resolve only registry credentials belonging to the authorized Organization.
-    connection = await session.get(RegistryConnection, connection_id)
-    if connection is None or connection.organization_id != organization_id:
+    # Resolve the tenant-owned identity without decrypting credentials.
+    connection = await session.scalar(
+        select(RegistryConnection)
+        .options(load_only(attr(RegistryConnection.id), raiseload=True))
+        .where(col(RegistryConnection.id) == connection_id, col(RegistryConnection.organization_id) == organization_id)
+    )
+    if connection is None:
         raise HTTPException(status_code=404, detail="Registry connection not found")
 
     # Retained deployment revisions must keep their registry credentials available.

@@ -8,14 +8,14 @@ from collections.abc import Sequence, AsyncGenerator
 from kr8s.asyncio.objects import Secret, Service
 
 if TYPE_CHECKING:
-    from src.kubernetes.client import Kubernetes
+    from kr8s.asyncio import Api
     from src.database.models.computes import ComputeRegistry
 
 
 class Storage:
     """Verify RustFS and reconcile Organization buckets with Solution service accounts."""
 
-    def __init__(self, compute: "ComputeRegistry", cluster: "Kubernetes") -> None:
+    def __init__(self, compute: "ComputeRegistry", cluster: "Api") -> None:
         """Bind controller connections without opening a transport."""
 
         # The controller identity owns bucket lifecycle and service-account administration.
@@ -29,7 +29,7 @@ class Storage:
         """Own the private RustFS administration tunnel for one storage workflow."""
 
         # Forward the cluster service directly so administrator requests never traverse the public storage proxy.
-        service = Service("rustfs-svc", namespace="rustfs", api=await self._cluster.api())
+        service = Service("rustfs-svc", namespace="rustfs", api=self._cluster)
         await service.refresh()
         async with service.portforward(9000, local_port="auto") as port:
             yield port
@@ -46,11 +46,11 @@ class Storage:
                 yield admin
 
     @staticmethod
-    async def controller_credentials(cluster: "Kubernetes") -> s3.Credentials:
+    async def controller_credentials(cluster: "Api") -> s3.Credentials:
         """Read the chart-managed RustFS administrator credentials without operator input."""
 
         # The chart creates and owns this Secret; the administrator only supplies cluster access.
-        secret = Secret("longlink-rustfs", namespace="rustfs", api=await cluster.api())
+        secret = Secret("longlink-rustfs", namespace="rustfs", api=cluster)
         await secret.refresh()
         data = secret.raw.get("data", {})
         if not isinstance(data, dict):

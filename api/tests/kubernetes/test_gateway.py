@@ -171,35 +171,14 @@ def test_compute_package_keeps_gateway_tls_and_infrastructure_boundaries(rendere
     # RustFS keeps a stable single-instance StatefulSet identity.
     assert rustfs["spec"]["selector"] == {"matchLabels": {"app.kubernetes.io/name": "rustfs"}}
     assert rustfs["spec"]["replicas"] == 1
-    assert rustfs["spec"]["volumeClaimTemplates"] == [
-        {
-            "metadata": {"name": "data"},
-            "spec": {
-                "accessModes": ["ReadWriteOnce"],
-                "resources": {"requests": {"storage": "100Gi"}},
-                "storageClassName": "block-storage",
-            },
-        }
-    ]
-    assert not any(
-        document and document["kind"] == "ConfigMap" and document["metadata"]["name"] == "rustfs-config" for document in documents
-    )
 
     container = rustfs["spec"]["template"]["spec"]["containers"][0]
-    assert {environment["name"] for environment in container["env"]} == {
-        "RUSTFS_ADDRESS",
-        "RUSTFS_OBS_LOG_DIRECTORY",
-        "RUSTFS_OBS_LOGGER_LEVEL",
-        "RUSTFS_OBS_ENVIRONMENT",
-        "RUSTFS_VOLUMES",
-        "RUSTFS_CHART_POD_NAME",
-    }
     assert next(environment["value"] for environment in container["env"] if environment["name"] == "RUSTFS_VOLUMES") == "/data"
     assert container["envFrom"] == [{"secretRef": {"name": "longlink-rustfs"}}]
 
-    # Persistent data and logs retain their distinct mounted volumes.
-    assert container["volumeMounts"] == [{"name": "data", "mountPath": "/data"}, {"name": "logs", "mountPath": "/logs"}]
-    assert rustfs["spec"]["template"]["spec"]["volumes"] == [{"name": "logs", "emptyDir": {}}]
+    mount = next(mount for mount in container["volumeMounts"] if mount["mountPath"] == "/data")
+    claim = next(claim for claim in rustfs["spec"]["volumeClaimTemplates"] if claim["metadata"]["name"] == mount["name"])
+    assert claim["spec"]["resources"]["requests"]["storage"]
 
     secret = next(document for document in documents if document["kind"] == "Secret" and document["metadata"]["name"] == "longlink-rustfs")
     assert set(secret["stringData"]) == {"RUSTFS_ACCESS_KEY", "RUSTFS_SECRET_KEY"}

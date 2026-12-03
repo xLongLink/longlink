@@ -117,7 +117,7 @@ async def test_quota_rejects_older_revision_with_unbounded_sidecar(monkeypatch: 
                     ]
                 },
             },
-            api=await kubernetes_client().api(),
+            api=kubernetes_client(),
         )
 
     monkeypatch.setattr(organizations.utils, "apply", apply)
@@ -146,7 +146,7 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(monkeypatch:
     async def pods(**_kwargs: object) -> AsyncGenerator[organizations.Pod]:
         """Expose bounded old and new Knative revision Pods."""
 
-        api = await kubernetes_client().api()
+        api = kubernetes_client()
         for index in range(revisions):
             yield organizations.Pod(
                 {
@@ -212,7 +212,7 @@ async def test_delete_namespace_waits_for_termination(monkeypatch: pytest.Monkey
 
     # Act
     client = kubernetes_client()
-    await kubernetes_utils.delete_namespace(await client.api(), "longlink-compute-00000000000040008000000000000001")
+    await kubernetes_utils.delete_namespace(client, "longlink-compute-00000000000040008000000000000001")
 
     # Assert
     assert deleted == ["longlink-compute-00000000000040008000000000000001"]

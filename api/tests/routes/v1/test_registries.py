@@ -12,7 +12,7 @@ from factories import (
     assert_no_new_operations,
 )
 from src.utils import github
-from sqlalchemy import select
+from sqlalchemy import select, update, literal
 from src.models.roles import OrganizationRoles
 from src.database.session import session_scope
 from src.models.operations import OperationKind
@@ -245,13 +245,19 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
 async def test_registry_delete_commits_removal_and_fresh_reconciliation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
-    """Commit unused credential removal with new demand despite unfinished reconciliation."""
+    """Remove unreadable credentials with new demand despite unfinished reconciliation."""
 
     # Arrange
     organization = await create_organization(users[1])
     connection = RegistryConnection(organization_id=organization.id, username="unused", credential="delete-token")
     async with session_scope() as session:
         session.add(connection)
+        await session.flush()
+
+        # Bypass encryption to represent unreadable persisted ciphertext.
+        await session.execute(
+            update(RegistryConnection).where(RegistryConnection.id == connection.id).values(credential=literal("unreadable-ciphertext"))
+        )
         await session.commit()
     await queue_operation(target_id=organization.id)
     await claim_operation()

@@ -6,7 +6,7 @@ import src.operations.organizations
 from uuid import UUID, uuid4
 from alembic import command
 from pathlib import Path
-from conftest import DatabaseKubernetes
+from conftest import database_api
 from datetime import UTC, datetime
 from longlink import LegalForm
 from factories import create_compute
@@ -197,7 +197,7 @@ async def test_mysql_organization_deletion_removes_registry_backed_revisions(mon
     monkeypatch.setattr(session, "Session", async_sessionmaker(engine, expire_on_commit=False))
     namespace_cleanup = AsyncMock()
     storage_cleanup = AsyncMock()
-    monkeypatch.setattr(src.operations.organizations, "Kubernetes", DatabaseKubernetes)
+    monkeypatch.setattr(src.operations.organizations.client, "api", database_api)
     monkeypatch.setattr(src.operations.organizations.utils, "delete_namespace", namespace_cleanup)
     monkeypatch.setattr(src.operations.organizations.Storage, "delete", storage_cleanup)
 

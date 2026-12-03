@@ -3,16 +3,13 @@ import httpx
 import asyncio
 from kr8s import ServerError, NotFoundError, APITimeoutError, ConnectionClosedError
 from uuid import UUID
-from typing import TYPE_CHECKING, cast
+from typing import cast
 from src.utils import templates
 from kr8s.asyncio import Api
 from src.kubernetes import utils, namespace
 from collections.abc import AsyncIterator
 from importlib.resources import files
 from kr8s.asyncio.objects import Job, Pod, Secret, APIObject, Namespace, new_class
-
-if TYPE_CHECKING:
-    from src.kubernetes.client import Kubernetes
 
 SOLUTION_ID_LABEL = "longlink.io/solution-id"
 KnativeServiceResource = new_class("Service", "serving.knative.dev/v1", asyncio=True, plural="services")
@@ -152,7 +149,7 @@ async def _wait_for_rollout(deployed: APIObject) -> None:
 
 
 async def apply(
-    client: "Kubernetes",
+    api: "Api",
     organization_id: UUID,
     solution_id: UUID,
     image: str,
@@ -184,8 +181,6 @@ async def apply(
         pull_secrets=json.dumps([{"name": f"registry-{registry_connection_id}"}] if registry_connection_id is not None else []),
     )
 
-    api = await client.api()
-
     # Stop interrupted migrations before another release or fallback can use the schema.
     await _stop_migrations(api, compute_namespace, solution_id, resume_job=migration_id if migrate else None)
 
@@ -215,12 +210,11 @@ async def apply(
     await _wait_for_rollout(deployed)
 
 
-async def delete(client: "Kubernetes", organization_id: UUID, solution_id: UUID) -> None:
+async def delete(api: "Api", organization_id: UUID, solution_id: UUID) -> None:
     """Delete one Solution and wait until its Pods have terminated."""
 
     # Recheck only Kubernetes state while resources and Pods terminate.
     compute_namespace = namespace.compute(organization_id)
-    api = await client.api()
     namespace_resource = Namespace(compute_namespace, api=api)
     while await namespace_resource.exists():
         remaining = False
@@ -241,13 +235,12 @@ async def delete(client: "Kubernetes", organization_id: UUID, solution_id: UUID)
         await asyncio.sleep(5)
 
 
-async def logs(client: "Kubernetes", organization_id: UUID, solution_id: UUID) -> list[str]:
+async def logs(api: "Api", organization_id: UUID, solution_id: UUID) -> list[str]:
     """Return recent logs for one managed Solution Pod."""
 
     # Scope the Solution Pod lookup to its Organization Namespace.
     try:
         compute_namespace = namespace.compute(organization_id)
-        api = await client.api()
         migration_pod: Pod | None = None
         async for candidate in Pod.list(api=api, namespace=compute_namespace, label_selector={SOLUTION_ID_LABEL: str(solution_id)}):
             pod = cast(Pod, candidate)

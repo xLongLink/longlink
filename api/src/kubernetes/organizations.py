@@ -8,10 +8,10 @@ from kr8s.asyncio.objects import Pod, Namespace, NetworkPolicy, ResourceQuota
 from src.models.organizations import MAX_SOLUTIONS, MAX_SOLUTION_CPU_MILLICORES
 
 if TYPE_CHECKING:
-    from src.kubernetes.client import Kubernetes
+    from kr8s.asyncio import Api
 
 
-async def apply(client: "Kubernetes", organization_id: UUID, *, cpu_millicores: int, ram_bytes: int) -> None:
+async def apply(api: "Api", organization_id: UUID, *, cpu_millicores: int, ram_bytes: int) -> None:
     """Create one Organization Namespace boundary for its explicit lifecycle."""
 
     # Render and apply only the requested Organization boundary.
@@ -33,7 +33,6 @@ async def apply(client: "Kubernetes", organization_id: UUID, *, cpu_millicores: 
     )
 
     # Apply the Namespace before its policy through the lifecycle owner's connection.
-    api = await client.api()
     compute_boundary = Namespace(namespace_manifest, api=api)
     await utils.apply(compute_boundary)
 

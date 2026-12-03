@@ -2,9 +2,9 @@ import pytest
 from kr8s import NotFoundError
 from uuid import uuid4
 from conftest import kubernetes_client
+from kr8s.asyncio import Api
 from src.kubernetes import databases
 from kr8s.asyncio.objects import APIObject
-from src.kubernetes.client import Kubernetes
 
 pytestmark = pytest.mark.no_db
 
@@ -16,7 +16,7 @@ async def test_database_certificate_reads_cnpg_ca_in_database_namespace(monkeypa
     organization = uuid4()
     observed: list[tuple[str, str, str]] = []
 
-    async def certificate(_client: Kubernetes, namespace: str, name: str, *, entry: str) -> str:
+    async def certificate(_client: Api, namespace: str, name: str, *, entry: str) -> str:
         """Capture the external trust lookup coordinates."""
 
         observed.append((namespace, name, entry))

@@ -10,7 +10,7 @@ from src.utils import s3, roles
 from sqlalchemy import Select, func, delete, select
 from sqlalchemy import update as sql_update
 from sqlalchemy.orm import defer, load_only, joinedload, selectinload, contains_eager
-from src.kubernetes import databases
+from src.kubernetes import client, databases
 from collections.abc import Sequence
 from src.models.tags import TagIcon, TagKind
 from src.environments import env
@@ -20,7 +20,6 @@ from src.database.types import attr
 from botocore.exceptions import ClientError, BotoCoreError
 from src.models.statuses import Status
 from src.database.services import operations
-from src.kubernetes.client import Kubernetes
 from src.models.operations import OperationKind
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -468,9 +467,9 @@ async def update_usage(session: AsyncSession, organization_id: UUID, user_id: UU
     )
     if compute is None:
         raise HTTPException(status_code=404, detail="Organization not found")
-    cluster = Kubernetes(compute.kubeconfig)
     try:
         async with asyncio.timeout(15):
+            cluster = await client.api(compute.kubeconfig)
             provisioned = await databases.provisioned_storage_bytes(cluster, organization_id)
     except NotFoundError as exc:
         if organization.status != Status.failed or organization.provisioned_at is not None:
