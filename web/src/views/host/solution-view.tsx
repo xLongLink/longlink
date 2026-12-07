@@ -69,7 +69,7 @@ export function SolutionView({
             );
 
             // Reject stale or mixed runtime assets instead of silently rendering with the wrong components.
-            const content = `${script}\n${styles}${runtime.modules ? `\n${JSON.stringify(runtime.modules)}` : ''}`;
+            const content = `${script}\n${styles}\n${JSON.stringify(runtime.modules)}`;
             const version = await sha256Hex(new TextEncoder().encode(content));
 
             if (version !== runtime.version) throw new Error('The Solution View runtime does not match its manifest');

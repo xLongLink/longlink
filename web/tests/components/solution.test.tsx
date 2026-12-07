@@ -154,7 +154,8 @@ describe('SolutionPage', () => {
 
             return Response.json({
                 views: [{ path: 'home.jsx', route: '/home' }],
-                runtime: { version: createHash('sha256').update('\n').digest('hex') },
+                runtime: { version: createHash('sha256').update('\n\n{}').digest('hex'), modules: {} },
+                tabs: [{ route: '/home' }],
                 development_users: users === 'available' ? [user] : users === 'empty' ? [] : undefined
             });
         });
@@ -456,7 +457,11 @@ describe('SolutionPage', () => {
         stubFetch(
             (url) => {
                 if (url.endsWith('/views.json'))
-                    return Response.json({ views: [{ path: 'home.jsx', route: '/home' }], runtime: { version } });
+                    return Response.json({
+                        views: [{ path: 'home.jsx', route: '/home' }],
+                        tabs: [{ route: '/home' }],
+                        runtime: { version, modules: {} }
+                    });
 
                 if (url.endsWith('/home.jsx'))
                     return sourceResponse('export default function Home() { return <Text>Home</Text>; }');
@@ -541,7 +546,11 @@ describe('SolutionPage', () => {
                     mountedClient?.getQueryState(
                         first === 'source'
                             ? ['api', 'solution-view', '/views.json', 'home.jsx']
-                            : ['view-runtime', '/', { version: createHash('sha256').update('\n').digest('hex') }]
+                            : [
+                                  'view-runtime',
+                                  '/',
+                                  { version: createHash('sha256').update('\n\n{}').digest('hex'), modules: {} }
+                              ]
                     )?.status
                 ).toBe('success')
             );
@@ -1025,9 +1034,15 @@ function stubFetch(
 /** Creates a catalog pinned to the empty runtime assets supplied by the transport fixture. */
 function manifestResponse(
     views: readonly { path: string; route: string; width?: 'wide' | 'compact' }[],
-    tabs?: readonly { route: string; label?: string }[]
+    tabs: readonly { route: string; label?: string }[] = views
+        .filter((view) => view.route !== '/' && !view.route.includes('/', 1) && !view.route.includes('/:'))
+        .map((view) => ({ route: view.route }))
 ): Response {
-    return Response.json({ views, tabs, runtime: { version: createHash('sha256').update('\n').digest('hex') } });
+    return Response.json({
+        views,
+        tabs,
+        runtime: { version: createHash('sha256').update('\n\n{}').digest('hex'), modules: {} }
+    });
 }
 
 /** Creates a source fetch response. */

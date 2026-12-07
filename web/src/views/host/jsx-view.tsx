@@ -1,5 +1,4 @@
 import { ApiError } from '@/lib/api';
-import * as icons from '@/lib/icons';
 import * as host from '@/views/host';
 import { useApiError } from '@/lib/errors';
 import type { Appearance } from '@/lib/appearance';
@@ -9,9 +8,9 @@ import { useLocation, useNavigate } from 'react-router';
 import { useScrollLock } from '@base-ui/utils/useScrollLock';
 import { PageError, PageLoading } from '@/components/ui/utils';
 import { AppearanceContext } from '@/lib/hooks/use-appearance';
+import { commandSchema, moduleRequestSchema } from '@/views/protocol';
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { requestUrl, resolveExternalUrl, resolveScopedNavigationUrl } from '@/lib/url';
-import { commandSchema, iconDataSchema, moduleRequestSchema, type ViewData } from '@/views/protocol';
 
 const BOOTSTRAP_TIMEOUT_MS = 10_000;
 
@@ -132,7 +131,7 @@ export function JsxView({
         const { script, styles } = kernel;
         const controller = new AbortController();
         const channel = new MessageChannel();
-        const assets = runtime.modules ? new MessageChannel() : undefined;
+        const assets = new MessageChannel();
         const session = crypto.randomUUID();
         const pending = new Set<number>();
         urlKeys.current = [];
@@ -148,8 +147,8 @@ export function JsxView({
             if (appearancePort.current === channel.port1) appearancePort.current = null;
             channel.port1.close();
             channel.port2.close();
-            assets?.port1.close();
-            assets?.port2.close();
+            assets.port1.close();
+            assets.port2.close();
         }
 
         /** Reports startup failure only while this attempt still owns the mounted frame. */
@@ -183,7 +182,7 @@ export function JsxView({
                         hash: currentLocation.current.hash.length <= 257 ? currentLocation.current.hash : ''
                     },
                     '*',
-                    assets ? [channel.port2, assets.port2] : [channel.port2]
+                    [channel.port2, assets.port2]
                 );
                 appearancePort.current = channel.port1;
 
@@ -197,54 +196,51 @@ export function JsxView({
         window.addEventListener('message', ready);
 
         // Serve only manifest-listed JavaScript from this Solution, never host imports or caller-selected URLs.
-        if (assets && runtime.modules) {
-            const manifest = runtime.modules;
-            const modules = new Map<string, Promise<string>>();
+        const manifest = runtime.modules;
+        const modules = new Map<string, Promise<string>>();
 
-            assets.port1.onmessage = async (event: MessageEvent<unknown>) => {
-                if (controller.signal.aborted) return;
-                const parsed = moduleRequestSchema.safeParse(event.data);
+        assets.port1.onmessage = async (event: MessageEvent<unknown>) => {
+            if (controller.signal.aborted) return;
+            const parsed = moduleRequestSchema.safeParse(event.data);
 
-                if (!parsed.success) {
-                    fail('assets');
+            if (!parsed.success) {
+                fail('assets');
 
-                    return;
+                return;
+            }
+
+            const { id, path } = parsed.data;
+
+            try {
+                if (!Object.hasOwn(manifest, path)) {
+                    throw new Error('Module is not part of the Solution runtime');
                 }
 
-                const { id, path } = parsed.data;
+                const expectedVersion = manifest[path];
+                let source = modules.get(path);
 
-                try {
-                    if (!Object.hasOwn(manifest, path)) {
-                        throw new Error('Module is not part of the Solution runtime');
-                    }
+                if (!source) {
+                    source = (async () => {
+                        const url = new URL(requestUrl(requestBaseUrl, `views/${path}`), window.location.origin);
+                        url.searchParams.set('v', runtime.version);
+                        const body = await host.load(url.href, { signal: controller.signal });
+                        const bytes = await body.arrayBuffer();
+                        const version = await sha256Hex(bytes);
 
-                    const expectedVersion = manifest[path];
-                    let source = modules.get(path);
+                        if (version !== expectedVersion) throw new Error('Solution module integrity mismatch');
 
-                    if (!source) {
-                        source = (async () => {
-                            const url = new URL(requestUrl(requestBaseUrl, `views/${path}`), window.location.origin);
-                            url.searchParams.set('v', runtime.version);
-                            const body = await host.load(url.href, { signal: controller.signal });
-                            const bytes = await body.arrayBuffer();
-                            const version = await sha256Hex(bytes);
-
-                            if (version !== expectedVersion) throw new Error('Solution module integrity mismatch');
-
-                            return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-                        })();
-                        modules.set(path, source);
-                    }
-
-                    const text = await source;
-
-                    if (!controller.signal.aborted) assets.port1.postMessage({ id, source: text });
-                } catch {
-                    if (!controller.signal.aborted)
-                        assets.port1.postMessage({ id, error: 'Solution module unavailable' });
+                        return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+                    })();
+                    modules.set(path, source);
                 }
-            };
-        }
+
+                const text = await source;
+
+                if (!controller.signal.aborted) assets.port1.postMessage({ id, source: text });
+            } catch {
+                if (!controller.signal.aborted) assets.port1.postMessage({ id, error: 'Solution module unavailable' });
+            }
+        };
 
         channel.port1.onmessage = async (event: MessageEvent<unknown>) => {
             const parsed = commandSchema.safeParse(event.data);
@@ -310,15 +306,7 @@ export function JsxView({
 
                     if (!destination) return;
 
-                    if (!command.newTab) {
-                        await navigate(destination);
-
-                        return;
-                    }
-
-                    if (navigator.userActivation.isActive) {
-                        window.open(destination, '_blank', 'noopener,noreferrer');
-                    }
+                    await navigate(destination);
                 } catch {
                     // Invalid navigation does not acquire any host capability.
                 }
@@ -330,20 +318,12 @@ export function JsxView({
 
             pending.add(command.id);
 
-            // The frame chooses a catalog icon or Solution-relative operation, never URLs or fetch options.
+            // The frame chooses a Solution-relative operation, never URLs or fetch options.
             try {
-                let data: ViewData;
-
-                if (command.type === 'icon') {
-                    // Older SDKs use this bridge; chunked runtimes must use their own packaged icons.
-                    if (runtime.modules) throw new Error('Icons must belong to the Solution runtime');
-                    const icon = await icons.load(command.name);
-                    data = iconDataSchema.parse(icon);
-                } else if (command.type === 'download') {
-                    data = await host.download(requestBaseUrl, command, controller.signal);
-                } else {
-                    data = await host.request(requestBaseUrl, command, controller.signal);
-                }
+                const data =
+                    command.type === 'download'
+                        ? await host.download(requestBaseUrl, command, controller.signal)
+                        : await host.request(requestBaseUrl, command, controller.signal);
 
                 if (!controller.signal.aborted) channel.port1.postMessage({ id: command.id, ok: true, data });
             } catch (error) {
@@ -351,11 +331,8 @@ export function JsxView({
 
                 if (controller.signal.aborted) return;
 
-                // Keep icon fallback local while Solution operations use the page-owned notification layer.
-                const notified = command.type !== 'icon';
-
-                if (notified) reportError(new ApiError(failure.error, failure.status ?? 0));
-                channel.port1.postMessage({ id: command.id, ok: false, ...failure, notified });
+                reportError(new ApiError(failure.error, failure.status ?? 0));
+                channel.port1.postMessage({ id: command.id, ok: false, error: failure.error });
             } finally {
                 pending.delete(command.id);
             }
@@ -371,10 +348,8 @@ export function JsxView({
             const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
             const hash = btoa(String.fromCharCode(...new Uint8Array(digest)));
             // Bundle map and PDF workers locally; external requests remain limited to CARTO assets.
-            const mapSources = runtime.modules
-                ? 'https://basemaps.cartocdn.com https://tiles.basemaps.cartocdn.com'
-                : '';
-            const policy = `default-src 'none'; script-src 'sha256-${hash}' 'unsafe-eval'${runtime.modules ? ' blob:' : ''}; style-src 'unsafe-inline'; img-src data: blob:${mapSources ? ` ${mapSources}` : ''}; media-src blob:; font-src data: blob:; connect-src ${mapSources ? `data: ${mapSources}` : "'none'"}; frame-src 'none'; worker-src ${runtime.modules ? 'data:' : "'none'"}; object-src 'none'; base-uri 'none'; form-action 'none'`;
+            const mapSources = 'https://basemaps.cartocdn.com https://tiles.basemaps.cartocdn.com';
+            const policy = `default-src 'none'; script-src 'sha256-${hash}' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob: ${mapSources}; media-src blob:; font-src data: blob:; connect-src data: ${mapSources}; frame-src 'none'; worker-src data:; object-src 'none'; base-uri 'none'; form-action 'none'`;
 
             if (!controller.signal.aborted) {
                 // A blocked bootstrap script must surface an error instead of leaving a blank frame.

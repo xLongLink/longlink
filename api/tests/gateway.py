@@ -24,8 +24,9 @@ def create_runtime(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, secret: str)
     styles = "/* Gateway test styles */\n"
     (runtime / "runtime.js").write_text(script, encoding="utf-8")
     (runtime / "runtime.css").write_text(styles, encoding="utf-8")
-    version = hashlib.sha256(f"{script}\n{styles}".encode()).hexdigest()
-    (runtime / "runtime.json").write_text(json.dumps({"version": version}), encoding="utf-8")
+    modules: dict[str, str] = {}
+    version = hashlib.sha256(f"{script}\n{styles}\n{json.dumps(modules, separators=(',', ':'))}".encode()).hexdigest()
+    (runtime / "runtime.json").write_text(json.dumps({"version": version, "modules": modules}), encoding="utf-8")
     monkeypatch.setattr(app, "ROOT", tmp_path)
 
     # Discover isolated Solution sources and services from the test directory and settings.

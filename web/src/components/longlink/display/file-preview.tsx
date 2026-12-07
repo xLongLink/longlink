@@ -2,34 +2,19 @@ import { previewKind } from '@/lib/files';
 import { Button } from '@/components/shadcn/button';
 import { useEffect, useRef, useState } from 'react';
 import { Spinner } from '@/components/shadcn/spinner';
+import { useObjectUrl } from '../hooks/use-object-url';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PDFDocumentProxy, PDFDocumentLoadingTask, RenderTask } from 'pdfjs-dist';
 
 /** Displays admitted media and inert document content without nested frames. */
 export function FilePreview({ body, title, fit = 'width' }: { body: Blob; title: string; fit?: 'width' | 'page' }) {
-    const container = useRef<HTMLDivElement>(null);
     const [content, setContent] = useState({ body, key: 0 });
     const media = body.type.split(';', 1)[0].toLowerCase();
     const kind = previewKind(media);
+    const src = useObjectUrl(kind === 'image' || kind === 'audio' || kind === 'video' ? body : undefined);
 
     // Reset decoders for new bytes without replacing media elements.
     if (content.body !== body) setContent({ body, key: content.key + 1 });
-
-    // Never grant HTML, SVG, or unknown binary bytes a host-origin document.
-    useEffect(() => {
-        if (kind !== 'image' && kind !== 'audio' && kind !== 'video') return;
-
-        const element = container.current?.querySelector<HTMLImageElement | HTMLMediaElement>('img, audio, video');
-
-        if (!element) return;
-        const source = URL.createObjectURL(body);
-        element.src = source;
-
-        return () => {
-            element.removeAttribute('src');
-            URL.revokeObjectURL(source);
-        };
-    }, [body, kind]);
 
     // Use browser controls rather than a custom attachment toolbar.
     if (kind === undefined) return <span role="status">Preview unavailable for this file type.</span>;
@@ -37,13 +22,13 @@ export function FilePreview({ body, title, fit = 'width' }: { body: Blob; title:
 
     // PDF parsing and text rendering remain in the same document as the caller.
     return (
-        <div ref={container} className="flex size-full items-center justify-center">
+        <div className="flex size-full items-center justify-center">
             {kind === 'image' ? (
-                <img alt={title} className="size-full object-contain" />
+                <img src={src} alt={title} className="size-full object-contain" />
             ) : kind === 'audio' ? (
-                <audio controls preload="metadata" aria-label={title} className="w-full" />
+                <audio src={src} controls preload="metadata" aria-label={title} className="w-full" />
             ) : kind === 'video' ? (
-                <video controls preload="metadata" aria-label={title} className="size-full" />
+                <video src={src} controls preload="metadata" aria-label={title} className="size-full" />
             ) : (
                 <PdfFile key={content.key} body={body} title={title} fit={fit} />
             )}

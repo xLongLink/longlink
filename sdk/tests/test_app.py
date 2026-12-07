@@ -247,6 +247,27 @@ def test_startup_rejects_a_missing_embedded_frontend(monkeypatch: pytest.MonkeyP
     assert str(raised.value) == f"Required frontend asset is missing: {frontend_directory / missing_asset}"
 
 
+@pytest.mark.parametrize("runtime_fields", [pytest.param({}, id="missing-modules"), pytest.param({"modules": None}, id="null-modules")])
+def test_startup_rejects_runtime_without_module_manifest(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, solution_source: Path, runtime_fields: dict[str, object]
+) -> None:
+    """Reject retired runtime manifests before registering Solution routes."""
+
+    # Arrange
+    monkeypatch.setattr(longlink_app, "ROOT", tmp_path)
+    monkeypatch.setenv("LONGLINK_ENV", "testing")
+    frontend_directory = tmp_path / ".static" / "web"
+    for asset in ("index.html", "views/runtime.js", "views/runtime.css"):
+        asset_path = frontend_directory / asset
+        asset_path.parent.mkdir(parents=True, exist_ok=True)
+        asset_path.touch()
+    (frontend_directory / "views" / "runtime.json").write_text(json.dumps({"version": "a" * 64, **runtime_fields}), encoding="utf-8")
+
+    # Act and assert
+    with pytest.raises(ValidationError, match="modules"):
+        LongLink()
+
+
 def test_production_startup_rejects_incomplete_runtime_settings(monkeypatch: pytest.MonkeyPatch) -> None:
     """Require every Platform-owned runtime setting before production startup."""
 

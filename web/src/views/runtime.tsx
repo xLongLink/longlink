@@ -290,8 +290,7 @@ function initialize(event: MessageEvent<unknown>): void {
             waiter.resolve(reply.data.data);
         } else {
             // Preserve host notification ownership when this failure reaches a form or other workflow.
-            const error = reply.data.notified ? new ReportedError(reply.data.error) : new Error(reply.data.error);
-            waiter.reject(Object.assign(error, { status: reply.data.status }));
+            waiter.reject(new ReportedError(reply.data.error));
         }
     };
 

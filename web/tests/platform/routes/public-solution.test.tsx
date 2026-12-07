@@ -32,7 +32,7 @@ it('recovers a failed public metadata read through the root boundary without req
             });
         }
         if (path === `/api/v1/public/solutions/${solutionId}/proxy/views.json`) {
-            return Response.json({ views: [], runtime: { version: 'a'.repeat(64) } });
+            return Response.json({ views: [], tabs: [], runtime: { version: 'a'.repeat(64), modules: {} } });
         }
 
         throw new Error(`Unexpected request: ${path}`);
