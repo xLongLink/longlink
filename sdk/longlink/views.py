@@ -108,9 +108,8 @@ def discover(views_directory: Path) -> list[tuple[ViewDefinition, bytes]]:
         view_path = f"views/{path_without_suffix}"
 
         # Read source without parsing or executing JavaScript.
-        content = view_file.read_text(encoding="utf-8")
-        encoded_content = content.encode("utf-8")
-        if not content.strip():
+        content = view_file.read_bytes()
+        if not content.decode("utf-8").strip():
             raise ValueError(f"View source must contain non-whitespace text: {view_file}")
 
         # Normalize static case and dynamic parameter names for collision detection.
@@ -124,7 +123,7 @@ def discover(views_directory: Path) -> list[tuple[ViewDefinition, bytes]]:
 
         # Keep each validated definition paired with its startup source snapshot.
         definition = ViewDefinition(path=view_path, route=view_route)
-        discovered_views.append((definition, encoded_content))
+        discovered_views.append((definition, content))
         registered_route_keys.add(route_key)
 
     return discovered_views

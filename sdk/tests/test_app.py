@@ -290,10 +290,10 @@ def test_dynamic_view_is_registered_from_jsx_without_sidecar_metadata(solution_s
     """Expose a dynamic View's filename-derived route and exact source, ignoring JSON sidecars."""
 
     # Arrange
-    content = "export default function Issue() { return <Text>Issue</Text>; }"
+    content = "export default function Issue() {\r\n  return <Text>Problème 日本語</Text>;\r\n}\r\n".encode()
     view_path = solution_source / "views" / "issues" / "[issue].jsx"
     view_path.parent.mkdir(parents=True, exist_ok=True)
-    view_path.write_text(content, encoding="utf-8")
+    view_path.write_bytes(content)
     view_path.with_suffix(".json").write_text('{"name": "Custom title", "icon": "banknote"}', encoding="utf-8")
     runtime = json.loads((longlink_app.ROOT / ".static" / "web" / "views" / "runtime.json").read_text(encoding="utf-8"))
 
@@ -306,7 +306,7 @@ def test_dynamic_view_is_registered_from_jsx_without_sidecar_metadata(solution_s
     # Assert
     assert response.status_code == 200
     assert "text/plain" in response.headers["content-type"]
-    assert response.text == content
+    assert response.content == content
     assert views_response.status_code == 200
     assert views_response.json() == {"views": [{"path": "views/issues/[issue]", "route": "/issues/:issue"}], "runtime": runtime, "tabs": []}
 
@@ -351,6 +351,17 @@ def test_invalid_view_fails_during_registration(solution_source: Path) -> None:
 
     # Act and assert
     with pytest.raises(ValueError, match="View source must contain"):
+        LongLink()
+
+
+def test_invalid_utf8_view_fails_during_registration(solution_source: Path) -> None:
+    """Reject JSX source that cannot be decoded as UTF-8."""
+
+    # Arrange
+    (solution_source / "views" / "broken.jsx").write_bytes(b"export default '\xff';")
+
+    # Act and assert
+    with pytest.raises(UnicodeDecodeError):
         LongLink()
 
 

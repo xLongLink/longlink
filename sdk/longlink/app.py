@@ -288,17 +288,13 @@ class LongLink(RouteDecorators, FastAPI):
         if manifest is None:
             return
 
-        # Remove the complete registration without handling framework errors.
-        try:
-            # Solution routes added after startup respect the same View endpoint contract.
-            routes = self.router.routes[added:]
-            for definition in manifest.views:
-                view_path = f"/{definition.path}"
-                scope = {"type": "http", "method": "GET", "path": view_path}
+        # Solution routes added after startup respect the same View endpoint contract.
+        routes = self.router.routes[added:]
+        for definition in manifest.views:
+            view_path = f"/{definition.path}"
+            scope = {"type": "http", "method": "GET", "path": view_path}
 
-                # Reject full route matches before they shadow a registered View.
-                if any(route.matches(scope)[0] is Match.FULL for route in routes):
-                    raise ValueError(f"View endpoint '{view_path}' overlaps a Solution route")
-        except ValueError:
-            del self.router.routes[added:]
-            raise
+            # Reject full route matches before they shadow a registered View.
+            if any(route.matches(scope)[0] is Match.FULL for route in routes):
+                del self.router.routes[added:]
+                raise ValueError(f"View endpoint '{view_path}' overlaps a Solution route")
