@@ -9,6 +9,17 @@ const parsed: z.infer<typeof schema> = schema.parse({ name: 'Order', count: 1 })
 const count: number = parsed.count;
 // @ts-expect-error Parsed fields retain their schema types.
 const invalidCount: string = parsed.count;
+const json: ViewJson = { items: ['Order', 1, true, null, { count: 1 }] };
+const data: ViewData = json;
+const binary: ViewData = new Blob(['Order']);
+// @ts-expect-error Binary responses are not JSON.
+const binaryJson: ViewJson = new Blob();
+// @ts-expect-error JSON responses cannot contain undefined values.
+const undefinedJson: ViewJson = { value: undefined };
+// @ts-expect-error View responses cannot contain arbitrary runtime objects.
+const invalidData: ViewData = new Date();
+// @ts-expect-error View responses cannot contain undefined values.
+const undefinedData: ViewData = { value: undefined };
 const valid = (
     <>
         <Text tone="muted">
@@ -67,6 +78,13 @@ void [
     image,
     count,
     invalidCount,
+    json,
+    data,
+    binary,
+    binaryJson,
+    undefinedJson,
+    invalidData,
+    undefinedData,
     valid,
     missingAlt,
     imageStyle,

@@ -191,9 +191,13 @@ it.each(['missing', 'rejected'] as const)('reports a %s file capability without 
     );
 });
 
-it('preserves media on rename and same-Blob refresh, replacing its URL only for new content', async () => {
-    const body = new Blob(['image'], { type: 'image/png' });
-    const replacement = new Blob(['replacement'], { type: 'image/png' });
+it.each([
+    ['image/png', 'img'],
+    ['audio/mpeg', 'audio'],
+    ['video/mp4', 'video']
+])('preserves %s media on rename and same-Blob refresh, replacing its URL only for new content', async (type, tag) => {
+    const body = new Blob(['media'], { type });
+    const replacement = new Blob(['replacement'], { type });
     const load = vi.fn().mockResolvedValueOnce(body).mockResolvedValueOnce(body).mockResolvedValue(replacement);
     const create = vi
         .spyOn(URL, 'createObjectURL')
@@ -226,16 +230,16 @@ it('preserves media on rename and same-Blob refresh, replacing its URL only for 
             async (output) => {
                 await vi.waitFor(async () => {
                     await act(async () => {});
-                    expect(output.querySelector('img')).not.toBeNull();
+                    expect(output.querySelector(tag)?.getAttribute('src')).toBe('blob:image');
                 });
-                const image = output.querySelector('img');
+                const image = output.querySelector(tag);
 
                 if (!image) throw new Error('Missing loaded image');
 
                 expect(image.getAttribute('src')).toBe('blob:image');
                 await act(async () => output.querySelector('button')?.click());
-                expect(output.querySelector('img')).toBe(image);
-                expect(image.alt).toBe('Updated invoice');
+                expect(output.querySelector(tag)).toBe(image);
+                expect(image.getAttribute(tag === 'img' ? 'alt' : 'aria-label')).toBe('Updated invoice');
                 expect(output.querySelector('[aria-label="Updated invoice"]')).not.toBeNull();
                 expect(load).toHaveBeenCalledExactlyOnceWith('/api/image', { binary: true });
                 await act(async () => output.querySelectorAll('button')[1]?.click());
@@ -243,7 +247,7 @@ it('preserves media on rename and same-Blob refresh, replacing its URL only for 
                     await act(async () => {});
                     expect(load).toHaveBeenCalledTimes(2);
                 });
-                expect(output.querySelector('img')).toBe(image);
+                expect(output.querySelector(tag)).toBe(image);
                 expect(image.getAttribute('src')).toBe('blob:image');
                 expect(create).toHaveBeenCalledTimes(1);
                 expect(revoke).not.toHaveBeenCalled();
@@ -252,7 +256,7 @@ it('preserves media on rename and same-Blob refresh, replacing its URL only for 
                     await act(async () => {});
                     expect(image.getAttribute('src')).toBe('blob:replacement');
                 });
-                expect(output.querySelector('img')).toBe(image);
+                expect(output.querySelector(tag)).toBe(image);
                 expect(create).toHaveBeenCalledTimes(2);
                 expect(revoke).toHaveBeenCalledExactlyOnceWith('blob:image');
             }

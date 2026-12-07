@@ -2,7 +2,6 @@ import { cn } from 'cn';
 import { useState, type ComponentProps } from 'react';
 import { useImageResource } from './use-image-resource';
 import { Skeleton } from '@/components/shadcn/skeleton';
-import { useMergedRefs } from '@base-ui/utils/useMergedRefs';
 import { AspectRatio } from '@/components/shadcn/aspect-ratio';
 
 type ImageProps = Omit<ComponentProps<'img'>, 'src' | 'alt'> & {
@@ -36,8 +35,7 @@ function ImageContent({
     dangerouslySetInnerHTML: _html,
     ...props
 }: ImageProps) {
-    const { src: localSrc, body, image, unavailable } = useImageResource(src);
-    const mergedRef = useMergedRefs(image, ref);
+    const { src: localSrc, body, unavailable } = useImageResource(src);
     const [broken, setBroken] = useState<Blob | string>();
 
     // Keep framing opt-in and prevent native source overrides from bypassing the host.
@@ -55,7 +53,7 @@ function ImageContent({
         ) : (
             <img
                 {...props}
-                ref={mergedRef}
+                ref={ref}
                 src={localSrc}
                 alt={alt}
                 className={cn(ratio === undefined ? 'h-auto max-w-full' : 'size-full object-cover', className)}

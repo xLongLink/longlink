@@ -9,96 +9,88 @@ import { JsxView } from '@/views/host/jsx-view';
 import { it, expect, vi } from 'vite-plus/test';
 import { useLocation, useNavigate } from 'react-router';
 
-it.each([
-    { chunked: false, failTransfer: false },
-    { chunked: true, failTransfer: false },
-    { chunked: false, failTransfer: true },
-    { chunked: true, failTransfer: true }
-])(
-    'revokes allocated capabilities for chunked=$chunked, failed transfer=$failTransfer',
-    async ({ chunked, failTransfer }) => {
-        // Arrange
-        const script = '/* Capability lifecycle bootstrap */';
-        const modules = chunked ? { 'entry.js': 'a'.repeat(64) } : undefined;
-        const version = 'a'.repeat(64);
-        const NativeMessageChannel = globalThis.MessageChannel;
-        const channels: MessageChannel[] = [];
-        const closed: ReturnType<typeof vi.spyOn>[] = [];
-        const messageChannel = vi.spyOn(globalThis, 'MessageChannel').mockImplementation(
-            class extends NativeMessageChannel {
-                constructor() {
-                    super();
-                    channels.push(this);
-                    closed.push(vi.spyOn(this.port1, 'close'), vi.spyOn(this.port2, 'close'));
+it.each([false, true])('revokes allocated capabilities for failed transfer=%s', async (failTransfer) => {
+    // Arrange
+    const script = '/* Capability lifecycle bootstrap */';
+    const modules = { 'entry.js': 'a'.repeat(64) };
+    const version = 'a'.repeat(64);
+    const NativeMessageChannel = globalThis.MessageChannel;
+    const channels: MessageChannel[] = [];
+    const closed: ReturnType<typeof vi.spyOn>[] = [];
+    const messageChannel = vi.spyOn(globalThis, 'MessageChannel').mockImplementation(
+        class extends NativeMessageChannel {
+            constructor() {
+                super();
+                channels.push(this);
+                closed.push(vi.spyOn(this.port1, 'close'), vi.spyOn(this.port2, 'close'));
+            }
+        }
+    );
+
+    try {
+        await withMounted(
+            <ApiErrorContext value={() => undefined}>
+                <JsxView
+                    source=""
+                    params={{}}
+                    requestBaseUrl="/proxy/"
+                    navigationBaseUrl="/"
+                    runtime={{ version, modules }}
+                    kernel={{ script, styles: '' }}
+                />
+            </ApiErrorContext>,
+            async (mounted) => {
+                await vi.waitFor(async () => {
+                    await act(async () => {});
+                    expect(mounted.querySelector('iframe')).not.toBeNull();
+                });
+                const frame = mounted.querySelector('iframe');
+                const contentWindow = frame?.contentWindow;
+
+                if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
+                const session = /__VIEW_SESSION__=("[^"]+");/.exec(frame.srcdoc)?.[1];
+
+                if (!session) throw new Error('Expected bootstrap session');
+                const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {
+                    if (failTransfer) throw new Error('Capability transfer failed');
+                });
+
+                try {
+                    // Act
+                    await act(async () => {
+                        window.dispatchEvent(
+                            new MessageEvent('message', {
+                                source: contentWindow,
+                                origin: 'null',
+                                data: JSON.parse(session) as unknown
+                            })
+                        );
+                    });
+
+                    // Assert
+                    expect(channels).toHaveLength(2);
+                    const calls: readonly (readonly unknown[])[] = transfer.mock.calls;
+                    expect(calls[0]?.[2]).toEqual(channels.map((channel) => channel.port2));
+
+                    if (failTransfer) {
+                        expect(mounted.querySelector('iframe')).toBeNull();
+                        expect(mounted.textContent).toContain('Unable to load this View');
+                        for (const close of closed) expect(close).toHaveBeenCalled();
+                    } else {
+                        for (const close of closed) expect(close).not.toHaveBeenCalled();
+                    }
+                } finally {
+                    transfer.mockRestore();
                 }
             }
         );
 
-        try {
-            await withMounted(
-                <ApiErrorContext value={() => undefined}>
-                    <JsxView
-                        source=""
-                        params={{}}
-                        requestBaseUrl="/proxy/"
-                        navigationBaseUrl="/"
-                        runtime={{ version, modules }}
-                        kernel={{ script, styles: '' }}
-                    />
-                </ApiErrorContext>,
-                async (mounted) => {
-                    await vi.waitFor(async () => {
-                        await act(async () => {});
-                        expect(mounted.querySelector('iframe')).not.toBeNull();
-                    });
-                    const frame = mounted.querySelector('iframe');
-                    const contentWindow = frame?.contentWindow;
-
-                    if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
-                    const session = /__VIEW_SESSION__=("[^"]+");/.exec(frame.srcdoc)?.[1];
-
-                    if (!session) throw new Error('Expected bootstrap session');
-                    const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {
-                        if (failTransfer) throw new Error('Capability transfer failed');
-                    });
-
-                    try {
-                        // Act
-                        await act(async () => {
-                            window.dispatchEvent(
-                                new MessageEvent('message', {
-                                    source: contentWindow,
-                                    origin: 'null',
-                                    data: JSON.parse(session) as unknown
-                                })
-                            );
-                        });
-
-                        // Assert
-                        expect(channels).toHaveLength(chunked ? 2 : 1);
-                        const calls: readonly (readonly unknown[])[] = transfer.mock.calls;
-                        expect(calls[0]?.[2]).toEqual(channels.map((channel) => channel.port2));
-
-                        if (failTransfer) {
-                            expect(mounted.querySelector('iframe')).toBeNull();
-                            expect(mounted.textContent).toContain('Unable to load this View');
-                            for (const close of closed) expect(close).toHaveBeenCalled();
-                        } else {
-                            for (const close of closed) expect(close).not.toHaveBeenCalled();
-                        }
-                    } finally {
-                        transfer.mockRestore();
-                    }
-                }
-            );
-
-            for (const close of closed) expect(close).toHaveBeenCalled();
-        } finally {
-            messageChannel.mockRestore();
-            for (const close of closed) close.mockRestore();
-        }
+        for (const close of closed) expect(close).toHaveBeenCalled();
+    } finally {
+        messageChannel.mockRestore();
+        for (const close of closed) close.mockRestore();
     }
-);
+});
 
 it('keeps execution isolated and transfers only verified Solution modules', async () => {
     // Exercise the real handshake and integrity checks, replacing only the HTTP transport.
@@ -109,6 +101,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
     const modules = { 'entry.js': digest, 'stale.js': digest };
     const version = 'a'.repeat(64);
     const fetched: string[] = [];
+    const reportError = vi.fn();
     const load = vi.spyOn(host, 'load').mockImplementation(async (url) => {
         fetched.push(new URL(url).pathname);
 
@@ -119,7 +112,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
 
     try {
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={reportError}>
                 <JsxView
                     source="private source"
                     params={{}}
@@ -198,6 +191,9 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
                     const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
                         const request = input instanceof Request ? input : new Request(input);
+                        if (new URL(request.url).pathname === '/proxy/unavailable') {
+                            return new Response(null, { status: 503 });
+                        }
                         if (new URL(request.url).pathname !== '/proxy/navigation-check') {
                             throw new Error(`Unexpected request: ${request.url}`);
                         }
@@ -235,6 +231,22 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                             '_blank',
                             'noopener,noreferrer'
                         );
+
+                        const failureReply = new Promise<unknown>((resolve) => commands.once('message', resolve));
+                        await act(async () => {
+                            commands.postMessage({ type: 'request', id: 12, path: 'unavailable', method: 'GET' });
+                            await expect(failureReply).resolves.toEqual({
+                                id: 12,
+                                ok: false,
+                                error: 'The server could not complete the request. Please try again.'
+                            });
+                        });
+                        expect(reportError).toHaveBeenCalledExactlyOnceWith(
+                            expect.objectContaining({
+                                status: 503,
+                                message: 'The server could not complete the request. Please try again.'
+                            })
+                        );
                     } finally {
                         open.mockRestore();
                         fetch.mockRestore();
@@ -251,9 +263,9 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
     }
 });
 
-it('accepts v0.9.6 navigation commands with newTab:false and navigates within the Solution', async () => {
+it('navigates within the Solution', async () => {
     // Arrange
-    const script = '/* v0.9.6 navigation bootstrap */';
+    const script = '/* Navigation bootstrap */';
     const version = 'a'.repeat(64);
 
     function Location() {
@@ -267,7 +279,7 @@ it('accepts v0.9.6 navigation commands with newTab:false and navigates within th
                 params={{}}
                 requestBaseUrl="/proxy/"
                 navigationBaseUrl="/solutions/orders/"
-                runtime={{ version }}
+                runtime={{ version, modules: {} }}
                 kernel={{ script, styles: '' }}
             />
             <Location />
@@ -303,7 +315,7 @@ it('accepts v0.9.6 navigation commands with newTab:false and navigates within th
                 }
 
                 // Act
-                ports[0].postMessage({ type: 'navigate', path: '/invoices', newTab: false });
+                ports[0].postMessage({ type: 'navigate', path: '/invoices' });
 
                 // Assert
                 await vi.waitFor(async () => {
@@ -342,7 +354,7 @@ it('updates menu fragments and query keys independently and restores history ove
                 params={{}}
                 requestBaseUrl="/proxy/"
                 navigationBaseUrl="/solutions/orders/"
-                runtime={{ version: 'a'.repeat(64) }}
+                runtime={{ version: 'a'.repeat(64), modules: {} }}
                 kernel={{ script: '', styles: '' }}
             />
             <Navigation />
@@ -492,7 +504,7 @@ it('returns binary file replies without opening a host preview', async () => {
                     params={{}}
                     requestBaseUrl="/proxy/"
                     navigationBaseUrl="/"
-                    runtime={{ version }}
+                    runtime={{ version, modules: {} }}
                     kernel={{ script, styles: '' }}
                 />
             </ApiErrorContext>,

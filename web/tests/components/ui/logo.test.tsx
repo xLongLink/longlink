@@ -45,6 +45,16 @@ it.each(['load', 'error'])('decodes a new Blob at the same URL after the previou
 
             // Act
             await act(async () => {
+                client?.setQueryData(['api', '/logo', 'binary'], (body: Blob) => body);
+            });
+
+            // Assert
+            expect(output.querySelector('img')).toBe(event === 'load' ? image : null);
+            expect(create).toHaveBeenCalledTimes(1);
+            expect(revoke).not.toHaveBeenCalled();
+
+            // Act
+            await act(async () => {
                 client?.setQueryData(['api', '/logo', 'binary'], new Blob(['replacement'], { type: 'image/svg+xml' }));
             });
             await vi.waitFor(async () => {
@@ -55,6 +65,7 @@ it.each(['load', 'error'])('decodes a new Blob at the same URL after the previou
             // Assert
             const replacement = output.querySelector('img');
             if (!replacement) throw new Error('Expected replacement logo');
+            if (event === 'load') expect(replacement).toBe(image);
             expect(replacement.parentElement).toBe(frame);
             expect(replacement.classList.contains('invisible')).toBe(true);
             expect(replacement.classList.contains('p-1.5')).toBe(true);

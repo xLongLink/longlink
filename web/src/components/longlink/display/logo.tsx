@@ -1,5 +1,5 @@
 import { ImageOff } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Spinner } from '@/components/shadcn/spinner';
 import { useImageResource } from './use-image-resource';
 
@@ -38,7 +38,8 @@ function LogoContent({
     detail: boolean;
     padded: boolean;
 }) {
-    const { src, body, image, unavailable } = useImageResource(path);
+    const { src, body, unavailable } = useImageResource(path);
+    const image = useRef<HTMLImageElement>(null);
     const [decoded, setDecoded] = useState<{ source: Blob | string; status: 'loaded' | 'error' }>();
     const source = body ?? src;
     const status = decoded?.source === source ? decoded?.status : undefined;

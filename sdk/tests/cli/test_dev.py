@@ -136,7 +136,6 @@ def test_dev_command_applies_migrations_and_refreshes_declarations_before_servin
         assert revision == ("20260713_0001",)
         assert tables == [("task",)]
         assert (tmp_path / "frontend.d.ts").read_bytes() == (dev.ROOT / ".static" / "jsx" / "frontend.d.ts").read_bytes()
-        assert not (tmp_path / "frontend.native.d.ts").exists()
         applications.append(str(supervisor.config.app))
 
     monkeypatch.setattr(dev.ChangeReload, "run", run)

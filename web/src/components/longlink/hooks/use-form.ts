@@ -26,18 +26,18 @@ function formValues(data: FormData): forms.FieldValues {
     return values;
 }
 
-function encodeValues(values: unknown): FormData {
-    if (values instanceof FormData) return values;
+function encodeValues(values: unknown): [string, string | Blob][] {
+    if (values instanceof FormData) return [...values.entries()];
     if (!values || typeof values !== 'object' || Array.isArray(values)) {
         throw new Error('Form values must be an object');
     }
-    const data = new FormData();
+    const data: [string, string | Blob][] = [];
     for (const [key, value] of Object.entries(values)) {
         for (const entry of Array.isArray(value) ? value : [value]) {
             if (entry === null || entry === undefined) continue;
-            if (entry instanceof Blob) data.append(key, entry);
+            if (entry instanceof Blob) data.push([key, entry]);
             else if (typeof entry === 'string' || typeof entry === 'number' || typeof entry === 'boolean') {
-                data.append(key, String(entry));
+                data.push([key, String(entry)]);
             } else {
                 throw new Error(`Unsupported form value for "${key}": expected a primitive or file`);
             }
@@ -98,7 +98,7 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
             if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) throw new Error('Unsupported write method');
             if (typeof path !== 'string') throw new Error('Scoped submissions require an endpoint path');
             const data = encodeValues(!schema && supplied.current instanceof FormData ? supplied.current : values);
-            const result = await request(path, { method, form: [...data.entries()] });
+            const result = await request(path, { method, form: data });
             await options?.onSuccess?.(result);
         } catch (cause) {
             await fail(cause);

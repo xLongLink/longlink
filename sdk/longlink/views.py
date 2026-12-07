@@ -13,7 +13,7 @@ class ViewRuntime(BaseModel):
 
     # Content identity for the conventional packaged runtime assets.
     version: str = Field(pattern=r"^[a-f0-9]{64}$")
-    modules: dict[str, str] | None = None
+    modules: dict[str, str]
 
 
 @dataclass(slots=True)

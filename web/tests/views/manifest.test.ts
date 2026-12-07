@@ -1,5 +1,5 @@
-import { viewsSchema } from '@/views/manifest';
 import { describe, expect, it } from 'vite-plus/test';
+import { manifestSchema, viewsSchema } from '@/views/manifest';
 
 describe('viewsSchema', () => {
     it.each(['home', '/%2e%2e/admin', '/items/../admin', '/items/*', '/items?view=all'])(
@@ -31,5 +31,21 @@ describe('viewsSchema', () => {
             success: false,
             error: { issues: [{ path: [1, 'route'], message: 'Routes must be unique' }] }
         });
+    });
+});
+
+describe('manifestSchema', () => {
+    it.each([
+        { runtime: { version: 'a'.repeat(64) }, tabs: [] },
+        { runtime: { version: 'a'.repeat(64), modules: {} } }
+    ])('rejects a catalog missing required runtime or navigation metadata: %j', (metadata) => {
+        // Arrange
+        const manifest = { views: [{ path: 'home.jsx', route: '/home' }], ...metadata };
+
+        // Act
+        const result = manifestSchema.safeParse(manifest);
+
+        // Assert
+        expect(result.success).toBe(false);
     });
 });

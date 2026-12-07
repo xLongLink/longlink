@@ -59,6 +59,19 @@ describe('Solution request body admission', () => {
     );
 });
 
+describe('Solution navigation admission', () => {
+    it.each([false, true])('rejects obsolete newTab=%s commands', (newTab) => {
+        // Arrange
+        const command = { type: 'navigate', path: '/invoices', newTab };
+
+        // Act
+        const result = commandSchema.safeParse(command);
+
+        // Assert
+        expect(result.success).toBe(false);
+    });
+});
+
 describe('Solution download filename admission', () => {
     it('preserves a Unicode filename at the length limit', () => {
         // Arrange

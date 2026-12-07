@@ -90,45 +90,6 @@ export const downloadSchema = z
     })
     .strict();
 
-export const iconSchema = z
-    .object({ type: z.literal('icon'), id: z.number().int().nonnegative(), name: z.string().min(1) })
-    .strict();
-
-// The icon bridge carries inert SVG geometry, never markup, URLs, or executable element attributes.
-export const iconDataSchema = z.object({
-    name: z.string().max(64).optional(),
-    size: z.literal(24),
-    node: z
-        .array(
-            z.tuple([
-                z.enum(['path', 'circle', 'rect', 'line', 'ellipse', 'polyline', 'polygon']),
-                z.partialRecord(
-                    z.enum([
-                        'd',
-                        'key',
-                        'cx',
-                        'cy',
-                        'r',
-                        'x',
-                        'y',
-                        'width',
-                        'height',
-                        'rx',
-                        'ry',
-                        'x1',
-                        'x2',
-                        'y1',
-                        'y2',
-                        'fill',
-                        'points'
-                    ]),
-                    z.string().max(8192)
-                )
-            ])
-        )
-        .max(64)
-});
-
 export const commandSchema = z.discriminatedUnion('type', [
     requestSchema,
     menuSelectionSchema,
@@ -137,9 +98,8 @@ export const commandSchema = z.discriminatedUnion('type', [
     // Only bounded dimensions cross the sandbox boundary; the host owns page scrolling.
     z.object({ type: z.literal('resize'), height: z.number().int().min(1).max(1_000_000) }).strict(),
     z.object({ type: z.literal('modal'), open: z.boolean() }).strict(),
-    z.object({ type: z.literal('navigate'), path: z.string().min(1), newTab: z.boolean().optional() }).strict(),
-    downloadSchema,
-    iconSchema
+    z.object({ type: z.literal('navigate'), path: z.string().min(1) }).strict(),
+    downloadSchema
 ]);
 
 export type RequestCommand = z.output<typeof requestSchema>;
@@ -154,6 +114,4 @@ export const responseSchema = z.union([z.json(), z.instanceof(Blob)]);
 
 export type ViewData = z.output<typeof responseSchema>;
 
-export type ViewReply =
-    | { id: number; ok: true; data: ViewData }
-    | { id: number; ok: false; error: string; status?: number; notified?: boolean };
+export type ViewReply = { id: number; ok: true; data: ViewData } | { id: number; ok: false; error: string };

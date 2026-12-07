@@ -83,18 +83,10 @@ it('loads gallery images concurrently with Solution-owned icons', async () => {
     );
 
     const requests: { id: number; path: string }[] = [];
-    const hostIcons: unknown[] = [];
 
     // Hold image responses until every request is in flight.
     runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
         const command = commandSchema.parse(event.data);
-
-        if (command.type === 'icon') {
-            hostIcons.push(command);
-            runtime.send({ id: command.id, ok: false, error: 'No icons in this test' });
-
-            return;
-        }
 
         if (command.type !== 'request') return;
         requests.push(command);
@@ -113,7 +105,6 @@ it('loads gallery images concurrently with Solution-owned icons', async () => {
         // Assert
         await vi.waitFor(() => expect(runtime.mount.querySelectorAll('img')).toHaveLength(12), { timeout: 10_000 });
         await vi.waitFor(() => expect(runtime.mount.querySelector('svg.lucide-search')).not.toBeNull());
-        expect(hostIcons).toEqual([]);
         expect(runtime.mount.textContent).not.toContain('Photo unavailable');
     } finally {
         runtime.close();
@@ -194,7 +185,7 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
         if (command.method === 'POST') {
             writes++;
             if (writes === 1) {
-                runtime.send({ id: command.id, ok: false, error: 'Write unavailable', notified: true });
+                runtime.send({ id: command.id, ok: false, error: 'Write unavailable' });
             } else {
                 version++;
                 runtime.send({ id: command.id, ok: true, data: null });
