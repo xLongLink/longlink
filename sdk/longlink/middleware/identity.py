@@ -44,11 +44,11 @@ class IdentityMiddleware:
 
             # Invalid assertions remain anonymous until the route's identity policy is enforced.
             except jwt.PyJWTError:
-                user = None
+                pass
 
         # Local profiles come from the SDK frontend, never from production credentials.
         development_cookie = request.cookies.get("longlink-development-user") if self.mode == "development" else None
-        if signed_access is None and user is None and development_cookie is not None:
+        if signed_access is None and development_cookie is not None:
             try:
                 development_identity = identity.DevelopmentIdentity.model_validate_json(unquote(development_cookie))
             except ValidationError:
