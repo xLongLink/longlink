@@ -1161,6 +1161,41 @@ it('keeps the host modal active until the last nested dialog closes', async () =
     }
 });
 
+it('preserves background geometry during fullscreen promotion and restores normal layout on close', async () => {
+    // Arrange
+    const runtime = await initializeRuntime(`export default function View() {
+        return <><Text>Tenancies</Text><Dialog title="New tenancy" defaultOpen /></>;
+    }`);
+
+    try {
+        await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).not.toBeNull());
+        const view = runtime.mount.firstElementChild;
+        const dialog = document.querySelector('[role="dialog"]');
+
+        // Act
+        await act(async () =>
+            runtime.channel.port2.postMessage({ type: 'modal-layout', bounds: { x: 280, y: -160, width: 1040 } })
+        );
+
+        // Assert
+        await vi.waitFor(() => expect(runtime.mount.style.width).toBe('1040px'));
+        expect(runtime.mount.style.left).toBe('280px');
+        expect(runtime.mount.style.top).toBe('-160px');
+        expect(runtime.mount.style.transform).toBe('');
+        expect(runtime.mount.contains(dialog)).toBe(false);
+        expect(runtime.mount.firstElementChild).toBe(view);
+
+        await act(async () => runtime.channel.port2.postMessage({ type: 'modal-layout', bounds: null }));
+        await vi.waitFor(() => expect(runtime.mount.style.width).toBe(''));
+        expect(runtime.mount.style.left).toBe('');
+        expect(runtime.mount.style.top).toBe('');
+        expect(runtime.mount.style.position).toBe('');
+        expect(runtime.mount.firstElementChild).toBe(view);
+    } finally {
+        runtime.close();
+    }
+});
+
 it('keeps evaluation diagnostics bounded and inert in the same Solution View region', async () => {
     const failure = '<img src=x onerror=alert(1)>' + 'y'.repeat(1500);
     const runtime = await initializeRuntime(`throw new Error(${JSON.stringify(failure)});`);
