@@ -87,8 +87,12 @@ async def resolve(session: AsyncSession, organization_id: UUID, connection_id: U
         return None
 
     # Never search other organizations or try unrelated credentials.
-    connection = await session.get(RegistryConnection, connection_id, populate_existing=True)
-    if connection is None or connection.organization_id != organization_id:
+    connection = await session.scalar(
+        select(RegistryConnection)
+        .where(col(RegistryConnection.id) == connection_id, col(RegistryConnection.organization_id) == organization_id)
+        .execution_options(populate_existing=True)
+    )
+    if connection is None:
         raise HTTPException(status_code=404, detail="Registry connection not found")
     if connection.host != image.registry:
         raise HTTPException(status_code=422, detail="Registry connection does not match the image host")

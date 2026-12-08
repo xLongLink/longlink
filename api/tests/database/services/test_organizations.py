@@ -8,6 +8,7 @@ from src.models.metadata import LongLinkMetadata
 from src.models.statuses import Status
 from longlink.permissions import Catalog
 from src.database.session import session_scope
+from src.models.solutions import SolutionCreate
 from src.database.services import solutions, invitations, organizations
 from src.models.operations import OperationKind
 from src.models.pagination import Pagination
@@ -222,14 +223,13 @@ async def test_soft_delete_tombstones_solutions_and_retains_memberships(users: t
     owner, member = users[0], users[1]
     organization = await create_organization(owner)
     metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))
+    payload = SolutionCreate(name="Dashboard", image=metadata.image)
     async with session_scope() as session:
         solution = await solutions.create(
             session,
             organization.id,
+            payload,
             metadata,
-            name="Dashboard",
-            description=None,
-            envs={},
             # Attribute the child Solution to the Organization owner.
             user_id=owner.id,
         )

@@ -18,6 +18,7 @@ from sqlalchemy.engine import URL
 from src.models.metadata import LongLinkMetadata
 from longlink.permissions import Catalog
 from src.database.session import session_scope
+from src.models.solutions import SolutionCreate
 from src.database.services import solutions, organizations
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
@@ -40,12 +41,11 @@ async def test_create_grants_write_access_only_to_organization_administrators(
     await add_member(user=member, organization=organization, role=member_role)
     await create_organization(member)
     metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))
+    payload = SolutionCreate(name="Dashboard", image=metadata.image)
 
     # Act
     async with session_scope() as session:
-        solution = await solutions.create(
-            session, organization.id, metadata=metadata, name="Dashboard", description=None, envs={}, user_id=administrator.id
-        )
+        solution = await solutions.create(session, organization.id, payload, metadata=metadata, user_id=administrator.id)
         await session.commit()
 
     # Assert
@@ -70,15 +70,14 @@ async def test_create_rejects_tombstoned_organization(users: tuple[User, User, U
 
     # Act and assert
     metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))
+    payload = SolutionCreate(name="Dashboard", image=metadata.image)
     async with session_scope() as session:
         with pytest.raises(HTTPException, match="409: Organization is not available"):
             await solutions.create(
                 session,
                 organization.id,
+                payload,
                 metadata=metadata,
-                name="Dashboard",
-                description=None,
-                envs={},
                 # The authenticated owner supplies audit attribution.
                 user_id=owner.id,
             )
@@ -95,15 +94,14 @@ async def test_create_rejects_missing_organization() -> None:
 
     # Act and assert
     metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))
+    payload = SolutionCreate(name="Dashboard", image=metadata.image)
     async with session_scope() as session:
         with pytest.raises(HTTPException, match="404: Organization not found"):
             await solutions.create(
                 session,
                 uuid4(),
+                payload,
                 metadata=metadata,
-                name="Dashboard",
-                description=None,
-                envs={},
                 # An unrelated identity must not gain creation access.
                 user_id=uuid4(),
             )
@@ -132,22 +130,20 @@ async def test_create_refreshes_cached_maintainer_access_before_authorizing(user
 
         # Act and assert the demoted maintainer cannot create a Solution, while the owner still can.
         metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))
+        payload = SolutionCreate(name="Blocked dashboard", image=metadata.image)
         with pytest.raises(HTTPException, match="403: Permission required"):
             await solutions.create(
                 session,
                 organization.id,
+                payload,
                 metadata=metadata,
-                name="Blocked dashboard",
-                description=None,
-                envs={},
                 # Maintenance access cannot bypass Organization creation policy.
                 user_id=maintainer.id,
             )
 
         # An authorized creator can proceed after the rejected command.
-        solution = await solutions.create(
-            session, organization.id, metadata=metadata, name="Owner dashboard", description=None, envs={}, user_id=owner.id
-        )
+        payload = SolutionCreate(name="Owner dashboard", image=metadata.image)
+        solution = await solutions.create(session, organization.id, payload, metadata=metadata, user_id=owner.id)
         await session.commit()
 
     assert solution.organization_id == organization.id

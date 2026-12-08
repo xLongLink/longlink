@@ -115,10 +115,8 @@ async def reconcile(operation: Operation) -> None:
             if allocation is not None:
                 for name, value in allocation.model_dump().items():
                     setattr(current, name, value)
-            if current.provisioned_at is None:
-                current.provisioned_at = datetime.now(UTC)
-                current.status = Status.running
-            elif allocation is not None:
+            if current.provisioned_at is None or allocation is not None:
+                current.provisioned_at = current.provisioned_at or datetime.now(UTC)
                 current.status = Status.running
             await session.commit()
 

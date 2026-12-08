@@ -60,7 +60,12 @@ async def accept(session: AsyncSession, user: User, invitation_id: UUID) -> None
     """Admit the user to an Organization through one unexpired invitation."""
 
     # Resolve the recipient's grant without taking its lock before the Organization admission lock.
-    pending_invitation = await session.get(OrganizationInvitation, invitation_id)
+    result = await session.execute(
+        select(col(OrganizationInvitation.email), col(OrganizationInvitation.organization_id)).where(
+            col(OrganizationInvitation.id) == invitation_id
+        )
+    )
+    pending_invitation = result.one_or_none()
     if pending_invitation is None or pending_invitation.email != user.email:
         raise HTTPException(status_code=404, detail="Invitation not found")
 

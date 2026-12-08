@@ -115,17 +115,17 @@ async def _claim(session: AsyncSession, organization_id: UUID) -> Lease | None:
 
     # The Organization UUID reserves one lease slot for exclusive database transitions.
     now = datetime.now(UTC)
-    await session.execute(
-        delete(OrganizationActivity).where(
-            col(OrganizationActivity.organization_id) == organization_id, col(OrganizationActivity.expires_at) <= now
-        )
-    )
-    if await session.get(OrganizationActivity, organization_id) is not None:
+    row = await session.get(OrganizationActivity, organization_id, populate_existing=True)
+    if row is not None and row.expires_at > now:
         return None
 
-    # Reserve the transition after removing expired activity.
-    row = OrganizationActivity(organization_id=organization_id, expires_at=now.replace(microsecond=0) + TRANSITION_LEASE_DURATION)
-    session.add(row)
+    # Reserve the transition by inserting or renewing expired activity.
+    expires_at = now.replace(microsecond=0) + TRANSITION_LEASE_DURATION
+    if row is None:
+        row = OrganizationActivity(organization_id=organization_id, expires_at=expires_at)
+        session.add(row)
+    else:
+        row.expires_at = expires_at
     await session.flush()
     return Lease(organization_id, row.expires_at)
 

@@ -20,10 +20,8 @@ async def create_solution(session: auth.Session, payload: SolutionCreate, member
     await solutions.create(
         session,
         membership.organization_id,
+        payload,
         metadata=metadata,
-        name=payload.name,
-        description=payload.description,
-        envs=payload.envs,
         user_id=membership.user_id,
         # Retain the credential that successfully resolved this image.
         registry_connection_id=connection_id,

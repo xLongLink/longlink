@@ -59,6 +59,40 @@ async def test_owned_rejects_missing_row() -> None:
     assert result is False
 
 
+@pytest.mark.parametrize("expired", [False, True], ids=["active-owner", "expired-owner"])
+async def test_claim_preserves_active_ownership_and_fences_expired_owner(users: tuple[User, User, User], expired: bool) -> None:
+    """Replace only expired ownership and reject the previous worker's fencing token."""
+
+    # Arrange
+    organization = await create_organization(users[0])
+    expires_at = datetime.now(UTC).replace(microsecond=0) + timedelta(seconds=-1 if expired else 300)
+    activity = OrganizationActivity(organization_id=organization.id, expires_at=expires_at)
+    previous = databases.Lease(organization_id=organization.id, expires_at=expires_at)
+    async with session_scope() as session:
+        session.add(activity)
+        await session.commit()
+
+    # Act
+    async with session_scope() as session:
+        await organizations.lock_row(session, organization.id)
+        lease = await databases._claim(session, organization.id)
+        await session.commit()
+
+    # Assert
+    async with session_scope() as session:
+        persisted = await session.get(OrganizationActivity, organization.id)
+        assert persisted is not None
+        if expired:
+            assert lease is not None
+            assert persisted.expires_at > expires_at
+            assert await lease.owned(session)
+            assert not await previous.owned(session)
+        else:
+            assert lease is None
+            assert persisted.expires_at == expires_at
+            assert await previous.owned(session)
+
+
 @pytest.mark.usefixtures("database_runtime")
 @pytest.mark.parametrize("status", [Status.creating, Status.running])
 async def test_prepare_verifies_readiness_before_opening_postgres(
