@@ -70,6 +70,16 @@ export function JsxView({
         const element = frame.current;
 
         if (!modalOpen || !element) return;
+        const container = element.parentElement;
+        if (!container) return;
+
+        const updateLayout = () => {
+            const { x, y, width } = container.getBoundingClientRect();
+            appearancePort.current?.postMessage({ type: 'modal-layout', bounds: { x, y, width } });
+        };
+
+        updateLayout();
+        window.addEventListener('resize', updateLayout);
         element.showPopover();
         const siblings = new Map<HTMLElement, boolean>();
 
@@ -96,6 +106,8 @@ export function JsxView({
         }
 
         return () => {
+            window.removeEventListener('resize', updateLayout);
+            appearancePort.current?.postMessage({ type: 'modal-layout', bounds: null });
             if (element.matches(':popover-open')) element.hidePopover();
 
             for (const [sibling, inert] of siblings) sibling.inert = inert;

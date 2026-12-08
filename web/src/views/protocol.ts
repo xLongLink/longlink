@@ -7,6 +7,15 @@ export const appearanceMessageSchema = z
 
 export type AppearanceMessage = z.output<typeof appearanceMessageSchema>;
 
+export const modalLayoutSchema = z
+    .object({
+        type: z.literal('modal-layout'),
+        bounds: z.object({ x: z.number(), y: z.number(), width: z.number().nonnegative() }).strict().nullable()
+    })
+    .strict();
+
+export type ModalLayoutMessage = z.output<typeof modalLayoutSchema>;
+
 export const menuSelectionSchema = z
     .object({
         type: z.literal('menu'),

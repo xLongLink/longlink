@@ -842,6 +842,12 @@ describe('SolutionPage', () => {
 
                 if (!frame) throw new Error('Missing isolated frame');
                 const parent = frame.parentElement;
+                if (!parent) throw new Error('Missing frame container');
+                const bounds = vi
+                    .spyOn(parent, 'getBoundingClientRect')
+                    .mockReturnValue(new DOMRect(280, -160, 1040, 1600));
+                const layout = vi.fn();
+                port.onmessage = (event) => layout(event.data);
                 const frameDocument = frame.contentDocument;
                 const frameWindow = frame.contentWindow;
                 const source = frame.srcdoc;
@@ -863,6 +869,20 @@ describe('SolutionPage', () => {
                 expect(frame.contentDocument).toBe(frameDocument);
                 expect(frame.contentWindow).toBe(frameWindow);
                 expect(frame.srcdoc).toBe(source);
+                await vi.waitFor(() =>
+                    expect(layout).toHaveBeenCalledWith({
+                        type: 'modal-layout',
+                        bounds: { x: 280, y: -160, width: 1040 }
+                    })
+                );
+                bounds.mockReturnValue(new DOMRect(240, -160, 800, 1600));
+                window.dispatchEvent(new Event('resize'));
+                await vi.waitFor(() =>
+                    expect(layout).toHaveBeenCalledWith({
+                        type: 'modal-layout',
+                        bounds: { x: 240, y: -160, width: 800 }
+                    })
+                );
 
                 // Closing the sandbox modal must not restart the View or leave host scrolling disabled.
                 await act(async () => port.postMessage({ type: 'modal', open: false }));
@@ -879,6 +899,7 @@ describe('SolutionPage', () => {
                 expect(sibling.inert).toBe(initialInert);
                 expect(html.scrollTop).toBe(320);
                 expect(html.scrollLeft).toBe(24);
+                await vi.waitFor(() => expect(layout).toHaveBeenCalledWith({ type: 'modal-layout', bounds: null }));
 
                 // A second opening followed by route teardown must release the same document ownership.
                 await act(async () => port.postMessage({ type: 'modal', open: true }));

@@ -36,6 +36,8 @@ import {
     urlSelectionSchema,
     urlStateSchema,
     type UrlStateMessage,
+    modalLayoutSchema,
+    type ModalLayoutMessage,
     type AppearanceMessage
 } from './protocol';
 import '../theme.css';
@@ -232,9 +234,24 @@ function initialize(event: MessageEvent<unknown>): void {
         port.postMessage({ type: 'navigate', path });
     }
 
-    port.onmessage = (reply: MessageEvent<ViewReply | AppearanceMessage | MenuNavigationMessage | UrlStateMessage>) => {
+    port.onmessage = (
+        reply: MessageEvent<
+            ViewReply | AppearanceMessage | MenuNavigationMessage | UrlStateMessage | ModalLayoutMessage
+        >
+    ) => {
         // Appearance updates are separate from replies to pending Solution operations.
         if ('type' in reply.data) {
+            if (reply.data.type === 'modal-layout') {
+                const layout = modalLayoutSchema.safeParse(reply.data);
+                if (layout.success) {
+                    const bounds = layout.data.bounds;
+                    mount.style.position = bounds ? 'relative' : '';
+                    mount.style.left = bounds ? `${bounds.x}px` : '';
+                    mount.style.top = bounds ? `${bounds.y}px` : '';
+                    mount.style.width = bounds ? `${bounds.width}px` : '';
+                }
+                return;
+            }
             if (reply.data.type === 'menu') {
                 const navigation = menuNavigationSchema.safeParse(reply.data);
                 if (navigation.success) {
