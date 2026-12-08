@@ -3,9 +3,7 @@ import base64
 from uuid import UUID
 from typing import cast
 from fastapi import HTTPException
-from sqlmodel import col
 from src.utils import images
-from sqlalchemy import select
 from kr8s.asyncio import Api
 from src.kubernetes import namespace
 from src.models.types import Image
@@ -57,8 +55,7 @@ async def synchronize(api: Api, organization_id: UUID) -> None:
     # Never let an older deployment overwrite a newly rotated registry credential.
     async with session_scope() as session:
         await registries.lock(session, organization_id)
-        result = await session.scalars(select(RegistryConnection).where(col(RegistryConnection.organization_id) == organization_id))
-        connections = result.all()
+        connections = await registries.credentials(session, organization_id)
         compute_namespace = namespace.compute(organization_id)
 
         # Shared connection names let retained Knative revisions use rotated credentials.

@@ -9,7 +9,7 @@ from collections.abc import Mapping, Sequence
 from src.models.roles import OrganizationRoles
 from src.database.types import attr
 from src.models.metadata import LongLinkMetadata
-from src.models.solutions import validate_environment_variables
+from src.models.solutions import SolutionCreate, validate_environment_variables
 from src.database.services import operations, registries, organizations
 from src.models.operations import OperationKind
 from src.models.pagination import Pagination
@@ -64,11 +64,9 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
 async def create(
     session: AsyncSession,
     organization_id: UUID,
+    payload: SolutionCreate,
     metadata: LongLinkMetadata,
     *,
-    name: str,
-    description: str | None,
-    envs: dict[str, str],
     user_id: UUID,
     # Private images retain their Organization-owned registry connection.
     registry_connection_id: UUID | None = None,
@@ -100,7 +98,7 @@ async def create(
         )
 
     # Persist the Solution with its UUID identity independently of its display name.
-    solution = Solution(organization_id=organization_id, name=name, description=description, secrets={})
+    solution = Solution(organization_id=organization_id, name=payload.name, description=payload.description, secrets={})
     session.add(solution)
     await session.flush()
 
@@ -118,7 +116,7 @@ async def create(
         session.add(access)
 
     # Creation uses the same immutable release boundary as subsequent updates.
-    await deploy(session, solution, user_id, metadata, envs, registry_connection_id=registry_connection_id)
+    await deploy(session, solution, user_id, metadata, payload.envs, registry_connection_id=registry_connection_id)
 
     return solution
 
@@ -177,8 +175,7 @@ async def deploy(
         raise HTTPException(status_code=422, detail="Rebuild the Solution with build-time permission metadata before deploying")
 
     # Validate the registry connection under the caller's Organization lock.
-    if registry_connection_id is not None:
-        await registries.resolve(session, solution.organization_id, registry_connection_id, metadata.image)
+    await registries.resolve(session, solution.organization_id, registry_connection_id, metadata.image)
 
     # Validate the complete environment, including unchanged variables.
     environment = dict(envs)

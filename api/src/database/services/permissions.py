@@ -115,7 +115,8 @@ async def update_member(session: AsyncSession, solution: Solution, member_id: UU
             role=payload.role, user_id=member_id, solution_id=solution.id, organization_id=solution.organization_id
         )
         session.add(access)
-    access.role = payload.role
+    else:
+        access.role = payload.role
 
 
 async def runtime_role(session: AsyncSession, solution: Solution, user_id: UUID) -> tuple[permissions.Catalog, str]:

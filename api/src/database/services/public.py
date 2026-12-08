@@ -50,8 +50,8 @@ async def fetch(session: AsyncSession, pagination: Pagination) -> tuple[Sequence
         query.order_by(col(Solution.created_at).desc(), col(Solution.id).desc()).offset(pagination.offset).limit(pagination.page_size)
     )
     result = await session.scalars(statement)
-    total = await session.scalar(select(func.count()).select_from(query.subquery()))
-    return result.all(), total or 0
+    count_result = await session.execute(select(func.count()).select_from(query.subquery()))
+    return result.all(), count_result.scalar_one()
 
 
 async def detail(session: AsyncSession, solution_id: UUID) -> Solution:

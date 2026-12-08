@@ -66,7 +66,6 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
         .limit(pagination.page_size)
     )
     result = await session.execute(statement)
-    operations = result.all()
 
     # Enrich operation data while leaving response validation to the route.
     items: list[dict[str, object]] = [
@@ -81,7 +80,7 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
             # Completion remains absent while work is pending or leased.
             "finished_at": operation.finished_at,
         }
-        for operation, resource_name in operations
+        for operation, resource_name in result
     ]
 
     # Count matches before pagination using the same search filters.
@@ -186,14 +185,14 @@ async def complete(session: AsyncSession, operation: Operation) -> bool:
         return True
 
     # Resolve revision ownership without decrypting its unused runtime environments.
-    revision = await session.get(Revision, operation.target_id, options=(defer(attr(Revision.envs)),))
-    if revision is None:
+    solution_id = await session.scalar(select(col(Revision.solution_id)).where(col(Revision.id) == operation.target_id))
+    if solution_id is None:
         return True
 
     # Refresh the desired relation under the existing lock, including any state cached before a commit.
     solution = await session.get(
         Solution,
-        revision.solution_id,
+        solution_id,
         options=(
             defer(attr(Solution.secrets)),
             selectinload(attr(Solution.desired_revision)).load_only(attr(Revision.failed), raiseload=True),
@@ -273,7 +272,19 @@ async def fail(session: AsyncSession, operation: Operation, reason: str) -> bool
         return True
 
     # Load observed revision state and audit fields without decrypting runtime environments.
-    revision = await session.get(Revision, operation.target_id, options=(defer(attr(Revision.envs)),))
+    revision = await session.get(
+        Revision,
+        operation.target_id,
+        options=(
+            load_only(
+                attr(Revision.id),
+                attr(Revision.solution_id),
+                attr(Revision.deployed_at),
+                attr(Revision.deleted_at),
+                attr(Revision.deleted_id),
+            ),
+        ),
+    )
     if revision is None:
         return True
     if revision.deployed_at is None:

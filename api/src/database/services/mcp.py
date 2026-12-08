@@ -96,15 +96,7 @@ async def _permitted_solution(session: AsyncSession, user: User, solution_id: UU
         select(Solution)
         .join(Organization, col(Organization.id) == col(Solution.organization_id))
         .join(UserOrganization, col(UserOrganization.organization_id) == col(Organization.id))
-        .options(
-            load_only(
-                attr(Solution.id),
-                attr(Solution.name),
-                attr(Solution.deleted_at),
-                attr(Solution.organization_id),
-                attr(Solution.deployed_revision_id),
-            )
-        )
+        .options(load_only(attr(Solution.id), attr(Solution.name), attr(Solution.deployed_revision_id)))
         .where(
             col(Solution.id) == solution_id,
             col(Solution.deleted_at).is_(None),

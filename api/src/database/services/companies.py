@@ -24,11 +24,11 @@ async def fetch(session: AsyncSession, pagination: Pagination, query: str | None
         )
 
     # Count before applying deterministic pagination.
-    total = await session.scalar(select(func.count()).select_from(statement.subquery()))
+    count_result = await session.execute(select(func.count()).select_from(statement.subquery()))
     result = await session.scalars(
         statement.order_by(func.lower(col(CompanyDB.name)), col(CompanyDB.id)).offset(pagination.offset).limit(pagination.page_size)
     )
-    return result.all(), total or 0
+    return result.all(), count_result.scalar_one()
 
 
 async def detail(session: AsyncSession, slug: str) -> CompanyDB:
@@ -48,10 +48,9 @@ async def detail(session: AsyncSession, slug: str) -> CompanyDB:
     matches = result.all()
     if len(matches) > 1:
         raise HTTPException(status_code=409, detail="Company UID is ambiguous; use a company slug or EHRA ID")
-    company = matches[0] if matches else None
-    if company is None:
+    if not matches:
         raise HTTPException(status_code=404, detail="Company not found")
-    return company
+    return matches[0]
 
 
 async def logo(session: AsyncSession, slug: str) -> bytes:
