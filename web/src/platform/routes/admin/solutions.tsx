@@ -33,6 +33,7 @@ type SolutionResponse = z.infer<typeof zSolutionResponse>;
 
 /** Lists Solutions and manages administrator metadata and deletion dialogs. */
 export default function Solutions() {
+    const confirm = useConfirm();
     const { search, pagination, suffix, setSearch, setPagination } = useFilters();
     // Keep search logic page-local so each page stays self-contained, like Views.
     const input = useRef<HTMLInputElement>(null);
@@ -61,7 +62,6 @@ export default function Solutions() {
             )}
         </Stack>
     );
-    const confirmation = useConfirm();
 
     const [solutions, invalidate] = useApi(`/api/v1/solutions${suffix}`, zPageSolutionResponse);
 
@@ -176,7 +176,7 @@ export default function Solutions() {
                             variant="destructive"
                             onClick={() => {
                                 selectMetadata(null);
-                                confirmation.show({
+                                confirm({
                                     title: 'Delete solution',
                                     description: `Delete solution ${metadata.name}?`,
                                     actionLabel: 'Delete',
@@ -225,7 +225,6 @@ export default function Solutions() {
                     </Stack>
                 </Dialog>
             )}
-            {confirmation.element}
         </Stack>
     );
 }

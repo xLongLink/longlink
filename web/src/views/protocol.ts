@@ -47,7 +47,7 @@ export const urlStateSchema = z
 export type UrlStateMessage = z.output<typeof urlStateSchema>;
 
 // Allow the Platform's 120-second Solution proxy timeout to finish, including cold starts.
-export const REQUEST_TIMEOUT = 130_000;
+export { REQUEST_TIMEOUT } from './pending';
 
 export const parametersSchema = z.record(z.string(), z.string());
 
@@ -61,18 +61,13 @@ export const requestSchema = z
         id: z.number().int().nonnegative(),
         path: z.string().min(1),
         method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']),
-        json: z.json().optional(),
         form: z.array(z.tuple([z.string(), z.union([z.string(), z.instanceof(Blob)])])).optional(),
         binary: z.boolean().optional()
     })
     .strict()
     .superRefine((command, context) => {
         // Apply body admission rules at both ends of the request bridge.
-        if (command.json !== undefined && command.form !== undefined) {
-            context.addIssue({ code: 'custom', path: ['form'], message: 'Choose JSON or form data' });
-        }
-
-        if (command.method === 'GET' && (command.json !== undefined || command.form !== undefined)) {
+        if (command.method === 'GET' && command.form !== undefined) {
             context.addIssue({ code: 'custom', path: ['method'], message: 'GET requests cannot send a body' });
         }
     });

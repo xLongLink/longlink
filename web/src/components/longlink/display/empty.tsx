@@ -9,14 +9,11 @@ export function Empty({
     description,
     children
 }: {
-    icon?: IconName | `https://${string}` | `http://${string}` | `/${string}`;
+    icon?: IconName;
     title: ReactNode;
     description?: ReactNode;
     children?: ReactNode;
 }) {
-    // URL sources render as images; other values are Lucide icon names.
-    const isImage = icon !== undefined && /^(https?:\/\/|\/)/.test(icon);
-
     return (
         <div
             data-slot="empty"
@@ -29,11 +26,7 @@ export function Empty({
                         className="mb-2 flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground"
                         aria-hidden="true"
                     >
-                        {isImage ? (
-                            <img src={icon} alt="" className="size-4 object-contain" />
-                        ) : (
-                            <Icon icon={icon as IconName} size="sm" />
-                        )}
+                        <Icon icon={icon} size="sm" />
                     </div>
                 )}
                 <div data-slot="empty-title" className="text-base font-medium tracking-tight">

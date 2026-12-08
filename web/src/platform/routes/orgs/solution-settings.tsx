@@ -39,6 +39,7 @@ type SolutionAction =
 
 /** Owns settings actions and their dialogs while the settings section is active. */
 export default function SolutionSettings({ membership }: { membership: OrganizationContext }) {
+    const confirm = useConfirm();
     const [solutions, invalidateSolutions] = useOrganizationSolutions(membership.organization.id);
     // Derive Solution actions from the same membership that supplies organization-scoped resources.
     const { organization, tags, role } = membership;
@@ -46,7 +47,6 @@ export default function SolutionSettings({ membership }: { membership: Organizat
     const canAdminister = permissions.canAdminister(role);
 
     const [selected, setSelected, closeSelected] = useSelection<SolutionAction>();
-    const confirmation = useConfirm();
     const base = `/api/v1/organizations/${organization.id}`;
 
     function openCreate() {
@@ -155,7 +155,7 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem
                                                     onClick={() =>
-                                                        confirmation.show({
+                                                        confirm({
                                                             title: 'Delete solution',
                                                             description: `Delete solution ${row.name}?`,
                                                             actionLabel: 'Delete',
@@ -221,7 +221,6 @@ export default function SolutionSettings({ membership }: { membership: Organizat
             {selected?.kind === 'logs' && <SolutionLogsDialog solutionId={selected.id} onClose={closeSelected} />}
             {/* Offer direct MCP connection details and the selected Solution's credential-free package. */}
             {selected?.kind === 'mcp' && <SolutionMcpDialog solutionId={selected.id} onClose={closeSelected} />}
-            {confirmation.element}
         </>
     );
 }

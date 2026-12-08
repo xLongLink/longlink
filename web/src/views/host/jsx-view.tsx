@@ -1,4 +1,3 @@
-import { ApiError } from '@/lib/api';
 import * as host from '@/views/host';
 import { useApiError } from '@/lib/errors';
 import type { Appearance } from '@/lib/appearance';
@@ -8,9 +7,9 @@ import { useLocation, useNavigate } from 'react-router';
 import { useScrollLock } from '@base-ui/utils/useScrollLock';
 import { PageError, PageLoading } from '@/components/ui/utils';
 import { AppearanceContext } from '@/lib/hooks/use-appearance';
+import { requestUrl, resolveScopedNavigationUrl } from '@/lib/url';
 import { commandSchema, moduleRequestSchema } from '@/views/protocol';
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { requestUrl, resolveExternalUrl, resolveScopedNavigationUrl } from '@/lib/url';
 
 const BOOTSTRAP_TIMEOUT_MS = 10_000;
 
@@ -291,16 +290,6 @@ export function JsxView({
 
             if (command.type === 'navigate') {
                 try {
-                    // Open web destinations only during user activation, without exposing the host to the new page.
-                    const externalUrl = resolveExternalUrl(window.location.origin, command.path);
-
-                    if (externalUrl) {
-                        if (navigator.userActivation.isActive)
-                            window.open(externalUrl, '_blank', 'noopener,noreferrer');
-
-                        return;
-                    }
-
                     // Keep relative navigation scoped to the current Solution.
                     const destination = resolveScopedNavigationUrl(navigationBaseUrl, command.path);
 
@@ -331,8 +320,8 @@ export function JsxView({
 
                 if (controller.signal.aborted) return;
 
-                reportError(new ApiError(failure.error, failure.status ?? 0));
-                channel.port1.postMessage({ id: command.id, ok: false, error: failure.error });
+                reportError(failure);
+                channel.port1.postMessage({ id: command.id, ok: false, error: failure.message });
             } finally {
                 pending.delete(command.id);
             }

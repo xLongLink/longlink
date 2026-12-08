@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AppearanceProvider } from '@/components/appearance';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ConfirmationProvider } from '@/components/longlink/action/confirmation';
 
 /** Renders a component through real theme, routing, and query providers without browser automation. */
 export function renderStatic(
@@ -22,7 +23,9 @@ export function renderStatic(
             <MemoryRouter initialEntries={[path]}>
                 <AppearanceProvider preference={{ theme: 'dark' }}>
                     <div data-theme-scope="stone" data-theme="dark">
-                        <QueryClientProvider client={client}>{children}</QueryClientProvider>
+                        <QueryClientProvider client={client}>
+                            <ConfirmationProvider>{children}</ConfirmationProvider>
+                        </QueryClientProvider>
                     </div>
                 </AppearanceProvider>
             </MemoryRouter>
@@ -56,7 +59,9 @@ export async function withMounted(
                 <MemoryRouter initialEntries={[path]}>
                     <AppearanceProvider preference={{ theme: 'dark' }}>
                         <div data-theme-scope="stone" data-theme="dark">
-                            <QueryClientProvider client={client}>{children}</QueryClientProvider>
+                            <QueryClientProvider client={client}>
+                                <ConfirmationProvider>{children}</ConfirmationProvider>
+                            </QueryClientProvider>
                         </div>
                     </AppearanceProvider>
                 </MemoryRouter>

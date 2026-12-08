@@ -130,11 +130,12 @@ export const ChartLegend: typeof import('./charts').ChartLegend = (props) => (
         <LazyChartLegend {...props} />
     </Family>
 );
-export const Map: typeof import('./maps').Map = (props) => (
+const ViewMap: typeof import('./maps').Map = (props) => (
     <Family name="map">
         <LazyMap {...props} />
     </Family>
 );
+export { ViewMap as Map };
 export const StreetMap: typeof import('./maps').StreetMap = (props) => (
     <Family name="map">
         <LazyStreetMap {...props} />

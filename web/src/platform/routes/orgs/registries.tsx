@@ -13,9 +13,9 @@ import { Table, TableBody, TableRow, TableCell } from '@/components/longlink/dis
 
 /** Lists organization-owned registry connections without loading credentials. */
 export default function Registries({ base, canMaintain }: { base: string; canMaintain: boolean }) {
+    const confirm = useConfirm();
     const [connections, invalidate] = useApi(`${base}/registries`, schemas.zRegistryResponse.array());
     const [action, setAction, closeAction] = useSelection<symbol>();
-    const confirmation = useConfirm();
 
     // Retain the settings shell's 260px navigation and show dense, edge-to-edge rows.
     return (
@@ -46,7 +46,7 @@ export default function Registries({ base, canMaintain }: { base: string; canMai
                                             size="sm"
                                             variant="destructive"
                                             onClick={() =>
-                                                confirmation.show({
+                                                confirm({
                                                     title: 'Delete registry',
                                                     description: `Delete ${row.username} (${row.host})? Connections used by retained Solution revisions cannot be deleted.`,
                                                     actionLabel: 'Delete',
@@ -75,7 +75,6 @@ export default function Registries({ base, canMaintain }: { base: string; canMai
                 </Table>
             </Stack>
             {action && <RegistryForm base={base} onClose={closeAction} />}
-            {confirmation.element}
         </>
     );
 }

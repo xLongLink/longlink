@@ -1,7 +1,6 @@
-import ts from 'typescript';
 import path from 'node:path';
-import { defineConfig } from 'vite';
 import { createHash } from 'node:crypto';
+import { build, defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 
@@ -18,7 +17,18 @@ export default defineConfig({
                 const directory = path.resolve(import.meta.dirname, 'build/views');
 
                 const [bootstrap, shim, styles] = await Promise.all([
-                    readFile(path.resolve(import.meta.dirname, 'src/views/bootstrap.ts'), 'utf8'),
+                    build({
+                        configFile: false,
+                        publicDir: false,
+                        build: {
+                            write: false,
+                            lib: {
+                                entry: path.resolve(import.meta.dirname, 'src/views/bootstrap.ts'),
+                                formats: ['iife'],
+                                name: 'ViewBootstrap'
+                            }
+                        }
+                    }),
                     readFile(new URL(import.meta.resolve('es-module-shims')), 'utf8'),
                     readFile(path.join(directory, 'runtime.css'), 'utf8')
                 ]);
@@ -32,11 +42,13 @@ export default defineConfig({
                     modules[file] = createHash('sha256').update(bytes).digest('hex');
                 }
 
-                const compiled = ts
-                    .transpileModule(bootstrap, {
-                        compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext }
-                    })
-                    .outputText.replace(/export \{\};?\s*$/, '');
+                const result = Array.isArray(bootstrap) ? bootstrap[0] : bootstrap;
+                if (!result || !('output' in result)) {
+                    throw new Error('View bootstrap must produce a single bundle');
+                }
+                const chunk = result.output.find((output) => output.type === 'chunk');
+                if (!chunk) throw new Error('View bootstrap bundle is missing');
+                const compiled = chunk.code;
                 const script = `${compiled}\n${shim}`;
 
                 // The host verifies the same digest before executing Solution-owned assets in its sandbox.

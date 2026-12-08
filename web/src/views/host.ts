@@ -7,7 +7,7 @@ import { REQUEST_TIMEOUT, responseSchema, type ViewData, type RequestCommand, ty
 /** Loads a response without redirects within the request lifetime. */
 export async function load(
     url: string,
-    options: Pick<Options, 'headers' | 'method' | 'json' | 'body' | 'cache'> & { signal: AbortSignal }
+    options: Pick<Options, 'headers' | 'method' | 'body' | 'cache'> & { signal: AbortSignal }
 ): Promise<Response> {
     // Bound the complete response lifetime, including a server that stalls after sending headers.
     return await api(url, {
@@ -33,7 +33,6 @@ export async function request(base: string, command: RequestCommand, signal: Abo
     // Revalidate binary previews when files change without changing their URLs.
     const response = await load(url, {
         method: command.method,
-        json: command.json,
         body: form,
         cache: command.binary ? 'no-cache' : undefined,
         signal
@@ -75,25 +74,22 @@ export async function download(base: string, command: DownloadCommand, signal: A
     return null;
 }
 
-type RequestFailure = { error: string; status?: number };
-
 /** Exposes bounded client-facing errors without transport URLs, stack traces, or server failures. */
-export function requestError(cause: unknown): RequestFailure {
+export function requestError(cause: unknown): ApiError {
     // Backend client errors contain actionable validation and permission feedback.
     if (cause instanceof ApiError) {
-        return {
-            error:
-                cause.status < 500
-                    ? cause.message.slice(0, 1024)
-                    : 'The server could not complete the request. Please try again.',
-            status: cause.status
-        };
+        return new ApiError(
+            cause.status < 500
+                ? cause.message.slice(0, 1024)
+                : 'The server could not complete the request. Please try again.',
+            cause.status
+        );
     }
 
     // Explain supported transport failures without echoing arbitrary network diagnostics.
-    if (cause instanceof SyntaxError) return { error: 'The Solution returned an invalid JSON response.' };
+    if (cause instanceof SyntaxError) return new ApiError('The Solution returned an invalid JSON response.', 0);
 
-    if (cause instanceof Error && cause.name === 'TimeoutError') return { error: 'Solution request timed out.' };
+    if (cause instanceof Error && cause.name === 'TimeoutError') return new ApiError('Solution request timed out.', 0);
 
-    return { error: 'Solution request failed. Please try again.' };
+    return new ApiError('Solution request failed. Please try again.', 0);
 }

@@ -1745,17 +1745,13 @@
             "guidance": "Provide a title, optional icon and description, and action elements as children.",
             "keywords": ["empty list", "no results", "missing data"],
             "properties": [
-                {
-                    "name": "icon",
-                    "type": "IconName | URL string",
-                    "description": "Optional Lucide icon name or HTTP(S) or root-relative image URL."
-                },
+                { "name": "icon", "type": "IconName", "description": "Optional Lucide kebab-case icon name." },
                 { "name": "title", "type": "ReactNode", "description": "Empty-state title." },
                 { "name": "description", "type": "ReactNode", "description": "Optional empty-state description." },
                 { "name": "children", "type": "ReactNode", "description": "Optional actions below the description." }
             ],
             "source": "custom",
-            "justification": "Provides a fixed empty-state layout with icon names or image URLs and action children.",
+            "justification": "Provides a fixed empty-state layout with named icons and action children.",
             "reference": "https://ui.shadcn.com/docs/components/empty"
         },
         {
@@ -1922,7 +1918,7 @@
                 },
                 {
                     "name": "useConfirm()",
-                    "description": "Returns show(options), hide(), isOpen, and element; render element once in JSX. Options require title, actionLabel, and onAction: () => void | Promise<void>. Optional description, cancelLabel (default Cancel), and actionVariant: default | destructive (default default). Cancel receives initial focus; Escape cancels and backdrop clicks do not dismiss. Async actions show loading, prevent duplicate submissions, and close only after success. Failure keeps the dialog open for retry; scoped request errors are reported by the host, other errors appear inside the dialog. While pending, Cancel, Escape, show(), and hide() are ignored. Example: const confirmation = useConfirm(); const form = useForm('/api/variants'); confirmation.show({ title: 'Conferma variante A', cancelLabel: 'Annulla', actionLabel: 'Continua', onAction: async () => { await form.submit({ variant: 'A' }); } }); Render {confirmation.element} beside the trigger Button."
+                    "description": "Returns confirm: (options: ConfirmationOptions) => void. Call const confirm = useConfirm() at the top level, then confirm(options) from an action. The provider is mounted automatically per View or page; do not mount a provider or render an element. ConfirmationOptions requires title, actionLabel, and onAction: () => void | Promise<void>. Optional description, cancelLabel (default Cancel), and actionVariant: default | destructive (default default). Await scoped writes inside onAction; omit useForm onError when failure must keep the dialog open. Each provider owns one active dialog; further confirm calls are ignored while its action is pending. Cancel receives initial focus; focus returns to the trigger on close. Escape cancels and backdrop clicks do not dismiss. Async actions show loading, prevent duplicate submissions, and close only after success. Failure keeps the dialog open for retry; scoped request errors are reported by the host, other errors appear inside the dialog. While pending, Cancel and Escape are ignored."
                 }
             ],
             "source": "custom",
@@ -2764,8 +2760,8 @@
             "keywords": ["confirmation", "confirm", "continue cancel", "alert dialog"],
             "components": ["Hooks", "Button"],
             "steps": [
-                "Call useConfirm() at the top level and render its element once beside the trigger Button.",
-                "Call show({ title, actionLabel, cancelLabel, onAction }) from the trigger. Description is optional; use translated labels when needed.",
+                "Call const confirm = useConfirm() at the top level. The View or page mounts its provider automatically; do not mount a provider or render an element.",
+                "Call confirm({ title, actionLabel, cancelLabel, onAction }) from the trigger. Description is optional; use translated labels when needed.",
                 "Call useForm(path, options) at the top level, then await form.submit(values) inside onAction. Use form.submit() for an empty action or pass FormData directly. Successful actions dismiss automatically; failures stay open for retry."
             ]
         },

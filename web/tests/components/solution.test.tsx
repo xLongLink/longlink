@@ -625,6 +625,67 @@ describe('SolutionPage', () => {
         expect(runtimeResponse).toHaveBeenCalledTimes(2);
     });
 
+    it('keeps pending runtime requests alive across tab navigation without retaining the previous source', async () => {
+        // Arrange
+        const previousSource = pendingResponse();
+        const runtime = pendingResponse();
+        const assets: Request[] = [];
+        let previousRequest: Request | undefined;
+        const source = 'export default function Settings() { return null; }';
+        stubFetch(
+            (url, request) => {
+                if (url.endsWith('/views.json'))
+                    return manifestResponse([
+                        { path: 'home.jsx', route: '/home' },
+                        { path: 'settings.jsx', route: '/settings' }
+                    ]);
+                if (url.endsWith('/home.jsx')) {
+                    previousRequest = request;
+
+                    return previousSource.promise;
+                }
+
+                return sourceResponse(source);
+            },
+            async (_url, request) => {
+                assets.push(request);
+                const response = await runtime.promise;
+
+                return response.clone();
+            }
+        );
+        const output = await renderPage('/home');
+        await vi.waitFor(() => {
+            expect(previousRequest).toBeDefined();
+            expect(assets).toHaveLength(2);
+        });
+        const link = output.querySelector<HTMLAnchorElement>('a[href="/settings"]');
+
+        if (!link) throw new Error('Missing settings navigation');
+
+        // Act
+        await act(async () => link.click());
+        await vi.waitFor(() =>
+            expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/settings')
+        );
+
+        // Assert
+        expect(previousRequest?.signal.aborted).toBe(true);
+        expect(assets.every((request) => !request.signal.aborted)).toBe(true);
+        expect(assets).toHaveLength(2);
+        expect(output.querySelector('iframe')).toBeNull();
+        await act(async () => {
+            previousSource.resolve(sourceResponse('export default function Home() { return null; }'));
+            runtime.resolve(sourceResponse(''));
+        });
+        const { frame, session, transfer } = await observeView(output);
+        window.dispatchEvent(
+            new MessageEvent('message', { source: frame.contentWindow, origin: 'null', data: session })
+        );
+        expect(transfer.mock.calls[0]?.[0]).toMatchObject({ source, params: {} });
+        expect(assets).toHaveLength(2);
+    });
+
     it.each(['navigation', 'retry'])('recovers a failed runtime through %s', async (recovery) => {
         // Arrange
         let available = false;
@@ -680,8 +741,11 @@ describe('SolutionPage', () => {
             await act(async () => {});
             expect(output.querySelector('h1')?.textContent).toBe('Unable to load this view');
             expect(
-                mountedClient?.getQueryCache().find({ queryKey: ['view-runtime'], exact: false })?.state.status
-            ).toBe('error');
+                mountedClient
+                    ?.getQueryCache()
+                    .findAll({ queryKey: ['view-runtime'] })
+                    .some((query) => query.state.status === 'error')
+            ).toBe(true);
         });
         expect(output.querySelector('iframe')).toBeNull();
         const failedRuntimeRequests = runtimeResponse.mock.calls.length;

@@ -32,6 +32,7 @@ type OrganizationIdentity = z.infer<typeof zOrganizationIdentity>;
 
 /** Lists organizations and confirms administrator deletion. */
 export default function Organizations() {
+    const confirm = useConfirm();
     const { search, pagination, suffix, setSearch, setPagination } = useFilters();
     // Keep search logic page-local so each page stays self-contained, like Views.
     const input = useRef<HTMLInputElement>(null);
@@ -60,7 +61,6 @@ export default function Organizations() {
             )}
         </Stack>
     );
-    const confirmation = useConfirm();
 
     const [organizations, invalidate] = useApi(`/api/v1/organizations${suffix}`, zPageOrganizationIdentity);
 
@@ -149,7 +149,7 @@ export default function Organizations() {
                             variant="destructive"
                             onClick={() => {
                                 selectMetadata(null);
-                                confirmation.show({
+                                confirm({
                                     title: 'Delete organization',
                                     description: `Delete organization ${metadata.name}?`,
                                     actionLabel: 'Delete',
@@ -178,7 +178,6 @@ export default function Organizations() {
                     </Stack>
                 </Dialog>
             )}
-            {confirmation.element}
         </Stack>
     );
 }

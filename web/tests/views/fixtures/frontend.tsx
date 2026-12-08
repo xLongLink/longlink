@@ -20,6 +20,23 @@ const undefinedJson: ViewJson = { value: undefined };
 const invalidData: ViewData = new Date();
 // @ts-expect-error View responses cannot contain undefined values.
 const undefinedData: ViewData = { value: undefined };
+const chartRows = [{ month: 'January', total: 12 }];
+function ConfirmationExample() {
+    const confirm = useConfirm();
+    return (
+        <Button onClick={() => confirm({ title: 'Delete order?', actionLabel: 'Delete', onAction: async () => {} })}>
+            Delete
+        </Button>
+    );
+}
+const empty = <Empty title="No data" icon="folder-code" />;
+// @ts-expect-error Empty icons use the packaged icon catalog, not network images.
+const emptyImage = <Empty title="No data" icon="/images/empty.png" />;
+const chart = <LineChart data={chartRows} xKey="month" series={[{ key: 'total' }]} />;
+// @ts-expect-error Chart keys retain inferred row properties through lazy bindings.
+const chartKey = <LineChart data={chartRows} xKey="missing" series={[{ key: 'total' }]} />;
+// @ts-expect-error Chart series require numeric row properties.
+const chartSeries = <LineChart data={chartRows} xKey="month" series={[{ key: 'month' }]} />;
 const valid = (
     <>
         <Text tone="muted">
@@ -75,6 +92,9 @@ const fileTitle = <FileViewer src="/api/file" />;
 const timestampValue = <Timestamp value={{ invalid: true }} />;
 
 void [
+    ConfirmationExample,
+    empty,
+    emptyImage,
     image,
     count,
     invalidCount,
@@ -85,6 +105,9 @@ void [
     undefinedJson,
     invalidData,
     undefinedData,
+    chart,
+    chartKey,
+    chartSeries,
     valid,
     missingAlt,
     imageStyle,

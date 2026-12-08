@@ -13,6 +13,49 @@ afterEach(() => {
 });
 
 describe('Solution response loading', () => {
+    it.each([false, true])('sends explicit multipart data with populated=%s', async (populated) => {
+        // Arrange
+        let form: FormData | undefined;
+        let contentType: string | null = null;
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+            if (!(input instanceof Request)) throw new Error('Expected HTTP request');
+            contentType = input.headers.get('Content-Type');
+            form = await input.formData();
+            return new Response(null, { status: 204 });
+        });
+
+        // Act
+        await request(
+            'https://solution.example/',
+            {
+                type: 'request',
+                id: 0,
+                path: 'items',
+                method: 'POST',
+                form: populated
+                    ? [
+                          ['tag', 'first'],
+                          ['tag', 'second'],
+                          ['file', new Blob(['contents'])]
+                      ]
+                    : []
+            },
+            new AbortController().signal
+        );
+
+        // Assert
+        if (!form) throw new Error('Expected multipart data');
+        expect(contentType).toMatch(/^multipart\/form-data; boundary=/);
+        expect(form.getAll('tag')).toEqual(populated ? ['first', 'second'] : []);
+        if (!populated) {
+            expect([...form]).toEqual([]);
+            return;
+        }
+        const file = form.get('file');
+        if (!(file instanceof Blob)) throw new Error('Expected uploaded blob');
+        expect(await file.text()).toBe('contents');
+    });
+
     it.each([
         { media: 'IMAGE/PNG; charset=binary', expected: 'image/png' },
         { media: 'audio/ogg', expected: 'audio/ogg' },
@@ -231,19 +274,33 @@ describe('Solution request errors', () => {
         {
             name: 'server diagnostics',
             cause: new ApiError('Database password: server-secret', 500, 'https://internal.example/items'),
-            expected: { error: 'The server could not complete the request. Please try again.', status: 500 }
+            expected: { message: 'The server could not complete the request. Please try again.', status: 500, url: '' }
         },
         {
             name: 'network diagnostics',
             cause: new TypeError('Fetch failed at https://internal.example/items?token=transport-secret'),
-            expected: { error: 'Solution request failed. Please try again.' }
+            expected: { message: 'Solution request failed. Please try again.', status: 0, url: '' }
+        },
+        {
+            name: 'invalid JSON diagnostics',
+            cause: new SyntaxError('Invalid response: server-secret'),
+            expected: { message: 'The Solution returned an invalid JSON response.', status: 0, url: '' }
+        },
+        {
+            name: 'timeout diagnostics',
+            cause: new DOMException('Timeout at https://internal.example/', 'TimeoutError'),
+            expected: { message: 'Solution request timed out.', status: 0, url: '' }
         }
     ])('redacts $name before replying to the sandbox', ({ cause, expected }) => {
         // Act
         const failure = requestError(cause);
 
         // Assert
-        expect(failure).toEqual(expected);
+        expect(failure).toBeInstanceOf(ApiError);
+        expect(failure).not.toBe(cause);
+        expect(failure).toMatchObject(expected);
+        expect(failure.cause).toBeUndefined();
+        expect(failure.stack).not.toContain(cause.message);
     });
 
     it('preserves bounded client feedback without exposing transport metadata', () => {
@@ -255,6 +312,11 @@ describe('Solution request errors', () => {
         const failure = requestError(cause);
 
         // Assert
-        expect(failure).toEqual({ error: feedback, status: 422 });
+        expect(failure).toBeInstanceOf(ApiError);
+        expect(failure).not.toBe(cause);
+        expect(failure).toMatchObject({ message: feedback, status: 422, url: '' });
+        expect(failure.cause).toBeUndefined();
+        expect(failure.stack).not.toContain('overflow');
+        expect(failure.stack).not.toContain(cause.url);
     });
 });
