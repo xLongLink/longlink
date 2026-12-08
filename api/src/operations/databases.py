@@ -182,8 +182,46 @@ async def reconciling(organization_id: UUID) -> AsyncGenerator[Lease | None]:
         await asyncio.sleep(0.5)
 
 
+async def resume(lease: Lease, organization: Organization, cluster: Api) -> None:
+    """Wake retained resources and publish availability only after a SQL readiness probe."""
+
+    # Persist recoverable intent before provider I/O so interrupted workers can retry.
+    async with session_scope() as session:
+        current = await organizations.lock_row(session, organization.id)
+        if current is None or current.deleted_at is not None or not await lease.owned(session):
+            raise RuntimeError("Organization transition lease was lost")
+        current.database_state = DatabaseState.waking
+        await session.commit()
+
+    # Bound both annotation removal and the first verified tenant connection.
+    async with asyncio.timeout(130):
+        # Hold admission ownership across the short annotation write to fence stale workers.
+        async with asyncio.timeout(30), session_scope() as session:
+            current = await organizations.lock_row(session, organization.id)
+            if current is None or current.deleted_at is not None or not await lease.owned(session):
+                raise RuntimeError("Organization transition lease was lost")
+            await database_resources.wake(cluster, organization.id)
+        await database_resources.wait_ready(cluster, organization.id)
+        async with database_resources.connection(organization, cluster) as database:
+            async with database.connection(organization.id.hex) as sql:
+                await sql.execute(text("SELECT 1"))
+
+    # Never let a stale worker publish readiness after replacement or deletion.
+    async with session_scope() as session:
+        current = await organizations.lock_row(session, organization.id)
+        if current is None or current.deleted_at is not None or not await lease.owned(session):
+            raise RuntimeError("Organization transition lease was lost")
+        current.database_state = DatabaseState.available
+        await session.commit()
+
+
 async def prepare(lease: Lease, organization: Organization, cluster: Api, database_storage_class: str) -> None:
     """Prepare the captured database assignment under the caller's admitted lease."""
+
+    # Resume managed sleep without recreating persistent database resources.
+    if organization.database_state in (DatabaseState.sleeping, DatabaseState.waking):
+        await resume(lease, organization, cluster)
+        return
 
     # Verify available infrastructure without repeating initialization or changing its published state.
     if organization.database_state == DatabaseState.available:

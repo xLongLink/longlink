@@ -10,6 +10,7 @@ from longlink import identity
 from contextlib import AsyncExitStack
 from urllib.parse import quote
 from src.kubernetes import namespace
+from src.operations import hibernation
 from collections.abc import AsyncIterator, AsyncGenerator
 from fastapi.responses import JSONResponse, StreamingResponse
 from longlink.database import users
@@ -77,6 +78,9 @@ async def forward(
     identity_secret = solution.secrets.get("LONGLINK_IDENTITY_SECRET")
     if not identity_secret:
         raise HTTPException(status_code=503, detail="Solution gateway is not ready")
+
+    # Wake only admitted traffic before contacting the compute gateway.
+    await hibernation.ensure_ready(solution.organization_id)
 
     # Anonymous requests never persist a synthetic user profile in the runtime.
     profile = None

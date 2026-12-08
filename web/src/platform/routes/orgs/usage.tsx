@@ -56,7 +56,8 @@ function capacityMinimum(field: CapacityField, units: number, scale: number) {
 /** Shows independently purchased compute, database, and file capacity. */
 export default function Usage({ base, canManage }: { base: string; canManage: boolean }) {
     const [usage, invalidate] = useApi(`${base}/usage`, schemas.zOrganizationUsage, {
-        refetchInterval: (query) => (query.state.data?.status === 'creating' ? 5000 : false)
+        refetchInterval: (query) =>
+            query.state.data?.status === 'creating' || query.state.data?.database_state === 'waking' ? 5000 : false
     });
     const [editor, setEditor] = useState<CapacitySection | null>(null);
     const editing = canManage && (editor === 'database' || usage.has_payment_method) ? editor : null;
@@ -129,7 +130,27 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                                         />
                                     );
                                 })}
-                                {section !== 'compute' && (
+                                {section === 'database' && usage.database_state !== 'available' ? (
+                                    <>
+                                        <Text
+                                            as="p"
+                                            size="sm"
+                                            role={usage.database_state === 'failed' ? 'alert' : 'status'}
+                                        >
+                                            {usage.database_state === 'sleeping'
+                                                ? 'Database sleeping.'
+                                                : usage.database_state === 'waking'
+                                                  ? 'Database waking…'
+                                                  : 'Database unavailable.'}
+                                        </Text>
+                                        <Progress
+                                            label="Disk"
+                                            value={0}
+                                            max={usage.database_storage_bytes}
+                                            valueText={`- / ${capacityFormatter.format(usage.database_storage_bytes / 1024 ** 3)} GiB`}
+                                        />
+                                    </>
+                                ) : section !== 'compute' ? (
                                     <ApiBoundary
                                         fallback={
                                             <Text as="p" size="sm" tone="muted">
@@ -154,7 +175,7 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                                     >
                                         <StorageUsage base={base} section={section} />
                                     </ApiBoundary>
-                                )}
+                                ) : null}
                             </CardContent>
                         </Card>
                     );

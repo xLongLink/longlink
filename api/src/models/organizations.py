@@ -17,6 +17,8 @@ class DatabaseState(StrEnum):
 
     available = "available"
     failed = "failed"
+    sleeping = "sleeping"
+    waking = "waking"
 
 
 class OrganizationCreate(BaseModel):
@@ -40,6 +42,7 @@ class OrganizationUsage(BaseModel):
     max_solutions: int = MAX_SOLUTIONS
     stripe_enabled: bool
     has_payment_method: bool
+    database_state: DatabaseState
 
     # Independent resource pools
     storage_bytes: int

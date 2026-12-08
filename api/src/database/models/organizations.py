@@ -1,9 +1,9 @@
 from uuid import UUID, uuid4
 from typing import ClassVar
 from secrets import token_urlsafe
-from datetime import datetime
+from datetime import UTC, datetime
 from sqlmodel import Field
-from sqlalchemy import Enum, Column, BigInteger
+from sqlalchemy import Enum, Column, BigInteger, func
 from src.models import pricing
 from src.environments import env
 from src.database.types import EncryptedType
@@ -42,6 +42,7 @@ class Organization(AuditTable, table=True):
     database_cpu_millicores: int = Field(default=pricing.DEFAULT_DATABASE_CPU_MILLICORES, gt=0)
 
     # Database
+    last_active_at: datetime = Field(default_factory=lambda: datetime.now(UTC), sa_column_kwargs={"server_default": func.now()})
     database_password: str = Field(default_factory=token_urlsafe, sa_column=Column(EncryptedType(env.ENCRYPTION_KEY), nullable=False))
     database_state: DatabaseState = Field(
         default=DatabaseState.failed,

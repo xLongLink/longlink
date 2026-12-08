@@ -4,7 +4,7 @@ from kr8s import NotFoundError
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient, ASGITransport
 from conftest import database_api
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from sqlmodel import col, select
 from factories import create_compute, create_solution, fetch_operations, create_organization, assert_no_new_operations
 from src.utils import s3, mail, postgres
@@ -630,6 +630,65 @@ async def test_get_organization_by_id_returns_owner_membership(
     assert response.status_code == 200
     assert response.headers["cache-control"] == "no-store"
     assert response.json() == {"organization": {"id": str(organization.id), "name": "acme", "status": "creating"}, "role": "owner"}
+
+
+@pytest.mark.usefixtures("database_runtime")
+async def test_organization_visit_wakes_only_after_authorization_and_passive_reads_do_not(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Keep polling passive and wake retained PostgreSQL only for an authorized visit."""
+
+    # Arrange
+    organization = await create_organization(users[0])
+    inactive_at = datetime.now(UTC).replace(microsecond=0) - timedelta(days=4)
+    async with session_scope() as session:
+        current = await session.get(Organization, organization.id)
+        assert current is not None
+        current.status = Status.running
+        current.database_state = DatabaseState.sleeping
+        current.last_active_at = inactive_at
+        current.provisioned_at = inactive_at
+        await session.commit()
+    wakes: list[UUID] = []
+
+    async def wake(_cluster: Api, organization_id: UUID) -> None:
+        """Observe retained database wake at the Kubernetes boundary."""
+
+        wakes.append(organization_id)
+
+    monkeypatch.setattr(databases, "wake", wake)
+
+    # Act
+    denied = await clients[1].get(f"/api/v1/organizations/{organization.id}")
+    usage = await clients[0].get(f"/api/v1/organizations/{organization.id}/usage")
+    measurement = await clients[0].get(f"/api/v1/organizations/{organization.id}/database")
+    members = await clients[0].get(f"/api/v1/organizations/{organization.id}/members")
+
+    # Assert
+    assert denied.status_code == 404
+    assert usage.status_code == 200
+    assert usage.json()["database_state"] == "sleeping"
+    assert measurement.status_code == 503
+    assert members.status_code == 200
+    assert wakes == []
+    async with session_scope() as session:
+        current = await session.get(Organization, organization.id)
+        assert current is not None
+        assert current.database_state == DatabaseState.sleeping
+        assert current.last_active_at == inactive_at
+
+    # Act
+    visit = await clients[0].get(f"/api/v1/organizations/{organization.id}")
+
+    # Assert
+    assert visit.status_code == 200
+    assert visit.json()["organization"]["id"] == str(organization.id)
+    assert wakes == [organization.id]
+    async with session_scope() as session:
+        current = await session.get(Organization, organization.id)
+        assert current is not None
+        assert current.database_state == DatabaseState.available
+        assert current.last_active_at > inactive_at
 
 
 async def test_get_organization_by_id_hides_cross_tenant_organization(

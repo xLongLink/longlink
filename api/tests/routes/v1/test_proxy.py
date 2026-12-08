@@ -2,15 +2,17 @@ import ssl
 import httpx2
 import pytest
 import asyncio
-from uuid import UUID, uuid4
+from uuid import UUID
 from types import SimpleNamespace
 from httpx2 import AsyncClient
 from fastapi import Request
 from conftest import UNTRUSTED_ORIGINS, assert_origin_rejected, untrusted_origin_headers
+from datetime import UTC, datetime, timedelta
 from longlink import identity
 from pydantic import ValidationError
 from factories import create_compute, create_solution, create_organization
 from contextlib import AsyncExitStack, asynccontextmanager
+from kr8s.asyncio import Api
 from src.routes.v1 import proxy as proxy_routes
 from collections.abc import Callable, Sequence, Awaitable, AsyncIterator, AsyncGenerator
 from src.models.roles import OrganizationRoles
@@ -18,11 +20,13 @@ from src.models.statuses import Status
 from longlink.permissions import Catalog, Endpoint
 from src.database.session import session_scope
 from sqlalchemy.ext.asyncio import AsyncSession
+from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
 from src.database.models.association import UserOrganization
 from src.database.models.permissions import PermissionCatalog, SolutionMemberAccess
+from src.database.models.organizations import Organization
 
 
 class GatewayStream(httpx2.AsyncByteStream):
@@ -108,10 +112,75 @@ async def create_running_solution(user: User) -> tuple[Solution, ComputeRegistry
     solution.status = Status.running
     async with session_scope() as session:
         # Persist the runtime target before sending requests through the proxy.
+        organization.database_state = DatabaseState.available
+        session.add(organization)
         session.add(solution)
         await session.commit()
 
     return solution, compute
+
+
+@pytest.mark.parametrize("entry", ["member", "public", "mcp"])
+@pytest.mark.usefixtures("database_runtime")
+async def test_proxy_wakes_before_forwarding_and_resets_inactivity(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, entry: str
+) -> None:
+    """Wake admitted member, public, and MCP traffic before any gateway I/O."""
+
+    # Arrange
+    solution, _ = await create_running_solution(users[0])
+    inactive_at = datetime.now(UTC).replace(microsecond=0) - timedelta(days=4)
+    async with session_scope() as session:
+        organization = await session.get(Organization, solution.organization_id)
+        assert organization is not None
+        organization.last_active_at = inactive_at
+        organization.database_state = DatabaseState.sleeping
+        current = await session.get(Solution, solution.id)
+        assert current is not None
+        if entry == "public":
+            current.public = True
+        await session.commit()
+    wakes: list[UUID] = []
+
+    async def wake(_cluster: Api, organization_id: UUID) -> None:
+        """Observe database wake at the Kubernetes boundary."""
+
+        wakes.append(organization_id)
+
+    async def send(_transport: object, _request: httpx2.Request) -> httpx2.Response:
+        """Return a lazy external gateway stream."""
+
+        assert wakes == [solution.organization_id]
+        async with session_scope() as session:
+            current = await session.get(Organization, solution.organization_id)
+            assert current is not None
+            assert current.database_state == DatabaseState.available
+            assert current.last_active_at > inactive_at
+        return make_upstream(200, {"content-type": "text/plain"}, [b"first", b"second"])
+
+    monkeypatch.setattr(proxy_routes.hibernation.database_resources, "wake", wake)
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", send)
+    prefix = "/api/v1/public/solutions" if entry == "public" else "/api/v1/solutions"
+    path = "mcp" if entry == "mcp" else "data"
+
+    # Act
+    denied = await clients[1].get(f"/api/v1/solutions/{solution.id}/proxy/{path}")
+
+    # Assert
+    assert denied.status_code == 403
+    assert wakes == []
+    async with session_scope() as session:
+        current = await session.get(Organization, solution.organization_id)
+        assert current is not None
+        assert current.last_active_at == inactive_at
+
+    # Act
+    response = await clients[0].get(f"{prefix}/{solution.id}/proxy/{path}")
+
+    # Assert
+    assert response.status_code == 200
+    assert response.content == b"firstsecond"
+    assert wakes == [solution.organization_id]
 
 
 @pytest.mark.parametrize(("request_content_type", "upstream_status"), [("text/plain", 201), (None, 200)])
@@ -1137,30 +1206,13 @@ async def test_solution_proxy_forwards_error_negotiation_headers(
 
 
 @pytest.fixture
-def request_scope(monkeypatch: pytest.MonkeyPatch, password_hash: str) -> SimpleNamespace:
-    """Supply authorized runtime boundaries while exercising the real proxy resource ownership."""
+async def request_scope(users: tuple[User, User, User]) -> AsyncGenerator[SimpleNamespace]:
+    """Supply real authorized runtime state while exercising proxy resource ownership."""
 
     # Keep HTTP cleanup observable through the production runtime scope.
     closed: list[str] = []
-    solution = SimpleNamespace(
-        id=uuid4(),
-        organization_id=uuid4(),
-        status=Status.running,
-        secrets={"LONGLINK_IDENTITY_SECRET": "identity-secret-012345678901234567"},
-        deployed_revision_id=uuid4(),
-    )
-    registry = SimpleNamespace(gateway_url="https://gateway.example/", gateway_certificate=None)
-    user = User(id=uuid4(), name="Gateway User", email="gateway@example.com", password=password_hash)
-
-    async def access(*_args: object) -> tuple[SimpleNamespace, SimpleNamespace, dict[str, object], str]:
-        """Return the authorized running Solution before and after admission."""
-
-        return solution, registry, Catalog(endpoints=[]).model_dump(mode="json"), "write"
-
-    async def commit() -> None:
-        """Release the authorization snapshot."""
-
-    monkeypatch.setattr(proxy_routes.organizations, "solution_runtime_access", access)
+    solution, _ = await create_running_solution(users[0])
+    user = users[0]
     request = Request(
         {
             "type": "http",
@@ -1173,19 +1225,14 @@ def request_scope(monkeypatch: pytest.MonkeyPatch, password_hash: str) -> Simple
             "headers": [(b"content-type", b"application/json"), (b"authorization", b"untrusted"), (b"host", b"untrusted")],
         }
     )
-    return SimpleNamespace(
-        solution=solution,
-        user=user,
-        closed=closed,
-        # Keep the request-scope inputs explicit for cleanup tests.
-        kwargs={
-            "request": request,
-            "solution_id": solution.id,
-            "path": "health/status",
-            "user": user,
-            "session": SimpleNamespace(commit=commit),
-        },
-    )
+    async with session_scope() as session:
+        yield SimpleNamespace(
+            solution=solution,
+            user=user,
+            closed=closed,
+            # Keep the request-scope inputs explicit for cleanup tests.
+            kwargs={"request": request, "solution_id": solution.id, "path": "health/status", "user": user, "session": session},
+        )
 
 
 class GatewayClient(httpx2.AsyncClient):
@@ -1201,7 +1248,6 @@ class GatewayClient(httpx2.AsyncClient):
         await super().aclose()
 
 
-@pytest.mark.no_db
 async def test_gateway_response_closes_client_when_response_close_fails(
     monkeypatch: pytest.MonkeyPatch, request_scope: SimpleNamespace
 ) -> None:
@@ -1247,7 +1293,6 @@ async def test_gateway_response_closes_client_when_response_close_fails(
     assert request_scope.closed == ["response", "client"]
 
 
-@pytest.mark.no_db
 async def test_gateway_request_closes_client_when_send_is_cancelled(
     monkeypatch: pytest.MonkeyPatch, request_scope: SimpleNamespace
 ) -> None:
@@ -1291,7 +1336,6 @@ async def test_gateway_request_closes_client_when_send_is_cancelled(
     assert request_scope.closed == ["client"]
 
 
-@pytest.mark.no_db
 async def test_gateway_request_forwards_identity_and_defers_cleanup(
     monkeypatch: pytest.MonkeyPatch, request_scope: SimpleNamespace
 ) -> None:
@@ -1335,7 +1379,7 @@ async def test_gateway_request_forwards_identity_and_defers_cleanup(
         assert captured_request is not None
         request = captured_request
         identity_token = request.headers["x-longlink-identity"]
-        profile, _access = proxy_routes.identity.identity_token_data(identity_token, "identity-secret-012345678901234567")
+        profile, _access = proxy_routes.identity.identity_token_data(identity_token, "test-identity-secret-01234567890")
         assert profile.id == request_scope.user.id
         assert request.method == "POST"
         assert request.url == "https://gateway.example/health/status?verbose=true&raw=%2F+%25"

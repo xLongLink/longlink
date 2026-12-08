@@ -407,6 +407,7 @@ async def usage(session: AsyncSession, organization_id: UUID) -> RowMapping:
             col(Organization.database_cpu_millicores),
             col(Organization.stripe_payment_method_id).is_not(None).label("has_payment_method"),
             col(Organization.status),
+            col(Organization.database_state),
         ).where(col(Organization.id) == organization_id)
     )
     return capacity.mappings().one()

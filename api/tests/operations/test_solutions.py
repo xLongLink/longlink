@@ -19,6 +19,7 @@ from longlink.permissions import Catalog
 from src.database.session import session_scope
 from src.database.services import solutions
 from src.models.operations import OperationKind, OperationStatus
+from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
@@ -28,11 +29,23 @@ from src.database.models.organizations import Organization
 pytestmark = pytest.mark.usefixtures("database_runtime")
 
 
+async def create_ready_organization(owner: User) -> Organization:
+    """Create the available database required by Solution lifecycle admission."""
+
+    # These tests exercise Solution work after Organization database preparation succeeds.
+    organization = await create_organization(owner)
+    organization.database_state = DatabaseState.available
+    async with session_scope() as session:
+        session.add(organization)
+        await session.commit()
+    return organization
+
+
 async def create_deleted_solution(owner: User) -> tuple[Organization, Solution]:
     """Create one Solution tombstone with assigned infrastructure."""
 
     # Persist the complete deletion target used by Solution cleanup tests.
-    organization = await create_organization(owner)
+    organization = await create_ready_organization(owner)
     solution = await create_solution(organization)
     async with session_scope() as session:
         await solutions.delete(session, solution.id, owner.id)
@@ -100,6 +113,17 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
     organization, solution = await create_deleted_solution(users[0])
     calls: list[tuple[str, object]] = []
 
+    async with session_scope() as session:
+        current = await session.get(Organization, organization.id)
+        assert current is not None
+        current.database_state = DatabaseState.sleeping
+        await session.commit()
+
+    async def wake(_cluster: Api, organization_id: UUID) -> None:
+        """Observe PostgreSQL wake before Solution cleanup starts."""
+
+        calls.append(("wake", organization_id))
+
     async def delete(_client: object, _organization_id: object, solution_id: object) -> None:
         """Record workload removal."""
 
@@ -155,12 +179,14 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
     monkeypatch.setattr(storage.rustfs.RustFS, "revoke", revoke)
     monkeypatch.setattr(storage.s3.S3, "delete_prefix", delete_prefix)
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", FakePostgres)
+    monkeypatch.setattr(solution_operations.database_resources, "wake", wake)
 
     # Act
     await solution_operations.delete(solution.id)
 
     # Assert
     assert calls == [
+        ("wake", organization.id),
         ("workload", solution.id),
         ("schema", solution.id),
         ("revoke", solution.id),
@@ -178,7 +204,7 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
 
     # Arrange
     owner = users[0]
-    organization = await create_organization(owner)
+    organization = await create_ready_organization(owner)
     solution = await create_solution(organization, envs={"KEY": "deployed"}, catalog=Catalog(endpoints=[]))
     metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:pending"), permissions=Catalog(endpoints=[]))
     async with session_scope() as session:
@@ -288,11 +314,23 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
 
     # Persist a Solution with a user-owned runtime value.
     owner = users[0]
-    organization = await create_organization(owner)
+    organization = await create_ready_organization(owner)
     solution = await create_solution(organization, envs={"API_KEY": "runtime-secret"})
     captured: dict[str, dict[str, str]] = {}
     database_passwords: list[str] = []
     calls: list[str] = []
+
+    async with session_scope() as session:
+        current = await session.get(Organization, organization.id)
+        assert current is not None
+        current.database_state = DatabaseState.sleeping
+        await session.commit()
+
+    async def wake(_cluster: Api, organization_id: UUID) -> None:
+        """Observe wake before schema provisioning and deployment."""
+
+        assert organization_id == organization.id
+        calls.append("wake")
 
     class Storage(StorageKubernetes):
         """Observe bucket resolution and authorization around persisted credentials."""
@@ -341,12 +379,13 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
     monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
     monkeypatch.setattr(solution_operations, "Storage", Storage)
+    monkeypatch.setattr(solution_operations.database_resources, "wake", wake)
 
     # Run the actual lifecycle handler with fake external providers.
     await solution_operations.deploy(solution.desired_revision_id)
 
     # User values and generated Platform values share the runtime Secret.
-    assert calls == ["credentials", "open", "schema", "close", "workload"]
+    assert calls == ["wake", "open", "close", "credentials", "open", "schema", "close", "workload"]
     calls.clear()
     assert captured["secrets"]["API_KEY"] == "runtime-secret"
     assert captured["secrets"]["LONGLINK_ENV"] == "production"
@@ -426,7 +465,7 @@ async def test_solution_creation_preserves_schema_failure_before_storage_authori
 
     # Arrange
     owner = users[0]
-    organization = await create_organization(owner)
+    organization = await create_ready_organization(owner)
     solution = await create_solution(organization, envs={"API_KEY": "runtime-secret"})
     initial_secrets = dict(solution.secrets)
     initial_deployed_revision_id = solution.deployed_revision_id
@@ -483,7 +522,7 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
     """Apply a retry without rotating persisted provider credentials."""
 
     # Arrange
-    organization = await create_organization(users[0])
+    organization = await create_ready_organization(users[0])
     solution = await create_solution(organization, envs={"API_KEY": "runtime-secret"})
     credentials = {
         "LONGLINK_DATABASE_PASSWORD": "persisted-database-password",
@@ -611,7 +650,7 @@ async def test_initial_deployment_failure_does_not_schedule_recovery(
 
     # Arrange
     owner = users[0]
-    organization = await create_organization(owner)
+    organization = await create_ready_organization(owner)
     solution = await create_solution(
         organization,
         envs={"KEY": "old"},
@@ -659,7 +698,7 @@ async def test_shutdown_keeps_deployment_resumable(users: tuple[User, User, User
 
     # Arrange
     owner = users[0]
-    organization = await create_organization(owner)
+    organization = await create_ready_organization(owner)
     solution = await create_solution(
         organization,
         envs={"KEY": "old"},
@@ -729,7 +768,7 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
 
     # Arrange: use real persisted revisions and the actual worker; replace only Kubernetes.
     owner = users[0]
-    organization = await create_organization(owner)
+    organization = await create_ready_organization(owner)
     solution = await create_solution(
         organization,
         envs={"KEY": "old"},
@@ -923,7 +962,7 @@ async def test_successful_rollout_cannot_publish_after_deletion(users: tuple[Use
 
     # Start valid deployment work with credentials already provisioned.
     owner = users[0]
-    organization = await create_organization(owner)
+    organization = await create_ready_organization(owner)
     solution = await create_solution(
         organization,
         runtime_secrets={
@@ -974,7 +1013,7 @@ async def test_successful_rollout_cannot_publish_after_deletion(users: tuple[Use
 async def test_queued_deployments_keep_exact_targets(users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch) -> None:
     """A newer desired revision cannot change the image or envs of queued work."""
 
-    organization = await create_organization(users[0])
+    organization = await create_ready_organization(users[0])
     solution = await create_solution(
         organization,
         envs={"KEY": "first"},
@@ -1109,7 +1148,7 @@ async def test_solution_creation_skips_deployment_when_deleted_before_credential
     """Do not deploy credentials after the solution is deleted concurrently."""
 
     # Arrange
-    organization = await create_organization(users[0])
+    organization = await create_ready_organization(users[0])
     solution = await create_solution(organization)
 
     class Postgres(DatabasePostgres):

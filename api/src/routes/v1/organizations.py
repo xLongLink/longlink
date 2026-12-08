@@ -1,6 +1,7 @@
 from src import auth
 from uuid import UUID
 from fastapi import APIRouter
+from src.operations import hibernation
 from src.models.users import UserOrganizationMembership
 from src.models.resources import OrganizationIdentity
 from src.database.services import organizations
@@ -16,7 +17,12 @@ async def get_organization(session: auth.Session, user: auth.CurrentUser, organi
     """Return the current user's membership for one Organization UUID."""
 
     # Resolve the route UUID within the authenticated user's active memberships.
-    return await organizations.membership_by_id(session, user.id, organization_id)
+    membership = await organizations.membership_by_id(session, user.id, organization_id)
+    await session.commit()
+
+    # Release membership locks before waking the authorized Organization.
+    await hibernation.touch(organization_id)
+    return membership
 
 
 @router.post("/organizations", response_model=OrganizationIdentity, status_code=202)
