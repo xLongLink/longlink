@@ -5,6 +5,7 @@ from uuid import UUID
 from typing import TYPE_CHECKING, cast
 from src.utils import postgres, templates
 from contextlib import asynccontextmanager
+from sqlalchemy import text
 from src.kubernetes import tls, utils, databases, namespace
 from collections.abc import AsyncGenerator
 from importlib.resources import files
@@ -15,6 +16,86 @@ if TYPE_CHECKING:
     from kr8s.asyncio import Api
 
 ClusterResource = new_class("Cluster", "postgresql.cnpg.io/v1", asyncio=True, plural="clusters")
+HIBERNATION_ANNOTATION = "cnpg.io/hibernation"
+HIBERNATION_OWNER = "longlink.io/hibernation"
+
+
+async def hibernated(api: "Api", organization_id: UUID) -> bool:
+    """Observe provider sleep intent without waking or adopting manually stopped databases."""
+
+    # A persisted sleeping state can precede the annotation write when its worker crashes.
+    cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
+    await cluster.refresh()
+    return cluster.metadata.get("annotations", {}).get(HIBERNATION_ANNOTATION) == "on"
+
+
+async def idle(api: "Api", organization: Organization) -> bool:
+    """Exclude direct runtime clients and autonomous compute before shutdown."""
+
+    # A live compute Pod can open SQL after this check, even without an API request.
+    async for candidate in Pod.list(api=api, namespace=namespace.compute(organization.id)):
+        pod = cast(Pod, candidate)
+        if pod.raw.get("status", {}).get("phase") not in ("Succeeded", "Failed"):
+            return False
+
+    # Include idle connections: they can resume work without a new activity admission.
+    async with connection(organization, api) as database:
+        async with database.connection(organization.id.hex) as sql:
+            result = await sql.execute(
+                text(
+                    "SELECT EXISTS (SELECT 1 FROM pg_stat_activity "
+                    "WHERE datname = current_database() AND pid <> pg_backend_pid() AND backend_type = 'client backend')"
+                )
+            )
+            return not result.scalar_one()
+
+
+async def hibernate(api: "Api", organization_id: UUID) -> bool:
+    """Stop CNPG instances without changing the Cluster spec or retained PVCs."""
+
+    # Do not adopt an operator's manually hibernated database.
+    cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
+    await cluster.refresh()
+    annotations = cluster.metadata.get("annotations", {})
+    if annotations.get(HIBERNATION_ANNOTATION) == "on":
+        return annotations.get(HIBERNATION_OWNER) == "managed"
+
+    # Optimistic concurrency prevents overwriting an external annotation change.
+    await cluster.patch(
+        [
+            {"op": "test", "path": "/metadata/resourceVersion", "value": cluster.metadata["resourceVersion"]},
+            {
+                "op": "add",
+                "path": "/metadata/annotations",
+                "value": {**annotations, HIBERNATION_ANNOTATION: "on", HIBERNATION_OWNER: "managed"},
+            },
+        ],
+        type="json",
+    )
+    return True
+
+
+async def wake(api: "Api", organization_id: UUID) -> None:
+    """Remove only LongLink-owned hibernation, preserving manually stopped clusters."""
+
+    # Refresh ownership on every retry rather than trusting a persisted availability state.
+    cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
+    await cluster.refresh()
+    annotations = cluster.metadata.get("annotations", {})
+    if annotations.get(HIBERNATION_OWNER) != "managed":
+        if annotations.get(HIBERNATION_ANNOTATION) == "on":
+            raise RuntimeError("Database is manually hibernated")
+        return
+
+    # Compare resourceVersion before removing only the managed sleep annotations.
+    retained = {key: value for key, value in annotations.items() if key not in (HIBERNATION_ANNOTATION, HIBERNATION_OWNER)}
+    await cluster.patch(
+        [
+            {"op": "test", "path": "/metadata/resourceVersion", "value": cluster.metadata["resourceVersion"]},
+            {"op": "add", "path": "/metadata/annotations", "value": retained},
+        ],
+        type="json",
+    )
 
 
 def _allocation(storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> tuple[dict[str, str], dict[str, dict[str, str]]]:

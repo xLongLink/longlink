@@ -19,6 +19,7 @@ from longlink.permissions import Catalog, Endpoint
 from src.database.session import session_scope
 from src.database.services import mcp
 from src.database.models.mcp import MCPCode, MCPToken
+from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.solutions import Solution
 from src.database.models.association import UserOrganization
@@ -552,6 +553,9 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
         assert persisted is not None
         persisted.status = Status.running
         persisted.secrets = {"LONGLINK_IDENTITY_SECRET": secret}
+        organization = await session.get(Organization, solution.organization_id)
+        assert organization is not None
+        organization.database_state = DatabaseState.available
         await session.commit()
     issued = await client.post("/api/v1/mcp/token", data=exchange)
 
@@ -607,6 +611,8 @@ async def mcp_gateway(users: tuple[User, User, User], tmp_path: Path, monkeypatc
     organization = await create_organization(users[0])
     solution = await create_solution(organization, runtime_secrets={"LONGLINK_IDENTITY_SECRET": secret}, catalog=IDENTITY_CATALOG)
     async with session_scope() as session:
+        organization.database_state = DatabaseState.available
+        session.add(organization)
         persisted = await session.get(Solution, solution.id)
         assert persisted is not None
         persisted.status = Status.running

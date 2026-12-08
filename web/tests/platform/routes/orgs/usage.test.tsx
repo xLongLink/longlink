@@ -14,6 +14,7 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
     const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
     const usage = schemas.zOrganizationUsage.parse({
         status: 'running',
+        database_state: 'available',
         solutions: 1,
         stripe_enabled: true,
         has_payment_method: true,
@@ -228,6 +229,7 @@ it('keeps database editing available with failed metrics and cancels without sav
     const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
     const usage = schemas.zOrganizationUsage.parse({
         status: 'running',
+        database_state: 'available',
         solutions: 1,
         stripe_enabled: true,
         has_payment_method: false,
@@ -297,6 +299,90 @@ it('keeps database editing available with failed metrics and cancels without sav
             client
         );
     } finally {
+        transport.mockRestore();
+    }
+});
+
+it('waits for a sleeping database to wake before measuring disk usage and stops polling when available', async () => {
+    // Arrange
+    const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
+    const usage = schemas.zOrganizationUsage.parse({
+        status: 'running',
+        database_state: 'sleeping',
+        solutions: 1,
+        stripe_enabled: true,
+        has_payment_method: false,
+        compute_cpu_millicores: 1000,
+        compute_ram_bytes: 1073741824,
+        storage_bytes: 10737418240,
+        database_cpu_millicores: 1000,
+        database_ram_bytes: 1073741824,
+        database_storage_bytes: 2147483648
+    });
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
+    client.setQueryData(['api', `${base}/usage`], usage);
+    client.setQueryData(['api', `${base}/storage`], { space_used: 1073741824, quota_bytes: 10737418240 });
+    const measurements = vi.fn();
+    const polls = vi.fn();
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        const path = new URL(request.url).pathname;
+        if (request.method !== 'GET') throw new Error('Unexpected method');
+        if (path === `${base}/usage`) {
+            polls();
+            return Response.json({ ...usage, database_state: 'available' });
+        }
+        if (path !== `${base}/database`) throw new Error('Unexpected request');
+        measurements();
+        return Response.json({ space_used: 536870912, quota_bytes: 2147483648 });
+    });
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+
+    try {
+        await withMounted(
+            <ApiErrorContext value={() => {}}>
+                <Usage base={base} canManage={false} />
+            </ApiErrorContext>,
+            async (output) => {
+                const database = Array.from(output.querySelectorAll('[data-slot="card"]')).find((card) =>
+                    card.textContent?.includes('Database')
+                );
+                expect(database?.textContent).toContain('Database sleeping.');
+                expect(database?.textContent).toContain('- / 2 GiB');
+                expect(output.textContent).toContain('1 / 10 GiB');
+                expect(measurements).not.toHaveBeenCalled();
+
+                // Act
+                await act(async () => {
+                    client.setQueryData(['api', `${base}/usage`], { ...usage, database_state: 'waking' });
+                });
+
+                // Assert
+                await vi.waitFor(() => expect(database?.textContent).toContain('Database waking…'));
+                expect(database?.textContent).toContain('- / 2 GiB');
+                expect(measurements).not.toHaveBeenCalled();
+                await act(async () => vi.advanceTimersByTimeAsync(5000));
+                await vi.waitFor(() => expect(database?.textContent).toContain('0.5 / 2 GiB'));
+                expect(measurements).toHaveBeenCalled();
+                expect(database?.textContent).not.toContain('Database waking…');
+                const completedPolls = polls.mock.calls.length;
+                await act(async () => vi.advanceTimersByTimeAsync(15000));
+                expect(polls).toHaveBeenCalledTimes(completedPolls);
+
+                await act(async () => {
+                    client.setQueryData(['api', `${base}/usage`], { ...usage, database_state: 'failed' });
+                });
+                await vi.waitFor(() =>
+                    expect(database?.querySelector('[role="alert"]')?.textContent).toBe('Database unavailable.')
+                );
+                expect(database?.textContent).toContain('- / 2 GiB');
+                expect(database?.textContent).not.toContain('0.5 / 2 GiB');
+            },
+            '/',
+            client
+        );
+    } finally {
+        vi.useRealTimers();
         transport.mockRestore();
     }
 });

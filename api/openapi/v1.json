@@ -5417,6 +5417,17 @@
         "title": "CurrentUser",
         "description": "Include personal preferences only in the account's own profile."
       },
+      "DatabaseState": {
+        "type": "string",
+        "enum": [
+          "available",
+          "failed",
+          "sleeping",
+          "waking"
+        ],
+        "title": "DatabaseState",
+        "description": "Describe the availability of an Organization's CNPG database."
+      },
       "EmailPayload": {
         "properties": {
           "email": {
@@ -6084,6 +6095,9 @@
             "type": "boolean",
             "title": "Has Payment Method"
           },
+          "database_state": {
+            "$ref": "#/components/schemas/DatabaseState"
+          },
           "storage_bytes": {
             "type": "integer",
             "title": "Storage Bytes"
@@ -6115,6 +6129,7 @@
           "solutions",
           "stripe_enabled",
           "has_payment_method",
+          "database_state",
           "storage_bytes",
           "compute_ram_bytes",
           "database_ram_bytes",

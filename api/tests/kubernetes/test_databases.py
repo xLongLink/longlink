@@ -1,12 +1,125 @@
 import pytest
 from kr8s import NotFoundError
 from uuid import uuid4
+from types import SimpleNamespace
 from conftest import kubernetes_client
+from contextlib import asynccontextmanager
 from kr8s.asyncio import Api
+from unittest.mock import AsyncMock
 from src.kubernetes import databases
+from collections.abc import AsyncGenerator
 from kr8s.asyncio.objects import APIObject
+from sqlalchemy.ext.asyncio import AsyncConnection
+from src.database.models.organizations import Organization
 
 pytestmark = pytest.mark.no_db
+
+
+@pytest.mark.parametrize(
+    ("phase", "terminating", "clients", "expected"),
+    [
+        ("Running", False, False, False),
+        ("Pending", False, False, False),
+        ("Running", True, False, False),
+        ("Succeeded", False, True, False),
+        ("Failed", False, False, True),
+        (None, False, True, False),
+        (None, False, False, True),
+    ],
+)
+async def test_idle_requires_no_live_compute_or_postgres_clients(
+    monkeypatch: pytest.MonkeyPatch, phase: str | None, terminating: bool, clients: bool, expected: bool
+) -> None:
+    """Protect autonomous work and direct SQL clients before admitting database shutdown."""
+
+    # Arrange
+    organization = Organization(name="idle", compute_id=uuid4())
+    sql = AsyncMock(spec=AsyncConnection)
+    sql.execute.return_value = SimpleNamespace(scalar_one=lambda: clients)
+    opened = False
+
+    async def pods(**kwargs: object) -> AsyncGenerator[SimpleNamespace]:
+        """Expose the Organization's external compute workload."""
+
+        assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
+        if phase is not None:
+            yield SimpleNamespace(
+                raw={"metadata": {"deletionTimestamp": "2026-12-07T00:00:00Z"} if terminating else {}, "status": {"phase": phase}}
+            )
+
+    @asynccontextmanager
+    async def sql_connection(_database: str) -> AsyncGenerator[AsyncMock]:
+        """Supply the external PostgreSQL query boundary."""
+
+        yield sql
+
+    @asynccontextmanager
+    async def connection(_organization: Organization, _api: Api) -> AsyncGenerator[SimpleNamespace]:
+        """Record whether eligibility opens a PostgreSQL tunnel."""
+
+        nonlocal opened
+        opened = True
+        yield SimpleNamespace(connection=sql_connection)
+
+    monkeypatch.setattr(databases.Pod, "list", pods)
+    monkeypatch.setattr(databases, "connection", connection)
+
+    # Act
+    result = await databases.idle(kubernetes_client(), organization)
+
+    # Assert
+    assert result is expected
+    assert opened is (phase in (None, "Succeeded", "Failed"))
+    if not opened:
+        sql.execute.assert_not_awaited()
+
+
+@pytest.mark.parametrize("managed", [True, False])
+async def test_wake_only_removes_owned_sleep(monkeypatch: pytest.MonkeyPatch, managed: bool) -> None:
+    """Leave manual hibernation intact and fence managed writes with resourceVersion."""
+
+    # Arrange
+    mutations: list[object] = []
+
+    async def refresh(resource: APIObject) -> None:
+        """Expose a previously stopped cluster with unrelated annotations."""
+
+        resource.raw["metadata"] = {
+            "resourceVersion": "12",
+            "annotations": {
+                "cnpg.io/hibernation": "on",
+                "longlink.io/hibernation": "managed" if managed else "operator",
+                "example.com/retained": "yes",
+            },
+        }
+
+    async def patch(_resource: APIObject, payload: object, **kwargs: object) -> None:
+        """Capture annotation-only JSON mutations."""
+
+        assert kwargs["type"] == "json"
+        mutations.append(payload)
+
+    monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
+    monkeypatch.setattr(databases.ClusterResource, "patch", patch)
+
+    # Act
+    if managed:
+        await databases.wake(kubernetes_client(), uuid4())
+    else:
+        with pytest.raises(RuntimeError, match="manually hibernated"):
+            await databases.wake(kubernetes_client(), uuid4())
+
+    # Assert
+    assert mutations == (
+        [
+            [
+                {"op": "test", "path": "/metadata/resourceVersion", "value": "12"},
+                {"op": "add", "path": "/metadata/annotations", "value": {"example.com/retained": "yes"}},
+            ]
+        ]
+        if managed
+        else []
+    )
 
 
 async def test_database_certificate_reads_cnpg_ca_in_database_namespace(monkeypatch: pytest.MonkeyPatch) -> None:

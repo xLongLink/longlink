@@ -9,7 +9,7 @@ from sqlalchemy import update
 from src.kubernetes import client, namespace
 from src.kubernetes import databases as database_resources
 from src.kubernetes import solutions as solution_resources
-from src.operations import registries
+from src.operations import registries, hibernation
 from sqlalchemy.engine import CursorResult
 from src.models.statuses import Status
 from src.database.session import session_scope
@@ -43,6 +43,9 @@ async def deploy(revision_id: UUID) -> None:
         await session.execute(update(Solution).where(col(Solution.id) == solution_id).values(status=Status.creating))
         await session.commit()
         runtime_secrets = dict(solution.secrets)
+
+    # Wake retained PostgreSQL before schema provisioning or workload startup.
+    await hibernation.ensure_ready(organization.id)
 
     # Organization reconciliation owns bucket provisioning and quota admission.
     cluster = await client.api(compute.kubeconfig)
@@ -162,6 +165,9 @@ async def delete(solution_id: UUID) -> None:
         # Organization cleanup owns resources once its parent is tombstoned.
         if organization.deleted_at is not None:
             return
+
+    # Wake retained PostgreSQL before removing the workload or its schema.
+    await hibernation.ensure_ready(organization.id)
 
     # Remove Solution Kubernetes resources before revoking provider credentials.
     cluster = await client.api(compute.kubeconfig)

@@ -223,6 +223,18 @@ export const zCurrentUser = z.object({
 });
 
 /**
+ * DatabaseState
+ *
+ * Describe the availability of an Organization's CNPG database.
+ */
+export const zDatabaseState = z.enum([
+    'available',
+    'failed',
+    'sleeping',
+    'waking'
+]);
+
+/**
  * EmailPayload
  *
  * Return one verified email address.
@@ -724,6 +736,7 @@ export const zOrganizationUsage = z.object({
     max_solutions: z.int().optional().default(9),
     stripe_enabled: z.boolean(),
     has_payment_method: z.boolean(),
+    database_state: zDatabaseState,
     storage_bytes: z.int(),
     compute_ram_bytes: z.int(),
     database_ram_bytes: z.int(),

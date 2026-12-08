@@ -7,7 +7,7 @@ from uuid import UUID, uuid4
 from alembic import command
 from pathlib import Path
 from conftest import database_api
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from longlink import LegalForm
 from factories import create_compute
 from src.utils import urls
@@ -36,7 +36,7 @@ def test_alembic_migrations_have_single_linear_head() -> None:
     script = ScriptDirectory.from_config(config)
 
     assert len(script.get_bases()) == 1
-    assert script.get_heads() == ["20261201_0023"]
+    assert script.get_heads() == ["20261207_0024"]
 
 
 @pytest.fixture(
@@ -177,6 +177,97 @@ async def test_company_creation_preserves_schema_and_values(monkeypatch: pytest.
             for name, value in profile.items():
                 assert recreated[name] == value
             assert recreated["source"] is None
+    finally:
+        await engine.dispose()
+
+
+async def test_hibernation_grants_existing_organizations_fresh_grace(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
+    """Preserve tenant allocations and payments while starting a fresh inactivity window."""
+
+    # Arrange
+    monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
+    config = Config(str(Path(__file__).parents[2] / "alembic.ini"))
+    await asyncio.to_thread(command.upgrade, config, "20261201_0023")
+    current = models.metadata.tables["organizations"]
+    retained = {
+        "id": uuid4(),
+        "name": "Existing tenant",
+        "compute_id": uuid4(),
+        "created_at": datetime(2026, 1, 1, tzinfo=UTC),
+        "updated_at": datetime(2026, 2, 1, tzinfo=UTC),
+        "database_state": "available",
+        "database_password": secrets.token_urlsafe(32),
+        "status": "running",
+        "storage_bytes": 7 * 1024**3,
+        "compute_ram_bytes": 3 * 1024**3,
+        "compute_cpu_millicores": 1750,
+        "database_ram_bytes": 2 * 1024**3,
+        "database_storage_bytes": 11 * 1024**3,
+        "database_cpu_millicores": 1250,
+        "stripe_customer_id": "cus_retained",
+        "stripe_checkout_id": "cs_retained",
+        "stripe_checkout_key": uuid4(),
+        "stripe_payment_method_id": "pm_retained",
+        "invoice_due_at": datetime(2027, 1, 1, tzinfo=UTC),
+        "provisioned_at": datetime(2026, 1, 2, tzinfo=UTC),
+    }
+    legacy = sqlalchemy.Table("organizations", sqlalchemy.MetaData(), *(sqlalchemy.Column(name, current.c[name].type) for name in retained))
+    database = urls.database(migration_urls)
+    engine = create_async_engine(database.url, connect_args=database.connect_args, poolclass=sqlalchemy.NullPool)
+    try:
+        async with engine.begin() as connection:
+            await connection.execute(
+                models.metadata.tables["compute_registries"]
+                .insert()
+                .values(
+                    id=retained["compute_id"],
+                    name="Migration compute",
+                    cluster_uid="hibernation-cluster",
+                    kubeconfig={},
+                    gateway_url="https://gateway.example",
+                    database_storage_class="local-path",
+                    storage_endpoint="https://storage.example",
+                    storage_access_key="migration",
+                    storage_secret_key=secrets.token_urlsafe(32),
+                )
+            )
+            await connection.execute(legacy.insert().values(**retained))
+
+        # Act
+        started_at = datetime.now(UTC).replace(microsecond=0)
+        await asyncio.to_thread(command.upgrade, config, "head")
+        finished_at = datetime.now(UTC)
+
+        # Assert
+        async with engine.connect() as connection:
+            result = await connection.execute(current.select().where(current.c.id == retained["id"]))
+            upgraded = result.mappings().one()
+            for name, value in retained.items():
+                assert upgraded[name] == value
+            last_active_at = upgraded["last_active_at"].replace(tzinfo=UTC)
+            assert started_at + timedelta(hours=72) <= last_active_at + timedelta(hours=72) <= finished_at + timedelta(hours=72)
+            assert upgraded["created_at"] + timedelta(hours=72) < started_at
+        await asyncio.to_thread(command.check, config)
+
+        # Sleep and wake states must persist, but cannot be silently lost on rollback.
+        for state in ("sleeping", "waking"):
+            async with engine.begin() as connection:
+                await connection.execute(current.update().where(current.c.id == retained["id"]).values(database_state=state))
+            with pytest.raises(RuntimeError, match="Wake sleeping Organizations"):
+                await asyncio.to_thread(command.downgrade, config, "20261201_0023")
+            async with engine.connect() as connection:
+                result = await connection.execute(current.select().where(current.c.id == retained["id"]))
+                assert result.mappings().one()["database_state"] == state
+
+        # Resumed databases can roll back and upgrade without losing retained values.
+        async with engine.begin() as connection:
+            await connection.execute(current.update().where(current.c.id == retained["id"]).values(database_state="available"))
+        await asyncio.to_thread(command.downgrade, config, "20261201_0023")
+        async with engine.connect() as connection:
+            result = await connection.execute(legacy.select().where(legacy.c.id == retained["id"]))
+            assert dict(result.mappings().one()) == retained
+        await asyncio.to_thread(command.upgrade, config, "head")
+        await asyncio.to_thread(command.check, config)
     finally:
         await engine.dispose()
 
