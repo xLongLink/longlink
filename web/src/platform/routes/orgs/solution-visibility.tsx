@@ -13,9 +13,9 @@ export function SolutionVisibility({
     solution: { id: string; name: string; public: boolean };
     invalidate: () => Promise<void>;
 }) {
+    const confirm = useConfirm();
     const client = useQueryClient();
     const reportError = useApiError();
-    const confirmation = useConfirm();
     const mutation = useMutation({
         mutationFn: async (isPublic: boolean) => {
             await api.patch(`/api/v1/solutions/${solution.id}/visibility`, { json: { public: isPublic } });
@@ -27,33 +27,30 @@ export function SolutionVisibility({
     });
 
     return (
-        <>
-            <label className="inline-flex items-center gap-2 text-sm">
-                <Switch
-                    size="sm"
-                    checked={solution.public}
-                    disabled={mutation.isPending}
-                    aria-label={`Public access for ${solution.name}`}
-                    onCheckedChange={(isPublic) => {
-                        if (!isPublic) {
-                            mutation.mutate(false);
+        <label className="inline-flex items-center gap-2 text-sm">
+            <Switch
+                size="sm"
+                checked={solution.public}
+                disabled={mutation.isPending}
+                aria-label={`Public access for ${solution.name}`}
+                onCheckedChange={(isPublic) => {
+                    if (!isPublic) {
+                        mutation.mutate(false);
 
-                            return;
+                        return;
+                    }
+
+                    confirm({
+                        title: 'Make solution public',
+                        description: `Anyone can discover ${solution.name} and read its live data without signing in.`,
+                        actionLabel: 'Make public',
+                        onAction: async () => {
+                            await mutation.mutateAsync(true);
                         }
-
-                        confirmation.show({
-                            title: 'Make solution public',
-                            description: `Anyone can discover ${solution.name} and read its live data without signing in.`,
-                            actionLabel: 'Make public',
-                            onAction: async () => {
-                                await mutation.mutateAsync(true);
-                            }
-                        });
-                    }}
-                />
-                {solution.public ? 'Public' : 'Private'}
-            </label>
-            {confirmation.element}
-        </>
+                    });
+                }}
+            />
+            {solution.public ? 'Public' : 'Private'}
+        </label>
     );
 }

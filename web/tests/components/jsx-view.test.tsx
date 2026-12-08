@@ -102,6 +102,16 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
     const version = 'a'.repeat(64);
     const fetched: string[] = [];
     const reportError = vi.fn();
+    function Location() {
+        const location = useLocation();
+        return (
+            <output>
+                {location.pathname}
+                {location.search}
+                {location.hash}
+            </output>
+        );
+    }
     const load = vi.spyOn(host, 'load').mockImplementation(async (url) => {
         fetched.push(new URL(url).pathname);
 
@@ -121,6 +131,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     runtime={{ version, modules }}
                     kernel={{ script, styles }}
                 />
+                <Location />
             </ApiErrorContext>,
             async (mounted) => {
                 await vi.waitFor(async () => {
@@ -179,14 +190,9 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     const commands: unknown = ports[0];
                     if (!(commands instanceof workers.MessagePort)) throw new Error('Expected command transport');
                     const activation = Object.getOwnPropertyDescriptor(navigator, 'userActivation');
-                    let isActive = false;
                     Object.defineProperty(navigator, 'userActivation', {
                         configurable: true,
-                        value: {
-                            get isActive() {
-                                return isActive;
-                            }
-                        }
+                        value: { isActive: true }
                     });
                     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
                     const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
@@ -202,18 +208,11 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
 
                     try {
                         // A following request acknowledges that the preceding navigation commands were processed.
-                        const inactiveReply = new Promise<unknown>((resolve) => commands.once('message', resolve));
-                        await act(async () => {
-                            commands.postMessage({ type: 'navigate', path: 'https://docs.example/inactive' });
-                            commands.postMessage({ type: 'request', id: 10, path: 'navigation-check', method: 'GET' });
-                            await expect(inactiveReply).resolves.toEqual({ id: 10, ok: true, data: null });
-                        });
-                        expect(open).not.toHaveBeenCalled();
-
-                        isActive = true;
+                        const currentUrl = mounted.querySelector('output')?.textContent;
                         const activeReply = new Promise<unknown>((resolve) => commands.once('message', resolve));
                         await act(async () => {
                             for (const path of [
+                                'https://docs.example/help',
                                 'javascript:alert(1)',
                                 'data:text/html,unsafe',
                                 'https://user:password@example.com/private',
@@ -226,11 +225,8 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                             commands.postMessage({ type: 'request', id: 11, path: 'navigation-check', method: 'GET' });
                             await expect(activeReply).resolves.toEqual({ id: 11, ok: true, data: null });
                         });
-                        expect(open).toHaveBeenCalledExactlyOnceWith(
-                            `${window.location.protocol}//docs.example/help`,
-                            '_blank',
-                            'noopener,noreferrer'
-                        );
+                        expect(open).not.toHaveBeenCalled();
+                        expect(mounted.querySelector('output')?.textContent).toBe(currentUrl);
 
                         const failureReply = new Promise<unknown>((resolve) => commands.once('message', resolve));
                         await act(async () => {

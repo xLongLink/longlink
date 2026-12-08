@@ -3,8 +3,16 @@ import { describe, expect, it } from 'vite-plus/test';
 
 describe('Solution request body admission', () => {
     it.each([
-        { method: 'POST', json: null },
-        { method: 'POST', form: [] }
+        { method: 'GET' },
+        { method: 'POST', form: [] },
+        {
+            method: 'POST',
+            form: [
+                ['tag', 'first'],
+                ['tag', 'second'],
+                ['file', new Blob(['contents'])]
+            ]
+        }
     ])('accepts a valid request: %j', (request) => {
         // Arrange
         const command = { type: 'request', id: 0, path: '/items', ...request };
@@ -16,9 +24,9 @@ describe('Solution request body admission', () => {
         expect(parsed).toEqual(command);
     });
 
-    it.each([{ json: null }, { form: [] }])('rejects an explicit GET body: %j', (body) => {
+    it('rejects an explicit GET form body even when empty', () => {
         // Arrange
-        const command = { type: 'request', id: 0, path: '/items', method: 'GET', ...body };
+        const command = { type: 'request', id: 0, path: '/items', method: 'GET', form: [] };
 
         // Act
         const result = commandSchema.safeParse(command);
@@ -30,9 +38,9 @@ describe('Solution request body admission', () => {
         });
     });
 
-    it('rejects simultaneous JSON and form bodies even when both are empty', () => {
+    it('rejects the obsolete JSON body option', () => {
         // Arrange
-        const command = { type: 'request', id: 0, path: '/items', method: 'POST', json: null, form: [] };
+        const command = { type: 'request', id: 0, path: '/items', method: 'POST', json: null };
 
         // Act
         const result = commandSchema.safeParse(command);
@@ -40,7 +48,7 @@ describe('Solution request body admission', () => {
         // Assert
         expect(result).toMatchObject({
             success: false,
-            error: { issues: [{ path: ['form'], message: 'Choose JSON or form data' }] }
+            error: { issues: [{ code: 'unrecognized_keys', keys: ['json'] }] }
         });
     });
 

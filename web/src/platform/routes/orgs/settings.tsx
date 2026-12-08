@@ -21,6 +21,7 @@ import { useConfirm } from '@/components/longlink/hooks/use-confirm';
 import { organizationSettings } from '@/platform/organization-settings';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
+import { ConfirmationProvider } from '@/components/longlink/action/confirmation';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/shadcn/collapsible';
 
 /** Shares organization identity and permissions while sections own resource lifetimes. */
@@ -139,7 +140,9 @@ export default function OrganizationSettings() {
                     </>
                 }
             >
-                <ApiBoundary key={section.id}>{section.content}</ApiBoundary>
+                <ApiBoundary key={section.id}>
+                    <ConfirmationProvider key={organization.id}>{section.content}</ConfirmationProvider>
+                </ApiBoundary>
             </SettingsLayout>
         </Stack>
     );
@@ -159,7 +162,7 @@ function GeneralSection({
     canMaintain: boolean;
     canDelete: boolean;
 }) {
-    const confirmation = useConfirm();
+    const confirm = useConfirm();
 
     return (
         <Stack gap={4}>
@@ -193,7 +196,7 @@ function GeneralSection({
                         <Button
                             variant="destructive"
                             onClick={() =>
-                                confirmation.show({
+                                confirm({
                                     title: 'Delete organization',
                                     description: `Delete ${name}? Once deleted, it will be gone forever. Please be certain.`,
                                     actionLabel: 'Delete',
@@ -210,7 +213,6 @@ function GeneralSection({
                     </Stack>
                 </Stack>
             )}
-            {confirmation.element}
         </Stack>
     );
 }

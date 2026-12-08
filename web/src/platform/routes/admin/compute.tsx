@@ -30,6 +30,7 @@ type ComputeRegistryResponse = z.infer<typeof schemas.zComputeRegistryResponse>;
 
 /** Lists registered Compute infrastructure and manages registration and removal. */
 export default function Compute() {
+    const confirm = useConfirm();
     const { search, pagination, suffix, setSearch, setPagination } = useFilters();
     // Keep search logic page-local so each page stays self-contained, like Views.
     const input = useRef<HTMLInputElement>(null);
@@ -62,7 +63,6 @@ export default function Compute() {
     const [dialog, setDialog, closeDialog] = useSelection<
         { kind: 'registration' } | { kind: 'metadata'; id: string }
     >();
-    const confirmation = useConfirm();
 
     const path = `/api/v1/computes${suffix}`;
     const [computes, invalidate] = useApi(path, schemas.zPageComputeRegistryResponse);
@@ -163,7 +163,7 @@ export default function Compute() {
                             variant="destructive"
                             onClick={() => {
                                 closeDialog();
-                                confirmation.show({
+                                confirm({
                                     title: 'Delete compute',
                                     description: `Remove compute ${metadata.name} from the LongLink Platform? Its Kubernetes resources will remain unchanged.`,
                                     actionLabel: 'Delete',
@@ -195,7 +195,6 @@ export default function Compute() {
                     </Stack>
                 </Dialog>
             )}
-            {confirmation.element}
         </Stack>
     );
 }

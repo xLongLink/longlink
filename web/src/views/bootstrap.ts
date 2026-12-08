@@ -1,12 +1,10 @@
 /// <reference types="es-module-shims" />
 
+import { PendingRequests } from './pending';
+
 const moduleBase = 'https://solution.invalid/views/';
 let assetPort: MessagePort | undefined;
-const pending = new Map<
-    number,
-    { resolve: (source: string) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }
->();
-let sequence = 0;
+const pending = new PendingRequests<string>('Solution module request timed out');
 
 // Configure the packaged shim before it initializes, without a native network fallback.
 window.esmsInitOptions = {
@@ -20,23 +18,8 @@ window.esmsInitOptions = {
         const port = assetPort;
 
         if (!port) throw new Error('Solution module transport is not ready');
-        const id = sequence++;
-
-        const source = await new Promise<string>((resolve, reject) => {
-            const timer = setTimeout(() => {
-                pending.delete(id);
-                reject(new Error('Solution module request timed out'));
-            }, 130_000);
-            pending.set(id, { resolve, reject, timer });
-
-            try {
-                port.postMessage({ id, path });
-            } catch (error) {
-                pending.delete(id);
-                clearTimeout(timer);
-                reject(error);
-            }
-        });
+        const id = pending.nextId();
+        const source = await pending.request(id, () => port.postMessage({ id, path }));
 
         return { type: 'js', source, url };
     }
@@ -63,11 +46,9 @@ function startModules(event: MessageEvent<unknown>): void {
             return;
         }
 
-        const request = pending.get(message.id);
+        const request = pending.take(message.id);
 
         if (!request) return;
-        pending.delete(message.id);
-        clearTimeout(request.timer);
 
         if ('source' in message && typeof message.source === 'string') request.resolve(message.source);
         else request.reject(new Error('Solution module could not be loaded'));
@@ -78,11 +59,7 @@ function startModules(event: MessageEvent<unknown>): void {
         'pagehide',
         () => {
             assetPort = undefined;
-            for (const request of pending.values()) {
-                clearTimeout(request.timer);
-                request.reject(new Error('View closed'));
-            }
-            pending.clear();
+            pending.dispose(new Error('View closed'));
             port.close();
         },
         { once: true }
@@ -101,5 +78,3 @@ function startModules(event: MessageEvent<unknown>): void {
 
 window.addEventListener('message', startModules);
 window.parent.postMessage(window.__VIEW_SESSION__, '*');
-
-export {};

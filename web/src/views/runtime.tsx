@@ -3,11 +3,13 @@ import * as React from 'react';
 import * as components from './index';
 import { CircleX } from 'lucide-react';
 import { compileView } from './compiler';
+import { PendingRequests } from './pending';
 import { createRoot } from 'react-dom/client';
 import { ReportedError } from '@/lib/reported';
 import { ErrorBoundary } from 'react-error-boundary';
 import { Spinner } from '@/components/shadcn/spinner';
 import { appearanceSchema, type Appearance } from '@/lib/appearance';
+import { ConfirmationProvider } from '@/components/longlink/action/confirmation';
 import { Alert, AlertTitle, AlertDescription, AlertAction } from '@/components/reui/alert';
 import { QueryClient, QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
 import {
@@ -20,7 +22,6 @@ import {
 import {
     requestSchema,
     parametersSchema,
-    REQUEST_TIMEOUT,
     type RequestCommand,
     type RequestOptions,
     type DownloadCommand,
@@ -100,12 +101,7 @@ function initialize(event: MessageEvent<unknown>): void {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const lifetime = new AbortController();
 
-    const pending = new Map<
-        number,
-        { resolve: (value: ViewData) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }
-    >();
-
-    let sequence = 0;
+    const pending = new PendingRequests<ViewData>('Solution request timed out');
     let hash = parsed.data.hash;
     const menuListeners = new Set<() => void>();
     let urlSnapshot: { search: string; keys: readonly string[] } = { search: '', keys: [] };
@@ -194,7 +190,7 @@ function initialize(event: MessageEvent<unknown>): void {
 
     /** Requests a scoped Solution operation and refreshes cached data after successful writes. */
     async function request(path: string, options: RequestOptions = {}): Promise<ViewData> {
-        const id = sequence++;
+        const id = pending.nextId();
         const command = requestSchema.parse({ ...options, type: 'request', id, path, method: options.method ?? 'GET' });
 
         // Chromium cannot upload disk-backed files received from an opaque-origin frame; copy bytes here.
@@ -219,34 +215,15 @@ function initialize(event: MessageEvent<unknown>): void {
     }
 
     /** Owns the deadline and channel transfer for each scoped operation. */
-    function exchange(command: RequestCommand | DownloadCommand): Promise<ViewData> {
-        const { id } = command;
-
-        return new Promise<ViewData>((resolve, reject) => {
-            lifetime.signal.throwIfAborted();
-
-            const timer = setTimeout(() => {
-                pending.delete(id);
-                reject(new Error('Solution request timed out'));
-            }, REQUEST_TIMEOUT);
-
-            pending.set(id, { resolve, reject, timer });
-
-            // A failed transfer must release its slot and timer immediately, not at timeout.
-            try {
-                port.postMessage(command);
-            } catch (error) {
-                pending.delete(id);
-                clearTimeout(timer);
-                reject(error);
-            }
-        });
+    async function exchange(command: RequestCommand | DownloadCommand): Promise<ViewData> {
+        lifetime.signal.throwIfAborted();
+        return await pending.request(command.id, () => port.postMessage(command));
     }
 
     /** Asks the host to save an attachment without opening a document inside the sandbox. */
     async function download(path: string, filename: string): Promise<void> {
         const name = filename.replace(/[/\\\p{Cc}]/gu, '_').slice(0, 256) || 'attachment';
-        const command = downloadSchema.parse({ type: 'download', id: sequence++, path, filename: name });
+        const command = downloadSchema.parse({ type: 'download', id: pending.nextId(), path, filename: name });
         await exchange(command);
     }
 
@@ -280,11 +257,9 @@ function initialize(event: MessageEvent<unknown>): void {
             return;
         }
 
-        const waiter = pending.get(reply.data.id);
+        const waiter = pending.take(reply.data.id);
 
         if (!waiter) return;
-        pending.delete(reply.data.id);
-        clearTimeout(waiter.timer);
 
         if (reply.data.ok) {
             waiter.resolve(reply.data.data);
@@ -324,12 +299,7 @@ function initialize(event: MessageEvent<unknown>): void {
             port.postMessage({ type: 'modal', open: false });
             lifetime.abort();
             observer.disconnect();
-            for (const waiter of pending.values()) {
-                clearTimeout(waiter.timer);
-                waiter.reject(new Error('View closed'));
-            }
-
-            pending.clear();
+            pending.dispose(new Error('View closed'));
             root.unmount();
             client.clear();
             port.close();
@@ -373,7 +343,9 @@ function initialize(event: MessageEvent<unknown>): void {
                                         <MenuNavigationProvider>
                                             <DialogActivityContext value={modalActivity}>
                                                 <RequestContext value={request}>
-                                                    <View params={params} />
+                                                    <ConfirmationProvider>
+                                                        <View params={params} />
+                                                    </ConfirmationProvider>
                                                 </RequestContext>
                                             </DialogActivityContext>
                                         </MenuNavigationProvider>

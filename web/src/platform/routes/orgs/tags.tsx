@@ -27,9 +27,9 @@ type TagAction = { kind: 'create' } | { kind: 'edit'; tag: Tag };
 
 /** Lists and manages the shared tags used as top-level Organization tabs. */
 export default function TabsSection({ base, tags, canMaintain }: { base: string; tags: Tag[]; canMaintain: boolean }) {
+    const confirm = useConfirm();
     const queryClient = useQueryClient();
     const [action, setAction, closeAction] = useSelection<TagAction>();
-    const confirmation = useConfirm();
     const reportError = useApiError();
 
     // Keep moves pending until the shared navigation and table rows refresh.
@@ -113,7 +113,7 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
                                                     <DropdownMenuItem
                                                         variant="destructive"
                                                         onClick={() =>
-                                                            confirmation.show({
+                                                            confirm({
                                                                 title: 'Delete tab',
                                                                 description: `Delete tab ${row.name}? Solutions will not be deleted and will keep their other tags.`,
                                                                 actionLabel: 'Delete',
@@ -167,7 +167,6 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
                     }}
                 />
             )}
-            {confirmation.element}
         </>
     );
 }

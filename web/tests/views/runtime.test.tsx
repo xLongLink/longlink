@@ -1071,6 +1071,51 @@ it('keeps navigation and attachment downloads on distinct scoped capabilities in
     }
 });
 
+it('provides authored confirmations without an element or wrapper and balances host modal activity', async () => {
+    // Arrange
+    const runtime = await initializeRuntime(`export default function View() {
+        const confirm = useConfirm();
+        const [deleted, setDeleted] = useState(false);
+        const form = useForm('/api/item', { method: 'DELETE', onSuccess: () => setDeleted(true) });
+        return <>
+            <Button onClick={() => confirm({ title: 'Delete item?', actionLabel: 'Delete', onAction: () => form.submit() })}>Open</Button>
+            <Text>{deleted ? 'Deleted' : 'Ready'}</Text>
+        </>;
+    }`);
+    const modal = vi.fn();
+    const request = vi.fn();
+    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+        const command = commandSchema.parse(event.data);
+        if (command.type === 'modal') modal(command.open);
+        if (command.type === 'request') {
+            request(command.path, command.method);
+            runtime.send({ id: command.id, ok: true, data: null });
+        }
+    };
+
+    try {
+        const user = userEvent.setup();
+        await vi.waitFor(() => expect(runtime.mount.querySelector('button')).not.toBeNull());
+        const opener = runtime.mount.querySelector('button');
+        if (!opener) throw new Error('Missing confirmation opener');
+
+        // Act
+        await user.click(opener);
+        await vi.waitFor(() => expect(modal.mock.calls).toEqual([[true]]));
+        const submit = document.querySelectorAll<HTMLButtonElement>('[role="alertdialog"] button')[1];
+        if (!submit) throw new Error('Missing confirmation action');
+        await user.click(submit);
+
+        // Assert
+        await vi.waitFor(() => expect(runtime.mount.textContent).toContain('Deleted'));
+        expect(request).toHaveBeenCalledExactlyOnceWith('/api/item', 'DELETE');
+        await vi.waitFor(() => expect(document.querySelector('[role="alertdialog"]')).toBeNull());
+        await vi.waitFor(() => expect(modal.mock.calls).toEqual([[true], [false]]));
+    } finally {
+        runtime.close();
+    }
+});
+
 it('keeps the host modal active until the last nested dialog closes', async () => {
     // Arrange
     const runtime = await initializeRuntime(`export default function View() {

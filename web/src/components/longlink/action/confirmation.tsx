@@ -4,7 +4,8 @@ import { Button } from '@/components/shadcn/button';
 import { DialogActivityContext } from '@/lib/view-capabilities';
 import { Alert, AlertDescription } from '@/components/reui/alert';
 import { useConfirmAction } from '@/lib/hooks/use-confirm-action';
-import { use, useCallback, useEffect, useRef, useState } from 'react';
+import { ConfirmationContext, type ConfirmationOptions } from '@/lib/confirmation';
+import { use, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
     AlertDialog,
     AlertDialogContent,
@@ -14,31 +15,16 @@ import {
     AlertDialogTitle
 } from '@/components/shadcn/alert-dialog';
 
-/** Options for a compact confirmation. @category Runtime @group Hooks */
-export type ConfirmOptions = {
-    title: string;
-    description?: string;
-    cancelLabel?: string;
-    actionLabel: string;
-    actionVariant?: 'default' | 'destructive';
-    onAction: () => void | Promise<void>;
-};
-
-/**
- * Render element once. show(options) opens a compact confirmation with Cancel focused.
- * Actions show loading and close only after success. Failures keep the dialog open for retry.
- * While pending, duplicate actions, show(), hide(), Cancel, and Escape are ignored.
- * Cancel defaults to "Cancel"; actionVariant defaults to "default". Description is optional.
- * Scoped request errors are reported by the host; other errors appear in the dialog.
- * @category Runtime @group Hooks
- */
-export function useConfirm() {
-    const [confirmation, setConfirmation] = useState<{ options: ConfirmOptions; error: string | null } | null>(null);
+/** Owns confirmation rendering and retains failed actions for retry. */
+export function ConfirmationProvider({ children }: { children: ReactNode }) {
+    const [confirmation, setConfirmation] = useState<{ options: ConfirmationOptions; error: string | null } | null>(
+        null
+    );
     const { isPending, inFlight: pending, run } = useConfirmAction();
 
     // A running server operation cannot be canceled by dismissing or replacing its dialog.
     const show = useCallback(
-        (next: ConfirmOptions) => {
+        (next: ConfirmationOptions) => {
             if (pending.current) return;
             setConfirmation({ options: next, error: null });
         },
@@ -70,21 +56,20 @@ export function useConfirm() {
         });
     }
 
-    // Keep modal activity tied to the rendered element, not merely a call to show().
-    return {
-        show,
-        hide,
-        isOpen: confirmation !== null,
-        element: confirmation ? (
-            <ConfirmationDialog
-                options={confirmation.options}
-                isPending={isPending}
-                error={confirmation.error}
-                onCancel={hide}
-                onAction={submit}
-            />
-        ) : null
-    };
+    return (
+        <ConfirmationContext value={show}>
+            {children}
+            {confirmation && (
+                <ConfirmationDialog
+                    options={confirmation.options}
+                    isPending={isPending}
+                    error={confirmation.error}
+                    onCancel={hide}
+                    onAction={submit}
+                />
+            )}
+        </ConfirmationContext>
+    );
 }
 
 /** Presents scoped confirmations without the fixed frame used by general View dialogs. */
@@ -95,7 +80,7 @@ function ConfirmationDialog({
     onCancel,
     onAction
 }: {
-    options: ConfirmOptions;
+    options: ConfirmationOptions;
     isPending: boolean;
     error: string | null;
     onCancel: () => void;
