@@ -7,6 +7,7 @@ import { act, Suspense, useState } from 'react';
 import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { Outlet, Route, Routes } from 'react-router';
+import Connections from '@/platform/routes/user/connections';
 import Organization from '@/platform/routes/orgs/organization';
 import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 import type { OrganizationContext } from '@/platform/layouts/organization';
@@ -21,7 +22,7 @@ const solution = {
     deployed_version: '1.2.0'
 };
 
-const mcpResource = `https://solutions.example/api/v1/solutions/${solution.id}/proxy/mcp`;
+const mcpResource = 'https://platform.example/api/v1/mcp';
 
 it.each(['overview', 'settings'])(
     'keeps %s creation open until the solution list refresh completes',
@@ -274,17 +275,6 @@ async function withSolutions(role: OrganizationContext['role'], check: (output: 
             return Response.json([solution]);
         }
 
-        if (
-            request.method === 'GET' &&
-            path === `/.well-known/oauth-protected-resource/api/v1/solutions/${solution.id}/proxy/mcp`
-        ) {
-            return Response.json({
-                resource: mcpResource,
-                scopes_supported: [],
-                authorization_servers: ['https://platform.example']
-            });
-        }
-
         throw new Error(`Unexpected request: ${request.method} ${path}`);
     });
 
@@ -404,7 +394,7 @@ it('opens row tags with the existing assignment and saves edits before closing',
     }
 });
 
-it('blocks duplicate MCP copies, reports failure, and closes only after a successful retry', async () => {
+it('blocks duplicate account MCP copies, reports failure, and permits a successful retry', async () => {
     // Arrange
     const events = userEvent.setup();
     let failCopy: ((cause: Error) => void) | undefined;
@@ -416,91 +406,98 @@ it('blocks duplicate MCP copies, reports failure, and closes only after a succes
         finishCopy = resolve;
     });
     const clipboard = vi.spyOn(navigator.clipboard, 'writeText').mockReturnValueOnce(failed).mockReturnValue(copied);
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        const path = new URL(request.url).pathname;
+        if (path === '/.well-known/oauth-protected-resource/api/v1/mcp') {
+            return Response.json({
+                resource: mcpResource,
+                scopes_supported: ['mcp'],
+                authorization_servers: ['https://platform.example']
+            });
+        }
+        if (path === '/api/v1/mcp/tokens' || path === '/api/v1/mcp/solutions') return Response.json([]);
+        throw new Error(`Unexpected request: ${path}`);
+    });
 
     try {
-        await withSolutions('maintain', async (output) => {
-            const trigger = output.querySelector<HTMLButtonElement>('tbody tr button[aria-haspopup="menu"]');
+        await withMounted(
+            <ApiProvider platformSession>
+                <Suspense fallback={<p>Loading connections</p>}>
+                    <Connections />
+                </Suspense>
+            </ApiProvider>,
+            async (output) => {
+                await vi.waitFor(() => expect(output.textContent).toContain('Copy MCP server URL'));
 
-            if (!trigger) throw new Error('Missing Solution actions');
-            await act(async () => events.click(trigger));
-
-            const mcp = Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
-                (item) => item.textContent?.trim() === 'MCP'
-            );
-
-            if (!mcp) throw new Error('Missing MCP action');
-            await act(async () => events.click(mcp));
-            await vi.waitFor(() =>
-                expect(document.querySelector('[role="dialog"]')?.textContent).toContain('Copy MCP server URL')
-            );
-
-            const copy = Array.from(document.querySelectorAll('button')).find(
-                (button) => button.textContent === 'Copy MCP server URL'
-            );
-
-            if (!copy) throw new Error('Missing MCP copy action');
-
-            // Act
-            await act(async () => {
-                copy.click();
-                expect(clipboard).toHaveBeenCalledExactlyOnceWith(mcpResource);
-                copy.click();
-            });
-
-            // Assert
-            expect(clipboard).toHaveBeenCalledExactlyOnceWith(mcpResource);
-            expect(copy.disabled).toBe(true);
-            expect(copy.getAttribute('aria-busy')).toBe('true');
-            expect(document.querySelector('[data-sonner-toast]')).toBeNull();
-            expect(document.querySelector('[role="dialog"]')).not.toBeNull();
-
-            // Act
-            await act(async () =>
-                failCopy?.(
-                    new Error('Clipboard unavailable; upstream=https://internal.example/private?token=transport-secret')
-                )
-            );
-
-            // Assert
-            await vi.waitFor(() => {
-                expect(copy.disabled).toBe(false);
-                expect(copy.getAttribute('aria-busy')).toBeNull();
-                expect(document.querySelector('[data-sonner-toast]')?.textContent).toBe(
-                    'The request could not be completed. Please try again.'
+                const copy = Array.from(document.querySelectorAll('button')).find(
+                    (button) => button.textContent === 'Copy MCP server URL'
                 );
-            });
-            expect(document.querySelectorAll('[data-sonner-toast]')).toHaveLength(1);
-            expect(document.querySelector('[role="dialog"]')).not.toBeNull();
 
-            // Act
-            await act(async () => events.click(copy));
+                if (!copy) throw new Error('Missing MCP copy action');
 
-            // Assert
-            expect(clipboard).toHaveBeenCalledTimes(2);
-            expect(clipboard).toHaveBeenLastCalledWith(mcpResource);
-            expect(copy.disabled).toBe(true);
-            expect(document.querySelector('[role="dialog"]')).not.toBeNull();
-            expect(document.querySelector('[data-sonner-toaster]')?.textContent).not.toContain('Copied');
+                // Act
+                await act(async () => {
+                    copy.click();
+                    expect(clipboard).toHaveBeenCalledExactlyOnceWith(mcpResource);
+                    copy.click();
+                });
 
-            // Act
-            await act(async () => finishCopy?.());
+                // Assert
+                expect(clipboard).toHaveBeenCalledExactlyOnceWith(mcpResource);
+                expect(copy.disabled).toBe(true);
+                expect(copy.getAttribute('aria-busy')).toBe('true');
+                expect(document.querySelector('[data-sonner-toast]')).toBeNull();
 
-            // Assert
-            await vi.waitFor(() => {
-                expect(document.querySelector('[data-sonner-toaster]')?.textContent).toContain('Copied');
-                expect(document.querySelector('[role="dialog"]')).toBeNull();
-            });
-            expect(document.querySelectorAll('[data-sonner-toaster]')).toHaveLength(1);
-        });
+                // Act
+                await act(async () =>
+                    failCopy?.(
+                        new Error(
+                            'Clipboard unavailable; upstream=https://internal.example/private?token=transport-secret'
+                        )
+                    )
+                );
+
+                // Assert
+                await vi.waitFor(() => {
+                    expect(copy.disabled).toBe(false);
+                    expect(copy.getAttribute('aria-busy')).toBeNull();
+                    expect(document.querySelector('[data-sonner-toast]')?.textContent).toBe(
+                        'The request could not be completed. Please try again.'
+                    );
+                });
+                expect(document.querySelectorAll('[data-sonner-toast]')).toHaveLength(1);
+
+                // Act
+                await act(async () => events.click(copy));
+
+                // Assert
+                expect(clipboard).toHaveBeenCalledTimes(2);
+                expect(clipboard).toHaveBeenLastCalledWith(mcpResource);
+                expect(copy.disabled).toBe(true);
+                expect(document.querySelector('[data-sonner-toaster]')?.textContent).not.toContain('Copied');
+
+                // Act
+                await act(async () => finishCopy?.());
+
+                // Assert
+                await vi.waitFor(() => {
+                    expect(document.querySelector('[data-sonner-toaster]')?.textContent).toContain('Copied');
+                    expect(copy.disabled).toBe(false);
+                });
+                expect(document.querySelectorAll('[data-sonner-toaster]')).toHaveLength(1);
+            }
+        );
     } finally {
         finishCopy?.();
         clipboard.mockRestore();
+        transport.mockRestore();
     }
 });
 
 it.each([
-    { role: 'maintain', actions: ['Tags', 'Update', 'Logs', 'MCP', 'Delete'] },
-    { role: 'admin', actions: ['Permissions', 'Tags', 'Update', 'Logs', 'MCP', 'Delete'] }
+    { role: 'maintain', actions: ['Tags', 'Update', 'Logs', 'Delete'] },
+    { role: 'admin', actions: ['Permissions', 'Tags', 'Update', 'Logs', 'Delete'] }
 ] as const)('offers authorized solution actions to $role callers', async ({ role, actions }) => {
     // Arrange
     await withSolutions(role, async (output) => {

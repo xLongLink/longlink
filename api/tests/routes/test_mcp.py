@@ -14,6 +14,7 @@ from src.utils import passwords
 from sqlalchemy import delete, select
 from longlink.app import LongLink
 from urllib.parse import parse_qs, urlsplit
+from collections.abc import AsyncGenerator
 from src.environments import env
 from src.models.statuses import Status
 from longlink.permissions import Catalog, Endpoint
@@ -27,6 +28,33 @@ from src.database.models.association import UserOrganization
 from src.database.models.organizations import Organization
 
 IDENTITY_CATALOG = Catalog(endpoints=[Endpoint(path="/api/identity", method="GET", roles=["read", "write"])])
+MCP_HEADERS = {"accept": "application/json, text/event-stream"}
+LIST_TOOLS = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+
+
+@pytest_asyncio.fixture(autouse=True)
+async def connector_lifespan() -> AsyncGenerator[None]:
+    """Run only the MCP transport lifespan without starting platform background jobs."""
+
+    from src import gateway as connector
+
+    ready = asyncio.Event()
+    stop = asyncio.Event()
+
+    async def serve() -> None:
+        """Enter and exit the transport cancel scope in the same task."""
+
+        async with connector.app.lifespan(connector.app):
+            ready.set()
+            await stop.wait()
+
+    task = asyncio.create_task(serve())
+    try:
+        await asyncio.wait_for(ready.wait(), timeout=5)
+        yield
+    finally:
+        stop.set()
+        await task
 
 
 @pytest_asyncio.fixture
@@ -45,8 +73,8 @@ async def authorization_request(
     request = {
         "client_id": registration.json()["client_id"],
         "redirect_uri": "https://client.example/callback?keep=1",
-        # Authorization is scoped to one canonical Solution resource.
-        "resource": mcp.resource(solution.id),
+        # Authorization targets the platform; browser consent selects Solutions.
+        "resource": mcp.resource(),
         "response_type": "code",
         "code_challenge_method": "S256",
         "code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
@@ -64,7 +92,10 @@ async def authorization(
     # Approve explicitly with a real browser cookie and capture only the client's authorization code.
     solution, request = authorization_request
     verifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
-    response = await clients[0].post("/api/v1/mcp/consent", json={**request, "approve": True})
+    response = await clients[0].post(
+        "/api/v1/mcp/consent",
+        json={**request, "approve": True, "organization_id": str(solution.organization_id), "solution_ids": [str(solution.id)]},
+    )
     assert response.status_code == 200, response.text
     query = parse_qs(urlsplit(response.json()["url"]).query)
     assert query["state"] == [request["state"]]
@@ -85,16 +116,15 @@ async def test_mcp_discovery_challenge_is_public_and_resource_specific(client: h
     """Discover authorization without exposing Solution existence or accepting anonymous runtime calls."""
 
     # Act
-    solution_id = UUID(int=1)
-    response = await client.post(f"/api/v1/solutions/{solution_id}/proxy/mcp")
-    metadata_path = f"/.well-known/oauth-protected-resource/api/v1/solutions/{solution_id}/proxy/mcp"
+    response = await client.post("/api/v1/mcp")
+    metadata_path = "/.well-known/oauth-protected-resource/api/v1/mcp"
     metadata = await client.get(metadata_path)
     server = await client.get("/.well-known/oauth-authorization-server")
 
     # Assert
     assert response.status_code == 401
     assert f'resource_metadata="{env.PUBLIC_URL}{metadata_path}"' in response.headers["www-authenticate"]
-    assert metadata.json()["resource"] == mcp.resource(solution_id)
+    assert metadata.json()["resource"] == mcp.resource()
     assert metadata.json()["authorization_servers"] == [env.PUBLIC_URL]
     assert server.json()["code_challenge_methods_supported"] == ["S256"]
     assert server.json()["grant_types_supported"] == ["authorization_code"]
@@ -109,7 +139,7 @@ async def test_mcp_cors_allows_bearer_clients_but_not_cookie_consent(client: htt
         "access-control-request-method": "POST",
         "access-control-request-headers": "authorization,mcp-protocol-version,content-type",
     }
-    resource = await client.options(f"/api/v1/solutions/{UUID(int=1)}/proxy/mcp", headers=headers)
+    resource = await client.options("/api/v1/mcp", headers=headers)
     exchange = await client.options("/api/v1/mcp/token", headers=headers)
     consent = await client.options("/api/v1/mcp/consent", headers=headers)
     login = await client.options("/api/v1/auth/password/login", headers=headers)
@@ -143,12 +173,9 @@ async def test_mcp_authorization_navigates_to_first_party_approval_and_loads_con
     assert parse_qs(location.query)["resource"] == [request["resource"]]
     assert navigation.headers["x-frame-options"] == "DENY"
     assert consent.status_code == 200
-    assert consent.json() == {
-        "client_name": "Test client",
-        "redirect_uri": request["redirect_uri"],
-        "solution_name": solution.name,
-        "expires_in": 30 * 24 * 60 * 60,
-    }
+    assert consent.json()["client_name"] == "Test client"
+    assert consent.json()["redirect_uri"] == request["redirect_uri"]
+    assert [choice["id"] for choice in consent.json()["solutions"]] == [str(solution.id)]
     assert anonymous.status_code == 401
     assert invalid.status_code == 400
     assert "location" not in invalid.headers
@@ -233,9 +260,7 @@ async def test_mcp_code_exchange_rechecks_identity_and_membership(
     assert response.status_code == 400
     assert response.json()["error"] == "invalid_grant"
     async with session_scope() as session:
-        tokens = await session.scalars(
-            select(MCPToken).where(col(MCPToken.user_id) == users[0].id, col(MCPToken.solution_id) == solution.id)
-        )
+        tokens = await session.scalars(select(MCPToken).where(col(MCPToken.user_id) == users[0].id))
         assert tokens.all() == []
 
 
@@ -247,18 +272,32 @@ async def test_mcp_consent_rejects_membership_in_another_organization(
     """Keep another Organization's member from reading consent or approving access."""
 
     # Arrange
-    _, request = authorization_request
+    solution, request = authorization_request
     await create_organization(users[1])
 
     # Act
     consent = await clients[1].get("/api/v1/mcp/consent", params=request)
-    approval = await clients[1].post("/api/v1/mcp/consent", json={**request, "approve": True})
+    approval = await clients[1].post(
+        "/api/v1/mcp/consent",
+        json={**request, "approve": True, "organization_id": str(solution.organization_id), "solution_ids": [str(solution.id)]},
+    )
 
     # Assert
-    assert consent.status_code == 403
-    assert consent.json()["detail"] == "Access required"
+    assert consent.status_code == 200
+    assert consent.json()["solutions"] == []
     assert approval.status_code == 403
-    assert approval.json()["detail"] == "Access required"
+    other_organization = await create_organization(users[0], name="Other")
+    other_solution = await create_solution(other_organization, catalog=IDENTITY_CATALOG)
+    mixed = await clients[0].post(
+        "/api/v1/mcp/consent",
+        json={
+            **request,
+            "approve": True,
+            "organization_id": str(solution.organization_id),
+            "solution_ids": [str(solution.id), str(other_solution.id)],
+        },
+    )
+    assert mixed.status_code == 403
     async with session_scope() as session:
         code = await session.scalar(select(MCPCode))
         assert code is None
@@ -310,7 +349,8 @@ async def test_mcp_exchange_is_single_use_and_stores_only_hashes(
         # Storage retains only the opaque token digest.
         grant = grants.one()
         assert grant.hash == access_hash
-        assert grant.solution_id == solution.id
+        assert grant.solution_ids == [str(solution.id)]
+        assert grant.organization_id == solution.organization_id
         assert await session.get(MCPCode, code_hash) is None
     listing = await clients[0].get("/api/v1/mcp/tokens")
     assert len(listing.json()) == 1
@@ -338,22 +378,22 @@ async def test_mcp_exchange_rejects_mismatched_bindings(
     assert valid.status_code == 200
 
 
-async def test_mcp_exchange_rejects_another_accessible_solution_without_consuming_code(
+async def test_mcp_exchange_rejects_per_solution_audiences_without_consuming_code(
     client: httpx2.AsyncClient,
     clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
     users: tuple[User, User, User],
     authorization: tuple[Solution, dict[str, str], dict[str, str]],
 ) -> None:
-    """Bind authorization proof to the approved Solution even when another Solution is accessible."""
+    """Reject retired per-Solution resources without consuming platform authorization proof."""
 
     # Arrange
     _, request, exchange = authorization
     organization = await create_organization(users[0])
     other_solution = await create_solution(organization, name="other-solution", catalog=IDENTITY_CATALOG)
-    other_resource = mcp.resource(other_solution.id)
-    consent = await clients[0].get("/api/v1/mcp/consent", params={**request, "resource": other_resource})
+    other_resource = f"{env.PUBLIC_URL}/api/v1/solutions/{other_solution.id}/proxy/mcp"
+    consent = await clients[0].get("/api/v1/mcp/consent", params=request)
     assert consent.status_code == 200, consent.text
-    assert consent.json()["solution_name"] == other_solution.name
+    assert str(other_solution.id) in {choice["id"] for choice in consent.json()["solutions"]}
 
     # Act
     invalid = await client.post("/api/v1/mcp/token", data={**exchange, "resource": other_resource})
@@ -361,7 +401,7 @@ async def test_mcp_exchange_rejects_another_accessible_solution_without_consumin
 
     # Assert
     assert invalid.status_code == 400
-    assert invalid.json()["error"] == "invalid_grant"
+    assert invalid.json()["error"] == "invalid_target"
     assert valid.status_code == 200, valid.text
 
 
@@ -383,10 +423,11 @@ async def test_mcp_consent_rejects_unregistered_callbacks_and_untrusted_origins(
     """Keep explicit consent inside the same-origin browser trust boundary."""
 
     # Act
-    _, request = authorization_request
+    solution, request = authorization_request
+    selection = {"organization_id": str(solution.organization_id), "solution_ids": [str(solution.id)]}
     bad_callback = await clients[0].post("/api/v1/mcp/consent", json={**request, "redirect_uri": "https://evil.example", "approve": True})
     bad_origin = await clients[0].post("/api/v1/mcp/consent", json={**request, "approve": True}, headers={"origin": "https://evil.example"})
-    unauthorized = await clients[1].post("/api/v1/mcp/consent", json={**request, "approve": True})
+    unauthorized = await clients[1].post("/api/v1/mcp/consent", json={**request, **selection, "approve": True})
     denied = await clients[0].post("/api/v1/mcp/consent", json={**request, "approve": False})
 
     # Assert
@@ -413,16 +454,17 @@ async def test_mcp_bearer_is_limited_to_its_resource_and_cannot_authenticate_pla
     # Arrange
     solution, _, exchange = authorization
     issued = await client.post("/api/v1/mcp/token", data=exchange)
-    headers = {"authorization": f"Bearer {issued.json()['access_token']}"}
+    headers = {**MCP_HEADERS, "authorization": f"Bearer {issued.json()['access_token']}"}
 
     # Act
-    admitted = await client.post(f"/api/v1/solutions/{solution.id}/proxy/mcp", headers=headers)
+    admitted = await client.post("/api/v1/mcp", headers=headers, json=LIST_TOOLS)
     wrong_resource = await client.post(f"/api/v1/solutions/{UUID(int=2)}/proxy/mcp", headers=headers)
     other_path = await client.get(f"/api/v1/solutions/{solution.id}/proxy/api/data", headers=headers)
     profile = await client.get("/api/v1/me", headers=headers)
 
     # Assert
-    assert admitted.status_code == 503  # Persisted Solution is not running, but authentication succeeded.
+    assert admitted.status_code == 200
+    assert admitted.json()["result"]["tools"] == []
     assert wrong_resource.status_code == 401
     assert other_path.status_code == 401
     assert profile.status_code == 401
@@ -469,8 +511,10 @@ async def test_mcp_grants_recheck_expiry_revocation_identity_and_permissions(
             await session.commit()
 
     # Act and Assert
-    response = await client.post(f"/api/v1/solutions/{solution.id}/proxy/mcp", headers={"authorization": f"Bearer {credential}"})
-    assert response.status_code == (403 if invalidation == "membership" else 401)
+    response = await client.post("/api/v1/mcp", headers={**MCP_HEADERS, "authorization": f"Bearer {credential}"}, json=LIST_TOOLS)
+    assert response.status_code == (200 if invalidation == "membership" else 401)
+    if invalidation == "membership":
+        assert response.json()["result"]["tools"] == []
 
 
 async def test_mcp_client_revocation_cannot_revoke_another_clients_grant(
@@ -496,7 +540,7 @@ async def test_mcp_client_revocation_cannot_revoke_another_clients_grant(
         grant = await session.scalar(select(MCPToken).where(col(MCPToken.hash) == mcp.digest(credential)))
         assert grant is not None
         assert str(grant.client_id) == request["client_id"]
-        assert grant.solution_id == solution.id
+        assert grant.solution_ids == [str(solution.id)]
 
     # Verify the owning client's otherwise identical request removes the persisted grant.
     revoked = await client.post("/api/v1/mcp/revoke", data={"token": credential, "client_id": request["client_id"]})
@@ -519,7 +563,7 @@ async def test_mcp_browser_revocation_is_owner_only(
     listing = await clients[0].get("/api/v1/mcp/tokens")
     assert listing.status_code == 200
     grant_id = listing.json()[0]["id"]
-    headers = {"authorization": f"Bearer {issued.json()['access_token']}"}
+    headers = {**MCP_HEADERS, "authorization": f"Bearer {issued.json()['access_token']}"}
 
     # Act and Assert
     other_listing = await clients[1].get("/api/v1/mcp/tokens")
@@ -529,27 +573,28 @@ async def test_mcp_browser_revocation_is_owner_only(
     assert other_revocation.status_code == 204
     async with session_scope() as session:
         assert await session.get(MCPToken, UUID(grant_id)) is not None
-    assert (await client.post(f"/api/v1/solutions/{solution.id}/proxy/mcp", headers=headers)).status_code == 503
+    assert (await client.post("/api/v1/mcp", headers=headers, json=LIST_TOOLS)).status_code == 200
     owner_revocation = await clients[0].delete(f"/api/v1/mcp/tokens/{grant_id}")
 
     # The token owner can revoke the grant independently of the client.
     assert owner_revocation.status_code == 204
     async with session_scope() as session:
         assert await session.get(MCPToken, UUID(grant_id)) is None
-    assert (await client.post(f"/api/v1/solutions/{solution.id}/proxy/mcp", headers=headers)).status_code == 401
+    assert (await client.post("/api/v1/mcp", headers=headers, json=LIST_TOOLS)).status_code == 401
 
 
 async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
     client: httpx2.AsyncClient,
+    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
     users: tuple[User, User, User],
     authorization: tuple[Solution, dict[str, str], dict[str, str]],
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
-    """Carry opaque OAuth identity through a real SDK session without forwarding credentials."""
+    """Use one grant across colliding Solution catalogs while enforcing live consent and permissions."""
 
     # Make the approved Solution ready without deploying external Kubernetes resources.
-    solution, _, exchange = authorization
+    solution, request, exchange = authorization
     secret = secrets.token_urlsafe(32)
     async with session_scope() as session:
         persisted = await session.get(Solution, solution.id)
@@ -560,18 +605,56 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
         assert organization is not None
         organization.database_state = DatabaseState.available
         await session.commit()
+    second_secret = secrets.token_urlsafe(32)
+    second = await create_solution(
+        organization, name="second", runtime_secrets={"LONGLINK_IDENTITY_SECRET": second_secret}, catalog=IDENTITY_CATALOG
+    )
+    unavailable = await create_solution(organization, name="unavailable", catalog=IDENTITY_CATALOG)
+    unselected = await create_solution(organization, name="unselected", catalog=IDENTITY_CATALOG)
+    async with session_scope() as session:
+        persisted = await session.get(Solution, second.id)
+        assert persisted is not None
+        persisted.status = Status.running
+        await session.commit()
+    approval = await clients[0].post(
+        "/api/v1/mcp/consent",
+        json={
+            **request,
+            "approve": True,
+            "organization_id": str(organization.id),
+            "solution_ids": [str(solution.id), str(second.id), str(unavailable.id)],
+        },
+    )
+    assert approval.status_code == 200, approval.text
+    exchange["code"] = parse_qs(urlsplit(approval.json()["url"]).query)["code"][0]
     issued = await client.post("/api/v1/mcp/token", data=exchange)
 
     # Use the credential returned by the real authorization-code exchange.
     assert issued.status_code == 200, issued.text
 
     # Route signed gateway requests into an isolated real SDK application.
-    sdk = gateway.create_runtime(tmp_path, monkeypatch, secret)
-    path = f"/api/v1/solutions/{solution.id}/proxy/mcp"
+    sdk = gateway.create_runtime(tmp_path / "first", monkeypatch, secret)
+    other_sdk = gateway.create_runtime(tmp_path / "second", monkeypatch, second_secret)
+    first_transport = httpx2.ASGITransport(app=sdk)
+    second_transport = httpx2.ASGITransport(app=other_sdk)
+
+    async def route(_transport: object, upstream_request: httpx2.Request) -> httpx2.Response:
+        """Replace only compute network I/O, retaining real SDK identity and endpoint guards."""
+
+        from src.kubernetes import namespace
+
+        host = upstream_request.headers["host"]
+        if host == namespace.solution_hostname(organization.id, solution.id):
+            return await first_transport.handle_async_request(upstream_request)
+        assert host == namespace.solution_hostname(organization.id, second.id)
+        return await second_transport.handle_async_request(upstream_request)
+
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", route)
+    path = "/api/v1/mcp"
     headers = {"authorization": f"Bearer {issued.json()['access_token']}", "accept": "application/json, text/event-stream"}
 
     # Negotiate the MCP session before discovering and invoking the protected tool.
-    async with sdk.router.lifespan_context(sdk):
+    async with sdk.router.lifespan_context(sdk), other_sdk.router.lifespan_context(other_sdk):
         initialized = await client.post(
             path,
             headers=headers,
@@ -583,7 +666,7 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
             },
         )
         assert initialized.status_code == 200, initialized.text
-        headers["mcp-session-id"] = initialized.headers["mcp-session-id"]
+        assert "mcp-session-id" not in initialized.headers
 
         # Subsequent calls must use the protocol actually negotiated by initialization.
         headers["mcp-protocol-version"] = initialized.json()["result"]["protocolVersion"]
@@ -593,16 +676,50 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
         assert ready.status_code == 202, ready.text
         discovery = await client.post(path, headers=headers, json={"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         assert discovery.status_code == 200, discovery.text
-        assert {tool["name"] for tool in discovery.json()["result"]["tools"]} == {"current_identity"}
-        result = await client.post(
-            path,
-            headers=headers,
-            json={"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "current_identity", "arguments": {}}},
+        tools = discovery.json()["result"]["tools"]
+        assert len(tools) == 2
+        assert len({tool["name"] for tool in tools}) == 2
+        assert {tool["title"] for tool in tools} == {f"{solution.name}: Current Identity", "second: Current Identity"}
+        for tool in tools:
+            result = await client.post(
+                path,
+                headers=headers,
+                json={"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": tool["name"], "arguments": {}}},
+            )
+            assert result.status_code == 200, result.text
+            assert result.json()["result"]["structuredContent"] == {"user": str(users[0].id), "authorization": None, "cookie": None}
+        listing = await clients[0].get("/api/v1/mcp/tokens")
+        grant_id = listing.json()[0]["id"]
+        expansion = await clients[0].patch(
+            f"/api/v1/mcp/tokens/{grant_id}", json={"solution_ids": [str(solution.id), str(second.id), str(unselected.id)]}
         )
+        assert expansion.status_code == 403
+        foreign_update = await clients[1].patch(f"/api/v1/mcp/tokens/{grant_id}", json={"solution_ids": [str(second.id)]})
+        assert foreign_update.status_code == 404
+        narrowed = await clients[0].patch(f"/api/v1/mcp/tokens/{grant_id}", json={"solution_ids": [str(second.id)]})
+        assert narrowed.status_code == 204
+        discovery = await client.post(path, headers=headers, json=LIST_TOOLS)
+        remaining = discovery.json()["result"]["tools"]
+        assert [tool["title"] for tool in remaining] == ["second: Current Identity"]
+        removed = next(tool for tool in tools if tool["name"] != remaining[0]["name"])
+        rejected = await client.post(
+            path, headers=headers, json={"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": removed["name"]}}
+        )
+        assert rejected.json()["result"]["isError"] is True
 
-        # Verify the gateway tool result rather than merely successful session admission.
-        assert result.status_code == 200, result.text
-        assert result.json()["result"]["structuredContent"] == {"user": str(users[0].id), "authorization": None, "cookie": None}
+        async with session_scope() as session:
+            from src.database.models.permissions import SolutionMemberAccess
+
+            access = await session.get(SolutionMemberAccess, (users[0].id, second.id))
+            assert access is not None
+            access.role = None
+            await session.commit()
+        discovery = await client.post(path, headers=headers, json=LIST_TOOLS)
+        assert discovery.json()["result"]["tools"] == []
+        revoked = await client.post(
+            path, headers=headers, json={"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": remaining[0]["name"]}}
+        )
+        assert revoked.json()["result"]["isError"] is True
 
 
 @pytest_asyncio.fixture

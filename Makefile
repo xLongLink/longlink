@@ -1,4 +1,4 @@
-.PHONY: install apt check format build test up image down clear api stripe tunnel web sdk seed main
+.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web sdk seed main
 
 # Keep user-installed development tools available across separate make invocations.
 export PATH := $(HOME)/.vite-plus/bin:$(HOME)/.local/bin:$(PATH)
@@ -150,6 +150,10 @@ api:
 	@umask 077; cp --update=none api/.env.sample api/.env
 	cd api && uv run --locked alembic upgrade head
 	cd api && uv run --locked uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+
+
+mcp:
+	npx @modelcontextprotocol/inspector
 
 
 # Install the pinned Stripe CLI locally and forward card-registration webhooks.

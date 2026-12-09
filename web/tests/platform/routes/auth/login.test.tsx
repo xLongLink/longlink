@@ -81,7 +81,7 @@ it.each([
     {
         returnTo: '/mcp/authorize?client_id=trusted&state=original',
         destination: '/mcp/authorize?client_id=trusted&state=original',
-        content: 'Review client requests access to Review solution.'
+        content: 'Review client requests access to LongLink.'
     }
 ])(
     'keeps rejected drafts and retries to the permitted destination: $destination',
@@ -111,7 +111,7 @@ it.each([
                 return Response.json({
                     expires_in: 2592000,
                     client_name: 'Review client',
-                    solution_name: 'Review solution',
+                    solutions: [],
                     redirect_uri: 'https://client.example/callback'
                 });
             }

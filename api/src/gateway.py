@@ -1,0 +1,220 @@
+import re
+import ssl
+import httpx2
+import asyncio
+import hashlib
+import logging
+from uuid import UUID
+from typing import Any
+from fastapi import Request, HTTPException
+from fastmcp import Client, FastMCP
+from datetime import UTC
+from longlink import identity
+from contextlib import asynccontextmanager
+from fastmcp.tools import Tool, ToolResult
+from src.kubernetes import namespace
+from src.operations import hibernation
+from collections.abc import Sequence, AsyncGenerator
+from starlette.types import Send, Scope, ASGIApp, Receive
+from src.environments import env
+from longlink.database import audit, users
+from fastmcp.exceptions import ToolError
+from src.models.statuses import Status
+from starlette.responses import JSONResponse
+from src.database.session import session_scope
+from src.database.services import mcp, permissions, organizations
+from fastmcp.server.providers import Provider
+from fastmcp.client.transports import StreamableHttpTransport
+from fastmcp.utilities.versions import VersionSpec
+from fastmcp.server.dependencies import get_http_request
+
+logger = logging.getLogger(__name__)
+
+
+class Authentication:
+    """Require a fresh platform grant for every MCP HTTP request."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        """Keep bearer authentication outside the protocol server."""
+
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        """Bind the user and consent to this request, never to a shared session."""
+
+        request = Request(scope)
+        authorization = request.headers.get("authorization", "")
+        scheme, _, credential = authorization.partition(" ")
+        async with session_scope() as session:
+            principal = await mcp.authenticate(session, credential) if scheme.lower() == "bearer" and 0 < len(credential) <= 128 else None
+        if principal is None:
+            challenge = f'Bearer resource_metadata="{env.PUBLIC_URL}/.well-known/oauth-protected-resource/api/v1/mcp", scope="mcp"'
+            if authorization:
+                challenge += ', error="invalid_token"'
+            response = JSONResponse(
+                {"detail": "Not authenticated"}, status_code=401, headers={"WWW-Authenticate": challenge, "Cache-Control": "no-store"}
+            )
+            await response(scope, receive, send)
+            return
+        user, grant = principal
+        request.state.user = user
+        request.state.mcp_grant = grant
+        with audit.actor(user.id):
+            await self.app(scope, receive, send)
+
+
+@asynccontextmanager
+async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]:
+    """Connect only to a consented, currently authorized Solution through trusted compute TLS."""
+
+    request = get_http_request()
+    user = request.state.user
+    grant = request.state.mcp_grant
+    if str(solution_id) not in grant.solution_ids:
+        raise HTTPException(status_code=403, detail="Solution access required")
+    async with session_scope() as session:
+        solution, registry, catalog, role = await organizations.solution_runtime_access(session, user.id, solution_id)
+        if solution.organization_id != grant.organization_id:
+            raise HTTPException(status_code=403, detail="Solution access required")
+        if solution.status != Status.running:
+            raise HTTPException(status_code=503, detail="Solution is not ready")
+        definition, role = permissions.validate_runtime_role(catalog, role)
+        access = definition.access(role)
+        allowed = {definition.endpoints[index].key for index in access.endpoints}
+        secret = solution.secrets.get("LONGLINK_IDENTITY_SECRET")
+        if not secret:
+            raise HTTPException(status_code=503, detail="Solution gateway is not ready")
+        headers = {
+            "host": namespace.solution_hostname(solution.organization_id, solution.id),
+            "x-longlink-identity": identity.create_identity_token(
+                users.User.model_validate(user, update={"updated_at": user.updated_at.replace(tzinfo=UTC)}), secret, access
+            ),
+        }
+        tls = ssl.create_default_context(cadata=registry.gateway_certificate)
+        url = f"{registry.gateway_url.rstrip('/')}/mcp"
+        organization_id = solution.organization_id
+    await hibernation.ensure_ready(organization_id)
+
+    def http_client(
+        headers: dict[str, str] | None = None, timeout: httpx2.Timeout | None = None, auth: httpx2.Auth | None = None, **_kwargs: object
+    ) -> httpx2.AsyncClient:
+        """Never follow redirects or inherit browser credentials and workstation proxies."""
+
+        return httpx2.AsyncClient(headers=headers, verify=tls, follow_redirects=False, trust_env=False, timeout=timeout or 120.0, auth=auth)
+
+    transport = StreamableHttpTransport(url, headers=headers, httpx_client_factory=http_client)
+    client = Client(transport, timeout=120, init_timeout=10, cache=False)
+    async with client:
+        yield client, allowed
+
+
+def tool_name(solution_id: UUID, name: str) -> str:
+    """Keep tool identities stable across renames of Solutions and distinct across catalogs."""
+
+    digest = hashlib.sha256(name.encode()).hexdigest()[:16]
+    prefix = re.sub(r"[^A-Za-z0-9_.-]", "_", name[:14])
+    return f"{prefix}_{digest}_{solution_id.hex}"
+
+
+class SolutionTool(Tool):
+    """Invoke an explicitly exposed operation without a universal executor."""
+
+    solution_id: UUID
+    original_name: str
+
+    async def run(self, arguments: dict[str, Any]) -> ToolResult:
+        """Recheck current Solution admission and preserve the upstream MCP result."""
+
+        try:
+            async with asyncio.timeout(120), upstream(self.solution_id) as (client, _allowed):
+                result = await client.call_tool_mcp(self.original_name, arguments)
+                return ToolResult.from_mcp_result(result)
+        except Exception as exc:
+            raise ToolError("The Solution could not complete the request. Check its availability and your access.") from exc
+
+
+class Solutions(Provider):
+    """Source individual tools from the current request's consented Solutions."""
+
+    async def solution_tools(self, solution_id: UUID, name: str) -> list[Tool]:
+        """Isolate catalog failures and exclude operations outside the user's endpoint grants."""
+
+        try:
+            async with asyncio.timeout(15), upstream(solution_id) as (client, allowed):
+                remote = await client.list_tools(max_pages=20)
+            tools: list[Tool] = []
+            names: set[str] = set()
+            for tool in remote:
+                operation = (tool.meta or {}).get("longlink")
+                if not isinstance(operation, dict) or f"{operation.get('method')} {operation.get('path')}" not in allowed:
+                    continue
+                exposed = tool_name(solution_id, tool.name)
+                if exposed in names:
+                    raise ValueError("Duplicate Solution tool identity")
+                names.add(exposed)
+                tools.append(
+                    SolutionTool(
+                        name=exposed,
+                        title=f"{name}: {tool.title or tool.name}",
+                        description=f"{name}: {tool.description or tool.name}",
+                        parameters=tool.input_schema,
+                        output_schema=tool.output_schema,
+                        annotations=tool.annotations,
+                        solution_id=solution_id,
+                        original_name=tool.name,
+                    )
+                )
+            return tools
+        except Exception:
+            logger.warning("MCP catalog unavailable for Solution %s", solution_id)
+            return []
+
+    async def _list_tools(self) -> Sequence[Tool]:
+        """Build a request-local catalog; never cache one user's tools for another user."""
+
+        try:
+            request = get_http_request()
+        except RuntimeError:
+            return []
+        grant = request.state.mcp_grant
+        async with session_scope() as session:
+            available = await mcp.choices(session, request.state.user.id)
+        selected = [
+            choice for choice in available if choice.organization_id == grant.organization_id and str(choice.id) in grant.solution_ids
+        ]
+        limit = asyncio.Semaphore(4)
+
+        async def discover(solution_id: UUID, name: str) -> list[Tool]:
+            """Bound independent upstream catalog requests."""
+
+            async with limit:
+                return await self.solution_tools(solution_id, name)
+
+        catalogs = await asyncio.gather(*(discover(choice.id, choice.name) for choice in selected))
+        return [tool for catalog in catalogs for tool in catalog]
+
+    async def _get_tool(self, name: str, version: VersionSpec | None = None) -> Tool | None:
+        """Resolve only the named Solution rather than rediscovering every upstream."""
+
+        try:
+            solution_id = UUID(hex=name.rsplit("_", 1)[-1])
+        except ValueError:
+            return None
+        request = get_http_request()
+        grant = request.state.mcp_grant
+        if str(solution_id) not in grant.solution_ids:
+            return None
+        async with session_scope() as session:
+            available = await mcp.choices(session, request.state.user.id)
+        choice = next(
+            (choice for choice in available if choice.id == solution_id and choice.organization_id == grant.organization_id), None
+        )
+        if choice is None:
+            return None
+        tools = await self.solution_tools(solution_id, choice.name)
+        return next((tool for tool in tools if tool.name == name and (version is None or version.matches(tool.version))), None)
+
+
+server = FastMCP("LongLink", providers=[Solutions()], mask_error_details=True, tasks=False)
+app = server.http_app(path="/api/v1/mcp", json_response=True, stateless_http=True)
+endpoint = Authentication(app)

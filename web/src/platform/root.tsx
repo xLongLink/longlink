@@ -13,7 +13,7 @@ import '@/index.css';
 export function HydrateFallback() {
     const { pathname } = useLocation();
     if (/^\/(user|admin|orgs)(\/|$)/.test(pathname)) return <PlatformLoading />;
-    if (/^\/(login|auth)(\/|$)/.test(pathname))
+    if (/^\/(login|auth)(\/|$)/.test(pathname) || pathname === '/mcp/authorize')
         return (
             <Content>
                 <PageLoading label="Loading" />
@@ -53,7 +53,9 @@ export function Layout({ children }: { children: ReactNode }) {
         <html
             lang="en"
             className={
-                /^\/(login|auth\/(register|verify-email|forgot-password|reset-password))\/?$/.test(pathname)
+                /^\/(login|mcp\/authorize|auth\/(register|verify-email|forgot-password|reset-password))\/?$/.test(
+                    pathname
+                )
                     ? '[scrollbar-gutter:auto]'
                     : undefined
             }

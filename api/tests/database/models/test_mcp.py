@@ -20,8 +20,9 @@ async def test_mcp_token_hash_cannot_identify_two_grants(users: tuple[User, User
         "hash": "a" * 64,
         "user_id": owner.id,
         "client_id": client.id,
-        "solution_id": solution.id,
-        "resource": f"https://platform.example/{solution.id}/mcp",
+        "organization_id": organization.id,
+        "solution_ids": [str(solution.id)],
+        "resource": "https://platform.example/api/v1/mcp",
         # Authorization proofs remain bound to a password and an expiry.
         "fingerprint": "b" * 64,
         "expires_at": datetime.now(UTC) + timedelta(minutes=5),

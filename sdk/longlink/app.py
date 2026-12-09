@@ -23,8 +23,10 @@ from fastapi.openapi.utils import get_openapi
 from starlette.staticfiles import StaticFiles
 from longlink.database.base import Database
 from longlink.utils.settings import Envs
+from fastmcp.utilities.openapi import HTTPRoute
 from fastmcp.server.dependencies import get_http_headers
 from longlink.middleware.identity import IdentityMiddleware
+from fastmcp.server.providers.openapi import OpenAPITool, OpenAPIResource, OpenAPIResourceTemplate
 
 
 @dataclass(slots=True)
@@ -175,7 +177,13 @@ class LongLink(RouteDecorators, FastAPI):
                     transport=transport, base_url="http://solution", timeout=10.0, event_hooks={"request": [forward_credentials]}
                 )
                 await stack.enter_async_context(client)
-                mcp = FastMCP.from_openapi(openapi_spec=schema, client=client, name=self.title)
+
+                def operation_metadata(route: HTTPRoute, component: OpenAPITool | OpenAPIResource | OpenAPIResourceTemplate) -> None:
+                    """Bind remote tools to the endpoint catalog used by platform authorization."""
+
+                    component.meta = {**(component.meta or {}), "longlink": {"method": route.method, "path": route.path}}
+
+                mcp = FastMCP.from_openapi(openapi_spec=schema, client=client, name=self.title, mcp_component_fn=operation_metadata)
 
                 # Close MCP and remove its exact endpoint before closing the client and application.
                 mcp_app = mcp.http_app(path="/mcp", json_response=True)

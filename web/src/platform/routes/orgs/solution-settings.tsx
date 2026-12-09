@@ -15,10 +15,9 @@ import { useConfirm } from '@/components/longlink/hooks/use-confirm';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 import { SolutionTags } from '@/platform/routes/orgs/dialogs/solution-tags';
+import { Ellipsis, Logs, RefreshCw, Shield, Tags, Trash } from 'lucide-react';
 import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
-import { SolutionMcpDialog } from '@/platform/routes/orgs/dialogs/solution-mcp';
 import { SolutionLogsDialog } from '@/platform/routes/orgs/dialogs/solution-logs';
-import { Ellipsis, Logs, Plug, RefreshCw, Shield, Tags, Trash } from 'lucide-react';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 import { Table, TableBody, TableRow, TableCell } from '@/components/longlink/display/table';
 import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
@@ -34,8 +33,7 @@ type SolutionAction =
     | { kind: 'tags'; solution: Pick<z.output<typeof schemas.zOrganizationSolutionSummary>, 'id' | 'name' | 'tag_ids'> }
     | { kind: 'update'; item: { id: string; name: string } }
     | { kind: 'logs'; id: string }
-    | { kind: 'permissions'; id: string }
-    | { kind: 'mcp'; id: string };
+    | { kind: 'permissions'; id: string };
 
 /** Owns settings actions and their dialogs while the settings section is active. */
 export default function SolutionSettings({ membership }: { membership: OrganizationContext }) {
@@ -148,12 +146,6 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                                                     Logs
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem
-                                                    onClick={() => setSelected({ kind: 'mcp', id: row.id })}
-                                                >
-                                                    <Plug aria-hidden="true" />
-                                                    MCP
-                                                </DropdownMenuItem>
-                                                <DropdownMenuItem
                                                     onClick={() =>
                                                         confirm({
                                                             title: 'Delete solution',
@@ -219,8 +211,6 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                 />
             )}
             {selected?.kind === 'logs' && <SolutionLogsDialog solutionId={selected.id} onClose={closeSelected} />}
-            {/* Offer direct MCP connection details and the selected Solution's credential-free package. */}
-            {selected?.kind === 'mcp' && <SolutionMcpDialog solutionId={selected.id} onClose={closeSelected} />}
         </>
     );
 }

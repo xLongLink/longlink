@@ -8,9 +8,10 @@ from collections.abc import Callable, Sequence, Coroutine
 from fastapi.routing import APIRoute
 from src.environments import env
 from fastapi.responses import JSONResponse, RedirectResponse
+from sqlalchemy.engine import RowMapping
 from fastapi.exceptions import RequestValidationError
 from src.database.services import mcp
-from src.database.models.mcp import MCPToken, MCPClient
+from src.database.models.mcp import MCPClient
 
 
 class OAuthRoute(APIRoute):
@@ -82,7 +83,7 @@ async def authorize(session: auth.Session, request: Annotated[models.Authorizati
 async def consent(
     session: auth.Session, user: auth.CurrentUser, request: Annotated[models.AuthorizationRequest, Query()]
 ) -> dict[str, object]:
-    """Describe the registered callback and Solution only after current permission checks."""
+    """Describe the registered callback and currently accessible Solutions."""
 
     return await mcp.consent(session, user, request)
 
@@ -120,10 +121,25 @@ async def revoke(session: auth.Session, token: Annotated[str, Form(max_length=12
 
 
 @router.get("/tokens", response_model=list[models.TokenSummary])
-async def tokens(session: auth.Session, user: auth.CurrentUser) -> Sequence[MCPToken]:
+async def tokens(session: auth.Session, user: auth.CurrentUser) -> Sequence[RowMapping]:
     """List the current user's revocation handles without exposing credentials."""
 
     return await mcp.tokens(session, user.id)
+
+
+@router.get("/solutions", response_model=list[models.SolutionChoice])
+async def choices(session: auth.Session, user: auth.CurrentUser) -> list[models.SolutionChoice]:
+    """List the current user's selectable Solutions for connection management."""
+
+    return await mcp.choices(session, user.id)
+
+
+@router.patch("/tokens/{token_id}", status_code=204, response_model=None)
+async def update_token(session: auth.Session, user: auth.CurrentUser, token_id: UUID, payload: models.GrantUpdate) -> None:
+    """Narrow the current user's connected-app consent."""
+
+    await mcp.update_token(session, user.id, token_id, payload)
+    await session.commit()
 
 
 @router.delete("/tokens/{token_id}", status_code=204, response_model=None)

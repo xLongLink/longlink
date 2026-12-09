@@ -81,16 +81,35 @@ class Approval(AuthorizationRequest):
 
     # Consent decision
     approve: bool
+    solution_ids: list[UUID] = Field(default_factory=list, max_length=100)
+    organization_id: UUID | None = None
+
+
+class SolutionChoice(BaseModel):
+    """Describe a currently accessible Solution without runtime secrets."""
+
+    # Selection
+    id: UUID
+    name: str
+    organization_id: UUID
+    organization_name: str
+
+
+class GrantUpdate(BaseModel):
+    """Narrow an existing grant without silently expanding consent."""
+
+    # Granted access
+    solution_ids: list[UUID] = Field(min_length=1, max_length=100)
 
 
 class Consent(BaseModel):
-    """Describe the actual client callback and selected Solution to the user."""
+    """Describe the actual client callback and available Solution choices."""
 
     # Approval context
     expires_in: int
     client_name: str
     redirect_uri: str
-    solution_name: str
+    solutions: list[SolutionChoice]
 
 
 class AuthorizationRedirect(BaseModel):
@@ -146,12 +165,14 @@ class TokenSummary(BaseModel):
     # Granted access
     id: UUID
     client_id: UUID
+    client_name: str
     expires_at: datetime
-    solution_id: UUID
+    solution_ids: list[UUID]
+    organization_id: UUID
 
 
 class ResourceMetadata(BaseModel):
-    """Publish RFC 9728 resource discovery for one Solution endpoint."""
+    """Publish RFC 9728 resource discovery for the platform connector."""
 
     # Resource metadata
     resource: str

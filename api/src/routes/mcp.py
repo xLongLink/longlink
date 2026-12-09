@@ -1,4 +1,3 @@
-from uuid import UUID
 from fastapi import APIRouter
 from src.models import mcp as models
 from src.environments import env
@@ -26,8 +25,9 @@ async def server_metadata() -> dict[str, str | list[str]]:
     }
 
 
-@router.get("/.well-known/oauth-protected-resource/api/v1/solutions/{solution_id}/proxy/mcp", response_model=models.ResourceMetadata)
-async def resource_metadata(solution_id: UUID) -> dict[str, str | list[str]]:
-    """Expose authentication discovery without revealing whether a Solution exists."""
+@router.get("/.well-known/oauth-protected-resource", response_model=models.ResourceMetadata)
+@router.get("/.well-known/oauth-protected-resource/api/v1/mcp", response_model=models.ResourceMetadata)
+async def resource_metadata() -> dict[str, str | list[str]]:
+    """Expose authentication discovery for the platform connector."""
 
-    return {"resource": mcp.resource(solution_id), "authorization_servers": [env.PUBLIC_URL], "scopes_supported": ["mcp"]}
+    return {"resource": mcp.resource(), "authorization_servers": [env.PUBLIC_URL], "scopes_supported": ["mcp"]}

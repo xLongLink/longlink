@@ -2,7 +2,7 @@ import ssl
 import json
 import httpx2
 import asyncio
-from src import mcp, auth
+from src import auth
 from uuid import UUID
 from fastapi import Depends, Request, Response, APIRouter, HTTPException
 from datetime import UTC
@@ -40,7 +40,7 @@ async def proxy_solution_request(
     session: auth.Session,
     request: Request,
     solution_id: UUID,
-    user: mcp.ProxyUser,
+    user: auth.CurrentUser,
     path: str = "",
     runtime: AsyncExitStack = Depends(runtime_scope, scope="request"),
 ) -> Response:

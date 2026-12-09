@@ -1,8 +1,5 @@
-import io
-import json
 import pytest
 import asyncio
-import zipfile
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient, ASGITransport
 from fastapi import HTTPException
@@ -12,7 +9,6 @@ from factories import add_member, create_solution, fetch_operations, create_orga
 from src.utils import images
 from sqlalchemy import func, event, select
 from sqlalchemy.orm import Mapper, selectinload
-from src.environments import env
 from src.models.roles import OrganizationRoles
 from src.models.types import Image
 from longlink.metadata import EnvironmentMetadata
@@ -799,108 +795,15 @@ async def test_create_solution_accepts_long_display_name(
     assert new_operations[0].target_id == solution.desired_revision_id
 
 
-async def test_plugin_download_packages_only_the_selected_solution_without_credentials(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
-) -> None:
-    """Allow a maintainer to download portable manifests without exporting runtime secrets."""
-
-    # Arrange
-    organization = await create_organization(users[0])
-    other = await create_solution(organization, name="other-solution")
-    solution = await create_solution(
-        organization,
-        name="selected-solution",
-        envs={"API_KEY": "private-environment-value"},
-        runtime_secrets={"LONGLINK_IDENTITY_SECRET": "private-identity-value"},
-    )
-    await add_member(user=users[1], organization=organization, role=OrganizationRoles.maintain)
-
-    # Act
-    response = await clients[1].get(f"/api/v1/solutions/{solution.id}/plugin")
-
-    # Assert
-    assert response.status_code == 200
-    assert response.headers["content-type"] == "application/zip"
-    assert response.headers["content-disposition"] == f'attachment; filename="longlink-{solution.id}.zip"'
-    assert response.headers["cache-control"] == "no-store"
-    assert response.headers["x-content-type-options"] == "nosniff"
-    archive = zipfile.ZipFile(io.BytesIO(response.content))
-    with archive:
-        assert set(archive.namelist()) == {"plugin.json", "mcp.json"}
-        manifest = json.loads(archive.read("plugin.json"))
-
-        # Inspect the MCP connection metadata from the actual exported archive.
-        mcp = json.loads(archive.read("mcp.json"))
-
-    # Verify the exported archive's public plugin contract.
-    assert manifest["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
-    assert manifest["name"] == f"longlink-{solution.id}"
-    assert manifest["version"] == "1.0.0"
-    assert manifest["extensions"]["com.openai"]["interface"]["displayName"] == solution.name
-    assert mcp == {
-        "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
-        "mcpServers": {
-            f"longlink-{solution.id}": {"type": "streamable-http", "url": f"{env.PUBLIC_URL}/api/v1/solutions/{solution.id}/proxy/mcp"}
-        },
-    }
-
-    # Exported plugin metadata must not include another tenant's identity.
-    contents = json.dumps([manifest, mcp])
-    assert str(other.id) not in contents
-    assert "private-environment-value" not in contents
-    assert "private-identity-value" not in contents
-
-
 @pytest.mark.no_db
-async def test_plugin_download_requires_authentication(client: AsyncClient) -> None:
-    """Reject anonymous ZIP downloads before looking up Solution state."""
+async def test_solution_plugin_export_is_not_available(client: AsyncClient) -> None:
+    """Keep the retired per-Solution installation flow unavailable."""
 
     # Act
     response = await client.get(f"/api/v1/solutions/{UUID(int=1)}/plugin")
 
     # Assert
-    assert response.status_code == 401
-    assert response.json() == {"detail": "Not authenticated"}
-
-
-@pytest.mark.parametrize("role", [OrganizationRoles.read, OrganizationRoles.write])
-async def test_plugin_download_requires_maintenance_access(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], role: OrganizationRoles
-) -> None:
-    """Reject a valid Organization member below the ZIP download's maintenance boundary."""
-
-    # Arrange
-    organization = await create_organization(users[0])
-    solution = await create_solution(organization)
-    await add_member(user=users[1], organization=organization, role=role)
-
-    # Act
-    authorized = await clients[0].get(f"/api/v1/solutions/{solution.id}/plugin")
-    response = await clients[1].get(f"/api/v1/solutions/{solution.id}/plugin")
-
-    # Assert
-    assert authorized.status_code == 200
-    assert response.status_code == 403
-    assert response.json() == {"detail": "Permission required"}
-
-
-async def test_plugin_download_rejects_cross_organization_access(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
-) -> None:
-    """Keep an existing Solution's package inaccessible outside its Organization."""
-
-    # Arrange
-    organization = await create_organization(users[0])
-    solution = await create_solution(organization)
-
-    # Act
-    authorized = await clients[0].get(f"/api/v1/solutions/{solution.id}/plugin")
-    response = await clients[2].get(f"/api/v1/solutions/{solution.id}/plugin")
-
-    # Assert
-    assert authorized.status_code == 200
-    assert response.status_code == 403
-    assert response.json() == {"detail": "Access required"}
+    assert response.status_code == 404
 
 
 async def test_update_rejects_stale_revision(
