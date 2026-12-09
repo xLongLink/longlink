@@ -631,6 +631,104 @@ describe('SolutionPage', () => {
         expect(output.querySelector('iframe')).toBeNull();
     });
 
+    it.each(['pointerover', 'focusin'])(
+        'prefetches View source on %s and reuses it after navigation',
+        async (event) => {
+            // Arrange
+            const settings = pendingResponse();
+            const source = 'export default function Settings() { return <Text>Settings</Text>; }';
+            let requests = 0;
+            stubFetch((url) => {
+                if (url.endsWith('/views.json'))
+                    return manifestResponse([
+                        { path: 'home.jsx', route: '/home' },
+                        { path: 'settings.jsx', route: '/settings' }
+                    ]);
+                if (url.endsWith('/settings.jsx')) {
+                    requests += 1;
+                    return settings.promise;
+                }
+                return sourceResponse('export default () => null;');
+            });
+            const output = await renderPage('/home');
+            const { frame: homeFrame } = await observeView(output);
+            const link = output.querySelector<HTMLAnchorElement>('a[href="/settings"]');
+            if (!link) throw new Error('Missing settings navigation');
+
+            // Act
+            await act(async () => link.dispatchEvent(new MouseEvent(event, { bubbles: true })));
+
+            // Assert
+            await vi.waitFor(() => expect(requests).toBe(1));
+            expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/home');
+            expect(output.querySelector('iframe')).toBe(homeFrame);
+
+            // Act
+            await act(async () => settings.resolve(sourceResponse(source)));
+            await vi.waitFor(() =>
+                expect(mountedClient?.getQueryData(['api', 'solution-view', '/views.json', 'settings.jsx'])).toBe(
+                    source
+                )
+            );
+            await act(async () => link.click());
+            await vi.waitFor(() => expect(output.querySelector('iframe')).not.toBe(homeFrame));
+            const { frame, session, transfer } = await observeView(output);
+            window.dispatchEvent(
+                new MessageEvent('message', { source: frame.contentWindow, origin: 'null', data: session })
+            );
+
+            // Assert
+            expect(transfer.mock.calls[0]?.[0]).toMatchObject({ source });
+            expect(requests).toBe(1);
+        }
+    );
+
+    it('keeps a failed prefetch silent and retries the View source on navigation', async () => {
+        // Arrange
+        let requests = 0;
+        const source = 'export default function Settings() { return null; }';
+        stubFetch((url) => {
+            if (url.endsWith('/views.json'))
+                return manifestResponse([
+                    { path: 'home.jsx', route: '/home' },
+                    { path: 'settings.jsx', route: '/settings' }
+                ]);
+            if (url.endsWith('/settings.jsx')) {
+                requests += 1;
+                return requests === 1 ? new Response(null, { status: 503 }) : sourceResponse(source);
+            }
+            return sourceResponse('export default () => null;');
+        });
+        const output = await renderPage('/home');
+        const { frame: homeFrame } = await observeView(output);
+        const link = output.querySelector<HTMLAnchorElement>('a[href="/settings"]');
+        if (!link) throw new Error('Missing settings navigation');
+
+        // Act
+        await act(async () => link.dispatchEvent(new MouseEvent('pointerover', { bubbles: true })));
+        await vi.waitFor(() =>
+            expect(mountedClient?.getQueryState(['api', 'solution-view', '/views.json', 'settings.jsx'])?.status).toBe(
+                'error'
+            )
+        );
+
+        // Assert
+        expect(output.querySelector('iframe')).toBe(homeFrame);
+        expect(output.textContent).not.toContain('Unable to load this view');
+
+        // Act
+        await act(async () => link.click());
+        await vi.waitFor(() => expect(output.querySelector('iframe')).not.toBe(homeFrame));
+        const { frame, session, transfer } = await observeView(output);
+        window.dispatchEvent(
+            new MessageEvent('message', { source: frame.contentWindow, origin: 'null', data: session })
+        );
+
+        // Assert
+        expect(transfer.mock.calls[0]?.[0]).toMatchObject({ source });
+        expect(requests).toBe(2);
+    });
+
     it('reuses verified runtime assets across View navigation', async () => {
         // Arrange
         const runtimeResponse = vi.fn(() => sourceResponse(''));

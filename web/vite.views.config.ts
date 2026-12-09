@@ -65,6 +65,7 @@ export default defineConfig({
         rolldownOptions: {
             checks: { moduleLevelDirective: false },
             output: {
+                minify: true,
                 codeSplitting: {
                     groups: [
                         { name: 'runtime', test: /\/src\/views\/runtime\.tsx$/, includeDependenciesRecursively: true }

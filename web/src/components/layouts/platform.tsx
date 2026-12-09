@@ -20,7 +20,7 @@ import {
     useSidebar
 } from '@/components/shadcn/sidebar';
 
-type NavigationTab = { href: string; icon?: ReactElement; label: string };
+type NavigationTab = { href: string; icon?: ReactElement; label: string; prefetch?: () => void };
 
 type PlatformProps = {
     action: ReactNode;
@@ -142,6 +142,8 @@ function PlatformLayout({
                                             tooltip={{ children: tab.label, className: '[&[hidden]]:hidden' }}
                                             aria-label={tab.label}
                                             aria-current={selectedTab?.href === tab.href ? 'page' : undefined}
+                                            onFocus={tab.prefetch}
+                                            onPointerEnter={tab.prefetch}
                                             onClick={(event) => {
                                                 if (
                                                     event.defaultPrevented ||

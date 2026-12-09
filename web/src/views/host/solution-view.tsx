@@ -1,4 +1,5 @@
 import * as host from '@/views/host';
+import { requestUrl } from '@/lib/url';
 import { useParams } from 'react-router';
 import { JsxView } from '@/views/host/jsx-view';
 import { useQuery } from '@tanstack/react-query';
@@ -6,7 +7,7 @@ import { useEffect, useEffectEvent } from 'react';
 import { sha256Hex } from '@/views/host/integrity';
 import type { ViewRuntime } from '@/views/manifest';
 import { Spinner } from '@/components/shadcn/spinner';
-import { requestUrl, resolveRequestUrl } from '@/lib/url';
+import { viewSourceOptions } from '@/views/host/queries';
 import { Button } from '@/components/longlink/action/button';
 import { PageError, PageLoading } from '@/components/ui/utils';
 
@@ -79,16 +80,7 @@ export function SolutionView({
         data: source,
         error: sourceError,
         refetch: refetchSource
-    } = useQuery({
-        queryKey: ['api', 'solution-view', viewsUrl, path],
-        queryFn: async ({ signal }) => {
-            const viewUrl = resolveRequestUrl(requestBaseUrl, path);
-            const body = await host.load(viewUrl, { headers: { Accept: 'text/plain' }, signal });
-
-            return body.text();
-        },
-        retry: false
-    });
+    } = useQuery(viewSourceOptions(viewsUrl, requestBaseUrl, path));
 
     if (source === undefined && sourceError)
         return (

@@ -2,17 +2,18 @@ import * as host from '@/views/host';
 import type { ReactNode } from 'react';
 import { FileText } from 'lucide-react';
 import { startCase } from 'es-toolkit/compat';
-import { useQuery } from '@tanstack/react-query';
 import { PageError } from '@/components/ui/utils';
 import { manifestSchema } from '@/views/manifest';
 import Platform from '@/components/layouts/platform';
 import type { IconName } from 'lucide-react/dynamic';
 import { Spinner } from '@/components/shadcn/spinner';
 import type { DevelopmentUser } from '@/views/manifest';
+import { viewSourceOptions } from '@/views/host/queries';
 import { Icon } from '@/components/longlink/display/icon';
 import { SolutionView } from '@/views/host/solution-view';
 import { Button } from '@/components/longlink/action/button';
 import { matchRoutes, Navigate, useParams } from 'react-router';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
 import { RELATIVE_URL_ORIGIN, resolveNavigationUrl } from '@/lib/url';
 
@@ -45,6 +46,7 @@ export function SolutionPage({
     viewsUrl?: string;
 }) {
     const { '*': routePath = '' } = useParams();
+    const client = useQueryClient();
 
     const {
         data: manifest,
@@ -67,6 +69,10 @@ export function SolutionPage({
         `/${routePath}`
     )?.[0];
 
+    const viewsLocation = new URL(viewsUrl, RELATIVE_URL_ORIGIN);
+    const requestBaseLocation = new URL('.', viewsLocation);
+    const requestBaseUrl = viewsUrl.startsWith('/') ? requestBaseLocation.pathname : requestBaseLocation.toString();
+
     // Build one static navigation target per solution tab.
     const tabs =
         manifest?.tabs.map((tab) => ({
@@ -74,12 +80,14 @@ export function SolutionPage({
             href: resolveNavigationUrl(navigationBaseUrl, tab.route),
             label: tab.label ?? viewLabel(views.find((view) => view.route === tab.route)?.path ?? tab.route),
             // SAFETY: The icon loader checks manifest names against Lucide's catalog and falls back for unknown names.
-            icon: tab.icon ? <Icon icon={tab.icon as IconName} size="sm" /> : <FileText aria-hidden="true" size={16} />
+            icon: tab.icon ? <Icon icon={tab.icon as IconName} size="sm" /> : <FileText aria-hidden="true" size={16} />,
+            prefetch: () => {
+                const view = views.find((view) => view.route === tab.route);
+                if (!view) return;
+                void client.prefetchQuery(viewSourceOptions(viewsUrl, requestBaseUrl, view.path));
+            }
         })) ?? [];
     const activeView = match?.route.view;
-    const viewsLocation = new URL(viewsUrl, RELATIVE_URL_ORIGIN);
-    const requestBaseLocation = new URL('.', viewsLocation);
-    const requestBaseUrl = viewsUrl.startsWith('/') ? requestBaseLocation.pathname : requestBaseLocation.toString();
 
     const activeViewTitle = activeView
         ? (tabs.find((tab) => tab.route === activeView.route)?.label ?? viewLabel(activeView.path))
