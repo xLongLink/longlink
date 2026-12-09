@@ -42,7 +42,7 @@ export default function McpAuthorization() {
             window.location.assign(result.url);
         }
     });
-    const submit = useSubmit(decision.mutateAsync, { onError: () => undefined });
+    const submit = useSubmit(decision.mutateAsync, () => undefined);
 
     // Preserve only this first-party approval route across password or provider login.
     if (loadingUser) return <title>Authorize MCP | LongLink</title>;

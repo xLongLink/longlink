@@ -54,9 +54,9 @@ export function InviteMember({
         }
     }
 
-    const submit = useSubmit(inviteMember, {
-        onError: () => form.setError('root', { message: 'Could not send the invitation. Please try again.' })
-    });
+    const submit = useSubmit(inviteMember, () =>
+        form.setError('root', { message: 'Could not send the invitation. Please try again.' })
+    );
 
     return (
         <Dialog

@@ -2,21 +2,19 @@ import * as host from '@/views/host';
 import type { ReactNode } from 'react';
 import { FileText } from 'lucide-react';
 import { startCase } from 'es-toolkit/compat';
+import { useQuery } from '@tanstack/react-query';
 import { PageError } from '@/components/ui/utils';
 import { manifestSchema } from '@/views/manifest';
-import { useEffect, useEffectEvent } from 'react';
-import { sha256Hex } from '@/views/host/integrity';
 import Platform from '@/components/layouts/platform';
 import type { IconName } from 'lucide-react/dynamic';
 import { Spinner } from '@/components/shadcn/spinner';
 import type { DevelopmentUser } from '@/views/manifest';
 import { Icon } from '@/components/longlink/display/icon';
 import { SolutionView } from '@/views/host/solution-view';
-import { skipToken, useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/longlink/action/button';
 import { matchRoutes, Navigate, useParams } from 'react-router';
 import { PageContainer } from '@/components/layouts/page-container';
-import { RELATIVE_URL_ORIGIN, requestUrl, resolveNavigationUrl } from '@/lib/url';
+import { RELATIVE_URL_ORIGIN, resolveNavigationUrl } from '@/lib/url';
 
 const EMPTY_VIEWS = [] as const;
 
@@ -56,7 +54,7 @@ export function SolutionPage({
         queryKey: ['api', viewsUrl],
         queryFn: async ({ signal }) => {
             const body = await host.load(viewsUrl, { signal });
-            const data: unknown = JSON.parse(await body.text());
+            const data: unknown = await body.json();
 
             return manifestSchema.parse(data);
         }
@@ -69,86 +67,27 @@ export function SolutionPage({
         `/${routePath}`
     )?.[0];
 
-    // Let nested and dynamic detail Views share their parent tab.
-    const navigationTabs =
+    // Build one static navigation target per solution tab.
+    const tabs =
         manifest?.tabs.map((tab) => ({
             route: tab.route,
+            href: resolveNavigationUrl(navigationBaseUrl, tab.route),
             label: tab.label ?? viewLabel(views.find((view) => view.route === tab.route)?.path ?? tab.route),
-            icon: tab.icon
+            // SAFETY: The icon loader checks manifest names against Lucide's catalog and falls back for unknown names.
+            icon: tab.icon ? <Icon icon={tab.icon as IconName} size="sm" /> : <FileText aria-hidden="true" size={16} />
         })) ?? [];
     const activeView = match?.route.view;
-    const runtime = manifest?.runtime;
     const viewsLocation = new URL(viewsUrl, RELATIVE_URL_ORIGIN);
     const requestBaseLocation = new URL('.', viewsLocation);
     const requestBaseUrl = viewsUrl.startsWith('/') ? requestBaseLocation.pathname : requestBaseLocation.toString();
 
-    const {
-        data: kernel,
-        error: runtimeError,
-        refetch: refetchRuntime
-    } = useQuery({
-        queryKey: ['view-runtime', requestBaseUrl, runtime],
-        enabled: activeView !== undefined,
-        staleTime: Infinity,
-        retry: false,
-        queryFn: runtime
-            ? async ({ signal }) => {
-                  // Load the declared runtime only within its Solution proxy.
-                  const urls = ['views/runtime.js', 'views/runtime.css'].map((path) => {
-                      const url = new URL(requestUrl(requestBaseUrl, path), window.location.origin);
-                      url.searchParams.set('v', runtime.version);
-
-                      return url.href;
-                  });
-
-                  const [script, styles] = await Promise.all(
-                      urls.map(async (url) => {
-                          const body = await host.load(url, { signal });
-
-                          return body.text();
-                      })
-                  );
-
-                  // Reject stale or mixed runtime assets instead of silently rendering with the wrong components.
-                  const content = `${script}\n${styles}\n${JSON.stringify(runtime.modules)}`;
-                  const version = await sha256Hex(new TextEncoder().encode(content));
-
-                  if (version !== runtime.version)
-                      throw new Error('The Solution View runtime does not match its manifest');
-
-                  return { script, styles };
-              }
-            : skipToken
-    });
-
-    const recoverRuntime = useEffectEvent(() => {
-        if (activeView && runtimeError) void refetchRuntime();
-    });
-
-    useEffect(() => {
-        recoverRuntime();
-    }, [routePath]);
-
-    useEffect(() => {
-        // Report only the failure stage and error type, never source or response data.
-        if (import.meta.env.DEV && runtimeError) console.error('View startup failed: assets', runtimeError.name);
-    }, [runtimeError]);
-
     const activeViewTitle = activeView
-        ? (navigationTabs.find((tab) => tab.route === activeView.route)?.label ?? viewLabel(activeView.path))
+        ? (tabs.find((tab) => tab.route === activeView.route)?.label ?? viewLabel(activeView.path))
         : undefined;
 
     const isNotFound = manifest !== undefined && routePath.length > 0 && match == null;
     const title = isNotFound ? 'Page Not Found' : activeViewTitle;
     const brandedTitle = fallbackTitle !== undefined || title ? `${title ?? fallbackTitle} | LongLink` : 'LongLink';
-
-    // Build one static navigation target per solution tab.
-    const tabs = navigationTabs.map((view) => ({
-        href: resolveNavigationUrl(navigationBaseUrl, view.route),
-        label: view.label,
-        // SAFETY: The icon loader checks manifest names against Lucide's catalog and falls back for unknown names.
-        icon: view.icon ? <Icon icon={view.icon as IconName} size="sm" /> : <FileText aria-hidden="true" size={16} />
-    }));
 
     // Keep wordmark navigation on the solution's first page.
     const homeHref = tabs[0]?.href ?? navigationBaseUrl;
@@ -178,23 +117,12 @@ export function SolutionPage({
             <SolutionView
                 path={activeView.path}
                 viewsUrl={viewsUrl}
-                key={JSON.stringify([
-                    viewsUrl,
-                    navigationBaseUrl,
-                    activeView.route,
-                    activeView.path,
-                    manifest.runtime,
-                    routePath
-                ])}
                 navigationBaseUrl={navigationBaseUrl}
                 params={Object.fromEntries(
                     Object.entries(match.params).filter((entry): entry is [string, string] => entry[1] != null)
                 )}
                 runtime={manifest.runtime}
                 requestBaseUrl={requestBaseUrl}
-                kernel={kernel}
-                runtimeError={runtimeError}
-                refetchRuntime={refetchRuntime}
             />
         );
     } else if (manifest && !activeView) {

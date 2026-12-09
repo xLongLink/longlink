@@ -296,7 +296,7 @@ it('shares callback submissions until asynchronous error handling finishes and a
     let submit: ((value: string) => Promise<void>) | undefined;
 
     function Example() {
-        submit = useSubmit(action, { onError });
+        submit = useSubmit(action, onError);
         return null;
     }
 

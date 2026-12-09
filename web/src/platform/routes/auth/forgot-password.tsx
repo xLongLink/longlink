@@ -18,7 +18,7 @@ export default function ForgotPassword() {
         async (payload: EmailPayload) => {
             await api('/api/v1/auth/forgot-password', { json: payload, method: 'POST' });
         },
-        { onError: (error) => form.setError('root', { message: error.message }) }
+        (error) => form.setError('root', { message: error.message })
     );
 
     const confirmation = 'If an account exists for that email, password reset instructions are on the way.';

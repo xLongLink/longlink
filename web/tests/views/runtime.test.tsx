@@ -1,10 +1,17 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
+import path from 'node:path';
+import { promisify } from 'node:util';
+import { pathToFileURL } from 'node:url';
+import { execFile } from 'node:child_process';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { commandSchema } from '@/views/protocol';
 import userEvent from '@testing-library/user-event';
 import { it, expect, vi, beforeAll } from 'vite-plus/test';
-import { commandSchema, type ViewReply, type MenuNavigationMessage, type UrlStateMessage } from '@/views/protocol';
 
-// Finish cold module loading before any test can replace the session or reset the module cache.
+let runtimeSequence = 0;
+
+// Finish cold module loading before any test can replace the session.
 beforeAll(async () => {
     const previousSession = window.__VIEW_SESSION__;
     window.__VIEW_SESSION__ = 'runtime-test-session';
@@ -20,6 +27,7 @@ it('ignores a mismatched session and releases an admitted port when its mount is
     // Arrange
     const channel = new MessageChannel();
     const close = vi.spyOn(channel.port1, 'close');
+    const { initialize } = await import('@/views/runtime');
 
     // Act
     try {
@@ -30,23 +38,14 @@ it('ignores a mismatched session and releases an admitted port when its mount is
             appearance: { theme: 'system' }
         };
 
-        window.dispatchEvent(
-            new MessageEvent('message', {
-                source: window,
-                ports: [channel.port1],
-                data: { ...proof, session: 'wrong-session' }
-            })
-        );
+        initialize({ ...proof, session: 'wrong-session' }, channel.port1);
+        initialize({ ...proof, session: 'runtime-test-session', params: { id: 42 } }, channel.port1);
 
         // Assert
         expect(close).not.toHaveBeenCalled();
-        window.dispatchEvent(
-            new MessageEvent('message', {
-                source: window,
-                ports: [channel.port1],
-                data: { ...proof, session: 'runtime-test-session' }
-            })
-        );
+        initialize({ ...proof, session: 'runtime-test-session' }, channel.port1);
+        expect(close).toHaveBeenCalledOnce();
+        initialize({ ...proof, session: 'runtime-test-session' }, channel.port1);
         expect(close).toHaveBeenCalledOnce();
     } finally {
         channel.port1.close();
@@ -75,6 +74,91 @@ it('keeps native constructors accessible explicitly beside bare View components'
         runtime.close();
     }
 });
+
+it('starts the emitted runtime, renders a host response, and releases pending work on teardown', async () => {
+    // Arrange
+    const directory = await mkdtemp(path.resolve(import.meta.dirname, '../../node_modules/.cache/longlink-views-'));
+    const previousSession = window.__VIEW_SESSION__;
+    const previousTheme = document.documentElement.getAttribute('data-theme');
+    const mount = document.createElement('div');
+    mount.id = 'view';
+    document.body.append(mount);
+    const channel = new MessageChannel();
+    const settled = vi.fn();
+    const unmounted = vi.fn();
+    const requests: string[] = [];
+    window.addEventListener('packaged-request-settled', settled);
+    window.addEventListener('packaged-view-unmounted', unmounted);
+    channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+        const command = commandSchema.parse(event.data);
+        if (command.type !== 'request') return;
+        requests.push(command.path);
+        if (command.path === '/api/orders') {
+            channel.port2.postMessage({ id: command.id, ok: true, data: { name: 'Packaged order' } });
+        }
+    };
+
+    try {
+        await promisify(execFile)(
+            path.resolve(import.meta.dirname, '../../node_modules/.bin/vp'),
+            ['build', '--config', 'vite.views.config.ts', '--outDir', directory, '--logLevel', 'silent'],
+            { cwd: path.resolve(import.meta.dirname, '../..'), env: { ...process.env, NODE_ENV: 'production' } }
+        );
+        window.__VIEW_SESSION__ = 'packaged-runtime-session';
+        const runtime = (await import(
+            /* @vite-ignore */ pathToFileURL(path.join(directory, 'entry.js')).href
+        )) as typeof import('@/views/runtime');
+
+        // Act
+        runtime.initialize(
+            {
+                session: 'packaged-runtime-session',
+                source: `export default function View() {
+                const [data] = useApi('/api/orders');
+                const form = useForm('/api/pending');
+                useEffect(() => {
+                    form.submit().catch(error => window.dispatchEvent(
+                        new CustomEvent('packaged-request-settled', { detail: error.message })
+                    ));
+                    return () => window.dispatchEvent(new Event('packaged-view-unmounted'));
+                }, []);
+                return <Text>{data.name}</Text>;
+            }`,
+                params: {},
+                navigationBaseUrl: 'https://platform.example/',
+                appearance: { theme: 'light' }
+            },
+            channel.port1
+        );
+
+        // Assert
+        await vi.waitFor(() => {
+            expect(mount.textContent).toBe('Packaged order');
+            expect(requests).toContain('/api/pending');
+        });
+
+        // Act
+        window.dispatchEvent(new Event('pagehide'));
+
+        // Assert
+        await vi.waitFor(() =>
+            expect(settled).toHaveBeenCalledWith(expect.objectContaining({ detail: 'View closed' }))
+        );
+        expect(unmounted).toHaveBeenCalledOnce();
+        expect(mount.childNodes).toHaveLength(0);
+    } finally {
+        window.dispatchEvent(new Event('pagehide'));
+        channel.port1.close();
+        channel.port2.close();
+        mount.remove();
+        window.__VIEW_SESSION__ = previousSession;
+        if (previousTheme === null) document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', previousTheme);
+        window.removeEventListener('packaged-request-settled', settled);
+        window.removeEventListener('packaged-view-unmounted', unmounted);
+        await rm(directory, { recursive: true, force: true });
+    }
+}, 60_000);
 
 it('loads gallery images concurrently with Solution-owned icons', async () => {
     // Arrange
@@ -158,6 +242,53 @@ it('rejects an unfinished authored submission with View closed on pagehide befor
         window.removeEventListener('pending-request-settled', settled);
     }
 }, 10_000);
+
+it('rejects an upload that finishes reading after pagehide without sending it to the host', async () => {
+    // Arrange
+    let finishRead: (bytes: ArrayBuffer) => void = () => {};
+    const bytes = new Promise<ArrayBuffer>((resolve) => {
+        finishRead = resolve;
+    });
+    const read = vi.spyOn(File.prototype, 'arrayBuffer').mockReturnValue(bytes);
+    const settled = vi.fn();
+    window.addEventListener('upload-settled', settled);
+    const runtime = await initializeRuntime(`export default function View() {
+        const form = useForm('/api/upload');
+        useEffect(() => {
+            const data = new FormData();
+            data.set('file', new File(['contents'], 'upload.txt'));
+            form.submit(data).catch(error =>
+                window.dispatchEvent(new CustomEvent('upload-settled', { detail: error.message }))
+            );
+        }, []);
+        return <p>Uploading</p>;
+    }`);
+    const commands: unknown[] = [];
+    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+        const command = commandSchema.parse(event.data);
+        if (command.type === 'request') commands.push(command);
+    };
+
+    try {
+        await vi.waitFor(() => expect(read).toHaveBeenCalled());
+
+        // Act
+        await act(async () => {
+            window.dispatchEvent(new Event('pagehide'));
+            finishRead(new ArrayBuffer(8));
+        });
+
+        // Assert
+        await vi.waitFor(() =>
+            expect(settled).toHaveBeenCalledWith(expect.objectContaining({ detail: 'View closed' }))
+        );
+        expect(commands).toEqual([]);
+    } finally {
+        runtime.close();
+        read.mockRestore();
+        window.removeEventListener('upload-settled', settled);
+    }
+});
 
 it('shares scoped image and file bytes without colliding with JSON and refreshes only after successful writes', async () => {
     // Arrange
@@ -319,7 +450,6 @@ it('renders file bytes inside the View and releases them with authored effects o
 
 /** Admits real authored source and restores the sandbox-owned document after each regression. */
 async function initializeRuntime(source: string, hash = '') {
-    vi.resetModules();
     const previousSession = window.__VIEW_SESSION__;
     const previousTheme = document.documentElement.getAttribute('data-theme');
     window.__VIEW_SESSION__ = 'appearance-test-session';
@@ -327,32 +457,25 @@ async function initializeRuntime(source: string, hash = '') {
     mount.id = 'view';
     document.body.append(mount);
     const channel = new MessageChannel();
-    await import('@/views/runtime');
-    window.dispatchEvent(
-        new MessageEvent('message', {
-            source: window,
-            ports: [channel.port1],
-            data: {
-                source,
-                hash,
-                session: 'appearance-test-session',
-                params: {},
-                navigationBaseUrl: 'https://platform.example/',
-                appearance: { theme: 'light' }
-            }
-        })
+    const runtimeUrl = pathToFileURL(path.resolve(import.meta.dirname, '../../src/views/runtime.tsx'));
+    runtimeUrl.searchParams.set('fixture', String(++runtimeSequence));
+    const { initialize } = (await import(/* @vite-ignore */ runtimeUrl.href)) as typeof import('@/views/runtime');
+    initialize(
+        {
+            source,
+            hash,
+            session: 'appearance-test-session',
+            params: {},
+            navigationBaseUrl: 'https://platform.example/',
+            appearance: { theme: 'light' }
+        },
+        channel.port1
     );
 
     return {
         mount,
         channel,
-        send(
-            data:
-                | ViewReply
-                | MenuNavigationMessage
-                | UrlStateMessage
-                | { type: 'appearance'; appearance: { theme: string } }
-        ) {
+        send(data: unknown) {
             channel.port1.onmessage?.call(channel.port1, new MessageEvent('message', { data }));
         },
         close() {
@@ -367,6 +490,49 @@ async function initializeRuntime(source: string, hash = '') {
         }
     };
 }
+
+it('ignores malformed runtime messages without consuming a pending request', async () => {
+    // Arrange
+    const runtime = await initializeRuntime(`export default function View() {
+        const [data] = useApi('/messages');
+        return <p>{data.title}</p>;
+    }`);
+    let id: number | undefined;
+    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+        const command = commandSchema.parse(event.data);
+        if (command.type === 'request') id = command.id;
+    };
+
+    try {
+        await vi.waitFor(() => expect(id).toBeDefined());
+
+        // Act
+        for (const message of [
+            null,
+            undefined,
+            'invalid',
+            42,
+            [],
+            {},
+            { type: 'appearance', appearance: null },
+            { type: 'modal-layout', bounds: { x: 0, y: 0, width: -1 } },
+            { id, ok: 'true', data: { title: 'Invalid reply' } },
+            { id, ok: false, error: {} },
+            { id, ok: true },
+            { id, ok: true, data: { title: 'Invalid reply' }, type: 'unknown' }
+        ]) {
+            expect(() => runtime.send(message)).not.toThrow();
+        }
+        runtime.send({ id, ok: true, data: { title: 'Loaded after malformed messages' } });
+
+        // Assert
+        await vi.waitFor(() => expect(runtime.mount.textContent).toContain('Loaded after malformed messages'));
+        expect(document.documentElement.dataset.theme).toBe('light');
+        expect(runtime.mount.style.width).toBe('');
+    } finally {
+        runtime.close();
+    }
+});
 
 it('keeps authored state and unsaved input through live appearance updates and returning to system mode', async () => {
     // A theme provider replacement must not discard View state or an uncontrolled draft.
@@ -620,6 +786,9 @@ it('restores host menu fragments and selects optimistically without navigating t
         // Assert
         expect(runtime.mount.textContent).toContain('General settings');
         await vi.waitFor(() => expect(commands).toEqual([{ type: 'menu', slug: 'general' }]));
+        await userEvent.setup().click(general);
+        await new Promise<void>((resolve) => setImmediate(resolve));
+        expect(commands).toEqual([{ type: 'menu', slug: 'general' }]);
         expect(window.location.href).toBe(sandboxUrl);
         runtime.send({ type: 'menu', hash: '#approvals' });
         await vi.waitFor(() => expect(runtime.mount.textContent).toContain('Approval settings'));
@@ -763,6 +932,55 @@ it.each(['', 'section=history'])(
     }
 );
 
+it('updates host subscriptions only when the first or last control for a URL key changes', async () => {
+    // Arrange
+    const runtime = await initializeRuntime(`export default function View() {
+        const [first, setFirst] = useState(true);
+        const [second, setSecond] = useState(true);
+        const items = [
+            { value: 'overview', label: 'Overview', content: 'Overview panel' },
+            { value: 'history', label: 'History', content: 'History panel' }
+        ];
+        return <>
+            <button onClick={() => setFirst(false)}>Remove first</button>
+            <button onClick={() => setSecond(false)}>Remove second</button>
+            {first && <Tabs id="section" items={items} />}
+            {second && <Tabs id="section" items={items} />}
+        </>;
+    }`);
+    const send = vi.spyOn(runtime.channel.port1, 'postMessage');
+    const subscriptions = () =>
+        send.mock.calls
+            .map(([message]) => message)
+            .filter((message: { type: string }) => message.type === 'url-subscribe');
+
+    try {
+        await vi.waitFor(() => expect(runtime.mount.querySelectorAll('[role="tablist"]')).toHaveLength(2));
+        expect(subscriptions()).toEqual([{ type: 'url-subscribe', keys: ['section'] }]);
+        const buttons = runtime.mount.querySelectorAll('button');
+
+        // Act
+        await userEvent.setup().click(buttons[0]);
+
+        // Assert
+        expect(runtime.mount.querySelectorAll('[role="tablist"]')).toHaveLength(1);
+        expect(subscriptions()).toEqual([{ type: 'url-subscribe', keys: ['section'] }]);
+
+        // Act
+        await userEvent.setup().click(buttons[1]);
+
+        // Assert
+        expect(runtime.mount.querySelectorAll('[role="tablist"]')).toHaveLength(0);
+        expect(subscriptions()).toEqual([
+            { type: 'url-subscribe', keys: ['section'] },
+            { type: 'url-subscribe', keys: [] }
+        ]);
+    } finally {
+        runtime.close();
+        send.mockRestore();
+    }
+});
+
 it('restores controlled tabs only when their ready URL key changes, including ID changes and removal', async () => {
     // Arrange
     const runtime = await initializeRuntime(`export default function View() {
@@ -778,6 +996,7 @@ it('restores controlled tabs only when their ready URL key changes, including ID
     }`);
     const commands: unknown[] = [];
     runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => commands.push(commandSchema.parse(event.data));
+    const send = vi.spyOn(runtime.channel.port1, 'postMessage');
     const changes = () => JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '[]');
 
     try {
@@ -805,7 +1024,9 @@ it('restores controlled tabs only when their ready URL key changes, including ID
         await act(async () => {
             runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: 'inventory=changed' });
         });
-        await vi.waitFor(() => expect(commands).toContainEqual({ type: 'url-select', key: 'section', value: null }));
+        expect(send.mock.calls.map(([message]) => message).filter((message) => message.type === 'url-select')).toEqual(
+            []
+        );
         expect(changes()).toEqual(['overview']);
 
         // Act
@@ -835,6 +1056,7 @@ it('restores controlled tabs only when their ready URL key changes, including ID
         expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('History panel');
     } finally {
         runtime.close();
+        send.mockRestore();
     }
 });
 

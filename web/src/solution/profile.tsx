@@ -54,6 +54,7 @@ export function DevelopmentProfile({ users }: { users: readonly DevelopmentUser[
                             key={candidate.user.id}
                             aria-current={candidate.user.id === user.id ? 'true' : undefined}
                             onClick={() => {
+                                if (candidate.user.id === user.id) return;
                                 setDevelopmentUser(candidate);
 
                                 // Dispose the old View, requests, and cached data together.

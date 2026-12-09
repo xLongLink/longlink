@@ -58,6 +58,14 @@ it('installs the initial request persona before passive requests and reloads onl
                 expect(docs?.target).toBe('_blank');
                 expect(docs?.relList.contains('noopener')).toBe(true);
 
+                const currentUser = popup?.querySelector<HTMLElement>('[aria-current="true"]');
+                if (!currentUser) throw new Error('Missing selected persona');
+                const cookie = document.cookie;
+                await act(async () => await events.click(currentUser));
+                expect(reload).not.toHaveBeenCalled();
+                expect(document.cookie).toBe(cookie);
+                await act(async () => await events.click(trigger));
+
                 const auditUser = Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find((item) =>
                     item.textContent?.includes('audit@example.com')
                 );

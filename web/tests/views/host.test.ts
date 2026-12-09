@@ -2,7 +2,7 @@ import { Window } from 'happy-dom';
 import { ApiError } from '@/lib/api';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { REQUEST_TIMEOUT } from '@/views/protocol';
+import { REQUEST_TIMEOUT } from '@/views/pending';
 import { download, load, request, requestError } from '@/views/host';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 

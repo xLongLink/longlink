@@ -1,10 +1,11 @@
 import path from 'node:path';
 import { build } from 'vite';
 import { runInNewContext } from 'node:vm';
-import { it, expect, vi } from 'vite-plus/test';
+import { it, expect, vi, beforeAll } from 'vite-plus/test';
 
-it('runs a standalone bootstrap before runtime imports and releases its separate asset channel', async () => {
-    // Arrange
+let bootstrap: string;
+
+beforeAll(async () => {
     const built = await build({
         configFile: false,
         publicDir: false,
@@ -22,7 +23,16 @@ it('runs a standalone bootstrap before runtime imports and releases its separate
     if (!result || !('output' in result)) throw new Error('Missing bootstrap output');
     const chunk = result.output.find((output) => output.type === 'chunk');
     if (!chunk) throw new Error('Missing bootstrap script');
+    bootstrap = chunk.code;
+}, 30_000);
 
+it.each([
+    { earlyClose: false, failed: false },
+    { earlyClose: true, failed: false },
+    { earlyClose: false, failed: true },
+    { earlyClose: true, failed: true }
+])('loads the standalone runtime and releases its asset channel: %j', async ({ earlyClose, failed }) => {
+    // Arrange
     const listeners = new Map<string, (event: unknown) => void>();
     const parent = { postMessage: vi.fn() };
     const assetPort = {
@@ -36,33 +46,26 @@ it('runs a standalone bootstrap before runtime imports and releases its separate
         parent,
         esmsInitOptions: undefined as { source: (url: string) => Promise<{ source: string }> } | undefined,
         addEventListener: (type: string, listener: (event: unknown) => void) => listeners.set(type, listener),
-        removeEventListener: (type: string) => listeners.delete(type),
-        dispatchEvent: vi.fn()
+        removeEventListener: (type: string) => listeners.delete(type)
     };
+    const initialize = vi.fn();
     const importShim = vi.fn(async (url: string) => {
         const options = sandbox.esmsInitOptions;
         if (!options) throw new Error('Shim options must precede runtime loading');
         await options.source(url);
+        return { initialize };
     });
 
     // Act
-    runInNewContext(chunk.code, {
-        window: sandbox,
-        importShim,
-        setTimeout,
-        clearTimeout,
-        MessageEvent: class {
-            constructor(type: string, init: object) {
-                Object.assign(this, { type }, init);
-            }
-        }
-    });
+    runInNewContext(bootstrap, { window: sandbox, importShim, setTimeout, clearTimeout });
 
     // Assert
     expect(parent.postMessage).toHaveBeenCalledWith('bootstrap-session', '*');
     expect(importShim).not.toHaveBeenCalled();
     const receive = listeners.get('message');
     if (!receive) throw new Error('Missing bootstrap handshake');
+    receive({ source: {}, ports: [operationPort, assetPort], data: { session: 'bootstrap-session' } });
+    receive({ source: parent, ports: [operationPort], data: { session: 'bootstrap-session' } });
     receive({ source: parent, ports: [operationPort, assetPort], data: { session: 'wrong-session' } });
     expect(importShim).not.toHaveBeenCalled();
 
@@ -74,15 +77,37 @@ it('runs a standalone bootstrap before runtime imports and releases its separate
     const { id } = command;
     assetPort.onmessage?.call(
         assetPort as unknown as MessagePort,
-        new MessageEvent('message', { data: { id, source: 'export const ready = true;' } })
+        new MessageEvent('message', {
+            data: failed ? { id, error: 'Unavailable' } : { id, source: 'export const ready = true;' }
+        })
     );
-    await vi.waitFor(() => expect(sandbox.dispatchEvent).toHaveBeenCalled());
+    if (earlyClose) listeners.get('pagehide')?.(undefined);
+    if (failed) {
+        await expect(importShim.mock.results[0]?.value).rejects.toThrow('Solution module could not be loaded');
+    } else {
+        await importShim.mock.results[0]?.value;
+    }
+    await new Promise<void>((resolve) => setImmediate(resolve));
+
+    if (earlyClose) {
+        // Assert
+        expect(initialize).not.toHaveBeenCalled();
+        expect(assetPort.close).toHaveBeenCalledOnce();
+        expect(operationPort.postMessage).not.toHaveBeenCalled();
+        expect(assetPort.postMessage).not.toHaveBeenCalledWith({ type: 'failed' });
+        return;
+    }
+    if (failed) {
+        expect(initialize).not.toHaveBeenCalled();
+        expect(assetPort.postMessage).toHaveBeenCalledWith({ type: 'failed' });
+        listeners.get('pagehide')?.(undefined);
+        return;
+    }
+    await vi.waitFor(() => expect(initialize).toHaveBeenCalled());
 
     // Assert
     expect(importShim).toHaveBeenCalledWith('https://solution.invalid/views/entry.js');
-    expect(sandbox.dispatchEvent).toHaveBeenCalledWith(
-        expect.objectContaining({ type: 'message', data, ports: [operationPort] })
-    );
+    expect(initialize).toHaveBeenCalledExactlyOnceWith(data, operationPort);
     expect(operationPort.postMessage).not.toHaveBeenCalled();
 
     // Act

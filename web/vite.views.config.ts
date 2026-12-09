@@ -14,7 +14,7 @@ export default defineConfig({
 
             /** Pin the complete component runtime and styles to their packaged content. */
             async closeBundle() {
-                const directory = path.resolve(import.meta.dirname, 'build/views');
+                const directory = path.resolve(this.environment.config.root, this.environment.config.build.outDir);
 
                 const [bootstrap, shim, styles] = await Promise.all([
                     build({

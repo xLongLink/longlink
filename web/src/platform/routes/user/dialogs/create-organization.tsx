@@ -28,9 +28,9 @@ export default function CreateOrganization({ onClose }: { onClose: () => void })
         onClose();
     }
 
-    const submit = useSubmit(createOrganization, {
-        onError: () => form.setError('root', { message: 'Could not create the organization. Please try again.' })
-    });
+    const submit = useSubmit(createOrganization, () =>
+        form.setError('root', { message: 'Could not create the organization. Please try again.' })
+    );
 
     return (
         <Dialog

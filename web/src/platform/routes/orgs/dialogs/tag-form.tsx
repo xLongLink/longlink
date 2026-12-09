@@ -51,7 +51,7 @@ export function TagForm({
 
             await onSuccess();
         },
-        { onError: () => form.setError('root', { message: 'Could not save the tab. Please try again.' }) }
+        () => form.setError('root', { message: 'Could not save the tab. Please try again.' })
     );
 
     return (

@@ -21,6 +21,17 @@ export function ConfirmationProvider({ children }: { children: ReactNode }) {
         null
     );
     const { isPending, inFlight: pending, run } = useConfirmAction();
+    const activity = use(DialogActivityContext);
+    const cancel = useRef<HTMLButtonElement>(null);
+    const open = confirmation !== null;
+
+    // Coordinate the sandbox frame for exactly the rendered modal's lifetime.
+    useEffect(() => {
+        if (!open) return;
+        activity?.(true);
+
+        return () => activity?.(false);
+    }, [activity, open]);
 
     // A running server operation cannot be canceled by dismissing or replacing its dialog.
     const show = useCallback(
@@ -60,93 +71,63 @@ export function ConfirmationProvider({ children }: { children: ReactNode }) {
         <ConfirmationContext value={show}>
             {children}
             {confirmation && (
-                <ConfirmationDialog
-                    options={confirmation.options}
-                    isPending={isPending}
-                    error={confirmation.error}
-                    onCancel={hide}
-                    onAction={submit}
-                />
+                <AlertDialog
+                    open
+                    onOpenChange={(open) => {
+                        if (!open) hide();
+                    }}
+                >
+                    <AlertDialogContent
+                        className="overflow-auto"
+                        style={{ maxHeight: 'calc(100dvh - var(--spacing) * 20)' }}
+                        initialFocus={cancel}
+                        aria-busy={isPending || undefined}
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <AlertDialogHeader>
+                            <AlertDialogTitle>{confirmation.options.title}</AlertDialogTitle>
+                            {confirmation.options.description && (
+                                <AlertDialogDescription>{confirmation.options.description}</AlertDialogDescription>
+                            )}
+                            {confirmation.error && (
+                                <Alert variant="destructive">
+                                    <CircleX aria-hidden="true" />
+                                    <AlertDescription className="min-w-0 wrap-anywhere">
+                                        {confirmation.error}
+                                    </AlertDescription>
+                                </Alert>
+                            )}
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                            <Button
+                                ref={cancel}
+                                type="button"
+                                variant="ghost"
+                                disabled={isPending}
+                                focusableWhenDisabled
+                                onClick={hide}
+                            >
+                                {confirmation.options.cancelLabel ?? 'Cancel'}
+                            </Button>
+                            <Button
+                                type="button"
+                                variant={
+                                    confirmation.options.actionVariant === 'destructive' ? 'destructive' : 'primary'
+                                }
+                                disabled={isPending}
+                                focusableWhenDisabled
+                                aria-busy={isPending || undefined}
+                                onClick={submit}
+                            >
+                                {confirmation.options.actionLabel}
+                            </Button>
+                            <span role="status" className="sr-only">
+                                {isPending ? 'Loading' : ''}
+                            </span>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
             )}
         </ConfirmationContext>
-    );
-}
-
-/** Presents scoped confirmations without the fixed frame used by general View dialogs. */
-function ConfirmationDialog({
-    options,
-    isPending,
-    error,
-    onCancel,
-    onAction
-}: {
-    options: ConfirmationOptions;
-    isPending: boolean;
-    error: string | null;
-    onCancel: () => void;
-    onAction: () => void;
-}) {
-    const activity = use(DialogActivityContext);
-    const cancel = useRef<HTMLButtonElement>(null);
-
-    // Coordinate the sandbox frame for exactly the rendered modal's lifetime.
-    useEffect(() => {
-        activity?.(true);
-
-        return () => activity?.(false);
-    }, [activity]);
-
-    // Keep focus on the least destructive action and block dismissal during the request.
-    return (
-        <AlertDialog
-            open
-            onOpenChange={(open) => {
-                if (!open) onCancel();
-            }}
-        >
-            <AlertDialogContent
-                className="overflow-auto"
-                style={{ maxHeight: 'calc(100dvh - var(--spacing) * 20)' }}
-                initialFocus={cancel}
-                aria-busy={isPending || undefined}
-                onClick={(event) => event.stopPropagation()}
-            >
-                <AlertDialogHeader>
-                    <AlertDialogTitle>{options.title}</AlertDialogTitle>
-                    {options.description && <AlertDialogDescription>{options.description}</AlertDialogDescription>}
-                    {error && (
-                        <Alert variant="destructive">
-                            <CircleX aria-hidden="true" />
-                            <AlertDescription className="min-w-0 wrap-anywhere">{error}</AlertDescription>
-                        </Alert>
-                    )}
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                    <Button
-                        ref={cancel}
-                        type="button"
-                        variant="ghost"
-                        disabled={isPending}
-                        focusableWhenDisabled
-                        onClick={onCancel}
-                    >
-                        {options.cancelLabel ?? 'Cancel'}
-                    </Button>
-                    <Button
-                        type="button"
-                        variant={options.actionVariant === 'destructive' ? 'destructive' : 'primary'}
-                        disabled={isPending}
-                        focusableWhenDisabled
-                        aria-busy={isPending || undefined}
-                        onClick={onAction}
-                    >
-                        {options.actionLabel}
-                    </Button>
-                    <span role="status" className="sr-only">
-                        {isPending ? 'Loading' : ''}
-                    </span>
-                </AlertDialogFooter>
-            </AlertDialogContent>
-        </AlertDialog>
     );
 }
