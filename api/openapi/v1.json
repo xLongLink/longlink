@@ -607,7 +607,7 @@
           "mcp"
         ],
         "summary": "Consent",
-        "description": "Describe the registered callback and Solution only after current permission checks.",
+        "description": "Describe the registered callback and currently accessible Solutions.",
         "operationId": "consent_api_v1_mcp_consent_get",
         "parameters": [
           {
@@ -977,7 +977,142 @@
         }
       }
     },
+    "/api/v1/mcp/solutions": {
+      "get": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Choices",
+        "description": "List the current user's selectable Solutions for connection management.",
+        "operationId": "choices_api_v1_mcp_solutions_get",
+        "parameters": [
+          {
+            "name": "longlink_auth",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Longlink Auth"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SolutionChoice"
+                  },
+                  "title": "Response Choices Api V1 Mcp Solutions Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthFailure"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/mcp/tokens/{token_id}": {
+      "patch": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Update Token",
+        "description": "Narrow the current user's connected-app consent.",
+        "operationId": "update_token_api_v1_mcp_tokens__token_id__patch",
+        "parameters": [
+          {
+            "name": "token_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Token Id"
+            }
+          },
+          {
+            "name": "longlink_auth",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Longlink Auth"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GrantUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthFailure"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
       "delete": {
         "tags": [
           "mcp"
@@ -1208,64 +1343,6 @@
         "responses": {
           "204": {
             "description": "Successful Response"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/solutions/{solution_id}/plugin": {
-      "get": {
-        "summary": "Download Plugin",
-        "description": "Download a credential-free Agent Plugins package for one maintained Solution.",
-        "operationId": "download_plugin_api_v1_solutions__solution_id__plugin_get",
-        "parameters": [
-          {
-            "name": "solution_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Solution Id"
-            }
-          },
-          {
-            "name": "longlink_auth",
-            "in": "cookie",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Longlink Auth"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/zip": {
-                "schema": {
-                  "type": "string",
-                  "format": "binary"
-                }
-              }
-            }
           },
           "422": {
             "description": "Validation Error",
@@ -4517,26 +4594,14 @@
         }
       }
     },
-    "/.well-known/oauth-protected-resource/api/v1/solutions/{solution_id}/proxy/mcp": {
+    "/.well-known/oauth-protected-resource/api/v1/mcp": {
       "get": {
         "tags": [
           "mcp"
         ],
         "summary": "Resource Metadata",
-        "description": "Expose authentication discovery without revealing whether a Solution exists.",
-        "operationId": "resource_metadata__well_known_oauth_protected_resource_api_v1_solutions__solution_id__proxy_mcp_get",
-        "parameters": [
-          {
-            "name": "solution_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Solution Id"
-            }
-          }
-        ],
+        "description": "Expose authentication discovery for the platform connector.",
+        "operationId": "resource_metadata__well_known_oauth_protected_resource_api_v1_mcp_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -4549,21 +4614,43 @@
             }
           },
           "400": {
+            "description": "Bad Request",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OAuthFailure"
                 }
               }
-            },
-            "description": "Bad Request"
-          },
-          "422": {
-            "description": "Validation Error",
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/oauth-protected-resource": {
+      "get": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Resource Metadata",
+        "description": "Expose authentication discovery for the platform connector.",
+        "operationId": "resource_metadata__well_known_oauth_protected_resource_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ResourceMetadata"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthFailure"
                 }
               }
             }
@@ -4724,6 +4811,27 @@
           "approve": {
             "type": "boolean",
             "title": "Approve"
+          },
+          "solution_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Solution Ids"
+          },
+          "organization_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organization Id"
           }
         },
         "type": "object",
@@ -5356,9 +5464,12 @@
             "type": "string",
             "title": "Redirect Uri"
           },
-          "solution_name": {
-            "type": "string",
-            "title": "Solution Name"
+          "solutions": {
+            "items": {
+              "$ref": "#/components/schemas/SolutionChoice"
+            },
+            "type": "array",
+            "title": "Solutions"
           }
         },
         "type": "object",
@@ -5366,10 +5477,10 @@
           "expires_in",
           "client_name",
           "redirect_uri",
-          "solution_name"
+          "solutions"
         ],
         "title": "Consent",
-        "description": "Describe the actual client callback and selected Solution to the user."
+        "description": "Describe the actual client callback and available Solution choices."
       },
       "CurrentUser": {
         "properties": {
@@ -5512,6 +5623,26 @@
         ],
         "title": "EnvironmentMetadata",
         "description": "Typed metadata for a single environment variable."
+      },
+      "GrantUpdate": {
+        "properties": {
+          "solution_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Solution Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "solution_ids"
+        ],
+        "title": "GrantUpdate",
+        "description": "Narrow an existing grant without silently expanding consent."
       },
       "HTTPValidationError": {
         "properties": {
@@ -6797,7 +6928,7 @@
           "authorization_servers"
         ],
         "title": "ResourceMetadata",
-        "description": "Publish RFC 9728 resource discovery for one Solution endpoint."
+        "description": "Publish RFC 9728 resource discovery for the platform connector."
       },
       "ServerMetadata": {
         "properties": {
@@ -6872,6 +7003,37 @@
         ],
         "title": "ServerMetadata",
         "description": "Publish the supported public-client OAuth authorization flow."
+      },
+      "SolutionChoice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Organization Id"
+          },
+          "organization_name": {
+            "type": "string",
+            "title": "Organization Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "organization_id",
+          "organization_name"
+        ],
+        "title": "SolutionChoice",
+        "description": "Describe a currently accessible Solution without runtime secrets."
       },
       "SolutionCreate": {
         "properties": {
@@ -7253,23 +7415,37 @@
             "format": "uuid",
             "title": "Client Id"
           },
+          "client_name": {
+            "type": "string",
+            "title": "Client Name"
+          },
           "expires_at": {
             "type": "string",
             "format": "date-time",
             "title": "Expires At"
           },
-          "solution_id": {
+          "solution_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Solution Ids"
+          },
+          "organization_id": {
             "type": "string",
             "format": "uuid",
-            "title": "Solution Id"
+            "title": "Organization Id"
           }
         },
         "type": "object",
         "required": [
           "id",
           "client_id",
+          "client_name",
           "expires_at",
-          "solution_id"
+          "solution_ids",
+          "organization_id"
         ],
         "title": "TokenSummary",
         "description": "Expose revocation handles without access credentials or hashes."

@@ -20,6 +20,7 @@ dependencies = [
     'authlib>=1.9.1,<2',
     'botocore>=1.40.61',
     'fastapi>=0.141.1',
+    'fastmcp>=4.0.11,<5',
     'httpx2>=2.9.1',
     'pydantic>=2.13.4',
     'pydantic-settings>=2.15.0',

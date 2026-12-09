@@ -167,7 +167,7 @@ export default defineConfig(({ mode }) => {
             strictPort: true,
 
             // Route API calls and canonical MCP resource discovery to the local backend.
-            proxy: { '/api': 'http://localhost:8000', '/.well-known/oauth-protected-resource': 'http://localhost:8000' }
+            proxy: { '/api': 'http://localhost:8000', '/.well-known/': 'http://localhost:8000' }
         },
 
         // Keep React Router's build-time preview request on the socket Vite binds in containers.

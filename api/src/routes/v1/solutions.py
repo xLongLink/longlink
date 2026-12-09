@@ -1,16 +1,13 @@
-import io
-import json
-import zipfile
 from src import auth
 from uuid import UUID
-from fastapi import Response, APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException
 from src.utils import images
 from src.kubernetes import client
 from src.kubernetes import solutions as solution_resources
 from src.models.types import Image
 from src.models.metadata import LongLinkMetadata
 from src.models.solutions import SolutionPatch, SolutionVisibility, SolutionUpdateCheck
-from src.database.services import mcp, solutions, registries
+from src.database.services import solutions, registries
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.solutions import Revision, Solution
 
@@ -100,61 +97,6 @@ async def apply_update(session: auth.Session, user: auth.CurrentUser, solution: 
     # Admit the reviewed deployment and queue it in the final transaction.
     await solutions.deploy(session, solution, user.id, metadata, environment, registry_connection_id=revision.registry_connection_id)
     await session.commit()
-
-
-@router.get(
-    "/solutions/{solution_id}/plugin",
-    response_model=None,
-    response_class=Response,
-    responses={200: {"content": {"application/zip": {"schema": {"type": "string", "format": "binary"}}}}},
-)
-async def download_plugin(solution: auth.SolutionMaintainer) -> Response:
-    """Download a credential-free Agent Plugins package for one maintained Solution."""
-
-    # Reuse maintenance access without locking or loading Solution secrets.
-    name = f"longlink-{solution.id}"
-
-    # Keep plugin identity stable and expose the selected Solution's display metadata.
-    manifest = {
-        "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-        "name": name,
-        "version": "1.0.0",
-        "description": solution.description or f"Tools for {solution.name}.",
-        "extensions": {
-            "com.openai": {
-                "interface": {
-                    "displayName": solution.name,
-                    "shortDescription": "LongLink solution tools",
-                    # Fall back to Solution metadata when no custom description exists.
-                    "longDescription": solution.description or f"Tools for {solution.name}.",
-                    "developerName": "LongLink",
-                    "category": "Productivity",
-                }
-            }
-        },
-    }
-    mcp_manifest = {
-        "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
-        # Clients connect through the authenticated Platform proxy.
-        "mcpServers": {name: {"type": "streamable-http", "url": mcp.resource(solution.id)}},
-    }
-
-    # Put the portable manifests at the ZIP root; never bundle runtime credentials.
-    content = io.BytesIO()
-    with zipfile.ZipFile(content, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("plugin.json", json.dumps(manifest, indent=2) + "\n")
-        archive.writestr("mcp.json", json.dumps(mcp_manifest, indent=2) + "\n")
-
-    # Serve inert attachment bytes rather than a navigable document.
-    return Response(
-        content.getvalue(),
-        media_type="application/zip",
-        headers={
-            "Content-Disposition": f'attachment; filename="{name}.zip"',
-            "Cache-Control": "no-store",
-            "X-Content-Type-Options": "nosniff",
-        },
-    )
 
 
 @router.get("/solutions/{solution_id}/logs", response_model=list[str])

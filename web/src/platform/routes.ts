@@ -40,6 +40,7 @@ export default [
         file: './layouts/account.tsx',
         children: [
             { path: 'login', file: './routes/auth/login.tsx' },
+            { path: 'mcp/authorize', file: './routes/auth/mcp.tsx' },
             { path: 'auth/register', file: './routes/auth/register.tsx' },
             { path: 'auth/verify-email', file: './routes/auth/verify-email.tsx' },
             { path: 'auth/forgot-password', file: './routes/auth/forgot-password.tsx' },
@@ -49,7 +50,6 @@ export default [
     {
         file: './layouts/brand.tsx',
         children: [
-            { path: 'mcp/authorize', file: './routes/auth/mcp.tsx' },
             { path: '404', file: '../components/layouts/not-found.tsx', id: 'not-found' },
             { path: '*', file: '../components/layouts/not-found.tsx' }
         ]

@@ -10,7 +10,8 @@ CORS_PATHS = [
     ("/api/v1/mcp/token", True),
     ("/api/v1/mcp/consent", False),
     ("/mcp/authorize", False),
-    (f"/api/v1/solutions/{SOLUTION}/proxy/mcp", True),
+    ("/api/v1/mcp", True),
+    (f"/api/v1/solutions/{SOLUTION}/proxy/mcp", False),
     (f"/api/v1/solutions/{SOLUTION}/proxy/api/data", False),
 ]
 

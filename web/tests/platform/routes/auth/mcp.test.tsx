@@ -6,7 +6,15 @@ import { withMounted } from '../../../render';
 import Page from '@/platform/routes/auth/mcp';
 import { ApiErrorContext } from '@/lib/errors';
 import { it, expect, vi } from 'vite-plus/test';
+import userEvent from '@testing-library/user-event';
 import { AccountProvider } from '@/platform/account';
+
+const solution = {
+    id: '00000000-0000-4000-8000-000000000004',
+    name: 'Invoices',
+    organization_id: '00000000-0000-4000-8000-000000000005',
+    organization_name: 'Acme'
+};
 
 it('withholds approval actions until the server has validated the consent request', async () => {
     // Arrange
@@ -47,7 +55,7 @@ it('withholds approval actions until the server has validated the consent reques
                         Response.json({
                             client_name: 'MCP client',
                             redirect_uri: 'https://client.example/callback',
-                            solution_name: 'Invoices',
+                            solutions: [solution],
                             expires_in: 2592000
                         })
                     )
@@ -79,7 +87,7 @@ it.each([
             client_id: '00000000-0000-4000-8000-000000000003',
             redirect_uri: 'https://client.example/callback?source=mcp&session=one%2Btwo',
             response_type: 'code',
-            resource: 'http://localhost/api/v1/solutions/00000000-0000-4000-8000-000000000004/proxy/mcp',
+            resource: 'http://localhost/api/v1/mcp',
             scope: 'mcp',
             state: 'session +/&?=#% value',
             code_challenge: 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG',
@@ -99,7 +107,7 @@ it.each([
                 return Response.json({
                     client_name: 'MCP client',
                     redirect_uri: authorization.redirect_uri,
-                    solution_name: 'Invoices',
+                    solutions: [solution],
                     expires_in: 2592000
                 });
             }
@@ -122,10 +130,22 @@ it.each([
                     async (output) => {
                         await act(async () => {
                             await vi.waitFor(() =>
-                                expect(output.textContent).toContain('MCP client requests access to Invoices.')
+                                expect(output.textContent).toContain('MCP client requests access to LongLink.')
                             );
                         });
 
+                        const events = userEvent.setup();
+                        const organization = output.querySelector('select');
+                        if (!organization) throw new Error('Expected organization selection');
+                        if (approve) {
+                            expect(output.querySelector<HTMLButtonElement>('button[value="allow"]')?.disabled).toBe(
+                                true
+                            );
+                            await act(async () => events.selectOptions(organization, solution.organization_id));
+                            const checkbox = output.querySelector<HTMLInputElement>('input[type="checkbox"]');
+                            if (!checkbox) throw new Error('Expected Solution selection');
+                            await act(async () => events.click(checkbox));
+                        }
                         const button = Array.from(output.querySelectorAll('button')).find(
                             (candidate) => candidate.textContent === label
                         );
@@ -151,7 +171,12 @@ it.each([
                         if (!decisionRequest) throw new Error('Expected the decision request');
 
                         expect(new URL(decisionRequest.url).search).toBe('');
-                        expect(await decisionRequest.clone().json()).toEqual({ ...authorization, approve });
+                        expect(await decisionRequest.clone().json()).toEqual({
+                            ...authorization,
+                            approve,
+                            organization_id: approve ? solution.organization_id : null,
+                            solution_ids: approve ? [solution.id] : []
+                        });
                     },
                     `/mcp/authorize?${new URLSearchParams(authorization)}`
                 );
@@ -180,7 +205,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
             return Response.json({
                 client_name: 'MCP client',
                 redirect_uri: 'https://client.example/callback',
-                solution_name: 'Invoices',
+                solutions: [solution],
                 expires_in: 2592000
             });
         }
@@ -212,6 +237,13 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 const deny = output.querySelector<HTMLButtonElement>('button[value="deny"]');
 
                 if (!form || !fieldset || !allow || !deny) throw new Error('Expected consent controls');
+                const events = userEvent.setup();
+                const organization = output.querySelector('select');
+                if (!organization) throw new Error('Expected organization selection');
+                await act(async () => events.selectOptions(organization, solution.organization_id));
+                const checkbox = output.querySelector<HTMLInputElement>('input[type="checkbox"]');
+                if (!checkbox) throw new Error('Expected Solution selection');
+                await act(async () => events.click(checkbox));
 
                 // Activate both decisions before React can disable the fieldset.
                 await act(async () => {
@@ -220,7 +252,11 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 });
                 await vi.waitFor(() => expect(decisions).toHaveLength(1));
                 await vi.waitFor(() => expect(form.getAttribute('aria-busy')).toBe('true'));
-                expect(await decisions[0]?.clone().json()).toEqual({ approve: true });
+                expect(await decisions[0]?.clone().json()).toEqual({
+                    approve: true,
+                    organization_id: solution.organization_id,
+                    solution_ids: [solution.id]
+                });
                 expect(fieldset.disabled).toBe(true);
                 expect(navigation).not.toHaveBeenCalled();
 
@@ -244,7 +280,11 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 await act(async () => deny.click());
                 await vi.waitFor(() => expect(decisions).toHaveLength(2));
                 await vi.waitFor(() => expect(form.getAttribute('aria-busy')).toBe('true'));
-                expect(await decisions[1]?.clone().json()).toEqual({ approve: false });
+                expect(await decisions[1]?.clone().json()).toEqual({
+                    approve: false,
+                    organization_id: null,
+                    solution_ids: []
+                });
                 expect(output.querySelector('[role="alert"]')).toBeNull();
 
                 const succeed = responses[1];

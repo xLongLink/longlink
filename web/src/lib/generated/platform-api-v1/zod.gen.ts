@@ -52,7 +52,9 @@ export const zApproval = z.object({
     response_type: z.literal('code'),
     code_challenge: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
     code_challenge_method: z.literal('S256'),
-    approve: z.boolean()
+    approve: z.boolean(),
+    solution_ids: z.array(z.uuid()).max(100).optional(),
+    organization_id: z.uuid().nullish()
 });
 
 /**
@@ -193,18 +195,6 @@ export const zComputeRegistryResponse = z.object({
 });
 
 /**
- * Consent
- *
- * Describe the actual client callback and selected Solution to the user.
- */
-export const zConsent = z.object({
-    expires_in: z.int(),
-    client_name: z.string(),
-    redirect_uri: z.string(),
-    solution_name: z.string()
-});
-
-/**
  * CurrentUser
  *
  * Include personal preferences only in the account's own profile.
@@ -280,6 +270,15 @@ export const zEnvironmentMetadata = z.object({
     name: z.string(),
     required: z.boolean(),
     description: z.string().nullish()
+});
+
+/**
+ * GrantUpdate
+ *
+ * Narrow an existing grant without silently expanding consent.
+ */
+export const zGrantUpdate = z.object({
+    solution_ids: z.array(z.uuid()).min(1).max(100)
 });
 
 /**
@@ -602,7 +601,7 @@ export const zRegistryResponse = z.object({
 /**
  * ResourceMetadata
  *
- * Publish RFC 9728 resource discovery for one Solution endpoint.
+ * Publish RFC 9728 resource discovery for the platform connector.
  */
 export const zResourceMetadata = z.object({
     resource: z.string(),
@@ -627,6 +626,30 @@ export const zServerMetadata = z.object({
     response_types_supported: z.array(z.string()),
     code_challenge_methods_supported: z.array(z.string()),
     token_endpoint_auth_methods_supported: z.array(z.string())
+});
+
+/**
+ * SolutionChoice
+ *
+ * Describe a currently accessible Solution without runtime secrets.
+ */
+export const zSolutionChoice = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    organization_id: z.uuid(),
+    organization_name: z.string()
+});
+
+/**
+ * Consent
+ *
+ * Describe the actual client callback and available Solution choices.
+ */
+export const zConsent = z.object({
+    expires_in: z.int(),
+    client_name: z.string(),
+    redirect_uri: z.string(),
+    solutions: z.array(zSolutionChoice)
 });
 
 /**
@@ -887,8 +910,10 @@ export const zTokenPayload = z.object({
 export const zTokenSummary = z.object({
     id: z.uuid(),
     client_id: z.uuid(),
+    client_name: z.string(),
     expires_at: z.iso.datetime(),
-    solution_id: z.uuid()
+    solution_ids: z.array(z.uuid()),
+    organization_id: z.uuid()
 });
 
 /**

@@ -48,9 +48,28 @@ See [Stripe's testing documentation](https://docs.stripe.com/testing) for more s
 | `4000 0000 0000 0341` | Can be saved, but subsequent payments decline    |
 
 
-### MCP 
+### MCP
 
-TODO
+Run `make api` and `make web` in separate terminals. Set `PUBLIC_URL` in
+`api/.env` to `http://localhost:5173` and restart the API if needed.
+
+From the root folder, start MCP Inspector:
+
+```bash
+make mcp
+```
+
+Open the URL printed by Inspector, including its session token.
+Choose **Add Servers → Add manually**, set the server ID to `longlink`,
+select **Streamable HTTP**, and enter `http://localhost:5173/api/v1/mcp`.
+Add the server and connect, then complete OAuth in the browser.
+
+Sign in, choose one organization, and select the Solutions to authorize.
+Solutions must be deployed with the current SDK and have runtime permissions
+assigned to your user. Use Inspector to list tools and call an operation.
+
+In **Account Settings → Connected apps**, remove a Solution or disconnect
+the app to verify that access is revoked.
 
 
 <br />

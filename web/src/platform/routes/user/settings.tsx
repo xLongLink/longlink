@@ -1,12 +1,13 @@
 import type { z } from 'zod';
 import { useState } from 'react';
+import Connections from './connections';
 import { useLocation } from 'react-router';
 import AppearanceSettings from './appearance';
 import { ApiBoundary } from '@/components/api';
 import { Input } from '@/components/shadcn/input';
-import { UserRound, Building2 } from 'lucide-react';
 import { Text } from '@/components/longlink/display/text';
 import { Separator } from '@/components/shadcn/separator';
+import { Plug, UserRound, Building2 } from 'lucide-react';
 import { Stack } from '@/components/longlink/layout/stack';
 import { Avatar } from '@/components/longlink/display/avatar';
 import { Field, FieldLabel } from '@/components/shadcn/field';
@@ -15,6 +16,7 @@ import { Heading } from '@/components/longlink/display/heading';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
 import { useUpdateUser, useAuthenticatedUser } from '@/platform/hooks/use-user';
+import { ConfirmationProvider } from '@/components/longlink/action/confirmation';
 
 /** Renders account metadata and resets drafts when the authenticated identity changes. */
 export default function Settings() {
@@ -34,8 +36,13 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
     const userUpdate = useUpdateUser();
     const location = useLocation();
 
-    // Unknown fragments select Account without loading organization memberships.
-    const section = location.hash === '#organizations' ? 'organizations' : 'account';
+    // Unknown fragments select Account without loading other settings.
+    const section =
+        location.hash === '#organizations'
+            ? 'organizations'
+            : location.hash === '#connections'
+              ? 'connections'
+              : 'account';
 
     /** Saves the validated account name and refreshes the profile. */
     function saveAccount() {
@@ -69,12 +76,22 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
                             <Building2 className="size-4" aria-hidden="true" />
                             Organizations
                         </SettingsLink>
+                        <SettingsLink active={section} id="connections">
+                            <Plug className="size-4" aria-hidden="true" />
+                            Connected apps
+                        </SettingsLink>
                     </>
                 }
             >
                 {section === 'organizations' ? (
                     <ApiBoundary>
                         <OrganizationManagement presentation="settings" />
+                    </ApiBoundary>
+                ) : section === 'connections' ? (
+                    <ApiBoundary>
+                        <ConfirmationProvider>
+                            <Connections />
+                        </ConfirmationProvider>
                     </ApiBoundary>
                 ) : (
                     <Stack gap={8}>

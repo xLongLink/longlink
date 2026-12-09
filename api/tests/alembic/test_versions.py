@@ -37,7 +37,7 @@ def test_alembic_migrations_have_single_linear_head() -> None:
     script = ScriptDirectory.from_config(config)
 
     assert len(script.get_bases()) == 1
-    assert script.get_heads() == ["20261207_0024"]
+    assert script.get_heads() == ["20261209_0025"]
 
 
 @pytest.fixture(
