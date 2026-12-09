@@ -4,6 +4,7 @@ import shutil
 import asyncio
 import secrets
 import pytest_asyncio
+from main import app
 from uuid import UUID, uuid4
 from httpx2 import Cookies, Response, AsyncClient, ASGITransport
 from pwdlib import PasswordHash
@@ -16,7 +17,7 @@ from sqlalchemy import create_engine
 from kr8s.asyncio import Api
 from src.database import models, session
 from src.utils.s3 import Credentials
-from src.kubernetes import storage
+from src.kubernetes import storage, organizations
 from src.kubernetes import databases as database_resources
 from collections.abc import AsyncIterator, AsyncGenerator
 from src.environments import env
@@ -129,8 +130,6 @@ async def rendered_chart() -> list[dict]:
 @pytest.fixture
 def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
     """Replace only external CNPG and SQL I/O for request and lifecycle tests."""
-
-    from src.kubernetes import organizations
 
     class Service:
         """Provide the external database tunnel without Kubernetes I/O."""
@@ -313,9 +312,6 @@ async def reset_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request: pyt
 
 def create_client(user: User | None = None) -> AsyncClient:
     """Build an in-process API client with optional authentication cookies."""
-
-    # Unit and model tests do not need to import the composed API application.
-    from main import app
 
     # Match the signed browser credential used by authenticated API clients.
     cookies = None

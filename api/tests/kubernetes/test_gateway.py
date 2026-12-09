@@ -5,7 +5,6 @@ import asyncio
 from conftest import kubernetes_client
 from src.kubernetes import gateway
 from kr8s.asyncio.objects import Deployment
-from src.kubernetes.gateway import _deployment_is_ready
 
 pytestmark = pytest.mark.no_db
 
@@ -38,7 +37,7 @@ def test_deployment_is_ready_requires_current_replicas(
     )
 
     # Assert
-    assert _deployment_is_ready(deployment) is expected
+    assert gateway._deployment_is_ready(deployment) is expected
 
 
 @pytest.fixture

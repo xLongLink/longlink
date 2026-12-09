@@ -1,12 +1,12 @@
 import ssl
 import asyncio
 from uuid import UUID
+from typing import ClassVar
 from datetime import UTC, datetime
 from sqlmodel import Field, SQLModel
 from contextlib import asynccontextmanager
 from sqlalchemy.orm import relationship, declared_attr
 from collections.abc import AsyncGenerator
-from sqlmodel._compat import SQLModelConfig
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.dialects import sqlite, postgresql
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
@@ -20,8 +20,6 @@ LOCAL_USER_ID = UUID("00000000-0000-0000-0000-000000000001")
 class Audit(SQLModel):
     """Base SQLModel for Solution tables that track Platform users."""
 
-    model_config = SQLModelConfig(ignored_types=(declared_attr,))
-
     # Audit timestamps
     # The flush listener supplies required values before persistence.
     created_at: datetime = Field(default=None, nullable=False)
@@ -32,8 +30,12 @@ class Audit(SQLModel):
     updated_id: UUID = Field(default=None, nullable=False, foreign_key="users.id")
 
     # Audit user relationships
-    created_by = declared_attr(lambda cls: relationship(User, foreign_keys=[cls.created_id], lazy="selectin"))
-    updated_by = declared_attr(lambda cls: relationship(User, foreign_keys=[cls.updated_id], lazy="selectin"))
+    created_by: ClassVar[declared_attr[User]] = declared_attr(
+        lambda cls: relationship(User, foreign_keys=[cls.created_id], lazy="selectin")
+    )
+    updated_by: ClassVar[declared_attr[User]] = declared_attr(
+        lambda cls: relationship(User, foreign_keys=[cls.updated_id], lazy="selectin")
+    )
 
 
 def database_url(env: Envs) -> URL:

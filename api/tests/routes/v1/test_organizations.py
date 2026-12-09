@@ -1,6 +1,7 @@
 import pytest
 import aiosmtplib
 from kr8s import NotFoundError
+from main import app
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient, ASGITransport
 from conftest import database_api
@@ -85,8 +86,6 @@ async def test_create_organization_rolls_back_after_queue_insert_failure(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Roll back Organization creation and owner access when the final queue write fails."""
-
-    from main import app
 
     # Arrange
     await create_compute()

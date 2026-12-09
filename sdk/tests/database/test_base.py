@@ -49,7 +49,8 @@ def test_company_constructor_retains_sqlmodel_validation_semantics() -> None:
     company = CompanyDB(uid="CHE123456789", name="", ehra="123", slug="company", website="not a URL")
 
     # Assert
-    assert company.name == ""
+    assert isinstance(company.name, str)
+    assert not company.name
     assert company.website == "not a URL"
     with pytest.raises(ValidationError):
         CompanyDB.model_validate(company.model_dump())

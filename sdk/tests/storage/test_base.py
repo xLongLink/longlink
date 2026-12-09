@@ -8,8 +8,9 @@ from aiohttp import web
 from pathlib import Path
 from longlink import storage
 from pydantic import ValidationError
+from contextlib import contextmanager
 from dataclasses import field, dataclass
-from collections.abc import AsyncGenerator
+from collections.abc import Generator, AsyncGenerator
 from longlink.storage import tls
 from aiobotocore.response import StreamingBody
 from longlink.utils.settings import Envs
@@ -401,9 +402,6 @@ async def test_production_storage_owns_ca_until_client_shutdown(
     """Retain the actual CA file through client lifetime and remove it at shutdown."""
 
     # Arrange
-    from contextlib import contextmanager
-    from collections.abc import Generator
-
     certificates: list[Path] = []
     original_certificate_file = tls.certificate_file
 

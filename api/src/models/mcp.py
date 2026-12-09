@@ -137,7 +137,7 @@ class TokenExchange(BaseModel):
 
         # Model-backed forms otherwise accept empty strings that individual required forms reject.
         if isinstance(value, dict):
-            return {name: field for name, field in value.items() if field != ""}
+            return {name: field for name, field in value.items() if not isinstance(field, str) or field}
         return value
 
 

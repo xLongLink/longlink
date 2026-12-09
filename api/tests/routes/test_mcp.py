@@ -5,6 +5,7 @@ import gateway
 import hashlib
 import secrets
 import pytest_asyncio
+from src import gateway as connector
 from uuid import UUID
 from pathlib import Path
 from datetime import UTC, datetime, timedelta
@@ -14,6 +15,7 @@ from src.utils import passwords
 from sqlalchemy import delete, select
 from longlink.app import LongLink
 from urllib.parse import parse_qs, urlsplit
+from src.kubernetes import namespace
 from collections.abc import AsyncGenerator
 from src.environments import env
 from src.models.statuses import Status
@@ -25,6 +27,7 @@ from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.solutions import Solution
 from src.database.models.association import UserOrganization
+from src.database.models.permissions import SolutionMemberAccess
 from src.database.models.organizations import Organization
 
 IDENTITY_CATALOG = Catalog(endpoints=[Endpoint(path="/api/identity", method="GET", roles=["read", "write"])])
@@ -35,8 +38,6 @@ LIST_TOOLS = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
 @pytest_asyncio.fixture(autouse=True)
 async def connector_lifespan() -> AsyncGenerator[None]:
     """Run only the MCP transport lifespan without starting platform background jobs."""
-
-    from src import gateway as connector
 
     ready = asyncio.Event()
     stop = asyncio.Event()
@@ -641,8 +642,6 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
     async def route(_transport: object, upstream_request: httpx2.Request) -> httpx2.Response:
         """Replace only compute network I/O, retaining real SDK identity and endpoint guards."""
 
-        from src.kubernetes import namespace
-
         host = upstream_request.headers["host"]
         if host == namespace.solution_hostname(organization.id, solution.id):
             return await first_transport.handle_async_request(upstream_request)
@@ -708,8 +707,6 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
         assert rejected.json()["result"]["isError"] is True
 
         async with session_scope() as session:
-            from src.database.models.permissions import SolutionMemberAccess
-
             access = await session.get(SolutionMemberAccess, (users[0].id, second.id))
             assert access is not None
             access.role = None

@@ -1282,15 +1282,12 @@ async def test_gateway_response_closes_client_when_response_close_fails(
     monkeypatch.setattr(proxy_routes.httpx2, "AsyncClient", Client)
 
     # Verify the response stays open until the request scope exits.
-    scope = asynccontextmanager(proxy_routes.runtime_scope)()
-    runtime = await scope.__aenter__()
-    try:
+    async with AsyncExitStack() as scope:
+        runtime = await scope.enter_async_context(asynccontextmanager(proxy_routes.runtime_scope)())
         await proxy_routes.proxy_solution_request(**request_scope.kwargs, runtime=runtime)
         assert request_scope.closed == []
-    finally:
-        # Response cleanup must still release the client when it fails.
         with pytest.raises(RuntimeError, match="response close failed"):
-            await scope.__aexit__(None, None, None)
+            await scope.aclose()
     assert request_scope.closed == ["response", "client"]
 
 

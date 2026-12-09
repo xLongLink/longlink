@@ -1,5 +1,6 @@
 import pytest
 import asyncio
+from main import app
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient, ASGITransport
 from fastapi import HTTPException
@@ -1111,8 +1112,6 @@ async def test_release_inspection_revalidates_concurrent_desired_changes(
 ) -> None:
     """Reject stale candidates without holding command locks across registry waits."""
 
-    from src.database.services import solutions
-
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
     metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:new"), permissions=Catalog(endpoints=[]))
@@ -1280,8 +1279,6 @@ async def test_update_rolls_back_revision_and_pointer_after_queue_insert_failure
 ) -> None:
     """A late queue write failure must leave the complete committed release unchanged."""
 
-    from main import app
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization, envs={"KEEP": "private-value"})
@@ -1383,7 +1380,8 @@ async def test_environment_patch_validates_merged_limits(
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert len(current.desired_revision.envs) == 100
-        assert current.desired_revision.envs["NEW"] == ""
+        assert isinstance(current.desired_revision.envs["NEW"], str)
+        assert not current.desired_revision.envs["NEW"]
         assert "KEY_0" not in current.desired_revision.envs
 
     # Individually valid patches must also respect the byte limit after merging retained values.
@@ -1448,8 +1446,6 @@ async def test_local_registry_release_roundtrip(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Exercise the real local registry without changing its tag or any development Platform state."""
-
-    from src.utils import images
 
     # All Platform mutations use the isolated test database; registry requests are read-only.
     source = Image("localhost:15000/sample:latest")
