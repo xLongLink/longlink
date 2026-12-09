@@ -58,7 +58,7 @@ export function SolutionView({
 
             if (version !== runtime.version) throw new Error('The Solution View runtime does not match its manifest');
 
-            return { script, styles };
+            return { script, styles, modules: new Map<string, string>() };
         }
     });
 

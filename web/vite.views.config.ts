@@ -62,7 +62,16 @@ export default defineConfig({
     ],
     resolve: { tsconfigPaths: true },
     build: {
-        rolldownOptions: { checks: { moduleLevelDirective: false } },
+        rolldownOptions: {
+            checks: { moduleLevelDirective: false },
+            output: {
+                codeSplitting: {
+                    groups: [
+                        { name: 'runtime', test: /\/src\/views\/runtime\.tsx$/, includeDependenciesRecursively: true }
+                    ]
+                }
+            }
+        },
         outDir: 'build/views',
         emptyOutDir: true,
         lib: {
