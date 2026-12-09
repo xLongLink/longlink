@@ -11,7 +11,6 @@ class Pagination(BaseModel):
     @property
     def offset(self) -> int:
         """Zero-based offset for this page."""
-
         return (self.page - 1) * self.page_size
 
 

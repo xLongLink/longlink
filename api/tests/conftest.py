@@ -4,6 +4,7 @@ import shutil
 import asyncio
 import secrets
 import pytest_asyncio
+from main import app
 from uuid import UUID, uuid4
 from httpx2 import Cookies, Response, AsyncClient, ASGITransport
 from pwdlib import PasswordHash
@@ -16,7 +17,7 @@ from sqlalchemy import create_engine
 from kr8s.asyncio import Api
 from src.database import models, session
 from src.utils.s3 import Credentials
-from src.kubernetes import storage
+from src.kubernetes import storage, organizations
 from src.kubernetes import databases as database_resources
 from collections.abc import AsyncIterator, AsyncGenerator
 from src.environments import env
@@ -36,7 +37,6 @@ class StorageKubernetes:
     @staticmethod
     async def controller_credentials(_cluster: object) -> Credentials:
         """Return stable chart-managed credentials without cluster I/O."""
-
         return CONTROLLER_CREDENTIALS
 
     async def verify(self) -> None:
@@ -50,7 +50,6 @@ class StorageKubernetes:
 
     async def service_account(self, _organization: UUID, _solution: UUID) -> Credentials:
         """Return stable scoped credentials."""
-
         return Credentials("solution", "generated-secret")
 
     async def delete_solution(self, organization: UUID, solution: UUID) -> None:
@@ -59,8 +58,7 @@ class StorageKubernetes:
 
 async def database_api(_kubeconfig: dict[str, object]) -> Api:
     """Return an opaque API client consumed only by infrastructure fakes."""
-
-    return cast(Api, object())
+    return cast("Api", object())
 
 
 class DatabasePostgres:
@@ -72,12 +70,10 @@ class DatabasePostgres:
     @asynccontextmanager
     async def connection(self, _database: str) -> AsyncGenerator["DatabasePostgres"]:
         """Scope readiness probes to their Organization database."""
-
         yield self
 
     async def execute(self, statement: object) -> None:
         """Accept only the readiness probe used by database coordination."""
-
         assert str(statement) == "SELECT 1"
 
     async def prepare_organization_database(self, organization: UUID) -> None:
@@ -87,7 +83,6 @@ class DatabasePostgres:
 @pytest_asyncio.fixture(scope="session", loop_scope="session")
 async def rendered_chart() -> list[dict]:
     """Render the real Compute chart with fixed gateway and storage addresses."""
-
     # Render the production chart with the gateway test's infrastructure settings.
     chart = Path(__file__).parents[2] / "k8s/chart"
     executable = await asyncio.to_thread(shutil.which, "helm")
@@ -130,8 +125,6 @@ async def rendered_chart() -> list[dict]:
 def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
     """Replace only external CNPG and SQL I/O for request and lifecycle tests."""
 
-    from src.kubernetes import organizations
-
     class Service:
         """Provide the external database tunnel without Kubernetes I/O."""
 
@@ -144,7 +137,6 @@ def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
         @asynccontextmanager
         async def portforward(self, _port: int, **_kwargs: object) -> AsyncGenerator[int]:
             """Supply a local transport port consumed only by the SQL fake."""
-
             yield 15432
 
     async def apply(
@@ -163,7 +155,6 @@ def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
 
     async def certificate(_client: object, _organization: UUID) -> str:
         """Return a synthetic certificate consumed only by the SQL fake."""
-
         return "test-database-ca"
 
     monkeypatch.setattr("src.kubernetes.client.api", database_api)
@@ -182,7 +173,6 @@ UNTRUSTED_ORIGINS: list[str | None] = [None, "", "https://attacker.example"]
 
 def untrusted_origin_headers(client: AsyncClient, origin: str | None) -> dict[str, str]:
     """Build request headers for one untrusted origin case."""
-
     # Remove the client's trusted default header for the missing-Origin case.
     if origin is None:
         client.headers.pop("origin")
@@ -192,7 +182,6 @@ def untrusted_origin_headers(client: AsyncClient, origin: str | None) -> dict[st
 
 def assert_origin_rejected(response: Response) -> None:
     """Assert one response was rejected by CSRF protection before mutation."""
-
     assert response.status_code == 403
     assert response.json() == {"detail": "Origin required"}
 
@@ -203,7 +192,6 @@ def reject_provider_construction(monkeypatch: pytest.MonkeyPatch, *targets: tupl
     # Absent targets must return before opening external provider connections.
     def unexpected_provider(*_args: object) -> object:
         """Reject provider construction for an absent lifecycle target."""
-
         raise AssertionError("providers must not be constructed")
 
     for holder, name in targets:
@@ -212,14 +200,12 @@ def reject_provider_construction(monkeypatch: pytest.MonkeyPatch, *targets: tupl
 
 def kubernetes_client() -> Api:
     """Return an opaque Kubernetes API boundary."""
-
     # Resource fakes consume this boundary without opening a cluster connection.
-    return cast(Api, object())
+    return cast("Api", object())
 
 
 async def cluster_uid(_api: Api) -> str:
     """Return an independent identity for each registered test cluster."""
-
     return str(uuid4())
 
 
@@ -229,7 +215,6 @@ async def verify_compute_gateway(_cluster: object, _url: str, _certificate: str 
 
 async def tls_certificate(_cluster: object, namespace: str, name: str) -> str:
     """Return the requested chart-managed TLS certificate without cluster I/O."""
-
     # Match the registered Secret coordinates for each infrastructure endpoint.
     return {("knative-serving", "longlink-gateway-tls"): "gateway-certificate", ("rustfs", "longlink-storage-tls"): "storage-certificate"}[
         namespace, name
@@ -238,14 +223,12 @@ async def tls_certificate(_cluster: object, namespace: str, name: str) -> str:
 
 async def database_storage_class(_cluster: object) -> str:
     """Return the StorageClass selected from the test Compute cluster."""
-
     return "local-path"
 
 
 @pytest.fixture
 def compute_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
     """Replace external infrastructure discovery and verification for Compute registration."""
-
     # Keep provider replacements local to tests that explicitly register Compute infrastructure.
     monkeypatch.setattr("src.kubernetes.client.api", database_api)
     monkeypatch.setattr("src.kubernetes.client.cluster_uid", cluster_uid)
@@ -259,13 +242,11 @@ def compute_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture
 def captured_mail(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str, str, str | None]]:
     """Capture outbound email without sending it through SMTP."""
-
     # Replace the mail transport at its external-system boundary.
     messages: list[tuple[str, str, str, str | None]] = []
 
     async def capture(recipient: str, subject: str, text: str, html: str | None = None) -> None:
         """Record one attempted email delivery."""
-
         messages.append((recipient, subject, text, html))
 
     monkeypatch.setattr(mail, "send_mail", capture)
@@ -275,7 +256,6 @@ def captured_mail(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str, str, 
 @pytest.fixture(scope="session")
 def database_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
     """Build one closed, empty Platform schema for isolated per-test copies."""
-
     # Initialize metadata once without retaining connections to the template database.
     path = tmp_path_factory.mktemp("database") / "empty.db"
     engine = create_engine(f"sqlite:///{path}")
@@ -289,7 +269,6 @@ def database_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
 @pytest_asyncio.fixture(autouse=True)
 async def reset_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest) -> AsyncIterator[None]:
     """Create a fresh SQLite database for each test."""
-
     if request.node.get_closest_marker("no_db"):
         yield
         return
@@ -313,10 +292,6 @@ async def reset_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request: pyt
 
 def create_client(user: User | None = None) -> AsyncClient:
     """Build an in-process API client with optional authentication cookies."""
-
-    # Unit and model tests do not need to import the composed API application.
-    from main import app
-
     # Match the signed browser credential used by authenticated API clients.
     cookies = None
     if user is not None:
@@ -333,14 +308,12 @@ def create_client(user: User | None = None) -> AsyncClient:
 @pytest.fixture(scope="session")
 def password_hash() -> str:
     """Hash the shared fixture credential once for the test session."""
-
     return PasswordHash.recommended().hash(TEST_PASSWORD)
 
 
 @pytest_asyncio.fixture
 async def users(password_hash: str) -> tuple[User, User, User]:
     """Create one Platform administrator and two regular Platform users."""
-
     # Persist independent users with the shared session-scoped credential.
     session_factory = session.get_session()
     async with session_factory() as db_session:
@@ -361,7 +334,6 @@ async def users(password_hash: str) -> tuple[User, User, User]:
 @pytest_asyncio.fixture
 async def client() -> AsyncIterator[AsyncClient]:
     """Build one unauthenticated API test client."""
-
     async with create_client() as test_client:
         yield test_client
 
@@ -369,7 +341,6 @@ async def client() -> AsyncIterator[AsyncClient]:
 @pytest_asyncio.fixture
 async def clients(users: tuple[User, User, User]) -> AsyncIterator[tuple[AsyncClient, AsyncClient, AsyncClient]]:
     """Build authenticated clients for the Platform administrator and regular users."""
-
     # Give every identity an isolated cookie jar while sharing the in-process application.
     async with AsyncExitStack() as stack:
         clients = [await stack.enter_async_context(create_client(user)) for user in users]

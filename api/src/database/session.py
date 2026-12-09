@@ -25,7 +25,6 @@ def enable_sqlite_foreign_keys(engine: AsyncEngine) -> None:
     @event.listens_for(engine.sync_engine, "connect")
     def configure_connection(connection: SQLiteConnection, _record: object) -> None:
         """Enable foreign keys before SQLite connections serve queries."""
-
         connection.execute("PRAGMA foreign_keys=ON")
 
 
@@ -79,7 +78,6 @@ async def dispose_engine() -> None:
 
 async def session_dependency() -> AsyncGenerator[AsyncSession, None]:
     """Yield one SQLAlchemy session from the shared session factory."""
-
     session_factory = get_session()
 
     # Open one session for the caller's scoped work.

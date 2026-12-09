@@ -11,7 +11,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 async def fetch(session: AsyncSession, pagination: Pagination, query: str | None) -> tuple[Sequence[CompanyDB], int]:
     """List public companies using a stable name and identity ordering."""
-
     # Search literal text rather than interpreting SQL wildcard input.
     statement = select(CompanyDB).options(defer(attr(CompanyDB.logo), raiseload=True))
     if query:
@@ -33,7 +32,6 @@ async def fetch(session: AsyncSession, pagination: Pagination, query: str | None
 
 async def detail(session: AsyncSession, slug: str) -> CompanyDB:
     """Find an exact slug, EHRA identity, or unambiguous Swiss UID alias."""
-
     # Canonical slugs take precedence over every alias.
     statement = select(CompanyDB).options(defer(attr(CompanyDB.logo), raiseload=True))
     result = await session.scalars(statement.where(col(CompanyDB.slug) == slug))
@@ -55,7 +53,6 @@ async def detail(session: AsyncSession, slug: str) -> CompanyDB:
 
 async def logo(session: AsyncSession, slug: str) -> bytes:
     """Read imported WebP image bytes."""
-
     # Missing companies and companies without a logo share one response.
     result = await session.scalars(select(col(CompanyDB.logo)).where(col(CompanyDB.slug) == slug))
     data = result.one_or_none()

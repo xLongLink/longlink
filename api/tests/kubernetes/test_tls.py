@@ -28,13 +28,12 @@ async def test_certificate_rejects_missing_or_invalid_trust_data(monkeypatch: py
     # Arrange
     async def refresh(secret: tls.Secret) -> None:
         """Supply the Secret observation without contacting Kubernetes."""
-
         secret.raw["data"] = data
 
     monkeypatch.setattr(tls.Secret, "refresh", refresh)
 
     # Act / Assert
-    with pytest.raises(ValueError, match="system/gateway must contain a .*certificate"):
+    with pytest.raises(ValueError, match=r"system/gateway must contain a .*certificate"):
         await tls.certificate(kubernetes_client(), "system", "gateway")
 
 
@@ -44,7 +43,6 @@ async def test_certificate_decodes_selected_ca_entry(monkeypatch: pytest.MonkeyP
     # Arrange
     async def refresh(secret: tls.Secret) -> None:
         """Supply valid trust data at the Kubernetes transport boundary."""
-
         secret.raw["data"] = {"ca.crt": base64.b64encode(CERTIFICATE.encode()).decode()}
 
     monkeypatch.setattr(tls.Secret, "refresh", refresh)

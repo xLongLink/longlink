@@ -25,7 +25,6 @@ async def test_owned_requires_matching_unexpired_row(
     users: tuple[User, User, User], expiry_seconds: int, lease_offset_seconds: int, expected: bool
 ) -> None:
     """Require a matching, unexpired persisted lease before accepting ownership."""
-
     # Arrange
     organization = await create_organization(users[0], name="owned")
     persisted_expires_at = datetime.now(UTC).replace(microsecond=0) + timedelta(seconds=expiry_seconds)
@@ -47,7 +46,6 @@ async def test_owned_requires_matching_unexpired_row(
 
 async def test_owned_rejects_missing_row() -> None:
     """Deny ownership after crash recovery deletes the activity."""
-
     # Arrange
     lease = databases.Lease(organization_id=uuid4(), expires_at=datetime.now(UTC) + timedelta(seconds=180))
 
@@ -62,7 +60,6 @@ async def test_owned_rejects_missing_row() -> None:
 @pytest.mark.parametrize("expired", [False, True], ids=["active-owner", "expired-owner"])
 async def test_claim_preserves_active_ownership_and_fences_expired_owner(users: tuple[User, User, User], expired: bool) -> None:
     """Replace only expired ownership and reject the previous worker's fencing token."""
-
     # Arrange
     organization = await create_organization(users[0])
     expires_at = datetime.now(UTC).replace(microsecond=0) + timedelta(seconds=-1 if expired else 300)
@@ -99,7 +96,6 @@ async def test_prepare_verifies_readiness_before_opening_postgres(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, status: Status
 ) -> None:
     """Require ready infrastructure before SQL access on both provisioning paths."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -115,14 +111,12 @@ async def test_prepare_verifies_readiness_before_opening_postgres(
 
     async def wait_ready(_client: object, _organization: UUID) -> None:
         """Complete the external readiness check before SQL construction."""
-
         nonlocal verified
         verified = True
 
     class Database(DatabasePostgres):
         def __init__(self, *args: object, **kwargs: object) -> None:
             """Reject SQL access before infrastructure readiness."""
-
             assert verified
             super().__init__(*args, **kwargs)
 
@@ -147,7 +141,6 @@ async def test_prepare_available_database_checks_readiness_without_reinitializin
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, ready: bool
 ) -> None:
     """Own existing database readiness without rewriting its published availability."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -163,7 +156,6 @@ async def test_prepare_available_database_checks_readiness_without_reinitializin
 
     async def wait_ready(client: object, organization_id: UUID) -> None:
         """Check the captured infrastructure without opening SQL."""
-
         nonlocal verified
         assert client is cluster
         assert organization_id == organization.id
@@ -197,7 +189,6 @@ async def test_prepare_interrupts_provisioning_without_releasing_replacement_lea
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Cancel stale provisioning without publishing or altering a successor's state."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -212,7 +203,6 @@ async def test_prepare_interrupts_provisioning_without_releasing_replacement_lea
     class Database(DatabasePostgres):
         async def prepare_organization_database(self, _organization: UUID) -> None:
             """Hold external SQL provisioning until lease loss interrupts it."""
-
             started.set()
             try:
                 await asyncio.Event().wait()
@@ -221,7 +211,6 @@ async def test_prepare_interrupts_provisioning_without_releasing_replacement_lea
 
     async def renewal_tick(delay: float) -> None:
         """Permit renewal only after the replacement lease has committed."""
-
         assert delay == 30
         await renew.wait()
 
@@ -231,7 +220,6 @@ async def test_prepare_interrupts_provisioning_without_releasing_replacement_lea
 
     async def prepare() -> None:
         """Run preparation under the same maintained lease as reconciliation."""
-
         async with databases.reconciling(organization.id) as lease:
             assert lease is not None
             await databases.prepare(lease, snapshot, cluster, compute.database_storage_class)
@@ -277,7 +265,6 @@ async def test_prepare_cancellation_releases_owned_lease_and_allows_retry(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Release an interrupted owner's activity and allow real provisioning to retry."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -291,7 +278,6 @@ async def test_prepare_cancellation_releases_owned_lease_and_allows_retry(
     class Database(DatabasePostgres):
         async def prepare_organization_database(self, _organization: UUID) -> None:
             """Suspend external SQL until worker shutdown interrupts provisioning."""
-
             started.set()
             try:
                 await asyncio.Event().wait()
@@ -300,7 +286,6 @@ async def test_prepare_cancellation_releases_owned_lease_and_allows_retry(
 
     async def prepare() -> None:
         """Run preparation under the same maintained lease as reconciliation."""
-
         async with databases.reconciling(organization.id) as lease:
             assert lease is not None
             await databases.prepare(lease, snapshot, cluster, compute.database_storage_class)

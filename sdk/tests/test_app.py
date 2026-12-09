@@ -3,7 +3,7 @@ import pytest
 import logging
 import longlink
 from uuid import UUID
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated, cast
 from fastapi import Header, Depends, Request, Response, APIRouter, HTTPException
 from pathlib import Path
 from longlink import User, Context, identity, permissions
@@ -21,12 +21,14 @@ from starlette.staticfiles import StaticFiles
 from longlink.database.base import Database
 from longlink.utils.settings import Envs
 
+if TYPE_CHECKING:
+    from fastapi.routing import APIRoute
+
 
 @pytest.mark.usefixtures("solution_source")
 @pytest.mark.parametrize(("environment", "name"), [("development", "Write user"), ("testing", "Testing user")])
 def test_longlink_solution_serves_runtime_routes_and_frontend(monkeypatch: pytest.MonkeyPatch, environment: str, name: str) -> None:
     """Serve SDK routes and the frontend with each environment's request user."""
-
     # Arrange
     monkeypatch.setenv("LONGLINK_ENV", environment)
     if environment == "development":
@@ -38,7 +40,6 @@ def test_longlink_solution_serves_runtime_routes_and_frontend(monkeypatch: pytes
     @app.get("/api/me", response_model=str)
     async def current_user(value: Context) -> str:
         """Return the request user name."""
-
         # Observe actual engine shutdown after a request initializes the runtime database.
         event.listen(value.database.get_bind(), "engine_disposed", disposed.append)
         assert value.user is not None
@@ -78,7 +79,6 @@ def test_longlink_solution_serves_runtime_routes_and_frontend(monkeypatch: pytes
 @pytest.mark.usefixtures("solution_source")
 def test_development_users_follow_discovered_roles(monkeypatch: pytest.MonkeyPatch) -> None:
     """Use generated custom personas for endpoint authorization and persisted request identity."""
-
     # Arrange
     monkeypatch.setenv("LONGLINK_ENV", "development")
     migrations.make_migrations()
@@ -88,14 +88,12 @@ def test_development_users_follow_discovered_roles(monkeypatch: pytest.MonkeyPat
     @app.get("/api/review", roles=["reviewer"], response_model=str)
     async def review(context: Context) -> str:
         """Return the custom-role user's persisted profile."""
-
         assert context.user is not None
         return str(context.user.id)
 
     @app.post("/api/write", response_model=bool)
     async def write() -> bool:
         """Expose an operation unavailable to the custom role."""
-
         return True
 
     client = TestClient(app)
@@ -135,7 +133,6 @@ def test_development_users_are_not_published_outside_development(
     monkeypatch: pytest.MonkeyPatch, environment: str, production_settings: dict[str, str | int]
 ) -> None:
     """Keep generated local identities out of non-development manifests."""
-
     # Arrange
     if environment == "production":
         for name, value in production_settings.items():
@@ -160,7 +157,6 @@ def test_development_users_are_not_published_outside_development(
 @pytest.mark.usefixtures("solution_source")
 async def test_startup_disposes_initialized_database_when_mcp_construction_fails(monkeypatch: pytest.MonkeyPatch) -> None:
     """Close initialized runtime resources when MCP startup fails before serving requests."""
-
     # Arrange
     monkeypatch.setenv("LONGLINK_ENV", "testing")
     app = LongLink()
@@ -168,12 +164,11 @@ async def test_startup_disposes_initialized_database_when_mcp_construction_fails
     @app.get("/api/value", response_model=int)
     async def value() -> int:
         """Provide a business handler whose guard must be restored after failure."""
-
         return 42
 
     route = app.permission_routes()[0]
-    target = route._route_context or route.original_route
-    original_handler = getattr(target, "app")
+    target = route._route_context or cast("APIRoute", route.original_route)
+    original_handler = target.app
     disposed: list[Engine] = []
     async with app.state.longlink.database.session() as session:
         event.listen(session.get_bind(), "engine_disposed", disposed.append)
@@ -182,8 +177,7 @@ async def test_startup_disposes_initialized_database_when_mcp_construction_fails
 
     def fail_construction(**_kwargs: object) -> None:
         """Fail only the MCP construction boundary after real database initialization."""
-
-        assert isinstance(getattr(target, "app"), permissions.Guard)
+        assert isinstance(target.app, permissions.Guard)
         raise failure
 
     monkeypatch.setattr(longlink_app.FastMCP, "from_openapi", fail_construction)
@@ -197,12 +191,11 @@ async def test_startup_disposes_initialized_database_when_mcp_construction_fails
     assert raised.value is failure
     assert len(disposed) == 1
     assert app.routes == original_routes
-    assert getattr(target, "app") is original_handler
+    assert target.app is original_handler
 
 
 def test_readiness_fails_when_the_solution_database_is_unavailable(solution_source: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Keep the readiness probe dependent on a live Solution database."""
-
     # Arrange
     monkeypatch.setenv("LONGLINK_ENV", "development")
     (solution_source.parent / "dev.db").mkdir()
@@ -228,7 +221,6 @@ def test_readiness_fails_when_the_solution_database_is_unavailable(solution_sour
 @pytest.mark.parametrize("missing_asset", ["index.html", "views/runtime.js", "views/runtime.css", "views/runtime.json"])
 def test_startup_rejects_a_missing_embedded_frontend(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, missing_asset: str) -> None:
     """Require packaged frontend assets before loading Solution files or runtime services."""
-
     # Arrange
     monkeypatch.setattr(longlink_app, "ROOT", tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -252,7 +244,6 @@ def test_startup_rejects_runtime_without_module_manifest(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, solution_source: Path, runtime_fields: dict[str, object]
 ) -> None:
     """Reject retired runtime manifests before registering Solution routes."""
-
     # Arrange
     monkeypatch.setattr(longlink_app, "ROOT", tmp_path)
     monkeypatch.setenv("LONGLINK_ENV", "testing")
@@ -270,7 +261,6 @@ def test_startup_rejects_runtime_without_module_manifest(
 
 def test_production_startup_rejects_incomplete_runtime_settings(monkeypatch: pytest.MonkeyPatch) -> None:
     """Require every Platform-owned runtime setting before production startup."""
-
     # Ensure the production contract is incomplete.
     monkeypatch.setenv("LONGLINK_ENV", "production")
     monkeypatch.delenv("LONGLINK_DATABASE_HOST", raising=False)
@@ -282,7 +272,6 @@ def test_production_startup_rejects_incomplete_runtime_settings(monkeypatch: pyt
 
 def test_startup_rejects_a_missing_solution_views_directory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Require the generated View directory during startup."""
-
     # Arrange
     monkeypatch.chdir(tmp_path)
 
@@ -294,7 +283,6 @@ def test_startup_rejects_a_missing_solution_views_directory(tmp_path: Path, monk
 @pytest.mark.usefixtures("solution_source", "production_environment")
 def test_production_startup_installs_one_access_filter(monkeypatch: pytest.MonkeyPatch) -> None:
     """Avoid duplicate Uvicorn access filtering across Solution instances."""
-
     # Arrange
     access_logger = logging.getLogger("uvicorn.access")
     monkeypatch.setattr(access_logger, "filters", [])
@@ -309,7 +297,6 @@ def test_production_startup_installs_one_access_filter(monkeypatch: pytest.Monke
 
 def test_dynamic_view_is_registered_from_jsx_without_sidecar_metadata(solution_source: Path) -> None:
     """Expose a dynamic View's filename-derived route and exact source, ignoring JSON sidecars."""
-
     # Arrange
     content = "export default function Issue() {\r\n  return <Text>Problème 日本語</Text>;\r\n}\r\n".encode()
     view_path = solution_source / "views" / "issues" / "[issue].jsx"
@@ -334,7 +321,6 @@ def test_dynamic_view_is_registered_from_jsx_without_sidecar_metadata(solution_s
 
 def test_view_catalog_orders_paths_and_redirects_to_first_static_view(solution_source: Path) -> None:
     """Keep lexical catalog order while skipping nested and parameter routes for the root redirect."""
-
     # Arrange
     nested_directory = solution_source / "views" / "admin"
     nested_directory.mkdir()
@@ -366,7 +352,6 @@ def test_view_catalog_orders_paths_and_redirects_to_first_static_view(solution_s
 
 def test_invalid_view_fails_during_registration(solution_source: Path) -> None:
     """Reject empty JSX source before registering any View routes."""
-
     # Arrange: Create a View with empty JSX source.
     (solution_source / "views" / "z-broken.jsx").write_text(" ", encoding="utf-8")
 
@@ -377,7 +362,6 @@ def test_invalid_view_fails_during_registration(solution_source: Path) -> None:
 
 def test_invalid_utf8_view_fails_during_registration(solution_source: Path) -> None:
     """Reject JSX source that cannot be decoded as UTF-8."""
-
     # Arrange
     (solution_source / "views" / "broken.jsx").write_bytes(b"export default '\xff';")
 
@@ -395,7 +379,6 @@ def test_invalid_utf8_view_fails_during_registration(solution_source: Path) -> N
 )
 def test_duplicate_browser_routes_are_rejected(solution_source: Path, first_view: str, second_view: str, message: str) -> None:
     """Reject distinct view files that resolve to one browser route."""
-
     # Arrange
     first_path = solution_source / "views" / first_view
     second_path = solution_source / "views" / second_view
@@ -412,14 +395,12 @@ def test_duplicate_browser_routes_are_rejected(solution_source: Path, first_view
 @pytest.mark.usefixtures("solution_source")
 def test_solution_router_serves_prefixed_route_before_frontend_fallback() -> None:
     """Serve an included Solution route at its explicit prefix before frontend fallback."""
-
     # Arrange
     solution_router = APIRouter(prefix="/api")
 
     @solution_router.get("/settings", response_model=dict[str, str])
     async def settings_get_endpoint() -> dict[str, str]:
         """Return Solution-owned settings."""
-
         return {"source": "solution"}
 
     app = LongLink()
@@ -439,7 +420,6 @@ def test_solution_router_serves_prefixed_route_before_frontend_fallback() -> Non
 
 def test_late_nested_tab_redirect_stays_outside_business_permissions(solution_source: Path) -> None:
     """Serve an explicitly included nested tab without discovering runtime endpoints as business routes."""
-
     # Arrange
     directory = solution_source / "views" / "admin"
     directory.mkdir()
@@ -468,14 +448,12 @@ def test_late_nested_tab_redirect_stays_outside_business_permissions(solution_so
 @pytest.mark.usefixtures("solution_source")
 def test_permission_discovery_admits_static_files_but_rejects_unguarded_routes(tmp_path: Path) -> None:
     """Keep static admission separate from business guards without admitting arbitrary ASGI handlers."""
-
     # Arrange
     app = LongLink()
     app.mount("/files", StaticFiles(directory=tmp_path))
 
     async def unguarded_endpoint(request: Request) -> Response:
         """Represent a handler outside FastAPI's permission contract."""
-
         return Response("unguarded")
 
     # Act and assert
@@ -488,7 +466,6 @@ def test_permission_discovery_admits_static_files_but_rejects_unguarded_routes(t
 @pytest.mark.usefixtures("solution_source")
 def test_solution_add_api_route_rejects_view_endpoint_overlap(solution_source: Path) -> None:
     """Reject a direct Solution route that would overlap a registered View endpoint."""
-
     # Arrange
     (solution_source / "views" / "dashboard.jsx").write_text(
         "export default function Dashboard() { return <Text>Dashboard</Text>; }", encoding="utf-8"
@@ -498,11 +475,10 @@ def test_solution_add_api_route_rejects_view_endpoint_overlap(solution_source: P
 
     async def solution_dashboard() -> dict[str, str]:
         """Return the Solution dashboard resource."""
-
         return {"source": "solution"}
 
     # Act and assert
-    with pytest.raises(ValueError, match="View endpoint.*overlaps a Solution route"):
+    with pytest.raises(ValueError, match=r"View endpoint.*overlaps a Solution route"):
         app.add_api_route("/views/dashboard", solution_dashboard, methods=["GET"])
 
     assert app.router.routes == original_routes
@@ -510,7 +486,6 @@ def test_solution_add_api_route_rejects_view_endpoint_overlap(solution_source: P
 
 def initialize_mcp(client: TestClient) -> None:
     """Initialize a real MCP session and retain its negotiated headers."""
-
     # Negotiate the transport before discovery and invocation.
     client.headers["accept"] = "application/json, text/event-stream"
     response = client.post(
@@ -533,7 +508,6 @@ def initialize_mcp(client: TestClient) -> None:
 
 def test_mcp_discovers_late_routes_and_invokes_with_context(solution_source: Path) -> None:
     """Discover Solution operations without exposing Views or SDK infrastructure."""
-
     # Apply the development schema before starting the runtime.
     migrations.make_migrations()
     migrations.apply_migrations()
@@ -546,14 +520,12 @@ def test_mcp_discovers_late_routes_and_invokes_with_context(solution_source: Pat
     @app.get("/api/me", response_model=str, operation_id="current_user")
     async def current_user(value: Context) -> str:
         """Return the contextual user name."""
-
         assert value.user is not None
         return value.user.name
 
     @app.post("/views.json", response_model=int, operation_id="business_manifest_action")
     async def business_manifest_action() -> int:
         """Expose a business method sharing an SDK-owned path."""
-
         return 42
 
     routes = APIRouter()
@@ -561,7 +533,6 @@ def test_mcp_discovers_late_routes_and_invokes_with_context(solution_source: Pat
     @routes.get("/items/{item_id}", response_model=dict[str, int], operation_id="get_item")
     async def get_item(item_id: int) -> dict[str, int]:
         """Return the requested item."""
-
         return {"id": item_id}
 
     app.include_router(routes, prefix="/api")
@@ -622,7 +593,6 @@ def test_mcp_discovers_late_routes_and_invokes_with_context(solution_source: Pat
 @pytest.mark.parametrize("denial", ["missing-grant", "stale-catalog"])
 def test_endpoint_permissions_reject_requests_before_dependencies(monkeypatch: pytest.MonkeyPatch, denial: str) -> None:
     """Reject otherwise valid identities before any business dependency or handler runs."""
-
     # Arrange
     secret = "test-http-identity-secret-01234567890"
     monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
@@ -633,20 +603,17 @@ def test_endpoint_permissions_reject_requests_before_dependencies(monkeypatch: p
 
     async def business_dependency() -> None:
         """Record a business effect that authorization must prevent."""
-
         effects.append("dependency")
 
     @router.get("/items/{item_id}", response_model=int, dependencies=[Depends(business_dependency)])
     async def read_item(item_id: int) -> int:
         """Keep reads distinct from writes sharing the same route path."""
-
         effects.append("read")
         return item_id
 
     @router.post("/items/{item_id}", response_model=int, dependencies=[Depends(business_dependency)])
     async def update_item(item_id: int) -> int:
         """Record the requested business operation."""
-
         effects.append("handler")
         return item_id
 
@@ -685,32 +652,27 @@ def test_endpoint_permissions_reject_requests_before_dependencies(monkeypatch: p
 @pytest.mark.usefixtures("solution_source")
 def test_permission_catalog_preserves_included_router_roles_and_hidden_routes() -> None:
     """Discover prefixed operations and explicit roles independently of OpenAPI visibility."""
-
     # Arrange
     router = longlink.APIRouter()
 
     @router.get("/items", response_model=int)
     async def read_items() -> int:
         """Read items using the default read and write roles."""
-
         return 1
 
     @router.post("/items", response_model=int)
     async def write_items() -> int:
         """Write items using the default write role."""
-
         return 1
 
     @router.get("/hidden", response_model=int, roles=[], include_in_schema=False)
     async def hidden_items() -> int:
         """Require an explicit grant without providing any default role."""
-
         return 1
 
     @router.get("/reports", response_model=int, roles=["reviewer"])
     async def review_reports() -> int:
         """Replace method defaults with a custom role."""
-
         return 1
 
     app = LongLink()
@@ -736,7 +698,6 @@ def test_permission_catalog_preserves_included_router_roles_and_hidden_routes() 
 @pytest.mark.parametrize("protocol_version", ["2025-11-25", "2026-07-28"])
 def test_mcp_preserves_identity_and_endpoint_authorization(monkeypatch: pytest.MonkeyPatch, protocol_version: str) -> None:
     """Reject unauthenticated MCP requests and authorize every invocation independently."""
-
     # Use real signed assertions and an endpoint checking the current audit actor.
     secret = "test-mcp-identity-secret-01234567890"
     monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
@@ -749,7 +710,6 @@ def test_mcp_preserves_identity_and_endpoint_authorization(monkeypatch: pytest.M
     @app.get("/api/private", response_model=str, operation_id="private_data")
     async def private_data(credentials: Annotated[HTTPAuthorizationCredentials, Depends(HTTPBearer())]) -> str:
         """Return private data only to the authorized actor."""
-
         # Record handler entry even when its own authorization rejects the actor.
         invocations.append(audit.current_actor.get())
         if audit.current_actor.get() != allowed_user or credentials.credentials != "allowed-bearer":
@@ -831,7 +791,6 @@ def test_mcp_preserves_identity_and_endpoint_authorization(monkeypatch: pytest.M
 @pytest.mark.usefixtures("solution_source")
 def test_empty_mcp_catalog_does_not_allow_internal_tools() -> None:
     """Keep SDK operations unavailable even when there are no Solution tools."""
-
     # Start an otherwise empty Solution and attempt to call its excluded manifest operation.
     app = LongLink()
     client = TestClient(app)
@@ -855,7 +814,6 @@ def test_empty_mcp_catalog_does_not_allow_internal_tools() -> None:
 @pytest.mark.usefixtures("solution_source")
 def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch: pytest.MonkeyPatch) -> None:
     """Rebuild the MCP catalog and close sessions across application lifespans."""
-
     # Use the same application for two lifespans with another route added between them.
     monkeypatch.setenv("LONGLINK_ENV", "testing")
     app = LongLink()
@@ -863,7 +821,6 @@ def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch:
 
     async def database_engine() -> Engine:
         """Return the real initialized session bind and observe its eventual shutdown."""
-
         async with app.state.longlink.database.session() as session:
             engine = session.get_bind()
             event.listen(engine, "engine_disposed", disposed.append)
@@ -885,17 +842,15 @@ def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch:
     @app.get("/api/value", response_model=int, operation_id="value")
     async def value() -> int:
         """Return a value from the newly registered operation."""
-
         return 42
 
     route = app.permission_routes()[0]
-    target = route._route_context or route.original_route
-    original_handler = getattr(target, "app")
+    target = route._route_context or cast("APIRoute", route.original_route)
+    original_handler = target.app
 
     async def verify_shutdown_guard() -> None:
         """Keep endpoint authorization installed until runtime shutdown finishes."""
-
-        assert isinstance(getattr(target, "app"), permissions.Guard)
+        assert isinstance(target.app, permissions.Guard)
 
     app.router.on_shutdown.append(verify_shutdown_guard)
 
@@ -917,20 +872,18 @@ def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch:
     assert {tool["name"] for tool in discovery.json()["result"]["tools"]} == {"value"}
     assert stale.status_code == 404
     assert disposed == [first_engine, second_engine]
-    assert getattr(target, "app") is original_handler
+    assert target.app is original_handler
 
 
 @pytest.mark.usefixtures("solution_source")
 def test_mcp_supports_current_protocol_without_a_legacy_handshake() -> None:
     """Discover and invoke tools with the 2026-07-28 single-exchange protocol."""
-
     # Register a Solution operation and connect using the current protocol's request metadata.
     app = LongLink()
 
     @app.get("/api/value", response_model=int, operation_id="value")
     async def value() -> int:
         """Return a value through the current MCP protocol."""
-
         return 42
 
     client = TestClient(app, headers={"accept": "application/json, text/event-stream", "mcp-protocol-version": "2026-07-28"})
@@ -961,7 +914,6 @@ def test_mcp_supports_current_protocol_without_a_legacy_handshake() -> None:
 @pytest.mark.usefixtures("solution_source", "production_environment")
 def test_tool_arguments_cannot_override_request_credentials(monkeypatch: pytest.MonkeyPatch) -> None:
     """Keep declared API header parameters from impersonating another MCP caller."""
-
     # Expose credential header parameters while checking the real endpoint's audit identity.
     secret = "test-mcp-identity-secret-01234567890"
     monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
@@ -975,7 +927,6 @@ def test_tool_arguments_cannot_override_request_credentials(monkeypatch: pytest.
         cookie: Annotated[str | None, Header()] = None,
     ) -> dict[str, str | None]:
         """Report the identity and bearer credential admitted by the Solution middleware."""
-
         response.set_cookie("user", "previous-tool-call")
         return {"user": str(audit.current_actor.get()), "authorization": authorization, "cookie": cookie}
 
@@ -1029,7 +980,6 @@ def test_tool_arguments_cannot_override_request_credentials(monkeypatch: pytest.
 @pytest.mark.parametrize("route", [pytest.param("/views/dashboard", id="static-route"), pytest.param("/views/{view}", id="dynamic-route")])
 def test_solution_router_include_rolls_back_routes_before_a_view_collision(solution_source: Path, route: str) -> None:
     """Leave no routes registered when a later included route overlaps a View."""
-
     # Arrange
     (solution_source / "views" / "dashboard.jsx").write_text(
         "export default function Dashboard() { return <Text>Dashboard</Text>; }", encoding="utf-8"
@@ -1039,7 +989,6 @@ def test_solution_router_include_rolls_back_routes_before_a_view_collision(solut
     @router.get("/safe", response_model=dict[str, str])
     async def safe_endpoint() -> dict[str, str]:
         """Return a route that must be rolled back with the colliding route."""
-
         return {"source": "solution"}
 
     router.add_api_route(route, safe_endpoint, methods=["GET"])
@@ -1047,7 +996,7 @@ def test_solution_router_include_rolls_back_routes_before_a_view_collision(solut
     original_routes = app.router.routes.copy()
 
     # Act and assert
-    with pytest.raises(ValueError, match="View endpoint.*overlaps a Solution route"):
+    with pytest.raises(ValueError, match=r"View endpoint.*overlaps a Solution route"):
         app.include_router(router)
 
     # Assert

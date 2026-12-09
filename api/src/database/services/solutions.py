@@ -23,7 +23,6 @@ from src.database.models.organizations import Organization
 
 async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[Solution], int]:
     """Return one newest-first page of active solutions for administrator views."""
-
     # Match literal Solution details and owning Organization names before pagination.
     query = (
         select(Solution).join(Organization, col(Organization.id) == col(Solution.organization_id)).where(col(Solution.deleted_at).is_(None))
@@ -72,7 +71,6 @@ async def create(
     registry_connection_id: UUID | None = None,
 ) -> Solution:
     """Create an Organization-owned LongLink Solution."""
-
     # Serialize creation against Organization deletion and capacity checks.
     organization = await organizations.lock_row(session, organization_id)
     if organization is None:
@@ -123,7 +121,6 @@ async def create(
 
 async def access(session: AsyncSession, solution_id: UUID, user_id: UUID, *, lock: bool = True, include_deleted: bool = False) -> Solution:
     """Revalidate maintenance access, including tombstones only for deletion retries."""
-
     # SQLite needs a write reservation because SELECT FOR UPDATE is a no-op there.
     if lock and session.get_bind().dialect.name == "sqlite":
         await session.execute(update(Solution).where(col(Solution.id) == solution_id).values(updated_at=col(Solution.updated_at)))
@@ -169,7 +166,6 @@ async def deploy(
     registry_connection_id: UUID | None,
 ) -> None:
     """Append a snapshot and queue its exact deployment target."""
-
     # Require build-time defaults before accepting an image for deployment.
     if metadata.permissions is None:
         raise HTTPException(status_code=422, detail="Rebuild the Solution with build-time permission metadata before deploying")
@@ -213,7 +209,6 @@ async def deploy(
 
 async def delete(session: AsyncSession, solution_id: UUID, user_id: UUID) -> None:
     """Authorize, tombstone, and queue cleanup for one LongLink Solution."""
-
     # Revalidate current maintenance access while allowing unfinished deletion to resume.
     solution = await access(session, solution_id, user_id, include_deleted=True)
 

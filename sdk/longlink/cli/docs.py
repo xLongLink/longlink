@@ -1,4 +1,5 @@
 import re
+import operator
 from typing import Self, Literal
 from pydantic import Field, BaseModel, JsonValue, ValidationError, model_validator
 from rapidfuzz import fuzz
@@ -47,7 +48,6 @@ class Component(BaseModel):
     @model_validator(mode="after")
     def validate_provenance(self) -> Self:
         """Require native references and explicit reasons for custom behavior."""
-
         # Reject undocumented ownership instead of publishing misleading component guidance.
         if self.source == "custom" and not self.justification.strip():
             raise ValueError(f"Custom component {self.name} needs a justification.")
@@ -78,7 +78,6 @@ class Catalog(BaseModel):
     @model_validator(mode="after")
     def validate_references(self) -> Self:
         """Require unambiguous components and complete catalog references."""
-
         names = {component.name for component in self.components}
         if len({name.casefold() for name in names}) != len(self.components):
             raise ValueError("Component names must be unique case-insensitively")
@@ -94,7 +93,6 @@ class Catalog(BaseModel):
 
 def catalog() -> Catalog:
     """Read and validate the packaged catalog shared with the website."""
-
     # Validate generated documentation at the file boundary.
     try:
         source = (ROOT / ".static" / "jsx" / "components.json").read_text(encoding="utf-8")
@@ -105,7 +103,6 @@ def catalog() -> Catalog:
 
 def score(query: str, name: str, keywords: list[str], description: str) -> float:
     """Rank a normalized query by explicit intent, with typo tolerance only for short lookups."""
-
     # Normalize CamelCase names and punctuation into searchable words.
     name = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name).casefold()
     names = [name, name.replace(" ", "")]
@@ -153,7 +150,6 @@ def score(query: str, name: str, keywords: list[str], description: str) -> float
 
 def validate_query(query: str) -> str:
     """Reject empty or punctuation-only queries at the CLI boundary."""
-
     # Require at least one searchable term before ranking.
     query = query.strip()
     if not re.search(r"\w", query):
@@ -163,7 +159,6 @@ def validate_query(query: str) -> str:
 
 def search(query: str, components: Sequence[Component]) -> list[Component]:
     """Return the best documented API matches for a validated query."""
-
     # Include callable names as explicit search signals for runtime collections.
     query = " ".join(re.findall(r"\w+", query.casefold()))
     ranked = []
@@ -181,7 +176,6 @@ def search(query: str, components: Sequence[Component]) -> list[Component]:
 
 def render_matches(components: Sequence[Component]) -> None:
     """Print concise API matches and exact follow-up commands."""
-
     # Keep detailed property documentation out of discovery output.
     for component in components:
         print(f"\n{component.name} [{component.category}]")
@@ -192,7 +186,6 @@ def render_matches(components: Sequence[Component]) -> None:
 
 def docs_command() -> None:
     """Show the View-authoring playbook and available groups."""
-
     # Render the playbook when no documentation subcommand was requested.
     documentation = catalog()
     print("LongLink JSX View components")
@@ -220,7 +213,6 @@ def component_command(name: str, /) -> None:
         Public component or runtime collection name.
 
     """
-
     # Resolve the public entry case-insensitively before rendering its contract.
     component = next((component for component in catalog().components if component.name.casefold() == name.strip().casefold()), None)
     if component is None:
@@ -255,7 +247,6 @@ def group_command(name: str, /) -> None:
         Category name, such as Form or Layouts.
 
     """
-
     # Keep the category lookup and existence check together at the CLI boundary.
     documentation = catalog()
     categories = sorted({component.category for component in documentation.components})
@@ -275,7 +266,6 @@ def search_command(query: str, /) -> None:
         Words describing the API you need.
 
     """
-
     # Validate input before searching the shared catalog.
     query = validate_query(query)
     matches = search(query, catalog().components)
@@ -295,14 +285,13 @@ def build_command(query: str, /) -> None:
         Interface idea, such as an approval queue.
 
     """
-
     # Reuse API search and rank authored patterns by explicit intent only.
     query = validate_query(query)
     documentation = catalog()
     normalized_query = " ".join(re.findall(r"\w+", query.casefold()))
     best = max(
         ((score(normalized_query, pattern.name, pattern.keywords, ""), pattern) for pattern in documentation.patterns),
-        key=lambda match: match[0],
+        key=operator.itemgetter(0),
         default=None,
     )
     pattern = best[1] if best is not None and best[0] >= 70 else None

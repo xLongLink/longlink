@@ -23,7 +23,6 @@ ADMISSION_TIMEOUT = 150
 
 async def wake(organization_id: UUID) -> None:
     """Resume managed sleep, including an interrupted previous wake attempt."""
-
     # Exclusive transitions prevent wake and sleep from modifying annotations concurrently.
     async with asyncio.timeout(ADMISSION_TIMEOUT), databases.reconciling(organization_id) as lease:
         if lease is None:
@@ -33,21 +32,20 @@ async def wake(organization_id: UUID) -> None:
         if target is None:
             raise HTTPException(status_code=404, detail="Organization not found")
         organization, compute = target
-        if organization.database_state in (DatabaseState.sleeping, DatabaseState.waking):
+        if organization.database_state in {DatabaseState.sleeping, DatabaseState.waking}:
             cluster = await client.api(compute.kubeconfig)
             await databases.resume(lease, organization, cluster)
 
 
 async def touch(organization_id: UUID) -> None:
     """Record an authorized visit without requiring unfinished provisioning to be ready."""
-
     # Metadata visits reset the grace period even while provisioning has not completed.
     async with session_scope() as session:
         organization = await organizations.lock_row(session, organization_id)
         if organization is None or organization.deleted_at is not None:
             raise HTTPException(status_code=404, detail="Organization not found")
         organization.last_active_at = datetime.now(UTC)
-        sleeping = organization.database_state in (DatabaseState.sleeping, DatabaseState.waking)
+        sleeping = organization.database_state in {DatabaseState.sleeping, DatabaseState.waking}
         await session.commit()
     if sleeping:
         try:
@@ -60,7 +58,6 @@ async def touch(organization_id: UUID) -> None:
 
 async def ensure_ready(organization_id: UUID) -> None:
     """Record activity and resume managed sleep before database-dependent work."""
-
     # A recent visit excludes sleep without holding a lease for the whole request.
     try:
         async with asyncio.timeout(ADMISSION_TIMEOUT):
@@ -79,14 +76,13 @@ async def ensure_ready(organization_id: UUID) -> None:
 
 async def _sweep(organization_id: UUID) -> None:
     """Recheck inactivity under an exclusive, renewable transition lease."""
-
     # Skip transitions already owned by another worker.
     async with session_scope() as session:
         organization = await organizations.lock_row(session, organization_id)
         if organization is None or organization.deleted_at is not None or organization.status != Status.running:
             return
         paid = organization.stripe_payment_method_id is not None
-        sleeping = organization.database_state in (DatabaseState.sleeping, DatabaseState.waking)
+        sleeping = organization.database_state in {DatabaseState.sleeping, DatabaseState.waking}
         if not sleeping and (paid or organization.last_active_at > datetime.now(UTC) - INACTIVITY):
             return
         if not paid and organization.database_state != DatabaseState.waking:
@@ -180,7 +176,6 @@ async def _sweep(organization_id: UUID) -> None:
 
 async def _reconcile() -> None:
     """Run one replica-safe inactivity sweep and recover paid sleeping databases."""
-
     # Include interrupted transitions even when their activity deadline has not elapsed.
     async with session_scope() as session:
         result = await session.scalars(
@@ -203,7 +198,6 @@ async def _reconcile() -> None:
 
 async def run() -> None:
     """Repeat replica-safe inactivity sweeps without blocking API startup."""
-
     # Keep scanning after transient database or infrastructure failures.
     while True:
         try:

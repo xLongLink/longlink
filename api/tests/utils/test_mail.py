@@ -11,13 +11,11 @@ pytestmark = pytest.mark.no_db
 @pytest.fixture
 def sent_mail(monkeypatch: pytest.MonkeyPatch) -> list[tuple[EmailMessage, dict[str, object]]]:
     """Capture composed messages and options at the SMTP boundary."""
-
     # Keep rendering and MIME composition real while preventing external delivery.
     messages: list[tuple[EmailMessage, dict[str, object]]] = []
 
     async def capture(message: EmailMessage, **options: object) -> None:
         """Record the SMTP message and its delivery configuration."""
-
         messages.append((message, options))
 
     monkeypatch.setattr(mail.aiosmtplib, "send", capture)
@@ -26,7 +24,6 @@ def sent_mail(monkeypatch: pytest.MonkeyPatch) -> list[tuple[EmailMessage, dict[
 
 def test_render_mjml_template_rejects_compilation_errors(monkeypatch: pytest.MonkeyPatch) -> None:
     """Expose MJML compiler errors instead of delivering incomplete email HTML."""
-
     # Arrange
     monkeypatch.setattr(mail, "mjml_to_html", lambda _source: SimpleNamespace(errors=["invalid markup"]))
 
@@ -37,7 +34,6 @@ def test_render_mjml_template_rejects_compilation_errors(monkeypatch: pytest.Mon
 
 def test_render_mjml_template_preserves_escaped_context_in_html() -> None:
     """Keep hostile text and link attributes safely escaped in compiled email HTML."""
-
     # Arrange
     organization_name = "<Acme & Sons>"
     role_label = 'owner "admin"'
@@ -68,7 +64,6 @@ async def test_send_mail_delivers_multipart_message_with_configured_smtp(
     monkeypatch: pytest.MonkeyPatch, sent_mail: list[tuple[EmailMessage, dict[str, object]]], transport: str, use_tls: bool, start_tls: bool
 ) -> None:
     """Deliver HTML mail through the configured SMTP transport."""
-
     # Arrange
     monkeypatch.setattr(env, "SMTP_HOST", "smtp.example.com")
     monkeypatch.setattr(env, "SMTP_PORT", 465)
@@ -108,7 +103,6 @@ async def test_password_reset_email_keeps_credential_in_url_fragment(
     monkeypatch: pytest.MonkeyPatch, sent_mail: list[tuple[EmailMessage, dict[str, object]]]
 ) -> None:
     """Build reset links with an encoded credential outside the HTTP request path."""
-
     # Arrange
     monkeypatch.setattr(env, "PUBLIC_URL", "https://longlink.dev")
 
@@ -132,7 +126,6 @@ async def test_organization_invitation_email_prefills_the_recipient(
     monkeypatch: pytest.MonkeyPatch, sent_mail: list[tuple[EmailMessage, dict[str, object]]]
 ) -> None:
     """Build invitation links from the recipient address and membership role."""
-
     # Arrange
     monkeypatch.setattr(env, "PUBLIC_URL", "https://longlink.dev")
 

@@ -41,7 +41,6 @@ class Storage(Protocol):
 
 def relative_path(path: str) -> str:
     """Reject object paths that could escape the configured storage scope."""
-
     # Use the same relative POSIX paths for local files and remote object keys.
     value = PurePosixPath(path)
     if not value.parts or value.is_absolute() or ".." in value.parts or "\\" in path or "\x00" in path:

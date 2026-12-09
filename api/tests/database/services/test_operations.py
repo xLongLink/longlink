@@ -1,13 +1,13 @@
 import pytest
 import asyncio
 from uuid import UUID, uuid4
+from typing import TYPE_CHECKING
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col
 from factories import create_compute, fail_operation, claim_operation, fetch_operations, complete_operation
 from factories import queue_operation as queue
 from sqlalchemy import Select, select
 from src.database import session as database_session
-from sqlalchemy.engine import URL
 from src.models.statuses import Status
 from src.database.session import session_scope
 from src.database.services import operations
@@ -19,10 +19,12 @@ from src.database.models.solutions import Revision, Solution
 from src.database.models.operations import Operation
 from src.database.models.organizations import Organization
 
+if TYPE_CHECKING:
+    from sqlalchemy.engine import URL
+
 
 async def test_operations_service_create_coalesces_and_reopens_completed_work() -> None:
     """Coalesce unfinished work by target and create successors after completion."""
-
     first_solution_id = uuid4()
     organization_id = uuid4()
 
@@ -53,7 +55,6 @@ async def test_operations_service_create_coalesces_and_reopens_completed_work() 
 
 async def test_operations_service_claim_claims_oldest_available_operation() -> None:
     """Claim the oldest available Operation first."""
-
     older_operation = await queue(target_id=uuid4())
     await queue(target_id=uuid4())
 
@@ -72,7 +73,6 @@ async def test_operations_service_claim_claims_oldest_available_operation() -> N
 
 async def test_operations_service_claim_serializes_active_work() -> None:
     """Allow only one active operation at a time."""
-
     await queue(target_id=uuid4())
     waiting = await queue(target_id=uuid4())
 
@@ -93,7 +93,6 @@ async def test_operations_service_claim_serializes_active_work() -> None:
 
 async def test_operations_service_claim_reclaims_expired_work() -> None:
     """Reclaim an operation abandoned by a worker after its lease expires."""
-
     # Seed and claim work that its worker will abandon.
     expired = await queue(target_id=uuid4())
     expired_claim = await claim_operation()
@@ -119,7 +118,6 @@ async def test_operations_service_claim_reclaims_expired_work() -> None:
 
 async def test_operations_service_expired_leases_cannot_finish() -> None:
     """Keep expired work available for another worker instead of finishing it."""
-
     # Claim an operation and expire its only lease.
     operation = await queue(target_id=uuid4())
     claimed = await claim_operation()
@@ -144,7 +142,6 @@ async def test_operations_service_expired_leases_cannot_finish() -> None:
 
 async def test_operations_service_records_bounded_failure_reason() -> None:
     """Persist a bounded failure reason in the failed operation field."""
-
     # Arrange
     operation = await queue(target_id=uuid4())
     claimed = await claim_operation()
@@ -165,7 +162,6 @@ async def test_operations_service_records_bounded_failure_reason() -> None:
 
 async def test_failed_creation_waits_for_other_unfinished_allocation() -> None:
     """Keep creation pending until every unfinished allocation has failed."""
-
     # Arrange
     compute = await create_compute()
     async with session_scope() as session:
@@ -203,7 +199,6 @@ async def test_failed_creation_waits_for_other_unfinished_allocation() -> None:
 
 async def test_operations_service_failed_creation_updates_targets_and_resolves_resource_names() -> None:
     """Expose failed creation work with its concrete failed resource names."""
-
     # Arrange
     compute_registry = await create_compute()
     async with session_scope() as session:
@@ -261,7 +256,6 @@ async def test_operations_service_failed_creation_updates_targets_and_resolves_r
 
 async def test_operations_service_coalesces_claimed_work() -> None:
     """Reuse claimed work and release it for another attempt."""
-
     # Seed and claim one operation.
     target_id = uuid4()
     await queue(kind=OperationKind.solution_delete, target_id=target_id)
@@ -288,7 +282,6 @@ async def test_operations_service_coalesces_claimed_work() -> None:
 
 async def test_operations_service_complete_reenqueues_stale_effective_revision() -> None:
     """Requeue the effective revision when an outdated deploy completes."""
-
     # Create both revisions in the same Organization before either operation runs.
     compute_registry = await create_compute()
     async with session_scope() as session:
@@ -336,7 +329,6 @@ async def test_claim_globally_leases_one_operation_to_one_concurrent_worker(
     monkeypatch: pytest.MonkeyPatch, backend: str, request: pytest.FixtureRequest
 ) -> None:
     """Coalesce sequential work while safely consuming duplicates across database workers."""
-
     # Request only the selected backend and connect to its fresh database asynchronously.
     if backend == "postgresql":
         database_url: URL = request.getfixturevalue("postgres_url")
@@ -370,13 +362,11 @@ async def test_claim_globally_leases_one_operation_to_one_concurrent_worker(
 
         async def claim_after_shared_read() -> Operation | None:
             """Force independent workers to race from the same persisted unleased row."""
-
             async with session_factory() as session:
                 scalar = session.scalar
 
                 async def read(statement: Select[Operation]) -> Operation | None:
                     """Suspend only after the real queue lookup has returned."""
-
                     operation = await scalar(statement)
                     assert operation is not None
                     assert operation.lease_expires_at is None

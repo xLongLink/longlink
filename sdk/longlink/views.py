@@ -46,7 +46,6 @@ class ViewManifest:
 
     def resolved_tabs(self) -> list[ViewTab]:
         """Resolve explicit navigation or derive top-level static tabs in catalog order."""
-
         # Explicit selection replaces automatic navigation, including an empty selection.
         if self.tabs is not None:
             return self.tabs
@@ -58,7 +57,6 @@ class ViewManifest:
 
 def view_stem_route(view_stem: str) -> str:
     """Return the browser route pattern for one suffix-free view path."""
-
     route_segments: list[str] = []
 
     # Empty file stems cannot provide either an endpoint or browser route.
@@ -97,7 +95,6 @@ def view_stem_route(view_stem: str) -> str:
 
 def discover(views_directory: Path) -> list[tuple[ViewDefinition, bytes]]:
     """Discover and validate all Views before registering any route."""
-
     # Track the catalog and normalized routes for the complete discovery operation.
     registered_route_keys: set[str] = set()
     discovered_views: list[tuple[ViewDefinition, bytes]] = []

@@ -7,7 +7,6 @@ from longlink import LongLink, permissions
 
 def read_catalog(root: Path) -> permissions.Catalog:
     """Inspect registered routes without starting Solution services or running migrations."""
-
     # Use the same entry point and working directory as the built container.
     os.chdir(root)
     sys.path.insert(0, str(root))

@@ -46,7 +46,6 @@ class LegalForm(StrEnum):
     @property
     def label(self) -> str:
         """Official English label with its original wording."""
-
         return LEGAL_FORM_LABELS[self]
 
 
@@ -89,5 +88,7 @@ LEGAL_FORM_LABELS: dict[LegalForm, str] = {
     LegalForm.COLLECTIVE_INVESTMENT_PARTNERSHIP: "Limited Partnership for collective investment schemes (LPCI)",
     LegalForm.FOREIGN_COMPANY_ESTABLISHMENT_OR_REPRESENTATION: "Permanent establishment or swiss representation of a foreign company",
     LegalForm.FIXED_CAPITAL_INVESTMENT_PARTNERSHIP: "Limited Partnership for collective investment schemes with a fixed capital (SICAF)",
-    LegalForm.VARIABLE_CAPITAL_INVESTMENT_PARTNERSHIP: "Limited Partnership for collective investment schemes with a variable capital (SICAV)",
+    LegalForm.VARIABLE_CAPITAL_INVESTMENT_PARTNERSHIP: (
+        "Limited Partnership for collective investment schemes with a variable capital (SICAV)"
+    ),
 }

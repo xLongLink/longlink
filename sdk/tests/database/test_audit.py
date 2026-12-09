@@ -16,7 +16,6 @@ pytestmark = pytest.mark.usefixtures("audit_model_cleanup")
 @pytest_asyncio.fixture
 async def audit_engine() -> AsyncIterator[database_base.Database]:
     """Bind an isolated SQLite engine to the SDK session lifecycle."""
-
     database = database_base.Database(Envs(ENV="testing"))
 
     try:
@@ -28,7 +27,6 @@ async def audit_engine() -> AsyncIterator[database_base.Database]:
 @pytest.fixture
 def audit_model_cleanup() -> Iterator[None]:
     """Remove temporary SQLModel tables after an audit test completes."""
-
     # Snapshot existing tables before each test creates its temporary model.
     metadata = SQLModel.metadata
     existing_tables = set(metadata.tables)

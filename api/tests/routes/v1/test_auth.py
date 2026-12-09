@@ -42,7 +42,6 @@ UNVERIFIED_OAUTH_RESPONSES = (
 
 def configure_oauth_env(monkeypatch: pytest.MonkeyPatch) -> None:
     """Configure local OAuth credentials for every provider."""
-
     # Keep provider credential setup in one owner instead of repeating it per test.
     monkeypatch.setattr(env, "GOOGLE_OAUTH_CLIENT_ID", "google-client")
     monkeypatch.setattr(env, "GOOGLE_OAUTH_CLIENT_SECRET", "google-secret")
@@ -53,14 +52,12 @@ def configure_oauth_env(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture
 def oauth_requests() -> list[str]:
     """Record outbound OAuth endpoints for transport-boundary assertions."""
-
     return []
 
 
 @pytest.fixture
 def oauth_responses(monkeypatch: pytest.MonkeyPatch, users: tuple[User, User, User], oauth_requests: list[str]) -> dict[str, object]:
     """Supply provider HTTP responses while retaining real identity verification."""
-
     # Arrange local credentials and verified control responses.
     configure_oauth_env(monkeypatch)
     responses: dict[str, object] = {
@@ -73,12 +70,11 @@ def oauth_responses(monkeypatch: pytest.MonkeyPatch, users: tuple[User, User, Us
 
     async def respond(_transport: httpx2.AsyncHTTPTransport, request: httpx2.Request) -> httpx2.Response:
         """Intercept only outbound HTTP and reject unexpected provider endpoints."""
-
         # Record actual provider traffic, including any forbidden profile fetch.
         oauth_requests.append(str(request.url))
 
         # Verify callback proof reaches the real provider code exchange.
-        if str(request.url) in (oauth.GOOGLE_TOKEN_URL, oauth.GITHUB_TOKEN_URL):
+        if str(request.url) in {oauth.GOOGLE_TOKEN_URL, oauth.GITHUB_TOKEN_URL}:
             fields = parse_qs(request.content.decode())
             assert request.method == "POST"
             assert fields["code"] == ["provider-code"]
@@ -99,7 +95,6 @@ def override_oauth_email(
     responses: dict[str, object], users: tuple[User, User, User], verification: dict[str, bool | str] | list[dict[str, bool]]
 ) -> None:
     """Apply one unverified provider email shape to the fake OAuth responses."""
-
     # Keep provider-response construction in one owner instead of branching in each test.
     if isinstance(verification, dict):
         responses[oauth.GOOGLE_USERINFO_URL] = {"sub": "12345", "email": users[1].email, **verification}
@@ -109,14 +104,12 @@ def override_oauth_email(
 
 def extract_fragment_token(url: str) -> str:
     """Return the token carried by one link fragment."""
-
     # Both registration and password-reset links carry browser-only proof in the fragment.
     return parse_qs(urlparse(url).fragment)["token"][0]
 
 
 def registration_verification_token(captured_mail: list[tuple[str, str, str, str | None]]) -> str:
     """Extract the registration token from captured verification mail."""
-
     # Read the fragment-only credential from the registration link.
     verification_url = next(
         line.removeprefix("Continue account setup: ")
@@ -128,7 +121,6 @@ def registration_verification_token(captured_mail: list[tuple[str, str, str, str
 
 async def register_and_verify(client: AsyncClient, captured_mail: list[tuple[str, str, str, str | None]], email: str) -> str:
     """Register and verify an email address, returning its reusable setup token."""
-
     # Require successful setup before testing profile completion.
     register_response = await client.post("/api/v1/auth/register", json={"email": email})
     assert register_response.status_code == 202
@@ -140,7 +132,6 @@ async def register_and_verify(client: AsyncClient, captured_mail: list[tuple[str
 
 def password_reset_token(captured_mail: list[tuple[str, str, str, str | None]]) -> str:
     """Return the reset token from the latest captured password-reset email."""
-
     # Extract browser-only proof from the password-reset link fragment.
     reset_url = next(line for line in captured_mail[0][2].splitlines() if line.startswith("http"))
     return extract_fragment_token(reset_url)
@@ -152,7 +143,6 @@ async def test_oauth_login_redirects_with_browser_bound_state_and_pkce(
     client: AsyncClient, monkeypatch: pytest.MonkeyPatch, provider: oauth.OAuthProvider
 ) -> None:
     """Start configured OAuth login with browser-bound state and PKCE proof."""
-
     # Arrange
     configure_oauth_env(monkeypatch)
 
@@ -188,7 +178,6 @@ async def test_oauth_login_redirects_with_browser_bound_state_and_pkce(
 @pytest.mark.no_db
 async def test_oauth_availability_reports_configured_providers(client: AsyncClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """Report OAuth availability without disclosing confidential client credentials."""
-
     # Arrange
     monkeypatch.setattr(env, "GOOGLE_OAUTH_CLIENT_ID", "google-client")
     monkeypatch.setattr(env, "GOOGLE_OAUTH_CLIENT_SECRET", "google-secret")
@@ -206,7 +195,6 @@ async def test_oauth_availability_reports_configured_providers(client: AsyncClie
 @pytest.mark.no_db
 async def test_oauth_login_rejects_unconfigured_provider_without_state_cookie(client: AsyncClient) -> None:
     """Return not-found for an OAuth provider without complete server configuration."""
-
     # Act
     response = await client.get("/api/v1/auth/oauth/github", follow_redirects=False)
 
@@ -230,14 +218,12 @@ async def test_oauth_callback_rejects_invalid_state_without_provider_exchange(
     client: AsyncClient, monkeypatch: pytest.MonkeyPatch, callback_provider: str, state: str
 ) -> None:
     """Reject a callback whose browser-bound OAuth state is invalid."""
-
     # Arrange
     credential = token.create_oauth_state_token("google", "expected-state", "pkce-verifier")
     client.cookies.set("longlink_oauth", credential, domain="testserver.local", path="/api/v1/auth/oauth")
 
     async def unexpected_identity(_provider: oauth.OAuthProvider, _code: str, _verifier: str) -> oauth.OAuthIdentity | None:
         """Fail if invalid callback state reaches the external provider."""
-
         raise AssertionError("invalid OAuth state must not reach the provider")
 
     monkeypatch.setattr("src.routes.v1.auth.oauth.identity", unexpected_identity)
@@ -275,7 +261,6 @@ async def test_oauth_callback_rejects_provider_error_and_missing_code_without_ex
     # Arrange
     async def unused_session() -> AsyncIterator[object]:
         """Supply no database capabilities before callback proof is accepted."""
-
         yield object()
 
     monkeypatch.setattr(app, "dependency_overrides", {auth.get_session: unused_session})
@@ -284,7 +269,6 @@ async def test_oauth_callback_rejects_provider_error_and_missing_code_without_ex
 
     async def unexpected_identity(_provider: oauth.OAuthProvider, _code: str, _verifier: str) -> oauth.OAuthIdentity | None:
         """Fail if a cancelled or code-less callback reaches the external provider."""
-
         raise AssertionError("cancelled OAuth callback must not reach the provider")
 
     monkeypatch.setattr("src.routes.v1.auth.oauth.identity", unexpected_identity)
@@ -304,7 +288,6 @@ async def test_oauth_callback_rejects_unresolved_identity_without_account_change
     client: AsyncClient, users: tuple[User, User, User], oauth_responses: dict[str, object], provider: oauth.OAuthProvider
 ) -> None:
     """Reject a valid callback when the provider code exchange yields no verified identity."""
-
     # Arrange
     oauth_responses[str(oauth.GOOGLE_TOKEN_URL if provider == "google" else oauth.GITHUB_TOKEN_URL)] = {}
     credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier")
@@ -335,7 +318,6 @@ async def test_oauth_callback_rejects_token_shaped_http_error_without_profile_fe
     provider: oauth.OAuthProvider,
 ) -> None:
     """Reject failed token exchanges even when their JSON could authenticate an existing account."""
-
     # Arrange
     token_url = oauth.GOOGLE_TOKEN_URL if provider == "google" else oauth.GITHUB_TOKEN_URL
     oauth_responses[str(token_url)] = httpx2.Response(400, json={"access_token": "private-provider-token", "token_type": "Bearer"})
@@ -382,7 +364,6 @@ async def test_oauth_callback_links_existing_email_and_authenticates_browser(
     client: AsyncClient, users: tuple[User, User, User], provider: oauth.OAuthProvider, return_to: str, destination: str
 ) -> None:
     """Link a verified provider identity to its existing canonical account."""
-
     # Arrange
     user = users[1]
     credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier", return_to)
@@ -417,7 +398,6 @@ async def test_oauth_first_login_commits_regular_account_and_repeat_login_reuses
     client: AsyncClient, oauth_responses: dict[str, object], provider: oauth.OAuthProvider
 ) -> None:
     """Create one linked ordinary account for a new verified email and reuse it on a fresh login."""
-
     # Arrange
     email = "new-oauth-user@example.com"
     avatar = "https://avatars.example.com/new-user"
@@ -504,7 +484,6 @@ async def test_oauth_callback_rejects_unverified_email_without_account_changes(
     verification: dict[str, bool | str] | list[dict[str, bool]],
 ) -> None:
     """Reject unverified provider emails without leaking details or changing accounts."""
-
     # Arrange
     override_oauth_email(oauth_responses, users, verification)
     credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier")
@@ -540,7 +519,6 @@ async def test_oauth_callback_prefers_linked_subject_over_another_accounts_email
     client: AsyncClient, users: tuple[User, User, User], oauth_responses: dict[str, object], provider: oauth.OAuthProvider
 ) -> None:
     """Authenticate the subject owner even when the provider returns another account's email."""
-
     # Arrange
     account_a, account_b = users[1:]
     async with session_scope() as session:
@@ -591,7 +569,6 @@ async def test_oauth_callback_rejects_deleted_account_without_browser_session(
     client: AsyncClient, users: tuple[User, User, User], provider: oauth.OAuthProvider
 ) -> None:
     """Reject OAuth login for a soft-deleted account without linking its provider identity."""
-
     # Arrange
     user = users[1]
     async with session_scope() as session:
@@ -627,7 +604,6 @@ async def test_registration_request_does_not_enumerate_existing_accounts(
     client: AsyncClient, users: tuple[User, User, User], captured_mail: list[tuple[str, str, str, str | None]]
 ) -> None:
     """Return accepted without sending registration mail for an existing account."""
-
     # Act
     response = await client.post("/api/v1/auth/register", json={"email": users[0].email})
 
@@ -640,7 +616,6 @@ async def test_registration_request_does_not_enumerate_existing_accounts(
 @pytest.mark.parametrize("claims", [None, {}, {"email": ""}, {"email": 123}, {"email": ["member@example.com"]}, {"email": "invalid"}])
 async def test_verify_email_rejects_invalid_token_without_cookie(client: AsyncClient, claims: dict[str, object] | None) -> None:
     """Reject an invalid verification token without creating a browser session."""
-
     # Arrange
     encoded = (
         jwt.encode({**claims, "aud": token.REGISTRATION_AUDIENCE}, env.SESSION_KEY, algorithm=token.JWT_ALGORITHM)
@@ -664,12 +639,10 @@ async def test_malformed_browser_session_is_rejected_before_database_lookup(clie
     # Arrange
     async def get_session() -> AsyncIterator[object]:
         """Provide an unused dependency session for the rejected credential."""
-
         yield object()
 
     async def unexpected_credential_user(*_args: object) -> object:
         """Fail if malformed credentials reach the user database query."""
-
         raise AssertionError("malformed credentials must not query users")
 
     monkeypatch.setattr(app, "dependency_overrides", {auth.get_session: get_session})
@@ -687,7 +660,6 @@ async def test_malformed_browser_session_is_rejected_before_database_lookup(clie
 @pytest.mark.no_db
 async def test_registration_setup_rejects_missing_verification_cookie(client: AsyncClient) -> None:
     """Require verified browser registration state before exposing setup details."""
-
     # Act
     response = await client.get("/api/v1/auth/register/setup")
 
@@ -699,7 +671,6 @@ async def test_registration_setup_rejects_missing_verification_cookie(client: As
 @pytest.mark.no_db
 async def test_registration_completion_rejects_missing_verification_cookie(client: AsyncClient) -> None:
     """Prevent account creation without verified browser registration state."""
-
     # Act
     response = await client.post("/api/v1/auth/register/complete", json={"name": "Registered User", "password": TEST_PASSWORD})
 
@@ -713,7 +684,6 @@ async def test_registration_verification_is_stateless(
     client: AsyncClient, captured_mail: list[tuple[str, str, str, str | None]], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Verify email ownership without creating an account or browser session."""
-
     # Arrange
     email = "registered@example.com"
 
@@ -758,7 +728,6 @@ async def test_registration_completion_creates_authenticated_account(
     client: AsyncClient, captured_mail: list[tuple[str, str, str, str | None]]
 ) -> None:
     """Create an authenticated account only after verified profile completion."""
-
     # Arrange
     email = "registered@example.com"
     completion_payload = {"name": "Registered User", "password": TEST_PASSWORD}
@@ -795,7 +764,6 @@ async def test_password_login_rejects_wrong_password_and_unknown_email_without_s
     client: AsyncClient, users: tuple[User, User, User]
 ) -> None:
     """Keep failed password login responses indistinguishable and unauthenticated."""
-
     # Arrange
     email = users[0].email
 
@@ -818,7 +786,6 @@ async def test_password_login_rejects_deleted_account_with_correct_password_with
     client: AsyncClient, users: tuple[User, User, User]
 ) -> None:
     """Reject a deleted account even when its password remains valid."""
-
     # Arrange
     user = users[0]
     async with session_scope() as session:
@@ -842,7 +809,6 @@ async def test_registration_completion_keeps_pending_organization_invitation(
     client: AsyncClient, captured_mail: list[tuple[str, str, str, str | None]], users: tuple[User, User, User]
 ) -> None:
     """Leave an email-bound Organization invitation pending until the new account accepts it."""
-
     # Arrange
     email = "invited@example.com"
     organization = await create_organization(users[0])
@@ -873,7 +839,6 @@ async def test_password_login_keeps_pending_organization_invitation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Leave Organization access pending when an existing user signs in."""
-
     # Arrange
     owner, invited_user = users[0], users[1]
     organization = await create_organization(owner)
@@ -900,7 +865,6 @@ async def test_registration_completion_rejects_duplicate_account(
     client: AsyncClient, captured_mail: list[tuple[str, str, str, str | None]]
 ) -> None:
     """Reject a repeated completion for an existing verified email address."""
-
     # Arrange
     email = "registered@example.com"
     completion_payload = {"name": "Registered User", "password": TEST_PASSWORD}
@@ -925,7 +889,6 @@ async def test_registration_completion_rejects_duplicate_account(
 @pytest.mark.no_db
 async def test_password_reset_setup_rejects_missing_reset_cookie(client: AsyncClient) -> None:
     """Reject reset setup without browser-only reset proof."""
-
     # Act
     response = await client.get("/api/v1/auth/reset-password/setup")
 
@@ -938,7 +901,6 @@ async def test_password_reset_setup_rejects_missing_reset_cookie(client: AsyncCl
 @pytest.mark.no_db
 async def test_password_reset_verify_rejects_invalid_token_without_cookie(client: AsyncClient) -> None:
     """Reject invalid reset proof before creating browser-only state."""
-
     # Act
     response = await client.post("/api/v1/auth/reset-password/verify", json={"token": "invalid"})
 
@@ -956,12 +918,10 @@ async def test_password_reset_rejects_missing_reset_cookie(client: AsyncClient, 
     # Arrange
     async def unused_session() -> AsyncIterator[object]:
         """Supply no database capabilities before reset proof is accepted."""
-
         yield object()
 
     async def unexpected_credential_user(*_args: object) -> object:
         """Reject account lookup before a reset credential has been validated."""
-
         raise AssertionError("missing reset proof must not query users")
 
     monkeypatch.setattr(app, "dependency_overrides", {auth.get_session: unused_session})
@@ -980,7 +940,6 @@ async def test_password_reset_verify_sets_secure_browser_only_cookie_in_producti
     client: AsyncClient, users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Set a restricted secure reset cookie when production verifies reset proof."""
-
     # Arrange
     user = users[0]
     reset_token = token.create_password_reset_token(user)
@@ -1008,7 +967,6 @@ async def test_forgot_and_reset_password(
     captured_mail: list[tuple[str, str, str, str | None]],
 ) -> None:
     """Reset a local password with the emailed one-time recovery token."""
-
     # Arrange
     user = users[0]
     authenticated_client = clients[0]
@@ -1077,7 +1035,6 @@ async def test_password_reset_rejects_overlapping_consumption(
     client: AsyncClient, users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Keep exactly one replacement password when requests overlap after validating the same reset proof."""
-
     # Arrange two independent browsers with real proof for the same account.
     user = users[1]
     credential = token.create_password_reset_token(user)
@@ -1087,7 +1044,6 @@ async def test_password_reset_rejects_overlapping_consumption(
 
     async def synchronize_validation(session: AsyncSession, credential: str) -> User:
         """Let both real validations finish before either request replaces the password."""
-
         user = await resolve_user(session, credential)
         await validated.wait()
         return user
@@ -1122,7 +1078,6 @@ async def test_password_requests_do_not_send_mail_to_deleted_account(
     client: AsyncClient, users: tuple[User, User, User], captured_mail: list[tuple[str, str, str, str | None]], endpoint: str
 ) -> None:
     """Keep deleted accounts indistinguishable from missing request recipients."""
-
     # Arrange
     user = users[0]
     async with session_scope() as session:
@@ -1142,7 +1097,6 @@ async def test_password_requests_do_not_send_mail_to_deleted_account(
 @pytest.mark.no_db
 async def test_logout_rejects_untrusted_origin_without_browser_session(client: AsyncClient) -> None:
     """Reject an uncredentialed logout request from an untrusted origin."""
-
     # Act
     response = await client.post("/api/v1/auth/logout", headers={"origin": "https://attacker.example"})
 
@@ -1166,7 +1120,6 @@ async def test_authenticated_logout_rejects_untrusted_origin(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], monkeypatch: pytest.MonkeyPatch, public_origin: str | None, origin: str
 ) -> None:
     """Reject untrusted origins without clearing an authenticated browser session."""
-
     # Arrange
     if public_origin is not None:
         monkeypatch.setattr(env, "PUBLIC_URL", public_origin)
@@ -1196,7 +1149,6 @@ async def test_authenticated_logout_clears_browser_session_for_trusted_origins(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], headers: dict[str, str], expected_secure: bool, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Clear browser sessions requested from the explicitly configured frontend origin."""
-
     # Arrange
     client = clients[0]
     monkeypatch.setattr(env, "PUBLIC_URL", headers["origin"])
@@ -1220,7 +1172,6 @@ async def test_password_login_sets_production_session_security_and_cache_attribu
     client: AsyncClient, users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Issue a production browser session only as a secure, private credential."""
-
     # Make the route render production cookie attributes.
     monkeypatch.setattr(env, "PUBLIC_URL", "https://platform.example")
     user = users[0]
@@ -1244,7 +1195,6 @@ async def test_deleted_user_cannot_use_existing_browser_session(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Reject an already-issued session after its user is soft-deleted."""
-
     # Arrange
     user = users[0]
     async with session_scope() as session:
@@ -1263,7 +1213,6 @@ async def test_deleted_user_cannot_use_existing_browser_session(
 
 async def test_expired_browser_session_is_rejected_at_http(client: AsyncClient, users: tuple[User, User, User]) -> None:
     """Reject an expired session cookie with the stable authentication error."""
-
     # Arrange
     user = users[1]
     expired = jwt.encode(
@@ -1290,7 +1239,6 @@ async def test_expired_browser_session_is_rejected_at_http(client: AsyncClient, 
 
 async def test_wrong_audience_browser_session_is_rejected_at_http(client: AsyncClient, users: tuple[User, User, User]) -> None:
     """Reject valid password-reset proof presented as a browser session."""
-
     # Arrange
     reset_token = token.create_password_reset_token(users[1])
     client.cookies.set("longlink_auth", reset_token, domain="testserver.local", path="/")
@@ -1334,7 +1282,6 @@ async def test_oauth_rejects_previous_administrator_identity(
     client: AsyncClient, users: tuple[User, User, User], provider: oauth.OAuthProvider
 ) -> None:
     """Reject a stale provider link retained by an earlier administrator handover."""
-
     # Arrange
     async with session_scope() as session:
         administrator = await session.get(User, users[0].id)

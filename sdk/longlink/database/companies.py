@@ -12,7 +12,6 @@ from longlink.database.legalforms import LegalForm
 
 def normalize_website(value: str | None) -> str | None:
     """Normalize nullable company websites before enforcing field length limits."""
-
     return str(HttpUrl(value)) if value is not None else None
 
 
@@ -56,7 +55,6 @@ class Company(BaseModel):
     @classmethod
     def generate_slug(cls, value: object) -> object:
         """Generate omitted slugs from company names and complete EHRA identifiers."""
-
         # Preserve supplied slugs and leave invalid source values to field validation.
         if not isinstance(value, dict) or "slug" in value:
             return value
@@ -77,12 +75,11 @@ class Company(BaseModel):
     @classmethod
     def validate_legal_form(cls, value: object) -> LegalForm | None:
         """Resolve SDK codes and exact official English labels."""
-
         if value is None:
             return None
         if isinstance(value, str):
             for form in LegalForm:
-                if value in (form.value, form.label):
+                if value in {form.value, form.label}:
                     return form
         raise ValueError(f"Unknown legal form {value!r}; use a supported SDK legal-form code")
 
@@ -90,7 +87,6 @@ class Company(BaseModel):
     @classmethod
     def validate_description(cls, value: str | None) -> str | None:
         """Keep descriptions within the database TEXT byte capacity."""
-
         if value is not None and len(value.encode("utf-8")) > 65535:
             raise ValueError("description exceeds database byte capacity 65535")
         return value
@@ -99,7 +95,6 @@ class Company(BaseModel):
     @classmethod
     def validate_logo(cls, value: object) -> bytes | None:
         """Check optional WebP container signatures and byte limits without decoding."""
-
         # Reject coercible values before inspecting image contents.
         if value is None:
             return None
@@ -117,19 +112,16 @@ class Company(BaseModel):
     @property
     def logo_url(self) -> str | None:
         """Derive the public image endpoint from validated image bytes."""
-
         return f"/api/v1/companies/{self.slug}/logo" if self.logo is not None else None
 
     @property
     def registry_url(self) -> str | None:
         """Derive the canonical registry link from the official identifier."""
-
         return f"https://www.zefix.admin.ch/en/search/entity/list/firm/{self.ehra}" if self.ehra else None
 
     @property
     def resolved_legal_form(self) -> str | None:
         """Official English label for a verified legal form."""
-
         return LegalForm(self.legal_form).label if self.legal_form is not None else None
 
 
@@ -142,7 +134,6 @@ class CompanyDB(Company, PlatformModel, table=True):
     @property
     def logo_url(self) -> str | None:
         """Derive the public image endpoint without loading image bytes."""
-
         # New collector objects already hold bytes; deferred profiles use the SQL expression.
         present = self.__dict__["logo"] is not None if "logo" in self.__dict__ else self.has_logo
         return f"/api/v1/companies/{self.slug}/logo" if present else None

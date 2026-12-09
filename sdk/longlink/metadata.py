@@ -4,7 +4,6 @@ from pydantic import Field, HttpUrl, BaseModel, AfterValidator
 
 def validate_banner(value: str) -> str:
     """Require a hosted HTTPS URL without embedded credentials."""
-
     url = HttpUrl(value)
     if url.scheme != "https" or url.username is not None or url.password is not None:
         raise ValueError("Banner must be an HTTPS URL without credentials")

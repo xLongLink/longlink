@@ -3,19 +3,22 @@ import pytest
 import weakref
 import anyio.lowlevel
 from anyio import CancelScope, create_task_group
-from typing import cast
+from typing import TYPE_CHECKING, cast
 from aiohttp import web
 from pathlib import Path
 from longlink import storage
 from pydantic import ValidationError
+from contextlib import contextmanager
 from dataclasses import field, dataclass
-from collections.abc import AsyncGenerator
+from collections.abc import Generator, AsyncGenerator
 from longlink.storage import tls
-from aiobotocore.response import StreamingBody
 from longlink.utils.settings import Envs
 from longlink.storage.filesystem import Filesystem
 from fsspec.implementations.dirfs import DirFileSystem
 from fsspec.implementations.local import LocalFileSystem
+
+if TYPE_CHECKING:
+    from aiobotocore.response import StreamingBody
 
 UNSAFE_STORAGE_SCOPES = [
     pytest.param(None, "generated", "Storage prefixes require a bucket", id="missing-bucket"),
@@ -36,7 +39,6 @@ UNSAFE_STORAGE_SCOPES = [
 
 def scoped_storage(backend: str, root: Path) -> storage.Storage:
     """Construct real normalized filesystems for the shared storage contract tests."""
-
     if backend == "memory":
         return storage.create_storage(Envs(ENV="testing"))
     filesystem = DirFileSystem(path=root.as_posix(), fs=LocalFileSystem(auto_mkdir=True, skip_instance_cache=True))
@@ -46,7 +48,6 @@ def scoped_storage(backend: str, root: Path) -> storage.Storage:
 @pytest.mark.parametrize(("bucket", "prefix", "message"), UNSAFE_STORAGE_SCOPES)
 def test_storage_requires_safe_bucket_scope(bucket: str | None, prefix: str, message: str) -> None:
     """Reject unsafe storage scopes before constructing a backend."""
-
     # Arrange
     settings = Envs(ENV="testing", STORAGE_BUCKET=bucket, STORAGE_PREFIX=prefix)
 
@@ -63,7 +64,6 @@ async def test_development_storage_normalizes_optional_scopes(
     bucket: str | None, prefix: str | None, location: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """Write to the normalized local scope while retaining unscoped storage support."""
-
     # Arrange
     monkeypatch.chdir(tmp_path)
     settings = Envs(ENV="development", STORAGE_BUCKET=bucket, STORAGE_PREFIX=prefix)
@@ -81,7 +81,6 @@ async def test_development_storage_normalizes_optional_scopes(
 @pytest.mark.parametrize("path", ["reports/report.bin", "reports/report[1].bin"])
 async def test_storage_isolates_reads_writes_and_deletions(backend: str, path: str, tmp_path: Path) -> None:
     """Keep binary updates and deletions inside their owning storage instance."""
-
     # Arrange
     first = scoped_storage(backend, tmp_path / "first")
     second = scoped_storage(backend, tmp_path / "second")
@@ -117,7 +116,6 @@ async def test_storage_isolates_reads_writes_and_deletions(backend: str, path: s
 @pytest.mark.parametrize("backend", ["memory", "local"])
 async def test_storage_preserves_failures_from_the_reader_context(backend: str, tmp_path: Path) -> None:
     """Do not translate an application's missing internal file into a missing stored object."""
-
     # Arrange
     objects = scoped_storage(backend, tmp_path / "objects")
     await objects.write("report", b"stored report")
@@ -125,7 +123,6 @@ async def test_storage_preserves_failures_from_the_reader_context(backend: str, 
 
     async def read_report() -> None:
         """Propagate an application failure through the real storage context."""
-
         async with objects.open("report") as reader:
             assert await reader.read() == b"stored report"
             raise failure
@@ -140,7 +137,6 @@ async def test_storage_preserves_failures_from_the_reader_context(backend: str, 
 
 async def test_memory_storage_readers_have_independent_cursors() -> None:
     """Prevent simultaneous downloads from consuming each other's in-memory cursor."""
-
     # Arrange
     objects = storage.create_storage(Envs(ENV="testing"))
     await objects.write("report", b"abcdef")
@@ -156,9 +152,8 @@ async def test_memory_storage_readers_have_independent_cursors() -> None:
 @pytest.mark.parametrize("close_before_write", [False, True])
 async def test_memory_storage_releases_its_backend_on_collection(close_before_write: bool) -> None:
     """Collect a testing store without disturbing another runtime's files."""
-
     # Arrange
-    first = cast(Filesystem, storage.create_storage(Envs(ENV="testing")))
+    first = cast("Filesystem", storage.create_storage(Envs(ENV="testing")))
     second = storage.create_storage(Envs(ENV="testing"))
     if close_before_write:
         await first.write("previous-report", b"previous lifetime")
@@ -179,9 +174,8 @@ async def test_memory_storage_releases_its_backend_on_collection(close_before_wr
 
 async def test_memory_storage_close_releases_only_its_owned_store() -> None:
     """Release retained testing storage on close without disturbing another runtime."""
-
     # Arrange
-    first = cast(Filesystem, storage.create_storage(Envs(ENV="testing")))
+    first = cast("Filesystem", storage.create_storage(Envs(ENV="testing")))
     second = storage.create_storage(Envs(ENV="testing"))
     await first.write("report", b"first")
     await second.write("report", b"second")
@@ -210,7 +204,6 @@ async def test_memory_storage_close_releases_only_its_owned_store() -> None:
 @pytest.mark.parametrize("path", ["../outside", "/outside", "reports/../../outside", "..\\outside", "", ".", "bad\x00path"])
 async def test_storage_rejects_paths_outside_its_scope(backend: str, path: str, tmp_path: Path) -> None:
     """Reject reads and mutations that could address another storage namespace."""
-
     # Arrange
     objects = scoped_storage(backend, tmp_path / "objects")
     await objects.write("report", b"original")
@@ -231,7 +224,6 @@ async def test_storage_rejects_paths_outside_its_scope(backend: str, path: str, 
 
 async def test_local_storage_rejects_symlinks_outside_its_scope(tmp_path: Path) -> None:
     """Prevent an existing local symlink from redirecting storage operations outside its root."""
-
     # Arrange
     root = tmp_path / "objects"
     root.mkdir()
@@ -263,13 +255,11 @@ class ObjectServer:
 @pytest.fixture
 async def object_server() -> AsyncGenerator[ObjectServer]:
     """Serve S3-shaped HTTP responses while retaining the real aiobotocore client."""
-
     # Keep the protocol substitute at the external object-storage boundary.
     server = ObjectServer(url="")
 
     async def handle(request: web.Request) -> web.Response:
         """Implement the object operations exercised by the storage contract."""
-
         prefix = request.query.get("prefix")
         path = f"{request.path}/{prefix}" if prefix is not None else request.path
         server.requests.append((request.method, path))
@@ -305,7 +295,6 @@ async def test_s3_streams_and_mutates_only_its_configured_scope(
     object_server: ObjectServer, production_settings: dict[str, str | int]
 ) -> None:
     """Exercise native S3 I/O without disclosing or changing another Solution's objects."""
-
     # Arrange
     settings = Envs.model_validate(
         production_settings | {"STORAGE_ENDPOINT_URL": object_server.url, "STORAGE_PREFIX": "./solutions//dashboard/"}
@@ -347,7 +336,6 @@ async def test_s3_distinguishes_missing_objects_from_access_denied(
     object_server: ObjectServer, production_settings: dict[str, str | int]
 ) -> None:
     """Return absence only for missing objects, never for denied access."""
-
     # Arrange
     settings = Envs.model_validate(production_settings | {"STORAGE_ENDPOINT_URL": object_server.url})
     objects = storage.create_storage(settings)
@@ -372,7 +360,6 @@ async def test_s3_distinguishes_missing_objects_from_access_denied(
 
 async def test_s3_closes_an_interrupted_object_body(object_server: ObjectServer, production_settings: dict[str, str | int]) -> None:
     """Release a partially read S3 response when cancellation exits its file context."""
-
     # Arrange
     settings = Envs.model_validate(production_settings | {"STORAGE_ENDPOINT_URL": object_server.url})
     objects = storage.create_storage(settings)
@@ -381,7 +368,7 @@ async def test_s3_closes_an_interrupted_object_body(object_server: ObjectServer,
         # Act
         with CancelScope() as cancellation:
             async with objects.open("report.bin") as reader:
-                body = cast(StreamingBody, reader)
+                body = cast("StreamingBody", reader)
                 response = body.raw_stream
                 assert await reader.read(1) == b"a"
                 assert not response.closed
@@ -399,25 +386,20 @@ async def test_production_storage_owns_ca_until_client_shutdown(
     production_settings: dict[str, str | int], ca_certificate: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Retain the actual CA file through client lifetime and remove it at shutdown."""
-
     # Arrange
-    from contextlib import contextmanager
-    from collections.abc import Generator
-
     certificates: list[Path] = []
     original_certificate_file = tls.certificate_file
 
     @contextmanager
     def observe_certificate(pem: str) -> Generator[str]:
         """Observe the real certificate resource without replacing its cleanup."""
-
         with original_certificate_file(pem) as filename:
             certificates.append(Path(filename))
             yield filename
 
     monkeypatch.setattr(tls, "certificate_file", observe_certificate)
     settings = Envs.model_validate(production_settings | {"STORAGE_CERTIFICATE": ca_certificate})
-    objects = cast(Filesystem, storage.create_storage(settings))
+    objects = cast("Filesystem", storage.create_storage(settings))
     backend = objects.filesystem.fs
 
     # Concurrent initialization must retain one client and one certificate.
@@ -450,7 +432,6 @@ async def test_production_storage_owns_ca_until_client_shutdown(
 @pytest.mark.parametrize("name", ["DATABASE_HOST", "DATABASE_PASSWORD", "STORAGE_BUCKET", "STORAGE_PREFIX"])
 def test_production_settings_reject_blank_required_values(production_settings: dict[str, str | int], name: str) -> None:
     """Reject blank values in the production runtime contract."""
-
     # Arrange
     settings = production_settings | {name: "   "}
 

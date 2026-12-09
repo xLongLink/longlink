@@ -9,7 +9,6 @@ router = APIRouter(tags=["mcp"], responses={400: {"model": models.OAuthFailure}}
 @router.get("/.well-known/oauth-authorization-server", response_model=models.ServerMetadata)
 async def server_metadata() -> dict[str, str | list[str]]:
     """Advertise only the implemented public authorization-code and PKCE flow."""
-
     return {
         "issuer": env.PUBLIC_URL,
         "authorization_endpoint": f"{env.PUBLIC_URL}/api/v1/mcp/authorize",
@@ -29,5 +28,4 @@ async def server_metadata() -> dict[str, str | list[str]]:
 @router.get("/.well-known/oauth-protected-resource/api/v1/mcp", response_model=models.ResourceMetadata)
 async def resource_metadata() -> dict[str, str | list[str]]:
     """Expose authentication discovery for the platform connector."""
-
     return {"resource": mcp.resource(), "authorization_servers": [env.PUBLIC_URL], "scopes_supported": ["mcp"]}

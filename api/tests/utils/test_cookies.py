@@ -12,7 +12,6 @@ pytestmark = pytest.mark.no_db
 @pytest.mark.parametrize("credential", [cookies.AUTH_COOKIE, cookies.OAUTH_STATE_COOKIE, cookies.RESET_COOKIE, cookies.REGISTRATION_COOKIE])
 async def test_browser_credential_rejects_untrusted_origin_write(credential: str) -> None:
     """Reject writes carrying any browser credential before authentication or route handling."""
-
     # Arrange
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as client:
@@ -29,7 +28,6 @@ async def test_browser_credential_rejects_untrusted_origin_write(credential: str
 @pytest.mark.parametrize(("public_url", "expected_secure"), [("https://app.example.com", True), ("http://localhost:5173", False)])
 def test_set_browser_cookie_marks_secure_only_on_https(monkeypatch: pytest.MonkeyPatch, public_url: str, expected_secure: bool) -> None:
     """Protect browser credentials and set Secure only for HTTPS origins."""
-
     # Arrange
     monkeypatch.setattr(env, "PUBLIC_URL", public_url)
 
@@ -47,7 +45,6 @@ def test_set_browser_cookie_marks_secure_only_on_https(monkeypatch: pytest.Monke
 
 def test_delete_browser_cookie_mirrors_registration_path(monkeypatch: pytest.MonkeyPatch) -> None:
     """Delete the registration credential on the same path used when setting it."""
-
     # Arrange
     monkeypatch.setattr(env, "PUBLIC_URL", "https://app.example.com")
 

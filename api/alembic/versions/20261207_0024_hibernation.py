@@ -11,7 +11,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Give existing Organizations a fresh inactivity grace period."""
-
     # Use migration time, not historic creation time, for the initial grace period.
     with op.batch_alter_table("organizations") as batch:
         batch.add_column(sa.Column("last_active_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False))
@@ -21,7 +20,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Remove activity tracking only after sleeping databases have been resumed."""
-
     # Downgrading must not leave a sleeping database marked available.
     connection = op.get_bind()
     if connection.scalar(sa.text("SELECT 1 FROM organizations WHERE database_state IN ('sleeping', 'waking') LIMIT 1")):

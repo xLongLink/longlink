@@ -11,7 +11,6 @@ from src.models.pagination import Pagination
 
 async def test_company_profiles_serialize_detached_without_loading_logos_or_references() -> None:
     """Read public profiles with bounded queries and no implicit serialization I/O."""
-
     # Arrange
     company = CompanyDB(
         uid="CHE123456789",
@@ -46,7 +45,6 @@ async def test_company_profiles_serialize_detached_without_loading_logos_or_refe
         _executemany: bool,
     ) -> None:
         """Record real database round trips."""
-
         statements.append(statement)
 
     # Act
@@ -96,7 +94,6 @@ async def test_company_profiles_serialize_detached_without_loading_logos_or_refe
 @pytest.mark.parametrize("query", ["%", "_", "\\", r"%_\/"])
 async def test_company_search_matches_literal_text_across_paginated_fields(query: str) -> None:
     """Search each public field literally without broadening paginated results."""
-
     # Arrange
     matches = [
         CompanyDB(name=f"Alpha {query} Company", uid="CHE100", slug="alpha"),

@@ -11,7 +11,6 @@ pytestmark = pytest.mark.no_db
 
 def create_client(handler: Callable[[httpx2.Request], httpx2.Response]) -> httpx2.AsyncClient:
     """Create an isolated client for signed administrative requests."""
-
     # Keep transport configuration consistent without sharing client state.
     transport = httpx2.MockTransport(handler)
     return httpx2.AsyncClient(transport=transport, trust_env=False, timeout=30, follow_redirects=False)
@@ -19,7 +18,6 @@ def create_client(handler: Callable[[httpx2.Request], httpx2.Response]) -> httpx
 
 def test_policy_scopes_solution_access_and_denies_acl_grants() -> None:
     """Scope object access and bucket listing while denying ACL grants."""
-
     # Arrange
     solution = uuid4()
 
@@ -49,7 +47,6 @@ def test_policy_scopes_solution_access_and_denies_acl_grants() -> None:
 
 async def test_service_account_replaces_abandoned_credentials() -> None:
     """Retry account creation after revoking a conflicting abandoned account."""
-
     # Arrange
     solution = uuid4()
     calls: list[str] = []
@@ -58,7 +55,6 @@ async def test_service_account_replaces_abandoned_credentials() -> None:
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Return a conflict followed by successful revocation and creation."""
-
         assert request.url.scheme == "https"
         assert request.url.host == "storage.example.com"
         calls.append(f"{request.method} {request.url.raw_path.decode()}")
@@ -82,13 +78,11 @@ async def test_service_account_replaces_abandoned_credentials() -> None:
 
 async def test_service_account_reraises_unexpected_error() -> None:
     """Surface administrative failures instead of revoking unrelated credentials."""
-
     # Arrange
     requests: list[tuple[str, str]] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Simulate an administrative outage."""
-
         assert request.url.scheme == "https"
         assert request.url.host == "storage.example.com"
         requests.append((request.method, request.url.raw_path.decode()))
@@ -117,14 +111,12 @@ REVOKE_ERROR_CASES = [
 @pytest.mark.parametrize(("status_code", "message", "ignored"), REVOKE_ERROR_CASES)
 async def test_revoke_handles_administrative_errors(status_code: int, message: str, ignored: bool) -> None:
     """Tolerate missing accounts while preserving unexpected revocation errors."""
-
     # Arrange
     solution = uuid4()
     requests: list[tuple[str, str]] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Record the revocation request and return the configured error."""
-
         assert request.url.scheme == "https"
         assert request.url.host == "storage.example.com"
         requests.append((request.method, request.url.raw_path.decode()))

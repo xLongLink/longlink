@@ -17,7 +17,6 @@ def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, interrupted: bool
 ) -> None:
     """Keep an OS-selected port reserved throughout reload supervision and release it afterward."""
-
     # Arrange
     sockets: list[socket.socket] = []
     monkeypatch.chdir(tmp_path)
@@ -25,7 +24,6 @@ def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(
 
     def run(supervisor: basereload.BaseReload) -> None:
         """Attempt a competing bind while the real reload supervisor owns the socket."""
-
         assert sys.path[0] == str(tmp_path)
         selected = supervisor.sockets[0]
         sockets.append(selected)
@@ -53,7 +51,6 @@ def test_dev_command_rejects_invalid_port_before_side_effects(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str], port: str
 ) -> None:
     """Reject invalid ports before changing declarations, migrating, or serving."""
-
     # Arrange
     monkeypatch.chdir(tmp_path)
     declarations = tmp_path / "frontend.d.ts"
@@ -61,7 +58,6 @@ def test_dev_command_rejects_invalid_port_before_side_effects(
 
     def unexpected_side_effect(*_args: object, **_kwargs: object) -> None:
         """Fail if invalid input reaches migrations or the server."""
-
         pytest.fail("Invalid port must be rejected before migrations or server startup")
 
     monkeypatch.setattr(dev, "apply_migrations", unexpected_side_effect)
@@ -89,7 +85,6 @@ def test_dev_command_warns_only_for_public_hosts(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, caplog: pytest.LogCaptureFixture, host: str, expected_warnings: list[str]
 ) -> None:
     """Warn only when the development server is exposed beyond loopback interfaces."""
-
     # Arrange
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("LONGLINK_ENV", "development")
@@ -116,7 +111,6 @@ def test_dev_command_warns_only_for_public_hosts(
 
 def test_dev_command_applies_migrations_and_refreshes_declarations_before_serving(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Commit real migrations and replace stale SDK declarations before starting the server."""
-
     # Arrange
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("LONGLINK_ENV", "development")
@@ -128,7 +122,6 @@ def test_dev_command_applies_migrations_and_refreshes_declarations_before_servin
 
     def run(supervisor: basereload.BaseReload) -> None:
         """Inspect committed migrations and refreshed declarations before serving."""
-
         # Read through an independent connection before the server can start.
         with closing(sqlite3.connect(tmp_path / "dev.db")) as connection:
             revision = connection.execute("SELECT version_num FROM alembic_version").fetchone()
@@ -149,7 +142,6 @@ def test_dev_command_applies_migrations_and_refreshes_declarations_before_servin
 
 def test_dev_command_does_not_serve_when_committed_migration_fails(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Propagate a real migration failure without starting the development server."""
-
     # Arrange
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("LONGLINK_ENV", "development")
@@ -165,13 +157,12 @@ def test_dev_command_does_not_serve_when_committed_migration_fails(monkeypatch: 
 
     def run(supervisor: basereload.BaseReload) -> None:
         """Record any unsafe attempt to start the server after a failed upgrade."""
-
         applications.append(str(supervisor.config.app))
 
     monkeypatch.setattr(dev.ChangeReload, "run", run)
 
     # Act
-    with pytest.raises(RuntimeError, match="^committed migration failed$"):
+    with pytest.raises(RuntimeError, match=r"^committed migration failed$"):
         main(["dev"])
 
     # Assert
@@ -183,11 +174,23 @@ def test_dev_command_skips_consecutive_occupied_ports(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, host: str, family: socket.AddressFamily
 ) -> None:
     """Pass a real CLI port through successive collision handling into reload supervision."""
-
     # Arrange
     monkeypatch.chdir(tmp_path)
     if family == socket.AF_INET6 and not socket.has_ipv6:
         pytest.skip("IPv6 is unavailable")
+    selected_sockets: list[socket.socket] = []
+
+    def run(supervisor: basereload.BaseReload) -> None:
+        """Check the selected address while Uvicorn owns the reservation."""
+        selected = supervisor.sockets[0]
+        selected_sockets.append(selected)
+        assert selected.family == family
+        assert selected.getsockname()[1] == port + 2
+        with socket.socket(family) as competitor, pytest.raises(OSError, check=lambda error: error.errno == errno.EADDRINUSE):
+            competitor.bind((host, port + 2))
+
+    monkeypatch.setattr(dev.ChangeReload, "run", run)
+
     for _attempt in range(100):
         with ExitStack() as sockets:
             occupied = sockets.enter_context(socket.socket(family))
@@ -213,20 +216,6 @@ def test_dev_command_skips_consecutive_occupied_ports(
                 continue
             available.close()
 
-            selected_sockets: list[socket.socket] = []
-
-            def run(supervisor: basereload.BaseReload) -> None:
-                """Check the selected address while Uvicorn owns the reservation."""
-
-                selected = supervisor.sockets[0]
-                selected_sockets.append(selected)
-                assert selected.family == family
-                assert selected.getsockname()[1] == port + 2
-                with socket.socket(family) as competitor, pytest.raises(OSError, check=lambda error: error.errno == errno.EADDRINUSE):
-                    competitor.bind((host, port + 2))
-
-            monkeypatch.setattr(dev.ChangeReload, "run", run)
-
             # Act
             main(["dev", "--host", host, "--port", str(port)])
 
@@ -240,14 +229,12 @@ def test_dev_command_skips_consecutive_occupied_ports(
 @pytest.mark.parametrize(("port", "error_number"), [(1707, errno.EACCES), (0, errno.EADDRINUSE)])
 def test_bind_socket_propagates_errors_without_retry(monkeypatch: pytest.MonkeyPatch, port: int, error_number: int) -> None:
     """Propagate unrelated or ephemeral binding errors without retry and close the failed socket."""
-
     # Arrange
     attempts: list[socket.socket] = []
     error = OSError(error_number, "bind failed")
 
     def bind(server_socket: socket.socket, address: tuple[str, int]) -> None:
         """Fail at the socket boundary."""
-
         attempts.append(server_socket)
         assert address == ("127.0.0.1", port)
         raise error
@@ -265,7 +252,6 @@ def test_bind_socket_propagates_errors_without_retry(monkeypatch: pytest.MonkeyP
 
 def test_bind_socket_does_not_wrap_after_last_occupied_port() -> None:
     """Propagate address-in-use when the final valid port is occupied."""
-
     # Arrange
     with socket.socket() as occupied:
         try:

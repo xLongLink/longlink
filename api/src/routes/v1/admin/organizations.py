@@ -1,4 +1,5 @@
 from src import auth
+from typing import Annotated
 from fastapi import Query, Depends, APIRouter
 from collections.abc import Sequence
 from src.models.resources import OrganizationIdentity
@@ -11,10 +12,9 @@ router = APIRouter()
 
 @router.get("/organizations", response_model=Page[OrganizationIdentity])
 async def list_organizations(
-    session: auth.Session, pagination: Pagination = Depends(), search: str = Query(default="", max_length=200)
+    session: auth.Session, pagination: Annotated[Pagination, Depends()], search: Annotated[str, Query(max_length=200)] = ""
 ) -> dict[str, Sequence[Organization] | int]:
     """Return all organizations for administrator views."""
-
     # Search the full administrator listing before pagination.
     items, total = await organizations.fetch(session, pagination, search.strip())
     return {"items": items, "total": total}

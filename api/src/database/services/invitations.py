@@ -21,7 +21,6 @@ INVITATION_LIFETIME = timedelta(days=7)
 
 def _active_query() -> Select[OrganizationInvitation]:
     """Select unexpired grants for active Organizations, newest first."""
-
     return (
         select(OrganizationInvitation)
         .join(Organization, col(Organization.id) == col(OrganizationInvitation.organization_id))
@@ -32,7 +31,6 @@ def _active_query() -> Select[OrganizationInvitation]:
 
 async def fetch(session: AsyncSession, organization_id: UUID) -> Sequence[OrganizationInvitation]:
     """Return active email grants for one Organization."""
-
     # Scope the shared active grant query to the requested Organization.
     statement = _active_query().where(col(OrganizationInvitation.organization_id) == organization_id)
     result = await session.scalars(statement)
@@ -41,7 +39,6 @@ async def fetch(session: AsyncSession, organization_id: UUID) -> Sequence[Organi
 
 async def pending(session: AsyncSession, user: User) -> Sequence[OrganizationInvitation]:
     """Return unexpired invitations addressed to the user's email."""
-
     # Load response-ready Organizations and hide grants for deleted Organizations.
     statement = (
         _active_query()
@@ -58,7 +55,6 @@ async def pending(session: AsyncSession, user: User) -> Sequence[OrganizationInv
 
 async def accept(session: AsyncSession, user: User, invitation_id: UUID) -> None:
     """Admit the user to an Organization through one unexpired invitation."""
-
     # Resolve the recipient's grant without taking its lock before the Organization admission lock.
     result = await session.execute(
         select(col(OrganizationInvitation.email), col(OrganizationInvitation.organization_id)).where(
@@ -87,7 +83,6 @@ async def accept(session: AsyncSession, user: User, invitation_id: UUID) -> None
 
 async def create(session: AsyncSession, organization_id: UUID, payload: OrganizationInvitationCreate, user_id: UUID) -> None:
     """Authorize and create one Organization invitation."""
-
     # Lock the Organization before revalidating the caller's active invitation permission.
     _, membership = await organizations.lock_active_access(session, user_id, organization_id, OrganizationRoles.maintain)
     if not roles.atleast(membership.role, payload.role):
@@ -129,7 +124,6 @@ async def create(session: AsyncSession, organization_id: UUID, payload: Organiza
 
 async def revoke(session: AsyncSession, organization_id: UUID, invitation_id: UUID, user_id: UUID) -> None:
     """Authorize and revoke one active Organization invitation."""
-
     # Lock the Organization before revalidating the caller's active invitation permission.
     _, membership = await organizations.lock_active_access(session, user_id, organization_id, OrganizationRoles.maintain)
 
@@ -145,7 +139,6 @@ async def revoke(session: AsyncSession, organization_id: UUID, invitation_id: UU
 
 async def decline(session: AsyncSession, user: User, invitation_id: UUID) -> None:
     """Delete one invitation addressed to the user's email."""
-
     # Hide grants addressed to other accounts behind the same response as missing grants.
     invitation = await session.get(OrganizationInvitation, invitation_id, with_for_update=True)
     if invitation is None or invitation.email != user.email:

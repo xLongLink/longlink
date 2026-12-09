@@ -16,7 +16,6 @@ depends_on: str | Sequence[str] | None = None
 
 def upgrade() -> None:
     """Remove the Compute lifecycle column removed from the model."""
-
     # Earlier deployments ran a version of the initial migration that created this column.
     columns = {column["name"] for column in sa.inspect(op.get_bind()).get_columns("compute_registries")}
     if "status" in columns:
@@ -25,7 +24,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Restore the legacy Compute lifecycle column."""
-
     columns = {column["name"] for column in sa.inspect(op.get_bind()).get_columns("compute_registries")}
     if "status" not in columns:
         op.add_column(

@@ -7,7 +7,6 @@ from longlink.testclient import TestClient
 
 def test_view_stem_route_preserves_nested_index_parent() -> None:
     """Preserve the parent route when stripping a nested index segment."""
-
     # Act
     route = view_stem_route("admin/index")
 
@@ -36,14 +35,12 @@ def test_view_stem_route_preserves_nested_index_parent() -> None:
 )
 def test_view_stem_route_rejects_invalid_route_segments(view_stem: str, message: str) -> None:
     """Reject filesystem view names that could create ambiguous browser routes."""
-
     with pytest.raises(ValueError, match=message):
         view_stem_route(view_stem)
 
 
 def test_view_width_is_published_per_registered_view(solution_source: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Carry per-View widths through the actual manifest response without widening other pages."""
-
     # Arrange
     monkeypatch.setenv("LONGLINK_ENV", "testing")
     for name in ("dashboard", "settings"):

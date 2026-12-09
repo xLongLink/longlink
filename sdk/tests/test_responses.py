@@ -24,7 +24,6 @@ from fsspec.implementations.local import LocalFileSystem
 @pytest.fixture(scope="module")
 def task_routes() -> Iterator[ModuleType]:
     """Import the shipped Solution routes without retaining their table metadata."""
-
     # Load the actual scaffold, rather than a copy of its streaming implementation.
     existing_modules = set(sys.modules)
     existing_tables = set(SQLModel.metadata.tables)
@@ -45,7 +44,6 @@ async def stored_file(
     task_routes: ModuleType, solution_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> AsyncIterator[tuple[LongLink, bytes, list[BinaryIO]]]:
     """Keep real request services and observe local file handles through app shutdown."""
-
     # Include binary values and exceed one chunk to expose truncation and text conversion.
     content = bytes(range(256)) * 8193
     path = tmp_path / "tasks" / "1" / "attachment"
@@ -59,10 +57,9 @@ async def stored_file(
     @asynccontextmanager
     async def observe_open(path: str) -> AsyncGenerator[File]:
         """Retain real handles without replacing reads or close operations."""
-
         async with original_open(path) as handle:
-            reader = cast(AsyncFile[bytes], handle)
-            handles.append(cast(BinaryIO, reader.wrapped))
+            reader = cast("AsyncFile[bytes]", handle)
+            handles.append(cast("BinaryIO", reader.wrapped))
             yield handle
 
     monkeypatch.setenv("LONGLINK_ENV", "testing")
@@ -94,7 +91,6 @@ async def stored_file(
 @pytest.fixture
 def scope() -> Scope:
     """Describe a real HTTP request using ASGI send-failure disconnect semantics."""
-
     return {
         "type": "http",
         "asgi": {"version": "3.0", "spec_version": "2.4"},
@@ -113,21 +109,18 @@ def scope() -> Scope:
 
 async def receive() -> Message:
     """Keep the request connected until the server transport finishes or fails."""
-
     await sleep_forever()
     return {"type": "http.disconnect"}
 
 
 async def test_attachment_streams_binary_and_closes(stored_file: tuple[LongLink, bytes, list[BinaryIO]], scope: Scope) -> None:
     """Stream every binary byte with inferred media type and no disposition policy."""
-
     # Arrange
     app, content, handles = stored_file
     messages: list[Message] = []
 
     async def send(message: Message) -> None:
         """Collect the actual response at the server transport boundary."""
-
         messages.append(message)
 
     # Act
@@ -148,7 +141,6 @@ async def test_attachment_streams_binary_and_closes(stored_file: tuple[LongLink,
 
 async def test_uploaded_attachment_can_be_streamed(stored_file: tuple[LongLink, bytes, list[BinaryIO]]) -> None:
     """Keep native async upload storage compatible with the same preview/download route."""
-
     # Arrange
     app, content, handles = stored_file
     transport = httpx2.ASGITransport(app=app)
@@ -179,7 +171,6 @@ async def test_missing_attachment_returns_404_before_streaming(
     stored_file: tuple[LongLink, bytes, list[BinaryIO]], scope: Scope, task_id: int, detail: str
 ) -> None:
     """Resolve missing tasks and files before committing successful stream headers."""
-
     # Arrange
     app, _content, handles = stored_file
     scope["path"] = f"/api/tasks/{task_id}/attachment"
@@ -188,7 +179,6 @@ async def test_missing_attachment_returns_404_before_streaming(
 
     async def send(message: Message) -> None:
         """Collect response status and body without buffering a response object."""
-
         messages.append(message)
 
     # Act
@@ -205,14 +195,12 @@ async def test_missing_attachment_returns_404_before_streaming(
 
 async def test_attachment_closes_after_send_failure(stored_file: tuple[LongLink, bytes, list[BinaryIO]], scope: Scope) -> None:
     """Unwind FastAPI's file dependency when a partial response cannot be sent."""
-
     # Arrange
     app, _content, handles = stored_file
     failure = RuntimeError("transport failed")
 
     async def send(message: Message) -> None:
         """Fail while the real file is open and the response is incomplete."""
-
         if message["type"] == "http.response.body":
             assert message["body"]
             assert message["more_body"]
@@ -231,7 +219,6 @@ async def test_attachment_closes_after_send_failure(stored_file: tuple[LongLink,
 
 async def test_attachment_closes_after_cancellation(stored_file: tuple[LongLink, bytes, list[BinaryIO]], scope: Scope) -> None:
     """Close the dependency's file even inside a cancelled request lifetime."""
-
     # Arrange
     app, _content, handles = stored_file
     sending = Event()
@@ -240,7 +227,6 @@ async def test_attachment_closes_after_cancellation(stored_file: tuple[LongLink,
 
     async def send(message: Message) -> None:
         """Suspend a partially sent response with its actual file still open."""
-
         if message["type"] == "http.response.body":
             assert message["body"]
             assert message["more_body"]
@@ -250,7 +236,6 @@ async def test_attachment_closes_after_cancellation(stored_file: tuple[LongLink,
 
     async def stream() -> None:
         """Run the entire application inside the request cancellation scope."""
-
         with cancellation:
             await app(scope, receive, send)
         finished.set()

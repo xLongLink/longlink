@@ -4,7 +4,6 @@ from longlink.testclient import TestClient
 
 def test_solution_serves_health_check() -> None:
     """Serve the LongLink runtime health check."""
-
     # Arrange
     client = TestClient(app)
 

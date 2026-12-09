@@ -18,7 +18,6 @@ pytestmark = pytest.mark.no_db
 @pytest.fixture
 def postgres_database(postgres_server: PostgresContainer) -> tuple[postgres.Postgres, UUID, UUID]:
     """Provide SQL provisioning with fresh database and runtime-role identities for each test."""
-
     # Isolate Organization databases and cluster-wide roles without restarting PostgreSQL.
     organization_id = uuid4()
     solution_id = uuid4()
@@ -37,7 +36,6 @@ async def test_postgres_creates_idempotent_runtime_schema_with_local_users(
     postgres_database: tuple[postgres.Postgres, UUID, UUID], postgres_server: PostgresContainer
 ) -> None:
     """Keep runtime users writable locally and isolated from sibling Solutions."""
-
     # Arrange
     adapter, organization_id, solution_id = postgres_database
     active_user = {"id": UUID(int=1), "name": "Owner User", "email": "owner@example.com", "avatar": "", "updated_at": datetime.now(UTC)}
@@ -138,7 +136,6 @@ async def test_postgres_removes_runtime_identity_and_tolerates_repeated_schema_c
     postgres_database: tuple[postgres.Postgres, UUID, UUID], postgres_server: PostgresContainer
 ) -> None:
     """Repeatedly remove a populated runtime schema and role while preserving its sibling."""
-
     # Arrange
     adapter, organization_id, solution_id = postgres_database
     await adapter.prepare_organization_database(organization_id)

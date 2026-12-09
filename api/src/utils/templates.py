@@ -5,7 +5,6 @@ from importlib.resources.abc import Traversable
 
 def readyml_list(template_path: Traversable, **context: object) -> list[dict[str, object]]:
     """Render one YAML template file into a manifest list."""
-
     docs: list[dict[str, object]] = []
 
     # Parse each non-empty rendered YAML document separately.

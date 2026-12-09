@@ -13,7 +13,6 @@ from src.database.models.organizations import Organization
 @pytest_asyncio.fixture
 async def organizations(users: tuple[User, User, User]) -> tuple[Organization, Organization]:
     """Persist active tenants owned by separate regular users."""
-
     # Arrange
     local = await create_organization(users[1], name="Local")
     foreign = await create_organization(users[2], name="Foreign")
@@ -29,7 +28,6 @@ async def test_assign_tags_rejects_mixed_tenants_without_partial_replacement(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], organizations: tuple[Organization, Organization]
 ) -> None:
     """Reject a foreign tag atomically and permit the valid local replacement."""
-
     # Arrange
     local, foreign = organizations
     solution = await create_solution(local)
@@ -88,7 +86,6 @@ async def test_delete_tag_removes_only_selected_tag_and_its_assignments(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], organizations: tuple[Organization, Organization]
 ) -> None:
     """Cascade selected assignments without deleting Solutions or unrelated tags."""
-
     # Arrange
     local, foreign = organizations
     first = await create_solution(local, name="First")

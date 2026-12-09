@@ -23,7 +23,6 @@ async def queue_operation(
     *, kind: OperationKind = OperationKind.organization_create, target_id: UUID, allocation: dict[str, int] | None = None
 ) -> Operation:
     """Queue one standalone Operation through an explicit test transaction."""
-
     # Tests without a resource command transaction commit their queued work here.
     async with session_scope() as session:
         operation = await operations.enqueue(session, kind=kind, target_id=target_id, allocation=allocation)
@@ -33,7 +32,6 @@ async def queue_operation(
 
 async def claim_operation() -> Operation | None:
     """Claim one queued Operation in a committed test transaction."""
-
     async with session_scope() as session:
         operation = await operations.claim(session)
         await session.commit()
@@ -42,7 +40,6 @@ async def claim_operation() -> Operation | None:
 
 async def complete_operation(operation: Operation) -> bool:
     """Complete one queued Operation in a committed test transaction."""
-
     async with session_scope() as session:
         completed = await operations.complete(session, operation)
         await session.commit()
@@ -51,7 +48,6 @@ async def complete_operation(operation: Operation) -> bool:
 
 async def fail_operation(operation: Operation, reason: str = "Operation failed") -> bool:
     """Fail one queued Operation in a committed test transaction."""
-
     async with session_scope() as session:
         failed = await operations.fail(session, operation, reason)
         await session.commit()
@@ -60,7 +56,6 @@ async def fail_operation(operation: Operation, reason: str = "Operation failed")
 
 async def fetch_operations() -> Sequence[Operation]:
     """Fetch queued Operations through an explicit test session."""
-
     async with session_scope() as session:
         result = await session.scalars(select(Operation).order_by(col(Operation.created_at).desc()))
         return result.all()
@@ -68,7 +63,6 @@ async def fetch_operations() -> Sequence[Operation]:
 
 async def assert_no_new_operations(previous: Sequence[Operation]) -> None:
     """Assert no Operations were queued since the previous snapshot."""
-
     # Compare stable identifiers so ordering changes cannot mask queued work.
     current = await fetch_operations()
     assert {operation.id for operation in current} == {operation.id for operation in previous}
@@ -76,7 +70,6 @@ async def assert_no_new_operations(previous: Sequence[Operation]) -> None:
 
 async def add_member(*, user: User, organization: Organization, role: OrganizationRoles) -> None:
     """Persist one Organization membership in a committed test transaction."""
-
     # Keep membership construction in one owner.
     membership = UserOrganization(user_id=user.id, organization_id=organization.id, role=role)
 
@@ -87,7 +80,6 @@ async def add_member(*, user: User, organization: Organization, role: Organizati
 
 async def create_compute() -> ComputeRegistry:
     """Persist one Compute registry with shared connection fields."""
-
     # Keep the registry field set in one owner.
     suffix = uuid4().hex[:8]
 
@@ -110,7 +102,6 @@ async def create_compute() -> ComputeRegistry:
 
 async def create_organization(owner: User, name: str = "acme", compute: ComputeRegistry | None = None) -> Organization:
     """Persist deterministic Organization fixture state without production admission."""
-
     # Use the specified registry or give the fixture independent infrastructure.
     if compute is None:
         compute = await create_compute()
@@ -136,7 +127,6 @@ async def create_solution(
     catalog: Catalog | None = None,
 ) -> Solution:
     """Create one Solution with explicit release envs and runtime credentials."""
-
     parsed_image = Image(image)
     resolved_image = parsed_image if "@" in image else Image(f"{parsed_image.registry}/{parsed_image.repository}@sha256:test")
 

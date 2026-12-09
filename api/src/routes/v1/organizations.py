@@ -15,7 +15,6 @@ router = APIRouter()
 @router.get("/organizations/{organization_id}", response_model=UserOrganizationMembership)
 async def get_organization(session: auth.Session, user: auth.CurrentUser, organization_id: UUID) -> UserOrganization:
     """Return the current user's membership for one Organization UUID."""
-
     # Resolve the route UUID within the authenticated user's active memberships.
     membership = await organizations.membership_by_id(session, user.id, organization_id)
     await session.commit()
@@ -28,7 +27,6 @@ async def get_organization(session: auth.Session, user: auth.CurrentUser, organi
 @router.post("/organizations", response_model=OrganizationIdentity, status_code=202)
 async def create_organization(session: auth.Session, user: auth.CurrentUser, payload: OrganizationCreate) -> Organization:
     """Create Organization desired state and queue infrastructure creation."""
-
     # Persist the Organization with transactionally selected infrastructure registries.
     organization = await organizations.create(session, payload.name, user)
     await session.commit()
@@ -38,7 +36,6 @@ async def create_organization(session: auth.Session, user: auth.CurrentUser, pay
 @router.delete("/organizations/{organization_id}", status_code=202, response_model=OrganizationIdentity)
 async def delete_organization(session: auth.Session, user: auth.CurrentUser, organization_id: UUID) -> Organization:
     """Mark one Organization absent and queue lifecycle cleanup."""
-
     # Tombstone the Organization only after the service revalidates current ownership under its resource lock.
     result = await organizations.soft_delete(session, organization_id, user)
     await session.commit()

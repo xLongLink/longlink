@@ -19,7 +19,6 @@ depends_on: str | Sequence[str] | None = None
 
 def upgrade() -> None:
     """Create the initial platform schema."""
-
     # Create users first because platform resources reference them for audit fields.
     op.create_table(
         "users",

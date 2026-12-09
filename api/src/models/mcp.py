@@ -17,7 +17,6 @@ class ClientMetadata(BaseModel):
     @classmethod
     def validate_redirects(cls, values: list[str]) -> list[str]:
         """Reject ambiguous or unsafe callbacks without fetching client-controlled URLs."""
-
         # Permit HTTPS and local HTTP clients, but never credentials, fragments, or control characters.
         for value in values:
             parsed = HttpUrl(value)
@@ -45,7 +44,6 @@ class ClientRegistration(ClientMetadata):
     @classmethod
     def negotiate_grants(cls, values: list[Literal["authorization_code", "refresh_token"]]) -> list[Literal["authorization_code"]]:
         """Return only the implemented grant even when a client also requests refresh tokens."""
-
         # RFC 7591 permits replacing requested metadata with the server's supported values.
         if "authorization_code" not in values:
             raise ValueError("The authorization_code grant is required")
@@ -134,10 +132,9 @@ class TokenExchange(BaseModel):
     @classmethod
     def omit_empty_fields(cls, value: object) -> object:
         """Preserve individual Form fields' treatment of empty values as missing."""
-
         # Model-backed forms otherwise accept empty strings that individual required forms reject.
         if isinstance(value, dict):
-            return {name: field for name, field in value.items() if field != ""}
+            return {name: field for name, field in value.items() if not isinstance(field, str) or field}
         return value
 
 

@@ -1,10 +1,10 @@
 import re
 import hashlib
-from typing import Literal, get_args
+from typing import Literal, cast, get_args
 from pydantic import Field, BaseModel, ConfigDict, field_validator, model_validator
 from contextlib import ExitStack, contextmanager
 from collections.abc import Mapping, Sequence, Generator
-from fastapi.routing import RouteContext
+from fastapi.routing import APIRoute, RouteContext
 from starlette.types import Send, Scope, ASGIApp, Receive
 from starlette.responses import JSONResponse
 
@@ -17,7 +17,6 @@ ROLE_PATTERN = re.compile(r"[a-z][a-z0-9_-]{0,63}")
 
 def validate_roles(roles: object) -> list[str]:
     """Normalize role sequences and reject ambiguous or malformed declarations."""
-
     # Keep decorator and catalog inputs subject to the same role contract.
     if isinstance(roles, str) or not isinstance(roles, Sequence):
         raise ValueError("Roles must be a sequence of names")
@@ -45,13 +44,11 @@ class Endpoint(BaseModel):
     @classmethod
     def validate_roles(cls, roles: object) -> list[str]:
         """Apply the shared role declaration contract to catalog inputs."""
-
         return validate_roles(roles)
 
     @property
     def key(self) -> str:
         """Derive the unique operation identity from its registered route."""
-
         return f"{self.method} {self.path}"
 
 
@@ -66,7 +63,6 @@ class Catalog(BaseModel):
     @model_validator(mode="after")
     def validate_catalog(self) -> "Catalog":
         """Require unique sorted identities and bounded image metadata."""
-
         keys = [endpoint.key for endpoint in self.endpoints]
         if keys != sorted(set(keys)) or len(self.model_dump_json().encode()) > 262144:
             raise ValueError("Permission catalog must be bounded, unique, and sorted")
@@ -75,18 +71,15 @@ class Catalog(BaseModel):
     @property
     def digest(self) -> str:
         """Identify exact defaults and endpoint-index ordering in runtime assertions."""
-
         return hashlib.sha256(self.model_dump_json().encode()).hexdigest()
 
     @property
     def roles(self) -> list[str]:
         """Expose built-in roles and role names discovered from endpoint declarations."""
-
         return sorted({"read", "write"} | {role for endpoint in self.endpoints for role in endpoint.roles})
 
     def access(self, role: str) -> "Access":
         """Resolve catalog-bound endpoint grants for a Solution role."""
-
         # Bind endpoint indices to the exact catalog used to resolve the role.
         indices = [index for index, endpoint in enumerate(self.endpoints) if role in endpoint.roles]
         return Access(catalog=self.digest, endpoints=indices)
@@ -104,7 +97,6 @@ class Access(BaseModel):
 
 def discover(routes: Sequence[RouteContext]) -> Catalog:
     """Discover actual registered methods and paths independently of OpenAPI visibility."""
-
     endpoints: list[Endpoint] = []
     for route in routes:
         declared = (route.openapi_extra or {}).get("x-longlink-roles")
@@ -121,7 +113,6 @@ def discover(routes: Sequence[RouteContext]) -> Catalog:
 @contextmanager
 def guarded(routes: Sequence[RouteContext], catalog: Catalog) -> Generator[None]:
     """Install catalog-bound guards and restore handlers when their lifetime ends."""
-
     # Compile grants against the same catalog identity and endpoint order.
     digest = catalog.digest
     indices: dict[str, dict[str, int]] = {}
@@ -132,10 +123,12 @@ def guarded(routes: Sequence[RouteContext], catalog: Catalog) -> Generator[None]
     with ExitStack() as stack:
         for route in routes:
             # FastAPI owns a separate executable handler for each included-router context.
-            target = route._route_context or route.original_route
-            original = getattr(target, "app")
+            target = route._route_context or cast("APIRoute", route.original_route)
+            original = target.app
+            if original is None:
+                raise RuntimeError("Endpoint guards require initialized route handlers")
             guard = Guard(original, digest, indices.get(route.path or "", {}))
-            setattr(target, "app", guard)
+            target.app = guard
             stack.callback(setattr, target, "app", original)
         yield
 
@@ -145,14 +138,12 @@ class Guard:
 
     def __init__(self, app: ASGIApp, catalog: str, indices: Mapping[str, int]) -> None:
         """Capture this route's method indices and immutable catalog identity."""
-
         self.app = app
         self.catalog = catalog
         self.indices = indices
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         """Check endpoint grants after production identity admission; allow local development."""
-
         access: Access | None = scope.get("longlink.access")
         if access is not None and (access.catalog != self.catalog or self.indices.get(scope["method"]) not in access.endpoints):
             response = JSONResponse({"detail": "Endpoint permission required"}, status_code=403, headers={"cache-control": "no-store"})

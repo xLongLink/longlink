@@ -6,7 +6,6 @@ from src.database.session import session_scope
 
 async def test_company_logo_serves_stored_webp_from_public_profile(client: AsyncClient) -> None:
     """Resolve an EHRA alias and serve its canonical logo without authentication."""
-
     # Arrange
     image = bytes.fromhex("52494646220000005745425056503820160000003001009d012a010001000ec0fe25a400037000000000")
     company = CompanyDB(uid="CHE123456789", name="Company", slug="company-123", ehra="123", logo=image)
@@ -32,7 +31,6 @@ async def test_company_logo_serves_stored_webp_from_public_profile(client: Async
 @pytest.mark.parametrize("slug", ["without-logo", "missing-company"])
 async def test_company_logo_returns_not_found_for_absent_images(client: AsyncClient, slug: str) -> None:
     """Give the same not-found response for absent companies and absent logos."""
-
     # Arrange
     company = CompanyDB(uid="CHE123456789", name="Without logo", slug="without-logo")
     async with session_scope() as session:

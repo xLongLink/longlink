@@ -11,7 +11,6 @@ from src.database.models.registries import RegistryConnection
 
 async def test_resolve_rejects_existing_connection_from_another_organization(users: tuple[User, User, User]) -> None:
     """Resolve retained credentials only for their owning Organization."""
-
     # Arrange
     organization = await create_organization(users[0])
     foreign_organization = await create_organization(users[2], name="foreign")
@@ -38,7 +37,6 @@ async def test_resolve_rejects_existing_connection_from_another_organization(use
 
 async def test_resolve_does_not_decrypt_foreign_credentials(users: tuple[User, User, User]) -> None:
     """Reject foreign connections without interpreting their encrypted credentials."""
-
     # Arrange
     organization = await create_organization(users[0])
     foreign_organization = await create_organization(users[2], name="foreign")

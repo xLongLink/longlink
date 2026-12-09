@@ -11,7 +11,6 @@ from importlib.resources import files
 
 def render_mjml_template(template_name: str, **context: object) -> str:
     """Render one bundled MJML template to HTML."""
-
     # Render the MJML source with escaped string context values.
     escaped_context = {name: escape(str(value), quote=True) for name, value in context.items()}
     template = files("src").joinpath(".static", "email", template_name)
@@ -27,7 +26,6 @@ def render_mjml_template(template_name: str, **context: object) -> str:
 
 async def send_mail(recipient: str, subject: str, text: str, html: str) -> None:
     """Deliver one multipart email through the configured SMTP server."""
-
     # Build a multipart email with an HTML body and plain-text fallback.
     message = EmailMessage()
     message["From"] = f"LongLink <{env.SMTP_FROM}>"
@@ -51,7 +49,6 @@ async def send_mail(recipient: str, subject: str, text: str, html: str) -> None:
 
 async def send_password_reset_email(recipient: str, credential: str) -> None:
     """Deliver one password-reset link email."""
-
     # Keep bearer proof in the fragment so it is not sent in the initial HTTP request.
     reset_url = f"{env.PUBLIC_URL}/auth/reset-password#{urlencode({'token': credential})}"
     subject = "Reset your LongLink password"
@@ -62,7 +59,6 @@ async def send_password_reset_email(recipient: str, credential: str) -> None:
 
 async def send_organization_invitation_email(recipient: str, organization_name: str, role: OrganizationRoles) -> None:
     """Deliver one organization invitation email."""
-
     # Prefill sign-in, which offers registration and continues to the pending invitation in the organization list.
     subject = f"Invitation to join {organization_name} on LongLink"
     invitation_url = f"{env.PUBLIC_URL}/login?{urlencode({'email': recipient})}"
@@ -87,7 +83,6 @@ async def send_organization_invitation_email(recipient: str, organization_name: 
 
 async def send_signup_verification_email(recipient: str, token: str) -> None:
     """Deliver the sign-up verification link email."""
-
     # Render the responsive MJML body while preserving a plain-text fallback for all clients.
     subject = "Welcome to LongLink"
     verification_url = f"{env.PUBLIC_URL}/auth/verify-email#{urlencode({'token': token})}"

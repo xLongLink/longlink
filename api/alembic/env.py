@@ -31,13 +31,11 @@ enum_check_constraints = {
 
 def include_name(name: str | None, type_: NameFilterType, parent_names: NameFilterParentNames) -> bool:
     """Exclude reflected enum checks that Alembic cannot compare with type-bound metadata."""
-
     return type_ != "check_constraint" or (parent_names["table_name"], name) not in enum_check_constraints
 
 
 def run_migrations_offline() -> None:
     """Emit migrations without opening a database connection."""
-
     # Configure deterministic SQL generation from the database URL.
     url = config.get_main_option("sqlalchemy.url")
     context.configure(
@@ -51,7 +49,6 @@ def run_migrations_offline() -> None:
 
 def run_migrations_online() -> None:
     """Run migrations through a live database connection."""
-
     # Validate and normalize the configured database URL.
     configured_url = config.get_main_option("sqlalchemy.url")
     if configured_url is None:
@@ -61,13 +58,11 @@ def run_migrations_online() -> None:
 
     async def run_async_migrations() -> None:
         """Run Alembic migrations through an async SQLAlchemy engine."""
-
         # Create one unpooled async engine for the migration run.
         connectable = create_async_engine(database.url, connect_args=database.connect_args, poolclass=pool.NullPool, hide_parameters=True)
 
         def do_run_migrations(sync_connection: Connection) -> None:
             """Configure Alembic against the synchronous bridge connection."""
-
             # Bind Alembic to the bridge and execute migrations transactionally.
             context.configure(connection=sync_connection, target_metadata=target_metadata, include_name=include_name)
 
@@ -75,12 +70,10 @@ def run_migrations_online() -> None:
                 context.run_migrations()
 
         try:
-
             # Run synchronous Alembic operations through the async connection.
             async with connectable.connect() as connection:
                 await connection.run_sync(do_run_migrations)
         finally:
-
             # Release engine resources after every migration attempt.
             await connectable.dispose()
 

@@ -10,7 +10,6 @@ IDENTITY_SECRET = "test-identity-secret-01234567890"
 @pytest.mark.parametrize("role", ["read", "reviewer-1_local", "a" * 64])
 def test_development_identity_preserves_valid_role_names(role: str) -> None:
     """Accept the permission grammar without transforming local role names."""
-
     # Arrange
     user = User(id=UUID(int=1), name="Test User", email="test@example.com")
 
@@ -28,7 +27,6 @@ def mint_identity_token(
     omit: str | None = None,
 ) -> str:
     """Mint one execution-time identity token with controlled defects."""
-
     # Start with a real current assertion and decode it only to construct controlled test defects.
     access = permissions.Access(catalog="a" * 64, endpoints=[0])
     token = identity.create_identity_token(User(id=UUID(int=1), name="Test User", email="test@example.com"), secret, access)
@@ -46,7 +44,6 @@ def mint_identity_token(
 
 def test_identity_token_data_returns_identity_from_created_token() -> None:
     """Resolve the user bound to a current Platform identity assertion."""
-
     # Arrange
     user_id = UUID("00000000-0000-0000-0000-000000000001")
     user = User(id=user_id, name="Test User", email="test@example.com", avatar="https://example.com/avatar.png")
@@ -74,7 +71,6 @@ def test_identity_token_data_returns_identity_from_created_token() -> None:
 
 def test_identity_token_data_rejects_empty_identity_secret() -> None:
     """Reject identity verification when the Solution secret is absent."""
-
     # Act and assert
     with pytest.raises(jwt.InvalidTokenError, match="Identity secret is required"):
         identity.identity_token_data("token", "")
@@ -112,7 +108,6 @@ def test_identity_token_data_rejects_invalid_signed_token(
     secret: str, claims: dict[str, object], expected_error: type[jwt.InvalidTokenError]
 ) -> None:
     """Reject expired, wrongly scoped, and incorrectly signed identity assertions."""
-
     # Arrange
     encoded = mint_identity_token(secret, claims)
 
@@ -123,7 +118,6 @@ def test_identity_token_data_rejects_invalid_signed_token(
 
 def test_identity_token_data_rejects_unapproved_algorithm() -> None:
     """Reject an otherwise valid identity assertion signed with another algorithm."""
-
     # Arrange
     identity_secret = IDENTITY_SECRET * 2
     encoded = mint_identity_token(identity_secret, algorithm="HS384")
@@ -135,7 +129,6 @@ def test_identity_token_data_rejects_unapproved_algorithm() -> None:
 
 def test_identity_token_data_rejects_malformed_subject() -> None:
     """Reject an otherwise valid identity token with a malformed UUID subject."""
-
     # Arrange
     token = mint_identity_token(claims={"sub": "not-a-uuid"})
 
@@ -147,7 +140,6 @@ def test_identity_token_data_rejects_malformed_subject() -> None:
 @pytest.mark.parametrize("missing_claim", ["sub", "aud", "iat", "exp", "profile", "access"])
 def test_identity_token_data_rejects_missing_required_claim(missing_claim: str) -> None:
     """Reject an otherwise valid identity token missing any required claim."""
-
     # Arrange
     token = mint_identity_token(omit=missing_claim)
 

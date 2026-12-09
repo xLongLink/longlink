@@ -21,7 +21,6 @@ async def test_private_image_fallback_never_uses_foreign_credentials(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Retry denied local credentials without disclosing another Organization's token."""
-
     # Arrange
     organization = await create_organization(users[0])
     foreign_organization = await create_organization(users[2], name="foreign")
@@ -39,7 +38,6 @@ async def test_private_image_fallback_never_uses_foreign_credentials(
 
     async def required_metadata(requested: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata:
         """Model anonymous denial, a rejected local token, and an accepted local token."""
-
         assert requested == image
         if connection is not None:
             assert object_session(connection) is None
@@ -66,7 +64,6 @@ async def test_private_image_fallback_stops_on_invalid_metadata(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, failure_after_authentication: bool
 ) -> None:
     """Propagate invalid metadata without sending any further saved credentials."""
-
     # Arrange
     organization = await create_organization(users[0])
     first = RegistryConnection(id=UUID(int=1), organization_id=organization.id, username="first", credential="first-token")
@@ -79,7 +76,6 @@ async def test_private_image_fallback_stops_on_invalid_metadata(
 
     async def required_metadata(_image: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata:
         """Deny anonymous access only for the credentialed failure scenario."""
-
         attempts.append(connection.credential if connection is not None else None)
         if connection is None and failure_after_authentication:
             raise HTTPException(status_code=403, detail="Registry denied access")
@@ -100,7 +96,6 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
     monkeypatch: pytest.MonkeyPatch, users: tuple[User, User, User]
 ) -> None:
     """Publish current credentials under stable names and prune only removed connections."""
-
     # Arrange
     owner, _, foreign_owner = users
     organization = await create_organization(owner)
@@ -119,12 +114,10 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
 
     async def apply(secret: registries.Secret) -> None:
         """Capture the Kubernetes write without changing credential generation."""
-
         applied.append(secret.to_dict())
 
     async def listed(**kwargs: object) -> AsyncIterator[registries.Secret]:
         """Return only credentials managed by this Organization's synchronization."""
-
         assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
         assert kwargs["label_selector"] == registries.REGISTRY_LABEL
         yield registries.Secret(active_name, api=api)
@@ -132,7 +125,6 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
 
     async def delete(secret: registries.Secret) -> None:
         """Record destructive Kubernetes I/O."""
-
         deleted.append(secret.name)
 
     monkeypatch.setattr(registries, "apply", apply)
@@ -164,7 +156,6 @@ async def test_registry_synchronization_preserves_secrets_when_publication_fails
     monkeypatch: pytest.MonkeyPatch, users: tuple[User, User, User]
 ) -> None:
     """Propagate failed credential publication without pruning existing Secrets."""
-
     # Arrange
     organization = await create_organization(users[1])
     connection = RegistryConnection(organization_id=organization.id, username="acme", credential="rotated-token")
@@ -177,20 +168,17 @@ async def test_registry_synchronization_preserves_secrets_when_publication_fails
 
     async def apply(secret: registries.Secret) -> None:
         """Fail only the publication of the real active credential Secret."""
-
         assert secret.name == f"registry-{connection.id}"
         raise failure
 
     async def listed(**kwargs: object) -> AsyncIterator[registries.Secret]:
         """Expose a stale Secret that must survive a failed publication."""
-
         assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
         assert kwargs["label_selector"] == registries.REGISTRY_LABEL
         yield registries.Secret("registry-removed", api=api)
 
     async def delete(secret: registries.Secret) -> None:
         """Record destructive Kubernetes I/O without contacting a cluster."""
-
         deleted.append(secret.name)
 
     monkeypatch.setattr(registries, "apply", apply)

@@ -6,12 +6,11 @@ from longlink.storage.filesystem import Filesystem
 from fsspec.implementations.dirfs import DirFileSystem
 from fsspec.implementations.memory import MemoryFileSystem
 
-__all__ = ["File", "Storage", "MissingFileError", "create_storage"]
+__all__ = ["File", "MissingFileError", "Storage", "create_storage"]
 
 
 def create_storage(settings: Envs) -> Storage:
     """Select an async backend with an isolated Solution storage scope."""
-
     # Validate configured scopes before constructing a backend.
     bucket = None
     if settings.STORAGE_BUCKET:

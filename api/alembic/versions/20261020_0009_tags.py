@@ -12,7 +12,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Keep categories separate from runtime and deployment metadata."""
-
     # Composite references enforce tenant boundaries for every assignment.
     with op.batch_alter_table("solutions") as batch:
         batch.create_unique_constraint("uq_solutions_organization_id", ["organization_id", "id"])
@@ -93,7 +92,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Remove categorization without modifying Solutions."""
-
     # Drop dependent assignments before their category and Solution constraints.
     op.drop_table("solution_tags")
     op.drop_table("organization_tags")

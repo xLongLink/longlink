@@ -7,7 +7,6 @@ from pydantic import Field, HttpUrl, BaseModel, ConfigDict, BeforeValidator, fie
 
 def kubeconfig_mapping(value: object) -> dict[str, object]:
     """Parse one YAML or mapping kubeconfig into a JSON-compatible mapping."""
-
     # Parse user-supplied YAML only at the API boundary.
     if isinstance(value, str):
         try:
@@ -23,7 +22,7 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
 
     # Canonicalize values so the database JSON column never receives YAML-only types or non-string keys.
     try:
-        value = cast(dict[str, object], json.loads(json.dumps(value)))
+        value = cast("dict[str, object]", json.loads(json.dumps(value)))
     except TypeError as exc:
         raise ValueError("Kubernetes kubeconfig must be JSON-compatible") from exc
 
@@ -63,7 +62,7 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
 
         # Only a mapping can provide selected cluster and user references.
         if isinstance(context, dict):
-            selected_context = cast(dict[str, object], context)
+            selected_context = cast("dict[str, object]", context)
             break
     if (
         not cluster_names
@@ -101,7 +100,6 @@ class ComputeRegistryCreate(BaseModel):
     @classmethod
     def validate_endpoint(cls, value: str) -> str:
         """Normalize and validate one credential-free HTTPS endpoint origin."""
-
         # Supply HTTPS when an administrator enters only a host and optional port.
         if "://" not in value:
             value = f"https://{value}"
@@ -112,7 +110,7 @@ class ComputeRegistryCreate(BaseModel):
             url.scheme != "https"
             or url.username is not None
             or url.password is not None
-            or url.path not in (None, "/")
+            or url.path not in {None, "/"}
             or url.query is not None
             # Persist only an origin; resource paths and fragments have no routing meaning.
             or url.fragment is not None

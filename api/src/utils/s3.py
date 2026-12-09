@@ -16,7 +16,6 @@ if TYPE_CHECKING:
 
 def solution_prefix(solution: UUID) -> str:
     """Resolve the private object prefix shared by authorization and lifecycle operations."""
-
     return f"solutions/{solution.hex}/"
 
 
@@ -33,7 +32,6 @@ class S3:
 
     def __init__(self, endpoint: str, credentials: Credentials, certificate: str | None = None) -> None:
         """Store connection settings without opening a transport."""
-
         # Keep transport routing separate from the signed and TLS-verified endpoint.
         self._endpoint = endpoint
         self._credentials = credentials
@@ -42,7 +40,6 @@ class S3:
     @asynccontextmanager
     async def client(self) -> AsyncGenerator["S3Client"]:
         """Keep the CA file alive for the entire S3 transport lifetime."""
-
         # Private CA verification follows the same lifetime as the client session.
         with tls.certificate_file(self._certificate) if self._certificate is not None else nullcontext(None) as certificate:
             verify: bool | str = certificate if certificate is not None else True
@@ -64,7 +61,6 @@ class S3:
 
     async def usage(self, bucket: str) -> int:
         """Measure current object bytes without including replicas or old versions."""
-
         # Sum current objects across every listing page.
         total = 0
         async with self.client() as client:
@@ -74,7 +70,6 @@ class S3:
 
     async def create_bucket(self, bucket: str) -> None:
         """Create a deterministic Organization bucket and block public access."""
-
         # A reconciler retry owns the same bucket name and must not treat that as a failure.
         async with self.client() as client:
             try:
@@ -98,7 +93,6 @@ class S3:
 
     async def delete_prefix(self, bucket: str, prefix: str) -> None:
         """Remove uploads and all object versions after runtime credentials are revoked."""
-
         # Owner credentials retain cleanup access even when a Solution identity has disappeared.
         async with self.client() as client:
             try:
@@ -111,7 +105,6 @@ class S3:
 
     async def delete(self, bucket: str) -> None:
         """Remove every object and delete one bucket through a single client session."""
-
         # Keep complete Organization cleanup in one transport lifetime after every account is revoked.
         async with self.client() as client:
             try:
@@ -125,7 +118,6 @@ class S3:
 
     async def _delete_prefix(self, client: "S3Client", bucket: str, prefix: str) -> None:
         """Remove uploads and all object versions through an existing owner client."""
-
         # Abort incomplete uploads before deleting object versions under the requested prefix.
         async for page in client.get_paginator("list_multipart_uploads").paginate(Bucket=bucket, Prefix=prefix):
             for upload in page.get("Uploads", []):

@@ -11,7 +11,6 @@ _api_clients: dict[asyncio.AbstractEventLoop, set[Api]] = {}
 
 async def dispose_clients() -> None:
     """Close the current Platform loop's shared Kubernetes transports at shutdown."""
-
     # Detach ownership before cleanup so repeated shutdown cannot close the same clients twice.
     clients = _api_clients.pop(asyncio.get_running_loop(), set())
 
@@ -24,16 +23,14 @@ async def dispose_clients() -> None:
 
 async def api(kubeconfig: dict[str, object]) -> Api:
     """Borrow the loop-local kr8s client owned by the Platform lifespan."""
-
     # kr8s caches clients by configuration and event loop.
-    connection = await kr8s.asyncio.api(kubeconfig=cast(str, kubeconfig), serviceaccount="")
+    connection = await kr8s.asyncio.api(kubeconfig=cast("str", kubeconfig), serviceaccount="")
     _api_clients.setdefault(asyncio.get_running_loop(), set()).add(connection)
     return connection
 
 
 async def cluster_uid(api: Api) -> str:
     """Return the stable UID of the configured Kubernetes cluster."""
-
     # The system Namespace provides an identity independent of kubeconfig aliases.
     system = Namespace("kube-system", api=api)
     await system.refresh()

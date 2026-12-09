@@ -24,7 +24,6 @@ async def test_sleep_eligibility(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, age: int, paid: bool, pending: bool, expected: bool
 ) -> None:
     """Sleep only idle free tenants without unfinished lifecycle work."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -41,12 +40,10 @@ async def test_sleep_eligibility(
 
     async def idle(_client: object, _organization: Organization) -> bool:
         """Represent a quiescent external compute boundary."""
-
         return True
 
     async def hibernate(_client: object, organization_id: UUID) -> bool:
         """Record annotation mutation without touching Kubernetes."""
-
         stopped.append(organization_id)
         return True
 
@@ -67,7 +64,6 @@ async def test_sleep_eligibility(
 @pytest.mark.usefixtures("database_runtime")
 async def test_paid_sleeping_organization_wakes_with_pending_work(users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch) -> None:
     """Resume paid databases even when lifecycle work is waiting."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -82,7 +78,6 @@ async def test_paid_sleeping_organization_wakes_with_pending_work(users: tuple[U
 
     async def wake(_client: object, organization_id: UUID) -> None:
         """Record the external wake mutation without touching Kubernetes."""
-
         resumed.append(organization_id)
 
     monkeypatch.setattr(hibernation.database_resources, "wake", wake)
@@ -100,7 +95,6 @@ async def test_paid_sleeping_organization_wakes_with_pending_work(users: tuple[U
 
 async def test_activity_does_not_starve_reconciliation(users: tuple[User, User, User]) -> None:
     """Normal requests reset inactivity without borrowing or blocking transition ownership."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -134,7 +128,6 @@ async def test_failed_visit_wake_returns_service_unavailable_and_retries(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Return a retryable visit failure without publishing false database availability."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -150,7 +143,6 @@ async def test_failed_visit_wake_returns_service_unavailable_and_retries(
 
     async def wait_ready(_client: object, _organization_id: UUID) -> None:
         """Fail the first readiness attempt after annotation removal."""
-
         if not ready:
             raise RuntimeError("not ready")
 
@@ -184,7 +176,6 @@ async def test_activity_during_idle_check_prevents_sleep(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, visit: bool
 ) -> None:
     """Recheck billing and activity after slow Kubernetes eligibility checks."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -197,7 +188,6 @@ async def test_activity_during_idle_check_prevents_sleep(
 
     async def idle(_client: object, _organization: Organization) -> bool:
         """Change eligibility while the external lookup is in flight."""
-
         if visit:
             await hibernation.ensure_ready(organization.id)
         else:
@@ -210,7 +200,6 @@ async def test_activity_during_idle_check_prevents_sleep(
 
     async def hibernate(_client: object, _organization_id: UUID) -> bool:
         """Reject any attempt to shut down the newly paid database."""
-
         pytest.fail("Billing-authorized databases must not sleep")
 
     monkeypatch.setattr(hibernation.database_resources, "idle", idle)
@@ -229,7 +218,6 @@ async def test_activity_during_idle_check_prevents_sleep(
 
 async def test_metadata_visit_permits_failed_provisioning_but_sql_work_does_not(users: tuple[User, User, User]) -> None:
     """A failed database must not prevent metadata access or falsely admit SQL work."""
-
     # Arrange
     organization = await create_organization(users[0])
     started = datetime.now(UTC)
@@ -251,7 +239,6 @@ async def test_metadata_visit_permits_failed_provisioning_but_sql_work_does_not(
 @pytest.mark.usefixtures("database_runtime")
 async def test_visit_after_sleep_intent_prevents_provider_shutdown(users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch) -> None:
     """Fence shutdown against activity committed between sleep intent and its provider write."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -266,7 +253,6 @@ async def test_visit_after_sleep_intent_prevents_provider_shutdown(users: tuple[
     @asynccontextmanager
     async def visiting_session() -> AsyncGenerator[AsyncSession]:
         """Commit an authorized visit immediately after durable sleep intent."""
-
         nonlocal visited
         async with session_scope() as session:
             yield session
@@ -283,12 +269,10 @@ async def test_visit_after_sleep_intent_prevents_provider_shutdown(users: tuple[
 
     async def idle(_client: object, _organization: Organization) -> bool:
         """Represent an idle provider before the visit arrives."""
-
         return True
 
     async def hibernate(_client: object, _organization_id: UUID) -> bool:
         """Reject shutdown after a newer activity timestamp."""
-
         pytest.fail("Recent activity must prevent provider shutdown")
 
     monkeypatch.setattr(hibernation, "session_scope", visiting_session)
@@ -312,7 +296,6 @@ async def test_sweep_recovers_durable_sleep_intent(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, annotated: bool
 ) -> None:
     """Finish crashed sleep transitions without waking databases that already hibernated."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -326,24 +309,20 @@ async def test_sweep_recovers_durable_sleep_intent(
 
     async def hibernated(_client: object, _organization_id: UUID) -> bool:
         """Expose whether the previous worker reached its provider write."""
-
         return annotated
 
     async def idle(_client: object, _organization: Organization) -> bool:
         """Require fresh idle eligibility only when no provider sleep exists."""
-
         assert not annotated
         return True
 
     async def hibernate(_client: object, organization_id: UUID) -> bool:
         """Complete the previously interrupted annotation mutation."""
-
         stopped.append(organization_id)
         return True
 
     async def wake(_client: object, _organization_id: UUID) -> None:
         """Reject sweeps that wake an already sleeping free Organization."""
-
         pytest.fail("Sleeping free databases must not wake during inactivity sweeps")
 
     monkeypatch.setattr(hibernation.database_resources, "hibernated", hibernated)

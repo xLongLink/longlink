@@ -16,7 +16,6 @@ from src.database.models.organizations import Organization
 
 async def test_accept_rejects_expired_invitation(users: tuple[User, User, User]) -> None:
     """Reject an invitation at the seven-day expiration boundary without creating membership."""
-
     # Arrange
     owner, invitee = users[0], users[1]
     organization = await create_organization(owner)
@@ -46,7 +45,6 @@ async def test_accept_rejects_expired_invitation(users: tuple[User, User, User])
 
 async def test_accept_preserves_active_membership_role(users: tuple[User, User, User]) -> None:
     """Consume an invitation without changing an active membership role."""
-
     # Arrange
     owner, invitee = users[0], users[1]
     organization = await create_organization(owner)
@@ -76,7 +74,6 @@ async def test_accept_rejects_invitation_revoked_after_initial_lookup(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Refresh a cached invitation before admitting its recipient after revocation."""
-
     # Arrange
     owner, invitee = users[0], users[1]
     organization = await create_organization(owner)
@@ -91,7 +88,6 @@ async def test_accept_rejects_invitation_revoked_after_initial_lookup(
 
     async def revoke_before_lock(session: AsyncSession, organization_id: UUID) -> Organization:
         """Commit revocation between the initial read and the real admission lock."""
-
         # Control stale-read timing, not database lock contention.
         async with session_scope() as revocation_session:
             invitation = await revocation_session.get(OrganizationInvitation, invitation_id)
@@ -121,7 +117,6 @@ async def test_accept_rejects_invitation_revoked_after_initial_lookup(
 
 async def test_accept_rejects_invitations_for_deleted_organizations(users: tuple[User, User, User]) -> None:
     """Keep invitations untouched when their organization has been deleted."""
-
     # Arrange
     owner, invitee = users[0], users[1]
     organization = await create_organization(owner)

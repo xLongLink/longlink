@@ -19,7 +19,6 @@ from src.database.models.organizations import Organization
 
 def storage_quantity(used: int) -> int:
     """Round nonnegative storage bytes up to whole MiB."""
-
     if used < 0:
         raise ValueError("Storage usage cannot be negative")
     return (used + 1024**2 - 1) // 1024**2
@@ -27,7 +26,6 @@ def storage_quantity(used: int) -> int:
 
 def capture(session: AsyncSession, organization: Organization, period_end: datetime) -> None:
     """Freeze a due month's confirmed allocations under the caller's Organization lock without committing."""
-
     # The persisted deadline serializes replicas and excludes pre-consent or already captured months.
     if organization.deleted_at is not None or organization.invoice_due_at is None or organization.invoice_due_at > period_end:
         return
@@ -54,7 +52,6 @@ def capture(session: AsyncSession, organization: Organization, period_end: datet
 
 async def snapshot(organization_id: UUID, period_end: datetime) -> None:
     """Freeze month-end allocation once in an isolated transaction under the Organization lock."""
-
     # Share the same capture boundary with successful provider reconciliation.
     async with session_scope() as session:
         organization = await organizations.lock(session, organization_id)
@@ -64,7 +61,6 @@ async def snapshot(organization_id: UUID, period_end: datetime) -> None:
 
 async def issue(session: AsyncSession, invoice_id: UUID) -> None:
     """Create one itemized Stripe invoice and delegate collection and payment retries to Stripe."""
-
     # A no-op write serializes invoice issuance on SQLite as well as production databases.
     await session.execute(update(Invoice).where(col(Invoice.id) == invoice_id).values(users=col(Invoice.users)))
     invoice = await session.get(Invoice, invoice_id, populate_existing=True)
@@ -129,8 +125,8 @@ async def issue(session: AsyncSession, invoice_id: UUID) -> None:
                     quantity = storage_quantity(used) if resource != "users" else used
                     excess = max(0, used - included)
                     billable = storage_quantity(excess) if resource != "users" else excess
-                    gross = int((quantity * unit_price).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-                    net = int((billable * unit_price).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+                    gross = int((quantity * unit_price).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+                    net = int((billable * unit_price).quantize(Decimal(1), rounding=ROUND_HALF_UP))
                     discount += gross - net
                     charges.append((resource, description, quantity, unit_price, gross))
 
@@ -151,16 +147,20 @@ async def issue(session: AsyncSession, invoice_id: UUID) -> None:
                     ),
                     (
                         "ram",
-                        f"RAM: {Decimal(invoice.ram_bytes) / byte_unit:f} {unit_name} "
-                        f"× CHF {pricing.RAM_GIB_MONTHLY_PRICE / 100:f}/{unit_name}",
+                        (
+                            f"RAM: {Decimal(invoice.ram_bytes) / byte_unit:f} {unit_name} "
+                            f"× CHF {pricing.RAM_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"
+                        ),
                         1,
                         ram_amount,
                         int(ram_amount),
                     ),
                     (
                         "storage",
-                        f"Storage: {Decimal(invoice.storage_bytes) / byte_unit:f} {unit_name} "
-                        f"× CHF {pricing.STORAGE_GIB_MONTHLY_PRICE / 100:f}/{unit_name}",
+                        (
+                            f"Storage: {Decimal(invoice.storage_bytes) / byte_unit:f} {unit_name} "
+                            f"× CHF {pricing.STORAGE_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"
+                        ),
                         1,
                         storage_amount,
                         int(storage_amount),
@@ -262,7 +262,6 @@ async def issue(session: AsyncSession, invoice_id: UUID) -> None:
 
 async def run() -> None:
     """Poll durable month-end deadlines and resume unfinished invoice issuance after restarts."""
-
     if not env.stripe_enabled:
         return
     while True:

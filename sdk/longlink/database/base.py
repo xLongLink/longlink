@@ -1,12 +1,13 @@
 import ssl
 import asyncio
 from uuid import UUID
+from typing import ClassVar
 from datetime import UTC, datetime
 from sqlmodel import Field, SQLModel
 from contextlib import asynccontextmanager
 from sqlalchemy.orm import relationship, declared_attr
 from collections.abc import AsyncGenerator
-from sqlmodel._compat import SQLModelConfig
+from longlink.database import audit
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.dialects import sqlite, postgresql
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
@@ -20,8 +21,6 @@ LOCAL_USER_ID = UUID("00000000-0000-0000-0000-000000000001")
 class Audit(SQLModel):
     """Base SQLModel for Solution tables that track Platform users."""
 
-    model_config = SQLModelConfig(ignored_types=(declared_attr,))
-
     # Audit timestamps
     # The flush listener supplies required values before persistence.
     created_at: datetime = Field(default=None, nullable=False)
@@ -32,13 +31,16 @@ class Audit(SQLModel):
     updated_id: UUID = Field(default=None, nullable=False, foreign_key="users.id")
 
     # Audit user relationships
-    created_by = declared_attr(lambda cls: relationship(User, foreign_keys=[cls.created_id], lazy="selectin"))
-    updated_by = declared_attr(lambda cls: relationship(User, foreign_keys=[cls.updated_id], lazy="selectin"))
+    created_by: ClassVar[declared_attr[User]] = declared_attr(
+        lambda cls: relationship(User, foreign_keys=[cls.created_id], lazy="selectin")
+    )
+    updated_by: ClassVar[declared_attr[User]] = declared_attr(
+        lambda cls: relationship(User, foreign_keys=[cls.updated_id], lazy="selectin")
+    )
 
 
 def database_url(env: Envs) -> URL:
     """Select the database URL for the current environment."""
-
     # Testing uses an isolated in-memory SQLite database.
     if env.ENV == "testing":
         return make_url("sqlite+aiosqlite:///:memory:")
@@ -60,7 +62,6 @@ def database_url(env: Envs) -> URL:
 
 def create_engine(env: Envs) -> AsyncEngine:
     """Create the async SQLModel engine for the current environment."""
-
     # Hide bound values in SQL logging and database exceptions, including runtime credentials.
     dburl = database_url(env)
     engine_kwargs: dict[str, object] = {"hide_parameters": True}
@@ -86,14 +87,12 @@ class Database:
 
     def __init__(self, env: Envs) -> None:
         """Store the Solution environment without opening a connection."""
-
         self._env = env
         self._engine: AsyncEngine | None = None
         self._initialization_lock = asyncio.Lock()
 
     async def _get_engine(self) -> AsyncEngine:
         """Initialize and return the Solution database engine."""
-
         # Initialize the engine once when concurrent requests arrive before startup completes.
         if self._engine is not None:
             return self._engine
@@ -131,7 +130,6 @@ class Database:
     @asynccontextmanager
     async def session(self) -> AsyncGenerator[AsyncSession, None]:
         """Yield one Solution-owned database session."""
-
         # Open one session bound to the initialized Solution engine.
         engine = await self._get_engine()
         session = AsyncSession(engine, expire_on_commit=False)
@@ -140,7 +138,6 @@ class Database:
 
     async def dispose(self) -> None:
         """Release the Solution database engine during shutdown."""
-
         # Detach state before disposal so a later startup can initialize a new engine.
         async with self._initialization_lock:
             engine = self._engine
@@ -151,7 +148,6 @@ class Database:
 
     async def sync_user(self, user: User) -> None:
         """Persist a verified profile independently of the request's business transaction."""
-
         # Upserts serialize concurrent first requests and ignore equal or older profile snapshots.
         engine = await self._get_engine()
         users = SQLModel.metadata.tables["users"]
@@ -170,6 +166,4 @@ class Database:
 
 
 # Register audit listeners after Audit is fully defined.
-from longlink.database import audit
-
 audit.install_listener(Audit)

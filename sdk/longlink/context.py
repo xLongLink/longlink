@@ -19,7 +19,6 @@ class _ContextData:
 
 async def _data(request: Request) -> AsyncGenerator[_ContextData, None]:
     """Yield the request context for a FastAPI dependency."""
-
     # Signed guests receive request services without a synthetic persisted user.
     async with request.app.state.longlink.database.session() as database:
         user_id = audit.current_actor.get()

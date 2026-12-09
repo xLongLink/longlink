@@ -33,7 +33,6 @@ async def test_create_grants_write_access_only_to_organization_administrators(
     users: tuple[User, User, User], member_role: OrganizationRoles
 ) -> None:
     """Grant local owners and administrators write access with the creator's audit identity."""
-
     # Arrange
     owner, administrator, member = users
     organization = await create_organization(owner)
@@ -60,7 +59,6 @@ async def test_create_grants_write_access_only_to_organization_administrators(
 
 async def test_create_rejects_tombstoned_organization(users: tuple[User, User, User]) -> None:
     """Prevent new solutions from restoring a deleted Organization."""
-
     # Arrange
     owner = users[0]
     organization = await create_organization(owner)
@@ -91,7 +89,6 @@ async def test_create_rejects_tombstoned_organization(users: tuple[User, User, U
 
 async def test_create_rejects_missing_organization() -> None:
     """Reject solution creation when the Organization does not exist."""
-
     # Act and assert
     metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))
     payload = SolutionCreate(name="Dashboard", image=metadata.image)
@@ -109,7 +106,6 @@ async def test_create_rejects_missing_organization() -> None:
 
 async def test_create_refreshes_cached_maintainer_access_before_authorizing(users: tuple[User, User, User]) -> None:
     """Reject a deployment after cached maintainer access is demoted while preserving owner access."""
-
     # Arrange a current owner and a maintainer whose request authorization could become stale.
     owner, maintainer = users[1], users[2]
     organization = await create_organization(owner)
@@ -151,7 +147,6 @@ async def test_create_refreshes_cached_maintainer_access_before_authorizing(user
 
 async def test_delete_rejects_read_member_without_mutating_solution(users: tuple[User, User, User]) -> None:
     """Reject read members from deleting a Solution."""
-
     # Arrange
     owner, caller = users[0], users[1]
     organization = await create_organization(owner)
@@ -174,7 +169,6 @@ async def test_delete_rejects_read_member_without_mutating_solution(users: tuple
 @pytest.mark.no_db
 async def test_revision_ownership_constraints_and_cleanup(monkeypatch: pytest.MonkeyPatch, postgres_url: URL, password_hash: str) -> None:
     """Exercise revision ownership, concurrent updates, and cascade cleanup on PostgreSQL."""
-
     # Migrate the fixture's fresh database using the application's async URL contract.
     database_url = postgres_url.set(drivername="postgresql+asyncpg")
     monkeypatch.setattr(env, "DATABASE_URL", database_url.update_query_dict({"ssl": "disable"}).render_as_string(hide_password=False))
@@ -199,7 +193,6 @@ async def test_revision_ownership_constraints_and_cleanup(monkeypatch: pytest.Mo
 
         async def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
             """Release both registry inspections together to exercise real row locking."""
-
             await asyncio.wait_for(barrier.wait(), timeout=5)
             return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:updated"), permissions=Catalog(endpoints=[]))
 

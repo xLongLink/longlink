@@ -18,7 +18,6 @@ from longlink.cli.main import main
 @pytest.fixture
 def build_project(tmp_path: Path) -> Path:
     """Create one minimal Solution project that can generate Docker artifacts."""
-
     # Write the project metadata and configured environment model.
     root = tmp_path / "solution"
     root.mkdir()
@@ -40,7 +39,6 @@ def build_project(tmp_path: Path) -> Path:
 @pytest.fixture
 def chdir_project(build_project: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """Run one test from its Solution project directory."""
-
     # Keep working-directory ownership in one fixture so Docker discovery stays hermetic.
     monkeypatch.chdir(build_project)
     return build_project
@@ -61,7 +59,6 @@ def inspector_response(monkeypatch: pytest.MonkeyPatch) -> None:
     # Keep metadata validation and permission determinism checks in the build path.
     def inspect(root: Path, script: str, arguments: list[str]) -> bytes:
         """Return valid metadata for the minimal Solution."""
-
         return {"environments": b"[]", "permissions": b'{"endpoints":[]}'}[script]
 
     monkeypatch.setattr(build, "_inspect", inspect)
@@ -73,13 +70,11 @@ def docker_commands(monkeypatch: pytest.MonkeyPatch, inspector_response: None) -
 
     def configure(failure: tuple[str, int] | None = None) -> DockerCapture:
         """Install the Docker boundary for one command scenario."""
-
         # Record commands and artifacts before temporary context cleanup.
         capture = DockerCapture(commands=[], dockerfiles=[])
 
         def run_docker(command: list[str], check: bool) -> None:
             """Inspect the live context and simulate the selected Docker outcome."""
-
             # Check artifacts before the CLI releases its temporary directory.
             assert command[0] == "/usr/bin/docker"
             assert check is True
@@ -99,7 +94,6 @@ def docker_commands(monkeypatch: pytest.MonkeyPatch, inspector_response: None) -
 
 def test_build_reports_missing_project_file_before_docker(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Report a missing project file instead of blaming the Docker CLI."""
-
     with chdir(tmp_path):
         # Act
         with pytest.raises(SystemExit) as failure:
@@ -115,7 +109,6 @@ def test_build_reports_missing_project_file_before_docker(tmp_path: Path, capsys
 @pytest.mark.usefixtures("chdir_project")
 def test_build_reports_missing_docker_after_validating_project(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     """Require Docker after validating project metadata but before preparing the context."""
-
     # Arrange
     monkeypatch.setattr(build.shutil, "which", lambda _command: None)
     monkeypatch.setattr(build.subprocess, "run", lambda *_args, **_kwargs: pytest.fail("Docker must not run when unavailable"))
@@ -131,7 +124,6 @@ def test_build_reports_missing_docker_after_validating_project(monkeypatch: pyte
 
 def test_read_pyproject_rejects_invalid_toml(tmp_path: Path) -> None:
     """Reject malformed project metadata before preparing a Docker build."""
-
     # Arrange
     tmp_path.joinpath("pyproject.toml").write_text("[project\nname = 'demo'", encoding="utf-8")
 
@@ -142,7 +134,6 @@ def test_read_pyproject_rejects_invalid_toml(tmp_path: Path) -> None:
 
 def test_read_env_spec_emits_supported_environment_metadata(tmp_path: Path) -> None:
     """Emit supported metadata while respecting aliases and field defaults."""
-
     # Arrange
     settings_path = tmp_path / "settings" / "envs.py"
     settings_path.parent.mkdir()
@@ -174,13 +165,12 @@ def test_read_env_spec_emits_supported_environment_metadata(tmp_path: Path) -> N
 @pytest.mark.parametrize("module_name", ["settings", "settings.environments"])
 def test_read_env_spec_reads_package_exported_model(tmp_path: Path, module_name: str) -> None:
     """Inspect models exported by packages rather than only Python module files."""
-
     # Arrange
     package = tmp_path / "settings"
     package.mkdir()
     package.joinpath("__init__.py").write_text("", encoding="utf-8")
     if module_name == "settings.environments":
-        package = package / "environments"
+        package /= "environments"
         package.mkdir()
     package.joinpath("model.py").write_text("from pydantic import BaseModel\nclass Env(BaseModel):\n    TOKEN: str\n", encoding="utf-8")
     package.joinpath("__init__.py").write_text("from .model import Env\n", encoding="utf-8")
@@ -196,7 +186,6 @@ def test_read_env_spec_reads_package_exported_model(tmp_path: Path, module_name:
 @pytest.mark.parametrize("module_name", ["missing_settings", "missing_settings.envs", "settings.missing"])
 def test_read_env_spec_reports_missing_configured_module(tmp_path: Path, module_name: str) -> None:
     """Report missing modules and parent packages through the CLI error boundary."""
-
     # Arrange
     package = tmp_path / "settings"
     package.mkdir()
@@ -214,7 +203,6 @@ def test_read_env_spec_reports_missing_configured_module(tmp_path: Path, module_
 @pytest.mark.parametrize("dependency", ["longlink_missing_dependency", "settings.missing"])
 def test_read_env_spec_reports_missing_transitive_dependency(tmp_path: Path, dependency: str) -> None:
     """Do not misdiagnose an importable model whose own dependency is missing."""
-
     # Arrange
     package = tmp_path / "settings"
     package.mkdir()
@@ -273,7 +261,6 @@ def test_read_env_spec_rejects_invalid_environment_model_configuration(
     tmp_path: Path, project_config: str, module_path: str | None, module_source: str | None, message: str
 ) -> None:
     """Reject environment model configuration before Docker build preparation."""
-
     # Arrange
     (tmp_path / "pyproject.toml").write_text(project_config, encoding="utf-8")
     if module_path is not None and module_source is not None:
@@ -289,7 +276,6 @@ def test_read_env_spec_rejects_invalid_environment_model_configuration(
 @pytest.mark.parametrize("fails", [False, True], ids=["success", "import-error"])
 def test_read_env_spec_isolates_solution_state_and_preserves_output(tmp_path: Path, capfd: pytest.CaptureFixture[str], fails: bool) -> None:
     """Keep Solution import state out of the CLI while forwarding both output streams."""
-
     # Arrange
     cached_package = sys.modules["longlink"]
     previous_path = sys.path.copy()
@@ -316,7 +302,7 @@ def test_read_env_spec_isolates_solution_state_and_preserves_output(tmp_path: Pa
 
     # Act
     if fails:
-        with pytest.raises(errors.Error, match="Unable to import environment model longlink.envs:Env: import failed"):
+        with pytest.raises(errors.Error, match=r"Unable to import environment model longlink\.envs:Env: import failed"):
             build.read_env_spec(tmp_path, config)
     else:
         metadata = build.read_env_spec(tmp_path, config)
@@ -334,7 +320,6 @@ def test_read_env_spec_isolates_solution_state_and_preserves_output(tmp_path: Pa
 
 def test_read_env_spec_reads_each_solution_without_cached_modules(tmp_path: Path) -> None:
     """Read independent projects with the same module name in successive child processes."""
-
     # Arrange
     projects = [tmp_path / "first", tmp_path / "second"]
     for project, field_name in zip(projects, ("FIRST", "SECOND"), strict=True):
@@ -366,7 +351,6 @@ def test_read_env_spec_reads_each_solution_without_cached_modules(tmp_path: Path
 )
 def test_read_env_spec_rejects_malformed_child_response(build_project: Path, monkeypatch: pytest.MonkeyPatch, response: bytes) -> None:
     """Reject corrupted subprocess responses rather than using them as image labels."""
-
     # Arrange
     monkeypatch.setattr(build, "_inspect", lambda *_args: response)
     config = build.read_pyproject(build_project)
@@ -378,7 +362,6 @@ def test_read_env_spec_rejects_malformed_child_response(build_project: Path, mon
 
 def test_read_permission_spec_rejects_roles_that_change_between_fresh_imports(build_project: Path) -> None:
     """Reject valid catalogs whose registered role defaults differ across processes."""
-
     # Arrange
     counter = build_project / "imports.txt"
     counter.write_text("0", encoding="utf-8")
@@ -409,7 +392,6 @@ def test_build_solution_generates_docker_artifacts_from_project_metadata(
     chdir_project: Path, monkeypatch: pytest.MonkeyPatch, banner: str | None
 ) -> None:
     """Generate Docker instructions and ignore rules from project metadata."""
-
     # Arrange
     chdir_project.joinpath("src", "envs.py").write_text(
         "from pydantic import BaseModel\n\nclass Env(BaseModel):\n    API_KEY: str\n", encoding="utf-8"
@@ -428,7 +410,6 @@ def test_build_solution_generates_docker_artifacts_from_project_metadata(
 
     def missing_package_version(_package: str) -> str:
         """Emulate an SDK distribution unavailable to package metadata."""
-
         raise build.PackageNotFoundError
 
     monkeypatch.setattr(build, "package_version", missing_package_version)
@@ -486,7 +467,6 @@ def test_build_rejects_invalid_project_metadata_before_generating_artifacts(
     chdir_project: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], project_data: str, message: str
 ) -> None:
     """Reject incomplete project metadata before creating Docker artifacts."""
-
     # Arrange
     chdir_project.joinpath("pyproject.toml").write_text(project_data, encoding="utf-8")
     monkeypatch.setattr(build.shutil, "which", lambda _command: pytest.fail("Project validation must precede Docker discovery"))
@@ -506,7 +486,6 @@ def test_build_rejects_invalid_project_metadata_before_generating_artifacts(
 @pytest.mark.usefixtures("inspector_response")
 def test_build_solution_filters_symlinks_by_resolved_target(chdir_project: Path) -> None:
     """Preserve allowed in-tree links while excluding unsafe and ignored targets."""
-
     # Arrange
     outside_file = chdir_project.parent / "outside-secret.txt"
     outside_file.write_text("must not enter the build context", encoding="utf-8")
@@ -551,7 +530,6 @@ def test_build_solution_filters_symlinks_by_resolved_target(chdir_project: Path)
 @pytest.mark.parametrize("source_kind", ["path", "workspace"])
 def test_resolve_docker_paths_includes_transitive_local_workspace_projects(build_project: Path, source_kind: str) -> None:
     """Include valid transitive sibling uv path projects in the Docker context."""
-
     # Arrange
     dependency = build_project.parent / "shared"
     dependency.mkdir()
@@ -620,7 +598,6 @@ def test_resolve_docker_paths_rejects_local_dependencies_outside_workspace(
     build_project: Path, source_path: str, members: list[str] | None, exclude: list[str], error: str, multiple_sources: bool
 ) -> None:
     """Reject ancestor projects and projects outside the declared workspace membership."""
-
     # Arrange
     workspace = build_project.parent / "workspace"
     workspace.mkdir()
@@ -658,7 +635,6 @@ def test_resolve_docker_paths_rejects_local_dependencies_outside_workspace(
 @pytest.mark.usefixtures("inspector_response")
 def test_build_solution_filters_expanded_context(chdir_project: Path) -> None:
     """Apply the fixed exclusion policy across an expanded context."""
-
     # Arrange
     dependency = chdir_project.parent / "shared"
     dependency.mkdir()
@@ -742,7 +718,6 @@ def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
     build_project: Path, workspace_source: str, project_configuration: str, directory_suffix: str, shared_source_present: bool
 ) -> None:
     """Use the workspace lock and retain discovery metadata without copying unrelated code."""
-
     # Arrange
     workspace = build_project.parent
     member_directories = {name: f"{name}{directory_suffix}" for name in ("solution", "shared", "unrelated")}
@@ -793,7 +768,6 @@ def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
 @pytest.mark.usefixtures("inspector_response")
 def test_build_solution_copies_literal_manifest_only_paths(build_project: Path, member_name: str) -> None:
     """Copy unrelated manifests literally without admitting their source files."""
-
     # Arrange
     workspace = build_project.parent
     workspace.joinpath("pyproject.toml").write_text('[tool.uv.workspace]\nmembers = ["solution", "members/*"]\n', encoding="utf-8")
@@ -819,7 +793,6 @@ def test_build_solution_copies_literal_manifest_only_paths(build_project: Path, 
 
 def test_build_solution_requires_workspace_lockfile(build_project: Path) -> None:
     """Reject a missing workspace lock even when the Solution has its own lockfile."""
-
     # Arrange
     workspace = build_project.parent
     workspace.joinpath("pyproject.toml").write_text('[tool.uv.workspace]\nmembers = ["solution"]\n', encoding="utf-8")
@@ -836,7 +809,6 @@ def test_build_solution_requires_workspace_lockfile(build_project: Path) -> None
 @pytest.mark.parametrize("target_kind", ["outside", "ignored"])
 def test_build_solution_rechecks_lockfile_after_model_import(build_project: Path, target_kind: str) -> None:
     """Do not copy an unsafe lockfile substituted by the inspected Solution."""
-
     # Arrange a model import that changes the filesystem shared with the inspector process.
     target = build_project.parent / "outside.lock" if target_kind == "outside" else build_project / ".env"
     target.write_text("private contents", encoding="utf-8")
@@ -874,7 +846,6 @@ def test_build_solution_rechecks_lockfile_after_model_import(build_project: Path
 )
 def test_build_solution_rejects_unsafe_solution_paths(build_project: Path, directory_suffix: str, message: str) -> None:
     """Reject unsafe Solution paths embedded in Docker instructions."""
-
     # Arrange
     workspace = build_project.parent
     build_project = build_project.rename(workspace / f"solution{directory_suffix}")
@@ -896,7 +867,6 @@ def test_build_solution_rejects_unsafe_solution_paths(build_project: Path, direc
 @pytest.mark.parametrize("target_kind", ["outside", "ignored"])
 def test_build_solution_rejects_unsafe_metadata_symlinks(build_project: Path, filename: str, target_kind: str) -> None:
     """Keep manifest-only copying from exposing files excluded by the context policy."""
-
     # Arrange
     metadata = build.read_pyproject(build_project)
     _, project_version = build.read_project_metadata(metadata)
@@ -929,7 +899,6 @@ def test_build_solution_rejects_unsafe_metadata_symlinks(build_project: Path, fi
 )
 def test_resolve_docker_paths_ignores_invalid_uv_sources(build_project: Path, sources: str) -> None:
     """Keep the Solution directory as context for unusable uv source metadata."""
-
     # Arrange
     build_project.parent.joinpath("incomplete-dependency").mkdir()
     build_project.joinpath("pyproject.toml").write_text(f'[project]\nname = "demo"\nversion = "0.1.0"\n\n{sources}', encoding="utf-8")
@@ -952,7 +921,6 @@ def test_resolve_docker_paths_ignores_invalid_uv_sources(build_project: Path, so
 )
 def test_resolve_image_tag_returns_valid_image_references(solution_name: str, version: str, registry: str | None, expected: str) -> None:
     """Build supported Docker image references from project metadata."""
-
     assert build.resolve_image_tag(solution_name, version, registry) == expected
 
 
@@ -970,7 +938,6 @@ def test_resolve_image_tag_returns_valid_image_references(solution_name: str, ve
 )
 def test_resolve_image_tag_rejects_invalid_image_references(solution_name: str, version: str, registry: str | None, message: str) -> None:
     """Reject image reference values outside the supported Docker boundary."""
-
     with pytest.raises(errors.Error, match=message):
         build.resolve_image_tag(solution_name, version, registry)
 
@@ -1006,7 +973,6 @@ def test_build_command_reports_built_image(
     expected_pushes: list[list[str]],
 ) -> None:
     """Build and report each image tag once, optionally publishing it in order."""
-
     # Arrange
     capture = docker_commands(None)
 
@@ -1047,7 +1013,6 @@ def test_build_keeps_project_metadata_and_embedded_version_independent(
     expected_version: str,
 ) -> None:
     """Keep the project version, image tag, and embedded release version independent."""
-
     # Arrange
     project_file = chdir_project / "pyproject.toml"
     original_project = project_file.read_bytes()
@@ -1092,7 +1057,6 @@ def test_build_command_reports_docker_failure(
     expected_commands: list[str],
 ) -> None:
     """Translate Docker build and push failures into CLI errors in command order."""
-
     # Arrange
     capture = docker_commands((failed_command, exit_code))
 
@@ -1112,7 +1076,6 @@ def test_build_command_reports_docker_failure(
 
 def test_generated_python_matches_inspector_and_is_available_in_uv_catalog(build_project: Path, tmp_path: Path) -> None:
     """Keep image Python installable and compatible with the Solution's locked requirement."""
-
     # Arrange
     context = tmp_path / "context"
     pyproject = build_project / "pyproject.toml"
@@ -1160,7 +1123,6 @@ def test_generated_python_matches_inspector_and_is_available_in_uv_catalog(build
 
 def run_docker(docker: str, *arguments: str, check: bool = True, timeout: int = 60) -> subprocess.CompletedProcess[str]:
     """Run bounded Docker commands and report actionable failures when opted in."""
-
     # Include Docker diagnostics in test failures rather than silently skipping prerequisites.
     try:
         result = subprocess.run([docker, *arguments], capture_output=True, text=True, check=False, timeout=timeout)
@@ -1176,7 +1138,6 @@ def run_docker(docker: str, *arguments: str, check: bool = True, timeout: int = 
 @pytest.mark.skipif(os.environ.get("LONGLINK_DOCKER_TESTS") != "1", reason="Set LONGLINK_DOCKER_TESTS=1 to use real Docker")
 def test_generated_context_copy_preserves_literal_workspace_paths(tmp_path: Path) -> None:
     """Build raw generated COPY and WORKDIR instructions and inspect the stopped image."""
-
     # Require a functioning Docker installation only after explicit opt-in.
     docker = shutil.which("docker")
     if docker is None:

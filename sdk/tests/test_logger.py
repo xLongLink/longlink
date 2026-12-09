@@ -15,7 +15,6 @@ from longlink.logger import ApiAccessFilter
 )
 def test_api_access_filter_keeps_expected_access_records(args: tuple[str, ...] | dict[str, str], expected: bool) -> None:
     """Filter access logs to hide frontend asset noise."""
-
     # Arrange
     access_filter = ApiAccessFilter()
     record = logging.LogRecord("uvicorn.access", logging.INFO, __file__, 1, "", (), None)

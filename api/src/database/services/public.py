@@ -14,7 +14,6 @@ from src.database.models.organizations import Organization
 
 def _publication_query() -> Select[Solution]:
     """Select public, active Solutions belonging to active Organizations."""
-
     return (
         select(Solution)
         .join(Organization, col(Organization.id) == col(Solution.organization_id))
@@ -24,7 +23,6 @@ def _publication_query() -> Select[Solution]:
 
 def _metadata_query() -> Select[Solution]:
     """Select published display metadata without management or infrastructure fields."""
-
     # Keep infrastructure, release configuration, and secrets outside public metadata reads.
     return _publication_query().options(
         load_only(
@@ -43,7 +41,6 @@ def _metadata_query() -> Select[Solution]:
 
 async def fetch(session: AsyncSession, pagination: Pagination) -> tuple[Sequence[Solution], int]:
     """Read one page of explicitly published Solutions in active Organizations."""
-
     # Apply pagination only after the shared publication and metadata restrictions.
     query = _metadata_query()
     statement = (
@@ -56,7 +53,6 @@ async def fetch(session: AsyncSession, pagination: Pagination) -> tuple[Sequence
 
 async def detail(session: AsyncSession, solution_id: UUID) -> Solution:
     """Read one published Solution's display metadata."""
-
     # Private, deleted, and unknown Solutions share the same response.
     statement = _metadata_query().where(col(Solution.id) == solution_id)
     result = await session.scalars(statement)
@@ -68,7 +64,6 @@ async def detail(session: AsyncSession, solution_id: UUID) -> Solution:
 
 async def is_published(session: AsyncSession, organization_id: UUID, solution_id: UUID) -> bool:
     """Check publication and ownership before serving a public browser route."""
-
     # Select only the identifier; browser admission needs no runtime or display metadata.
     statement = (
         _publication_query()
@@ -81,7 +76,6 @@ async def is_published(session: AsyncSession, organization_id: UUID, solution_id
 
 async def runtime(session: AsyncSession, solution_id: UUID) -> tuple[Solution, ComputeRegistry]:
     """Resolve a published runtime without borrowing any member's authority."""
-
     # Recheck publication on every request, including requests from logged-in viewers.
     statement = (
         _publication_query()

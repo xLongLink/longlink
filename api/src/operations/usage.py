@@ -15,7 +15,6 @@ from src.database.models.organizations import Organization
 
 async def storage_usage(compute: ComputeRegistry, organization_id: UUID) -> int:
     """Measure one Organization bucket with bounded I/O and stable availability errors."""
-
     # Bound provider construction and the complete bucket scan.
     try:
         async with asyncio.timeout(15):
@@ -28,7 +27,6 @@ async def storage_usage(compute: ComputeRegistry, organization_id: UUID) -> int:
 
 async def database_usage(organization: Organization, compute: ComputeRegistry) -> int:
     """Measure live PostgreSQL bytes without provisioning or repairing the database."""
-
     # Usage reads never provision or repair an unavailable database.
     if organization.database_state != DatabaseState.available:
         raise HTTPException(status_code=503, detail="Database usage unavailable")
@@ -55,7 +53,6 @@ async def database_usage(organization: Organization, compute: ComputeRegistry) -
 
 async def provisioned_database_storage(compute: ComputeRegistry, organization_id: UUID) -> int:
     """Observe provisioned database capacity, leaving missing-cluster policy to admission."""
-
     # Bound provider observation without changing infrastructure.
     try:
         async with asyncio.timeout(15):

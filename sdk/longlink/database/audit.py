@@ -29,7 +29,6 @@ class SoftDeleteRecord(Protocol):
 @contextmanager
 def actor(user_id: UUID | None) -> Generator[None]:
     """Bind one authenticated user or anonymous request to the current audit scope."""
-
     token = current_actor.set(user_id)
     try:
         yield
@@ -43,7 +42,6 @@ def install_listener(audit_type: type[object]) -> None:
     @event.listens_for(SyncSession, "before_flush")
     def apply_audit_fields(session: SyncSession, _flush_context: object, _instances: object) -> None:
         """Apply request-scoped audit fields before ORM flushes changes."""
-
         # Capture one timestamp and actor for every row changed in this flush.
         now = datetime.now(UTC)
         user_id = current_actor.get()
@@ -54,7 +52,7 @@ def install_listener(audit_type: type[object]) -> None:
                 continue
 
             # Preserve explicitly supplied creation metadata while filling missing audit fields.
-            record = cast(AuditRecord, obj)
+            record = cast("AuditRecord", obj)
             if record.created_at is None:
                 record.created_at = now
             if record.updated_at is None:
@@ -71,12 +69,12 @@ def install_listener(audit_type: type[object]) -> None:
             if not isinstance(obj, audit_type) or not session.is_modified(obj, include_collections=False):
                 continue
 
-            record = cast(AuditRecord, obj)
+            record = cast("AuditRecord", obj)
             record.updated_at = now
             record.updated_id = user_id
 
             # Attribute explicit soft deletes only on models that support them.
             if getattr(record, "deleted_at", None) is not None:
-                deleted_record = cast(SoftDeleteRecord, obj)
+                deleted_record = cast("SoftDeleteRecord", obj)
                 if deleted_record.deleted_id is None:
                     deleted_record.deleted_id = user_id

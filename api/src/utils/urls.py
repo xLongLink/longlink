@@ -13,7 +13,6 @@ class DatabaseConnection:
 
 def database(database_url: str) -> DatabaseConnection:
     """Validate and normalize the Platform database connection."""
-
     parsed_url = sqlalchemy.engine.make_url(database_url)
 
     # Local development and tests use the supported asynchronous SQLite driver unchanged.

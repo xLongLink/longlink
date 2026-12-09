@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, cast
 from src.utils import postgres, templates
 from contextlib import asynccontextmanager
 from sqlalchemy import text
-from src.kubernetes import tls, utils, databases, namespace
+from src.kubernetes import tls, utils, namespace
 from collections.abc import AsyncGenerator
 from importlib.resources import files
 from kr8s.asyncio.objects import Pod, Secret, Service, ResourceQuota, new_class, object_from_spec
@@ -22,7 +22,6 @@ HIBERNATION_OWNER = "longlink.io/hibernation"
 
 async def hibernated(api: "Api", organization_id: UUID) -> bool:
     """Observe provider sleep intent without waking or adopting manually stopped databases."""
-
     # A persisted sleeping state can precede the annotation write when its worker crashes.
     cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
     await cluster.refresh()
@@ -31,28 +30,26 @@ async def hibernated(api: "Api", organization_id: UUID) -> bool:
 
 async def idle(api: "Api", organization: Organization) -> bool:
     """Exclude direct runtime clients and autonomous compute before shutdown."""
-
     # A live compute Pod can open SQL after this check, even without an API request.
     async for candidate in Pod.list(api=api, namespace=namespace.compute(organization.id)):
-        pod = cast(Pod, candidate)
-        if pod.raw.get("status", {}).get("phase") not in ("Succeeded", "Failed"):
+        pod = cast("Pod", candidate)
+        phase = pod.raw.get("status", {}).get("phase")
+        if not isinstance(phase, str) or phase not in {"Succeeded", "Failed"}:
             return False
 
     # Include idle connections: they can resume work without a new activity admission.
-    async with connection(organization, api) as database:
-        async with database.connection(organization.id.hex) as sql:
-            result = await sql.execute(
-                text(
-                    "SELECT EXISTS (SELECT 1 FROM pg_stat_activity "
-                    "WHERE datname = current_database() AND pid <> pg_backend_pid() AND backend_type = 'client backend')"
-                )
+    async with connection(organization, api) as database, database.connection(organization.id.hex) as sql:
+        result = await sql.execute(
+            text(
+                "SELECT EXISTS (SELECT 1 FROM pg_stat_activity "
+                "WHERE datname = current_database() AND pid <> pg_backend_pid() AND backend_type = 'client backend')"
             )
-            return not result.scalar_one()
+        )
+        return not result.scalar_one()
 
 
 async def hibernate(api: "Api", organization_id: UUID) -> bool:
     """Stop CNPG instances without changing the Cluster spec or retained PVCs."""
-
     # Do not adopt an operator's manually hibernated database.
     cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
     await cluster.refresh()
@@ -77,7 +74,6 @@ async def hibernate(api: "Api", organization_id: UUID) -> bool:
 
 async def wake(api: "Api", organization_id: UUID) -> None:
     """Remove only LongLink-owned hibernation, preserving manually stopped clusters."""
-
     # Refresh ownership on every retry rather than trusting a persisted availability state.
     cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
     await cluster.refresh()
@@ -88,7 +84,7 @@ async def wake(api: "Api", organization_id: UUID) -> None:
         return
 
     # Compare resourceVersion before removing only the managed sleep annotations.
-    retained = {key: value for key, value in annotations.items() if key not in (HIBERNATION_ANNOTATION, HIBERNATION_OWNER)}
+    retained = {key: value for key, value in annotations.items() if key not in {HIBERNATION_ANNOTATION, HIBERNATION_OWNER}}
     await cluster.patch(
         [
             {"op": "test", "path": "/metadata/resourceVersion", "value": cluster.metadata["resourceVersion"]},
@@ -100,7 +96,6 @@ async def wake(api: "Api", organization_id: UUID) -> None:
 
 def _allocation(storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> tuple[dict[str, str], dict[str, dict[str, str]]]:
     """Build database quota and instance resources for bootstrap and resize."""
-
     # Admit replacement work while keeping the instance's memory request bounded.
     quota = {
         "requests.storage": str(storage_bytes * 2),
@@ -120,7 +115,6 @@ async def apply(
     api: "Api", organization_id: UUID, password: str, storage_class: str, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int
 ) -> None:
     """Create the database boundary and submit the PostgreSQL cluster."""
-
     # Render the isolated database boundary before accessing Kubernetes.
     if min(storage_bytes, cpu_millicores, ram_bytes) <= 0:
         raise ValueError("Database storage, CPU and RAM capacity must be positive")
@@ -174,7 +168,6 @@ async def apply(
 
 async def resize(api: "Api", organization_id: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:
     """Reconcile running database resources without shrinking persistent storage."""
-
     # Reject unsafe PVC shrink before mutating any quota or database configuration.
     if min(storage_bytes, cpu_millicores, ram_bytes) <= 0:
         raise ValueError("Database storage, CPU and RAM capacity must be positive")
@@ -193,7 +186,6 @@ async def resize(api: "Api", organization_id: UUID, *, storage_bytes: int, cpu_m
 
 async def provisioned_storage_bytes(api: "Api", organization_id: UUID) -> int:
     """Read the current persistent allocation before accepting a capacity update."""
-
     # Preserve historic binary allocations exactly when validating decimal-byte requests.
     cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
     await cluster.refresh()
@@ -202,7 +194,6 @@ async def provisioned_storage_bytes(api: "Api", organization_id: UUID) -> int:
 
 async def wait_ready(api: "Api", organization_id: UUID) -> None:
     """Wait for cluster readiness and the expected ready, nonterminating database Pods."""
-
     # Observe readiness without changing externally managed hibernation.
     database_namespace = namespace.database(organization_id)
     cluster = ClusterResource("database", namespace=database_namespace, api=api)
@@ -225,7 +216,7 @@ async def wait_ready(api: "Api", organization_id: UUID) -> None:
                 async for candidate in Pod.list(
                     api=api, namespace=database_namespace, label_selector={"cnpg.io/cluster": "database", "cnpg.io/podRole": "instance"}
                 ):
-                    pod = cast(Pod, candidate)
+                    pod = cast("Pod", candidate)
 
                     # Require a live, non-terminating instance Pod.
                     pod_status = pod.raw.get("status", {})
@@ -264,22 +255,21 @@ async def wait_ready(api: "Api", organization_id: UUID) -> None:
 
 
 @asynccontextmanager
-async def connection(organization: Organization, api: "Api", *, certificate: str | None = None) -> AsyncGenerator[postgres.Postgres]:
+async def connection(organization: Organization, api: "Api", *, ca_certificate: str | None = None) -> AsyncGenerator[postgres.Postgres]:
     """Own a private PostgreSQL tunnel using the caller's CA snapshot or a fresh cluster lookup."""
-
     # Refresh the selector before kr8s resolves a ready Pod for the private database tunnel.
     service = Service("database-rw", namespace=namespace.database(organization.id), api=api)
     await service.refresh()
     async with service.portforward(5432, local_port="auto") as port:
         # Preserve the cluster DNS hostname for certificate verification even through a local tunnel.
-        if certificate is None:
-            certificate = await databases.certificate(api, organization.id)
+        if ca_certificate is None:
+            ca_certificate = await certificate(api, organization.id)
         database = postgres.Postgres(
             host=namespace.database_hostname(organization.id),
             port=port,
             username="postgres",
             password=organization.database_password,
-            certificate=certificate,
+            certificate=ca_certificate,
             # Connect through the tunnel while validating the cluster hostname.
             hostaddr="127.0.0.1",
         )
@@ -288,6 +278,5 @@ async def connection(organization: Organization, api: "Api", *, certificate: str
 
 async def certificate(api: "Api", organization_id: UUID) -> str:
     """Read the CNPG-generated server CA as PEM text, not a filesystem path."""
-
     # CNPG's default server CA Secret is named after its Cluster.
     return await tls.certificate(api, namespace.database(organization_id), "database-ca", entry="ca.crt")

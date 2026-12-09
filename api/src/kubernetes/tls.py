@@ -9,7 +9,6 @@ if TYPE_CHECKING:
 
 async def certificate(api: "Api", namespace: str, name: str, *, entry: str = "tls.crt") -> str:
     """Read one valid TLS certificate from a Kubernetes Secret."""
-
     # Decode the Kubernetes TLS Secret into the PEM trust data used by Platform clients.
     secret = Secret(name, namespace=namespace, api=api)
     await secret.refresh()

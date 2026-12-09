@@ -26,7 +26,6 @@ async def test_authenticated_solution_update_rejects_untrusted_origin_before_ins
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Reject cross-origin updates before registry inspection or revision persistence."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
@@ -34,7 +33,6 @@ async def test_authenticated_solution_update_rejects_untrusted_origin_before_ins
 
     async def unexpected_metadata(*_args: object) -> object:
         """Fail if a rejected browser request reaches registry inspection."""
-
         raise AssertionError("untrusted solution update must not inspect image metadata")
 
     monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
@@ -57,7 +55,6 @@ async def test_authenticated_deletion_rejects_untrusted_origin_without_mutation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], resource_kind: str
 ) -> None:
     """Reject cross-origin deletion before tombstoning either resource or queueing cleanup."""
-
     # Arrange
     organization = await create_organization(users[0])
     resource = await create_solution(organization) if resource_kind == "solution" else organization
@@ -82,7 +79,6 @@ async def test_authenticated_invitation_creation_rejects_untrusted_origin_before
     captured_mail: list[tuple[str, str, str, str | None]],
 ) -> None:
     """Reject cross-origin invitations before persistence or mail delivery."""
-
     # Arrange
     organization = await create_organization(users[0])
 
@@ -105,7 +101,6 @@ async def test_authenticated_member_role_update_rejects_untrusted_origin_without
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Reject cross-origin role changes before modifying organization membership."""
-
     # Arrange
     organization = await create_organization(users[0])
     await add_member(user=users[1], organization=organization, role=OrganizationRoles.write)
@@ -136,7 +131,6 @@ async def test_authenticated_organization_creation_rejects_untrusted_origin_befo
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], origin: str | None
 ) -> None:
     """Reject unsafe cookie-authenticated writes before the route can persist data."""
-
     # Arrange
     headers = untrusted_origin_headers(clients[0], origin)
 
@@ -156,7 +150,6 @@ async def test_authenticated_profile_update_rejects_untrusted_origin_without_mut
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], origin: str | None
 ) -> None:
     """Reject cookie-authenticated profile writes before the route can persist data."""
-
     # Arrange
     headers = untrusted_origin_headers(clients[0], origin)
 
@@ -176,7 +169,6 @@ async def test_authenticated_solution_creation_rejects_untrusted_origin_before_p
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], origin: str | None
 ) -> None:
     """Reject cookie-authenticated solution writes before the route can persist data."""
-
     # Arrange
     organization = await create_organization(users[0])
     headers = untrusted_origin_headers(clients[0], origin)
@@ -204,7 +196,6 @@ async def test_authenticated_compute_creation_rejects_untrusted_origin_before_ve
     # Arrange
     def unexpected_kubernetes(*_args: object, **_kwargs: object) -> None:
         """Fail if an untrusted Compute write reaches infrastructure construction."""
-
         raise AssertionError("untrusted Compute write must not verify infrastructure")
 
     monkeypatch.setattr("src.kubernetes.client.api", unexpected_kubernetes)
@@ -240,7 +231,6 @@ async def test_authenticated_compute_deletion_rejects_untrusted_origin_without_m
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], origin: str | None
 ) -> None:
     """Reject cookie-authenticated Compute deletion before the registry can change."""
-
     # Arrange
     compute = await create_compute()
     headers = untrusted_origin_headers(clients[0], origin)
@@ -257,7 +247,6 @@ async def test_authenticated_compute_deletion_rejects_untrusted_origin_without_m
 @pytest.mark.no_db
 def test_static_web_bundle_serves_root() -> None:
     """Serve the built API web bundle at the root path."""
-
     response = TestClient(main.app).get("/")
 
     assert response.status_code == 200
@@ -285,7 +274,6 @@ def test_static_web_bundle_serves_root() -> None:
 )
 def test_frontend_namespaces_and_retired_public_routes(path: str, status: int) -> None:
     """Keep specific frontend routes and missing namespaces outside public UUID matching."""
-
     # Arrange
     client = TestClient(main.app)
 
@@ -300,7 +288,6 @@ def test_frontend_namespaces_and_retired_public_routes(path: str, status: int) -
 
 async def test_public_browser_route_checks_ownership_and_current_publication(client: AsyncClient, users: tuple[User, User, User]) -> None:
     """Serve public deep links without admitting wrong owners or unpublished targets."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
@@ -358,7 +345,6 @@ async def test_public_browser_route_checks_ownership_and_current_publication(cli
 @pytest.mark.no_db
 def test_main_skips_static_routes_when_web_bundle_is_absent(monkeypatch: pytest.MonkeyPatch) -> None:
     """Construct the API without frontend routes when the bundle is unavailable."""
-
     # Arrange
     monkeypatch.setattr(Path, "exists", lambda _path: False)
 
@@ -373,18 +359,15 @@ def test_main_skips_static_routes_when_web_bundle_is_absent(monkeypatch: pytest.
 @pytest.mark.no_db
 async def test_lifespan_starts_and_stops_background_jobs(monkeypatch: pytest.MonkeyPatch) -> None:
     """Start background jobs without delaying serving and stop them before shared cleanup."""
-
     # Arrange
     events: list[str] = []
 
     async def dispose_engine() -> None:
         """Record shared database engine disposal."""
-
         events.append("dispose")
 
     async def dispose_clients() -> None:
         """Record shared Kubernetes transport disposal."""
-
         events.append("kubernetes dispose")
 
     def run_background_task(name: str) -> Callable[[], Awaitable[None]]:
@@ -392,7 +375,6 @@ async def test_lifespan_starts_and_stops_background_jobs(monkeypatch: pytest.Mon
 
         async def background_task() -> None:
             """Record background task startup and cancellation from lifespan shutdown."""
-
             events.append(f"{name} start")
             try:
                 await main.asyncio.Event().wait()

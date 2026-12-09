@@ -29,14 +29,12 @@ class Lease:
 
     async def owned(self, session: AsyncSession) -> bool:
         """Check ownership after the caller locks the Organization."""
-
         # Expired workers cannot publish results or renew a replacement worker's lease.
         row = await session.get(OrganizationActivity, self.organization_id, populate_existing=True)
         return row is not None and row.expires_at == self.expires_at and row.expires_at > datetime.now(UTC)
 
     async def check(self) -> None:
         """Reject stale transition workers immediately before external operations."""
-
         # Release the admission lock before external I/O; Kubernetes still needs its own strict fencing.
         async with session_scope() as session:
             organization = await organizations.lock_row(session, self.organization_id)
@@ -46,7 +44,6 @@ class Lease:
     @contextlib.asynccontextmanager
     async def maintain(self) -> AsyncGenerator[None]:
         """Renew a lease and interrupt its work if persistence or ownership is lost."""
-
         # Associate lease loss with the operation task that owns this maintenance scope.
         if self.lost or self.expires_at <= datetime.now(UTC):
             raise RuntimeError("Organization activity lease was lost")
@@ -56,7 +53,6 @@ class Lease:
 
         async def renew() -> None:
             """Extend the lease only while this worker still owns it."""
-
             try:
                 while True:
                     await asyncio.sleep(30)
@@ -112,7 +108,6 @@ class Lease:
 
 async def _claim(session: AsyncSession, organization_id: UUID) -> Lease | None:
     """Claim the exclusive transition lease after the caller locks its Organization."""
-
     # The Organization UUID reserves one lease slot for exclusive database transitions.
     now = datetime.now(UTC)
     row = await session.get(OrganizationActivity, organization_id, populate_existing=True)
@@ -133,7 +128,6 @@ async def _claim(session: AsyncSession, organization_id: UUID) -> Lease | None:
 @contextlib.asynccontextmanager
 async def deleting(organization_id: UUID) -> AsyncGenerator[None]:
     """Drain admitted work and fence database transitions during destructive cleanup."""
-
     # Serialize deletion eligibility and lease admission under the same Organization lock.
     while True:
         async with session_scope() as session:
@@ -163,7 +157,6 @@ async def deleting(organization_id: UUID) -> AsyncGenerator[None]:
 @contextlib.asynccontextmanager
 async def reconciling(organization_id: UUID) -> AsyncGenerator[Lease | None]:
     """Hold the Organization transition lease throughout preparation and reconciliation."""
-
     # Admit reconciliation under the same lock as destructive database transitions.
     while True:
         async with session_scope() as session:
@@ -184,7 +177,6 @@ async def reconciling(organization_id: UUID) -> AsyncGenerator[Lease | None]:
 
 async def resume(lease: Lease, organization: Organization, cluster: Api) -> None:
     """Wake retained resources and publish availability only after a SQL readiness probe."""
-
     # Persist recoverable intent before provider I/O so interrupted workers can retry.
     async with session_scope() as session:
         current = await organizations.lock_row(session, organization.id)
@@ -202,9 +194,8 @@ async def resume(lease: Lease, organization: Organization, cluster: Api) -> None
                 raise RuntimeError("Organization transition lease was lost")
             await database_resources.wake(cluster, organization.id)
         await database_resources.wait_ready(cluster, organization.id)
-        async with database_resources.connection(organization, cluster) as database:
-            async with database.connection(organization.id.hex) as sql:
-                await sql.execute(text("SELECT 1"))
+        async with database_resources.connection(organization, cluster) as database, database.connection(organization.id.hex) as sql:
+            await sql.execute(text("SELECT 1"))
 
     # Never let a stale worker publish readiness after replacement or deletion.
     async with session_scope() as session:
@@ -217,9 +208,8 @@ async def resume(lease: Lease, organization: Organization, cluster: Api) -> None
 
 async def prepare(lease: Lease, organization: Organization, cluster: Api, database_storage_class: str) -> None:
     """Prepare the captured database assignment under the caller's admitted lease."""
-
     # Resume managed sleep without recreating persistent database resources.
-    if organization.database_state in (DatabaseState.sleeping, DatabaseState.waking):
+    if organization.database_state in {DatabaseState.sleeping, DatabaseState.waking}:
         await resume(lease, organization, cluster)
         return
 

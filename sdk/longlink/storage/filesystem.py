@@ -4,8 +4,7 @@ from s3fs import S3FileSystem
 from anyio import Lock, CancelScope, to_thread
 from typing import TYPE_CHECKING, BinaryIO, cast
 from pathlib import Path
-from contextlib import AsyncExitStack, asynccontextmanager
-from fsspec.asyn import AsyncFileSystem
+from contextlib import AsyncExitStack, suppress, asynccontextmanager
 from collections.abc import AsyncGenerator
 from longlink.storage import tls
 from longlink.storage.base import File, MissingFileError, relative_path
@@ -15,6 +14,7 @@ from fsspec.implementations.memory import MemoryFileSystem
 from fsspec.implementations.asyn_wrapper import AsyncFileSystemWrapper
 
 if TYPE_CHECKING:
+    from fsspec.asyn import AsyncFileSystem
     from types_aiobotocore_s3 import S3Client
 
 
@@ -23,7 +23,6 @@ class Filesystem:
 
     def __init__(self, filesystem: DirFileSystem, certificate: str | None = None) -> None:
         """Retain one filesystem and adapt synchronous backends without blocking routes."""
-
         self.filesystem = filesystem
         self._async: AsyncFileSystem = filesystem if filesystem.fs.async_impl else AsyncFileSystemWrapper(fs=filesystem, asynchronous=True)
         self._certificate = certificate
@@ -32,7 +31,6 @@ class Filesystem:
 
     async def _connect(self) -> None:
         """Initialize the S3 session once and own its certificate until shutdown."""
-
         # Other backends have no client connections to initialize.
         backend = self.filesystem.fs
         if not isinstance(backend, S3FileSystem):
@@ -50,7 +48,6 @@ class Filesystem:
 
     async def _path(self, path: str) -> str:
         """Validate object paths before fsspec adds the configured directory prefix."""
-
         # Local symlinks must not redirect operations outside the Solution root.
         key = relative_path(path)
         if isinstance(self.filesystem.fs, LocalFileSystem):
@@ -65,7 +62,6 @@ class Filesystem:
     @asynccontextmanager
     async def open(self, path: str) -> AsyncGenerator[File]:
         """Open before response headers and release readers on completion or cancellation."""
-
         # Use s3fs's scoped client directly to own the HTTP streaming body's lifetime.
         key = await self._path(path)
         await self._connect()
@@ -89,7 +85,7 @@ class Filesystem:
             if isinstance(backend, MemoryFileSystem):
                 handle = BytesIO(await self._async._cat_file(key))
             else:
-                handle = cast(BinaryIO, await to_thread.run_sync(self.filesystem.open, key, "rb"))
+                handle = cast("BinaryIO", await to_thread.run_sync(self.filesystem.open, key, "rb"))
         except FileNotFoundError as error:
             raise MissingFileError(path) from error
         stored_file = anyio.wrap_file(handle)
@@ -101,7 +97,6 @@ class Filesystem:
 
     async def write(self, path: str, content: bytes) -> None:
         """Create or replace bytes using the backend's async filesystem operation."""
-
         key = await self._path(path)
         await self._connect()
         with CancelScope(shield=True):
@@ -109,7 +104,6 @@ class Filesystem:
 
     async def exists(self, path: str) -> bool:
         """Check for a file without confusing denied access with absence."""
-
         key = await self._path(path)
         await self._connect()
         try:
@@ -120,17 +114,13 @@ class Filesystem:
 
     async def remove(self, path: str) -> None:
         """Remove one object without glob expansion or errors for missing files."""
-
         key = await self._path(path)
         await self._connect()
-        try:
+        with suppress(FileNotFoundError):
             await self._async._rm_file(key)
-        except FileNotFoundError:
-            pass
 
     async def close(self) -> None:
         """Release the S3 session or the owned testing store."""
-
         with CancelScope(shield=True):
             async with self._lock:
                 if self._stack is not None:

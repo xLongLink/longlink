@@ -6,7 +6,6 @@ from longlink.constants import ROOT
 
 def update_command(*, folder: str = ".") -> None:
     """Update the managed LongLink instructions in a project's AGENTS.md."""
-
     # Require an existing instruction file before updating its managed block.
     agents = Path(folder) / "AGENTS.md"
     if not agents.is_file():

@@ -14,7 +14,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Preserve existing capacities and require renewed allocation billing consent."""
-
     # Add allocation columns before copying exact historical storage capacities.
     with op.batch_alter_table("organizations") as batch:
         batch.add_column(sa.Column("compute_cpu_millicores", sa.Integer(), nullable=False, server_default="1500"))
@@ -117,7 +116,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Restore legacy capacity columns without silently restoring obsolete billing consent."""
-
     # Refuse to reinterpret new allocation invoices as legacy metered charges.
     invoices = sa.table("invoices", sa.column("pricing_version", sa.Integer()))
     connection = op.get_bind()

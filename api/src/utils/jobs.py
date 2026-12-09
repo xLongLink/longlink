@@ -20,7 +20,6 @@ async def _finish_transition(transition: Callable[[AsyncSession, Operation], Awa
     # Run persistence independently so repeated cancellation cannot interrupt it.
     async def persist() -> bool:
         """Persist one terminal transition in a fresh transaction."""
-
         async with session_scope() as session:
             updated = await transition(session, operation)
             await session.commit()
@@ -48,7 +47,6 @@ async def _finish_transition(transition: Callable[[AsyncSession, Operation], Awa
 
 async def execute(operation: Operation) -> None:
     """Execute one claimed operation and persist the outcome that releases its lock."""
-
     # Claimed operations must carry a live worker lock.
     if operation.lease_expires_at is None or operation.lease_expires_at <= datetime.now(UTC):
         raise ValueError("Operation must be claimed before execution")
@@ -90,10 +88,7 @@ async def execute(operation: Operation) -> None:
         reason = None
 
     # Persist exactly one transition that releases the claimed operation.
-    if reason is None:
-        transition = operations.complete
-    else:
-        transition = partial(operations.fail, reason=reason)
+    transition = operations.complete if reason is None else partial(operations.fail, reason=reason)
 
     # Finish the terminal database transition even when shutdown cancels this worker.
     updated = await _finish_transition(transition, operation)
@@ -105,7 +100,6 @@ async def execute(operation: Operation) -> None:
 
 async def run_operation_scheduler() -> None:
     """Run this replica's serial Operation worker while polling through scheduler failures."""
-
     # Keep polling after transient failures so the worker remains available.
     while True:
         try:
@@ -130,7 +124,6 @@ async def run_operation_scheduler() -> None:
 
 async def run_administrator_reconciler() -> None:
     """Reconcile the Platform administrator after the database becomes available."""
-
     # Retry database initialization without delaying process startup and static route serving.
     while True:
         try:
@@ -138,9 +131,8 @@ async def run_administrator_reconciler() -> None:
             async with session_scope() as session:
                 await users.ensure_administrator(session)
                 await session.commit()
-
-            return
-
         # Keep startup alive while administrator persistence is temporarily unavailable.
         except Exception:
             await asyncio.sleep(1)
+        else:
+            return

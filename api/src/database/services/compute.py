@@ -13,7 +13,6 @@ from src.database.models.organizations import Organization
 
 async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[ComputeRegistry], int]:
     """Return one newest-first page of compute registries."""
-
     # Match literal names and infrastructure endpoints before pagination.
     query = select(ComputeRegistry)
     if search:
@@ -50,7 +49,6 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
 
 async def delete(session: AsyncSession, registry_id: UUID) -> None:
     """Remove an unused compute registration without modifying external resources."""
-
     # Lock the target before checking assignments and deleting it.
     registry = await session.get(ComputeRegistry, registry_id, options=(load_only(attr(ComputeRegistry.id)),), with_for_update=True)
     if registry is None:

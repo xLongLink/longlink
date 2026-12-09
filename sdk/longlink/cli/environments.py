@@ -8,7 +8,6 @@ from pydantic_settings import BaseSettings
 
 def read_model(root: Path, environment_import: str) -> list[dict[str, object]]:
     """Inspect a configured environment model within this disposable process."""
-
     # Resolve Solution imports ahead of installed modules without changing the parent process.
     module_name, _, class_name = environment_import.strip().partition(":")
     sys.path.insert(0, str(root))

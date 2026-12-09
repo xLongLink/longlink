@@ -6,7 +6,6 @@ from longlink.database import migrations as database_migrations
 @pytest.mark.usefixtures("production_environment")
 def test_production_migrations_rejects_missing_revisions_before_upgrade(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Fail production startup without committed Solution revisions."""
-
     # Arrange
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(

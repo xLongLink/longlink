@@ -24,13 +24,11 @@ class DevelopmentIdentity(BaseModel):
     @classmethod
     def validate_role(cls, role: object) -> str:
         """Apply the shared permission role contract to local identities."""
-
         return permissions.validate_roles([role])[0]
 
 
 def development_users(catalog: permissions.Catalog) -> list[DevelopmentIdentity]:
     """Create stable local personas for the discovered Solution roles."""
-
     users: list[DevelopmentIdentity] = []
 
     # Preserve existing built-in identities while deriving custom ones from their role.
@@ -52,7 +50,6 @@ def development_users(catalog: permissions.Catalog) -> list[DevelopmentIdentity]
 
 def create_identity_token(user: User | None, secret: str, access: permissions.Access) -> str:
     """Create one short-lived Platform identity assertion for a Solution request."""
-
     # Bind the assertion to one user and a fixed runtime-only token purpose.
     issued_at = datetime.now(UTC)
     return jwt.encode(
@@ -72,7 +69,6 @@ def create_identity_token(user: User | None, secret: str, access: permissions.Ac
 
 def identity_token_data(token: str, secret: str) -> tuple[User | None, permissions.Access]:
     """Validate the user profile carried by a signed Platform identity assertion."""
-
     # Reject missing runtime credentials before attempting JWT verification.
     if not secret:
         raise jwt.InvalidTokenError("Identity secret is required")
@@ -107,8 +103,9 @@ def identity_token_data(token: str, secret: str) -> tuple[User | None, permissio
         if user.updated_at.tzinfo is None:
             raise jwt.InvalidTokenError("Profile timestamp must include a timezone")
         user.updated_at = user.updated_at.astimezone(UTC)
-        return user, access
 
     # Invalid signed profiles share the JWT authentication error boundary.
     except ValidationError as exc:
         raise jwt.InvalidTokenError("Invalid identity token user") from exc
+    else:
+        return user, access

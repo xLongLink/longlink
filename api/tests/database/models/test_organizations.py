@@ -7,7 +7,6 @@ from src.database.models.organizations import Organization
 
 async def test_organization_database_password_is_encrypted(users: tuple[User, User, User]) -> None:
     """Recover private database credentials without storing them as plaintext."""
-
     # Arrange
     owner, _, _ = users
     organization = await create_organization(owner)
@@ -25,7 +24,6 @@ async def test_organization_database_password_is_encrypted(users: tuple[User, Us
 
 async def test_database_growth_preserves_file_and_compute_capacity(users: tuple[User, User, User]) -> None:
     """Persist independent pools even when database allocations exceed the other pools."""
-
     # Arrange
     organization = await create_organization(users[0])
 

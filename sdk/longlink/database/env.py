@@ -14,7 +14,6 @@ version_table_schema = settings.DATABASE_SCHEMA if settings.ENV == "production" 
 
 def _run_migrations(connection: Connection | None = None) -> None:
     """Configure and run Solution migrations in either Alembic execution mode."""
-
     # Keep online and offline schema comparison behavior aligned.
     context.configure(
         connection=connection,
@@ -33,7 +32,6 @@ def _run_migrations(connection: Connection | None = None) -> None:
 
 async def run_migrations_online() -> None:
     """Run Alembic migrations in online mode."""
-
     # Connect without runtime initialization so migrations own the complete schema.
     engine = create_engine(settings)
 

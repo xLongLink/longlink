@@ -16,13 +16,11 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 @pytest.fixture(params=[Company, CompanyDB])
 def company_model(request: pytest.FixtureRequest) -> type[Company]:
     """Exercise company rules with and without ORM instrumentation."""
-
     return request.param
 
 
 def test_company_profile_has_no_orm_state() -> None:
     """Validate collector data without acquiring SQLModel or SQLAlchemy state."""
-
     # Arrange
     data = {"uid": "CHE123456789", "name": "Company", "ehra": "123"}
 
@@ -44,12 +42,12 @@ def test_company_profile_has_no_orm_state() -> None:
 
 def test_company_constructor_retains_sqlmodel_validation_semantics() -> None:
     """Keep direct table construction distinct from explicit profile validation."""
-
     # Arrange and act
     company = CompanyDB(uid="CHE123456789", name="", ehra="123", slug="company", website="not a URL")
 
     # Assert
-    assert company.name == ""
+    assert isinstance(company.name, str)
+    assert not company.name
     assert company.website == "not a URL"
     with pytest.raises(ValidationError):
         CompanyDB.model_validate(company.model_dump())
@@ -57,7 +55,6 @@ def test_company_constructor_retains_sqlmodel_validation_semantics() -> None:
 
 async def test_company_collector_persists_profile_outside_solution_metadata() -> None:
     """Use the shared model with a collector-owned session without changing Solution tables."""
-
     # Arrange
     engine = create_async_engine("sqlite+aiosqlite:///:memory:")
     image = bytes.fromhex("52494646220000005745425056503820160000003001009d012a010001000ec0fe25a400037000000000")
@@ -123,7 +120,6 @@ async def test_company_collector_persists_profile_outside_solution_metadata() ->
 @pytest.mark.parametrize("name", ["", "x" * 256])
 def test_company_collector_rejects_invalid_name_lengths(company_model: type[Company], name: str) -> None:
     """Reject company names outside the eCH-0108 unitNameType range."""
-
     # Arrange
     profile = {"uid": "CHE123456789", "name": name, "slug": "company"}
 
@@ -145,7 +141,6 @@ def test_company_collector_rejects_invalid_name_lengths(company_model: type[Comp
 )
 def test_company_profile_preserves_valid_fields(company_model: type[Company], field: str, value: object, expected: object) -> None:
     """Retain boundary values, explicit nulls, and normalized public data."""
-
     # Arrange
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", field: value}
 
@@ -171,7 +166,6 @@ def test_company_profile_preserves_valid_fields(company_model: type[Company], fi
 )
 def test_company_profile_rejects_invalid_fields(company_model: type[Company], field: str, value: object) -> None:
     """Reject malformed public data through both validation entry points."""
-
     # Arrange
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", field: value}
 
@@ -193,7 +187,6 @@ def test_company_profile_rejects_invalid_fields(company_model: type[Company], fi
 )
 def test_company_generates_omitted_slug(company_model: type[Company], name: str, ehra: str, expected: str) -> None:
     """Generate bounded ASCII slugs without changing caller-owned profiles."""
-
     # Arrange
     profile = {"uid": "CHE123456789", "name": name, "ehra": ehra}
 
@@ -207,7 +200,6 @@ def test_company_generates_omitted_slug(company_model: type[Company], name: str,
 
 def test_company_preserves_existing_identity_and_slug(company_model: type[Company]) -> None:
     """Retain row identity and a supplied slug when the company name changes."""
-
     # Arrange
     original = company_model.model_validate({"uid": "CHE123456789", "name": "Original Company", "ehra": "123"})
     profile = original.model_dump() | {"name": "Renamed Company"}
@@ -223,7 +215,6 @@ def test_company_preserves_existing_identity_and_slug(company_model: type[Compan
 @pytest.mark.parametrize("slug", ["", None, "x" * 256])
 def test_company_rejects_invalid_supplied_slug(company_model: type[Company], slug: str | None) -> None:
     """Validate supplied slugs instead of replacing invalid values."""
-
     # Arrange
     profile = {"uid": "CHE123456789", "name": "Company", "ehra": "123", "slug": slug}
 
@@ -251,7 +242,6 @@ def test_company_rejects_invalid_supplied_slug(company_model: type[Company], slu
 )
 def test_company_rejects_invalid_slug_sources(company_model: type[Company], source: dict[str, object], field: str) -> None:
     """Report field validation errors for missing or invalid slug source data."""
-
     # Arrange
     profile = {"uid": "CHE123456789", **source}
 
@@ -272,7 +262,6 @@ def test_company_rejects_invalid_slug_sources(company_model: type[Company], sour
 )
 def test_company_collector_resolves_legal_forms(company_model: type[Company], value: str | None, expected: LegalForm | None) -> None:
     """Resolve supported input forms and preserve explicit null overrides."""
-
     # Arrange
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "legal_form": value}
 
@@ -309,7 +298,6 @@ def test_company_collector_resolves_legal_forms(company_model: type[Company], va
 )
 def test_company_collector_rejects_invalid_legal_forms(company_model: type[Company], value: object) -> None:
     """Reject unknown codes, legacy labels, and values that require coercion."""
-
     # Arrange
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "legal_form": value}
 
@@ -329,7 +317,6 @@ def test_company_collector_rejects_invalid_legal_forms(company_model: type[Compa
 )
 def test_company_collector_preserves_descriptions_within_byte_capacity(company_model: type[Company], description: str | None) -> None:
     """Preserve optional descriptions and exact UTF-8 storage boundaries."""
-
     # Arrange
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "description": description}
 
@@ -345,7 +332,6 @@ def test_company_collector_preserves_descriptions_within_byte_capacity(company_m
 )
 def test_company_collector_rejects_descriptions_exceeding_byte_capacity(company_model: type[Company], description: str) -> None:
     """Reject UTF-8 byte overflow even when the character count fits."""
-
     # Arrange
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "description": description}
 
@@ -357,7 +343,6 @@ def test_company_collector_rejects_descriptions_exceeding_byte_capacity(company_
 @pytest.mark.parametrize("size", [None, 12, 65534, 65535])
 def test_company_collector_preserves_logos_within_byte_capacity(company_model: type[Company], size: int | None) -> None:
     """Preserve nulls and signature-correct bytes at the storage boundary."""
-
     # Arrange
     image = b"RIFF" + (size - 8).to_bytes(4, "little") + b"WEBP" + bytes(size - 12) if size is not None else None
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "logo": image}
@@ -372,7 +357,6 @@ def test_company_collector_preserves_logos_within_byte_capacity(company_model: t
 
 def test_company_collector_rejects_logo_byte_overflow(company_model: type[Company]) -> None:
     """Reject oversized images at the model boundary."""
-
     # Arrange
     image = b"RIFF" + (65536 - 8).to_bytes(4, "little") + b"WEBP" + bytes(65536 - 12)
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "logo": image}
@@ -397,7 +381,6 @@ def test_company_collector_rejects_logo_byte_overflow(company_model: type[Compan
 )
 def test_company_collector_rejects_non_webp_images(company_model: type[Company], image: bytes) -> None:
     """Reject other formats and inconsistent WebP container lengths."""
-
     # Arrange
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "logo": image}
 
@@ -417,7 +400,6 @@ def test_company_collector_rejects_non_webp_images(company_model: type[Company],
 )
 def test_company_rejects_logo_type_coercion(company_model: type[Company], image: object) -> None:
     """Require bytes before Pydantic can coerce strings or mutable buffers."""
-
     # Arrange
     profile = {"uid": "CHE123456789", "name": "Company", "slug": "company", "logo": image}
 
@@ -447,7 +429,6 @@ async def test_create_engine_selects_database_url_and_options(
     expected_url: URL,
 ) -> None:
     """Use environment-specific database URLs and engine options."""
-
     # Arrange environment-specific inputs with a real production CA.
     settings = production_settings | {"DATABASE_CERTIFICATE": ca_certificate} if environment == "production" else {"ENV": environment}
     env = Envs.model_validate(settings)
@@ -457,7 +438,6 @@ async def test_create_engine_selects_database_url_and_options(
 
     def record_create_async_engine(database_url: URL, **kwargs: object) -> AsyncEngine:
         """Record async engine settings and forward them to SQLAlchemy."""
-
         # Preserve the exact arguments accepted by the real engine factory.
         captured.append(kwargs)
         return create_async_engine(database_url, **kwargs)
@@ -494,13 +474,11 @@ async def test_create_engine_selects_database_url_and_options(
 
 async def test_concurrent_sessions_share_a_usable_engine_until_disposal() -> None:
     """Share one usable engine and initialize a fresh one after disposal."""
-
     # Arrange
     database = database_base.Database(Envs(ENV="testing"))
 
     async def open_session() -> AsyncEngine | AsyncConnection | None:
         """Query through an SDK-managed session and return its public bind."""
-
         async with database.session() as session:
             result = await session.exec(select(literal(1)))
             assert result.one() == 1
@@ -525,7 +503,6 @@ async def test_concurrent_sessions_share_a_usable_engine_until_disposal() -> Non
 
 async def test_session_disposes_sqlite_engine_after_schema_initialization_failure(monkeypatch: pytest.MonkeyPatch) -> None:
     """Release SQLite resources when automatic schema creation fails."""
-
     # Arrange
     engine = database_base.create_engine(Envs(ENV="testing"))
     original_pool = engine.pool
@@ -534,13 +511,11 @@ async def test_session_disposes_sqlite_engine_after_schema_initialization_failur
 
     def fail_schema_creation(_connection: object) -> None:
         """Fail only schema creation inside the real SQLite transaction."""
-
         # Preserve the exact initialization error for the caller.
         raise failure
 
     def record_connection_close(connection: object, _record: object) -> None:
         """Observe SQLite connection release through SQLAlchemy's pool event."""
-
         # Record real pool cleanup without replacing disposal.
         closed_connections.append(connection)
 
@@ -566,7 +541,6 @@ async def test_session_disposes_sqlite_engine_after_schema_initialization_failur
 
 async def test_session_disposes_sqlite_engine_after_initialization_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
     """Clean up cancelled schema initialization and allow the same database to retry."""
-
     # Arrange
     engine = database_base.create_engine(Envs(ENV="testing"))
     original_pool = engine.pool
@@ -580,13 +554,11 @@ async def test_session_disposes_sqlite_engine_after_initialization_timeout(monke
 
     def record_connection_close(connection: object, _record: object) -> None:
         """Observe real SQLite connection closure without replacing cleanup."""
-
         # Record disposal through SQLAlchemy's real pool event.
         closed_connections.append(connection)
 
     async def suspend_schema_creation(connection: AsyncConnection, create_all: object) -> None:
         """Suspend only schema creation after the real connection has opened."""
-
         # Keep the transaction and all cancellation cleanup real.
         nonlocal schema_connection
         assert create_all == SQLModel.metadata.create_all
@@ -596,12 +568,10 @@ async def test_session_disposes_sqlite_engine_after_initialization_timeout(monke
 
     async def open_session() -> None:
         """Apply a real timeout to database initialization before yielding a session."""
-
         # Leave the deadline unarmed until initialization reaches the suspension.
         nonlocal body_entered
-        async with initialization_timeout:
-            async with database.session():
-                body_entered = True
+        async with initialization_timeout, database.session():
+            body_entered = True
 
     event.listen(engine.sync_engine, "close", record_connection_close)
 

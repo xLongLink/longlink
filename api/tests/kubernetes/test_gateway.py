@@ -5,7 +5,6 @@ import asyncio
 from conftest import kubernetes_client
 from src.kubernetes import gateway
 from kr8s.asyncio.objects import Deployment
-from src.kubernetes.gateway import _deployment_is_ready
 
 pytestmark = pytest.mark.no_db
 
@@ -31,20 +30,18 @@ def test_deployment_is_ready_requires_current_replicas(
     generation: int | None, replicas: int | None, status: dict[str, int], expected: bool
 ) -> None:
     """Require every requested replica to belong to the current Deployment generation."""
-
     # Arrange
     deployment = Deployment(
         {"metadata": {"generation": generation}, "spec": {"replicas": replicas}, "status": status}, api=kubernetes_client()
     )
 
     # Assert
-    assert _deployment_is_ready(deployment) is expected
+    assert gateway._deployment_is_ready(deployment) is expected
 
 
 @pytest.fixture
 def observed_resources(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]:
     """Expose read-only Kubernetes and HTTP boundaries to the real verifier."""
-
     observed: list[tuple[str, str]] = []
 
     class Resource:
@@ -52,7 +49,6 @@ def observed_resources(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]
 
         def __init__(self, name: str, namespace: str, **_kwargs: object) -> None:
             """Record the resource selected by the verifier."""
-
             observed.append((namespace, name))
             self.raw = {
                 "data": {"contract": "1"},
@@ -67,7 +63,6 @@ def observed_resources(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]
     # Exercise the real HTTP client with only its network transport replaced.
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Preserve endpoint TLS authority and Kourier's readiness vhost."""
-
         # Inspect the actual request sent to the readiness endpoint.
         assert request.url == "https://gateway.example/ready"
         assert request.headers["Host"] == "internalkourier"
@@ -78,7 +73,6 @@ def observed_resources(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]
 
     def local_client(*, verify: ssl.SSLContext, trust_env: bool, timeout: float, follow_redirects: bool) -> httpx2.AsyncClient:
         """Require isolated HTTP configuration and certificate validation."""
-
         # Retain the verifier's transport-policy assertions before constructing its client.
         assert trust_env is False
         assert follow_redirects is False
@@ -94,7 +88,6 @@ def observed_resources(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]
 
 async def test_gateway_verifies_installed_controllers(observed_resources: list[tuple[str, str]]) -> None:
     """Observe installed controllers and verify HTTPS without any Kubernetes writes."""
-
     # Exercise the actual verifier against boundaries that expose no mutation methods.
     await gateway.verify(kubernetes_client(), "https://gateway.example")
     assert ("longlink-system", "compute-release") in observed_resources
@@ -103,7 +96,6 @@ async def test_gateway_verifies_installed_controllers(observed_resources: list[t
 
 async def test_gateway_obeys_caller_deadline(monkeypatch: pytest.MonkeyPatch, observed_resources: list[tuple[str, str]]) -> None:
     """Cancel readiness observations at the caller's deadline without repairing infrastructure."""
-
     # Arrange a suspended Deployment read without stalling release metadata or allowing writes.
     interrupted = asyncio.Event()
     waiting = asyncio.Event()
@@ -113,7 +105,6 @@ async def test_gateway_obeys_caller_deadline(monkeypatch: pytest.MonkeyPatch, ob
 
         async def refresh(self) -> None:
             """Wait until the caller's actual readiness deadline interrupts observation."""
-
             # Record cancellation of the in-flight read rather than manufacturing a timeout error.
             try:
                 await waiting.wait()
@@ -140,13 +131,12 @@ async def test_gateway_rejects_contract_mismatch(monkeypatch: pytest.MonkeyPatch
     class ForeignRelease:
         """Expose an unsupported release contract."""
 
-        def __init__(self, name: str, namespace: str, api: object) -> None:
+        def __init__(self, *_args: object, **_kwargs: object) -> None:
             """Ignore the selected release coordinates."""
+            self.raw = {"data": {"contract": "2"}}
 
         async def refresh(self) -> None:
             """Return the current observation."""
-
-        raw = {"data": {"contract": "2"}}
 
     monkeypatch.setattr(gateway, "ConfigMap", ForeignRelease)
     with pytest.raises(ValueError, match="Compute package is incompatible"):
@@ -155,7 +145,6 @@ async def test_gateway_rejects_contract_mismatch(monkeypatch: pytest.MonkeyPatch
 
 def test_compute_package_keeps_gateway_tls_and_infrastructure_boundaries(rendered_chart: list[dict]) -> None:
     """Validate the actual external package's fixed infrastructure boundaries."""
-
     # Check the rendered production chart's infrastructure boundaries.
     documents = rendered_chart
     policies = {document["metadata"]["name"]: document for document in documents if document and document["kind"] == "NetworkPolicy"}

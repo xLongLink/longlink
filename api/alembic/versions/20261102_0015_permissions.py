@@ -12,7 +12,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Persist endpoint defaults and member assignments."""
-
     # Catalogs and assignments retain the same audit attribution as other Platform records.
     for table, columns, constraints in (
         (
@@ -56,5 +55,4 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Require explicit restoration rather than silently removing authorization enforcement."""
-
     raise NotImplementedError("Restore a backup to downgrade endpoint permissions")

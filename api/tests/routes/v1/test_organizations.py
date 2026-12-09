@@ -1,6 +1,7 @@
 import pytest
 import aiosmtplib
 from kr8s import NotFoundError
+from main import app
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient, ASGITransport
 from conftest import database_api
@@ -39,7 +40,6 @@ async def test_create_organization_persists_desired_state_and_queues_creation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Persist Organization desired state, owner membership, and infrastructure work."""
-
     # Arrange
     compute = await create_compute()
 
@@ -85,16 +85,12 @@ async def test_create_organization_rolls_back_after_queue_insert_failure(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Roll back Organization creation and owner access when the final queue write fails."""
-
-    from main import app
-
     # Arrange
     await create_compute()
     inserted_targets: list[UUID] = []
 
     def fail_insert(_mapper: Mapper[Operation], connection: Connection, operation: Operation) -> None:
         """Interrupt the transaction after the real Organization, owner, and queue writes."""
-
         # Confirm the failure occurs after persisted tenant state and the actual queue INSERT.
         assert operation.kind == OperationKind.organization_create
         assert connection.scalar(select(col(Organization.id)).where(col(Organization.id) == operation.target_id)) == operation.target_id
@@ -140,7 +136,6 @@ async def test_usage_edit_revalidates_ownership_and_payment_authorization(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Prevent nonowners and unapproved paid upgrades from changing capacity."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -186,7 +181,6 @@ async def test_usage_counts_only_active_solutions_in_the_organization(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Exclude deleted and other tenants' Solutions without reporting member counts."""
-
     # Arrange
     organization = await create_organization(users[0])
     foreign = await create_organization(users[1], name="foreign")
@@ -223,7 +217,6 @@ async def test_usage_edit_requires_payment_for_each_pool_increase(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], pool: str, increase: int
 ) -> None:
     """Reject each independent pool increase before contacting providers."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -257,7 +250,6 @@ async def test_usage_edit_accepts_database_pools_larger_than_compute_and_files(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Configure capacity without reserving another pool or decrypting an unused database password."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -302,7 +294,6 @@ async def test_usage_edit_rejects_desired_and_provisioned_database_shrinking(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, status: Status
 ) -> None:
     """Preserve database capacity even when provisioned PVCs exceed desired state."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -360,7 +351,6 @@ async def test_usage_edit_preserves_current_files_on_downsize(
     previously_provisioned: bool,
 ) -> None:
     """Reject capacity that cannot contain current files and persist a safe downsize."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -450,7 +440,6 @@ async def test_usage_edit_validates_pool_minimums(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], changes: dict[str, int | bool]
 ) -> None:
     """Reject invalid pool capacity before mutating the Organization."""
-
     # Arrange
     organization = await create_organization(users[0])
     usage = await clients[0].get(f"/api/v1/organizations/{organization.id}/usage")
@@ -479,7 +468,6 @@ async def test_usage_edit_accepts_minimum_workload_capacity_and_positive_file_sh
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Permit smaller purchased budgets while preserving real workload minimums."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -518,7 +506,6 @@ async def test_usage_edit_can_update_desired_capacity_before_month_end_snapshot(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Allow desired edits while provisioning owns month-end capture of applied capacity."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -563,7 +550,6 @@ async def test_create_organization_enforces_the_per_user_beta_limit(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Reject a user above the beta Organization limit without blocking another user."""
-
     # Arrange
     owner, other_user, _ = users
     compute = await create_compute()
@@ -603,7 +589,6 @@ async def test_create_organization_rejects_when_compute_registry_is_unavailable(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
 ) -> None:
     """Reject Organization creation when no ready Compute registry is available."""
-
     # Act
     response = await clients[0].post("/api/v1/organizations", json={"name": "acme"})
 
@@ -619,7 +604,6 @@ async def test_get_organization_by_id_returns_owner_membership(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Return the authenticated owner's membership for an Organization UUID."""
-
     # Arrange
     organization = await create_organization(users[0])
 
@@ -637,7 +621,6 @@ async def test_organization_visit_wakes_only_after_authorization_and_passive_rea
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Keep polling passive and wake retained PostgreSQL only for an authorized visit."""
-
     # Arrange
     organization = await create_organization(users[0])
     inactive_at = datetime.now(UTC).replace(microsecond=0) - timedelta(days=4)
@@ -653,7 +636,6 @@ async def test_organization_visit_wakes_only_after_authorization_and_passive_rea
 
     async def wake(_cluster: Api, organization_id: UUID) -> None:
         """Observe retained database wake at the Kubernetes boundary."""
-
         wakes.append(organization_id)
 
     monkeypatch.setattr(databases, "wake", wake)
@@ -695,7 +677,6 @@ async def test_get_organization_by_id_hides_cross_tenant_organization(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Hide an Organization UUID from authenticated users without membership."""
-
     # Arrange
     organization = await create_organization(users[0])
 
@@ -711,7 +692,6 @@ async def test_get_organization_by_id_hides_deleted_organization(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Hide deleted organizations even from their former owner."""
-
     # Arrange
     organization = await create_organization(users[0])
     deletion = await clients[0].delete(f"/api/v1/organizations/{organization.id}")
@@ -729,7 +709,6 @@ async def test_get_organization_members_returns_access_roles(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Return organization members and their access roles."""
-
     # Arrange
     owner = users[0]
     organization = await create_organization(owner)
@@ -752,7 +731,6 @@ async def test_get_organization_solutions_omits_deleted_solutions(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """List active solutions without exposing an organization's deleted solutions."""
-
     # Arrange
     organization = await create_organization(users[0])
     active = await create_solution(organization, name="active")
@@ -776,7 +754,6 @@ async def test_get_organization_solutions_rejects_another_organization_owner(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Keep solution metadata isolated between organization owners."""
-
     # Arrange
     target = await create_organization(users[0], name="target")
     await create_organization(users[1], name="requester")
@@ -794,7 +771,6 @@ async def test_create_organization_rejects_invalid_name_without_persisting_state
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], name: str
 ) -> None:
     """Reject organization names outside the 1-128 character contract without side effects."""
-
     # Act
     response = await clients[0].post("/api/v1/organizations", json={"name": name})
 
@@ -809,7 +785,6 @@ async def test_delete_organization_soft_deletes_and_returns_reconciliation_opera
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Allow active owners to retry Organization cleanup and return its transitional state."""
-
     # Arrange
     owner, second_owner = users[0], users[2]
     organization = await create_organization(owner)
@@ -843,7 +818,6 @@ async def test_delete_organization_rejects_tombstone_retry_from_another_user(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Only the user who created an Organization tombstone may retry its cleanup."""
-
     # Arrange
     owner = users[0]
     organization = await create_organization(owner)
@@ -862,7 +836,6 @@ async def test_delete_organization_requires_owner_or_platform_admin(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Reject non-owner deletes while allowing a platform administrator without membership."""
-
     # Arrange
     platform_admin, org_admin = users[0], users[1]
     owned_organization = await create_organization(platform_admin)
@@ -896,7 +869,6 @@ async def test_other_organization_user_cannot_delete_solution(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Reject Solution deletion across Organization boundaries."""
-
     # Create isolated organizations owned by different users.
     target_owner, other_owner, _ = users
     target_organization = await create_organization(target_owner)
@@ -939,7 +911,6 @@ async def test_organization_storage_usage_returns_usage_or_unavailable(
     expected_usage: int | None,
 ) -> None:
     """Return storage usage or translate a backend failure."""
-
     # Arrange
     owner = users[0]
     client = clients[0]
@@ -947,7 +918,6 @@ async def test_organization_storage_usage_returns_usage_or_unavailable(
 
     async def storage_usage(_self: s3.S3, bucket: str) -> int:
         """Return usage or raise the configured storage backend failure."""
-
         # Keep the tenant selection and configured outcome observable at the storage boundary.
         assert bucket == f"longlink-{organization.id.hex}"
         if isinstance(usage, Exception):
@@ -972,7 +942,6 @@ async def test_organization_storage_endpoint_allows_members(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Allow storage usage for organization members."""
-
     # Arrange
     owner, regular_member, _ = users
     organization = await create_organization(owner)
@@ -983,7 +952,6 @@ async def test_organization_storage_endpoint_allows_members(
 
     async def storage_usage(_self: s3.S3, bucket: str) -> int:
         """Return the bucket's live usage."""
-
         # Verify member access still selects the requested Organization's bucket.
         assert bucket == f"longlink-{organization.id.hex}"
         return 0
@@ -1003,13 +971,11 @@ async def test_organization_storage_endpoint_rejects_non_members(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Reject storage inspection before constructing a tenant provider."""
-
     # Arrange
     organization = await create_organization(users[0])
 
     def unexpected_provider(*_args: object) -> object:
         """Fail if denied resource inspection constructs a provider."""
-
         raise AssertionError("cross-tenant resource access reached a provider")
 
     monkeypatch.setattr(s3, "S3", unexpected_provider)
@@ -1030,7 +996,6 @@ async def test_organization_database_usage_measures_after_commit_and_releases_tu
     usage: int | Exception,
 ) -> None:
     """Measure the authorized tenant outside its read transaction and close failed tunnels."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -1044,7 +1009,6 @@ async def test_organization_database_usage_measures_after_commit_and_releases_tu
 
     async def measure(_database: postgres.Postgres, organization_id: UUID) -> int:
         """Measure or fail at the external SQL boundary."""
-
         assert organization_id == organization.id
         if isinstance(usage, Exception):
             raise usage
@@ -1053,7 +1017,6 @@ async def test_organization_database_usage_measures_after_commit_and_releases_tu
     @asynccontextmanager
     async def connection(target: Organization, _cluster: Api) -> AsyncGenerator[postgres.Postgres]:
         """Provide the external tunnel while checking the caller released its transaction."""
-
         assert target.id == organization.id
         session = object_session(target)
         assert session is not None
@@ -1086,13 +1049,11 @@ async def test_organization_database_usage_rejects_nonmembers_and_unavailable_st
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Reject foreign and unavailable database inspection without provisioning or repair."""
-
     # Arrange
     organization = await create_organization(users[0])
 
     def unexpected_provider(*_args: object) -> object:
         """Reject any provider construction for denied or unavailable inspection."""
-
         raise AssertionError("database usage reached a provider")
 
     monkeypatch.setattr("src.kubernetes.client.api", unexpected_provider)
@@ -1113,7 +1074,6 @@ async def test_get_organization_invitations_restricts_visibility(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Return pending invitations only to Organization managers."""
-
     # Arrange
     owner, invitee, regular_member = users
     organization = await create_organization(owner)
@@ -1151,7 +1111,6 @@ async def test_list_organizations_returns_stable_page_and_active_total(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Return a stable page while counting all active organizations."""
-
     # Arrange
     owner = users[0]
     organization = await create_organization(owner, name="acme")
@@ -1168,7 +1127,6 @@ async def test_list_organizations_returns_stable_page_and_active_total(
 
 async def test_delete_organization_returns_not_found_for_unknown_identifier(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:
     """Return the organization-specific error for a missing deletion target."""
-
     # Act
     response = await clients[0].delete(f"/api/v1/organizations/{uuid4()}")
 
@@ -1181,7 +1139,6 @@ async def test_get_organization_members_returns_403_for_non_member(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Reject access when the authenticated user is not a member of the org."""
-
     # Arrange
     owner = users[0]
     organization = await create_organization(owner)
@@ -1206,7 +1163,6 @@ async def test_organization_member_creates_organization_invitation(
     caller_role: OrganizationRoles | None,
 ) -> None:
     """Allow owners and maintainers to create pending invitations."""
-
     # Arrange
     owner, _, invitee = users
     organization = await create_organization(owner)
@@ -1236,14 +1192,12 @@ async def test_organization_invitation_reports_email_delivery_failure_and_keeps_
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Tell the inviter when SMTP rejects delivery while keeping the saved invitation resendable."""
-
     # Arrange
     owner, _, invitee = users
     organization = await create_organization(owner)
 
     async def refuse(*_args: object) -> None:
         """Simulate an unreachable SMTP server."""
-
         raise aiosmtplib.SMTPConnectError("Connection refused")
 
     monkeypatch.setattr(mail, "send_mail", refuse)
@@ -1269,7 +1223,6 @@ async def test_organization_invitation_rejects_invalid_payload_without_side_effe
     payload: dict[str, str],
 ) -> None:
     """Reject malformed invitation fields before persisting or delivering an invitation."""
-
     # Arrange
     organization = await create_organization(users[0])
 
@@ -1290,7 +1243,6 @@ async def test_reinviting_email_replaces_pending_organization_role(
     captured_mail: list[tuple[str, str, str, str | None]],
 ) -> None:
     """Keep one invitation while replacing its role on re-invitation."""
-
     # Arrange
     owner, _, invitee = users
     organization = await create_organization(owner)
@@ -1334,7 +1286,6 @@ async def test_organization_maintainer_cannot_replace_pending_owner_invitation(
     captured_mail: list[tuple[str, str, str, str | None]],
 ) -> None:
     """Reject replacing an existing grant above the caller's role with an allowed role."""
-
     # Arrange
     owner, maintainer, invitee = users
     organization = await create_organization(owner)
@@ -1366,7 +1317,6 @@ async def test_organization_owner_revokes_pending_invitation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Allow an Organization owner to revoke one pending invitation."""
-
     # Arrange
     owner, invitee = users[0], users[1]
     organization = await create_organization(owner)
@@ -1388,7 +1338,6 @@ async def test_organization_maintainer_cannot_revoke_invitation_above_their_role
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Reject revocation of a pending grant above the caller's current role."""
-
     # Arrange
     owner, maintainer, invitee = users
     organization = await create_organization(owner)
@@ -1412,7 +1361,6 @@ async def test_organization_member_cannot_revoke_another_organizations_invitatio
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Reject an invitation identifier that belongs to another Organization."""
-
     # Arrange
     first_owner, second_owner, invitee = users
     first_organization = await create_organization(first_owner, name="first")
@@ -1442,7 +1390,6 @@ async def test_create_organization_invitation_rejects_active_member(
     captured_mail: list[tuple[str, str, str, str | None]],
 ) -> None:
     """Reject invitations for users who already have active organization access."""
-
     # Arrange
     owner, member = users[0], users[1]
     organization = await create_organization(owner)
@@ -1467,7 +1414,6 @@ async def test_create_organization_invitation_rejects_role_above_caller(
     captured_mail: list[tuple[str, str, str, str | None]],
 ) -> None:
     """Reject invitations that grant more access than the caller has."""
-
     # Arrange
     owner, maintainer, invitee = users
     organization = await create_organization(owner)
@@ -1491,7 +1437,6 @@ async def test_update_organization_member_changes_role(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Allow organization owners to change member roles."""
-
     # Arrange
     owner, member = users[0], users[1]
     organization = await create_organization(owner)
@@ -1522,7 +1467,6 @@ async def test_update_organization_member_keeps_unchanged_role_without_persisten
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Keep an unchanged member role without rewriting audit fields or requesting projection."""
-
     # Arrange
     owner, member = users[0], users[1]
     organization = await create_organization(owner)
@@ -1556,7 +1500,6 @@ async def test_update_organization_member_returns_not_found_for_non_member(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Return the public missing-member error without synchronizing users."""
-
     # Arrange
     organization = await create_organization(users[0])
 
@@ -1574,7 +1517,6 @@ async def test_update_organization_member_cannot_change_another_organizations_me
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Scope member updates to the organization named in the request."""
-
     # Arrange
     requested_organization = await create_organization(users[0], name="requested")
     other_organization = await create_organization(users[1], name="other")
@@ -1597,7 +1539,6 @@ async def test_update_organization_member_rejects_demoting_last_owner(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Keep an organization owner when it has no other owners."""
-
     # Arrange
     owner = users[0]
     organization = await create_organization(owner)
@@ -1617,7 +1558,6 @@ async def test_update_organization_member_allows_demoting_owner_when_another_rem
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Permit owner demotion when another owner keeps the organization accessible."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -1641,7 +1581,6 @@ async def test_update_organization_member_rejects_owner_escalation_from_admin(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Reject owner grants from organization admins."""
-
     # Arrange
     owner, admin, member = users
     organization = await create_organization(owner)
@@ -1667,7 +1606,6 @@ async def test_update_organization_member_returns_403_for_regular_member(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], caller_role: OrganizationRoles
 ) -> None:
     """Reject member role changes without changing membership audit fields or queueing sync."""
-
     # Arrange
     owner, regular_member, target_member = users[0], users[1], users[2]
     organization = await create_organization(owner)
@@ -1719,7 +1657,6 @@ async def test_create_organization_invitation_returns_403_without_maintainer_acc
     expected_detail: str,
 ) -> None:
     """Reject invitation creation without organization maintenance permissions."""
-
     # Arrange
     owner, caller, invitee = users
     organization = await create_organization(owner)
@@ -1742,7 +1679,6 @@ async def test_create_organization_invitation_returns_403_without_maintainer_acc
 @pytest.mark.no_db
 async def test_get_organization_members_rejects_anonymous_without_membership_lookup(client: AsyncClient) -> None:
     """Reject unauthenticated organization reads before membership checks."""
-
     # Act
     response = await client.get(f"/api/v1/organizations/{uuid4()}/members")
 
@@ -1755,7 +1691,6 @@ async def test_deleted_organization_returns_forbidden_to_former_owner(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Hide tombstoned organizations behind access checks instead of not-found."""
-
     # Arrange
     organization = await create_organization(users[0])
     delete_response = await clients[0].delete(f"/api/v1/organizations/{organization.id}")
@@ -1780,7 +1715,6 @@ async def test_deleted_organization_returns_forbidden_to_former_owner(
 
 async def test_create_organization_accepts_long_display_name(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:
     """Accept display names beyond the former slug length limit."""
-
     # Arrange
     await create_compute()
 

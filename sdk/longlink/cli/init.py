@@ -35,7 +35,6 @@ def init_command(
         Add CI/CD provider files. Currently supported: github.
 
     """
-
     # Prompt only when the caller did not supply a target directory.
     if folder is None:
         folder = input("Enter folder name [.]: ") or "."
@@ -83,7 +82,7 @@ def init_command(
             while not ancestor.exists():
                 ancestor = ancestor.parent
             repository = subprocess.run(
-                [git, "rev-parse", "--git-dir"], cwd=ancestor, capture_output=True, text=True, env=os.environ | {"LC_ALL": "C"}
+                [git, "rev-parse", "--git-dir"], cwd=ancestor, capture_output=True, text=True, check=False, env=os.environ | {"LC_ALL": "C"}
             )
             if repository.returncode and repository.stderr.startswith("fatal: not a git repository (or any"):
                 target.mkdir(parents=True, exist_ok=True)

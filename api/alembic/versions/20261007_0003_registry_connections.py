@@ -11,7 +11,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Create encrypted registry connections and nullable existing-release references."""
-
     # Keep existing public deployments unchanged.
     op.create_table(
         "registry_connections",
@@ -38,7 +37,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Remove registry references before dropping their encrypted connection records."""
-
     # Restore the public-only release schema.
     with op.batch_alter_table("revisions") as batch:
         batch.drop_constraint("revision_registry_connection", type_="foreignkey")

@@ -20,7 +20,6 @@ LOCAL_ORIGIN = "http://localhost:15000"
 
 def missing_envs(metadata: LongLinkMetadata, envs: Mapping[str, str]) -> list[str]:
     """Return sorted image-required environment names missing from submitted values."""
-
     # Platform-reserved requirements cannot be supplied by users and remain unsatisfied.
     return sorted(
         item.name
@@ -39,23 +38,22 @@ async def registry_json(
     auth: httpx2.BasicAuth | None = None,
 ) -> tuple[object, httpx2.Headers] | None:
     """Fetch a successful, bounded JSON registry response with its headers."""
-
     # GHCR blobs may redirect only to the fixed GitHub CDN, without the registry token.
     async with client.stream("GET", url, headers=headers, params=params, auth=auth, follow_redirects=False) as response:
-        if ghcr_blob and response.status_code in (302, 307):
+        if ghcr_blob and response.status_code in {302, 307}:
             destination = httpx2.URL(response.headers.get("Location", ""))
             if (
                 # Redirects must retain the fixed CDN's HTTPS authority.
                 destination.scheme == "https"
                 and destination.host == "pkg-containers.githubusercontent.com"
                 # Only the fixed HTTPS CDN origin may receive a redirected blob request.
-                and destination.port in (None, 443)
+                and destination.port in {None, 443}
                 and not destination.userinfo
                 and not destination.fragment
             ):
                 return await registry_json(client, str(destination))
             return None
-        if response.status_code in (401, 403):
+        if response.status_code in {401, 403}:
             raise HTTPException(status_code=403, detail="Registry denied image access. Check package permissions and registry credentials.")
 
         # Non-success registry responses cannot supply image metadata.
@@ -84,7 +82,6 @@ async def registry_json(
 
 async def required_metadata(image: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata:
     """Fetch image metadata or raise the stable missing-image response."""
-
     # Keep registry inspection and transport cleanup within one client lifetime.
     async with httpx2.AsyncClient(follow_redirects=False, timeout=5.0, trust_env=False) as client:
         # Bound the whole lookup as well as individual network reads.
@@ -104,7 +101,6 @@ async def required_metadata(image: Image, connection: RegistryConnection | None 
 
 async def inspect(client: httpx2.AsyncClient, image: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata | None:
     """Resolve one manifest or linux/amd64 index child and inspect its configuration."""
-
     # Only the image's supported registry origin may receive requests or credentials.
     base = {"ghcr.io": GHCR_ORIGIN, "localhost:15000": LOCAL_ORIGIN}.get(image.registry)
     if base is None:

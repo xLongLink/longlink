@@ -42,13 +42,11 @@ class Env(BaseSettings):
     @property
     def stripe_enabled(self) -> bool:
         """Enable Stripe only when both credentials are configured."""
-
         return bool(self.STRIPE_SECRET_KEY and self.STRIPE_WEBHOOK_SECRET)
 
     @model_validator(mode="after")
     def validate_authentication(self) -> Self:
         """Validate authentication email-delivery configuration."""
-
         # Only loopback browser origins may use plaintext HTTP, independently of deployment mode.
         public = HttpUrl(self.PUBLIC_URL)
         if public.scheme != "https" and public.host not in {"localhost", "127.0.0.1", "[::1]"}:

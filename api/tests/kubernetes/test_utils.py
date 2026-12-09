@@ -1,8 +1,10 @@
 import pytest
 from kr8s import NotFoundError
-from typing import cast
-from kr8s.asyncio.objects import APIObject
+from typing import TYPE_CHECKING, cast
 from src.kubernetes.utils import apply
+
+if TYPE_CHECKING:
+    from kr8s.asyncio.objects import APIObject
 
 pytestmark = pytest.mark.no_db
 
@@ -18,29 +20,28 @@ async def test_apply_creates_missing_resources_and_repairs_existing_ones(
     exists: bool, expected_calls: list[tuple[str, object | None]]
 ) -> None:
     """Create absent resources and patch existing resources with their desired manifest."""
-
     # Arrange
     calls: list[tuple[str, object | None]] = []
 
     class Resource:
         """Record Kubernetes resource mutation requests."""
 
-        raw = {"metadata": {"name": "dashboard"}}
+        def __init__(self) -> None:
+            """Initialize the desired resource manifest."""
+            self.raw = {"metadata": {"name": "dashboard"}}
 
         async def create(self) -> None:
             """Record resource creation."""
-
             calls.append(("create", None))
 
         async def patch(self, manifest: object) -> None:
             """Record a drift-repair manifest."""
-
             calls.append(("patch", manifest))
             if not exists:
                 raise NotFoundError("Resource missing")
 
     # Act
-    await apply(cast(APIObject, Resource()))
+    await apply(cast("APIObject", Resource()))
 
     # Assert
     assert calls == expected_calls

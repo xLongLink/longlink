@@ -10,7 +10,6 @@ CACHEABLE_RESPONSE_STATUSES = frozenset((200, 206, 304))
 
 def accepts_gzip(value: str) -> bool:
     """Return whether an Accept-Encoding value permits gzip."""
-
     gzip_quality: float | None = None
     wildcard_quality = 0.0
 
@@ -52,12 +51,10 @@ class FrontendMiddleware:
 
     def __init__(self, app: ASGIApp) -> None:
         """Prepare identity and gzip response paths for one application."""
-
         self.app = app
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         """Compress eligible responses and adjust their cache headers."""
-
         # Pass non-HTTP scopes through without response policy changes.
         if scope["type"] != "http":
             await self.app(scope, receive, send)
@@ -70,7 +67,6 @@ class FrontendMiddleware:
 
         async def send_with_headers(message: Message) -> None:
             """Apply representation and cache headers before the response starts."""
-
             # Body messages do not carry response headers.
             if message["type"] != "http.response.start":
                 await send(message)

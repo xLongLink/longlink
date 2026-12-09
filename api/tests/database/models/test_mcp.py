@@ -10,7 +10,6 @@ from src.database.models.users import User
 
 async def test_mcp_token_hash_cannot_identify_two_grants(users: tuple[User, User, User]) -> None:
     """Keep credential lookup unambiguous at the database boundary."""
-
     # Arrange
     owner, _, _ = users
     organization = await create_organization(owner)

@@ -7,7 +7,6 @@ from src.database.models.registries import RegistryConnection
 
 async def test_registry_credential_is_encrypted_and_excluded_from_repr(users: tuple[User, User, User]) -> None:
     """Keep provider tokens private both at rest and in diagnostic representations."""
-
     # Arrange
     owner, _, _ = users
     organization = await create_organization(owner)

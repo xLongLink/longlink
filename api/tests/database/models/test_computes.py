@@ -6,7 +6,6 @@ from src.database.models.computes import ComputeRegistry
 
 async def test_compute_credentials_are_encrypted_at_rest() -> None:
     """Keep cluster and storage credentials out of raw database records."""
-
     # Arrange
     compute = await create_compute()
 

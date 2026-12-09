@@ -60,7 +60,6 @@ DOCKER_CONTEXT_IGNORE_RULES = ("Dockerfile", ".dockerignore")
 
 def _inspect(root: Path, script: str, arguments: Sequence[str]) -> bytes:
     """Run an SDK inspector with isolated imports and a separate metadata file."""
-
     # Let the child own Solution imports and discard its metadata after reading it.
     with tempfile.TemporaryDirectory(prefix=f"longlink-{script}-") as directory:
         result_path = Path(directory) / "result.json"
@@ -73,7 +72,6 @@ def _inspect(root: Path, script: str, arguments: Sequence[str]) -> bytes:
 
 def read_env_spec(root: Path, pyproject_data: Mapping[str, object]) -> list[metadata.EnvironmentMetadata]:
     """Parse the configured Solution environment model."""
-
     # Require the project configuration that selects the environment model.
     tool_data = pyproject_data.get("tool")
     longlink_data = tool_data.get("longlink") if isinstance(tool_data, dict) else None
@@ -111,7 +109,6 @@ def read_env_spec(root: Path, pyproject_data: Mapping[str, object]) -> list[meta
 
 def read_permission_spec(root: Path) -> permissions.Catalog:
     """Require reproducible permission metadata from isolated Solution imports."""
-
     # Inspect twice in fresh processes so import state cannot hide nondeterministic declarations.
     catalogs: list[permissions.Catalog] = []
     for _ in range(2):
@@ -131,7 +128,6 @@ def read_permission_spec(root: Path) -> permissions.Catalog:
 
 def read_pyproject(root: Path) -> dict[str, object]:
     """Read and parse the Solution `pyproject.toml`."""
-
     # Resolve and require the project file before parsing metadata.
     pyproject = root / "pyproject.toml"
     if not pyproject.is_file():
@@ -146,7 +142,6 @@ def read_pyproject(root: Path) -> dict[str, object]:
 
 def read_project_metadata(pyproject_data: Mapping[str, object]) -> tuple[str, str]:
     """Validate the Solution name, version, and optional description."""
-
     # Require the image metadata before creating any build artifacts.
     project_data = pyproject_data.get("project")
     if not isinstance(project_data, dict):
@@ -168,14 +163,12 @@ def read_project_metadata(pyproject_data: Mapping[str, object]) -> tuple[str, st
 
 def normalize_package_name(name: str) -> str:
     """Normalize package names consistently across requirements and UV sources."""
-
     # Treat runs of dots, underscores, and hyphens as the same package-name separator.
     return re.sub(r"[-_.]+", "-", name).lower()
 
 
 def _discover_dependency_names(pyproject_data: Mapping[str, object]) -> set[str]:
     """Collect normalized dependency names from all supported requirement sections."""
-
     # Collect declared dependencies conservatively across optional extras and dependency groups.
     project_data = pyproject_data.get("project")
     dependencies = project_data.get("dependencies", []) if isinstance(project_data, dict) else []
@@ -217,7 +210,6 @@ def _discover_dependency_names(pyproject_data: Mapping[str, object]) -> set[str]
 
 def _validate_metadata_target(path: Path, workspace_root: Path, label: str) -> None:
     """Keep metadata targets inside the workspace and outside ignored paths."""
-
     # Prevent metadata copying from following links outside the approved workspace.
     target = path.resolve()
     if not target.is_relative_to(workspace_root):
@@ -231,7 +223,6 @@ def _validate_metadata_target(path: Path, workspace_root: Path, label: str) -> N
 
 def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tuple[Path, list[Path], list[Path]]:
     """Resolve the workspace root, local source directories, and required project manifests."""
-
     # Require an explicit UV workspace before expanding the build context beyond the Solution root.
     root = root.resolve()
     workspace_root = root
@@ -426,7 +417,6 @@ def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tu
 
 def validate_lockfile(lockfile: Path, workspace_root: Path) -> None:
     """Require a safe lockfile at each operation boundary that relies on it."""
-
     # Require the actual file before following its resolved target.
     if not lockfile.is_file():
         raise errors.Error(f"Lockfile not found: {lockfile}")
@@ -435,7 +425,6 @@ def validate_lockfile(lockfile: Path, workspace_root: Path) -> None:
 
 def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[str, object], version: str) -> None:
     """Create Docker build artifacts from validated Solution metadata."""
-
     # Resolve build paths using the project metadata prepared by the command.
     tool_data = pyproject_data.get("tool")
     longlink_data = tool_data.get("longlink") if isinstance(tool_data, dict) else None
@@ -466,7 +455,7 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
         sdk_version = "0.0.0"
 
     # Render standard OCI metadata and LongLink-specific runtime metadata.
-    project_data = cast(Mapping[str, object], pyproject_data["project"])
+    project_data = cast("Mapping[str, object]", pyproject_data["project"])
     project_description = project_data.get("description")
     labels = [f"LABEL org.opencontainers.image.version={json.dumps(version)}"]
     if project_description is not None:
@@ -489,7 +478,6 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
 
     def ignore_context_paths(directory: str, contents: list[str]) -> set[str]:
         """Return ignored paths and unsafe or ignored symlinks."""
-
         # Apply the same fixed exclusion policy to copied names and resolved link targets.
         ignored = ignore_patterns(directory, contents)
         if Path(directory) == source_root:
@@ -578,7 +566,6 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
 
 def resolve_image_tag(solution_name: str, version: str, registry: str | None = None) -> str:
     """Return the Docker image tag for a Solution name, version, and optional registry."""
-
     image_name = solution_name.strip().lower().replace(" ", "-").replace("_", "-")
     registry_prefix = (registry or "").strip().rstrip("/")
 
@@ -630,7 +617,6 @@ def build_command(
         Also tag the built image as latest.
 
     """
-
     # Validate the project and Docker prerequisites before copying source files.
     root = Path.cwd().resolve()
     pyproject_data = read_pyproject(root)

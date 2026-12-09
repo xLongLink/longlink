@@ -11,13 +11,11 @@ from src.database.models.users import User
 
 def signed_token(claims: Mapping[str, object]) -> str:
     """Sign controlled test claims with the configured session key and algorithm."""
-
     return jwt.encode(dict(claims), token.env.SESSION_KEY, algorithm=token.JWT_ALGORITHM)
 
 
 def expired_token(claims: dict[str, str]) -> str:
     """Encode expired test credentials without repeating the expiry construction."""
-
     # Expire the credential one second before the validating clock reads it.
     return signed_token({**claims, "exp": datetime.now(UTC) - timedelta(seconds=1)})
 
@@ -34,7 +32,6 @@ def test_token_claims_reject_wrong_audience(
     create_token: Callable[[User], str], read_claims: Callable[[str], str | tuple[UUID, str]], password_hash: str
 ) -> None:
     """Keep registration, browser session, and password-reset credentials separate."""
-
     # Arrange
     user = User(email="member@example.com", password=password_hash)
     encoded = create_token(user)
@@ -47,7 +44,6 @@ def test_token_claims_reject_wrong_audience(
 @pytest.mark.no_db
 async def test_password_reset_user_rejects_registration_token_audience() -> None:
     """Keep recovery credentials separate from registration proof."""
-
     # Arrange
     registration = token.create_registration_token("member@example.com")
 
@@ -60,7 +56,6 @@ async def test_password_reset_user_rejects_registration_token_audience() -> None
 @pytest.mark.no_db
 def test_auth_token_claims_reject_malformed_user_identity() -> None:
     """Reject browser credentials whose subject is not a UUID."""
-
     # Arrange
     invalid_token = signed_token({"sub": "not-a-uuid", "password_fingerprint": "fingerprint", "aud": token.AUTH_AUDIENCE})
 
@@ -84,7 +79,6 @@ EXPIRED_TOKEN_CLAIMS = [
 @pytest.mark.parametrize(("claims", "function"), EXPIRED_TOKEN_CLAIMS)
 def test_token_claims_reject_expired_token(claims: dict[str, str], function: Callable[[str], str | tuple[UUID, str]]) -> None:
     """Reject expired registration and browser credentials."""
-
     # Arrange
     encoded = expired_token(claims)
 
@@ -96,7 +90,6 @@ def test_token_claims_reject_expired_token(claims: dict[str, str], function: Cal
 @pytest.mark.no_db
 def test_oauth_state_claims_rejects_cross_provider_token() -> None:
     """Reject OAuth browser credentials reused on another provider."""
-
     # Arrange
     credential = token.create_oauth_state_token("google", "expected-state", "pkce-verifier")
 
@@ -108,7 +101,6 @@ def test_oauth_state_claims_rejects_cross_provider_token() -> None:
 @pytest.mark.no_db
 def test_oauth_state_claims_reject_expired_token() -> None:
     """Reject expired OAuth browser credentials before exchanging an authorization code."""
-
     # Arrange
     encoded = expired_token(
         {"provider": "google", "state": "expected-state", "verifier": "pkce-verifier", "aud": token.OAUTH_STATE_AUDIENCE}
@@ -141,7 +133,6 @@ def test_oauth_state_claims_reject_expired_token() -> None:
 )
 def test_token_claims_reject_missing_required_fields(claims: dict[str, str], function: Callable[[str], object], message: str) -> None:
     """Reject signed credentials that omit their required identity claims."""
-
     # Arrange
     encoded = signed_token(claims)
 
@@ -154,7 +145,6 @@ def test_token_claims_reject_missing_required_fields(claims: dict[str, str], fun
 @pytest.mark.parametrize("email", ["", 123, ["member@example.com"], "not-an-email", None])
 def test_registration_claims_reject_invalid_signed_email(email: object) -> None:
     """Translate invalid signed email claims into the authentication error contract."""
-
     # Arrange
     encoded = signed_token({"email": email, "aud": token.REGISTRATION_AUDIENCE})
 
@@ -166,7 +156,6 @@ def test_registration_claims_reject_invalid_signed_email(email: object) -> None:
 @pytest.mark.no_db
 def test_registration_claims_normalize_valid_signed_email() -> None:
     """Return the canonical identity rather than the unvalidated signed text."""
-
     # Arrange
     encoded = signed_token({"email": "  Member@EXAMPLE.COM  ", "aud": token.REGISTRATION_AUDIENCE})
 
@@ -207,7 +196,6 @@ async def test_password_reset_user_rejects_invalid_claims(
     claims: dict[str, str], encode: Callable[[dict[str, str]], str], message: str | None
 ) -> None:
     """Reject invalid recovery credentials before loading an account."""
-
     # Arrange
     encoded = encode(claims)
 
@@ -219,7 +207,6 @@ async def test_password_reset_user_rejects_invalid_claims(
 
 async def test_password_reset_user_rejects_missing_account(password_hash: str) -> None:
     """Reject password-reset credentials whose account is no longer active."""
-
     # Arrange
     user = User(email="missing@example.com", password=password_hash)
     encoded = token.create_password_reset_token(user)
@@ -232,7 +219,6 @@ async def test_password_reset_user_rejects_missing_account(password_hash: str) -
 
 async def test_credential_user_rejects_deleted_account_with_matching_fingerprint(users: tuple[User, User, User]) -> None:
     """Reject deleted accounts even when their credential fingerprint still matches."""
-
     # Arrange
     _administrator, active_user, deleted_user = users
     async with session_scope() as session:

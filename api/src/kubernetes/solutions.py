@@ -17,10 +17,9 @@ KnativeServiceResource = new_class("Service", "serving.knative.dev/v1", asyncio=
 
 async def _has_active_pods(api: Api, namespace: str, selector: dict[str, str]) -> bool:
     """Return whether matching Pods still need to terminate before cleanup proceeds."""
-
     # Missing or non-terminal phases still block schema and credential cleanup.
     async for candidate in Pod.list(api=api, namespace=namespace, label_selector=selector):
-        pod = cast(Pod, candidate)
+        pod = cast("Pod", candidate)
         if pod.raw.get("status", {}).get("phase") not in {"Succeeded", "Failed"}:
             return True
     return False
@@ -28,7 +27,6 @@ async def _has_active_pods(api: Api, namespace: str, selector: dict[str, str]) -
 
 async def _delete_resources(resources: AsyncIterator[APIObject]) -> bool:
     """Delete listed resources that Kubernetes is not already terminating."""
-
     remaining = False
 
     # Deletion is asynchronous; any observed resource requires another poll.
@@ -41,7 +39,6 @@ async def _delete_resources(resources: AsyncIterator[APIObject]) -> bool:
 
 async def _wait_for_job_condition(job: Job, wanted: set[str]) -> set[str]:
     """Poll one Job until Kubernetes reports a wanted condition as true."""
-
     # Poll with refresh so a dropped watch stream cannot fail the operation.
     while True:
         try:
@@ -69,10 +66,9 @@ async def _wait_for_job_condition(job: Job, wanted: set[str]) -> set[str]:
 
 async def _stop_migrations(api: Api, namespace: str, solution_id: UUID, resume_job: str | None) -> None:
     """Suspend conflicting migrations and wait until their Pods stop using the schema."""
-
     # Preserve terminal Jobs for diagnostics and the current Job for interrupted retries.
     async for candidate in Job.list(api=api, namespace=namespace, label_selector={SOLUTION_ID_LABEL: str(solution_id)}):
-        job = cast(Job, candidate)
+        job = cast("Job", candidate)
         if job.name == resume_job:
             continue
 
@@ -96,7 +92,6 @@ async def _stop_migrations(api: Api, namespace: str, solution_id: UUID, resume_j
 
 async def _wait_for_rollout(deployed: APIObject) -> None:
     """Wait for the current Knative revision, surfacing explicit rollout failures."""
-
     # Poll status without repeatedly applying the same Solution revision.
     while True:
         try:
@@ -162,7 +157,6 @@ async def apply(
     registry_connection_id: UUID | None = None,
 ) -> None:
     """Deploy one Solution and wait for its rollout."""
-
     # Render workload resources before the first cluster mutation.
     if cpu_millicores < 100:
         raise ValueError("Application CPU limit cannot be lower than its request")
@@ -212,7 +206,6 @@ async def apply(
 
 async def delete(api: "Api", organization_id: UUID, solution_id: UUID) -> None:
     """Delete one Solution and wait until its Pods have terminated."""
-
     # Recheck only Kubernetes state while resources and Pods terminate.
     compute_namespace = namespace.compute(organization_id)
     namespace_resource = Namespace(compute_namespace, api=api)
@@ -226,7 +219,7 @@ async def delete(api: "Api", organization_id: UUID, solution_id: UUID) -> None:
             Secret.list(api=api, namespace=compute_namespace, label_selector={SOLUTION_ID_LABEL: str(solution_id)}),
         ):
             # Any remaining kind requires another cleanup pass.
-            if await _delete_resources(cast(AsyncIterator[APIObject], resources)):
+            if await _delete_resources(cast("AsyncIterator[APIObject]", resources)):
                 remaining = True
 
         # Provider cleanup must not race a remaining Pod that can still use runtime credentials.
@@ -237,13 +230,12 @@ async def delete(api: "Api", organization_id: UUID, solution_id: UUID) -> None:
 
 async def logs(api: "Api", organization_id: UUID, solution_id: UUID) -> list[str]:
     """Return recent logs for one managed Solution Pod."""
-
     # Scope the Solution Pod lookup to its Organization Namespace.
     try:
         compute_namespace = namespace.compute(organization_id)
         migration_pod: Pod | None = None
         async for candidate in Pod.list(api=api, namespace=compute_namespace, label_selector={SOLUTION_ID_LABEL: str(solution_id)}):
-            pod = cast(Pod, candidate)
+            pod = cast("Pod", candidate)
             phase = pod.raw.get("status", {}).get("phase")
 
             # Prefer a live application Pod over migration diagnostics.

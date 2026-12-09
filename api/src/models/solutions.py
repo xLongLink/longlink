@@ -11,7 +11,6 @@ from src.models.resources import OrganizationIdentity, OrganizationSolutionSumma
 
 def validate_environment_variables(envs: dict[str, str]) -> dict[str, str]:
     """Validate solution environment names, ownership, and bounded value sizes."""
-
     # Limit the number of environment values accepted per solution.
     if len(envs) > 100:
         raise ValueError("Solution environment contains too many variables")
@@ -60,7 +59,6 @@ class SolutionPatch(BaseModel):
     @classmethod
     def validate_patch(cls, envs: dict[str, str | None]) -> dict[str, str | None]:
         """Validate names and supplied values, including removal names."""
-
         validate_environment_variables({name: value or "" for name, value in envs.items()})
         return envs
 

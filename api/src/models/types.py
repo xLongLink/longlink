@@ -18,7 +18,6 @@ class Image(str):
 
     def __new__(cls, image: str) -> Self:
         """Parse and validate one fully-qualified OCI image reference."""
-
         # Preserve already-validated values across API and service boundaries.
         if isinstance(image, cls):
             return image
@@ -81,5 +80,4 @@ class Image(str):
     @classmethod
     def __get_pydantic_core_schema__(cls, _source_type: object, _handler: GetCoreSchemaHandler) -> CoreSchema:
         """Expose the image as a validated string in Pydantic and OpenAPI schemas."""
-
         return core_schema.no_info_after_validator_function(cls, core_schema.str_schema(), serialization=core_schema.to_string_ser_schema())

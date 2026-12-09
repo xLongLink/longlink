@@ -30,7 +30,30 @@ skip-magic-trailing-comma = true
 
 [tool.ruff.lint]
 preview = true
-select = ["I", "ANN401", "B006", "E302", "E305", "DTZ", "PGH003", "RUF100", "S324", "S506"]
+select = ["ALL"]
+ignore = [
+    # Ruff format owns comma placement; use its compatible docstring conventions.
+    "COM812", "D203", "D213",
+    # Keep concise docstrings without module boilerplate or repeated type information.
+    "CPY001", "D100", "D104", "DOC201", "DOC402", "DOC501",
+    # Inline exception messages and explicit response schemas are project conventions.
+    "EM101", "EM102", "TRY003", "TRY301", "FAST001",
+    # Namespace packages, router assembly, and async contracts are intentional.
+    "INP001", "RUF029", "RUF067", "PLR6301",
+    # Prefer readable literals and cohesive functions over metric-driven extractions.
+    "PLR2004", "C901", "PLR0911", "PLR0912", "PLR0913", "PLR0914",
+    "PLR0915", "PLR0916", "PLR0917", "PLR1702", "PLW0717",
+    # Keep named lifecycle resources and stable rule-code configuration syntax.
+    "RUF070", "RUF105", "RUF201",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Pytest injects named parameters; assertions and internal observations are test oracles.
+"tests/**" = ["S101", "FBT001", "FBT002", "SLF001"]
+# Executable asset examples intentionally print their results.
+"src/assets/**" = ["T201"]
+# FastAPI closes the yielded file after the streaming response lifecycle.
+"src/routes/tasks.py" = ["ASYNC119"]
 
 [tool.ruff.lint.isort]
 no-sections = true

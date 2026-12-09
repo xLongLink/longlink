@@ -11,7 +11,6 @@ pytestmark = pytest.mark.no_db
 @pytest.mark.parametrize("value", [None, "credential", {"password": "secret", "options": [True, 3]}])
 def test_credentials_round_trip_without_plaintext(dialect: Dialect, value: JsonValue) -> None:
     """Keep credential encoding portable across development and production databases."""
-
     # Arrange
     column = EncryptedType("test-encryption-key")
 
@@ -21,4 +20,4 @@ def test_credentials_round_trip_without_plaintext(dialect: Dialect, value: JsonV
 
     # Assert
     assert restored == value
-    assert stored is None or "credential" not in stored and "secret" not in stored
+    assert stored is None or ("credential" not in stored and "secret" not in stored)

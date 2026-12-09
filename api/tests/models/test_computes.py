@@ -19,7 +19,6 @@ pytestmark = pytest.mark.no_db
 )
 def test_compute_registry_create_rejects_non_origin_gateway_url(gateway_url: str) -> None:
     """Reject Compute gateway endpoints that are not bare HTTPS origins."""
-
     # Act and assert
     with pytest.raises(ValidationError, match="Endpoint must be an HTTPS origin"):
         ComputeRegistryCreate.model_validate(
@@ -39,7 +38,6 @@ def test_compute_registry_create_rejects_non_origin_gateway_url(gateway_url: str
 
 def test_compute_registry_create_parses_yaml_kubeconfig() -> None:
     """Accept YAML kubeconfigs and persist their JSON-compatible mapping."""
-
     # Act
     payload = ComputeRegistryCreate.model_validate(
         {
@@ -97,7 +95,6 @@ def test_compute_registry_create_parses_yaml_kubeconfig() -> None:
 )
 def test_compute_registry_create_rejects_invalid_kubeconfigs(kubeconfig: object, message: str) -> None:
     """Reject kubeconfigs outside the persisted JSON mapping boundary."""
-
     # Act and assert
     with pytest.raises(ValidationError, match=message):
         ComputeRegistryCreate.model_validate(
@@ -115,7 +112,6 @@ def test_compute_registry_create_rejects_invalid_kubeconfigs(kubeconfig: object,
 @pytest.mark.parametrize("reference", [pytest.param([], id="list"), pytest.param({}, id="mapping")])
 def test_compute_registry_create_rejects_non_string_context_references(field: str, reference: object) -> None:
     """Report malformed context references as validation errors rather than type errors."""
-
     # Arrange
     context: dict[str, object] = {"cluster": "cluster", "user": "user"}
     context[field] = reference

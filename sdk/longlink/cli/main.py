@@ -23,7 +23,6 @@ app.command(documentation)
 
 def main(tokens: Sequence[str] | None = None) -> None:
     """Run the CLI and render expected command failures at a single boundary."""
-
     # Keep framework parsing errors separate from expected command and prompt failures.
     try:
         app(tokens, result_action="return_value")

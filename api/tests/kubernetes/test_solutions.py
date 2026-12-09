@@ -15,12 +15,10 @@ COMPUTE_NAMESPACE = "longlink-compute-00000000000040008000000000000002"
 @pytest.fixture
 def listed_jobs(monkeypatch: pytest.MonkeyPatch) -> list[solutions.Job]:
     """Supply real migration Jobs at the Kubernetes listing boundary."""
-
     jobs: list[solutions.Job] = []
 
     async def list_jobs(**_kwargs: object) -> AsyncIterator[solutions.Job]:
         """Yield existing Jobs without contacting Kubernetes."""
-
         for job in jobs:
             yield job
 
@@ -31,12 +29,10 @@ def listed_jobs(monkeypatch: pytest.MonkeyPatch) -> list[solutions.Job]:
 @pytest.fixture
 def listed_pods(monkeypatch: pytest.MonkeyPatch) -> list[solutions.Pod]:
     """Supply real Pod observations at the Kubernetes listing boundary."""
-
     pods: list[solutions.Pod] = []
 
     async def list_pods(**_kwargs: object) -> AsyncIterator[solutions.Pod]:
         """Yield the Pods selected by the test without contacting Kubernetes."""
-
         for pod in pods:
             yield pod
 
@@ -46,7 +42,6 @@ def listed_pods(monkeypatch: pytest.MonkeyPatch) -> list[solutions.Pod]:
 
 def test_solution_template_constrains_workloads() -> None:
     """Constrain Solution and migration architecture and temporary filesystems."""
-
     # Arrange
     migration, deployment = templates.readyml_list(
         files("src").joinpath(".static", "kubernetes", "solution.yml"),
@@ -108,18 +103,15 @@ def test_solution_template_constrains_workloads() -> None:
 @pytest.mark.usefixtures("listed_jobs")
 async def test_solution_apply_stops_after_failed_migration_job(monkeypatch: pytest.MonkeyPatch) -> None:
     """Reject a failed migration even when Kubernetes also reports completion."""
-
     # Arrange
     applied: list[str] = []
 
     async def refresh(job: solutions.Job) -> None:
         """Supply the failed status returned by Kubernetes."""
-
         job.raw["status"] = {"conditions": [{"type": "Complete", "status": "True"}, {"type": "Failed", "status": "True"}]}
 
     async def apply(resource: solutions.APIObject) -> None:
         """Record the resources accepted by Kubernetes."""
-
         applied.append(str(resource.raw.get("kind", "Secret")))
 
     monkeypatch.setattr(solutions.Job, "refresh", refresh)
@@ -148,7 +140,6 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
     monkeypatch: pytest.MonkeyPatch, listed_jobs: list[solutions.Job], migrate: bool, cpu_millicores: int
 ) -> None:
     """Stop interrupted migrations, isolate secrets, and skip migrations on rollback."""
-
     # Arrange
     applied: list[str] = []
     pod_templates: list[dict[str, object]] = []
@@ -159,14 +150,12 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
 
     async def patch(job: solutions.Job, patch: dict[str, object]) -> None:
         """Suspend the old migration before applying any new workload."""
-
         assert job is interrupted
         assert patch == {"spec": {"suspend": True}}
         applied.append("suspend")
 
     async def refresh_job(job: solutions.Job) -> None:
         """Acknowledge suspension or completion of the selected migration Job."""
-
         if job is interrupted:
             applied.append("suspended")
             job.raw["status"] = {"conditions": [{"type": "Suspended", "status": "True"}]}
@@ -176,7 +165,6 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
 
     async def refresh_service(service: solutions.APIObject) -> None:
         """Supply ready controller status for the committed manifest."""
-
         service.metadata["generation"] = 1
         service.raw["status"] = {
             "observedGeneration": 1,
@@ -187,7 +175,6 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
 
     async def apply(resource: solutions.APIObject) -> None:
         """Record the resources accepted by Kubernetes."""
-
         applied.append(str(resource.raw.get("kind", "Secret")))
         if resource.raw.get("apiVersion") == "serving.knative.dev/v1":
             spec = resource.raw["spec"]
@@ -231,7 +218,6 @@ async def test_solution_apply_reports_quota_admission_failure(monkeypatch: pytes
     # Arrange
     async def refresh(resource: solutions.APIObject) -> None:
         """Supply the quota admission failure returned by Kubernetes."""
-
         resource.metadata["generation"] = 1
         resource.raw["status"] = {
             "conditions": [{"type": "Ready", "status": "False", "reason": "RevisionFailed", "message": "exceeded quota: solution Pods"}]
@@ -267,7 +253,6 @@ async def test_solution_apply_reports_disappeared_deployment(monkeypatch: pytest
     # Arrange
     async def refresh(_resource: solutions.APIObject) -> None:
         """Report that the Knative Service disappeared before rollout completed."""
-
         raise solutions.NotFoundError("Knative Service missing")
 
     async def apply(_resource: solutions.APIObject) -> None:
@@ -294,7 +279,6 @@ async def test_solution_apply_reports_disappeared_deployment(monkeypatch: pytest
 @pytest.mark.usefixtures("listed_jobs")
 async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeypatch: pytest.MonkeyPatch) -> None:
     """Retry rollout polling until Knative reports the current revision ready."""
-
     # Arrange
     sleeps: list[float] = []
 
@@ -322,7 +306,6 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
 
     async def refresh(resource: solutions.APIObject) -> None:
         """Supply missing status, an old ready revision, then the current revision."""
-
         resource.metadata["generation"] = 1
         resource.raw.update(next(rollout_states))
 
@@ -335,7 +318,6 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
         @staticmethod
         async def sleep(delay: float) -> None:
             """Record polling without delaying the test."""
-
             sleeps.append(delay)
 
     monkeypatch.setattr(solutions.KnativeServiceResource, "refresh", refresh)
@@ -392,7 +374,6 @@ async def test_solution_logs_returns_pod_output(
     expected: list[str],
 ) -> None:
     """Return recent Pod output with the component-specific log options and context."""
-
     # Arrange
     client = kubernetes_client()
     pod = solutions.Pod(
@@ -402,7 +383,6 @@ async def test_solution_logs_returns_pod_output(
 
     async def logs(_pod: solutions.Pod, **kwargs: object) -> AsyncIterator[str]:
         """Verify the exact log options before yielding the configured output."""
-
         assert kwargs == log_kwargs
         yield line
 
@@ -417,7 +397,6 @@ async def test_solution_logs_returns_pod_output(
 
 async def test_solution_logs_reports_completed_migration_when_solution_pod_is_unavailable(listed_pods: list[solutions.Pod]) -> None:
     """Return migration context when the Solution Pod has not started."""
-
     # Arrange
     client = kubernetes_client()
     pod = solutions.Pod(
@@ -436,7 +415,6 @@ async def test_solution_logs_reports_completed_migration_when_solution_pod_is_un
 @pytest.mark.parametrize("phase", [None, "Succeeded"], ids=["no-pod", "terminal-solution-pod"])
 async def test_solution_logs_reports_unavailable_without_usable_pods(listed_pods: list[solutions.Pod], phase: str | None) -> None:
     """Report unavailable logs when no running or failed migration Pod exists."""
-
     # Arrange
     client = kubernetes_client()
     if phase is not None:
@@ -458,7 +436,6 @@ async def test_solution_logs_translates_kubernetes_api_errors(monkeypatch: pytes
         @classmethod
         async def list(cls, **_kwargs: object) -> AsyncIterator["PodResource"]:
             """Raise the Kubernetes API failure."""
-
             raise solutions.APITimeoutError("connection failed")
             yield cls()
 
@@ -472,7 +449,6 @@ async def test_solution_logs_translates_kubernetes_api_errors(monkeypatch: pytes
 
 async def test_solution_delete_removes_resources_before_waiting_for_pods(monkeypatch: pytest.MonkeyPatch) -> None:
     """Delete Solution resources once and wait for non-terminal Pods to exit."""
-
     # Arrange
     deleted: list[str] = []
     sleeps: list[float] = []
@@ -480,14 +456,12 @@ async def test_solution_delete_removes_resources_before_waiting_for_pods(monkeyp
 
     async def exists(_namespace: solutions.Namespace) -> bool:
         """Keep the Organization Namespace available for Solution cleanup."""
-
         return True
 
     async def list_resources(
         resource_type: type[solutions.APIObject], *, api: solutions.Api, namespace: str, **selectors: object
     ) -> AsyncIterator[solutions.APIObject]:
         """Yield real Solution resources until their deletion requests."""
-
         assert namespace == COMPUTE_NAMESPACE
         if resource_type is solutions.KnativeServiceResource:
             assert selectors == {"field_selector": {"metadata.name": "solution-00000000-0000-4000-8000-000000000001"}}
@@ -498,12 +472,10 @@ async def test_solution_delete_removes_resources_before_waiting_for_pods(monkeyp
 
     async def delete(resource: solutions.APIObject) -> None:
         """Record the resource cleanup request."""
-
         deleted.append(resource.kind)
 
     async def list_pods(*, api: solutions.Api, **_kwargs: object) -> AsyncIterator[solutions.Pod]:
         """Yield a running Pod followed by a terminal Pod."""
-
         pod = solutions.Pod({"status": {"phase": next(pod_phases)}}, api=api)
         yield pod
 
@@ -513,7 +485,6 @@ async def test_solution_delete_removes_resources_before_waiting_for_pods(monkeyp
         @staticmethod
         async def sleep(delay: float) -> None:
             """Record polling without delaying the test."""
-
             sleeps.append(delay)
             await asyncio.sleep(0)
 
@@ -542,12 +513,10 @@ async def test_solution_delete_skips_cleanup_when_namespace_is_absent(monkeypatc
     # Arrange
     async def exists(_namespace: solutions.Namespace) -> bool:
         """Report the missing Organization Namespace."""
-
         return False
 
     def list_resources(**_kwargs: object) -> AsyncIterator[solutions.APIObject]:
         """Reject resource inspection after Namespace deletion."""
-
         raise AssertionError("Solution resources must not be inspected after namespace deletion")
 
     monkeypatch.setattr(solutions.Namespace, "exists", exists)
@@ -559,7 +528,6 @@ async def test_solution_delete_skips_cleanup_when_namespace_is_absent(monkeypatc
 
 async def test_solution_delete_does_not_repeat_deletions_for_terminating_resources(monkeypatch: pytest.MonkeyPatch) -> None:
     """Wait for Kubernetes to finish resources that already have deletion timestamps."""
-
     # Arrange
     deleted: list[str] = []
     sleeps: list[float] = []
@@ -567,20 +535,17 @@ async def test_solution_delete_does_not_repeat_deletions_for_terminating_resourc
 
     async def exists(_namespace: solutions.Namespace) -> bool:
         """Keep the Namespace present for one cleanup poll."""
-
         return next(namespace_states)
 
     async def list_resources(
         resource_type: type[solutions.APIObject], *, api: solutions.Api, **_kwargs: object
     ) -> AsyncIterator[solutions.APIObject]:
         """Keep real terminating resources visible during the cleanup poll."""
-
         resource = resource_type({"metadata": {"name": "terminating", "deletionTimestamp": "2026-08-24T00:00:00Z"}}, api=api)
         yield resource
 
     async def delete(resource: solutions.APIObject) -> None:
         """Record an invalid duplicate deletion request."""
-
         deleted.append(resource.kind)
 
     class Clock:
@@ -589,7 +554,6 @@ async def test_solution_delete_does_not_repeat_deletions_for_terminating_resourc
         @staticmethod
         async def sleep(delay: float) -> None:
             """Record the cleanup retry without waiting."""
-
             sleeps.append(delay)
 
     monkeypatch.setattr(solutions.Namespace, "exists", exists)

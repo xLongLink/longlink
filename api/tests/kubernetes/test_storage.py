@@ -3,6 +3,7 @@ import pytest
 import secrets
 from uuid import uuid4
 from types import SimpleNamespace
+from typing import Self
 from contextlib import asynccontextmanager
 from kr8s.asyncio import Api
 from src.kubernetes import storage
@@ -14,7 +15,6 @@ pytestmark = pytest.mark.no_db
 @pytest.fixture
 def storage_compute() -> SimpleNamespace:
     """Supply the same public S3 connection settings to each storage test."""
-
     return SimpleNamespace(
         storage_endpoint="https://public-storage.example",
         storage_access_key="controller",
@@ -26,21 +26,18 @@ def storage_compute() -> SimpleNamespace:
 @pytest.fixture
 def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
     """Replace the Service boundary while retaining storage tunnel ownership."""
-
     clients: list[httpx2.AsyncClient] = []
     api = object()
 
     class Client(httpx2.AsyncClient):
-        async def __aenter__(self) -> "Client":
+        async def __aenter__(self) -> Self:
             """Observe HTTP lifetime inside the real tunnel scope."""
-
             clients.append(self)
             return await super().__aenter__()
 
     class Service:
         def __init__(self, name: str, *, namespace: str, api: Api) -> None:
             """Require the private RustFS service rather than its public proxy."""
-
             assert name == "rustfs-svc"
             assert namespace == "rustfs"
             self.api = api
@@ -48,14 +45,12 @@ def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
 
         async def refresh(self) -> None:
             """Refresh the service before selecting a forwarding target."""
-
             assert self.api is api
             self.refreshed = True
 
         @asynccontextmanager
         async def portforward(self, port: int, *, local_port: str) -> AsyncGenerator[int, None]:
             """Require automatic local allocation and HTTP cleanup before release."""
-
             assert self.refreshed
             assert port == 9000
             assert local_port == "auto"
@@ -74,13 +69,11 @@ async def test_storage_administration_uses_cluster_tunnel(
     monkeypatch: pytest.MonkeyPatch, storage_compute: SimpleNamespace, storage_cluster: object
 ) -> None:
     """Sign admin requests for the loopback tunnel, not the public S3 endpoint."""
-
     # Supply a real RustFS HTTP client with only its network transport replaced.
     requests: list[httpx2.Request] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Observe the destination and signed admin request at the HTTP boundary."""
-
         requests.append(request)
         assert request.extensions["timeout"]["read"] == 30
         return httpx2.Response(200, json={})
@@ -104,7 +97,6 @@ async def test_storage_registration_checks_remote_tunnel(
     monkeypatch: pytest.MonkeyPatch, status: int, storage_compute: SimpleNamespace, storage_cluster: object
 ) -> None:
     """Verify public S3 credentials before exercising the tunneled readiness connection."""
-
     # Replace only the S3 transport boundary, retaining the real connection and TLS configuration.
     observations: list[str] = []
 
@@ -113,7 +105,6 @@ async def test_storage_registration_checks_remote_tunnel(
 
         async def list_buckets(self) -> None:
             """Record successful public credential verification."""
-
             observations.append("credentials")
 
     class Session:
@@ -122,7 +113,6 @@ async def test_storage_registration_checks_remote_tunnel(
         @asynccontextmanager
         async def create_client(self, service: str, **kwargs: object) -> AsyncGenerator[Buckets, None]:
             """Require TLS verification and release the S3 client before readiness."""
-
             # Preserve public endpoint, credential, and TLS checks at the external boundary.
             assert service == "s3"
             assert kwargs["endpoint_url"] == storage_compute.storage_endpoint
@@ -142,7 +132,6 @@ async def test_storage_registration_checks_remote_tunnel(
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Return the RustFS readiness response over the substituted transport."""
-
         assert observations == ["credentials", "closed"]
         requests.append(request)
         return httpx2.Response(status)
@@ -152,9 +141,8 @@ async def test_storage_registration_checks_remote_tunnel(
 
     def local_client(*, trust_env: bool, timeout: float, follow_redirects: bool) -> httpx2.AsyncClient:
         """Exercise real HTTP request handling without opening a cluster connection."""
-
         assert trust_env is False
-        assert timeout == 5.0
+        assert timeout == 5
         assert follow_redirects is False
         return client(transport=transport, trust_env=trust_env, timeout=timeout, follow_redirects=follow_redirects)
 
@@ -172,7 +160,6 @@ async def test_storage_registration_checks_remote_tunnel(
 
 def test_storage_proxy_denies_admin_routes_but_keeps_s3(rendered_chart: list[dict]) -> None:
     """Render the hardened TLS proxy with an admin deny before its S3 fallback."""
-
     # Check the chart's fixed storage proxy configuration.
     resources = rendered_chart
     config = next(

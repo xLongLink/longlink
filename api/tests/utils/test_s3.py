@@ -14,7 +14,6 @@ pytestmark = pytest.mark.no_db
 @pytest.fixture
 async def s3(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[tuple[S3, AioStubber]]:
     """Supply one local S3 client with validated responses and no network requests."""
-
     # Keep explicit dummy credentials and a loopback endpoint independent of host AWS settings.
     credentials = Credentials("access", secrets.token_urlsafe(32))
     session = get_session()
@@ -35,7 +34,6 @@ async def s3(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[tuple[S3, AioStub
         @asynccontextmanager
         async def stubbed_client(_self: S3) -> AsyncGenerator[S3Client]:
             """Yield the client owned by this test's fixture."""
-
             yield client
 
         monkeypatch.setattr(S3, "client", stubbed_client)
@@ -49,7 +47,6 @@ async def s3(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[tuple[S3, AioStub
 @pytest.mark.parametrize("creation_error_code", [None, "BucketAlreadyOwnedByYou"], ids=["new-bucket", "owned-bucket"])
 async def test_create_bucket_protects_new_and_existing_buckets(s3: tuple[S3, AioStubber], creation_error_code: str | None) -> None:
     """Protect new and existing buckets with the same public-access configuration."""
-
     # Arrange
     storage, stubber = s3
     if creation_error_code is None:
@@ -77,7 +74,6 @@ async def test_create_bucket_protects_new_and_existing_buckets(s3: tuple[S3, Aio
 
 async def test_create_bucket_propagates_public_access_block_errors(s3: tuple[S3, AioStubber]) -> None:
     """Never swallow protection failures as tolerated bucket-creation errors."""
-
     # Arrange
     storage, stubber = s3
     stubber.add_client_error("create_bucket", "BucketAlreadyExists", expected_params={"Bucket": "org-bucket"})
@@ -106,7 +102,6 @@ async def test_create_bucket_propagates_public_access_block_errors(s3: tuple[S3,
 
 async def test_create_bucket_propagates_unexpected_creation_errors(s3: tuple[S3, AioStubber]) -> None:
     """Surface unexpected creation failures without attempting public-access configuration."""
-
     # Arrange
     storage, stubber = s3
     stubber.add_client_error("create_bucket", "AccessDenied", expected_params={"Bucket": "org-bucket"})
@@ -125,7 +120,6 @@ DELETE_PREFIX_ERRORS = [pytest.param("NoSuchBucket", False, id="missing-bucket")
 @pytest.mark.parametrize(("error_code", "should_raise"), DELETE_PREFIX_ERRORS)
 async def test_delete_prefix_tolerates_only_missing_bucket(s3: tuple[S3, AioStubber], error_code: str, should_raise: bool) -> None:
     """Treat cleanup of an already removed bucket as success and surface other failures."""
-
     # Arrange
     storage, stubber = s3
     stubber.add_client_error("list_multipart_uploads", error_code, expected_params={"Bucket": "org-bucket", "Prefix": "solutions/abc/"})
@@ -143,7 +137,6 @@ async def test_delete_prefix_tolerates_only_missing_bucket(s3: tuple[S3, AioStub
 
 async def test_delete_prefix_batches_thousand_identifiers(s3: tuple[S3, AioStubber]) -> None:
     """Abort pending uploads and delete every version and marker in bounded batches."""
-
     # Arrange
     storage, stubber = s3
     versions = [{"Key": f"solutions/abc/{index}", "VersionId": f"v{index}"} for index in range(1001)]
@@ -169,7 +162,6 @@ async def test_delete_prefix_batches_thousand_identifiers(s3: tuple[S3, AioStubb
 
 async def test_delete_prefix_raises_on_partial_failures(s3: tuple[S3, AioStubber]) -> None:
     """Report partial S3 deletions instead of returning success."""
-
     # Arrange
     storage, stubber = s3
     stubber.add_response("list_multipart_uploads", {}, {"Bucket": "org-bucket", "Prefix": "solutions/abc/"})
@@ -193,7 +185,6 @@ async def test_delete_prefix_raises_on_partial_failures(s3: tuple[S3, AioStubber
 @pytest.mark.parametrize("missing_field", ["Key", "UploadId"])
 async def test_delete_rejects_incomplete_uploads(s3: tuple[S3, AioStubber], missing_field: str) -> None:
     """Never report successful cleanup when an upload cannot be identified."""
-
     # Arrange
     storage, stubber = s3
     upload = {"Key": "file", "UploadId": "upload-1"}
@@ -208,7 +199,6 @@ async def test_delete_rejects_incomplete_uploads(s3: tuple[S3, AioStubber], miss
 @pytest.mark.parametrize("missing_field", ["Key", "VersionId"])
 async def test_delete_rejects_incomplete_markers(s3: tuple[S3, AioStubber], missing_field: str) -> None:
     """Never delete a bucket after silently dropping an unidentified marker."""
-
     # Arrange
     storage, stubber = s3
     marker = {"Key": "file", "VersionId": "marker-1"}
@@ -223,7 +213,6 @@ async def test_delete_rejects_incomplete_markers(s3: tuple[S3, AioStubber], miss
 
 async def test_delete_prefix_cleans_uploads_versions_and_markers_across_listing_pages(s3: tuple[S3, AioStubber]) -> None:
     """Follow both cleanup cursors and remove entries found on continuation pages."""
-
     # Arrange
     storage, stubber = s3
     first_version = {"Key": "solutions/abc/first", "VersionId": "version-1"}
@@ -269,7 +258,6 @@ async def test_delete_prefix_cleans_uploads_versions_and_markers_across_listing_
 
 async def test_usage_sums_all_listing_pages(s3: tuple[S3, AioStubber]) -> None:
     """Measure current object bytes across every listing page."""
-
     # Arrange
     storage, stubber = s3
     stubber.add_response(

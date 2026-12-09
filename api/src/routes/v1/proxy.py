@@ -29,7 +29,6 @@ PROXY_RESPONSE_TIMEOUT_SECONDS = 30
 
 async def runtime_scope() -> AsyncGenerator[AsyncExitStack]:
     """Keep runtime activity alive until FastAPI finishes sending the response."""
-
     async with AsyncExitStack() as stack:
         yield stack  # noqa: ASYNC119
 
@@ -48,7 +47,6 @@ async def proxy_solution_request(
 
     The API is the trust boundary: it injects authenticated identity and trusts only the persisted compute CA.
     """
-
     # Release the request snapshot before independent runtime transactions begin.
     await session.commit()
 
@@ -72,7 +70,6 @@ async def forward(
     request: Request, solution: Solution, registry: ComputeRegistry, user: User | None, access: Access, path: str, runtime: AsyncExitStack
 ) -> Response:
     """Forward a request with exactly the caller's resolved identity and endpoint grants."""
-
     # Preserve protocol metadata only for authenticated MCP transports.
     is_mcp = path.rstrip("/") == "mcp"
     identity_secret = solution.secrets.get("LONGLINK_IDENTITY_SECRET")
@@ -217,7 +214,6 @@ async def forward(
 
     async def response_content() -> AsyncIterator[bytes]:
         """Stream the upstream response and release network resources on completion."""
-
         # The request-scoped exit stack owns upstream resources through completion or disconnect.
         async with asyncio.timeout(PROXY_RESPONSE_TIMEOUT_SECONDS):
             async for chunk in upstream.aiter_bytes():

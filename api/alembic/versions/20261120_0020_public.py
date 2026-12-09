@@ -11,11 +11,9 @@ depends_on = None
 
 def upgrade() -> None:
     """Keep existing Solutions private when introducing public access."""
-
     op.add_column("solutions", sa.Column("public", sa.Boolean(), nullable=False, server_default=sa.false()))
 
 
 def downgrade() -> None:
     """Remove public visibility."""
-
     op.drop_column("solutions", "public")

@@ -11,7 +11,6 @@ from longlink.database import audit
 
 def create_runtime(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, secret: str) -> LongLink:
     """Route gateway requests into a real isolated SDK identity tool."""
-
     # Supply a test-local frontend artifact without requiring an existing SDK build.
     frontend = tmp_path / ".static" / "web" / "index.html"
     frontend.parent.mkdir(parents=True)
@@ -39,7 +38,6 @@ def create_runtime(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, secret: str)
     @sdk.get("/api/identity", response_model=dict[str, str | None], operation_id="current_identity")
     async def current_identity(request: Request) -> dict[str, str | None]:
         """Expose the admitted actor and credentials at the real Solution boundary."""
-
         return {
             "user": str(audit.current_actor.get()),
             "cookie": request.headers.get("cookie"),

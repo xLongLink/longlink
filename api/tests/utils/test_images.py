@@ -13,7 +13,6 @@ pytestmark = pytest.mark.no_db
 
 def mock_async_client(monkeypatch: pytest.MonkeyPatch, respond: Callable[[httpx2.Request], httpx2.Response]) -> None:
     """Patch image HTTP requests to use a deterministic registry transport."""
-
     # Keep real client construction and replace only outbound transport requests.
     transport = httpx2.MockTransport(respond)
     monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", transport.handle_async_request)
@@ -34,7 +33,6 @@ async def test_metadata_fetches_digest_image_references(
     monkeypatch: pytest.MonkeyPatch, manifest_headers: dict[str, str], environment_label: str
 ) -> None:
     """Inspect public GHCR digest-pinned image references."""
-
     # Arrange
     image = "ghcr.io/longlink/dashboard@sha256:deadbeef"
     expected_metadata = LongLinkMetadata(
@@ -47,7 +45,6 @@ async def test_metadata_fetches_digest_image_references(
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Capture GHCR requests and return the matching public image resource."""
-
         captured.append(request)
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "pull-token"})
@@ -94,7 +91,6 @@ async def test_metadata_rejects_legacy_permission_catalog(monkeypatch: pytest.Mo
     # Arrange
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Return a complete image with legacy endpoint metadata."""
-
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "pull-token"})
         if "/manifests/" in request.url.path:
@@ -115,14 +111,12 @@ async def test_metadata_rejects_legacy_permission_catalog(monkeypatch: pytest.Mo
 
 async def test_metadata_rejects_mismatched_registry_digest(monkeypatch: pytest.MonkeyPatch) -> None:
     """Reject contradictory manifest digests before inspecting image config blobs."""
-
     # Arrange
     digest = f"sha256:{'a' * 64}"
     requested_paths: list[str] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Authenticate successfully and return a different valid manifest digest."""
-
         # Record authentication and manifest requests while forbidding blob inspection.
         requested_paths.append(request.url.path)
         if request.url.path == "/token":
@@ -152,7 +146,6 @@ async def test_metadata_follows_config_blob_redirects(monkeypatch: pytest.Monkey
     # Arrange
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Return a GHCR metadata sequence with a redirected config blob."""
-
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "pull-token"})
         if "/manifests/" in request.url.path:
@@ -187,7 +180,6 @@ async def test_registry_json_rejects_invalid_declared_response_sizes(headers: di
     # Arrange
     def respond(_request: httpx2.Request) -> httpx2.Response:
         """Return bounded JSON with an invalid declared length."""
-
         return httpx2.Response(200, content=b"{}", headers=headers)
 
     # Act
@@ -207,7 +199,6 @@ async def test_registry_json_rejects_streamed_metadata_larger_than_limit() -> No
 
         async def __aiter__(self) -> AsyncIterator[bytes]:
             """Yield one oversized metadata chunk."""
-
             yield b"x" * (1024 * 1024 + 1)
 
         async def aclose(self) -> None:
@@ -215,7 +206,6 @@ async def test_registry_json_rejects_streamed_metadata_larger_than_limit() -> No
 
     def respond(_request: httpx2.Request) -> httpx2.Response:
         """Return oversized metadata without a declared length."""
-
         return httpx2.Response(200, stream=OversizedStream())
 
     # Act
@@ -278,14 +268,12 @@ async def test_metadata_stops_when_registry_responses_are_invalid(
     monkeypatch: pytest.MonkeyPatch, responses: list[httpx2.Response], expected_paths: list[str]
 ) -> None:
     """Reject missing metadata without requesting later registry resources after invalid responses."""
-
     # Arrange
     requested_paths: list[str] = []
     response_queue = responses.copy()
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Return the configured invalid registry response."""
-
         requested_paths.append(request.url.path)
         return response_queue.pop(0)
 
@@ -305,7 +293,6 @@ async def test_metadata_accepts_config_without_labels(monkeypatch: pytest.Monkey
     # Arrange
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Return a valid GHCR metadata sequence with unlabeled config data."""
-
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "pull-token"})
         if "/manifests/" in request.url.path:
@@ -344,13 +331,11 @@ async def test_metadata_accepts_config_without_labels(monkeypatch: pytest.Monkey
 )
 async def test_metadata_rejects_malformed_config_metadata(monkeypatch: pytest.MonkeyPatch, config_blob: object) -> None:
     """Reject missing metadata when valid registry responses contain malformed config metadata."""
-
     # Arrange
     requested_paths: list[str] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Return valid authentication and manifest resources before malformed config data."""
-
         requested_paths.append(request.url.path)
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "pull-token"})
@@ -384,7 +369,6 @@ async def test_metadata_rejects_malformed_config_metadata(monkeypatch: pytest.Mo
 )
 def test_missing_envs_returns_required_unconfigured_values(envs: dict[str, str], expected_missing: list[str]) -> None:
     """Return required environment names whose supplied values are blank or absent."""
-
     # Arrange
     metadata = LongLinkMetadata(
         image=Image("ghcr.io/longlink/dashboard:latest"), environments=[EnvironmentMetadata(name="API_KEY", required=True)]
@@ -399,7 +383,6 @@ def test_missing_envs_returns_required_unconfigured_values(envs: dict[str, str],
 
 def test_missing_envs_sorts_reserved_and_unconfigured_requirements() -> None:
     """Return all required unavailable values in deterministic name order."""
-
     # Arrange
     metadata = LongLinkMetadata(
         image=Image("ghcr.io/longlink/dashboard:latest"),
@@ -420,7 +403,6 @@ def test_missing_envs_sorts_reserved_and_unconfigured_requirements() -> None:
 @pytest.mark.parametrize("registry", ["localhost:15001", "127.0.0.1:15000", "ghcr.io:443", "ghcr.io.evil", "GHCR.IO"])
 async def test_registry_allowlist_is_exact(registry: str) -> None:
     """Reject alternate spellings and unsupported registries before networking."""
-
     with pytest.raises(HTTPException, match="403: Image registry is not allowed"):
         await images.required_metadata(Image(f"{registry}/sample:dev"))
 
@@ -430,12 +412,10 @@ async def test_registry_allowlist_is_exact(registry: str) -> None:
 )
 async def test_local_registry_selects_amd64_child_without_authentication(monkeypatch: pytest.MonkeyPatch, index_type: str) -> None:
     """Inspect the selected child, not an index or a different architecture's metadata."""
-
     paths: list[str] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Serve an index containing an arm64 entry before the intended amd64 manifest."""
-
         assert request.url.scheme == "http"
         assert request.url.host == "localhost"
         assert request.url.port == 15000
@@ -499,7 +479,6 @@ async def test_registry_rejects_arbitrary_blob_redirects(monkeypatch: pytest.Mon
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Return only resources on the allowed origin and reject any unexpected request."""
-
         assert request.url.host == "ghcr.io"
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "public-pull"})
@@ -518,7 +497,6 @@ async def test_registry_rejects_arbitrary_blob_redirects(monkeypatch: pytest.Mon
 @pytest.mark.parametrize("status", [401, 403])
 async def test_registry_denial_is_explicit(monkeypatch: pytest.MonkeyPatch, status: int) -> None:
     """Distinguish denied anonymous registry access from absent metadata or an unchanged source."""
-
     mock_async_client(monkeypatch, lambda _request: httpx2.Response(status))
     with pytest.raises(HTTPException, match="403: Registry denied image access"):
         await images.required_metadata(Image("ghcr.io/owner/private:latest"))
@@ -527,13 +505,11 @@ async def test_registry_denial_is_explicit(monkeypatch: pytest.MonkeyPatch, stat
 @pytest.mark.parametrize("children", [[], [{"digest": "sha256:arm", "platform": {"os": "linux", "architecture": "arm64"}}]])
 async def test_registry_rejects_indexes_without_supported_platform(monkeypatch: pytest.MonkeyPatch, children: list[object]) -> None:
     """Require an explicit linux/amd64 child without guessing a fallback architecture."""
-
     # Arrange
     requested_paths: list[str] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Record registry requests and return the unsupported image index."""
-
         requested_paths.append(request.url.path)
         return httpx2.Response(200, headers={"Docker-Content-Digest": "sha256:index"}, json={"manifests": children})
 

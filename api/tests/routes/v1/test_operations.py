@@ -11,7 +11,6 @@ from src.database.models.operations import Operation
 @pytest.mark.no_db
 async def test_operations_endpoint_rejects_anonymous_requests(client: AsyncClient) -> None:
     """Require authentication before exposing reconciliation history."""
-
     # Act
     response = await client.get("/api/v1/operations")
 
@@ -22,7 +21,6 @@ async def test_operations_endpoint_rejects_anonymous_requests(client: AsyncClien
 
 async def test_operations_endpoint_rejects_non_administrators(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:
     """Require Platform administrator access for reconciliation history."""
-
     # Act
     response = await clients[1].get("/api/v1/operations")
 
@@ -33,7 +31,6 @@ async def test_operations_endpoint_rejects_non_administrators(clients: tuple[Asy
 
 async def test_operations_endpoint_paginates_history(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:
     """Return each reconciliation operation once across paginated history."""
-
     # Arrange
     older_operation = await queue_operation(target_id=uuid4())
     newer_operation = await queue_operation(target_id=uuid4())
@@ -66,7 +63,6 @@ async def test_operations_endpoint_serializes_failed_organization_operation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Expose terminal failure details and the resolved organization name to administrators."""
-
     # Arrange
     organization = await create_organization(users[1])
     await queue_operation(target_id=organization.id)
@@ -101,7 +97,6 @@ async def test_operations_endpoint_rejects_out_of_bounds_pagination(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], query: str
 ) -> None:
     """Reject offset-based page requests outside the published bounds."""
-
     # Act
     response = await clients[0].get(f"/api/v1/operations?{query}")
 
