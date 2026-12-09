@@ -9,7 +9,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Replace unused per-Solution credentials with explicit platform connector grants."""
-
     for table in ("mcp_codes", "mcp_tokens"):
         op.execute(sa.delete(sa.table(table)))
         foreign_key = next(
@@ -29,7 +28,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Discard platform grants before restoring the old audience binding."""
-
     for table in ("mcp_codes", "mcp_tokens"):
         op.execute(sa.delete(sa.table(table)))
         with op.batch_alter_table(table) as batch:

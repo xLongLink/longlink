@@ -12,7 +12,6 @@ logger = logging.getLogger(__name__)
 
 async def http_error_response(_request: Request, error: HTTPException) -> Response:
     """Keep HTTP status and headers while returning a readable error detail."""
-
     # Preserve responses whose status prohibits a body.
     if not is_body_allowed_for_status_code(error.status_code):
         return Response(status_code=error.status_code, headers=error.headers)
@@ -23,19 +22,16 @@ async def http_error_response(_request: Request, error: HTTPException) -> Respon
 
 async def validation_error_response(_request: Request, _error: RequestValidationError) -> JSONResponse:
     """Reject invalid input without exposing submitted values or validator diagnostics."""
-
     return JSONResponse(status_code=422, content={"detail": "Invalid request. Please check your input and try again."})
 
 
 async def missing_file_response(_request: Request, _error: MissingFileError) -> JSONResponse:
     """Report an absent stored file without exposing its backend path."""
-
     return JSONResponse(status_code=404, content={"detail": "File not found"})
 
 
 async def unexpected_error_response(_request: Request, error: Exception) -> JSONResponse:
     """Log unexpected failures server-side and return a safe public message."""
-
     # Record the failure type and stack locations without exception values, SQL parameters, or submitted inputs.
     stack = "\n".join(
         f"  {frame.f_code.co_filename}:{lineno} in {frame.f_code.co_name}" for frame, lineno in traceback.walk_tb(error.__traceback__)
@@ -48,11 +44,10 @@ async def unexpected_error_response(_request: Request, error: Exception) -> JSON
 
 def install_error_handlers(app: FastAPI) -> None:
     """Replace framework defaults without overriding Solution-owned error handlers."""
-
     # FastAPI preinstalls HTTP and validation handlers even when none were supplied.
-    if app.exception_handlers.get(HTTPException) in (None, exception_handlers.http_exception_handler):
+    if app.exception_handlers.get(HTTPException) in {None, exception_handlers.http_exception_handler}:
         app.exception_handler(HTTPException)(http_error_response)
-    if app.exception_handlers.get(RequestValidationError) in (None, exception_handlers.request_validation_exception_handler):
+    if app.exception_handlers.get(RequestValidationError) in {None, exception_handlers.request_validation_exception_handler}:
         app.exception_handler(RequestValidationError)(validation_error_response)
     if MissingFileError not in app.exception_handlers:
         app.exception_handler(MissingFileError)(missing_file_response)

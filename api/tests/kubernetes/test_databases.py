@@ -31,7 +31,6 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
     monkeypatch: pytest.MonkeyPatch, phase: str | None, terminating: bool, clients: bool, expected: bool
 ) -> None:
     """Protect autonomous work and direct SQL clients before admitting database shutdown."""
-
     # Arrange
     organization = Organization(name="idle", compute_id=uuid4())
     sql = AsyncMock(spec=AsyncConnection)
@@ -40,7 +39,6 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
 
     async def pods(**kwargs: object) -> AsyncGenerator[SimpleNamespace]:
         """Expose the Organization's external compute workload."""
-
         assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
         if phase is not None:
             yield SimpleNamespace(
@@ -50,13 +48,11 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
     @asynccontextmanager
     async def sql_connection(_database: str) -> AsyncGenerator[AsyncMock]:
         """Supply the external PostgreSQL query boundary."""
-
         yield sql
 
     @asynccontextmanager
     async def connection(_organization: Organization, _api: Api) -> AsyncGenerator[SimpleNamespace]:
         """Record whether eligibility opens a PostgreSQL tunnel."""
-
         nonlocal opened
         opened = True
         yield SimpleNamespace(connection=sql_connection)
@@ -69,7 +65,7 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
 
     # Assert
     assert result is expected
-    assert opened is (phase in (None, "Succeeded", "Failed"))
+    assert opened is (phase in {None, "Succeeded", "Failed"})
     if not opened:
         sql.execute.assert_not_awaited()
 
@@ -77,13 +73,11 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
 @pytest.mark.parametrize("managed", [True, False])
 async def test_wake_only_removes_owned_sleep(monkeypatch: pytest.MonkeyPatch, managed: bool) -> None:
     """Leave manual hibernation intact and fence managed writes with resourceVersion."""
-
     # Arrange
     mutations: list[object] = []
 
     async def refresh(resource: APIObject) -> None:
         """Expose a previously stopped cluster with unrelated annotations."""
-
         resource.raw["metadata"] = {
             "resourceVersion": "12",
             "annotations": {
@@ -95,7 +89,6 @@ async def test_wake_only_removes_owned_sleep(monkeypatch: pytest.MonkeyPatch, ma
 
     async def patch(_resource: APIObject, payload: object, **kwargs: object) -> None:
         """Capture annotation-only JSON mutations."""
-
         assert kwargs["type"] == "json"
         mutations.append(payload)
 
@@ -124,14 +117,12 @@ async def test_wake_only_removes_owned_sleep(monkeypatch: pytest.MonkeyPatch, ma
 
 async def test_database_certificate_reads_cnpg_ca_in_database_namespace(monkeypatch: pytest.MonkeyPatch) -> None:
     """Do not use a gateway certificate or a different tenant's database CA."""
-
     # Arrange
     organization = uuid4()
     observed: list[tuple[str, str, str]] = []
 
     async def certificate(_client: Api, namespace: str, name: str, *, entry: str) -> str:
         """Capture the external trust lookup coordinates."""
-
         observed.append((namespace, name, entry))
         return "database-ca-pem"
 
@@ -147,20 +138,17 @@ async def test_database_certificate_reads_cnpg_ca_in_database_namespace(monkeypa
 
 async def test_database_provisioning_applies_exact_allocations(monkeypatch: pytest.MonkeyPatch) -> None:
     """Keep decimal storage bytes and the database compute share exact."""
-
     # Arrange
     applied: list[APIObject] = []
 
     async def apply(resource: APIObject) -> None:
         """Record Kubernetes manifests without contacting a cluster."""
-
         applied.append(resource)
 
     monkeypatch.setattr(databases.utils, "apply", apply)
 
     async def refresh(_resource: APIObject) -> None:
         """Represent first provisioning without an existing CNPG cluster."""
-
         raise NotFoundError("missing")
 
     monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
@@ -181,18 +169,15 @@ async def test_database_provisioning_applies_exact_allocations(monkeypatch: pyte
 
 async def test_database_resize_rejects_shrink_before_mutation(monkeypatch: pytest.MonkeyPatch) -> None:
     """Never lower a PVC size or alter quotas when the requested disk is smaller."""
-
     # Arrange
     mutations: list[object] = []
 
     async def refresh(resource: APIObject) -> None:
         """Expose the existing binary-sized disk from an older deployment."""
-
         resource.raw["spec"] = {"storage": {"size": "1Gi"}}
 
     async def patch(_resource: APIObject, payload: object) -> None:
         """Record unexpected external mutations."""
-
         mutations.append(payload)
 
     monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
@@ -209,18 +194,15 @@ async def test_database_resize_rejects_shrink_before_mutation(monkeypatch: pytes
 
 async def test_database_reprovisioning_cannot_bypass_disk_shrink_preflight(monkeypatch: pytest.MonkeyPatch) -> None:
     """A creating Organization with an existing cluster must not rerun bootstrap manifests."""
-
     # Arrange
     mutations: list[object] = []
 
     async def refresh(resource: APIObject) -> None:
         """Expose an existing database even though its Organization is creating."""
-
         resource.raw["spec"] = {"storage": {"size": "2Gi"}}
 
     async def apply(resource: APIObject) -> None:
         """Record unexpected bootstrap mutations."""
-
         mutations.append(resource.raw)
 
     monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
@@ -238,18 +220,15 @@ async def test_database_reprovisioning_cannot_bypass_disk_shrink_preflight(monke
 
 async def test_database_resize_updates_live_compute_and_storage(monkeypatch: pytest.MonkeyPatch) -> None:
     """Expand disk and replace compute resources without rewriting database credentials."""
-
     # Arrange
     mutations: list[tuple[str, object]] = []
 
     async def refresh(resource: APIObject) -> None:
         """Expose the live database allocation."""
-
         resource.raw["spec"] = {"storage": {"size": "1000000000"}}
 
     async def patch(resource: APIObject, payload: object) -> None:
         """Record quota and cluster updates in order."""
-
         mutations.append((resource.kind, payload))
 
     monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)

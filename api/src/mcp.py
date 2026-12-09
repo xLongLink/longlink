@@ -8,7 +8,6 @@ class MCPMiddleware:
 
     def __init__(self, app: ASGIApp) -> None:
         """Configure CORS only for public discovery, token exchange, and MCP transport."""
-
         self.app = app
         self.cors = CORSMiddleware(
             self._serve,
@@ -30,7 +29,6 @@ class MCPMiddleware:
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         """Leave consent, login, and other cookie-authenticated routes outside cross-origin access."""
-
         # Browser consent remains outside wildcard CORS.
         path = scope.get("path", "")
         public = path in {
@@ -49,7 +47,6 @@ class MCPMiddleware:
 
     async def _serve(self, scope: Scope, receive: Receive, send: Send) -> None:
         """Apply approval headers to real responses, without wrapping response bodies or streams."""
-
         # Leave unrelated routes and CORS-generated preflights on their existing response paths.
         if scope["type"] != "http" or not scope.get("path", "").startswith(("/api/v1/mcp/", "/mcp/authorize")):
             await self.app(scope, receive, send)
@@ -57,7 +54,6 @@ class MCPMiddleware:
 
         async def send_headers(message: Message) -> None:
             """Protect first-party approval from framing, caching, and referrer leakage."""
-
             if message["type"] == "http.response.start":
                 headers = MutableHeaders(scope=message)
                 headers["Cache-Control"] = "no-store"

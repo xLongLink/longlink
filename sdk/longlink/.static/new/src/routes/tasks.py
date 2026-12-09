@@ -15,7 +15,6 @@ router = APIRouter(prefix="/api/tasks")
 @router.get("", response_model=list[TaskRead])
 async def tasks_get_endpoint(ctx: Context) -> Sequence[Task]:
     """Return all tasks in creation order."""
-
     # Load saved tasks in a stable order.
     result = await ctx.database.exec(select(Task).order_by("id"))
     return result.all()
@@ -28,7 +27,6 @@ async def task_post_endpoint(
     ctx: Context,
 ) -> Task:
     """Create a task with an uploaded attachment and request-user attribution."""
-
     # Bound attachment reads and normalize display names independently of storage paths.
     content = await attachment.read(10 * 1024 * 1024 + 1)
     if len(content) > 10 * 1024 * 1024:
@@ -62,7 +60,6 @@ async def attachment_file(
     task_id: int, ctx: Context, response: Response
 ) -> AsyncIterator[storage.File]:
     """Resolve and own the attachment before streaming response headers are sent."""
-
     # Resolve the task before looking up its fixed storage path.
     task = await ctx.database.get(Task, task_id)
     if task is None or task.attachment is None:
@@ -84,7 +81,6 @@ async def task_attachment_get_endpoint(
     stored_file: Annotated[storage.File, Depends(attachment_file)],
 ) -> AsyncIterator[bytes]:
     """Stream attachment bytes while the frontend chooses preview or download."""
-
     # Read bounded chunks through the backend's asynchronous reader.
     while chunk := await stored_file.read(1024 * 1024):
         yield chunk

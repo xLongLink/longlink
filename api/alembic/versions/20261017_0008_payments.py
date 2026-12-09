@@ -12,7 +12,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Add direct payment ownership and retry-safe month-end snapshots."""
-
     # Payment fields remain empty until card registration begins.
     with op.batch_alter_table("organizations") as batch:
         batch.add_column(sa.Column("stripe_customer_id", sa.String(255), nullable=True))
@@ -46,7 +45,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Remove payment state without changing Organization infrastructure."""
-
     op.drop_table("invoices")
     with op.batch_alter_table("organizations") as batch:
         batch.drop_index("ix_organizations_invoice_due_at")

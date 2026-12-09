@@ -13,7 +13,6 @@ router = APIRouter()
 @router.get("/organizations/{organization_id}/registries", response_model=list[RegistryResponse])
 async def list_registries(session: auth.Session, membership: auth.OrganizationMember) -> Sequence[RegistryConnection]:
     """List connection identities visible to organization members."""
-
     # Load only connection metadata belonging to the authorized Organization.
     return await registries.fetch(session, membership.organization_id)
 
@@ -21,7 +20,6 @@ async def list_registries(session: auth.Session, membership: auth.OrganizationMe
 @router.post("/organizations/{organization_id}/registries", response_model=RegistryResponse, status_code=201)
 async def create_registry(session: auth.Session, payload: RegistryCreate, membership: auth.OrganizationMaintainer) -> RegistryConnection:
     """Create an organization-owned connection and queue secret synchronization."""
-
     # Release the authorization transaction before waiting for GitHub.
     await session.commit()
     username = await github.username(payload.credential)
@@ -35,7 +33,6 @@ async def create_registry(session: auth.Session, payload: RegistryCreate, member
 @router.delete("/organizations/{organization_id}/registries/{connection_id}", status_code=204)
 async def delete_registry(session: auth.Session, connection_id: UUID, membership: auth.OrganizationMaintainer) -> None:
     """Remove unused credentials without breaking retained deployment revisions."""
-
     # Commit authorized credential removal and synchronization demand together.
     await registries.delete(session, membership.organization_id, connection_id, membership.user_id)
     await session.commit()

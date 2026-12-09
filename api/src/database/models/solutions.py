@@ -85,31 +85,26 @@ class Solution(AuditTable, table=True):
     @property
     def tag_ids(self) -> list[UUID]:
         """Expose category identities from the loaded assignments."""
-
         return [assignment.tag_id for assignment in self.tag_assignments]
 
     @property
     def banner(self) -> str | None:
         """Expose the last successfully deployed image's banner."""
-
         return self.deployed_revision.banner if self.deployed_revision is not None else None
 
     @property
     def deployed_version(self) -> str | None:
         """Expose the last successfully deployed image's recorded version."""
-
         return self.deployed_revision.version if self.deployed_revision is not None else None
 
     @property
     def image_desired(self) -> str:
         """Expose the desired snapshot image without duplicating persisted state."""
-
         return self.desired_revision.image
 
     @property
     def effective_revision_id(self) -> UUID | None:
         """Select desired state, falling back to the last deployed release after failure."""
-
         if self.desired_revision is None or self.desired_revision.failed:
             return self.deployed_revision_id
         return self.desired_revision_id
@@ -117,7 +112,6 @@ class Solution(AuditTable, table=True):
     @property
     def deployment_pending(self) -> bool:
         """Include queued new revisions before a worker marks the runtime creating."""
-
         return self.desired_revision_id != self.deployed_revision_id and not self.desired_revision.failed
 
 
@@ -144,7 +138,6 @@ class Revision(AuditTable, table=True):
 @event.listens_for(Revision, "before_update")
 def protect_snapshot(_mapper: Mapper[Revision], _connection: Connection, revision: Revision) -> None:
     """Reject edits to persisted snapshot fields while allowing observed outcomes."""
-
     # Release configuration and ownership are append-only.
     state = inspect(revision)
     if any(

@@ -36,7 +36,6 @@ class Envs(BaseSettings):
     @model_validator(mode="after")
     def validate_production_settings(self) -> Self:
         """Require the complete Platform runtime contract in production."""
-
         # Local environments supply their own SQLite and filesystem defaults.
         if self.ENV != "production":
             return self

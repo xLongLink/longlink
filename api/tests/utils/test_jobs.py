@@ -16,7 +16,6 @@ from src.database.models.operations import Operation
 
 def leased_operation() -> Operation:
     """Build one claimed Operation."""
-
     return Operation(
         kind=OperationKind.organization_create,
         target_id=UUID("22222222-2222-2222-2222-222222222222"),
@@ -26,7 +25,6 @@ def leased_operation() -> Operation:
 
 async def test_execute_finishes_terminal_transition_when_cancelled(monkeypatch: pytest.MonkeyPatch, operation: Operation) -> None:
     """Finish the claimed Operation transition before propagating cancellation."""
-
     # Arrange
     started = asyncio.Event()
     release = asyncio.Event()
@@ -34,14 +32,12 @@ async def test_execute_finishes_terminal_transition_when_cancelled(monkeypatch: 
 
     async def complete_handler(claimed: Operation) -> None:
         """Complete one claimed Operation."""
-
         assert claimed.id == operation.id
 
     monkeypatch.setattr(operation_worker.organizations, "reconcile", complete_handler)
 
     async def delayed_complete(session: AsyncSession, claimed: Operation) -> bool:
         """Delay the terminal transition until after worker cancellation."""
-
         assert claimed.id == operation.id
         started.set()
         await release.wait()
@@ -80,14 +76,12 @@ async def test_execute_finishes_terminal_transition_when_cancelled(monkeypatch: 
 @pytest.mark.no_db
 async def test_finish_transition_preserves_cancellation_when_terminal_persistence_fails() -> None:
     """Propagate cancellation when its protected terminal transition also fails."""
-
     # Arrange
     started = asyncio.Event()
     release = asyncio.Event()
 
     async def fail(_session: object, _operation: Operation, reason: str) -> bool:
         """Fail only after cancellation reaches the protected transition."""
-
         assert reason == "Operation cancelled"
         started.set()
         await release.wait()
@@ -115,7 +109,6 @@ async def test_finish_transition_preserves_cancellation_when_terminal_persistenc
 @pytest_asyncio.fixture
 async def operation() -> Operation:
     """Provide one persisted Operation with its active worker claim."""
-
     # Arrange the same committed queue and claim prerequisites for execution tests.
     queued = await queue_operation(target_id=UUID("22222222-2222-2222-2222-222222222222"))
     claimed = await claim_operation()
@@ -136,7 +129,6 @@ async def operation() -> Operation:
 )
 async def test_execute_dispatches_claimed_work(monkeypatch: pytest.MonkeyPatch, kind: OperationKind, module: str, handler: str) -> None:
     """Dispatch each durable operation with its required argument and complete its lease."""
-
     # Arrange
     queued = await queue_operation(kind=kind, target_id=UUID("22222222-2222-2222-2222-222222222222"))
     claimed = await claim_operation()
@@ -167,7 +159,6 @@ async def test_execute_dispatches_claimed_work(monkeypatch: pytest.MonkeyPatch, 
 
 async def test_execute_fails_unsupported_operation_kind(operation: Operation) -> None:
     """Release unsupported queued work as a terminal failure instead of abandoning its lease."""
-
     # Arrange
     operation.kind = "unsupported"  # type: ignore[assignment]
 
@@ -198,7 +189,6 @@ async def test_execute_persists_handler_failure(
     # Arrange
     async def failing_handler(claimed: Operation) -> None:
         """Raise one expected terminal failure."""
-
         assert claimed.id == operation.id
         raise failure
 
@@ -218,14 +208,12 @@ async def test_execute_persists_handler_failure(
 
 async def test_execute_fails_operation_when_handler_times_out(monkeypatch: pytest.MonkeyPatch, operation: Operation) -> None:
     """Cancel a stalled handler and persist its terminal timeout failure."""
-
     # Arrange
     cancelled = asyncio.Event()
     monkeypatch.setattr(operation_worker, "OPERATION_TIMEOUT_SECONDS", 0.01)
 
     async def stalled_handler(claimed: Operation) -> None:
         """Wait for the worker deadline to interrupt a real pending handler."""
-
         assert claimed.id == operation.id
         try:
             await asyncio.Event().wait()
@@ -252,7 +240,6 @@ async def test_execute_fails_operation_when_handler_times_out(monkeypatch: pytes
 
 async def test_execute_releases_operation_when_handler_is_cancelled(monkeypatch: pytest.MonkeyPatch, operation: Operation) -> None:
     """Cancel unfinished handler work and release its Operation before shutdown propagates."""
-
     # Arrange
     handler_started = asyncio.Event()
     handler_release = asyncio.Event()
@@ -260,7 +247,6 @@ async def test_execute_releases_operation_when_handler_is_cancelled(monkeypatch:
 
     async def cancelled_handler(claimed: Operation) -> None:
         """Keep real handler work suspended until its worker is externally cancelled."""
-
         assert claimed.id == operation.id
         handler_started.set()
         try:
@@ -305,7 +291,6 @@ async def test_execute_releases_operation_when_handler_is_cancelled(monkeypatch:
 )
 async def test_execute_rejects_operation_without_a_live_worker_lease(lease_expires_at: datetime | None) -> None:
     """Reject Operations with missing or expired leases before reaching a handler."""
-
     # Arrange
     operation = Operation(
         kind=OperationKind.organization_create, target_id=UUID("22222222-2222-2222-2222-222222222222"), lease_expires_at=lease_expires_at
@@ -322,7 +307,6 @@ async def test_execute_rejects_lost_terminal_operation_lock(monkeypatch: pytest.
     # Arrange
     async def complete_handler(claimed: Operation) -> None:
         """Complete successfully after another transaction releases the worker lease."""
-
         assert claimed.id == operation.id
 
         # Commit the lost lease before the worker attempts its real terminal transition.
@@ -359,7 +343,6 @@ async def test_scheduler_recovers_from_worker_failures(
     monkeypatch: pytest.MonkeyPatch, polling_failure: RuntimeError | None, execution_failure: RuntimeError | None
 ) -> None:
     """Continue polling after claim and execution failures."""
-
     # Arrange
     operation = leased_operation()
     claims = iter((polling_failure, operation, None) if polling_failure is not None else (operation, None))
@@ -368,7 +351,6 @@ async def test_scheduler_recovers_from_worker_failures(
 
     async def claim(_session: AsyncSession) -> Operation | None:
         """Raise once when configured, then return queued Operations."""
-
         result = next(claims)
         if isinstance(result, Exception):
             raise result
@@ -378,7 +360,6 @@ async def test_scheduler_recovers_from_worker_failures(
 
     async def execute(claimed: Operation) -> None:
         """Record dispatched Operations before simulating an execution failure."""
-
         executed.append(claimed)
         if execution_failure is not None:
             raise execution_failure
@@ -386,7 +367,6 @@ async def test_scheduler_recovers_from_worker_failures(
     # Yield for recovery and cancellation without waiting through the real retry delay.
     async def sleep(_delay: float) -> None:
         """Suspend the scheduler without waiting for its retry interval."""
-
         await asyncio.sleep(0)
 
     # Replace only the scheduler module's timer boundary, not the shared asyncio module.

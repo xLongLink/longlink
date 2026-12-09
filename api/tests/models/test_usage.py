@@ -8,7 +8,6 @@ pytestmark = pytest.mark.no_db
 @pytest.mark.parametrize("field", ["space_used", "quota_bytes"])
 def test_usage_rejects_negative_bytes(field: str) -> None:
     """Do not publish impossible resource usage or capacity."""
-
     # Arrange
     payload = {"space_used": 0, "quota_bytes": 0, field: -1}
 
@@ -19,7 +18,6 @@ def test_usage_rejects_negative_bytes(field: str) -> None:
 
 def test_capacity_price_limit_uses_gib_and_rounds_each_line() -> None:
     """Accept the largest RAM allocation below Stripe's rounded CHF amount limit."""
-
     # Arrange
     payload = {
         "compute_cpu_millicores": 250,

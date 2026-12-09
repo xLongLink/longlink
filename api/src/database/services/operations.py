@@ -1,11 +1,10 @@
 from uuid import UUID
-from typing import cast
+from typing import TYPE_CHECKING, cast
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col
 from sqlalchemy import Update, or_, case, func, select, update
 from sqlalchemy.orm import defer, load_only, selectinload
 from collections.abc import Sequence
-from sqlalchemy.engine import CursorResult
 from src.database.types import attr
 from src.models.statuses import Status
 from src.models.operations import OperationKind
@@ -15,10 +14,12 @@ from src.database.models.solutions import Revision, Solution
 from src.database.models.operations import Operation
 from src.database.models.organizations import Organization
 
+if TYPE_CHECKING:
+    from sqlalchemy.engine import CursorResult
+
 
 async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[dict[str, object]], int]:
     """Return one newest-first page of platform operations."""
-
     # Resolve names by operation kind while retaining missing and tombstoned targets.
     resource_name = case(
         (
@@ -90,7 +91,6 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
 
 async def enqueue(session: AsyncSession, *, kind: OperationKind, target_id: UUID, allocation: dict[str, int] | None = None) -> Operation:
     """Queue fresh Organization reconciliation and reuse other visible unfinished work."""
-
     # Mutable Organization state needs fresh work even when an earlier reconciliation is active.
     if kind != OperationKind.organization_create:
         operation = await session.scalar(
@@ -112,7 +112,6 @@ async def enqueue(session: AsyncSession, *, kind: OperationKind, target_id: UUID
 
 async def claim(session: AsyncSession) -> Operation | None:
     """Claim the next unfinished Operation."""
-
     # A single active lease prevents conflicting provider and gateway mutations across Platform replicas.
     now = datetime.now(UTC)
 
@@ -129,12 +128,12 @@ async def claim(session: AsyncSession) -> Operation | None:
     )
 
     # An active lease belongs to another worker.
-    if operation is None or operation.lease_expires_at is not None and operation.lease_expires_at > now:
+    if operation is None or (operation.lease_expires_at is not None and operation.lease_expires_at > now):
         return None
 
     # Reclaim expired work or acquire unleased work without racing another scheduler.
     result = cast(
-        CursorResult[tuple[object, ...]],
+        "CursorResult[tuple[object, ...]]",
         await session.execute(
             update(Operation)
             .where(
@@ -154,7 +153,6 @@ async def claim(session: AsyncSession) -> Operation | None:
 
 def _leased_operation_update(operation: Operation, now: datetime) -> Update:
     """Return the guarded update used only while the current worker owns a lease."""
-
     return (
         update(Operation)
         .where(
@@ -169,11 +167,10 @@ def _leased_operation_update(operation: Operation, now: datetime) -> Update:
 
 async def complete(session: AsyncSession, operation: Operation) -> bool:
     """Complete one operation while the caller owns its unexpired lease."""
-
     # Complete only the currently leased operation.
     now = datetime.now(UTC)
     result = cast(
-        CursorResult[tuple[object, ...]],
+        "CursorResult[tuple[object, ...]]",
         await session.execute(_leased_operation_update(operation, now).values(finished_at=now, lease_expires_at=None)),
     )
     if result.rowcount != 1:
@@ -214,18 +211,16 @@ async def complete(session: AsyncSession, operation: Operation) -> bool:
 
 async def release(session: AsyncSession, operation: Operation) -> bool:
     """Release one interrupted Operation for another worker to resume."""
-
     # Release only work still owned by this worker.
     now = datetime.now(UTC)
     result = cast(
-        CursorResult[tuple[object, ...]], await session.execute(_leased_operation_update(operation, now).values(lease_expires_at=None))
+        "CursorResult[tuple[object, ...]]", await session.execute(_leased_operation_update(operation, now).values(lease_expires_at=None))
     )
     return result.rowcount == 1
 
 
 async def has_pending_allocation(session: AsyncSession, organization_id: UUID) -> bool:
     """Check for unfinished capacity reconciliation, including unleased work."""
-
     pending = await session.scalar(
         select(col(Operation.id))
         .where(
@@ -241,11 +236,10 @@ async def has_pending_allocation(session: AsyncSession, organization_id: UUID) -
 
 async def fail(session: AsyncSession, operation: Operation, reason: str) -> bool:
     """Fail one leased Operation."""
-
     # Mark only an unfinished Operation that remains leased terminal.
     now = datetime.now(UTC)
     result = cast(
-        CursorResult[tuple[object, ...]],
+        "CursorResult[tuple[object, ...]]",
         await session.execute(
             _leased_operation_update(operation, now).values(
                 failed=(reason.strip() or "Operation failed")[:500], finished_at=now, lease_expires_at=None
@@ -258,13 +252,12 @@ async def fail(session: AsyncSession, operation: Operation, reason: str) -> bool
         return False
 
     # Expose failed creation on its target without changing deletion lifecycle state.
-    if operation.kind == OperationKind.organization_create:
-        if not await has_pending_allocation(session, operation.target_id):
-            await session.execute(
-                update(Organization)
-                .where(col(Organization.id) == operation.target_id, col(Organization.status) == Status.creating)
-                .values(status=Status.failed)
-            )
+    if operation.kind == OperationKind.organization_create and not await has_pending_allocation(session, operation.target_id):
+        await session.execute(
+            update(Organization)
+            .where(col(Organization.id) == operation.target_id, col(Organization.status) == Status.creating)
+            .values(status=Status.failed)
+        )
 
     # Persist recovery alongside failure, including timeout failures from jobs.execute.
     # A failed restoration remains failed and never recursively schedules itself.

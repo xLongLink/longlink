@@ -11,7 +11,6 @@ class TestClient(FastAPITestClient):
 
     def __init__(self, app: LongLink, **kwargs: Any) -> None:
         """Install in-memory services before the client handles requests."""
-
         # Configure only this app; importing the client must not change process state.
         settings = Envs(ENV="testing", STORAGE_BUCKET=None, STORAGE_PREFIX=None)
         storage = create_storage(settings)

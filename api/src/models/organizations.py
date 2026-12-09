@@ -69,7 +69,6 @@ class OrganizationUsageUpdate(BaseModel):
     @model_validator(mode="after")
     def validate_price(self) -> "OrganizationUsageUpdate":
         """Keep summed pool prices within the payment provider limit."""
-
         # Reject capacity that cannot be charged as a Stripe CHF invoice.
         monthly_price = sum(
             pricing.allocation_amounts(

@@ -9,14 +9,12 @@ from longlink.middleware.frontend import FrontendMiddleware, accepts_gzip
 
 def create_text_app(headers: dict[str, str], path: str = "/text", media_type: str = "text/plain") -> FastAPI:
     """Create a frontend application serving one eligible text response."""
-
     # Configure the response representation used by compression tests.
     app = FastAPI()
 
     @app.get(path)
     def get_text() -> Response:
         """Return a compressible text representation."""
-
         return Response("x" * 1000, media_type=media_type, headers=headers)
 
     app.add_middleware(FrontendMiddleware)
@@ -39,7 +37,6 @@ def create_text_app(headers: dict[str, str], path: str = "/text", media_type: st
 )
 def test_accepts_gzip_interprets_encoding_quality_values(header: str, expected: bool) -> None:
     """Honor valid gzip and wildcard quality values while rejecting invalid values."""
-
     assert accepts_gzip(header) is expected
 
 
@@ -49,7 +46,6 @@ def test_accepts_gzip_interprets_encoding_quality_values(header: str, expected: 
 )
 def test_frontend_middleware_varies_eligible_text_representations(accept_encoding: str, expected_content_encoding: str | None) -> None:
     """Keep gzip and identity text representations separately cacheable."""
-
     # Arrange
     app = create_text_app({"etag": '"text-v1"', "vary": "Origin"})
     client = TestClient(app)
@@ -68,7 +64,6 @@ def test_frontend_middleware_varies_eligible_text_representations(accept_encodin
 
 def test_frontend_middleware_preserves_identity_representation_for_range_requests() -> None:
     """Keep byte-range responses uncompressed with their original validator."""
-
     # Arrange
     app = create_text_app({"cache-control": "private", "etag": '"text-v1"'})
     client = TestClient(app)
@@ -85,7 +80,6 @@ def test_frontend_middleware_preserves_identity_representation_for_range_request
 
 def test_frontend_middleware_preserves_incompressible_asset_representation() -> None:
     """Keep incompressible assets out of encoding negotiation."""
-
     # Arrange
     app = create_text_app({"etag": '"image-v1"'}, path="/assets/logo.png", media_type="image/png")
     client = TestClient(app)
@@ -103,14 +97,12 @@ def test_frontend_middleware_preserves_incompressible_asset_representation() -> 
 
 def test_frontend_middleware_preserves_precompressed_text_representation() -> None:
     """Avoid double compression while retaining cache negotiation for encoded text."""
-
     # Arrange
     app = FastAPI()
 
     @app.get("/text")
     def get_text() -> Response:
         """Return a pre-compressed text representation."""
-
         return Response(gzip.compress(b"x" * 1000), media_type="text/plain", headers={"content-encoding": "gzip", "etag": '"text-v1"'})
 
     app.add_middleware(FrontendMiddleware)
@@ -130,13 +122,11 @@ def test_frontend_middleware_preserves_precompressed_text_representation() -> No
 
 async def test_frontend_middleware_passes_websocket_scopes_through_unchanged() -> None:
     """Leave non-HTTP ASGI scopes outside frontend response policy handling."""
-
     # Arrange
     received_scopes: list[Scope] = []
 
     async def application(scope: Scope, _receive: Receive, _send: Send) -> None:
         """Record the scope received by the wrapped ASGI application."""
-
         received_scopes.append(scope)
 
     scope: Scope = {"type": "websocket", "path": "/events", "headers": []}
@@ -144,7 +134,6 @@ async def test_frontend_middleware_passes_websocket_scopes_through_unchanged() -
 
     async def receive() -> Message:
         """Provide one unused WebSocket receive callable."""
-
         return {"type": "websocket.disconnect"}
 
     async def send(_message: Message) -> None:
@@ -177,14 +166,12 @@ def test_frontend_middleware_applies_default_cache_policy(
     path: str, media_type: str, status_code: int, expected_cache_control: str
 ) -> None:
     """Apply cache defaults according to the frontend resource type."""
-
     # Arrange
     app = FastAPI()
 
     @app.get(path)
     def get_resource() -> Response:
         """Return a frontend resource without an explicit cache policy."""
-
         return Response("content", media_type=media_type, status_code=status_code)
 
     app.add_middleware(FrontendMiddleware)

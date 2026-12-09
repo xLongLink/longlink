@@ -11,7 +11,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Remove replica configuration only for single-instance Organizations."""
-
     # Refuse to discard configurations that require an explicit topology migration.
     organizations = sa.table("organizations", sa.column("database_instances", sa.Integer()))
     nondefault = op.get_bind().scalar(sa.select(organizations.c.database_instances).where(organizations.c.database_instances != 1).limit(1))
@@ -25,7 +24,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Restore replica configuration with the supported single-instance default."""
-
     # All databases admitted by the upgrade use one instance.
     with op.batch_alter_table("organizations") as batch:
         batch.add_column(sa.Column("database_instances", sa.Integer(), nullable=False, server_default="1"))

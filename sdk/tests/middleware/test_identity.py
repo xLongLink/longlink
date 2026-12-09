@@ -22,7 +22,6 @@ IDENTITY_SECRET = "test-identity-secret-01234567890"
 @pytest.mark.parametrize("role", ["", "Reviewer", "read\n", "a" * 65, None, 1, ["read"], {"name": "read"}])
 def test_development_cookie_rejects_malformed_role_before_dispatch(role: object) -> None:
     """Reject malformed local role names at the HTTP identity boundary."""
-
     # Arrange
     app = FastAPI()
     app.add_middleware(IdentityMiddleware, identity_secret=None, mode="development")
@@ -31,7 +30,6 @@ def test_development_cookie_rejects_malformed_role_before_dispatch(role: object)
     @app.get("/", response_model=bool)
     async def endpoint() -> bool:
         """Record whether an invalid identity reached application code."""
-
         nonlocal dispatched
         dispatched = True
         return True
@@ -52,7 +50,6 @@ def test_development_cookie_rejects_malformed_role_before_dispatch(role: object)
 
 def identity_headers(user_id: UUID) -> dict[str, str]:
     """Build a current Platform identity assertion for middleware admission."""
-
     return {
         "x-longlink-identity": identity.create_identity_token(
             User(id=user_id, name="Test User", email="test@example.com"),
@@ -70,7 +67,6 @@ def test_context_middleware_distinguishes_signed_guests_from_untrusted_identity(
     secret: str, identity_header: str | None, actor_id: str | None
 ) -> None:
     """Use the local audit identity only for unsigned callers, never signed guests."""
-
     # Install the real context middleware around the shared anonymous probe route.
     app = FastAPI()
     app.add_middleware(IdentityMiddleware, identity_secret=secret, mode="testing")
@@ -78,7 +74,6 @@ def test_context_middleware_distinguishes_signed_guests_from_untrusted_identity(
     @app.get("/", response_model=dict[str, str | None])
     async def get_identity() -> dict[str, str | None]:
         """Expose whether the middleware accepted the supplied identity."""
-
         actor = audit.current_actor.get()
         return {"actor_id": str(actor) if actor is not None else None}
 
@@ -103,7 +98,6 @@ def test_context_middleware_distinguishes_signed_guests_from_untrusted_identity(
 @pytest.fixture
 def production_client() -> Iterator[TestClient]:
     """Provide a production identity boundary with HTTP and WebSocket routes."""
-
     # Install the same production identity boundary used by the Solution application.
     app = FastAPI()
     database = Database(Envs(ENV="testing"))
@@ -113,20 +107,17 @@ def production_client() -> Iterator[TestClient]:
     @app.get("/views.json", response_model=dict[str, bool])
     async def views() -> dict[str, bool]:
         """Expose whether the request carried a verified user."""
-
         return {"authenticated": audit.current_actor.get() is not None}
 
     @app.get("/health", response_model=dict[str, bool])
     @app.get("/ready", response_model=dict[str, bool])
     async def probe() -> dict[str, bool]:
         """Provide anonymous liveness and readiness probes."""
-
         return {"ok": True}
 
     @app.websocket("/events")
     async def events(socket: WebSocket) -> None:
         """Accept a connection if it bypasses the HTTP identity boundary."""
-
         await socket.accept()
 
     # Keep the application lifespan local to each test.
@@ -154,7 +145,6 @@ def test_production_context_requires_signed_http_identity(
     production_client: TestClient, headers: dict[str, str], identity_case: str | None, status: int, payload: dict[str, str | bool]
 ) -> None:
     """Admit protected HTTP requests only with a valid Platform assertion."""
-
     # Arrange
     if identity_case is not None:
         signing_secret = "wrong-identity-secret-01234567890" if identity_case == "wrong-key" else IDENTITY_SECRET
@@ -178,7 +168,6 @@ def test_production_context_requires_signed_http_identity(
 
 def test_production_context_rejects_signed_identity_without_endpoint_permissions(production_client: TestClient) -> None:
     """Require endpoint permissions even when the Platform signature and user profile are valid."""
-
     # Arrange
     headers = identity_headers(UUID(int=1))
     payload = jwt.decode(headers["x-longlink-identity"], options={"verify_signature": False})
@@ -196,7 +185,6 @@ def test_production_context_rejects_signed_identity_without_endpoint_permissions
 @pytest.mark.parametrize("path", ["/health", "/ready"])
 def test_production_context_allows_anonymous_probes(production_client: TestClient, path: str) -> None:
     """Allow anonymous liveness and readiness requests."""
-
     # Act
     response = production_client.get(path)
 
@@ -208,7 +196,6 @@ def test_production_context_allows_anonymous_probes(production_client: TestClien
 @pytest.mark.parametrize("signed", [False, True], ids=["anonymous", "signed"])
 def test_production_context_rejects_websockets(production_client: TestClient, signed: bool) -> None:
     """Reject WebSockets even when the request carries a valid identity."""
-
     # Arrange
     headers = identity_headers(UUID("00000000-0000-0000-0000-000000000001")) if signed else {}
 
@@ -222,7 +209,6 @@ def test_production_context_rejects_websockets(production_client: TestClient, si
 
 async def test_context_middleware_isolates_concurrent_audit_identities() -> None:
     """Keep audit identities isolated across concurrent handlers and background work."""
-
     # Arrange
     first_id = UUID("00000000-0000-0000-0000-000000000006")
     second_id = UUID("00000000-0000-0000-0000-000000000007")
@@ -239,14 +225,12 @@ async def test_context_middleware_isolates_concurrent_audit_identities() -> None
     @app.get("/", response_model=dict[str, str | None])
     async def current_user(background_tasks: BackgroundTasks) -> dict[str, str | None]:
         """Return the audit identity after both requests reach the handler."""
-
         # Read each request's identity only after both handlers have arrived.
         await both_requests_arrived.wait()
         user_id = audit.current_actor.get()
 
         async def record_background_actor() -> None:
             """Record the request's audit actor after both callbacks overlap."""
-
             await both_callbacks_arrived.wait()
             background_actors.append((user_id, audit.current_actor.get()))
 
@@ -260,7 +244,6 @@ async def test_context_middleware_isolates_concurrent_audit_identities() -> None
 
     async def request(user_id: UUID, outer_id: UUID) -> httpx2.Response:
         """Verify the middleware restores the caller's actor before returning."""
-
         # Assert restoration in the same task that executes the ASGI middleware.
         with audit.actor(outer_id):
             response = await client.get("/", headers=identity_headers(user_id))

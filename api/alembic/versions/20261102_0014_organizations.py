@@ -11,7 +11,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Remove Organization and Solution slugs without changing identities."""
-
     # Resolve backend-generated names and name SQLite's unnamed unique constraint.
     constraints = sa.inspect(op.get_bind()).get_unique_constraints("organizations")
     constraint = next(constraint for constraint in constraints if constraint["column_names"] == ["slug"])
@@ -22,16 +21,13 @@ def upgrade() -> None:
     # Remove only slug uniqueness, retaining same-Organization relationship constraints.
     constraints = sa.inspect(op.get_bind()).get_unique_constraints("solutions")
     constraint = next(constraint for constraint in constraints if constraint["column_names"] == ["organization_id", "slug"])
-    with op.batch_alter_table(
-        "solutions", naming_convention={"uq": "uq_%(table_name)s_%(column_0_name)s_%(column_1_name)s"}
-    ) as batch:
+    with op.batch_alter_table("solutions", naming_convention={"uq": "uq_%(table_name)s_%(column_0_name)s_%(column_1_name)s"}) as batch:
         batch.drop_constraint(constraint["name"] or "uq_solutions_organization_id_slug", type_="unique")
         batch.drop_column("slug")
 
 
 def downgrade() -> None:
     """Restore slugs from UUIDs without requiring unique display names."""
-
     # Recreate routing identities without attempting to recover discarded historical slugs.
     with op.batch_alter_table("organizations") as batch:
         batch.add_column(sa.Column("slug", sa.String(128), nullable=True))

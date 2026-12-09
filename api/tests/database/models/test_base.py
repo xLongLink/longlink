@@ -5,7 +5,6 @@ from src.database.models.users import User
 
 async def test_audit_records_attribute_updates_to_current_actor(users: tuple[User, User, User]) -> None:
     """Persist attribution with the mutation rather than relying on request-local state."""
-
     # Arrange
     actor, subject, _ = users
 

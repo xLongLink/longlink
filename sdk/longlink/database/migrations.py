@@ -11,7 +11,6 @@ CURRENT_FILE = Path(__file__).resolve()
 
 def migration_config(migrations_path: Path) -> Config:
     """Configure Alembic to use the packaged environment and Solution revisions."""
-
     # Point Alembic at the SDK environment and the Solution-owned revision directory.
     config = Config()
     config.set_main_option("script_location", str(CURRENT_FILE.parent))
@@ -22,7 +21,6 @@ def migration_config(migrations_path: Path) -> Config:
 
 def load_solution_models() -> None:
     """Load Solution model modules so metadata includes table definitions."""
-
     root = Path.cwd()
 
     # Resolve Solution packages through Python's importer while discovering their models.
@@ -45,7 +43,6 @@ def make_migrations() -> bool:
         bool: True when a new migration file is created, otherwise False.
 
     """
-
     # Load Solution models before comparing their metadata with the database.
     load_solution_models()
 
@@ -58,7 +55,6 @@ def make_migrations() -> bool:
 
     def _skip_empty_revision(_context: object, _revision: object, directives: list[MigrationScript]) -> None:
         """Skip writing a migration script when autogenerate finds no changes."""
-
         # Suppress revisions with no schema operations.
         if directives and all(upgrade_ops.is_empty() for upgrade_ops in directives[0].upgrade_ops_list):
             directives.clear()
@@ -70,7 +66,6 @@ def make_migrations() -> bool:
 
 def apply_migrations() -> None:
     """Apply all pending Alembic migrations."""
-
     # Production images must include committed Solution migrations.
     migrations_path = Path.cwd() / "migrations"
     if Envs().ENV == "production" and all(path.name == "__init__.py" for path in migrations_path.glob("*.py")):

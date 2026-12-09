@@ -9,7 +9,6 @@ from src.environments import env
 @contextlib.asynccontextmanager
 async def client() -> AsyncGenerator[stripe.StripeClient]:
     """Own a bounded Stripe transport without modifying global SDK state."""
-
     # Unconfigured deployments cannot create customers or issue invoices.
     if not env.stripe_enabled or env.STRIPE_SECRET_KEY is None:
         raise HTTPException(status_code=503, detail="Stripe is not configured on this deployment")

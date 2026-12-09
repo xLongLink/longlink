@@ -1,6 +1,6 @@
 import secrets
 from uuid import UUID
-from typing import cast
+from typing import TYPE_CHECKING, cast
 from datetime import UTC, datetime
 from sqlmodel import col
 from src.utils import s3
@@ -10,7 +10,6 @@ from src.kubernetes import client, namespace
 from src.kubernetes import databases as database_resources
 from src.kubernetes import solutions as solution_resources
 from src.operations import registries, hibernation
-from sqlalchemy.engine import CursorResult
 from src.models.statuses import Status
 from src.database.session import session_scope
 from src.database.services import organizations
@@ -18,10 +17,12 @@ from src.kubernetes.storage import Storage
 from src.models.organizations import MAX_SOLUTION_CPU_MILLICORES
 from src.database.models.solutions import Revision, Solution
 
+if TYPE_CHECKING:
+    from sqlalchemy.engine import CursorResult
+
 
 async def deploy(revision_id: UUID) -> None:
     """Deploy the desired Solution revision."""
-
     # Resolve the exact lifecycle target and its immutable infrastructure assignments.
     async with session_scope() as session:
         revision = await session.get(Revision, revision_id)
@@ -76,7 +77,7 @@ async def deploy(revision_id: UUID) -> None:
         database_password = secrets.token_urlsafe(24)
         storage = Storage(compute, cluster)
         credentials = await storage.service_account(organization.id, solution.id)
-        async with database_resources.connection(organization, cluster, certificate=database_certificate) as database:
+        async with database_resources.connection(organization, cluster, ca_certificate=database_certificate) as database:
             database_username = await database.solution_schema(organization.id, solution.id, database_password)
 
         # Build the durable runtime credentials before creating the workload.
@@ -105,7 +106,7 @@ async def deploy(revision_id: UUID) -> None:
         # Persist credentials only while the Solution remains active.
         async with session_scope() as session:
             result = cast(
-                CursorResult[tuple[object, ...]],
+                "CursorResult[tuple[object, ...]]",
                 await session.execute(
                     update(Solution)
                     .where(col(Solution.id) == solution.id, col(Solution.deleted_at).is_(None))
@@ -139,7 +140,7 @@ async def deploy(revision_id: UUID) -> None:
     # Publish the applied release only after workload readiness.
     async with session_scope() as session:
         result = cast(
-            CursorResult[tuple[object, ...]],
+            "CursorResult[tuple[object, ...]]",
             await session.execute(
                 update(Solution)
                 .where(col(Solution.id) == solution.id, col(Solution.deleted_at).is_(None))
@@ -154,7 +155,6 @@ async def deploy(revision_id: UUID) -> None:
 
 async def delete(solution_id: UUID) -> None:
     """Delete the Solution workload, schema, and credentials."""
-
     # An absent tombstone means a previous execution completed cleanup.
     async with session_scope() as session:
         target = await organizations.solution_cleanup_infrastructure(session, solution_id)

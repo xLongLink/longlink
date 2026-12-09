@@ -1,5 +1,6 @@
 from src import auth
 from uuid import UUID
+from typing import Annotated
 from fastapi import Query, Depends, APIRouter, HTTPException
 from sqlalchemy.exc import IntegrityError
 from src.operations import computes
@@ -15,7 +16,6 @@ router = APIRouter()
 @router.post("/computes", response_model=ComputeRegistryResponse, status_code=201)
 async def create_compute_registry(session: auth.Session, payload: ComputeRegistryCreate) -> ComputeRegistry:
     """Register a compute target after verifying its infrastructure inline."""
-
     # Discover and verify infrastructure without writing an unverified registration.
     candidate = await computes.prepare(payload)
 
@@ -32,10 +32,9 @@ async def create_compute_registry(session: auth.Session, payload: ComputeRegistr
 
 @router.get("/computes", response_model=Page[ComputeRegistryResponse])
 async def list_compute_registries(
-    session: auth.Session, pagination: Pagination = Depends(), search: str = Query(default="", max_length=200)
+    session: auth.Session, pagination: Annotated[Pagination, Depends()], search: Annotated[str, Query(max_length=200)] = ""
 ) -> dict[str, Sequence[ComputeRegistry] | int]:
     """Return all registered compute backends."""
-
     # Search the full administrator listing before pagination.
     items, total = await compute.fetch(session, pagination, search.strip())
     return {"items": items, "total": total}
@@ -44,7 +43,6 @@ async def list_compute_registries(
 @router.delete("/computes/{registry_id}", status_code=204)
 async def delete_compute_registry(session: auth.Session, registry_id: UUID) -> None:
     """Remove one unused compute registration without changing its cluster."""
-
     # Remove only a registered Compute with no Organization dependency.
     await compute.delete(session, registry_id)
     await session.commit()

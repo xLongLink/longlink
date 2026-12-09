@@ -5,7 +5,6 @@ from pathlib import Path
 @pytest.fixture
 def production_settings() -> dict[str, str | int]:
     """Provide the complete Platform runtime contract for database and storage tests."""
-
     # Share production inputs while keeping each test's overrides isolated.
     return {
         "ENV": "production",
@@ -29,7 +28,6 @@ def production_settings() -> dict[str, str | int]:
 @pytest.fixture
 def production_environment(monkeypatch: pytest.MonkeyPatch, production_settings: dict[str, str | int]) -> None:
     """Install the complete Platform runtime contract as process variables."""
-
     # Load production settings through the same boundary used by the runtime.
     for name, value in production_settings.items():
         monkeypatch.setenv(f"LONGLINK_{name}", str(value))
@@ -38,7 +36,6 @@ def production_environment(monkeypatch: pytest.MonkeyPatch, production_settings:
 @pytest.fixture
 def ca_certificate() -> str:
     """Provide a valid CA certificate for offline database and storage TLS checks."""
-
     # Share one certificate input without replacing standard-library TLS behavior.
     return """-----BEGIN CERTIFICATE-----
 MIIDFzCCAf+gAwIBAgIUKH8LlV2LrpFgbzaNntn8wzcwxcowDQYJKoZIhvcNAQEL
@@ -65,7 +62,6 @@ OEByyXcs3Bef0FLkH/Mp/KriexKxoCEGaBXq
 @pytest.fixture
 def solution_source(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
     """Create the minimum generated Solution source layout."""
-
     # Create the source directories required by the runtime.
     source_directory = tmp_path / "src"
     (source_directory / "views").mkdir(parents=True)

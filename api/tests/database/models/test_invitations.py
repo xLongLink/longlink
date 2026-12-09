@@ -9,7 +9,6 @@ from src.database.models.invitations import OrganizationInvitation
 
 async def test_invitation_email_is_unique_within_organization(users: tuple[User, User, User]) -> None:
     """Prevent multiple active email grants with conflicting roles in one tenant."""
-
     # Arrange
     owner, _, _ = users
     organization = await create_organization(owner)

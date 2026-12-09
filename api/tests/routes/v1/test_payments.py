@@ -29,7 +29,6 @@ from src.database.models.organizations import Organization
 @pytest.fixture
 def configured_stripe(monkeypatch: pytest.MonkeyPatch) -> str:
     """Configure test-mode credentials without contacting Stripe."""
-
     credential = secrets.token_urlsafe(32)
     monkeypatch.setattr(env, "STRIPE_SECRET_KEY", "sk_test_payments")
     monkeypatch.setattr(env, "STRIPE_WEBHOOK_SECRET", credential)
@@ -39,7 +38,6 @@ def configured_stripe(monkeypatch: pytest.MonkeyPatch) -> str:
 @pytest_asyncio.fixture
 async def card_organization(users: tuple[User, User, User]) -> Organization:
     """Persist an owned Organization with a real customer and checkout mapping."""
-
     organization = await create_organization(users[1])
     async with session_scope() as session:
         organization = await session.get(Organization, organization.id)
@@ -93,7 +91,6 @@ async def test_payment_endpoints_require_the_organizations_owner_before_stripe(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Allow the owner, but deny members and cross-tenant administrators before provider access."""
-
     # Arrange
     organization = card_organization
     await add_member(user=users[2], organization=organization, role=OrganizationRoles.admin)
@@ -213,7 +210,6 @@ async def test_invoice_pdf_only_downloads_issued_customer_documents(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Serve issued customer PDFs and reject unsafe downloads before HTTP access."""
-
     # Arrange
     connection = MagicMock()
     connection.v1.invoices.retrieve_async = AsyncMock(
@@ -229,7 +225,6 @@ async def test_invoice_pdf_only_downloads_issued_customer_documents(
 
     def fetch_pdf(request: httpx2.Request) -> httpx2.Response:
         """Record external access and return a provider PDF."""
-
         requests.append(request)
         return httpx2.Response(200, content=document)
 
@@ -255,7 +250,6 @@ async def test_invoice_pdf_only_downloads_issued_customer_documents(
 
 def signed_webhook(secret: str, *, livemode: bool = False) -> tuple[bytes, str]:
     """Sign an otherwise actionable checkout event with a current Stripe timestamp."""
-
     body = json.dumps(
         {
             "id": "evt_acme",
@@ -275,7 +269,6 @@ def signed_webhook(secret: str, *, livemode: bool = False) -> tuple[bytes, str]:
 
 async def assert_card_registration_unchanged(organization: Organization) -> None:
     """Check rejected webhooks leave payment authorization and capacity unchanged."""
-
     async with session_scope() as session:
         persisted = await session.get(Organization, organization.id)
         assert persisted is not None
@@ -294,7 +287,7 @@ async def assert_card_registration_unchanged(organization: Organization) -> None
     ("monthly_prices", "expected_rates"),
     [
         pytest.param(None, ("10", "5", "0.01"), id="published-rates"),
-        pytest.param((Decimal("1234"), Decimal("567"), Decimal("2.5")), ("12.34", "5.67", "0.025"), id="changed-rates"),
+        pytest.param((Decimal(1234), Decimal(567), Decimal("2.5")), ("12.34", "5.67", "0.025"), id="changed-rates"),
     ],
 )
 async def test_new_checkout_obtains_allocation_billing_consent(
@@ -305,7 +298,6 @@ async def test_new_checkout_obtains_allocation_billing_consent(
     expected_rates: tuple[str, str, str],
 ) -> None:
     """New checkout authorizes allocation billing rather than the obsolete excess-usage terms."""
-
     # Arrange
     if monthly_prices is not None:
         monkeypatch.setattr(pricing, "CPU_MONTHLY_PRICE", monthly_prices[0])
@@ -353,7 +345,6 @@ async def test_delayed_pre_cutover_checkout_cannot_restore_payment_authorization
     client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch, configured_stripe: str
 ) -> None:
     """Cleared legacy checkout ownership cannot authorize new allocation charges."""
-
     # Arrange
     async with session_scope() as session:
         organization = await session.get(Organization, card_organization.id)
@@ -381,7 +372,6 @@ async def test_signed_webhook_registers_card_and_replay_preserves_billing_and_ca
     client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch, configured_stripe: str
 ) -> None:
     """Register payment authorization without changing allocations or queuing infrastructure work."""
-
     # Arrange
     clock = MagicMock(wraps=datetime)
     clock.now.return_value = datetime(2026, 11, 10, tzinfo=UTC)
@@ -408,7 +398,6 @@ async def test_signed_webhook_registers_card_and_replay_preserves_billing_and_ca
     @asynccontextmanager
     async def stripe_client() -> AsyncGenerator[SimpleNamespace]:
         """Expose only the Stripe operations consumed by card registration."""
-
         yield connection
 
     monkeypatch.setattr(stripe_provider, "client", stripe_client)
@@ -463,7 +452,6 @@ async def test_webhook_rejects_invalid_signature_without_registering_card(
     client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch, configured_stripe: str
 ) -> None:
     """Reject a correctly formed checkout event signed with the wrong secret."""
-
     # Arrange
     body, signature = signed_webhook(f"{configured_stripe}-invalid")
     previous_operations = await fetch_operations()
@@ -483,7 +471,6 @@ async def test_webhook_rejects_signed_event_from_the_wrong_stripe_mode(
     client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch, configured_stripe: str
 ) -> None:
     """Reject a valid live-mode signature on a test-mode deployment."""
-
     # Arrange
     body, signature = signed_webhook(configured_stripe, livemode=True)
     previous_operations = await fetch_operations()
@@ -508,7 +495,6 @@ async def test_webhook_enforces_one_mebibyte_limit_before_signature_verification
     size: int, status: int, detail: str, client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Check the exact size boundary reaches verification, while oversized bodies do not."""
-
     # Arrange
     previous_operations = await fetch_operations()
     reject_provider_construction(monkeypatch, (stripe_provider, "client"))

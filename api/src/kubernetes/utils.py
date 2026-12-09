@@ -7,7 +7,6 @@ from kr8s.asyncio.objects import APIObject, Namespace
 
 def quantity(value: str | int) -> Decimal:
     """Read Kubernetes decimal and binary resource quantities."""
-
     # Kubernetes quantities use decimal exponents or a fixed unit suffix.
     text = str(value)
     for suffix, multiplier in (
@@ -35,7 +34,6 @@ def quantity(value: str | int) -> Decimal:
 
 async def apply(resource: APIObject) -> None:
     """Create or patch one Kubernetes resource to its desired manifest."""
-
     # Patch the common existing-resource path without a separate presence query.
     try:
         await resource.patch(resource.raw)
@@ -45,7 +43,6 @@ async def apply(resource: APIObject) -> None:
 
 async def delete_namespace(api: Api, name: str) -> None:
     """Delete one Namespace and wait until Kubernetes reports its absence."""
-
     # Issue deletion once and wait for Kubernetes to report terminal absence.
     resource = Namespace(name, api=api)
     try:

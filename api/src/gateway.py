@@ -36,12 +36,10 @@ class Authentication:
 
     def __init__(self, app: ASGIApp) -> None:
         """Keep bearer authentication outside the protocol server."""
-
         self.app = app
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         """Bind the user and consent to this request, never to a shared session."""
-
         request = Request(scope)
         authorization = request.headers.get("authorization", "")
         scheme, _, credential = authorization.partition(" ")
@@ -66,7 +64,6 @@ class Authentication:
 @asynccontextmanager
 async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]:
     """Connect only to a consented, currently authorized Solution through trusted compute TLS."""
-
     request = get_http_request()
     user = request.state.user
     grant = request.state.mcp_grant
@@ -99,7 +96,6 @@ async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]
         headers: dict[str, str] | None = None, timeout: httpx2.Timeout | None = None, auth: httpx2.Auth | None = None, **_kwargs: object
     ) -> httpx2.AsyncClient:
         """Never follow redirects or inherit browser credentials and workstation proxies."""
-
         return httpx2.AsyncClient(headers=headers, verify=tls, follow_redirects=False, trust_env=False, timeout=timeout or 120.0, auth=auth)
 
     transport = StreamableHttpTransport(url, headers=headers, httpx_client_factory=http_client)
@@ -110,7 +106,6 @@ async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]
 
 def tool_name(solution_id: UUID, name: str) -> str:
     """Keep tool identities stable across renames of Solutions and distinct across catalogs."""
-
     digest = hashlib.sha256(name.encode()).hexdigest()[:16]
     prefix = re.sub(r"[^A-Za-z0-9_.-]", "_", name[:14])
     return f"{prefix}_{digest}_{solution_id.hex}"
@@ -124,7 +119,6 @@ class SolutionTool(Tool):
 
     async def run(self, arguments: dict[str, Any]) -> ToolResult:
         """Recheck current Solution admission and preserve the upstream MCP result."""
-
         try:
             async with asyncio.timeout(120), upstream(self.solution_id) as (client, _allowed):
                 result = await client.call_tool_mcp(self.original_name, arguments)
@@ -138,7 +132,6 @@ class Solutions(Provider):
 
     async def solution_tools(self, solution_id: UUID, name: str) -> list[Tool]:
         """Isolate catalog failures and exclude operations outside the user's endpoint grants."""
-
         try:
             async with asyncio.timeout(15), upstream(solution_id) as (client, allowed):
                 remote = await client.list_tools(max_pages=20)
@@ -164,14 +157,14 @@ class Solutions(Provider):
                         original_name=tool.name,
                     )
                 )
-            return tools
         except Exception:
             logger.warning("MCP catalog unavailable for Solution %s", solution_id)
             return []
+        else:
+            return tools
 
     async def _list_tools(self) -> Sequence[Tool]:
         """Build a request-local catalog; never cache one user's tools for another user."""
-
         try:
             request = get_http_request()
         except RuntimeError:
@@ -186,7 +179,6 @@ class Solutions(Provider):
 
         async def discover(solution_id: UUID, name: str) -> list[Tool]:
             """Bound independent upstream catalog requests."""
-
             async with limit:
                 return await self.solution_tools(solution_id, name)
 
@@ -195,7 +187,6 @@ class Solutions(Provider):
 
     async def _get_tool(self, name: str, version: VersionSpec | None = None) -> Tool | None:
         """Resolve only the named Solution rather than rediscovering every upstream."""
-
         try:
             solution_id = UUID(hex=name.rsplit("_", 1)[-1])
         except ValueError:

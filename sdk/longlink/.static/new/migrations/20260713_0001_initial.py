@@ -10,7 +10,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Create users and tasks."""
-
     # Preserve profiles in databases previously bootstrapped by the SDK.
     op.create_table(
         "users",
@@ -49,7 +48,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Remove the Solution schema."""
-
     # Drop dependent tables before users.
     op.drop_table("task")
     op.drop_table("users")

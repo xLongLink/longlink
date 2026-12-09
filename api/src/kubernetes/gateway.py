@@ -10,7 +10,6 @@ if TYPE_CHECKING:
 
 def _deployment_is_ready(deployment: Deployment) -> bool:
     """Return whether every replica belongs to the observed Deployment generation."""
-
     # Require the controller to observe this generation and make every desired replica available.
     generation = deployment.metadata.get("generation")
     replicas = deployment.spec.get("replicas", 1)
@@ -30,7 +29,6 @@ def _deployment_is_ready(deployment: Deployment) -> bool:
 
 async def verify(api: "Api", gateway_url: str, gateway_certificate: str | None = None) -> None:
     """Inspect package compatibility and readiness without changing infrastructure."""
-
     # Configure trust before opening the operator-configured endpoint.
     context = ssl.create_default_context(cadata=gateway_certificate)
 

@@ -30,7 +30,6 @@ pytestmark = pytest.mark.no_db
 
 def test_alembic_migrations_have_single_linear_head() -> None:
     """Keep the platform migration graph linear and predictable."""
-
     # Load the migration graph without opening a database connection.
     config = Config()
     config.set_main_option("script_location", str(Path(__file__).resolve().parents[2] / "alembic"))
@@ -45,7 +44,6 @@ def test_alembic_migrations_have_single_linear_head() -> None:
 )
 def migration_urls(request: pytest.FixtureRequest, tmp_path: Path) -> Iterator[str]:
     """Provide a migration URL for each supported production database."""
-
     # Resolve isolated databases lazily so SQLite-only runs never need Docker.
     if request.param == "postgresql":
         url: URL = request.getfixturevalue("postgres_url")
@@ -61,7 +59,6 @@ def migration_urls(request: pytest.FixtureRequest, tmp_path: Path) -> Iterator[s
 
 def test_migrations_execute_and_match_current_metadata(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
     """Upgrade each production backend and check model parity."""
-
     # Apply the real migration graph without precreating tables from model metadata.
     monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
     config = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
@@ -71,7 +68,6 @@ def test_migrations_execute_and_match_current_metadata(monkeypatch: pytest.Monke
 
 async def test_company_creation_preserves_schema_and_values(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
     """Round-trip company values through the migrated schema and recreate the directory."""
-
     # Arrange
     monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
     config = Config(str(Path(__file__).parents[2] / "alembic.ini"))
@@ -184,7 +180,6 @@ async def test_company_creation_preserves_schema_and_values(monkeypatch: pytest.
 
 async def test_hibernation_grants_existing_organizations_fresh_grace(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
     """Preserve tenant allocations and payments while starting a fresh inactivity window."""
-
     # Arrange
     monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
     config = Config(str(Path(__file__).parents[2] / "alembic.ini"))
@@ -276,7 +271,6 @@ async def test_hibernation_grants_existing_organizations_fresh_grace(monkeypatch
 @pytest.mark.integration
 async def test_mysql_organization_deletion_removes_registry_backed_revisions(monkeypatch: pytest.MonkeyPatch, mysql_url: URL) -> None:
     """Delete retained releases on migrated MySQL without touching another tenant."""
-
     # Arrange the actual migrated schema and bind every application session to it.
     migration_url = mysql_url.set(drivername="mysql+aiomysql", query={"ssl-mode": "DISABLED"}).render_as_string(hide_password=False)
     monkeypatch.setattr(env, "DATABASE_URL", migration_url)
@@ -361,7 +355,6 @@ async def test_mysql_organization_deletion_removes_registry_backed_revisions(mon
 
 async def test_invoice_timestamp_cleanup_preserves_billing_snapshots(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
     """Keep retained usage and Stripe references intact through timestamp removal and rollback."""
-
     # Arrange
     monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
     config = Config(str(Path(__file__).parents[2] / "alembic.ini"))
@@ -426,7 +419,6 @@ async def test_downgrade_rejects_allocation_invoices_without_losing_charges(
     monkeypatch: pytest.MonkeyPatch, migration_urls: str, pricing_version: int
 ) -> None:
     """Refuse a rollback that would reinterpret allocation snapshots as legacy metered usage."""
-
     # Arrange
     monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
     config = Config(str(Path(__file__).parents[2] / "alembic.ini"))
@@ -471,7 +463,6 @@ async def test_downgrade_rejects_allocation_invoices_without_losing_charges(
 
 async def test_independent_allocations_preserve_legacy_capacity_and_billing(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
     """Split independent pools without losing legacy disk capacity or provisioning state."""
-
     # Arrange
     monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
     config = Config(str(Path(__file__).parents[2] / "alembic.ini"))

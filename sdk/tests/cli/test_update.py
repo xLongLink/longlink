@@ -5,7 +5,6 @@ from longlink.cli import errors, update
 
 def test_instruction_update_preserves_project_owned_content(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Replace only the managed instruction block."""
-
     # Arrange
     instructions = tmp_path / "AGENTS.md"
     instructions.write_text("Before\n<!-- LONGLINK:START -->old<!-- LONGLINK:END -->\nAfter\n", encoding="utf-8")
@@ -33,7 +32,6 @@ def test_instruction_update_preserves_project_owned_content(tmp_path: Path, monk
 )
 def test_invalid_instruction_markers_leave_file_unchanged(tmp_path: Path, content: str) -> None:
     """Reject ambiguous ownership without destroying handwritten instructions."""
-
     # Arrange
     instructions = tmp_path / "AGENTS.md"
     instructions.write_text(content, encoding="utf-8")

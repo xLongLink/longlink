@@ -33,7 +33,6 @@ pytestmark = pytest.mark.usefixtures("database_runtime")
 
 async def create_ready_organization(owner: User) -> Organization:
     """Create the available database required by Solution lifecycle admission."""
-
     # These tests exercise Solution work after Organization database preparation succeeds.
     organization = await create_organization(owner)
     organization.database_state = DatabaseState.available
@@ -45,7 +44,6 @@ async def create_ready_organization(owner: User) -> Organization:
 
 async def create_deleted_solution(owner: User) -> tuple[Organization, Solution]:
     """Create one Solution tombstone with assigned infrastructure."""
-
     # Persist the complete deletion target used by Solution cleanup tests.
     organization = await create_ready_organization(owner)
     solution = await create_solution(organization)
@@ -60,7 +58,6 @@ async def test_solution_delete_failure_stops_before_provider_credential_cleanup(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Retain a tombstone when Kubernetes deletion fails before provider cleanup."""
-
     # Arrange
     owner = users[0]
     _, solution = await create_deleted_solution(owner)
@@ -78,12 +75,10 @@ async def test_solution_delete_failure_stops_before_provider_credential_cleanup(
 
     async def delete(_client: object, *_args: object) -> None:
         """Raise the Kubernetes deletion failure under test."""
-
         raise RuntimeError("Kubernetes workload deletion failed")
 
     def unexpected_provider(*args: object, **_kwargs: object) -> object:
         """Record and reject provider construction before Kubernetes deletion completes."""
-
         provider_attempts.append(args)
         raise AssertionError("provider cleanup ran before Kubernetes deletion completed")
 
@@ -110,7 +105,6 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Remove the workload, provider state, and tombstone after successful cleanup."""
-
     # Arrange
     organization, solution = await create_deleted_solution(users[0])
     calls: list[tuple[str, object]] = []
@@ -123,12 +117,10 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
 
     async def wake(_cluster: Api, organization_id: UUID) -> None:
         """Observe PostgreSQL wake before Solution cleanup starts."""
-
         calls.append(("wake", organization_id))
 
     async def delete(_client: object, _organization_id: object, solution_id: object) -> None:
         """Record workload removal."""
-
         calls.append(("workload", solution_id))
 
     class FakePostgres(DatabasePostgres):
@@ -136,7 +128,6 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
 
         async def delete_solution_schema(self, _organization_id: object, solution_id: object) -> None:
             """Record schema removal."""
-
             calls.append(("schema", solution_id))
 
     class Service:
@@ -144,7 +135,6 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
 
         def __init__(self, name: str, *, namespace: str, api: Api) -> None:
             """Accept the private administration service."""
-
             assert name == "rustfs-svc"
             assert namespace == "rustfs"
             assert api is not None
@@ -155,7 +145,6 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
         @asynccontextmanager
         async def portforward(self, port: int, *, local_port: str) -> AsyncGenerator[int, None]:
             """Release the administration tunnel before object removal."""
-
             assert port == 9000
             assert local_port == "auto"
             try:
@@ -165,12 +154,10 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
 
     async def revoke(_self: storage.rustfs.RustFS, solution: UUID) -> None:
         """Record credential revocation at the provider boundary."""
-
         calls.append(("revoke", solution))
 
     async def delete_prefix(_self: storage.s3.S3, bucket: str, prefix: str) -> None:
         """Record solution file removal from its canonical Organization bucket."""
-
         assert bucket == f"longlink-{organization.id.hex}"
         calls.append(("prefix", prefix))
 
@@ -203,7 +190,6 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Retain the tombstone and both release pointers until storage cleanup succeeds."""
-
     # Arrange
     owner = users[0]
     organization = await create_ready_organization(owner)
@@ -238,7 +224,6 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
 
     async def delete(_client: object, organization_id: UUID, solution_id: UUID) -> None:
         """Complete external workload cleanup before storage fails."""
-
         assert organization_id == organization.id
         calls.append(("workload", solution_id))
 
@@ -247,20 +232,17 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
 
         async def delete_solution_schema(self, organization_id: UUID, solution_id: UUID) -> None:
             """Record successful schema cleanup."""
-
             assert organization_id == organization.id
             calls.append(("schema", solution_id))
 
     async def fail_storage(_self: StorageKubernetes, organization_id: UUID, solution_id: UUID) -> None:
         """Fail only the final external cleanup boundary."""
-
         assert organization_id == organization.id
         calls.append(("storage", solution_id))
         raise failure
 
     async def delete_storage(_self: StorageKubernetes, organization_id: UUID, solution_id: UUID) -> None:
         """Record successful storage cleanup on retry."""
-
         assert organization_id == organization.id
         calls.append(("storage", solution_id))
 
@@ -272,7 +254,7 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
     # Act
     with monkeypatch.context() as storage_failure:
         storage_failure.setattr(StorageKubernetes, "delete_solution", fail_storage)
-        with pytest.raises(RuntimeError, match="^storage cleanup failed$") as raised:
+        with pytest.raises(RuntimeError, match=r"^storage cleanup failed$") as raised:
             await solution_operations.delete(solution.id)
 
     # Assert
@@ -313,7 +295,6 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Apply credentials and current infrastructure settings on initial deployment."""
-
     # Persist a Solution with a user-owned runtime value.
     owner = users[0]
     organization = await create_ready_organization(owner)
@@ -330,7 +311,6 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
 
     async def wake(_cluster: Api, organization_id: UUID) -> None:
         """Observe wake before schema provisioning and deployment."""
-
         assert organization_id == organization.id
         calls.append("wake")
 
@@ -339,7 +319,6 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
 
         async def service_account(self, organization: UUID, solution: UUID) -> Credentials:
             """Record credential creation after quota admission."""
-
             calls.append("credentials")
             return await super().service_account(organization, solution)
 
@@ -348,7 +327,6 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
 
         async def solution_schema(self, _organization_id: object, _solution_id: object, password: str) -> str:
             """Return the generated solution database username."""
-
             database_passwords.append(password)
             calls.append("schema")
             return "solution"
@@ -359,7 +337,6 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
         @asynccontextmanager
         async def portforward(self, port: int, *, local_port: LocalPortType) -> AsyncGenerator[int]:
             """Release the database tunnel after schema provisioning."""
-
             calls.append("open")
             try:
                 async with super().portforward(port, local_port=local_port) as forwarded_port:
@@ -371,7 +348,6 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
         _client: object, organization_id: object, _solution_id: object, _image: object, secrets: dict[str, str], **_kwargs: object
     ) -> None:
         """Capture the generated runtime environment."""
-
         assert organization_id == organization.id
         captured["secrets"] = secrets
         calls.append("workload")
@@ -466,7 +442,6 @@ async def test_solution_creation_preserves_schema_failure_before_storage_authori
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Keep initial storage credentials unauthorized when SQL provisioning fails."""
-
     # Arrange
     owner = users[0]
     organization = await create_ready_organization(owner)
@@ -481,7 +456,6 @@ async def test_solution_creation_preserves_schema_failure_before_storage_authori
 
         async def solution_schema(self, *_args: object) -> str:
             """Fail the database provisioning step."""
-
             raise RuntimeError("database unavailable")
 
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", FailingPostgres)
@@ -490,7 +464,6 @@ async def test_solution_creation_preserves_schema_failure_before_storage_authori
 
     async def service_account(_self: StorageKubernetes, _organization: UUID, _solution: UUID) -> Credentials:
         """Record credential creation at the external boundary."""
-
         calls.append("credentials")
         return Credentials("solution", "generated-secret")
 
@@ -498,7 +471,7 @@ async def test_solution_creation_preserves_schema_failure_before_storage_authori
 
     # Act and assert
     assert solution.desired_revision_id is not None
-    with pytest.raises(RuntimeError, match="^database unavailable$"):
+    with pytest.raises(RuntimeError, match=r"^database unavailable$"):
         await solution_operations.deploy(solution.desired_revision_id)
     assert calls == ["credentials"]
     async with session_scope() as session:
@@ -525,7 +498,6 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, identity: str | None, storage_certificate: str | None
 ) -> None:
     """Apply a retry without rotating persisted provider credentials."""
-
     # Arrange
     organization = await create_ready_organization(users[0])
     solution = await create_solution(organization, envs={"API_KEY": "runtime-secret"})
@@ -567,14 +539,12 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
 
     def unexpected_provider(*_args: object, **_kwargs: object) -> object:
         """Fail if a retry attempts credential generation."""
-
         raise AssertionError("retry regenerated provider credentials")
 
     async def apply(
         _client: object, _organization_id: object, _solution_id: object, _image: object, secrets: dict[str, str], **_kwargs: object
     ) -> None:
         """Capture the persisted runtime environment."""
-
         captured.append(secrets)
 
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", unexpected_provider)
@@ -636,7 +606,6 @@ async def test_solution_creation_skips_removed_solution_provider_construction(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Treat a removed solution as an already completed lifecycle target."""
-
     # Arrange
     _, solution = await create_deleted_solution(users[0])
     reject_provider_construction(
@@ -655,7 +624,6 @@ async def test_initial_deployment_failure_does_not_schedule_recovery(
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Mark a failed first release without scheduling a nonexistent fallback."""
-
     # Arrange
     owner = users[0]
     organization = await create_ready_organization(owner)
@@ -673,7 +641,6 @@ async def test_initial_deployment_failure_does_not_schedule_recovery(
 
     async def apply(_client: object, _organization_id: UUID, _id: UUID, _image: str, _secrets: dict[str, str], **_kwargs: object) -> None:
         """Fail the initial Kubernetes rollout."""
-
         raise RuntimeError("rollout failed")
 
     # Run the real queue worker against the controlled rollout boundary.
@@ -703,7 +670,6 @@ async def test_initial_deployment_failure_does_not_schedule_recovery(
 
 async def test_shutdown_keeps_deployment_resumable(users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch) -> None:
     """Resume a cancelled update without marking its revision failed."""
-
     # Arrange
     owner = users[0]
     organization = await create_ready_organization(owner)
@@ -723,7 +689,6 @@ async def test_shutdown_keeps_deployment_resumable(users: tuple[User, User, User
         _client: object, _organization_id: UUID, _id: UUID, image: str, _secrets: dict[str, str], *, migrate: bool, **_kwargs: object
     ) -> None:
         """Complete the first rollout and cancel its replacement."""
-
         if image.endswith("@sha256:new") and migrate:
             raise asyncio.CancelledError
 
@@ -773,7 +738,6 @@ async def test_shutdown_keeps_deployment_resumable(users: tuple[User, User, User
 @pytest.mark.parametrize("failure", ["error", "timeout", "restoration", "deleted_during_rollout", "deleted_before_recovery"])
 async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, failure: str) -> None:
     """Finalize timed-out rollouts before returning and recover failed updates."""
-
     # Arrange: use real persisted revisions and the actual worker; replace only Kubernetes.
     owner = users[0]
     organization = await create_ready_organization(owner)
@@ -796,7 +760,6 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
         _client: object, _organization_id: UUID, _id: UUID, image: str, secrets: dict[str, str], *, migrate: bool, **_kwargs: object
     ) -> None:
         """Capture the exact snapshot and simulate rollout outcomes."""
-
         calls.append((image, secrets, migrate))
         if not failing:
             return
@@ -967,7 +930,6 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
 
 async def test_successful_rollout_cannot_publish_after_deletion(users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch) -> None:
     """Keep deletion authoritative when an in-flight rollout becomes ready."""
-
     # Start valid deployment work with credentials already provisioned.
     owner = users[0]
     organization = await create_ready_organization(owner)
@@ -989,7 +951,6 @@ async def test_successful_rollout_cannot_publish_after_deletion(users: tuple[Use
         _client: object, _organization: UUID, _solution: UUID, _image: str, _secrets: dict[str, str], **_kwargs: object
     ) -> None:
         """Finish rollout only after its Solution has been tombstoned."""
-
         async with session_scope() as session:
             await solutions.delete(session, solution.id, owner.id)
             await session.commit()
@@ -1020,7 +981,6 @@ async def test_successful_rollout_cannot_publish_after_deletion(users: tuple[Use
 
 async def test_queued_deployments_keep_exact_targets(users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch) -> None:
     """A newer desired revision cannot change the image or envs of queued work."""
-
     organization = await create_ready_organization(users[0])
     solution = await create_solution(
         organization,
@@ -1052,7 +1012,6 @@ async def test_queued_deployments_keep_exact_targets(users: tuple[User, User, Us
         _client: object, _organization_id: UUID, _id: UUID, image: str, secrets: dict[str, str], *, revision_id: UUID, **_kwargs: object
     ) -> None:
         """Capture immutable image and environment pairs."""
-
         nonlocal second_id, third_id
         applied.append(secrets["KEY"])
         assert image == expected_images[secrets["KEY"]]
@@ -1140,7 +1099,6 @@ async def test_solution_lifecycle_skips_missing_target_without_constructing_prov
     monkeypatch: pytest.MonkeyPatch, operation: Callable[[UUID], Awaitable[None]]
 ) -> None:
     """Treat a missing lifecycle target as an already completed operation."""
-
     # Arrange
     reject_provider_construction(
         monkeypatch, (solution_operations.database_resources.postgres, "Postgres"), (solution_operations.client, "api")
@@ -1154,7 +1112,6 @@ async def test_solution_creation_skips_deployment_when_deleted_before_credential
     users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Do not deploy credentials after the solution is deleted concurrently."""
-
     # Arrange
     organization = await create_ready_organization(users[0])
     solution = await create_solution(organization)
@@ -1164,7 +1121,6 @@ async def test_solution_creation_skips_deployment_when_deleted_before_credential
 
         async def solution_schema(self, *_args: object) -> str:
             """Delete the target before its runtime credentials are persisted."""
-
             async with session_scope() as session:
                 persisted = await session.get(Solution, solution.id)
                 assert persisted is not None

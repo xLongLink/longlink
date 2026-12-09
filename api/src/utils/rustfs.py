@@ -15,7 +15,6 @@ class Error(RuntimeError):
 
     def __init__(self, status_code: int, body: str) -> None:
         """Store the HTTP failure without exposing administrative credentials."""
-
         super().__init__(f"RustFS administration failed with HTTP {status_code}: {body}")
         self.status_code = status_code
 
@@ -25,7 +24,6 @@ class RustFS:
 
     def __init__(self, endpoint: str, credentials: s3.Credentials, client: httpx2.AsyncClient) -> None:
         """Borrow the workflow's HTTP client without owning its transport lifetime."""
-
         self._endpoint = endpoint
         self._credentials = credentials
         self._client = client
@@ -33,7 +31,6 @@ class RustFS:
     @staticmethod
     def policy(bucket: str, solution: UUID) -> dict[str, object]:
         """Grant a Solution service account shared reads and private-prefix access."""
-
         # Service-account policies are identity policies, so no bucket principal matching is required.
         arn = f"arn:aws:s3:::{bucket}"
         prefix = s3.solution_prefix(solution)
@@ -70,7 +67,6 @@ class RustFS:
 
     async def _request(self, method: str, path: str, payload: dict[str, object] | None = None) -> httpx2.Response:
         """Send one signed request to the native RustFS administration endpoint."""
-
         # Sign the exact JSON body accepted by the canonical RustFS admin routes.
         body = json.dumps(payload).encode() if payload is not None else b""
         request = AWSRequest(
@@ -93,7 +89,6 @@ class RustFS:
 
     async def service_account(self, bucket: str, solution: UUID) -> s3.Credentials:
         """Create a stable scoped service account, replacing abandoned unpublished credentials."""
-
         # A deploy retry can follow a failure before Platform secrets were persisted.
         credentials = s3.Credentials(f"solution-{solution.hex}", secrets.token_hex(20))
         payload: dict[str, object] = {
@@ -116,7 +111,6 @@ class RustFS:
 
     async def revoke(self, solution: UUID) -> None:
         """Delete a Solution's deterministic service account when it exists."""
-
         # Missing accounts are already converged during failed provisioning and cleanup retries.
         try:
             await self._request("DELETE", f"/rustfs/admin/v3/delete-service-account?accessKey=solution-{solution.hex}")
@@ -128,7 +122,6 @@ class RustFS:
 
     async def quota(self, bucket: str, quota_bytes: int) -> None:
         """Apply and acknowledge the Organization's hard byte quota."""
-
         # RustFS fails closed while its durable usage ledger initializes, so wait for an acknowledged value.
         await self._request("PUT", f"/rustfs/admin/v3/quota/{bucket}", {"quota": quota_bytes, "quota_type": "HARD"})
         async with asyncio.timeout(300):

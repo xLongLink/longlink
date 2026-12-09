@@ -22,7 +22,6 @@ def test_solution_models_reject_invalid_environment_variables(
     model: type[SolutionCreate] | type[SolutionPatch], envs: dict[str, str], match: str
 ) -> None:
     """Reject environment variables that the runtime cannot safely own."""
-
     # Invalid environment values fail at the API model boundary.
     with pytest.raises(ValidationError, match=match):
         model.model_validate({"name": "Dashboard", "image": "ghcr.io/longlink/dashboard:latest", "envs": envs})
@@ -31,7 +30,6 @@ def test_solution_models_reject_invalid_environment_variables(
 @pytest.mark.parametrize("name", ["LONGLINK_DATABASE_HOST", "BAD-NAME"])
 def test_solution_patch_rejects_invalid_environment_removal_names(name: str) -> None:
     """Reject reserved and malformed variable names even when requesting removal."""
-
     # Act and assert
     with pytest.raises(ValidationError) as error:
         SolutionPatch.model_validate({"envs": {name: None}})

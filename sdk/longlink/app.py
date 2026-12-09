@@ -43,7 +43,6 @@ def _view_handler(content: bytes) -> Callable[[], Awaitable[Response]]:
     # Bind each document in its own closure before FastAPI inspects the endpoint signature.
     async def view() -> Response:
         """Return JSX source captured during application startup without executing it."""
-
         return Response(content, media_type="text/plain")
 
     return view
@@ -54,7 +53,6 @@ class LongLink(RouteDecorators, FastAPI):
 
     def __init__(self) -> None:
         """Install runtime services, routes, and the frontend fallback."""
-
         super().__init__()
 
         # Validate the Platform-provided runtime environment before loading Solution files.
@@ -128,7 +126,6 @@ class LongLink(RouteDecorators, FastAPI):
         # Credentials come from the current MCP request, never tool arguments or a previous caller.
         async def forward_credentials(request: httpx2.Request) -> None:
             """Forward only request-owned credentials into the Solution's identity boundary."""
-
             headers = get_http_headers(include={"authorization", "cookie"})
             for name in ("authorization", "cookie", "x-longlink-identity"):
                 request.headers.pop(name, None)
@@ -141,7 +138,6 @@ class LongLink(RouteDecorators, FastAPI):
         @asynccontextmanager
         async def lifespan(app: FastAPI) -> AsyncGenerator[Mapping[str, Any]]:
             """Build the completed Solution catalog and close MCP sessions before runtime services."""
-
             async with AsyncExitStack() as stack:
                 # Dispose the active database last, even when startup replaces its runtime state.
                 stack.push_async_callback(lambda: self.state.longlink.database.dispose())
@@ -180,7 +176,6 @@ class LongLink(RouteDecorators, FastAPI):
 
                 def operation_metadata(route: HTTPRoute, component: OpenAPITool | OpenAPIResource | OpenAPIResourceTemplate) -> None:
                     """Bind remote tools to the endpoint catalog used by platform authorization."""
-
                     component.meta = {**(component.meta or {}), "longlink": {"method": route.method, "path": route.path}}
 
                 mcp = FastMCP.from_openapi(openapi_spec=schema, client=client, name=self.title, mcp_component_fn=operation_metadata)
@@ -204,7 +199,6 @@ class LongLink(RouteDecorators, FastAPI):
 
     def permission_routes(self) -> list[RouteContext]:
         """Select the same registered business routes during build inspection and startup."""
-
         # Keep permission discovery independent of OpenAPI and application lifespan execution.
         # Static assets use application-wide identity admission, not business endpoint grants.
         routes = [
@@ -220,7 +214,6 @@ class LongLink(RouteDecorators, FastAPI):
         self, path: str, *, label: str | None = None, icon: str | None = None, width: Literal["wide", "compact"] = "compact"
     ) -> None:
         """Include a View as a tab with optional labeling and full-width or compact content."""
-
         # Accept only canonical JSX paths relative to the Solution's Views directory.
         if not isinstance(path, str) or not path.endswith(".jsx"):
             raise ValueError("View path must be a relative .jsx file name")
@@ -239,7 +232,7 @@ class LongLink(RouteDecorators, FastAPI):
         if icon is not None and (not isinstance(icon, str) or re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", icon) is None):
             raise ValueError("Tab icon must be a Lucide kebab-case name")
 
-        if width not in ("wide", "compact"):
+        if not isinstance(width, str) or width not in {"wide", "compact"}:
             raise ValueError("View width must be 'wide' or 'compact'")
 
         # Validate before switching from automatic tabs to explicit navigation.
@@ -262,14 +255,12 @@ class LongLink(RouteDecorators, FastAPI):
 
     async def _redirect_root(self) -> RedirectResponse:
         """Resolve the first tab after Solution navigation registration is complete."""
-
         # A root redirect is registered only when automatic or explicit tabs exist.
         return RedirectResponse(self._view_manifest.resolved_tabs()[0].route)
 
     # FastAPI accepts framework-defined router options with heterogeneous values.
     def include_router(self, router: APIRouter, **kwargs: Any) -> None:
         """Include Solution routes after validating them against View endpoints."""
-
         # Snapshot routes so a colliding include leaves no partial registration.
         added = len(self.router.routes)
         super().include_router(router, **kwargs)
@@ -280,7 +271,6 @@ class LongLink(RouteDecorators, FastAPI):
     # FastAPI accepts framework-defined route arguments with heterogeneous values.
     def add_api_route(self, *args: Any, **kwargs: Any) -> None:
         """Register a Solution route after validating it against View endpoints."""
-
         # Snapshot routes so a colliding registration leaves no partial registration.
         added = len(self.router.routes)
         super().add_api_route(*args, **kwargs)
@@ -290,7 +280,6 @@ class LongLink(RouteDecorators, FastAPI):
 
     def _validate_added_routes(self, added: int) -> None:
         """Roll back appended routes when View overlap validation fails."""
-
         # Internal routes are installed before publishing the manifest for collision checks.
         manifest = getattr(self, "_view_manifest", None)
         if manifest is None:

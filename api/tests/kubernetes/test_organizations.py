@@ -14,7 +14,6 @@ def no_live_pods(monkeypatch: pytest.MonkeyPatch) -> None:
 
     async def pods(**_kwargs: object) -> AsyncGenerator[organizations.Pod]:
         """Provide an empty external Pod listing."""
-
         if False:
             yield
 
@@ -23,20 +22,17 @@ def no_live_pods(monkeypatch: pytest.MonkeyPatch) -> None:
 
 async def test_organization_apply_creates_namespace_boundary_resources(monkeypatch: pytest.MonkeyPatch) -> None:
     """Apply the Namespace and network policy for one Organization."""
-
     # Arrange
     applied: list[organizations.Namespace | organizations.NetworkPolicy | organizations.ResourceQuota] = []
 
     async def apply(resource: organizations.Namespace | organizations.NetworkPolicy | organizations.ResourceQuota) -> None:
         """Record the committed resource rendered for Kubernetes."""
-
         applied.append(resource)
 
     monkeypatch.setattr(organizations.utils, "apply", apply)
 
     async def refresh(resource: organizations.ResourceQuota) -> None:
         """Supply the current quota usage reported by Kubernetes."""
-
         resource.raw["status"] = {"used": {"limits.cpu": "250m", "limits.memory": "128Mi"}}
 
     monkeypatch.setattr(organizations.ResourceQuota, "refresh", refresh)
@@ -65,18 +61,15 @@ async def test_organization_apply_creates_namespace_boundary_resources(monkeypat
 
 async def test_organization_rejects_remainder_below_live_application_usage(monkeypatch: pytest.MonkeyPatch) -> None:
     """Do not report a successful shrink while old Pods exceed the remainder."""
-
     # Arrange
     applied: list[str] = []
 
     async def apply(resource: organizations.Namespace) -> None:
         """Record boundary mutations."""
-
         applied.append(resource.kind)
 
     async def refresh(resource: organizations.ResourceQuota) -> None:
         """Expose existing app allocations."""
-
         resource.raw["status"] = {"used": {"limits.cpu": "2", "limits.memory": "500M"}}
 
     monkeypatch.setattr(organizations.utils, "apply", apply)
@@ -92,18 +85,15 @@ async def test_organization_rejects_remainder_below_live_application_usage(monke
 
 async def test_quota_rejects_older_revision_with_unbounded_sidecar(monkeypatch: pytest.MonkeyPatch) -> None:
     """Never grandfather an unbounded sidecar when adding a namespace quota."""
-
     # Arrange
     applied: list[str] = []
 
     async def apply(resource: organizations.Namespace) -> None:
         """Record Kubernetes changes."""
-
         applied.append(resource.kind)
 
     async def pods(**_kwargs: object) -> AsyncGenerator[organizations.Pod]:
         """Expose an existing Pod whose injected sidecar lacks limits."""
-
         yield organizations.Pod(
             {
                 "metadata": {"name": "old-revision"},
@@ -134,18 +124,15 @@ async def test_quota_rejects_older_revision_with_unbounded_sidecar(monkeypatch: 
 @pytest.mark.parametrize("revisions", [2, 3])
 async def test_quota_counts_overlapping_revisions_and_queue_proxies(monkeypatch: pytest.MonkeyPatch, revisions: int) -> None:
     """Admit one free-tier rollout overlap, but reject additional revision Pods."""
-
     # Arrange
     applied: list[str] = []
 
     async def apply(resource: organizations.Namespace) -> None:
         """Record Kubernetes changes."""
-
         applied.append(resource.kind)
 
     async def pods(**_kwargs: object) -> AsyncGenerator[organizations.Pod]:
         """Expose bounded old and new Knative revision Pods."""
-
         api = kubernetes_client()
         for index in range(revisions):
             yield organizations.Pod(
@@ -173,7 +160,6 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(monkeypatch:
 
     async def refresh(resource: organizations.ResourceQuota) -> None:
         """Represent a quota controller with no additional raced admissions."""
-
         resource.raw["status"] = {"used": {}}
 
     monkeypatch.setattr(organizations.ResourceQuota, "refresh", refresh)
@@ -191,19 +177,16 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(monkeypatch:
 
 async def test_delete_namespace_waits_for_termination(monkeypatch: pytest.MonkeyPatch) -> None:
     """Delete an Organization Namespace once and wait until it is absent."""
-
     # Arrange
     deleted: list[str] = []
     waits: list[str] = []
 
     async def delete(resource: kubernetes_utils.Namespace) -> None:
         """Record the Namespace receiving the deletion request."""
-
         deleted.append(resource.name)
 
     async def wait(resource: kubernetes_utils.Namespace, condition: str) -> None:
         """Record the terminal deletion wait."""
-
         assert resource.name == "longlink-compute-00000000000040008000000000000001"
         waits.append(condition)
 

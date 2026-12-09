@@ -23,7 +23,6 @@ from src.database.models.organizations import Organization
 
 async def test_usage_edit_rejects_unleased_allocation_after_nonallocation_work(users: tuple[User, User, User]) -> None:
     """Block capacity edits when another unfinished creation carries an allocation."""
-
     # Arrange
     organization = await create_organization(users[0])
     async with session_scope() as session:
@@ -51,7 +50,6 @@ async def test_usage_edit_rejects_unleased_allocation_after_nonallocation_work(u
 
 async def test_fetch_ignores_deleted_organizations(users: tuple[User, User, User]) -> None:
     """Return only active organizations from the collection service."""
-
     # Arrange
     owner = users[0]
     active_organization = await create_organization(owner)
@@ -70,7 +68,6 @@ async def test_fetch_ignores_deleted_organizations(users: tuple[User, User, User
 
 async def test_update_member_role_rejects_owner_changes_from_non_owners(users: tuple[User, User, User]) -> None:
     """Require owner access to change an owner's Organization role."""
-
     # Arrange
     owner, administrator = users[0], users[1]
     organization = await create_organization(owner)
@@ -84,7 +81,6 @@ async def test_update_member_role_rejects_owner_changes_from_non_owners(users: t
 
 async def test_membership_mutation_services_revalidate_demoted_administrator_access(users: tuple[User, User, User]) -> None:
     """Reject stale administrator requests while retaining the owner's current invitation access."""
-
     # Arrange an owner and a current administrator with access to every remaining membership mutation.
     owner, administrator = users[1], users[2]
     organization = await create_organization(owner)
@@ -147,7 +143,6 @@ async def test_membership_mutation_services_revalidate_demoted_administrator_acc
 
 async def test_soft_delete_revalidates_demoted_owner_access(users: tuple[User, User, User]) -> None:
     """Reject an organization deletion after the initiating owner has been demoted."""
-
     # Arrange another owner so the initiating owner can be demoted through the supported role workflow.
     owner, second_owner = users[1], users[2]
     organization = await create_organization(owner)
@@ -171,7 +166,6 @@ async def test_soft_delete_revalidates_demoted_owner_access(users: tuple[User, U
 
 async def test_create_selects_least_assigned_infrastructure(users: tuple[User, User, User]) -> None:
     """Assign the least-used Compute registry."""
-
     # Arrange
     owner = users[0]
     assigned_compute = await create_compute()
@@ -189,7 +183,6 @@ async def test_create_selects_least_assigned_infrastructure(users: tuple[User, U
 
 async def test_create_accepts_duplicate_organization_name(users: tuple[User, User, User]) -> None:
     """Keep same-named Organizations distinct with their own owners and lifecycle work."""
-
     # Arrange
     organization = await create_organization(users[0])
     previous_operations = await fetch_operations()
@@ -218,7 +211,6 @@ async def test_create_accepts_duplicate_organization_name(users: tuple[User, Use
 
 async def test_soft_delete_tombstones_solutions_and_retains_memberships(users: tuple[User, User, User]) -> None:
     """Tombstone solutions while retaining Organization memberships until purge."""
-
     # Arrange
     owner, member = users[0], users[1]
     organization = await create_organization(owner)

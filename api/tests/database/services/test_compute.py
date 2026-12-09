@@ -7,7 +7,6 @@ from src.database.models.computes import ComputeRegistry
 
 async def test_compute_search_treats_sql_wildcards_as_literal_characters() -> None:
     """Keep percent signs from broadening administrator searches."""
-
     # Arrange
     matching = await create_compute()
     await create_compute()

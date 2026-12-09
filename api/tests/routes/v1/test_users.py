@@ -15,7 +15,6 @@ async def test_get_me_returns_authenticated_user_profile_and_separate_org_member
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Return profile and organization memberships from separate endpoints."""
-
     # Arrange
     user = users[0]
     organization = await create_organization(user)
@@ -49,7 +48,6 @@ async def test_get_my_organizations_excludes_soft_deleted_organizations(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Hide soft-deleted Organizations from the authenticated user's organization switcher."""
-
     # Arrange
     user = users[0]
     active = await create_organization(user, name="active")
@@ -71,7 +69,6 @@ async def test_list_users_returns_administrator_page_and_total(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Return a bounded administrator page with the full visible-user total."""
-
     # Act
     response = await clients[0].get("/api/v1/users?page=2&page_size=1")
 
@@ -88,7 +85,6 @@ async def test_list_users_returns_administrator_page_and_total(
 @pytest.mark.no_db
 async def test_list_users_rejects_anonymous_requests(client: AsyncClient) -> None:
     """Require authentication before exposing user summaries."""
-
     # Act
     response = await client.get("/api/v1/users")
 
@@ -101,7 +97,6 @@ async def test_list_users_rejects_authenticated_non_administrator(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Deny regular authenticated users access to the populated administrator directory."""
-
     # Arrange
     assert not users[1].administrator
 
@@ -117,7 +112,6 @@ async def test_patch_me_ignores_privileged_fields_while_persisting_name(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Allow profile changes without accepting administrator, password, or email updates."""
-
     # Arrange
     user = users[1]
     assert not user.administrator
@@ -154,7 +148,6 @@ async def test_patch_me_persists_without_organization_database_access(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Update and repeat a profile change without contacting Organization infrastructure."""
-
     # Arrange
     user = users[1]
     await create_organization(user)
@@ -162,7 +155,6 @@ async def test_patch_me_persists_without_organization_database_access(
 
     async def unavailable(*_args: object, **_kwargs: object) -> None:
         """Reject any attempt to provision an Organization for a profile change."""
-
         pytest.fail("Profile updates must not access Organization databases")
 
     monkeypatch.setattr("src.kubernetes.client.api", unavailable)
@@ -194,7 +186,6 @@ async def test_accept_my_invitation_adds_membership(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """List only the account's unexpired invitations and turn an accepted one into membership."""
-
     # Arrange
     owner, invitee, other_user = users
     organization = await create_organization(owner)
@@ -236,7 +227,6 @@ async def test_decline_my_invitation_removes_it_from_the_organization(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Delete a declined invitation from the inviter's list without creating membership."""
-
     # Arrange
     owner, invitee = users[0], users[1]
     organization = await create_organization(owner)
@@ -262,7 +252,6 @@ async def test_my_invitation_actions_reject_other_accounts(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Hide invitations addressed to another account from accept and decline."""
-
     # Arrange
     owner, invitee, other_user = users
     organization = await create_organization(owner)
@@ -291,7 +280,6 @@ async def test_accept_my_invitation_has_no_cardless_member_limit(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Invite and admit a sixth member without requiring a payment method."""
-
     # Arrange
     owner, invitee = users[0], users[1]
     organization = await create_organization(owner)

@@ -13,7 +13,6 @@ if TYPE_CHECKING:
 
 async def apply(api: "Api", organization_id: UUID, *, cpu_millicores: int, ram_bytes: int) -> None:
     """Create one Organization Namespace boundary for its explicit lifecycle."""
-
     # Render and apply only the requested Organization boundary.
     compute_namespace = namespace.compute(organization_id)
     if cpu_millicores <= 0 or ram_bytes <= 0:
@@ -43,7 +42,7 @@ async def apply(api: "Api", organization_id: UUID, *, cpu_millicores: int, ram_b
 
     # Old revisions and injected sidecars must be bounded even before a quota exists.
     async for candidate in Pod.list(api=api, namespace=compute_namespace):
-        pod = cast(Pod, candidate)
+        pod = cast("Pod", candidate)
         if pod.raw.get("status", {}).get("phase") in {"Succeeded", "Failed"}:
             continue
         for resource in desired_capacity:

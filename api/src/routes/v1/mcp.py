@@ -19,12 +19,10 @@ class OAuthRoute(APIRoute):
 
     def get_route_handler(self) -> Callable[[Request], Coroutine[None, None, Response]]:
         """Keep discovery validation and unrelated API error contracts unchanged."""
-
         handler = super().get_route_handler()
 
         async def handle(request: Request) -> Response:
             """Return standard OAuth errors without submitted credentials or internal diagnostics."""
-
             try:
                 return await handler(request)
 
@@ -61,7 +59,6 @@ router = APIRouter(prefix="/mcp", tags=["mcp"], route_class=OAuthRoute, response
 @router.post("/register", status_code=201, response_model=models.RegisteredClient)
 async def register(session: auth.Session, payload: models.ClientRegistration) -> dict[str, object]:
     """Register immutable callbacks for a public client; registration grants no access."""
-
     # Persist registration before returning its identifier and validated public metadata.
     client = MCPClient(name=payload.client_name, redirects=payload.redirect_uris)
     session.add(client)
@@ -72,7 +69,6 @@ async def register(session: auth.Session, payload: models.ClientRegistration) ->
 @router.get("/authorize", response_model=None)
 async def authorize(session: auth.Session, request: Annotated[models.AuthorizationRequest, Query()]) -> RedirectResponse:
     """Validate the client request before navigating to first-party login and consent."""
-
     # Validate the callback and audience before navigating to first-party approval.
     await mcp.validate_request(session, request)
     query = urlencode(request.model_dump(mode="json"))
@@ -84,14 +80,12 @@ async def consent(
     session: auth.Session, user: auth.CurrentUser, request: Annotated[models.AuthorizationRequest, Query()]
 ) -> dict[str, object]:
     """Describe the registered callback and currently accessible Solutions."""
-
     return await mcp.consent(session, user, request)
 
 
 @router.post("/consent", response_model=models.AuthorizationRedirect)
 async def approve(session: auth.Session, user: auth.CurrentUser, payload: models.Approval) -> dict[str, str]:
     """Issue one short-lived PKCE code only after an explicit same-origin browser decision."""
-
     # Persist approved proof before exposing the code; declined consent remains read-only.
     url = await mcp.approve(session, user, payload)
     if payload.approve:
@@ -102,7 +96,6 @@ async def approve(session: auth.Session, user: auth.CurrentUser, payload: models
 @router.post("/token", response_model=models.AccessToken)
 async def exchange(session: auth.Session, response: Response, payload: Annotated[models.TokenExchange, Form()]) -> dict[str, str | int]:
     """Exchange a single-use code with exact client, resource, redirect, and PKCE binding."""
-
     # Commit code consumption and token issuance together before returning credentials.
     result = await mcp.exchange(session, payload)
     await session.commit()
@@ -113,7 +106,6 @@ async def exchange(session: auth.Session, response: Response, payload: Annotated
 @router.post("/revoke", status_code=200, response_model=None)
 async def revoke(session: auth.Session, token: Annotated[str, Form(max_length=128)], client_id: Annotated[UUID, Form()]) -> Response:
     """Let a public client revoke its credential without exposing credential existence."""
-
     # Persist client-bound revocation before acknowledging the request.
     await mcp.revoke(session, token, client_id)
     await session.commit()
@@ -123,21 +115,18 @@ async def revoke(session: auth.Session, token: Annotated[str, Form(max_length=12
 @router.get("/tokens", response_model=list[models.TokenSummary])
 async def tokens(session: auth.Session, user: auth.CurrentUser) -> Sequence[RowMapping]:
     """List the current user's revocation handles without exposing credentials."""
-
     return await mcp.tokens(session, user.id)
 
 
 @router.get("/solutions", response_model=list[models.SolutionChoice])
 async def choices(session: auth.Session, user: auth.CurrentUser) -> list[models.SolutionChoice]:
     """List the current user's selectable Solutions for connection management."""
-
     return await mcp.choices(session, user.id)
 
 
 @router.patch("/tokens/{token_id}", status_code=204, response_model=None)
 async def update_token(session: auth.Session, user: auth.CurrentUser, token_id: UUID, payload: models.GrantUpdate) -> None:
     """Narrow the current user's connected-app consent."""
-
     await mcp.update_token(session, user.id, token_id, payload)
     await session.commit()
 
@@ -145,7 +134,6 @@ async def update_token(session: auth.Session, user: auth.CurrentUser, token_id: 
 @router.delete("/tokens/{token_id}", status_code=204, response_model=None)
 async def delete_token(session: auth.Session, user: auth.CurrentUser, token_id: UUID) -> None:
     """Revoke only grants owned by the authenticated browser user."""
-
     # Persist owner-bound revocation before acknowledging the request.
     await mcp.delete_token(session, user.id, token_id)
     await session.commit()

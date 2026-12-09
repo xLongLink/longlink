@@ -15,7 +15,6 @@ async def test_healthz_returns_liveness_without_database_access(client: AsyncCli
     # Arrange
     def unexpected_session_scope() -> object:
         """Fail if liveness opens a database session."""
-
         raise AssertionError("liveness accessed the database")
 
     monkeypatch.setattr(health, "session_scope", unexpected_session_scope)
@@ -30,7 +29,6 @@ async def test_healthz_returns_liveness_without_database_access(client: AsyncCli
 
 async def test_readyz_returns_readiness_after_database_query(client: AsyncClient) -> None:
     """Report readiness when the Platform database is available."""
-
     # Act
     response = await client.get("/api/v1/readyz")
 
@@ -42,7 +40,6 @@ async def test_readyz_returns_readiness_after_database_query(client: AsyncClient
 @pytest.mark.no_db
 async def test_readyz_returns_internal_error_when_database_query_fails(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Keep replicas unready when the Platform database cannot be queried."""
-
     # Arrange
     database_path = tmp_path / "unavailable.db"
     database_path.mkdir()
@@ -52,7 +49,6 @@ async def test_readyz_returns_internal_error_when_database_query_fails(monkeypat
     client = AsyncClient(transport=ASGITransport(app=app, raise_app_exceptions=False), base_url="http://testserver")
 
     try:
-
         # Act
         async with client:
             response = await client.get("/api/v1/readyz")
@@ -62,6 +58,5 @@ async def test_readyz_returns_internal_error_when_database_query_fails(monkeypat
         assert response.json() == {"detail": "An unexpected error occurred. Please try again later."}
         assert response.headers["cache-control"] == "no-store"
     finally:
-
         # Release the test-owned engine even if the readiness assertions fail.
         await engine.dispose()

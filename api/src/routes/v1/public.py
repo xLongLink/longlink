@@ -1,5 +1,6 @@
 from src import auth
 from uuid import UUID
+from typing import Annotated
 from fastapi import Depends, Request, Response, APIRouter, HTTPException
 from contextlib import AsyncExitStack
 from collections.abc import Sequence
@@ -15,9 +16,8 @@ router = APIRouter(prefix="/public")
 
 
 @router.get("/solutions", response_model=Page[PublicSolution])
-async def list_solutions(session: auth.Session, pagination: Pagination = Depends()) -> dict[str, Sequence[Solution] | int]:
+async def list_solutions(session: auth.Session, pagination: Annotated[Pagination, Depends()]) -> dict[str, Sequence[Solution] | int]:
     """List explicitly published Solutions without requiring an account."""
-
     # Pagination and totals include published Solutions only.
     items, total = await public.fetch(session, pagination)
     return {"items": items, "total": total}
@@ -26,7 +26,6 @@ async def list_solutions(session: auth.Session, pagination: Pagination = Depends
 @router.get("/solutions/{solution_id}", response_model=PublicSolution)
 async def get_solution(solution_id: UUID, session: auth.Session) -> Solution:
     """Return public display metadata, never management or infrastructure fields."""
-
     # Private, deleted, and unknown Solutions share the same response.
     return await public.detail(session, solution_id)
 
@@ -41,7 +40,6 @@ async def proxy_solution(
     runtime: AsyncExitStack = Depends(runtime_scope, scope="request"),
 ) -> Response:
     """Admit public viewers as anonymous principals with only catalog read grants."""
-
     # Publication never grants mutation methods, even when a custom role labels them read.
     if request.method not in READ_ONLY_METHODS:
         raise HTTPException(status_code=403, detail="Public Solutions are read-only")

@@ -12,7 +12,6 @@ def test_migrate_command_generates_and_applies_a_discovered_model(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Discover a nested model, apply its revision, and skip unchanged generations."""
-
     # Arrange
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("LONGLINK_ENV", "development")

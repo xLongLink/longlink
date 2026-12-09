@@ -17,7 +17,6 @@ from src.database.models.organizations import Organization
 
 async def load_solution(session: AsyncSession, solution_id: UUID, user_id: UUID) -> Solution:
     """Load and lock an active Solution after checking management authority."""
-
     # Serialize administrative edits with membership revocation and Solution commands.
     organization_id = await session.scalar(
         select(col(Solution.organization_id)).where(col(Solution.id) == solution_id, col(Solution.deleted_at).is_(None))
@@ -45,7 +44,6 @@ async def load_solution(session: AsyncSession, solution_id: UUID, user_id: UUID)
 
 def _parse_catalog(catalog: dict[str, object]) -> permissions.Catalog:
     """Reject legacy manifests before validating deployed endpoint permissions."""
-
     # Check legacy fields before validation, which can hide extras behind the endpoint limit.
     endpoints = catalog.get("endpoints")
     if isinstance(endpoints, list) and any(
@@ -57,14 +55,12 @@ def _parse_catalog(catalog: dict[str, object]) -> permissions.Catalog:
 
 async def catalog(session: AsyncSession, solution: Solution) -> permissions.Catalog | None:
     """Select defaults only from the successfully deployed revision."""
-
     record = await session.get(PermissionCatalog, solution.deployed_revision_id) if solution.deployed_revision_id else None
     return _parse_catalog(record.catalog) if record is not None else None
 
 
 async def member(session: AsyncSession, solution: Solution, user_id: UUID) -> dict[str, object]:
     """Return the saved role and the deployed revision used to review it."""
-
     # Require active tenant membership while reading deployed permissions without identity-map state.
     result = await session.execute(
         select(col(PermissionCatalog.revision_id), col(PermissionCatalog.catalog), col(SolutionMemberAccess.role))
@@ -91,7 +87,6 @@ async def member(session: AsyncSession, solution: Solution, user_id: UUID) -> di
 
 async def update_member(session: AsyncSession, solution: Solution, member_id: UUID, payload: models.AccessUpdate) -> None:
     """Save a reviewed assignment atomically under the Solution management lock."""
-
     # The caller holds the active Organization lock; only target membership remains to check.
     membership = await session.scalar(
         select(col(UserOrganization.user_id)).where(
@@ -121,7 +116,6 @@ async def update_member(session: AsyncSession, solution: Solution, member_id: UU
 
 async def runtime_role(session: AsyncSession, solution: Solution, user_id: UUID) -> tuple[permissions.Catalog, str]:
     """Resolve the deployed catalog and assigned role for browser and MCP requests."""
-
     # Read only the deployed catalog and the exact caller's assignment.
     result = await session.execute(
         select(col(PermissionCatalog.catalog), col(SolutionMemberAccess.role))
@@ -137,7 +131,6 @@ async def runtime_role(session: AsyncSession, solution: Solution, user_id: UUID)
 
 def validate_runtime_role(catalog: dict[str, object] | None, role: str | None) -> tuple[permissions.Catalog, str]:
     """Validate deployed permissions shared by browser and MCP admission."""
-
     # Missing deployed catalogs cannot authorize runtime access.
     if catalog is None:
         raise HTTPException(status_code=403, detail="Solution access required")

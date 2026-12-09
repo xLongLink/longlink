@@ -10,14 +10,12 @@ from fastapi.testclient import TestClient
 
 def test_installed_http_handler_preserves_bodyless_status_and_headers() -> None:
     """Return a bodyless HTTP response without discarding its headers."""
-
     # Arrange
     app = FastAPI()
 
     @app.delete("/resource", response_model=None)
     async def delete_resource() -> None:
         """Return a response with a body-prohibited status."""
-
         raise HTTPException(status_code=204, headers={"x-operation-id": "operation-123"})
 
     install_error_handlers(app)
@@ -35,14 +33,12 @@ def test_installed_http_handler_preserves_bodyless_status_and_headers() -> None:
 
 def test_installed_http_handler_falls_back_for_blank_detail_and_preserves_headers() -> None:
     """Replace a blank HTTP error detail without discarding its status or headers."""
-
     # Arrange
     app = FastAPI()
 
     @app.get("/resource", response_model=None)
     async def get_resource() -> None:
         """Return an HTTP error without a useful detail."""
-
         raise HTTPException(status_code=403, detail="   ", headers={"x-operation-id": "operation-123"})
 
     install_error_handlers(app)
@@ -60,7 +56,6 @@ def test_installed_http_handler_falls_back_for_blank_detail_and_preserves_header
 
 def test_installed_validation_handler_hides_submitted_values() -> None:
     """Return the stable public validation message without echoed input."""
-
     # Arrange
     app = FastAPI()
 
@@ -72,7 +67,6 @@ def test_installed_validation_handler_hides_submitted_values() -> None:
     @app.post("/orders", response_model=Payload)
     async def create_order(payload: Payload) -> Payload:
         """Return validated request data."""
-
         return payload
 
     install_error_handlers(app)
@@ -89,20 +83,17 @@ def test_installed_validation_handler_hides_submitted_values() -> None:
 
 def test_installed_handlers_preserve_a_solution_owned_http_handler() -> None:
     """Leave a Solution's explicit HTTP error response contract unchanged."""
-
     # Arrange
     app = FastAPI()
 
     @app.exception_handler(HTTPException)
     async def solution_http_handler(_request: object, error: HTTPException) -> JSONResponse:
         """Return the Solution-owned error envelope."""
-
         return JSONResponse(status_code=error.status_code, content={"solution": error.detail})
 
     @app.get("/orders", response_model=None)
     async def get_orders() -> None:
         """Return a Solution-owned HTTP error."""
-
         raise HTTPException(status_code=418, detail="Custom response")
 
     install_error_handlers(app)
@@ -122,7 +113,6 @@ def test_installed_unexpected_error_handler_keeps_exception_values_out_of_logs_a
     caplog: pytest.LogCaptureFixture, error_type: type[Exception]
 ) -> None:
     """Retain diagnostic stack locations without logging or returning sensitive exception values."""
-
     # Arrange
     app = FastAPI()
     secret = "submitted-password-must-not-leak"
@@ -130,7 +120,6 @@ def test_installed_unexpected_error_handler_keeps_exception_values_out_of_logs_a
     @app.get("/orders", response_model=None)
     async def fail_request() -> None:
         """Raise an exception carrying a sensitive value at the real HTTP boundary."""
-
         raise error_type(secret)
 
     install_error_handlers(app)
@@ -152,20 +141,17 @@ def test_installed_unexpected_error_handler_keeps_exception_values_out_of_logs_a
 
 def test_installed_handlers_preserve_a_solution_owned_storage_handler() -> None:
     """Allow Solutions to customize the dedicated storage-not-found response."""
-
     # Arrange
     app = FastAPI()
 
     @app.exception_handler(MissingFileError)
     async def missing_report(_request: object, _error: MissingFileError) -> JSONResponse:
         """Return the Solution's own missing-file contract."""
-
         return JSONResponse(status_code=410, content={"detail": "Report expired"})
 
     @app.get("/report", response_model=None)
     async def report() -> None:
         """Raise the same dedicated error used by missing stored files."""
-
         raise MissingFileError("private/reports/report.pdf")
 
     install_error_handlers(app)

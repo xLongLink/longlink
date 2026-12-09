@@ -18,7 +18,6 @@ pytestmark = pytest.mark.no_db
 )
 def test_database_url_normalization(source: str, expected: str, expected_connect_args: dict[str, object]) -> None:
     """Normalize database URLs for async SQLAlchemy usage."""
-
     # Arrange and act
     connection = urls.database(source)
 
@@ -29,7 +28,6 @@ def test_database_url_normalization(source: str, expected: str, expected_connect
 
 def test_database_url_preserves_ssl_and_other_query_params() -> None:
     """Preserve valid SSL and unrelated PostgreSQL query options."""
-
     # Act
     connection = urls.database(
         "postgresql+asyncpg://control:secret@db:5432/longlink?ssl=disable&search_path=%22public%22&application_name=longlink"
@@ -42,7 +40,6 @@ def test_database_url_preserves_ssl_and_other_query_params() -> None:
 
 def test_mysql_database_url_removes_tls_query_parameters_and_preserves_options() -> None:
     """Move MySQL TLS configuration to connect arguments without losing other URL options."""
-
     # Normalize explicit disabled TLS while retaining an unrelated driver option.
     connection = urls.database("mysql+aiomysql://control:secret@db:3306/longlink?ssl-mode=DISABLED&charset=utf8mb4")
 
@@ -69,7 +66,6 @@ def test_mysql_database_url_removes_tls_query_parameters_and_preserves_options()
 )
 def test_mysql_database_url_rejects_invalid_tls_configuration(query: str, message: str) -> None:
     """Reject unsupported or contradictory MySQL TLS options."""
-
     # Arrange
     database_url = f"mysql+aiomysql://control:secret@db:3306/longlink?{query}"
 
@@ -90,7 +86,6 @@ def test_mysql_database_url_rejects_invalid_tls_configuration(query: str, messag
 # Verify actual SSLContext behavior for each supported MySQL verification mode.
 def test_mysql_database_url_builds_tls_context_for_verification_mode(query: str, check_hostname: bool, verify_mode: ssl.VerifyMode) -> None:
     """Build the configured TLS context without passing mode options to the driver."""
-
     # Act
     connection = urls.database(f"mysql+aiomysql://control:secret@db:3306/longlink{query}")
 
@@ -105,13 +100,11 @@ def test_mysql_database_url_builds_tls_context_for_verification_mode(query: str,
 
 def test_mysql_database_url_loads_optional_client_certificate(monkeypatch: pytest.MonkeyPatch) -> None:
     """Load the configured MySQL client certificate into the TLS context."""
-
     # Arrange
     loaded_certificates: list[tuple[str, str | None]] = []
 
     def load_cert_chain(_self: ssl.SSLContext, certfile: str, keyfile: str | None = None) -> None:
         """Capture the configured certificate paths without reading certificate files."""
-
         loaded_certificates.append((certfile, keyfile))
 
     monkeypatch.setattr(ssl.SSLContext, "load_cert_chain", load_cert_chain)
@@ -138,7 +131,6 @@ def test_mysql_database_url_loads_optional_client_certificate(monkeypatch: pytes
 )
 def test_postgresql_database_url_rejects_unsupported_ssl_options(query: str, message: str) -> None:
     """Reject PostgreSQL TLS query options outside the asyncpg boundary."""
-
     # Act and assert
     with pytest.raises(ValueError, match=message):
         urls.database(f"postgresql+asyncpg://control:secret@db:5432/longlink?{query}")
@@ -146,7 +138,6 @@ def test_postgresql_database_url_rejects_unsupported_ssl_options(query: str, mes
 
 def test_database_url_rejects_unsupported_driver() -> None:
     """Require one Platform-supported asynchronous database driver."""
-
     # Act and assert
     with pytest.raises(ValueError, match=r"sqlite\+aiosqlite, mysql\+aiomysql, or postgresql\+asyncpg"):
         urls.database("postgresql://control:secret@db:5432/longlink")

@@ -17,7 +17,6 @@ from src.database.models.registries import RegistryConnection
 
 async def lock(session: AsyncSession, organization_id: UUID) -> None:
     """Serialize registry mutations, secret synchronization, and revision admission."""
-
     # Lock and refresh Organization state before checking availability.
     organization = await organizations.lock_row(session, organization_id)
     if organization is None or organization.deleted_at is not None:
@@ -26,7 +25,6 @@ async def lock(session: AsyncSession, organization_id: UUID) -> None:
 
 async def fetch(session: AsyncSession, organization_id: UUID) -> Sequence[RegistryConnection]:
     """List organization-owned connection identities without loading credentials."""
-
     # Load only connection metadata belonging to the authorized Organization.
     result = await session.scalars(
         select(RegistryConnection)
@@ -39,7 +37,6 @@ async def fetch(session: AsyncSession, organization_id: UUID) -> Sequence[Regist
 
 async def create(session: AsyncSession, organization_id: UUID, credential: SecretStr, user_id: UUID, username: str) -> RegistryConnection:
     """Authorize a registry connection and queue secret synchronization in the caller's final transaction."""
-
     # Revalidate access after the external lookup and serialize creation with secret synchronization.
     await lock(session, organization_id)
     await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
@@ -55,7 +52,6 @@ async def create(session: AsyncSession, organization_id: UUID, credential: Secre
 
 async def delete(session: AsyncSession, organization_id: UUID, connection_id: UUID, user_id: UUID) -> None:
     """Authorize removal of unused registry credentials and queue secret synchronization."""
-
     # Refresh maintenance access under the Organization lock after route authorization.
     await lock(session, organization_id)
     await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
@@ -81,7 +77,6 @@ async def delete(session: AsyncSession, organization_id: UUID, connection_id: UU
 
 async def resolve(session: AsyncSession, organization_id: UUID, connection_id: UUID | None, image: Image) -> RegistryConnection | None:
     """Resolve a retained connection within its organization and image host."""
-
     # Public images do not need a registry connection.
     if connection_id is None:
         return None
@@ -101,7 +96,6 @@ async def resolve(session: AsyncSession, organization_id: UUID, connection_id: U
 
 async def credentials(session: AsyncSession, organization_id: UUID) -> Sequence[RegistryConnection]:
     """Load tenant-owned credentials in deterministic inspection order."""
-
     # Only credentials in the caller-authorized organization may reach the registry.
     result = await session.scalars(
         select(RegistryConnection).where(col(RegistryConnection.organization_id) == organization_id).order_by(col(RegistryConnection.id))

@@ -18,7 +18,6 @@ async def _inspect_update(
     session: AsyncSession, solution: Solution, expected_revision_id: UUID | None = None
 ) -> tuple[Revision, LongLinkMetadata]:
     """Inspect the repository's latest image for the authorized desired revision."""
-
     # Reuse authorized Solution access without holding command locks across registry calls.
     if expected_revision_id is not None and expected_revision_id != solution.desired_revision_id:
         raise HTTPException(status_code=409, detail="Desired revision changed since review. Check again.")
@@ -43,7 +42,6 @@ async def _inspect_update(
 @router.patch("/solutions/{solution_id}/visibility", response_model=SolutionVisibility)
 async def update_visibility(solution_id: UUID, payload: SolutionVisibility, session: auth.Session, user: auth.CurrentUser) -> Solution:
     """Publish or unpublish a Solution with current maintenance authority."""
-
     # Serialize visibility changes with membership revocation and Solution lifecycle commands.
     solution = await solutions.access(session, solution_id, user.id)
     solution.public = payload.public
@@ -55,7 +53,6 @@ async def update_visibility(solution_id: UUID, payload: SolutionVisibility, sess
 @router.get("/solutions/{solution_id}/update", response_model=SolutionUpdateCheck)
 async def check_update(session: auth.Session, user: auth.CurrentUser, solution: auth.SolutionMaintainer) -> dict[str, object]:
     """Inspect the repository's latest image without changing deployment state."""
-
     # Revalidate maintenance access and the source after unlocked inspection.
     revision, metadata = await _inspect_update(session, solution)
     solution = await solutions.access(session, solution.id, user.id, lock=False)
@@ -75,7 +72,6 @@ async def check_update(session: auth.Session, user: auth.CurrentUser, solution: 
 @router.post("/solutions/{solution_id}/update", status_code=204)
 async def apply_update(session: auth.Session, user: auth.CurrentUser, solution: auth.SolutionMaintainer, payload: SolutionPatch) -> None:
     """Re-resolve latest and deploy a changed immutable image or configuration."""
-
     # Inspect without command locks, then revalidate the desired state and maintenance access.
     revision, metadata = await _inspect_update(session, solution, payload.expected_revision_id)
 
@@ -102,7 +98,6 @@ async def apply_update(session: auth.Session, user: auth.CurrentUser, solution: 
 @router.get("/solutions/{solution_id}/logs", response_model=list[str])
 async def get_solution_logs(solution_id: UUID, access: auth.SolutionLogAccess) -> list[str]:
     """Return recent pod logs for one managed solution."""
-
     # Reuse the authorized cluster connection without loading Solution secrets.
     organization_id, kubeconfig = access
 
@@ -119,7 +114,6 @@ async def get_solution_logs(solution_id: UUID, access: auth.SolutionLogAccess) -
 @router.delete("/solutions/{solution_id}", status_code=204)
 async def delete_solution(solution_id: UUID, session: auth.Session, user: auth.CurrentUser) -> None:
     """Mark one Solution absent and queue explicit lifecycle cleanup."""
-
     await solutions.delete(session, solution_id, user.id)
 
     await session.commit()

@@ -20,7 +20,6 @@ from src.database.models.organizations import Organization
 
 async def reconcile(operation: Operation) -> None:
     """Provision the Organization database, then reconcile its boundary and publish it."""
-
     # Read only this claimed request, never another request's desired allocation.
     async with session_scope() as session:
         claimed = await session.get(Operation, operation.id)
@@ -123,7 +122,6 @@ async def reconcile(operation: Operation) -> None:
 
 async def delete(organization_id: UUID) -> None:
     """Drain runtime activity before destroying the Organization's boundaries."""
-
     # Delegate deletion eligibility and lease admission; absent tombstones mean cleanup is complete.
     async with databases.deleting(organization_id):
         async with session_scope() as session:

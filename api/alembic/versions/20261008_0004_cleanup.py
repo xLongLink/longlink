@@ -9,7 +9,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Remove redundant persisted fields without discarding historical rows."""
-
     # Refuse to collapse independently identified activities or multiple rows for one Organization.
     connection = op.get_bind()
     activities = sa.table("organization_activities", sa.column("id", sa.Uuid()), sa.column("organization_id", sa.Uuid()))
@@ -41,7 +40,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Restore the previous provider and canonical lease identifiers."""
-
     # Restore the provider first, backfilling retained rows before removing the temporary default.
     provider = sa.Enum("ghcr", name="registry_provider_enum", native_enum=False, create_constraint=True, validate_strings=True, length=50)
     with op.batch_alter_table("registry_connections") as batch:

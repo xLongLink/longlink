@@ -78,12 +78,53 @@ skip-magic-trailing-comma = true
 
 [tool.ruff.lint]
 preview = true
-select = ["F", "UP", "D", "DTZ", "I", "ICN", "PIE", "RET", "ARG", "N", "PERF", "PTH", "A", "S", "ASYNC", "ANN", "B", "E", "PGH", "PT", "RUF100", "S324", "S506", "PLC"]
-ignore = ["D100", "D104", "D202"]
+select = ["ALL"]
+allowed-confusables = ["×"]
+ignore = [
+    # Ruff format owns comma placement; use its compatible docstring conventions.
+    "COM812", "D203", "D213",
+    # Keep concise docstrings without module boilerplate or repeated type information.
+    "CPY001", "D100", "D104", "DOC201", "DOC402", "DOC501",
+    # Inline exception messages and explicit response schemas are project conventions.
+    "EM101", "EM102", "TRY003", "TRY301", "FAST001",
+    # Namespace packages, router assembly, and async contracts are intentional.
+    "INP001", "RUF029", "RUF067", "PLR6301",
+    # Prefer readable literals and cohesive functions over metric-driven extractions.
+    "PLR2004", "C901", "PLR0911", "PLR0912", "PLR0913", "PLR0914",
+    "PLR0915", "PLR0916", "PLR0917", "PLR1702", "PLW0717",
+    # Keep named lifecycle resources and stable rule-code configuration syntax.
+    "RUF070", "RUF105", "RUF201",
+]
 
 [tool.ruff.lint.per-file-ignores]
-# Pytest assertions are the test oracle, not production security checks.
-"tests/**" = ["S101"]
+# Pytest injects named parameters; assertions and internal observations are test oracles.
+"tests/**" = ["S101", "FBT001", "FBT002", "SLF001"]
+# Test isolation and transport lifespans must apply even without explicit fixture requests.
+"tests/conftest.py" = ["pytest-fixture-autouse"]
+"tests/kubernetes/test_organizations.py" = ["pytest-fixture-autouse"]
+"tests/routes/test_mcp.py" = ["pytest-fixture-autouse"]
+# Alembic revision metadata is not commented-out code.
+"alembic/versions/**" = ["ERA001"]
+# Organization path parameters are consumed by router-level authentication dependencies.
+"src/routes/v1/organization/**" = ["FAST003"]
+# Pydantic consumes ValueError and its own schema hook; Image must remain a real str subtype.
+"src/models/computes.py" = ["TRY004"]
+"src/models/types.py" = ["FURB189", "SLOT000", "PLW3201"]
+# Provider input validation retains its public ValueError contract.
+"src/kubernetes/storage.py" = ["TRY004"]
+"src/kubernetes/tls.py" = ["TRY004"]
+# These integration points have no equivalent public lifecycle API.
+"src/kubernetes/client.py" = ["SLF001"]
+"src/operations/hibernation.py" = ["SLF001"]
+# Worker and catalog boundaries isolate arbitrary upstream failures without exposing exception details.
+"src/utils/jobs.py" = ["BLE001"]
+"src/gateway.py" = ["BLE001"]
+# One process-owned session factory is replaced only during initialization and disposal.
+"src/database/session.py" = ["PLW0603"]
+# Solution path identifiers are resolved by the authorization dependency.
+"src/routes/v1/solutions.py" = ["FAST003"]
+# This cancellation test intentionally checks entry failure of a timeout context.
+"tests/operations/test_hibernation.py" = ["RUF075"]
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["fastapi.Depends"]

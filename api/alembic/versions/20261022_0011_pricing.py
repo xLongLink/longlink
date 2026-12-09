@@ -10,7 +10,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Keep measured usage and Stripe references without stored charge amounts."""
-
     # Invoice totals remain authoritative in Stripe.
     with op.batch_alter_table("invoices") as batch:
         batch.drop_column("user_amount")
@@ -20,5 +19,4 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Require a backup to recover discarded pricing snapshots."""
-
     raise NotImplementedError("Removed invoice pricing cannot be reconstructed; restore a database backup to downgrade")

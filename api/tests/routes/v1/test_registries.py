@@ -28,7 +28,6 @@ async def test_registry_creation_rejects_maintainer_demoted_during_github_lookup
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Recheck maintenance permission after GitHub lookup without persisting credentials or work."""
-
     # Arrange
     organization = await create_organization(users[0])
     maintainer = users[1]
@@ -39,7 +38,6 @@ async def test_registry_creation_rejects_maintainer_demoted_during_github_lookup
 
     async def demote_during_lookup(token: SecretStr) -> str:
         """Commit permission revocation while the request awaits its external account lookup."""
-
         # Demote the otherwise valid maintainer through an independent database session.
         assert token.get_secret_value() == credential
         async with session_scope() as session:
@@ -80,7 +78,6 @@ async def test_registry_list_is_tenant_scoped_and_redacts_credentials(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Return ordered connection identities for a read member without exposing credentials."""
-
     # Arrange
     organization = await create_organization(users[0])
     foreign_organization = await create_organization(users[2], name="foreign")
@@ -124,7 +121,6 @@ async def test_registry_delete_rejects_foreign_connection_without_mutation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Hide foreign credentials from an authorized Organization owner without queuing work."""
-
     # Arrange
     owner = users[1]
     assert not owner.administrator
@@ -155,7 +151,6 @@ async def test_registry_delete_preserves_credentials_used_by_historical_revision
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Keep credentials needed by retained releases even when current pointers do not use them."""
-
     # Arrange
     organization = await create_organization(users[1])
     solution = await create_solution(organization)
@@ -189,7 +184,7 @@ async def test_registry_delete_preserves_credentials_used_by_historical_revision
         # Credential changes must preserve the Solution's current release ownership.
         persisted_solution = await session.get(Solution, solution.id)
         assert persisted_solution is not None
-        assert historical.id not in (persisted_solution.desired_revision_id, persisted_solution.deployed_revision_id)
+        assert historical.id not in {persisted_solution.desired_revision_id, persisted_solution.deployed_revision_id}
     await assert_no_new_operations(previous_operations)
 
 
@@ -197,7 +192,6 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Persist a maintainer's credentials and new demand rather than reuse unfinished work."""
-
     # Arrange
     organization = await create_organization(users[0])
     await add_member(user=users[1], organization=organization, role=OrganizationRoles.maintain)
@@ -211,7 +205,6 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
 
     async def username(token: SecretStr) -> str:
         """Resolve the submitted credential without contacting GitHub."""
-
         assert token.get_secret_value() == credential
         return "registry-maintainer"
 
@@ -247,7 +240,6 @@ async def test_registry_delete_commits_removal_and_fresh_reconciliation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Remove unreadable credentials with new demand despite unfinished reconciliation."""
-
     # Arrange
     organization = await create_organization(users[1])
     connection = RegistryConnection(organization_id=organization.id, username="unused", credential="delete-token")

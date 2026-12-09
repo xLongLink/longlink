@@ -9,7 +9,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Retain image versions on new release snapshots."""
-
     # Leave historical versions unknown rather than querying external registries.
     with op.batch_alter_table("revisions") as batch:
         batch.add_column(sa.Column("version", sa.Text(), nullable=True))
@@ -17,7 +16,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Remove recorded image versions."""
-
     # Preserve release snapshots while removing their version metadata.
     with op.batch_alter_table("revisions") as batch:
         batch.drop_column("version")

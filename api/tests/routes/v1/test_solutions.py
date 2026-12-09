@@ -31,7 +31,6 @@ from src.database.models.organizations import Organization
 
 def mock_image_metadata(monkeypatch: pytest.MonkeyPatch, metadata: LongLinkMetadata | None = None) -> None:
     """Patch image inspection with deterministic test metadata."""
-
     # Share one fake for the registry boundary; callers pass only meaningful variants.
     resolved = (
         metadata
@@ -41,7 +40,6 @@ def mock_image_metadata(monkeypatch: pytest.MonkeyPatch, metadata: LongLinkMetad
 
     async def inspect_image(_image: object, _connection: object | None = None) -> LongLinkMetadata:
         """Return the configured metadata response."""
-
         return resolved
 
     monkeypatch.setattr(images, "required_metadata", inspect_image)
@@ -51,7 +49,6 @@ async def test_list_apps_returns_requested_page_for_admin(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Return only the requested administrator solution page."""
-
     # Arrange
     user = users[0]
     acme = await create_organization(user)
@@ -73,7 +70,6 @@ async def test_list_solutions_omits_deleted_solutions_from_items_and_total(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Exclude deleted Solutions from administrator list results and totals."""
-
     # Arrange
     organization = await create_organization(users[0])
     active_solution = await create_solution(organization, name="active")
@@ -95,7 +91,6 @@ async def test_create_app_persists_desired_state_and_queues_reconciliation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Persist Solution desired state and queue its compute Operation."""
-
     # Arrange
     user = users[0]
     organization = await create_organization(user)
@@ -151,7 +146,6 @@ async def test_create_app_enforces_the_per_organization_beta_limit(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Allow nine solutions per organization and reject the tenth."""
-
     # Arrange one Organization with image metadata available for every creation request.
     organization = await create_organization(users[0])
     mock_image_metadata(monkeypatch)
@@ -201,13 +195,11 @@ async def test_create_app_rejects_invalid_image_metadata(
     expected_detail: str,
 ) -> None:
     """Reject unavailable image metadata and missing required environment values."""
-
     # Arrange
     organization = await create_organization(users[0])
 
     async def inspect_image(_client: AsyncClient, _image: Image, _base: str, _connection: object | None = None) -> LongLinkMetadata | None:
         """Keep missing-metadata translation real while returning the configured parser result."""
-
         return metadata
 
     monkeypatch.setattr(images, "inspect", inspect_image)
@@ -230,13 +222,11 @@ async def test_create_app_checks_organization_access_before_validating_payload(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Reject missing Organization access even when the request body is malformed."""
-
     # Arrange
     organization_id = UUID(int=1)
 
     async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Fail if invalid input reaches remote image inspection."""
-
         raise AssertionError("invalid solution payload must not inspect image metadata")
 
     monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
@@ -253,7 +243,6 @@ async def test_create_app_rejects_non_member_without_creating_state(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Reject solution creation before image inspection for non-members."""
-
     # Arrange
     organization = await create_organization(users[0])
     previous_operations = await fetch_operations()
@@ -261,7 +250,6 @@ async def test_create_app_rejects_non_member_without_creating_state(
     # Prevent unauthorized requests from reaching the external registry boundary.
     async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Fail if denied creation reaches remote image inspection."""
-
         raise AssertionError("denied solution creation must not inspect image metadata")
 
     monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
@@ -283,7 +271,6 @@ async def test_create_solution_accepts_duplicate_name_with_separate_lifecycle_wo
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Keep same-named Solutions distinct within the same Organization."""
-
     # Arrange
     organization = await create_organization(users[0])
     original = await create_solution(organization, name="Dashboard")
@@ -319,7 +306,6 @@ async def test_solution_responses_do_not_expose_environment_secrets(
     banner: str | None,
 ) -> None:
     """Redact persisted Solution environment values from every response surface."""
-
     # Persist runtime-only values with environment names deliberately out of alphabetical order.
     owner = users[0]
     organization = await create_organization(owner)
@@ -349,8 +335,7 @@ async def test_solution_responses_do_not_expose_environment_secrets(
     # Resolve update metadata at the external boundary without registry I/O.
     async def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Resolve latest and the current digest to the same immutable test image."""
-
-        assert image in ("ghcr.io/longlink/dashboard:latest", "ghcr.io/longlink/dashboard@sha256:first")
+        assert image in {"ghcr.io/longlink/dashboard:latest", "ghcr.io/longlink/dashboard@sha256:first"}
         return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:first"), permissions=Catalog(endpoints=[]))
 
     monkeypatch.setattr(images, "required_metadata", metadata)
@@ -417,7 +402,6 @@ async def test_solution_responses_do_not_expose_environment_secrets(
 @pytest.mark.parametrize("deleted_target", ["solution", "organization"])
 async def test_public_solutions_hide_deleted_targets(client: AsyncClient, users: tuple[User, User, User], deleted_target: str) -> None:
     """Hide published metadata when either the Solution or its parent is tombstoned."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
@@ -454,7 +438,6 @@ async def test_create_app_returns_403_for_regular_member(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Reject solution creation when the organization member lacks deployment permissions."""
-
     # Arrange
     owner = users[0]
     regular_member = users[1]
@@ -464,7 +447,6 @@ async def test_create_app_returns_403_for_regular_member(
 
     async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Fail if denied creation reaches remote image inspection."""
-
         raise AssertionError("denied solution creation must not inspect image metadata")
 
     monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
@@ -486,7 +468,6 @@ async def test_create_app_allows_maintainer(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Allow maintainers to create solutions."""
-
     # Arrange
     owner, maintainer = users[0], users[1]
     organization = await create_organization(owner)
@@ -531,7 +512,6 @@ async def test_get_app_logs_returns_pod_logs(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Return recent pod logs to owners and maintain members through their compute cluster."""
-
     # Arrange
     user = users[0]
     organization = await create_organization(user)
@@ -541,14 +521,12 @@ async def test_get_app_logs_returns_pod_logs(
 
     async def logs(_client: object, organization_id: UUID, solution_id: UUID) -> list[str]:
         """Record the requested Solution and return its recent output."""
-
         captured["logs"] = solution_id
         captured["organization"] = organization_id
         return ["line 1", "line 2"]
 
     async def cluster_api(_kubeconfig: object) -> object:
         """Return an opaque cluster connection for log retrieval."""
-
         return object()
 
     monkeypatch.setattr("src.routes.v1.solutions.client.api", cluster_api)
@@ -581,7 +559,6 @@ async def test_app_logs_reject_non_maintainers_before_constructing_kubernetes(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Reject non-members and write members before reaching the compute cluster."""
-
     # Arrange
     owner, member = users[0], users[1]
     organization = await create_organization(owner)
@@ -591,7 +568,6 @@ async def test_app_logs_reject_non_maintainers_before_constructing_kubernetes(
 
     async def unexpected_kubernetes(*_args: object) -> object:
         """Fail if authorization reaches the external cluster boundary."""
-
         raise AssertionError("Kubernetes client was constructed")
 
     monkeypatch.setattr("src.routes.v1.solutions.client.api", unexpected_kubernetes)
@@ -612,7 +588,6 @@ async def test_app_logs_return_unavailable_when_backend_fails(
     failure_stage: str,
 ) -> None:
     """Hide provider diagnostics when client construction or log retrieval fails."""
-
     # Arrange
     owner = users[0]
     organization = await create_organization(owner)
@@ -620,7 +595,6 @@ async def test_app_logs_return_unavailable_when_backend_fails(
 
     async def unavailable_kubernetes(_kubeconfig: object) -> object:
         """Fail at the configured Kubernetes boundary."""
-
         # Keep construction and retrieval failures as distinct provider scenarios.
         if failure_stage == "construction":
             raise RuntimeError("cluster credential unavailable")
@@ -628,7 +602,6 @@ async def test_app_logs_return_unavailable_when_backend_fails(
 
     async def unavailable_logs(_client: object, _organization_id: UUID, _solution_id: UUID) -> list[str]:
         """Fail retrieval separately from client construction."""
-
         raise RuntimeError("logs unavailable")
 
     monkeypatch.setattr("src.routes.v1.solutions.client.api", unavailable_kubernetes)
@@ -647,7 +620,6 @@ async def test_solution_logs_reject_deleted_solution_before_constructing_kuberne
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Reject runtime logs for deleted Solutions before reaching Kubernetes."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
@@ -656,7 +628,6 @@ async def test_solution_logs_reject_deleted_solution_before_constructing_kuberne
 
     async def unexpected_kubernetes(*_args: object) -> object:
         """Fail if a deleted Solution reaches the cluster boundary."""
-
         raise AssertionError("Kubernetes client was constructed")
 
     monkeypatch.setattr("src.routes.v1.solutions.client.api", unexpected_kubernetes)
@@ -673,7 +644,6 @@ async def test_delete_solution_soft_deletes_and_queues_reconciliation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Soft-delete a Solution and queue its reconciliation operation."""
-
     # Arrange
     user = users[0]
     organization = await create_organization(user)
@@ -703,7 +673,6 @@ async def test_delete_solution_rejects_write_member_without_mutating_solution(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Reject write members from deleting a Solution or queueing cleanup."""
-
     # Arrange
     owner, member = users[0], users[1]
     organization = await create_organization(owner)
@@ -731,7 +700,6 @@ async def test_delete_solution_rejects_write_member_without_mutating_solution(
 @pytest.mark.no_db
 async def test_list_solutions_rejects_anonymous_without_admin_lookup(client: AsyncClient) -> None:
     """Reject unauthenticated solution listing before administrator checks."""
-
     # Act
     response = await client.get("/api/v1/solutions")
 
@@ -744,7 +712,6 @@ async def test_create_solution_rejects_invalid_payload_without_mutating_state(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Reject malformed creation payloads before persisting Solution state or work."""
-
     # Arrange
     organization = await create_organization(users[0])
     previous_operations = await fetch_operations()
@@ -766,14 +733,12 @@ async def test_create_solution_accepts_long_display_name(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Accept display names beyond the former slug length limit."""
-
     # Arrange
     organization = await create_organization(users[0])
     previous_operations = await fetch_operations()
 
     async def inspect_image(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Return valid immutable image metadata."""
-
         return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))
 
     monkeypatch.setattr(images, "required_metadata", inspect_image)
@@ -799,7 +764,6 @@ async def test_create_solution_accepts_long_display_name(
 @pytest.mark.no_db
 async def test_solution_plugin_export_is_not_available(client: AsyncClient) -> None:
     """Keep the retired per-Solution installation flow unavailable."""
-
     # Act
     response = await client.get(f"/api/v1/solutions/{UUID(int=1)}/plugin")
 
@@ -811,7 +775,6 @@ async def test_update_rejects_stale_revision(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Reject stale revision submissions before inspecting image metadata."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization, envs={"KEEP": "private-value", "DROP": "old-value"})
@@ -819,7 +782,6 @@ async def test_update_rejects_stale_revision(
 
     async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Fail if a stale submission reaches image resolution."""
-
         raise AssertionError("stale update must not inspect image metadata")
 
     monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
@@ -835,7 +797,6 @@ async def test_update_rejects_solution_without_desired_revision(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Reject update inspection when the Solution has no desired revision snapshot."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
@@ -848,7 +809,6 @@ async def test_update_rejects_solution_without_desired_revision(
 
     async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Fail if a revision-less candidate reaches image resolution."""
-
         raise AssertionError("revision-less update must not inspect image metadata")
 
     monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
@@ -868,7 +828,6 @@ async def test_update_allows_unchanged_deployments(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Follow latest and preserve environment values while allowing unchanged deployments."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization, envs={"KEEP": "private-value", "DROP": "old-value"})
@@ -878,7 +837,6 @@ async def test_update_allows_unchanged_deployments(
 
     async def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Require latest at the external registry boundary."""
-
         assert image == source
         return resolved
 
@@ -910,7 +868,6 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Re-resolve a moved tag on submission and enforce its new required variables."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization, envs={"KEEP": "private-value", "DROP": "old-value"})
@@ -921,7 +878,6 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
 
     async def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Resolve the current candidate metadata at the external boundary."""
-
         inspected.append(image)
         return resolved
 
@@ -1036,7 +992,6 @@ async def test_update_check_rejects_callers_without_maintain_access(
     detail: str,
 ) -> None:
     """Require maintain access before inspecting or re-resolving a desired release."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
@@ -1048,7 +1003,6 @@ async def test_update_check_rejects_callers_without_maintain_access(
 
     async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Fail if denied inspection reaches remote image resolution."""
-
         raise AssertionError("denied update check must not inspect image metadata")
 
     monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
@@ -1068,7 +1022,6 @@ async def test_update_check_allows_maintainer_without_registry_oracle(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Inspect a private release without waiting for unrelated command locks."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
@@ -1091,7 +1044,6 @@ async def test_update_check_allows_maintainer_without_registry_oracle(
 
     async def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Resolve metadata for the persisted source at the external boundary."""
-
         return LongLinkMetadata(image=image, permissions=Catalog(endpoints=[]))
 
     monkeypatch.setattr(images, "required_metadata", metadata)
@@ -1111,7 +1063,6 @@ async def test_release_inspection_revalidates_concurrent_desired_changes(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, method: str
 ) -> None:
     """Reject stale candidates without holding command locks across registry waits."""
-
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
     metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:new"), permissions=Catalog(endpoints=[]))
@@ -1119,7 +1070,6 @@ async def test_release_inspection_revalidates_concurrent_desired_changes(
 
     async def inspect(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Commit a competing command while the original lookup is still waiting."""
-
         nonlocal replacement_id
         async with session_scope() as session:
             current = await solutions.access(session, solution.id, users[0].id)
@@ -1155,7 +1105,6 @@ async def test_release_inspection_rejects_demotion_during_metadata_wait(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, method: str
 ) -> None:
     """Recheck committed membership after candidate inspection."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization, envs={"KEEP": "private-value"})
@@ -1171,7 +1120,6 @@ async def test_release_inspection_rejects_demotion_during_metadata_wait(
 
     async def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Commit demotion while the request has released its registry-wait transaction."""
-
         # Revoke the otherwise valid maintainer during the external wait.
         async with session_scope() as session:
             membership = await session.get(UserOrganization, (users[1].id, organization.id))
@@ -1215,7 +1163,6 @@ async def test_release_inspection_rejects_organization_deletion_during_metadata_
     detail: str,
 ) -> None:
     """Reject a private release after its Organization is deleted without changing deployment state."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization, envs={"KEEP": "private-value"})
@@ -1242,7 +1189,6 @@ async def test_release_inspection_rejects_organization_deletion_during_metadata_
 
     async def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Tombstone the parent during the unlocked registry wait."""
-
         async with session_scope() as session:
             parent = await session.get(Organization, organization.id)
             assert parent is not None
@@ -1278,7 +1224,6 @@ async def test_update_rolls_back_revision_and_pointer_after_queue_insert_failure
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """A late queue write failure must leave the complete committed release unchanged."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization, envs={"KEEP": "private-value"})
@@ -1290,12 +1235,10 @@ async def test_update_rolls_back_revision_and_pointer_after_queue_insert_failure
 
     async def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Provide a changed valid release at the metadata transport boundary."""
-
         return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:candidate"), permissions=Catalog(endpoints=[]))
 
     def fail_insert(_mapper: Mapper[Operation], connection: Connection, operation: Operation) -> None:
         """Fail only after the real queue INSERT and release snapshot flush."""
-
         # Observe actual SQL persistence before interrupting the request transaction.
         assert connection.scalar(select(col(Revision.solution_id)).where(col(Revision.id) == operation.target_id)) == solution.id
         assert connection.scalar(select(col(Operation.id)).where(col(Operation.id) == operation.id)) == operation.id
@@ -1344,7 +1287,6 @@ async def test_environment_patch_validates_merged_limits(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Apply limits to preserved plus new values and permit explicit removals."""
-
     # Arrange
     organization = await create_organization(users[0])
     envs = {f"KEY_{index}": "value" for index in range(100)}
@@ -1353,7 +1295,6 @@ async def test_environment_patch_validates_merged_limits(
 
     async def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Provide a valid release without additional required variables."""
-
         return LongLinkMetadata(image=image, permissions=Catalog(endpoints=[]))
 
     monkeypatch.setattr(images, "required_metadata", metadata)
@@ -1408,7 +1349,6 @@ async def test_simultaneous_source_updates_create_only_one_revision(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Serialize competing source updates on SQLite, including their preserved values."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization, envs={"KEEP": "private-value"})
@@ -1416,7 +1356,6 @@ async def test_simultaneous_source_updates_create_only_one_revision(
 
     async def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Let both commands inspect before either reacquires a command lock."""
-
         await asyncio.wait_for(barrier.wait(), timeout=5)
         return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:new"), permissions=Catalog(endpoints=[]))
 
@@ -1446,7 +1385,6 @@ async def test_local_registry_release_roundtrip(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Exercise the real local registry without changing its tag or any development Platform state."""
-
     # All Platform mutations use the isolated test database; registry requests are read-only.
     source = Image("localhost:15000/sample:latest")
     try:

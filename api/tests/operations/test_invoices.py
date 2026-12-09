@@ -28,7 +28,6 @@ async def test_snapshot_freezes_total_allocations_once_without_measuring_consump
     users: tuple[User, User, User], status: Status
 ) -> None:
     """Freeze allocations once without requiring available databases, storage, or per-user usage."""
-
     # Arrange
     organization = await create_organization(users[0])
     period_end = datetime.now(UTC).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
@@ -79,7 +78,6 @@ async def test_snapshot_freezes_total_allocations_once_without_measuring_consump
 @pytest.mark.parametrize("missing", ["card", "allocation"])
 async def test_snapshot_skips_cardless_or_unprovisioned_periods(users: tuple[User, User, User], missing: str) -> None:
     """Do not retroactively charge months before consent or successful provisioning."""
-
     # Arrange
     organization = await create_organization(users[0])
     period_end = datetime(2026, 11, 1, tzinfo=UTC)
@@ -116,7 +114,6 @@ async def test_snapshot_skips_cardless_or_unprovisioned_periods(users: tuple[Use
 
 async def test_capture_and_confirmed_allocation_update_share_the_callers_transaction(users: tuple[User, User, User]) -> None:
     """Capture the closed month before publishing new totals, without committing the caller's work."""
-
     # Arrange
     organization = await create_organization(users[0])
     period_end = datetime(2026, 11, 1, tzinfo=UTC)
@@ -179,7 +176,6 @@ async def test_issue_recovers_remote_success_after_crash_without_duplicate_charg
     monkeypatch: pytest.MonkeyPatch, pricing_version: int, crash_after: str
 ) -> None:
     """Recover remote side effects after local rollback, even without retained idempotency keys."""
-
     # Arrange
     invoice = Invoice(
         pricing_version=pricing_version,
@@ -207,7 +203,6 @@ async def test_issue_recovers_remote_success_after_crash_without_duplicate_charg
         _self: stripe.HTTPXClient, method: str, url: str, _headers: object, post_data: str | None = None
     ) -> tuple[bytes, int, dict[str, str]]:
         """Emulate only Stripe HTTP, retaining remote effects across a lost response."""
-
         # Decode the real SDK's wire request; deliberately do not retain idempotency keys.
         path = urlsplit(url).path
         params = parse_qs(post_data or "", keep_blank_values=True)
@@ -244,7 +239,7 @@ async def test_issue_recovers_remote_success_after_crash_without_duplicate_charg
                 "object": "invoiceitem",
                 # Simulate the amount Stripe computes from its submitted price and quantity.
                 "amount": int(
-                    (Decimal(params["unit_amount_decimal"][0]) * int(params["quantity"][0])).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+                    (Decimal(params["unit_amount_decimal"][0]) * int(params["quantity"][0])).quantize(Decimal(1), rounding=ROUND_HALF_UP)
                 ),
                 "quantity": int(params["quantity"][0]),
                 "unit_amount_decimal": params["unit_amount_decimal"][0],
@@ -405,7 +400,6 @@ async def test_issue_rejects_recovered_invoice_with_wrong_customer_or_currency(
     monkeypatch: pytest.MonkeyPatch, customer: str, currency: str
 ) -> None:
     """Reject mismatched recovered invoices before accepting remote finalization."""
-
     # Arrange
     invoice = Invoice(
         pricing_version=1,
@@ -428,7 +422,6 @@ async def test_issue_rejects_recovered_invoice_with_wrong_customer_or_currency(
         _self: stripe.HTTPXClient, method: str, url: str, _headers: object, _post_data: str | None = None
     ) -> tuple[bytes, int, dict[str, str]]:
         """Return an otherwise valid finalized invoice through the real Stripe SDK."""
-
         requests.append((method, urlsplit(url).path))
         assert (method, urlsplit(url).path) == ("get", "/v1/invoices/in_recovered")
         payload = {
@@ -463,7 +456,6 @@ async def test_issue_rejects_recovered_invoice_with_wrong_customer_or_currency(
 @pytest.mark.parametrize("pricing_version", [1, 2, 3])
 async def test_issue_rejects_resource_line_owned_by_another_invoice(monkeypatch: pytest.MonkeyPatch, pricing_version: int) -> None:
     """Matching resource amounts and quantities cannot authorize a foreign invoice line."""
-
     # Arrange
     invoice = Invoice(
         pricing_version=pricing_version,
@@ -487,7 +479,6 @@ async def test_issue_rejects_resource_line_owned_by_another_invoice(monkeypatch:
         _self: stripe.HTTPXClient, method: str, url: str, _headers: object, _post_data: str | None = None
     ) -> tuple[bytes, int, dict[str, str]]:
         """Expose the foreign resource line without allowing provider mutations."""
-
         path = urlsplit(url).path
         requests.append((method, path))
         assert method == "get"
@@ -545,7 +536,6 @@ async def test_issue_rejects_resource_line_owned_by_another_invoice(monkeypatch:
 
 async def test_polling_rolls_back_failed_invoice_and_commits_next_invoice(monkeypatch: pytest.MonkeyPatch) -> None:
     """One failed issuance rolls back independently without blocking other pending invoices."""
-
     # Arrange
     issued_at = datetime.now(UTC)
     period_end = issued_at.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
@@ -563,7 +553,6 @@ async def test_polling_rolls_back_failed_invoice_and_commits_next_invoice(monkey
 
     async def issue(session: AsyncSession, invoice_id: UUID) -> None:
         """Flush real writes, failing whichever pending invoice is encountered first."""
-
         attempted.append(invoice_id)
         invoice = await session.get(Invoice, invoice_id)
         assert invoice is not None
@@ -575,7 +564,6 @@ async def test_polling_rolls_back_failed_invoice_and_commits_next_invoice(monkey
 
     async def sleep(_delay: float) -> None:
         """Park the poller after its first complete cycle until cancellation."""
-
         sleeping.set()
         await stopped.wait()
 

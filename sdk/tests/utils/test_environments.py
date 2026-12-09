@@ -19,13 +19,11 @@ class EnvironmentSettings(Environments):
         pytest.param(None, None, "sample", id="sample-only"),
     ],
 )
-
 # Explicit configuration wins over lower-priority environment sources.
 def test_environments_prioritizes_configured_sources(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, dotenv_value: str | None, process_value: str | None, expected: str
 ) -> None:
     """Load the declared setting from the highest-priority configured source."""
-
     # Arrange
     tmp_path.joinpath(".env.sample").write_text("API_KEY=sample\n", encoding="utf-8")
     if dotenv_value is not None:

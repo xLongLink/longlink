@@ -17,7 +17,6 @@ async def test_platform_user_cannot_access_administrator_computes(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], method: str, payload: dict[str, object] | None
 ) -> None:
     """Reject Compute registry reads and creation before payload validation."""
-
     # Act
     response = await clients[1].request(method, "/api/v1/computes", json=payload)
 
@@ -28,7 +27,6 @@ async def test_platform_user_cannot_access_administrator_computes(
 
 async def test_platform_user_cannot_delete_compute_registry(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:
     """Reject registry deletion without modifying the registered backend."""
-
     # Arrange
     compute = await create_compute()
 
@@ -45,7 +43,6 @@ async def test_platform_user_cannot_delete_compute_registry(clients: tuple[Async
 
 async def test_compute_list_returns_ordered_page_and_total(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:
     """Return an ordered registry page without credentials."""
-
     # Arrange
     expected_item = {
         "gateway_url": "https://gateway.example:443",
@@ -93,7 +90,6 @@ async def test_compute_registry_creation_redacts_credentials_and_rejects_duplica
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
 ) -> None:
     """Persist an inline-verified Compute without credentials in responses or queued work."""
-
     # Arrange
     payload = {
         "name": "Ephemeral Compute",
@@ -144,7 +140,6 @@ async def test_create_rejects_duplicate_compute_clusters(
     # Arrange a single physical cluster behind differently named registrations.
     async def cluster_uid(_cluster: object) -> str:
         """Return the same physical cluster identity for each registration."""
-
         return "cluster-uid"
 
     monkeypatch.setattr("src.kubernetes.client.cluster_uid", cluster_uid)
@@ -173,7 +168,6 @@ async def test_compute_registry_delete_rejects_assigned_registry(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
 ) -> None:
     """Keep a Compute registry while an Organization references it."""
-
     # Arrange
     compute = await create_compute()
     await create_organization(users[0], compute=compute)
@@ -198,7 +192,6 @@ async def test_compute_registry_rejects_exec_authentication_before_constructing_
     # Arrange
     def unexpected_kubernetes(*_args: object) -> object:
         """Reject cluster construction after invalid request validation."""
-
         raise AssertionError("Kubernetes must not be constructed")
 
     monkeypatch.setattr("src.kubernetes.client.api", unexpected_kubernetes)
@@ -295,7 +288,6 @@ async def test_compute_registry_creation_rejects_failed_inline_verification(
     # Arrange
     async def failed_verification(*_args: object, **_kwargs: object) -> None:
         """Report inline verification failure."""
-
         if error is not None:
             raise error
 
@@ -332,7 +324,6 @@ async def test_compute_registry_creation_rejects_failed_inline_verification(
 
 async def test_compute_registry_deletes_unused_registration(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:
     """Remove a Compute registration without changing its cluster."""
-
     # Arrange
     compute = await create_compute()
 
@@ -348,7 +339,6 @@ async def test_compute_registry_deletes_unused_registration(clients: tuple[Async
 
 async def test_compute_registry_deletion_rejects_unknown_registry(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:
     """Return the Compute-specific error when deleting an unknown registration."""
-
     # Arrange
     registry_id = uuid4()
 

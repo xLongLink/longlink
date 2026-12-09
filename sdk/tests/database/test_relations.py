@@ -12,7 +12,6 @@ from longlink.utils.settings import Envs
 
 async def test_user_relationships_persist_required_and_optional_roles() -> None:
     """Persist independent user roles alongside audit identities and require an owner."""
-
     # Own cleanup before any declaration or constructor can configure a failing mapper.
     mapper_registry = registry(metadata=SQLModel.metadata, class_registry={"User": User})
     database = database_base.Database(Envs(ENV="testing"))
@@ -83,9 +82,11 @@ async def test_user_relationships_persist_required_and_optional_roles() -> None:
             session.add(UserRoleItem())  # ty: ignore[missing-argument]
 
             # Required user relations remain enforced by the database.
-            with pytest.raises(IntegrityError, match="NOT NULL constraint failed: test_user_role_items.owner_id"):
-                with audit.actor(database_base.LOCAL_USER_ID):
-                    await session.commit()
+            with (
+                pytest.raises(IntegrityError, match=r"NOT NULL constraint failed: test_user_role_items\.owner_id"),
+                audit.actor(database_base.LOCAL_USER_ID),
+            ):
+                await session.commit()
             await session.rollback()
     finally:
         # Release each local resource even if another cleanup step fails.

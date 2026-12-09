@@ -10,7 +10,6 @@ IDENTITY_SECRET = "test-identity-secret-01234567890"
 
 def identity_headers(user: User, catalog: permissions.Catalog) -> dict[str, str]:
     """Build one current Platform identity assertion for context tests."""
-
     # Use the shared token constructor used by the Platform gateway.
     return {"x-longlink-identity": identity.create_identity_token(user, IDENTITY_SECRET, catalog.access("write"))}
 
@@ -18,7 +17,6 @@ def identity_headers(user: User, catalog: permissions.Catalog) -> dict[str, str]
 @pytest.mark.usefixtures("solution_source")
 def test_data_resolves_request_services(monkeypatch: pytest.MonkeyPatch) -> None:
     """Persist newer signed profiles and ignore equal or older snapshots."""
-
     # Arrange
     user_id = UUID(int=2)
     monkeypatch.setenv("LONGLINK_ENV", "testing")
@@ -29,12 +27,10 @@ def test_data_resolves_request_services(monkeypatch: pytest.MonkeyPatch) -> None
     @app.get("/")
     async def get_context(value: context.Context) -> dict[str, str | bool]:
         """Expose dependency values for the request-boundary test."""
-
         return {"name": value.user.name if value.user is not None else "", "storage_matches": value.storage is app.state.longlink.storage}
 
     async def read_profile() -> tuple[str, str, str]:
         """Read committed profile fields outside the request's identity map."""
-
         async with app.state.longlink.database.session() as session:
             persisted = await session.get(User, user_id)
             assert persisted is not None
@@ -81,7 +77,6 @@ def test_data_resolves_request_services(monkeypatch: pytest.MonkeyPatch) -> None
 @pytest.mark.usefixtures("solution_source")
 def test_data_closes_database_session_when_endpoint_fails(monkeypatch: pytest.MonkeyPatch) -> None:
     """Roll back business changes without rolling back the signed user profile."""
-
     # Arrange
     monkeypatch.setenv("LONGLINK_ENV", "testing")
     monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", IDENTITY_SECRET)
@@ -91,7 +86,6 @@ def test_data_closes_database_session_when_endpoint_fails(monkeypatch: pytest.Mo
     @app.get("/")
     async def fail(value: context.Context) -> None:
         """Fail after the context dependency opens its session."""
-
         assert value.user is not None
         value.user.name = "Rolled back"
         await value.database.flush()
@@ -99,7 +93,6 @@ def test_data_closes_database_session_when_endpoint_fails(monkeypatch: pytest.Mo
 
     async def persisted_name() -> str:
         """Read the profile independently of the failed request session."""
-
         async with app.state.longlink.database.session() as session:
             persisted = await session.get(User, user.id)
             assert persisted is not None

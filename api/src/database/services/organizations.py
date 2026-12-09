@@ -33,7 +33,6 @@ from src.database.models.organizations import Organization
 
 def _membership_query(user_id: UUID) -> Select[UserOrganization]:
     """Select one user's active membership with its response-ready Organization."""
-
     return (
         select(UserOrganization)
         .join(Organization, col(Organization.id) == col(UserOrganization.organization_id))
@@ -53,7 +52,6 @@ def _membership_query(user_id: UUID) -> Select[UserOrganization]:
 
 async def require_membership(session: AsyncSession, user_id: UUID, organization_id: UUID) -> UserOrganization:
     """Require active Organization membership without taking command locks."""
-
     # Require membership in an active Organization.
     statement = _membership_query(user_id).where(col(UserOrganization.organization_id) == organization_id)
     access = await session.scalar(statement)
@@ -64,7 +62,6 @@ async def require_membership(session: AsyncSession, user_id: UUID, organization_
 
 async def membership_by_id(session: AsyncSession, user_id: UUID, organization_id: UUID) -> UserOrganization:
     """Return one user's active membership for an active Organization UUID."""
-
     # Load only the requested Organization membership and its response-ready Organization.
     statement = _membership_query(user_id).where(col(Organization.id) == organization_id)
     membership = await session.scalar(statement)
@@ -75,7 +72,6 @@ async def membership_by_id(session: AsyncSession, user_id: UUID, organization_id
 
 async def memberships(session: AsyncSession, user_id: UUID) -> Sequence[UserOrganization]:
     """Return one user's active memberships with response-ready Organizations."""
-
     # Reuse the active membership query shared by identifier and list access.
     result = await session.scalars(_membership_query(user_id))
     return result.all()
@@ -85,7 +81,6 @@ async def solution_runtime_access(
     session: AsyncSession, user_id: UUID, solution_id: UUID
 ) -> tuple[Solution, ComputeRegistry, dict[str, object] | None, str | None]:
     """Return active Solution access, gateway connection, and deployed permissions."""
-
     # Load admission state together without hiding unready Solutions that lack deployed permissions.
     result = await session.execute(
         select(Solution, ComputeRegistry, col(PermissionCatalog.catalog), col(SolutionMemberAccess.role))
@@ -125,7 +120,6 @@ async def solution_runtime_access(
 
 async def solution_logs_access(session: AsyncSession, user_id: UUID, solution_id: UUID) -> tuple[UUID, dict[str, object]]:
     """Require maintenance access to Solution logs without loading runtime or gateway credentials."""
-
     # Resolve the Organization, current membership role, and cluster connection in one query.
     result = await session.execute(
         select(col(Solution.organization_id), col(UserOrganization.role), col(ComputeRegistry.kubeconfig))
@@ -154,7 +148,6 @@ async def solution_logs_access(session: AsyncSession, user_id: UUID, solution_id
 
 async def storage_infrastructure(session: AsyncSession, organization_id: UUID) -> ComputeRegistry:
     """Return one Organization's assigned storage connection without lifecycle credentials."""
-
     # Load only the Compute fields needed to inspect the Organization bucket.
     compute = await session.scalar(
         select(ComputeRegistry)
@@ -179,7 +172,6 @@ async def storage_infrastructure(session: AsyncSession, organization_id: UUID) -
 
 async def database_infrastructure(session: AsyncSession, organization_id: UUID) -> tuple[Organization, ComputeRegistry]:
     """Return only the credentials and capacity needed to inspect one Organization database."""
-
     # Keep storage and gateway secrets outside the database usage read.
     result = await session.execute(
         select(Organization, ComputeRegistry)
@@ -204,7 +196,6 @@ async def database_infrastructure(session: AsyncSession, organization_id: UUID) 
 
 def _infrastructure_query() -> Select[Organization, ComputeRegistry]:
     """Select one Organization's provider connections for lifecycle work."""
-
     # Keep provider projections and assignment joins shared across lifecycle targets.
     return (
         select(Organization, ComputeRegistry)
@@ -225,7 +216,6 @@ def _infrastructure_query() -> Select[Organization, ComputeRegistry]:
 
 async def infrastructure(session: AsyncSession, organization_id: UUID) -> tuple[Organization, ComputeRegistry] | None:
     """Return one Organization and a consistent snapshot of its infrastructure assignments."""
-
     # Load only the Organization lifecycle fields and provider connections consumed by reconciliation.
     statement = _infrastructure_query().where(col(Organization.id) == organization_id)
     result = await session.execute(statement)
@@ -234,7 +224,6 @@ async def infrastructure(session: AsyncSession, organization_id: UUID) -> tuple[
 
 async def solution_cleanup_infrastructure(session: AsyncSession, solution_id: UUID) -> tuple[Organization, ComputeRegistry] | None:
     """Return provider connections for cleanup without loading Solution release state."""
-
     # Include tombstones while leaving secrets and revision snapshots outside the cleanup projection.
     statement = (
         _infrastructure_query()
@@ -247,7 +236,6 @@ async def solution_cleanup_infrastructure(session: AsyncSession, solution_id: UU
 
 async def solution_infrastructure(session: AsyncSession, solution_id: UUID) -> tuple[Solution, Organization, ComputeRegistry] | None:
     """Return one Solution and its assigned infrastructure."""
-
     # Load infrastructure and the failure state needed to select the effective release, not its environments.
     statement = (
         _infrastructure_query()
@@ -273,7 +261,6 @@ async def solution_infrastructure(session: AsyncSession, solution_id: UUID) -> t
 
 async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[Organization], int]:
     """Return one newest-first page of active organizations for administrator views."""
-
     # Match literal names while retaining active Organization visibility.
     query = select(Organization).where(col(Organization.deleted_at).is_(None))
     if search:
@@ -295,7 +282,6 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
 
 async def solutions(session: AsyncSession, organization_id: UUID) -> Sequence[Solution]:
     """Return solutions for one organization."""
-
     # Load active Solution summaries and pending deployment state without decrypting environments or secrets.
     statement = (
         select(Solution)
@@ -325,7 +311,6 @@ async def solutions(session: AsyncSession, organization_id: UUID) -> Sequence[So
 
 async def members(session: AsyncSession, organization_id: UUID) -> Sequence[UserOrganization]:
     """Return active organization member rows for one organization."""
-
     # Load memberships with the user identity fields required by API payloads.
     statement = (
         select(UserOrganization)
@@ -339,7 +324,6 @@ async def members(session: AsyncSession, organization_id: UUID) -> Sequence[User
 
 async def lock_row(session: AsyncSession, organization_id: UUID) -> Organization | None:
     """Lock and refresh an Organization, including tombstones, in the caller's transaction."""
-
     # A no-op write also takes a lock on SQLite, where FOR UPDATE is ignored.
     await session.execute(
         sql_update(Organization).where(col(Organization.id) == organization_id).values(updated_at=col(Organization.updated_at))
@@ -349,7 +333,6 @@ async def lock_row(session: AsyncSession, organization_id: UUID) -> Organization
 
 async def lock(session: AsyncSession, organization_id: UUID) -> Organization:
     """Serialize organization commands and membership admission on every supported database."""
-
     # Keep command availability policy separate from row acquisition.
     organization = await lock_row(session, organization_id)
     if organization is None:
@@ -361,7 +344,6 @@ async def locked_membership(
     session: AsyncSession, user_id: UUID, organization_id: UUID, minimum_role: OrganizationRoles
 ) -> UserOrganization:
     """Refresh and authorize a membership after the caller has locked its Organization."""
-
     # Lock and refresh caller access so previously loaded memberships cannot authorize revoked users.
     membership = await session.get(UserOrganization, (user_id, organization_id), populate_existing=True, with_for_update=True)
     if membership is None:
@@ -375,7 +357,6 @@ async def lock_active_access(
     session: AsyncSession, user_id: UUID, organization_id: UUID, minimum_role: OrganizationRoles
 ) -> tuple[Organization, UserOrganization]:
     """Reserve an Organization command write before authorizing active caller access."""
-
     # Refresh active Organization state under the write lock before checking membership.
     organization = await lock(session, organization_id)
     if organization.deleted_at is not None:
@@ -386,7 +367,6 @@ async def lock_active_access(
 
 async def usage(session: AsyncSession, organization_id: UUID) -> RowMapping:
     """Read active Solutions and capacity in one snapshot."""
-
     # Scope active Solutions to this Organization.
     solutions = (
         select(func.count())
@@ -415,12 +395,11 @@ async def usage(session: AsyncSession, organization_id: UUID) -> RowMapping:
 
 async def update_usage(session: AsyncSession, organization_id: UUID, user_id: UUID, payload: OrganizationUsageUpdate) -> None:
     """Authorize capacity changes, preserve live data, and queue infrastructure reconciliation."""
-
     # Serialize payment authorization, capacity changes, and ownership revocation.
     organization, _ = await lock_active_access(session, user_id, organization_id, OrganizationRoles.owner)
     values = payload.model_dump()
     pending = await operations.has_pending_allocation(session, organization_id)
-    if pending or organization.status not in (Status.running, Status.failed):
+    if pending or organization.status not in {Status.running, Status.failed}:
         raise HTTPException(status_code=409, detail="Organization capacity reconciliation is pending")
     if organization.status == Status.running and all(getattr(organization, name) == value for name, value in values.items()):
         return
@@ -474,7 +453,6 @@ async def update_usage(session: AsyncSession, organization_id: UUID, user_id: UU
 
 async def update_member_role(session: AsyncSession, organization_id: UUID, member_id: UUID, role: OrganizationRoles, user_id: UUID) -> None:
     """Change one active Organization membership role."""
-
     # Lock the Organization before revalidating the caller's active access.
     _, caller_membership = await lock_active_access(session, user_id, organization_id, OrganizationRoles.admin)
 
@@ -497,7 +475,7 @@ async def update_member_role(session: AsyncSession, organization_id: UUID, membe
         raise HTTPException(status_code=404, detail="Organization member not found")
 
     # Only owners may grant or change owner access.
-    if OrganizationRoles.owner in (membership.role, role) and caller_membership.role != OrganizationRoles.owner:
+    if OrganizationRoles.owner in {membership.role, role} and caller_membership.role != OrganizationRoles.owner:
         raise HTTPException(status_code=403, detail="Owner management permissions required")
 
     # Repeated role assignments do not require persistence or reconciliation.
@@ -528,7 +506,6 @@ async def update_member_role(session: AsyncSession, organization_id: UUID, membe
 
 async def remove_member(session: AsyncSession, organization_id: UUID, member_id: UUID, user_id: UUID) -> None:
     """Remove access without removing historical user records or charging the organization."""
-
     # Serialize member changes and revalidate the caller after taking the organization lock.
     _, caller = await lock_active_access(session, user_id, organization_id, OrganizationRoles.admin)
 
@@ -563,7 +540,6 @@ async def remove_member(session: AsyncSession, organization_id: UUID, member_id:
 
 async def create(session: AsyncSession, name: str, user: User) -> Organization:
     """Create an Organization on the least-assigned available infrastructure."""
-
     # Serialize each creator's quota check and insert to prevent concurrent requests exceeding the beta limit.
     locked_user_id = await session.scalar(
         select(col(User.id)).where(col(User.id) == user.id, col(User.deleted_at).is_(None)).with_for_update()
@@ -595,7 +571,7 @@ async def create(session: AsyncSession, name: str, user: User) -> Organization:
 
     # A no-op write serializes admission on every supported backend, including SQLite.
     result = cast(
-        CursorResult[tuple[object, ...]],
+        "CursorResult[tuple[object, ...]]",
         await session.execute(
             sql_update(ComputeRegistry).where(col(ComputeRegistry.id) == compute_id).values(name=col(ComputeRegistry.name))
         ),
@@ -625,7 +601,6 @@ async def create(session: AsyncSession, name: str, user: User) -> Organization:
 
 async def soft_delete(session: AsyncSession, organization_id: UUID, user: User) -> Organization:
     """Tombstone an Organization and nested state."""
-
     # Lock the Organization state before tombstoning its nested rows.
     organization = await session.get(Organization, organization_id, with_for_update=True)
     if organization is None:

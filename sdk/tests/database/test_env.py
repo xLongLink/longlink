@@ -9,7 +9,6 @@ from longlink.constants import ROOT
 
 def test_migration_environment_emits_offline_sql_without_creating_database(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Emit Solution migration SQL without opening a database connection."""
-
     # Arrange
     output = StringIO()
     config = database_migrations.migration_config(ROOT / ".static" / "new" / "migrations")
@@ -30,7 +29,6 @@ def test_migration_environment_emits_offline_sql_without_creating_database(monke
 @pytest.mark.usefixtures("production_environment")
 def test_production_migration_environment_scopes_version_table_to_solution_schema(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Qualify production Alembic bookkeeping with the configured Solution schema."""
-
     # Arrange
     schema = "1234567890abcdef1234567890abcdef"
     output = StringIO()
@@ -41,7 +39,6 @@ def test_production_migration_environment_scopes_version_table_to_solution_schem
 
     def unexpected_engine(_settings: object) -> None:
         """Reject database access while production migrations emit offline SQL."""
-
         pytest.fail("Offline migrations must not construct a database engine")
 
     monkeypatch.setattr(database_base, "create_engine", unexpected_engine)

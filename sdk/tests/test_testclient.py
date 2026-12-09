@@ -1,19 +1,21 @@
 import anyio
 import pytest
+from typing import TYPE_CHECKING
 from pathlib import Path
 from longlink import Context
 from sqlalchemy import event
 from longlink.app import LongLink
-from sqlalchemy.engine import Engine
 from longlink.testclient import TestClient as SolutionTestClient
 from longlink.storage.filesystem import Filesystem
 from fsspec.implementations.local import LocalFileSystem
+
+if TYPE_CHECKING:
+    from sqlalchemy.engine import Engine
 
 
 @pytest.mark.usefixtures("solution_source")
 def test_solution_test_client_replaces_development_services_with_testing_services(monkeypatch: pytest.MonkeyPatch) -> None:
     """Select in-memory services and the testing user for an existing development app."""
-
     # Arrange
     monkeypatch.setenv("LONGLINK_ENV", "development")
     app = LongLink()
@@ -25,7 +27,6 @@ def test_solution_test_client_replaces_development_services_with_testing_service
     @app.get("/api/me", response_model=str)
     async def testing_user(value: Context) -> str:
         """Return the user selected by the testing client."""
-
         # Observe disposal of the replacement services rather than the original development database.
         event.listen(value.database.get_bind(), "engine_disposed", disposed.append)
         assert value.user is not None

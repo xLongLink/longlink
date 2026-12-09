@@ -15,7 +15,6 @@ pytestmark = pytest.mark.no_db
 
 def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pytest.MonkeyPatch) -> None:
     """Share real factory clients within each loop without network I/O or cross-loop reuse."""
-
     # Arrange
     credential = secrets.token_urlsafe(32)
     kubeconfig = {
@@ -28,14 +27,12 @@ def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pyte
 
     async def version(_api: Api) -> dict[str, str]:
         """Replace only the external Kubernetes version endpoint."""
-
         return {"gitVersion": "v1.35.0"}
 
     monkeypatch.setattr(Api, "async_version", version)
 
     async def borrow() -> Api:
         """Borrow concurrently and release ownership before this event loop shuts down."""
-
         # Act
         try:
             first, second, third = await asyncio.gather(
@@ -72,7 +69,6 @@ async def test_cluster_uid_rejects_unavailable_namespace_identity(monkeypatch: p
 
         def __init__(self, name: str, **_kwargs: object) -> None:
             """Validate that the cluster identity comes from kube-system."""
-
             assert name == "kube-system"
             self.raw = {"metadata": metadata}
 
@@ -83,12 +79,11 @@ async def test_cluster_uid_rejects_unavailable_namespace_identity(monkeypatch: p
 
     # Act and assert
     with pytest.raises(RuntimeError, match="Kubernetes cluster identity is unavailable"):
-        await kubernetes_client.cluster_uid(cast(Api, object()))
+        await kubernetes_client.cluster_uid(cast("Api", object()))
 
 
 async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypatch: pytest.MonkeyPatch) -> None:
     """Close operation-local tunnels without disrupting another borrower, then dispose the shared transport once."""
-
     # Arrange
     closed: list[str] = []
 
@@ -97,7 +92,6 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
 
         async def aclose(self) -> None:
             """Record one session closure."""
-
             # Record closure after dependent tunnels have finished cleanup.
             closed.append("http")
 
@@ -120,7 +114,6 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
         @asynccontextmanager
         async def portforward(self, _port: int, **_kwargs: object) -> AsyncGenerator[int]:
             """Record tunnel cleanup before lifespan transport disposal."""
-
             try:
                 yield 15432
             finally:
@@ -128,7 +121,6 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
 
     async def create_api(**_kwargs: object) -> Api:
         """Share the same API between borrowers, matching the kr8s factory."""
-
         return api
 
     monkeypatch.setattr(kubernetes_client.kr8s.asyncio, "api", create_api)
@@ -139,7 +131,7 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
     organization = Organization(name="test", compute_id=uuid4())
 
     # Act
-    async with databases.connection(organization, kubernetes, certificate="test-database-ca"):
+    async with databases.connection(organization, kubernetes, ca_certificate="test-database-ca"):
         assert closed == []
 
     # Assert

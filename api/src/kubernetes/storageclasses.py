@@ -11,11 +11,10 @@ StorageClassResource = new_class("StorageClass", "storage.k8s.io/v1", asyncio=Tr
 
 async def resolve(cluster: "Api") -> str:
     """Return the sole or default StorageClass configured in a Compute cluster."""
-
     # A single class needs no administrator choice; multiple classes require the Kubernetes default marker.
     classes: list[tuple[str, bool]] = []
     async for candidate in StorageClassResource.list(api=cluster):
-        storage_class = cast(APIObject, candidate)
+        storage_class = cast("APIObject", candidate)
         name = storage_class.metadata.get("name")
         annotations = storage_class.metadata.get("annotations", {})
         if not isinstance(name, str) or not name:

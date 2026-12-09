@@ -7,7 +7,6 @@ from longlink.cli.main import main
 
 def test_docs_command_resolves_a_component_name_case_insensitively(capsys: pytest.CaptureFixture[str]) -> None:
     """Show component documentation from a lower-case component name."""
-
     # Arrange
     main(["docs", "component", "Button"])
     canonical = capsys.readouterr().out
@@ -28,7 +27,6 @@ def test_docs_command_resolves_a_component_name_case_insensitively(capsys: pytes
 
 def test_docs_command_reports_an_unknown_component_without_a_traceback(capsys: pytest.CaptureFixture[str]) -> None:
     """Return the CLI error contract for unknown component names."""
-
     # Act
     with pytest.raises(SystemExit) as failure:
         main(["docs", "component", "unknown-component"])
@@ -42,7 +40,6 @@ def test_docs_command_reports_an_unknown_component_without_a_traceback(capsys: p
 
 def test_docs_build_resolves_editing_form_guidance(capsys: pytest.CaptureFixture[str]) -> None:
     """Resolve the form workflow to APIs present in the packaged runtime catalog."""
-
     # Act
     main(["docs", "build", "editing form"])
 
@@ -66,7 +63,6 @@ def test_docs_rejects_invalid_catalog_references(
     problem: str, message: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Reject broken packaged relationships through the CLI error boundary."""
-
     # Arrange
     documentation = docs.catalog().model_dump()
     if problem == "group":

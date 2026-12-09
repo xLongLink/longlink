@@ -9,7 +9,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Create the native public company directory."""
-
     # Store collector-supplied profiles and official legal form codes.
     op.create_table(
         "companies",
@@ -37,5 +36,4 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Remove the native public company directory."""
-
     op.drop_table("companies")

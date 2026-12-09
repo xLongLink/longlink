@@ -19,7 +19,6 @@ class CompanyLocation(BaseModel):
     @classmethod
     def validate_url(cls, value: str | None) -> str | None:
         """Allow only HTTP links in public location maps and sources."""
-
         return str(HttpUrl(value)) if value else None
 
 

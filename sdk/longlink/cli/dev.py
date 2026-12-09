@@ -4,6 +4,7 @@ import socket
 import logging
 import uvicorn
 import cyclopts
+import contextlib
 from typing import Annotated
 from pathlib import Path
 from longlink.logger import logger
@@ -15,7 +16,6 @@ from longlink.database.migrations import apply_migrations
 
 def _bind_socket(host: str, port: int) -> socket.socket:
     """Reserve the first available development port without releasing it before serving."""
-
     # Let the standard library own socket setup and cleanup on binding failures.
     family = socket.AF_INET6 if ":" in host else socket.AF_INET
     while True:
@@ -24,7 +24,7 @@ def _bind_socket(host: str, port: int) -> socket.socket:
                 (host, port), family=family, dualstack_ipv6=family == socket.AF_INET6 and socket.has_dualstack_ipv6()
             )
         except OSError as error:
-            if error.errno != errno.EADDRINUSE or port == 0 or port == 65535:
+            if error.errno != errno.EADDRINUSE or port in {0, 65535}:
                 raise
             logger.info("Port %s is in use, trying port %s", port, port + 1)
             port += 1
@@ -48,7 +48,6 @@ def dev_command(
         Starting port; tries successive ports when occupied. Use 0 to select an available port.
 
     """
-
     # Configure logging only when starting the development command.
     if not logger.handlers:
         handler = logging.StreamHandler()
@@ -81,9 +80,7 @@ def dev_command(
             supervisor = ChangeReload(config, target=server.run, sockets=[server_socket])
             address = f"[{host}]" if ":" in host else host
             logger.info("Development server running on http://%s:%s", address, config.port)
-            try:
+            with contextlib.suppress(KeyboardInterrupt):
                 supervisor.run()
-            except KeyboardInterrupt:
-                pass
         finally:
             sys.path[:] = original_path

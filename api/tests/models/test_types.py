@@ -25,7 +25,6 @@ pytestmark = pytest.mark.no_db
 )
 def test_image_rejects_invalid_references(reference: str, message: str) -> None:
     """Reject image references that are ambiguous or not OCI-shaped."""
-
     # The API requires explicit, plain image references.
     with pytest.raises(ValueError, match=message):
         Image(reference)
@@ -50,7 +49,6 @@ def test_image_validates_and_serializes_as_a_pydantic_string() -> None:
 
 def test_company_summary_validates_public_profile_limits_and_normalizes_websites() -> None:
     """Enforce public company field limits without database access."""
-
     # Arrange
     profile = {"id": "00000000-0000-4000-8000-000000000002", "uid": "CHE123456789", "name": "Company", "slug": "company"}
     website = "https://example.com/" + "x" * 235

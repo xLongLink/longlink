@@ -10,7 +10,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Add resource-bound authorization state without changing browser sessions."""
-
     # Persist immutable client registrations before their referencing credentials.
     op.create_table(
         "mcp_clients",
@@ -52,7 +51,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Remove MCP authorization credentials without touching browser authentication."""
-
     # Drop dependent credentials before their client registrations.
     op.drop_table("mcp_tokens")
     op.drop_table("mcp_codes")

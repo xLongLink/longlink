@@ -9,7 +9,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Discard submitted references while retaining immutable deployment images."""
-
     # Existing installations lose original tags and digests; back up provenance before upgrading if needed.
     with op.batch_alter_table("revisions") as batch:
         batch.drop_column("source")
@@ -17,7 +16,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Restore the column using immutable images, not unrecoverable original references."""
-
     # Backfill retained snapshots before restoring the previous non-null contract.
     with op.batch_alter_table("revisions") as batch:
         batch.add_column(sa.Column("source", sa.String(512), nullable=True))

@@ -14,7 +14,6 @@ from longlink.database import migrations as database_migrations
 @pytest.mark.parametrize(("folder", "project_name"), [(".", "sample"), ("sample-solution", "a"), ("numeric", "7")])
 def test_init_copies_github_project_scaffold_with_custom_name(tmp_path: Path, folder: str, project_name: str) -> None:
     """Copy the project scaffold with requested GitHub workflows and package name."""
-
     with chdir(tmp_path):
         # Act
         main(["init", "--folder", folder, "--ci", "github", "--name", project_name])
@@ -49,7 +48,6 @@ def test_init_copies_github_project_scaffold_with_custom_name(tmp_path: Path, fo
 @pytest.mark.parametrize("folder", [".", "sample-solution", "nested/sample-solution"])
 def test_init_preserves_existing_repository(tmp_path: Path, folder: str) -> None:
     """Reuse an existing repository without changing its branch or creating a nested repository."""
-
     # Arrange
     subprocess.run(["git", "init", "--initial-branch=existing"], cwd=tmp_path, capture_output=True, check=True)
     target = tmp_path / folder
@@ -68,7 +66,6 @@ def test_init_preserves_existing_repository(tmp_path: Path, folder: str) -> None
 
 def test_init_preserves_existing_worktree(tmp_path: Path) -> None:
     """Reuse a worktree without replacing its Git metadata or branch."""
-
     # Arrange
     repository = tmp_path / "repository"
     repository.mkdir()
@@ -94,7 +91,6 @@ def test_init_preserves_existing_worktree(tmp_path: Path) -> None:
 
 def test_init_reports_missing_git(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Render a missing Git executable as a CLI error."""
-
     # Arrange
     monkeypatch.setenv("PATH", str(tmp_path))
     target = tmp_path / "nested" / "sample-solution"
@@ -112,7 +108,6 @@ def test_init_reports_missing_git(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
 @pytest.mark.parametrize("folder", [".", "nested/sample-solution"])
 def test_init_preserves_invalid_git_metadata(tmp_path: Path, capsys: pytest.CaptureFixture[str], folder: str) -> None:
     """Report discovery errors without initializing over an invalid repository."""
-
     # Arrange
     metadata = tmp_path / ".git"
     metadata.write_text("invalid repository metadata")
@@ -133,7 +128,6 @@ def test_init_reports_git_initialization_failure(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Render a failed Git initialization as a CLI error."""
-
     # Arrange
     initialize = Mock(
         side_effect=[
@@ -163,7 +157,6 @@ def test_init_reports_git_initialization_failure(
 @pytest.mark.parametrize("conflict", ["pyproject.toml", ".github/workflows/tests.yml", "src"])
 def test_init_refuses_conflicting_folder(tmp_path: Path, capsys: pytest.CaptureFixture[str], conflict: str) -> None:
     """Avoid replacing existing scaffold files in a project folder."""
-
     # Arrange
     target = tmp_path / "sample-solution"
     target.mkdir()
@@ -192,7 +185,6 @@ def test_init_refuses_conflicting_folder(tmp_path: Path, capsys: pytest.CaptureF
 
 def test_init_ignores_excluded_scaffold_collisions(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Skip excluded scaffold directories without traversing or replacing their destinations."""
-
     # Arrange
     root = tmp_path / "sdk"
     scaffold = root / ".static" / "new"
@@ -226,7 +218,6 @@ def test_init_rejects_invalid_project_name_without_creating_folder(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], project_name: str
 ) -> None:
     """Reject invalid project metadata before creating the requested scaffold."""
-
     # Arrange
     target = tmp_path / "sample-solution"
 
@@ -244,7 +235,6 @@ def test_initialized_project_applies_bundled_migration_through_deployment_entryp
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Apply a generated project's initial migration through the deployment entrypoint."""
-
     # Arrange
     monkeypatch.setenv("LONGLINK_ENV", "development")
 
@@ -264,7 +254,8 @@ def test_initialized_project_applies_bundled_migration_through_deployment_entryp
         # Assert
         with closing(sqlite3.connect(target / "dev.db")) as connection:
             tables = connection.execute(
-                "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('alembic_version', 'project', 'task', 'users') ORDER BY name"
+                "SELECT name FROM sqlite_master WHERE type = 'table' "
+                "AND name IN ('alembic_version', 'project', 'task', 'users') ORDER BY name"
             ).fetchall()
             revision = connection.execute("SELECT version_num FROM alembic_version").fetchone()
         assert tables == [("alembic_version",), ("task",), ("users",)]

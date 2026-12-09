@@ -12,7 +12,6 @@ from src.database.models.registries import RegistryConnection
 @pytest.mark.parametrize("reference", ["desired_revision_id", "deployed_revision_id"])
 async def test_revision_references_require_same_solution(users: tuple[User, User, User], reference: str) -> None:
     """Database constraints reject cross-Solution references independently of routes."""
-
     organization = await create_organization(users[0])
     first = await create_solution(organization)
     second = await create_solution(organization, name="other")
@@ -42,7 +41,6 @@ IMMUTABLE_REVISION_FIELDS = [
 @pytest.mark.parametrize(("field", "replacement"), IMMUTABLE_REVISION_FIELDS)
 async def test_revision_snapshot_cannot_be_modified(users: tuple[User, User, User], field: str, replacement: object) -> None:
     """Reject release rewrites and preserve the persisted snapshot."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
@@ -65,7 +63,6 @@ async def test_revision_snapshot_cannot_be_modified(users: tuple[User, User, Use
 
 async def test_revision_snapshot_cannot_change_registry_connection(users: tuple[User, User, User]) -> None:
     """Reject a valid replacement credential reference without rewriting the release."""
-
     # Arrange
     organization = await create_organization(users[0])
     solution = await create_solution(organization)

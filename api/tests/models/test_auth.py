@@ -12,7 +12,6 @@ def test_authentication_rejects_password_outside_bounds(
     model: type[PasswordLogin | RegistrationComplete | PasswordResetComplete], password: str
 ) -> None:
     """Reject empty or oversized credentials before authentication work."""
-
     # Arrange
     payload = {"email": "member@example.com", "name": "Member", "password": password}
 
@@ -27,7 +26,6 @@ def test_authentication_preserves_password_at_bounds(
     model: type[PasswordLogin | RegistrationComplete | PasswordResetComplete], password: str
 ) -> None:
     """Keep raw credentials unchanged across every password request boundary."""
-
     # Arrange
     payload = {"email": "member@example.com", "name": "Member", "password": password}
 
@@ -40,7 +38,6 @@ def test_authentication_preserves_password_at_bounds(
 
 def test_token_validation_preserves_opaque_proof() -> None:
     """Do not normalize signed proof at the request boundary."""
-
     # Preserve padding on an otherwise valid opaque credential.
     credential = f" {secrets.token_urlsafe(32)} "
     payload = TokenPayload(token=credential)

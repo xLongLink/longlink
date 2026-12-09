@@ -15,7 +15,6 @@ from src.database.models.solutions import Solution
 
 async def fetch(session: AsyncSession, organization_id: UUID) -> Sequence[OrganizationTag]:
     """List categories in their saved navigation order."""
-
     # Keep navigation stable even if two imported rows share a position.
     result = await session.scalars(
         select(OrganizationTag)
@@ -29,7 +28,6 @@ async def save(
     session: AsyncSession, organization_id: UUID, user_id: UUID, payload: OrganizationTagWrite, tag_id: UUID | None = None
 ) -> OrganizationTag:
     """Create or edit a category under its Organization lock."""
-
     # Scope both name uniqueness and identity to the authorized Organization.
     await organizations.lock_active_access(session, user_id, organization_id, OrganizationRoles.maintain)
     existing = await fetch(session, organization_id)
@@ -64,7 +62,6 @@ async def save(
 
 async def move(session: AsyncSession, organization_id: UUID, user_id: UUID, tag_id: UUID, direction: Literal["up", "down"]) -> None:
     """Move one tab relative to the current order under the Organization lock."""
-
     # Resolve the target only within the caller's serialized Organization state.
     await organizations.lock_active_access(session, user_id, organization_id, OrganizationRoles.maintain)
     ordered = list(await fetch(session, organization_id))
@@ -85,7 +82,6 @@ async def move(session: AsyncSession, organization_id: UUID, user_id: UUID, tag_
 
 async def remove(session: AsyncSession, organization_id: UUID, user_id: UUID, tag_id: UUID) -> None:
     """Delete a category and its assignments, never its Solutions."""
-
     # Serialize with assignment replacement so deleted tags cannot be reassigned.
     await organizations.lock_active_access(session, user_id, organization_id, OrganizationRoles.maintain)
     tag = await session.get(OrganizationTag, tag_id)
@@ -96,7 +92,6 @@ async def remove(session: AsyncSession, organization_id: UUID, user_id: UUID, ta
 
 async def assign(session: AsyncSession, organization_id: UUID, user_id: UUID, solution_id: UUID, tag_ids: Sequence[UUID]) -> None:
     """Replace all tags without changing a Solution's deployment state."""
-
     # Lock the Organization before resolving the active Solution and its categories.
     await organizations.lock_active_access(session, user_id, organization_id, OrganizationRoles.maintain)
     active_solution_id = await session.scalar(

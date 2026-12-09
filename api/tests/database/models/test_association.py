@@ -9,7 +9,6 @@ from src.database.models.association import UserOrganization
 
 async def test_membership_is_unique_per_user_and_organization(users: tuple[User, User, User]) -> None:
     """Prevent conflicting roles for the same tenant membership."""
-
     # Arrange
     owner, _, _ = users
     organization = await create_organization(owner)

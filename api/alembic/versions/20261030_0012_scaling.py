@@ -11,7 +11,6 @@ depends_on = None
 
 def upgrade() -> None:
     """Leave workload scaling configuration in the Kubernetes template."""
-
     # These snapshot fields never affected deployed workloads.
     with op.batch_alter_table("revisions") as batch:
         batch.drop_constraint("revision_min_scale", type_="check")
@@ -21,7 +20,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Restore unused scaling fields with their original defaults."""
-
     # Previous values cannot be recovered after the columns are dropped.
     with op.batch_alter_table("revisions") as batch:
         batch.add_column(sa.Column("min_scale", sa.Integer(), server_default="0", nullable=False))

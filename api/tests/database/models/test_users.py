@@ -7,7 +7,6 @@ from src.database.models.users import User
 @pytest.mark.parametrize("provider", ["google_id", "github_id"])
 async def test_external_identity_cannot_link_two_users(provider: str, users: tuple[User, User, User]) -> None:
     """Enforce external-account ownership even if two linking requests race."""
-
     # Arrange
     _, first, second = users
     async with session_scope() as session:

@@ -15,14 +15,12 @@ class IdentityMiddleware:
 
     def __init__(self, app: ASGIApp, *, identity_secret: str | None, mode: Literal["development", "testing", "production"]) -> None:
         """Store the application's identity admission policy."""
-
         self.app = app
         self.identity_secret = identity_secret
         self.mode = mode
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         """Keep request identity bound until the downstream application finishes."""
-
         # WebSockets cannot pass through the Platform's role-checked HTTP proxy.
         if self.mode == "production" and scope["type"] == "websocket":
             await send({"type": "websocket.close", "code": 1008})

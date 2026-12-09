@@ -11,7 +11,6 @@ from sqlalchemy.sql.elements import quoted_name
 
 def _solution_role(organization: UUID, solution: UUID) -> str:
     """Resolve the stable runtime role used for provisioning and deletion."""
-
     return f"longlink_{organization.hex[:16]}_{solution.hex[:16]}"
 
 
@@ -43,7 +42,6 @@ class Postgres:
             hostaddr: Optional transport IP; host remains the PostgreSQL TLS identity.
 
         """
-
         # Configure the immutable cluster URL without acquiring certificate files or connections.
         query = {"sslmode": "verify-full" if certificate is not None else "disable", "options": "-c timezone=UTC"}
 
@@ -61,7 +59,6 @@ class Postgres:
 
         The provisioning utility owns the engine lifecycle and disposes it after every operation.
         """
-
         # Keep the optional CA file alive until the connection and engine have been released.
         with contextlib.ExitStack() as stack:
             url = self._url.set(database=database)
@@ -83,7 +80,6 @@ class Postgres:
 
     async def usage(self, organization: UUID) -> int:
         """Measure all schemas and indexes in one Organization database without modifying it."""
-
         # Ask PostgreSQL for the current database's on-disk size through the managed connection.
         async with self.connection(organization.hex) as conn:
             result = await conn.execute(text("SELECT pg_database_size(current_database())"))
@@ -94,7 +90,6 @@ class Postgres:
 
         Repeated calls resume the same topology after partial provisioning.
         """
-
         # Create the organization database from the maintenance database when it is missing.
         async with self.connection("postgres", autocommit=True) as conn:
             # CREATE DATABASE needs an identifier quoted by SQLAlchemy's dialect preparer.
@@ -112,14 +107,13 @@ class Postgres:
 
         Grant access only to the Solution schema, then return the runtime username.
         """
-
         # Derive the solution-scoped role while the cluster-owned password remains stable across retries.
         runtime_username = _solution_role(organization, solution)
 
         # Create the solution schema and bind the runtime role inside the organization database.
         async with self.connection(organization.hex) as conn:
             quote = conn.engine.sync_engine.dialect.identifier_preparer.quote
-            await conn.execute(CreateSchema(quoted_name(solution.hex, True), if_not_exists=True))
+            await conn.execute(CreateSchema(quoted_name(solution.hex, quote=True), if_not_exists=True))
 
             # Create or rotate the solution login role before granting schema permissions.
             role_exists = await conn.scalar(text("SELECT 1 FROM pg_roles WHERE rolname = :role"), {"role": runtime_username})
@@ -152,7 +146,6 @@ class Postgres:
 
     async def delete_solution_schema(self, organization: UUID, solution: UUID) -> None:
         """Delete a solution schema and its runtime role when present."""
-
         # Skip cleanup when the organization database was already removed.
         async with self.connection("postgres", autocommit=True) as conn:
             if await conn.scalar(text("SELECT 1 FROM pg_database WHERE datname = :name"), {"name": organization.hex}) is None:

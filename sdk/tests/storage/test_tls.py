@@ -1,11 +1,13 @@
 import ssl
 import pytest
-from s3fs import S3FileSystem
-from typing import cast
+from typing import TYPE_CHECKING, cast
 from longlink import storage
 from longlink.storage import tls
 from longlink.utils.settings import Envs
-from longlink.storage.filesystem import Filesystem
+
+if TYPE_CHECKING:
+    from s3fs import S3FileSystem
+    from longlink.storage.filesystem import Filesystem
 
 
 def test_certificate_file_rejects_invalid_pem_before_creating_file(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -14,7 +16,6 @@ def test_certificate_file_rejects_invalid_pem_before_creating_file(monkeypatch: 
     # Arrange
     def unexpected_file(*_args: object, **_kwargs: object) -> None:
         """Reject temporary file creation before CA validation."""
-
         raise AssertionError("Invalid CA must not create a temporary file")
 
     monkeypatch.setattr(tls.tempfile, "NamedTemporaryFile", unexpected_file)
@@ -29,15 +30,14 @@ async def test_session_restores_hostname_verification(
     production_settings: dict[str, str | int], ca_certificate: str, custom_ca: bool
 ) -> None:
     """Verify the S3 hostname as well as its CA on asynchronous connections."""
-
     # Arrange
     settings = Envs.model_validate(
         production_settings
         | {"STORAGE_ENDPOINT_URL": "https://storage.example.invalid"}
         | ({"STORAGE_CERTIFICATE": ca_certificate} if custom_ca else {})
     )
-    objects = cast(Filesystem, storage.create_storage(settings))
-    backend = cast(S3FileSystem, objects.filesystem.fs)
+    objects = cast("Filesystem", storage.create_storage(settings))
+    backend = cast("S3FileSystem", objects.filesystem.fs)
     try:
         # Act
         await objects._connect()

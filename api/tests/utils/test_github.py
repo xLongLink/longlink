@@ -17,13 +17,11 @@ PROVIDER_FAILURES = [
 
 async def test_github_lookup_uses_fixed_authenticated_endpoint() -> None:
     """Send provider credentials only to GitHub and validate its account identity."""
-
     # Arrange
     requests: list[httpx2.Request] = []
 
     async def send(request: httpx2.Request) -> httpx2.Response:
         """Capture the real HTTP request without external network access."""
-
         requests.append(request)
         return httpx2.Response(200, json={"login": "octocat"})
 
@@ -46,7 +44,6 @@ async def test_github_rejects_invalid_credentials_before_transport(token: str) -
     # Arrange
     async def send(_request: httpx2.Request) -> httpx2.Response:
         """Reject any attempt to send malformed credentials to the provider."""
-
         pytest.fail("Invalid credentials must not reach the transport")
 
     transport = httpx2.MockTransport(send)
@@ -67,7 +64,6 @@ async def test_github_provider_failures_are_classified(status: int, payload: dic
     # Arrange
     async def send(_request: httpx2.Request) -> httpx2.Response:
         """Supply an external provider response."""
-
         return httpx2.Response(status, json=payload, headers={"Location": "https://attacker.example"})
 
     transport = httpx2.MockTransport(send)

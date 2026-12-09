@@ -24,7 +24,6 @@ INVALID_RESET_LINK = "This password reset link is invalid or has expired. Please
 
 async def set_auth_session(session: AsyncSession, response: Response, user: User) -> None:
     """Commit pending account changes before publishing one authenticated browser session."""
-
     # Attribute pending account changes to the authenticated user.
     with audit.actor(user.id):
         await session.commit()
@@ -35,7 +34,6 @@ async def set_auth_session(session: AsyncSession, response: Response, user: User
 
 def oauth_failure_response() -> RedirectResponse:
     """Return a generic failed OAuth redirect after removing transient state."""
-
     # Do not expose provider or account details through the browser-facing failure response.
     response = RedirectResponse(f"{env.PUBLIC_URL}/login?oauth_error=1", status_code=302)
     response.headers["Cache-Control"] = "no-store"
@@ -45,7 +43,6 @@ def oauth_failure_response() -> RedirectResponse:
 
 async def password_reset_user(session: AsyncSession, credential: str) -> User:
     """Resolve valid password-reset proof or return its stable client error."""
-
     # Convert invalid and expired credentials into one safe browser-facing response.
     try:
         return await token.password_reset_user(session, credential)
@@ -55,7 +52,6 @@ async def password_reset_user(session: AsyncSession, credential: str) -> User:
 
 def registration_email(credential: str) -> Email:
     """Resolve valid registration proof or return its stable client error."""
-
     # Convert invalid and expired credentials into one safe browser-facing response.
     try:
         return token.registration_claims(credential)
@@ -66,7 +62,6 @@ def registration_email(credential: str) -> Email:
 @router.get("/auth/oauth", response_model=OAuthAvailability)
 async def get_oauth_availability() -> dict[str, bool]:
     """Return which external sign-in providers have complete configuration."""
-
     # Expose provider availability without disclosing any confidential client credentials.
     return {"github": oauth.is_configured("github"), "google": oauth.is_configured("google")}
 
@@ -76,7 +71,6 @@ async def start_oauth_login(
     provider: oauth.OAuthProvider, return_to: Annotated[str | None, Query(max_length=8192)] = None
 ) -> RedirectResponse:
     """Start one provider sign-in flow with browser-bound state and PKCE proof."""
-
     # Enabled providers require their complete server-only confidential client configuration.
     if not oauth.is_configured(provider):
         raise HTTPException(status_code=404, detail="OAuth provider is not configured")
@@ -97,10 +91,9 @@ async def complete_oauth_login(
     code: Annotated[str | None, Query(max_length=4096)] = None,
     state: Annotated[str | None, Query(max_length=512)] = None,
     error: Annotated[str | None, Query(max_length=128)] = None,
-    oauth_state: str | None = Cookie(default=None, alias=cookies.OAUTH_STATE_COOKIE),
+    oauth_state: Annotated[str | None, Cookie(alias=cookies.OAUTH_STATE_COOKIE)] = None,
 ) -> RedirectResponse:
     """Complete one verified provider sign-in and issue a LongLink browser session."""
-
     # Validate the provider callback before processing a provider-declared cancellation or failure.
     try:
         expected_state, verifier, _ = token.oauth_state_claims(oauth_state or "", provider)
@@ -137,7 +130,6 @@ async def complete_oauth_login(
 @router.post("/auth/password/login", status_code=204)
 async def password_login(session: auth.Session, response: Response, payload: PasswordLogin) -> None:
     """Authenticate a local account and create one signed browser session."""
-
     # Load the canonical account identity before verifying its credential.
     user = await users.by_email(session, payload.email)
     if user is None:
@@ -154,9 +146,8 @@ async def password_login(session: auth.Session, response: Response, payload: Pas
 
 
 @router.post("/auth/logout", status_code=204, include_in_schema=False)
-async def logout(response: Response, origin: str | None = Header(default=None)) -> None:
+async def logout(response: Response, origin: Annotated[str | None, Header()] = None) -> None:
     """Remove the active browser credential."""
-
     # Block cross-origin requests from clearing an authenticated browser session.
     if origin is not None and origin != env.PUBLIC_URL:
         raise HTTPException(status_code=403, detail="Origin required")
@@ -171,7 +162,6 @@ async def request_password_reset(
     session: auth.Session, email: Annotated[Email, Body(embed=True)], background_tasks: BackgroundTasks
 ) -> None:
     """Queue password reset delivery without disclosing account existence."""
-
     # Missing and inactive accounts receive the same response as eligible accounts.
     user = await users.by_email(session, email)
     if user is None or user.deleted_at is not None:
@@ -185,7 +175,6 @@ async def request_password_reset(
 @router.post("/auth/reset-password/verify", status_code=204)
 async def verify_password_reset_token(session: auth.Session, response: Response, payload: TokenPayload) -> None:
     """Exchange an emailed reset bearer token for browser-only proof."""
-
     # Validate the bearer credential before moving it into a restricted cookie.
     await password_reset_user(session, payload.token)
     cookies.set_browser_cookie(response, cookies.RESET_COOKIE, payload.token, 900)
@@ -193,10 +182,9 @@ async def verify_password_reset_token(session: auth.Session, response: Response,
 
 @router.get("/auth/reset-password/setup", status_code=204)
 async def get_password_reset_setup(
-    session: auth.Session, response: Response, password_reset_token: str | None = Cookie(default=None, alias=cookies.RESET_COOKIE)
+    session: auth.Session, response: Response, password_reset_token: Annotated[str | None, Cookie(alias=cookies.RESET_COOKIE)] = None
 ) -> None:
     """Restore password reset state from browser-only proof."""
-
     # Refreshes validate only the restricted cookie, never an exposed URL credential.
     await password_reset_user(session, password_reset_token or "")
     response.headers["Cache-Control"] = "no-store"
@@ -207,10 +195,9 @@ async def reset_password(
     session: auth.Session,
     response: Response,
     payload: PasswordResetComplete,
-    password_reset_token: str | None = Cookie(default=None, alias=cookies.RESET_COOKIE),
+    password_reset_token: Annotated[str | None, Cookie(alias=cookies.RESET_COOKIE)] = None,
 ) -> None:
     """Replace a password using browser-only reset proof."""
-
     # Resolve the active account from one valid, current password-reset credential.
     user = await password_reset_user(session, password_reset_token or "")
 
@@ -228,7 +215,6 @@ async def reset_password(
 @router.post("/auth/register", response_model=None, status_code=202)
 async def request_registration(session: auth.Session, email: Annotated[Email, Body(embed=True)], background_tasks: BackgroundTasks) -> None:
     """Send a stateless registration link when the email has no account."""
-
     # Keep the response non-enumerating while avoiding registration mail for existing accounts.
     if await users.by_email(session, email) is not None:
         return
@@ -241,7 +227,6 @@ async def request_registration(session: auth.Session, email: Annotated[Email, Bo
 @router.post("/auth/verify", response_model=EmailPayload)
 async def verify_registration_token(response: Response, payload: TokenPayload) -> dict[str, Email]:
     """Validate an emailed registration token without creating an account."""
-
     # Convert invalid and expired tokens into one stable authentication error.
     email = registration_email(payload.token)
     cookies.set_browser_cookie(response, cookies.REGISTRATION_COOKIE, payload.token, token.EMAIL_TOKEN_LIFETIME_SECONDS)
@@ -250,10 +235,9 @@ async def verify_registration_token(response: Response, payload: TokenPayload) -
 
 @router.get("/auth/register/setup", response_model=EmailPayload)
 async def get_registration_setup(
-    response: Response, registration_token: str | None = Cookie(default=None, alias=cookies.REGISTRATION_COOKIE)
+    response: Response, registration_token: Annotated[str | None, Cookie(alias=cookies.REGISTRATION_COOKIE)] = None
 ) -> dict[str, Email]:
     """Restore verified registration state from its browser-only cookie."""
-
     # Refreshes never need the emailed credential after its initial exchange.
     email = registration_email(registration_token or "")
     response.headers["Cache-Control"] = "no-store"
@@ -265,10 +249,9 @@ async def complete_registration(
     session: auth.Session,
     response: Response,
     payload: RegistrationComplete,
-    registration_token: str | None = Cookie(default=None, alias=cookies.REGISTRATION_COOKIE),
+    registration_token: Annotated[str | None, Cookie(alias=cookies.REGISTRATION_COOKIE)] = None,
 ) -> User:
     """Create and authenticate an account after stateless email verification."""
-
     # Bind account creation to the signed email rather than any client-supplied identity.
     email = registration_email(registration_token or "")
 

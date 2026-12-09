@@ -46,7 +46,6 @@ class Operation(AuditTable, table=True):
     @property
     def status(self) -> OperationStatus:
         """Derive lifecycle state from terminal state and the current lease expiry."""
-
         # Finished operations are terminal.
         if self.finished_at is not None:
             return OperationStatus.failed if self.failed else OperationStatus.completed

@@ -8,7 +8,6 @@ TEST_PASSWORD = secrets.token_urlsafe(32)
 @pytest.hookimpl(tryfirst=True)
 def pytest_load_initial_conftests() -> None:
     """Configure isolated test settings before importing application fixtures."""
-
     # Seed required settings and prevent workstation credentials from enabling optional providers.
     os.environ.update(
         {

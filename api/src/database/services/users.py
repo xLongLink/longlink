@@ -1,5 +1,5 @@
 import secrets
-from typing import cast
+from typing import TYPE_CHECKING, cast
 from datetime import UTC, datetime
 from sqlmodel import col
 from src.utils import oauth, passwords
@@ -9,16 +9,17 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import load_only
 from collections.abc import Sequence
 from src.environments import env
-from sqlalchemy.engine import CursorResult
 from src.database.types import attr
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.users import User
 
+if TYPE_CHECKING:
+    from sqlalchemy.engine import CursorResult
+
 
 async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[User], int]:
     """Return one newest-first page of Platform users for administrators."""
-
     # Match literal text without changing visibility of tombstoned users.
     query = select(User)
     if search:
@@ -42,14 +43,12 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
 
 async def by_email(session: AsyncSession, email: Email) -> User | None:
     """Return one user by email, including soft-deleted accounts."""
-
     # Account-existence checks must include deleted rows because email addresses remain unique.
     return await session.scalar(select(User).where(col(User.email) == email))
 
 
 async def by_oauth_identity(session: AsyncSession, provider: oauth.OAuthProvider, subject: str) -> User | None:
     """Return one user by a stable external OAuth provider identity."""
-
     # Provider subjects remain stable when an account's primary email address changes.
     identity_column = col(User.google_id) if provider == "google" else col(User.github_id)
     return await session.scalar(select(User).where(identity_column == subject))
@@ -57,7 +56,6 @@ async def by_oauth_identity(session: AsyncSession, provider: oauth.OAuthProvider
 
 async def resolve_oauth_user(session: AsyncSession, provider: oauth.OAuthProvider, identity: oauth.OAuthIdentity) -> User | None:
     """Resolve or link one verified provider identity without committing."""
-
     # Resolve a stable provider identity before safely linking verified email ownership.
     user = await by_oauth_identity(session, provider, identity.subject)
     if user is not None:
@@ -90,7 +88,6 @@ async def resolve_oauth_user(session: AsyncSession, provider: oauth.OAuthProvide
 
 async def register(session: AsyncSession, name: str, email: str, password: str, avatar: str = "") -> User:
     """Add one user and assign its database-generated state without committing."""
-
     # Keep expensive credential hashing outside the request event loop.
     hashed_password = await passwords.hash_password(password)
     user = User(name=name, email=email, avatar=avatar, password=hashed_password)
@@ -103,13 +100,12 @@ async def register(session: AsyncSession, name: str, email: str, password: str, 
 
 async def replace_password(session: AsyncSession, user: User, password: str) -> bool:
     """Replace an active user's password only while its validated credential snapshot remains current, without committing."""
-
     # Keep expensive credential hashing outside the request event loop.
     hashed_password = await passwords.hash_password(password)
 
     # Consume proof atomically and preserve audit fields that bulk updates do not populate.
     result = cast(
-        CursorResult[tuple[object, ...]],
+        "CursorResult[tuple[object, ...]]",
         await session.execute(
             update(User)
             .where(col(User.id) == user.id, col(User.password) == user.password, col(User.deleted_at).is_(None))
@@ -122,7 +118,6 @@ async def replace_password(session: AsyncSession, user: User, password: str) -> 
 
 async def ensure_administrator(session: AsyncSession) -> None:
     """Reconcile the configured account as the sole Platform administrator."""
-
     # Keep provider identities and memberships attached to their original accounts.
     administrator = await session.scalar(select(User).where(col(User.administrator).is_(True)).with_for_update())
     if administrator is not None and administrator.email != env.ADMIN_EMAIL:

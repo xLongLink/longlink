@@ -20,7 +20,6 @@ Session = Annotated[AsyncSession, Depends(get_session)]
 
 async def browseruser(session: AsyncSession, credential: str | None) -> User:
     """Resolve a browser credential without owning its caller's audit scope."""
-
     # Convert missing, expired, and invalidated sessions into one stable authentication error.
     if credential is None:
         raise HTTPException(status_code=401, detail="Not authenticated")
@@ -42,7 +41,6 @@ async def authuser(
     request: Request, session: Session, credential: str | None = Cookie(default=None, alias=AUTH_COOKIE)
 ) -> AsyncGenerator[User, None]:
     """Authenticate a browser session and bind its user to the request audit scope."""
-
     # Resolve the browser identity before entering the request's audit scope.
     user = await browseruser(session, credential)
 
@@ -59,7 +57,6 @@ CurrentUser = Annotated[User, Depends(authuser)]
 
 def authadmin(user: CurrentUser) -> None:
     """Authenticate a platform administrator."""
-
     # Only administrator accounts can continue past this check.
     if not user.administrator:
         raise HTTPException(status_code=403, detail="Permission required")
@@ -67,7 +64,6 @@ def authadmin(user: CurrentUser) -> None:
 
 async def authmember(organization_id: UUID, user: CurrentUser, session: Session) -> UserOrganization:
     """Authenticate an active Organization member."""
-
     # Resolve Organization access once for the request's membership dependencies.
     return await organizations.require_membership(session, user.id, organization_id)
 
@@ -77,7 +73,6 @@ OrganizationMember = Annotated[UserOrganization, Depends(authmember)]
 
 def authmaintainer(membership: OrganizationMember) -> UserOrganization:
     """Authenticate an Organization maintainer."""
-
     # Require maintenance privileges on the already authenticated membership.
     if not roles.atleast(membership.role, OrganizationRoles.maintain):
         raise HTTPException(status_code=403, detail="Permission required")
@@ -89,7 +84,6 @@ OrganizationMaintainer = Annotated[UserOrganization, Depends(authmaintainer)]
 
 def authorganizationadmin(membership: OrganizationMember) -> UserOrganization:
     """Authenticate an Organization administrator."""
-
     # Require administrative privileges on the already authenticated membership.
     if not roles.atleast(membership.role, OrganizationRoles.admin):
         raise HTTPException(status_code=403, detail="Permission required")
@@ -101,7 +95,6 @@ OrganizationAdmin = Annotated[UserOrganization, Depends(authorganizationadmin)]
 
 def authowner(membership: OrganizationMember) -> UserOrganization:
     """Authenticate an Organization owner."""
-
     # Require ownership on the already authenticated membership.
     if not roles.atleast(membership.role, OrganizationRoles.owner):
         raise HTTPException(status_code=403, detail="Permission required")
@@ -113,7 +106,6 @@ OrganizationOwner = Annotated[UserOrganization, Depends(authowner)]
 
 async def authsolutionmaintainer(solution_id: UUID, user: CurrentUser, session: Session) -> Solution:
     """Authenticate maintenance access to an active Solution without command locks."""
-
     # Resolve maintenance access without loading Solution secrets.
     return await solutions.access(session, solution_id, user.id, lock=False)
 
@@ -123,7 +115,6 @@ SolutionMaintainer = Annotated[Solution, Depends(authsolutionmaintainer)]
 
 async def authsolutionlogs(solution_id: UUID, user: CurrentUser, session: Session) -> tuple[UUID, dict[str, object]]:
     """Authenticate Solution log access and return its scoped cluster connection."""
-
     # Resolve the authorized Solution's scoped cluster connection.
     return await organizations.solution_logs_access(session, user.id, solution_id)
 
