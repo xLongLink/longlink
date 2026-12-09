@@ -44,11 +44,13 @@ export default function Mcp() {
                     Solutions, then refresh the tool list in your client.
                 </p>
                 <p>
-                    The portable package in the repository&apos;s ext directory targets Agent Plugins clients, including
-                    OpenAI and Cursor. Build a ZIP with <code>python ext/build.py --output longlink.zip</code>. For
-                    self-hosted LongLink, add <code>--url https://your-longlink-host</code>. Client compatibility and
-                    marketplace approval are separate from package installation. Microsoft 365&apos;s read-only
-                    connector requires a separate search/fetch integration.
+                    Provider packages live in the repository&apos;s ext directory, with separate manifests for each
+                    provider and shared branding assets. Build the OpenAI package with{' '}
+                    <code>python ext/build.py --provider openai --output longlink-openai.zip</code>. For self-hosted
+                    LongLink, add <code>--url https://your-longlink-host</code>; this updates both MCP and OAuth
+                    endpoints. Only OpenAI packaging is currently available. ChatGPT and Codex compatibility must be
+                    verified separately; marketplace approval is separate from package installation. Microsoft
+                    365&apos;s read-only connector requires a separate search/fetch integration.
                 </p>
             </Stack>
         </DocumentationArticle>

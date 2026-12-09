@@ -198,9 +198,27 @@ jobs:
             contents: write
 
         steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7.0.1
+
+            - name: Setup Python
+              uses: astral-sh/setup-uv@v10.4.2
+              with:
+                  enable-cache: false
+                  version: '0.13.4'
+                  python-version: '3.14.6'
+
+            - name: Build integration packages
+              run: |
+                  set -euo pipefail
+
+                  uv run --no-project python ext/build.py --provider openai --output "longlink-openai-${GITHUB_REF_NAME}.zip"
+
             - name: Create GitHub release
               uses: softprops/action-gh-release@v3.0.5
               with:
                   tag_name: ${{ github.ref_name }}
                   name: ${{ github.ref_name }}
                   generate_release_notes: true
+                  files: longlink-*.zip
+                  fail_on_unmatched_files: true
