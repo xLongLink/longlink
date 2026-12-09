@@ -64,8 +64,8 @@ def oauth_responses(monkeypatch: pytest.MonkeyPatch, users: tuple[User, User, Us
     # Arrange local credentials and verified control responses.
     configure_oauth_env(monkeypatch)
     responses: dict[str, object] = {
-        oauth.GOOGLE_TOKEN_URL: {"access_token": "private-provider-token"},
-        oauth.GITHUB_TOKEN_URL: {"access_token": "private-provider-token"},
+        str(oauth.GOOGLE_TOKEN_URL): {"access_token": "private-provider-token"},
+        str(oauth.GITHUB_TOKEN_URL): {"access_token": "private-provider-token"},
         oauth.GOOGLE_USERINFO_URL: {"sub": "12345", "email": users[1].email, "email_verified": True},
         oauth.GITHUB_USER_URL: {"id": 12345, "email": users[1].email},
         oauth.GITHUB_EMAILS_URL: [{"email": users[1].email, "primary": True, "verified": True}],
@@ -306,7 +306,7 @@ async def test_oauth_callback_rejects_unresolved_identity_without_account_change
     """Reject a valid callback when the provider code exchange yields no verified identity."""
 
     # Arrange
-    oauth_responses[oauth.GOOGLE_TOKEN_URL if provider == "google" else oauth.GITHUB_TOKEN_URL] = {}
+    oauth_responses[str(oauth.GOOGLE_TOKEN_URL if provider == "google" else oauth.GITHUB_TOKEN_URL)] = {}
     credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier")
     client.cookies.set("longlink_oauth", credential, domain="testserver.local", path="/api/v1/auth/oauth")
 
@@ -338,7 +338,7 @@ async def test_oauth_callback_rejects_token_shaped_http_error_without_profile_fe
 
     # Arrange
     token_url = oauth.GOOGLE_TOKEN_URL if provider == "google" else oauth.GITHUB_TOKEN_URL
-    oauth_responses[token_url] = httpx2.Response(400, json={"access_token": "private-provider-token", "token_type": "Bearer"})
+    oauth_responses[str(token_url)] = httpx2.Response(400, json={"access_token": "private-provider-token", "token_type": "Bearer"})
     credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier")
     client.cookies.set("longlink_oauth", credential, domain="testserver.local", path="/api/v1/auth/oauth")
 

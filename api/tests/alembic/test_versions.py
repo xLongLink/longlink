@@ -9,6 +9,7 @@ from pathlib import Path
 from conftest import database_api
 from datetime import UTC, datetime, timedelta
 from longlink import LegalForm
+from sqlmodel import col
 from factories import create_compute
 from src.utils import urls
 from src.database import models, session
@@ -334,13 +335,13 @@ async def test_mysql_organization_deletion_removes_registry_backed_revisions(mon
 
         # Assert only the sibling's releases, credentials, and pointers survive.
         async with session.session_scope() as connection:
-            result = await connection.scalars(sqlalchemy.select(Organization.id))
+            result = await connection.scalars(sqlalchemy.select(col(Organization.id)))
             assert set(result) == {sibling.id}
-            result = await connection.scalars(sqlalchemy.select(Solution.id))
+            result = await connection.scalars(sqlalchemy.select(col(Solution.id)))
             assert set(result) == {sibling_solution.id}
-            result = await connection.scalars(sqlalchemy.select(RegistryConnection.id))
+            result = await connection.scalars(sqlalchemy.select(col(RegistryConnection.id)))
             assert set(result) == {sibling_registry.id}
-            result = await connection.scalars(sqlalchemy.select(Revision.id))
+            result = await connection.scalars(sqlalchemy.select(col(Revision.id)))
             assert set(result) == {revision.id for revision in sibling_revisions}
             retained = await connection.get(Solution, sibling_solution.id)
             assert retained is not None
@@ -350,6 +351,7 @@ async def test_mysql_organization_deletion_removes_registry_backed_revisions(mon
             assert await connection.get(models.computes.ComputeRegistry, compute.id) is not None
         assert namespace_cleanup.await_count == 2
         storage_cleanup.assert_awaited_once()
+        assert storage_cleanup.await_args is not None
         organization_id, solution_ids = storage_cleanup.await_args.args
         assert organization_id == removed.id
         assert set(solution_ids) == {active_solution.id, deleted_solution.id}

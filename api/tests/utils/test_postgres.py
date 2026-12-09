@@ -68,7 +68,7 @@ async def test_postgres_creates_idempotent_runtime_schema_with_local_users(
 
             # Seed sibling-owned data to detect accidental cross-schema access.
             await connection.execute(text("INSERT INTO sibling_items (id, name) VALUES (1, 'Sibling')"))
-            await connection.run_sync(User.__table__.create)
+            await connection.run_sync(User.metadata.tables["users"].create)
             await connection.execute(insert(User).values(**{**active_user, "name": "Sibling User"}))
 
         # Act
@@ -82,7 +82,7 @@ async def test_postgres_creates_idempotent_runtime_schema_with_local_users(
                 await connection.execute(text("INSERT INTO runtime_items (id, name) VALUES (1, 'Widget')"))
                 await connection.execute(text("UPDATE runtime_items SET name = 'Updated Widget' WHERE id = 1"))
                 runtime_name = await connection.scalar(text("SELECT name FROM runtime_items WHERE id = 1"))
-                await connection.run_sync(User.__table__.create)
+                await connection.run_sync(User.metadata.tables["users"].create)
 
                 # Runtime users can update their own schema's local profile table.
                 await connection.execute(insert(User).values(**active_user))

@@ -17,6 +17,7 @@ from src.models.roles import OrganizationRoles
 from src.models.types import Image
 from longlink.metadata import EnvironmentMetadata
 from sqlalchemy.engine import Connection
+from src.database.types import attr
 from src.models.metadata import LongLinkMetadata
 from src.models.statuses import Status
 from longlink.permissions import Catalog
@@ -126,7 +127,7 @@ async def test_create_app_persists_desired_state_and_queues_reconciliation(
 
     async with session_scope() as session:
         persisted = await session.scalar(
-            select(Solution).options(selectinload(Solution.desired_revision)).where(col(Solution.organization_id) == organization.id)
+            select(Solution).options(selectinload(attr(Solution.desired_revision))).where(col(Solution.organization_id) == organization.id)
         )
         assert persisted is not None
         assert persisted.status == Status.creating
@@ -506,7 +507,7 @@ async def test_create_app_allows_maintainer(
     # Verify committed creation and deployment work belong to the authenticated maintainer.
     async with session_scope() as session:
         persisted = await session.scalar(
-            select(Solution).options(selectinload(Solution.desired_revision)).where(col(Solution.organization_id) == organization.id)
+            select(Solution).options(selectinload(attr(Solution.desired_revision))).where(col(Solution.organization_id) == organization.id)
         )
         assert persisted is not None
         assert (persisted.created_id, persisted.updated_id) == (maintainer.id, maintainer.id)
@@ -1025,7 +1026,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
 
     # Snapshot the committed release and queued work before any rejected update.
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         previous_revision_id = current.desired_revision_id
         previous_envs = dict(current.desired_revision.envs)
@@ -1055,7 +1056,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
     assert missing.status_code == 422
     assert "NEW" in missing.text
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.desired_revision_id == previous_revision_id
         assert current.desired_revision.envs == previous_envs
@@ -1070,7 +1071,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
     assert invalid.status_code == 422
     assert "private-value" not in invalid.text
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.desired_revision_id == previous_revision_id
         assert current.desired_revision.envs == previous_envs
@@ -1084,7 +1085,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
     # Assert
     assert keep_removed.status_code == 422
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.desired_revision_id == previous_revision_id
         assert current.desired_revision.envs == previous_envs
@@ -1098,7 +1099,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
     # Assert
     assert success.status_code == 204
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
 
         # Published releases use the inspected immutable image, not the mutable request tag.
@@ -1240,7 +1241,7 @@ async def test_release_inspection_revalidates_concurrent_desired_changes(
     response = await clients[0].request(method, url, json={})
     assert response.status_code == 409
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.desired_revision_id == replacement_id
         assert current.desired_revision.envs == {"OTHER": "concurrent-secret"}
@@ -1289,7 +1290,7 @@ async def test_release_inspection_rejects_demotion_during_metadata_wait(
     assert response.status_code == 403
     assert response.json() == {"detail": "Permission required"}
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.desired_revision_id == solution.desired_revision_id
         assert current.desired_revision.envs == {"KEEP": "private-value"}
@@ -1360,7 +1361,7 @@ async def test_release_inspection_rejects_organization_deletion_during_metadata_
     assert response.status_code == status
     assert response.json() == {"detail": detail}
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.status == previous_status
         assert current.deployed_revision_id == previous_deployed_id
@@ -1426,7 +1427,7 @@ async def test_update_rolls_back_revision_and_pointer_after_queue_insert_failure
     assert len(inserted_targets) == 1
     assert inserted_targets[0] not in previous_revisions
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.desired_revision_id == solution.desired_revision_id
 
@@ -1466,7 +1467,7 @@ async def test_environment_patch_validates_merged_limits(
     assert response.status_code == 422
     assert response.json() == {"detail": "Solution environment contains too many variables"}
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.desired_revision_id == solution.desired_revision_id
         assert current.desired_revision.envs == envs
@@ -1476,7 +1477,7 @@ async def test_environment_patch_validates_merged_limits(
     # Verify explicit removal permits the otherwise rejected addition.
     assert (await clients[0].post(url, json={"envs": {"NEW": "", "KEY_0": None}})).status_code == 204
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert len(current.desired_revision.envs) == 100
         assert current.desired_revision.envs["NEW"] == ""
@@ -1494,7 +1495,7 @@ async def test_environment_patch_validates_merged_limits(
     assert response.status_code == 422
     assert response.json() == {"detail": "Solution environment is too large"}
     async with session_scope() as session:
-        current = await session.get(Solution, large.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, large.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.desired_revision_id == large.desired_revision_id
         assert current.desired_revision.envs == large_envs
@@ -1533,7 +1534,7 @@ async def test_simultaneous_source_updates_create_only_one_revision(
 
     # Verify the successful request's complete snapshot was persisted.
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.desired_revision.envs == expected_envs
         assert await session.scalar(select(func.count()).select_from(Revision).where(col(Revision.solution_id) == solution.id)) == 2

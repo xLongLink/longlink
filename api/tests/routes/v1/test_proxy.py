@@ -425,6 +425,7 @@ async def test_solution_proxy_preserves_mcp_transport_metadata(
     assert captured["mcp-name"] == "list_tools"
     assert captured["last-event-id"] == "caller-event"
     profile, _access = identity.identity_token_data(captured["x-longlink-identity"], "test-identity-secret-01234567890")
+    assert profile is not None
     assert profile.id == users[0].id
 
     # The runtime receives the authenticated Platform profile, not browser-supplied identity.

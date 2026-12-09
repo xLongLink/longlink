@@ -150,13 +150,13 @@ async def test_storage_registration_checks_remote_tunnel(
     client = httpx2.AsyncClient
     transport = httpx2.MockTransport(respond)
 
-    def local_client(**kwargs: object) -> httpx2.AsyncClient:
+    def local_client(*, trust_env: bool, timeout: float, follow_redirects: bool) -> httpx2.AsyncClient:
         """Exercise real HTTP request handling without opening a cluster connection."""
 
-        assert kwargs["trust_env"] is False
-        assert kwargs["timeout"] == 5.0
-        assert kwargs["follow_redirects"] is False
-        return client(transport=transport, **kwargs)
+        assert trust_env is False
+        assert timeout == 5.0
+        assert follow_redirects is False
+        return client(transport=transport, trust_env=trust_env, timeout=timeout, follow_redirects=follow_redirects)
 
     monkeypatch.setattr(storage.httpx2, "AsyncClient", local_client)
     target = storage.Storage(storage_compute, storage_cluster)  # type: ignore[arg-type]

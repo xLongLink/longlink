@@ -924,12 +924,7 @@ async def test_other_organization_user_cannot_delete_solution(
     [
         # Usage responses distinguish successful measurement from unavailable storage.
         pytest.param(4096, 200, 4096, id="available"),
-        pytest.param(
-            ClientError({"Error": {"Code": "InternalError"}, "ResponseMetadata": {"HTTPStatusCode": 500}}, "ListObjectsV2"),
-            503,
-            None,
-            id="backend-unavailable",
-        ),
+        pytest.param(ClientError({"Error": {"Code": "InternalError"}}, "ListObjectsV2"), 503, None, id="backend-unavailable"),
         pytest.param(TimeoutError(), 503, None, id="timeout"),
         # Provider SDK failures are unavailable measurements, not zero usage.
         pytest.param(BotoCoreError(), 503, None, id="botocore-error"),

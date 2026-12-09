@@ -2,9 +2,9 @@ import ssl
 import httpx2
 import pytest
 import asyncio
-from types import SimpleNamespace
 from conftest import kubernetes_client
 from src.kubernetes import gateway
+from kr8s.asyncio.objects import Deployment
 from src.kubernetes.gateway import _deployment_is_ready
 
 pytestmark = pytest.mark.no_db
@@ -33,7 +33,9 @@ def test_deployment_is_ready_requires_current_replicas(
     """Require every requested replica to belong to the current Deployment generation."""
 
     # Arrange
-    deployment = SimpleNamespace(metadata={"generation": generation}, spec={"replicas": replicas}, raw={"status": status})
+    deployment = Deployment(
+        {"metadata": {"generation": generation}, "spec": {"replicas": replicas}, "status": status}, api=kubernetes_client()
+    )
 
     # Assert
     assert _deployment_is_ready(deployment) is expected
@@ -74,16 +76,15 @@ def observed_resources(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]
     transport = httpx2.MockTransport(respond)
     client = httpx2.AsyncClient
 
-    def local_client(**kwargs: object) -> httpx2.AsyncClient:
+    def local_client(*, verify: ssl.SSLContext, trust_env: bool, timeout: float, follow_redirects: bool) -> httpx2.AsyncClient:
         """Require isolated HTTP configuration and certificate validation."""
 
         # Retain the verifier's transport-policy assertions before constructing its client.
-        assert kwargs["trust_env"] is False
-        assert kwargs["follow_redirects"] is False
-        context = kwargs["verify"]
-        assert isinstance(context, ssl.SSLContext)
-        assert context.verify_mode == ssl.CERT_REQUIRED
-        return client(transport=transport, **kwargs)
+        assert trust_env is False
+        assert follow_redirects is False
+        assert isinstance(verify, ssl.SSLContext)
+        assert verify.verify_mode == ssl.CERT_REQUIRED
+        return client(transport=transport, verify=verify, trust_env=trust_env, timeout=timeout, follow_redirects=follow_redirects)
 
     monkeypatch.setattr(gateway, "ConfigMap", Resource)
     monkeypatch.setattr(gateway, "Deployment", Resource)

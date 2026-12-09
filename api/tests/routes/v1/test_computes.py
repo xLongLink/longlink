@@ -58,7 +58,9 @@ async def test_compute_list_returns_ordered_page_and_total(clients: tuple[AsyncC
         kubeconfig={"apiVersion": "v1", "clusters": []},
         storage_access_key="controller",
         storage_secret_key=secrets.token_urlsafe(32),
-        **expected_item,
+        gateway_url=expected_item["gateway_url"],
+        storage_endpoint=expected_item["storage_endpoint"],
+        database_storage_class=expected_item["database_storage_class"],
     )
 
     # Insert a second registry to exercise response ordering and filtering.
@@ -68,7 +70,9 @@ async def test_compute_list_returns_ordered_page_and_total(clients: tuple[AsyncC
         kubeconfig={"apiVersion": "v1", "clusters": []},
         storage_access_key="controller",
         storage_secret_key=secrets.token_urlsafe(32),
-        **expected_item,
+        gateway_url=expected_item["gateway_url"],
+        storage_endpoint=expected_item["storage_endpoint"],
+        database_storage_class=expected_item["database_storage_class"],
     )
     async with session_scope() as session:
         # Persist fixtures out of display order to exercise the API's ordering.
