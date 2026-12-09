@@ -12,6 +12,8 @@ const emptyIcon = createLucideIcon({ size: 24, node: [] });
 const iconSizes = { sm: 'size-4', md: 'size-5', lg: 'size-6' };
 const tileSizes = { sm: 'sm', md: 'default', lg: 'lg' } as const;
 const iconColors = {
+    default: 'text-foreground',
+    muted: 'text-muted-foreground',
     primary: 'text-primary',
     secondary: 'text-secondary-foreground',
     outline: 'text-foreground',
@@ -20,6 +22,8 @@ const iconColors = {
     success: 'text-[color-mix(in_oklab,var(--success)_60%,var(--color-green-500))]'
 };
 const solidColors = {
+    default: 'bg-primary text-primary-foreground',
+    muted: 'bg-muted text-muted-foreground',
     primary: 'bg-primary text-primary-foreground',
     secondary: 'bg-secondary text-secondary-foreground',
     outline: 'border border-border bg-transparent text-foreground',
@@ -33,13 +37,16 @@ export function Icon({
     icon,
     size = 'md',
     tile,
+    tone,
     variant,
     ...props
 }: Omit<ComponentProps<'svg'>, 'size' | 'className'> & {
     icon: IconName;
     size?: 'sm' | 'md' | 'lg';
     tile?: NonNullable<ComponentProps<typeof IconTile>['variant']>;
-    variant?: keyof typeof iconColors;
+    tone?: 'default' | 'muted' | 'warning' | 'success' | 'destructive';
+    /** @deprecated Use tone for color and tile for visual treatment. */
+    variant?: Exclude<keyof typeof iconColors, 'default' | 'muted'>;
 }) {
     // Share both in-flight work and rendered components for repeated uses of the same icon.
     const { data: component, isError } = useQuery({
@@ -56,13 +63,14 @@ export function Icon({
 
     // Keep labeled controls usable even if an icon cannot be loaded.
     const Component = component ?? (isError ? TriangleExclamationPoint : emptyIcon);
+    const color = tone ?? variant;
 
     const glyph = (
         <Component
             data-slot="icon"
             data-size={size}
             aria-hidden="true"
-            className={cn('shrink-0', iconSizes[size], !tile && variant && iconColors[variant])}
+            className={cn('shrink-0', iconSizes[size], !tile && color && iconColors[color])}
             {...props}
         />
     );
@@ -71,7 +79,7 @@ export function Icon({
         <IconTile
             variant={tile}
             size={tileSizes[size]}
-            className={variant ? (tile === 'solid' ? solidColors[variant] : iconColors[variant]) : undefined}
+            className={color ? (tile === 'solid' ? solidColors[color] : iconColors[color]) : undefined}
         >
             {glyph}
         </IconTile>
