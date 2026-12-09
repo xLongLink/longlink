@@ -8,6 +8,7 @@ import pytest_asyncio
 from uuid import UUID
 from pathlib import Path
 from datetime import UTC, datetime, timedelta
+from sqlmodel import col
 from factories import create_solution, create_organization
 from src.utils import passwords
 from sqlalchemy import delete, select
@@ -205,7 +206,7 @@ async def test_mcp_code_exchange_rechecks_identity_and_membership(
     solution, _, exchange = authorization
     async with session_scope() as session:
         if invalidation == "membership":
-            await session.execute(delete(UserOrganization).where(UserOrganization.user_id == users[0].id))
+            await session.execute(delete(UserOrganization).where(col(UserOrganization.user_id) == users[0].id))
         elif invalidation == "deleted-organization":
             organization = await session.get(Organization, solution.organization_id)
             assert organization is not None
@@ -232,7 +233,9 @@ async def test_mcp_code_exchange_rechecks_identity_and_membership(
     assert response.status_code == 400
     assert response.json()["error"] == "invalid_grant"
     async with session_scope() as session:
-        tokens = await session.scalars(select(MCPToken).where(MCPToken.user_id == users[0].id, MCPToken.solution_id == solution.id))
+        tokens = await session.scalars(
+            select(MCPToken).where(col(MCPToken.user_id) == users[0].id, col(MCPToken.solution_id) == solution.id)
+        )
         assert tokens.all() == []
 
 
@@ -453,7 +456,7 @@ async def test_mcp_grants_recheck_expiry_revocation_identity_and_permissions(
 
             # Revoked membership invalidates access independently of token expiry.
             elif invalidation == "membership":
-                await session.execute(delete(UserOrganization).where(UserOrganization.user_id == users[0].id))
+                await session.execute(delete(UserOrganization).where(col(UserOrganization.user_id) == users[0].id))
             else:
                 user = await session.get(User, users[0].id)
                 assert user is not None
@@ -490,7 +493,7 @@ async def test_mcp_client_revocation_cannot_revoke_another_clients_grant(
     # Assert
     assert rejected.status_code == 200
     async with session_scope() as session:
-        grant = await session.scalar(select(MCPToken).where(MCPToken.hash == mcp.digest(credential)))
+        grant = await session.scalar(select(MCPToken).where(col(MCPToken.hash) == mcp.digest(credential)))
         assert grant is not None
         assert str(grant.client_id) == request["client_id"]
         assert grant.solution_id == solution.id
@@ -499,7 +502,7 @@ async def test_mcp_client_revocation_cannot_revoke_another_clients_grant(
     revoked = await client.post("/api/v1/mcp/revoke", data={"token": credential, "client_id": request["client_id"]})
     assert revoked.status_code == 200
     async with session_scope() as session:
-        assert await session.scalar(select(MCPToken).where(MCPToken.hash == mcp.digest(credential))) is None
+        assert await session.scalar(select(MCPToken).where(col(MCPToken.hash) == mcp.digest(credential))) is None
 
 
 async def test_mcp_browser_revocation_is_owner_only(

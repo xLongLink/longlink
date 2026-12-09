@@ -332,6 +332,7 @@ async def test_new_checkout_obtains_allocation_billing_consent(
     # Assert
     assert response.status_code == 200
     assert response.json() == {"url": "https://stripe.example/allocations"}
+    assert connection.v1.checkout.sessions.create_async.await_args is not None
     parameters = connection.v1.checkout.sessions.create_async.await_args.args[0]
     consent = parameters["custom_text"]["submit"]["message"]
     assert consent == (

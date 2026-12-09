@@ -348,8 +348,8 @@ async def test_claim_globally_leases_one_operation_to_one_concurrent_worker(
     try:
         # Create the queue and its audit-user dependency before binding the production session service.
         async with engine.begin() as connection:
-            await connection.run_sync(User.__table__.create)
-            await connection.run_sync(Operation.__table__.create)
+            await connection.run_sync(User.metadata.tables["users"].create)
+            await connection.run_sync(Operation.metadata.tables["operations"].create)
 
         session_factory = async_sessionmaker(engine, expire_on_commit=False)
         monkeypatch.setattr(database_session, "Session", session_factory)
@@ -374,7 +374,7 @@ async def test_claim_globally_leases_one_operation_to_one_concurrent_worker(
             async with session_factory() as session:
                 scalar = session.scalar
 
-                async def read(statement: Select[tuple[Operation]]) -> Operation | None:
+                async def read(statement: Select[Operation]) -> Operation | None:
                     """Suspend only after the real queue lookup has returned."""
 
                     operation = await scalar(statement)

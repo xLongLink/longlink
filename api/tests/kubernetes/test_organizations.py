@@ -25,12 +25,12 @@ async def test_organization_apply_creates_namespace_boundary_resources(monkeypat
     """Apply the Namespace and network policy for one Organization."""
 
     # Arrange
-    applied: list[dict[str, object]] = []
+    applied: list[organizations.Namespace | organizations.NetworkPolicy | organizations.ResourceQuota] = []
 
     async def apply(resource: organizations.Namespace | organizations.NetworkPolicy | organizations.ResourceQuota) -> None:
         """Record the committed resource rendered for Kubernetes."""
 
-        applied.append(resource.raw)
+        applied.append(resource)
 
     monkeypatch.setattr(organizations.utils, "apply", apply)
 
@@ -47,18 +47,18 @@ async def test_organization_apply_creates_namespace_boundary_resources(monkeypat
     )
 
     # Assert
-    assert [resource["kind"] for resource in applied] == ["Namespace", "ResourceQuota", "NetworkPolicy"]
-    assert applied[0]["metadata"] == {
+    assert [resource.kind for resource in applied] == ["Namespace", "ResourceQuota", "NetworkPolicy"]
+    assert applied[0].raw["metadata"] == {
         "name": "longlink-compute-00000000000040008000000000000001",
         "labels": {"pod-security.kubernetes.io/enforce": "restricted"},
     }
-    assert applied[1]["spec"]["hard"]["limits.cpu"] == "1650m"
-    assert applied[1]["spec"]["hard"]["limits.memory"] == "1536870912"
-    assert applied[1]["spec"]["hard"]["pods"] == "2"
-    metadata = applied[2]["metadata"]
+    assert applied[1].raw["spec"]["hard"]["limits.cpu"] == "1650m"
+    assert applied[1].raw["spec"]["hard"]["limits.memory"] == "1536870912"
+    assert applied[1].raw["spec"]["hard"]["pods"] == "2"
+    metadata = applied[2].raw["metadata"]
     assert isinstance(metadata, dict)
     assert metadata["namespace"] == "longlink-compute-00000000000040008000000000000001"
-    spec = applied[2]["spec"]
+    spec = applied[2].raw["spec"]
     assert isinstance(spec, dict)
     assert spec["egress"][0]["ports"] == [{"protocol": "TCP", "port": 8443}]
 

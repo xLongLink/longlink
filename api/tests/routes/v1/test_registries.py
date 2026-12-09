@@ -2,6 +2,7 @@ import pytest
 from uuid import UUID
 from httpx2 import AsyncClient
 from pydantic import SecretStr
+from sqlmodel import col
 from factories import (
     add_member,
     claim_operation,
@@ -256,7 +257,9 @@ async def test_registry_delete_commits_removal_and_fresh_reconciliation(
 
         # Bypass encryption to represent unreadable persisted ciphertext.
         await session.execute(
-            update(RegistryConnection).where(RegistryConnection.id == connection.id).values(credential=literal("unreadable-ciphertext"))
+            update(RegistryConnection)
+            .where(col(RegistryConnection.id) == connection.id)
+            .values(credential=literal("unreadable-ciphertext"))
         )
         await session.commit()
     await queue_operation(target_id=organization.id)

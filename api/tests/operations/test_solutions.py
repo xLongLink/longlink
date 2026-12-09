@@ -12,7 +12,9 @@ from src.kubernetes import storage
 from src.operations import solutions as solution_operations
 from src.utils.jobs import execute
 from collections.abc import Callable, Awaitable, AsyncGenerator
+from kr8s.portforward import LocalPortType
 from src.models.types import Image
+from src.database.types import attr
 from src.models.metadata import LongLinkMetadata
 from src.models.statuses import Status
 from longlink.permissions import Catalog
@@ -355,7 +357,7 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
         """Record the database tunnel scope during deployment."""
 
         @asynccontextmanager
-        async def portforward(self, port: int, *, local_port: str) -> AsyncGenerator[int]:
+        async def portforward(self, port: int, *, local_port: LocalPortType) -> AsyncGenerator[int]:
             """Release the database tunnel after schema provisioning."""
 
             calls.append("open")
@@ -382,6 +384,7 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
     monkeypatch.setattr(solution_operations.database_resources, "wake", wake)
 
     # Run the actual lifecycle handler with fake external providers.
+    assert solution.desired_revision_id is not None
     await solution_operations.deploy(solution.desired_revision_id)
 
     # User values and generated Platform values share the runtime Secret.
@@ -432,6 +435,7 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
         )
         await session.commit()
         revision_id = current.desired_revision_id
+    assert revision_id is not None
     await solution_operations.deploy(revision_id)
     assert calls == ["workload"]
 
@@ -493,6 +497,7 @@ async def test_solution_creation_preserves_schema_failure_before_storage_authori
     monkeypatch.setattr(StorageKubernetes, "service_account", service_account)
 
     # Act and assert
+    assert solution.desired_revision_id is not None
     with pytest.raises(RuntimeError, match="^database unavailable$"):
         await solution_operations.deploy(solution.desired_revision_id)
     assert calls == ["credentials"]
@@ -581,6 +586,7 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
     monkeypatch.setattr(solution_operations, "Storage", StorageKubernetes)
 
     # Act
+    assert solution.desired_revision_id is not None
     await solution_operations.deploy(solution.desired_revision_id)
 
     # Assert
@@ -616,6 +622,7 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
     ]
 
     # Replay the cleaned record without regenerating provider credentials or the identity secret.
+    assert solution.desired_revision_id is not None
     await solution_operations.deploy(solution.desired_revision_id)
     assert len(captured) == 2
     assert captured[1] == captured[0]
@@ -637,6 +644,7 @@ async def test_solution_creation_skips_removed_solution_provider_construction(
     )
 
     # Act
+    assert solution.desired_revision_id is not None
     result = await solution_operations.deploy(solution.desired_revision_id)
 
     # Assert
@@ -682,7 +690,7 @@ async def test_initial_deployment_failure_does_not_schedule_recovery(
         result = await session.get(Operation, initial.id)
         assert result is not None
         assert result.failed is not None
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.status == Status.failed
         assert current.deployed_revision_id is None
@@ -886,7 +894,7 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
         assert await claim_operation() is None
         assert [image for image, _, _ in calls] == ["ghcr.io/longlink/dashboard@sha256:test", "ghcr.io/longlink/dashboard@sha256:new"]
         async with session_scope() as session:
-            current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+            current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
             assert current is not None
             assert current.deleted_at is not None
             assert current.deployed_revision_id == good_id
@@ -919,7 +927,7 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
 
     # Failed desired/history survives successful fallback; failed fallback cannot claim running.
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(Solution.desired_revision),))
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.desired_revision_id == desired_id
         assert current.deployed_revision_id == good_id
@@ -1171,6 +1179,7 @@ async def test_solution_creation_skips_deployment_when_deleted_before_credential
     monkeypatch.setattr(solution_operations, "Storage", StorageKubernetes)
 
     # Act
+    assert solution.desired_revision_id is not None
     result = await solution_operations.deploy(solution.desired_revision_id)
 
     # Assert

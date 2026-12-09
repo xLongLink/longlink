@@ -319,7 +319,7 @@ async def test_legacy_catalog_requires_redeployment_before_permission_management
 
     # Arrange
     solution, member, _foreign_owner = permission_solution
-    legacy = {"endpoints": [{"path": "/api/approve", "method": "POST", "roles": ["approver"], field: value}]}
+    legacy: dict[str, object] = {"endpoints": [{"path": "/api/approve", "method": "POST", "roles": ["approver"], field: value}]}
     async with session_scope() as session:
         record = await session.get(PermissionCatalog, solution.deployed_revision_id)
         assert record is not None

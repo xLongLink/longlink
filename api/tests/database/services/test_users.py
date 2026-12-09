@@ -25,7 +25,9 @@ async def test_replace_password_preserves_snapshot_and_caller_transaction(users:
         # Act
         replaced = await user_service.replace_password(session, user, "replacement-password")
         repeated = await user_service.replace_password(session, user, "replayed-password")
-        result = await session.execute(select(User.password, User.name, User.updated_at, User.updated_id).where(col(User.id) == user.id))
+        result = await session.execute(
+            select(col(User.password), col(User.name), col(User.updated_at), col(User.updated_id)).where(col(User.id) == user.id)
+        )
         persisted = result.one()
 
         # Assert
