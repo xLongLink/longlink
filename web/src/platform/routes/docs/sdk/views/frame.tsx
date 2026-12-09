@@ -86,11 +86,6 @@ function Example() {
         }
       >
         <Frame
-          variant="ghost"
-          stacked
-          dense
-          spacing="sm"
-          padding="none"
           action={
             <Input
               aria-label="Search files"
@@ -148,11 +143,6 @@ export function FrameExample() {
                 }
             >
                 <Frame
-                    variant="ghost"
-                    stacked
-                    dense
-                    spacing="sm"
-                    padding="none"
                     action={
                         <Input
                             aria-label="Search files"
