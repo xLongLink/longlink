@@ -4,9 +4,9 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { execFile } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
 import { commandSchema } from '@/views/protocol';
 import userEvent from '@testing-library/user-event';
+import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { it, expect, vi, beforeAll } from 'vite-plus/test';
 
 let runtimeSequence = 0;
@@ -77,7 +77,9 @@ it('keeps native constructors accessible explicitly beside bare View components'
 
 it('starts the emitted runtime, renders a host response, and releases pending work on teardown', async () => {
     // Arrange
-    const directory = await mkdtemp(path.resolve(import.meta.dirname, '../../node_modules/.cache/longlink-views-'));
+    const cacheDirectory = path.resolve(import.meta.dirname, '../../node_modules/.cache');
+    await mkdir(cacheDirectory, { recursive: true });
+    const directory = await mkdtemp(path.join(cacheDirectory, 'longlink-views-'));
     const previousSession = window.__VIEW_SESSION__;
     const previousTheme = document.documentElement.getAttribute('data-theme');
     const mount = document.createElement('div');
