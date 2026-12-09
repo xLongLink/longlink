@@ -51,7 +51,7 @@ export function SolutionTags({
             await onSaved();
             onClose();
         },
-        { onError: () => form.setError('root', { message: 'Could not save the tags. Please try again.' }) }
+        () => form.setError('root', { message: 'Could not save the tags. Please try again.' })
     );
 
     return (

@@ -1,3 +1,4 @@
+// Allow the Platform's 120-second Solution proxy timeout to finish, including cold starts.
 export const REQUEST_TIMEOUT = 130_000;
 
 type PendingRequest<T> = {
@@ -17,24 +18,21 @@ export class PendingRequests<T> {
         this.timeoutMessage = timeoutMessage;
     }
 
-    nextId(): number {
-        return this.sequence++;
-    }
-
-    request(id: number, send: () => void): Promise<T> {
+    request(send: (id: number) => void): Promise<T> {
         return new Promise<T>((resolve, reject) => {
             if (this.closed) {
                 reject(this.closed);
                 return;
             }
 
+            const id = this.sequence++;
             const timer = setTimeout(() => {
                 this.take(id)?.reject(new Error(this.timeoutMessage));
             }, REQUEST_TIMEOUT);
             this.pending.set(id, { resolve, reject, timer });
 
             try {
-                send();
+                send(id);
             } catch (error) {
                 this.take(id)?.reject(error);
             }

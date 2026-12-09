@@ -78,7 +78,7 @@ function ResetPasswordForm() {
                 form.setError('root.credential', { type: 'expired' });
             }
         },
-        { onError: (error) => form.setError('root', { message: error.message }) }
+        (error) => form.setError('root', { message: error.message })
     );
 
     let description = 'Choose a new password for your LongLink account.';

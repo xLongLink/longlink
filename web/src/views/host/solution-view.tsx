@@ -1,9 +1,12 @@
 import * as host from '@/views/host';
-import { resolveRequestUrl } from '@/lib/url';
+import { useParams } from 'react-router';
 import { JsxView } from '@/views/host/jsx-view';
 import { useQuery } from '@tanstack/react-query';
+import { useEffect, useEffectEvent } from 'react';
+import { sha256Hex } from '@/views/host/integrity';
 import type { ViewRuntime } from '@/views/manifest';
 import { Spinner } from '@/components/shadcn/spinner';
+import { requestUrl, resolveRequestUrl } from '@/lib/url';
 import { Button } from '@/components/longlink/action/button';
 import { PageError, PageLoading } from '@/components/ui/utils';
 
@@ -13,9 +16,6 @@ export function SolutionView({
     viewsUrl,
     runtime,
     requestBaseUrl,
-    kernel,
-    runtimeError,
-    refetchRuntime,
     params,
     navigationBaseUrl
 }: {
@@ -23,12 +23,58 @@ export function SolutionView({
     viewsUrl: string;
     runtime: ViewRuntime;
     requestBaseUrl: string;
-    kernel: { script: string; styles: string } | undefined;
-    runtimeError: Error | null;
-    refetchRuntime: () => Promise<unknown>;
     params: Record<string, string>;
     navigationBaseUrl: string;
 }) {
+    const { '*': routePath = '' } = useParams();
+    const {
+        data: kernel,
+        error: runtimeError,
+        refetch: refetchRuntime
+    } = useQuery({
+        queryKey: ['view-runtime', requestBaseUrl, runtime],
+        staleTime: Infinity,
+        retry: false,
+        queryFn: async ({ signal }) => {
+            // Load the declared runtime only within its Solution proxy.
+            const urls = ['views/runtime.js', 'views/runtime.css'].map((path) => {
+                const url = new URL(requestUrl(requestBaseUrl, path), window.location.origin);
+                url.searchParams.set('v', runtime.version);
+
+                return url.href;
+            });
+
+            const [script, styles] = await Promise.all(
+                urls.map(async (url) => {
+                    const body = await host.load(url, { signal });
+
+                    return body.text();
+                })
+            );
+
+            // Reject stale or mixed runtime assets instead of silently rendering with the wrong components.
+            const content = `${script}\n${styles}\n${JSON.stringify(runtime.modules)}`;
+            const version = await sha256Hex(new TextEncoder().encode(content));
+
+            if (version !== runtime.version) throw new Error('The Solution View runtime does not match its manifest');
+
+            return { script, styles };
+        }
+    });
+
+    const recoverRuntime = useEffectEvent(() => {
+        if (runtimeError) void refetchRuntime();
+    });
+
+    useEffect(() => {
+        recoverRuntime();
+    }, [routePath]);
+
+    useEffect(() => {
+        // Report only the failure stage and error type, never source or response data.
+        if (import.meta.env.DEV && runtimeError) console.error('View startup failed: assets', runtimeError.name);
+    }, [runtimeError]);
+
     const {
         data: source,
         error: sourceError,
@@ -62,10 +108,7 @@ export function SolutionView({
 
     if (source !== undefined && runtimeError)
         return (
-            <PageError
-                title="Unable to load this View"
-                description="The View runtime assets could not be loaded or did not match the manifest."
-            >
+            <PageError title="Unable to load this View" description={host.STARTUP_FAILURES.assets}>
                 <Button type="button" variant="outline" onClick={() => void refetchRuntime()}>
                     Retry
                 </Button>
@@ -75,6 +118,7 @@ export function SolutionView({
     if (source !== undefined && kernel)
         return (
             <JsxView
+                key={JSON.stringify([viewsUrl, navigationBaseUrl, path, runtime, routePath])}
                 source={source}
                 params={params}
                 requestBaseUrl={requestBaseUrl}

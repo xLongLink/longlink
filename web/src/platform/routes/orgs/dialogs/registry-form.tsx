@@ -25,7 +25,7 @@ export function RegistryForm({ base, onClose }: { onClose: () => void; base: str
             await client.invalidateQueries({ queryKey: ['api', `${base}/registries`], exact: true });
             onClose();
         },
-        { onError: () => form.setError('root', { message: 'Could not save the registry. Please try again.' }) }
+        () => form.setError('root', { message: 'Could not save the registry. Please try again.' })
     );
 
     return (

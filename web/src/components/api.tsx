@@ -6,13 +6,14 @@ import { ViewLoading } from '@/components/layouts/loading';
 import { ApiErrorContext, useApiError } from '@/lib/errors';
 import { Button } from '@/components/longlink/action/button';
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
-import { Suspense, useEffect, useId, useState, type ReactNode } from 'react';
 import { createNotifications, NotificationContext } from '@/lib/notifications';
 import { QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
+import { Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
 /** Connects cache and direct-request failures to the notification layer. */
 export function ApiProvider({ children, platformSession }: { children: ReactNode; platformSession: boolean }) {
     const toasterId = useId();
+    const mounted = useRef(false);
 
     // Keep notifications and deduplication local to this document's API runtime.
     const [runtime] = useState(() => {
@@ -24,9 +25,16 @@ export function ApiProvider({ children, platformSession }: { children: ReactNode
 
     // Late direct requests must not publish after this provider unmounts.
     useEffect(() => {
+        mounted.current = true;
         runtime.notifications.activate();
 
-        return runtime.notifications.dispose;
+        return () => {
+            mounted.current = false;
+            runtime.notifications.dispose();
+            queueMicrotask(() => {
+                if (!mounted.current) runtime.client.clear();
+            });
+        };
     }, [runtime]);
 
     return (

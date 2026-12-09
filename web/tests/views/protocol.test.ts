@@ -1,5 +1,5 @@
-import { commandSchema } from '@/views/protocol';
 import { describe, expect, it } from 'vite-plus/test';
+import { commandSchema, menuNavigationSchema } from '@/views/protocol';
 
 describe('Solution request body admission', () => {
     it.each([
@@ -68,6 +68,21 @@ describe('Solution request body admission', () => {
 });
 
 describe('Solution navigation admission', () => {
+    it('admits the longest menu selection as a fragment and rejects oversized selections and fragments', () => {
+        // Arrange
+        const slug = 'a'.repeat(256);
+
+        // Act
+        const selection = commandSchema.parse({ type: 'menu', slug });
+        if (selection.type !== 'menu') throw new Error('Expected menu selection');
+        const navigation = menuNavigationSchema.safeParse({ type: 'menu', hash: `#${selection.slug}` });
+
+        // Assert
+        expect(navigation.success).toBe(true);
+        expect(commandSchema.safeParse({ type: 'menu', slug: `${slug}a` }).success).toBe(false);
+        expect(menuNavigationSchema.safeParse({ type: 'menu', hash: `#${slug}a` }).success).toBe(false);
+    });
+
     it.each([false, true])('rejects obsolete newTab=%s commands', (newTab) => {
         // Arrange
         const command = { type: 'navigate', path: '/invoices', newTab };

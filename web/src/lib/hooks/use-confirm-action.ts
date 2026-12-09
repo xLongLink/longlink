@@ -4,16 +4,10 @@ export function useConfirmAction() {
     const inFlight = useRef(false);
     const [isPending, startTransition] = useTransition();
 
-    function run(action: () => void | Promise<void>) {
+    function run(action: () => Promise<void>) {
         if (inFlight.current) return;
         inFlight.current = true;
-        let result: void | Promise<void>;
-
-        try {
-            result = action();
-        } catch (error) {
-            result = Promise.reject(error);
-        }
+        const result = action();
 
         startTransition(async () => {
             try {

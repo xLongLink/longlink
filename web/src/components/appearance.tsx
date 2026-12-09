@@ -13,7 +13,7 @@ import {
 /** Observes optional startup data without sharing state between documents. */
 function subscribeToCache(notify: () => void) {
     const refresh = (event: StorageEvent) => {
-        if (event.key === appearanceCacheKey) notify();
+        if (event.key === appearanceCacheKey || event.key === null) notify();
     };
 
     window.addEventListener('storage', refresh);

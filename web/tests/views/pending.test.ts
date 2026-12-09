@@ -6,12 +6,13 @@ it('releases failed transfers and expired requests without allowing late replies
     vi.useFakeTimers();
     const pending = new PendingRequests<string>('Solution module request timed out');
     const failure = new DOMException('Could not clone', 'DataCloneError');
-    const failedId = pending.nextId();
-    const expiredId = pending.nextId();
+    let failedId = -1;
+    let expiredId = -1;
 
     try {
         // Act
-        const failed = pending.request(failedId, () => {
+        const failed = pending.request((id) => {
+            failedId = id;
             throw failure;
         });
         await expect(failed).rejects.toBe(failure);
@@ -21,7 +22,9 @@ it('releases failed transfers and expired requests without allowing late replies
         expect(vi.getTimerCount()).toBe(0);
 
         // Act
-        const expired = pending.request(expiredId, () => {});
+        const expired = pending.request((id) => {
+            expiredId = id;
+        });
         const rejected = expect(expired).rejects.toThrow('Solution module request timed out');
         await vi.advanceTimersByTimeAsync(129_999);
         expect(vi.getTimerCount()).toBe(1);
@@ -41,10 +44,14 @@ it('settles concurrent replies independently and disposes unresolved requests an
     // Arrange
     vi.useFakeTimers();
     const pending = new PendingRequests<string>('Solution request timed out');
-    const firstId = pending.nextId();
-    const secondId = pending.nextId();
-    const first = pending.request(firstId, () => {});
-    const second = pending.request(secondId, () => {});
+    let firstId = -1;
+    let secondId = -1;
+    const first = pending.request((id) => {
+        firstId = id;
+    });
+    const second = pending.request((id) => {
+        secondId = id;
+    });
     const closed = new Error('View closed');
     const send = vi.fn();
 
@@ -60,7 +67,7 @@ it('settles concurrent replies independently and disposes unresolved requests an
         expect(pending.take(firstId)).toBeUndefined();
         expect(pending.take(secondId)).toBeUndefined();
         expect(vi.getTimerCount()).toBe(0);
-        await expect(pending.request(pending.nextId(), send)).rejects.toBe(closed);
+        await expect(pending.request(send)).rejects.toBe(closed);
         expect(send).not.toHaveBeenCalled();
         expect(vi.getTimerCount()).toBe(0);
     } finally {

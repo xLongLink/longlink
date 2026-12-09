@@ -8,17 +8,10 @@ import { useScrollLock } from '@base-ui/utils/useScrollLock';
 import { PageError, PageLoading } from '@/components/ui/utils';
 import { AppearanceContext } from '@/lib/hooks/use-appearance';
 import { requestUrl, resolveScopedNavigationUrl } from '@/lib/url';
-import { commandSchema, moduleRequestSchema } from '@/views/protocol';
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { commandSchema, moduleMessageSchema, MENU_HASH_MAX_LENGTH } from '@/views/protocol';
 
 const BOOTSTRAP_TIMEOUT_MS = 10_000;
-
-const STARTUP_FAILURES = {
-    assets: 'The View runtime assets could not be loaded or did not match the manifest.',
-    preparation: 'The isolated View document could not be prepared.',
-    transfer: 'The isolated View could not receive its startup capabilities.',
-    readiness: 'The isolated View did not become ready within 10 seconds.'
-} as const;
 
 /** Exposes only keys explicitly declared by this sandbox. */
 function urlState(search: string, keys: readonly string[]) {
@@ -121,14 +114,17 @@ export function JsxView({
     const [bootstrapState, setBootstrapState] = useState<
         | { status: 'preparing' }
         | { status: 'prepared'; document: string }
-        | { status: 'failed'; stage: keyof typeof STARTUP_FAILURES }
+        | { status: 'failed'; stage: keyof typeof host.STARTUP_FAILURES }
     >({ status: 'preparing' });
 
     const parameters = JSON.stringify(params);
 
     useEffect(() => {
         currentLocation.current = location;
-        appearancePort.current?.postMessage({ type: 'menu', hash: location.hash.length <= 257 ? location.hash : '' });
+        appearancePort.current?.postMessage({
+            type: 'menu',
+            hash: location.hash.length <= MENU_HASH_MAX_LENGTH ? location.hash : ''
+        });
         appearancePort.current?.postMessage(urlState(location.search, urlKeys.current));
     }, [location]);
 
@@ -163,7 +159,7 @@ export function JsxView({
         }
 
         /** Reports startup failure only while this attempt still owns the mounted frame. */
-        function fail(stage: keyof typeof STARTUP_FAILURES, errorType = 'Error'): void {
+        function fail(stage: keyof typeof host.STARTUP_FAILURES, errorType = 'Error'): void {
             if (controller.signal.aborted) return;
             dispose();
 
@@ -190,7 +186,10 @@ export function JsxView({
                         params: JSON.parse(parameters) as unknown,
                         navigationBaseUrl: new URL(navigationBaseUrl, window.location.origin).href,
                         appearance: currentAppearance.current,
-                        hash: currentLocation.current.hash.length <= 257 ? currentLocation.current.hash : ''
+                        hash:
+                            currentLocation.current.hash.length <= MENU_HASH_MAX_LENGTH
+                                ? currentLocation.current.hash
+                                : ''
                     },
                     '*',
                     [channel.port2, assets.port2]
@@ -212,11 +211,16 @@ export function JsxView({
 
         assets.port1.onmessage = async (event: MessageEvent<unknown>) => {
             if (controller.signal.aborted) return;
-            const parsed = moduleRequestSchema.safeParse(event.data);
+            const parsed = moduleMessageSchema.safeParse(event.data);
 
             if (!parsed.success) {
                 fail('assets');
 
+                return;
+            }
+
+            if ('type' in parsed.data) {
+                fail('assets');
                 return;
             }
 
@@ -374,7 +378,7 @@ export function JsxView({
     }, [source, parameters, requestBaseUrl, navigationBaseUrl, navigate, reportError, kernel, runtime]);
 
     if (bootstrapState.status === 'failed')
-        return <PageError title="Unable to load this View" description={STARTUP_FAILURES[bootstrapState.stage]} />;
+        return <PageError title="Unable to load this View" description={host.STARTUP_FAILURES[bootstrapState.stage]} />;
 
     // Keep document preparation visible before mounting the sandbox.
     if (bootstrapState.status === 'preparing') return <PageLoading label="Preparing View" />;

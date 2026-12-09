@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { siteUrl } from './src/site';
 import type { Config } from '@react-router/dev/config';
+import { publish, publishSolution } from './scripts/publish';
 import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 
 const requestedMode = import.meta.env.MODE;
@@ -47,6 +48,7 @@ export default {
     /** Adapts Framework Mode's output to the embedded FastAPI frontend contract. */
     async buildEnd({ reactRouterConfig }) {
         const clientDirectory = path.join(reactRouterConfig.buildDirectory, 'client');
+        let frontendDeclarations: string | undefined;
 
         // Package the component runtime only with the SDK that owns it.
         if (isSolution) {
@@ -135,14 +137,8 @@ export default {
             const icons = Object.keys(iconImports)
                 .map((name) => JSON.stringify(name))
                 .join(' | ');
-            const declarationDirectory = path.resolve(import.meta.dirname, '../sdk/longlink/.static/jsx');
-            await mkdir(declarationDirectory, { recursive: true });
             const globalDeclarations = `${globals.trimEnd().replace(/^declare /gm, '')}\n\ntype IconName = ${icons};\n\n${aliases}`;
-            await writeFile(
-                path.join(declarationDirectory, 'frontend.d.ts'),
-                `import * as NativeFrontend from './frontend';\n\n${native}\ndeclare global {\n${globalDeclarations.replace(/^(.+)$/gm, '    $1')}\n}\n`
-            );
-            await rm(path.join(declarationDirectory, 'frontend.native.d.ts'), { force: true });
+            frontendDeclarations = `import * as NativeFrontend from './frontend';\n\n${native}\ndeclare global {\n${globalDeclarations.replace(/^(.+)$/gm, '    $1')}\n}\n`;
 
             await cp(path.join(import.meta.dirname, 'build/views'), path.join(clientDirectory, 'views'), {
                 recursive: true
@@ -220,9 +216,10 @@ export default {
             await rename(path.join(clientDirectory, '404', 'index.html'), path.join(clientDirectory, '404.html'));
         }
 
-        // Publish only browser assets into the Python package tree.
-        await rm(outputDirectory, { force: true, recursive: true });
-        await mkdir(path.dirname(outputDirectory), { recursive: true });
-        await rename(clientDirectory, outputDirectory);
+        if (frontendDeclarations !== undefined) {
+            await publishSolution(clientDirectory, path.dirname(outputDirectory), frontendDeclarations);
+        } else {
+            await publish(clientDirectory, outputDirectory);
+        }
     }
 } satisfies Config;

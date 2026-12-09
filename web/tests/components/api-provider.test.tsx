@@ -110,6 +110,71 @@ it('keeps initial direct-error feedback through the document StrictMode effect r
     await vi.waitFor(() => expect(toast.getToasts()).toHaveLength(0));
 });
 
+it('retains its query runtime through StrictMode replay and clears it after unmount', async () => {
+    // Arrange
+    const output = document.createElement('section');
+    document.body.append(output);
+    const root = createRoot(output);
+    const signals: AbortSignal[] = [];
+    let effects = 0;
+    let client: ReturnType<typeof useQueryClient> | undefined;
+    let finish = () => {};
+    const response = new Promise<null>((resolve) => {
+        finish = () => resolve(null);
+    });
+
+    function PendingQuery() {
+        const queryClient = useQueryClient();
+        useEffect(() => {
+            effects++;
+            client = queryClient;
+            queryClient.setQueryData(['api', 'retained'], 'Cached document');
+            void queryClient
+                .fetchQuery({
+                    queryKey: ['api', 'pending'],
+                    queryFn: (context) => {
+                        signals.push(context.signal);
+                        return response;
+                    }
+                })
+                .catch(() => {});
+        }, [queryClient]);
+        return null;
+    }
+
+    try {
+        // Act
+        flushSync(() =>
+            root.render(
+                <StrictMode>
+                    <ApiProvider platformSession={false}>
+                        <PendingQuery />
+                    </ApiProvider>
+                </StrictMode>
+            )
+        );
+        await Promise.resolve();
+
+        // Assert
+        expect(effects).toBe(2);
+        expect(signals).toHaveLength(1);
+        expect(signals[0].aborted).toBe(false);
+        expect(client?.getQueryData(['api', 'retained'])).toBe('Cached document');
+
+        // Act
+        flushSync(() => root.render(null));
+        await Promise.resolve();
+
+        // Assert
+        expect(signals[0].aborted).toBe(true);
+        expect(client?.getQueryCache().getAll()).toEqual([]);
+    } finally {
+        root.unmount();
+        finish();
+        output.remove();
+    }
+});
+
 it('keeps API failures in Sonner’s live region while a real dialog opens and closes', async () => {
     const transport = vi
         .spyOn(globalThis, 'fetch')

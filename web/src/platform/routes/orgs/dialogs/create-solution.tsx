@@ -106,15 +106,13 @@ export default function CreateSolution({
                 if (!request.current?.signal.aborted) throw error;
             }
         },
-        {
-            onError: () =>
-                form.setError('root', {
-                    message:
-                        stage === 'image'
-                            ? 'Could not inspect the image. Please try again.'
-                            : 'Could not create the Solution. Please try again.'
-                })
-        }
+        () =>
+            form.setError('root', {
+                message:
+                    stage === 'image'
+                        ? 'Could not inspect the image. Please try again.'
+                        : 'Could not create the Solution. Please try again.'
+            })
     );
 
     return (

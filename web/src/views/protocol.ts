@@ -1,20 +1,17 @@
 import { z } from 'zod';
 import { appearanceSchema } from '@/lib/appearance';
 
-export const appearanceMessageSchema = z
-    .object({ type: z.literal('appearance'), appearance: appearanceSchema })
-    .strict();
+const appearanceMessageSchema = z.object({ type: z.literal('appearance'), appearance: appearanceSchema }).strict();
 
-export type AppearanceMessage = z.output<typeof appearanceMessageSchema>;
-
-export const modalLayoutSchema = z
+const modalLayoutSchema = z
     .object({
         type: z.literal('modal-layout'),
         bounds: z.object({ x: z.number(), y: z.number(), width: z.number().nonnegative() }).strict().nullable()
     })
     .strict();
 
-export type ModalLayoutMessage = z.output<typeof modalLayoutSchema>;
+const MENU_SLUG_MAX_LENGTH = 256;
+export const MENU_HASH_MAX_LENGTH = MENU_SLUG_MAX_LENGTH + 1;
 
 export const menuSelectionSchema = z
     .object({
@@ -22,14 +19,14 @@ export const menuSelectionSchema = z
         slug: z
             .string()
             .min(1)
-            .max(256)
+            .max(MENU_SLUG_MAX_LENGTH)
             .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
     })
     .strict();
 
-export const menuNavigationSchema = z.object({ type: z.literal('menu'), hash: z.string().max(257) }).strict();
-
-export type MenuNavigationMessage = z.output<typeof menuNavigationSchema>;
+export const menuNavigationSchema = z
+    .object({ type: z.literal('menu'), hash: z.string().max(MENU_HASH_MAX_LENGTH) })
+    .strict();
 
 const urlStateKeySchema = z
     .string()
@@ -45,7 +42,7 @@ export const urlSelectionSchema = z
     .object({ type: z.literal('url-select'), key: urlStateKeySchema, value: z.string().max(8192).nullable() })
     .strict();
 
-export const urlStateSchema = z
+const urlStateSchema = z
     .object({
         type: z.literal('url-state'),
         keys: z.array(urlStateKeySchema).max(32),
@@ -53,21 +50,17 @@ export const urlStateSchema = z
     })
     .strict();
 
-export type UrlStateMessage = z.output<typeof urlStateSchema>;
-
-// Allow the Platform's 120-second Solution proxy timeout to finish, including cold starts.
-export { REQUEST_TIMEOUT } from './pending';
-
 export const parametersSchema = z.record(z.string(), z.string());
 
 export const moduleRequestSchema = z
     .object({ id: z.number().int().nonnegative(), path: z.string().min(1).max(256) })
     .strict();
 
-export const requestSchema = z
+export const moduleMessageSchema = z.union([moduleRequestSchema, z.object({ type: z.literal('failed') }).strict()]);
+
+export const requestPayloadSchema = z
     .object({
         type: z.literal('request'),
-        id: z.number().int().nonnegative(),
         path: z.string().min(1),
         method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']),
         form: z.array(z.tuple([z.string(), z.union([z.string(), z.instanceof(Blob)])])).optional(),
@@ -80,6 +73,8 @@ export const requestSchema = z
             context.addIssue({ code: 'custom', path: ['method'], message: 'GET requests cannot send a body' });
         }
     });
+
+export const requestSchema = requestPayloadSchema.safeExtend({ id: z.number().int().nonnegative() });
 
 export const downloadSchema = z
     .object({
@@ -114,8 +109,25 @@ export type RequestOptions = Omit<RequestCommand, 'type' | 'id' | 'path' | 'meth
 export type DownloadCommand = z.output<typeof downloadSchema>;
 
 // Replies contain only backend JSON or binary responses, never arbitrary runtime objects.
-export const responseSchema = z.union([z.json(), z.instanceof(Blob)]);
+export const responseSchema = z.json();
 
-export type ViewData = z.output<typeof responseSchema>;
+export type ViewData = z.output<typeof responseSchema> | Blob;
 
-export type ViewReply = { id: number; ok: true; data: ViewData } | { id: number; ok: false; error: string };
+const replySchema = z.discriminatedUnion('ok', [
+    z
+        .object({
+            id: z.number().int().nonnegative(),
+            ok: z.literal(true),
+            data: z.union([responseSchema, z.instanceof(Blob)])
+        })
+        .strict(),
+    z.object({ id: z.number().int().nonnegative(), ok: z.literal(false), error: z.string() }).strict()
+]);
+
+export const runtimeMessageSchema = z.union([
+    replySchema,
+    appearanceMessageSchema,
+    modalLayoutSchema,
+    menuNavigationSchema,
+    urlStateSchema
+]);

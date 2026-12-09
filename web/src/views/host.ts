@@ -2,7 +2,15 @@ import type { Options } from 'ky';
 import { requestUrl } from '@/lib/url';
 import { api, ApiError } from '@/lib/api';
 import { previewKind } from '@/lib/files';
-import { REQUEST_TIMEOUT, responseSchema, type ViewData, type RequestCommand, type DownloadCommand } from './protocol';
+import { REQUEST_TIMEOUT } from './pending';
+import { responseSchema, type ViewData, type RequestCommand, type DownloadCommand } from './protocol';
+
+export const STARTUP_FAILURES = {
+    assets: 'The View runtime assets could not be loaded or did not match the manifest.',
+    preparation: 'The isolated View document could not be prepared.',
+    transfer: 'The isolated View could not receive its startup capabilities.',
+    readiness: 'The isolated View did not become ready within 10 seconds.'
+} as const;
 
 /** Loads a response without redirects within the request lifetime. */
 export async function load(

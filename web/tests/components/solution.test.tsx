@@ -331,6 +331,44 @@ describe('SolutionPage', () => {
         expect(output.querySelector('iframe')).toBe(frame);
     });
 
+    it.each([{ type: 'failed' }, { id: -1, path: 'entry.js' }])(
+        'revokes startup capabilities after an asset failure message: %j',
+        async (message) => {
+            // Arrange
+            stubFetch((url) =>
+                url.endsWith('/views.json')
+                    ? manifestResponse([{ path: 'home.jsx', route: '/home' }])
+                    : sourceResponse('export default () => null;')
+            );
+            const output = await renderPage('/home');
+            const { frame, session, transfer } = await observeView(output);
+            window.dispatchEvent(
+                new MessageEvent('message', { source: frame.contentWindow, origin: 'null', data: session })
+            );
+            const args: readonly unknown[] = transfer.mock.calls[0] ?? [];
+            const ports = args[2];
+            if (!Array.isArray(ports) || !(ports[1] instanceof MessagePort))
+                throw new Error('Missing asset capability');
+            const assets = ports[1];
+            const closed = vi.fn();
+            assets.on('close', closed);
+
+            try {
+                // Act
+                assets.postMessage(message);
+
+                // Assert
+                await vi.waitFor(() => {
+                    expect(output.textContent).toContain('Unable to load this View');
+                    expect(output.querySelector('iframe')).toBeNull();
+                    expect(closed).toHaveBeenCalled();
+                });
+            } finally {
+                assets.close();
+            }
+        }
+    );
+
     it('rejects forbidden request options while keeping the capability channel usable', async () => {
         // Arrange
         const requests: string[] = [];

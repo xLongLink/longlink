@@ -90,9 +90,9 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
         await onSuccess();
     }
 
-    const submit = useSubmit(registerCompute, {
-        onError: () => form.setError('root', { message: 'Could not register the Compute. Please try again.' })
-    });
+    const submit = useSubmit(registerCompute, () =>
+        form.setError('root', { message: 'Could not register the Compute. Please try again.' })
+    );
 
     return (
         <Dialog

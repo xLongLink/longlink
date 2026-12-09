@@ -18,8 +18,7 @@ window.esmsInitOptions = {
         const port = assetPort;
 
         if (!port) throw new Error('Solution module transport is not ready');
-        const id = pending.nextId();
-        const source = await pending.request(id, () => port.postMessage({ id, path }));
+        const source = await pending.request((id) => port.postMessage({ id, path }));
 
         return { type: 'js', source, url };
     }
@@ -65,13 +64,14 @@ function startModules(event: MessageEvent<unknown>): void {
         { once: true }
     );
 
-    // Load the module graph before replaying initialization to the application runtime.
+    // Load the module graph before initializing the application runtime.
     void (async () => {
         try {
-            await globalThis.importShim(`${moduleBase}entry.js`);
-            window.dispatchEvent(new MessageEvent('message', { source: window.parent, data, ports: [event.ports[0]] }));
+            const runtime = (await globalThis.importShim(`${moduleBase}entry.js`)) as typeof import('./runtime');
+            if (assetPort !== port) return;
+            runtime.initialize(data, event.ports[0]);
         } catch {
-            port.postMessage({ type: 'failed' });
+            if (assetPort === port) port.postMessage({ type: 'failed' });
         }
     })();
 }

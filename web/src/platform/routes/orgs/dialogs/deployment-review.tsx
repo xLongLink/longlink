@@ -105,7 +105,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
         async () => {
             await form.handleSubmit(updateSolution)();
         },
-        { onError: () => form.setError('root', { message: 'Could not update the Solution. Please try again.' }) }
+        () => form.setError('root', { message: 'Could not update the Solution. Please try again.' })
     );
 
     // Keep version review and environment edits in the same revision-fenced form.

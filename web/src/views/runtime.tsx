@@ -20,25 +20,16 @@ import {
     DialogActivityContext
 } from '@/lib/view-capabilities';
 import {
-    requestSchema,
+    requestPayloadSchema,
     parametersSchema,
-    type RequestCommand,
     type RequestOptions,
-    type DownloadCommand,
     downloadSchema,
-    type ViewReply,
     type ViewData,
-    appearanceMessageSchema,
-    menuNavigationSchema,
     menuSelectionSchema,
-    type MenuNavigationMessage,
+    MENU_HASH_MAX_LENGTH,
     urlSubscriptionSchema,
     urlSelectionSchema,
-    urlStateSchema,
-    type UrlStateMessage,
-    modalLayoutSchema,
-    type ModalLayoutMessage,
-    type AppearanceMessage
+    runtimeMessageSchema
 } from './protocol';
 import '../theme.css';
 
@@ -49,6 +40,7 @@ declare global {
 }
 
 const session = window.__VIEW_SESSION__;
+let initialized = false;
 
 /** Presents bounded diagnostics without interpreting authored error text as markup. */
 function ViewFailure({ title, message, retry }: { title: string; message: string; retry?: () => void }) {
@@ -78,19 +70,18 @@ const initialization = z
         source: z.string(),
         params: parametersSchema,
         appearance: appearanceSchema,
-        hash: z.string().max(257).default(''),
+        hash: z.string().max(MENU_HASH_MAX_LENGTH).default(''),
         navigationBaseUrl: z.url({ protocol: /^https?$/ })
     })
     .strict();
 
-/** Receives source once from the parent, then accepts capabilities only over the transferred port. */
-function initialize(event: MessageEvent<unknown>): void {
-    if (event.source !== window.parent || event.ports.length !== 1) return;
-    const parsed = initialization.safeParse(event.data);
+/** Admits source once, then accepts capabilities only over the transferred port. */
+export function initialize(data: unknown, port: MessagePort): void {
+    if (initialized) return;
+    const parsed = initialization.safeParse(data);
 
     if (!parsed.success || parsed.data.session !== session) return;
-    window.removeEventListener('message', initialize);
-    const port = event.ports[0];
+    initialized = true;
     const mount = document.getElementById('view');
 
     if (!mount) {
@@ -101,7 +92,7 @@ function initialize(event: MessageEvent<unknown>): void {
 
     // Scope requests and cache state to this admitted sandbox's lifetime.
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    const lifetime = new AbortController();
+    let closed = false;
 
     const pending = new PendingRequests<ViewData>('Solution request timed out');
     let hash = parsed.data.hash;
@@ -127,13 +118,16 @@ function initialize(event: MessageEvent<unknown>): void {
             keys: [...new Set([...subscriptions.keys(), key])]
         });
         if (!command.success) return () => {};
-        subscriptions.set(key, (subscriptions.get(key) ?? 0) + 1);
-        port.postMessage({ ...command.data, keys: [...subscriptions.keys()] });
+        const count = subscriptions.get(key) ?? 0;
+        subscriptions.set(key, count + 1);
+        if (count === 0) port.postMessage(command.data);
         return () => {
             const count = subscriptions.get(key) ?? 0;
             if (count > 1) subscriptions.set(key, count - 1);
-            else subscriptions.delete(key);
-            port.postMessage({ type: 'url-subscribe', keys: [...subscriptions.keys()] });
+            else {
+                subscriptions.delete(key);
+                port.postMessage({ type: 'url-subscribe', keys: [...subscriptions.keys()] });
+            }
         };
     }
 
@@ -141,6 +135,7 @@ function initialize(event: MessageEvent<unknown>): void {
         const command = urlSelectionSchema.safeParse({ type: 'url-select', key, value });
         if (!command.success || !subscriptions.has(key)) return;
         const params = new URLSearchParams(urlSnapshot.search);
+        if (params.get(key) === value) return;
         if (value === null) params.delete(key);
         else params.set(key, value);
         updateUrlState({ ...urlSnapshot, search: params.toString() });
@@ -163,7 +158,9 @@ function initialize(event: MessageEvent<unknown>): void {
                     select: (slug) => {
                         const command = menuSelectionSchema.safeParse({ type: 'menu', slug });
                         if (!command.success) return;
-                        hash = `#${command.data.slug}`;
+                        const nextHash = `#${command.data.slug}`;
+                        if (hash === nextHash) return;
+                        hash = nextHash;
                         for (const notify of menuListeners) notify();
                         port.postMessage(command.data);
                     }
@@ -192,8 +189,12 @@ function initialize(event: MessageEvent<unknown>): void {
 
     /** Requests a scoped Solution operation and refreshes cached data after successful writes. */
     async function request(path: string, options: RequestOptions = {}): Promise<ViewData> {
-        const id = pending.nextId();
-        const command = requestSchema.parse({ ...options, type: 'request', id, path, method: options.method ?? 'GET' });
+        const command = requestPayloadSchema.parse({
+            ...options,
+            type: 'request',
+            path,
+            method: options.method ?? 'GET'
+        });
 
         // Chromium cannot upload disk-backed files received from an opaque-origin frame; copy bytes here.
         for (const entry of command.form ?? []) {
@@ -208,7 +209,7 @@ function initialize(event: MessageEvent<unknown>): void {
             }
         }
 
-        const data = await exchange(command);
+        const data = await pending.request((id) => port.postMessage({ ...command, id }));
 
         // Refresh active data and mark inactive resources stale only after the write succeeds.
         if (command.method !== 'GET') await client.invalidateQueries({ queryKey: ['api'] });
@@ -216,17 +217,11 @@ function initialize(event: MessageEvent<unknown>): void {
         return data;
     }
 
-    /** Owns the deadline and channel transfer for each scoped operation. */
-    async function exchange(command: RequestCommand | DownloadCommand): Promise<ViewData> {
-        lifetime.signal.throwIfAborted();
-        return await pending.request(command.id, () => port.postMessage(command));
-    }
-
     /** Asks the host to save an attachment without opening a document inside the sandbox. */
     async function download(path: string, filename: string): Promise<void> {
         const name = filename.replace(/[/\\\p{Cc}]/gu, '_').slice(0, 256) || 'attachment';
-        const command = downloadSchema.parse({ type: 'download', id: pending.nextId(), path, filename: name });
-        await exchange(command);
+        const command = downloadSchema.omit({ id: true }).parse({ type: 'download', path, filename: name });
+        await pending.request((id) => port.postMessage({ ...command, id }));
     }
 
     /** Requests scoped Solution navigation. */
@@ -234,55 +229,45 @@ function initialize(event: MessageEvent<unknown>): void {
         port.postMessage({ type: 'navigate', path });
     }
 
-    port.onmessage = (
-        reply: MessageEvent<
-            ViewReply | AppearanceMessage | MenuNavigationMessage | UrlStateMessage | ModalLayoutMessage
-        >
-    ) => {
+    port.onmessage = (reply: MessageEvent<unknown>) => {
+        const message = runtimeMessageSchema.safeParse(reply.data);
+        if (!message.success || closed) return;
+        const data = message.data;
         // Appearance updates are separate from replies to pending Solution operations.
-        if ('type' in reply.data) {
-            if (reply.data.type === 'modal-layout') {
-                const layout = modalLayoutSchema.safeParse(reply.data);
-                if (layout.success) {
-                    const bounds = layout.data.bounds;
-                    mount.style.position = bounds ? 'relative' : '';
-                    mount.style.left = bounds ? `${bounds.x}px` : '';
-                    mount.style.top = bounds ? `${bounds.y}px` : '';
-                    mount.style.width = bounds ? `${bounds.width}px` : '';
-                }
+        if ('type' in data) {
+            if (data.type === 'modal-layout') {
+                const bounds = data.bounds;
+                mount.style.position = bounds ? 'relative' : '';
+                mount.style.left = bounds ? `${bounds.x}px` : '';
+                mount.style.top = bounds ? `${bounds.y}px` : '';
+                mount.style.width = bounds ? `${bounds.width}px` : '';
                 return;
             }
-            if (reply.data.type === 'menu') {
-                const navigation = menuNavigationSchema.safeParse(reply.data);
-                if (navigation.success) {
-                    hash = navigation.data.hash;
+            if (data.type === 'menu') {
+                if (hash !== data.hash) {
+                    hash = data.hash;
                     for (const notify of menuListeners) notify();
                 }
                 return;
             }
-            if (reply.data.type === 'url-state') {
-                const state = urlStateSchema.safeParse(reply.data);
-                if (state.success) {
-                    updateUrlState({ search: state.data.search, keys: state.data.keys });
-                }
+            if (data.type === 'url-state') {
+                updateUrlState({ search: data.search, keys: data.keys });
                 return;
             }
-            const appearance = appearanceMessageSchema.safeParse(reply.data);
-
-            if (appearance.success) renderAppearance(appearance.data.appearance);
+            renderAppearance(data.appearance);
 
             return;
         }
 
-        const waiter = pending.take(reply.data.id);
+        const waiter = pending.take(data.id);
 
         if (!waiter) return;
 
-        if (reply.data.ok) {
-            waiter.resolve(reply.data.data);
+        if (data.ok) {
+            waiter.resolve(data.data);
         } else {
             // Preserve host notification ownership when this failure reaches a form or other workflow.
-            waiter.reject(new ReportedError(reply.data.error));
+            waiter.reject(new ReportedError(data.error));
         }
     };
 
@@ -291,7 +276,7 @@ function initialize(event: MessageEvent<unknown>): void {
 
     /** Report modal presence without granting the sandbox control over host geometry or styles. */
     function modalActivity(open: boolean): void {
-        if (lifetime.signal.aborted) return;
+        if (closed) return;
         const wasOpen = modalDepth > 0;
         modalDepth += open ? 1 : -1;
         const isOpen = modalDepth > 0;
@@ -314,7 +299,7 @@ function initialize(event: MessageEvent<unknown>): void {
         'pagehide',
         () => {
             port.postMessage({ type: 'modal', open: false });
-            lifetime.abort();
+            closed = true;
             observer.disconnect();
             pending.dispose(new Error('View closed'));
             root.unmount();
@@ -403,6 +388,3 @@ function initialize(event: MessageEvent<unknown>): void {
         </section>
     );
 }
-
-// A fresh opaque-origin frame cannot read parent state, storage, or cookies.
-window.addEventListener('message', initialize);
