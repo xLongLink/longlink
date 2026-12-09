@@ -55,6 +55,8 @@ const valid = (
         />
         <FileViewer src="/api/file" title="File" />
         <Timestamp value="2026-01-01" />
+        <Icon icon="credit-card" size="lg" tile="soft" variant="warning" />
+        <Icon icon="credit-card" size="lg" tile="solid" variant="success" />
     </>
 );
 

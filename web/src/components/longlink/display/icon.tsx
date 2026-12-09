@@ -4,7 +4,6 @@ import type { ComponentProps } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { IconName } from 'lucide-react/dynamic';
 import { IconTile } from '@/components/reui/icon-tile';
-import type { BadgeProps } from '@/components/longlink/display/badge';
 import { TriangleExclamationPoint, createLucideIcon } from 'lucide-react';
 
 // A blank Lucide glyph retains the requested dimensions while an icon loads.
@@ -16,13 +15,17 @@ const iconColors = {
     primary: 'text-primary',
     secondary: 'text-secondary-foreground',
     outline: 'text-foreground',
-    destructive: 'text-destructive'
+    destructive: 'text-[color-mix(in_oklab,var(--destructive)_60%,var(--color-red-500))]',
+    warning: 'text-[color-mix(in_oklab,var(--warning)_60%,var(--color-yellow-400))]',
+    success: 'text-[color-mix(in_oklab,var(--success)_60%,var(--color-green-500))]'
 };
 const solidColors = {
     primary: 'bg-primary text-primary-foreground',
     secondary: 'bg-secondary text-secondary-foreground',
     outline: 'border border-border bg-transparent text-foreground',
-    destructive: 'bg-destructive text-background'
+    destructive: 'bg-[color-mix(in_oklab,var(--destructive)_60%,var(--color-red-500))] text-background',
+    warning: 'bg-[color-mix(in_oklab,var(--warning)_60%,var(--color-yellow-400))] text-background',
+    success: 'bg-[color-mix(in_oklab,var(--success)_60%,var(--color-green-500))] text-background'
 };
 
 /** Caches on-demand glyphs without suspending the containing page or changing icon dimensions. */
@@ -36,7 +39,7 @@ export function Icon({
     icon: IconName;
     size?: 'sm' | 'md' | 'lg';
     tile?: NonNullable<ComponentProps<typeof IconTile>['variant']>;
-    variant?: NonNullable<BadgeProps['variant']>;
+    variant?: keyof typeof iconColors;
 }) {
     // Share both in-flight work and rendered components for repeated uses of the same icon.
     const { data: component, isError } = useQuery({

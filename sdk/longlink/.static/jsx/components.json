@@ -1943,8 +1943,8 @@
                 },
                 {
                     "name": "variant",
-                    "type": "\"primary\" | \"secondary\" | \"outline\" | \"destructive\"",
-                    "description": "Badge-style theme color for the glyph and tile. Omit to preserve inherited glyph color or the tile's default color."
+                    "type": "\"primary\" | \"secondary\" | \"outline\" | \"destructive\" | \"warning\" | \"success\"",
+                    "description": "Semantic theme color for the glyph and tile, including warning (yellow) and success (green). The tile prop controls visual treatment. Omit variant to preserve inherited glyph color or the tile's default color."
                 }
             ],
             "source": "custom",

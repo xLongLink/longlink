@@ -36,7 +36,7 @@ export default function IconsPage() {
         ))}
       </Stack>
       <Stack direction="horizontal" wrap="wrap" align="center" justify="center" gap={4}>
-        {['primary', 'secondary', 'outline', 'destructive'].map((variant) => (
+        {['primary', 'secondary', 'outline', 'destructive', 'warning', 'success'].map((variant) => (
           <Icon key={variant} icon="sparkles" size="lg" tile="soft" variant={variant} />
         ))}
       </Stack>
@@ -85,7 +85,7 @@ function IconExample() {
                 ))}
             </Stack>
             <Stack direction="horizontal" wrap="wrap" align="center" justify="center" gap={4}>
-                {(['primary', 'secondary', 'outline', 'destructive'] as const).map((variant) => (
+                {(['primary', 'secondary', 'outline', 'destructive', 'warning', 'success'] as const).map((variant) => (
                     <Icon key={variant} icon="sparkles" size="lg" tile="soft" variant={variant} />
                 ))}
             </Stack>
