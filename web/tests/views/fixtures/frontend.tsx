@@ -91,7 +91,7 @@ const fileTitle = <FileViewer src="/api/file" />;
 // @ts-expect-error Timestamps cannot render arbitrary objects.
 const timestampValue = <Timestamp value={{ invalid: true }} />;
 
-void [
+export {
     ConfirmationExample,
     empty,
     emptyImage,
@@ -125,4 +125,4 @@ void [
     textSize,
     fileTitle,
     timestampValue
-];
+};
