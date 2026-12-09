@@ -1,6 +1,5 @@
 import pytest
 import secrets
-from typing import cast
 from contextlib import asynccontextmanager
 from src.utils.s3 import S3, Credentials
 from collections.abc import AsyncIterator, AsyncGenerator
@@ -37,7 +36,7 @@ async def s3(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[tuple[S3, AioStub
         async def stubbed_client(_self: S3) -> AsyncGenerator[S3Client]:
             """Yield the client owned by this test's fixture."""
 
-            yield cast(S3Client, client)
+            yield client
 
         monkeypatch.setattr(S3, "client", stubbed_client)
         with stubber:
@@ -189,6 +188,37 @@ async def test_delete_prefix_raises_on_partial_failures(s3: tuple[S3, AioStubber
     # Act and assert
     with pytest.raises(RuntimeError, match="S3 failed to delete 1 objects"):
         await storage.delete_prefix("org-bucket", "solutions/abc/")
+
+
+@pytest.mark.parametrize("missing_field", ["Key", "UploadId"])
+async def test_delete_rejects_incomplete_uploads(s3: tuple[S3, AioStubber], missing_field: str) -> None:
+    """Never report successful cleanup when an upload cannot be identified."""
+
+    # Arrange
+    storage, stubber = s3
+    upload = {"Key": "file", "UploadId": "upload-1"}
+    del upload[missing_field]
+    stubber.add_response("list_multipart_uploads", {"Uploads": [upload]}, {"Bucket": "org-bucket", "Prefix": ""})
+
+    # Act and Assert
+    with pytest.raises(RuntimeError, match="incomplete multipart upload"):
+        await storage.delete("org-bucket")
+
+
+@pytest.mark.parametrize("missing_field", ["Key", "VersionId"])
+async def test_delete_rejects_incomplete_markers(s3: tuple[S3, AioStubber], missing_field: str) -> None:
+    """Never delete a bucket after silently dropping an unidentified marker."""
+
+    # Arrange
+    storage, stubber = s3
+    marker = {"Key": "file", "VersionId": "marker-1"}
+    del marker[missing_field]
+    stubber.add_response("list_multipart_uploads", {}, {"Bucket": "org-bucket", "Prefix": ""})
+    stubber.add_response("list_object_versions", {"DeleteMarkers": [marker]}, {"Bucket": "org-bucket", "Prefix": ""})
+
+    # Act and Assert
+    with pytest.raises(RuntimeError, match="incomplete object version"):
+        await storage.delete("org-bucket")
 
 
 async def test_delete_prefix_cleans_uploads_versions_and_markers_across_listing_pages(s3: tuple[S3, AioStubber]) -> None:

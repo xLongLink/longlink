@@ -465,6 +465,15 @@ wheels = [
 ]
 
 [[package]]
+name = "botocore-stubs"
+version = "1.43.126"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/8c/7a/717e3dec2e4721f76621ddb397b4035ec1aff0c174b80f5c439512a352e9/botocore_stubs-1.43.126.tar.gz", hash = "sha256:15b14ba9066f6eec50a5861407fede151b4395e986036c8d564f4b908835f820", size = 42882, upload-time = "2026-11-06T22:57:14.723Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/66/23/10b0f6ce12d3d85cfaf24d2e420f76e8e744970289e447d43846e51db32d/botocore_stubs-1.43.126-py3-none-any.whl", hash = "sha256:07f1b96c89d787b95ebf0cc5f22fc2b7f61c179e704c289b377505d8d61d5d49", size = 67248, upload-time = "2026-11-06T22:57:12.732Z" },
+]
+
+[[package]]
 name = "cachetools"
 version = "7.1.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1561,7 +1570,8 @@ dev = [
     { name = "ruff" },
     { name = "testcontainers" },
     { name = "ty" },
-    { name = "types-aiobotocore-s3" },
+    { name = "types-aiobotocore", extra = ["s3"] },
+    { name = "types-authlib" },
 ]
 
 [package.metadata]
@@ -1596,7 +1606,8 @@ requires-dist = [
     { name = "stripe", extras = ["async"], specifier = ">=16,<18" },
     { name = "testcontainers", marker = "extra == 'dev'", specifier = ">=4.15.0" },
     { name = "ty", marker = "extra == 'dev'", specifier = ">=0.0.69" },
-    { name = "types-aiobotocore-s3", marker = "extra == 'dev'", specifier = "==3.10.0" },
+    { name = "types-aiobotocore", extras = ["s3"], marker = "extra == 'dev'", specifier = "==3.10.0" },
+    { name = "types-authlib", marker = "extra == 'dev'", specifier = ">=1.9.10.20261123" },
     { name = "uvicorn", specifier = ">=0.52.1" },
 ]
 provides-extras = ["dev"]
@@ -3044,12 +3055,41 @@ wheels = [
 ]
 
 [[package]]
+name = "types-aiobotocore"
+version = "3.10.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "botocore-stubs" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b4/ba/93389c958b6e33c86a254474a04088ff528f864016a86a1ba7a330e4437c/types_aiobotocore-3.10.0.tar.gz", hash = "sha256:4af3c3870ec035e635433fd8eb7a9604b249975769a275ca3c41e55ec5d7ea14", size = 90329, upload-time = "2026-10-24T03:53:45.658Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/97/d5/0207409f96f6aa100a63487f81fdaa654f1987e8fbfb25f9f5825917eee7/types_aiobotocore-3.10.0-py3-none-any.whl", hash = "sha256:8c11f43f159161c184802ea606d62590d9d01872a798c990fea6913b311781d4", size = 55626, upload-time = "2026-10-24T03:53:42.228Z" },
+]
+
+[package.optional-dependencies]
+s3 = [
+    { name = "types-aiobotocore-s3" },
+]
+
+[[package]]
 name = "types-aiobotocore-s3"
 version = "3.10.0"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/91/a9/15633c16c87b9f936f18c5c06386ea924843797639c26cbac3121d52c62f/types_aiobotocore_s3-3.10.0.tar.gz", hash = "sha256:5bde3b1cc11f14bcdf991b75dc15bdd884a7a45f80e57cba724de0a196424caa", size = 80065, upload-time = "2026-10-24T03:51:47.619Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/46/35/04d9e94dc0bde68b204da078cf0a0fac564275c74057cad2fdaef917be60/types_aiobotocore_s3-3.10.0-py3-none-any.whl", hash = "sha256:c25ca89e83c6512250e730693d6f6f243bbaaa76d51720f4949645761698c74c", size = 87990, upload-time = "2026-10-24T03:51:44.374Z" },
+]
+
+[[package]]
+name = "types-authlib"
+version = "1.9.10.20261123"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cryptography" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ed/c9/acbcda57116b1a2bf59f52ef114d6723b000cfc9526fe276712a28a651e4/types_authlib-1.9.10.20261123.tar.gz", hash = "sha256:0ffd23699b6d0ce57c701181e532b3c66001afc4acb5d5c39c762ce2f5a754ec", size = 54277, upload-time = "2026-11-23T09:56:35.47Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fb/7a/ca84e2588839004220a3fb6e464fadf16fadbdc19c1ff510b560a6eabd41/types_authlib-1.9.10.20261123-py3-none-any.whl", hash = "sha256:2b314fd2a6aa73bbb47678680b516a3eea79b373008a844d7fc7c64a8e15e3f1", size = 114707, upload-time = "2026-11-23T09:56:34.565Z" },
 ]
 
 [[package]]

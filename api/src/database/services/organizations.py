@@ -8,7 +8,7 @@ from sqlmodel import col
 from src.utils import roles
 from sqlalchemy import Select, func, delete, select
 from sqlalchemy import update as sql_update
-from sqlalchemy.orm import defer, load_only, joinedload, selectinload, contains_eager
+from sqlalchemy.orm import InstrumentedAttribute, defer, load_only, joinedload, selectinload, contains_eager
 from collections.abc import Sequence
 from src.models.tags import TagIcon, TagKind
 from src.environments import env
@@ -436,7 +436,7 @@ async def update_usage(session: AsyncSession, organization_id: UUID, user_id: UU
         raise HTTPException(status_code=402, detail="Payment authorization required")
 
     # Check provider-observed capacity rather than assuming desired database size matches existing PVCs.
-    compute_fields = [attr(ComputeRegistry.kubeconfig)]
+    compute_fields: list[InstrumentedAttribute[object]] = [attr(ComputeRegistry.kubeconfig)]
     if payload.storage_bytes < organization.storage_bytes:
         compute_fields.extend(
             [
