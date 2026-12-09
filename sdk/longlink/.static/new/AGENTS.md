@@ -93,6 +93,7 @@ VIEWS:
 - AVOID duplicated derived state and effects that do not synchronize with external systems.
 - DON'T add standalone explanatory, onboarding, or empty-state sentences around the primary content.
 - DON'T add decorative containers, redundant labels, or explanatory text that repeats what the interface already makes clear.
+- When table rows have leading icons, PREFER `size="md"` and `tile="outline"`.
 - FOLLOW a prop-driven component philosophy: configure layout, alignment, spacing, and styling through component props rather than utility classes or custom CSS. Exposed components do not accept `className` or `style`; preserve their default styling.
 
 DOCS:
