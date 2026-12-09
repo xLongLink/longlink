@@ -8,6 +8,7 @@ export function Frame({
     action,
     footer,
     padding = 'default',
+    spacing = 'xs',
     children,
     ...props
 }: Omit<ComponentProps<typeof frame.Frame>, 'className' | 'style' | 'title'> & {
@@ -18,7 +19,7 @@ export function Frame({
     padding?: 'default' | 'none';
 }) {
     return (
-        <frame.Frame {...props} className="min-w-0" style={undefined}>
+        <frame.Frame {...props} spacing={spacing} className="min-w-0" style={undefined}>
             {(title != null || description != null || action != null) && (
                 <frame.FrameHeader className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3">
                     {(title != null || description != null) && (

@@ -447,7 +447,7 @@
                 { "name": "footer", "type": "ReactNode" },
                 { "name": "padding", "type": "\"default\" | \"none\"", "default": "default" },
                 { "name": "variant", "type": "\"default\" | \"inverse\" | \"ghost\"", "default": "default" },
-                { "name": "spacing", "type": "\"xs\" | \"sm\" | \"default\" | \"lg\"", "default": "default" },
+                { "name": "spacing", "type": "\"xs\" | \"sm\" | \"default\" | \"lg\"", "default": "xs" },
                 { "name": "stacked", "type": "boolean", "default": false },
                 { "name": "dense", "type": "boolean", "default": false }
             ]
