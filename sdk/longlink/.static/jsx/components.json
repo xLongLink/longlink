@@ -1942,9 +1942,14 @@
                     "description": "Optional ReUI icon tile. Omit for a plain icon."
                 },
                 {
+                    "name": "tone",
+                    "type": "\"default\" | \"muted\" | \"warning\" | \"success\" | \"destructive\"",
+                    "description": "Semantic color for the glyph and tile. The tile prop controls visual treatment. Omit to preserve inherited glyph color or the tile's default color. Takes precedence over the deprecated variant prop."
+                },
+                {
                     "name": "variant",
-                    "type": "\"primary\" | \"secondary\" | \"outline\" | \"destructive\"",
-                    "description": "Badge-style theme color for the glyph and tile. Omit to preserve inherited glyph color or the tile's default color."
+                    "type": "\"primary\" | \"secondary\" | \"outline\" | \"destructive\" | \"warning\" | \"success\"",
+                    "description": "Deprecated compatibility prop. Use tone for color and tile for visual treatment. Existing variant styling is preserved when tone is omitted."
                 }
             ],
             "source": "custom",

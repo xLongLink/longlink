@@ -55,8 +55,18 @@ const valid = (
         />
         <FileViewer src="/api/file" title="File" />
         <Timestamp value="2026-01-01" />
+        <Icon icon="credit-card" size="lg" tile="soft" variant="warning" />
+        <Icon icon="credit-card" size="lg" tile="solid" variant="success" />
+        <Icon icon="credit-card" tile="soft" tone="warning" />
+        <Icon icon="check" tile="solid" tone="success" />
+        <Icon icon="info" tone="muted" />
+        <Icon icon="info" tone="default" />
+        <Icon icon="trash" tone="destructive" />
     </>
 );
+
+// @ts-expect-error Treatments belong to tile, not tone.
+const iconTone = <Icon icon="info" tone="outline" />;
 
 // @ts-expect-error Accessible image descriptions are required.
 const missingAlt = <Image src="/api/photo" />;
@@ -109,6 +119,7 @@ export {
     chartKey,
     chartSeries,
     valid,
+    iconTone,
     missingAlt,
     imageStyle,
     imageSource,
