@@ -99,6 +99,7 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # Pytest injects named parameters; assertions and internal observations are test oracles.
 "tests/**" = ["S101", "FBT001", "FBT002", "SLF001"]
+"tests/test_ext.py" = ["S404", "S603"]
 # Test isolation and transport lifespans must apply even without explicit fixture requests.
 "tests/conftest.py" = ["pytest-fixture-autouse"]
 "tests/kubernetes/test_organizations.py" = ["pytest-fixture-autouse"]
