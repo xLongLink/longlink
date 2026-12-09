@@ -1,0 +1,17 @@
+import * as host from '@/views/host';
+import { resolveRequestUrl } from '@/lib/url';
+import { queryOptions } from '@tanstack/react-query';
+
+export function viewSourceOptions(viewsUrl: string, requestBaseUrl: string, path: string) {
+    return queryOptions({
+        queryKey: ['api', 'solution-view', viewsUrl, path],
+        staleTime: 60_000,
+        retry: false,
+        queryFn: async ({ signal }) => {
+            const viewUrl = resolveRequestUrl(requestBaseUrl, path);
+            const body = await host.load(viewUrl, { headers: { Accept: 'text/plain' }, signal });
+
+            return body.text();
+        }
+    });
+}
