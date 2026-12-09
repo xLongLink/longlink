@@ -82,6 +82,8 @@ VIEWS:
 - MINIMIZE comment to the bare minimun.
 - DO keep each page simple and standalone.
 - DON'T wrap individual table rows in `Card`.
+- PREFER a paginated `DataGrid` for long or growing datasets; keep plain `Table` for small, bounded summaries.
+- DO wrap long grids in `Frame padding="none"` with `DataGridPagination` in the footer; keep headings and filters outside.
 - DO use concurrency only for independent operations.
 - DO extract components only for meaningful UI boundaries.
 - AVOID unnecessary UI microcopy or decorative text elements.
