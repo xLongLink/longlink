@@ -1928,6 +1928,7 @@
             "name": "Icon",
             "category": "Display",
             "introduction": "Loads and caches Lucide icons by kebab-case name without blocking the View or changing icon dimensions.",
+            "guidance": "For leading table-row icons, prefer size=\"md\" and tile=\"outline\". Icons are optional; other sizes and tiles remain available.\n\n<Stack direction=\"horizontal\" align=\"center\" gap={3}>\n  <Icon icon=\"credit-card\" size=\"md\" tile=\"outline\" />\n  <Stack gap={0}>\n    <Text>Payment title</Text>\n    <Text size=\"sm\" tone=\"muted\">Payment details</Text>\n  </Stack>\n</Stack>",
             "properties": [
                 { "name": "icon", "type": "IconName", "description": "Lucide kebab-case icon name." },
                 {
@@ -2511,7 +2512,7 @@
             "name": "Table",
             "category": "Display",
             "introduction": "Displays semantic tables with fixed styling, optional text wrapping, and cell alignment.",
-            "guidance": "Compose TableHeader (thead), TableBody (tbody), and TableFooter (tfoot) with TableRow (tr) children. Use TableHead (th) for headers, TableCell (td) for data, and TableCaption (caption) for the table description. Each part accepts its native HTML attributes, events, and ref, excluding styling overrides and dangerouslySetInnerHTML. Set scope on header cells and colSpan or rowSpan for spanning cells. Use ReUI DataGrid for sorting, selection, and pagination.",
+            "guidance": "Compose TableHeader (thead), TableBody (tbody), and TableFooter (tfoot) with TableRow (tr) children. Use TableHead (th) for headers, TableCell (td) for data, and TableCaption (caption) for the table description. Each part accepts its native HTML attributes, events, and ref, excluding styling overrides and dangerouslySetInnerHTML. Set scope on header cells and colSpan or rowSpan for spanning cells. Use ReUI DataGrid for sorting, selection, and pagination. If rows have leading icons, prefer size=\"md\" and tile=\"outline\". See Icon for an example.",
             "properties": [
                 {
                     "name": "children",
@@ -2781,10 +2782,11 @@
                 "data table",
                 "records"
             ],
-            "components": ["Table", "Input", "Hooks", "Empty"],
+            "components": ["Table", "Input", "Hooks", "Empty", "Icon", "Stack", "Text"],
             "steps": [
                 "Load records with the documented Hooks API and keep search/filter state local.",
                 "Define Table columns and row actions using supported props; apply filtering or pagination on the server when needed.",
+                "If rows have leading icons, prefer size=\"md\" and tile=\"outline\". See Icon for an example.",
                 "Use Empty with a title and optional description and actions when there are no matching records."
             ]
         },
