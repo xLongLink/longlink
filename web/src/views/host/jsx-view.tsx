@@ -12,6 +12,7 @@ import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { commandSchema, moduleMessageSchema, MENU_HASH_MAX_LENGTH } from '@/views/protocol';
 
 const BOOTSTRAP_TIMEOUT_MS = 10_000;
+const MODULE_CACHE_CHARACTERS = 8 * 1024 * 1024;
 
 /** Exposes only keys explicitly declared by this sandbox. */
 function urlState(search: string, keys: readonly string[]) {
@@ -38,7 +39,7 @@ export function JsxView({
     requestBaseUrl: string;
     navigationBaseUrl: string;
     runtime: ViewRuntime;
-    kernel: { script: string; styles: string };
+    kernel: { script: string; styles: string; modules: Map<string, string> };
 }) {
     const frame = useRef<HTMLIFrameElement>(null);
 
@@ -232,6 +233,15 @@ export function JsxView({
                 }
 
                 const expectedVersion = manifest[path];
+                const cached = kernel.modules.get(path);
+
+                if (cached !== undefined) {
+                    kernel.modules.delete(path);
+                    kernel.modules.set(path, cached);
+                    assets.port1.postMessage({ id, source: cached });
+                    return;
+                }
+
                 let source = modules.get(path);
 
                 if (!source) {
@@ -244,7 +254,21 @@ export function JsxView({
 
                         if (version !== expectedVersion) throw new Error('Solution module integrity mismatch');
 
-                        return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+                        const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+                        controller.signal.throwIfAborted();
+
+                        if (text.length <= MODULE_CACHE_CHARACTERS) {
+                            kernel.modules.set(path, text);
+                            let characters = 0;
+                            for (const value of kernel.modules.values()) characters += value.length;
+                            for (const [key, value] of kernel.modules) {
+                                if (characters <= MODULE_CACHE_CHARACTERS && kernel.modules.size <= 128) break;
+                                kernel.modules.delete(key);
+                                characters -= value.length;
+                            }
+                        }
+
+                        return text;
                     })();
                     modules.set(path, source);
                 }

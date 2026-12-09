@@ -663,6 +663,98 @@ describe('SolutionPage', () => {
         expect(runtimeResponse).toHaveBeenCalledTimes(2);
     });
 
+    it.each(['verified', 'mismatched', 'unavailable'])(
+        'reuses only verified modules across fresh sandboxes after an initially %s response',
+        async (initial) => {
+            // Arrange
+            let source = 'export const value = 1;';
+            let requests = 0;
+            const moduleRequests: string[] = [];
+            stubFetch((url) => {
+                if (url.endsWith('/views.json')) {
+                    const modules = { 'entry.js': createHash('sha256').update(source).digest('hex') };
+                    return Response.json({
+                        views: [
+                            { path: 'home.jsx', route: '/home' },
+                            { path: 'settings.jsx', route: '/settings' }
+                        ],
+                        tabs: [{ route: '/home' }, { route: '/settings' }],
+                        runtime: {
+                            version: createHash('sha256')
+                                .update(`\n\n${JSON.stringify(modules)}`)
+                                .digest('hex'),
+                            modules
+                        }
+                    });
+                }
+                if (url.includes('/views/entry.js?')) {
+                    moduleRequests.push(url);
+                    requests += 1;
+                    if (requests === 1 && initial === 'unavailable') return new Response(null, { status: 503 });
+                    return sourceResponse(requests === 1 && initial === 'mismatched' ? 'wrong deployment' : source);
+                }
+                return sourceResponse('export default () => null;');
+            });
+            const output = await renderPage('/home');
+            const replies: unknown[] = [];
+            let port = await connectView(output, 1);
+            port.on('message', replies.push.bind(replies));
+
+            try {
+                // Act
+                port.postMessage({ id: 1, path: 'entry.js' });
+
+                // Assert
+                await vi.waitFor(() =>
+                    expect(replies).toEqual([
+                        initial === 'verified' ? { id: 1, source } : { id: 1, error: 'Solution module unavailable' }
+                    ])
+                );
+
+                for (const path of ['/settings', '/home']) {
+                    // Act
+                    const previousFrame = output.querySelector('iframe');
+                    const link = output.querySelector<HTMLAnchorElement>(`a[href="${path}"]`);
+                    if (!link) throw new Error('Missing View navigation');
+                    port.close();
+                    await act(async () => link.click());
+                    await vi.waitFor(() => {
+                        expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe(path);
+                        expect(output.querySelector('iframe')).not.toBe(previousFrame);
+                    });
+                    port = await connectView(output, 1);
+                    replies.length = 0;
+                    port.on('message', replies.push.bind(replies));
+                    port.postMessage({ id: 1, path: 'entry.js' });
+
+                    // Assert
+                    await vi.waitFor(() => expect(replies).toEqual([{ id: 1, source }]));
+                }
+                expect(moduleRequests).toHaveLength(initial === 'verified' ? 1 : 2);
+
+                // Act
+                source = 'export const value = 2;';
+                const previousFrame = output.querySelector('iframe');
+                await act(async () => {
+                    await mountedClient?.invalidateQueries({ queryKey: ['api', '/views.json'] });
+                });
+                await vi.waitFor(() => expect(output.querySelector('iframe')).not.toBe(previousFrame));
+                port.close();
+                port = await connectView(output, 1);
+                replies.length = 0;
+                port.on('message', replies.push.bind(replies));
+                port.postMessage({ id: 1, path: 'entry.js' });
+
+                // Assert
+                await vi.waitFor(() => expect(replies).toEqual([{ id: 1, source }]));
+                expect(moduleRequests).toHaveLength(initial === 'verified' ? 2 : 3);
+                expect(new URL(moduleRequests.at(-1) ?? '').search).not.toBe(new URL(moduleRequests[0] ?? '').search);
+            } finally {
+                port.close();
+            }
+        }
+    );
+
     it('keeps pending runtime requests alive across tab navigation without retaining the previous source', async () => {
         // Arrange
         const previousSource = pendingResponse();
@@ -1064,7 +1156,7 @@ describe('SolutionPage', () => {
     }
 
     /** Acquires the actual capability port through the authenticated bootstrap handshake. */
-    async function connectView(output: HTMLElement): Promise<MessagePort> {
+    async function connectView(output: HTMLElement, portIndex: 0 | 1 = 0): Promise<MessagePort> {
         const { frame, session, transfer } = await observeView(output);
         window.dispatchEvent(
             new MessageEvent('message', { source: frame.contentWindow, origin: 'null', data: session })
@@ -1073,12 +1165,12 @@ describe('SolutionPage', () => {
         const args: readonly unknown[] = transfer.mock.calls[0] ?? [];
         const ports = args[2];
 
-        if (!Array.isArray(ports) || !(ports[0] instanceof MessagePort))
+        if (!Array.isArray(ports) || !(ports[portIndex] instanceof MessagePort))
             throw new Error('Missing transferred capability port');
 
         expect(args[0]).toMatchObject({ appearance: { theme: 'system' } });
 
-        return ports[0];
+        return ports[portIndex];
     }
 
     /** Mounts the real page with isolated queries and routing. */

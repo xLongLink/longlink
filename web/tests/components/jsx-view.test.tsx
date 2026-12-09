@@ -36,7 +36,7 @@ it.each([false, true])('revokes allocated capabilities for failed transfer=%s', 
                     requestBaseUrl="/proxy/"
                     navigationBaseUrl="/"
                     runtime={{ version, modules }}
-                    kernel={{ script, styles: '' }}
+                    kernel={{ script, styles: '', modules: new Map() }}
                 />
             </ApiErrorContext>,
             async (mounted) => {
@@ -129,7 +129,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     requestBaseUrl="/proxy/"
                     navigationBaseUrl="/"
                     runtime={{ version, modules }}
-                    kernel={{ script, styles }}
+                    kernel={{ script, styles, modules: new Map() }}
                 />
                 <Location />
             </ApiErrorContext>,
@@ -276,7 +276,7 @@ it('navigates within the Solution', async () => {
                 requestBaseUrl="/proxy/"
                 navigationBaseUrl="/solutions/orders/"
                 runtime={{ version, modules: {} }}
-                kernel={{ script, styles: '' }}
+                kernel={{ script, styles: '', modules: new Map() }}
             />
             <Location />
         </ApiErrorContext>,
@@ -351,7 +351,7 @@ it('updates menu fragments and query keys independently and restores history ove
                 requestBaseUrl="/proxy/"
                 navigationBaseUrl="/solutions/orders/"
                 runtime={{ version: 'a'.repeat(64), modules: {} }}
-                kernel={{ script: '', styles: '' }}
+                kernel={{ script: '', styles: '', modules: new Map() }}
             />
             <Navigation />
         </ApiErrorContext>,
@@ -501,7 +501,7 @@ it('returns binary file replies without opening a host preview', async () => {
                     requestBaseUrl="/proxy/"
                     navigationBaseUrl="/"
                     runtime={{ version, modules: {} }}
-                    kernel={{ script, styles: '' }}
+                    kernel={{ script, styles: '', modules: new Map() }}
                 />
             </ApiErrorContext>,
             async (mounted) => {
