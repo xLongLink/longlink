@@ -1,10 +1,10 @@
 import aiobotocore.session
 from uuid import UUID
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 from itertools import chain, batched
 from contextlib import nullcontext, asynccontextmanager
 from dataclasses import field, dataclass
-from collections.abc import Iterable, AsyncGenerator
+from collections.abc import AsyncGenerator
 from longlink.storage import tls
 from aiobotocore.config import AioConfig
 from botocore.exceptions import ClientError
@@ -60,7 +60,7 @@ class S3:
                 aws_secret_access_key=self._credentials.secret_key,
                 config=config,
             ) as client:
-                yield cast("S3Client", client)
+                yield client
 
     async def usage(self, bucket: str) -> int:
         """Measure current object bytes without including replicas or old versions."""
@@ -129,14 +129,17 @@ class S3:
         # Abort incomplete uploads before deleting object versions under the requested prefix.
         async for page in client.get_paginator("list_multipart_uploads").paginate(Bucket=bucket, Prefix=prefix):
             for upload in page.get("Uploads", []):
+                if "Key" not in upload or "UploadId" not in upload:
+                    raise RuntimeError("S3 returned an incomplete multipart upload")
                 await client.abort_multipart_upload(Bucket=bucket, Key=upload["Key"], UploadId=upload["UploadId"])
 
         # Remove every version and delete marker, not just visible objects.
         async for page in client.get_paginator("list_object_versions").paginate(Bucket=bucket, Prefix=prefix):
-            versions: Iterable[ObjectIdentifierTypeDef] = (
-                {"Key": item["Key"], "VersionId": item["VersionId"]}
-                for item in chain(page.get("Versions", []), page.get("DeleteMarkers", []))
-            )
+            versions: list[ObjectIdentifierTypeDef] = []
+            for item in chain(page.get("Versions", []), page.get("DeleteMarkers", [])):
+                if "Key" not in item or "VersionId" not in item:
+                    raise RuntimeError("S3 returned an incomplete object version")
+                versions.append({"Key": item["Key"], "VersionId": item["VersionId"]})
 
             # S3 accepts at most 1,000 identifiers and can report partial failures in successful responses.
             for batch in batched(versions, 1000):

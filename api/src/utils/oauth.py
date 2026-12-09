@@ -85,7 +85,7 @@ async def identity(provider: OAuthProvider, code: str, verifier: str) -> OAuthId
     # Exchange the single-use authorization code through the provider's fixed HTTPS endpoint.
     try:
         # Reject HTTP failures even when a provider returns a token-shaped error body.
-        async with AsyncOAuth2Client(
+        client = AsyncOAuth2Client(
             client_id=env.GOOGLE_OAUTH_CLIENT_ID if provider == "google" else env.GITHUB_OAUTH_CLIENT_ID,
             client_secret=env.GOOGLE_OAUTH_CLIENT_SECRET if provider == "google" else env.GITHUB_OAUTH_CLIENT_SECRET,
             token_endpoint_auth_method=encode_client_secret_post,
@@ -93,7 +93,8 @@ async def identity(provider: OAuthProvider, code: str, verifier: str) -> OAuthId
             follow_redirects=False,
             # Bound provider I/O without inheriting redirect behavior.
             timeout=10.0,
-        ) as client:
+        )
+        async with client:
             client.register_compliance_hook("access_token_response", httpx2.Response.raise_for_status)
             token = await client.fetch_token(
                 GOOGLE_TOKEN_URL if provider == "google" else GITHUB_TOKEN_URL,
