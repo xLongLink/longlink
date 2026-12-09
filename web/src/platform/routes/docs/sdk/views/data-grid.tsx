@@ -1,6 +1,9 @@
 import ViewLayout from './view-layout';
+import { useMemo, useState } from 'react';
 import {
     Box,
+    Input,
+    Stack,
     Frame,
     useTable,
     dataGridFeatures,
@@ -15,14 +18,11 @@ import {
     DataGridTableRowSelectAll
 } from '@/components/longlink';
 
-const files = [
-    { id: 'po-871', name: 'purchase-order-871.pdf', type: 'PDF' },
-    { id: 'inv-1042', name: 'invoice-1042.pdf', type: 'PDF' },
-    { id: 'delivery-239', name: 'delivery-note-239.pdf', type: 'PDF' },
-    { id: 'inventory', name: 'inventory.csv', type: 'CSV' },
-    { id: 'pricing', name: 'pricing.xlsx', type: 'XLSX' },
-    { id: 'photo', name: 'product-photo.webp', type: 'WEBP' }
-];
+const files = Array.from({ length: 32 }, (_, index) => ({
+    id: `document-${index + 1}`,
+    name: `document-${index + 1}.${index % 2 === 0 ? 'pdf' : 'csv'}`,
+    type: index % 2 === 0 ? 'PDF' : 'CSV'
+}));
 
 const columns: ColumnDef<DataGridFeatures, (typeof files)[number]>[] = [
     {
@@ -41,16 +41,13 @@ export default function DataGridPage() {
         <ViewLayout
             name="DataGrid"
             example={{
-                title: 'Sorting, selection, and pagination',
+                title: 'Filtering, sorting, and pagination',
                 preview: <DataGridExample />,
-                code: `const files = [
-  { id: 'po-871', name: 'purchase-order-871.pdf', type: 'PDF' },
-  { id: 'inv-1042', name: 'invoice-1042.pdf', type: 'PDF' },
-  { id: 'delivery-239', name: 'delivery-note-239.pdf', type: 'PDF' },
-  { id: 'inventory', name: 'inventory.csv', type: 'CSV' },
-  { id: 'pricing', name: 'pricing.xlsx', type: 'XLSX' },
-  { id: 'photo', name: 'product-photo.webp', type: 'WEBP' },
-];
+                code: `const files = Array.from({ length: 32 }, (_, index) => ({
+  id: \`document-\${index + 1}\`,
+  name: \`document-\${index + 1}.\${index % 2 === 0 ? 'pdf' : 'csv'}\`,
+  type: index % 2 === 0 ? 'PDF' : 'CSV',
+}));
 
 const columns = [
   {
@@ -70,34 +67,45 @@ const columns = [
 ];
 
 function Example() {
+  const [search, setSearch] = useState('');
+  const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 });
+  const term = search.trim().toLowerCase();
+  const data = useMemo(() => files.filter((file) => file.name.includes(term)), [term]);
   const table = useTable({
     features: dataGridFeatures,
-    data: files,
+    data,
     columns,
     getRowId: (file) => file.id,
     enableRowSelection: true,
-    initialState: { pagination: { pageIndex: 0, pageSize: 5 } },
+    state: { pagination },
+    onPaginationChange: setPagination,
+    autoResetPageIndex: true,
   });
 
   return (
     <Box width="100%" maxWidth={640}>
-      <DataGrid
-        table={table}
-        tableLayout={{ dense: true, headerBackground: false, rowBorder: true }}
-        emptyMessage="No files"
-      >
-        <Frame
-          variant="ghost"
-          dense
-          spacing="sm"
-          padding="none"
-          footer={<DataGridPagination sizes={[5, 10]} />}
+      <Stack gap={3}>
+        <Input
+          aria-label="Search files"
+          placeholder="Search files"
+          value={search}
+          onChange={(event) => {
+            setSearch(event.currentTarget.value);
+            setPagination((current) => ({ ...current, pageIndex: 0 }));
+          }}
+        />
+        <DataGrid
+          table={table}
+          tableLayout={{ rowBorder: true, width: 'auto' }}
+          emptyMessage="No files"
         >
-          <DataGridScrollArea orientation="horizontal">
-            <DataGridTable />
-          </DataGridScrollArea>
-        </Frame>
-      </DataGrid>
+          <Frame padding="none" footer={<DataGridPagination sizes={[10, 25, 50]} />}>
+            <DataGridScrollArea orientation="horizontal">
+              <DataGridTable />
+            </DataGridScrollArea>
+          </Frame>
+        </DataGrid>
+      </Stack>
     </Box>
   );
 }`
@@ -108,34 +116,41 @@ function Example() {
 
 /** Keeps selection on stable file IDs while table sorting and pagination change. */
 export function DataGridExample() {
+    const [search, setSearch] = useState('');
+    const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 });
+    const term = search.trim().toLowerCase();
+    const data = useMemo(() => files.filter((file) => file.name.includes(term)), [term]);
     const table = useTable({
         features: dataGridFeatures,
-        data: files,
+        data,
         columns,
         getRowId: (file) => file.id,
         enableRowSelection: true,
-        initialState: { pagination: { pageIndex: 0, pageSize: 5 } }
+        state: { pagination },
+        onPaginationChange: setPagination,
+        autoResetPageIndex: true
     });
 
     return (
         <Box width="100%" maxWidth={640}>
-            <DataGrid
-                table={table}
-                tableLayout={{ dense: true, headerBackground: false, rowBorder: true }}
-                emptyMessage="No files"
-            >
-                <Frame
-                    variant="ghost"
-                    dense
-                    spacing="sm"
-                    padding="none"
-                    footer={<DataGridPagination sizes={[5, 10]} />}
-                >
-                    <DataGridScrollArea orientation="horizontal">
-                        <DataGridTable />
-                    </DataGridScrollArea>
-                </Frame>
-            </DataGrid>
+            <Stack gap={3}>
+                <Input
+                    aria-label="Search files"
+                    placeholder="Search files"
+                    value={search}
+                    onChange={(event) => {
+                        setSearch(event.currentTarget.value);
+                        setPagination((current) => ({ ...current, pageIndex: 0 }));
+                    }}
+                />
+                <DataGrid table={table} tableLayout={{ rowBorder: true, width: 'auto' }} emptyMessage="No files">
+                    <Frame padding="none" footer={<DataGridPagination sizes={[10, 25, 50]} />}>
+                        <DataGridScrollArea orientation="horizontal">
+                            <DataGridTable />
+                        </DataGridScrollArea>
+                    </Frame>
+                </DataGrid>
+            </Stack>
         </Box>
     );
 }

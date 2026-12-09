@@ -6,7 +6,7 @@
             "source": "reui",
             "reference": "https://reui.io/docs/components/base/data-grid",
             "introduction": "Native ReUI data grid with caller-owned TanStack state and columns.",
-            "guidance": "Create a controller with useTable({ features: dataGridFeatures, data, columns, getRowId, state, ...handlers }). Compose DataGridTable inside DataGridScrollArea. Use DataGridColumnHeader for sorting, DataGridPagination for pagination, and DataGridContainer or Frame for the surface. For row selection, enableRowSelection, provide stable domain IDs through getRowId, and compose DataGridTableRowSelectAll (no props) and DataGridTableRowSelect in the selection column. Client pagination uses zero-based state.pagination.pageIndex. Server pagination also requires manualPagination: true and rowCount: total in useTable. Configure resizing through the table's columnResizeMode option. Keep data loading and mutations in the View. Use isLoading for skeleton rows; emptyMessage accepts an Empty component with a recovery action or a request error with Retry.",
+            "guidance": "Prefer a paginated DataGrid for long or growing datasets; use plain Table for small, bounded summaries. Create a controller with useTable({ features: dataGridFeatures, data, columns, getRowId, state, ...handlers }). Memoize derived data and columns; static definitions can stay at module scope. Use stable domain IDs through getRowId. Start with pageSize: 10 and offer sizes={[10, 25, 50]}. Client filtering and sorting must run before pagination; do not slice data yourself. Reset pageIndex when filters change and enable autoResetPageIndex for data changes. Keep headings and filters outside Frame, without repeating the heading. Preserve two-line cells, numeric sorting, invoice links, and edit/source dialogs; align numeric headers, values, and trailing actions to the right. Use numeric accessor values, not formatted strings, for numeric sorting. When loading all records is unsuitable, fetch one page with manualPagination: true and rowCount: total; perform filtering and sorting on the server with manualFiltering and manualSorting, reset pagination on filter changes, and clamp invalid pages after total changes. DataGridPagination displays the filtered count and provides accessible page and page-size controls. For row selection, enableRowSelection and compose DataGridTableRowSelectAll (no props) and DataGridTableRowSelect. Configure resizing through columnResizeMode. Keep data loading and mutations in the View. Use isLoading for skeleton rows; emptyMessage accepts Empty with a recovery action or a request error with Retry.\n\n<DataGrid table={table} tableLayout={{ rowBorder: true, width: 'auto' }}>\n  <Frame padding=\"none\" footer={<DataGridPagination sizes={[10, 25, 50]} />}>\n    <DataGridScrollArea>\n      <DataGridTable />\n    </DataGridScrollArea>\n  </Frame>\n</DataGrid>",
             "properties": [
                 {
                     "name": "table",
@@ -2782,10 +2782,15 @@
                 "data table",
                 "records"
             ],
-            "components": ["Table", "Input", "Hooks", "Empty", "Icon", "Stack", "Text"],
+            "components": ["DataGrid", "Frame", "Table", "Input", "Hooks", "Empty", "Icon", "Stack", "Text"],
             "steps": [
                 "Load records with the documented Hooks API and keep search/filter state local.",
-                "Define Table columns and row actions using supported props; apply filtering or pagination on the server when needed.",
+                "Prefer a paginated DataGrid for long or growing datasets; keep Table for small, bounded summaries.",
+                "Memoize derived data and columns, use stable domain row IDs, and apply filtering and sorting before client pagination.",
+                "Start with 10 rows and offer 10/25/50 through DataGridPagination in a Frame padding=\"none\" footer. Keep headings and filters outside the Frame.",
+                "Reset pagination when filters change and reset or clamp invalid pages when data changes. Show the filtered count using the built-in accessible pagination controls.",
+                "Preserve two-line cells, links, and dialogs. Keep numeric accessor values numeric, with headers, values, and trailing actions right-aligned.",
+                "When loading all records is unsuitable, fetch one page and use manualPagination with rowCount; filter and sort on the server with manualFiltering and manualSorting.",
                 "If rows have leading icons, prefer size=\"md\" and tile=\"outline\". See Icon for an example.",
                 "Use Empty with a title and optional description and actions when there are no matching records."
             ]
