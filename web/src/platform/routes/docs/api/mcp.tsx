@@ -11,6 +11,7 @@ const article = {
         { id: 'gemini', label: 'Gemini CLI', level: 2 },
         { id: 'cursor', label: 'Cursor', level: 2 },
         { id: 'kimi', label: 'Kimi Code', level: 2 },
+        { id: 'grok', label: 'Grok Build', level: 2 },
         { id: 'claude-review', label: 'Claude directory submission', level: 2 }
     ],
     lastUpdated: '2026-12-10',
@@ -57,7 +58,8 @@ export default function Mcp() {
                     <code>zip -r ../../longlink-claude.zip .</code> for Claude, or{' '}
                     <code>zip -r ../../longlink-gemini.zip .</code> for Gemini CLI, or{' '}
                     <code>zip -r ../../longlink-cursor.zip .</code> for Cursor, or{' '}
-                    <code>zip -r ../../longlink-kimi.zip .</code> for Kimi Code. Include hidden files and keep the
+                    <code>zip -r ../../longlink-kimi.zip .</code> for Kimi Code, or{' '}
+                    <code>zip -r ../../longlink-grok.zip .</code> for Grok Build. Include hidden files and keep the
                     folder&apos;s contents at the ZIP root. GitHub releases create and attach these ZIPs automatically.
                     These clients use the same authenticated MCP endpoint, with separate package formats. Client
                     compatibility and marketplace approval are separate from package installation. Microsoft 365&apos;s
@@ -240,6 +242,57 @@ gemini extensions list`}
                     <a href="https://www.longlink.dev/terms">terms</a>, and{' '}
                     <a href="https://github.com/xLongLink/longlink/issues">support page</a>. ZIP distribution does not
                     imply marketplace listing or verified authenticated client compatibility.
+                </p>
+                <h2 className="font-semibold tracking-tight text-2xl" id="grok">
+                    Grok Build
+                </h2>
+                <p>
+                    Download <code>longlink-grok-&lt;tag&gt;.zip</code> from a GitHub release. Extract its contents,
+                    including hidden files, and load the folder in the Grok Build Terminal UI:
+                </p>
+                <CodeBlock
+                    language="bash"
+                    code={`unzip "longlink-grok-<tag>.zip" -d longlink-grok
+grok --plugin-dir ./longlink-grok`}
+                >
+                    <CodeBlockCopyButton />
+                </CodeBlock>
+                <p>
+                    Keep <code>.grok-plugin/plugin.json</code>, <code>.mcp.json</code>, and <code>assets/</code> at the
+                    extracted folder&apos;s root. For a checkout, use <code>grok --plugin-dir ./ext/grok</code>. For
+                    persistent user installation, place the extracted folder at <code>~/.grok/plugins/longlink/</code>{' '}
+                    and start a new session. The ZIP&apos;s manifest version matches the LongLink release tag. This
+                    targets Grok Build, not consumer Grok chat.
+                </p>
+                <p>
+                    Open <code>/mcps</code> to inspect the plugin&apos;s server and press <code>i</code> on its entry to
+                    authenticate. Complete LongLink sign-in in your browser and choose your organization and authorized
+                    Solutions. Grok Build supports OAuth for remote HTTP MCP servers; no static credentials,
+                    authorization headers, or private Solution endpoints belong in this package. Use{' '}
+                    <code>grok inspect</code> to check configuration origins if another LongLink server is loaded.
+                </p>
+                <p>
+                    For self-hosting, replace <code>mcpServers.longlink.url</code> in your copy of{' '}
+                    <code>.mcp.json</code> with <code>https://your-longlink-host/api/v1/mcp</code> and restart. Use
+                    either plugin loading or a manual MCP configuration, not both. To connect without the plugin, run{' '}
+                    <code>grok mcp add --transport http longlink https://www.longlink.dev/api/v1/mcp</code>.
+                </p>
+                <p>
+                    Ask Grok Build to list tools for a selected Solution, then read sample records. Review tool
+                    arguments before approving writes. The plugin adds no skills, commands, hooks, local processes, or
+                    automatic approvals. Grok receives tool descriptions and results, which may contain business or
+                    personal data; LongLink routes arguments to the authorized Solution. Review your Grok plan&apos;s
+                    data handling and the Solution&apos;s behavior before connecting. Reconnect after the 30-day
+                    authorization expires; LongLink does not issue refresh tokens.
+                </p>
+                <p>
+                    Disable the plugin in <code>/plugins</code> or remove its local folder, then restart. Revoke its
+                    authorization separately in LongLink&apos;s Connected apps. See the{' '}
+                    <a href="https://docs.grok.com/build/features/skills-plugins-marketplaces">plugin guide</a>,{' '}
+                    <a href="https://www.longlink.dev/privacy">privacy policy</a>,{' '}
+                    <a href="https://www.longlink.dev/terms">terms</a>, and{' '}
+                    <a href="https://github.com/xLongLink/longlink/issues">support page</a>. ZIP delivery does not imply
+                    an xAI marketplace listing or verified authenticated client compatibility.
                 </p>
                 <h2 className="font-semibold tracking-tight text-2xl" id="claude-review">
                     Claude directory submission

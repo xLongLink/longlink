@@ -227,6 +227,13 @@ jobs:
                   mv kimi.plugin.json.tmp kimi.plugin.json
                   zip -r "$GITHUB_WORKSPACE/longlink-kimi-${GITHUB_REF_NAME}.zip" .
 
+            - name: Package Grok Build plugin
+              working-directory: ext/grok
+              run: |
+                  jq --arg version "${GITHUB_REF_NAME#v}" '.version = $version' .grok-plugin/plugin.json > .grok-plugin/plugin.json.tmp
+                  mv .grok-plugin/plugin.json.tmp .grok-plugin/plugin.json
+                  zip -r "$GITHUB_WORKSPACE/longlink-grok-${GITHUB_REF_NAME}.zip" .
+
             - name: Create GitHub release
               uses: softprops/action-gh-release@v3.0.5
               with:
