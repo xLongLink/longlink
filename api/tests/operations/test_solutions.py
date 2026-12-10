@@ -572,6 +572,10 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
         assert persisted.secrets == {**credentials, "LONGLINK_IDENTITY_SECRET": identity_secret}
         assert persisted.status == Status.running
         assert persisted.deployed_revision_id == solution.desired_revision_id
+        revision = await session.get(Revision, solution.desired_revision_id)
+        assert revision is not None
+        deployed_at = revision.deployed_at
+        assert deployed_at is not None
     assert captured == [
         {
             "API_KEY": "runtime-secret",
@@ -600,6 +604,9 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
         replayed = await session.get(Solution, solution.id)
         assert replayed is not None
         assert replayed.secrets == persisted.secrets
+        revision = await session.get(Revision, solution.desired_revision_id)
+        assert revision is not None
+        assert revision.deployed_at == deployed_at
 
 
 async def test_solution_creation_skips_removed_solution_provider_construction(
@@ -793,6 +800,10 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
     async with session_scope() as session:
         result = await session.get(Operation, initial.id)
         assert result is not None
+        initial_revision = await session.get(Revision, initial.target_id)
+        assert initial_revision is not None
+        deployed_at = initial_revision.deployed_at
+        assert deployed_at is not None
     assert result.failed is None
     good_id = initial.target_id
 
@@ -898,6 +909,7 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
         good = await session.get(Revision, good_id)
         assert good is not None
         assert not good.failed
+        assert good.deployed_at == deployed_at
 
         # Only failed restoration leaves the Solution unavailable.
         assert current.status == (Status.failed if failure == "restoration" else Status.running)

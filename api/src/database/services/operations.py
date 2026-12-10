@@ -264,19 +264,9 @@ async def fail(session: AsyncSession, operation: Operation, reason: str) -> bool
     if operation.kind != OperationKind.solution_deploy:
         return True
 
-    # Load observed revision state and audit fields without decrypting runtime environments.
+    # Load observed revision state without decrypting runtime environments.
     revision = await session.get(
-        Revision,
-        operation.target_id,
-        options=(
-            load_only(
-                attr(Revision.id),
-                attr(Revision.solution_id),
-                attr(Revision.deployed_at),
-                attr(Revision.deleted_at),
-                attr(Revision.deleted_id),
-            ),
-        ),
+        Revision, operation.target_id, options=(load_only(attr(Revision.id), attr(Revision.solution_id), attr(Revision.deployed_at)),)
     )
     if revision is None:
         return True

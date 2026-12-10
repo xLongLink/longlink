@@ -149,7 +149,8 @@ async def deploy(revision_id: UUID) -> None:
         )
         if result.rowcount != 1:
             return
-        await session.execute(update(Revision).where(col(Revision.id) == revision.id).values(deployed_at=datetime.now(UTC)))
+        if revision.deployed_at is None:
+            await session.execute(update(Revision).where(col(Revision.id) == revision.id).values(deployed_at=datetime.now(UTC)))
         await session.commit()
 
 

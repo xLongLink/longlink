@@ -193,6 +193,16 @@ describe('DeploymentReview', () => {
                 expect(input('OPTIONAL_SECRET').value).toBe('replacement-fixture-value');
                 expect(input('OPTIONAL_SECRET').disabled).toBe(true);
                 expect(submissions).toEqual([]);
+                await act(async () => user.type(input('REQUIRED_SECRET'), '   '));
+                await act(async () => form.requestSubmit());
+                expect(submissions).toEqual([]);
+                expect(input('REQUIRED_SECRET').getAttribute('aria-invalid')).toBe('true');
+                expect(document.activeElement).toBe(input('REQUIRED_SECRET'));
+                await act(async () => user.clear(input('REQUIRED_SECRET')));
+                expect(button('Update solution').disabled).toBe(true);
+                await act(async () => form.requestSubmit());
+                expect(submissions).toEqual([]);
+                await act(async () => user.type(input('REQUIRED_SECRET'), 'replacement-required-value'));
                 await act(async () => button('Update solution').click());
 
                 // Assert
@@ -201,7 +211,11 @@ describe('DeploymentReview', () => {
                         {
                             path: `/api/v1/solutions/${solutionId}/update`,
                             body: {
-                                envs: { NEW_SECRET: 'new-fixture-value', OPTIONAL_SECRET: null },
+                                envs: {
+                                    REQUIRED_SECRET: 'replacement-required-value',
+                                    NEW_SECRET: 'new-fixture-value',
+                                    OPTIONAL_SECRET: null
+                                },
                                 expected_revision_id: revisionId
                             }
                         }

@@ -248,7 +248,6 @@ async def solution_infrastructure(session: AsyncSession, solution_id: UUID) -> t
                 attr(Solution.deployed_revision_id),
                 attr(Solution.secrets),
                 # Deployment needs lifecycle state alongside the captured revision pointers.
-                attr(Solution.status),
                 attr(Solution.deleted_at),
             ),
             selectinload(attr(Solution.desired_revision)).load_only(attr(Revision.failed), raiseload=True),
