@@ -1,0 +1,10 @@
+{
+    "name": "longlink",
+    "version": "0.11.3",
+    "description": "Use tools from your authorized LongLink Solutions with your current organization roles and permissions.",
+    "author": { "name": "LongLink" },
+    "homepage": "https://www.longlink.dev/docs/api/mcp#kimi",
+    "license": "Apache-2.0",
+    "keywords": ["longlink", "mcp", "business-tools"],
+    "mcpServers": { "longlink": { "url": "https://www.longlink.dev/api/v1/mcp" } }
+}
