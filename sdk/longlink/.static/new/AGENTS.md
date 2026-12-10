@@ -82,6 +82,8 @@ VIEWS:
 - MINIMIZE comment to the bare minimun.
 - DO keep each page simple and standalone.
 - DON'T wrap individual table rows in `Card`.
+- PREFER blank header, right-aligned trailing action columns.
+- PREFER icon-only Edit buttons with record-specific accessible labels.
 - PREFER table items with a title and muted subtitle.
 - AVOID filler; numbers and actions can stay single-line.
 - PREFER a paginated `DataGrid` for long or growing datasets; keep plain `Table` for small, bounded summaries.
