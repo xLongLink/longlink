@@ -1,11 +1,16 @@
 import { Stack } from '@/components/longlink/layout/stack';
 import { DocumentationArticle } from '@/platform/layouts/documentation-article';
+import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
 
 const article = {
     title: 'MCP | LongLink Platform Documentation',
     description: 'Connect to the LongLink Platform with the Model Context Protocol.',
-    toc: [{ id: 'mcp', label: 'MCP', level: 1 }],
-    lastUpdated: '2026-12-09',
+    toc: [
+        { id: 'mcp', label: 'MCP', level: 1 },
+        { id: 'claude', label: 'Claude', level: 2 },
+        { id: 'claude-review', label: 'Claude directory submission', level: 2 }
+    ],
+    lastUpdated: '2026-12-10',
     editUrl: 'https://github.com/xLongLink/longlink/edit/main/web/src/platform/routes/docs/api/mcp.tsx'
 };
 
@@ -44,13 +49,101 @@ export default function Mcp() {
                     Solutions, then refresh the tool list in your client.
                 </p>
                 <p>
-                    Provider packages live in the repository&apos;s ext directory, with separate manifests for each
-                    provider and shared branding assets. Build the OpenAI package with{' '}
-                    <code>python ext/build.py --provider openai --output longlink-openai.zip</code>. For self-hosted
-                    LongLink, add <code>--url https://your-longlink-host</code>; this updates both MCP and OAuth
-                    endpoints. Only OpenAI packaging is currently available. ChatGPT and Codex compatibility must be
-                    verified separately; marketplace approval is separate from package installation. Microsoft
-                    365&apos;s read-only connector requires a separate search/fetch integration.
+                    Each provider has a self-contained plugin folder under <code>ext/</code>. From the provider&apos;s
+                    folder, run <code>zip -r ../../longlink-openai.zip .</code> for OpenAI or{' '}
+                    <code>zip -r ../../longlink-claude.zip .</code> for Claude. Include hidden files and keep the
+                    folder&apos;s contents at the ZIP root. GitHub releases create and attach both ZIPs automatically.
+                    OpenAI and Claude use the same authenticated MCP endpoint, with separate package formats. Client
+                    compatibility and marketplace approval are separate from package installation. Microsoft 365&apos;s
+                    read-only connector requires a separate search/fetch integration.
+                </p>
+                <h2 className="font-semibold tracking-tight text-2xl" id="claude">
+                    Claude
+                </h2>
+                <p>
+                    In Claude chat, add a custom connector using <code>https://www.longlink.dev/api/v1/mcp</code>, or
+                    your self-hosted Platform&apos;s MCP URL. Leave OAuth client credentials empty: LongLink supports
+                    public Dynamic Client Registration and S256 PKCE. Complete LongLink sign-in and choose your
+                    organization and Solutions. Team and Enterprise users may need an owner to add the connector first.
+                </p>
+                <p>In Claude Code, add the repository&apos;s marketplace and install the plugin:</p>
+                <CodeBlock
+                    language="bash"
+                    code={`claude plugin marketplace add xLongLink/longlink
+claude plugin install longlink@longlink`}
+                >
+                    <CodeBlockCopyButton />
+                </CodeBlock>
+                <p>
+                    Open <code>/mcp</code> in a Claude Code session and authenticate the LongLink server. The hosted
+                    Claude apps use <code>https://claude.ai/api/mcp/auth_callback</code>; Claude Code registers its own
+                    loopback callback. No API keys, browser cookies, or private Solution URLs belong in the plugin
+                    configuration.
+                </p>
+                <p>
+                    To test an unpublished checkout, run <code>claude --plugin-dir ./ext/claude</code>. For a
+                    self-hosted installation, copy that folder and replace the server URL in <code>.mcp.json</code> with{' '}
+                    <code>https://your-longlink-host/api/v1/mcp</code>. Load that copy with{' '}
+                    <code>claude --plugin-dir ./longlink-claude</code>, or ZIP its contents to upload to Claude chat.
+                    For OpenAI, update both the server URL and all three OAuth URLs in <code>ext/openai/mcp.json</code>{' '}
+                    before packaging your copy. GitHub releases attach the hosted Claude package as{' '}
+                    <code>longlink-claude-&lt;tag&gt;.zip</code>. Claude chat can also upload this ZIP under Customize →
+                    Plugins, then connect LongLink under the plugin&apos;s Connectors. Test chat and Claude Code
+                    separately.
+                </p>
+                <p>
+                    The plugin adds no skills, local processes, or interactive UI. Available actions come from the
+                    selected Solutions, not a fixed set of LongLink business tools. Requests and tool arguments go
+                    through the LongLink Platform to the authorized Solution; tool descriptions and results return to
+                    Claude and may contain personal or business data. Review the Solution&apos;s behavior and your
+                    Claude plan&apos;s data handling before connecting. Access expires after 30 days without refresh
+                    tokens; reconnect then, or disconnect earlier in Account Settings → Connected apps.
+                </p>
+                <h2 className="font-semibold tracking-tight text-2xl" id="claude-review">
+                    Claude directory submission
+                </h2>
+                <p>
+                    A repository marketplace is not an approved Anthropic directory listing. Submit the shared remote
+                    server as an MCP connector at{' '}
+                    <a href="https://claude.ai/directory/manage">Anthropic&apos;s developer portal</a>, using the
+                    universal URL <code>https://www.longlink.dev/api/v1/mcp</code>, required OAuth sign-in, and Dynamic
+                    Client Registration. Self-hosted installations use custom connectors; do not publish private
+                    endpoints or credentials. Submission requires a paid Claude plan and an eligible role.
+                </p>
+                <p>
+                    Use the name LongLink and describe it as tools from authorized LongLink Solutions. Listing materials
+                    are this setup page, the <a href="https://www.longlink.dev/privacy">privacy policy</a>,{' '}
+                    <a href="https://www.longlink.dev/terms">terms</a>,{' '}
+                    <a href="https://github.com/xLongLink/longlink/issues">support page</a>, and the shared logo in{' '}
+                    <code>ext/claude/.claude-plugin/icon.png</code>. The contact email is <code>info@longlink.dev</code>
+                    . Supply truthful data-handling answers for the reviewer&apos;s selected Solutions; their tools may
+                    read or write data. Each exposed tool needs a title and accurate read-only or destructive
+                    annotations.
+                </p>
+                <p>
+                    Prepare a dedicated test account with sample data, one authorized organization, two selected
+                    deployed Solutions, and another unselected Solution. In both chat and Claude Code, discover tools,
+                    read sample records, and perform an explicitly requested permitted update. Confirm that the
+                    unselected Solution and another organization cannot be accessed. Remove a Solution from Connected
+                    apps and verify its tools disappear and old calls fail; disconnect and verify the token is rejected.
+                    Share test access only through Anthropic&apos;s requested private channel.
+                </p>
+                <p>
+                    Directory submission and authenticated client verification remain pending in{' '}
+                    <a href="https://github.com/xLongLink/longlink/issues/1981">#1981</a>. On December 10, 2026, the
+                    publishing account&apos;s portal blocked submission with “Directory submissions need a paid plan.”
+                    Continue with an eligible account, published source, and reviewer sample data; record the submission
+                    URL and feedback in that issue. The Claude Code plugin can be distributed through this
+                    repository&apos;s marketplace without directory approval. For a separate plugin-bundle submission,
+                    select <code>xLongLink/longlink</code>, plugin path <code>ext/claude</code>, and branch{' '}
+                    <code>main</code>. Include setup and data disclosures in the listing README and run the
+                    portal&apos;s additional validation before submitting.
+                </p>
+                <p>
+                    A public endpoint check on December 10, 2026 also returned HTTP 404 for <code>/api/v1/mcp</code> and
+                    its protected-resource metadata. Deploy and route the matching Platform version before live client
+                    testing or submission. Anonymous MCP requests must return HTTP 401 with a{' '}
+                    <code>WWW-Authenticate</code> metadata pointer, not an HTML missing-page response.
                 </p>
             </Stack>
         </DocumentationArticle>

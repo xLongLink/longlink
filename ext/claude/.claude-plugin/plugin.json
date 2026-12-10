@@ -1,0 +1,15 @@
+{
+    "name": "longlink",
+    "displayName": "LongLink",
+    "version": "1.0.0",
+    "description": "Use tools from your authorized LongLink Solutions with your current organization roles and permissions.",
+    "author": { "name": "LongLink", "url": "https://www.longlink.dev" },
+    "homepage": "https://www.longlink.dev/docs/api/mcp",
+    "repository": "https://github.com/xLongLink/longlink",
+    "license": "Apache-2.0",
+    "keywords": ["longlink", "mcp", "business-tools"],
+    "documentationUrl": "https://www.longlink.dev/docs/api/mcp",
+    "supportUrl": "https://github.com/xLongLink/longlink/issues",
+    "privacyPolicyUrl": "https://www.longlink.dev/privacy",
+    "termsOfServiceUrl": "https://www.longlink.dev/terms"
+}

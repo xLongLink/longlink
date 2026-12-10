@@ -52,9 +52,7 @@ main:
 # Run lint, type, and contract checks.
 check:
 	cd api && uv run --locked ruff check .
-	cd api && uv run --locked ruff check --config pyproject.toml ../ext/build.py
 	cd api && uv run --locked --extra dev ty check
-	cd api && uv run --locked --extra dev ty check ../ext/build.py
 	cd sdk && uv run --locked ruff check .
 	cd sdk && uv run --locked --group dev ty check
 	cd web && vp run check
@@ -65,7 +63,6 @@ check:
 # Format Python imports, web code, repository documentation, and plain YAML.
 format:
 	cd api && uv run --locked ruff check --select I --fix .
-	cd api && uv run --locked ruff check --config pyproject.toml --select I --fix ../ext/build.py
 	cd sdk && uv run --locked ruff check --select I --fix .
 	cd web && vp check --fix --no-fmt
 	cd web && vp fmt --write . $$(git -C .. ls-files '*.md' '*.yml' '*.yaml' ':!k8s/chart/templates/**' ':!k8s/chart/charts/**/templates/**' | sed "s#^#$$(cd .. && pwd)/#")
