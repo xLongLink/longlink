@@ -201,18 +201,13 @@ jobs:
             - name: Checkout repository
               uses: actions/checkout@v7.0.1
 
-            - name: Setup Python
-              uses: astral-sh/setup-uv@v10.4.2
-              with:
-                  enable-cache: false
-                  version: '0.13.4'
-                  python-version: '3.14.6'
+            - name: Package OpenAI plugin
+              working-directory: ext/openai
+              run: zip -r "$GITHUB_WORKSPACE/longlink-openai-${GITHUB_REF_NAME}.zip" .
 
-            - name: Build integration packages
-              run: |
-                  set -euo pipefail
-
-                  uv run --no-project python ext/build.py --provider openai --output "longlink-openai-${GITHUB_REF_NAME}.zip"
+            - name: Package Claude plugin
+              working-directory: ext/claude
+              run: zip -r "$GITHUB_WORKSPACE/longlink-claude-${GITHUB_REF_NAME}.zip" .
 
             - name: Create GitHub release
               uses: softprops/action-gh-release@v3.0.5
