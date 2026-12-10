@@ -756,7 +756,7 @@ export const zOrganizationUsage = z.object({
     storage_gib_monthly_price: z.int().optional().default(1),
     status: zStatus,
     solutions: z.int().gte(0),
-    max_solutions: z.int().optional().default(9),
+    max_solutions: z.int(),
     stripe_enabled: z.boolean(),
     has_payment_method: z.boolean(),
     database_state: zDatabaseState,
