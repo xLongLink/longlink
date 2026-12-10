@@ -190,7 +190,7 @@ tunnel:
 # Run the Vite web app with fresh dependency and route caches.
 web:
 	cd web && vp install --frozen-lockfile
-	rm -rf -- web/.react-router web/node_modules/.vite-api web/node_modules/.vite-temp
+	rm -rf -- web/.react-router web/node_modules/.vite-temp
 	cd web && vp run --no-cache dev --force
 
 

@@ -14,13 +14,9 @@ from src.database.models.solutions import Revision, Solution
 router = APIRouter()
 
 
-async def _inspect_update(
-    session: AsyncSession, solution: Solution, expected_revision_id: UUID | None = None
-) -> tuple[Revision, LongLinkMetadata]:
+async def _inspect_update(session: AsyncSession, solution: Solution) -> tuple[Revision, LongLinkMetadata]:
     """Inspect the repository's latest image for the authorized desired revision."""
     # Reuse authorized Solution access without holding command locks across registry calls.
-    if expected_revision_id is not None and expected_revision_id != solution.desired_revision_id:
-        raise HTTPException(status_code=409, detail="Desired revision changed since review. Check again.")
     revision = (
         await session.get(Revision, solution.desired_revision_id, populate_existing=True)
         if solution.desired_revision_id is not None
@@ -72,8 +68,11 @@ async def check_update(session: auth.Session, user: auth.CurrentUser, solution: 
 @router.post("/solutions/{solution_id}/update", status_code=204)
 async def apply_update(session: auth.Session, user: auth.CurrentUser, solution: auth.SolutionMaintainer, payload: SolutionPatch) -> None:
     """Re-resolve latest and deploy a changed immutable image or configuration."""
+    if payload.expected_revision_id is not None and payload.expected_revision_id != solution.desired_revision_id:
+        raise HTTPException(status_code=409, detail="Desired revision changed since review. Check again.")
+
     # Inspect without command locks, then revalidate the desired state and maintenance access.
-    revision, metadata = await _inspect_update(session, solution, payload.expected_revision_id)
+    revision, metadata = await _inspect_update(session, solution)
 
     # Lock registry state before the Solution and fence concurrent deployment commands.
     if revision.registry_connection_id is not None:

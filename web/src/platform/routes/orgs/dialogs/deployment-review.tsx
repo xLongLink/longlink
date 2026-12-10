@@ -1,6 +1,6 @@
 import type { z } from 'zod';
-import { useId } from 'react';
 import { api } from '@/lib/api';
+import { useEffect, useId } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Input } from '@/components/shadcn/input';
@@ -12,6 +12,7 @@ import { Button } from '@/components/longlink/action/button';
 import { Dialog } from '@/components/longlink/layout/dialog';
 import { Heading } from '@/components/longlink/display/heading';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { IllustratedForm } from '@/platform/components/illustrated-form';
 import { Controller, useForm, useWatch, type ResolverResult } from 'react-hook-form';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/shadcn/field';
 
@@ -60,14 +61,14 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
         environment: z.output<typeof schemas.zEnvironmentMetadata>,
         draft: DeploymentDraft['envs'][string] | undefined
     ) {
-        return (
-            environment.required &&
-            (draft?.removed === true ||
-                (!candidate?.configured_envs.includes(environment.name) && !draft?.value?.trim()))
-        );
+        if (!environment.required) return false;
+        if (draft?.removed === true) return true;
+        if (draft?.value !== undefined) return !draft.value.trim();
+        return !candidate?.configured_envs.includes(environment.name);
     }
 
     const form = useForm<DeploymentDraft>({
+        mode: 'onChange',
         defaultValues: { envs: {} },
         resolver: (values): ResolverResult<DeploymentDraft> => {
             const errors = Object.fromEntries(
@@ -84,10 +85,11 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
             return Object.keys(errors).length ? { values: {}, errors: { envs: errors } } : { values, errors: {} };
         }
     });
+    const { trigger } = form;
+    useEffect(() => {
+        if (candidate) void trigger();
+    }, [candidate, trigger]);
     const envs = useWatch({ control: form.control, name: 'envs' });
-    const missingRequired = (candidate?.metadata.environments ?? []).some((environment) =>
-        isMissingRequired(environment, envs[environment.name])
-    );
 
     const hasChanges =
         candidate?.metadata.image !== candidate?.current_image || Object.keys(environmentEdits(envs)).length > 0;
@@ -101,11 +103,8 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
         onClose();
     }
 
-    const submit = useSubmit<void>(
-        async () => {
-            await form.handleSubmit(updateSolution)();
-        },
-        () => form.setError('root', { message: 'Could not update the Solution. Please try again.' })
+    const submit = useSubmit<DeploymentDraft>(updateSolution, () =>
+        form.setError('root', { message: 'Could not update the Solution. Please try again.' })
     );
 
     // Keep version review and environment edits in the same revision-fenced form.
@@ -119,7 +118,12 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
             showHeader={false}
             bodyPadding={false}
         >
-            <div className="grid min-h-full grid-cols-1 sm:grid-cols-2">
+            <IllustratedForm
+                image={{ src: '/images/solution.png', width: 272, height: 279 }}
+                onSubmit={form.handleSubmit(submit)}
+                noValidate
+                aria-busy={form.formState.isSubmitting}
+            >
                 <Stack justify="center" gap={4} padding={6} className="min-w-0">
                     <Heading level={2} size={4} align="center">
                         Update {item.name}
@@ -129,16 +133,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                             {isPending ? 'Checking for updates…' : 'Could not check for updates.'}
                         </Text>
                     ) : (
-                        <form
-                            id={formId}
-                            className="flex min-h-0 flex-col gap-4"
-                            onSubmit={async (event) => {
-                                event.preventDefault();
-                                await submit();
-                            }}
-                            noValidate
-                            aria-busy={form.formState.isSubmitting}
-                        >
+                        <>
                             <Stack direction="horizontal" align="center" gap={3} className="min-w-0">
                                 <span className="min-w-0 flex-1 break-all text-center font-mono text-sm text-muted-foreground">
                                     {candidate.current_version || imageDigest(candidate.current_image)}
@@ -258,7 +253,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                                 </fieldset>
                             )}
                             <FieldError errors={[form.formState.errors.root]} />
-                        </form>
+                        </>
                     )}
                     <Stack direction="horizontal" align="center" justify="between" gap={2}>
                         <Button type="button" variant="link" disabled={form.formState.isSubmitting} onClick={onClose}>
@@ -267,8 +262,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                         {candidate ? (
                             <Button
                                 type="submit"
-                                form={formId}
-                                disabled={form.formState.isSubmitting || missingRequired || !hasChanges}
+                                disabled={form.formState.isSubmitting || !form.formState.isValid || !hasChanges}
                             >
                                 Update solution
                             </Button>
@@ -281,24 +275,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                         )}
                     </Stack>
                 </Stack>
-                <Stack
-                    direction="horizontal"
-                    gap={0}
-                    align="center"
-                    justify="center"
-                    padding={6}
-                    className="h-full bg-black/10 dark:bg-black/20"
-                >
-                    <img
-                        src="/images/solution.png"
-                        alt=""
-                        width={272}
-                        height={279}
-                        decoding="async"
-                        className="w-full max-w-72 object-contain invert dark:invert-0"
-                    />
-                </Stack>
-            </div>
+            </IllustratedForm>
         </Dialog>
     );
 }

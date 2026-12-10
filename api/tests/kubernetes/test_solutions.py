@@ -127,6 +127,8 @@ async def test_solution_apply_stops_after_failed_migration_job(monkeypatch: pyte
             {},
             revision_id=UUID(int=1),
             cpu_millicores=500,
+            migrate=True,
+            registry_connection_id=None,
         )
 
     # A failed migration must prevent application Service publication.
@@ -204,6 +206,7 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
             revision_id=revision_id,
             migrate=migrate,
             cpu_millicores=cpu_millicores,
+            registry_connection_id=None,
         )
 
     # Assert
@@ -243,6 +246,7 @@ async def test_solution_apply_reports_quota_admission_failure(monkeypatch: pytes
                 revision_id=UUID(int=1),
                 cpu_millicores=500,
                 migrate=False,
+                registry_connection_id=None,
             )
 
 
@@ -273,6 +277,7 @@ async def test_solution_apply_reports_disappeared_deployment(monkeypatch: pytest
             cpu_millicores=500,
             # Recovery of an already-migrated release must not rerun its Job.
             migrate=False,
+            registry_connection_id=None,
         )
 
 
@@ -334,6 +339,7 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
         revision_id=UUID(int=1),
         cpu_millicores=500,
         migrate=False,
+        registry_connection_id=None,
     )
 
     # Assert

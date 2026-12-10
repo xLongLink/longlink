@@ -194,6 +194,7 @@ export default function CreateSolution({
                                     <Input
                                         {...form.register(`envs.${environment.name}`)}
                                         id={`solution-env-${environment.name}`}
+                                        type="password"
                                         placeholder={environment.description ?? undefined}
                                         aria-invalid={Boolean(form.formState.errors.envs?.[environment.name])}
                                     />

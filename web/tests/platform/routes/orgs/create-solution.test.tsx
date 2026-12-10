@@ -116,6 +116,7 @@ it('gates creation on inspection and validation, retaining configuration through
 
                 if (!name || !description || !secret || !create || !back)
                     throw new Error('Expected configuration controls');
+                expect(secret.type).toBe('password');
 
                 // Invalid configuration cannot create a Solution, and focus moves to the invalid field.
                 await act(async () => events.click(create));
