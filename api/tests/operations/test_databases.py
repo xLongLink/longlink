@@ -22,7 +22,7 @@ LEASE_OWNERSHIP_CASES = [
 
 @pytest.mark.parametrize(("expiry_seconds", "lease_offset_seconds", "expected"), LEASE_OWNERSHIP_CASES)
 async def test_owned_requires_matching_unexpired_row(
-    users: tuple[User, User, User], expiry_seconds: int, lease_offset_seconds: int, expected: bool
+    users: tuple[User, User, User], expiry_seconds: int, lease_offset_seconds: int, *, expected: bool
 ) -> None:
     """Require a matching, unexpired persisted lease before accepting ownership."""
     # Arrange
@@ -58,7 +58,7 @@ async def test_owned_rejects_missing_row() -> None:
 
 
 @pytest.mark.parametrize("expired", [False, True], ids=["active-owner", "expired-owner"])
-async def test_claim_preserves_active_ownership_and_fences_expired_owner(users: tuple[User, User, User], expired: bool) -> None:
+async def test_claim_preserves_active_ownership_and_fences_expired_owner(users: tuple[User, User, User], *, expired: bool) -> None:
     """Replace only expired ownership and reject the previous worker's fencing token."""
     # Arrange
     organization = await create_organization(users[0])
@@ -72,7 +72,7 @@ async def test_claim_preserves_active_ownership_and_fences_expired_owner(users: 
     # Act
     async with session_scope() as session:
         await organizations.lock_row(session, organization.id)
-        lease = await databases._claim(session, organization.id)
+        lease = await databases.claim(session, organization.id)
         await session.commit()
 
     # Assert
@@ -138,7 +138,7 @@ async def test_prepare_verifies_readiness_before_opening_postgres(
 @pytest.mark.usefixtures("database_runtime")
 @pytest.mark.parametrize("ready", [True, False], ids=["ready", "unready"])
 async def test_prepare_available_database_checks_readiness_without_reinitializing(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, ready: bool
+    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, *, ready: bool
 ) -> None:
     """Own existing database readiness without rewriting its published availability."""
     # Arrange

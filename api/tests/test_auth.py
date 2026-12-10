@@ -28,7 +28,7 @@ async def test_request_session_is_shared_and_preserves_caller_transactions(monke
     app = FastAPI()
 
     @app.post("/session", response_model=bool)
-    async def use_session(first: auth.Session, second: Annotated[AsyncSession, Depends(auth.get_session)], fail: bool = False) -> bool:
+    async def use_session(first: auth.Session, second: Annotated[AsyncSession, Depends(auth.get_session)], *, fail: bool = False) -> bool:
         """Write without committing through the shared dependency."""
         await first.execute(text("INSERT INTO request_work (id) VALUES (1)"))
         if fail:

@@ -27,7 +27,7 @@ READY_STATUS = {"observedGeneration": 3, "replicas": 2, "updatedReplicas": 2, "r
     ],
 )
 def test_deployment_is_ready_requires_current_replicas(
-    generation: int | None, replicas: int | None, status: dict[str, int], expected: bool
+    generation: int | None, replicas: int | None, status: dict[str, int], *, expected: bool
 ) -> None:
     """Require every requested replica to belong to the current Deployment generation."""
     # Arrange

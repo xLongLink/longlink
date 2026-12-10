@@ -17,7 +17,7 @@ OPERATION_STATES = [
 
 @pytest.mark.parametrize(("finished", "failed", "lease_seconds", "expected"), OPERATION_STATES)
 def test_operation_status_prioritizes_terminal_outcome(
-    finished: bool, failed: str | None, lease_seconds: int | None, expected: OperationStatus
+    *, finished: bool, failed: str | None, lease_seconds: int | None, expected: OperationStatus
 ) -> None:
     """Do not let a remaining lease hide a committed outcome or revive expired work."""
     # Arrange

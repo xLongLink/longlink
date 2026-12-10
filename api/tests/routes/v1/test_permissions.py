@@ -415,7 +415,7 @@ async def test_runtime_catalog_validation_precedes_assignment_denial(
     ],
 )
 async def test_deployed_catalog_rejects_only_endpoint_legacy_fields_as_redeployment(
-    permission_solution: tuple[Solution, User, User], catalog: dict[str, object], legacy: bool
+    permission_solution: tuple[Solution, User, User], catalog: dict[str, object], *, legacy: bool
 ) -> None:
     """Preserve legacy rejection for mixed errors without translating unrelated malformed catalogs."""
     # Arrange

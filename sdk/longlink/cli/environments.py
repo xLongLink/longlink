@@ -28,7 +28,7 @@ def read_model(root: Path, environment_import: str) -> list[dict[str, object]]:
     if environment_model is None:
         raise ValueError(f"Environment model must define {class_name}: {module_name}")
     if not isinstance(environment_model, type) or not issubclass(environment_model, BaseModel):
-        raise ValueError(f"Environment model must be a Pydantic model: {environment_import}")
+        raise TypeError(f"Environment model must be a Pydantic model: {environment_import}")
 
     # Emit only runtime requirements, string aliases, and authored descriptions, never defaults.
     prefix = environment_model.model_config.get("env_prefix", "") if issubclass(environment_model, BaseSettings) else ""
@@ -52,7 +52,7 @@ if __name__ == "__main__":
     result_path = Path(sys.argv[3])
     try:
         result: list[dict[str, object]] | str = read_model(root, sys.argv[2])
-    except ValueError as error:
+    except (TypeError, ValueError) as error:
         # Expected model errors share the file transport with successful metadata.
         result = str(error)
     result_path.write_text(json.dumps(result), encoding="utf-8")

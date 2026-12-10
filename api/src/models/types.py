@@ -12,6 +12,8 @@ IMAGE_DIGEST_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9]*+(?:[+._-][A-Za-z][A-Za-
 class Image(str):
     """Represent one validated fully-qualified OCI image reference."""
 
+    __slots__ = ("registry", "repository", "tag_or_digest")
+
     registry: str
     repository: str
     tag_or_digest: str

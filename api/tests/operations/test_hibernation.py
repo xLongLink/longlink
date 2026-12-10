@@ -21,7 +21,7 @@ from src.database.models.organizations import Organization, OrganizationActivity
 )
 @pytest.mark.usefixtures("database_runtime")
 async def test_sleep_eligibility(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, age: int, paid: bool, pending: bool, expected: bool
+    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, age: int, *, paid: bool, pending: bool, expected: bool
 ) -> None:
     """Sleep only idle free tenants without unfinished lifecycle work."""
     # Arrange
@@ -173,7 +173,7 @@ async def test_failed_visit_wake_returns_service_unavailable_and_retries(
 @pytest.mark.usefixtures("database_runtime")
 @pytest.mark.parametrize("visit", [False, True], ids=["payment-authorized", "new-visit"])
 async def test_activity_during_idle_check_prevents_sleep(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, visit: bool
+    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, *, visit: bool
 ) -> None:
     """Recheck billing and activity after slow Kubernetes eligibility checks."""
     # Arrange
@@ -293,7 +293,7 @@ async def test_visit_after_sleep_intent_prevents_provider_shutdown(users: tuple[
 @pytest.mark.parametrize("annotated", [False, True], ids=["crashed-before-provider-write", "already-asleep"])
 @pytest.mark.usefixtures("database_runtime")
 async def test_sweep_recovers_durable_sleep_intent(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, annotated: bool
+    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, *, annotated: bool
 ) -> None:
     """Finish crashed sleep transitions without waking databases that already hibernated."""
     # Arrange

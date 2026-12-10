@@ -1,8 +1,10 @@
-# drop stale compute status
-#
-# Revision ID: 20260923_0002
-# Revises: 20260713_0001
-# Create Date: 2026-09-23
+"""Drop stale compute status.
+
+Revision ID: 20260923_0002
+Revises: 20260713_0001
+Create Date: 2026-09-23
+"""
+
 import sqlalchemy as sa
 from alembic import op
 from collections.abc import Sequence

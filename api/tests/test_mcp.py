@@ -17,7 +17,7 @@ CORS_PATHS = [
 
 
 @pytest.mark.parametrize(("path", "cors"), CORS_PATHS)
-async def test_mcp_cors_is_limited_to_public_bearer_endpoints(path: str, cors: bool) -> None:
+async def test_mcp_cors_is_limited_to_public_bearer_endpoints(path: str, *, cors: bool) -> None:
     """Keep cookie consent and general Solution traffic outside MCP wildcard CORS."""
     # Arrange
     app = MCPMiddleware(PlainTextResponse("ok"))

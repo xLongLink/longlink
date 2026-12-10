@@ -1146,7 +1146,11 @@ async def test_authenticated_logout_rejects_untrusted_origin(
     ],
 )
 async def test_authenticated_logout_clears_browser_session_for_trusted_origins(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], headers: dict[str, str], expected_secure: bool, monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    headers: dict[str, str],
+    *,
+    expected_secure: bool,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Clear browser sessions requested from the explicitly configured frontend origin."""
     # Arrange

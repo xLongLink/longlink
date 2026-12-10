@@ -109,7 +109,7 @@ REVOKE_ERROR_CASES = [
 
 
 @pytest.mark.parametrize(("status_code", "message", "ignored"), REVOKE_ERROR_CASES)
-async def test_revoke_handles_administrative_errors(status_code: int, message: str, ignored: bool) -> None:
+async def test_revoke_handles_administrative_errors(status_code: int, message: str, *, ignored: bool) -> None:
     """Tolerate missing accounts while preserving unexpected revocation errors."""
     # Arrange
     solution = uuid4()

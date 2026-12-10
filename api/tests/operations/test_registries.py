@@ -61,7 +61,7 @@ async def test_private_image_fallback_never_uses_foreign_credentials(
 
 @pytest.mark.parametrize("failure_after_authentication", [False, True])
 async def test_private_image_fallback_stops_on_invalid_metadata(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, failure_after_authentication: bool
+    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, *, failure_after_authentication: bool
 ) -> None:
     """Propagate invalid metadata without sending any further saved credentials."""
     # Arrange

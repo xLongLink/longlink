@@ -348,6 +348,7 @@ async def test_usage_edit_preserves_current_files_on_downsize(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
     monkeypatch: pytest.MonkeyPatch,
+    *,
     previously_provisioned: bool,
 ) -> None:
     """Reject capacity that cannot contain current files and persist a safe downsize."""

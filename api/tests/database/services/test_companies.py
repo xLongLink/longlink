@@ -1,5 +1,4 @@
 import pytest
-import sqlalchemy
 import sqlalchemy.exc
 import sqlalchemy.event
 from longlink import CompanyDB, LegalForm
@@ -36,21 +35,14 @@ async def test_company_profiles_serialize_detached_without_loading_logos_or_refe
         await session.commit()
     statements: list[str] = []
 
-    def record_query(
-        _connection: sqlalchemy.Connection,
-        _cursor: object,
-        statement: str,
-        _parameters: object,
-        _context: sqlalchemy.ExecutionContext,
-        _executemany: bool,
-    ) -> None:
+    def record_query(statement: str, **_kwargs: object) -> None:
         """Record real database round trips."""
         statements.append(statement)
 
     # Act
     async with session_scope() as session:
         connection = await session.connection()
-        sqlalchemy.event.listen(connection.sync_connection, "before_cursor_execute", record_query)
+        sqlalchemy.event.listen(connection.sync_connection, "before_cursor_execute", record_query, named=True)
         try:
             detail = await companies.detail(session, company.slug)
             page, total = await companies.fetch(session, Pagination(page_size=2), "Retained")

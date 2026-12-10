@@ -98,8 +98,6 @@ longlink = [
 [tool.ruff]
 line-length = 140
 target-version = "py312"
-# Scaffold templates ship verbatim into generated Solutions; per-file-ignores cannot match hidden directories.
-extend-exclude = ["longlink/.static"]
 
 [tool.ruff.format]
 skip-magic-trailing-comma = true
@@ -109,42 +107,42 @@ preview = true
 select = ["ALL"]
 ignore = [
     # Ruff format owns comma placement; use its compatible docstring conventions.
-    "COM812", "D203", "D213",
+    "missing-trailing-comma", "incorrect-blank-line-before-class", "multi-line-summary-second-line",
     # Keep concise docstrings without module boilerplate or repeated type information.
-    "CPY001", "D100", "D104", "DOC201", "DOC402", "DOC501",
+    "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
+    "docstring-missing-returns", "docstring-missing-yields", "docstring-missing-exception",
     # Inline exception messages and explicit response schemas are project conventions.
-    "EM101", "EM102", "TRY003", "TRY301", "FAST001",
+    "raw-string-in-exception", "f-string-in-exception", "raise-vanilla-args", "fast-api-redundant-response-model",
     # Namespace packages, router assembly, and async contracts are intentional.
-    "INP001", "RUF029", "RUF067", "PLR6301",
+    "implicit-namespace-package", "unused-async", "non-empty-init-module", "no-self-use",
     # Prefer readable literals and cohesive functions over metric-driven extractions.
-    "PLR2004", "C901", "PLR0911", "PLR0912", "PLR0913", "PLR0914",
-    "PLR0915", "PLR0916", "PLR0917", "PLR1702", "PLW0717",
-    # Keep named lifecycle resources and stable rule-code configuration syntax.
-    "RUF070", "RUF105", "RUF201",
+    "magic-value-comparison", "complex-structure", "too-many-branches", "too-many-arguments", "too-many-locals",
+    "too-many-statements", "too-many-positional-arguments", "too-many-statements-in-try-clause",
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["ARG", "N803", "S", "FBT001", "FBT002", "SLF001"]
+"tests/**" = [
+    "assert", "hardcoded-bind-all-interfaces", "hardcoded-password-string", "hardcoded-password-func-arg",
+    "suspicious-subprocess-import", "subprocess-without-shell-equals-true", "start-process-with-partial-path",
+    "private-member-access",
+]
 # FastAPI forwarding, cache invalidation, and late-bound shutdown callbacks preserve runtime state.
-"longlink/app.py" = ["ANN401", "SLF001", "PLW0108"]
-"longlink/routing.py" = ["ANN401"]
-"longlink/testclient.py" = ["ANN401"]
+"longlink/app.py" = ["any-type", "private-member-access", "unnecessary-lambda"]
+"longlink/routing.py" = ["any-type"]
 # The CLI intentionally executes argument lists without a shell.
-"longlink/cli/build.py" = ["S404", "S603"]
-"longlink/cli/init.py" = ["S404", "S603"]
+"longlink/cli/build.py" = ["suspicious-subprocess-import", "subprocess-without-shell-equals-true"]
+"longlink/cli/init.py" = ["suspicious-subprocess-import", "subprocess-without-shell-equals-true"]
 # FastAPI closes the request dependency after the response lifecycle.
-"longlink/context.py" = ["ASYNC119"]
+"longlink/context.py" = ["yield-in-context-manager-in-async-generator"]
 # JWT algorithm and audience names are public protocol constants.
-"longlink/identity.py" = ["S105"]
+"longlink/identity.py" = ["hardcoded-password-string"]
 # CLI output is user-facing, not debug logging.
-"longlink/cli/**" = ["T201"]
+"longlink/cli/**" = ["print"]
 # Runtime guards and async storage use framework extension points without public equivalents.
-"longlink/permissions.py" = ["SLF001", "TRY004"]
-"longlink/storage/filesystem.py" = ["SLF001"]
-# CLI and model validation retain their public ValueError contracts.
-"longlink/cli/environments.py" = ["TRY004"]
-"longlink/cli/permissions.py" = ["TRY004"]
-"longlink/database/companies.py" = ["TRY004"]
+"longlink/permissions.py" = ["private-member-access", "type-check-without-type-error"]
+"longlink/storage/filesystem.py" = ["private-member-access"]
+# Model validation retains its public ValueError contract.
+"longlink/database/companies.py" = ["type-check-without-type-error"]
 
 [tool.ruff.lint.isort]
 no-sections = true

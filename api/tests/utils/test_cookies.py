@@ -26,7 +26,7 @@ async def test_browser_credential_rejects_untrusted_origin_write(credential: str
 
 
 @pytest.mark.parametrize(("public_url", "expected_secure"), [("https://app.example.com", True), ("http://localhost:5173", False)])
-def test_set_browser_cookie_marks_secure_only_on_https(monkeypatch: pytest.MonkeyPatch, public_url: str, expected_secure: bool) -> None:
+def test_set_browser_cookie_marks_secure_only_on_https(monkeypatch: pytest.MonkeyPatch, public_url: str, *, expected_secure: bool) -> None:
     """Protect browser credentials and set Secure only for HTTPS origins."""
     # Arrange
     monkeypatch.setattr(env, "PUBLIC_URL", public_url)

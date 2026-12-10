@@ -205,7 +205,7 @@ async def test_administrator_handover_keeps_provider_links_on_demoted_account(pa
 
 
 @pytest.mark.parametrize("handover", [False, True], ids=["create", "handover"])
-async def test_administrator_password_work_runs_outside_event_loop(monkeypatch: pytest.MonkeyPatch, handover: bool) -> None:
+async def test_administrator_password_work_runs_outside_event_loop(monkeypatch: pytest.MonkeyPatch, *, handover: bool) -> None:
     """Keep administrator creation, password rotation, and verification off the event-loop thread."""
     # Arrange
     event_loop_thread = threading.get_ident()

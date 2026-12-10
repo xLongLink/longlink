@@ -84,7 +84,9 @@ def test_mysql_database_url_rejects_invalid_tls_configuration(query: str, messag
     ],
 )
 # Verify actual SSLContext behavior for each supported MySQL verification mode.
-def test_mysql_database_url_builds_tls_context_for_verification_mode(query: str, check_hostname: bool, verify_mode: ssl.VerifyMode) -> None:
+def test_mysql_database_url_builds_tls_context_for_verification_mode(
+    query: str, *, check_hostname: bool, verify_mode: ssl.VerifyMode
+) -> None:
     """Build the configured TLS context without passing mode options to the driver."""
     # Act
     connection = urls.database(f"mysql+aiomysql://control:secret@db:3306/longlink{query}")

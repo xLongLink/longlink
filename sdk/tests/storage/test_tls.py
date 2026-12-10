@@ -27,7 +27,7 @@ def test_certificate_file_rejects_invalid_pem_before_creating_file(monkeypatch: 
 
 @pytest.mark.parametrize("custom_ca", [False, True])
 async def test_session_restores_hostname_verification(
-    production_settings: dict[str, str | int], ca_certificate: str, custom_ca: bool
+    production_settings: dict[str, str | int], ca_certificate: str, *, custom_ca: bool
 ) -> None:
     """Verify the S3 hostname as well as its CA on asynchronous connections."""
     # Arrange

@@ -33,27 +33,28 @@ preview = true
 select = ["ALL"]
 ignore = [
     # Ruff format owns comma placement; use its compatible docstring conventions.
-    "COM812", "D203", "D213",
+    "missing-trailing-comma", "incorrect-blank-line-before-class", "multi-line-summary-second-line",
     # Keep concise docstrings without module boilerplate or repeated type information.
-    "CPY001", "D100", "D104", "DOC201", "DOC402", "DOC501",
+    "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
+    "docstring-missing-returns", "docstring-missing-yields", "docstring-missing-exception",
     # Inline exception messages and explicit response schemas are project conventions.
-    "EM101", "EM102", "TRY003", "TRY301", "FAST001",
+    "raw-string-in-exception", "f-string-in-exception", "raise-vanilla-args", "raise-within-try", "fast-api-redundant-response-model",
     # Namespace packages, router assembly, and async contracts are intentional.
-    "INP001", "RUF029", "RUF067", "PLR6301",
+    "implicit-namespace-package", "unused-async", "non-empty-init-module", "no-self-use",
     # Prefer readable literals and cohesive functions over metric-driven extractions.
-    "PLR2004", "C901", "PLR0911", "PLR0912", "PLR0913", "PLR0914",
-    "PLR0915", "PLR0916", "PLR0917", "PLR1702", "PLW0717",
-    # Keep named lifecycle resources and stable rule-code configuration syntax.
-    "RUF070", "RUF105", "RUF201",
+    "magic-value-comparison", "complex-structure", "too-many-return-statements", "too-many-branches", "too-many-arguments",
+    "too-many-locals", "too-many-statements", "too-many-boolean-expressions", "too-many-positional-arguments", "too-many-nested-blocks",
+    "too-many-statements-in-try-clause",
+    # Keep named lifecycle resources and existing suppression syntax.
+    "unnecessary-assign-before-yield", "noqa-comments",
 ]
 
 [tool.ruff.lint.per-file-ignores]
-# Pytest injects named parameters; assertions and internal observations are test oracles.
-"tests/**" = ["S101", "FBT001", "FBT002", "SLF001"]
+"tests/**" = ["assert"]
 # Executable asset examples intentionally print their results.
-"src/assets/**" = ["T201"]
+"src/assets/**" = ["print"]
 # FastAPI closes the yielded file after the streaming response lifecycle.
-"src/routes/tasks.py" = ["ASYNC119"]
+"src/routes/tasks.py" = ["yield-in-context-manager-in-async-generator"]
 
 [tool.ruff.lint.isort]
 no-sections = true

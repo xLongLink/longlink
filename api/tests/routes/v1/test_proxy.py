@@ -811,6 +811,7 @@ async def test_solution_proxy_rejects_legacy_catalog_before_gateway_access(
     monkeypatch: pytest.MonkeyPatch,
     field: str,
     value: str,
+    *,
     public: bool,
 ) -> None:
     """Fail closed rather than signing a normalized catalog for a legacy runtime guard."""
@@ -1047,6 +1048,7 @@ async def test_solution_proxy_checks_readiness_before_deployed_permissions(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
     monkeypatch: pytest.MonkeyPatch,
+    *,
     running: bool,
     missing: str,
 ) -> None:

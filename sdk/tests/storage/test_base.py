@@ -150,7 +150,7 @@ async def test_memory_storage_readers_have_independent_cursors() -> None:
 
 
 @pytest.mark.parametrize("close_before_write", [False, True])
-async def test_memory_storage_releases_its_backend_on_collection(close_before_write: bool) -> None:
+async def test_memory_storage_releases_its_backend_on_collection(*, close_before_write: bool) -> None:
     """Collect a testing store without disturbing another runtime's files."""
     # Arrange
     first = cast("Filesystem", storage.create_storage(Envs(ENV="testing")))

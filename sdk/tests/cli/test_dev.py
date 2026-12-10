@@ -14,7 +14,7 @@ from uvicorn.supervisors import basereload
 
 @pytest.mark.parametrize("interrupted", [pytest.param(False, id="normal"), pytest.param(True, id="keyboard-interrupt")])
 def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, interrupted: bool
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, *, interrupted: bool
 ) -> None:
     """Keep an OS-selected port reserved throughout reload supervision and release it afterward."""
     # Arrange

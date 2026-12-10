@@ -194,7 +194,7 @@ def test_production_context_allows_anonymous_probes(production_client: TestClien
 
 
 @pytest.mark.parametrize("signed", [False, True], ids=["anonymous", "signed"])
-def test_production_context_rejects_websockets(production_client: TestClient, signed: bool) -> None:
+def test_production_context_rejects_websockets(production_client: TestClient, *, signed: bool) -> None:
     """Reject WebSockets even when the request carries a valid identity."""
     # Arrange
     headers = identity_headers(UUID("00000000-0000-0000-0000-000000000001")) if signed else {}
