@@ -3,6 +3,7 @@ import {
     Box,
     Icon,
     Stack,
+    Text,
     Table,
     TableHeader,
     TableBody,
@@ -24,9 +25,9 @@ export default function TablePage() {
                 preview: <TableExample />,
                 code: `function Example() {
   const projects = [
-    { name: 'Website', status: 'Active', icon: 'globe' },
-    { name: 'Mobile app', status: 'Draft', icon: 'smartphone' },
-    { name: 'Dashboard', status: 'Active', icon: 'layout-dashboard' }
+    { name: 'Website', team: 'Marketing', owner: 'Alice Chen', status: 'Active', icon: 'globe' },
+    { name: 'Mobile app', team: 'Product', owner: 'Sam Rivera', status: 'Draft', icon: 'smartphone' },
+    { name: 'Dashboard', team: 'Analytics', owner: 'Jordan Lee', status: 'Active', icon: 'layout-dashboard' }
   ];
 
   return (
@@ -44,8 +45,11 @@ export default function TablePage() {
             <TableRow key={project.name}>
               <TableCell>
                 <Stack direction="horizontal" align="center" gap={2}>
-                  <Icon icon={project.icon} size="sm" />
-                  {project.name}
+                  <Icon icon={project.icon} size="md" tile="outline" />
+                  <Stack gap={0}>
+                    <Text weight="medium">{project.name}</Text>
+                    <Text size="sm" tone="muted">{project.team} · {project.owner}</Text>
+                  </Stack>
                 </Stack>
               </TableCell>
               <TableCell>{project.status}</TableCell>
@@ -69,9 +73,9 @@ export default function TablePage() {
 /** Shows a small table without a data adapter. */
 export function TableExample() {
     const projects = [
-        { name: 'Website', status: 'Active', icon: 'globe' },
-        { name: 'Mobile app', status: 'Draft', icon: 'smartphone' },
-        { name: 'Dashboard', status: 'Active', icon: 'layout-dashboard' }
+        { name: 'Website', team: 'Marketing', owner: 'Alice Chen', status: 'Active', icon: 'globe' },
+        { name: 'Mobile app', team: 'Product', owner: 'Sam Rivera', status: 'Draft', icon: 'smartphone' },
+        { name: 'Dashboard', team: 'Analytics', owner: 'Jordan Lee', status: 'Active', icon: 'layout-dashboard' }
     ] as const;
 
     // Pair each project with an icon in the shared documentation and catalog preview.
@@ -90,8 +94,13 @@ export function TableExample() {
                         <TableRow key={project.name}>
                             <TableCell>
                                 <Stack direction="horizontal" align="center" gap={2}>
-                                    <Icon icon={project.icon} size="sm" />
-                                    {project.name}
+                                    <Icon icon={project.icon} size="md" tile="outline" />
+                                    <Stack gap={0}>
+                                        <Text weight="medium">{project.name}</Text>
+                                        <Text size="sm" tone="muted">
+                                            {project.team} · {project.owner}
+                                        </Text>
+                                    </Stack>
                                 </Stack>
                             </TableCell>
                             <TableCell>{project.status}</TableCell>
