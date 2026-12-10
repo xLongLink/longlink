@@ -1,11 +1,13 @@
 import anyio
 import pytest
 from typing import TYPE_CHECKING
+from fastapi import Request
 from pathlib import Path
 from longlink import Context
 from sqlalchemy import event
 from longlink.app import LongLink
 from longlink.testclient import TestClient as SolutionTestClient
+from starlette.responses import RedirectResponse
 from longlink.storage.filesystem import Filesystem
 from fsspec.implementations.local import LocalFileSystem
 
@@ -52,3 +54,63 @@ def test_solution_test_client_replaces_development_services_with_testing_service
     # Testing writes must not create files on the development filesystem.
     assert not Path("report.txt").exists()
     assert not Path(".storage/report.txt").exists()
+
+
+@pytest.mark.usefixtures("solution_source")
+def test_solution_test_client_preserves_request_and_error_options() -> None:
+    """Forward client configuration while installing isolated testing services."""
+    # Arrange
+    app = LongLink()
+
+    @app.get("/request")
+    async def request_details(request: Request) -> dict[str, object]:
+        """Expose request configuration received through the SDK client."""
+        return {
+            "host": request.url.hostname,
+            "header": request.headers.get("x-client"),
+            "cookie": request.cookies.get("session"),
+            "client": request.client.host if request.client is not None else None,
+            "root_path": request.scope["root_path"],
+        }
+
+    @app.get("/redirect")
+    async def redirect() -> RedirectResponse:
+        """Redirect to the request configuration endpoint."""
+        return RedirectResponse("/request")
+
+    @app.get("/fail")
+    async def fail() -> None:
+        """Raise an application exception for the client's error policy."""
+        raise RuntimeError("endpoint failed")
+
+    client = SolutionTestClient(
+        app,
+        base_url="https://solution.example",
+        raise_server_exceptions=False,
+        root_path="/solution",
+        backend="asyncio",
+        backend_options={"use_uvloop": False},
+        cookies={"session": "client-session"},
+        headers={"x-client": "configured"},
+        follow_redirects=False,
+        client=("192.0.2.10", 12345),
+    )
+
+    # Act
+    with client:
+        response = client.get("/request")
+        redirected = client.get("/redirect")
+        failed = client.get("/fail")
+
+    # Assert
+    assert response.status_code == 200
+    assert response.json() == {
+        "host": "solution.example",
+        "header": "configured",
+        "cookie": "client-session",
+        "client": "192.0.2.10",
+        "root_path": "/solution",
+    }
+    assert redirected.status_code == 307
+    assert redirected.headers["location"] == "/request"
+    assert failed.status_code == 500

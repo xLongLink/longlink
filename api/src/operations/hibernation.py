@@ -104,7 +104,7 @@ async def _sweep(organization_id: UUID) -> None:
             )
             if pending is not None:
                 return
-        lease = await databases._claim(session, organization_id)
+        lease = await databases.claim(session, organization_id)
         await session.commit()
     if lease is None:
         return

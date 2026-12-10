@@ -91,7 +91,7 @@ def test_github_identity_selects_primary_verified_email() -> None:
         pytest.param(123456, True, "not-an-email", id="invalid-primary-email"),
     ],
 )
-def test_github_identity_rejects_malformed_profile(raw_subject: object, primary: bool, email: str) -> None:
+def test_github_identity_rejects_malformed_profile(raw_subject: object, *, primary: bool, email: str) -> None:
     """Reject GitHub identities without a valid subject and primary verified email."""
     # Arrange
     profile = {"id": raw_subject, "login": "octocat"}

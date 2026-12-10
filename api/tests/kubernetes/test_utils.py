@@ -17,7 +17,7 @@ pytestmark = pytest.mark.no_db
     ],
 )
 async def test_apply_creates_missing_resources_and_repairs_existing_ones(
-    exists: bool, expected_calls: list[tuple[str, object | None]]
+    *, exists: bool, expected_calls: list[tuple[str, object | None]]
 ) -> None:
     """Create absent resources and patch existing resources with their desired manifest."""
     # Arrange

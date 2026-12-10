@@ -118,7 +118,7 @@ DELETE_PREFIX_ERRORS = [pytest.param("NoSuchBucket", False, id="missing-bucket")
 
 
 @pytest.mark.parametrize(("error_code", "should_raise"), DELETE_PREFIX_ERRORS)
-async def test_delete_prefix_tolerates_only_missing_bucket(s3: tuple[S3, AioStubber], error_code: str, should_raise: bool) -> None:
+async def test_delete_prefix_tolerates_only_missing_bucket(s3: tuple[S3, AioStubber], error_code: str, *, should_raise: bool) -> None:
     """Treat cleanup of an already removed bucket as success and surface other failures."""
     # Arrange
     storage, stubber = s3

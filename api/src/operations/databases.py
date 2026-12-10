@@ -106,7 +106,7 @@ class Lease:
                     await session.commit()
 
 
-async def _claim(session: AsyncSession, organization_id: UUID) -> Lease | None:
+async def claim(session: AsyncSession, organization_id: UUID) -> Lease | None:
     """Claim the exclusive transition lease after the caller locks its Organization."""
     # The Organization UUID reserves one lease slot for exclusive database transitions.
     now = datetime.now(UTC)
@@ -140,7 +140,7 @@ async def deleting(organization_id: UUID) -> AsyncGenerator[None]:
             # Lifecycle cleanup must never remove an active tenant database.
             if organization.deleted_at is None:
                 raise HTTPException(status_code=403, detail="Active Organizations cannot be deleted by lifecycle cleanup")
-            lease = await _claim(session, organization_id)
+            lease = await claim(session, organization_id)
             await session.commit()
 
         # Hold the admitted deletion lease throughout external cleanup.
@@ -164,7 +164,7 @@ async def reconciling(organization_id: UUID) -> AsyncGenerator[Lease | None]:
             if organization is None or organization.deleted_at is not None:
                 yield None
                 return
-            lease = await _claim(session, organization_id)
+            lease = await claim(session, organization_id)
             await session.commit()
 
         # Keep exclusive ownership through provider changes and their publication.

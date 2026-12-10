@@ -53,11 +53,11 @@ class DockerCapture:
 
 
 @pytest.fixture
-def inspector_response(monkeypatch: pytest.MonkeyPatch) -> None:
+def _inspector_response(monkeypatch: pytest.MonkeyPatch) -> None:
     """Skip inspector subprocesses when a test concerns only build artifacts or Docker."""
 
     # Keep metadata validation and permission determinism checks in the build path.
-    def inspect(root: Path, script: str, arguments: list[str]) -> bytes:
+    def inspect(_root: Path, script: str, _arguments: list[str]) -> bytes:
         """Return valid metadata for the minimal Solution."""
         return {"environments": b"[]", "permissions": b'{"endpoints":[]}'}[script]
 
@@ -65,7 +65,7 @@ def inspector_response(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture
-def docker_commands(monkeypatch: pytest.MonkeyPatch, inspector_response: None) -> Callable[[tuple[str, int] | None], DockerCapture]:
+def docker_commands(monkeypatch: pytest.MonkeyPatch, _inspector_response: None) -> Callable[[tuple[str, int] | None], DockerCapture]:
     """Record Docker commands, optionally failing one."""
 
     def configure(failure: tuple[str, int] | None = None) -> DockerCapture:
@@ -73,7 +73,7 @@ def docker_commands(monkeypatch: pytest.MonkeyPatch, inspector_response: None) -
         # Record commands and artifacts before temporary context cleanup.
         capture = DockerCapture(commands=[], dockerfiles=[])
 
-        def run_docker(command: list[str], check: bool) -> None:
+        def run_docker(command: list[str], *, check: bool) -> None:
             """Inspect the live context and simulate the selected Docker outcome."""
             # Check artifacts before the CLI releases its temporary directory.
             assert command[0] == "/usr/bin/docker"
@@ -274,7 +274,9 @@ def test_read_env_spec_rejects_invalid_environment_model_configuration(
 
 
 @pytest.mark.parametrize("fails", [False, True], ids=["success", "import-error"])
-def test_read_env_spec_isolates_solution_state_and_preserves_output(tmp_path: Path, capfd: pytest.CaptureFixture[str], fails: bool) -> None:
+def test_read_env_spec_isolates_solution_state_and_preserves_output(
+    tmp_path: Path, capfd: pytest.CaptureFixture[str], *, fails: bool
+) -> None:
     """Keep Solution import state out of the CLI while forwarding both output streams."""
     # Arrange
     cached_package = sys.modules["longlink"]
@@ -483,7 +485,7 @@ def test_build_rejects_invalid_project_metadata_before_generating_artifacts(
     assert message in capsys.readouterr().err
 
 
-@pytest.mark.usefixtures("inspector_response")
+@pytest.mark.usefixtures("_inspector_response")
 def test_build_solution_filters_symlinks_by_resolved_target(chdir_project: Path) -> None:
     """Preserve allowed in-tree links while excluding unsafe and ignored targets."""
     # Arrange
@@ -595,7 +597,7 @@ def test_resolve_docker_paths_includes_transitive_local_workspace_projects(build
     ],
 )
 def test_resolve_docker_paths_rejects_local_dependencies_outside_workspace(
-    build_project: Path, source_path: str, members: list[str] | None, exclude: list[str], error: str, multiple_sources: bool
+    build_project: Path, source_path: str, members: list[str] | None, exclude: list[str], error: str, *, multiple_sources: bool
 ) -> None:
     """Reject ancestor projects and projects outside the declared workspace membership."""
     # Arrange
@@ -632,7 +634,7 @@ def test_resolve_docker_paths_rejects_local_dependencies_outside_workspace(
         build.resolve_docker_paths(build_project, build.read_pyproject(build_project))
 
 
-@pytest.mark.usefixtures("inspector_response")
+@pytest.mark.usefixtures("_inspector_response")
 def test_build_solution_filters_expanded_context(chdir_project: Path) -> None:
     """Apply the fixed exclusion policy across an expanded context."""
     # Arrange
@@ -715,9 +717,9 @@ WORKSPACE_SOURCE_CASES = [
 
 
 @pytest.mark.parametrize(("workspace_source", "project_configuration", "directory_suffix", "shared_source_present"), WORKSPACE_SOURCE_CASES)
-@pytest.mark.usefixtures("inspector_response")
+@pytest.mark.usefixtures("_inspector_response")
 def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
-    build_project: Path, workspace_source: str, project_configuration: str, directory_suffix: str, shared_source_present: bool
+    build_project: Path, workspace_source: str, project_configuration: str, directory_suffix: str, *, shared_source_present: bool
 ) -> None:
     """Use the workspace lock and retain discovery metadata without copying unrelated code."""
     # Arrange
@@ -767,7 +769,7 @@ def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
 
 
 @pytest.mark.parametrize("member_name", ["unrelated[member]", "unrelated\nmember"])
-@pytest.mark.usefixtures("inspector_response")
+@pytest.mark.usefixtures("_inspector_response")
 def test_build_solution_copies_literal_manifest_only_paths(build_project: Path, member_name: str) -> None:
     """Copy unrelated manifests literally without admitting their source files."""
     # Arrange

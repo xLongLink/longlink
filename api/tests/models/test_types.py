@@ -44,6 +44,9 @@ def test_image_validates_and_serializes_as_a_pydantic_string() -> None:
 
     # Assert
     assert isinstance(model.image, Image)
+    assert model.image.registry == "ghcr.io"
+    assert model.image.repository == "longlink/dashboard"
+    assert model.image.tag_or_digest == "latest"
     assert model.model_dump(mode="json") == {"image": "ghcr.io/longlink/dashboard:latest"}
 
 

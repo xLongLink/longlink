@@ -35,7 +35,7 @@ def create_text_app(headers: dict[str, str], path: str = "/text", media_type: st
         pytest.param("", False, id="missing-header"),
     ],
 )
-def test_accepts_gzip_interprets_encoding_quality_values(header: str, expected: bool) -> None:
+def test_accepts_gzip_interprets_encoding_quality_values(header: str, *, expected: bool) -> None:
     """Honor valid gzip and wildcard quality values while rejecting invalid values."""
     assert accepts_gzip(header) is expected
 

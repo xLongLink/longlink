@@ -41,15 +41,15 @@ def task_routes() -> Iterator[ModuleType]:
 
 @pytest.fixture
 async def stored_file(
-    task_routes: ModuleType, solution_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    task_routes: ModuleType, solution_source: Path, monkeypatch: pytest.MonkeyPatch
 ) -> AsyncIterator[tuple[LongLink, bytes, list[BinaryIO]]]:
     """Keep real request services and observe local file handles through app shutdown."""
     # Include binary values and exceed one chunk to expose truncation and text conversion.
     content = bytes(range(256)) * 8193
-    path = tmp_path / "tasks" / "1" / "attachment"
+    path = solution_source.parent / "tasks" / "1" / "attachment"
     path.parent.mkdir(parents=True)
     path.write_bytes(content)
-    filesystem = DirFileSystem(path=tmp_path.as_posix(), fs=LocalFileSystem(auto_mkdir=True, skip_instance_cache=True))
+    filesystem = DirFileSystem(path=solution_source.parent.as_posix(), fs=LocalFileSystem(auto_mkdir=True, skip_instance_cache=True))
     storage = Filesystem(filesystem)
     handles: list[BinaryIO] = []
     original_open = storage.open

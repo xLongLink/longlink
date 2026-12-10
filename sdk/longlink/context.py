@@ -32,8 +32,7 @@ async def _data(request: Request) -> AsyncGenerator[_ContextData, None]:
             if user is None:
                 raise HTTPException(status_code=401, detail="User not found")
 
-        data = _ContextData(user=user, storage=request.app.state.longlink.storage, database=database)
-        yield data
+        yield _ContextData(user=user, storage=request.app.state.longlink.storage, database=database)
 
 
 Context = Annotated[_ContextData, Depends(_data)]

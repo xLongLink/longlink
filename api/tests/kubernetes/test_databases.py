@@ -28,7 +28,7 @@ pytestmark = pytest.mark.no_db
     ],
 )
 async def test_idle_requires_no_live_compute_or_postgres_clients(
-    monkeypatch: pytest.MonkeyPatch, phase: str | None, terminating: bool, clients: bool, expected: bool
+    monkeypatch: pytest.MonkeyPatch, phase: str | None, *, terminating: bool, clients: bool, expected: bool
 ) -> None:
     """Protect autonomous work and direct SQL clients before admitting database shutdown."""
     # Arrange
@@ -71,7 +71,7 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
 
 
 @pytest.mark.parametrize("managed", [True, False])
-async def test_wake_only_removes_owned_sleep(monkeypatch: pytest.MonkeyPatch, managed: bool) -> None:
+async def test_wake_only_removes_owned_sleep(monkeypatch: pytest.MonkeyPatch, *, managed: bool) -> None:
     """Leave manual hibernation intact and fence managed writes with resourceVersion."""
     # Arrange
     mutations: list[object] = []

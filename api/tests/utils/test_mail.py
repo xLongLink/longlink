@@ -61,7 +61,12 @@ def test_render_mjml_template_preserves_escaped_context_in_html() -> None:
     ],
 )
 async def test_send_mail_delivers_multipart_message_with_configured_smtp(
-    monkeypatch: pytest.MonkeyPatch, sent_mail: list[tuple[EmailMessage, dict[str, object]]], transport: str, use_tls: bool, start_tls: bool
+    monkeypatch: pytest.MonkeyPatch,
+    sent_mail: list[tuple[EmailMessage, dict[str, object]]],
+    transport: str,
+    *,
+    use_tls: bool,
+    start_tls: bool,
 ) -> None:
     """Deliver HTML mail through the configured SMTP transport."""
     # Arrange

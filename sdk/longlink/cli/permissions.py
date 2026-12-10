@@ -19,7 +19,7 @@ def read_catalog(root: Path) -> permissions.Catalog:
     module = importlib.import_module("main")
     app = getattr(module, "app", None)
     if not isinstance(app, LongLink):
-        raise ValueError("main:app must be a LongLink application")
+        raise TypeError("main:app must be a LongLink application")
     return permissions.discover(app.permission_routes())
 
 

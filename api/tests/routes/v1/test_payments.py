@@ -345,7 +345,7 @@ async def test_invoice_pdf_bounds_stream_and_closes_transport(
     ],
 )
 async def test_checkout_rechecks_owner_and_checkout_after_releasing_locks(
-    customer_exists: bool, competing_checkout: bool, users: tuple[User, User, User], card_organization: Organization
+    *, customer_exists: bool, competing_checkout: bool, users: tuple[User, User, User], card_organization: Organization
 ) -> None:
     """Observe another transaction's revocation or checkout before creating a hosted session."""
     # Arrange

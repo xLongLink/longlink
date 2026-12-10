@@ -727,9 +727,7 @@ async def test_polling_recovers_database_failures_without_losing_due_months(
     checkpoints: asyncio.Queue[None] = asyncio.Queue()
     resume = asyncio.Event()
 
-    def interrupt_database(
-        _connection: object, _cursor: object, statement: str, _parameters: object, _context: object, _executemany: bool
-    ) -> None:
+    def interrupt_database(statement: str, **_kwargs: object) -> None:
         """Fail one actual SQL operation before the database executes it."""
         nonlocal failed
         target = "INSERT INTO invoices" if failure == "capture" else "SELECT organizations.id"
@@ -747,7 +745,7 @@ async def test_polling_recovers_database_failures_without_losing_due_months(
         await resume.wait()
         resume.clear()
 
-    event.listen(engine.sync_engine, "before_cursor_execute", interrupt_database)
+    event.listen(engine.sync_engine, "before_cursor_execute", interrupt_database, named=True)
     monkeypatch.setattr(stripe.HTTPXClient, "request_async", request)
     monkeypatch.setattr(invoices, "asyncio", SimpleNamespace(sleep=sleep))
 

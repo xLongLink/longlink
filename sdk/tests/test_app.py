@@ -240,8 +240,9 @@ def test_startup_rejects_a_missing_embedded_frontend(monkeypatch: pytest.MonkeyP
 
 
 @pytest.mark.parametrize("runtime_fields", [pytest.param({}, id="missing-modules"), pytest.param({"modules": None}, id="null-modules")])
+@pytest.mark.usefixtures("solution_source")
 def test_startup_rejects_runtime_without_module_manifest(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, solution_source: Path, runtime_fields: dict[str, object]
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, runtime_fields: dict[str, object]
 ) -> None:
     """Reject retired runtime manifests before registering Solution routes."""
     # Arrange
@@ -452,7 +453,7 @@ def test_permission_discovery_admits_static_files_but_rejects_unguarded_routes(t
     app = LongLink()
     app.mount("/files", StaticFiles(directory=tmp_path))
 
-    async def unguarded_endpoint(request: Request) -> Response:
+    async def unguarded_endpoint(_request: Request) -> Response:
         """Represent a handler outside FastAPI's permission contract."""
         return Response("unguarded")
 
@@ -923,7 +924,7 @@ def test_tool_arguments_cannot_override_request_credentials(monkeypatch: pytest.
     async def credentials(
         response: Response,
         authorization: Annotated[str | None, Header()] = None,
-        assertion: Annotated[str | None, Header(alias="x-longlink-identity")] = None,
+        _assertion: Annotated[str | None, Header(alias="x-longlink-identity")] = None,
         cookie: Annotated[str | None, Header()] = None,
     ) -> dict[str, str | None]:
         """Report the identity and bearer credential admitted by the Solution middleware."""

@@ -139,7 +139,7 @@ async def test_solution_apply_stops_after_failed_migration_job(monkeypatch: pyte
 @pytest.mark.parametrize("cpu_millicores", [250, 500])
 @pytest.mark.usefixtures("listed_pods")
 async def test_solution_apply_waits_for_deployment_and_route_readiness(
-    monkeypatch: pytest.MonkeyPatch, listed_jobs: list[solutions.Job], migrate: bool, cpu_millicores: int
+    monkeypatch: pytest.MonkeyPatch, listed_jobs: list[solutions.Job], *, migrate: bool, cpu_millicores: int
 ) -> None:
     """Stop interrupted migrations, isolate secrets, and skip migrations on rollback."""
     # Arrange
