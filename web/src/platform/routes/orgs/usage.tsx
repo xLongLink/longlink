@@ -22,9 +22,9 @@ import { Card, CardHeader, CardContent } from '@/components/shadcn/card';
 import { Field, FieldError, FieldLabel, FieldDescription } from '@/components/shadcn/field';
 
 const resources = [
-    { key: 'cpu', label: 'CPU', unit: 'vCPU', units: 4, scale: 1000 },
-    { key: 'ram', label: 'RAM', unit: 'MiB', units: 1 / 64, scale: 1024 ** 2 },
-    { key: 'storage', label: 'Storage', unit: 'GiB', units: 1, scale: 1024 ** 3 }
+    { key: 'cpu', label: 'CPU', unit: 'vCPU', step: 0.25, scale: 1000 },
+    { key: 'ram', label: 'RAM', unit: 'MiB', step: 64, scale: 1024 ** 2 },
+    { key: 'storage', label: 'Storage', unit: 'GiB', step: 1, scale: 1024 ** 3 }
 ] as const;
 
 const sections = {
@@ -48,9 +48,9 @@ type CapacityField = keyof z.output<typeof schemas.zOrganizationUsageUpdate>;
 
 const capacityFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
 
-function capacityMinimum(field: CapacityField, units: number, scale: number) {
+function capacityMinimum(field: CapacityField, step: number, scale: number) {
     const schema = schemas.zOrganizationUsageUpdate.shape[field];
-    return Math.max(1, Math.ceil((schema.minValue ?? 0) / (scale / units))) / units;
+    return Math.max(1, Math.ceil((schema.minValue ?? 0) / (scale * step))) * step;
 }
 
 /** Shows independently purchased compute, database, and file capacity. */
@@ -222,7 +222,7 @@ function CapacityEditor({
     const activeResources = resources.flatMap((resource) => {
         const field = fields[resource.key];
         if (!field) return [];
-        return [{ ...resource, field, minimum: capacityMinimum(field, resource.units, resource.scale) }];
+        return [{ ...resource, field, minimum: capacityMinimum(field, resource.step, resource.scale) }];
     });
     const capacitySchema = z.object(
         Object.fromEntries(
@@ -235,16 +235,16 @@ function CapacityEditor({
     const form = useForm({
         resolver: zodResolver(
             capacitySchema.superRefine((values, context) => {
-                for (const { key, label, unit, units, scale, field, minimum } of activeResources) {
+                for (const { key, label, unit, step, scale, field, minimum } of activeResources) {
                     const schema = schemas.zOrganizationUsageUpdate.shape[field];
                     const value = values[key];
                     if (value < minimum) {
                         context.addIssue({ code: 'custom', path: [key], message: `Minimum ${minimum} ${unit}.` });
-                    } else if (!Number.isSafeInteger(value * units)) {
+                    } else if (!Number.isSafeInteger(value / step)) {
                         context.addIssue({
                             code: 'custom',
                             path: [key],
-                            message: `Enter ${label} in increments of ${1 / units} ${unit}.`
+                            message: `Enter ${label} in increments of ${step} ${unit}.`
                         });
                     } else if (!schema.safeParse(value * scale).success) {
                         context.addIssue({ code: 'custom', path: [key], message: `Enter a smaller ${label} amount.` });
@@ -253,9 +253,9 @@ function CapacityEditor({
             })
         ),
         defaultValues: Object.fromEntries(
-            activeResources.map(({ key, field, minimum, scale, units }) => [
+            activeResources.map(({ key, field, minimum, scale, step }) => [
                 key,
-                Math.max(minimum, Math.ceil(usage[field] / (scale / units)) / units)
+                Math.max(minimum, Math.ceil(usage[field] / (scale * step)) * step)
             ])
         )
     });
@@ -301,7 +301,7 @@ function CapacityEditor({
                     <Heading level={2} size={4}>
                         Edit {sections[section].title.toLowerCase()} capacity
                     </Heading>
-                    {activeResources.map(({ key, label, unit, units, minimum }) => {
+                    {activeResources.map(({ key, label, unit, step, minimum }) => {
                         const name = `${section}_${key}`;
                         return (
                             <Field key={name} data-invalid={Boolean(form.formState.errors[key])}>
@@ -319,14 +319,14 @@ function CapacityEditor({
                                         onBlur: (event: FocusEvent<HTMLInputElement>) => {
                                             const value = event.target.valueAsNumber;
                                             if (!Number.isFinite(value)) return;
-                                            const next = Math.max(minimum, Math.ceil(value * units) / units);
+                                            const next = Math.max(minimum, Math.ceil(value / step) * step);
                                             form.setValue(key, next, { shouldValidate: true, shouldDirty: true });
                                         }
                                     })}
                                     id={`capacity-${name}`}
                                     type="number"
                                     min={minimum}
-                                    step={1 / units}
+                                    step={step}
                                     aria-invalid={Boolean(form.formState.errors[key])}
                                 />
                                 <FieldError errors={[form.formState.errors[key]]} />

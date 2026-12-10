@@ -7,9 +7,11 @@ import stripe
 import hashlib
 import secrets
 import pytest_asyncio
+from uuid import uuid4
 from types import SimpleNamespace
 from httpx2 import AsyncClient
 from decimal import Decimal
+from fastapi import HTTPException
 from conftest import reject_provider_construction
 from datetime import UTC, datetime
 from factories import add_member, fetch_operations, create_organization, assert_no_new_operations
@@ -17,12 +19,14 @@ from src.utils import stripe as stripe_provider
 from contextlib import asynccontextmanager
 from src.models import pricing
 from unittest.mock import AsyncMock, MagicMock
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncIterator, AsyncGenerator
 from src.environments import env
 from src.models.roles import OrganizationRoles
 from src.database.session import session_scope
 from src.database.services import payments
+from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.users import User
+from src.database.models.association import UserOrganization
 from src.database.models.organizations import Organization
 
 
@@ -192,18 +196,20 @@ async def test_payment_endpoints_require_the_organizations_owner_before_stripe(
 
 @pytest.mark.usefixtures("configured_stripe")
 @pytest.mark.parametrize(
-    ("status", "customer", "pdf_url", "expected_status"),
+    ("status", "customer", "pdf_url", "download_status", "expected_status"),
     [
-        pytest.param("paid", "cus_acme", "https://invoice.stripe.com/acme.pdf", 200, id="issued-customer-invoice"),
-        pytest.param("draft", "cus_acme", "https://invoice.stripe.com/acme.pdf", 404, id="draft"),
-        pytest.param("paid", "cus_other", "https://invoice.stripe.com/acme.pdf", 404, id="other-customer"),
-        pytest.param("paid", "cus_acme", "https://example.com/acme.pdf", 502, id="untrusted-pdf-host"),
+        pytest.param("paid", "cus_acme", "https://invoice.stripe.com/acme.pdf", 200, 200, id="issued-customer-invoice"),
+        pytest.param("draft", "cus_acme", "https://invoice.stripe.com/acme.pdf", 200, 404, id="draft"),
+        pytest.param("paid", "cus_other", "https://invoice.stripe.com/acme.pdf", 200, 404, id="other-customer"),
+        pytest.param("paid", "cus_acme", "https://example.com/acme.pdf", 200, 502, id="untrusted-pdf-host"),
+        pytest.param("paid", "cus_acme", "https://invoice.stripe.com/acme.pdf", 302, 502, id="redirect"),
     ],
 )
 async def test_invoice_pdf_only_downloads_issued_customer_documents(
     status: str,
     customer: str,
     pdf_url: str,
+    download_status: int,
     expected_status: int,
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     card_organization: Organization,
@@ -226,6 +232,10 @@ async def test_invoice_pdf_only_downloads_issued_customer_documents(
     def fetch_pdf(request: httpx2.Request) -> httpx2.Response:
         """Record external access and return a provider PDF."""
         requests.append(request)
+        if request.url.host != "invoice.stripe.com":
+            return httpx2.Response(200, content=document)
+        if download_status == 302:
+            return httpx2.Response(302, headers={"Location": "http://127.0.0.1/private"})
         return httpx2.Response(200, content=document)
 
     transport = httpx2.MockTransport(fetch_pdf)
@@ -245,7 +255,172 @@ async def test_invoice_pdf_only_downloads_issued_customer_documents(
         assert [str(request.url) for request in requests] == [pdf_url]
     else:
         assert response.json() == {"detail": "Invoice PDF unavailable"}
-        assert requests == []
+        assert [str(request.url) for request in requests] == ([pdf_url] if download_status == 302 else [])
+
+
+@pytest.mark.usefixtures("configured_stripe")
+@pytest.mark.parametrize(
+    ("download", "expected_status"), [("limit", 200), ("oversized", 502), ("timeout", 503), ("deadline", 503), ("non_pdf", 502)]
+)
+async def test_invoice_pdf_bounds_stream_and_closes_transport(
+    download: str,
+    expected_status: int,
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    card_organization: Organization,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Bound streamed downloads, redact failures, and release the provider connection."""
+    # Arrange
+    connection = MagicMock()
+    connection.v1.invoices.retrieve_async = AsyncMock(
+        return_value=stripe.Invoice.construct_from(
+            {"id": "in_acme", "customer": "cus_acme", "status": "paid", "invoice_pdf": "https://invoice.stripe.com/acme.pdf"}, None
+        )
+    )
+    provider = MagicMock()
+    provider.return_value.__aenter__.return_value = connection
+    monkeypatch.setattr(stripe_provider, "client", provider)
+    consumed: list[int] = []
+    closed = False
+
+    class DocumentStream(httpx2.AsyncByteStream):
+        """Supply bounded chunks and failures at the HTTP response boundary."""
+
+        async def __aiter__(self) -> AsyncIterator[bytes]:
+            """Yield a PDF at the limit before optional overflow or failure."""
+            if download == "non_pdf":
+                yield b"<html>private provider response</html>"
+                return
+            yield b"%PDF-" + b"x" * (1024**2 - 5)
+            if download == "timeout":
+                raise httpx2.ReadTimeout("private provider response")
+            if download == "deadline":
+                raise TimeoutError("private provider response")
+            for index in range(9):
+                consumed.append(index)
+                yield b"x" * 1024**2
+            if download == "oversized":
+                yield b"x"
+                pytest.fail("Download continued after exceeding the PDF size limit")
+
+        async def aclose(self) -> None:
+            """Record cleanup even when reading fails."""
+            nonlocal closed
+            closed = True
+
+    def fetch_pdf(_request: httpx2.Request) -> httpx2.Response:
+        """Return an unbuffered provider document."""
+        stream = DocumentStream()
+        return httpx2.Response(200, stream=stream)
+
+    transport = httpx2.MockTransport(fetch_pdf)
+    http_client = AsyncClient(transport=transport)
+    monkeypatch.setattr(httpx2, "AsyncClient", MagicMock(return_value=http_client))
+
+    # Act
+    response = await clients[1].get(f"/api/v1/organizations/{card_organization.id}/invoices/in_acme/pdf")
+
+    # Assert
+    assert response.status_code == expected_status
+    assert closed
+    assert http_client.is_closed
+    if download == "limit":
+        assert len(response.content) == 10 * 1024**2
+        assert response.content.startswith(b"%PDF-")
+    else:
+        assert "private provider response" not in response.text
+        assert response.headers["content-type"] == "application/json"
+        assert response.json()["detail"].startswith("Invoice PDF")
+    if download in {"limit", "oversized"}:
+        assert len(consumed) == 9
+
+
+@pytest.mark.usefixtures("configured_stripe")
+@pytest.mark.parametrize(
+    ("customer_exists", "competing_checkout"),
+    [
+        pytest.param(False, False, id="revoked-after-customer-commit"),
+        pytest.param(True, False, id="revoked-after-attempt-commit"),
+        pytest.param(True, True, id="checkout-published-after-attempt-commit"),
+    ],
+)
+async def test_checkout_rechecks_owner_and_checkout_after_releasing_locks(
+    customer_exists: bool, competing_checkout: bool, users: tuple[User, User, User], card_organization: Organization
+) -> None:
+    """Observe another transaction's revocation or checkout before creating a hosted session."""
+    # Arrange
+    async with session_scope() as session:
+        organization = await session.get(Organization, card_organization.id)
+        assert organization is not None
+        organization.stripe_checkout_id = None
+        organization.stripe_customer_id = "cus_acme" if customer_exists else None
+        await session.commit()
+        bind = session.bind
+    published_key = uuid4()
+    interrupted = False
+
+    class CheckoutSession(AsyncSession):
+        """Schedule an independent writer at the released transaction boundary."""
+
+        async def commit(self) -> None:
+            """Commit normally before letting another transaction change admission state."""
+            nonlocal interrupted
+            await super().commit()
+            if interrupted:
+                return
+            interrupted = True
+            async with session_scope() as writer:
+                if competing_checkout:
+                    organization = await writer.get(Organization, card_organization.id)
+                    assert organization is not None
+                    organization.stripe_checkout_id = "cs_competing"
+                    organization.stripe_checkout_key = published_key
+                else:
+                    membership = await writer.get(UserOrganization, (users[1].id, card_organization.id))
+                    assert membership is not None
+                    membership.role = OrganizationRoles.admin
+                await writer.commit()
+
+    connection = MagicMock()
+    connection.v1.customers.create_async = AsyncMock(return_value=stripe.Customer.construct_from({"id": "cus_acme"}, None))
+    connection.v1.checkout.sessions.retrieve_async = AsyncMock(
+        return_value=stripe.checkout.Session.construct_from(
+            {"id": "cs_competing", "status": "open", "url": "https://checkout.stripe.com/competing"}, None
+        )
+    )
+    connection.v1.checkout.sessions.create_async = AsyncMock(
+        return_value=stripe.checkout.Session.construct_from(
+            {"id": "cs_unwanted", "status": "open", "url": "https://checkout.stripe.com/unwanted"}, None
+        )
+    )
+
+    # Act
+    async with CheckoutSession(bind=bind, expire_on_commit=False) as checkout_session:
+        if competing_checkout:
+            url = await payments.checkout(checkout_session, card_organization.id, users[1].id, connection)
+            assert url == "https://checkout.stripe.com/competing"
+        else:
+            with pytest.raises(HTTPException) as error:
+                await payments.checkout(checkout_session, card_organization.id, users[1].id, connection)
+            assert error.value.status_code == 403
+
+    # Assert
+    assert interrupted
+    connection.v1.checkout.sessions.create_async.assert_not_awaited()
+    async with session_scope() as session:
+        organization = await session.get(Organization, card_organization.id)
+        assert organization is not None
+        assert organization.stripe_customer_id == "cus_acme"
+        assert organization.stripe_payment_method_id is None
+        assert organization.invoice_due_at is None
+        if competing_checkout:
+            assert organization.stripe_checkout_id == "cs_competing"
+            assert organization.stripe_checkout_key == published_key
+        else:
+            assert organization.stripe_checkout_id is None
+            membership = await session.get(UserOrganization, (users[1].id, card_organization.id))
+            assert membership is not None
+            assert membership.role == OrganizationRoles.admin
 
 
 def signed_webhook(secret: str, *, livemode: bool = False) -> tuple[bytes, str]:
@@ -368,8 +543,24 @@ async def test_delayed_pre_cutover_checkout_cannot_restore_payment_authorization
         assert organization.invoice_due_at is None
 
 
-async def test_signed_webhook_registers_card_and_replay_preserves_billing_and_capacity(
-    client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch, configured_stripe: str
+@pytest.mark.parametrize(
+    ("intent_customer", "intent_status", "payment_method", "expected_status"),
+    [
+        ("cus_acme", "succeeded", "pm_acme", 204),
+        ("cus_foreign", "succeeded", "pm_acme", 409),
+        ("cus_acme", "requires_action", "pm_acme", 409),
+        ("cus_acme", "succeeded", None, 409),
+    ],
+)
+async def test_signed_webhook_validates_card_setup_and_preserves_billing_on_replay(
+    client: AsyncClient,
+    card_organization: Organization,
+    monkeypatch: pytest.MonkeyPatch,
+    configured_stripe: str,
+    intent_customer: str,
+    intent_status: str,
+    payment_method: str | None,
+    expected_status: int,
 ) -> None:
     """Register payment authorization without changing allocations or queuing infrastructure work."""
     # Arrange
@@ -383,7 +574,7 @@ async def test_signed_webhook_registers_card_and_replay_preserves_billing_and_ca
     )
     retrieve_intent = AsyncMock(
         return_value=stripe.SetupIntent.construct_from(
-            {"id": "seti_acme", "customer": "cus_acme", "status": "succeeded", "payment_method": "pm_acme"}, None
+            {"id": "seti_acme", "customer": intent_customer, "status": intent_status, "payment_method": payment_method}, None
         )
     )
     update_customer = AsyncMock(return_value=None)
@@ -402,12 +593,19 @@ async def test_signed_webhook_registers_card_and_replay_preserves_billing_and_ca
 
     monkeypatch.setattr(stripe_provider, "client", stripe_client)
     body, signature = signed_webhook(configured_stripe)
+    previous_operations = await fetch_operations()
 
     # Act
     response = await client.post("/api/v1/stripe/webhook", content=body, headers={"stripe-signature": signature})
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == expected_status
+    if expected_status == 409:
+        assert response.json() == {"detail": "Card registration is not complete"}
+        update_customer.assert_not_awaited()
+        await assert_card_registration_unchanged(card_organization)
+        await assert_no_new_operations(previous_operations)
+        return
     assert response.content == b""
     async with session_scope() as session:
         persisted = await session.get(Organization, card_organization.id)

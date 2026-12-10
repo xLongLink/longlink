@@ -8,15 +8,16 @@ from types import SimpleNamespace
 from decimal import ROUND_HALF_UP, Decimal
 from fastapi import HTTPException
 from datetime import UTC, datetime
+from sqlmodel import col
 from factories import create_organization
-from sqlalchemy import select
+from sqlalchemy import event, select
 from urllib.parse import parse_qs, urlsplit
 from src.operations import invoices
 from src.environments import env
 from src.models.statuses import Status
 from src.database.session import session_scope
 from src.database.services import organizations
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.invoices import Invoice
@@ -158,22 +159,25 @@ async def test_capture_and_confirmed_allocation_update_share_the_callers_transac
 
 
 @pytest.mark.parametrize(
-    ("pricing_version", "crash_after"),
+    ("pricing_version", "crash_after", "coupon_fault"),
     [
-        (1, "invoice"),
-        (1, "item"),
-        (1, "coupon"),
-        (1, "finalize"),
-        (2, "invoice"),
-        (2, "item"),
-        (2, "finalize"),
-        (3, "invoice"),
-        (3, "item"),
-        (3, "finalize"),
+        (1, "invoice", None),
+        (1, "item", None),
+        (1, "coupon", None),
+        (1, "finalize", None),
+        (2, "invoice", None),
+        (2, "item", None),
+        (2, "finalize", None),
+        (3, "invoice", None),
+        (3, "item", None),
+        (3, "finalize", None),
+        (1, "coupon", "amount"),
+        (1, "coupon", "currency"),
+        (1, "coupon", "ownership"),
     ],
 )
 async def test_issue_recovers_remote_success_after_crash_without_duplicate_charges(
-    monkeypatch: pytest.MonkeyPatch, pricing_version: int, crash_after: str
+    monkeypatch: pytest.MonkeyPatch, pricing_version: int, crash_after: str, coupon_fault: str | None
 ) -> None:
     """Recover remote side effects after local rollback, even without retained idempotency keys."""
     # Arrange
@@ -196,6 +200,7 @@ async def test_issue_recovers_remote_success_after_crash_without_duplicate_charg
     remote_items: list[dict] = []
     remote_coupons: dict[str, dict] = {}
     finalized_totals: list[int] = []
+    provider_mutations: list[tuple[str, str]] = []
     monkeypatch.setattr(env, "STRIPE_SECRET_KEY", "sk_test_invoices")
     monkeypatch.setattr(env, "STRIPE_WEBHOOK_SECRET", "whsec_invoices")
 
@@ -205,6 +210,8 @@ async def test_issue_recovers_remote_success_after_crash_without_duplicate_charg
         """Emulate only Stripe HTTP, retaining remote effects across a lost response."""
         # Decode the real SDK's wire request; deliberately do not retain idempotency keys.
         path = urlsplit(url).path
+        if method == "post":
+            provider_mutations.append((method, path))
         params = parse_qs(post_data or "", keep_blank_values=True)
         event = None
         if method == "get" and path == "/v1/invoices":
@@ -335,6 +342,31 @@ async def test_issue_recovers_remote_success_after_crash_without_duplicate_charg
 
     # Act
     crash_after = ""
+    if coupon_fault is not None:
+        coupon = remote_coupons[f"free_{invoice.id.hex}"]
+        if coupon_fault == "amount":
+            coupon["amount_off"] += 1
+        elif coupon_fault == "currency":
+            coupon["currency"] = "eur"
+        else:
+            coupon["metadata"]["longlink_invoice_id"] = "00000000-0000-0000-0000-000000000001"
+        previous_mutations = provider_mutations.copy()
+        with pytest.raises(HTTPException) as error:
+            async with session_scope() as session:
+                await invoices.issue(session, invoice.id)
+
+        # Assert
+        assert error.value.status_code == 409
+        assert error.value.detail == "Stripe invoice discount does not match measured usage"
+        assert provider_mutations == previous_mutations
+        assert finalized_totals == []
+        async with session_scope() as session:
+            persisted = await session.get(Invoice, invoice.id)
+            assert persisted is not None
+            assert persisted.issued_at is None
+            assert persisted.stripe_invoice_id is None
+        return
+
     async with session_scope() as session:
         await invoices.issue(session, invoice.id)
         await session.commit()
@@ -395,14 +427,21 @@ async def test_issue_recovers_remote_success_after_crash_without_duplicate_charg
     ]
 
 
-@pytest.mark.parametrize(("customer", "currency"), [("cus_foreign", "chf"), ("cus_recovered", "eur")])
-async def test_issue_rejects_recovered_invoice_with_wrong_customer_or_currency(
-    monkeypatch: pytest.MonkeyPatch, customer: str, currency: str
+@pytest.mark.parametrize(
+    ("customer", "currency", "pricing_version", "status", "detail"),
+    [
+        ("cus_foreign", "chf", 1, "open", "Stripe invoice customer or currency does not match"),
+        ("cus_recovered", "eur", 1, "open", "Stripe invoice customer or currency does not match"),
+        ("cus_recovered", "chf", 999, "draft", "Invoice pricing version requires administrator review"),
+    ],
+)
+async def test_issue_rejects_unusable_recovered_invoice(
+    monkeypatch: pytest.MonkeyPatch, customer: str, currency: str, pricing_version: int, status: str, detail: str
 ) -> None:
-    """Reject mismatched recovered invoices before accepting remote finalization."""
+    """Reject mismatched invoices or unsupported pricing without provider mutations."""
     # Arrange
     invoice = Invoice(
-        pricing_version=1,
+        pricing_version=pricing_version,
         customer_id="cus_recovered",
         stripe_invoice_id="in_recovered",
         period_end=datetime.now(UTC).replace(day=1, hour=0, minute=0, second=0, microsecond=0),
@@ -421,18 +460,24 @@ async def test_issue_rejects_recovered_invoice_with_wrong_customer_or_currency(
     async def request(
         _self: stripe.HTTPXClient, method: str, url: str, _headers: object, _post_data: str | None = None
     ) -> tuple[bytes, int, dict[str, str]]:
-        """Return an otherwise valid finalized invoice through the real Stripe SDK."""
-        requests.append((method, urlsplit(url).path))
-        assert (method, urlsplit(url).path) == ("get", "/v1/invoices/in_recovered")
-        payload = {
-            "id": "in_recovered",
-            "object": "invoice",
-            "customer": customer,
-            "currency": currency,
-            "status": "open",
-            "total": 2000,
-            "metadata": {"longlink_invoice_id": str(invoice.id)},
-        }
+        """Return provider state without accepting writes."""
+        path = urlsplit(url).path
+        requests.append((method, path))
+        assert method == "get"
+        if path == "/v1/invoices/in_recovered":
+            payload = {
+                "id": "in_recovered",
+                "object": "invoice",
+                "customer": customer,
+                "currency": currency,
+                "status": status,
+                "total": 2000,
+                "metadata": {"longlink_invoice_id": str(invoice.id)},
+            }
+        elif path == "/v1/invoiceitems":
+            payload = {"object": "list", "data": [], "has_more": False, "url": path}
+        else:
+            raise AssertionError(f"Unexpected Stripe request: {method} {url}")
         return json.dumps(payload).encode(), 200, {}
 
     monkeypatch.setattr(stripe.HTTPXClient, "request_async", request)
@@ -444,8 +489,8 @@ async def test_issue_rejects_recovered_invoice_with_wrong_customer_or_currency(
 
     # Assert
     assert error.value.status_code == 409
-    assert error.value.detail == "Stripe invoice customer or currency does not match"
-    assert requests == [("get", "/v1/invoices/in_recovered")]
+    assert error.value.detail == detail
+    assert requests == [("get", "/v1/invoices/in_recovered"), *([("get", "/v1/invoiceitems")] if status == "draft" else [])]
     async with session_scope() as session:
         persisted = await session.get(Invoice, invoice.id)
         assert persisted is not None
@@ -453,9 +498,11 @@ async def test_issue_rejects_recovered_invoice_with_wrong_customer_or_currency(
         assert persisted.issued_at is None
 
 
-@pytest.mark.parametrize("pricing_version", [1, 2, 3])
-async def test_issue_rejects_resource_line_owned_by_another_invoice(monkeypatch: pytest.MonkeyPatch, pricing_version: int) -> None:
-    """Matching resource amounts and quantities cannot authorize a foreign invoice line."""
+@pytest.mark.parametrize(
+    ("pricing_version", "fault"), [(1, "ownership"), (2, "ownership"), (3, "ownership"), (3, "duplicate"), (3, "amount"), (3, "quantity")]
+)
+async def test_issue_rejects_invalid_recovered_resource_lines(monkeypatch: pytest.MonkeyPatch, pricing_version: int, fault: str) -> None:
+    """Reject foreign, duplicated, or modified resource lines before provider mutations."""
     # Arrange
     invoice = Invoice(
         pricing_version=pricing_version,
@@ -478,7 +525,7 @@ async def test_issue_rejects_resource_line_owned_by_another_invoice(monkeypatch:
     async def request(
         _self: stripe.HTTPXClient, method: str, url: str, _headers: object, _post_data: str | None = None
     ) -> tuple[bytes, int, dict[str, str]]:
-        """Expose the foreign resource line without allowing provider mutations."""
+        """Expose invalid resource lines without allowing provider mutations."""
         path = urlsplit(url).path
         requests.append((method, path))
         assert method == "get"
@@ -502,16 +549,18 @@ async def test_issue_rejects_resource_line_owned_by_another_invoice(monkeypatch:
                     {
                         "id": "ii_foreign",
                         "object": "invoiceitem",
-                        "amount": 7000,
-                        "quantity": 7 if pricing_version == 1 else 1,
+                        "amount": 7001 if fault == "amount" else 7000,
+                        "quantity": (7 if pricing_version == 1 else 1) + (1 if fault == "quantity" else 0),
                         "unit_amount_decimal": "1000" if pricing_version == 1 else "7000",
                         "metadata": {
                             "resource": "users" if pricing_version == 1 else "cpu",
-                            "longlink_invoice_id": "00000000-0000-0000-0000-000000000001",
+                            "longlink_invoice_id": "00000000-0000-0000-0000-000000000001" if fault == "ownership" else str(invoice.id),
                         },
                     }
                 ],
             }
+            if fault == "duplicate":
+                payload["data"].append({**payload["data"][0], "id": "ii_duplicate"})
         else:
             raise AssertionError(f"Unexpected Stripe request: {method} {url}")
         return json.dumps(payload).encode(), 200, {}
@@ -532,6 +581,62 @@ async def test_issue_rejects_resource_line_owned_by_another_invoice(monkeypatch:
         assert persisted is not None
         assert persisted.stripe_invoice_id == "in_recovered"
         assert persisted.issued_at is None
+
+
+async def test_issue_rejects_duplicate_remote_invoices_without_replacement(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Ambiguous provider recovery must not select an invoice or create another charge."""
+    # Arrange
+    invoice = Invoice(
+        customer_id="cus_duplicate", period_end=datetime.now(UTC).replace(day=1, hour=0, minute=0, second=0, microsecond=0), storage_bytes=0
+    )
+    async with session_scope() as session:
+        session.add(invoice)
+        await session.commit()
+    monkeypatch.setattr(env, "STRIPE_SECRET_KEY", "sk_test_invoices")
+    monkeypatch.setattr(env, "STRIPE_WEBHOOK_SECRET", "whsec_invoices")
+    requests: list[tuple[str, str]] = []
+
+    async def request(
+        _self: stripe.HTTPXClient, method: str, url: str, _headers: object, _post_data: str | None = None
+    ) -> tuple[bytes, int, dict[str, str]]:
+        """Expose two valid finalized invoices with the same local recovery identity."""
+        path = urlsplit(url).path
+        requests.append((method, path))
+        assert (method, path) == ("get", "/v1/invoices")
+        payload = {
+            "object": "list",
+            "url": path,
+            "has_more": False,
+            "data": [
+                {
+                    "id": remote_id,
+                    "object": "invoice",
+                    "customer": "cus_duplicate",
+                    "currency": "chf",
+                    "status": "open",
+                    "metadata": {"longlink_invoice_id": str(invoice.id)},
+                }
+                for remote_id in ("in_first", "in_second")
+            ],
+        }
+        return json.dumps(payload).encode(), 200, {}
+
+    monkeypatch.setattr(stripe.HTTPXClient, "request_async", request)
+
+    # Act
+    with pytest.raises(HTTPException) as error:
+        async with session_scope() as session:
+            await invoices.issue(session, invoice.id)
+
+    # Assert
+    assert error.value.status_code == 409
+    assert error.value.detail == "Duplicate Stripe invoices require administrator review"
+    assert requests == [("get", "/v1/invoices")]
+    async with session_scope() as session:
+        persisted = await session.get(Invoice, invoice.id)
+        assert persisted is not None
+        assert persisted.issued_at is None
+        assert persisted.stripe_invoice_id is None
 
 
 async def test_polling_rolls_back_failed_invoice_and_commits_next_invoice(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -594,3 +699,91 @@ async def test_polling_rolls_back_failed_invoice_and_commits_next_invoice(monkey
         assert succeeded is not None
         assert succeeded.issued_at == issued_at
         assert succeeded.stripe_invoice_id == f"in_{attempted[1].hex}"
+
+
+@pytest.mark.parametrize("failure", ["capture", "query"])
+async def test_polling_recovers_database_failures_without_losing_due_months(
+    failure: str, users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Rollback failed captures and retry query failures on the next poll."""
+    # Arrange
+    first = await create_organization(users[0])
+    second = await create_organization(users[1])
+    period_end = datetime.now(UTC).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    async with session_scope() as session:
+        for organization_id in (first.id, second.id):
+            organization = await session.get(Organization, organization_id)
+            assert organization is not None
+            organization.stripe_customer_id = f"cus_{organization_id.hex}"
+            organization.stripe_payment_method_id = "pm_authorized"
+            organization.provisioned_at = period_end
+            organization.invoice_due_at = period_end
+        await session.commit()
+        engine = session.bind
+    assert isinstance(engine, AsyncEngine)
+    monkeypatch.setattr(env, "STRIPE_SECRET_KEY", "sk_test_invoices")
+    monkeypatch.setattr(env, "STRIPE_WEBHOOK_SECRET", "whsec_invoices")
+    failed = False
+    checkpoints: asyncio.Queue[None] = asyncio.Queue()
+    resume = asyncio.Event()
+
+    def interrupt_database(
+        _connection: object, _cursor: object, statement: str, _parameters: object, _context: object, _executemany: bool
+    ) -> None:
+        """Fail one actual SQL operation before the database executes it."""
+        nonlocal failed
+        target = "INSERT INTO invoices" if failure == "capture" else "SELECT organizations.id"
+        if not failed and statement.startswith(target):
+            failed = True
+            raise RuntimeError("private database parameters")
+
+    async def request(_self: stripe.HTTPXClient, *_args: object, **_kwargs: object) -> tuple[bytes, int, dict[str, str]]:
+        """Keep captured invoices pending while replacing only external Stripe HTTP."""
+        raise RuntimeError("private provider credentials")
+
+    async def sleep(_delay: float) -> None:
+        """Expose completed polling cycles without wall-clock delays."""
+        await checkpoints.put(None)
+        await resume.wait()
+        resume.clear()
+
+    event.listen(engine.sync_engine, "before_cursor_execute", interrupt_database)
+    monkeypatch.setattr(stripe.HTTPXClient, "request_async", request)
+    monkeypatch.setattr(invoices, "asyncio", SimpleNamespace(sleep=sleep))
+
+    # Act
+    task = asyncio.create_task(invoices.run())
+    try:
+        await asyncio.wait_for(checkpoints.get(), timeout=5)
+
+        # Assert
+        assert failed
+        async with session_scope() as session:
+            result = await session.scalars(select(Invoice))
+            captured = result.all()
+            assert len(captured) == (1 if failure == "capture" else 0)
+            result = await session.scalars(select(Organization).where(col(Organization.id).in_([first.id, second.id])))
+            organizations = result.all()
+            assert sum(organization.invoice_due_at == period_end for organization in organizations) == (1 if failure == "capture" else 2)
+
+        # Act
+        resume.set()
+        await asyncio.wait_for(checkpoints.get(), timeout=5)
+
+        # Assert
+        async with session_scope() as session:
+            result = await session.scalars(select(Invoice))
+            captured = result.all()
+            assert {invoice.organization_id for invoice in captured} == {first.id, second.id}
+            assert len(captured) == 2
+            assert all(invoice.period_end == period_end and invoice.issued_at is None for invoice in captured)
+            result = await session.scalars(select(Organization).where(col(Organization.id).in_([first.id, second.id])))
+            organizations = result.all()
+            assert all(organization.invoice_due_at == invoices.dates.next_month(period_end) for organization in organizations)
+    finally:
+        task.cancel()
+        try:
+            with contextlib.suppress(asyncio.CancelledError):
+                await asyncio.wait_for(task, timeout=5)
+        finally:
+            event.remove(engine.sync_engine, "before_cursor_execute", interrupt_database)

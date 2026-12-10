@@ -59,6 +59,61 @@ async def snapshot(organization_id: UUID, period_end: datetime) -> None:
         await session.commit()
 
 
+def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]], int]:
+    """Calculate frozen resource charges and the historical free-tier discount."""
+    discount = 0
+    if invoice.pricing_version == 1:
+        resources = (
+            ("users", "Users", invoice.users, pricing.FREE_USERS, Decimal(pricing.USER_MONTHLY_PRICE)),
+            ("database", "Database (MiB)", invoice.database_bytes, pricing.FREE_DATABASE_BYTES, pricing.DATABASE_MIB_MONTHLY_PRICE),
+            ("storage", "File storage (MiB)", invoice.storage_bytes, pricing.FREE_STORAGE_BYTES, pricing.STORAGE_MIB_MONTHLY_PRICE),
+        )
+        items: list[tuple[str, str, int, Decimal, int]] = []
+        for resource, description, used, included, unit_price in resources:
+            quantity = storage_quantity(used) if resource != "users" else used
+            excess = max(0, used - included)
+            billable = storage_quantity(excess) if resource != "users" else excess
+            gross = int((quantity * unit_price).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+            net = int((billable * unit_price).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+            discount += gross - net
+            items.append((resource, description, quantity, unit_price, gross))
+        return items, discount
+
+    if invoice.pricing_version not in {2, 3}:
+        raise HTTPException(status_code=409, detail="Invoice pricing version requires administrator review")
+    byte_unit = pricing.GB_BYTES if invoice.pricing_version == 2 else pricing.GIB_BYTES
+    unit_name = "GB" if invoice.pricing_version == 2 else "GiB"
+    cpu_amount, ram_amount, storage_amount = pricing.allocation_amounts(
+        invoice.cpu_millicores, invoice.ram_bytes, invoice.storage_bytes, byte_unit=byte_unit
+    )
+    return [
+        (
+            "cpu",
+            f"CPU: {Decimal(invoice.cpu_millicores) / 1000:f} vCPU × CHF {pricing.CPU_MONTHLY_PRICE / 100:f}/vCPU",
+            1,
+            cpu_amount,
+            int(cpu_amount),
+        ),
+        (
+            "ram",
+            (f"RAM: {Decimal(invoice.ram_bytes) / byte_unit:f} {unit_name} × CHF {pricing.RAM_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"),
+            1,
+            ram_amount,
+            int(ram_amount),
+        ),
+        (
+            "storage",
+            (
+                f"Storage: {Decimal(invoice.storage_bytes) / byte_unit:f} {unit_name} "
+                f"× CHF {pricing.STORAGE_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"
+            ),
+            1,
+            storage_amount,
+            int(storage_amount),
+        ),
+    ], discount
+
+
 async def issue(session: AsyncSession, invoice_id: UUID) -> None:
     """Create one itemized Stripe invoice and delegate collection and payment retries to Stripe."""
     # A no-op write serializes invoice issuance on SQLite as well as production databases.
@@ -109,68 +164,10 @@ async def issue(session: AsyncSession, invoice_id: UUID) -> None:
         if remote.status == "draft":
             items = await connection.v1.invoice_items.list_async({"invoice": remote.id, "limit": 100})
             existing_items = [item async for item in items.auto_paging_iter()]
-            discount = 0
-
-            # Historical pending invoices retain their original quantities, allowances, and recovery keys.
-            if invoice.pricing_version == 1:
-                resources = (
-                    ("users", "Users", invoice.users, pricing.FREE_USERS, Decimal(pricing.USER_MONTHLY_PRICE)),
-                    ("database", "Database (MiB)", invoice.database_bytes, pricing.FREE_DATABASE_BYTES, pricing.DATABASE_MIB_MONTHLY_PRICE),
-                    ("storage", "File storage (MiB)", invoice.storage_bytes, pricing.FREE_STORAGE_BYTES, pricing.STORAGE_MIB_MONTHLY_PRICE),
-                )
-
-                # Preserve historical MiB ceilings and independently rounded gross and net amounts.
-                charges: list[tuple[str, str, int, Decimal, int]] = []
-                for resource, description, used, included, unit_price in resources:
-                    quantity = storage_quantity(used) if resource != "users" else used
-                    excess = max(0, used - included)
-                    billable = storage_quantity(excess) if resource != "users" else excess
-                    gross = int((quantity * unit_price).quantize(Decimal(1), rounding=ROUND_HALF_UP))
-                    net = int((billable * unit_price).quantize(Decimal(1), rounding=ROUND_HALF_UP))
-                    discount += gross - net
-                    charges.append((resource, description, quantity, unit_price, gross))
-
-            # Paid allocation invoices charge totals without free allowances or double-counting database allocations.
-            elif invoice.pricing_version in {2, 3}:
-                byte_unit = pricing.GB_BYTES if invoice.pricing_version == 2 else pricing.GIB_BYTES
-                unit_name = "GB" if invoice.pricing_version == 2 else "GiB"
-                cpu_amount, ram_amount, storage_amount = pricing.allocation_amounts(
-                    invoice.cpu_millicores, invoice.ram_bytes, invoice.storage_bytes, byte_unit=byte_unit
-                )
-                charges = [
-                    (
-                        "cpu",
-                        f"CPU: {Decimal(invoice.cpu_millicores) / 1000:f} vCPU × CHF {pricing.CPU_MONTHLY_PRICE / 100:f}/vCPU",
-                        1,
-                        cpu_amount,
-                        int(cpu_amount),
-                    ),
-                    (
-                        "ram",
-                        (
-                            f"RAM: {Decimal(invoice.ram_bytes) / byte_unit:f} {unit_name} "
-                            f"× CHF {pricing.RAM_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"
-                        ),
-                        1,
-                        ram_amount,
-                        int(ram_amount),
-                    ),
-                    (
-                        "storage",
-                        (
-                            f"Storage: {Decimal(invoice.storage_bytes) / byte_unit:f} {unit_name} "
-                            f"× CHF {pricing.STORAGE_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"
-                        ),
-                        1,
-                        storage_amount,
-                        int(storage_amount),
-                    ),
-                ]
-            else:
-                raise HTTPException(status_code=409, detail="Invoice pricing version requires administrator review")
+            resource_charges, discount = charges(invoice)
 
             # Issue and recover concrete resource charges identically for every pricing version.
-            for resource, description, quantity, unit_price, gross in charges:
+            for resource, description, quantity, unit_price, gross in resource_charges:
                 # Recover each resource line independently to avoid duplicate charges.
                 matched = [item for item in existing_items if (item.to_dict().get("metadata") or {}).get("resource") == resource]
 
@@ -249,7 +246,7 @@ async def issue(session: AsyncSession, invoice_id: UUID) -> None:
 
             # Reject unexpected edits that change the calculated invoice total.
             remote = await connection.v1.invoices.retrieve_async(remote.id)
-            total = sum(charge[4] for charge in charges) - discount
+            total = sum(charge[4] for charge in resource_charges) - discount
             if remote.total != total:
                 raise HTTPException(status_code=409, detail="Stripe invoice total does not match measured usage")
             await connection.v1.invoices.finalize_invoice_async(
