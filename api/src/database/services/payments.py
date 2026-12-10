@@ -26,18 +26,8 @@ async def save_card(organization: Organization, hosted: stripe.checkout.Session,
 
     # Verify the completed setup intent before retaining its payment method.
     intent = await connection.v1.setup_intents.retrieve_async(hosted.setup_intent)
-    await save_setup_intent(organization, intent, connection)
-
-
-async def save_setup_intent(organization: Organization, intent: stripe.SetupIntent, connection: stripe.StripeClient) -> None:
-    """Apply a completed card setup to its Organization's billing authorization."""
     # Only a successful setup for this customer authorizes future invoice payments.
-    if (
-        organization.stripe_customer_id is None
-        or intent.status != "succeeded"
-        or intent.customer != organization.stripe_customer_id
-        or not isinstance(intent.payment_method, str)
-    ):
+    if intent.status != "succeeded" or intent.customer != organization.stripe_customer_id or not isinstance(intent.payment_method, str):
         raise HTTPException(status_code=409, detail="Card registration is not complete")
 
     # Stripe retains payment details; the local reference permits usage beyond the free allowance.

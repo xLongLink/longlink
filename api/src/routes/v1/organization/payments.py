@@ -120,9 +120,11 @@ async def get_invoice_pdf(invoice_id: str, session: auth.Session, membership: au
         # Fetch the provider PDF within bounded network and response-size limits.
         async with (
             asyncio.timeout(30),
-            httpx2.AsyncClient(timeout=15, trust_env=False, follow_redirects=True) as client,
+            httpx2.AsyncClient(timeout=15, trust_env=False, follow_redirects=False) as client,
             client.stream("GET", url) as response,
         ):
+            if response.is_redirect:
+                raise HTTPException(status_code=502, detail="Invoice PDF unavailable")
             response.raise_for_status()
 
             # Enforce the PDF size ceiling while reading the provider response.
