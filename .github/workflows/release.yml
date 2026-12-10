@@ -209,6 +209,13 @@ jobs:
               working-directory: ext/claude
               run: zip -r "$GITHUB_WORKSPACE/longlink-claude-${GITHUB_REF_NAME}.zip" .
 
+            - name: Package Gemini CLI extension
+              working-directory: ext/gemini
+              run: |
+                  jq --arg version "${GITHUB_REF_NAME#v}" '.version = $version' gemini-extension.json > gemini-extension.json.tmp
+                  mv gemini-extension.json.tmp gemini-extension.json
+                  zip -r "$GITHUB_WORKSPACE/longlink-gemini-${GITHUB_REF_NAME}.zip" .
+
             - name: Create GitHub release
               uses: softprops/action-gh-release@v3.0.5
               with:
