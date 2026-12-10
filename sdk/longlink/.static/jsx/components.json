@@ -2512,7 +2512,7 @@
             "name": "Table",
             "category": "Display",
             "introduction": "Displays semantic tables with fixed styling, optional text wrapping, and cell alignment.",
-            "guidance": "Compose TableHeader (thead), TableBody (tbody), and TableFooter (tfoot) with TableRow (tr) children. Use TableHead (th) for headers, TableCell (td) for data, and TableCaption (caption) for the table description. Each part accepts its native HTML attributes, events, and ref, excluding styling overrides and dangerouslySetInnerHTML. Set scope on header cells and colSpan or rowSpan for spanning cells. Use ReUI DataGrid for sorting, selection, and pagination. If rows have leading icons, prefer size=\"md\" and tile=\"outline\". See Icon for an example.",
+            "guidance": "Compose TableHeader (thead), TableBody (tbody), and TableFooter (tfoot) with TableRow (tr) children. Use TableHead (th) for headers, TableCell (td) for data, and TableCaption (caption) for the table description. Each part accepts its native HTML attributes, events, and ref, excluding styling overrides and dangerouslySetInnerHTML. Set scope on header cells and colSpan or rowSpan for spanning cells. Prefer Stack gap={0} with a primary Text title and Text size=\"sm\" tone=\"muted\" grouping secondary details. Keep further detail in dialogs, not a third line. Avoid filler; numeric values and actions can stay single-line. Use ReUI DataGrid for sorting, selection, and pagination. If rows have leading icons, prefer size=\"md\" and tile=\"outline\". See Icon for an example.",
             "properties": [
                 {
                     "name": "children",
@@ -2789,7 +2789,7 @@
                 "Memoize derived data and columns, use stable domain row IDs, and apply filtering and sorting before client pagination.",
                 "Start with 10 rows and offer 10/25/50 through DataGridPagination in a Frame padding=\"none\" footer. Keep headings and filters outside the Frame.",
                 "Reset pagination when filters change and reset or clamp invalid pages when data changes. Show the filtered count using the built-in accessible pagination controls.",
-                "Preserve two-line cells, links, and dialogs. Keep numeric accessor values numeric, with headers, values, and trailing actions right-aligned.",
+                "Prefer two-line items: a Text title and muted subtitle in Stack gap={0}. Group secondary details; keep further detail in dialogs. Avoid filler and preserve links. Numeric values and actions can stay single-line. Keep numeric accessor values numeric, with headers, values, and trailing actions right-aligned.",
                 "When loading all records is unsuitable, fetch one page and use manualPagination with rowCount; filter and sort on the server with manualFiltering and manualSorting.",
                 "If rows have leading icons, prefer size=\"md\" and tile=\"outline\". See Icon for an example.",
                 "Use Empty with a title and optional description and actions when there are no matching records."
