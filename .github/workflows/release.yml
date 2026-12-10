@@ -209,6 +209,10 @@ jobs:
               working-directory: ext/claude
               run: zip -r "$GITHUB_WORKSPACE/longlink-claude-${GITHUB_REF_NAME}.zip" .
 
+            - name: Package Cursor plugin
+              working-directory: ext/cursor
+              run: zip -r "$GITHUB_WORKSPACE/longlink-cursor-${GITHUB_REF_NAME}.zip" .
+
             - name: Create GitHub release
               uses: softprops/action-gh-release@v3.0.5
               with:

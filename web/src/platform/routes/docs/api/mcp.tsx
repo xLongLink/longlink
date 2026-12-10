@@ -8,6 +8,7 @@ const article = {
     toc: [
         { id: 'mcp', label: 'MCP', level: 1 },
         { id: 'claude', label: 'Claude', level: 2 },
+        { id: 'cursor', label: 'Cursor', level: 2 },
         { id: 'claude-review', label: 'Claude directory submission', level: 2 }
     ],
     lastUpdated: '2026-12-10',
@@ -51,9 +52,10 @@ export default function Mcp() {
                 <p>
                     Each provider has a self-contained plugin folder under <code>ext/</code>. From the provider&apos;s
                     folder, run <code>zip -r ../../longlink-openai.zip .</code> for OpenAI or{' '}
-                    <code>zip -r ../../longlink-claude.zip .</code> for Claude. Include hidden files and keep the
-                    folder&apos;s contents at the ZIP root. GitHub releases create and attach both ZIPs automatically.
-                    OpenAI and Claude use the same authenticated MCP endpoint, with separate package formats. Client
+                    <code>zip -r ../../longlink-claude.zip .</code> for Claude, or{' '}
+                    <code>zip -r ../../longlink-cursor.zip .</code> for Cursor. Include hidden files and keep the
+                    folder&apos;s contents at the ZIP root. GitHub releases create and attach these ZIPs automatically.
+                    All three use the same authenticated MCP endpoint, with separate package formats. Client
                     compatibility and marketplace approval are separate from package installation. Microsoft 365&apos;s
                     read-only connector requires a separate search/fetch integration.
                 </p>
@@ -66,11 +68,14 @@ export default function Mcp() {
                     public Dynamic Client Registration and S256 PKCE. Complete LongLink sign-in and choose your
                     organization and Solutions. Team and Enterprise users may need an owner to add the connector first.
                 </p>
-                <p>In Claude Code, add the repository&apos;s marketplace and install the plugin:</p>
+                <p>
+                    In Claude Code, download <code>longlink-claude-&lt;tag&gt;.zip</code> from a GitHub release, then
+                    extract it and load the plugin:
+                </p>
                 <CodeBlock
                     language="bash"
-                    code={`claude plugin marketplace add xLongLink/longlink
-claude plugin install longlink@longlink`}
+                    code={`unzip "longlink-claude-<tag>.zip" -d longlink-claude
+claude --plugin-dir ./longlink-claude`}
                 >
                     <CodeBlockCopyButton />
                 </CodeBlock>
@@ -99,16 +104,53 @@ claude plugin install longlink@longlink`}
                     Claude plan&apos;s data handling before connecting. Access expires after 30 days without refresh
                     tokens; reconnect then, or disconnect earlier in Account Settings → Connected apps.
                 </p>
+                <h2 className="font-semibold tracking-tight text-2xl" id="cursor">
+                    Cursor
+                </h2>
+                <p>
+                    Download <code>longlink-cursor-&lt;tag&gt;.zip</code> from a GitHub release and extract its contents
+                    into <code>~/.cursor/plugins/local/longlink/</code>. Keep <code>.cursor-plugin/plugin.json</code>,{' '}
+                    <code>mcp.json</code>, and <code>assets/</code> inside that folder. For a checkout, copy{' '}
+                    <code>ext/cursor/</code> there instead. Reload Cursor and enable the LongLink MCP server in its
+                    plugin and MCP settings. Enterprise administrators may need to allow local plugin imports.
+                </p>
+                <p>
+                    Alternatively, merge the server entry from <code>ext/cursor/mcp.json</code> into your existing{' '}
+                    <code>.cursor/mcp.json</code> for one project or <code>~/.cursor/mcp.json</code> for your account.
+                    Preserve other server entries and use either the plugin or manual configuration, not both. For
+                    self-hosting, replace the URL in your copy with <code>https://your-longlink-host/api/v1/mcp</code>.
+                </p>
+                <p>
+                    Connect the server and complete LongLink OAuth sign-in, choosing your organization and authorized
+                    Solutions. Cursor supports public client registration and PKCE; no static client ID, secret,
+                    authorization header, or private Solution endpoint belongs in this package. Reconnect when the
+                    30-day access expires. Ask Cursor to list tools for a selected Solution, then request a read
+                    operation with sample data. Review tool arguments before approving any write.
+                </p>
+                <p>
+                    The plugin runs no local commands and adds no skills or rules. Tool descriptions, arguments, and
+                    results may contain business or personal data: Cursor receives tool descriptions and results, while
+                    LongLink routes calls to the authorized Solution. Review your Cursor plan&apos;s data handling and
+                    the Solution&apos;s behavior. Revoke access in LongLink&apos;s Connected apps. Listing resources are
+                    the <a href="https://www.longlink.dev/privacy">privacy policy</a>,{' '}
+                    <a href="https://www.longlink.dev/terms">terms</a>,{' '}
+                    <a href="https://github.com/xLongLink/longlink/issues">support page</a>, and{' '}
+                    <code>ext/cursor/assets/logo.svg</code>.
+                </p>
+                <p>
+                    Cursor&apos;s <a href="https://cursor.com/docs/reference/plugins">plugin reference</a> defines the
+                    package format. A release ZIP is not a marketplace listing; submission, provider review, and live
+                    authenticated client verification are separate from package delivery.
+                </p>
                 <h2 className="font-semibold tracking-tight text-2xl" id="claude-review">
                     Claude directory submission
                 </h2>
                 <p>
-                    A repository marketplace is not an approved Anthropic directory listing. Submit the shared remote
-                    server as an MCP connector at{' '}
-                    <a href="https://claude.ai/directory/manage">Anthropic&apos;s developer portal</a>, using the
-                    universal URL <code>https://www.longlink.dev/api/v1/mcp</code>, required OAuth sign-in, and Dynamic
-                    Client Registration. Self-hosted installations use custom connectors; do not publish private
-                    endpoints or credentials. Submission requires a paid Claude plan and an eligible role.
+                    A release ZIP is not an approved Anthropic directory listing. Submit the shared remote server as an
+                    MCP connector at <a href="https://claude.ai/directory/manage">Anthropic&apos;s developer portal</a>,
+                    using the universal URL <code>https://www.longlink.dev/api/v1/mcp</code>, required OAuth sign-in,
+                    and Dynamic Client Registration. Self-hosted installations use custom connectors; do not publish
+                    private endpoints or credentials. Submission requires a paid Claude plan and an eligible role.
                 </p>
                 <p>
                     Use the name LongLink and describe it as tools from authorized LongLink Solutions. Listing materials
@@ -129,15 +171,14 @@ claude plugin install longlink@longlink`}
                     Share test access only through Anthropic&apos;s requested private channel.
                 </p>
                 <p>
-                    Directory submission and authenticated client verification remain pending in{' '}
+                    Directory submission and authenticated client verification are outside the ZIP delivery scope of{' '}
                     <a href="https://github.com/xLongLink/longlink/issues/1981">#1981</a>. On December 10, 2026, the
                     publishing account&apos;s portal blocked submission with “Directory submissions need a paid plan.”
                     Continue with an eligible account, published source, and reviewer sample data; record the submission
-                    URL and feedback in that issue. The Claude Code plugin can be distributed through this
-                    repository&apos;s marketplace without directory approval. For a separate plugin-bundle submission,
-                    select <code>xLongLink/longlink</code>, plugin path <code>ext/claude</code>, and branch{' '}
-                    <code>main</code>. Include setup and data disclosures in the listing README and run the
-                    portal&apos;s additional validation before submitting.
+                    URL and feedback separately. The Claude Code plugin can be distributed as a ZIP without directory
+                    approval. For a separate plugin-bundle submission, select <code>xLongLink/longlink</code>, plugin
+                    path <code>ext/claude</code>, and branch <code>main</code>. Include setup and data disclosures in
+                    the listing README and run the portal&apos;s additional validation before submitting.
                 </p>
                 <p>
                     A public endpoint check on December 10, 2026 also returned HTTP 404 for <code>/api/v1/mcp</code> and

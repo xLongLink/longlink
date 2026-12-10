@@ -1,6 +1,0 @@
-{
-    "name": "longlink",
-    "owner": { "name": "LongLink", "url": "https://www.longlink.dev" },
-    "description": "Connect authorized LongLink Solutions to Claude.",
-    "plugins": [{ "name": "longlink", "source": "./ext/claude" }]
-}
