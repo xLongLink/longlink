@@ -9,7 +9,7 @@ import { it, expect, vi } from 'vite-plus/test';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/lib/view-capabilities';
-import { Controller, Form, useForm } from '@/components/longlink';
+import { Controller, useForm } from '@/components/longlink';
 
 const AttachmentForm = compileView(`
 const schema = z.object({
@@ -134,7 +134,7 @@ it('validates a compiled form, retains the file and draft on failure, and closes
     );
 });
 
-it('submits a controlled field through a public View form', async () => {
+it('submits a controlled field through a native View form', async () => {
     // Arrange
     const request = vi.fn().mockResolvedValue(null);
     const user = userEvent.setup();
@@ -142,14 +142,14 @@ it('submits a controlled field through a public View form', async () => {
     function Example() {
         const form = useForm('/api/tasks', { defaultValues: { title: 'Write release notes' } });
         return (
-            <Form aria-label="Task" noValidate onSubmit={form.onSubmit}>
+            <form aria-label="Task" noValidate onSubmit={form.onSubmit}>
                 <Controller
                     control={form.control}
                     name="title"
                     render={({ field }) => <input aria-label="Title" {...field} />}
                 />
                 <button type="submit">Save</button>
-            </Form>
+            </form>
         );
     }
 

@@ -1,7 +1,8 @@
 import { cn } from 'cn';
+import type { PublicProps } from '../props';
 import type { ComponentProps } from 'react';
 
-function Table({ wrap = false, ...props }: Omit<ComponentProps<'table'>, 'className' | 'style'> & { wrap?: boolean }) {
+function Table({ wrap = false, ...props }: PublicProps<ComponentProps<'table'>> & { wrap?: boolean }) {
     return (
         <div data-slot="table-container" className="relative w-full overflow-x-auto">
             <table
@@ -14,15 +15,15 @@ function Table({ wrap = false, ...props }: Omit<ComponentProps<'table'>, 'classN
     );
 }
 
-function TableHeader(props: Omit<ComponentProps<'thead'>, 'className' | 'style'>) {
+function TableHeader(props: PublicProps<ComponentProps<'thead'>>) {
     return <thead data-slot="table-header" className="[&_tr]:border-b" {...props} />;
 }
 
-function TableBody(props: Omit<ComponentProps<'tbody'>, 'className' | 'style'>) {
+function TableBody(props: PublicProps<ComponentProps<'tbody'>>) {
     return <tbody data-slot="table-body" className="[&_tr:last-child]:border-0" {...props} />;
 }
 
-function TableFooter(props: Omit<ComponentProps<'tfoot'>, 'className' | 'style'>) {
+function TableFooter(props: PublicProps<ComponentProps<'tfoot'>>) {
     return (
         <tfoot
             data-slot="table-footer"
@@ -32,7 +33,7 @@ function TableFooter(props: Omit<ComponentProps<'tfoot'>, 'className' | 'style'>
     );
 }
 
-function TableRow(props: Omit<ComponentProps<'tr'>, 'className' | 'style'>) {
+function TableRow(props: PublicProps<ComponentProps<'tr'>>) {
     return (
         <tr
             data-slot="table-row"
@@ -45,7 +46,7 @@ function TableRow(props: Omit<ComponentProps<'tr'>, 'className' | 'style'>) {
 function TableHead({
     align = 'start',
     ...props
-}: Omit<ComponentProps<'th'>, 'align' | 'className' | 'style'> & { align?: 'start' | 'center' | 'end' }) {
+}: Omit<PublicProps<ComponentProps<'th'>>, 'align'> & { align?: 'start' | 'center' | 'end' }) {
     return (
         <th
             data-slot="table-head"
@@ -61,7 +62,7 @@ function TableHead({
 function TableCell({
     align = 'start',
     ...props
-}: Omit<ComponentProps<'td'>, 'align' | 'className' | 'style'> & { align?: 'start' | 'center' | 'end' }) {
+}: Omit<PublicProps<ComponentProps<'td'>>, 'align'> & { align?: 'start' | 'center' | 'end' }) {
     return (
         <td
             data-slot="table-cell"
@@ -74,7 +75,7 @@ function TableCell({
     );
 }
 
-function TableCaption(props: Omit<ComponentProps<'caption'>, 'className' | 'style'>) {
+function TableCaption(props: PublicProps<ComponentProps<'caption'>>) {
     return <caption data-slot="table-caption" className="mt-4 text-sm text-muted-foreground" {...props} />;
 }
 

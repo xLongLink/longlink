@@ -269,7 +269,9 @@ export function JsxView({
                         }
 
                         return text;
-                    })();
+                    })().finally(() => {
+                        modules.delete(path);
+                    });
                     modules.set(path, source);
                 }
 

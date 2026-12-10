@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import type { PublicProps } from '../props';
 import * as menu from '@/components/shadcn/dropdown-menu';
 
 export {
@@ -8,8 +9,8 @@ export {
 } from '@/components/shadcn/dropdown-menu';
 
 function fixedStyles<Props extends object>(Component: ComponentType<Props>) {
-    return function DropdownPart(props: Props) {
-        return <Component {...props} className={undefined} style={undefined} />;
+    return function DropdownPart(props: PublicProps<Props>) {
+        return <Component {...(props as unknown as Props)} className={undefined} style={undefined} />;
     };
 }
 

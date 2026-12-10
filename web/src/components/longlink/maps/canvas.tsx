@@ -1,31 +1,8 @@
 import { ViewMap } from './map';
+import type { ReactNode } from 'react';
 import { coordinateError } from './data';
 import type { MapOptions } from './types';
 import * as mapcn from '@/components/mapcn/map';
-import { useEffect, type ReactNode } from 'react';
-import { useErrorBoundary } from 'react-error-boundary';
-
-/** Reports asynchronous map resource failures inside the map region. */
-function MapStatus() {
-    const { map, isLoaded } = mapcn.useMap();
-    const { showBoundary } = useErrorBoundary();
-
-    // MapLibre reports tile and style failures through events rather than React errors.
-    useEffect(() => {
-        if (!map) return;
-        const fail = () => showBoundary(new Error('Map resources could not be loaded.'));
-        map.on('error', fail);
-        return () => {
-            map.off('error', fail);
-        };
-    }, [map, showBoundary]);
-
-    return isLoaded ? null : (
-        <span role="status" className="sr-only">
-            Loading map
-        </span>
-    );
-}
 
 /** Owns map sizing, provider policy, accessible naming, and region-local recovery. */
 export function MapCanvas({
@@ -79,7 +56,6 @@ export function MapCanvas({
                     onViewportChange={onViewportChange}
                     transformRequest={(url) => ({ url, credentials: 'same-origin' })}
                 >
-                    <MapStatus />
                     {controls && interactive && (
                         <mapcn.MapControls {...(typeof controls === 'object' ? controls : {})} />
                     )}

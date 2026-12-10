@@ -35,6 +35,7 @@ it('loads chart and composed map families independently without hiding siblings 
                 useImperativeHandle(mapRef, () => map);
                 return <MapContext value={true}>{children}</MapContext>;
             },
+            useMap: () => ({ map: null, isLoaded: useContext(MapContext) }),
             MapControls: () => <span>{useContext(MapContext) ? 'Map controls' : 'Missing context'}</span>,
             MapGeoJSON: () => <span>{useContext(MapContext) ? 'Map geography' : 'Missing context'}</span>
         };
