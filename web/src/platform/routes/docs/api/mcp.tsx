@@ -9,6 +9,7 @@ const article = {
         { id: 'mcp', label: 'MCP', level: 1 },
         { id: 'claude', label: 'Claude', level: 2 },
         { id: 'cursor', label: 'Cursor', level: 2 },
+        { id: 'kimi', label: 'Kimi Code', level: 2 },
         { id: 'claude-review', label: 'Claude directory submission', level: 2 }
     ],
     lastUpdated: '2026-12-10',
@@ -53,9 +54,10 @@ export default function Mcp() {
                     Each provider has a self-contained plugin folder under <code>ext/</code>. From the provider&apos;s
                     folder, run <code>zip -r ../../longlink-openai.zip .</code> for OpenAI or{' '}
                     <code>zip -r ../../longlink-claude.zip .</code> for Claude, or{' '}
-                    <code>zip -r ../../longlink-cursor.zip .</code> for Cursor. Include hidden files and keep the
+                    <code>zip -r ../../longlink-cursor.zip .</code> for Cursor, or{' '}
+                    <code>zip -r ../../longlink-kimi.zip .</code> for Kimi Code. Include hidden files and keep the
                     folder&apos;s contents at the ZIP root. GitHub releases create and attach these ZIPs automatically.
-                    All three use the same authenticated MCP endpoint, with separate package formats. Client
+                    These clients use the same authenticated MCP endpoint, with separate package formats. Client
                     compatibility and marketplace approval are separate from package installation. Microsoft 365&apos;s
                     read-only connector requires a separate search/fetch integration.
                 </p>
@@ -141,6 +143,49 @@ claude --plugin-dir ./longlink-claude`}
                     Cursor&apos;s <a href="https://cursor.com/docs/reference/plugins">plugin reference</a> defines the
                     package format. A release ZIP is not a marketplace listing; submission, provider review, and live
                     authenticated client verification are separate from package delivery.
+                </p>
+                <h2 className="font-semibold tracking-tight text-2xl" id="kimi">
+                    Kimi Code
+                </h2>
+                <p>
+                    Download <code>longlink-kimi-&lt;tag&gt;.zip</code> from a GitHub release and extract it into a
+                    folder containing <code>kimi.plugin.json</code>. In a current Kimi Code CLI session, install that
+                    folder with <code>/plugins install /absolute/path/to/longlink-kimi</code>, then run{' '}
+                    <code>/reload</code>. For a checkout, use the absolute path to <code>ext/kimi</code>. The release
+                    ZIP&apos;s plugin version matches the LongLink release tag.
+                </p>
+                <p>
+                    Run <code>/plugins info longlink</code> to inspect the plugin and <code>/mcp</code> to check its
+                    server. Its runtime name is <code>plugin-longlink:longlink</code>. Use{' '}
+                    <code>/mcp-config login plugin-longlink:longlink</code> to authorize in your browser, then choose
+                    your LongLink organization and authorized Solutions. Kimi Code supports MCP OAuth; this package
+                    contains no tokens, static authorization headers, client secrets, or private Solution URLs. This
+                    targets Kimi Code plugins, not the consumer Kimi website or the retired Python CLI.
+                </p>
+                <p>
+                    For self-hosting, replace <code>mcpServers.longlink.url</code> in your copy of{' '}
+                    <code>kimi.plugin.json</code> with <code>https://your-longlink-host/api/v1/mcp</code> before
+                    installing. Kimi Code copies local plugins to its managed directory: reinstall your source folder
+                    after changes, then reload. Do not also configure the same server manually in{' '}
+                    <code>~/.kimi-code/mcp.json</code> or project settings.
+                </p>
+                <p>
+                    Ask Kimi Code to list tools from a selected Solution and read sample records. Review arguments
+                    before approving writes; avoid broad auto-approval rules. The plugin adds no skills, commands,
+                    hooks, local processes, or system-prompt instructions. Kimi receives tool descriptions and results,
+                    which may contain personal or business data; LongLink sends arguments to the authorized Solution.
+                    Review your Kimi plan&apos;s data handling and the Solution&apos;s behavior before connecting.
+                    Reconnect after the 30-day access expires; LongLink does not issue refresh tokens.
+                </p>
+                <p>
+                    Disable with <code>/plugins disable longlink</code> or remove with{' '}
+                    <code>/plugins remove longlink</code>, then reload. Revoke authorization separately in
+                    LongLink&apos;s Connected apps. See Kimi Code&apos;s{' '}
+                    <a href="https://moonshotai.github.io/kimi-code/en/customization/plugins.html">plugin reference</a>,
+                    the <a href="https://www.longlink.dev/privacy">privacy policy</a>,{' '}
+                    <a href="https://www.longlink.dev/terms">terms</a>, and{' '}
+                    <a href="https://github.com/xLongLink/longlink/issues">support page</a>. ZIP distribution does not
+                    imply marketplace listing or verified authenticated client compatibility.
                 </p>
                 <h2 className="font-semibold tracking-tight text-2xl" id="claude-review">
                     Claude directory submission

@@ -213,6 +213,13 @@ jobs:
               working-directory: ext/cursor
               run: zip -r "$GITHUB_WORKSPACE/longlink-cursor-${GITHUB_REF_NAME}.zip" .
 
+            - name: Package Kimi Code plugin
+              working-directory: ext/kimi
+              run: |
+                  jq --arg version "${GITHUB_REF_NAME#v}" '.version = $version' kimi.plugin.json > kimi.plugin.json.tmp
+                  mv kimi.plugin.json.tmp kimi.plugin.json
+                  zip -r "$GITHUB_WORKSPACE/longlink-kimi-${GITHUB_REF_NAME}.zip" .
+
             - name: Create GitHub release
               uses: softprops/action-gh-release@v3.0.5
               with:
