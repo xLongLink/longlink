@@ -98,7 +98,12 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
     const styles = '';
     const module = 'export const value = "Solution-owned";';
     const digest = createHash('sha256').update(module).digest('hex');
-    const modules = { 'entry.js': digest, 'stale.js': digest };
+    const modules = {
+        'entry.js': digest,
+        'stale.js': digest,
+        ...Object.fromEntries(Array.from({ length: 128 }, (_, index) => [`module-${index}.js`, digest]))
+    };
+    const cachedModules = new Map<string, string>();
     const version = 'a'.repeat(64);
     const fetched: string[] = [];
     const reportError = vi.fn();
@@ -115,8 +120,14 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
     const load = vi.spyOn(host, 'load').mockImplementation(async (url) => {
         fetched.push(new URL(url).pathname);
 
-        if (url.includes('/views/entry.js?')) return new Response(module);
-        if (url.includes('/views/stale.js?')) return new Response('export const value = "wrong deployment";');
+        if (url.includes('/views/entry.js?') || /\/views\/module-\d+\.js\?/.test(url)) return new Response(module);
+        if (url.includes('/views/stale.js?')) {
+            return new Response(
+                fetched.filter((path) => path === '/proxy/views/stale.js').length === 1
+                    ? 'export const value = "wrong deployment";'
+                    : module
+            );
+        }
         throw new Error('Unexpected asset request');
     });
 
@@ -129,7 +140,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     requestBaseUrl="/proxy/"
                     navigationBaseUrl="/"
                     runtime={{ version, modules }}
-                    kernel={{ script, styles, modules: new Map() }}
+                    kernel={{ script, styles, modules: cachedModules }}
                 />
                 <Location />
             </ApiErrorContext>,
@@ -186,6 +197,26 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     }
 
                     expect(fetched).toEqual(['/proxy/views/entry.js', '/proxy/views/stale.js']);
+
+                    // Act: retry failed integrity, then fill the bounded cache and revisit an evicted module.
+                    const paths = [
+                        'stale.js',
+                        'entry.js',
+                        ...Array.from({ length: 128 }, (_, index) => `module-${index}.js`)
+                    ];
+                    for (const [index, path] of [...paths, 'entry.js'].entries()) {
+                        const id = index + 3;
+                        const reply = new Promise<unknown>((resolve) => {
+                            assets.once('message', resolve);
+                        });
+                        assets.postMessage({ id, path });
+                        await expect(reply).resolves.toEqual({ id, source: module });
+                    }
+
+                    // Assert
+                    expect(cachedModules.size).toBe(128);
+                    expect(fetched.filter((path) => path === '/proxy/views/entry.js')).toHaveLength(2);
+                    expect(fetched.filter((path) => path === '/proxy/views/stale.js')).toHaveLength(2);
 
                     const commands: unknown = ports[0];
                     if (!(commands instanceof workers.MessagePort)) throw new Error('Expected command transport');

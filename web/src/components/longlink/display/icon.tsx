@@ -38,15 +38,12 @@ export function Icon({
     size = 'md',
     tile,
     tone,
-    variant,
     ...props
 }: Omit<ComponentProps<'svg'>, 'size' | 'className'> & {
     icon: IconName;
     size?: 'sm' | 'md' | 'lg';
     tile?: NonNullable<ComponentProps<typeof IconTile>['variant']>;
-    tone?: 'default' | 'muted' | 'warning' | 'success' | 'destructive';
-    /** @deprecated Use tone for color and tile for visual treatment. */
-    variant?: Exclude<keyof typeof iconColors, 'default' | 'muted'>;
+    tone?: keyof typeof iconColors;
 }) {
     // Share both in-flight work and rendered components for repeated uses of the same icon.
     const { data: component, isError } = useQuery({
@@ -63,14 +60,13 @@ export function Icon({
 
     // Keep labeled controls usable even if an icon cannot be loaded.
     const Component = component ?? (isError ? TriangleExclamationPoint : emptyIcon);
-    const color = tone ?? variant;
 
     const glyph = (
         <Component
             data-slot="icon"
             data-size={size}
             aria-hidden="true"
-            className={cn('shrink-0', iconSizes[size], !tile && color && iconColors[color])}
+            className={cn('shrink-0', iconSizes[size], !tile && tone && iconColors[tone])}
             {...props}
         />
     );
@@ -79,7 +75,7 @@ export function Icon({
         <IconTile
             variant={tile}
             size={tileSizes[size]}
-            className={color ? (tile === 'solid' ? solidColors[color] : iconColors[color]) : undefined}
+            className={tone ? (tile === 'solid' ? solidColors[tone] : iconColors[tone]) : undefined}
         >
             {glyph}
         </IconTile>

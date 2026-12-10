@@ -13,7 +13,6 @@ export default function Models() {
     const [period, setPeriod] = useState('30');
     const [countryId, setCountryId] = useState();
     const [countryMap, setCountryMap] = useState(null);
-    const [mapFailed, setMapFailed] = useState(false);
     const countries = analytics.countries;
     const countryIndex = Math.max(
         0,
@@ -41,16 +40,6 @@ export default function Models() {
         };
     }, [countryMap, selectedCountry]);
 
-    // Keep map failures local so the rankings remain usable during recovery.
-    useEffect(() => {
-        if (!countryMap) return;
-        const fail = () => setMapFailed(true);
-        countryMap.on('error', fail);
-        return () => {
-            countryMap.off('error', fail);
-        };
-    }, [countryMap]);
-
     return (
         <Stack align="center" padding={4}>
             <Box width="100%" maxWidth={1280}>
@@ -62,7 +51,7 @@ export default function Models() {
                                 <Card key={metric.label} size="sm" padding="none">
                                     <Stack gap={3}>
                                         <Stack direction="horizontal" align="center" gap={3} padding={3}>
-                                            <Icon icon={metric.icon} size="lg" tile="soft" variant="primary" />
+                                            <Icon icon={metric.icon} size="lg" tile="soft" tone="primary" />
                                             <Stack gap={1}>
                                                 <Text size="sm" tone="muted">
                                                     {metric.label}
@@ -178,48 +167,35 @@ export default function Models() {
                                                 aria-label="Community messages by country"
                                                 className="relative h-60 overflow-hidden @min-[640px]/country:absolute @min-[640px]/country:inset-0 @min-[640px]/country:left-[28%] @min-[640px]/country:h-auto"
                                             >
-                                                {mapFailed ? (
-                                                    <Empty title={<span role="alert">Unable to load map</span>}>
-                                                        <Button
-                                                            type="button"
-                                                            size="sm"
-                                                            variant="outline"
-                                                            onClick={() => setMapFailed(false)}
-                                                        >
-                                                            Retry
-                                                        </Button>
-                                                    </Empty>
-                                                ) : (
-                                                    <Map
-                                                        ref={setCountryMap}
-                                                        blank
-                                                        center={selectedCountry?.center ?? [0, 20]}
-                                                        zoom={selectedCountry?.zoom ?? 1.5}
-                                                    >
-                                                        <MapGeoJSON
-                                                            data={geography}
-                                                            fillPaint={{
-                                                                'fill-opacity': [
-                                                                    'case',
-                                                                    [
-                                                                        '==',
-                                                                        ['to-string', ['id']],
-                                                                        selectedCountry?.id ?? ''
-                                                                    ],
-                                                                    1,
-                                                                    0.35
-                                                                ]
-                                                            }}
-                                                            interactive={countries.length > 0}
-                                                            onClick={({ feature }) => {
-                                                                const country = countries.find(
-                                                                    (country) => country.id === String(feature.id)
-                                                                );
-                                                                if (country) setCountryId(country.id);
-                                                            }}
-                                                        />
-                                                    </Map>
-                                                )}
+                                                <Map
+                                                    ref={setCountryMap}
+                                                    blank
+                                                    center={selectedCountry?.center ?? [0, 20]}
+                                                    zoom={selectedCountry?.zoom ?? 1.5}
+                                                >
+                                                    <MapGeoJSON
+                                                        data={geography}
+                                                        fillPaint={{
+                                                            'fill-opacity': [
+                                                                'case',
+                                                                [
+                                                                    '==',
+                                                                    ['to-string', ['id']],
+                                                                    selectedCountry?.id ?? ''
+                                                                ],
+                                                                1,
+                                                                0.35
+                                                            ]
+                                                        }}
+                                                        interactive={countries.length > 0}
+                                                        onClick={({ feature }) => {
+                                                            const country = countries.find(
+                                                                (country) => country.id === String(feature.id)
+                                                            );
+                                                            if (country) setCountryId(country.id);
+                                                        }}
+                                                    />
+                                                </Map>
                                             </div>
                                             <div
                                                 aria-hidden="true"

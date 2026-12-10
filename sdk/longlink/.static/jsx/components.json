@@ -1944,13 +1944,8 @@
                 },
                 {
                     "name": "tone",
-                    "type": "\"default\" | \"muted\" | \"warning\" | \"success\" | \"destructive\"",
-                    "description": "Semantic color for the glyph and tile. The tile prop controls visual treatment. Omit to preserve inherited glyph color or the tile's default color. Takes precedence over the deprecated variant prop."
-                },
-                {
-                    "name": "variant",
-                    "type": "\"primary\" | \"secondary\" | \"outline\" | \"destructive\" | \"warning\" | \"success\"",
-                    "description": "Deprecated compatibility prop. Use tone for color and tile for visual treatment. Existing variant styling is preserved when tone is omitted."
+                    "type": "\"default\" | \"muted\" | \"primary\" | \"secondary\" | \"outline\" | \"warning\" | \"success\" | \"destructive\"",
+                    "description": "Color for the glyph and tile. The tile prop controls visual treatment. Omit to preserve inherited glyph color or the tile's default color."
                 }
             ],
             "source": "custom",

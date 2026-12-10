@@ -55,8 +55,8 @@ const valid = (
         />
         <FileViewer src="/api/file" title="File" />
         <Timestamp value="2026-01-01" />
-        <Icon icon="credit-card" size="lg" tile="soft" variant="warning" />
-        <Icon icon="credit-card" size="lg" tile="solid" variant="success" />
+        <Icon icon="credit-card" size="lg" tile="soft" tone="primary" />
+        <Icon icon="credit-card" size="lg" tile="solid" tone="secondary" />
         <Icon icon="credit-card" tile="soft" tone="warning" />
         <Icon icon="check" tile="solid" tone="success" />
         <Icon icon="info" tone="muted" />
@@ -65,8 +65,17 @@ const valid = (
     </>
 );
 
-// @ts-expect-error Treatments belong to tile, not tone.
-const iconTone = <Icon icon="info" tone="outline" />;
+// @ts-expect-error Icon tones use the supported color palette.
+const iconTone = <Icon icon="info" tone="brand" />;
+
+// @ts-expect-error Icon colors use tone, not the removed variant prop.
+const iconVariant = <Icon icon="info" variant="warning" />;
+
+// @ts-expect-error Table styling is prop driven.
+const tableStyle = <Table className="hidden" />;
+
+// @ts-expect-error Table content uses children, not raw HTML.
+const tableHtml = <TableCell dangerouslySetInnerHTML={{ __html: '<script />' }} />;
 
 // @ts-expect-error Accessible image descriptions are required.
 const missingAlt = <Image src="/api/photo" />;
@@ -120,6 +129,9 @@ export {
     chartSeries,
     valid,
     iconTone,
+    iconVariant,
+    tableStyle,
+    tableHtml,
     missingAlt,
     imageStyle,
     imageSource,
