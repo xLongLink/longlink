@@ -234,6 +234,13 @@ jobs:
                   mv .grok-plugin/plugin.json.tmp .grok-plugin/plugin.json
                   zip -r "$GITHUB_WORKSPACE/longlink-grok-${GITHUB_REF_NAME}.zip" .
 
+            - name: Package GitHub Copilot integration
+              working-directory: ext/copilot
+              run: |
+                  jq --arg version "${GITHUB_REF_NAME#v}" '.version = $version' server.json > server.json.tmp
+                  mv server.json.tmp server.json
+                  zip -r "$GITHUB_WORKSPACE/longlink-copilot-${GITHUB_REF_NAME}.zip" .
+
             - name: Create GitHub release
               uses: softprops/action-gh-release@v3.0.5
               with:
