@@ -20,6 +20,7 @@ def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(
     # Arrange
     sockets: list[socket.socket] = []
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(dev, "apply_migrations", lambda: None)
     original_path = sys.path.copy()
 
     def run(supervisor: basereload.BaseReload) -> None:
@@ -88,6 +89,7 @@ def test_dev_command_warns_only_for_public_hosts(
     # Arrange
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("LONGLINK_ENV", "development")
+    monkeypatch.setattr(dev, "apply_migrations", lambda: None)
 
     def run(supervisor: basereload.BaseReload) -> None:
         """Leave host policy independent of starting a child process."""
@@ -178,6 +180,7 @@ def test_dev_command_skips_consecutive_occupied_ports(
     monkeypatch.chdir(tmp_path)
     if family == socket.AF_INET6 and not socket.has_ipv6:
         pytest.skip("IPv6 is unavailable")
+    monkeypatch.setattr(dev, "apply_migrations", lambda: None)
     selected_sockets: list[socket.socket] = []
 
     def run(supervisor: basereload.BaseReload) -> None:
