@@ -1,0 +1,19 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+    "schema_version": "v2.4",
+    "name_for_human": "LongLink",
+    "namespace": "longlink",
+    "description_for_human": "Use tools from your authorized LongLink Solutions.",
+    "description_for_model": "Discover and invoke tools from the user's authorized LongLink Solutions. Available tools depend on the signed-in user's selected organization, Solution grants, and current permissions.",
+    "legal_info_url": "https://www.longlink.dev/terms",
+    "privacy_policy_url": "https://www.longlink.dev/privacy",
+    "functions": [],
+    "runtimes": [
+        {
+            "type": "RemoteMCPServer",
+            "auth": { "type": "OAuthPluginVault", "reference_id": "REPLACE_WITH_OAUTH_CONFIG_ID" },
+            "spec": { "url": "https://www.longlink.dev/api/v1/mcp" },
+            "run_for_functions": ["*"]
+        }
+    ]
+}

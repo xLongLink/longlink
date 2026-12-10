@@ -1,0 +1,20 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.23/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.23",
+    "version": "0.11.3",
+    "id": "954f940a-5316-4a48-bb13-6aa7cd83b479",
+    "developer": {
+        "name": "LongLink",
+        "websiteUrl": "https://www.longlink.dev",
+        "privacyUrl": "https://www.longlink.dev/privacy",
+        "termsOfUseUrl": "https://www.longlink.dev/terms"
+    },
+    "name": { "short": "LongLink", "full": "LongLink for Microsoft 365 Copilot" },
+    "description": {
+        "short": "Use tools from your authorized LongLink Solutions.",
+        "full": "Connect Microsoft 365 Copilot to your authorized LongLink Solutions. Discover tools and work with business data using your current LongLink organization roles and permissions. Requires a LongLink account, running Solutions, and Microsoft OAuth configuration before installation."
+    },
+    "icons": { "outline": "outline.png", "color": "color.png" },
+    "accentColor": "#111111",
+    "copilotAgents": { "declarativeAgents": [{ "id": "longlink", "file": "declarativeAgent.json" }] }
+}
