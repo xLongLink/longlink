@@ -241,6 +241,13 @@ jobs:
                   mv server.json.tmp server.json
                   zip -r "$GITHUB_WORKSPACE/longlink-copilot-${GITHUB_REF_NAME}.zip" .
 
+            - name: Package Microsoft 365 Copilot agent template
+              working-directory: ext/m365
+              run: |
+                  jq --arg version "${GITHUB_REF_NAME#v}" '.version = $version' manifest.json > manifest.json.tmp
+                  mv manifest.json.tmp manifest.json
+                  zip -r "$GITHUB_WORKSPACE/longlink-m365-${GITHUB_REF_NAME}.zip" .
+
             - name: Create GitHub release
               uses: softprops/action-gh-release@v3.0.5
               with:

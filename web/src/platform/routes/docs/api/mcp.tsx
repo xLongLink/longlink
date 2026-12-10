@@ -13,6 +13,7 @@ const article = {
         { id: 'kimi', label: 'Kimi Code', level: 2 },
         { id: 'grok', label: 'Grok Build', level: 2 },
         { id: 'copilot', label: 'GitHub Copilot', level: 2 },
+        { id: 'm365', label: 'Microsoft 365 Copilot', level: 2 },
         { id: 'claude-review', label: 'Claude directory submission', level: 2 }
     ],
     lastUpdated: '2026-12-10',
@@ -61,11 +62,12 @@ export default function Mcp() {
                     <code>zip -r ../../longlink-cursor.zip .</code> for Cursor, or{' '}
                     <code>zip -r ../../longlink-kimi.zip .</code> for Kimi Code, or{' '}
                     <code>zip -r ../../longlink-grok.zip .</code> for Grok Build, or{' '}
-                    <code>zip -r ../../longlink-copilot.zip .</code> for GitHub Copilot. Include hidden files and keep
-                    the folder&apos;s contents at the ZIP root. GitHub releases create and attach these ZIPs
+                    <code>zip -r ../../longlink-copilot.zip .</code> for GitHub Copilot, or{' '}
+                    <code>zip -r ../../longlink-m365.zip .</code> for Microsoft 365 Copilot. Include hidden files and
+                    keep the folder&apos;s contents at the ZIP root. GitHub releases create and attach these ZIPs
                     automatically. These clients use the same authenticated MCP endpoint, with separate package formats.
                     Client compatibility and marketplace approval are separate from package installation. Microsoft
-                    365&apos;s read-only connector requires a separate search/fetch integration.
+                    365&apos;s package is an agent template that requires OAuth provisioning before upload.
                 </p>
                 <h2 className="font-semibold tracking-tight text-2xl" id="claude">
                     Claude
@@ -356,6 +358,102 @@ grok --plugin-dir ./longlink-grok`}
                     <a href="https://www.longlink.dev/terms">terms</a>, and{' '}
                     <a href="https://github.com/xLongLink/longlink/issues">support page</a>. This integration is for
                     GitHub Copilot, not Microsoft 365 Copilot.
+                </p>
+                <h2 className="font-semibold tracking-tight text-2xl" id="m365">
+                    Microsoft 365 Copilot
+                </h2>
+                <p>
+                    Download and extract <code>longlink-m365-&lt;tag&gt;.zip</code>. This is a declarative agent
+                    template, not a ready-to-upload app: Microsoft must provision an OAuth configuration before you
+                    replace <code>REPLACE_WITH_OAUTH_CONFIG_ID</code> in <code>ai-plugin.json</code>. The package
+                    includes an app manifest, agent instructions, a remote MCP action, PNG icons, and public-client
+                    registration metadata. The app version matches the LongLink release; schema versions stay fixed.
+                </p>
+                <p>
+                    This agent reuses the shared MCP endpoint and discovers tools for the signed-in user at runtime. It
+                    does not index data into Microsoft Graph or implement the separate read-only federated search/fetch
+                    connector. Dynamic discovery avoids publishing private Solution endpoints or a fixed tool list for
+                    all organizations.
+                </p>
+                <p>
+                    Use a Microsoft 365 test tenant with Copilot access, custom app upload enabled, and administrator
+                    approval as required. Follow Microsoft&apos;s{' '}
+                    <a href="https://learn.microsoft.com/en-us/plugins/build-mcp-plugins">MCP agent guide</a> with
+                    Microsoft 365 Agents Toolkit 6.12.0 or later, or its recommended Work IQ Dev Tools workflow. Use{' '}
+                    <code>https://www.longlink.dev/api/v1/mcp</code> as the server URL.
+                </p>
+                <p>
+                    Register a public OAuth client by posting the included <code>client-registration.json</code> to
+                    LongLink. Registration creates a client ID, not an access grant; each user still signs in and
+                    chooses an organization and authorized Solutions.
+                </p>
+                <CodeBlock
+                    language="bash"
+                    code={`curl --fail-with-body https://www.longlink.dev/api/v1/mcp/register \\
+  -H 'Content-Type: application/json' \\
+  --data-binary @client-registration.json`}
+                >
+                    <CodeBlockCopyButton />
+                </CodeBlock>
+                <p>
+                    Configure static OAuth with the returned <code>client_id</code>, scope <code>mcp</code>, no client
+                    secret, and S256 PKCE enabled. The authorization endpoint is{' '}
+                    <code>https://www.longlink.dev/api/v1/mcp/authorize</code>; the token endpoint is{' '}
+                    <code>https://www.longlink.dev/api/v1/mcp/token</code>. The registered callback must remain{' '}
+                    <code>https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect</code>. LongLink has no refresh
+                    tokens; reconnect after the 30-day grant expires. Do not configure a refresh-token grant.
+                </p>
+                <p>
+                    Microsoft&apos;s{' '}
+                    <a href="https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth">OAuth guide</a>{' '}
+                    documents public clients with PKCE. Use tooling that supports a public client without a secret. Do
+                    not select Microsoft&apos;s dynamic registration option: its{' '}
+                    <a href="https://learn.microsoft.com/en-us/plugins/plugin-authentication-dynamic-client-registration">
+                        DCR flow currently requires a client secret
+                    </a>
+                    , which LongLink does not issue. If your host requires a secret or refresh tokens, that
+                    authentication path is unsupported; do not disable authentication to make it install.
+                </p>
+                <p>
+                    Provision the OAuth configuration in Microsoft&apos;s token store and copy its auth config ID into{' '}
+                    <code>runtimes[0].auth.reference_id</code> in <code>ai-plugin.json</code>. This is not the LongLink
+                    client ID. For MCP registrations, Microsoft documents <strong>Any Teams app</strong> as the app
+                    restriction; restrict organization access to your test tenant during development. No tokens,
+                    cookies, or client secrets belong in the ZIP. For a separate tenant-owned app, use that app&apos;s
+                    registered ID in <code>manifest.json</code>.
+                </p>
+                <p>
+                    After provisioning, validate all manifests and run app package validation in Microsoft&apos;s{' '}
+                    <a href="https://dev.teams.microsoft.com/tools/store-validation">Developer Portal</a>. From the
+                    extracted folder, run <code>zip -r ../longlink-m365-configured.zip .</code> and upload the
+                    configured app using your tenant&apos;s supported custom app process. Open LongLink under Agents in
+                    Microsoft 365 Copilot and complete LongLink sign-in. An unresolved auth-config placeholder is not
+                    installable configuration.
+                </p>
+                <p>
+                    Ask the agent to list available tools and read sample records from a selected Solution. Verify
+                    actual tool results, write confirmation, rejection of unauthorized operations, organization
+                    isolation, and revocation before wider rollout. Agent instructions request confirmation before
+                    writes; they are not an authorization boundary. LongLink enforces current roles and grant scope.
+                    Copilot receives tool descriptions and results, which may include business or personal data. Review
+                    Microsoft&apos;s tenant data policies and LongLink&apos;s{' '}
+                    <a href="https://www.longlink.dev/privacy">privacy policy</a> and{' '}
+                    <a href="https://www.longlink.dev/terms">terms</a>.
+                </p>
+                <p>
+                    For self-hosting, replace the server URL and registration, authorization, and token endpoints with
+                    your public HTTPS LongLink host before provisioning. To disconnect, revoke the grant in
+                    LongLink&apos;s Connected apps and remove the agent from Microsoft 365. Signing out or removing the
+                    package alone does not revoke the LongLink grant.
+                </p>
+                <p>
+                    ZIP delivery does not provision a Microsoft tenant, verify authenticated tool calls, or publish a
+                    Marketplace listing. Partner Center submission, publisher verification, tenant consent, and
+                    certification or review requirements remain separate. See Microsoft&apos;s{' '}
+                    <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/publish">
+                        agent publishing guidance
+                    </a>{' '}
+                    and the <a href="https://github.com/xLongLink/longlink/issues">support page</a>.
                 </p>
                 <h2 className="font-semibold tracking-tight text-2xl" id="claude-review">
                     Claude directory submission

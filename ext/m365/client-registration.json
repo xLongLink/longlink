@@ -1,0 +1,7 @@
+{
+    "client_name": "LongLink for Microsoft 365 Copilot",
+    "redirect_uris": ["https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect"],
+    "response_types": ["code"],
+    "grant_types": ["authorization_code"],
+    "token_endpoint_auth_method": "none"
+}
