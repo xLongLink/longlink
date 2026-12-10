@@ -216,6 +216,10 @@ jobs:
                   mv gemini-extension.json.tmp gemini-extension.json
                   zip -r "$GITHUB_WORKSPACE/longlink-gemini-${GITHUB_REF_NAME}.zip" .
 
+            - name: Package Cursor plugin
+              working-directory: ext/cursor
+              run: zip -r "$GITHUB_WORKSPACE/longlink-cursor-${GITHUB_REF_NAME}.zip" .
+
             - name: Create GitHub release
               uses: softprops/action-gh-release@v3.0.5
               with:
