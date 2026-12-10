@@ -12,6 +12,7 @@ const article = {
         { id: 'cursor', label: 'Cursor', level: 2 },
         { id: 'kimi', label: 'Kimi Code', level: 2 },
         { id: 'grok', label: 'Grok Build', level: 2 },
+        { id: 'copilot', label: 'GitHub Copilot', level: 2 },
         { id: 'claude-review', label: 'Claude directory submission', level: 2 }
     ],
     lastUpdated: '2026-12-10',
@@ -59,11 +60,12 @@ export default function Mcp() {
                     <code>zip -r ../../longlink-gemini.zip .</code> for Gemini CLI, or{' '}
                     <code>zip -r ../../longlink-cursor.zip .</code> for Cursor, or{' '}
                     <code>zip -r ../../longlink-kimi.zip .</code> for Kimi Code, or{' '}
-                    <code>zip -r ../../longlink-grok.zip .</code> for Grok Build. Include hidden files and keep the
-                    folder&apos;s contents at the ZIP root. GitHub releases create and attach these ZIPs automatically.
-                    These clients use the same authenticated MCP endpoint, with separate package formats. Client
-                    compatibility and marketplace approval are separate from package installation. Microsoft 365&apos;s
-                    read-only connector requires a separate search/fetch integration.
+                    <code>zip -r ../../longlink-grok.zip .</code> for Grok Build, or{' '}
+                    <code>zip -r ../../longlink-copilot.zip .</code> for GitHub Copilot. Include hidden files and keep
+                    the folder&apos;s contents at the ZIP root. GitHub releases create and attach these ZIPs
+                    automatically. These clients use the same authenticated MCP endpoint, with separate package formats.
+                    Client compatibility and marketplace approval are separate from package installation. Microsoft
+                    365&apos;s read-only connector requires a separate search/fetch integration.
                 </p>
                 <h2 className="font-semibold tracking-tight text-2xl" id="claude">
                     Claude
@@ -293,6 +295,67 @@ grok --plugin-dir ./longlink-grok`}
                     <a href="https://www.longlink.dev/terms">terms</a>, and{' '}
                     <a href="https://github.com/xLongLink/longlink/issues">support page</a>. ZIP delivery does not imply
                     an xAI marketplace listing or verified authenticated client compatibility.
+                </p>
+                <h2 className="font-semibold tracking-tight text-2xl" id="copilot">
+                    GitHub Copilot
+                </h2>
+                <p>
+                    Download <code>longlink-copilot-&lt;tag&gt;.zip</code> from a GitHub release and extract it. The
+                    package contains <code>server.json</code> for the MCP Registry and <code>mcp-config.json</code> for
+                    native Copilot configuration. It contains no executable server: LongLink runs the shared remote MCP
+                    endpoint. Registry metadata versions match LongLink release tags.
+                </p>
+                <p>
+                    Merge the <code>longlink</code> entry from <code>mcp-config.json</code> into{' '}
+                    <code>~/.copilot/mcp-config.json</code>, or <code>$COPILOT_HOME/mcp-config.json</code> when that
+                    variable is set. Preserve other servers. For a shared workspace, merge its <code>mcpServers</code>{' '}
+                    object into workspace-root <code>.mcp.json</code> instead. Do not copy <code>server.json</code> into
+                    a client configuration: its <code>remotes</code> format is registry metadata, not a native server
+                    entry.
+                </p>
+                <p>
+                    In VS Code, select the Copilot harness and open <strong>Chat: Open Customizations</strong> →{' '}
+                    <strong>MCP Servers</strong>. Alternatively, add the HTTP URL{' '}
+                    <code>https://www.longlink.dev/api/v1/mcp</code> through that screen and select{' '}
+                    <strong>Global → Copilot Global</strong>. Authenticate when prompted, complete LongLink sign-in, and
+                    choose your organization and authorized Solutions. Organization policy may restrict MCP access.
+                    Native configuration uses <code>mcpServers</code>; legacy editor-managed{' '}
+                    <code>.vscode/mcp.json</code> uses a different <code>servers</code> format.
+                </p>
+                <p>
+                    LongLink supports public client registration and S256 PKCE. No client secret, static authorization
+                    header, browser cookie, or private Solution endpoint belongs in the package. For self-hosting,
+                    replace the <code>longlink.url</code> value in your client configuration with{' '}
+                    <code>https://your-longlink-host/api/v1/mcp</code>. Do not publish private endpoints to the
+                    registry. Configure the client where Copilot runs; remote hosts do not automatically share local
+                    sign-in state.
+                </p>
+                <p>
+                    Ask Copilot to list tools from a selected Solution and read sample records, then inspect the actual
+                    tool call and result. <code>tools: [&quot;*&quot;]</code> makes the authorized server&apos;s tools
+                    available but does not bypass approvals or LongLink permissions. Review arguments before writes.
+                    Copilot receives tool descriptions and results, which may contain personal or business data;
+                    LongLink routes arguments to the authorized Solution. Review your Copilot plan&apos;s data handling.
+                    Reconnect when the 30-day grant expires, or revoke it earlier in LongLink&apos;s Connected apps.
+                    Removing client configuration alone does not revoke authorization.
+                </p>
+                <p>
+                    The registry candidate is <code>io.github.xLongLink/longlink</code>. Its metadata follows the{' '}
+                    <a href="https://modelcontextprotocol.io/registry/remote-servers">remote server specification</a>.
+                    Publishing requires verified namespace ownership and a working public endpoint; a remote-only
+                    listing needs no npm package. ZIP delivery neither publishes this record nor guarantees inclusion in{' '}
+                    <a href="https://github.com/mcp">GitHub&apos;s MCP Registry</a>. Directory publication and
+                    authenticated client verification are separate from package delivery.
+                </p>
+                <p>
+                    See the{' '}
+                    <a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration">
+                        Copilot configuration reference
+                    </a>
+                    , <a href="https://www.longlink.dev/privacy">privacy policy</a>,{' '}
+                    <a href="https://www.longlink.dev/terms">terms</a>, and{' '}
+                    <a href="https://github.com/xLongLink/longlink/issues">support page</a>. This integration is for
+                    GitHub Copilot, not Microsoft 365 Copilot.
                 </p>
                 <h2 className="font-semibold tracking-tight text-2xl" id="claude-review">
                     Claude directory submission

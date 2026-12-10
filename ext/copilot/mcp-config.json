@@ -1,0 +1,1 @@
+{ "mcpServers": { "longlink": { "type": "http", "url": "https://www.longlink.dev/api/v1/mcp", "tools": ["*"] } } }
