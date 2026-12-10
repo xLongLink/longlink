@@ -8,6 +8,7 @@ const article = {
     toc: [
         { id: 'mcp', label: 'MCP', level: 1 },
         { id: 'claude', label: 'Claude', level: 2 },
+        { id: 'gemini', label: 'Gemini CLI', level: 2 },
         { id: 'cursor', label: 'Cursor', level: 2 },
         { id: 'kimi', label: 'Kimi Code', level: 2 },
         { id: 'claude-review', label: 'Claude directory submission', level: 2 }
@@ -54,6 +55,7 @@ export default function Mcp() {
                     Each provider has a self-contained plugin folder under <code>ext/</code>. From the provider&apos;s
                     folder, run <code>zip -r ../../longlink-openai.zip .</code> for OpenAI or{' '}
                     <code>zip -r ../../longlink-claude.zip .</code> for Claude, or{' '}
+                    <code>zip -r ../../longlink-gemini.zip .</code> for Gemini CLI, or{' '}
                     <code>zip -r ../../longlink-cursor.zip .</code> for Cursor, or{' '}
                     <code>zip -r ../../longlink-kimi.zip .</code> for Kimi Code. Include hidden files and keep the
                     folder&apos;s contents at the ZIP root. GitHub releases create and attach these ZIPs automatically.
@@ -105,6 +107,58 @@ claude --plugin-dir ./longlink-claude`}
                     Claude and may contain personal or business data. Review the Solution&apos;s behavior and your
                     Claude plan&apos;s data handling before connecting. Access expires after 30 days without refresh
                     tokens; reconnect then, or disconnect earlier in Account Settings → Connected apps.
+                </p>
+                <h2 className="font-semibold tracking-tight text-2xl" id="gemini">
+                    Gemini CLI
+                </h2>
+                <p>
+                    Download <code>longlink-gemini-&lt;tag&gt;.zip</code> from a GitHub release. Extract it and install
+                    the folder containing <code>gemini-extension.json</code>:
+                </p>
+                <CodeBlock
+                    language="bash"
+                    code={`unzip "longlink-gemini-<tag>.zip" -d longlink
+gemini extensions install ./longlink
+gemini extensions list`}
+                >
+                    <CodeBlockCopyButton />
+                </CodeBlock>
+                <p>
+                    Review and accept the extension installation prompt, then restart Gemini CLI. For a checkout,
+                    install <code>./ext/gemini</code> instead. Installation copies the folder: after changing your local
+                    source, run <code>gemini extensions update longlink</code> and restart the session. This package
+                    targets Gemini CLI extensions, not the consumer Gemini app.
+                </p>
+                <p>
+                    In a session, run <code>/mcp auth longlink</code> and complete LongLink sign-in in your browser.
+                    Choose your organization and authorized Solutions, then use <code>/mcp</code> to inspect available
+                    tools. Gemini CLI discovers OAuth endpoints and registers a public client using PKCE. Allow the
+                    browser to return to its local callback. No static client credentials, authorization headers, or
+                    private Solution endpoints belong in the extension.
+                </p>
+                <p>
+                    For self-hosting, replace <code>mcpServers.longlink.httpUrl</code> in your copy of{' '}
+                    <code>gemini-extension.json</code> with <code>https://your-longlink-host/api/v1/mcp</code> before
+                    installing it. Use <code>httpUrl</code> for Streamable HTTP, not <code>url</code>, which selects
+                    SSE. Existing <code>longlink</code> server settings in <code>~/.gemini/settings.json</code> or
+                    workspace settings can override extension configuration; check them if the wrong endpoint loads.
+                </p>
+                <p>
+                    Ask Gemini CLI to list tools for a selected Solution, then request a read operation on sample data.
+                    Review arguments before approving writes. The extension adds no commands, skills, hooks, local
+                    processes, or automatic tool approvals. Gemini receives tool descriptions and results, which may
+                    contain personal or business data; LongLink routes arguments to the authorized Solution. Review your
+                    Gemini CLI account&apos;s data handling and the Solution&apos;s behavior before connecting.
+                    Reconnect after the 30-day access expires; LongLink does not issue refresh tokens.
+                </p>
+                <p>
+                    Disable the extension with <code>gemini extensions disable longlink</code>, or remove it with{' '}
+                    <code>gemini extensions uninstall longlink</code>. Revoke its authorization separately in
+                    LongLink&apos;s Connected apps. See the{' '}
+                    <a href="https://geminicli.com/docs/extensions/reference/">extension reference</a>,{' '}
+                    <a href="https://www.longlink.dev/privacy">privacy policy</a>, and{' '}
+                    <a href="https://github.com/xLongLink/longlink/issues">support page</a>. ZIP distribution does not
+                    imply directory indexing or verified authenticated client compatibility.
                 </p>
                 <h2 className="font-semibold tracking-tight text-2xl" id="cursor">
                     Cursor
