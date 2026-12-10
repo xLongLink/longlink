@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { FormExample } from './views/form';
 import { TextExample } from './views/text';
 import { FrameExample } from './views/frame';
 import { InputExample } from './views/input';
@@ -137,6 +138,7 @@ const previews: Record<string, ReactNode> = {
             </CardContent>
         </Card>
     ),
+    Form: <FormExample />,
     Frame: <FrameExample />,
     Grid: (
         <Grid columns={2} gap={2}>

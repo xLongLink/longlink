@@ -37,7 +37,7 @@ export default function ItemForm() {
   });
 
   return (
-    <form onSubmit={form.onSubmit} noValidate>
+    <Form onSubmit={form.onSubmit} noValidate>
       <Input
         {...form.register('name')}
         label="Item name"
@@ -47,7 +47,7 @@ export default function ItemForm() {
         <Text role="alert">{form.formState.errors.root.message}</Text>
       )}
       <Button type="submit" disabled={form.formState.isSubmitting}>Save</Button>
-    </form>
+    </Form>
   );
 }`}
             >

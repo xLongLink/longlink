@@ -1770,10 +1770,33 @@
             "justification": "Loads scoped attachment bytes and renders supported media inline without exposing host credentials or weakening the Solution sandbox."
         },
         {
+            "name": "Form",
+            "category": "Form",
+            "introduction": "Renders a native form for grouping fields and handling submission.",
+            "guidance": "Use <Form onSubmit={form.onSubmit} noValidate> with a useForm schema. Omit noValidate to keep browser validation enabled. Use form.register for native inputs and Controller for controlled inputs. Set the Solution path and HTTP method in useForm, not as native form action attributes.",
+            "keywords": ["submit", "validation", "schema"],
+            "properties": [
+                { "name": "children", "type": "ReactNode", "description": "Form fields and actions." },
+                {
+                    "name": "onSubmit",
+                    "type": "FormEventHandler<HTMLFormElement>",
+                    "description": "Handles a native submit event. Pass form.onSubmit to validate and submit through useForm."
+                },
+                {
+                    "name": "noValidate",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Skips browser constraint validation so submission can reach the schema."
+                }
+            ],
+            "source": "custom",
+            "justification": "Preserves native form behavior while leaving scoped write configuration to useForm."
+        },
+        {
             "name": "Controller",
             "category": "Form",
             "introduction": "Connects a controlled input to React Hook Form without a LongLink field adapter.",
-            "guidance": "Use form.register for native inputs and textareas. Use Controller for controlled selection controls: pass value={field.value}, onValueChange={field.onChange}, and ref={field.ref}; boolean controls use checked and onCheckedChange. Pass error={fieldState.error?.message} for accessible feedback. Use form.reset() to restore defaults. Controller uses form.control.",
+            "guidance": "Use form.register for native inputs and textareas. Use Controller for controlled selection controls: pass value={field.value}, onValueChange={field.onChange}, and ref={field.ref}; boolean controls use checked and onCheckedChange. Pass error={fieldState.error?.message} for accessible feedback. Use form.reset() to restore defaults. Controller uses form.control and does not require Form.",
             "properties": [
                 { "name": "name", "type": "FieldPath", "description": "Registered form value path." },
                 { "name": "control", "type": "Control", "description": "The control returned by useForm." },
@@ -1871,7 +1894,7 @@
             "members": [
                 {
                     "name": "useForm(path, options?)",
-                    "description": "React Hook Form with scoped Solution submission. Options: schema (Zod), defaultValues, method (POST by default; also PUT, PATCH, DELETE), onSuccess, onError. Use <form onSubmit={form.onSubmit} noValidate> with a schema; use register for native inputs and Controller for composite controls. Omit noValidate to keep browser validation enabled. Set the Solution path and HTTP method in useForm, not as native form action attributes. Existing React Hook Form APIs remain available. Await form.submit(values) or form.submit(formData) for direct actions; form.submit() submits current values or an empty payload when no fields are configured. A schema validates and supplies parsed values before submission. Invalid values reject submission and populate field errors. Submission failures reject unless onError handles them; omit onError when a confirmation must stay open on failure. Read pending state from formState.isSubmitting, field errors from formState.errors, and submission errors from formState.errors.root. Strings stay strings; numbers and booleans become strings; File and Blob remain binary. Arrays create repeated multipart entries, nullish values are omitted, and nested objects are unsupported. With a schema, FormData fields become scalars for single entries and arrays for repeated entries; submit an object to preserve single-item arrays. Successful writes refresh cached View data before onSuccess. Drafts remain until reset; validate and authorize again on the server."
+                    "description": "React Hook Form with scoped Solution submission. Options: schema (Zod), defaultValues, method (POST by default; also PUT, PATCH, DELETE), onSuccess, onError. Use <Form onSubmit={form.onSubmit} noValidate> with a schema; use register for native inputs and Controller for composite controls. Existing React Hook Form APIs remain available. Await form.submit(values) or form.submit(formData) for direct actions; form.submit() submits current values or an empty payload when no fields are configured. A schema validates and supplies parsed values before submission. Invalid values reject submission and populate field errors. Submission failures reject unless onError handles them; omit onError when a confirmation must stay open on failure. Read pending state from formState.isSubmitting, field errors from formState.errors, and submission errors from formState.errors.root. Strings stay strings; numbers and booleans become strings; File and Blob remain binary. Arrays create repeated multipart entries, nullish values are omitted, and nested objects are unsupported. With a schema, FormData fields become scalars for single entries and arrays for repeated entries; submit an object to preserve single-item arrays. Successful writes refresh cached View data before onSuccess. Drafts remain until reset; validate and authorize again on the server."
                 },
                 {
                     "name": "useState(initial)",
@@ -2773,9 +2796,9 @@
             "name": "Editing form",
             "description": "Collect intent through named fields and persist changes through a validated Solution route.",
             "keywords": ["edit form", "editing form", "create form", "form", "record editor"],
-            "components": ["Controller", "Input", "Select", "Hooks"],
+            "components": ["Form", "Controller", "Input", "Select", "Hooks"],
             "steps": [
-                "Call useForm(path, { schema, defaultValues, onSuccess }) and render <form onSubmit={form.onSubmit} noValidate>.",
+                "Call useForm(path, { schema, defaultValues, onSuccess }) and render <Form onSubmit={form.onSubmit} noValidate>.",
                 "Use register for native inputs and Controller for composite controls, choosing fields that match the server schema.",
                 "Read pending state from formState.isSubmitting and display formState.errors, including errors.root for submission failures. The Solution route must validate input and enforce authorization."
             ]

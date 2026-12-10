@@ -71,9 +71,6 @@ const iconTone = <Icon icon="info" tone="brand" />;
 // @ts-expect-error Icon colors use tone, not the removed variant prop.
 const iconVariant = <Icon icon="info" variant="warning" />;
 
-// @ts-expect-error Views use native form elements.
-const legacyForm = <Form />;
-
 // @ts-expect-error Table styling is prop driven.
 const tableStyle = <Table className="hidden" />;
 
@@ -133,7 +130,6 @@ export {
     valid,
     iconTone,
     iconVariant,
-    legacyForm,
     tableStyle,
     tableHtml,
     missingAlt,
