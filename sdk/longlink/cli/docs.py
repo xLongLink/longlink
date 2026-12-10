@@ -148,19 +148,19 @@ def score(query: str, name: str, keywords: list[str], description: str) -> float
     return relevance
 
 
-def validate_query(query: str) -> str:
-    """Reject empty or punctuation-only queries at the CLI boundary."""
+def parse_query(query: str) -> tuple[str, str]:
+    """Validate a CLI query and retain display text alongside normalized search terms."""
     # Require at least one searchable term before ranking.
     query = query.strip()
-    if not re.search(r"\w", query):
+    normalized_query = " ".join(re.findall(r"\w+", query.casefold()))
+    if not normalized_query:
         raise errors.Error("Provide a non-empty query, or run `longlink docs` to browse groups.")
-    return query
+    return query, normalized_query
 
 
 def search(query: str, components: Sequence[Component]) -> list[Component]:
     """Return the best documented API matches for a validated query."""
     # Include callable names as explicit search signals for runtime collections.
-    query = " ".join(re.findall(r"\w+", query.casefold()))
     ranked = []
     for component in components:
         keywords = [*component.keywords, *(member.name.split("(")[0] for member in component.members)]
@@ -267,8 +267,8 @@ def search_command(query: str, /) -> None:
 
     """
     # Validate input before searching the shared catalog.
-    query = validate_query(query)
-    matches = search(query, catalog().components)
+    query, normalized_query = parse_query(query)
+    matches = search(normalized_query, catalog().components)
     print(f'Search results for "{query}"')
     if not matches:
         print("No matches. Try other words, or run `longlink docs` to browse groups.")
@@ -286,9 +286,8 @@ def build_command(query: str, /) -> None:
 
     """
     # Reuse API search and rank authored patterns by explicit intent only.
-    query = validate_query(query)
+    query, normalized_query = parse_query(query)
     documentation = catalog()
-    normalized_query = " ".join(re.findall(r"\w+", query.casefold()))
     best = max(
         ((score(normalized_query, pattern.name, pattern.keywords, ""), pattern) for pattern in documentation.patterns),
         key=operator.itemgetter(0),
@@ -306,7 +305,7 @@ def build_command(query: str, /) -> None:
     else:
         # Search results are useful even when no curated workflow matches.
         print("\nNo specific workflow guidance matches this idea. These are documentation matches, not a complete implementation plan.")
-        matches = search(query, documentation.components)
+        matches = search(normalized_query, documentation.components)
     print("\nRelevant APIs")
     if matches:
         render_matches(matches)

@@ -38,10 +38,11 @@ def test_docs_command_reports_an_unknown_component_without_a_traceback(capsys: p
     )
 
 
-def test_docs_build_resolves_editing_form_guidance(capsys: pytest.CaptureFixture[str]) -> None:
+@pytest.mark.parametrize("query", ["editing form", "  EDITING---Form!  "])
+def test_docs_build_resolves_editing_form_guidance(capsys: pytest.CaptureFixture[str], query: str) -> None:
     """Resolve the form workflow to APIs present in the packaged runtime catalog."""
     # Act
-    main(["docs", "build", "editing form"])
+    main(["docs", "build", query])
 
     # Assert
     output = capsys.readouterr().out
@@ -49,6 +50,31 @@ def test_docs_build_resolves_editing_form_guidance(capsys: pytest.CaptureFixture
     assert "longlink docs component Form" in output
     assert "longlink docs component Controller" in output
     assert "longlink docs component Hooks" in output
+
+
+def test_docs_search_normalizes_terms_without_changing_display_text(capsys: pytest.CaptureFixture[str]) -> None:
+    """Find a component despite punctuation and case while preserving the displayed query."""
+    # Act
+    main(["docs", "search", "  BuTTon!!!  "])
+
+    # Assert
+    output = capsys.readouterr().out
+    assert 'Search results for "BuTTon!!!"' in output
+    assert "longlink docs component Button" in output
+
+
+@pytest.mark.parametrize("command", ["search", "build"])
+def test_docs_rejects_queries_without_search_terms(command: str, capsys: pytest.CaptureFixture[str]) -> None:
+    """Reject punctuation-only input before ranking documentation."""
+    # Act
+    with pytest.raises(SystemExit) as failure:
+        main(["docs", command, "  !!!  "])
+
+    # Assert
+    assert failure.value.code == 1
+    output = capsys.readouterr()
+    assert "Provide a non-empty query" in output.err
+    assert not output.out
 
 
 @pytest.mark.parametrize(

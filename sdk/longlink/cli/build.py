@@ -186,13 +186,6 @@ def _discover_dependency_names(pyproject_data: Mapping[str, object]) -> set[str]
             if isinstance(dependencies, list):
                 requirements.extend(dependencies)
 
-    # Retain compatibility with UV's legacy development dependency declaration.
-    tool_data = pyproject_data.get("tool")
-    uv_data = tool_data.get("uv") if isinstance(tool_data, dict) else None
-    dev_dependencies = uv_data.get("dev-dependencies") if isinstance(uv_data, dict) else None
-    if isinstance(dev_dependencies, list):
-        requirements.extend(dev_dependencies)
-
     # Retain inherited local build dependencies needed to package the selected projects.
     build_system = pyproject_data.get("build-system")
     build_dependencies = build_system.get("requires") if isinstance(build_system, dict) else None

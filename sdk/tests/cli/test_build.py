@@ -690,6 +690,8 @@ WORKSPACE_SOURCE_CASES = [
         "{ workspace = true }", 'dependencies = ["shared"]\n[tool.uv.sources]\nshared = {{ path = {shared_path} }}\n', "", True, id="path"
     ),
     pytest.param("{ workspace = true }", 'dependencies = ["shared"]\n', "", True, id="workspace"),
+    pytest.param("{ workspace = true }", '[dependency-groups]\ndev = ["shared"]\n', "", True, id="dependency-group"),
+    pytest.param("{ workspace = true }", '[tool.uv]\ndev-dependencies = ["shared"]\n', "", False, id="legacy-dev-dependencies"),
     pytest.param("{ workspace = true }", '[build-system]\nrequires = ["shared"]\nbuild-backend = "shared"\n', "", True, id="build"),
     pytest.param(
         "[{ workspace = true }]",
