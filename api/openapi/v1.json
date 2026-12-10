@@ -6215,8 +6215,7 @@
           },
           "max_solutions": {
             "type": "integer",
-            "title": "Max Solutions",
-            "default": 9
+            "title": "Max Solutions"
           },
           "stripe_enabled": {
             "type": "boolean",
@@ -6258,6 +6257,7 @@
         "required": [
           "status",
           "solutions",
+          "max_solutions",
           "stripe_enabled",
           "has_payment_method",
           "database_state",
