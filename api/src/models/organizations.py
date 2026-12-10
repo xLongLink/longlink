@@ -8,7 +8,8 @@ from src.models.roles import OrganizationRoles
 from src.models.users import UserIdentity
 from src.models.statuses import Status
 
-MAX_SOLUTIONS = 9
+MAX_SOLUTIONS = 100
+FREE_MAX_SOLUTIONS = 10
 MAX_SOLUTION_CPU_MILLICORES = 500
 
 
@@ -39,7 +40,7 @@ class OrganizationUsage(BaseModel):
     # Usage and payments
     status: Status
     solutions: int = Field(ge=0)
-    max_solutions: int = MAX_SOLUTIONS
+    max_solutions: int
     stripe_enabled: bool
     has_payment_method: bool
     database_state: DatabaseState

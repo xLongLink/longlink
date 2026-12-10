@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from datetime import UTC, datetime
 from sqlmodel import col
 from src.utils import roles
-from sqlalchemy import Select, func, delete, select
+from sqlalchemy import Select, case, func, delete, select
 from sqlalchemy import update as sql_update
 from sqlalchemy.orm import InstrumentedAttribute, defer, load_only, joinedload, selectinload, contains_eager
 from collections.abc import Sequence
@@ -21,7 +21,7 @@ from src.models.operations import OperationKind
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.tags import OrganizationTag
-from src.models.organizations import OrganizationUsageUpdate
+from src.models.organizations import MAX_SOLUTIONS, FREE_MAX_SOLUTIONS, OrganizationUsageUpdate
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
@@ -379,6 +379,7 @@ async def usage(session: AsyncSession, organization_id: UUID) -> RowMapping:
     capacity = await session.execute(
         select(
             solutions.label("solutions"),
+            case((col(Organization.stripe_payment_method_id).is_not(None), MAX_SOLUTIONS), else_=FREE_MAX_SOLUTIONS).label("max_solutions"),
             col(Organization.compute_ram_bytes),
             col(Organization.storage_bytes),
             col(Organization.compute_cpu_millicores),

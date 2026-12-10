@@ -14,7 +14,7 @@ from src.database.services import operations, registries, organizations
 from src.models.operations import OperationKind
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.models.organizations import MAX_SOLUTIONS
+from src.models.organizations import MAX_SOLUTIONS, FREE_MAX_SOLUTIONS
 from src.database.models.solutions import Revision, Solution
 from src.database.models.association import UserOrganization
 from src.database.models.permissions import PermissionCatalog, SolutionMemberAccess
@@ -81,19 +81,18 @@ async def create(
     # Revalidate the caller after locking the Organization so revoked access cannot use stale request state.
     await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
 
-    # Serialize solution creation through the locked Organization to enforce the beta limit.
+    # Serialize solution creation through the locked Organization to enforce its limit.
+    max_solutions = MAX_SOLUTIONS if organization.stripe_payment_method_id is not None else FREE_MAX_SOLUTIONS
     solution_limit_result = await session.execute(
         select(col(Solution.id))
         .where(col(Solution.organization_id) == organization_id, col(Solution.deleted_at).is_(None))
-        .offset(MAX_SOLUTIONS - 1)
+        .offset(max_solutions - 1)
         .limit(1)
     )
 
     # Reject creation before allocating a Solution or release snapshot.
     if solution_limit_result.scalar_one_or_none() is not None:
-        raise HTTPException(
-            status_code=409, detail="Solution limit reached during the beta. Contact LongLink to request additional solutions."
-        )
+        raise HTTPException(status_code=409, detail=f"Organization Solution limit reached ({max_solutions}).")
 
     # Persist the Solution with its UUID identity independently of its display name.
     solution = Solution(organization_id=organization_id, name=payload.name, description=payload.description, secrets={})
