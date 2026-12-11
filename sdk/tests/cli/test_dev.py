@@ -90,7 +90,7 @@ def test_dev_command_rejects_invalid_port_before_side_effects(
 @pytest.mark.parametrize(
     ("host", "expected_warnings"),
     [
-        pytest.param("0.0.0.0", ["Development server is exposed on host 0.0.0.0"], id="public"),
+        pytest.param("192.0.2.1", ["Development server is exposed on host 192.0.2.1"], id="public"),
         pytest.param("127.0.0.1", [], id="ipv4-loopback"),
         pytest.param("::1", [], id="ipv6-loopback"),
         pytest.param("localhost", [], id="localhost"),
@@ -103,18 +103,12 @@ def test_dev_command_warns_only_for_public_hosts(
     host: str,
     expected_warnings: list[str],
 ) -> None:
-    """Warn only when the development server is exposed beyond loopback interfaces.
-
-    Raises
-    ------
-    OSError
-        Socket binding fails for a reason other than unavailable IPv6 loopback.
-
-    """
+    """Warn only when the development server is exposed beyond loopback interfaces."""
     # Arrange
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("LONGLINK_ENV", "development")
     monkeypatch.setattr(dev, "apply_migrations", lambda: None)
+    monkeypatch.setattr(socket, "create_server", lambda *_args, **_kwargs: socket.socket())
 
     def run(supervisor: basereload.BaseReload) -> None:
         """Leave host policy independent of starting a child process."""
@@ -125,10 +119,6 @@ def test_dev_command_warns_only_for_public_hosts(
     dev.logger.addHandler(caplog.handler)
     try:
         main(["dev", "--host", host, "--port", "0"])
-    except OSError as error:
-        if host == "::1" and error.errno in {errno.EADDRNOTAVAIL, errno.EAFNOSUPPORT}:
-            pytest.skip("IPv6 loopback is unavailable")
-        raise
     finally:
         dev.logger.removeHandler(caplog.handler)
 

@@ -112,7 +112,6 @@ ignore = [
 "tests/cli/test_build.py" = [
     "suspicious-subprocess-import", "subprocess-without-shell-equals-true",
 ]
-"tests/cli/test_dev.py" = ["hardcoded-bind-all-interfaces"]
 "tests/cli/test_init.py" = [
     "suspicious-subprocess-import", "subprocess-without-shell-equals-true",
 ]
@@ -124,8 +123,6 @@ ignore = [
 "longlink/cli/init.py" = ["suspicious-subprocess-import", "subprocess-without-shell-equals-true"]
 # FastAPI closes the request dependency after the response lifecycle.
 "longlink/context.py" = ["yield-in-context-manager-in-async-generator"]
-# CLI output is user-facing, not debug logging.
-"longlink/cli/**" = ["print"]
 # Runtime guards and async storage use framework extension points without public equivalents.
 "longlink/permissions.py" = ["private-member-access"]
 "longlink/storage/filesystem.py" = ["private-member-access"]

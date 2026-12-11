@@ -1,4 +1,4 @@
-# ruff: noqa: S404, S603, S607
+# ruff: noqa: S404, S603
 import os
 import re
 import json
@@ -671,7 +671,7 @@ def update_manifests(component: str, candidate: pathlib.Path) -> str:
     return "; ".join([report, *envoy_changes])
 
 
-def update_cnpg(candidate: pathlib.Path) -> str:
+def update_cnpg(candidate: pathlib.Path, helm: pathlib.Path) -> str:
     """Keep the official archive and matching operator image in sync."""
     index = yaml.safe_load(download("https://cloudnative-pg.github.io/charts/index.yaml"))
     stable = [
@@ -699,7 +699,7 @@ def update_cnpg(candidate: pathlib.Path) -> str:
     (candidate / "values.yaml").write_text(image.sub(lambda match: match[1] + tag, values))
     subprocess.run(
         [
-            "helm",
+            helm,
             "pull",
             "cloudnative-pg",
             "--repo",
@@ -712,7 +712,7 @@ def update_cnpg(candidate: pathlib.Path) -> str:
         check=True,
     )
     upstream = candidate.parent / f"cloudnative-pg-{release['version']}.tgz"
-    result = subprocess.run(["helm", "show", "chart", str(upstream)], check=True, capture_output=True, text=True)
+    result = subprocess.run([helm, "show", "chart", str(upstream)], check=True, capture_output=True, text=True)
     downloaded = yaml.safe_load(result.stdout)
     if downloaded["version"] != release["version"] or str(downloaded["appVersion"]) != app_version:
         raise ValueError("Downloaded chart has unexpected version or appVersion")
@@ -722,12 +722,12 @@ def update_cnpg(candidate: pathlib.Path) -> str:
     return f"CloudNativePG chart {current[2]} -> {release['version']}, operator {tag}"
 
 
-def validate(candidate: pathlib.Path) -> None:
+def validate(candidate: pathlib.Path, helm: pathlib.Path) -> None:
     """Validate a self-contained chart before publishing staged files."""
-    subprocess.run(["helm", "lint", str(candidate), "--values", "dev/values.yaml"], check=True)
+    subprocess.run([helm, "lint", str(candidate), "--values", "dev/values.yaml"], check=True)
     result = subprocess.run(
         [
-            "helm",
+            helm,
             "template",
             "longlink-compute",
             str(candidate),
@@ -748,7 +748,7 @@ def validate(candidate: pathlib.Path) -> None:
         raise ValueError("Rendered operator does not use the matching immutable image")
     result = subprocess.run(
         [
-            "helm",
+            helm,
             "template",
             "longlink-compute",
             str(candidate),
@@ -768,16 +768,20 @@ def validate(candidate: pathlib.Path) -> None:
     )
     documents(result.stdout)
     documents((candidate / "tests/knative-service.yaml").read_text())
-    subprocess.run(["helm", "package", str(candidate), "--destination", str(candidate.parent)], check=True)
+    subprocess.run([helm, "package", str(candidate), "--destination", str(candidate.parent)], check=True)
 
 
 def run(component: str) -> None:
     """Stage every change and publish only after all validation succeeds."""
+    executable = shutil.which("helm")
+    if executable is None:
+        raise FileNotFoundError("Helm executable not found on PATH")
+    helm = pathlib.Path(executable).absolute()
     with tempfile.TemporaryDirectory() as directory:
         candidate = pathlib.Path(directory) / "chart"
         shutil.copytree(CHART, candidate)
         if component == "cloudnative-pg":
-            report = update_cnpg(candidate)
+            report = update_cnpg(candidate, helm)
         else:
             serving = update_manifests("knative", candidate)
             kourier = update_manifests("kourier", candidate)
@@ -792,7 +796,7 @@ def run(component: str) -> None:
             )
         ]
         if changed:
-            validate(candidate)
+            validate(candidate, helm)
             for path in changed:
                 shutil.copyfile(path, CHART / path.relative_to(candidate))
             for archive in (CHART / "charts").glob("cloudnative-pg-*.tgz"):

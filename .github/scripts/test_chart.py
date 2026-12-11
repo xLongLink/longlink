@@ -404,6 +404,7 @@ def test_stack_failure_leaves_both_components_unchanged(failure: str) -> None:
 
         with (
             mock.patch.object(chart, "CHART", root),
+            mock.patch.object(chart.shutil, "which", return_value="/usr/bin/helm"),
             mock.patch.object(chart, "download", side_effect=download),
             mock.patch.object(chart.subprocess, "run", side_effect=subprocess.CalledProcessError(1, "helm")) as command,
         ):
