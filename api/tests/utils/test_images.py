@@ -474,6 +474,7 @@ async def test_registry_allowlist_is_exact(registry: str) -> None:
 async def test_local_registry_selects_amd64_child_without_authentication(monkeypatch: pytest.MonkeyPatch, index_type: str) -> None:
     """Inspect the selected child, not an index or a different architecture's metadata."""
     paths: list[str] = []
+    registry_port = 15000
 
     def respond(request: httpx2.Request) -> httpx2.Response:
         """Serve an index containing an arm64 entry before the intended amd64 manifest.
@@ -484,7 +485,7 @@ async def test_local_registry_selects_amd64_child_without_authentication(monkeyp
         """
         assert request.url.scheme == "http"
         assert request.url.host == "localhost"
-        assert request.url.port == 15000
+        assert request.url.port == registry_port
         assert "Authorization" not in request.headers
         paths.append(request.url.path)
         if request.url.path.endswith("/dev"):
@@ -517,11 +518,11 @@ async def test_local_registry_selects_amd64_child_without_authentication(monkeyp
         )
 
     mock_async_client(monkeypatch, respond)
-    result = await images.required_metadata(Image("localhost:15000/sample:dev"))
+    result = await images.required_metadata(Image(f"localhost:{registry_port}/sample:dev"))
 
     # Multi-platform inspection returns metadata from the selected immutable architecture image.
     assert result == LongLinkMetadata(
-        image=Image("localhost:15000/sample@sha256:amd"),
+        image=Image(f"localhost:{registry_port}/sample@sha256:amd"),
         environments=[EnvironmentMetadata(name="NEW", required=True)],
     )
 

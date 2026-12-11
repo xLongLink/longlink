@@ -202,8 +202,9 @@ async def test_create_accepts_duplicate_organization_name(users: tuple[User, Use
         fetched, total = await organizations.fetch(session, Pagination())
         memberships = await organizations.members(session, organization.id)
         duplicate_memberships = await organizations.members(session, duplicate.id)
-    assert {item.id for item in fetched} == {organization.id, duplicate.id}
-    assert total == 2
+    expected_ids = sorted([organization.id, duplicate.id])
+    assert sorted(item.id for item in fetched) == expected_ids
+    assert total == len(expected_ids)
     assert duplicate.id != organization.id
     assert duplicate.name == organization.name
     assert [(membership.user_id, membership.role) for membership in memberships] == [(users[0].id, OrganizationRoles.owner)]

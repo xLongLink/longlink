@@ -81,7 +81,7 @@ async def test_list_users_returns_administrator_page_and_total(
     payload = response.json()
     assert len(payload["items"]) == 1
     assert payload["items"][0]["id"] == str(users[1].id)
-    assert payload["total"] == 3
+    assert payload["total"] == len(users)
     assert set(payload["items"][0]) == {"id", "name", "email", "avatar", "administrator", "created_at"}
     assert users[0].password not in response.text
 

@@ -30,6 +30,8 @@ async def test_company_profiles_serialize_detached_without_loading_logos_or_refe
         locations=[{"kind": "office", "address": "Bundesplatz 1, 3011 Bern"}],
         logo=b"deferred image",
     )
+    query_budget = 3
+    expected_slugs = ["retained-company-123", "retained-second-company"]
     async with session_scope() as session:
         session.add_all(
             [company, CompanyDB(uid="CHE987654321", name="Retained second company", slug="retained-second-company", locations=[])],
@@ -55,10 +57,10 @@ async def test_company_profiles_serialize_detached_without_loading_logos_or_refe
             sqlalchemy.event.remove(connection.sync_connection, "before_cursor_execute", record_query)
 
     # Assert
-    assert len(statements) == 3
+    assert len(statements) == query_budget
     assert all("legal_forms" not in statement and "municipalities" not in statement for statement in statements)
-    assert total == 2
-    assert [item.slug for item in page] == ["retained-company-123", "retained-second-company"]
+    assert total == len(expected_slugs)
+    assert [item.slug for item in page] == expected_slugs
     assert detail.legal_form is LegalForm.CORPORATION
     public = CompanyProfile.model_validate(detail)
     payload = public.model_dump(mode="json")

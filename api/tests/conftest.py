@@ -30,6 +30,7 @@ from src.database.models.users import User
 pytest_plugins = ["containers"]
 
 CONTROLLER_CREDENTIALS = Credentials("controller", secrets.token_urlsafe(32))
+RUSTFS_ADMIN_PORT = 9000
 
 
 class StorageKubernetes:

@@ -134,8 +134,16 @@ async def test_quota_rejects_older_revision_with_unbounded_sidecar(monkeypatch: 
     assert applied == ["Namespace"]
 
 
-@pytest.mark.parametrize("revisions", [2, 3])
-async def test_quota_counts_overlapping_revisions_and_queue_proxies(monkeypatch: pytest.MonkeyPatch, revisions: int) -> None:
+@pytest.mark.parametrize(
+    ("revisions", "rejected"),
+    [pytest.param(2, False, id="rollout-overlap"), pytest.param(3, True, id="excess-revision")],
+)
+async def test_quota_counts_overlapping_revisions_and_queue_proxies(
+    monkeypatch: pytest.MonkeyPatch,
+    revisions: int,
+    *,
+    rejected: bool,
+) -> None:
     """Admit one free-tier rollout overlap, but reject additional revision Pods."""
     # Arrange
     applied: list[str] = []
@@ -183,14 +191,14 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(monkeypatch:
     monkeypatch.setattr(organizations.ResourceQuota, "refresh", refresh)
 
     # Act
-    if revisions > 2:
+    if rejected:
         with pytest.raises(ValueError, match="below admitted"):
             await organizations.apply(kubernetes_client(), UUID(int=1), cpu_millicores=250, ram_bytes=256 * 1024**2)
     else:
         await organizations.apply(kubernetes_client(), UUID(int=1), cpu_millicores=250, ram_bytes=256 * 1024**2)
 
     # Assert
-    assert applied == (["Namespace"] if revisions > 2 else ["Namespace", "ResourceQuota", "NetworkPolicy"])
+    assert applied == (["Namespace"] if rejected else ["Namespace", "ResourceQuota", "NetworkPolicy"])
 
 
 @pytest.mark.parametrize("phase", ["Running", "Succeeded", "Failed"])

@@ -171,15 +171,17 @@ async def test_company_creation_matches_schema_contract(company_database: tuple[
         # Assert
         name = next(column for column in columns if column["name"] == "name")
         assert isinstance(name["type"], sqlalchemy.String)
-        assert name["type"].length == 255
         source = next(column for column in columns if column["name"] == "source")
         assert source["nullable"]
         assert isinstance(source["type"], sqlalchemy.String)
-        assert source["type"].length == 100
         assert any(index["name"] == "ix_companies_source" and index["column_names"] == ["source"] for index in indexes)
         code = next(column for column in columns if column["name"] == "legal_form")
         assert isinstance(code["type"], sqlalchemy.String)
-        assert code["type"].length == 4
+        assert {column["name"]: column["type"].length for column in (name, source, code)} == {
+            "name": 255,
+            "source": 100,
+            "legal_form": 4,
+        }
         assert not any(
             column["name"] in {"logo_type", "has_logo", "legal_seat", "legal_seat_id", "legal_form_code", "registry_url"}
             for column in columns
@@ -439,7 +441,10 @@ async def test_mysql_organization_deletion_removes_registry_backed_revisions(
         assert retained.deployed_revision_id == scenario.sibling_revisions[1].id
         assert await connection.get(OrganizationActivity, scenario.removed.id) is None
         assert await connection.get(ComputeRegistry, scenario.compute.id) is not None
-    assert namespace_cleanup.await_count == 2
+    assert [call.args[1] for call in namespace_cleanup.await_args_list] == [
+        f"longlink-compute-{scenario.removed.id.hex}",
+        f"longlink-database-{scenario.removed.id.hex}",
+    ]
     storage_cleanup.assert_awaited_once()
     assert storage_cleanup.await_args is not None
     organization_id, solution_ids = storage_cleanup.await_args.args
@@ -522,6 +527,7 @@ async def test_downgrade_rejects_allocation_invoices_without_losing_charges(
     database = urls.database(migration_urls)
     engine = create_async_engine(database.url, connect_args=database.connect_args, poolclass=sqlalchemy.NullPool)
     invoices = PlatformModel.metadata.tables["invoices"]
+    cpu_millicores = 500
     try:
         async with engine.begin() as connection:
             await connection.execute(
@@ -532,7 +538,7 @@ async def test_downgrade_rejects_allocation_invoices_without_losing_charges(
                     ram_bytes=512 * 1024**2,
                     storage_bytes=2 * 1024**3,
                     database_bytes=0,
-                    cpu_millicores=500,
+                    cpu_millicores=cpu_millicores,
                     pricing_version=pricing_version,
                 ),
             )
@@ -546,7 +552,7 @@ async def test_downgrade_rejects_allocation_invoices_without_losing_charges(
             result = await connection.execute(invoices.select())
             retained = result.mappings().one()
             assert retained["pricing_version"] == pricing_version
-            assert retained["cpu_millicores"] == 500
+            assert retained["cpu_millicores"] == cpu_millicores
             assert retained["ram_bytes"] == 512 * 1024**2
             assert retained["storage_bytes"] == 2 * 1024**3
 
@@ -569,6 +575,7 @@ async def test_independent_allocations_preserve_legacy_capacity_and_billing(monk
     running_id = uuid4()
     failed_id = uuid4()
     deleted_id = uuid4()
+    database_size_mib = 5000
     now = datetime(2026, 11, 1, tzinfo=UTC)
     current = PlatformModel.metadata.tables["organizations"]
     legacy = sqlalchemy.Table(
@@ -624,11 +631,11 @@ async def test_independent_allocations_preserve_legacy_capacity_and_billing(monk
                         created_at=now,
                         updated_at=now,
                         deleted_at=deleted_at,
-                        database_size_mib=5000,
+                        database_size_mib=database_size_mib,
                         storage_quota_bytes=3 * 1024**3 + 7,
                     ),
                 )
-            for index in range(4):
+            for index, deleted in enumerate([False, False, False, True]):
                 await connection.execute(
                     PlatformModel.metadata.tables["solutions"]
                     .insert()
@@ -637,7 +644,7 @@ async def test_independent_allocations_preserve_legacy_capacity_and_billing(monk
                         name=f"Solution {index}",
                         secrets={},
                         status="running",
-                        deleted_at=now if index == 3 else None,
+                        deleted_at=now if deleted else None,
                     ),
                 )
 
@@ -649,16 +656,20 @@ async def test_independent_allocations_preserve_legacy_capacity_and_billing(monk
             result = await connection.execute(current.select().where(current.c.id == running_id))
             running = result.mappings().one()
             assert running["storage_bytes"] == 3 * 1024**3 + 7
-            assert running["database_storage_bytes"] == 5000 * 1024**2
-            assert running["compute_cpu_millicores"] == 3500
+            assert running["database_storage_bytes"] == database_size_mib * 1024**2
             assert running["compute_ram_bytes"] == 2 * 1024**3
-            assert running["database_cpu_millicores"] == 1000
+            assert {key: running[key] for key in ("compute_cpu_millicores", "database_cpu_millicores")} == {
+                "compute_cpu_millicores": 3500,
+                "database_cpu_millicores": 1000,
+            }
             assert running["database_ram_bytes"] == 1024**3
             assert running["provisioned_at"] is not None
             result = await connection.execute(current.select().where(current.c.id == failed_id))
             failed = result.mappings().one()
-            assert failed["compute_cpu_millicores"] == 1500
-            assert failed["compute_ram_bytes"] == 1024**3
+            assert {key: failed[key] for key in ("compute_cpu_millicores", "compute_ram_bytes")} == {
+                "compute_cpu_millicores": 1500,
+                "compute_ram_bytes": 1024**3,
+            }
             assert failed["provisioned_at"] is None
             result = await connection.execute(sqlalchemy.select(PlatformModel.metadata.tables["operations"].c.target_id))
             assert set(result.scalars()) == {running_id, failed_id}
@@ -670,7 +681,7 @@ async def test_independent_allocations_preserve_legacy_capacity_and_billing(monk
         async with engine.connect() as connection:
             result = await connection.execute(legacy.select())
             restored = result.mappings().all()
-            assert len(restored) == 3
-            assert all(row["database_size_mib"] == 5000 and row["storage_quota_bytes"] == 3 * 1024**3 + 7 for row in restored)
+            assert sorted(row["id"] for row in restored) == sorted([running_id, failed_id, deleted_id])
+            assert all(row["database_size_mib"] == database_size_mib and row["storage_quota_bytes"] == 3 * 1024**3 + 7 for row in restored)
     finally:
         await engine.dispose()

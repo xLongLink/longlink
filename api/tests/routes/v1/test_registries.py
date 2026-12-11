@@ -225,10 +225,9 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
     await add_member(user=users[1], organization=organization, role=OrganizationRoles.maintain)
     await queue_operation(target_id=organization.id)
     await claim_operation()
-    previous_operations = await fetch_operations()
-    assert len(previous_operations) == 1
-    assert previous_operations[0].finished_at is None
-    assert previous_operations[0].lease_expires_at is not None
+    [previous_operation] = await fetch_operations()
+    assert previous_operation.finished_at is None
+    assert previous_operation.lease_expires_at is not None
     credential = "ghp-create-token-must-not-leak"
 
     async def username(token: SecretStr) -> str:
@@ -262,12 +261,11 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
 
     # Registry updates schedule reconciliation through the real operation queue.
     current_operations = await fetch_operations()
-    assert len(current_operations) == 2
-    assert previous_operations[0].id in {operation.id for operation in current_operations}
-    new_operations = [operation for operation in current_operations if operation.id != previous_operations[0].id]
-    assert new_operations[0].kind == OperationKind.organization_create
-    assert new_operations[0].target_id == organization.id
-    assert new_operations[0].finished_at is None
+    [new_operation] = [operation for operation in current_operations if operation.id != previous_operation.id]
+    assert sorted(operation.id for operation in current_operations) == sorted([previous_operation.id, new_operation.id])
+    assert new_operation.kind == OperationKind.organization_create
+    assert new_operation.target_id == organization.id
+    assert new_operation.finished_at is None
 
 
 async def test_registry_delete_commits_removal_and_fresh_reconciliation(
@@ -291,12 +289,11 @@ async def test_registry_delete_commits_removal_and_fresh_reconciliation(
         await session.commit()
     await queue_operation(target_id=organization.id)
     await claim_operation()
-    previous_operations = await fetch_operations()
-    assert len(previous_operations) == 1
+    [previous_operation] = await fetch_operations()
 
     # Existing leased work remains active when reconciliation is requested again.
-    assert previous_operations[0].finished_at is None
-    assert previous_operations[0].lease_expires_at is not None
+    assert previous_operation.finished_at is None
+    assert previous_operation.lease_expires_at is not None
 
     # Act
     response = await clients[1].delete(f"/api/v1/organizations/{organization.id}/registries/{connection.id}")
@@ -307,11 +304,10 @@ async def test_registry_delete_commits_removal_and_fresh_reconciliation(
     async with session_scope() as session:
         assert await session.get(RegistryConnection, connection.id) is None
     current_operations = await fetch_operations()
-    assert len(current_operations) == 2
-    assert previous_operations[0].id in {operation.id for operation in current_operations}
-    new_operations = [operation for operation in current_operations if operation.id != previous_operations[0].id]
+    [new_operation] = [operation for operation in current_operations if operation.id != previous_operation.id]
+    assert sorted(operation.id for operation in current_operations) == sorted([previous_operation.id, new_operation.id])
 
     # Reconciliation targets the owning Organization rather than an individual release.
-    assert new_operations[0].kind == OperationKind.organization_create
-    assert new_operations[0].target_id == organization.id
-    assert new_operations[0].finished_at is None
+    assert new_operation.kind == OperationKind.organization_create
+    assert new_operation.target_id == organization.id
+    assert new_operation.finished_at is None
