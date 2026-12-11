@@ -72,3 +72,50 @@
 @utility foundation-track-reverse {
     animation-direction: reverse;
 }
+
+@utility earth-light {
+    background:
+        radial-gradient(ellipse 36% 0.3%, white, transparent), radial-gradient(ellipse 20% 1%, white, transparent 85%),
+        radial-gradient(
+            circle,
+            white 2%,
+            rgb(255 255 255 / 85%) 3%,
+            rgb(255 255 255 / 40%) 9%,
+            rgb(255 255 255 / 11%) 26%,
+            transparent 68%
+        );
+}
+
+@keyframes earth-dawn {
+    from {
+        opacity: 0.68;
+        transform: translate(-3%, -1%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(3%, 1%);
+    }
+}
+
+@utility earth-dawn {
+    animation: earth-dawn 10s ease-in-out -5s infinite alternate;
+}
+
+@keyframes earth-orbit {
+    from {
+        offset-distance: 0%;
+        opacity: 0;
+    }
+    2%,
+    98% {
+        opacity: 1;
+    }
+    to {
+        offset-distance: 100%;
+        opacity: 0;
+    }
+}
+
+@utility earth-orbit {
+    animation: earth-orbit 36s linear -12s infinite;
+}
