@@ -34,10 +34,10 @@ def main(tokens: Sequence[str] | None = None) -> None:
     try:
         app(tokens, result_action="return_value")
     except errors.Error as error:
-        print(f"Error: {error}", file=sys.stderr)
+        sys.stderr.write(f"Error: {error}\n")
         raise SystemExit(1) from error
 
     # User cancellation is a concise CLI error, not a traceback.
     except (EOFError, KeyboardInterrupt) as error:
-        print("Aborted!", file=sys.stderr)
+        sys.stderr.write("Aborted!\n")
         raise SystemExit(1) from error

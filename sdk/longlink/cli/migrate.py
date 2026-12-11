@@ -1,3 +1,4 @@
+import sys
 from longlink.database.migrations import make_migrations, apply_migrations
 
 
@@ -9,7 +10,7 @@ def migrate_command() -> None:
     # Apply the generated migration only when Alembic detected schema changes.
     if make_migrations():
         apply_migrations()
-        print("Migrations generated and applied successfully.")
+        sys.stdout.write("Migrations generated and applied successfully.\n")
         return
 
-    print("No migrations were created because no schema changes were detected.")
+    sys.stdout.write("No migrations were created because no schema changes were detected.\n")

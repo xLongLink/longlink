@@ -35,8 +35,6 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["assert"]
-# Executable asset examples intentionally print their results.
-"src/assets/**" = ["print"]
 # FastAPI closes the yielded file after the streaming response lifecycle.
 "src/routes/tasks.py" = ["yield-in-context-manager-in-async-generator"]
 

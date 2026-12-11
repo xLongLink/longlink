@@ -1,3 +1,4 @@
+import sys
 import importlib.metadata
 from pathlib import Path
 from longlink.cli import errors
@@ -37,4 +38,4 @@ def update_command(*, folder: str = ".") -> None:
     block = template[template.index(start_marker) : template.index(end_marker) + len(end_marker)]
     block = block.replace("<version>", importlib.metadata.version("longlink"))
     agents.write_bytes((content[:start] + block + content[end + len(end_marker) :]).encode("utf-8"))
-    print(f"Updated LongLink instructions in {agents}")
+    sys.stdout.write(f"Updated LongLink instructions in {agents}\n")

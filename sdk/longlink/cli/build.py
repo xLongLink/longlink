@@ -983,9 +983,9 @@ def build_command(
 
     # Report every tag attached to the built image.
     for image_tag in image_tags:
-        print(f"- Built image: {image_tag}")
+        sys.stdout.write(f"- Built image: {image_tag}\n")
 
     # Report pushed images only when requested.
     if push:
         for image_tag in image_tags:
-            print(f"- Pushed image: {image_tag}")
+            sys.stdout.write(f"- Pushed image: {image_tag}\n")

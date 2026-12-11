@@ -1,4 +1,5 @@
 import re
+import sys
 import operator
 from typing import Self, Literal
 from pydantic import Field, BaseModel, JsonValue, ValidationError, model_validator
@@ -260,30 +261,31 @@ def render_matches(components: Sequence[Component]) -> None:
     """Print concise API matches and exact follow-up commands."""
     # Keep detailed property documentation out of discovery output.
     for component in components:
-        print(f"\n{component.name} [{component.category}]")
+        sys.stdout.write(f"\n{component.name} [{component.category}]\n")
         if component.introduction:
-            print(component.introduction)
-        print(f"  longlink docs component {component.name}")
+            sys.stdout.write(f"{component.introduction}\n")
+        sys.stdout.write(f"  longlink docs component {component.name}\n")
 
 
 def docs_command() -> None:
     """Show the View-authoring playbook and available groups."""
     # Render the playbook when no documentation subcommand was requested.
     documentation = catalog()
-    print("LongLink JSX View components")
-    print("Export one default React component from each .jsx file; no package imports or frontend build is required.")
-    print("Use React state and controlled callbacks; express queries and ordered actions in ordinary JavaScript.")
-    print("Source runs in an opaque-origin sandbox. Requests target the current Solution; external navigation requires user activation.")
-    print("Keep business rules, validation, and authorization on the Solution server.")
-    print('\n1. Discover APIs: longlink docs search "<query>"')
-    print('2. Plan an interface: longlink docs build "<idea>"')
-    print("3. Inspect supported props: longlink docs component <name>")
+    sys.stdout.write(
+        "LongLink JSX View components\n"
+        "Export one default React component from each .jsx file; no package imports or frontend build is required.\n"
+        "Use React state and controlled callbacks; express queries and ordered actions in ordinary JavaScript.\n"
+        "Source runs in an opaque-origin sandbox. Requests target the current Solution; external navigation requires user activation.\n"
+        "Keep business rules, validation, and authorization on the Solution server.\n"
+        '\n1. Discover APIs: longlink docs search "<query>"\n'
+        '2. Plan an interface: longlink docs build "<idea>"\n'
+        "3. Inspect supported props: longlink docs component <name>\n"
+        "\nGroups\n",
+    )
 
     # List documented categories without dumping their complete API surfaces.
-    print("\nGroups")
     for category in sorted({component.category for component in documentation.components}):
-        print(f"- {category}: {documentation.groups[category]}")
-        print(f"  longlink docs group {category}")
+        sys.stdout.write(f"- {category}: {documentation.groups[category]}\n  longlink docs group {category}\n")
 
 
 def component_command(name: str, /) -> None:
@@ -305,25 +307,25 @@ def component_command(name: str, /) -> None:
     if component is None:
         msg = f'Unknown component: {name}. Run `longlink docs search "{name}"` to find available APIs.'
         raise errors.Error(msg)
-    print(f"{component.name} [{component.category}]")
+    sys.stdout.write(f"{component.name} [{component.category}]\n")
     if component.introduction:
-        print(component.introduction)
+        sys.stdout.write(f"{component.introduction}\n")
 
     # Keep usage guidance separate from the component introduction.
     if component.guidance:
-        print(f"\nUsage: {component.guidance}")
+        sys.stdout.write(f"\nUsage: {component.guidance}\n")
 
     # Preserve generated defaults and grouped property names in the detail output.
     for member in component.members:
-        print(f"\n- {member.name}:\n  {member.description}")
+        sys.stdout.write(f"\n- {member.name}:\n  {member.description}\n")
     for prop in component.properties:
-        print(f"\n- {prop.name} ({prop.type}):\n  {prop.description}")
+        sys.stdout.write(f"\n- {prop.name} ({prop.type}):\n  {prop.description}\n")
         if "default" in prop.model_fields_set:
-            print(f"  Default: {prop.default!r}")
+            sys.stdout.write(f"  Default: {prop.default!r}\n")
 
     # Distinguish a prop-free component from missing documentation.
     if not component.members and not component.properties:
-        print("No props.")
+        sys.stdout.write("No props.\n")
 
 
 def group_command(name: str, /) -> None:
@@ -347,7 +349,7 @@ def group_command(name: str, /) -> None:
     if category is None:
         msg = f"Unknown group: {name}. Available groups: {', '.join(categories)}."
         raise errors.Error(msg)
-    print(f"{category}\n{documentation.groups[category]}")
+    sys.stdout.write(f"{category}\n{documentation.groups[category]}\n")
     render_matches([component for component in documentation.components if component.category == category])
 
 
@@ -363,9 +365,9 @@ def search_command(query: str, /) -> None:
     # Validate input before searching the shared catalog.
     query, normalized_query = parse_query(query)
     matches = search(normalized_query, catalog().components)
-    print(f'Search results for "{query}"')
+    sys.stdout.write(f'Search results for "{query}"\n')
     if not matches:
-        print("No matches. Try other words, or run `longlink docs` to browse groups.")
+        sys.stdout.write("No matches. Try other words, or run `longlink docs` to browse groups.\n")
         return
     render_matches(matches)
 
@@ -388,21 +390,23 @@ def build_command(query: str, /) -> None:
         default=None,
     )
     pattern = best[1] if best is not None and best[0] >= MIN_PATTERN_RELEVANCE else None
-    print(f'Build guidance for "{query}"')
+    sys.stdout.write(f'Build guidance for "{query}"\n')
 
     # Use only verified pattern references; unknown ideas get search results, not invented guidance.
     if pattern is not None:
-        print(f"\nApproach: {pattern.name}\n{pattern.description}")
+        sys.stdout.write(f"\nApproach: {pattern.name}\n{pattern.description}\n")
         for index, step in enumerate(pattern.steps, start=1):
-            print(f"{index}. {step}")
+            sys.stdout.write(f"{index}. {step}\n")
         matches = [next(component for component in documentation.components if component.name == name) for name in pattern.components]
     else:
         # Search results are useful even when no curated workflow matches.
-        print("\nNo specific workflow guidance matches this idea. These are documentation matches, not a complete implementation plan.")
+        sys.stdout.write(
+            "\nNo specific workflow guidance matches this idea. These are documentation matches, not a complete implementation plan.\n",
+        )
         matches = search(normalized_query, documentation.components)
-    print("\nRelevant APIs")
+    sys.stdout.write("\nRelevant APIs\n")
     if matches:
         render_matches(matches)
     else:
-        print("No matches. Run `longlink docs` to browse groups.")
-    print("\nUse only documented View APIs; enforce business rules and authorization on the Solution server.")
+        sys.stdout.write("No matches. Run `longlink docs` to browse groups.\n")
+    sys.stdout.write("\nUse only documented View APIs; enforce business rules and authorization on the Solution server.\n")
