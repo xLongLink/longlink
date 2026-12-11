@@ -1,6 +1,6 @@
 import pytest
 import logging
-from longlink.logger import ApiAccessFilter
+from longlink.logger import api_access_filter
 
 
 @pytest.mark.parametrize(
@@ -16,9 +16,11 @@ from longlink.logger import ApiAccessFilter
 def test_api_access_filter_keeps_expected_access_records(args: tuple[str, ...] | dict[str, str], *, expected: bool) -> None:
     """Filter access logs to hide frontend asset noise."""
     # Arrange
-    access_filter = ApiAccessFilter()
     record = logging.LogRecord("uvicorn.access", logging.INFO, __file__, 1, "", (), None)
     record.args = args
 
+    # Act
+    visible = api_access_filter(record)
+
     # Assert
-    assert access_filter.filter(record) is expected
+    assert visible is expected

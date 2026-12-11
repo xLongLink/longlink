@@ -199,6 +199,7 @@ async def test_create_app_enforces_the_per_organization_limit(
     ],
 )
 async def test_create_app_rejects_invalid_image_metadata(
+    *,
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
     monkeypatch: pytest.MonkeyPatch,
@@ -996,6 +997,7 @@ UPDATE_CHECK_REJECTIONS = [
 
 @pytest.mark.parametrize(("role", "status", "detail"), UPDATE_CHECK_REJECTIONS)
 async def test_update_check_rejects_callers_without_maintain_access(
+    *,
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
     monkeypatch: pytest.MonkeyPatch,
@@ -1167,6 +1169,7 @@ async def test_release_inspection_rejects_demotion_during_metadata_wait(
 
 @pytest.mark.parametrize(("method", "status", "detail"), [("GET", 403, "Access required"), ("POST", 409, "Organization is not available")])
 async def test_release_inspection_rejects_organization_deletion_during_metadata_wait(
+    *,
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
     monkeypatch: pytest.MonkeyPatch,

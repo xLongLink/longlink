@@ -39,8 +39,6 @@ ignore = [
     "docstring-missing-returns", "docstring-missing-yields", "docstring-missing-exception",
     # Inline exception messages and explicit response schemas are project conventions.
     "raw-string-in-exception", "f-string-in-exception", "raise-vanilla-args", "fast-api-redundant-response-model",
-    # Namespace packages are intentional.
-    "implicit-namespace-package",
     # Prefer readable literals.
     "magic-value-comparison",
 ]

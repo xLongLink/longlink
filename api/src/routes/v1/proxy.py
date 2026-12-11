@@ -40,6 +40,7 @@ async def proxy_solution_request(
     request: Request,
     solution_id: UUID,
     user: auth.CurrentUser,
+    *,
     path: str = "",
     runtime: AsyncExitStack = Depends(runtime_scope, scope="request"),
 ) -> Response:
@@ -63,11 +64,18 @@ async def proxy_solution_request(
     await session.commit()
 
     # Share the transport boundary without changing authenticated member identity or grants.
-    return await forward(request, solution, registry, user, access, path, runtime)
+    return await forward(request, solution, registry, user=user, access=access, path=path, runtime=runtime)
 
 
 async def forward(
-    request: Request, solution: Solution, registry: ComputeRegistry, user: User | None, access: Access, path: str, runtime: AsyncExitStack
+    request: Request,
+    solution: Solution,
+    registry: ComputeRegistry,
+    *,
+    user: User | None,
+    access: Access,
+    path: str,
+    runtime: AsyncExitStack,
 ) -> Response:
     """Forward a request with exactly the caller's resolved identity and endpoint grants."""
     # Preserve protocol metadata only for authenticated MCP transports.

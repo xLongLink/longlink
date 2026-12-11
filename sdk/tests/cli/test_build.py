@@ -969,6 +969,7 @@ BUILD_SUCCESS_CASES = [
 @pytest.mark.parametrize(("tag", "arguments", "expected_tags", "expected_pushes"), BUILD_SUCCESS_CASES)
 @pytest.mark.usefixtures("chdir_project")
 def test_build_command_reports_built_image(
+    *,
     docker_commands: Callable[[tuple[str, int] | None], DockerCapture],
     capsys: pytest.CaptureFixture[str],
     tag: str,
@@ -1053,6 +1054,7 @@ def test_build_keeps_project_metadata_and_embedded_version_independent(
 )
 @pytest.mark.usefixtures("chdir_project")
 def test_build_command_reports_docker_failure(
+    *,
     docker_commands: Callable[[tuple[str, int] | None], DockerCapture],
     capsys: pytest.CaptureFixture[str],
     failed_command: str,

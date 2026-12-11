@@ -371,6 +371,7 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
     ],
 )
 async def test_solution_logs_returns_pod_output(
+    *,
     monkeypatch: pytest.MonkeyPatch,
     listed_pods: list[solutions.Pod],
     phase: str,

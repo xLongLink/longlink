@@ -564,6 +564,7 @@ async def test_mcp_browser_revocation_is_owner_only(
 
 
 async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
+    *,
     client: httpx2.AsyncClient,
     clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
     users: tuple[User, User, User],

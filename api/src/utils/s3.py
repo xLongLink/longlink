@@ -96,7 +96,7 @@ class S3:
         # Owner credentials retain cleanup access even when a Solution identity has disappeared.
         async with self.client() as client:
             try:
-                await self._delete_prefix(client, bucket, prefix)
+                await _delete_prefix(client, bucket, prefix)
 
             # Prefix cleanup is complete when its bucket no longer exists.
             except ClientError as exc:
@@ -108,7 +108,7 @@ class S3:
         # Keep complete Organization cleanup in one transport lifetime after every account is revoked.
         async with self.client() as client:
             try:
-                await self._delete_prefix(client, bucket, "")
+                await _delete_prefix(client, bucket, "")
                 await client.delete_bucket(Bucket=bucket)
 
             # Repeated tenant deletion tolerates an already-removed bucket.
@@ -116,26 +116,27 @@ class S3:
                 if exc.response.get("Error", {}).get("Code") != "NoSuchBucket":
                     raise
 
-    async def _delete_prefix(self, client: "S3Client", bucket: str, prefix: str) -> None:
-        """Remove uploads and all object versions through an existing owner client."""
-        # Abort incomplete uploads before deleting object versions under the requested prefix.
-        async for page in client.get_paginator("list_multipart_uploads").paginate(Bucket=bucket, Prefix=prefix):
-            for upload in page.get("Uploads", []):
-                if "Key" not in upload or "UploadId" not in upload:
-                    raise RuntimeError("S3 returned an incomplete multipart upload")
-                await client.abort_multipart_upload(Bucket=bucket, Key=upload["Key"], UploadId=upload["UploadId"])
 
-        # Remove every version and delete marker, not just visible objects.
-        async for page in client.get_paginator("list_object_versions").paginate(Bucket=bucket, Prefix=prefix):
-            versions: list[ObjectIdentifierTypeDef] = []
-            for item in chain(page.get("Versions", []), page.get("DeleteMarkers", [])):
-                if "Key" not in item or "VersionId" not in item:
-                    raise RuntimeError("S3 returned an incomplete object version")
-                versions.append({"Key": item["Key"], "VersionId": item["VersionId"]})
+async def _delete_prefix(client: "S3Client", bucket: str, prefix: str) -> None:
+    """Remove uploads and all object versions through an existing owner client."""
+    # Abort incomplete uploads before deleting object versions under the requested prefix.
+    async for page in client.get_paginator("list_multipart_uploads").paginate(Bucket=bucket, Prefix=prefix):
+        for upload in page.get("Uploads", []):
+            if "Key" not in upload or "UploadId" not in upload:
+                raise RuntimeError("S3 returned an incomplete multipart upload")
+            await client.abort_multipart_upload(Bucket=bucket, Key=upload["Key"], UploadId=upload["UploadId"])
 
-            # S3 accepts at most 1,000 identifiers and can report partial failures in successful responses.
-            for batch in batched(versions, 1000):
-                response = await client.delete_objects(Bucket=bucket, Delete={"Objects": list(batch), "Quiet": True})
-                errors = response.get("Errors", [])
-                if errors:
-                    raise RuntimeError(f"S3 failed to delete {len(errors)} objects")
+    # Remove every version and delete marker, not just visible objects.
+    async for page in client.get_paginator("list_object_versions").paginate(Bucket=bucket, Prefix=prefix):
+        versions: list[ObjectIdentifierTypeDef] = []
+        for item in chain(page.get("Versions", []), page.get("DeleteMarkers", [])):
+            if "Key" not in item or "VersionId" not in item:
+                raise RuntimeError("S3 returned an incomplete object version")
+            versions.append({"Key": item["Key"], "VersionId": item["VersionId"]})
+
+        # S3 accepts at most 1,000 identifiers and can report partial failures in successful responses.
+        for batch in batched(versions, 1000):
+            response = await client.delete_objects(Bucket=bucket, Delete={"Objects": list(batch), "Quiet": True})
+            errors = response.get("Errors", [])
+            if errors:
+                raise RuntimeError(f"S3 failed to delete {len(errors)} objects")

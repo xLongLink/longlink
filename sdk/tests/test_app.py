@@ -12,7 +12,7 @@ from pydantic import ValidationError
 from sqlalchemy import event
 from longlink.app import LongLink
 from urllib.parse import quote
-from longlink.logger import ApiAccessFilter
+from longlink.logger import api_access_filter
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from longlink.database import audit, migrations
 from sqlalchemy.engine import Engine
@@ -293,7 +293,7 @@ def test_production_startup_installs_one_access_filter(monkeypatch: pytest.Monke
     LongLink()
 
     # Assert
-    assert sum(isinstance(item, ApiAccessFilter) for item in access_logger.filters) == 1
+    assert access_logger.filters.count(api_access_filter) == 1
 
 
 def test_dynamic_view_is_registered_from_jsx_without_sidecar_metadata(solution_source: Path) -> None:

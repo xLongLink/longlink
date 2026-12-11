@@ -274,6 +274,7 @@ def _resolve_workspace(root: Path, pyproject_data: Mapping[str, object]) -> tupl
 def _resolve_source_path(
     source_name: str,
     source_config: object,
+    *,
     config_root: Path,
     dependency_names: set[str],
     workspace_paths: Sequence[Path],
@@ -392,7 +393,12 @@ def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tu
         # Add local path dependencies to the context.
         for source_name, source_config, config_root in source_configs:
             resolved_source_path = _resolve_source_path(
-                source_name, source_config, config_root, dependency_names, ordered_workspace_paths, project_data_by_path
+                source_name,
+                source_config,
+                config_root=config_root,
+                dependency_names=dependency_names,
+                workspace_paths=ordered_workspace_paths,
+                project_data_by_path=project_data_by_path,
             )
             if resolved_source_path is None:
                 continue

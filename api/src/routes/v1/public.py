@@ -61,4 +61,4 @@ async def proxy_solution(
     await session.commit()
 
     # The runtime's matched-route guards enforce catalog grants, including custom read declarations.
-    return await forward(request, solution, registry, None, access, path, runtime)
+    return await forward(request, solution, registry, user=None, access=access, path=path, runtime=runtime)
