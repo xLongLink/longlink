@@ -1,4 +1,5 @@
 import pytest
+import secrets
 from http import HTTPStatus
 from uuid import UUID
 from datetime import UTC, datetime, timedelta
@@ -6,7 +7,7 @@ from longlink import User, context, identity, permissions
 from longlink.app import LongLink
 from fastapi.testclient import TestClient
 
-IDENTITY_SECRET = "test-identity-secret-01234567890"
+IDENTITY_SECRET = secrets.token_urlsafe(32)
 
 
 def identity_headers(user: User, catalog: permissions.Catalog) -> dict[str, str]:

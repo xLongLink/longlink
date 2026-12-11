@@ -11,6 +11,7 @@ from pathlib import Path
 from contextlib import chdir, contextmanager
 from dataclasses import dataclass
 from longlink.cli import build, errors
+from unittest.mock import Mock
 from collections.abc import Callable, Generator
 from longlink.cli.main import main
 
@@ -409,6 +410,41 @@ def test_read_env_spec_rejects_malformed_child_response(build_project: Path, mon
     # Act and assert
     with pytest.raises(errors.Error, match="invalid child response"):
         build.read_env_spec(build_project, config)
+
+
+@pytest.mark.parametrize(
+    ("specification", "message"),
+    [
+        pytest.param("environments", "Unable to inspect environment model src.envs:Env", id="environment"),
+        pytest.param("permissions", "Unable to inspect main:app permissions", id="permissions"),
+    ],
+)
+def test_inspection_reports_timeout_and_removes_metadata_directory(
+    build_project: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    specification: str,
+    message: str,
+) -> None:
+    """Bound inspector execution and remove temporary metadata on failure."""
+    # Arrange
+    timeout_seconds = 0.5
+    monkeypatch.setattr(build, "INSPECTION_TIMEOUT_SECONDS", timeout_seconds)
+    runner = Mock(side_effect=subprocess.TimeoutExpired([sys.executable], timeout_seconds))
+    monkeypatch.setattr(subprocess, "run", runner)
+
+    # Act
+    if specification == "environments":
+        with pytest.raises(errors.Error) as failure:
+            build.read_env_spec(build_project, build.read_pyproject(build_project))
+    else:
+        with pytest.raises(errors.Error) as failure:
+            build.read_permission_spec(build_project)
+
+    # Assert
+    assert str(failure.value) == f"{message}: timed out after {timeout_seconds} seconds"
+    runner.assert_called_once()
+    assert runner.call_args.kwargs["timeout"] == timeout_seconds
+    assert not Path(runner.call_args.args[0][-1]).parent.exists()
 
 
 def test_read_permission_spec_rejects_roles_that_change_between_fresh_imports(build_project: Path) -> None:
@@ -1326,6 +1362,10 @@ def test_build_command_stops_publishing_after_push_failure(
 def test_generated_python_matches_inspector_and_is_available_in_uv_catalog(build_project: Path, tmp_path: Path) -> None:
     """Keep image Python installable and compatible with the Solution's locked requirement."""
     # Arrange
+    uv_executable = shutil.which("uv")
+    if uv_executable is None:
+        pytest.fail("uv is required for generated Python compatibility tests")
+    uv_executable = str(Path(uv_executable).resolve())
     context = tmp_path / "context"
     pyproject = build_project / "pyproject.toml"
     pyproject.write_text(
@@ -1337,10 +1377,11 @@ def test_generated_python_matches_inspector_and_is_available_in_uv_catalog(build
     )
     build_project.joinpath("uv.lock").unlink()
     subprocess.run(
-        ["uv", "lock", "--project", str(build_project), "--python", sys.executable, "--offline"],
+        [uv_executable, "lock", "--project", str(build_project), "--python", sys.executable, "--offline"],
         capture_output=True,
         text=True,
         check=True,
+        timeout=30,
     )
     metadata = build.read_pyproject(build_project)
     _, project_version = build.read_project_metadata(metadata)
@@ -1350,7 +1391,16 @@ def test_generated_python_matches_inspector_and_is_available_in_uv_catalog(build
 
     # Act
     result = subprocess.run(
-        ["uv", "python", "list", f"cpython-{python_version}-linux-x86_64-gnu", "--offline", "--only-downloads", "--output-format", "json"],
+        [
+            uv_executable,
+            "python",
+            "list",
+            f"cpython-{python_version}-linux-x86_64-gnu",
+            "--offline",
+            "--only-downloads",
+            "--output-format",
+            "json",
+        ],
         capture_output=True,
         text=True,
         check=True,
@@ -1358,7 +1408,7 @@ def test_generated_python_matches_inspector_and_is_available_in_uv_catalog(build
     )
     downloads = json.loads(result.stdout)
     subprocess.run(
-        ["uv", "sync", "--project", str(context), "--python", python_version, "--locked", "--no-dev", "--offline"],
+        [uv_executable, "sync", "--project", str(context), "--python", python_version, "--locked", "--no-dev", "--offline"],
         capture_output=True,
         text=True,
         check=True,

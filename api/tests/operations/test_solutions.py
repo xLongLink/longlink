@@ -119,7 +119,7 @@ async def test_solution_delete_failure_stops_before_provider_credential_cleanup(
         failed = await session.get(Operation, claimed.id)
         assert failed is not None
         assert failed.status == OperationStatus.failed
-        assert failed.failed == "RuntimeError: Kubernetes workload deletion failed"
+        assert failed.failed == "Operation failed"
         retained = await session.get(Solution, solution.id)
     assert retained is not None
     assert retained.deleted_at is not None

@@ -197,13 +197,13 @@ async def test_execute_fails_unsupported_operation_kind(operation: Operation) ->
     [persisted] = await fetch_operations()
     assert persisted.id == operation.id
     assert persisted.status == OperationStatus.failed
-    assert persisted.failed == "ValueError: Unsupported operation kind: unsupported"
+    assert persisted.failed == "Operation failed"
     assert persisted.lease_expires_at is None
 
 
 HANDLER_FAILURES = [
     pytest.param(HTTPException(status_code=403, detail="workload deployment failed"), "workload deployment failed", id="http-error"),
-    pytest.param(RuntimeError("provider unavailable"), "RuntimeError: provider unavailable", id="unexpected-error"),
+    pytest.param(RuntimeError("private provider diagnostic must not leak"), "Operation failed", id="unexpected-error"),
 ]
 
 
@@ -214,6 +214,7 @@ async def test_execute_persists_handler_failure(
     operation: Operation,
     failure: HTTPException | RuntimeError,
     expected_reason: str,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     """Persist a handler failure as the one claimed Operation's terminal outcome."""
 
@@ -235,6 +236,11 @@ async def test_execute_persists_handler_failure(
     assert persisted.failed == expected_reason
     assert persisted.finished_at is not None
     assert persisted.lease_expires_at is None
+    if not isinstance(failure, HTTPException):
+        assert str(failure) not in caplog.text
+        assert str(operation.id) in caplog.text
+        assert __file__ in caplog.text
+        assert "in failing_handler" in caplog.text
 
 
 async def test_execute_fails_operation_when_handler_times_out(monkeypatch: pytest.MonkeyPatch, operation: Operation) -> None:

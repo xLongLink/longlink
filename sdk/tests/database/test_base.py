@@ -425,7 +425,7 @@ def test_company_rejects_logo_type_coercion(company_model: type[Company], image:
         pytest.param("development", make_url("sqlite+aiosqlite:///./dev.db"), id="development"),
         pytest.param(
             "production",
-            URL.create("postgresql+asyncpg", username="solution", password="secret", host="db", port=5432, database="longlink"),
+            URL.create("postgresql+asyncpg", username="solution", host="db", port=5432, database="longlink"),
             # Production connections receive schema and TLS configuration.
             id="production",
         ),
@@ -441,6 +441,8 @@ async def test_create_engine_selects_database_url_and_options(
     """Use environment-specific database URLs and engine options."""
     # Arrange environment-specific inputs with a real production CA.
     settings = production_settings | {"DATABASE_CERTIFICATE": ca_certificate} if environment == "production" else {"ENV": environment}
+    if environment == "production":
+        expected_url = expected_url.set(password=str(production_settings["DATABASE_PASSWORD"]))
     env = Envs.model_validate(settings)
 
     # Record settings while constructing a real engine without connecting.

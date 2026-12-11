@@ -11,6 +11,8 @@ from longlink.cli import errors
 from collections.abc import Callable
 from longlink.constants import ROOT
 
+GIT_TIMEOUT_SECONDS = 30
+
 
 class Provider(StrEnum):
     """Supported automation providers, matched case-insensitively by Cyclopts."""
@@ -52,10 +54,18 @@ def _initialize_repository(target: Path, git: str) -> None:
         text=True,
         check=False,
         env=os.environ | {"LC_ALL": "C"},
+        timeout=GIT_TIMEOUT_SECONDS,
     )
     if repository.returncode and repository.stderr.startswith("fatal: not a git repository (or any"):
         target.mkdir(parents=True, exist_ok=True)
-        subprocess.run([git, "init", "--initial-branch=main"], cwd=target, capture_output=True, text=True, check=True)
+        subprocess.run(
+            [git, "init", "--initial-branch=main"],
+            cwd=target,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=GIT_TIMEOUT_SECONDS,
+        )
     else:
         repository.check_returncode()
 
@@ -133,6 +143,9 @@ def init_command(
             raise errors.Error(msg)
         try:
             _initialize_repository(target, git)
+        except subprocess.TimeoutExpired as error:
+            msg = f"Unable to initialize Git repository: Git timed out after {GIT_TIMEOUT_SECONDS} seconds"
+            raise errors.Error(msg) from error
         except subprocess.CalledProcessError as error:
             msg = f"Unable to initialize Git repository: {error.stderr.strip() or error}"
             raise errors.Error(msg) from error

@@ -57,6 +57,7 @@ CONTEXT_IGNORE_PATTERNS = (
     "node_modules",
 )
 DOCKER_CONTEXT_IGNORE_RULES = ("Dockerfile", ".dockerignore")
+INSPECTION_TIMEOUT_SECONDS = 30
 
 
 def _inspect(root: Path, script: str, arguments: Sequence[str]) -> bytes:
@@ -74,6 +75,7 @@ def _inspect(root: Path, script: str, arguments: Sequence[str]) -> bytes:
         subprocess.run(
             [sys.executable, "-P", str(Path(__file__).with_name(f"{script}.py")), str(root.resolve()), *arguments, str(result_path)],
             check=True,
+            timeout=INSPECTION_TIMEOUT_SECONDS,
         )
         return result_path.read_bytes()
 
@@ -112,6 +114,9 @@ def read_env_spec(root: Path, pyproject_data: Mapping[str, object]) -> list[meta
     try:
         response = _inspect(root, "environments", [environment_import])
         environments = adapter.validate_json(response, strict=True)
+    except subprocess.TimeoutExpired as error:
+        msg = f"Unable to inspect environment model {environment_import}: timed out after {INSPECTION_TIMEOUT_SECONDS} seconds"
+        raise errors.Error(msg) from error
     except subprocess.CalledProcessError as error:
         msg = f"Unable to inspect environment model {environment_import}: child process exited with code {error.returncode}"
         raise errors.Error(
@@ -153,6 +158,9 @@ def read_permission_spec(root: Path) -> permissions.Catalog:
         try:
             response = _inspect(root, "permissions", [])
             catalog = permissions.Catalog.model_validate_json(response)
+        except subprocess.TimeoutExpired as error:
+            msg = f"Unable to inspect main:app permissions: timed out after {INSPECTION_TIMEOUT_SECONDS} seconds"
+            raise errors.Error(msg) from error
         except subprocess.CalledProcessError as error:
             msg = "Unable to inspect main:app permissions; routes must be registered without runtime configuration"
             raise errors.Error(msg) from error

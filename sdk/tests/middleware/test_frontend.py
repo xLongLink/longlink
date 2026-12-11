@@ -1,11 +1,15 @@
 import gzip
 import pytest
 from http import HTTPStatus
+from typing import TYPE_CHECKING
 from fastapi import FastAPI
-from starlette.types import Send, Scope, Message, Receive
+from unittest.mock import AsyncMock
 from fastapi.responses import Response
 from fastapi.testclient import TestClient
 from longlink.middleware.frontend import FrontendMiddleware, accepts_gzip
+
+if TYPE_CHECKING:
+    from starlette.types import Scope
 
 
 def create_text_app(headers: dict[str, str], path: str = "/text", media_type: str = "text/plain") -> FastAPI:
@@ -145,35 +149,21 @@ def test_frontend_middleware_preserves_precompressed_text_representation() -> No
 async def test_frontend_middleware_passes_websocket_scopes_through_unchanged() -> None:
     """Leave non-HTTP ASGI scopes outside frontend response policy handling."""
     # Arrange
-    received_scopes: list[Scope] = []
-
-    async def application(scope: Scope, _receive: Receive, _send: Send) -> None:
-        """Record the scope received by the wrapped ASGI application."""
-        received_scopes.append(scope)
-
+    application = AsyncMock(return_value=None)
+    receive = AsyncMock(return_value={"type": "websocket.disconnect"})
+    send = AsyncMock(return_value=None)
     scope: Scope = {"type": "websocket", "path": "/events", "headers": []}
     middleware = FrontendMiddleware(application)
-
-    async def receive() -> Message:
-        """Provide one unused WebSocket receive callable.
-
-        Returns
-        -------
-        Message
-            WebSocket disconnect event.
-
-        """
-        return {"type": "websocket.disconnect"}
-
-    async def send(_message: Message) -> None:
-        """Provide one unused WebSocket send callable."""
 
     # Act
     await middleware(scope, receive, send)
 
     # Assert
-    assert received_scopes == [scope]
-    assert received_scopes[0] is scope
+    application.assert_awaited_once_with(scope, receive, send)
+    assert application.await_args is not None
+    assert application.await_args.args[0] is scope
+    receive.assert_not_awaited()
+    send.assert_not_awaited()
 
 
 @pytest.mark.parametrize(

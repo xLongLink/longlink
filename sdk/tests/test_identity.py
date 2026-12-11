@@ -1,10 +1,11 @@
 import jwt
 import pytest
+import secrets
 from uuid import UUID
 from datetime import UTC, datetime, timedelta
 from longlink import User, identity, permissions
 
-IDENTITY_SECRET = "test-identity-secret-01234567890"
+IDENTITY_SECRET = secrets.token_urlsafe(32)
 
 
 @pytest.mark.parametrize("role", ["read", "reviewer-1_local", "a" * 64])
@@ -112,7 +113,7 @@ INVALID_SIGNED_TOKENS = [
     pytest.param(IDENTITY_SECRET, {"access": {"catalog": "invalid", "endpoints": []}}, jwt.InvalidTokenError, id="invalid-access"),
     pytest.param(IDENTITY_SECRET, {"exp": datetime(2000, 1, 1, tzinfo=UTC)}, jwt.ExpiredSignatureError, id="expired"),
     pytest.param(IDENTITY_SECRET, {"aud": "other-audience"}, jwt.InvalidAudienceError, id="wrong-audience"),
-    pytest.param("other-identity-secret-01234567890", {}, jwt.InvalidSignatureError, id="wrong-secret"),
+    pytest.param(secrets.token_urlsafe(32), {}, jwt.InvalidSignatureError, id="wrong-secret"),
     pytest.param(IDENTITY_SECRET, {"profile": None}, jwt.InvalidTokenError, id="invalid-profile"),
     pytest.param(IDENTITY_SECRET, {"sub": "anonymous"}, jwt.InvalidTokenError, id="anonymous-with-profile"),
     pytest.param(

@@ -12,6 +12,7 @@ from datetime import UTC, datetime
 from sqlmodel import SQLModel
 from contextlib import asynccontextmanager
 from longlink.app import LongLink
+from unittest.mock import AsyncMock
 from collections.abc import Iterator, AsyncIterator, AsyncGenerator
 from starlette.types import Scope, Message
 from longlink.storage import File
@@ -157,9 +158,7 @@ async def test_attachment_streams_binary_and_closes(stored_file: tuple[LongLink,
     app, content, handles = stored_file
     messages: list[Message] = []
 
-    async def send(message: Message) -> None:
-        """Collect the actual response at the server transport boundary."""
-        messages.append(message)
+    send = AsyncMock(side_effect=messages.append)
 
     # Act
     async with app.router.lifespan_context(app):
@@ -218,9 +217,7 @@ async def test_missing_attachment_returns_404_before_streaming(
     scope["raw_path"] = scope["path"].encode()
     messages: list[Message] = []
 
-    async def send(message: Message) -> None:
-        """Collect response status and body without buffering a response object."""
-        messages.append(message)
+    send = AsyncMock(side_effect=messages.append)
 
     # Act
     async with app.router.lifespan_context(app):

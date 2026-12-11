@@ -1,5 +1,6 @@
 import pytest
 import logging
+import secrets
 from http import HTTPStatus
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -152,7 +153,7 @@ def test_installed_unexpected_error_handler_keeps_exception_values_out_of_logs_a
     """Retain diagnostic stack locations without logging or returning sensitive exception values."""
     # Arrange
     app = FastAPI()
-    secret = "submitted-password-must-not-leak"
+    secret = secrets.token_urlsafe(32)
 
     @app.get("/orders", response_model=None)
     async def fail_request() -> None:
