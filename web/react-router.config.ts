@@ -188,8 +188,8 @@ export default {
 
             await writeFile(path.join(clientDirectory, 'spa.json'), JSON.stringify(spaPaths));
 
-            // Generate crawler configuration from prerendered pages, excluding login.
-            const urls = publicPagePaths
+            // Include the public company directory alongside prerendered pages.
+            const urls = [...publicPagePaths, '/explore/companies']
                 .flatMap((pagePath) =>
                     pagePath === '/login'
                         ? []
@@ -200,7 +200,7 @@ export default {
                 .join('\n');
 
             await writeFile(
-                path.join(clientDirectory, 'sitemap.xml'),
+                path.join(clientDirectory, 'sitemap-pages.xml'),
                 `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
             );
             await writeFile(

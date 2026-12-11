@@ -1,12 +1,51 @@
+from uuid import UUID
 from fastapi import HTTPException
 from longlink import CompanyDB
 from sqlmodel import col
 from sqlalchemy import or_, func, select
 from sqlalchemy.orm import defer
-from collections.abc import Sequence
+from collections.abc import Sequence, AsyncIterator, AsyncGenerator
 from src.database.types import attr
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
+
+
+async def sitemap_ranges(session: AsyncSession, size: int) -> AsyncIterator[tuple[UUID, UUID]]:
+    """Seek through the primary key index without reading profiles.
+
+    Yields:
+        Inclusive ranges covering the UUID space when companies exist.
+
+    """
+    key = col(CompanyDB.id)
+    statement = select(key).order_by(key).limit(1)
+    if await session.scalar(statement) is None:
+        return
+    start = UUID(int=0)
+    while True:
+        boundary = await session.scalar(statement.where(key >= start).offset(size))
+        if boundary is None:
+            yield start, UUID(int=(1 << 128) - 1)
+            return
+        yield start, UUID(int=boundary.int - 1)
+        start = boundary
+
+
+async def slugs(session: AsyncSession, start: UUID, end: UUID, limit: int) -> AsyncGenerator[str]:
+    """Stream one sitemap range without loading profiles or logos.
+
+    Yields:
+        Canonical company slugs in primary-key order.
+
+    """
+    key = col(CompanyDB.id)
+    statement = select(col(CompanyDB.slug)).where(key.between(start, end)).order_by(key).limit(limit)
+    result = await session.stream_scalars(statement.execution_options(yield_per=2000))
+    try:
+        async for slug in result:
+            yield slug
+    finally:
+        await result.close()
 
 
 async def fetch(session: AsyncSession, pagination: Pagination, query: str | None) -> tuple[Sequence[CompanyDB], int]:

@@ -10,7 +10,7 @@ from src.mcp import MCPMiddleware
 from longlink import errors as solution_errors
 from pydantic import TypeAdapter
 from src.utils import jobs
-from src.routes import mcp
+from src.routes import mcp, discovery
 from src.routes.v1 import runtime
 from src.kubernetes import client
 from src.operations import invoices, hibernation
@@ -126,6 +126,7 @@ async def redirect_public_hostname(request: Request, call_next: Callable[[Reques
 # Register the versioned Platform API after constructing the application.
 app.include_router(runtime.router)
 app.include_router(mcp.router)
+app.include_router(discovery.router)
 app.router.routes.append(Route("/api/v1/mcp", endpoint=gateway.endpoint, methods=["GET", "POST", "DELETE"]))
 static_dir = Path(__file__).resolve().parent / "src" / ".static" / "web"
 if static_dir.exists():

@@ -1,3 +1,4 @@
+import { siteUrl } from '@/site';
 import { api, ApiError } from '@/lib/api';
 import { Page } from '@/components/ui/page';
 import { buttonVariants } from '@/components/shadcn/button';
@@ -56,6 +57,7 @@ export default function Company() {
             title={`${company.name} | LongLink`}
             description={company.description || `Company and contact details for ${company.name}.`}
         >
+            <link rel="canonical" href={new URL(`/ch/${encodeURIComponent(company.slug)}`, siteUrl).href} />
             <main className="mx-auto flex w-full max-w-[1032px] flex-col gap-6 px-6 py-8 sm:py-12">
                 <div className="flex items-center justify-between gap-4">
                     <Link
