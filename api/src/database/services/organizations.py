@@ -1,5 +1,4 @@
 import src.operations.usage
-from kr8s import NotFoundError
 from uuid import UUID
 from typing import cast
 from fastapi import HTTPException
@@ -571,21 +570,7 @@ async def update_usage(session: AsyncSession, organization_id: UUID, user_id: UU
     )
     if compute is None:
         raise HTTPException(status_code=404, detail="Organization not found")
-    try:
-        provisioned = await src.operations.usage.provisioned_database_storage(compute, organization_id)
-    except NotFoundError as exc:
-        if organization.status != Status.failed or organization.provisioned_at is not None:
-            raise HTTPException(status_code=503, detail="Database resources unavailable") from exc
-        provisioned = 0
-    if payload.database_storage_bytes < provisioned:
-        raise HTTPException(status_code=409, detail="Database storage cannot be reduced below provisioned capacity")
-
-    # File downsizing must retain every currently stored object.
-    quota_bytes = payload.storage_bytes
-    if quota_bytes < organization.storage_bytes:
-        used_bytes = await src.operations.usage.storage_usage(compute, organization_id)
-        if quota_bytes < used_bytes:
-            raise HTTPException(status_code=409, detail="Storage capacity cannot be reduced below current usage")
+    await src.operations.usage.validate_capacity(organization, compute, payload)
 
     # Freeze desired capacity without changing the last confirmed allocation.
     organization.status = Status.creating

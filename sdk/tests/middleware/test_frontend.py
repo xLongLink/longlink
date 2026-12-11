@@ -180,6 +180,7 @@ async def test_frontend_middleware_passes_websocket_scopes_through_unchanged() -
     [
         pytest.param("/dashboard", "text/html", 200, "no-cache", id="html"),
         pytest.param("/dashboard", "text/html", 206, "no-cache", id="partial-html"),
+        pytest.param("/dashboard", "text/html", 404, None, id="missing-html"),
         pytest.param("/_longlink/assets/app-abcdef12.js", "text/javascript", 200, "public, max-age=31536000, immutable", id="hashed-asset"),
         pytest.param(
             "/_longlink/assets/app-abcdef12.js",
@@ -189,6 +190,7 @@ async def test_frontend_middleware_passes_websocket_scopes_through_unchanged() -
             id="not-modified-asset",
         ),
         pytest.param("/_longlink/assets/app.js", "text/javascript", 200, "no-cache", id="unhashed-asset"),
+        pytest.param("/_longlink/assets/app-abcdef12.js", "text/javascript", 302, "no-cache", id="redirected-asset"),
         # Failed asset requests must not inherit immutable caching.
         pytest.param("/_longlink/assets/app-abcdef12.js", "text/javascript", 404, "no-store", id="missing-hashed-asset"),
         pytest.param("/favicon.ico", "image/x-icon", 200, "public, max-age=86400", id="favicon"),
@@ -198,7 +200,7 @@ def test_frontend_middleware_applies_default_cache_policy(
     path: str,
     media_type: str,
     status_code: int,
-    expected_cache_control: str,
+    expected_cache_control: str | None,
 ) -> None:
     """Apply cache defaults according to the frontend resource type."""
     # Arrange
@@ -225,4 +227,4 @@ def test_frontend_middleware_applies_default_cache_policy(
 
     # Assert
     assert response.status_code == status_code
-    assert response.headers["cache-control"] == expected_cache_control
+    assert response.headers.get("cache-control") == expected_cache_control

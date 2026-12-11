@@ -5,6 +5,16 @@ from typing import Annotated, cast
 from pydantic import Field, HttpUrl, BaseModel, ConfigDict, BeforeValidator, field_validator
 
 
+class _Kubeconfig(BaseModel):
+    model_config = ConfigDict(strict=True)
+
+    # Connection catalog
+    users: list[object]
+    clusters: list[object]
+    contexts: list[object]
+    current_context: str = Field(alias="current-context")
+
+
 def kubeconfig_mapping(value: object) -> dict[str, object]:
     """Parse one YAML or mapping kubeconfig into a JSON-compatible mapping.
 
@@ -26,11 +36,6 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
             msg = "Kubernetes kubeconfig must be valid YAML"
             raise ValueError(msg) from exc
 
-    # Persist only object-shaped Kubernetes configurations.
-    if not isinstance(value, dict):
-        msg = "Kubernetes kubeconfig must be a mapping"
-        raise ValueError(msg)
-
     # Canonicalize values so the database JSON column never receives YAML-only types or non-string keys.
     try:
         value = cast("dict[str, object]", json.loads(json.dumps(value)))
@@ -39,44 +44,29 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
         raise ValueError(msg) from exc
 
     # Require a selected context with resolvable cluster and user entries before persisting the connection.
-    clusters = value.get("clusters")
-    contexts = value.get("contexts")
-    users = value.get("users")
-    current_context = value.get("current-context")
-    if (
-        not isinstance(clusters, list)
-        or not isinstance(contexts, list)
-        or not isinstance(users, list)
-        # The selected context must be named explicitly.
-        or not isinstance(current_context, str)
-    ):
-        msg = "Kubernetes kubeconfig requires clusters, contexts, users, and current-context"
-        raise ValueError(msg)
+    config = _Kubeconfig.model_validate(value)
 
     cluster_names = {
         entry.get("name")
-        for entry in clusters
+        for entry in config.clusters
         if isinstance(entry, dict) and isinstance(entry.get("name"), str) and isinstance(entry.get("cluster"), dict)
     }
 
     # Context authentication references must resolve to named user mappings.
     user_names = {
         entry.get("name")
-        for entry in users
+        for entry in config.users
         if isinstance(entry, dict) and isinstance(entry.get("name"), str) and isinstance(entry.get("user"), dict)
     }
-    selected_context: dict[str, object] | None = None
-
     # Validate references only for the selected kubeconfig context.
-    for entry in contexts:
-        if not isinstance(entry, dict) or entry.get("name") != current_context:
-            continue
-        context = entry.get("context")
-
-        # Only a mapping can provide selected cluster and user references.
-        if isinstance(context, dict):
-            selected_context = cast("dict[str, object]", context)
-            break
+    selected_context = next(
+        (
+            entry["context"]
+            for entry in config.contexts
+            if isinstance(entry, dict) and entry.get("name") == config.current_context and isinstance(entry.get("context"), dict)
+        ),
+        None,
+    )
     if selected_context is None:
         msg = "Kubernetes kubeconfig current-context must reference a configured cluster and user"
         raise ValueError(msg)
@@ -90,7 +80,7 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
         raise ValueError(msg)
 
     # Kubeconfig exec authentication runs administrator-supplied commands in the API worker.
-    for entry in users:
+    for entry in config.users:
         if not isinstance(entry, dict):
             continue
 

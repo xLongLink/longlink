@@ -309,10 +309,12 @@ async def test_visit_after_sleep_intent_prevents_provider_shutdown(users: tuple[
         """
         nonlocal visited
         async with session_scope() as session:
-            yield session
-            intent = any(
-                isinstance(row, Organization) and row.database_state == DatabaseState.sleeping for row in session.identity_map.values()
-            )
+            try:
+                yield session
+            finally:
+                intent = any(
+                    isinstance(row, Organization) and row.database_state == DatabaseState.sleeping for row in session.identity_map.values()
+                )
         if intent and not visited:
             visited = True
             async with session_scope() as session:

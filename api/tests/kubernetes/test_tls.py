@@ -16,11 +16,20 @@ uCtTVjiqFnYv8w==
 -----END CERTIFICATE-----
 """
 
-INVALID_CERTIFICATES = [{}, {"tls.crt": 12}, {"tls.crt": "not base64"}, {"tls.crt": base64.b64encode(b"not a certificate").decode()}]
+INVALID_CERTIFICATES = [
+    ({}, ValueError),
+    ({"tls.crt": 12}, TypeError),
+    ({"tls.crt": "not base64"}, ValueError),
+    ({"tls.crt": base64.b64encode(b"not a certificate").decode()}, ValueError),
+]
 
 
-@pytest.mark.parametrize("data", INVALID_CERTIFICATES)
-async def test_certificate_rejects_missing_or_invalid_trust_data(monkeypatch: pytest.MonkeyPatch, data: dict) -> None:
+@pytest.mark.parametrize(("data", "error"), INVALID_CERTIFICATES)
+async def test_certificate_rejects_missing_or_invalid_trust_data(
+    monkeypatch: pytest.MonkeyPatch,
+    data: dict,
+    error: type[Exception],
+) -> None:
     """Do not admit unusable Kubernetes trust material as a client certificate."""
 
     # Arrange
@@ -31,7 +40,7 @@ async def test_certificate_rejects_missing_or_invalid_trust_data(monkeypatch: py
     monkeypatch.setattr(tls.Secret, "refresh", refresh)
 
     # Act / Assert
-    with pytest.raises(ValueError, match=r"system/gateway must contain a .*certificate"):
+    with pytest.raises(error, match=r"system/gateway must contain a .*certificate"):
         await tls.certificate(kubernetes_client(), "system", "gateway")
 
 

@@ -53,6 +53,34 @@ def accepts_gzip(value: str) -> bool:
     return (gzip_quality if gzip_quality is not None else wildcard_quality) > 0.0
 
 
+def _apply_headers(headers: MutableHeaders, path: str, status: int, *, compression_candidate: bool) -> None:
+    """Apply representation validators and cache defaults without changing the response body."""
+    # Shared caches must distinguish identity and gzip-capable requests.
+    if compression_candidate:
+        vary_values = {item.strip().lower() for item in headers.get("vary", "").split(",")}
+        if "accept-encoding" not in vary_values:
+            headers.add_vary_header("Accept-Encoding")
+
+    # Potentially compressed resources share one weak validator across representations.
+    etag = headers.get("etag")
+    if etag and compression_candidate and not etag.startswith("W/"):
+        headers["etag"] = f"W/{etag}"
+
+    # Preserve explicit route policies before applying frontend defaults.
+    if "cache-control" not in headers:
+        if headers.get("content-type", "").startswith("text/html") and status in CACHEABLE_RESPONSE_STATUSES:
+            headers["cache-control"] = "no-cache"
+        elif HASHED_ASSET_PATH.fullmatch(path) and status in CACHEABLE_RESPONSE_STATUSES:
+            # Content-hashed assets remain immutable across deployments.
+            headers["cache-control"] = "public, max-age=31536000, immutable"
+        elif path.startswith("/_longlink/assets/"):
+            headers["cache-control"] = "no-store" if status >= 400 else "no-cache"
+
+        # The unversioned favicon uses bounded rather than immutable caching.
+        elif path == "/favicon.ico" and status in CACHEABLE_RESPONSE_STATUSES:
+            headers["cache-control"] = "public, max-age=86400"
+
+
 class FrontendMiddleware:
     """Apply safe compression and browser cache policies to LongLink responses."""
 
@@ -75,37 +103,9 @@ class FrontendMiddleware:
         async def send_with_headers(message: Message) -> None:
             """Apply representation and cache headers before the response starts."""
             # Body messages do not carry response headers.
-            if message["type"] != "http.response.start":
-                await send(message)
-                return
-
-            headers = MutableHeaders(scope=message)
-            status = message["status"]
-
-            # Shared caches must distinguish identity and gzip-capable requests.
-            if compression_candidate:
-                vary_values = {item.strip().lower() for item in headers.get("vary", "").split(",")}
-                if "accept-encoding" not in vary_values:
-                    headers.add_vary_header("Accept-Encoding")
-
-            # Potentially compressed resources share one weak validator across representations.
-            etag = headers.get("etag")
-            if etag and compression_candidate and not etag.startswith("W/"):
-                headers["etag"] = f"W/{etag}"
-
-            # Preserve explicit route policies before applying frontend defaults.
-            if "cache-control" not in headers:
-                if headers.get("content-type", "").startswith("text/html") and status in CACHEABLE_RESPONSE_STATUSES:
-                    headers["cache-control"] = "no-cache"
-                elif HASHED_ASSET_PATH.fullmatch(path) and status in CACHEABLE_RESPONSE_STATUSES:
-                    # Content-hashed assets remain immutable across deployments.
-                    headers["cache-control"] = "public, max-age=31536000, immutable"
-                elif path.startswith("/_longlink/assets/"):
-                    headers["cache-control"] = "no-store" if status >= 400 else "no-cache"
-
-                # The unversioned favicon uses bounded rather than immutable caching.
-                elif path == "/favicon.ico" and status in CACHEABLE_RESPONSE_STATUSES:
-                    headers["cache-control"] = "public, max-age=86400"
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                _apply_headers(headers, path, message["status"], compression_candidate=compression_candidate)
 
             await send(message)
 

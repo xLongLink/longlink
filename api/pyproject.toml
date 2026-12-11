@@ -95,12 +95,8 @@ ignore = [
 "tests/**" = ["assert"]
 # Organization path parameters are consumed by router-level authentication dependencies.
 "src/routes/v1/organization/**" = ["fast-api-unused-path-parameter"]
-# Pydantic consumes ValueError and its own schema hook; Image must remain a real str subtype.
-"src/models/computes.py" = ["type-check-without-type-error"]
+# Image must remain a real str subtype and Pydantic consumes its schema hook.
 "src/models/types.py" = ["subclass-builtin", "bad-dunder-method-name"]
-# Provider input validation retains its public ValueError contract.
-"src/kubernetes/storage.py" = ["type-check-without-type-error"]
-"src/kubernetes/tls.py" = ["type-check-without-type-error"]
 # These integration points have no equivalent public lifecycle API.
 "src/kubernetes/client.py" = ["private-member-access"]
 # Worker and catalog boundaries isolate arbitrary upstream failures without exposing exception details.
@@ -108,8 +104,6 @@ ignore = [
 "src/gateway.py" = ["blind-except"]
 # Solution path identifiers are resolved by the authorization dependency.
 "src/routes/v1/solutions.py" = ["fast-api-unused-path-parameter"]
-# This cancellation test intentionally checks entry failure of a timeout context.
-"tests/operations/test_hibernation.py" = ["fallible-context-manager"]
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["fastapi.Depends"]

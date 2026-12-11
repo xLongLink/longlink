@@ -36,6 +36,28 @@ def actor(user_id: UUID | None) -> Generator[None]:
         current_actor.reset(token)
 
 
+def _initialize(record: AuditRecord, now: datetime, user_id: UUID | None) -> None:
+    """Fill missing creation metadata without replacing explicit attribution."""
+    if record.created_at is None:
+        record.created_at = now
+    if record.updated_at is None:
+        record.updated_at = now
+    if record.created_id is None:
+        record.created_id = user_id
+    if record.updated_id is None:
+        record.updated_id = user_id
+
+
+def _update(record: AuditRecord, now: datetime, user_id: UUID | None) -> None:
+    """Refresh modification metadata and attribute application-owned soft deletes."""
+    record.updated_at = now
+    record.updated_id = user_id
+    if getattr(record, "deleted_at", None) is not None:
+        deleted_record = cast("SoftDeleteRecord", record)
+        if deleted_record.deleted_id is None:
+            deleted_record.deleted_id = user_id
+
+
 def install_listener(audit_type: type[object]) -> None:
     """Register audit attribution for one application's ORM session and model bases."""
 
@@ -51,18 +73,8 @@ def install_listener(audit_type: type[object]) -> None:
             if not isinstance(obj, audit_type):
                 continue
 
-            # Preserve explicitly supplied creation metadata while filling missing audit fields.
             record = cast("AuditRecord", obj)
-            if record.created_at is None:
-                record.created_at = now
-            if record.updated_at is None:
-                record.updated_at = now
-
-            # Fill actor defaults without replacing explicit creation attribution.
-            if record.created_id is None:
-                record.created_id = user_id
-            if record.updated_id is None:
-                record.updated_id = user_id
+            _initialize(record, now, user_id)
 
         # Refresh audit timestamps for modified tracked rows.
         for obj in session.dirty:
@@ -70,11 +82,4 @@ def install_listener(audit_type: type[object]) -> None:
                 continue
 
             record = cast("AuditRecord", obj)
-            record.updated_at = now
-            record.updated_id = user_id
-
-            # Attribute explicit soft deletes only on models that support them.
-            if getattr(record, "deleted_at", None) is not None:
-                deleted_record = cast("SoftDeleteRecord", obj)
-                if deleted_record.deleted_id is None:
-                    deleted_record.deleted_id = user_id
+            _update(record, now, user_id)

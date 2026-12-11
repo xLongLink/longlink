@@ -31,7 +31,7 @@ async def prepare(payload: ComputeRegistryCreate) -> ComputeRegistry:
                 credentials = await Storage.controller_credentials(cluster)
                 gateway_certificate = await tls.certificate(cluster, "knative-serving", "longlink-gateway-tls")
                 storage_certificate = await tls.certificate(cluster, "rustfs", "longlink-storage-tls")
-            except ValueError as exc:
+            except (TypeError, ValueError) as exc:
                 raise HTTPException(status_code=422, detail=str(exc)) from exc
 
             # Preserve discovered credentials and trust material for verification and persistence.

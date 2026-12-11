@@ -142,7 +142,7 @@ ignore = [
 # CLI output is user-facing, not debug logging.
 "longlink/cli/**" = ["print"]
 # Runtime guards and async storage use framework extension points without public equivalents.
-"longlink/permissions.py" = ["private-member-access", "type-check-without-type-error"]
+"longlink/permissions.py" = ["private-member-access"]
 "longlink/storage/filesystem.py" = ["private-member-access"]
 
 [tool.ruff.lint.isort]

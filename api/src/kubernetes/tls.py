@@ -14,6 +14,7 @@ async def certificate(api: "Api", namespace: str, name: str, *, entry: str = "tl
         The decoded PEM certificate from the requested Secret entry.
 
     Raises:
+        TypeError: If the Secret entry is not a string.
         ValueError: If the entry is missing or does not contain a valid TLS certificate.
 
     """
@@ -22,9 +23,12 @@ async def certificate(api: "Api", namespace: str, name: str, *, entry: str = "tl
     await secret.refresh()
     data = secret.raw.get("data", {})
     encoded_certificate = data.get(entry) if isinstance(data, dict) else None
-    if not isinstance(encoded_certificate, str):
+    if encoded_certificate is None:
         msg = f"{namespace}/{name} must contain a TLS certificate"
         raise ValueError(msg)
+    if not isinstance(encoded_certificate, str):
+        msg = f"{namespace}/{name} must contain a TLS certificate"
+        raise TypeError(msg)
 
     # Validate both the Secret encoding and the PEM trust material.
     try:
