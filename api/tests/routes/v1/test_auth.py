@@ -17,7 +17,6 @@ from src.routes import v1
 from urllib.parse import parse_qs, urlparse
 from unittest.mock import AsyncMock
 from tests.conftest import TEST_PASSWORD, create_client
-from collections.abc import AsyncIterator
 from src.environments import env
 from src.models.roles import OrganizationRoles
 from src.database.session import get_session, session_scope
@@ -80,7 +79,7 @@ def oauth_responses(monkeypatch: pytest.MonkeyPatch, users: tuple[User, User, Us
         oauth.GITHUB_EMAILS_URL: [{"email": users[1].email, "primary": True, "verified": True}],
     }
 
-    async def respond(_transport: httpx2.AsyncHTTPTransport, request: httpx2.Request) -> httpx2.Response:
+    def respond(request: httpx2.Request) -> httpx2.Response:
         """Intercept only outbound HTTP and reject unexpected provider endpoints.
 
         Returns:
@@ -104,7 +103,11 @@ def oauth_responses(monkeypatch: pytest.MonkeyPatch, users: tuple[User, User, Us
             return response
         return httpx2.Response(200, json=response, request=request)
 
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", respond)
+    monkeypatch.setattr(
+        httpx2.AsyncHTTPTransport,
+        "handle_async_request",
+        AsyncMock(side_effect=respond),
+    )
     return responses
 
 
@@ -299,32 +302,15 @@ async def test_oauth_callback_rejects_provider_error_and_missing_code_without_ex
     parameters: dict[str, str],
 ) -> None:
     """Reject provider-cancelled and code-less callbacks before any code exchange."""
-
     # Arrange
-    async def unused_session() -> AsyncIterator[object]:
-        """Supply no database capabilities before callback proof is accepted.
-
-        Yields:
-            An opaque object without database operations.
-
-        """
-        yield object()
-
-    monkeypatch.setattr(app, "dependency_overrides", {auth.get_session: unused_session})
+    monkeypatch.setattr(app, "dependency_overrides", {auth.get_session: object})
     credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier")
     client.cookies.set("longlink_oauth", credential, domain="testserver.local", path="/api/v1/auth/oauth")
 
-    async def unexpected_identity(_provider: oauth.OAuthProvider, _code: str, _verifier: str) -> oauth.OAuthIdentity | None:
-        """Fail if a cancelled or code-less callback reaches the external provider.
-
-        Raises:
-            AssertionError: Always, because this callback must not perform a provider exchange.
-
-        """
-        msg = "cancelled OAuth callback must not reach the provider"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr("src.routes.v1.auth.oauth.identity", unexpected_identity)
+    monkeypatch.setattr(
+        "src.routes.v1.auth.oauth.identity",
+        AsyncMock(side_effect=AssertionError("cancelled OAuth callback must not reach the provider")),
+    )
 
     # Act
     response = await client.get(f"/api/v1/auth/oauth/{provider}/callback", params=parameters, follow_redirects=False)
@@ -723,29 +709,9 @@ async def test_verify_email_rejects_invalid_token_without_cookie(client: AsyncCl
 
 async def test_malformed_browser_session_is_rejected_before_database_lookup(client: AsyncClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """Reject malformed browser credentials without opening an identity lookup."""
-
     # Arrange
-    async def get_session() -> AsyncIterator[object]:
-        """Provide an unused dependency session for the rejected credential.
-
-        Yields:
-            An opaque session placeholder that must remain unused.
-
-        """
-        yield object()
-
-    async def unexpected_credential_user(*_args: object) -> object:
-        """Fail if malformed credentials reach the user database query.
-
-        Raises:
-            AssertionError: Always, because malformed credentials must be rejected before account lookup.
-
-        """
-        msg = "malformed credentials must not query users"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr(app, "dependency_overrides", {auth.get_session: get_session})
-    monkeypatch.setattr(token, "credential_user", unexpected_credential_user)
+    monkeypatch.setattr(app, "dependency_overrides", {auth.get_session: object})
+    monkeypatch.setattr(token, "credential_user", AsyncMock(side_effect=AssertionError("malformed credentials must not query users")))
     client.cookies.set("longlink_auth", "invalid", domain="testserver.local", path="/")
 
     # Act
@@ -1027,29 +993,9 @@ async def test_password_reset_verify_rejects_invalid_token_without_cookie(client
 
 async def test_password_reset_rejects_missing_reset_cookie(client: AsyncClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """Reject password replacement without browser-only reset proof."""
-
     # Arrange
-    async def unused_session() -> AsyncIterator[object]:
-        """Supply no database capabilities before reset proof is accepted.
-
-        Yields:
-            An opaque object without database operations.
-
-        """
-        yield object()
-
-    async def unexpected_credential_user(*_args: object) -> object:
-        """Reject account lookup before a reset credential has been validated.
-
-        Raises:
-            AssertionError: Always, because invalid reset proof must not query an account.
-
-        """
-        msg = "missing reset proof must not query users"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr(app, "dependency_overrides", {auth.get_session: unused_session})
-    monkeypatch.setattr(token, "credential_user", unexpected_credential_user)
+    monkeypatch.setattr(app, "dependency_overrides", {auth.get_session: object})
+    monkeypatch.setattr(token, "credential_user", AsyncMock(side_effect=AssertionError("missing reset proof must not query users")))
 
     # Act
     reset_response = await client.post("/api/v1/auth/reset-password", json={"password": "replacement-password"})
@@ -1405,10 +1351,10 @@ async def test_oauth_rejects_collation_equivalent_mailbox(
     """Reject a database lookup that folds two distinct verified mailboxes together."""
 
     # Arrange
-    async def collated_lookup(_session: AsyncSession, email: str) -> User:
+    def collated_lookup(_session: AsyncSession, email: str) -> User:
         return User(email=email.replace("e", "é", 1), password=users[1].password)
 
-    monkeypatch.setattr(v1.auth.users, "by_email", collated_lookup)
+    monkeypatch.setattr(v1.auth.users, "by_email", AsyncMock(side_effect=collated_lookup))
     credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier")
     client.cookies.set("longlink_oauth", credential, domain="testserver.local", path="/api/v1/auth/oauth")
 

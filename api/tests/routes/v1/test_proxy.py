@@ -15,8 +15,9 @@ from factories import create_compute, create_solution, create_organization
 from contextlib import AsyncExitStack, asynccontextmanager
 from kr8s.asyncio import Api
 from src.routes.v1 import proxy as proxy_routes
+from unittest.mock import AsyncMock
 from tests.conftest import UNTRUSTED_ORIGINS, assert_origin_rejected, untrusted_origin_headers
-from collections.abc import Callable, Sequence, Awaitable, AsyncIterator, AsyncGenerator
+from collections.abc import Callable, Sequence, AsyncGenerator
 from src.models.roles import OrganizationRoles
 from src.models.statuses import Status
 from longlink.permissions import Catalog, Endpoint
@@ -81,26 +82,6 @@ def make_upstream(
     stream = GatewayStream(chunks, error=error, on_close=on_close)
 
     return httpx2.Response(status_code, headers=headers, stream=stream)
-
-
-def fake_gateway_request(response: httpx2.Response) -> Callable[..., Awaitable[httpx2.Response]]:
-    """Return one gateway request handler that serves a fixed response.
-
-    Returns:
-        An asynchronous handler returning the supplied upstream response.
-
-    """
-
-    async def request(*_args: object, **_kwargs: object) -> httpx2.Response:
-        """Return the configured gateway response.
-
-        Returns:
-            The supplied upstream HTTP response.
-
-        """
-        return response
-
-    return request
 
 
 def reject_gateway_access(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -172,7 +153,7 @@ async def test_proxy_wakes_before_forwarding_and_resets_inactivity(
         await session.commit()
     wakes: list[UUID] = []
 
-    async def wake(_cluster: Api, organization_id: UUID) -> None:
+    def wake(_cluster: Api, organization_id: UUID) -> None:
         """Observe database wake at the Kubernetes boundary."""
         wakes.append(organization_id)
 
@@ -191,7 +172,7 @@ async def test_proxy_wakes_before_forwarding_and_resets_inactivity(
             assert current.last_active_at > inactive_at
         return make_upstream(200, {"content-type": "text/plain"}, [b"first", b"second"])
 
-    monkeypatch.setattr(proxy_routes.hibernation.database_resources, "wake", wake)
+    monkeypatch.setattr(proxy_routes.hibernation.database_resources, "wake", AsyncMock(side_effect=wake))
     monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", send)
     prefix = "/api/v1/public/solutions" if entry == "public" else "/api/v1/solutions"
     path = "mcp" if entry == "mcp" else "data"
@@ -393,7 +374,7 @@ async def test_solution_proxy_strips_credential_headers_and_pins_gateway_tls(
 
         return real_client(follow_redirects=follow_redirects, trust_env=trust_env, timeout=timeout, verify=verify)
 
-    async def send(_transport: object, request: httpx2.Request) -> httpx2.Response:
+    def send(request: httpx2.Request) -> httpx2.Response:
         """Record the exact headers crossing into the tenant workload.
 
         Returns:
@@ -410,7 +391,11 @@ async def test_solution_proxy_strips_credential_headers_and_pins_gateway_tls(
 
     monkeypatch.setattr(ssl, "create_default_context", record_context)
     monkeypatch.setattr(httpx2, "AsyncClient", record_client)
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", send)
+    monkeypatch.setattr(
+        httpx2.AsyncHTTPTransport,
+        "handle_async_request",
+        AsyncMock(side_effect=send),
+    )
 
     # Act
     response = await clients[0].post(
@@ -464,7 +449,7 @@ async def test_solution_proxy_preserves_mcp_transport_metadata(
     solution, _ = await create_running_solution(users[0])
     captured: dict[str, str] = {}
 
-    async def send(_transport: object, request: httpx2.Request) -> httpx2.Response:
+    def send(request: httpx2.Request) -> httpx2.Response:
         """Record transport metadata at the external gateway boundary.
 
         Returns:
@@ -483,7 +468,11 @@ async def test_solution_proxy_preserves_mcp_transport_metadata(
             b'{"jsonrpc":"2.0","id":1,"result":{"tools":[]}}',
         )
 
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", send)
+    monkeypatch.setattr(
+        httpx2.AsyncHTTPTransport,
+        "handle_async_request",
+        AsyncMock(side_effect=send),
+    )
 
     # Act
     response = await clients[0].post(
@@ -553,7 +542,7 @@ async def test_solution_proxy_sanitizes_json_upstream_error(
     )
 
     # Keep request construction real while controlling the gateway response.
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", fake_gateway_request(gateway_response))
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", AsyncMock(return_value=gateway_response))
 
     # Act
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
@@ -587,7 +576,7 @@ async def test_solution_proxy_sanitizes_html_upstream_error(
         },
         b"<html><body>private-html-diagnostics</body></html>",
     )
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", fake_gateway_request(gateway_response))
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", AsyncMock(return_value=gateway_response))
 
     # Act
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
@@ -637,7 +626,7 @@ async def test_solution_proxy_replaces_nonpublic_upstream_error_detail(
     solution, _ = await create_running_solution(users[0])
 
     gateway_response = make_upstream(502, {"content-type": "application/json"}, body, error=stream_error)
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", fake_gateway_request(gateway_response))
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", AsyncMock(return_value=gateway_response))
 
     # Act
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
@@ -682,7 +671,7 @@ async def test_solution_proxy_streams_response_without_upstream_content_type(
         close_count += 1
 
     gateway_response = make_upstream(201, {}, b"proxied", on_close=close)
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", fake_gateway_request(gateway_response))
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", AsyncMock(return_value=gateway_response))
 
     # Act
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
@@ -774,7 +763,7 @@ async def test_solution_proxy_propagates_timed_out_response_stream(
 
     stream = BlockedStream()
     gateway_response = httpx2.Response(200, headers={"content-type": "text/plain"}, stream=stream)
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", fake_gateway_request(gateway_response))
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", AsyncMock(return_value=gateway_response))
     monkeypatch.setattr(proxy_routes, "PROXY_RESPONSE_TIMEOUT_SECONDS", 0.001)
 
     # Act: keep the watchdog outside the expected production timeout assertion.
@@ -811,7 +800,7 @@ async def test_solution_proxy_rejects_active_content(
         closed = True
 
     gateway_response = make_upstream(200, {"content-type": content_type}, b"active", on_close=close)
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", fake_gateway_request(gateway_response))
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", AsyncMock(return_value=gateway_response))
 
     # Act
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
@@ -844,7 +833,7 @@ async def test_solution_proxy_closes_gateway_response_when_upstream_stream_fails
         error=RuntimeError("upstream interrupted"),
         on_close=close,
     )
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", fake_gateway_request(gateway_response))
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", AsyncMock(return_value=gateway_response))
 
     # Act and assert
     with pytest.raises(RuntimeError, match="upstream interrupted"):
@@ -874,18 +863,8 @@ async def test_solution_proxy_forwards_streamed_request_body(
 
     monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", send)
 
-    async def content() -> AsyncIterator[bytes]:
-        """Stream request chunks without a Platform byte limit.
-
-        Yields:
-            The 512-byte and 513-byte upload chunks.
-
-        """
-        yield b"x" * 512
-        yield b"x" * 513
-
     # Act
-    response = await clients[0].post(f"/api/v1/solutions/{solution.id}/proxy/upload", content=content())
+    response = await clients[0].post(f"/api/v1/solutions/{solution.id}/proxy/upload", content=GatewayStream([b"x" * 512, b"x" * 513]))
 
     # Assert
     assert response.status_code == HTTPStatus.OK
@@ -914,7 +893,7 @@ async def test_solution_proxy_allows_organization_read_members(
     )
     grants: list[list[int]] = []
 
-    async def request(_transport: object, request: httpx2.Request) -> httpx2.Response:
+    def request(request: httpx2.Request) -> httpx2.Response:
         """Observe the real signed grants delivered to the gateway.
 
         Returns:
@@ -927,7 +906,11 @@ async def test_solution_proxy_allows_organization_read_members(
         grants.append(access.endpoints)
         return make_upstream(200, {"content-type": "application/json"}, b"{}")
 
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", request)
+    monkeypatch.setattr(
+        httpx2.AsyncHTTPTransport,
+        "handle_async_request",
+        AsyncMock(side_effect=request),
+    )
     async with session_scope() as session:
         record = await session.get(PermissionCatalog, solution.deployed_revision_id)
         assert record is not None
@@ -1086,17 +1069,7 @@ async def test_solution_proxy_returns_unavailable_when_gateway_request_fails(
     user = users[0]
     solution, _ = await create_running_solution(user)
 
-    async def send(_transport: object, _request: httpx2.Request) -> httpx2.Response:
-        """Raise a proxy transport error.
-
-        Raises:
-            HTTPError: Always, to model an upstream transport failure.
-
-        """
-        msg = "gateway unavailable"
-        raise httpx2.HTTPError(msg)
-
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", send)
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", AsyncMock(side_effect=httpx2.HTTPError("gateway unavailable")))
     client = clients[0]
 
     # Proxy a request through the failing gateway client.
@@ -1155,7 +1128,7 @@ async def test_solution_proxy_allows_write_member_to_post(
         await session.commit()
 
     gateway_response = make_upstream(200, {"content-type": "application/json"}, b"{}")
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", fake_gateway_request(gateway_response))
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", AsyncMock(return_value=gateway_response))
 
     # Act
     response = await clients[0].post(f"/api/v1/solutions/{solution.id}/proxy/api/tasks")
@@ -1211,7 +1184,7 @@ async def test_solution_proxy_delete_allows_maintain_member(
         # Use a harmless upstream response while observing request admission.
         httpx2.AsyncHTTPTransport,
         "handle_async_request",
-        fake_gateway_request(make_upstream(200, {"content-type": "application/json"}, b"{}")),
+        AsyncMock(return_value=make_upstream(200, {"content-type": "application/json"}, b"{}")),
     )
 
     # Act
@@ -1345,7 +1318,7 @@ async def test_solution_proxy_forwards_error_negotiation_headers(
         },
         b'{"detail":"Authentication required."}',
     )
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", fake_gateway_request(gateway_response))
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", AsyncMock(return_value=gateway_response))
 
     # Act
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")

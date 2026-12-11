@@ -35,17 +35,11 @@ async def test_authenticated_solution_update_rejects_untrusted_origin_before_ins
     solution = await create_solution(organization)
     previous_operations = await fetch_operations()
 
-    async def unexpected_metadata(*_args: object) -> object:
-        """Fail if a rejected browser request reaches registry inspection.
-
-        Raises:
-            AssertionError: Always, because origin rejection must precede registry inspection.
-
-        """
-        msg = "untrusted solution update must not inspect image metadata"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
+    monkeypatch.setattr(
+        images,
+        "required_metadata",
+        AsyncMock(side_effect=AssertionError("untrusted solution update must not inspect image metadata")),
+    )
 
     # Act
     response = await clients[0].post(f"/api/v1/solutions/{solution.id}/update", json={}, headers={"origin": "https://attacker.example"})
@@ -385,11 +379,11 @@ async def test_lifespan_starts_and_stops_background_jobs(monkeypatch: pytest.Mon
     # Arrange
     events: list[str] = []
 
-    async def dispose_engine() -> None:
+    def dispose_engine() -> None:
         """Record shared database engine disposal."""
         events.append("dispose")
 
-    async def dispose_clients() -> None:
+    def dispose_clients() -> None:
         """Record shared Kubernetes transport disposal."""
         events.append("kubernetes dispose")
 
@@ -424,8 +418,8 @@ async def test_lifespan_starts_and_stops_background_jobs(monkeypatch: pytest.Mon
     monkeypatch.setattr(main.jobs, "run_operation_scheduler", run_background_task("scheduler"))
     monkeypatch.setattr(main.invoices, "run", run_background_task("invoices"))
     monkeypatch.setattr(main.hibernation, "run", run_background_task("hibernation"))
-    monkeypatch.setattr(main.client, "dispose_clients", dispose_clients)
-    monkeypatch.setattr(main, "dispose_engine", dispose_engine)
+    monkeypatch.setattr(main.client, "dispose_clients", AsyncMock(side_effect=dispose_clients))
+    monkeypatch.setattr(main, "dispose_engine", AsyncMock(side_effect=dispose_engine))
 
     # Act
     async with main.lifespan(main.app):

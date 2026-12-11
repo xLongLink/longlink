@@ -9,8 +9,9 @@ from datetime import UTC, datetime, timedelta
 from pydantic import ValidationError
 from factories import create_compute, claim_operation, create_solution, queue_operation, create_organization
 from urllib.parse import parse_qs, urlsplit
+from unittest.mock import AsyncMock
 from src.operations import organizations as organization_operations
-from tests.conftest import DatabasePostgres, StorageKubernetes, database_api, reject_provider_construction
+from tests.conftest import DatabasePostgres, StorageKubernetes, kubernetes_client, reject_provider_construction
 from collections.abc import Sequence
 from src.environments import env
 from src.models.statuses import Status
@@ -42,7 +43,7 @@ async def test_reconcile_prepares_providers_namespace_and_publishes_organization
     # Observe cleanup ordering at external infrastructure boundaries.
     calls: list[str] = []
 
-    async def wait_ready(_client: object, organization_id: UUID) -> None:
+    def wait_ready(_client: object, organization_id: UUID) -> None:
         """Record readiness before provisioning and after capacity reconciliation."""
         assert organization_id == organization.id
         calls.append("ready")
@@ -67,14 +68,14 @@ async def test_reconcile_prepares_providers_namespace_and_publishes_organization
                 assert current.database_state == DatabaseState.available
             await super().apply(organization, quota_bytes=quota_bytes)
 
-    async def apply(_client: object, organization_id: UUID, *, cpu_millicores: int, ram_bytes: int) -> None:
+    def apply(_client: object, organization_id: UUID, *, cpu_millicores: int, ram_bytes: int) -> None:
         """Record namespace reconciliation."""
         assert organization_id == organization.id
         assert cpu_millicores == organization.compute_cpu_millicores
         assert ram_bytes == organization.compute_ram_bytes
         calls.append("namespace")
 
-    async def resize(_client: object, organization_id: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:
+    def resize(_client: object, organization_id: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:
         """Record database capacity reconciliation."""
         assert organization_id == organization.id
         assert storage_bytes == allocation.database_storage_bytes
@@ -82,18 +83,18 @@ async def test_reconcile_prepares_providers_namespace_and_publishes_organization
         assert ram_bytes == allocation.database_ram_bytes
         calls.append("resize")
 
-    async def synchronize(_client: object, organization_id: UUID) -> None:
+    def synchronize(_client: object, organization_id: UUID) -> None:
         """Record pull-secret reconciliation at the external-system boundary."""
         assert organization_id == organization.id
         calls.append("registries")
 
     monkeypatch.setattr(organization_operations.database_resources.postgres, "Postgres", Database)
-    monkeypatch.setattr(organization_operations.database_resources, "wait_ready", wait_ready)
-    monkeypatch.setattr(organization_operations.database_resources, "resize", resize)
-    monkeypatch.setattr(organization_operations.client, "api", database_api)
+    monkeypatch.setattr(organization_operations.database_resources, "wait_ready", AsyncMock(side_effect=wait_ready))
+    monkeypatch.setattr(organization_operations.database_resources, "resize", AsyncMock(side_effect=resize))
+    monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(organization_operations, "Storage", Storage)
-    monkeypatch.setattr(organization_operations.organizations, "apply", apply)
-    monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
+    monkeypatch.setattr(organization_operations.organizations, "apply", AsyncMock(side_effect=apply))
+    monkeypatch.setattr(organization_operations.registries, "synchronize", AsyncMock(side_effect=synchronize))
 
     # Reconcile and inspect the published state.
     await organization_operations.reconcile(operation)
@@ -130,7 +131,7 @@ async def test_reconcile_available_database_requires_readiness_before_provider_w
     operation = await claim_operation()
     assert operation is not None
 
-    async def wait_ready(_client: object, organization_id: UUID) -> None:
+    def wait_ready(_client: object, organization_id: UUID) -> None:
         """Fail readiness for the previously published database.
 
         Raises:
@@ -141,8 +142,8 @@ async def test_reconcile_available_database_requires_readiness_before_provider_w
         msg = "database is unready"
         raise RuntimeError(msg)
 
-    monkeypatch.setattr(organization_operations.client, "api", database_api)
-    monkeypatch.setattr(organization_operations.database_resources, "wait_ready", wait_ready)
+    monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
+    monkeypatch.setattr(organization_operations.database_resources, "wait_ready", AsyncMock(side_effect=wait_ready))
     reject_provider_construction(
         monkeypatch,
         (organization_operations.database_resources.postgres, "Postgres"),
@@ -195,7 +196,7 @@ async def test_reconcile_rolls_back_publication_when_storage_fails(users: tuple[
             msg = "storage failed"
             raise RuntimeError(msg)
 
-    monkeypatch.setattr(organization_operations.client, "api", database_api)
+    monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(organization_operations, "Storage", Storage)
 
     # Act and assert
@@ -240,7 +241,7 @@ async def test_reconcile_does_not_publish_over_newer_desired_allocation(
     async def synchronize(_client: object, _organization_id: UUID) -> None:
         """Accept the external registry synchronization."""
 
-    monkeypatch.setattr(organization_operations.client, "api", database_api)
+    monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(organization_operations, "Storage", StorageKubernetes)
     monkeypatch.setattr(organization_operations.organizations, "apply", boundary)
     monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
@@ -337,7 +338,7 @@ async def test_reconcile_generic_request_does_not_publish_pending_allocation(
     async def synchronize(_client: object, _organization_id: UUID) -> None:
         """Accept external registry synchronization."""
 
-    monkeypatch.setattr(organization_operations.client, "api", database_api)
+    monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(organization_operations, "Storage", StorageKubernetes)
     monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
 
@@ -382,7 +383,7 @@ async def test_reconcile_rejects_reclaimed_operation_before_publication(
             current.lease_expires_at = datetime.now(UTC) + timedelta(hours=1)
             await session.commit()
 
-    monkeypatch.setattr(organization_operations.client, "api", database_api)
+    monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(organization_operations, "Storage", StorageKubernetes)
     monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
 
@@ -435,7 +436,7 @@ async def test_reconcile_resumes_frozen_allocation_after_partial_failure(
     async def synchronize(_client: object, _organization_id: UUID) -> None:
         """Accept external registry synchronization."""
 
-    monkeypatch.setattr(organization_operations.client, "api", database_api)
+    monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(organization_operations, "Storage", Storage)
     monkeypatch.setattr(organization_operations.registries, "synchronize", synchronize)
 
@@ -512,7 +513,7 @@ async def test_delete_stops_when_namespace_deletion_fails(users: tuple[User, Use
         # Commit deletion eligibility before observing external cleanup calls.
         await session.commit()
 
-    async def delete(_client: object, name: str) -> None:
+    def delete(_client: object, name: str) -> None:
         """Fail namespace deletion before destructive provider cleanup.
 
         Raises:
@@ -523,8 +524,8 @@ async def test_delete_stops_when_namespace_deletion_fails(users: tuple[User, Use
         msg = "namespace deletion failed"
         raise RuntimeError(msg)
 
-    monkeypatch.setattr(organization_operations.client, "api", database_api)
-    monkeypatch.setattr(organization_operations.utils, "delete_namespace", delete)
+    monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
+    monkeypatch.setattr(organization_operations.utils, "delete_namespace", AsyncMock(side_effect=delete))
     reject_provider_construction(monkeypatch, (organization_operations, "Storage"))
 
     # Namespace failure must prevent destructive provider cleanup.
@@ -595,7 +596,7 @@ async def test_delete_tears_down_organization_boundaries_in_order(
             assert list(solutions) == [solution.id]
             calls.append("bucket")
 
-    async def delete(_client: object, name: str) -> None:
+    def delete(_client: object, name: str) -> None:
         """Record compute and database namespace deletion."""
         if name == f"longlink-compute-{solution.organization_id.hex}":
             calls.append("namespace")
@@ -603,9 +604,9 @@ async def test_delete_tears_down_organization_boundaries_in_order(
             assert name == f"longlink-database-{solution.organization_id.hex}"
             calls.append("database")
 
-    monkeypatch.setattr(organization_operations.client, "api", database_api)
+    monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(organization_operations, "Storage", Storage)
-    monkeypatch.setattr(organization_operations.utils, "delete_namespace", delete)
+    monkeypatch.setattr(organization_operations.utils, "delete_namespace", AsyncMock(side_effect=delete))
 
     # Complete cleanup and inspect irreversible resource deletion order.
     assert await organization_operations.delete(solution.organization_id) is None
@@ -654,12 +655,12 @@ async def test_delete_retains_tombstones_and_releases_lease_after_storage_failur
     compute_namespace = f"longlink-compute-{organization.id.hex}"
     database_namespace = f"longlink-database-{organization.id.hex}"
 
-    async def delete_namespace(_client: object, name: str) -> None:
+    def delete_namespace(_client: object, name: str) -> None:
         """Accept repeat deletion of already-absent external namespaces."""
         assert name in {compute_namespace, database_namespace}
         calls.append(name)
 
-    async def delete_storage(_self: object, organization_id: UUID, solutions: Sequence[UUID]) -> None:
+    def delete_storage(organization_id: UUID, solutions: Sequence[UUID]) -> None:
         """Accept bucket cleanup once its external boundary recovers."""
         assert organization_id == organization.id
         assert list(solutions) == [solution.id]
@@ -681,9 +682,13 @@ async def test_delete_retains_tombstones_and_releases_lease_after_storage_failur
         msg = "storage deletion unavailable"
         raise OSError(msg)
 
-    monkeypatch.setattr(organization_operations.client, "api", database_api)
-    monkeypatch.setattr(organization_operations.utils, "delete_namespace", delete_namespace)
-    monkeypatch.setattr(organization_operations.Storage, "delete", delete_storage)
+    monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
+    monkeypatch.setattr(organization_operations.utils, "delete_namespace", AsyncMock(side_effect=delete_namespace))
+    monkeypatch.setattr(
+        organization_operations.Storage,
+        "delete",
+        AsyncMock(side_effect=delete_storage),
+    )
 
     # Act
     with monkeypatch.context() as provider:
@@ -730,8 +735,7 @@ async def test_delete_expires_only_open_checkouts_across_pages_before_namespaces
     queries: list[dict[str, list[str]]] = []
     calls: list[str] = []
 
-    async def request(
-        _self: stripe.HTTPXClient,
+    def request(
         method: str,
         url: str,
         _headers: object,
@@ -779,20 +783,24 @@ async def test_delete_expires_only_open_checkouts_across_pages_before_namespaces
             raise AssertionError(msg)
         return json.dumps(payload).encode(), 200, {}
 
-    async def delete_namespace(_client: object, name: str) -> None:
+    def delete_namespace(_client: object, name: str) -> None:
         """Record external namespace deletion after checkout expiration."""
         calls.append(name)
 
-    async def delete_storage(_self: object, organization_id: UUID, solutions: Sequence[UUID]) -> None:
+    def delete_storage(organization_id: UUID, solutions: Sequence[UUID]) -> None:
         """Accept external storage cleanup for the customer-backed Organization."""
         assert organization_id == organization.id
         assert list(solutions) == []
         calls.append("storage")
 
-    monkeypatch.setattr(stripe.HTTPXClient, "request_async", request)
-    monkeypatch.setattr(organization_operations.client, "api", database_api)
-    monkeypatch.setattr(organization_operations.utils, "delete_namespace", delete_namespace)
-    monkeypatch.setattr(organization_operations.Storage, "delete", delete_storage)
+    monkeypatch.setattr(stripe.HTTPXClient, "request_async", AsyncMock(side_effect=request))
+    monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
+    monkeypatch.setattr(organization_operations.utils, "delete_namespace", AsyncMock(side_effect=delete_namespace))
+    monkeypatch.setattr(
+        organization_operations.Storage,
+        "delete",
+        AsyncMock(side_effect=delete_storage),
+    )
 
     # Act
     await organization_operations.delete(organization.id)

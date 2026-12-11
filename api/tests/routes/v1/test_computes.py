@@ -7,6 +7,7 @@ from uuid import UUID, uuid4
 from httpx2 import AsyncClient
 from factories import create_compute, fetch_operations, create_organization
 from sqlalchemy import select
+from unittest.mock import AsyncMock
 from tests.conftest import CONTROLLER_CREDENTIALS
 from src.database.session import session_scope
 from src.database.models.users import User
@@ -142,7 +143,7 @@ async def test_create_rejects_duplicate_compute_clusters(
     """Translate duplicate physical clusters into the stable HTTP conflict."""
 
     # Arrange a single physical cluster behind differently named registrations.
-    async def cluster_uid(_cluster: object) -> str:
+    def cluster_uid(_cluster: object) -> str:
         """Return the same physical cluster identity for each registration.
 
         Returns:
@@ -151,7 +152,7 @@ async def test_create_rejects_duplicate_compute_clusters(
         """
         return "cluster-uid"
 
-    monkeypatch.setattr("src.kubernetes.client.cluster_uid", cluster_uid)
+    monkeypatch.setattr("src.kubernetes.client.cluster_uid", AsyncMock(side_effect=cluster_uid))
     payload = {
         "name": "Duplicate Compute",
         "kubeconfig": {

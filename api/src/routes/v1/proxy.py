@@ -14,7 +14,8 @@ from dataclasses import dataclass
 from urllib.parse import quote
 from src.kubernetes import namespace
 from src.operations import hibernation
-from collections.abc import AsyncIterator, AsyncGenerator
+from collections.abc import AsyncGenerator
+from starlette.types import Send
 from fastapi.responses import JSONResponse, StreamingResponse
 from longlink.database import users
 from src.models.statuses import Status
@@ -244,6 +245,15 @@ async def _proxy_response(request: Request, upstream: httpx2.Response, *, is_mcp
     return _streaming_response(upstream, response_headers)
 
 
+class ProxyStreamingResponse(StreamingResponse):
+    """Bound the entire upstream response transfer, including downstream writes."""
+
+    async def stream_response(self, send: Send) -> None:
+        """Stop streaming when the response deadline expires."""
+        async with asyncio.timeout(PROXY_RESPONSE_TIMEOUT_SECONDS):
+            await super().stream_response(send)
+
+
 def _streaming_response(upstream: httpx2.Response, response_headers: dict[str, str]) -> StreamingResponse:
     """Allow safe file responses while blocking active browser documents.
 
@@ -274,19 +284,7 @@ def _streaming_response(upstream: httpx2.Response, response_headers: dict[str, s
             response_content_type = "application/octet-stream"
         response_headers["content-type"] = response_content_type
 
-    async def response_content() -> AsyncIterator[bytes]:
-        """Stream the upstream response and release network resources on completion.
-
-        Yields:
-            Upstream response body chunks until completion or cancellation.
-
-        """
-        # The request-scoped exit stack owns upstream resources through completion or disconnect.
-        async with asyncio.timeout(PROXY_RESPONSE_TIMEOUT_SECONDS):
-            async for chunk in upstream.aiter_bytes():
-                yield chunk  # ruff: ignore[yield-in-context-manager-in-async-generator]
-
-    return StreamingResponse(response_content(), status_code=upstream.status_code, headers=response_headers)
+    return ProxyStreamingResponse(upstream.aiter_bytes(), status_code=upstream.status_code, headers=response_headers)
 
 
 async def _public_error_detail(upstream: httpx2.Response) -> str | None:

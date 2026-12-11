@@ -15,6 +15,7 @@ from factories import (
 )
 from src.utils import github
 from sqlalchemy import select, update, literal
+from unittest.mock import AsyncMock
 from src.models.roles import OrganizationRoles
 from src.database.session import session_scope
 from src.models.operations import OperationKind
@@ -230,7 +231,7 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
     assert previous_operation.lease_expires_at is not None
     credential = "ghp-create-token-must-not-leak"
 
-    async def username(token: SecretStr) -> str:
+    def username(token: SecretStr) -> str:
         """Resolve the submitted credential without contacting GitHub.
 
         Returns:
@@ -240,7 +241,7 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
         assert token.get_secret_value() == credential
         return "registry-maintainer"
 
-    monkeypatch.setattr(github, "username", username)
+    monkeypatch.setattr(github, "username", AsyncMock(side_effect=username))
 
     # Act
     response = await clients[1].post(

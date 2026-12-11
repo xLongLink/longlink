@@ -1,5 +1,6 @@
 import base64
 import pytest
+from unittest.mock import create_autospec
 from src.kubernetes import tls
 from tests.conftest import kubernetes_client
 
@@ -33,11 +34,11 @@ async def test_certificate_rejects_missing_or_invalid_trust_data(
     """Do not admit unusable Kubernetes trust material as a client certificate."""
 
     # Arrange
-    async def refresh(secret: tls.Secret) -> None:
+    def refresh(secret: tls.Secret) -> None:
         """Supply the Secret observation without contacting Kubernetes."""
         secret.raw["data"] = data
 
-    monkeypatch.setattr(tls.Secret, "refresh", refresh)
+    monkeypatch.setattr(tls.Secret, "refresh", create_autospec(tls.Secret.refresh, side_effect=refresh))
 
     # Act / Assert
     with pytest.raises(error, match=r"system/gateway must contain a .*certificate"):
@@ -48,11 +49,11 @@ async def test_certificate_decodes_selected_ca_entry(monkeypatch: pytest.MonkeyP
     """Read CA data from its named key and validate it with the real SSL parser."""
 
     # Arrange
-    async def refresh(secret: tls.Secret) -> None:
+    def refresh(secret: tls.Secret) -> None:
         """Supply valid trust data at the Kubernetes transport boundary."""
         secret.raw["data"] = {"ca.crt": base64.b64encode(CERTIFICATE.encode()).decode()}
 
-    monkeypatch.setattr(tls.Secret, "refresh", refresh)
+    monkeypatch.setattr(tls.Secret, "refresh", create_autospec(tls.Secret.refresh, side_effect=refresh))
 
     # Act
     result = await tls.certificate(kubernetes_client(), "system", "database-ca", entry="ca.crt")

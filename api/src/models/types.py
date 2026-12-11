@@ -1,9 +1,8 @@
 import re
 import urllib.parse
-from typing import Self
+from typing import Self, Annotated
 from longlink import images
-from pydantic import GetCoreSchemaHandler
-from pydantic_core import CoreSchema, core_schema
+from pydantic import ValidateAs
 
 # Match disjoint algorithm and digest segments without backtracking on untrusted values.
 IMAGE_DIGEST_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9]*+(?:[+._-][A-Za-z][A-Za-z0-9]*+)*+:[A-Za-z0-9=_+.-]++")
@@ -118,12 +117,5 @@ class Image(str):
         reference.tag_or_digest = tag_or_digest
         return reference
 
-    @classmethod
-    def __get_pydantic_core_schema__(cls, _source_type: object, _handler: GetCoreSchemaHandler) -> CoreSchema:
-        """Expose the image as a validated string in Pydantic and OpenAPI schemas.
 
-        Returns:
-            A string schema validated by the Image constructor and serialized as text.
-
-        """
-        return core_schema.no_info_after_validator_function(cls, core_schema.str_schema(), serialization=core_schema.to_string_ser_schema())
+ValidatedImage = Annotated[Image, ValidateAs(str, Image)]

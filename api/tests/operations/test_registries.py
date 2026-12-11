@@ -5,10 +5,11 @@ from uuid import UUID
 from fastapi import HTTPException
 from factories import create_organization
 from src.utils import images
+from unittest.mock import AsyncMock, create_autospec
 from sqlalchemy.orm import object_session
 from src.operations import registries
-from tests.conftest import kubernetes_client
-from collections.abc import AsyncIterator
+from tests.conftest import async_items, kubernetes_client
+from collections.abc import AsyncIterable
 from src.models.types import Image
 from src.models.metadata import LongLinkMetadata
 from longlink.permissions import Catalog
@@ -37,7 +38,7 @@ async def test_private_image_fallback_never_uses_foreign_credentials(
     metadata = LongLinkMetadata(image=Image("ghcr.io/acme/private@sha256:resolved"), permissions=Catalog(endpoints=[]))
     attempts: list[str | None] = []
 
-    async def required_metadata(requested: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata:
+    def required_metadata(requested: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata:
         """Model anonymous denial, a rejected local token, and an accepted local token.
 
         Returns:
@@ -58,7 +59,7 @@ async def test_private_image_fallback_never_uses_foreign_credentials(
         return metadata
 
     # Replace only external registry inspection, leaving credential selection real.
-    monkeypatch.setattr(images, "required_metadata", required_metadata)
+    monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=required_metadata))
 
     # Act
     result = await registries.inspect(organization.id, image)
@@ -86,7 +87,7 @@ async def test_private_image_fallback_stops_on_invalid_metadata(
     failure = HTTPException(status_code=422, detail="Image is missing required LongLink metadata")
     attempts: list[str | None] = []
 
-    async def required_metadata(_image: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata:
+    def required_metadata(_image: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata:
         """Deny anonymous access only for the credentialed failure scenario.
 
         Raises:
@@ -98,7 +99,7 @@ async def test_private_image_fallback_stops_on_invalid_metadata(
             raise HTTPException(status_code=403, detail="Registry denied access")
         raise failure
 
-    monkeypatch.setattr(images, "required_metadata", required_metadata)
+    monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=required_metadata))
 
     # Act
     with pytest.raises(HTTPException, match="422: Image is missing required LongLink metadata") as raised:
@@ -130,29 +131,28 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
     applied: list[dict] = []
     deleted: list[str] = []
 
-    async def apply(secret: registries.Secret) -> None:
+    def apply(secret: registries.Secret) -> None:
         """Capture the Kubernetes write without changing credential generation."""
         applied.append(secret.to_dict())
 
-    async def listed(**kwargs: object) -> AsyncIterator[registries.Secret]:
+    def listed(**kwargs: object) -> AsyncIterable[registries.Secret]:
         """Return only credentials managed by this Organization's synchronization.
 
-        Yields:
+        Returns:
             The retained and stale managed registry Secrets for synchronization.
 
         """
         assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
         assert kwargs["label_selector"] == registries.REGISTRY_LABEL
-        yield registries.Secret(active_name, api=api)
-        yield registries.Secret("registry-removed", api=api)
+        return async_items([registries.Secret(active_name, api=api), registries.Secret("registry-removed", api=api)])
 
-    async def delete(secret: registries.Secret) -> None:
+    def delete(secret: registries.Secret) -> None:
         """Record destructive Kubernetes I/O."""
         deleted.append(secret.name)
 
-    monkeypatch.setattr(registries, "apply", apply)
+    monkeypatch.setattr(registries, "apply", AsyncMock(side_effect=apply))
     monkeypatch.setattr(registries.Secret, "list", listed)
-    monkeypatch.setattr(registries.Secret, "delete", delete)
+    monkeypatch.setattr(registries.Secret, "delete", create_autospec(registries.Secret.delete, side_effect=delete))
 
     # Act
     await registries.synchronize(api, organization.id)
@@ -190,29 +190,29 @@ async def test_registry_synchronization_preserves_secrets_when_publication_fails
     failure = RuntimeError("Secret publication failed")
     deleted: list[str] = []
 
-    async def apply(secret: registries.Secret) -> None:
+    def apply(secret: registries.Secret) -> None:
         """Fail only the publication of the real active credential Secret."""
         assert secret.name == f"registry-{connection.id}"
         raise failure
 
-    async def listed(**kwargs: object) -> AsyncIterator[registries.Secret]:
+    def listed(**kwargs: object) -> AsyncIterable[registries.Secret]:
         """Expose a stale Secret that must survive a failed publication.
 
-        Yields:
+        Returns:
             The stale managed registry Secret.
 
         """
         assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
         assert kwargs["label_selector"] == registries.REGISTRY_LABEL
-        yield registries.Secret("registry-removed", api=api)
+        return async_items([registries.Secret("registry-removed", api=api)])
 
-    async def delete(secret: registries.Secret) -> None:
+    def delete(secret: registries.Secret) -> None:
         """Record destructive Kubernetes I/O without contacting a cluster."""
         deleted.append(secret.name)
 
-    monkeypatch.setattr(registries, "apply", apply)
+    monkeypatch.setattr(registries, "apply", AsyncMock(side_effect=apply))
     monkeypatch.setattr(registries.Secret, "list", listed)
-    monkeypatch.setattr(registries.Secret, "delete", delete)
+    monkeypatch.setattr(registries.Secret, "delete", create_autospec(registries.Secret.delete, side_effect=delete))
 
     # Act
     with pytest.raises(RuntimeError, match="Secret publication failed") as error:

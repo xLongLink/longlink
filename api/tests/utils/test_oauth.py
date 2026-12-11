@@ -2,6 +2,7 @@ import httpx2
 import pytest
 import secrets
 from src.utils import oauth
+from unittest.mock import AsyncMock
 
 
 @pytest.fixture
@@ -21,7 +22,7 @@ def provider_responses(monkeypatch: pytest.MonkeyPatch) -> dict[str, object]:
         str(oauth.GITHUB_TOKEN_URL): {"access_token": "provider-token"},
     }
 
-    async def respond(_transport: httpx2.AsyncHTTPTransport, request: httpx2.Request) -> httpx2.Response:
+    def respond(request: httpx2.Request) -> httpx2.Response:
         """Return the configured provider payload.
 
         Returns:
@@ -30,7 +31,11 @@ def provider_responses(monkeypatch: pytest.MonkeyPatch) -> dict[str, object]:
         """
         return httpx2.Response(200, json=responses[str(request.url)], request=request)
 
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", respond)
+    monkeypatch.setattr(
+        httpx2.AsyncHTTPTransport,
+        "handle_async_request",
+        AsyncMock(side_effect=respond),
+    )
     return responses
 
 

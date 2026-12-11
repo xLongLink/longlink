@@ -1,6 +1,6 @@
 import pytest
 from pydantic import BaseModel, ValidationError
-from src.models.types import Image
+from src.models.types import Image, ValidatedImage
 from src.models.companies import CompanySummary
 
 
@@ -35,7 +35,7 @@ def test_image_validates_and_serializes_as_a_pydantic_string() -> None:
     class ImageModel(BaseModel):
         """Provide one Pydantic boundary for an image reference."""
 
-        image: Image
+        image: ValidatedImage
 
     # Act
     model = ImageModel.model_validate({"image": " ghcr.io/longlink/dashboard:latest "})
@@ -46,6 +46,9 @@ def test_image_validates_and_serializes_as_a_pydantic_string() -> None:
     assert model.image.repository == "longlink/dashboard"
     assert model.image.tag_or_digest == "latest"
     assert model.model_dump(mode="json") == {"image": "ghcr.io/longlink/dashboard:latest"}
+    assert ImageModel.model_json_schema()["properties"]["image"]["type"] == "string"
+    with pytest.raises(ValidationError, match="Image registry host is required"):
+        ImageModel.model_validate({"image": "dashboard:latest"})
 
 
 def test_company_summary_validates_public_profile_limits_and_normalizes_websites() -> None:

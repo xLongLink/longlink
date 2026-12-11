@@ -9,6 +9,7 @@ from datetime import timedelta
 from contextlib import asynccontextmanager
 from http.client import HTTPS_PORT
 from kr8s.asyncio import Api
+from unittest.mock import create_autospec
 from src.kubernetes import storage
 from tests.conftest import RUSTFS_ADMIN_PORT, kubernetes_client
 from collections.abc import AsyncGenerator
@@ -25,11 +26,11 @@ async def test_controller_credentials_rejects_malformed_secret(
     """Reject malformed chart credentials before storage administration."""
 
     # Arrange
-    async def refresh(secret: storage.Secret) -> None:
+    def refresh(secret: storage.Secret) -> None:
         """Supply the observed Secret without contacting Kubernetes."""
         secret.raw["data"] = data
 
-    monkeypatch.setattr(storage.Secret, "refresh", refresh)
+    monkeypatch.setattr(storage.Secret, "refresh", create_autospec(storage.Secret.refresh, side_effect=refresh))
 
     # Act / Assert
     with pytest.raises(error, match="must contain RUSTFS credentials"):

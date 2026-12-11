@@ -49,7 +49,7 @@ async def test_inspect_image_returns_declared_metadata(
     """Return the immutable image and declared runtime environment metadata."""
 
     # Arrange
-    async def fake_metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
+    def fake_metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Verify the requested image and return its declared metadata.
 
         Returns:
@@ -62,7 +62,7 @@ async def test_inspect_image_returns_declared_metadata(
             environments=[EnvironmentMetadata(name="API_KEY", description="API key", required=True)],
         )
 
-    monkeypatch.setattr(images, "required_metadata", fake_metadata)
+    monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=fake_metadata))
 
     # Act
     response = await clients[0].get(f"/api/v1/organizations/{organization.id}/image?image=ghcr.io/longlink/dashboard:latest")
@@ -106,17 +106,11 @@ async def test_inspect_image_rejects_non_members_before_metadata_inspection(
     assert owner_response.status_code == HTTPStatus.OK
     assert owner_response.json()[0]["user"]["id"] == str(users[1].id)
 
-    async def unexpected_metadata(_image: Image, _connection: object | None = None) -> None:
-        """Fail if a non-member reaches the metadata adapter.
-
-        Raises:
-            AssertionError: Always, because Organization access must be checked before registry inspection.
-
-        """
-        msg = "metadata inspection should require Organization membership"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
+    monkeypatch.setattr(
+        images,
+        "required_metadata",
+        AsyncMock(side_effect=AssertionError("metadata inspection should require Organization membership")),
+    )
 
     # Act
     response = await clients[user_index].get(f"/api/v1/organizations/{organization.id}/image?image=ghcr.io/longlink/dashboard:latest")
