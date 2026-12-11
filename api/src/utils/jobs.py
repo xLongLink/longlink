@@ -19,14 +19,16 @@ OPERATION_TIMEOUT_SECONDS = 180
 logger = logging.getLogger(__name__)
 
 
-async def _finish_transition(transition: Callable[[AsyncSession, Operation], Awaitable[bool]], operation: Operation) -> bool:
-    """Finish one terminal transition before propagating worker cancellation.
+class OperationError(Exception):
+    """Report an unexpected handler failure after persisting its terminal outcome."""
 
-    Returns:
-        Whether the protected terminal transition updated the leased operation.
+
+async def _finish_transition(transition: Callable[[AsyncSession, Operation], Awaitable[bool]], operation: Operation) -> None:
+    """Finish one terminal transition before propagating worker cancellation.
 
     Raises:
         CancelledError: If the worker was cancelled, after terminal persistence finishes.
+        RuntimeError: If the worker no longer owns the leased operation.
 
     """
 
@@ -60,7 +62,9 @@ async def _finish_transition(transition: Callable[[AsyncSession, Operation], Awa
         if not task.cancelled():
             task.exception()
         raise asyncio.CancelledError
-    return task.result()
+    if not task.result():
+        msg = f"Operation '{operation.id}' lock was lost"
+        raise RuntimeError(msg)
 
 
 async def _dispatch(operation: Operation) -> None:
@@ -89,7 +93,7 @@ async def execute(operation: Operation) -> None:
 
     Raises:
         ValueError: If the operation has no live claim. Unsupported kinds are recorded as operation failures.
-        RuntimeError: If the worker loses its lease before persisting the outcome.
+        OperationError: If an unexpected handler failure was recorded.
         CancelledError: If shutdown interrupts execution, after attempting to release the claim.
 
     """
@@ -118,23 +122,20 @@ async def execute(operation: Operation) -> None:
     # Persist only the public error detail, not the exception representation.
     except HTTPException as exc:
         reason = str(exc.detail)
-    except Exception as exc:
+    except (OSError, RuntimeError, ValueError, asyncpg.PostgresError, sqlalchemy.exc.SQLAlchemyError) as exc:
         reason = "Operation failed"
         stack = "\n".join(
             f"  {frame.f_code.co_filename}:{lineno} in {frame.f_code.co_name}" for frame, lineno in traceback.walk_tb(exc.__traceback__)
         )
         logger.warning("Operation %s failed (%s)\n%s", operation.id, type(exc).__name__, stack)
+    except Exception as exc:
+        await _finish_transition(partial(operations.fail, reason="Operation failed"), operation)
+        msg = f"Operation {operation.id} failed ({type(exc).__name__})"
+        raise OperationError(msg) from exc
 
     # Persist exactly one transition that releases the claimed operation.
     transition = operations.complete if reason is None else partial(operations.fail, reason=reason)
-
-    # Finish the terminal database transition even when shutdown cancels this worker.
-    updated = await _finish_transition(transition, operation)
-
-    # Reject completion when the worker no longer owns its leased Operation.
-    if not updated:
-        msg = f"Operation '{operation.id}' lock was lost"
-        raise RuntimeError(msg)
+    await _finish_transition(transition, operation)
 
 
 async def _run_next_operation() -> None:
@@ -155,8 +156,9 @@ async def run_operation_scheduler() -> None:
         try:
             await _run_next_operation()
 
-        # Startup retries transient database failures without terminating the API.
-        except Exception as exc:
+        except OperationError as exc:
+            logger.warning("%s", exc)
+        except (OSError, RuntimeError, asyncpg.PostgresError, sqlalchemy.exc.SQLAlchemyError) as exc:
             logger.warning("Operation scheduler failed (%s); retrying", type(exc).__name__)
             await asyncio.sleep(1)
 

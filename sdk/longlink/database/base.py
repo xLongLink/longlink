@@ -152,6 +152,18 @@ class Database:
             self._engine = engine
             return engine
 
+    async def open_session(self) -> AsyncSession:
+        """Create a session owned by the caller.
+
+        Returns
+        -------
+        AsyncSession
+            A session bound to the initialized Solution engine.
+
+        """
+        engine = await self._get_engine()
+        return AsyncSession(engine, expire_on_commit=False)
+
     @asynccontextmanager
     async def session(self) -> AsyncGenerator[AsyncSession, None]:
         """Yield one Solution-owned database session.
@@ -162,9 +174,7 @@ class Database:
             Session bound to the initialized Solution engine and closed on exit.
 
         """
-        # Open one session bound to the initialized Solution engine.
-        engine = await self._get_engine()
-        session = AsyncSession(engine, expire_on_commit=False)
+        session = await self.open_session()
         async with session as database_session:
             yield database_session
 

@@ -1,3 +1,4 @@
+import pytest
 import secrets
 from uuid import UUID, uuid4
 from sqlmodel import col
@@ -93,7 +94,10 @@ async def assert_no_new_operations(previous: Sequence[Operation]) -> None:
     """Assert no Operations were queued since the previous snapshot."""
     # Compare stable identifiers so ordering changes cannot mask queued work.
     current = await fetch_operations()
-    assert {operation.id for operation in current} == {operation.id for operation in previous}
+    before = {operation.id for operation in previous}
+    after = {operation.id for operation in current}
+    if before != after:
+        pytest.fail(f"Queued operations changed: added {after - before}, removed {before - after}")
 
 
 async def add_member(*, user: User, organization: Organization, role: OrganizationRoles) -> None:
@@ -195,7 +199,8 @@ async def create_solution(
         )
         solution.secrets = runtime_secrets or {}
         if catalog is not None:
-            assert solution.desired_revision_id is not None
+            if solution.desired_revision_id is None:
+                pytest.fail("Cannot deploy a catalog without a desired revision")
             solution.deployed_revision_id = solution.desired_revision_id
         await session.commit()
         return solution

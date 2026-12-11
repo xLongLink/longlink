@@ -91,7 +91,8 @@ class DatabasePostgres:
     @staticmethod
     async def execute(statement: object) -> None:
         """Accept only the readiness probe used by database coordination."""
-        assert str(statement) == "SELECT 1"
+        if str(statement) != "SELECT 1":
+            pytest.fail(f"Unexpected readiness probe: {statement}")
 
     async def prepare_organization_database(self, organization: UUID) -> None:
         """Accept Organization database provisioning."""
@@ -209,8 +210,10 @@ def untrusted_origin_headers(client: AsyncClient, origin: str | None) -> dict[st
 
 def assert_origin_rejected(response: Response) -> None:
     """Assert one response was rejected by CSRF protection before mutation."""
-    assert response.status_code == HTTPStatus.FORBIDDEN
-    assert response.json() == {"detail": "Origin required"}
+    if response.status_code != HTTPStatus.FORBIDDEN:
+        pytest.fail(f"Expected origin rejection, got HTTP {response.status_code}")
+    if response.json() != {"detail": "Origin required"}:
+        pytest.fail("Request failed for a reason other than the missing origin")
 
 
 def reject_provider_construction(monkeypatch: pytest.MonkeyPatch, *targets: tuple[object, str]) -> None:

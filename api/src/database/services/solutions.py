@@ -223,7 +223,7 @@ async def deploy(
     # Never change Solution-owned runtime credentials when appending a release.
     revision = Revision(
         solution_id=solution.id,
-        image=metadata.image,
+        image=metadata.image.value,
         version=metadata.version,
         banner=metadata.banner,
         envs=environment,

@@ -3,8 +3,9 @@ from io import BytesIO
 from s3fs import S3FileSystem
 from anyio import Lock, CancelScope, to_thread
 from typing import TYPE_CHECKING, BinaryIO, cast
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from contextlib import AsyncExitStack, suppress, asynccontextmanager
+from s3fs.errors import translate_boto_error
 from longlink.utils import paths
 from collections.abc import AsyncGenerator
 from longlink.storage import tls
@@ -12,11 +13,36 @@ from longlink.storage.base import File, MissingFileError
 from fsspec.implementations.dirfs import DirFileSystem
 from fsspec.implementations.local import LocalFileSystem
 from fsspec.implementations.memory import MemoryFileSystem
-from fsspec.implementations.asyn_wrapper import AsyncFileSystemWrapper
 
 if TYPE_CHECKING:
-    from fsspec.asyn import AsyncFileSystem
     from types_aiobotocore_s3 import S3Client
+    from types_aiobotocore_s3.type_defs import CompletedPartTypeDef
+
+PART_SIZE = 50 * 1024 * 1024
+
+
+async def _upload(client: "S3Client", bucket: str, key: str, content: bytes) -> None:
+    """Upload large objects in bounded parts and abort incomplete transfers."""
+    if len(content) < 2 * PART_SIZE:
+        await client.put_object(Bucket=bucket, Key=key, Body=content)
+        return
+
+    upload = await client.create_multipart_upload(Bucket=bucket, Key=key)
+    upload_id = upload["UploadId"]
+    parts: list[CompletedPartTypeDef] = []
+    async with AsyncExitStack() as cleanup:
+        cleanup.push_async_callback(client.abort_multipart_upload, Bucket=bucket, Key=key, UploadId=upload_id)
+        for number, start in enumerate(range(0, len(content), PART_SIZE), 1):
+            part = await client.upload_part(
+                Bucket=bucket,
+                Key=key,
+                UploadId=upload_id,
+                PartNumber=number,
+                Body=content[start : start + PART_SIZE],
+            )
+            parts.append({"ETag": part["ETag"], "PartNumber": number})
+        await client.complete_multipart_upload(Bucket=bucket, Key=key, UploadId=upload_id, MultipartUpload={"Parts": parts})
+        cleanup.pop_all()
 
 
 class Filesystem:
@@ -25,18 +51,20 @@ class Filesystem:
     def __init__(self, filesystem: DirFileSystem, certificate: str | None = None) -> None:
         """Retain one filesystem and adapt synchronous backends without blocking routes."""
         self.filesystem = filesystem
-        self._async: AsyncFileSystem = filesystem if filesystem.fs.async_impl else AsyncFileSystemWrapper(fs=filesystem, asynchronous=True)
         self._certificate = certificate
         self._lock = Lock()
         self._stack: AsyncExitStack | None = None
 
-    async def _connect(self) -> None:
-        """Initialize the S3 session once and own its certificate until shutdown."""
-        # Other backends have no client connections to initialize.
-        backend = self.filesystem.fs
-        if not isinstance(backend, S3FileSystem):
-            return
+    @asynccontextmanager
+    async def _object(self, backend: S3FileSystem, key: str) -> AsyncGenerator[tuple["S3Client", str, str]]:
+        """Scope a request to the configured bucket and translate provider errors.
 
+        Yields
+        ------
+        tuple
+            Shared client, bucket and scoped object key.
+
+        """
         # Keep concurrent first requests on one native async connection pool.
         async with self._lock:
             if self._stack is None:
@@ -46,6 +74,13 @@ class Filesystem:
                     session = cast("S3Client", await backend.set_session(refresh=True))
                     stack.push_async_callback(session.close)
                     self._stack = stack.pop_all()
+            client = cast("S3Client", backend.s3)
+        bucket, object_key, _ = backend.split_path(str(PurePosixPath(self.filesystem.path) / key))
+        try:
+            yield client, bucket, object_key
+        except client.exceptions.ClientError as error:
+            translated = translate_boto_error(error)
+            raise translated from error
 
     async def _path(self, path: str) -> str:
         """Validate object paths before fsspec adds the configured directory prefix.
@@ -90,12 +125,11 @@ class Filesystem:
         """
         # Use s3fs's scoped client directly to own the HTTP streaming body's lifetime.
         key = await self._path(path)
-        await self._connect()
         backend = self.filesystem.fs
         if isinstance(backend, S3FileSystem):
-            bucket, object_key, _ = backend.split_path(self.filesystem._join(key))
             try:
-                result = await backend._call_s3("get_object", Bucket=bucket, Key=object_key)
+                async with self._object(backend, key) as (client, bucket, object_key):
+                    result = await client.get_object(Bucket=bucket, Key=object_key)
             except FileNotFoundError as error:
                 raise MissingFileError(path) from error
             body = result["Body"]
@@ -109,7 +143,7 @@ class Filesystem:
         handle: BinaryIO
         try:
             if isinstance(backend, MemoryFileSystem):
-                handle = BytesIO(await self._async._cat_file(key))
+                handle = BytesIO(await to_thread.run_sync(self.filesystem.cat_file, key))
             else:
                 handle = cast("BinaryIO", await to_thread.run_sync(self.filesystem.open, key, "rb"))
         except FileNotFoundError as error:
@@ -124,9 +158,13 @@ class Filesystem:
     async def write(self, path: str, content: bytes) -> None:
         """Create or replace bytes using the backend's async filesystem operation."""
         key = await self._path(path)
-        await self._connect()
+        backend = self.filesystem.fs
         with CancelScope(shield=True):
-            await self._async._pipe_file(key, content)
+            if isinstance(backend, S3FileSystem):
+                async with self._object(backend, key) as (client, bucket, object_key):
+                    await _upload(client, bucket, object_key, content)
+            else:
+                await to_thread.run_sync(self.filesystem.pipe_file, key, content)
 
     async def exists(self, path: str) -> bool:
         """Check for a file without confusing denied access with absence.
@@ -138,9 +176,13 @@ class Filesystem:
 
         """
         key = await self._path(path)
-        await self._connect()
+        backend = self.filesystem.fs
         try:
-            info = await self._async._info(key)
+            if isinstance(backend, S3FileSystem):
+                async with self._object(backend, key) as (client, bucket, object_key):
+                    await client.head_object(Bucket=bucket, Key=object_key)
+                return True
+            info = await to_thread.run_sync(self.filesystem.info, key)
         except FileNotFoundError:
             return False
         return info["type"] == "file"
@@ -148,9 +190,13 @@ class Filesystem:
     async def remove(self, path: str) -> None:
         """Remove one object without glob expansion or errors for missing files."""
         key = await self._path(path)
-        await self._connect()
+        backend = self.filesystem.fs
         with suppress(FileNotFoundError):
-            await self._async._rm_file(key)
+            if isinstance(backend, S3FileSystem):
+                async with self._object(backend, key) as (client, bucket, object_key):
+                    await client.delete_object(Bucket=bucket, Key=object_key)
+            else:
+                await to_thread.run_sync(self.filesystem.rm_file, key)
 
     async def close(self) -> None:
         """Release the S3 session or the owned testing store."""

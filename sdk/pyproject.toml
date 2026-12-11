@@ -108,24 +108,9 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["assert"]
-"tests/cli/test_build.py" = [
-    "suspicious-subprocess-import", "subprocess-without-shell-equals-true",
-]
-"tests/cli/test_init.py" = [
-    "suspicious-subprocess-import", "subprocess-without-shell-equals-true",
-]
-"tests/test_main.py" = ["suspicious-subprocess-import"]
-# FastAPI cache invalidation preserves runtime state.
-"longlink/app.py" = ["private-member-access"]
-# The CLI intentionally executes argument lists without a shell.
-"longlink/cli/build.py" = ["suspicious-subprocess-import", "subprocess-without-shell-equals-true"]
-"longlink/cli/init.py" = ["suspicious-subprocess-import", "subprocess-without-shell-equals-true"]
-# FastAPI closes the request dependency after the response lifecycle.
-"longlink/context.py" = ["yield-in-context-manager-in-async-generator"]
-# Runtime guards and async storage use framework extension points without public equivalents.
+"tests/**/test_*.py" = ["assert"]
+# Runtime guards use a framework extension point without a public equivalent.
 "longlink/permissions.py" = ["private-member-access"]
-"longlink/storage/filesystem.py" = ["private-member-access"]
 
 [tool.ruff.lint.isort]
 no-sections = true
