@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import contextlib
 from fastapi import HTTPException
 from datetime import UTC, datetime
@@ -12,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.operations import Operation
 
 OPERATION_TIMEOUT_SECONDS = 180
+logger = logging.getLogger(__name__)
 
 
 async def _finish_transition(transition: Callable[[AsyncSession, Operation], Awaitable[bool]], operation: Operation) -> bool:
@@ -137,7 +139,8 @@ async def run_operation_scheduler() -> None:
             await execute(operation)
 
         # Startup retries transient database failures without terminating the API.
-        except Exception:
+        except Exception as exc:
+            logger.warning("Operation scheduler failed (%s); retrying", type(exc).__name__)
             # Back off before retrying administrator initialization.
             await asyncio.sleep(1)
 
@@ -152,7 +155,8 @@ async def run_administrator_reconciler() -> None:
                 await users.ensure_administrator(session)
                 await session.commit()
         # Keep startup alive while administrator persistence is temporarily unavailable.
-        except Exception:
+        except Exception as exc:
+            logger.warning("Administrator reconciliation failed (%s); retrying", type(exc).__name__)
             await asyncio.sleep(1)
         else:
             return

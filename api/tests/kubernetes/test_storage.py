@@ -7,7 +7,28 @@ from typing import Self
 from contextlib import asynccontextmanager
 from kr8s.asyncio import Api
 from src.kubernetes import storage
+from tests.conftest import kubernetes_client
 from collections.abc import AsyncGenerator
+
+
+@pytest.mark.parametrize(("data", "error"), [(None, TypeError), ({}, ValueError)])
+async def test_controller_credentials_rejects_malformed_secret(
+    monkeypatch: pytest.MonkeyPatch,
+    data: object,
+    error: type[Exception],
+) -> None:
+    """Reject malformed chart credentials before storage administration."""
+
+    # Arrange
+    async def refresh(secret: storage.Secret) -> None:
+        """Supply the observed Secret without contacting Kubernetes."""
+        secret.raw["data"] = data
+
+    monkeypatch.setattr(storage.Secret, "refresh", refresh)
+
+    # Act / Assert
+    with pytest.raises(error, match="must contain RUSTFS credentials"):
+        await storage.Storage.controller_credentials(kubernetes_client())
 
 
 @pytest.fixture

@@ -37,6 +37,7 @@ def test_discovery_rejects_unsupported_route_methods() -> None:
         {"reviewer"},
         ["reviewer", "reviewer"],
         ["Reviewer"],
+        ["reviewer\n"],
         [""],
         ["a" * 65],
         [f"role{index}" for index in range(65)],

@@ -7,8 +7,9 @@ from src.utils import s3
 from sqlalchemy.exc import SQLAlchemyError
 from src.kubernetes import client, databases
 from botocore.exceptions import ClientError, BotoCoreError
+from src.models.statuses import Status
 from src.kubernetes.storage import Storage
-from src.models.organizations import DatabaseState
+from src.models.organizations import DatabaseState, OrganizationUsageUpdate
 from src.database.models.computes import ComputeRegistry
 from src.database.models.organizations import Organization
 
@@ -84,3 +85,25 @@ async def provisioned_database_storage(compute: ComputeRegistry, organization_id
             return await databases.provisioned_storage_bytes(cluster, organization_id)
     except (TimeoutError, OSError, ServerError, APITimeoutError, ConnectionClosedError, httpx.HTTPError) as exc:
         raise HTTPException(status_code=503, detail="Database resources unavailable") from exc
+
+
+async def validate_capacity(organization: Organization, compute: ComputeRegistry, payload: OrganizationUsageUpdate) -> None:
+    """Reject desired capacity that cannot retain provisioned disks or stored files.
+
+    Raises:
+        HTTPException: With status 409 for an unsafe reduction or 503 for unavailable database resources.
+
+    """
+    try:
+        provisioned = await provisioned_database_storage(compute, organization.id)
+    except NotFoundError as exc:
+        if organization.status != Status.failed or organization.provisioned_at is not None:
+            raise HTTPException(status_code=503, detail="Database resources unavailable") from exc
+        provisioned = 0
+    if payload.database_storage_bytes < provisioned:
+        raise HTTPException(status_code=409, detail="Database storage cannot be reduced below provisioned capacity")
+
+    if payload.storage_bytes < organization.storage_bytes:
+        used_bytes = await storage_usage(compute, organization.id)
+        if payload.storage_bytes < used_bytes:
+            raise HTTPException(status_code=409, detail="Storage capacity cannot be reduced below current usage")

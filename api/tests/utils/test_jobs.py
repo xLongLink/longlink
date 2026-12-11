@@ -375,6 +375,7 @@ SCHEDULER_FAILURES = [
 @pytest.mark.parametrize(("polling_failure", "execution_failure"), SCHEDULER_FAILURES)
 async def test_scheduler_recovers_from_worker_failures(
     monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
     polling_failure: RuntimeError | None,
     execution_failure: RuntimeError | None,
 ) -> None:
@@ -429,3 +430,6 @@ async def test_scheduler_recovers_from_worker_failures(
 
     # Assert
     assert executed == [operation]
+    assert "Operation scheduler failed (RuntimeError); retrying" in caplog.text
+    assert "database unavailable" not in caplog.text
+    assert "provider unavailable" not in caplog.text

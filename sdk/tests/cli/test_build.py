@@ -649,6 +649,86 @@ def test_resolve_docker_paths_includes_transitive_local_workspace_projects(build
     assert manifests == sorted(project / "pyproject.toml" for project in (source_root, build_project, dependency, transitive_dependency))
 
 
+def test_resolve_docker_paths_preserves_first_normalized_workspace_name(build_project: Path) -> None:
+    """Resolve colliding package names consistently after looking up a later member."""
+    # Arrange
+    workspace = build_project.parent
+    workspace.joinpath("pyproject.toml").write_text(
+        '[tool.uv.workspace]\nmembers = ["solution", "a-first", "b-duplicate", "c-other"]\n',
+        encoding="utf-8",
+    )
+    for directory, name in (("a-first", "Shared.Lib"), ("b-duplicate", "shared_lib"), ("c-other", "other")):
+        project = workspace / directory
+        project.mkdir()
+        project.joinpath("pyproject.toml").write_text(f'[project]\nname = "{name}"\n', encoding="utf-8")
+    build_project.joinpath("pyproject.toml").write_text(
+        '[project]\nname = "solution"\ndependencies = ["other", "shared-lib"]\n'
+        "[tool.uv.sources]\nother = { workspace = true }\nshared-lib = { workspace = true }\n",
+        encoding="utf-8",
+    )
+
+    # Act
+    _, dependencies, _ = build.resolve_docker_paths(build_project, build.read_pyproject(build_project))
+
+    # Assert
+    assert dependencies == [workspace / "a-first", workspace / "c-other"]
+
+
+def test_resolve_docker_paths_rejects_escape_before_reading_later_members(build_project: Path) -> None:
+    """Do not let unrelated invalid manifests mask a selected dependency boundary failure."""
+    # Arrange
+    workspace = build_project.parent
+    workspace.joinpath("pyproject.toml").write_text(
+        '[tool.uv.workspace]\nmembers = ["solution", "a-shared", "z-invalid"]\n',
+        encoding="utf-8",
+    )
+    shared = workspace / "a-shared"
+    shared.mkdir()
+    shared.joinpath("pyproject.toml").write_text('[project]\nname = "shared"\n', encoding="utf-8")
+    invalid = workspace / "z-invalid"
+    invalid.mkdir()
+    invalid.joinpath("pyproject.toml").write_text("[invalid", encoding="utf-8")
+    outside = workspace.parent / "outside"
+    outside.mkdir()
+    outside.joinpath("pyproject.toml").write_text('[project]\nname = "outside"\n', encoding="utf-8")
+    build_project.joinpath("pyproject.toml").write_text(
+        '[project]\nname = "solution"\ndependencies = ["shared"]\n'
+        '[tool.uv.sources]\nshared = { workspace = true }\nescape = { path = "../../outside" }\n',
+        encoding="utf-8",
+    )
+
+    # Act / Assert
+    with pytest.raises(errors.Error, match="Local dependency must be inside the UV workspace"):
+        build.resolve_docker_paths(build_project, build.read_pyproject(build_project))
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("members", '"solution"', r"\[tool.uv.workspace\].members must be a list"),
+        ("exclude", "[1]", r"\[tool.uv.workspace\].exclude must be a list"),
+        ("members", '["solution", "../outside"]', "pattern must stay inside the workspace"),
+        ("exclude", '["/outside"]', "pattern must stay inside the workspace"),
+    ],
+)
+def test_resolve_docker_paths_rejects_invalid_workspace_patterns(
+    build_project: Path,
+    field: str,
+    value: str,
+    message: str,
+) -> None:
+    """Reject malformed or escaping membership patterns before expanding the context."""
+    # Arrange
+    build_project.parent.joinpath("pyproject.toml").write_text(
+        f"[tool.uv.workspace]\n{field} = {value}\n",
+        encoding="utf-8",
+    )
+
+    # Act / Assert
+    with pytest.raises(errors.Error, match=message):
+        build.resolve_docker_paths(build_project, build.read_pyproject(build_project))
+
+
 @pytest.mark.parametrize(
     ("source_path", "members", "exclude", "error", "multiple_sources"),
     [

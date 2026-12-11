@@ -1,7 +1,6 @@
-import re
 import hashlib
-from typing import Literal, cast, get_args
-from pydantic import Field, BaseModel, ConfigDict, field_validator, model_validator
+from typing import Literal, Annotated, cast, get_args
+from pydantic import Field, BaseModel, ConfigDict, TypeAdapter, ValidationError, StringConstraints, field_validator, model_validator
 from contextlib import ExitStack, contextmanager
 from collections.abc import Mapping, Sequence, Generator
 from fastapi.routing import APIRoute, RouteContext
@@ -12,7 +11,12 @@ Method = Literal["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]
 
 METHODS = frozenset(get_args(Method))
 READ_ONLY_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
-ROLE_PATTERN = re.compile(r"[a-z][a-z0-9_-]{0,63}")
+ROLE_NAMES = TypeAdapter(
+    Annotated[
+        Sequence[Annotated[str, StringConstraints(strict=True, pattern=r"^[a-z][a-z0-9_-]{0,63}$")]],
+        Field(max_length=64),
+    ],
+)
 
 
 def validate_roles(roles: object) -> list[str]:
@@ -30,15 +34,12 @@ def validate_roles(roles: object) -> list[str]:
 
     """
     # Keep decorator and catalog inputs subject to the same role contract.
-    if isinstance(roles, str) or not isinstance(roles, Sequence):
-        msg = "Roles must be a sequence of names"
-        raise ValueError(msg)
-    names = list(roles)
-    if (
-        len(names) > 64
-        or any(not isinstance(name, str) or ROLE_PATTERN.fullmatch(name) is None for name in names)
-        or len(set(names)) != len(names)
-    ):
+    try:
+        names = list(ROLE_NAMES.validate_python(roles))
+    except ValidationError as exc:
+        msg = "Roles must be unique lowercase identifiers of at most 64 characters, with at most 64 roles"
+        raise ValueError(msg) from exc
+    if len(set(names)) != len(names):
         msg = "Roles must be unique lowercase identifiers of at most 64 characters, with at most 64 roles"
         raise ValueError(msg)
     return names

@@ -56,13 +56,37 @@ def test_compute_registry_create_parses_yaml_kubeconfig() -> None:
     assert payload.kubeconfig["current-context"] == "context"
 
 
+@pytest.mark.parametrize("field", ["clusters", "contexts", "users", "current-context"])
+def test_compute_registry_create_rejects_wrong_catalog_types(field: str) -> None:
+    """Reject malformed connection catalogs before Kubernetes discovery."""
+    # Arrange
+    kubeconfig: dict[str, object] = {
+        "clusters": [{"name": "cluster", "cluster": {}}],
+        "contexts": [{"name": "context", "context": {"cluster": "cluster", "user": "user"}}],
+        "current-context": "context",
+        "users": [{"name": "user", "user": {}}],
+    }
+    kubeconfig[field] = {}
+
+    # Act / Assert
+    with pytest.raises(ValidationError, match=field):
+        ComputeRegistryCreate.model_validate(
+            {
+                "name": "Compute",
+                "kubeconfig": kubeconfig,
+                "gateway_url": "https://gateway.example",
+                "storage_endpoint": "https://storage.example",
+            },
+        )
+
+
 @pytest.mark.parametrize(
     ("kubeconfig", "message"),
     [
         pytest.param("[", "valid YAML", id="invalid-yaml"),
-        pytest.param([], "must be a mapping", id="non-mapping"),
+        pytest.param([], "valid dictionary", id="non-mapping"),
         pytest.param({"cluster": object()}, "JSON-compatible", id="non-json-value"),
-        pytest.param({}, "requires clusters, contexts, users, and current-context", id="incomplete"),
+        pytest.param({}, "Field required", id="incomplete"),
         pytest.param(
             {
                 "apiVersion": "v1",

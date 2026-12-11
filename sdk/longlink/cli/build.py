@@ -9,7 +9,7 @@ import subprocess
 from typing import cast
 from pathlib import Path
 from longlink import images, metadata, permissions
-from pydantic import TypeAdapter, ValidationError
+from pydantic import Field, BaseModel, ConfigDict, TypeAdapter, ValidationError
 from longlink.cli import errors
 from collections.abc import Mapping, Sequence
 from importlib.metadata import PackageNotFoundError
@@ -306,6 +306,97 @@ def _validate_metadata_target(path: Path, workspace_root: Path, label: str) -> N
         raise errors.Error(msg)
 
 
+class _Workspace(BaseModel):
+    model_config = ConfigDict(strict=True)
+
+    # Membership patterns
+    exclude: list[str] = Field(default_factory=list)
+    members: list[str] = Field(default_factory=list)
+
+    def paths(self, root: Path) -> set[Path]:
+        """Expand declared membership without admitting paths outside the workspace.
+
+        Returns
+        -------
+        set[Path]
+            Workspace root and included directories after exclusions.
+
+        Raises
+        ------
+        errors.Error
+            A pattern or included member escapes the workspace.
+
+        """
+        declared_paths: dict[str, set[Path]] = {}
+        for field, patterns in (("members", self.members), ("exclude", self.exclude)):
+            declared_paths[field] = set()
+            for pattern in patterns:
+                if not pattern or Path(pattern).is_absolute() or ".." in Path(pattern).parts:
+                    msg = f"UV workspace path pattern must stay inside the workspace: {pattern}"
+                    raise errors.Error(msg)
+                for member in root.glob(pattern):
+                    resolved_member = member.resolve()
+                    if resolved_member.is_dir():
+                        declared_paths[field].add(resolved_member)
+
+        workspace_paths = {root} | (declared_paths["members"] - declared_paths["exclude"])
+        for member in workspace_paths:
+            if not member.is_relative_to(root):
+                msg = f"UV workspace member must be inside the UV workspace: {member}"
+                raise errors.Error(msg)
+        return workspace_paths
+
+
+class _WorkspaceProjects:
+    """Cache workflow-local manifests and index workspace names as they are needed."""
+
+    def __init__(self, paths: Sequence[Path], data: dict[Path, Mapping[str, object]]) -> None:
+        """Retain the declared member order and already-read project metadata."""
+        self._paths = iter(paths)
+        self._data = data
+        self._names: dict[str, Path] = {}
+
+    def read(self, path: Path) -> Mapping[str, object]:
+        """Read each project manifest once during build discovery.
+
+        Returns
+        -------
+        Mapping[str, object]
+            Cached or newly parsed project configuration.
+
+        """
+        data = self._data.get(path)
+        if data is None:
+            data = read_pyproject(path)
+            self._data[path] = data
+        return data
+
+    def get(self, name: str) -> Path | None:
+        """Resolve a normalized package name without reading later members prematurely.
+
+        Returns
+        -------
+        Path | None
+            First matching declared member, or None when no project matches.
+
+        """
+        if name in self._names:
+            return self._names[name]
+        for member in self._paths:
+            if not (member / "pyproject.toml").is_file():
+                continue
+            data = self.read(member)
+            project = data.get("project")
+            project_name = project.get("name") if isinstance(project, dict) else None
+            if not isinstance(project_name, str):
+                continue
+            normalized_name = normalize_package_name(project_name)
+            self._names.setdefault(normalized_name, member)
+            if normalized_name == name:
+                return self._names[name]
+        return None
+
+
 def _resolve_workspace(root: Path, pyproject_data: Mapping[str, object]) -> tuple[Path, set[Path], Mapping[str, object]]:
     """Discover and validate the Solution's declared UV workspace.
 
@@ -334,44 +425,19 @@ def _resolve_workspace(root: Path, pyproject_data: Mapping[str, object]) -> tupl
         # Ordinary ancestor projects do not define a UV workspace.
         if not isinstance(workspace_data, dict):
             continue
-        workspace_root = candidate
-
-        # Resolve declared member and exclusion globs within the workspace boundary.
-        declared_paths: dict[str, set[Path]] = {}
-        for field in ("members", "exclude"):
-            patterns = workspace_data.get(field, [])
-            if not isinstance(patterns, list) or not all(isinstance(pattern, str) for pattern in patterns):
-                msg = f"[tool.uv.workspace].{field} must be a list of path patterns"
-                raise errors.Error(msg)
-
-            # Expand member and exclusion patterns only inside the workspace.
-            declared_paths[field] = set()
-            for pattern in patterns:
-                # Workspace membership patterns cannot escape their root.
-                if not pattern or Path(pattern).is_absolute() or ".." in Path(pattern).parts:
-                    msg = f"UV workspace path pattern must stay inside the workspace: {pattern}"
-                    raise errors.Error(msg)
-
-                # Resolve member paths before applying workspace containment checks.
-                for member in candidate.glob(pattern):
-                    resolved_member = member.resolve()
-
-                    # Only directories can be workspace project members.
-                    if resolved_member.is_dir():
-                        declared_paths[field].add(resolved_member)
-
-        # Validate included members after exclusions so excluded symlinks cannot expand the boundary.
-        workspace_paths = {workspace_root} | (declared_paths["members"] - declared_paths["exclude"])
-        for member in workspace_paths:
-            if not member.is_relative_to(workspace_root):
-                msg = f"UV workspace member must be inside the UV workspace: {member}"
-                raise errors.Error(msg)
+        try:
+            workspace = _Workspace.model_validate(workspace_data)
+        except ValidationError as exc:
+            field = exc.errors()[0]["loc"][0]
+            msg = f"[tool.uv.workspace].{field} must be a list of path patterns"
+            raise errors.Error(msg) from exc
+        workspace_paths = workspace.paths(candidate)
 
         # Require the Solution to belong to the discovered workspace, including its implicit root project.
         if root not in workspace_paths:
             msg = f"Solution must be a member of the UV workspace: {root}"
             raise errors.Error(msg)
-        return workspace_root, workspace_paths, candidate_data
+        return candidate, workspace_paths, candidate_data
     return root, {root}, pyproject_data
 
 
@@ -381,8 +447,7 @@ def _resolve_source_path(
     *,
     config_root: Path,
     dependency_names: set[str],
-    workspace_paths: Sequence[Path],
-    project_data_by_path: dict[Path, Mapping[str, object]],
+    projects: _WorkspaceProjects,
 ) -> Path | None:
     """Resolve a local UV source, looking up workspace projects lazily by package name.
 
@@ -407,21 +472,7 @@ def _resolve_source_path(
         if dependency_name not in dependency_names:
             return None
 
-        resolved_source_path = None
-        for member in workspace_paths:
-            if not (member / "pyproject.toml").is_file():
-                continue
-            member_data = project_data_by_path.get(member)
-            if member_data is None:
-                member_data = read_pyproject(member)
-                project_data_by_path[member] = member_data
-            member_project = member_data.get("project")
-            member_name = member_project.get("name") if isinstance(member_project, dict) else None
-            if not isinstance(member_name, str):
-                continue
-            if normalize_package_name(member_name) == dependency_name:
-                resolved_source_path = member
-                break
+        resolved_source_path = projects.get(dependency_name)
         if resolved_source_path is None:
             msg = f"Local dependency must be a member of the UV workspace: {source_name}"
             raise errors.Error(msg)
@@ -474,7 +525,7 @@ def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tu
     pending_paths.append((root, True))
     seen_paths: set[Path] = set()
     manifest_paths: set[Path] = set()
-    project_data_by_path = {root: pyproject_data, workspace_root: workspace_pyproject_data}
+    projects = _WorkspaceProjects(ordered_workspace_paths, {root: pyproject_data, workspace_root: workspace_pyproject_data})
 
     # Read transitive local uv source paths so editable dependencies keep their relative paths in Docker.
     while pending_paths:
@@ -496,10 +547,7 @@ def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tu
         manifest_paths.add(pyproject_path)
 
         # Read each dependency manifest once while traversing local sources.
-        source_pyproject_data = project_data_by_path.get(source_root)
-        if source_pyproject_data is None:
-            source_pyproject_data = read_pyproject(source_root)
-            project_data_by_path[source_root] = source_pyproject_data
+        source_pyproject_data = projects.read(source_root)
 
         # Follow local sources only when their containing TOML tables are valid mappings.
         uv_sources = _read_uv_sources(source_pyproject_data)
@@ -533,8 +581,7 @@ def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tu
                 source_config,
                 config_root=config_root,
                 dependency_names=dependency_names,
-                workspace_paths=ordered_workspace_paths,
-                project_data_by_path=project_data_by_path,
+                projects=projects,
             )
             if resolved_source_path is None:
                 continue

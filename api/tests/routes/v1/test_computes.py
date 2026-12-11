@@ -286,6 +286,13 @@ COMPUTE_VERIFICATION_CASES = [
             ("tls.certificate", "Compute service certificate is invalid"),
         )
     ),
+    *(
+        pytest.param(boundary, TypeError(detail), 422, detail, id=f"invalid-type-{boundary}")
+        for boundary, detail in (
+            ("storage.Storage.controller_credentials", "Compute storage controller credentials are unavailable"),
+            ("tls.certificate", "Compute service certificate is invalid"),
+        )
+    ),
 ]
 
 

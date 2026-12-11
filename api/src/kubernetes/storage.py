@@ -59,6 +59,7 @@ class Storage:
             The decoded access key and secret key from the chart-managed Secret.
 
         Raises:
+            TypeError: If the Secret data is not a mapping.
             ValueError: If the Secret lacks nonempty, correctly encoded RustFS credentials.
 
         """
@@ -68,7 +69,7 @@ class Storage:
         data = secret.raw.get("data", {})
         if not isinstance(data, dict):
             msg = "rustfs/longlink-rustfs must contain RUSTFS credentials"
-            raise ValueError(msg)
+            raise TypeError(msg)
 
         # Decode the opaque Secret entries validated at the cluster boundary.
         try:
