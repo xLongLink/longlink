@@ -63,6 +63,47 @@ async def test_owned_rejects_missing_row() -> None:
     assert result is False
 
 
+@pytest.mark.parametrize(("expiry_seconds", "lease_offset_seconds", "expected"), [(60, 0, True), (300, -120, False), (-1, 0, False)])
+@pytest.mark.parametrize("deleted", [False, True], ids=["active", "deleting"])
+async def test_renew_preserves_lease_fencing_during_deletion(
+    users: tuple[User, User, User],
+    expiry_seconds: int,
+    lease_offset_seconds: int,
+    *,
+    deleted: bool,
+    expected: bool,
+) -> None:
+    """Renew the current owner during cleanup without extending stale or replaced ownership."""
+    # Arrange
+    organization = await create_organization(users[0])
+    expiry = datetime.now(UTC).replace(microsecond=0) + timedelta(seconds=expiry_seconds)
+    async with session_scope() as session:
+        current = await session.get(Organization, organization.id)
+        assert current is not None
+        if deleted:
+            current.deleted_at = datetime.now(UTC)
+        session.add(OrganizationActivity(organization_id=organization.id, expires_at=expiry))
+        await session.commit()
+    lease = databases.Lease(organization_id=organization.id, expires_at=expiry + timedelta(seconds=lease_offset_seconds))
+
+    # Act
+    if expected:
+        await lease.renew()
+    else:
+        with pytest.raises(RuntimeError, match="Organization activity lease was lost"):
+            await lease.renew()
+
+    # Assert
+    async with session_scope() as session:
+        persisted = await session.get(OrganizationActivity, organization.id)
+        assert persisted is not None
+        if expected:
+            assert persisted.expires_at > expiry
+            assert await lease.owned(session)
+        else:
+            assert persisted.expires_at == expiry
+
+
 @pytest.mark.parametrize("expired", [False, True], ids=["active-owner", "expired-owner"])
 async def test_claim_preserves_active_ownership_and_fences_expired_owner(users: tuple[User, User, User], *, expired: bool) -> None:
     """Replace only expired ownership and reject the previous worker's fencing token."""

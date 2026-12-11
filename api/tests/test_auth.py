@@ -22,7 +22,7 @@ async def test_request_session_is_shared_and_preserves_caller_transactions(monke
     """Share one request session, roll back uncommitted work, and allow dependency overrides."""
     # Arrange
     monkeypatch.setattr(session.env, "DATABASE_URL", "sqlite+aiosqlite:///:memory:")
-    monkeypatch.setattr(session, "Session", None)
+    await session.dispose_engine()
     app = FastAPI()
 
     @app.post("/session", response_model=bool)

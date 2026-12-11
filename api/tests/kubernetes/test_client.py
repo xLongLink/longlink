@@ -1,3 +1,4 @@
+import httpx
 import pytest
 import asyncio
 import secrets
@@ -5,6 +6,7 @@ from uuid import uuid4
 from typing import cast
 from contextlib import asynccontextmanager
 from kr8s.asyncio import Api
+from unittest.mock import Mock
 from src.kubernetes import client as kubernetes_client
 from src.kubernetes import databases
 from collections.abc import AsyncGenerator
@@ -33,6 +35,8 @@ def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pyte
         return {"gitVersion": "v1.35.0"}
 
     monkeypatch.setattr(Api, "async_version", version)
+    transport = Mock(side_effect=AssertionError("Borrowing a Kubernetes client must not construct an HTTP transport"))
+    monkeypatch.setattr(httpx, "AsyncClient", transport)
 
     async def borrow() -> Api:
         """Borrow concurrently and release ownership before this event loop shuts down.
@@ -54,7 +58,7 @@ def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pyte
             assert first is second is third is repeated
             assert first.auth.server == "https://cluster.example"
             assert first.auth.token == credential
-            assert first._session is None
+            transport.assert_not_called()
             return first
         finally:
             # Release this test loop's acquired client through the Platform lifespan owner.

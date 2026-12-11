@@ -264,14 +264,23 @@ def test_dev_command_skips_consecutive_occupied_ports(
 
 
 @pytest.mark.parametrize(("port", "error_number"), [(1707, errno.EACCES), (0, errno.EADDRINUSE)])
-def test_bind_socket_propagates_errors_without_retry(monkeypatch: pytest.MonkeyPatch, port: int, error_number: int) -> None:
+def test_dev_command_propagates_binding_errors_without_retry(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    port: int,
+    error_number: int,
+) -> None:
     """Propagate unrelated or ephemeral binding errors without retry and close the failed socket."""
     # Arrange
     attempts: list[socket.socket] = []
     error = OSError(error_number, "bind failed")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(dev, "apply_migrations", lambda: None)
 
     def bind(server_socket: socket.socket, address: tuple[str, int]) -> None:
         """Fail at the socket boundary."""
+        if attempts:
+            pytest.fail("Binding error must not be retried")
         attempts.append(server_socket)
         assert address == ("127.0.0.1", port)
         raise error
@@ -280,14 +289,14 @@ def test_bind_socket_propagates_errors_without_retry(monkeypatch: pytest.MonkeyP
 
     # Act
     with pytest.raises(OSError, check=lambda error: error.errno == error_number):
-        dev._bind_socket("127.0.0.1", port)
+        main(["dev", "--port", str(port)])
 
     # Assert
     assert len(attempts) == 1
     assert attempts[0].fileno() == -1
 
 
-def test_bind_socket_does_not_wrap_after_last_occupied_port() -> None:
+def test_dev_command_does_not_wrap_after_last_occupied_port(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Propagate address-in-use when the final valid port is occupied.
 
     Raises
@@ -297,6 +306,8 @@ def test_bind_socket_does_not_wrap_after_last_occupied_port() -> None:
 
     """
     # Arrange
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(dev, "apply_migrations", lambda: None)
     with socket.socket() as occupied:
         try:
             occupied.bind(("127.0.0.1", 65535))
@@ -308,4 +319,4 @@ def test_bind_socket_does_not_wrap_after_last_occupied_port() -> None:
 
         # Act
         with pytest.raises(OSError, check=lambda error: error.errno == errno.EADDRINUSE):
-            dev._bind_socket("127.0.0.1", 65535)
+            main(["dev", "--port", "65535"])

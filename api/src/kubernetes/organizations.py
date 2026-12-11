@@ -1,14 +1,52 @@
 from kr8s import NotFoundError
 from uuid import UUID
 from typing import TYPE_CHECKING, cast
+from decimal import Decimal
 from src.utils import templates
 from src.kubernetes import utils, namespace
+from collections.abc import Collection
 from importlib.resources import files
 from kr8s.asyncio.objects import Pod, Namespace, NetworkPolicy, ResourceQuota
 from src.models.organizations import MAX_SOLUTIONS, MAX_SOLUTION_CPU_MILLICORES
 
 if TYPE_CHECKING:
     from kr8s.asyncio import Api
+
+
+def pod_capacity(pod: Pod, resources: Collection[str]) -> dict[str, Decimal]:
+    """Account for regular containers, init-container peaks, and Pod overhead.
+
+    Returns:
+        Resource usage in base units, excluding completed Pods.
+
+    Raises:
+        ValueError: If a regular container omits a required resource bound.
+
+    """
+    allocated = dict.fromkeys(resources, utils.quantity("0"))
+    if pod.raw.get("status", {}).get("phase") in {"Succeeded", "Failed"}:
+        return allocated
+    for resource in resources:
+        if resource == "pods":
+            allocated[resource] = Decimal(1)
+            continue
+        section, name = resource.split(".")
+        regular = utils.quantity("0")
+        for container in pod.spec.get("containers", []):
+            capacity = container.get("resources", {}).get(section, {}).get(name)
+            if capacity is None:
+                msg = "Existing application Pods and sidecars must declare CPU and RAM requests and limits"
+                raise ValueError(msg)
+            regular += utils.quantity(capacity)
+        initial = max(
+            (
+                utils.quantity(container.get("resources", {}).get(section, {}).get(name, "0"))
+                for container in pod.spec.get("initContainers", [])
+            ),
+            default=utils.quantity("0"),
+        )
+        allocated[resource] = max(regular, initial) + utils.quantity(pod.spec.get("overhead", {}).get(name, "0"))
+    return allocated
 
 
 async def apply(api: "Api", organization_id: UUID, *, cpu_millicores: int, ram_bytes: int) -> None:
@@ -50,29 +88,9 @@ async def apply(api: "Api", organization_id: UUID, *, cpu_millicores: int, ram_b
 
     # Old revisions and injected sidecars must be bounded even before a quota exists.
     async for candidate in Pod.list(api=api, namespace=compute_namespace):
-        pod = cast("Pod", candidate)
-        if pod.raw.get("status", {}).get("phase") in {"Succeeded", "Failed"}:
-            continue
-        for resource in desired_capacity:
-            if resource == "pods":
-                allocated[resource] += 1
-                continue
-            section, name = resource.split(".")
-            regular = utils.quantity("0")
-            for container in pod.spec.get("containers", []):
-                capacity = container.get("resources", {}).get(section, {}).get(name)
-                if capacity is None:
-                    msg = "Existing application Pods and sidecars must declare CPU and RAM requests and limits"
-                    raise ValueError(msg)
-                regular += utils.quantity(capacity)
-            initial = max(
-                (
-                    utils.quantity(container.get("resources", {}).get(section, {}).get(name, "0"))
-                    for container in pod.spec.get("initContainers", [])
-                ),
-                default=utils.quantity("0"),
-            )
-            allocated[resource] += max(regular, initial) + utils.quantity(pod.spec.get("overhead", {}).get(name, "0"))
+        usage = pod_capacity(cast("Pod", candidate), desired_capacity.keys())
+        for resource, capacity in usage.items():
+            allocated[resource] += capacity
     if any(allocated[resource] > utils.quantity(desired) for resource, desired in desired_capacity.items()):
         msg = "Application capacity cannot shrink below admitted Kubernetes usage"
         raise ValueError(msg)

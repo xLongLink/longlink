@@ -1,11 +1,43 @@
+import httpx2
 import pytest
+import secrets
 from src.utils import oauth
 
 
-def test_google_identity_accepts_verified_profile() -> None:
+@pytest.fixture
+def provider_responses(monkeypatch: pytest.MonkeyPatch) -> dict[str, object]:
+    """Supply provider responses at the HTTP boundary.
+
+    Returns:
+        Mutable provider payloads used by the real OAuth code exchange.
+
+    """
+    monkeypatch.setattr(oauth.env, "GOOGLE_OAUTH_CLIENT_ID", "google-client")
+    monkeypatch.setattr(oauth.env, "GOOGLE_OAUTH_CLIENT_SECRET", secrets.token_urlsafe(32))
+    monkeypatch.setattr(oauth.env, "GITHUB_OAUTH_CLIENT_ID", "github-client")
+    monkeypatch.setattr(oauth.env, "GITHUB_OAUTH_CLIENT_SECRET", secrets.token_urlsafe(32))
+    responses: dict[str, object] = {
+        str(oauth.GOOGLE_TOKEN_URL): {"access_token": "provider-token"},
+        str(oauth.GITHUB_TOKEN_URL): {"access_token": "provider-token"},
+    }
+
+    async def respond(_transport: httpx2.AsyncHTTPTransport, request: httpx2.Request) -> httpx2.Response:
+        """Return the configured provider payload.
+
+        Returns:
+            JSON for the requested provider endpoint.
+
+        """
+        return httpx2.Response(200, json=responses[str(request.url)], request=request)
+
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", respond)
+    return responses
+
+
+async def test_google_identity_accepts_verified_profile(provider_responses: dict[str, object]) -> None:
     """Return a verified identity for a complete Google userinfo response."""
     # Arrange
-    payload = {
+    provider_responses[oauth.GOOGLE_USERINFO_URL] = {
         "email_verified": True,
         "sub": "google-subject-1",
         "email": "user@example.com",
@@ -14,7 +46,7 @@ def test_google_identity_accepts_verified_profile() -> None:
     }
 
     # Act
-    result = oauth._google_identity(payload)
+    result = await oauth.identity("google", "provider-code", "pkce-verifier")
 
     # Assert
     assert result is not None
@@ -36,40 +68,43 @@ def test_google_identity_accepts_verified_profile() -> None:
         pytest.param({"email_verified": True, "sub": "s" * 256, "email": "user@example.com"}, id="oversized-subject"),
     ],
 )
-def test_google_identity_rejects_unverified_or_malformed_payload(payload: object) -> None:
+async def test_google_identity_rejects_unverified_or_malformed_payload(payload: object, provider_responses: dict[str, object]) -> None:
     """Reject Google profiles with unverified or unusable identity fields."""
+    # Arrange
+    provider_responses[oauth.GOOGLE_USERINFO_URL] = payload
+
     # Act
-    result = oauth._google_identity(payload)
+    result = await oauth.identity("google", "provider-code", "pkce-verifier")
 
     # Assert
     assert result is None
 
 
-def test_google_identity_falls_back_to_email_local_part() -> None:
+async def test_google_identity_falls_back_to_email_local_part(provider_responses: dict[str, object]) -> None:
     """Derive a usable profile name when Google omits display names."""
     # Arrange
-    payload = {"email_verified": True, "sub": "google-subject-1", "email": "fallback@example.com"}
+    provider_responses[oauth.GOOGLE_USERINFO_URL] = {"email_verified": True, "sub": "google-subject-1", "email": "fallback@example.com"}
 
     # Act
-    result = oauth._google_identity(payload)
+    result = await oauth.identity("google", "provider-code", "pkce-verifier")
 
     # Assert
     assert result is not None
     assert result.name == "fallback"
 
 
-def test_github_identity_selects_primary_verified_email() -> None:
+async def test_github_identity_selects_primary_verified_email(provider_responses: dict[str, object]) -> None:
     """Return the primary verified GitHub email among several candidates."""
     # Arrange
-    profile = {"id": 123456, "login": "octocat"}
-    emails = [
+    provider_responses[oauth.GITHUB_USER_URL] = {"id": 123456, "login": "octocat"}
+    provider_responses[oauth.GITHUB_EMAILS_URL] = [
         {"email": "secondary@example.com", "primary": False, "verified": True},
         {"email": "unverified@example.com", "primary": True, "verified": False},
         {"email": "primary@example.com", "primary": True, "verified": True},
     ]
 
     # Act
-    result = oauth._github_identity(profile, emails)
+    result = await oauth.identity("github", "provider-code", "pkce-verifier")
 
     # Assert
     assert result is not None
@@ -89,14 +124,20 @@ def test_github_identity_selects_primary_verified_email() -> None:
         pytest.param(123456, True, "not-an-email", id="invalid-primary-email"),
     ],
 )
-def test_github_identity_rejects_malformed_profile(raw_subject: object, *, primary: bool, email: str) -> None:
+async def test_github_identity_rejects_malformed_profile(
+    raw_subject: object,
+    provider_responses: dict[str, object],
+    *,
+    primary: bool,
+    email: str,
+) -> None:
     """Reject GitHub identities without a valid subject and primary verified email."""
     # Arrange
-    profile = {"id": raw_subject, "login": "octocat"}
-    emails = [{"email": email, "primary": primary, "verified": True}]
+    provider_responses[oauth.GITHUB_USER_URL] = {"id": raw_subject, "login": "octocat"}
+    provider_responses[oauth.GITHUB_EMAILS_URL] = [{"email": email, "primary": primary, "verified": True}]
 
     # Act
-    result = oauth._github_identity(profile, emails)
+    result = await oauth.identity("github", "provider-code", "pkce-verifier")
 
     # Assert
     assert result is None

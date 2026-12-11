@@ -11,10 +11,13 @@ from pathlib import Path
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col
 from factories import create_solution, create_organization
+from mcp.types import Tool
 from src.utils import passwords
+from contextlib import asynccontextmanager
 from sqlalchemy import delete, select
 from longlink.app import LongLink
 from urllib.parse import parse_qs, urlsplit
+from unittest.mock import AsyncMock
 from src.kubernetes import namespace
 from collections.abc import AsyncGenerator
 from src.environments import env
@@ -35,6 +38,34 @@ MCP_HEADERS = {"accept": "application/json, text/event-stream"}
 LIST_TOOLS = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
 
 pytestmark = pytest.mark.usefixtures("reset_db", "connector_lifespan")
+
+
+async def test_solution_tools_rejects_duplicate_upstream_names(monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture) -> None:
+    """Reject the entire catalog when an upstream repeats an authorized tool name."""
+    # Arrange
+    solution_id = UUID(int=1)
+    tool = Tool(name="shared", inputSchema={"type": "object"}, _meta={"longlink": {"method": "GET", "path": "/api/identity"}})
+    client = connector.Client("https://solution.invalid/mcp")
+    monkeypatch.setattr(client, "list_tools", AsyncMock(return_value=[tool, tool]))
+
+    @asynccontextmanager
+    async def connect(_solution_id: UUID) -> AsyncGenerator[tuple[connector.Client, set[str]]]:
+        """Supply a connected upstream at the discovery boundary.
+
+        Yields:
+            The upstream client and its authorized endpoint.
+
+        """
+        yield client, {"GET /api/identity"}
+
+    monkeypatch.setattr(connector, "upstream", connect)
+
+    # Act
+    tools = await connector.solution_tools(solution_id, "Example")
+
+    # Assert
+    assert tools == []
+    assert f"MCP catalog unavailable for Solution {solution_id}" in caplog.text
 
 
 @pytest_asyncio.fixture

@@ -1,9 +1,11 @@
 import json
+import httpx2
 import pytest
 import logging
+import secrets
 import longlink
 from uuid import UUID
-from typing import TYPE_CHECKING, Annotated, cast
+from typing import Annotated
 from fastapi import Header, Depends, Request, Response, APIRouter, HTTPException
 from pathlib import Path
 from longlink import User, Context, identity, permissions
@@ -20,9 +22,6 @@ from fastapi.testclient import TestClient
 from starlette.staticfiles import StaticFiles
 from longlink.database.base import Database
 from longlink.utils.settings import Envs
-
-if TYPE_CHECKING:
-    from fastapi.routing import APIRoute
 
 
 @pytest.mark.usefixtures("solution_source")
@@ -184,6 +183,8 @@ async def test_startup_disposes_initialized_database_when_mcp_construction_fails
     """Close initialized runtime resources when MCP startup fails before serving requests."""
     # Arrange
     monkeypatch.setenv("LONGLINK_ENV", "testing")
+    secret = secrets.token_urlsafe(32)
+    monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
     app = LongLink()
 
     @app.get("/api/value", response_model=int)
@@ -198,9 +199,6 @@ async def test_startup_disposes_initialized_database_when_mcp_construction_fails
         """
         return 42
 
-    route = app.permission_routes()[0]
-    target = route._route_context or cast("APIRoute", route.original_route)
-    original_handler = target.app
     disposed: list[Engine] = []
     async with app.state.longlink.database.session() as session:
         event.listen(session.get_bind(), "engine_disposed", disposed.append)
@@ -209,7 +207,6 @@ async def test_startup_disposes_initialized_database_when_mcp_construction_fails
 
     def fail_construction(**_kwargs: object) -> None:
         """Fail only the MCP construction boundary after real database initialization."""
-        assert isinstance(target.app, permissions.Guard)
         raise failure
 
     monkeypatch.setattr(longlink_app.FastMCP, "from_openapi", fail_construction)
@@ -223,7 +220,12 @@ async def test_startup_disposes_initialized_database_when_mcp_construction_fails
     assert raised.value is failure
     assert len(disposed) == 1
     assert app.routes == original_routes
-    assert target.app is original_handler
+    token = identity.create_identity_token(None, secret, permissions.Access(catalog=app.state.permission_catalog.digest, endpoints=[]))
+    client = httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url="http://solution")
+    async with client:
+        response = await client.get("/api/value", headers={"x-longlink-identity": token})
+    assert response.status_code == 200
+    assert response.json() == 42
 
 
 def test_readiness_fails_when_the_solution_database_is_unavailable(solution_source: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -955,6 +957,8 @@ def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch:
     """Rebuild the MCP catalog and close sessions across application lifespans."""
     # Use the same application for two lifespans with another route added between them.
     monkeypatch.setenv("LONGLINK_ENV", "testing")
+    secret = secrets.token_urlsafe(32)
+    monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
     app = LongLink()
     disposed: list[Engine] = []
 
@@ -997,13 +1001,14 @@ def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch:
         """
         return 42
 
-    route = app.permission_routes()[0]
-    target = route._route_context or cast("APIRoute", route.original_route)
-    original_handler = target.app
-
     async def verify_shutdown_guard() -> None:
         """Keep endpoint authorization installed until runtime shutdown finishes."""
-        assert isinstance(target.app, permissions.Guard)
+        token = identity.create_identity_token(None, secret, permissions.Access(catalog=app.state.permission_catalog.digest, endpoints=[]))
+        client = httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url="http://solution")
+        async with client:
+            response = await client.get("/api/value", headers={"x-longlink-identity": token})
+        assert response.status_code == 403
+        assert response.json() == {"detail": "Endpoint permission required"}
 
     app.router.on_shutdown.append(verify_shutdown_guard)
 
@@ -1025,7 +1030,10 @@ def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch:
     assert {tool["name"] for tool in discovery.json()["result"]["tools"]} == {"value"}
     assert stale.status_code == 404
     assert disposed == [first_engine, second_engine]
-    assert target.app is original_handler
+    token = identity.create_identity_token(None, secret, permissions.Access(catalog=app.state.permission_catalog.digest, endpoints=[]))
+    response = client.get("/api/value", headers={"x-longlink-identity": token})
+    assert response.status_code == 200
+    assert response.json() == 42
 
 
 @pytest.mark.usefixtures("solution_source")

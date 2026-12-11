@@ -21,7 +21,7 @@ from src.database.session import session_scope
 from src.models.solutions import SolutionCreate
 from src.database.services import solutions, organizations
 from src.models.pagination import Pagination
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import create_async_engine
 from src.database.models.users import User
 from src.database.models.solutions import Revision, Solution
 from src.database.models.association import UserOrganization
@@ -177,8 +177,9 @@ async def test_revision_ownership_constraints_and_cleanup(monkeypatch: pytest.Mo
     await asyncio.to_thread(command.upgrade, config, "head")
     engine = create_async_engine(database_url)
     try:
-        session_factory = async_sessionmaker(engine, expire_on_commit=False)
-        monkeypatch.setattr(database_session, "Session", session_factory)
+        await database_session.dispose_engine()
+        monkeypatch.setattr(database_session, "create_async_engine", lambda *_args, **_kwargs: engine)
+        session_factory = database_session.get_session()
 
         # Exercise tenant constraints with persisted PostgreSQL users and Solutions.
         async with session_factory() as session:
@@ -235,4 +236,4 @@ async def test_revision_ownership_constraints_and_cleanup(monkeypatch: pytest.Mo
             assert await session.get(Revision, second.desired_revision_id) is not None
     finally:
         # Dispose database connections before the fixture removes the database.
-        await engine.dispose()
+        await database_session.dispose_engine()

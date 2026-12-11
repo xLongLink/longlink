@@ -5,7 +5,7 @@ from pathlib import Path
 from src.database import session
 from src.routes.v1 import health
 from sqlalchemy.engine import URL
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import create_async_engine
 
 
 async def test_healthz_returns_liveness_without_database_access(client: AsyncClient, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -49,8 +49,8 @@ async def test_readyz_returns_internal_error_when_database_query_fails(monkeypat
     database_path = tmp_path / "unavailable.db"
     database_path.mkdir()
     engine = create_async_engine(URL.create("sqlite+aiosqlite", database=str(database_path)))
-    session_factory = async_sessionmaker(engine, expire_on_commit=False)
-    monkeypatch.setattr(session, "Session", session_factory)
+    await session.dispose_engine()
+    monkeypatch.setattr(session, "create_async_engine", lambda *_args, **_kwargs: engine)
     client = AsyncClient(transport=ASGITransport(app=app, raise_app_exceptions=False), base_url="http://testserver")
 
     try:
@@ -64,4 +64,4 @@ async def test_readyz_returns_internal_error_when_database_query_fails(monkeypat
         assert response.headers["cache-control"] == "no-store"
     finally:
         # Release the test-owned engine even if the readiness assertions fail.
-        await engine.dispose()
+        await session.dispose_engine()

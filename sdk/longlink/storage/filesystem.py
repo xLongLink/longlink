@@ -5,9 +5,10 @@ from anyio import Lock, CancelScope, to_thread
 from typing import TYPE_CHECKING, BinaryIO, cast
 from pathlib import Path
 from contextlib import AsyncExitStack, suppress, asynccontextmanager
+from longlink.utils import paths
 from collections.abc import AsyncGenerator
 from longlink.storage import tls
-from longlink.storage.base import File, MissingFileError, relative_path
+from longlink.storage.base import File, MissingFileError
 from fsspec.implementations.dirfs import DirFileSystem
 from fsspec.implementations.local import LocalFileSystem
 from fsspec.implementations.memory import MemoryFileSystem
@@ -61,7 +62,7 @@ class Filesystem:
 
         """
         # Local symlinks must not redirect operations outside the Solution root.
-        key = relative_path(path)
+        key = paths.relative_path(path)
         if isinstance(self.filesystem.fs, LocalFileSystem):
             root = Path(self.filesystem.path)
             candidate = anyio.Path(root / key)

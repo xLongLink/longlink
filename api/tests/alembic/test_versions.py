@@ -20,7 +20,7 @@ from collections.abc import Iterator
 from src.environments import env
 from sqlalchemy.engine import URL
 from sqlmodel.sql.sqltypes import UTCDateTime
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import create_async_engine
 from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
 from src.database.models.registries import RegistryConnection
@@ -287,7 +287,9 @@ async def test_mysql_organization_deletion_removes_registry_backed_revisions(mon
         poolclass=sqlalchemy.NullPool,
         isolation_level="READ COMMITTED",
     )
-    monkeypatch.setattr(session, "Session", async_sessionmaker(engine, expire_on_commit=False))
+    await session.dispose_engine()
+    monkeypatch.setattr(session, "create_async_engine", lambda *_args, **_kwargs: engine)
+    session.get_session()
     namespace_cleanup = AsyncMock()
     storage_cleanup = AsyncMock()
     monkeypatch.setattr(src.operations.organizations.client, "api", database_api)
@@ -357,7 +359,7 @@ async def test_mysql_organization_deletion_removes_registry_backed_revisions(mon
         assert organization_id == removed.id
         assert set(solution_ids) == {active_solution.id, deleted_solution.id}
     finally:
-        await engine.dispose()
+        await session.dispose_engine()
 
 
 async def test_invoice_timestamp_cleanup_preserves_billing_snapshots(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
