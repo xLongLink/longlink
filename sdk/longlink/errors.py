@@ -1,5 +1,6 @@
 import logging
 import traceback
+from http import HTTPStatus
 from fastapi import FastAPI, Request, exception_handlers
 from fastapi.utils import is_body_allowed_for_status_code
 from fastapi.responses import Response, JSONResponse
@@ -81,5 +82,5 @@ def install_error_handlers(app: FastAPI) -> None:
         app.exception_handler(RequestValidationError)(validation_error_response)
     if MissingFileError not in app.exception_handlers:
         app.exception_handler(MissingFileError)(missing_file_response)
-    if Exception not in app.exception_handlers and 500 not in app.exception_handlers:
+    if Exception not in app.exception_handlers and HTTPStatus.INTERNAL_SERVER_ERROR not in app.exception_handlers:
         app.add_exception_handler(Exception, unexpected_error_response)

@@ -104,47 +104,60 @@ async def identity(provider: OAuthProvider, code: str, verifier: str) -> OAuthId
     if not is_configured(provider):
         return None
 
-    # Exchange the single-use authorization code through the provider's fixed HTTPS endpoint.
     try:
-        # Reject HTTP failures even when a provider returns a token-shaped error body.
-        client = AsyncOAuth2Client(
-            client_id=env.GOOGLE_OAUTH_CLIENT_ID if provider == "google" else env.GITHUB_OAUTH_CLIENT_ID,
-            client_secret=env.GOOGLE_OAUTH_CLIENT_SECRET if provider == "google" else env.GITHUB_OAUTH_CLIENT_SECRET,
-            token_endpoint_auth_method=encode_client_secret_post,
-            redirect_uri=redirect_uri(provider),
-            follow_redirects=False,
-            # Bound provider I/O without inheriting redirect behavior.
-            timeout=10.0,
-        )
-        async with client:
-            client.register_compliance_hook("access_token_response", httpx2.Response.raise_for_status)
-            token = await client.fetch_token(
-                GOOGLE_TOKEN_URL if provider == "google" else GITHUB_TOKEN_URL,
-                grant_type="authorization_code",
-                code=code,
-                code_verifier=verifier,
-            )
-
-            # Do not accept a token-shaped error response as provider authentication.
-            if _text(token, "access_token", 4096) is None:
-                return None
-            token.setdefault("token_type", "Bearer")
-
-            # Fetch the identity only with the ephemeral access token; it is never persisted.
-            if provider == "google":
-                profile_response = await client.get(GOOGLE_USERINFO_URL)
-                profile_response.raise_for_status()
-                return _google_identity(profile_response.json())
-            github_headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
-            profile_response = await client.get(GITHUB_USER_URL, headers=github_headers)
-            profile_response.raise_for_status()
-
-            # GitHub email ownership comes from its verified-email endpoint.
-            emails_response = await client.get(GITHUB_EMAILS_URL, headers=github_headers)
-            emails_response.raise_for_status()
-            return _github_identity(profile_response.json(), emails_response.json())
+        return await _exchange_identity(provider, code, verifier)
     except (OAuthError, httpx2.HTTPError, TypeError, ValueError):
         return None
+
+
+async def _exchange_identity(provider: OAuthProvider, code: str, verifier: str) -> OAuthIdentity | None:
+    """Own the ephemeral OAuth client from code exchange through profile verification.
+
+    Returns:
+        The verified identity, or None when the provider does not supply an access token.
+
+    """
+    client = AsyncOAuth2Client(
+        client_id=env.GOOGLE_OAUTH_CLIENT_ID if provider == "google" else env.GITHUB_OAUTH_CLIENT_ID,
+        client_secret=env.GOOGLE_OAUTH_CLIENT_SECRET if provider == "google" else env.GITHUB_OAUTH_CLIENT_SECRET,
+        token_endpoint_auth_method=encode_client_secret_post,
+        redirect_uri=redirect_uri(provider),
+        follow_redirects=False,
+        timeout=10.0,
+    )
+    async with client:
+        client.register_compliance_hook("access_token_response", httpx2.Response.raise_for_status)
+        token = await client.fetch_token(
+            GOOGLE_TOKEN_URL if provider == "google" else GITHUB_TOKEN_URL,
+            grant_type="authorization_code",
+            code=code,
+            code_verifier=verifier,
+        )
+        if _text(token, "access_token", 4096) is None:
+            return None
+        token.setdefault("token_type", "Bearer")
+        return await _provider_identity(client, provider)
+
+
+async def _provider_identity(client: AsyncOAuth2Client, provider: OAuthProvider) -> OAuthIdentity | None:
+    """Fetch verified profile data using only this exchange's access token.
+
+    Returns:
+        The provider identity, or None when the profile does not prove email ownership.
+
+    """
+    if provider == "google":
+        profile_response = await client.get(GOOGLE_USERINFO_URL)
+        profile_response.raise_for_status()
+        return _google_identity(profile_response.json())
+    github_headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    profile_response = await client.get(GITHUB_USER_URL, headers=github_headers)
+    profile_response.raise_for_status()
+
+    # GitHub email ownership comes from its verified-email endpoint.
+    emails_response = await client.get(GITHUB_EMAILS_URL, headers=github_headers)
+    emails_response.raise_for_status()
+    return _github_identity(profile_response.json(), emails_response.json())
 
 
 def _google_identity(payload: object) -> OAuthIdentity | None:

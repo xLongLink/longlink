@@ -9,6 +9,50 @@ from pydantic_core import CoreSchema, core_schema
 IMAGE_DIGEST_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9]*+(?:[+._-][A-Za-z][A-Za-z0-9]*+)*+:[A-Za-z0-9=_+.-]++")
 
 
+def _selector(remainder: str) -> tuple[str, str]:
+    """Validate and split an image repository and its tag or digest.
+
+    Returns:
+        The repository and validated tag or digest.
+
+    Raises:
+        ValueError: If the tag or digest is missing or invalid.
+
+    """
+    if "@" in remainder:
+        repository, _, tag_or_digest = remainder.partition("@")
+        if not IMAGE_DIGEST_PATTERN.fullmatch(tag_or_digest):
+            msg = "Image digest is invalid"
+            raise ValueError(msg)
+    else:
+        repository, separator, tag_or_digest = remainder.rpartition(":")
+        if not separator:
+            msg = "Image reference tag or digest is required"
+            raise ValueError(msg)
+        if not images.DOCKER_TAG_PATTERN.fullmatch(tag_or_digest):
+            msg = "Image tag is invalid"
+            raise ValueError(msg)
+    return repository, tag_or_digest
+
+
+def _validate_registry(registry: str) -> None:
+    """Reject malformed registry hosts, credentials, and ports.
+
+    Raises:
+        ValueError: If the registry authority is invalid.
+
+    """
+    parsed_registry = urllib.parse.urlsplit(f"//{registry}")
+    if parsed_registry.hostname is None or parsed_registry.username or parsed_registry.password:
+        msg = "Image registry is invalid"
+        raise ValueError(msg)
+    try:
+        _ = parsed_registry.port
+    except ValueError as exc:
+        msg = "Image registry port is invalid"
+        raise ValueError(msg) from exc
+
+
 class Image(str):
     """Represent one validated fully-qualified OCI image reference."""
 
@@ -54,35 +98,8 @@ class Image(str):
             msg = "Image registry host is required"
             raise ValueError(msg)
 
-        # Parse digest references separately from tags.
-        if "@" in remainder:
-            repository, _, tag_or_digest = remainder.partition("@")
-            if not IMAGE_DIGEST_PATTERN.fullmatch(tag_or_digest):
-                msg = "Image digest is invalid"
-                raise ValueError(msg)
-
-        # Tagged references require an explicit, valid tag.
-        else:
-            repository, separator, tag_or_digest = remainder.rpartition(":")
-            if not separator:
-                msg = "Image reference tag or digest is required"
-                raise ValueError(msg)
-            if not images.DOCKER_TAG_PATTERN.fullmatch(tag_or_digest):
-                msg = "Image tag is invalid"
-                raise ValueError(msg)
-
-        # Validate the registry authority separately from the image selector.
-        parsed_registry = urllib.parse.urlsplit(f"//{registry}")
-
-        # Reject malformed registry hosts, credentials, and ports.
-        if parsed_registry.hostname is None or parsed_registry.username or parsed_registry.password:
-            msg = "Image registry is invalid"
-            raise ValueError(msg)
-        try:
-            _ = parsed_registry.port
-        except ValueError as exc:
-            msg = "Image registry port is invalid"
-            raise ValueError(msg) from exc
+        repository, tag_or_digest = _selector(remainder)
+        _validate_registry(registry)
 
         # Require valid repository path components.
         if any(not images.DOCKER_NAME_COMPONENT_PATTERN.fullmatch(component) for component in repository.split("/")):

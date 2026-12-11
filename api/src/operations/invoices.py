@@ -1,15 +1,16 @@
+import stripe
 import asyncio
 import contextlib
 from uuid import UUID
-from stripe import InvalidRequestError
 from decimal import ROUND_HALF_UP, Decimal
 from fastapi import HTTPException
 from datetime import UTC, datetime
 from sqlmodel import col
-from src.utils import dates, stripe
+from src.utils import dates
 from sqlalchemy import select, update
 from src.models import pricing
 from src.environments import env
+from src.utils.stripe import client
 from src.database.session import session_scope
 from src.database.services import organizations
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -134,14 +135,170 @@ def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]],
     ], discount
 
 
-async def issue(session: AsyncSession, invoice_id: UUID) -> None:
-    """Create one itemized Stripe invoice and delegate collection and payment retries to Stripe.
+async def _recover_invoice(connection: stripe.StripeClient, invoice: Invoice) -> stripe.Invoice:
+    """Recover or create the remote invoice and verify its identity and state.
+
+    Returns:
+        The matching remote invoice.
 
     Raises:
-        HTTPException: With status 409 if recovered invoice identity, state, items, totals, or discount need administrator review.
-        InvalidRequestError: If a Stripe request fails for a reason other than a recoverable missing discount coupon.
+        HTTPException: If recovered invoice identity or state requires review.
 
     """
+    remote = None
+    if invoice.stripe_invoice_id is not None:
+        remote = await connection.v1.invoices.retrieve_async(invoice.stripe_invoice_id)
+    else:
+        existing = await connection.v1.invoices.list_async({"customer": invoice.customer_id, "limit": 100})
+
+        # Recover an already-created invoice after a local commit interruption.
+        async for candidate in existing.auto_paging_iter():
+            if (candidate.to_dict().get("metadata") or {}).get("longlink_invoice_id") == str(invoice.id):
+                # Multiple remote matches require manual review, not another charge.
+                if remote is not None:
+                    raise HTTPException(status_code=409, detail="Duplicate Stripe invoices require administrator review")
+                remote = candidate
+
+    # Create only when no previously issued remote invoice can be recovered.
+    if remote is None:
+        remote = await connection.v1.invoices.create_async(
+            {
+                "customer": invoice.customer_id,
+                "currency": "chf",
+                "auto_advance": False,
+                "collection_method": "charge_automatically",
+                "pending_invoice_items_behavior": "exclude",
+                # Stable metadata recovers the same remote invoice after interruptions.
+                "metadata": {"longlink_invoice_id": str(invoice.id), "period_end": invoice.period_end.isoformat()},
+            },
+            options={"idempotency_key": f"invoice:{invoice.id}"},
+        )
+    invoice.stripe_invoice_id = remote.id
+    if remote.customer != invoice.customer_id or remote.currency != "chf":
+        raise HTTPException(status_code=409, detail="Stripe invoice customer or currency does not match")
+
+    # Unexpected provider states require review instead of automatic issuance.
+    if remote.status not in {"draft", "open", "paid", "void", "uncollectible"}:
+        raise HTTPException(status_code=409, detail="Stripe invoice state requires administrator review")
+    return remote
+
+
+async def _reconcile_discount(connection: stripe.StripeClient, invoice: Invoice, remote: stripe.Invoice, discount: int) -> None:
+    """Recover and apply the invoice-specific free-tier credit.
+
+    Raises:
+        HTTPException: If a recovered coupon does not match measured usage.
+        stripe.InvalidRequestError: If a provider request fails beyond a missing coupon.
+
+    """
+    if discount > 0:
+        coupon_id = f"free_{invoice.id.hex}"
+
+        # A previous issuance attempt may already own this discount.
+        try:
+            coupon = await connection.v1.coupons.retrieve_async(coupon_id)
+
+        # Only a missing coupon permits creation during retry recovery.
+        except stripe.InvalidRequestError as error:
+            # Authentication and provider failures must not trigger coupon creation.
+            if error.code != "resource_missing":
+                raise
+            coupon = await connection.v1.coupons.create_async(
+                {
+                    # One invoice-specific coupon represents its free-tier allowance.
+                    "id": coupon_id,
+                    "name": "Free-tier discount",
+                    "currency": "chf",
+                    "duration": "once",
+                    "amount_off": discount,
+                    "metadata": {"longlink_invoice_id": str(invoice.id)},
+                },
+                options={"idempotency_key": f"invoice:{invoice.id}:coupon"},
+            )
+
+        # Recovered discounts must match the expected free-tier credit.
+        if (
+            coupon.amount_off != discount
+            or coupon.currency != "chf"
+            or (coupon.to_dict().get("metadata") or {}).get("longlink_invoice_id") != str(invoice.id)
+        ):
+            raise HTTPException(status_code=409, detail="Stripe invoice discount does not match measured usage")
+
+        # Apply only the verified invoice-specific allowance coupon.
+        await connection.v1.invoices.update_async(
+            remote.id,
+            {"discounts": [{"coupon": coupon.id}]},
+            options={"idempotency_key": f"invoice:{invoice.id}:discount"},
+        )
+    else:
+        # Remove a recovered discount when no free-tier credit applies.
+        await connection.v1.invoices.update_async(
+            remote.id,
+            {"discounts": ""},
+            options={"idempotency_key": f"invoice:{invoice.id}:discount"},
+        )
+
+
+async def _reconcile_draft(connection: stripe.StripeClient, invoice: Invoice, remote: stripe.Invoice) -> None:
+    """Reconcile measured line items and finalize only a verified invoice total.
+
+    Raises:
+        HTTPException: If recovered items or the invoice total require review.
+
+    """
+    items = await connection.v1.invoice_items.list_async({"invoice": remote.id, "limit": 100})
+    existing_items = [item async for item in items.auto_paging_iter()]
+    resource_charges, discount = charges(invoice)
+
+    # Issue and recover concrete resource charges identically for every pricing version.
+    for resource, description, quantity, unit_price, gross in resource_charges:
+        # Recover each resource line independently to avoid duplicate charges.
+        matched = [item for item in existing_items if (item.to_dict().get("metadata") or {}).get("resource") == resource]
+
+        # Recovered items must match the expected price and quantity exactly.
+        if matched:
+            # Refuse ambiguous or modified invoice items instead of charging again.
+            if (
+                len(matched) != 1
+                or matched[0].amount != gross
+                or matched[0].quantity != quantity
+                # Resource matches must still belong to this exact measured invoice.
+                or (matched[0].to_dict().get("metadata") or {}).get("longlink_invoice_id") != str(invoice.id)
+            ):
+                raise HTTPException(status_code=409, detail="Stripe invoice items require administrator review")
+            continue
+
+        # Each line belongs to this invoice, never to a customer's unrelated pending invoice items.
+        await connection.v1.invoice_items.create_async(
+            {
+                "customer": invoice.customer_id,
+                "invoice": remote.id,
+                "currency": "chf",
+                "quantity": quantity,
+                "unit_amount_decimal": unit_price,
+                "description": description,
+                "metadata": {"longlink_invoice_id": str(invoice.id), "resource": resource},
+            },
+            # Retried issuance must not duplicate a resource's line item.
+            options={"idempotency_key": f"invoice:{invoice.id}:{resource}"},
+        )
+
+    await _reconcile_discount(connection, invoice, remote, discount)
+
+    # Reject unexpected edits that change the calculated invoice total.
+    remote = await connection.v1.invoices.retrieve_async(remote.id)
+    total = sum(charge[4] for charge in resource_charges) - discount
+    if remote.total != total:
+        raise HTTPException(status_code=409, detail="Stripe invoice total does not match measured usage")
+    await connection.v1.invoices.finalize_invoice_async(
+        remote.id,
+        {"auto_advance": True},
+        options={"idempotency_key": f"invoice:{invoice.id}:finalize"},
+    )
+
+
+async def issue(session: AsyncSession, invoice_id: UUID) -> None:
+    """Create one itemized Stripe invoice and delegate collection and payment retries to Stripe."""
     # A no-op write serializes invoice issuance on SQLite as well as production databases.
     await session.execute(update(Invoice).where(col(Invoice.id) == invoice_id).values(users=col(Invoice.users)))
     invoice = await session.get(Invoice, invoice_id, populate_existing=True)
@@ -149,141 +306,10 @@ async def issue(session: AsyncSession, invoice_id: UUID) -> None:
         return
 
     # Remote metadata recovers successful requests even after Stripe's idempotency-key retention expires.
-    async with stripe.client() as connection:
-        remote = None
-        if invoice.stripe_invoice_id is not None:
-            remote = await connection.v1.invoices.retrieve_async(invoice.stripe_invoice_id)
-        else:
-            existing = await connection.v1.invoices.list_async({"customer": invoice.customer_id, "limit": 100})
-
-            # Recover an already-created invoice after a local commit interruption.
-            async for candidate in existing.auto_paging_iter():
-                if (candidate.to_dict().get("metadata") or {}).get("longlink_invoice_id") == str(invoice.id):
-                    # Multiple remote matches require manual review, not another charge.
-                    if remote is not None:
-                        raise HTTPException(status_code=409, detail="Duplicate Stripe invoices require administrator review")
-                    remote = candidate
-
-        # Create only when no previously issued remote invoice can be recovered.
-        if remote is None:
-            remote = await connection.v1.invoices.create_async(
-                {
-                    "customer": invoice.customer_id,
-                    "currency": "chf",
-                    "auto_advance": False,
-                    "collection_method": "charge_automatically",
-                    "pending_invoice_items_behavior": "exclude",
-                    # Stable metadata recovers the same remote invoice after interruptions.
-                    "metadata": {"longlink_invoice_id": str(invoice.id), "period_end": invoice.period_end.isoformat()},
-                },
-                options={"idempotency_key": f"invoice:{invoice.id}"},
-            )
-        invoice.stripe_invoice_id = remote.id
-        if remote.customer != invoice.customer_id or remote.currency != "chf":
-            raise HTTPException(status_code=409, detail="Stripe invoice customer or currency does not match")
-
-        # Unexpected provider states require review instead of automatic issuance.
-        if remote.status not in {"draft", "open", "paid", "void", "uncollectible"}:
-            raise HTTPException(status_code=409, detail="Stripe invoice state requires administrator review")
-
-        # Already finalized invoices remain Stripe's responsibility; never create a replacement charge.
+    async with client() as connection:
+        remote = await _recover_invoice(connection, invoice)
         if remote.status == "draft":
-            items = await connection.v1.invoice_items.list_async({"invoice": remote.id, "limit": 100})
-            existing_items = [item async for item in items.auto_paging_iter()]
-            resource_charges, discount = charges(invoice)
-
-            # Issue and recover concrete resource charges identically for every pricing version.
-            for resource, description, quantity, unit_price, gross in resource_charges:
-                # Recover each resource line independently to avoid duplicate charges.
-                matched = [item for item in existing_items if (item.to_dict().get("metadata") or {}).get("resource") == resource]
-
-                # Recovered items must match the expected price and quantity exactly.
-                if matched:
-                    # Refuse ambiguous or modified invoice items instead of charging again.
-                    if (
-                        len(matched) != 1
-                        or matched[0].amount != gross
-                        or matched[0].quantity != quantity
-                        # Resource matches must still belong to this exact measured invoice.
-                        or (matched[0].to_dict().get("metadata") or {}).get("longlink_invoice_id") != str(invoice.id)
-                    ):
-                        raise HTTPException(status_code=409, detail="Stripe invoice items require administrator review")
-                    continue
-
-                # Each line belongs to this invoice, never to a customer's unrelated pending invoice items.
-                await connection.v1.invoice_items.create_async(
-                    {
-                        "customer": invoice.customer_id,
-                        "invoice": remote.id,
-                        "currency": "chf",
-                        "quantity": quantity,
-                        "unit_amount_decimal": unit_price,
-                        "description": description,
-                        "metadata": {"longlink_invoice_id": str(invoice.id), "resource": resource},
-                    },
-                    # Retried issuance must not duplicate a resource's line item.
-                    options={"idempotency_key": f"invoice:{invoice.id}:{resource}"},
-                )
-
-            # Recover the same invoice-specific discount after interrupted requests.
-            if discount > 0:
-                coupon_id = f"free_{invoice.id.hex}"
-
-                # A previous issuance attempt may already own this discount.
-                try:
-                    coupon = await connection.v1.coupons.retrieve_async(coupon_id)
-
-                # Only a missing coupon permits creation during retry recovery.
-                except InvalidRequestError as error:
-                    # Authentication and provider failures must not trigger coupon creation.
-                    if error.code != "resource_missing":
-                        raise
-                    coupon = await connection.v1.coupons.create_async(
-                        {
-                            # One invoice-specific coupon represents its free-tier allowance.
-                            "id": coupon_id,
-                            "name": "Free-tier discount",
-                            "currency": "chf",
-                            "duration": "once",
-                            "amount_off": discount,
-                            "metadata": {"longlink_invoice_id": str(invoice.id)},
-                        },
-                        options={"idempotency_key": f"invoice:{invoice.id}:coupon"},
-                    )
-
-                # Recovered discounts must match the expected free-tier credit.
-                if (
-                    coupon.amount_off != discount
-                    or coupon.currency != "chf"
-                    or (coupon.to_dict().get("metadata") or {}).get("longlink_invoice_id") != str(invoice.id)
-                ):
-                    raise HTTPException(status_code=409, detail="Stripe invoice discount does not match measured usage")
-
-                # Apply only the verified invoice-specific allowance coupon.
-                await connection.v1.invoices.update_async(
-                    remote.id,
-                    {"discounts": [{"coupon": coupon.id}]},
-                    options={"idempotency_key": f"invoice:{invoice.id}:discount"},
-                )
-
-            # Remove a recovered discount when no free-tier credit applies.
-            else:
-                await connection.v1.invoices.update_async(
-                    remote.id,
-                    {"discounts": ""},
-                    options={"idempotency_key": f"invoice:{invoice.id}:discount"},
-                )
-
-            # Reject unexpected edits that change the calculated invoice total.
-            remote = await connection.v1.invoices.retrieve_async(remote.id)
-            total = sum(charge[4] for charge in resource_charges) - discount
-            if remote.total != total:
-                raise HTTPException(status_code=409, detail="Stripe invoice total does not match measured usage")
-            await connection.v1.invoices.finalize_invoice_async(
-                remote.id,
-                {"auto_advance": True},
-                options={"idempotency_key": f"invoice:{invoice.id}:finalize"},
-            )
+            await _reconcile_draft(connection, invoice, remote)
 
     # Mark issuance complete only after Stripe accepts the invoice.
     invoice.issued_at = datetime.now(UTC)

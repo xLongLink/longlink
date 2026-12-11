@@ -620,24 +620,25 @@ async def test_mcp_browser_revocation_is_owner_only(
     assert (await client.post("/api/v1/mcp", headers=headers, json=LIST_TOOLS)).status_code == 401
 
 
-async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
-    *,
-    client: httpx2.AsyncClient,
-    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
-    users: tuple[User, User, User],
+@pytest_asyncio.fixture
+async def oauth_solutions(
     authorization: tuple[Solution, dict[str, str], dict[str, str]],
-    monkeypatch: pytest.MonkeyPatch,
-    tmp_path: Path,
-) -> None:
-    """Use one grant across colliding Solution catalogs while enforcing live consent and permissions."""
+) -> tuple[Solution, Solution, Solution, Solution]:
+    """Create colliding running, unavailable, and unselected tool catalogs.
+
+    Returns:
+        The original, second, unavailable, and unselected Solutions.
+
+    """
     # Make the approved Solution ready without deploying external Kubernetes resources.
-    solution, request, exchange = authorization
+    solution, _, _ = authorization
     secret = secrets.token_urlsafe(32)
     async with session_scope() as session:
         persisted = await session.get(Solution, solution.id)
         assert persisted is not None
         persisted.status = Status.running
         persisted.secrets = {"LONGLINK_IDENTITY_SECRET": secret}
+        solution = persisted
         organization = await session.get(Organization, solution.organization_id)
         assert organization is not None
         organization.database_state = DatabaseState.available
@@ -656,12 +657,65 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
         assert persisted is not None
         persisted.status = Status.running
         await session.commit()
+    return solution, second, unavailable, unselected
+
+
+@pytest_asyncio.fixture
+async def oauth_runtimes(
+    oauth_solutions: tuple[Solution, Solution, Solution, Solution],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> tuple[LongLink, LongLink]:
+    """Route isolated SDK applications behind the real signed gateway boundary.
+
+    Returns:
+        The SDK runtimes whose lifespans belong to the calling test task.
+
+    """
+    solution, second, _, _ = oauth_solutions
+    sdk = gateway.create_runtime(tmp_path / "first", monkeypatch, solution.secrets["LONGLINK_IDENTITY_SECRET"])
+    other_sdk = gateway.create_runtime(tmp_path / "second", monkeypatch, second.secrets["LONGLINK_IDENTITY_SECRET"])
+    first_transport = httpx2.ASGITransport(app=sdk)
+    second_transport = httpx2.ASGITransport(app=other_sdk)
+
+    async def route(_transport: object, upstream_request: httpx2.Request) -> httpx2.Response:
+        """Retain real SDK identity and endpoint guards while replacing network I/O.
+
+        Returns:
+            The SDK response selected by the signed gateway host.
+
+        """
+        host = upstream_request.headers["host"]
+        if host == namespace.solution_hostname(solution.organization_id, solution.id):
+            return await first_transport.handle_async_request(upstream_request)
+        assert host == namespace.solution_hostname(solution.organization_id, second.id)
+        return await second_transport.handle_async_request(upstream_request)
+
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", route)
+    return sdk, other_sdk
+
+
+@pytest_asyncio.fixture
+async def oauth_tool_client(
+    client: httpx2.AsyncClient,
+    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
+    authorization: tuple[Solution, dict[str, str], dict[str, str]],
+    oauth_solutions: tuple[Solution, Solution, Solution, Solution],
+) -> httpx2.AsyncClient:
+    """Exchange real consent and negotiate a protected MCP session.
+
+    Returns:
+        The MCP client carrying the issued bearer credential and negotiated protocol.
+
+    """
+    solution, second, unavailable, _ = oauth_solutions
+    _, request, exchange = authorization
     approval = await clients[0].post(
         "/api/v1/mcp/consent",
         json={
             **request,
             "approve": True,
-            "organization_id": str(organization.id),
+            "organization_id": str(solution.organization_id),
             "solution_ids": [str(solution.id), str(second.id), str(unavailable.id)],
         },
     )
@@ -672,99 +726,115 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
     # Use the credential returned by the real authorization-code exchange.
     assert issued.status_code == 200, issued.text
 
-    # Route signed gateway requests into an isolated real SDK application.
-    sdk = gateway.create_runtime(tmp_path / "first", monkeypatch, secret)
-    other_sdk = gateway.create_runtime(tmp_path / "second", monkeypatch, second_secret)
-    first_transport = httpx2.ASGITransport(app=sdk)
-    second_transport = httpx2.ASGITransport(app=other_sdk)
-
-    async def route(_transport: object, upstream_request: httpx2.Request) -> httpx2.Response:
-        """Replace only compute network I/O, retaining real SDK identity and endpoint guards.
-
-        Returns:
-            The response from the isolated SDK runtime selected by the gateway request.
-
-        """
-        host = upstream_request.headers["host"]
-        if host == namespace.solution_hostname(organization.id, solution.id):
-            return await first_transport.handle_async_request(upstream_request)
-        assert host == namespace.solution_hostname(organization.id, second.id)
-        return await second_transport.handle_async_request(upstream_request)
-
-    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", route)
     path = "/api/v1/mcp"
     headers = {"authorization": f"Bearer {issued.json()['access_token']}", "accept": "application/json, text/event-stream"}
 
     # Negotiate the MCP session before discovering and invoking the protected tool.
-    async with sdk.router.lifespan_context(sdk), other_sdk.router.lifespan_context(other_sdk):
-        initialized = await client.post(
-            path,
-            headers=headers,
-            json={
-                "jsonrpc": "2.0",
-                "id": 1,
-                "method": "initialize",
-                "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "oauth-test", "version": "1"}},
-            },
-        )
-        assert initialized.status_code == 200, initialized.text
-        assert "mcp-session-id" not in initialized.headers
+    initialized = await client.post(
+        path,
+        headers=headers,
+        json={
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "oauth-test", "version": "1"}},
+        },
+    )
+    assert initialized.status_code == 200, initialized.text
+    assert "mcp-session-id" not in initialized.headers
 
-        # Subsequent calls must use the protocol actually negotiated by initialization.
-        headers["mcp-protocol-version"] = initialized.json()["result"]["protocolVersion"]
+    # Subsequent calls must use the protocol actually negotiated by initialization.
+    headers["mcp-protocol-version"] = initialized.json()["result"]["protocolVersion"]
 
-        # Continue the negotiated MCP session before invoking tools.
-        ready = await client.post(path, headers=headers, json={"jsonrpc": "2.0", "method": "notifications/initialized"})
-        assert ready.status_code == 202, ready.text
-        discovery = await client.post(path, headers=headers, json={"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+    # Continue the negotiated MCP session before invoking tools.
+    ready = await client.post(path, headers=headers, json={"jsonrpc": "2.0", "method": "notifications/initialized"})
+    assert ready.status_code == 202, ready.text
+    client.headers.update(headers)
+    return client
+
+
+async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
+    users: tuple[User, User, User],
+    oauth_solutions: tuple[Solution, Solution, Solution, Solution],
+    oauth_tool_client: httpx2.AsyncClient,
+    oauth_runtimes: tuple[LongLink, LongLink],
+) -> None:
+    """Invoke colliding tool names with signed user identity and no browser credentials."""
+    # Arrange
+    solution, _, _, _ = oauth_solutions
+
+    async with (
+        oauth_runtimes[0].router.lifespan_context(oauth_runtimes[0]),
+        oauth_runtimes[1].router.lifespan_context(oauth_runtimes[1]),
+    ):
+        # Act
+        discovery = await oauth_tool_client.post("/api/v1/mcp", json=LIST_TOOLS)
+
+        # Assert
         assert discovery.status_code == 200, discovery.text
         tools = discovery.json()["result"]["tools"]
         assert len(tools) == 2
         assert len({tool["name"] for tool in tools}) == 2
         assert {tool["title"] for tool in tools} == {f"{solution.name}: Current Identity", "second: Current Identity"}
         for tool in tools:
-            result = await client.post(
-                path,
-                headers=headers,
+            result = await oauth_tool_client.post(
+                "/api/v1/mcp",
                 json={"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": tool["name"], "arguments": {}}},
             )
             assert result.status_code == 200, result.text
             assert result.json()["result"]["structuredContent"] == {"user": str(users[0].id), "authorization": None, "cookie": None}
-        listing = await clients[0].get("/api/v1/mcp/tokens")
-        grant_id = listing.json()[0]["id"]
-        expansion = await clients[0].patch(
+
+
+async def test_oauth_mcp_session_enforces_live_consent_and_permissions(
+    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
+    users: tuple[User, User, User],
+    oauth_solutions: tuple[Solution, Solution, Solution, Solution],
+    oauth_tool_client: httpx2.AsyncClient,
+    oauth_runtimes: tuple[LongLink, LongLink],
+) -> None:
+    """Apply consent narrowing and permission revocation to the same negotiated session."""
+    # Arrange
+    solution, second, _, unselected = oauth_solutions
+    async with (
+        oauth_runtimes[0].router.lifespan_context(oauth_runtimes[0]),
+        oauth_runtimes[1].router.lifespan_context(oauth_runtimes[1]),
+    ):
+        response = await oauth_tool_client.post("/api/v1/mcp", json=LIST_TOOLS)
+        tools = response.json()["result"]["tools"]
+        grant_id = (await clients[0].get("/api/v1/mcp/tokens")).json()[0]["id"]
+
+        # Act and Assert
+        response = await clients[0].patch(
             f"/api/v1/mcp/tokens/{grant_id}",
             json={"solution_ids": [str(solution.id), str(second.id), str(unselected.id)]},
         )
-        assert expansion.status_code == 403
-        foreign_update = await clients[1].patch(f"/api/v1/mcp/tokens/{grant_id}", json={"solution_ids": [str(second.id)]})
-        assert foreign_update.status_code == 404
-        narrowed = await clients[0].patch(f"/api/v1/mcp/tokens/{grant_id}", json={"solution_ids": [str(second.id)]})
-        assert narrowed.status_code == 204
-        discovery = await client.post(path, headers=headers, json=LIST_TOOLS)
-        remaining = discovery.json()["result"]["tools"]
+        assert response.status_code == 403
+        response = await clients[1].patch(f"/api/v1/mcp/tokens/{grant_id}", json={"solution_ids": [str(second.id)]})
+        assert response.status_code == 404
+        response = await clients[0].patch(f"/api/v1/mcp/tokens/{grant_id}", json={"solution_ids": [str(second.id)]})
+        assert response.status_code == 204
+        response = await oauth_tool_client.post("/api/v1/mcp", json=LIST_TOOLS)
+        remaining = response.json()["result"]["tools"]
         assert [tool["title"] for tool in remaining] == ["second: Current Identity"]
         removed = next(tool for tool in tools if tool["name"] != remaining[0]["name"])
-        rejected = await client.post(
-            path,
-            headers=headers,
+        response = await oauth_tool_client.post(
+            "/api/v1/mcp",
             json={"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": removed["name"]}},
         )
-        assert rejected.json()["result"]["isError"] is True
+        assert response.json()["result"]["isError"] is True
 
         async with session_scope() as session:
             access = await session.get(SolutionMemberAccess, (users[0].id, second.id))
             assert access is not None
             access.role = None
             await session.commit()
-        discovery = await client.post(path, headers=headers, json=LIST_TOOLS)
-        assert discovery.json()["result"]["tools"] == []
-        revoked = await client.post(
-            path,
-            headers=headers,
+        response = await oauth_tool_client.post("/api/v1/mcp", json=LIST_TOOLS)
+        assert response.json()["result"]["tools"] == []
+        response = await oauth_tool_client.post(
+            "/api/v1/mcp",
             json={"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": remaining[0]["name"]}},
         )
-        assert revoked.json()["result"]["isError"] is True
+        assert response.json()["result"]["isError"] is True
 
 
 @pytest_asyncio.fixture

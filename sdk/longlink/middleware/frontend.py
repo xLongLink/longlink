@@ -1,4 +1,5 @@
 import re
+from http import HTTPStatus
 from starlette.types import Send, Scope, ASGIApp, Message, Receive
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.middleware.gzip import GZipResponder
@@ -74,7 +75,7 @@ def _apply_headers(headers: MutableHeaders, path: str, status: int, *, compressi
             # Content-hashed assets remain immutable across deployments.
             headers["cache-control"] = "public, max-age=31536000, immutable"
         elif path.startswith("/_longlink/assets/"):
-            headers["cache-control"] = "no-store" if status >= 400 else "no-cache"
+            headers["cache-control"] = "no-store" if status >= HTTPStatus.BAD_REQUEST else "no-cache"
 
         # The unversioned favicon uses bounded rather than immutable caching.
         elif path == "/favicon.ico" and status in CACHEABLE_RESPONSE_STATUSES:

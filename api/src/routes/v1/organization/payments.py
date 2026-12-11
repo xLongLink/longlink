@@ -96,6 +96,34 @@ async def get_invoices(session: auth.Session, membership: auth.OrganizationOwner
         ]
 
 
+async def _download_pdf(url: httpx2.URL) -> bytes:
+    """Retrieve a provider PDF with bounded time, memory, and transport lifetime.
+
+    Returns:
+        Validated PDF bytes after the provider connection has closed.
+
+    Raises:
+        HTTPException: With status 502 for a redirected, oversized, or invalid PDF.
+
+    """
+    content = bytearray()
+    async with (
+        asyncio.timeout(30),
+        httpx2.AsyncClient(timeout=15, trust_env=False, follow_redirects=False) as client,
+        client.stream("GET", url) as response,
+    ):
+        if response.is_redirect:
+            raise HTTPException(status_code=502, detail="Invoice PDF unavailable")
+        response.raise_for_status()
+        async for chunk in response.aiter_bytes():
+            if len(content) + len(chunk) > 10 * 1024**2:
+                raise HTTPException(status_code=502, detail="Invoice PDF is too large")
+            content.extend(chunk)
+    if not content.startswith(b"%PDF-"):
+        raise HTTPException(status_code=502, detail="Invoice PDF unavailable")
+    return bytes(content)
+
+
 @router.get(
     "/organizations/{organization_id}/invoices/{invoice_id}/pdf",
     response_class=Response,
@@ -134,34 +162,15 @@ async def get_invoice_pdf(invoice_id: str, session: auth.Session, membership: au
     url = httpx2.URL(invoice.invoice_pdf)
     if url.scheme != "https" or url.host not in {"invoice.stripe.com", "pay.stripe.com"}:
         raise HTTPException(status_code=502, detail="Invoice PDF unavailable")
-    content = bytearray()
     try:
-        # Fetch the provider PDF within bounded network and response-size limits.
-        async with (
-            asyncio.timeout(30),
-            httpx2.AsyncClient(timeout=15, trust_env=False, follow_redirects=False) as client,
-            client.stream("GET", url) as response,
-        ):
-            if response.is_redirect:
-                raise HTTPException(status_code=502, detail="Invoice PDF unavailable")
-            response.raise_for_status()
-
-            # Enforce the PDF size ceiling while reading the provider response.
-            async for chunk in response.aiter_bytes():
-                # Reject oversized PDFs before extending the response buffer.
-                if len(content) + len(chunk) > 10 * 1024**2:
-                    raise HTTPException(status_code=502, detail="Invoice PDF is too large")
-                content.extend(chunk)
+        content = await _download_pdf(url)
 
     # Provider PDF outages remain distinct from missing customer-owned invoices.
     except (httpx2.HTTPError, TimeoutError):
         raise HTTPException(status_code=503, detail="Invoice PDF unavailable. Please try again.") from None
-    if not content.startswith(b"%PDF-"):
-        raise HTTPException(status_code=502, detail="Invoice PDF unavailable")
-
     # Keep private accounting documents out of caches and let the browser display the PDF.
     return Response(
-        content=bytes(content),
+        content=content,
         media_type="application/pdf",
         headers={
             "Content-Disposition": 'inline; filename="invoice.pdf"',

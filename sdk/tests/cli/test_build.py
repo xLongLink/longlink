@@ -8,10 +8,10 @@ import shutil
 import tarfile
 import subprocess
 from pathlib import Path
-from contextlib import chdir
+from contextlib import chdir, contextmanager
 from dataclasses import dataclass
 from longlink.cli import build, errors
-from collections.abc import Callable
+from collections.abc import Callable, Generator
 from longlink.cli.main import main
 
 
@@ -729,64 +729,105 @@ def test_resolve_docker_paths_rejects_invalid_workspace_patterns(
         build.resolve_docker_paths(build_project, build.read_pyproject(build_project))
 
 
-@pytest.mark.parametrize(
-    ("source_path", "members", "exclude", "error", "multiple_sources"),
-    [
-        pytest.param("../../outside", ["solution"], [], "inside the UV workspace", False, id="outside"),
-        pytest.param("../../outside", ["solution"], [], "inside the UV workspace", True, id="outside-list"),
-        pytest.param("..", None, [], "inside the UV workspace", False, id="standalone-ancestor"),
-        pytest.param("../..", ["solution"], [], "inside the UV workspace", False, id="ancestor-outside"),
-        # Workspace membership does not permit copying an ancestor of the Solution.
-        pytest.param("..", ["solution"], [], "ancestor of the Solution", False, id="workspace-ancestor"),
-        pytest.param("../shared", ["solution"], [], "member of the UV workspace", False, id="undeclared"),
-        pytest.param("../shared", ["*"], ["shared", "linked-outside"], "member of the UV workspace", False, id="excluded"),
-        pytest.param("../shared", ["shared"], [], "Solution must be a member", False, id="nonmember-solution"),
-        pytest.param("../linked-outside", ["solution", "linked-outside"], [], "inside the UV workspace", False, id="symlink-outside"),
-    ],
-)
-def test_resolve_docker_paths_rejects_local_dependencies_outside_workspace(
-    build_project: Path,
-    source_path: str,
-    members: list[str] | None,
-    exclude: list[str],
-    error: str,
-    *,
-    multiple_sources: bool,
-) -> None:
-    """Reject ancestor projects and projects outside the declared workspace membership."""
-    # Arrange
+@pytest.fixture
+def workspace_project(build_project: Path) -> Path:
+    """Create a nested Solution with sibling, ancestor, and external dependency targets.
+
+    Returns
+    -------
+    Path
+        Solution directory inside the workspace.
+
+    """
     workspace = build_project.parent / "workspace"
     workspace.mkdir()
     build_project = build_project.rename(workspace / "solution")
     outside = workspace.parent / "outside"
     outside.mkdir()
     outside.joinpath("pyproject.toml").write_text('[project]\nname = "outside"\nversion = "0.1.0"\n', encoding="utf-8")
-    if source_path == "../linked-outside" or "linked-outside" in exclude:
-        workspace.joinpath("linked-outside").symlink_to(outside, target_is_directory=True)
+    workspace.joinpath("linked-outside").symlink_to(outside, target_is_directory=True)
     workspace.parent.joinpath("pyproject.toml").write_text('[project]\nname = "ancestor"\nversion = "0.1.0"\n', encoding="utf-8")
 
     # Create a sibling dependency independently of the ancestor project manifest.
     shared = workspace / "shared"
     shared.mkdir()
     shared.joinpath("pyproject.toml").write_text('[project]\nname = "shared"\nversion = "0.1.0"\n', encoding="utf-8")
-    source_config = f'{{ path = "{source_path}" }}'
-    if multiple_sources:
-        source_config = f"[{source_config}]"
-    workspace.joinpath("pyproject.toml").write_text(
-        '[project]\nname = "ancestor"\nversion = "0.1.0"\n'
-        if members is None
-        # Keep absent workspace declarations distinct from explicit member lists.
-        else f"[tool.uv.workspace]\nmembers = {members!r}\nexclude = {exclude!r}\n",
+    return build_project
+
+
+@pytest.mark.parametrize(
+    "source_config",
+    [
+        pytest.param('{ path = "../../outside" }', id="outside"),
+        pytest.param('[{ path = "../../outside" }]', id="outside-list"),
+        pytest.param('{ path = "../.." }', id="ancestor-outside"),
+        pytest.param('{ path = "../linked-outside" }', id="symlink-outside"),
+    ],
+)
+def test_resolve_docker_paths_rejects_local_dependencies_outside_workspace(workspace_project: Path, source_config: str) -> None:
+    """Reject paths and symlinks that escape the workspace boundary."""
+    # Arrange
+    workspace_project.parent.joinpath("pyproject.toml").write_text(
+        '[tool.uv.workspace]\nmembers = ["solution", "linked-outside"]\n',
         encoding="utf-8",
     )
-    build_project.joinpath("pyproject.toml").write_text(
+    workspace_project.joinpath("pyproject.toml").write_text(
         f'[project]\nname = "demo"\nversion = "0.1.0"\n\n[tool.uv.sources]\noutside = {source_config}\n',
         encoding="utf-8",
     )
 
     # Act and assert
+    with pytest.raises(errors.Error, match="inside the UV workspace"):
+        build.resolve_docker_paths(workspace_project, build.read_pyproject(workspace_project))
+
+
+@pytest.mark.parametrize(
+    ("workspace_config", "source_path", "error"),
+    [
+        pytest.param('[project]\nname = "ancestor"\nversion = "0.1.0"\n', "..", "inside the UV workspace", id="standalone-ancestor"),
+        pytest.param(
+            '[tool.uv.workspace]\nmembers = ["solution"]\n',
+            "..",
+            "ancestor of the Solution",
+            id="workspace-ancestor",
+        ),
+        pytest.param(
+            '[tool.uv.workspace]\nmembers = ["solution"]\n',
+            "../shared",
+            "member of the UV workspace",
+            id="undeclared",
+        ),
+        pytest.param(
+            '[tool.uv.workspace]\nmembers = ["*"]\nexclude = ["shared", "linked-outside"]\n',
+            "../shared",
+            "member of the UV workspace",
+            id="excluded",
+        ),
+        pytest.param(
+            '[tool.uv.workspace]\nmembers = ["shared"]\n',
+            "../shared",
+            "Solution must be a member",
+            id="nonmember-solution",
+        ),
+    ],
+)
+def test_resolve_docker_paths_requires_dependency_and_solution_membership(
+    workspace_project: Path,
+    workspace_config: str,
+    source_path: str,
+    error: str,
+) -> None:
+    """Reject ancestor dependencies and undeclared or excluded workspace members."""
+    # Arrange
+    workspace_project.parent.joinpath("pyproject.toml").write_text(workspace_config, encoding="utf-8")
+    workspace_project.joinpath("pyproject.toml").write_text(
+        f'[project]\nname = "demo"\nversion = "0.1.0"\n\n[tool.uv.sources]\noutside = {{ path = "{source_path}" }}\n',
+        encoding="utf-8",
+    )
+
+    # Act and assert
     with pytest.raises(errors.Error, match=error):
-        build.resolve_docker_paths(build_project, build.read_pyproject(build_project))
+        build.resolve_docker_paths(workspace_project, build.read_pyproject(workspace_project))
 
 
 @pytest.mark.usefixtures("_inspector_response")
@@ -1111,27 +1152,58 @@ def test_resolve_image_tag_rejects_invalid_image_references(solution_name: str, 
         build.resolve_image_tag(solution_name, version, registry)
 
 
-BUILD_SUCCESS_CASES = [
-    pytest.param("dev", [], ["localhost:15000/demo:dev"], [], id="local-only"),
-    pytest.param("dev", ["--push"], ["localhost:15000/demo:dev"], [["/usr/bin/docker", "push", "localhost:15000/demo:dev"]], id="push"),
-    pytest.param(
-        "0.1.0",
-        ["--latest", "--push"],
-        ["localhost:15000/demo:0.1.0", "localhost:15000/demo:latest"],
-        [["/usr/bin/docker", "push", "localhost:15000/demo:0.1.0"], ["/usr/bin/docker", "push", "localhost:15000/demo:latest"]],
-        id="versioned-latest-push",
-    ),
-    pytest.param(
-        "latest",
-        ["--latest", "--push"],
-        ["localhost:15000/demo:latest"],
-        [["/usr/bin/docker", "push", "localhost:15000/demo:latest"]],
-        id="already-latest",
-    ),
-]
+@pytest.mark.usefixtures("chdir_project")
+def test_build_command_reports_local_image_without_publishing(
+    docker_commands: Callable[[tuple[str, int] | None], DockerCapture],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Build a local image without contacting the registry."""
+    # Arrange
+    capture = docker_commands(None)
+
+    # Act
+    main(["build", "--tag", "dev", "--registry", "localhost:15000"])
+
+    # Assert
+    temporary_context = Path(capture.commands[0][-1])
+    assert capture.commands == [
+        [
+            "/usr/bin/docker",
+            "build",
+            "--platform",
+            "linux/amd64",
+            "-f",
+            str(temporary_context / "Dockerfile"),
+            "-t",
+            "localhost:15000/demo:dev",
+            str(temporary_context),
+        ],
+    ]
+    output = capsys.readouterr().out
+    assert [line for line in output.splitlines() if line.startswith(("- Built image:", "- Pushed image:"))] == [
+        "- Built image: localhost:15000/demo:dev",
+    ]
+    assert not temporary_context.exists()
 
 
-@pytest.mark.parametrize(("tag", "arguments", "expected_tags", "expected_pushes"), BUILD_SUCCESS_CASES)
+@pytest.mark.parametrize(
+    ("tag", "arguments", "expected_tags"),
+    [
+        pytest.param("dev", ["--push"], ["localhost:15000/demo:dev"], id="push"),
+        pytest.param(
+            "0.1.0",
+            ["--latest", "--push"],
+            ["localhost:15000/demo:0.1.0", "localhost:15000/demo:latest"],
+            id="versioned-latest-push",
+        ),
+        pytest.param(
+            "latest",
+            ["--latest", "--push"],
+            ["localhost:15000/demo:latest"],
+            id="already-latest",
+        ),
+    ],
+)
 @pytest.mark.usefixtures("chdir_project")
 def test_build_command_reports_built_image(
     *,
@@ -1140,9 +1212,8 @@ def test_build_command_reports_built_image(
     tag: str,
     arguments: list[str],
     expected_tags: list[str],
-    expected_pushes: list[list[str]],
 ) -> None:
-    """Build and report each image tag once, optionally publishing it in order."""
+    """Build, publish, and report each requested image tag once in order."""
     # Arrange
     capture = docker_commands(None)
 
@@ -1151,6 +1222,7 @@ def test_build_command_reports_built_image(
 
     # Assert
     temporary_context = Path(capture.commands[0][-1])
+    expected_pushes = [["/usr/bin/docker", "push", image_tag] for image_tag in expected_tags]
     assert capture.commands == [
         [
             "/usr/bin/docker",
@@ -1208,28 +1280,36 @@ def test_build_keeps_project_metadata_and_embedded_version_independent(
     assert not context.exists()
 
 
-@pytest.mark.parametrize(
-    # Docker build and push failures preserve their command-specific exit status.
-    ("failed_command", "exit_code", "arguments", "expected_commands"),
-    [
-        pytest.param("build", 23, [], ["build"], id="build"),
-        pytest.param("push", 24, [], ["build", "push"], id="push"),
-        pytest.param("push", 24, ["--latest"], ["build", "push"], id="push-before-latest"),
-    ],
-)
 @pytest.mark.usefixtures("chdir_project")
-def test_build_command_reports_docker_failure(
-    *,
+def test_build_command_stops_before_publishing_after_build_failure(
     docker_commands: Callable[[tuple[str, int] | None], DockerCapture],
     capsys: pytest.CaptureFixture[str],
-    failed_command: str,
-    exit_code: int,
-    arguments: list[str],
-    expected_commands: list[str],
 ) -> None:
-    """Translate Docker build and push failures into CLI errors in command order."""
+    """Report build failure without attempting to push any image."""
     # Arrange
-    capture = docker_commands((failed_command, exit_code))
+    capture = docker_commands(("build", 23))
+
+    # Act
+    with pytest.raises(SystemExit) as failure:
+        main(["build", "--tag", "candidate", "--push"])
+
+    # Assert
+    assert failure.value.code == 1
+    assert "Docker command failed with exit code 23" in capsys.readouterr().err
+    assert [command[1] for command in capture.commands] == ["build"]
+    assert not Path(capture.commands[0][-1]).exists()
+
+
+@pytest.mark.parametrize("arguments", [pytest.param([], id="push"), pytest.param(["--latest"], id="push-before-latest")])
+@pytest.mark.usefixtures("chdir_project")
+def test_build_command_stops_publishing_after_push_failure(
+    docker_commands: Callable[[tuple[str, int] | None], DockerCapture],
+    capsys: pytest.CaptureFixture[str],
+    arguments: list[str],
+) -> None:
+    """Report push failure without publishing any remaining tags."""
+    # Arrange
+    capture = docker_commands(("push", 24))
 
     # Act
     with pytest.raises(SystemExit) as failure:
@@ -1237,11 +1317,9 @@ def test_build_command_reports_docker_failure(
 
     # Assert
     assert failure.value.code == 1
-    assert f"Docker command failed with exit code {exit_code}" in capsys.readouterr().err
-    assert [command[1] for command in capture.commands] == expected_commands
-    assert [command for command in capture.commands if command[1] == "push"] == (
-        [["/usr/bin/docker", "push", "demo:candidate"]] if failed_command == "push" else []
-    )
+    assert "Docker command failed with exit code 24" in capsys.readouterr().err
+    assert [command[1] for command in capture.commands] == ["build", "push"]
+    assert [command for command in capture.commands if command[1] == "push"] == [["/usr/bin/docker", "push", "demo:candidate"]]
     assert not Path(capture.commands[0][-1]).exists()
 
 
@@ -1316,16 +1394,52 @@ def run_docker(docker: str, *arguments: str, check: bool = True, timeout: int = 
     return result
 
 
-@pytest.mark.integration
-@pytest.mark.skipif(os.environ.get("LONGLINK_DOCKER_TESTS") != "1", reason="Set LONGLINK_DOCKER_TESTS=1 to use real Docker")
-def test_generated_context_copy_preserves_literal_workspace_paths(tmp_path: Path) -> None:
-    """Build raw generated COPY and WORKDIR instructions and inspect the stopped image."""
-    # Require a functioning Docker installation only after explicit opt-in.
-    docker = shutil.which("docker")
-    if docker is None:
-        pytest.fail("LONGLINK_DOCKER_TESTS=1 requires the Docker CLI and a functioning daemon")
-    run_docker(docker, "info")
+@contextmanager
+def exported_context(docker: str, context: Path, archive_path: Path) -> Generator[tuple[str, dict[str, bytes]]]:
+    """Own a never-started Docker image and container while inspecting their exported files.
 
+    Yields
+    ------
+    tuple[str, dict[str, bytes]]
+        The image working directory and regular files exported below workspace.
+
+    """
+    resource_id = uuid.uuid4().hex
+    image_tag = f"longlink-docker-test:{resource_id}"
+    container_name = f"longlink-docker-test-{resource_id}"
+    try:
+        run_docker(docker, "build", "--network=none", "--tag", image_tag, str(context), timeout=120)
+        inspection = run_docker(docker, "image", "inspect", "--format", "{{json .Config.WorkingDir}}", image_tag)
+        run_docker(docker, "create", "--name", container_name, image_tag, "/never-run")
+        run_docker(docker, "export", "--output", str(archive_path), container_name)
+        with tarfile.open(archive_path) as archive:
+            exported_files: dict[str, bytes] = {}
+            for member in archive.getmembers():
+                if not member.isfile() or not member.name.startswith("workspace/"):
+                    continue
+                contents = archive.extractfile(member)
+                assert contents is not None
+                with contents:
+                    exported_files[member.name] = contents.read()
+        yield json.loads(inspection.stdout), exported_files
+    finally:
+        # Remove only this test's resources, including names allocated by unsuccessful Docker commands.
+        try:
+            run_docker(docker, "container", "rm", "--force", container_name, check=False)
+        finally:
+            run_docker(docker, "image", "rm", "--force", image_tag, check=False)
+
+
+@pytest.fixture
+def literal_solution(tmp_path: Path) -> Path:
+    """Create a workspace with quoting hazards, a local dependency, and unrelated private files.
+
+    Returns
+    -------
+    Path
+        The Solution directory inside the declared workspace.
+
+    """
     # Create glob-free workspace paths containing each supported quoting hazard.
     workspace = tmp_path / "workspace"
     solution_name = "solution spaces 'single' \"double\" $HOME \\backslash"
@@ -1357,12 +1471,25 @@ def test_generated_context_copy_preserves_literal_workspace_paths(tmp_path: Path
         project.joinpath("pyproject.toml").write_text(f'[project]\nname = "{project.name}"\nversion = "0.1.0"\n', encoding="utf-8")
     shared.joinpath("source.py").write_text("VALUE = 1\n", encoding="utf-8")
     unrelated.joinpath("private.txt").write_text("private unrelated source\n", encoding="utf-8")
+    return solution
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(os.environ.get("LONGLINK_DOCKER_TESTS") != "1", reason="Set LONGLINK_DOCKER_TESTS=1 to use real Docker")
+def test_generated_context_copy_preserves_literal_workspace_paths(tmp_path: Path, literal_solution: Path) -> None:
+    """Build raw generated COPY and WORKDIR instructions and inspect the stopped image."""
+    # Arrange
+    docker = shutil.which("docker")
+    if docker is None:
+        pytest.fail("LONGLINK_DOCKER_TESTS=1 requires the Docker CLI and a functioning daemon")
+    run_docker(docker, "info")
+    workspace = literal_solution.parent
 
     # Generate the actual context and retain copy instructions verbatim, not reconstructed arguments.
     context = tmp_path / "context"
-    metadata = build.read_pyproject(solution)
+    metadata = build.read_pyproject(literal_solution)
     _, project_version = build.read_project_metadata(metadata)
-    build.build_solution(solution, context, pyproject_data=metadata, version=project_version)
+    build.build_solution(literal_solution, context, pyproject_data=metadata, version=project_version)
     assert not context.joinpath("unrelated", "private.txt").exists()
     assert context.joinpath("shared", "source.py").is_file()
     generated_lines = context.joinpath("Dockerfile").read_text(encoding="utf-8").splitlines()
@@ -1377,49 +1504,21 @@ def test_generated_context_copy_preserves_literal_workspace_paths(tmp_path: Path
     # Build only the generated context layer to inspect its actual exported files.
     context.joinpath("Dockerfile").write_text("FROM scratch\n" + "\n".join(context_instructions) + "\n", encoding="utf-8")
 
-    # Give every resource a unique known name so even failed build/create attempts can be cleaned up.
-    resource_id = uuid.uuid4().hex
-    image_tag = f"longlink-docker-test:{resource_id}"
-    container_name = f"longlink-docker-test-{resource_id}"
-    archive_path = tmp_path / "image.tar"
-    try:
-        run_docker(docker, "build", "--network=none", "--tag", image_tag, str(context), timeout=120)
-        inspection = run_docker(docker, "image", "inspect", "--format", "{{json .Config.WorkingDir}}", image_tag)
-        assert json.loads(inspection.stdout) == f"/workspace/{solution_name}"
-
-        # Export a never-started container: scratch has no shell or executable to run.
-        run_docker(docker, "create", "--name", container_name, image_tag, "/never-run")
-        run_docker(docker, "export", "--output", str(archive_path), container_name)
-        with tarfile.open(archive_path) as archive:
-            exported_files: dict[str, bytes] = {}
-            for member in archive.getmembers():
-                # Inspect only regular workspace files exported from the built image.
-                if not member.isfile() or not member.name.startswith("workspace/"):
-                    continue
-                contents = archive.extractfile(member)
-                assert contents is not None
-
-                # Close every extracted file handle after recording its bytes.
-                with contents:
-                    exported_files[member.name] = contents.read()
-
+    # Act
+    with exported_context(docker, context, tmp_path / "image.tar") as (working_directory, exported_files):
+        # Assert
+        assert working_directory == f"/workspace/{literal_solution.name}"
         # Compare actual filesystem paths and bytes, without repeating production quoting logic.
         expected_files = {
             "workspace/pyproject.toml": workspace.joinpath("pyproject.toml").read_bytes(),
             "workspace/uv.lock": b"authoritative workspace lock\n",
-            f"workspace/{solution_name}/pyproject.toml": solution.joinpath("pyproject.toml").read_bytes(),
-            "workspace/shared/pyproject.toml": shared.joinpath("pyproject.toml").read_bytes(),
-            "workspace/unrelated/pyproject.toml": unrelated.joinpath("pyproject.toml").read_bytes(),
+            f"workspace/{literal_solution.name}/pyproject.toml": literal_solution.joinpath("pyproject.toml").read_bytes(),
+            "workspace/shared/pyproject.toml": workspace.joinpath("shared", "pyproject.toml").read_bytes(),
+            "workspace/unrelated/pyproject.toml": workspace.joinpath("unrelated", "pyproject.toml").read_bytes(),
             "workspace/shared/source.py": b"VALUE = 1\n",
         }
         assert expected_files.items() <= exported_files.items()
-        assert f"workspace/{solution_name}/main.py" in exported_files
+        assert f"workspace/{literal_solution.name}/main.py" in exported_files
         assert "workspace/unrelated/private.txt" not in exported_files
         assert "workspace/Dockerfile" not in exported_files
         assert "workspace/.dockerignore" not in exported_files
-    finally:
-        # Remove only this test's resources, including names allocated by unsuccessful Docker commands.
-        try:
-            run_docker(docker, "container", "rm", "--force", container_name, check=False)
-        finally:
-            run_docker(docker, "image", "rm", "--force", image_tag, check=False)

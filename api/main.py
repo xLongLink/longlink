@@ -2,6 +2,7 @@ import asyncio
 import logging
 import contextlib
 from src import auth, gateway
+from http import HTTPStatus
 from uuid import UUID
 from fastapi import FastAPI, Request, Response
 from pathlib import Path
@@ -94,7 +95,7 @@ async def apply_response_policies(request: Request, call_next: Callable[[Request
         response.headers.setdefault("Cache-Control", "no-store")
 
     # Publish crawler instructions before JavaScript runs on missing frontend pages.
-    if response.status_code == 404 and response.headers.get("content-type", "").startswith("text/html"):
+    if response.status_code == HTTPStatus.NOT_FOUND and response.headers.get("content-type", "").startswith("text/html"):
         response.headers["X-Robots-Tag"] = "noindex"
 
     return response

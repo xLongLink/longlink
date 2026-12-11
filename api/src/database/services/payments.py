@@ -68,14 +68,16 @@ async def _lock_checkout_owner(session: AsyncSession, organization_id: UUID, use
     return organization
 
 
-async def checkout(session: AsyncSession, organization_id: UUID, user_id: UUID, connection: stripe.StripeClient) -> str:
-    """Create or reuse an owner-authorized, durable hosted card-registration attempt.
+async def _checkout_customer(
+    session: AsyncSession,
+    organization_id: UUID,
+    user_id: UUID,
+    connection: stripe.StripeClient,
+) -> Organization:
+    """Persist a missing Stripe customer and reauthorize after releasing ownership locks.
 
     Returns:
-        The hosted checkout URL, or the return URL if registration already completed.
-
-    Raises:
-        HTTPException: With status 409 for conflicting checkout or customer state, or 503 for a missing hosted URL.
+        The locked Organization with a durable Stripe customer reference.
 
     """
     # Serialize card registration with membership changes and deletion before contacting Stripe.
@@ -92,6 +94,20 @@ async def checkout(session: AsyncSession, organization_id: UUID, user_id: UUID, 
         organization.stripe_customer_id = customer.id
         await session.commit()
         organization = await _lock_checkout_owner(session, organization.id, user_id)
+    return organization
+
+
+async def checkout(session: AsyncSession, organization_id: UUID, user_id: UUID, connection: stripe.StripeClient) -> str:
+    """Create or reuse an owner-authorized, durable hosted card-registration attempt.
+
+    Returns:
+        The hosted checkout URL, or the return URL if registration already completed.
+
+    Raises:
+        HTTPException: With status 409 for conflicting checkout or customer state, or 503 for a missing hosted URL.
+
+    """
+    organization = await _checkout_customer(session, organization_id, user_id, connection)
 
     # Reuse open attempts and recover completed setup when a webhook was delayed.
     if organization.stripe_checkout_id is not None:

@@ -276,36 +276,10 @@ async def prepare(lease: Lease, organization: Organization, cluster: Api, databa
 
     # Keep provisioning failure separate from later capacity or storage failures.
     try:
-        await lease.check()
-
-        # New infrastructure needs provisioning before PostgreSQL initialization.
-        if organization.status != Status.running:
-            await database_resources.apply(
-                cluster,
-                organization_id,
-                organization.database_password,
-                database_storage_class,
-                storage_bytes=organization.database_storage_bytes,
-                cpu_millicores=organization.database_cpu_millicores,
-                ram_bytes=organization.database_ram_bytes,
-            )
-
-        await database_resources.wait_ready(cluster, organization_id)
-        async with database_resources.connection(organization, cluster) as database:
-            if organization.status != Status.running:
-                await lease.check()
-                await database.prepare_organization_database(organization_id)
-
-            # Verify the tenant connection immediately before publication.
-            await lease.check()
-            async with asyncio.timeout(10), database.connection(organization_id.hex) as sql:
-                await sql.execute(text("SELECT 1"))
-
-            # Publish readiness independently from confirmed allocation.
-            async with session_scope() as session:
-                current = await lease.lock_active(session)
-                current.database_state = DatabaseState.available
-                await session.commit()
+        async with _provision(lease, organization, cluster, database_storage_class), session_scope() as session:
+            current = await lease.lock_active(session)
+            current.database_state = DatabaseState.available
+            await session.commit()
 
     # Interrupted provisioning is retried without changing a replacement worker's state.
     except BaseException:
@@ -315,3 +289,38 @@ async def prepare(lease: Lease, organization: Organization, cluster: Api, databa
                 current.database_state = DatabaseState.failed
             await session.commit()
         raise
+
+
+@contextlib.asynccontextmanager
+async def _provision(
+    lease: Lease,
+    organization: Organization,
+    cluster: Api,
+    database_storage_class: str,
+) -> AsyncGenerator[None]:
+    """Provision and probe tenant SQL while retaining its connection through readiness publication.
+
+    Yields:
+        Control to the lease-fenced readiness publication after a successful SQL probe.
+
+    """
+    await lease.check()
+    if organization.status != Status.running:
+        await database_resources.apply(
+            cluster,
+            organization.id,
+            organization.database_password,
+            database_storage_class,
+            storage_bytes=organization.database_storage_bytes,
+            cpu_millicores=organization.database_cpu_millicores,
+            ram_bytes=organization.database_ram_bytes,
+        )
+    await database_resources.wait_ready(cluster, organization.id)
+    async with database_resources.connection(organization, cluster) as database:
+        if organization.status != Status.running:
+            await lease.check()
+            await database.prepare_organization_database(organization.id)
+        await lease.check()
+        async with asyncio.timeout(10), database.connection(organization.id.hex) as sql:
+            await sql.execute(text("SELECT 1"))
+        yield

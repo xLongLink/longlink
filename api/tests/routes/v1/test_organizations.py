@@ -1,5 +1,6 @@
 import pytest
 import aiosmtplib
+import pytest_asyncio
 from kr8s import NotFoundError
 from main import app
 from uuid import UUID, uuid4
@@ -20,7 +21,7 @@ from tests.conftest import database_api
 from collections.abc import AsyncGenerator
 from src.models.tags import TagKind
 from src.models.roles import OrganizationRoles
-from sqlalchemy.engine import Connection
+from sqlalchemy.engine import URL, Connection
 from botocore.exceptions import ClientError, BotoCoreError
 from src.models.statuses import Status
 from src.database.session import session_scope
@@ -931,32 +932,19 @@ async def test_other_organization_user_cannot_delete_solution(
     await assert_no_new_operations(previous_operations)
 
 
-@pytest.mark.parametrize(
-    # Usage measurement failures return a stable unavailable response.
-    ("usage", "expected_status", "expected_usage"),
-    [
-        # Usage responses distinguish successful measurement from unavailable storage.
-        pytest.param(4096, 200, 4096, id="available"),
-        pytest.param(ClientError({"Error": {"Code": "InternalError"}}, "ListObjectsV2"), 503, None, id="backend-unavailable"),
-        pytest.param(TimeoutError(), 503, None, id="timeout"),
-        # Provider SDK failures are unavailable measurements, not zero usage.
-        pytest.param(BotoCoreError(), 503, None, id="botocore-error"),
-    ],
-)
-async def test_organization_storage_usage_returns_usage_or_unavailable(
-    *,
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+@pytest_asyncio.fixture
+async def measured_storage_organization(
     monkeypatch: pytest.MonkeyPatch,
     users: tuple[User, User, User],
     usage: int | Exception,
-    expected_status: int,
-    expected_usage: int | None,
-) -> None:
-    """Return storage usage or translate a backend failure."""
-    # Arrange
-    owner = users[0]
-    client = clients[0]
-    organization = await create_organization(owner)
+) -> Organization:
+    """Bind controlled storage measurement to a real Organization bucket.
+
+    Returns:
+        The Organization measured at the external storage boundary.
+
+    """
+    organization = await create_organization(users[0])
 
     async def storage_usage(_self: s3.S3, bucket: str) -> int:
         """Return usage or raise the configured storage backend failure.
@@ -972,9 +960,33 @@ async def test_organization_storage_usage_returns_usage_or_unavailable(
         return usage
 
     monkeypatch.setattr(s3.S3, "usage", storage_usage)
+    return organization
+
+
+@pytest.mark.parametrize(
+    # Usage measurement failures return a stable unavailable response.
+    ("usage", "expected_status", "expected_usage"),
+    [
+        # Usage responses distinguish successful measurement from unavailable storage.
+        pytest.param(4096, 200, 4096, id="available"),
+        pytest.param(ClientError({"Error": {"Code": "InternalError"}}, "ListObjectsV2"), 503, None, id="backend-unavailable"),
+        pytest.param(TimeoutError(), 503, None, id="timeout"),
+        # Provider SDK failures are unavailable measurements, not zero usage.
+        pytest.param(BotoCoreError(), 503, None, id="botocore-error"),
+    ],
+)
+async def test_organization_storage_usage_returns_usage_or_unavailable(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    measured_storage_organization: Organization,
+    expected_status: int,
+    expected_usage: int | None,
+) -> None:
+    """Return storage usage or translate a backend failure."""
+    # Arrange
+    organization = measured_storage_organization
 
     # Act
-    response = await client.get(f"/api/v1/organizations/{organization.id}/storage")
+    response = await clients[0].get(f"/api/v1/organizations/{organization.id}/storage")
 
     # Assert
     assert response.status_code == expected_status
@@ -1093,7 +1105,14 @@ async def test_organization_database_usage_measures_after_commit_and_releases_tu
         session = object_session(target)
         assert session is not None
         assert not session.in_transaction()
-        database = postgres.Postgres(host="localhost", port=5432, username="postgres", password=target.database_password)
+        url = URL.create(
+            "postgresql+psycopg",
+            host="localhost",
+            port=5432,
+            username="postgres",
+            password=target.database_password,
+        )
+        database = postgres.Postgres(url)
         try:
             yield database
         finally:

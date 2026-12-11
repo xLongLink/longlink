@@ -29,7 +29,7 @@ dev = [
 preview = true
 select = ["ALL"]
 ignore = [
-    # Keep concise docstrings without module boilerplate or repeated type information.
+    # Intentional: no per-file copyright notices or module/package docstrings.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
     "fast-api-redundant-response-model",
     # Prefer readable literals.

@@ -60,6 +60,33 @@ def _initialize_repository(target: Path, git: str) -> None:
         repository.check_returncode()
 
 
+def _scaffolds(target: Path, ci_provider: Provider | None) -> list[tuple[Path, Callable[[str, list[str]], set[str]] | None]]:
+    """Plan scaffolds and reject destination conflicts before any writes.
+
+    Returns
+    -------
+    list[tuple[Path, Callable[[str, list[str]], set[str]] | None]]
+        Source directories and their copy exclusions.
+
+    Raises
+    ------
+    errors.Error
+        The destination is not a directory or conflicts with a scaffold.
+
+    """
+    project_scaffold = ROOT / ".static" / "new"
+    scaffolds = [(project_scaffold, shutil.ignore_patterns("__pycache__", ".pytest_cache", ".ruff_cache", ".venv"))]
+    if ci_provider == Provider.GITHUB:
+        scaffolds.append((ROOT / ".static" / "ci" / "github", None))
+    if target.is_symlink() or (target.exists() and not target.is_dir()):
+        msg = f"Target is not a directory: {target}"
+        raise errors.Error(msg)
+    if target.exists():
+        for scaffold, ignore in scaffolds:
+            _validate_scaffold(scaffold, target, ignore)
+    return scaffolds
+
+
 def init_command(
     *,
     folder: str | None = None,
@@ -96,19 +123,7 @@ def init_command(
         msg = f"Invalid project name: {project_name}"
         raise errors.Error(msg)
 
-    # Select every scaffold before checking or copying any destination files.
-    project_scaffold = ROOT / ".static" / "new"
-    scaffolds = [(project_scaffold, shutil.ignore_patterns("__pycache__", ".pytest_cache", ".ruff_cache", ".venv"))]
-    if ci_provider == Provider.GITHUB:
-        scaffolds.append((ROOT / ".static" / "ci" / "github", None))
-
-    # Reject conflicts across the complete scaffold plan before creating project files.
-    if target.is_symlink() or (target.exists() and not target.is_dir()):
-        msg = f"Target is not a directory: {target}"
-        raise errors.Error(msg)
-    if target.exists():
-        for scaffold, ignore in scaffolds:
-            _validate_scaffold(scaffold, target, ignore)
+    scaffolds = _scaffolds(target, ci_provider)
 
     # Establish Git readiness before writing any scaffold files.
     if ci_provider == Provider.GITHUB:

@@ -11,16 +11,17 @@ from longlink import LegalForm, PlatformModel
 from sqlmodel import col
 from factories import create_compute
 from src.utils import urls
+from dataclasses import dataclass
 from src.database import session
 from unittest.mock import AsyncMock
 from alembic.config import Config
 from alembic.script import ScriptDirectory
 from tests.conftest import database_api
-from collections.abc import Iterator
+from collections.abc import Iterator, AsyncIterator
 from src.environments import env
 from sqlalchemy.engine import URL
 from sqlmodel.sql.sqltypes import UTCDateTime
-from sqlalchemy.ext.asyncio import create_async_engine
+from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
 from src.database.models.registries import RegistryConnection
@@ -69,15 +70,35 @@ def test_migrations_execute_and_match_current_metadata(monkeypatch: pytest.Monke
     command.check(config)
 
 
-async def test_company_creation_preserves_schema_and_values(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
-    """Round-trip company values through the migrated schema and recreate the directory."""
-    # Arrange
+@pytest.fixture
+async def company_database(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> AsyncIterator[tuple[Config, AsyncEngine]]:
+    """Create the company directory through migrations and own its engine.
+
+    Yields:
+        The migration configuration and isolated database engine.
+
+    """
     monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
     config = Config(str(Path(__file__).parents[2] / "alembic.ini"))
     await asyncio.to_thread(command.upgrade, config, "20261124_0022")
-    current = PlatformModel.metadata.tables["companies"]
-    image = bytes.fromhex("52494646220000005745425056503820160000003001009d012a010001000ec0fe25a400037000000000")
-    profile = {
+    database = urls.database(migration_urls)
+    engine = create_async_engine(database.url, connect_args=database.connect_args, poolclass=sqlalchemy.NullPool)
+    try:
+        await asyncio.to_thread(command.upgrade, config, "head")
+        yield config, engine
+    finally:
+        await engine.dispose()
+
+
+@pytest.fixture
+def company_profile() -> dict[str, object]:
+    """Supply company values that must survive persistence and directory recreation.
+
+    Returns:
+        A complete company profile, including binary and structured values.
+
+    """
+    return {
         "id": UUID("00000000-0000-4000-8000-000000000002"),
         "uid": "CHE123456789",
         "name": "Retained company",
@@ -92,93 +113,118 @@ async def test_company_creation_preserves_schema_and_values(monkeypatch: pytest.
         "legal_form": None,
         "description": "Retained description",
         "locations": [{"kind": "office", "address": "Bundesplatz 1, 3011 Bern"}],
-        "logo": image,
+        "logo": bytes.fromhex("52494646220000005745425056503820160000003001009d012a010001000ec0fe25a400037000000000"),
     }
-    database = urls.database(migration_urls)
-    engine = create_async_engine(database.url, connect_args=database.connect_args, poolclass=sqlalchemy.NullPool)
 
-    try:
-        # Act
-        await asyncio.to_thread(command.upgrade, config, "head")
-        async with engine.begin() as connection:
-            await connection.execute(current.insert().values(**profile))
-            await connection.execute(
-                current.insert().values(
-                    id=UUID("00000000-0000-4000-8000-000000000003"),
-                    uid="CHE987654321",
-                    name="Retained second company",
-                    slug="x" * 255,
-                    locations=[],
-                ),
-            )
 
-        # Assert
-        async with engine.begin() as connection:
-            result = await connection.execute(current.select().where(current.c.id == profile["id"]))
-            retained = result.mappings().one()
-            for name, value in profile.items():
-                assert retained[name] == value
-            assert retained["source"] is None
-            columns = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_columns("companies"))
-            name = next(column for column in columns if column["name"] == "name")
-            assert isinstance(name["type"], sqlalchemy.String)
-            assert name["type"].length == 255
-            assert not any(column["name"] in {"logo_type", "has_logo"} for column in columns)
-            source = next(column for column in columns if column["name"] == "source")
-            assert source["nullable"]
-            assert isinstance(source["type"], sqlalchemy.String)
-            assert source["type"].length == 100
-            indexes = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_indexes("companies"))
-            assert any(index["name"] == "ix_companies_source" and index["column_names"] == ["source"] for index in indexes)
-            await connection.execute(
-                current.update().where(current.c.id == profile["id"]).values(source="ch", legal_form=LegalForm.CORPORATION),
-            )
-            result = await connection.execute(current.select().where(current.c.id == profile["id"]))
-            updated = result.mappings().one()
-            assert updated["source"] == "ch"
-            assert updated["legal_form"] is LegalForm.CORPORATION
+async def test_company_creation_preserves_values(
+    company_database: tuple[Config, AsyncEngine],
+    company_profile: dict[str, object],
+) -> None:
+    """Round-trip full profiles, long slugs, source updates, and legal-form values."""
+    # Arrange
+    _, engine = company_database
+    current = PlatformModel.metadata.tables["companies"]
 
-        # Store enum values as ordinary strings without reference tables or foreign keys.
-        async with engine.connect() as connection:
-            assert await connection.scalar(sqlalchemy.text("SELECT legal_form FROM companies WHERE ehra = '123'")) == "0106"
-            assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("legal_forms"))
-            assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("municipalities"))
-            columns = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_columns("companies"))
-            code = next(column for column in columns if column["name"] == "legal_form")
-            assert isinstance(code["type"], sqlalchemy.String)
-            assert code["type"].length == 4
-            assert not any(column["name"] in {"legal_seat", "legal_seat_id", "legal_form_code", "registry_url"} for column in columns)
-            foreign_keys = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_foreign_keys("companies"))
-            assert not foreign_keys
+    # Act
+    async with engine.begin() as connection:
+        await connection.execute(current.insert().values(**company_profile))
+        await connection.execute(
+            current.insert().values(
+                id=UUID("00000000-0000-4000-8000-000000000003"),
+                uid="CHE987654321",
+                name="Retained second company",
+                slug="x" * 255,
+                locations=[],
+            ),
+        )
 
-        await asyncio.to_thread(command.check, config)
+    # Assert
+    async with engine.begin() as connection:
+        result = await connection.execute(current.select().where(current.c.id == company_profile["id"]))
+        retained = result.mappings().one()
+        for name, value in company_profile.items():
+            assert retained[name] == value
+        assert retained["source"] is None
+        await connection.execute(
+            current.update().where(current.c.id == company_profile["id"]).values(source="ch", legal_form=LegalForm.CORPORATION),
+        )
+        result = await connection.execute(current.select().where(current.c.id == company_profile["id"]))
+        updated = result.mappings().one()
+        assert updated["source"] == "ch"
+        assert updated["legal_form"] is LegalForm.CORPORATION
+    async with engine.connect() as connection:
+        assert await connection.scalar(sqlalchemy.text("SELECT legal_form FROM companies WHERE ehra = '123'")) == "0106"
 
-        # Act
-        await asyncio.to_thread(command.downgrade, config, "20261124_0022")
+
+async def test_company_creation_matches_schema_contract(company_database: tuple[Config, AsyncEngine]) -> None:
+    """Keep bounded strings, the source index, and standalone legal-form codes."""
+    # Arrange
+    config, engine = company_database
+
+    # Act
+    async with engine.connect() as connection:
+        columns = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_columns("companies"))
+        indexes = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_indexes("companies"))
+        foreign_keys = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_foreign_keys("companies"))
 
         # Assert
-        async with engine.connect() as connection:
-            assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("companies"))
-            assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("legal_forms"))
-            assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("municipalities"))
+        name = next(column for column in columns if column["name"] == "name")
+        assert isinstance(name["type"], sqlalchemy.String)
+        assert name["type"].length == 255
+        source = next(column for column in columns if column["name"] == "source")
+        assert source["nullable"]
+        assert isinstance(source["type"], sqlalchemy.String)
+        assert source["type"].length == 100
+        assert any(index["name"] == "ix_companies_source" and index["column_names"] == ["source"] for index in indexes)
+        code = next(column for column in columns if column["name"] == "legal_form")
+        assert isinstance(code["type"], sqlalchemy.String)
+        assert code["type"].length == 4
+        assert not any(
+            column["name"] in {"logo_type", "has_logo", "legal_seat", "legal_seat_id", "legal_form_code", "registry_url"}
+            for column in columns
+        )
+        assert not foreign_keys
+        assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("legal_forms"))
+        assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("municipalities"))
+    await asyncio.to_thread(command.check, config)
 
-        # Act
-        await asyncio.to_thread(command.upgrade, config, "head")
 
-        # Assert
-        await asyncio.to_thread(command.check, config)
-        async with engine.connect() as connection:
-            count = await connection.scalar(sqlalchemy.select(sqlalchemy.func.count()).select_from(current))
-            assert count == 0
-        async with engine.begin() as connection:
-            await connection.execute(current.insert().values(**profile))
-            result = await connection.execute(current.select())
-            recreated = result.mappings().one()
-            for name, value in profile.items():
-                assert recreated[name] == value
-            assert recreated["source"] is None
-    finally:
-        await engine.dispose()
+async def test_company_directory_can_be_downgraded_and_recreated(
+    company_database: tuple[Config, AsyncEngine],
+    company_profile: dict[str, object],
+) -> None:
+    """Remove a populated directory on rollback and recreate a usable empty schema."""
+    # Arrange
+    config, engine = company_database
+    current = PlatformModel.metadata.tables["companies"]
+    async with engine.begin() as connection:
+        await connection.execute(current.insert().values(**company_profile))
+
+    # Act
+    await asyncio.to_thread(command.downgrade, config, "20261124_0022")
+
+    # Assert
+    async with engine.connect() as connection:
+        assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("companies"))
+        assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("legal_forms"))
+        assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("municipalities"))
+
+    # Act
+    await asyncio.to_thread(command.upgrade, config, "head")
+
+    # Assert
+    await asyncio.to_thread(command.check, config)
+    async with engine.connect() as connection:
+        count = await connection.scalar(sqlalchemy.select(sqlalchemy.func.count()).select_from(current))
+        assert count == 0
+    async with engine.begin() as connection:
+        await connection.execute(current.insert().values(**company_profile))
+        result = await connection.execute(current.select())
+        recreated = result.mappings().one()
+        for name, value in company_profile.items():
+            assert recreated[name] == value
+        assert recreated["source"] is None
 
 
 async def test_hibernation_grants_existing_organizations_fresh_grace(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
@@ -271,94 +317,134 @@ async def test_hibernation_grants_existing_organizations_fresh_grace(monkeypatch
         await engine.dispose()
 
 
-@pytest.mark.integration
-async def test_mysql_organization_deletion_removes_registry_backed_revisions(monkeypatch: pytest.MonkeyPatch, mysql_url: URL) -> None:
-    """Delete retained releases on migrated MySQL without touching another tenant."""
-    # Arrange the actual migrated schema and bind every application session to it.
+@pytest.fixture
+async def _mysql_migration_session(monkeypatch: pytest.MonkeyPatch, mysql_url: URL) -> AsyncIterator[None]:
+    """Own application sessions bound to the real migrated MySQL database.
+
+    Yields:
+        Control while production sessions use the isolated migrated database.
+
+    """
     migration_url = mysql_url.set(drivername="mysql+aiomysql", query={"ssl-mode": "DISABLED"}).render_as_string(hide_password=False)
     monkeypatch.setattr(env, "DATABASE_URL", migration_url)
     config = Config(str(Path(__file__).parents[2] / "alembic.ini"))
-    await asyncio.to_thread(command.upgrade, config, "head")
-    database = urls.database(migration_url)
-    engine = create_async_engine(
-        database.url,
-        connect_args=database.connect_args,
-        poolclass=sqlalchemy.NullPool,
-        isolation_level="READ COMMITTED",
-    )
     await session.dispose_engine()
-    monkeypatch.setattr(session, "create_async_engine", lambda *_args, **_kwargs: engine)
-    session.get_session()
+    try:
+        await asyncio.to_thread(command.upgrade, config, "head")
+        session.get_session()
+        yield
+    finally:
+        await session.dispose_engine()
+
+
+@dataclass
+class RegistryDeletionScenario:
+    """Identify both tenants and their persisted release graph."""
+
+    compute: ComputeRegistry
+    removed: Organization
+    sibling: Organization
+    sibling_registry: RegistryConnection
+    active_solution: Solution
+    deleted_solution: Solution
+    sibling_solution: Solution
+    sibling_revisions: list[Revision]
+
+
+@pytest.fixture
+async def registry_deletion_scenario(_mysql_migration_session: None) -> RegistryDeletionScenario:
+    """Seed active and deleted releases with registry references for two tenants.
+
+    Returns:
+        Committed records whose survival or deletion the test observes.
+
+    """
+    compute = await create_compute()
+    removed = Organization(name="Removed tenant", compute_id=compute.id, deleted_at=datetime.now(UTC))
+    sibling = Organization(name="Retained tenant", compute_id=compute.id)
+    removed_registry = RegistryConnection(organization_id=removed.id, username="removed", credential=secrets.token_urlsafe(32))
+    sibling_registry = RegistryConnection(organization_id=sibling.id, username="retained", credential=secrets.token_urlsafe(32))
+    active_solution = Solution(organization_id=removed.id, name="Active release", secrets={})
+    deleted_solution = Solution(organization_id=removed.id, name="Retained tombstone", secrets={}, deleted_at=datetime.now(UTC))
+    sibling_solution = Solution(organization_id=sibling.id, name="Sibling release", secrets={})
+    sibling_revisions: list[Revision] = []
+    async with session.session_scope() as connection:
+        connection.add_all([removed, sibling])
+        await connection.flush()
+        connection.add_all([removed_registry, sibling_registry, active_solution, deleted_solution, sibling_solution])
+        await connection.flush()
+        for solution, registry in (
+            (active_solution, removed_registry),
+            (deleted_solution, removed_registry),
+            (sibling_solution, sibling_registry),
+        ):
+            revisions = [
+                Revision(
+                    solution_id=solution.id,
+                    registry_connection_id=registry.id,
+                    image=f"ghcr.io/example/app@sha256:{index:064x}",
+                    envs={},
+                )
+                for index in range(3)
+            ]
+            connection.add_all(revisions)
+            await connection.flush()
+            solution.desired_revision_id = revisions[2].id
+            solution.deployed_revision_id = revisions[1].id
+            if solution.id == sibling_solution.id:
+                sibling_revisions = revisions
+        await connection.commit()
+    return RegistryDeletionScenario(
+        compute=compute,
+        removed=removed,
+        sibling=sibling,
+        sibling_registry=sibling_registry,
+        active_solution=active_solution,
+        deleted_solution=deleted_solution,
+        sibling_solution=sibling_solution,
+        sibling_revisions=sibling_revisions,
+    )
+
+
+@pytest.mark.integration
+async def test_mysql_organization_deletion_removes_registry_backed_revisions(
+    monkeypatch: pytest.MonkeyPatch,
+    registry_deletion_scenario: RegistryDeletionScenario,
+) -> None:
+    """Delete retained releases on migrated MySQL without touching another tenant."""
+    # Arrange
+    scenario = registry_deletion_scenario
     namespace_cleanup = AsyncMock()
     storage_cleanup = AsyncMock()
     monkeypatch.setattr(src.operations.organizations.client, "api", database_api)
     monkeypatch.setattr(src.operations.organizations.utils, "delete_namespace", namespace_cleanup)
     monkeypatch.setattr(src.operations.organizations.Storage, "delete", storage_cleanup)
 
-    try:
-        compute = await create_compute()
-        removed = Organization(name="Removed tenant", compute_id=compute.id, deleted_at=datetime.now(UTC))
-        sibling = Organization(name="Retained tenant", compute_id=compute.id)
-        removed_registry = RegistryConnection(organization_id=removed.id, username="removed", credential=secrets.token_urlsafe(32))
-        sibling_registry = RegistryConnection(organization_id=sibling.id, username="retained", credential=secrets.token_urlsafe(32))
-        active_solution = Solution(organization_id=removed.id, name="Active release", secrets={})
-        deleted_solution = Solution(organization_id=removed.id, name="Retained tombstone", secrets={}, deleted_at=datetime.now(UTC))
-        sibling_solution = Solution(organization_id=sibling.id, name="Sibling release", secrets={})
-        sibling_revisions: list[Revision] = []
-        async with session.session_scope() as connection:
-            connection.add_all([removed, sibling])
-            await connection.flush()
-            connection.add_all([removed_registry, sibling_registry, active_solution, deleted_solution, sibling_solution])
-            await connection.flush()
-            for solution, registry in (
-                (active_solution, removed_registry),
-                (deleted_solution, removed_registry),
-                (sibling_solution, sibling_registry),
-            ):
-                revisions = [
-                    Revision(
-                        solution_id=solution.id,
-                        registry_connection_id=registry.id,
-                        image=f"ghcr.io/example/app@sha256:{index:064x}",
-                        envs={},
-                    )
-                    for index in range(3)
-                ]
-                connection.add_all(revisions)
-                await connection.flush()
-                solution.desired_revision_id = revisions[2].id
-                solution.deployed_revision_id = revisions[1].id
-                if solution.id == sibling_solution.id:
-                    sibling_revisions = revisions
-            await connection.commit()
+    # Act through the real deletion lease, cleanup workflow, and final transaction.
+    await src.operations.organizations.delete(scenario.removed.id)
 
-        # Act through the real deletion lease, cleanup workflow, and final transaction.
-        await src.operations.organizations.delete(removed.id)
-
-        # Assert only the sibling's releases, credentials, and pointers survive.
-        async with session.session_scope() as connection:
-            result = await connection.scalars(sqlalchemy.select(col(Organization.id)))
-            assert set(result) == {sibling.id}
-            result = await connection.scalars(sqlalchemy.select(col(Solution.id)))
-            assert set(result) == {sibling_solution.id}
-            result = await connection.scalars(sqlalchemy.select(col(RegistryConnection.id)))
-            assert set(result) == {sibling_registry.id}
-            result = await connection.scalars(sqlalchemy.select(col(Revision.id)))
-            assert set(result) == {revision.id for revision in sibling_revisions}
-            retained = await connection.get(Solution, sibling_solution.id)
-            assert retained is not None
-            assert retained.desired_revision_id == sibling_revisions[2].id
-            assert retained.deployed_revision_id == sibling_revisions[1].id
-            assert await connection.get(OrganizationActivity, removed.id) is None
-            assert await connection.get(ComputeRegistry, compute.id) is not None
-        assert namespace_cleanup.await_count == 2
-        storage_cleanup.assert_awaited_once()
-        assert storage_cleanup.await_args is not None
-        organization_id, solution_ids = storage_cleanup.await_args.args
-        assert organization_id == removed.id
-        assert set(solution_ids) == {active_solution.id, deleted_solution.id}
-    finally:
-        await session.dispose_engine()
+    # Assert only the sibling's releases, credentials, and pointers survive.
+    async with session.session_scope() as connection:
+        result = await connection.scalars(sqlalchemy.select(col(Organization.id)))
+        assert set(result) == {scenario.sibling.id}
+        result = await connection.scalars(sqlalchemy.select(col(Solution.id)))
+        assert set(result) == {scenario.sibling_solution.id}
+        result = await connection.scalars(sqlalchemy.select(col(RegistryConnection.id)))
+        assert set(result) == {scenario.sibling_registry.id}
+        result = await connection.scalars(sqlalchemy.select(col(Revision.id)))
+        assert set(result) == {revision.id for revision in scenario.sibling_revisions}
+        retained = await connection.get(Solution, scenario.sibling_solution.id)
+        assert retained is not None
+        assert retained.desired_revision_id == scenario.sibling_revisions[2].id
+        assert retained.deployed_revision_id == scenario.sibling_revisions[1].id
+        assert await connection.get(OrganizationActivity, scenario.removed.id) is None
+        assert await connection.get(ComputeRegistry, scenario.compute.id) is not None
+    assert namespace_cleanup.await_count == 2
+    storage_cleanup.assert_awaited_once()
+    assert storage_cleanup.await_args is not None
+    organization_id, solution_ids = storage_cleanup.await_args.args
+    assert organization_id == scenario.removed.id
+    assert set(solution_ids) == {scenario.active_solution.id, scenario.deleted_solution.id}
 
 
 async def test_invoice_timestamp_cleanup_preserves_billing_snapshots(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:

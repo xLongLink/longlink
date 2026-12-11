@@ -25,37 +25,19 @@ class Postgres:
     Runtime roles can access only their own Solution schema.
     """
 
-    def __init__(
-        self,
-        host: str,
-        port: int,
-        username: str,
-        password: str,
-        certificate: str | None = None,
-        *,
-        # Tunnels can override the socket address without changing TLS identity.
-        hostaddr: str | None = None,
-    ) -> None:
+    def __init__(self, url: URL, certificate: str | None = None) -> None:
         """Configure organization SQL provisioning.
 
         Args:
-            host: PostgreSQL host.
-            port: PostgreSQL port.
-            username: PostgreSQL username.
-            password: PostgreSQL password.
+            url: Structured PostgreSQL credentials, TLS hostname, and optional tunnel hostaddr.
             certificate: PEM CA certificate; when supplied, require certificate and hostname verification.
-            hostaddr: Optional transport IP; host remains the PostgreSQL TLS identity.
 
         """
         # Configure the immutable cluster URL without acquiring certificate files or connections.
         query = {"sslmode": "verify-full" if certificate is not None else "disable", "options": "-c timezone=UTC"}
 
-        # A tunnel changes only the transport address, preserving hostname verification.
-        if hostaddr is not None:
-            query["hostaddr"] = hostaddr
-
         # Keep connection details inside the adapter and credentials structured.
-        self._url = URL.create("postgresql+psycopg", username=username, password=password, host=host, port=port, query=query)
+        self._url = url.update_query_dict(query)
         self._certificate = certificate
 
     @contextlib.asynccontextmanager

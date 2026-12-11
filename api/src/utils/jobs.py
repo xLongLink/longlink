@@ -60,6 +60,27 @@ async def _finish_transition(transition: Callable[[AsyncSession, Operation], Awa
     return task.result()
 
 
+async def _dispatch(operation: Operation) -> None:
+    """Run the handler selected by a claimed operation.
+
+    Raises:
+        ValueError: If the operation kind has no handler.
+
+    """
+    match operation.kind:
+        case OperationKind.solution_deploy:
+            await solutions.deploy(operation.target_id)
+        case OperationKind.solution_delete:
+            await solutions.delete(operation.target_id)
+        case OperationKind.organization_create:
+            await organizations.reconcile(operation)
+        case OperationKind.organization_delete:
+            await organizations.delete(operation.target_id)
+        case _:
+            msg = f"Unsupported operation kind: {operation.kind}"
+            raise ValueError(msg)
+
+
 async def execute(operation: Operation) -> None:
     """Execute one claimed operation and persist the outcome that releases its lock.
 
@@ -79,17 +100,7 @@ async def execute(operation: Operation) -> None:
     # Bound one complete handler execution under its worker lease.
     try:
         async with asyncio.timeout(OPERATION_TIMEOUT_SECONDS):
-            match operation.kind:
-                case OperationKind.solution_deploy:
-                    await solutions.deploy(operation.target_id)
-                case OperationKind.solution_delete:
-                    await solutions.delete(operation.target_id)
-                case OperationKind.organization_create:
-                    await organizations.reconcile(operation)
-                case OperationKind.organization_delete:
-                    await organizations.delete(operation.target_id)
-                case _:
-                    reason = f"ValueError: Unsupported operation kind: {operation.kind}"
+            await _dispatch(operation)
 
     # Graceful shutdown leaves interrupted work available for the next scheduler.
     except asyncio.CancelledError:
@@ -120,28 +131,27 @@ async def execute(operation: Operation) -> None:
         raise RuntimeError(msg)
 
 
+async def _run_next_operation() -> None:
+    """Claim and commit one worker lease before dispatching outside its transaction."""
+    async with session_scope() as session:
+        operation = await operations.claim(session)
+        await session.commit()
+    if operation is None:
+        await asyncio.sleep(1)
+        return
+    await execute(operation)
+
+
 async def run_operation_scheduler() -> None:
     """Run this replica's serial Operation worker while polling through scheduler failures."""
     # Keep polling after transient failures so the worker remains available.
     while True:
         try:
-            # Publish the lease before dispatching work outside the transaction.
-            async with session_scope() as session:
-                operation = await operations.claim(session)
-                await session.commit()
-
-            # Sleep briefly when the queue has no claimable work.
-            if operation is None:
-                await asyncio.sleep(1)
-                continue
-
-            # Execute and release one claimed operation before locking more work.
-            await execute(operation)
+            await _run_next_operation()
 
         # Startup retries transient database failures without terminating the API.
         except Exception as exc:
             logger.warning("Operation scheduler failed (%s); retrying", type(exc).__name__)
-            # Back off before retrying administrator initialization.
             await asyncio.sleep(1)
 
 

@@ -296,20 +296,14 @@ COMPUTE_VERIFICATION_CASES = [
 ]
 
 
-@pytest.mark.parametrize(("verification_boundary", "error", "status_code", "detail"), COMPUTE_VERIFICATION_CASES)
-@pytest.mark.usefixtures("compute_runtime")
-async def test_compute_registry_creation_rejects_failed_inline_verification(
-    *,
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+@pytest.fixture
+def failed_compute_verification(
     monkeypatch: pytest.MonkeyPatch,
     verification_boundary: str,
     error: Exception | None,
-    status_code: int,
-    detail: str,
 ) -> None:
-    """Translate inline verification failures without persistence or queued work."""
+    """Fail or stall the selected external Compute verification boundary."""
 
-    # Arrange
     async def failed_verification(*_args: object, **_kwargs: object) -> None:
         """Report inline verification failure."""
         if error is not None:
@@ -320,6 +314,17 @@ async def test_compute_registry_creation_rejects_failed_inline_verification(
         await discovery.wait()
 
     monkeypatch.setattr(f"src.kubernetes.{verification_boundary}", failed_verification)
+
+
+@pytest.mark.parametrize(("verification_boundary", "error", "status_code", "detail"), COMPUTE_VERIFICATION_CASES)
+@pytest.mark.usefixtures("compute_runtime", "failed_compute_verification")
+async def test_compute_registry_creation_rejects_failed_inline_verification(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    status_code: int,
+    detail: str,
+) -> None:
+    """Translate inline verification failures without persistence or queued work."""
+    # Arrange
     name = "Unready Compute"
     payload = {
         "name": name,
