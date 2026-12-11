@@ -1,9 +1,9 @@
 import pytest
 import asyncio
 from uuid import UUID, uuid4
-from conftest import kubernetes_client
 from src.utils import templates
 from src.kubernetes import solutions
+from tests.conftest import kubernetes_client
 from collections.abc import AsyncIterator
 from importlib.resources import files
 

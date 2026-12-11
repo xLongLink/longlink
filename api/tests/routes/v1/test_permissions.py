@@ -3,10 +3,10 @@ import pytest_asyncio
 from uuid import uuid4
 from httpx2 import AsyncClient
 from fastapi import HTTPException
-from conftest import create_client
 from datetime import UTC, datetime
 from pydantic import ValidationError
 from factories import add_member, create_solution, create_organization
+from tests.conftest import create_client
 from src.models.roles import OrganizationRoles
 from longlink.permissions import Catalog
 from src.database.session import session_scope

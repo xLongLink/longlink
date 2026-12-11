@@ -1,8 +1,8 @@
 import pytest
 from uuid import UUID
-from conftest import kubernetes_client
 from src.kubernetes import utils as kubernetes_utils
 from src.kubernetes import organizations
+from tests.conftest import kubernetes_client
 from collections.abc import AsyncGenerator
 
 pytestmark = pytest.mark.usefixtures("no_live_pods")

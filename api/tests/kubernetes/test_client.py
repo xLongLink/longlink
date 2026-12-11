@@ -104,7 +104,8 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
     class Session:
         """Record asynchronous HTTP session closure."""
 
-        async def aclose(self) -> None:
+        @staticmethod
+        async def aclose() -> None:
             """Record one session closure."""
             # Record closure after dependent tunnels have finished cleanup.
             closed.append("http")
@@ -125,8 +126,9 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
         async def refresh(self) -> None:
             """Accept the database Service refresh."""
 
+        @staticmethod
         @asynccontextmanager
-        async def portforward(self, _port: int, **_kwargs: object) -> AsyncGenerator[int]:
+        async def portforward(_port: int, **_kwargs: object) -> AsyncGenerator[int]:
             """Record tunnel cleanup before lifespan transport disposal.
 
             Yields:

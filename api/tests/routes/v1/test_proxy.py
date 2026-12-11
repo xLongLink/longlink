@@ -6,7 +6,6 @@ from uuid import UUID
 from types import SimpleNamespace
 from httpx2 import AsyncClient
 from fastapi import Request
-from conftest import UNTRUSTED_ORIGINS, assert_origin_rejected, untrusted_origin_headers
 from datetime import UTC, datetime, timedelta
 from longlink import identity
 from pydantic import ValidationError
@@ -14,6 +13,7 @@ from factories import create_compute, create_solution, create_organization
 from contextlib import AsyncExitStack, asynccontextmanager
 from kr8s.asyncio import Api
 from src.routes.v1 import proxy as proxy_routes
+from tests.conftest import UNTRUSTED_ORIGINS, assert_origin_rejected, untrusted_origin_headers
 from collections.abc import Callable, Sequence, Awaitable, AsyncIterator, AsyncGenerator
 from src.models.roles import OrganizationRoles
 from src.models.statuses import Status
@@ -734,7 +734,8 @@ async def test_solution_proxy_propagates_timed_out_response_stream(
             # This chunk must not be delivered after streaming cancellation.
             yield b"late"
 
-        async def aclose(self) -> None:
+        @staticmethod
+        async def aclose() -> None:
             """Record gateway resource cleanup."""
             # Observe the real response's close lifecycle.
             nonlocal close_count
@@ -1371,7 +1372,8 @@ async def test_gateway_response_closes_client_when_response_close_fails(
             """Supply the successful gateway response contract."""
             super().__init__(200, headers={"content-type": "text/plain"})
 
-        async def aclose(self) -> None:
+        @staticmethod
+        async def aclose() -> None:
             """Fail response cleanup.
 
             Raises:
@@ -1392,7 +1394,8 @@ async def test_gateway_response_closes_client_when_response_close_fails(
 
         closed = request_scope.closed
 
-        async def send(self, _request: httpx2.Request, **_kwargs: object) -> httpx2.Response:
+        @staticmethod
+        async def send(_request: httpx2.Request, **_kwargs: object) -> httpx2.Response:
             """Return the upstream response.
 
             Returns:
@@ -1426,7 +1429,8 @@ async def test_gateway_request_closes_client_when_send_is_cancelled(
 
         closed = request_scope.closed
 
-        async def send(self, _request: httpx2.Request, **_kwargs: object) -> httpx2.Response:
+        @staticmethod
+        async def send(_request: httpx2.Request, **_kwargs: object) -> httpx2.Response:
             """Signal entry and wait for task cancellation.
 
             Returns:
@@ -1485,7 +1489,8 @@ async def test_gateway_request_forwards_identity_and_defers_cleanup(
 
         closed = request_scope.closed
 
-        async def send(self, request: httpx2.Request, *, stream: bool = False, **_kwargs: object) -> httpx2.Response:
+        @staticmethod
+        async def send(request: httpx2.Request, *, stream: bool = False, **_kwargs: object) -> httpx2.Response:
             """Capture the actual outbound request without closing its response.
 
             Returns:

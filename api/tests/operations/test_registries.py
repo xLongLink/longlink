@@ -3,11 +3,11 @@ import base64
 import pytest
 from uuid import UUID
 from fastapi import HTTPException
-from conftest import kubernetes_client
 from factories import create_organization
 from src.utils import images
 from sqlalchemy.orm import object_session
 from src.operations import registries
+from tests.conftest import kubernetes_client
 from collections.abc import AsyncIterator
 from src.models.types import Image
 from src.models.metadata import LongLinkMetadata

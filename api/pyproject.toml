@@ -82,8 +82,8 @@ ignore = [
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
     # Explicit response schemas are a project convention.
     "fast-api-redundant-response-model",
-    # Namespace packages, router assembly, and async contracts are intentional.
-    "implicit-namespace-package", "unused-async", "no-self-use",
+    # Async contracts are intentional.
+    "unused-async",
     # Prefer readable literals and cohesive functions over metric-driven extractions.
     "magic-value-comparison", "complex-structure", "too-many-branches", "too-many-arguments",
     "too-many-locals", "too-many-statements",
@@ -123,7 +123,7 @@ split-on-trailing-comma = false
 extra-paths = ["../sdk"]
 
 [tool.ty.src]
-include = ["main.py", "scripts", "src", "alembic"]
+include = ["main.py", "scripts", "src"]
 
 [tool.pytest.ini_options]
 addopts = "-p bootstrap"

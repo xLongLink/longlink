@@ -2,11 +2,11 @@ import pytest
 from kr8s import NotFoundError
 from uuid import uuid4
 from types import SimpleNamespace
-from conftest import kubernetes_client
 from contextlib import asynccontextmanager
 from kr8s.asyncio import Api
 from unittest.mock import AsyncMock
 from src.kubernetes import databases
+from tests.conftest import kubernetes_client
 from collections.abc import AsyncGenerator
 from kr8s.asyncio.objects import APIObject
 from sqlalchemy.ext.asyncio import AsyncConnection

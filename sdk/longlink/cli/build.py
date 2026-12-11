@@ -576,65 +576,50 @@ def validate_lockfile(lockfile: Path, workspace_root: Path) -> None:
     _validate_metadata_target(lockfile, workspace_root, "Lockfile")
 
 
-def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[str, object], version: str) -> None:
-    """Create Docker build artifacts from validated Solution metadata.
+def _is_safe_context_symlink(path: Path, source_root: Path, context_root: Path, selected_paths: Sequence[Path]) -> bool:
+    """Check whether a relative symlink stays within selected, nonignored sources after relocation.
 
-    Raises
-    ------
-    errors.Error
-        A banner URL is invalid or the Docker build path contains line breaks or glob characters.
+    Returns
+    -------
+    bool
+        Whether the link can be preserved in the build context.
 
     """
-    # Resolve build paths using the project metadata prepared by the command.
-    tool_data = pyproject_data.get("tool")
-    longlink_data = tool_data.get("longlink") if isinstance(tool_data, dict) else None
-    banner = longlink_data.get("banner") if isinstance(longlink_data, dict) else None
-    if isinstance(longlink_data, dict) and "banner" in longlink_data:
-        banner_adapter = TypeAdapter(metadata.Banner)
-        try:
-            banner = banner_adapter.validate_python(banner)
-        except ValidationError as error:
-            msg = "[tool.longlink].banner must be an HTTPS URL without credentials (maximum 2048 characters)"
-            raise errors.Error(msg) from error
-    source_root, local_source_paths, project_manifests = resolve_docker_paths(root, pyproject_data)
+    link_target = path.readlink()
+    if link_target.is_absolute():
+        return False
 
-    # Require the authoritative lockfile before importing Solution code or copying source files.
-    lockfile = source_root / "uv.lock"
-    validate_lockfile(lockfile, source_root)
+    relative_path = path.relative_to(source_root)
+    relocated_target = (context_root / relative_path.parent / link_target).resolve()
+    if not relocated_target.is_relative_to(context_root):
+        return False
 
-    # Reject unsafe Solution paths before embedding the working directory in Docker instructions.
-    relative_path = root.relative_to(source_root).as_posix()
-    if "\r" in relative_path or "\n" in relative_path:
-        msg = f"Docker build paths must not contain line breaks: {relative_path!r}"
-        raise errors.Error(msg)
-    if any(character in relative_path for character in "*?["):
-        msg = f"Docker build paths must not contain glob characters: {relative_path!r}"
-        raise errors.Error(msg)
-
-    # Use the installed package version when available, falling back for editable source trees.
     try:
-        sdk_version = package_version("longlink")
-    except PackageNotFoundError:
-        sdk_version = "0.0.0"
+        target = path.resolve(strict=True)
+    except (OSError, RuntimeError):
+        return False
 
-    # Render standard OCI metadata and LongLink-specific runtime metadata.
-    project_data = cast("Mapping[str, object]", pyproject_data["project"])
-    project_description = project_data.get("description")
-    labels = [f"LABEL org.opencontainers.image.version={json.dumps(version)}"]
-    if project_description is not None:
-        labels.append(f"LABEL org.opencontainers.image.description={json.dumps(project_description)}")
-    if banner is not None:
-        labels.append(f"LABEL dev.longlink.banner={json.dumps(banner)}")
-    environments = read_env_spec(root, pyproject_data)
-    if environments:
-        environment_labels = [environment.model_dump(exclude_none=True) for environment in environments]
-        labels.append(f"LABEL dev.longlink.environments={json.dumps(json.dumps(environment_labels, separators=(',', ':')))}")
-    catalog = read_permission_spec(root)
-    labels.append(f"LABEL dev.longlink.permissions={json.dumps(catalog.model_dump_json())}")
+    ignore_patterns = shutil.ignore_patterns(*CONTEXT_IGNORE_PATTERNS)
+    return (
+        target.is_relative_to(source_root)
+        and any(target.is_relative_to(selected) for selected in selected_paths)
+        and not (target.is_dir() and target in path.parents)
+        and not ignore_patterns(str(path.parent), list(target.relative_to(source_root).parts))
+    )
+
+
+def _copy_build_context(
+    source_root: Path,
+    build_context: Path,
+    *,
+    selected_paths: Sequence[Path],
+    project_manifests: Sequence[Path],
+) -> None:
+    """Copy selected sources and workspace metadata under the fixed context policy."""
+    lockfile = source_root / "uv.lock"
 
     # Apply a fixed context policy without interpreting project-specific ignore syntax.
     context_root = build_context.resolve()
-    selected_paths = (root, *local_source_paths)
     metadata_paths = {*project_manifests, lockfile}
     manifest_only_paths = {manifest.parent for manifest in project_manifests} - set(selected_paths)
     ignore_patterns = shutil.ignore_patterns(*CONTEXT_IGNORE_PATTERNS)
@@ -667,35 +652,7 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
                 ignored.add(name)
                 continue
 
-            # Keep only relative links that remain in-tree after context relocation.
-            if not path.is_symlink():
-                continue
-            link_target = path.readlink()
-            if link_target.is_absolute():
-                ignored.add(name)
-                continue
-
-            # Resolve links again after relocation into the temporary build context.
-            relative_path = path.relative_to(source_root)
-            relocated_target = (context_root / relative_path.parent / link_target).resolve()
-            if not relocated_target.is_relative_to(context_root):
-                ignored.add(name)
-                continue
-
-            # Exclude links whose original resolved targets are unsafe or ignored.
-            try:
-                target = path.resolve(strict=True)
-            except (OSError, RuntimeError):
-                ignored.add(name)
-                continue
-
-            # Exclude links into ignored or unselected source trees.
-            if (
-                not target.is_relative_to(source_root)
-                or not any(target.is_relative_to(selected) for selected in selected_paths)
-                or (target.is_dir() and target in path.parents)
-                or ignore_patterns(directory, list(target.relative_to(source_root).parts))
-            ):
+            if path.is_symlink() and not _is_safe_context_symlink(path, source_root, context_root, selected_paths):
                 ignored.add(name)
 
         return ignored
@@ -723,6 +680,78 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
     # Keep Docker's final filter conservative because physical pruning is authoritative.
     build_context.joinpath(".dockerignore").write_text(f"{'\n'.join(DOCKER_CONTEXT_IGNORE_RULES)}\n", encoding="utf-8")
 
+
+def _render_image_labels(root: Path, pyproject_data: Mapping[str, object], *, version: str, banner: metadata.Banner | None) -> str:
+    """Render OCI and LongLink labels from project metadata and isolated inspectors.
+
+    Returns
+    -------
+    str
+        Dockerfile label instructions in their build order.
+
+    """
+    project_data = cast("Mapping[str, object]", pyproject_data["project"])
+    project_description = project_data.get("description")
+    labels = [f"LABEL org.opencontainers.image.version={json.dumps(version)}"]
+    if project_description is not None:
+        labels.append(f"LABEL org.opencontainers.image.description={json.dumps(project_description)}")
+    if banner is not None:
+        labels.append(f"LABEL dev.longlink.banner={json.dumps(banner)}")
+    environments = read_env_spec(root, pyproject_data)
+    if environments:
+        environment_labels = [environment.model_dump(exclude_none=True) for environment in environments]
+        labels.append(f"LABEL dev.longlink.environments={json.dumps(json.dumps(environment_labels, separators=(',', ':')))}")
+    catalog = read_permission_spec(root)
+    labels.append(f"LABEL dev.longlink.permissions={json.dumps(catalog.model_dump_json())}")
+    return "\n".join(labels)
+
+
+def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[str, object], version: str) -> None:
+    """Create Docker build artifacts from validated Solution metadata.
+
+    Raises
+    ------
+    errors.Error
+        A banner URL is invalid or the Docker build path contains line breaks or glob characters.
+
+    """
+    # Resolve build paths using the project metadata prepared by the command.
+    tool_data = pyproject_data.get("tool")
+    longlink_data = tool_data.get("longlink") if isinstance(tool_data, dict) else None
+    banner = None
+    if isinstance(longlink_data, dict) and "banner" in longlink_data:
+        banner_adapter = TypeAdapter(metadata.Banner)
+        try:
+            banner = banner_adapter.validate_python(longlink_data["banner"])
+        except ValidationError as error:
+            msg = "[tool.longlink].banner must be an HTTPS URL without credentials (maximum 2048 characters)"
+            raise errors.Error(msg) from error
+    source_root, local_source_paths, project_manifests = resolve_docker_paths(root, pyproject_data)
+
+    # Require the authoritative lockfile before importing Solution code or copying source files.
+    lockfile = source_root / "uv.lock"
+    validate_lockfile(lockfile, source_root)
+
+    # Reject unsafe Solution paths before embedding the working directory in Docker instructions.
+    relative_path = root.relative_to(source_root).as_posix()
+    if "\r" in relative_path or "\n" in relative_path:
+        msg = f"Docker build paths must not contain line breaks: {relative_path!r}"
+        raise errors.Error(msg)
+    if any(character in relative_path for character in "*?["):
+        msg = f"Docker build paths must not contain glob characters: {relative_path!r}"
+        raise errors.Error(msg)
+
+    # Use the installed package version when available, falling back for editable source trees.
+    try:
+        sdk_version = package_version("longlink")
+    except PackageNotFoundError:
+        sdk_version = "0.0.0"
+
+    # Render standard OCI metadata and LongLink-specific runtime metadata.
+    labels = _render_image_labels(root, pyproject_data, version=version, banner=banner)
+
+    _copy_build_context(source_root, build_context, selected_paths=(root, *local_source_paths), project_manifests=project_manifests)
+
     # Write the generated Dockerfile into the temporary build context.
     workdir = "/workspace" if root == source_root else f"/workspace/{root.relative_to(source_root).as_posix()}"
     dockerfile_template = files("longlink").joinpath(".static/docker/Dockerfile").read_text(encoding="utf-8")
@@ -730,7 +759,7 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
         dockerfile_template.format(
             python_version=".".join(str(part) for part in sys.version_info[:3]),
             workdir=shlex.quote(workdir),
-            labels="\n".join(labels),
+            labels=labels,
             # Quote the installed SDK version as Dockerfile data.
             sdk_version=json.dumps(sdk_version),
         ),

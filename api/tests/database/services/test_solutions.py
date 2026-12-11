@@ -3,7 +3,6 @@ import asyncio
 from uuid import uuid4
 from alembic import command
 from fastapi import HTTPException
-from conftest import create_client
 from sqlmodel import col
 from factories import add_member, create_solution, create_organization
 from src.utils import images
@@ -11,6 +10,7 @@ from sqlalchemy import delete, select, update
 from src.database import session as database_session
 from alembic.config import Config
 from sqlalchemy.exc import IntegrityError
+from tests.conftest import create_client
 from src.environments import env
 from src.models.roles import OrganizationRoles
 from src.models.types import Image

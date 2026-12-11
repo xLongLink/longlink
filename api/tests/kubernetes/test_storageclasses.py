@@ -1,6 +1,6 @@
 import pytest
-from conftest import kubernetes_client
 from src.kubernetes import storageclasses
+from tests.conftest import kubernetes_client
 from collections.abc import AsyncIterator
 
 

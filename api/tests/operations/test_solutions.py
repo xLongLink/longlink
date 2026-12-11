@@ -1,7 +1,6 @@
 import pytest
 import asyncio
 from uuid import UUID, uuid4
-from conftest import DatabasePostgres, StorageKubernetes, database_api, reject_provider_construction
 from factories import claim_operation, create_solution, fetch_operations, complete_operation, create_organization
 from src.utils import jobs
 from contextlib import asynccontextmanager
@@ -11,6 +10,7 @@ from sqlalchemy.orm import selectinload
 from src.kubernetes import storage
 from src.operations import solutions as solution_operations
 from src.utils.jobs import execute
+from tests.conftest import DatabasePostgres, StorageKubernetes, database_api, reject_provider_construction
 from collections.abc import Callable, Awaitable, AsyncGenerator
 from kr8s.portforward import LocalPortType
 from src.models.types import Image
@@ -150,7 +150,8 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
     class FakePostgres(DatabasePostgres):
         """Record schema deletion."""
 
-        async def delete_solution_schema(self, _organization_id: object, solution_id: object) -> None:
+        @staticmethod
+        async def delete_solution_schema(_organization_id: object, solution_id: object) -> None:
             """Record schema removal."""
             calls.append(("schema", solution_id))
 
@@ -166,8 +167,9 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
         async def refresh(self) -> None:
             """Accept the Service refresh."""
 
+        @staticmethod
         @asynccontextmanager
-        async def portforward(self, port: int, *, local_port: str) -> AsyncGenerator[int, None]:
+        async def portforward(port: int, *, local_port: str) -> AsyncGenerator[int, None]:
             """Release the administration tunnel before object removal.
 
             Yields:
@@ -260,7 +262,8 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
     class Postgres(DatabasePostgres):
         """Complete external schema cleanup without provider I/O."""
 
-        async def delete_solution_schema(self, organization_id: UUID, solution_id: UUID) -> None:
+        @staticmethod
+        async def delete_solution_schema(organization_id: UUID, solution_id: UUID) -> None:
             """Record successful schema cleanup."""
             assert organization_id == organization.id
             calls.append(("schema", solution_id))
@@ -361,7 +364,8 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
     class FakePostgres(DatabasePostgres):
         """Provide generated schema credentials without contacting PostgreSQL."""
 
-        async def solution_schema(self, _organization_id: object, _solution_id: object, password: str) -> str:
+        @staticmethod
+        async def solution_schema(_organization_id: object, _solution_id: object, password: str) -> str:
             """Return the generated solution database username.
 
             Returns:
@@ -506,7 +510,8 @@ async def test_solution_creation_preserves_schema_failure_before_storage_authori
     class FailingPostgres(DatabasePostgres):
         """Fail schema provisioning after storage credentials are created."""
 
-        async def solution_schema(self, *_args: object) -> str:
+        @staticmethod
+        async def solution_schema(*_args: object) -> str:
             """Fail the database provisioning step.
 
             Raises:
@@ -1271,7 +1276,8 @@ async def test_solution_creation_skips_deployment_when_deleted_before_credential
     class Postgres(DatabasePostgres):
         """Delete the solution after its schema credentials are generated."""
 
-        async def solution_schema(self, *_args: object) -> str:
+        @staticmethod
+        async def solution_schema(*_args: object) -> str:
             """Delete the target before its runtime credentials are persisted.
 
             Returns:

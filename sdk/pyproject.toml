@@ -132,7 +132,6 @@ ignore = [
 "tests/test_main.py" = ["suspicious-subprocess-import"]
 # FastAPI forwarding, cache invalidation, and late-bound shutdown callbacks preserve runtime state.
 "longlink/app.py" = ["any-type", "private-member-access", "unnecessary-lambda"]
-"longlink/routing.py" = ["any-type"]
 # The CLI intentionally executes argument lists without a shell.
 "longlink/cli/build.py" = ["suspicious-subprocess-import", "subprocess-without-shell-equals-true"]
 "longlink/cli/init.py" = ["suspicious-subprocess-import", "subprocess-without-shell-equals-true"]

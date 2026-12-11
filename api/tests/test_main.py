@@ -4,12 +4,12 @@ import pytest
 from uuid import uuid4
 from httpx2 import AsyncClient
 from pathlib import Path
-from conftest import UNTRUSTED_ORIGINS, assert_origin_rejected, untrusted_origin_headers
 from datetime import UTC, datetime
 from sqlmodel import col, select
 from factories import add_member, create_compute, create_solution, fetch_operations, create_organization, assert_no_new_operations
 from src.utils import images
 from sqlalchemy import func
+from tests.conftest import UNTRUSTED_ORIGINS, assert_origin_rejected, untrusted_origin_headers
 from collections.abc import Callable, Awaitable
 from src.models.roles import OrganizationRoles
 from fastapi.testclient import TestClient

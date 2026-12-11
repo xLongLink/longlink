@@ -131,15 +131,17 @@ async def test_storage_registration_checks_remote_tunnel(
     class Buckets:
         """Expose the read-only S3 credential check."""
 
-        async def list_buckets(self) -> None:
+        @staticmethod
+        async def list_buckets() -> None:
             """Record successful public credential verification."""
             observations.append("credentials")
 
     class Session:
         """Observe the real S3 client's public endpoint and transport lifetime."""
 
+        @staticmethod
         @asynccontextmanager
-        async def create_client(self, service: str, **kwargs: object) -> AsyncGenerator[Buckets, None]:
+        async def create_client(service: str, **kwargs: object) -> AsyncGenerator[Buckets, None]:
             """Require TLS verification and release the S3 client before readiness.
 
             Yields:
