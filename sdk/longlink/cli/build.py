@@ -214,10 +214,9 @@ def _validate_metadata_target(path: Path, workspace_root: Path, label: str) -> N
         raise errors.Error(f"{label} must not reference an ignored path: {path}")
 
 
-def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tuple[Path, list[Path], list[Path]]:
-    """Resolve the workspace root, local source directories, and required project manifests."""
+def _resolve_workspace(root: Path, pyproject_data: Mapping[str, object]) -> tuple[Path, set[Path], Mapping[str, object]]:
+    """Discover and validate the Solution's declared UV workspace."""
     # Require an explicit UV workspace before expanding the build context beyond the Solution root.
-    root = root.resolve()
     workspace_root = root
     workspace_paths = {root}
     workspace_pyproject_data = pyproject_data
@@ -269,13 +268,68 @@ def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tu
         if root not in workspace_paths:
             raise errors.Error(f"Solution must be a member of the UV workspace: {root}")
         break
+    return workspace_root, workspace_paths, workspace_pyproject_data
+
+
+def _resolve_source_path(
+    source_name: str,
+    source_config: object,
+    config_root: Path,
+    dependency_names: set[str],
+    workspace_paths: Sequence[Path],
+    project_data_by_path: dict[Path, Mapping[str, object]],
+) -> Path | None:
+    """Resolve a local UV source, looking up workspace projects lazily by package name."""
+    if not isinstance(source_config, dict):
+        return None
+    source_path = source_config.get("path")
+    if isinstance(source_path, str):
+        resolved_source_path = (config_root / source_path).resolve()
+    elif source_config.get("workspace") is True:
+        dependency_name = normalize_package_name(source_name)
+        if dependency_name not in dependency_names:
+            return None
+
+        resolved_source_path = None
+        for member in workspace_paths:
+            if not (member / "pyproject.toml").is_file():
+                continue
+            member_data = project_data_by_path.get(member)
+            if member_data is None:
+                member_data = read_pyproject(member)
+                project_data_by_path[member] = member_data
+            member_project = member_data.get("project")
+            member_name = member_project.get("name") if isinstance(member_project, dict) else None
+            if not isinstance(member_name, str):
+                continue
+            if normalize_package_name(member_name) == dependency_name:
+                resolved_source_path = member
+                break
+        if resolved_source_path is None:
+            raise errors.Error(f"Local dependency must be a member of the UV workspace: {source_name}")
+    else:
+        return None
+
+    if resolved_source_path == Path(resolved_source_path.anchor) or not (resolved_source_path / "pyproject.toml").is_file():
+        return None
+    return resolved_source_path
+
+
+def _read_uv_sources(pyproject_data: Mapping[str, object]) -> dict[str, object]:
+    """Read UV sources only from valid configuration tables."""
+    tool_data = pyproject_data.get("tool")
+    uv_data = tool_data.get("uv") if isinstance(tool_data, dict) else None
+    sources = uv_data.get("sources") if isinstance(uv_data, dict) else None
+    return sources if isinstance(sources, dict) else {}
+
+
+def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tuple[Path, list[Path], list[Path]]:
+    """Resolve the workspace root, local source directories, and required project manifests."""
+    root = root.resolve()
+    workspace_root, workspace_paths, workspace_pyproject_data = _resolve_workspace(root, pyproject_data)
 
     # Retain inherited workspace sources without installing every configured root source.
-    workspace_tool_data = workspace_pyproject_data.get("tool")
-    workspace_uv_data = workspace_tool_data.get("uv") if isinstance(workspace_tool_data, dict) else None
-    workspace_sources = workspace_uv_data.get("sources") if isinstance(workspace_uv_data, dict) else None
-    if not isinstance(workspace_sources, dict):
-        workspace_sources = {}
+    workspace_sources = _read_uv_sources(workspace_pyproject_data)
 
     # Process Solution sources first, then metadata needed to validate the shared lockfile.
     ordered_workspace_paths = sorted(workspace_paths)
@@ -311,11 +365,7 @@ def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tu
             project_data_by_path[source_root] = source_pyproject_data
 
         # Follow local sources only when their containing TOML tables are valid mappings.
-        tool_data = source_pyproject_data.get("tool")
-        uv_data = tool_data.get("uv") if isinstance(tool_data, dict) else None
-        uv_sources = uv_data.get("sources") if isinstance(uv_data, dict) else None
-        if not isinstance(uv_sources, dict):
-            uv_sources = {}
+        uv_sources = _read_uv_sources(source_pyproject_data)
 
         # Collect declared dependencies conservatively across optional extras and dependency groups.
         dependency_names = _discover_dependency_names(source_pyproject_data)
@@ -341,53 +391,10 @@ def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tu
 
         # Add local path dependencies to the context.
         for source_name, source_config, config_root in source_configs:
-            # Follow only mapping entries with local project sources.
-            if not isinstance(source_config, dict):
-                continue
-            source_path = source_config.get("path")
-            if isinstance(source_path, str):
-                # Relative path sources are rooted at their declaring manifest.
-                resolved_source_path = (config_root / source_path).resolve()
-            elif source_config.get("workspace") is True:
-                # Resolve workspace sources by normalized project name, not directory name.
-                dependency_name = normalize_package_name(source_name)
-                if dependency_name not in dependency_names:
-                    continue
-
-                # Search lazily so unrelated invalid metadata does not change error precedence.
-                resolved_source_path = None
-                for member in ordered_workspace_paths:
-                    # Workspace directory matches are not necessarily Python projects.
-                    if not (member / "pyproject.toml").is_file():
-                        continue
-
-                    # Reuse already-read metadata while resolving normalized package names.
-                    member_data = project_data_by_path.get(member)
-                    if member_data is None:
-                        member_data = read_pyproject(member)
-                        project_data_by_path[member] = member_data
-
-                    # Package names, not directory names, select workspace dependencies.
-                    member_project = member_data.get("project")
-                    member_name = member_project.get("name") if isinstance(member_project, dict) else None
-
-                    # Directories without named Python projects cannot satisfy workspace sources.
-                    if not isinstance(member_name, str):
-                        continue
-
-                    # Select the first member matching the normalized package name.
-                    if normalize_package_name(member_name) == dependency_name:
-                        resolved_source_path = member
-                        break
-
-                # Unresolved package names cannot silently select a non-member dependency.
-                if resolved_source_path is None:
-                    raise errors.Error(f"Local dependency must be a member of the UV workspace: {source_name}")
-            else:
-                continue
-
-            # Include only project directories; invalid paths must not expand the Docker context.
-            if resolved_source_path == Path(resolved_source_path.anchor) or not (resolved_source_path / "pyproject.toml").is_file():
+            resolved_source_path = _resolve_source_path(
+                source_name, source_config, config_root, dependency_names, ordered_workspace_paths, project_data_by_path
+            )
+            if resolved_source_path is None:
                 continue
 
             # Reject dependencies outside the permitted workspace boundary.
@@ -591,6 +598,18 @@ def resolve_image_tag(solution_name: str, version: str, registry: str | None = N
     return f"{image_name}:{version}"
 
 
+def _build_image(root: Path, docker_command: str, image_tags: Sequence[str], *, pyproject_data: Mapping[str, object], version: str) -> None:
+    """Build all requested image tags and release the temporary source context."""
+    with tempfile.TemporaryDirectory(prefix="longlink-build-") as temp_dir:
+        build_context = Path(temp_dir)
+        build_solution(root, build_context, pyproject_data=pyproject_data, version=version)
+        docker_build_command = [docker_command, "build", "--platform", "linux/amd64", "-f", str(build_context / "Dockerfile")]
+        for image_tag in image_tags:
+            docker_build_command.extend(["-t", image_tag])
+        docker_build_command.append(str(build_context))
+        subprocess.run(docker_build_command, check=True)
+
+
 def build_command(
     *, tag: str | None = None, version: str | None = None, registry: str | None = None, push: bool = False, latest: bool = False
 ) -> None:
@@ -633,18 +652,7 @@ def build_command(
 
     # Run the Docker build and optional push with a shared CLI error boundary.
     try:
-        # Release copied sources as soon as the Docker build finishes.
-        with tempfile.TemporaryDirectory(prefix="longlink-build-") as temp_dir:
-            build_context = Path(temp_dir)
-            build_solution(root, build_context, pyproject_data=pyproject_data, version=embedded_version)
-
-            docker_build_command = [docker_command, "build", "--platform", "linux/amd64", "-f", str(build_context / "Dockerfile")]
-            for image_tag in image_tags:
-                docker_build_command.extend(["-t", image_tag])
-            docker_build_command.append(str(build_context))
-
-            # Execute the validated argument list without shell interpretation.
-            subprocess.run(docker_build_command, check=True)
+        _build_image(root, docker_command, image_tags, pyproject_data=pyproject_data, version=embedded_version)
 
         # Push each built tag only when requested.
         if push:

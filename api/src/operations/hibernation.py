@@ -1,6 +1,7 @@
 import asyncio
 import logging
 from uuid import UUID
+from typing import TYPE_CHECKING
 from fastapi import HTTPException
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col
@@ -15,6 +16,9 @@ from src.models.organizations import DatabaseState
 from src.database.models.solutions import Revision, Solution
 from src.database.models.operations import Operation
 from src.database.models.organizations import Organization
+
+if TYPE_CHECKING:
+    from kr8s.asyncio import Api
 
 logger = logging.getLogger(__name__)
 INACTIVITY = timedelta(hours=72)
@@ -120,58 +124,64 @@ async def _sweep(organization_id: UUID) -> None:
         if paid or organization.database_state == DatabaseState.waking:
             await databases.resume(lease, organization, cluster)
             return
-        if organization.database_state == DatabaseState.sleeping:
-            async with asyncio.timeout(30):
-                if await database_resources.hibernated(cluster, organization_id):
-                    return
+        await _sleep(lease, organization, cluster)
 
-            # Recover an interrupted sleep write before rechecking all shutdown eligibility.
-            async with session_scope() as session:
-                current = await organizations.lock_row(session, organization_id)
-                if current is None or current.deleted_at is not None or not await lease.owned(session):
-                    raise RuntimeError("Organization transition lease was lost")
-                current.database_state = DatabaseState.available
-                await session.commit()
-            organization.database_state = DatabaseState.available
-        if organization.database_state != DatabaseState.available:
-            return
+
+async def _sleep(lease: databases.Lease, organization: Organization, cluster: "Api") -> None:
+    """Recheck shutdown eligibility and fence the recoverable provider sleep write."""
+    organization_id = organization.id
+    if organization.database_state == DatabaseState.sleeping:
         async with asyncio.timeout(30):
-            if not await database_resources.idle(cluster, organization):
+            if await database_resources.hibernated(cluster, organization_id):
                 return
 
-        # Recheck payment authorization and inactivity after external eligibility checks.
+        # Recover an interrupted sleep write before rechecking all shutdown eligibility.
         async with session_scope() as session:
-            current = await organizations.lock_row(session, organization_id)
-            if (
-                current is None
-                or current.deleted_at is not None
-                or current.stripe_payment_method_id is not None
-                or current.last_active_at > datetime.now(UTC) - INACTIVITY
-                or not await lease.owned(session)
-            ):
-                return
-            current.database_state = DatabaseState.sleeping
-            await session.commit()
-
-        # Persist intent first, then fence the bounded provider write against billing and lease replacement.
-        async with asyncio.timeout(30), session_scope() as session:
             current = await organizations.lock_row(session, organization_id)
             if current is None or current.deleted_at is not None or not await lease.owned(session):
                 raise RuntimeError("Organization transition lease was lost")
-            if current.stripe_payment_method_id is not None or current.last_active_at > datetime.now(UTC) - INACTIVITY:
-                current.database_state = DatabaseState.available
-                await session.commit()
-                return
-            try:
-                managed = await database_resources.hibernate(cluster, organization_id)
-            except BaseException:
-                # A timed-out write may have applied; recover through a verified wake next sweep.
-                current.database_state = DatabaseState.waking
-                await session.commit()
-                raise
-            if not managed:
-                current.database_state = DatabaseState.available
+            current.database_state = DatabaseState.available
             await session.commit()
+        organization.database_state = DatabaseState.available
+    if organization.database_state != DatabaseState.available:
+        return
+    async with asyncio.timeout(30):
+        if not await database_resources.idle(cluster, organization):
+            return
+
+    # Recheck payment authorization and inactivity after external eligibility checks.
+    async with session_scope() as session:
+        current = await organizations.lock_row(session, organization_id)
+        if (
+            current is None
+            or current.deleted_at is not None
+            or current.stripe_payment_method_id is not None
+            or current.last_active_at > datetime.now(UTC) - INACTIVITY
+            or not await lease.owned(session)
+        ):
+            return
+        current.database_state = DatabaseState.sleeping
+        await session.commit()
+
+    # Persist intent first, then fence the bounded provider write against billing and lease replacement.
+    async with asyncio.timeout(30), session_scope() as session:
+        current = await organizations.lock_row(session, organization_id)
+        if current is None or current.deleted_at is not None or not await lease.owned(session):
+            raise RuntimeError("Organization transition lease was lost")
+        if current.stripe_payment_method_id is not None or current.last_active_at > datetime.now(UTC) - INACTIVITY:
+            current.database_state = DatabaseState.available
+            await session.commit()
+            return
+        try:
+            managed = await database_resources.hibernate(cluster, organization_id)
+        except BaseException:
+            # A timed-out write may have applied; recover through a verified wake next sweep.
+            current.database_state = DatabaseState.waking
+            await session.commit()
+            raise
+        if not managed:
+            current.database_state = DatabaseState.available
+        await session.commit()
 
 
 async def _reconcile() -> None:

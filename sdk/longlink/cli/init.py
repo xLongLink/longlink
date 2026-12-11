@@ -8,6 +8,7 @@ from enum import StrEnum
 from typing import Annotated
 from pathlib import Path
 from longlink.cli import errors
+from collections.abc import Callable
 from longlink.constants import ROOT
 
 
@@ -15,6 +16,35 @@ class Provider(StrEnum):
     """Supported automation providers, matched case-insensitively by Cyclopts."""
 
     GITHUB = "github"
+
+
+def _validate_scaffold(scaffold: Path, target: Path, ignore: Callable[[str, list[str]], set[str]] | None) -> None:
+    """Reject scaffold collisions without following destination symlinks."""
+    for directory, directories, files in os.walk(scaffold):
+        ignored = ignore(directory, directories + files) if ignore else set()
+        directories[:] = [name for name in directories if name not in ignored]
+        for name in directories + files:
+            if name in ignored:
+                continue
+            source = Path(directory) / name
+            destination = target / source.relative_to(scaffold)
+            if destination.is_symlink() or (destination.exists() and (source.is_file() or not destination.is_dir())):
+                raise errors.Error(f"Target already exists: {destination}")
+
+
+def _initialize_repository(target: Path, git: str) -> None:
+    """Reuse an enclosing Git repository or initialize the target on main."""
+    ancestor = target
+    while not ancestor.exists():
+        ancestor = ancestor.parent
+    repository = subprocess.run(
+        [git, "rev-parse", "--git-dir"], cwd=ancestor, capture_output=True, text=True, check=False, env=os.environ | {"LC_ALL": "C"}
+    )
+    if repository.returncode and repository.stderr.startswith("fatal: not a git repository (or any"):
+        target.mkdir(parents=True, exist_ok=True)
+        subprocess.run([git, "init", "--initial-branch=main"], cwd=target, capture_output=True, text=True, check=True)
+    else:
+        repository.check_returncode()
 
 
 def init_command(
@@ -58,19 +88,7 @@ def init_command(
         raise errors.Error(f"Target is not a directory: {target}")
     if target.exists():
         for scaffold, ignore in scaffolds:
-            # Prune ignored directories using the same exclusions as copying.
-            for directory, directories, files in os.walk(scaffold):
-                ignored = ignore(directory, directories + files) if ignore else set()
-                directories[:] = [name for name in directories if name not in ignored]
-                for name in directories + files:
-                    if name in ignored:
-                        continue
-                    source = Path(directory) / name
-                    destination = target / source.relative_to(scaffold)
-
-                    # Never overwrite existing project files or follow destination symlinks.
-                    if destination.is_symlink() or (destination.exists() and (source.is_file() or not destination.is_dir())):
-                        raise errors.Error(f"Target already exists: {destination}")
+            _validate_scaffold(scaffold, target, ignore)
 
     # Establish Git readiness before writing any scaffold files.
     if ci_provider == Provider.GITHUB:
@@ -78,17 +96,7 @@ def init_command(
         if git is None:
             raise errors.Error("Unable to initialize Git repository: Git is required")
         try:
-            ancestor = target
-            while not ancestor.exists():
-                ancestor = ancestor.parent
-            repository = subprocess.run(
-                [git, "rev-parse", "--git-dir"], cwd=ancestor, capture_output=True, text=True, check=False, env=os.environ | {"LC_ALL": "C"}
-            )
-            if repository.returncode and repository.stderr.startswith("fatal: not a git repository (or any"):
-                target.mkdir(parents=True, exist_ok=True)
-                subprocess.run([git, "init", "--initial-branch=main"], cwd=target, capture_output=True, text=True, check=True)
-            else:
-                repository.check_returncode()
+            _initialize_repository(target, git)
         except subprocess.CalledProcessError as error:
             raise errors.Error(f"Unable to initialize Git repository: {error.stderr.strip() or error}") from error
         except OSError as error:

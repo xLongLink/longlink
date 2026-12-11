@@ -83,29 +83,30 @@ def identity_token_data(token: str, secret: str) -> tuple[User | None, permissio
     )
 
     # Validate profile fields and require an authoritative timestamp for ordered updates.
+    if "profile" not in data:
+        raise jwt.InvalidTokenError("Identity profile is required")
     try:
-        if "profile" not in data:
-            raise jwt.InvalidTokenError("Identity profile is required")
         access = permissions.Access.model_validate(data["access"])
+    except ValidationError as exc:
+        raise jwt.InvalidTokenError("Invalid identity token user") from exc
 
-        # A signed anonymous principal has no profile and always has explicit endpoint grants.
-        if data["sub"] == "anonymous":
-            if data["profile"] is not None:
-                raise jwt.InvalidTokenError("Invalid anonymous identity")
-            return None, access
+    # A signed anonymous principal has no profile and always has explicit endpoint grants.
+    if data["sub"] == "anonymous":
+        if data["profile"] is not None:
+            raise jwt.InvalidTokenError("Invalid anonymous identity")
+        return None, access
 
-        profile = data["profile"]
-        if not isinstance(profile, dict) or "updated_at" not in profile:
-            raise jwt.InvalidTokenError("Invalid identity token profile")
+    profile = data["profile"]
+    if not isinstance(profile, dict) or "updated_at" not in profile:
+        raise jwt.InvalidTokenError("Invalid identity token profile")
 
-        # The JWT subject is authoritative even if a profile contains an identifier.
+    # The JWT subject is authoritative even if a profile contains an identifier.
+    try:
         user = User.model_validate({**profile, "id": data["sub"]})
-        if user.updated_at.tzinfo is None:
-            raise jwt.InvalidTokenError("Profile timestamp must include a timezone")
-        user.updated_at = user.updated_at.astimezone(UTC)
-
     # Invalid signed profiles share the JWT authentication error boundary.
     except ValidationError as exc:
         raise jwt.InvalidTokenError("Invalid identity token user") from exc
-    else:
-        return user, access
+    if user.updated_at.tzinfo is None:
+        raise jwt.InvalidTokenError("Profile timestamp must include a timezone")
+    user.updated_at = user.updated_at.astimezone(UTC)
+    return user, access
