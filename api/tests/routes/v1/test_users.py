@@ -4,6 +4,7 @@ from httpx2 import AsyncClient
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col, select
 from factories import create_organization
+from unittest.mock import AsyncMock
 from src.models.roles import OrganizationRoles
 from src.database.session import session_scope
 from src.database.services import organizations
@@ -160,10 +161,7 @@ async def test_patch_me_persists_without_organization_database_access(
     await create_organization(user)
     expected_name = "Updated User"
 
-    async def unavailable(*_args: object, **_kwargs: object) -> None:
-        """Reject any attempt to provision an Organization for a profile change."""
-        pytest.fail("Profile updates must not access Organization databases")
-
+    unavailable = AsyncMock(side_effect=AssertionError("Profile updates must not access Organization databases"))
     monkeypatch.setattr("src.kubernetes.client.api", unavailable)
 
     # Act
@@ -171,6 +169,7 @@ async def test_patch_me_persists_without_organization_database_access(
     retried = await clients[1].patch("/api/v1/me", json={"name": expected_name})
 
     # Assert
+    unavailable.assert_not_called()
     assert response.status_code == HTTPStatus.OK
     assert retried.status_code == HTTPStatus.OK
     assert retried.json() == {

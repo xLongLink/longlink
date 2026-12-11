@@ -1,28 +1,23 @@
 import pytest
 from types import SimpleNamespace
 from src.utils import mail
-from email.message import EmailMessage
+from unittest.mock import AsyncMock
 from src.environments import env
 from src.models.roles import OrganizationRoles
 
 
 @pytest.fixture
-def sent_mail(monkeypatch: pytest.MonkeyPatch) -> list[tuple[EmailMessage, dict[str, object]]]:
+def sent_mail(monkeypatch: pytest.MonkeyPatch) -> AsyncMock:
     """Capture composed messages and options at the SMTP boundary.
 
     Returns:
-        The mutable list collecting composed messages and SMTP transport options.
+        The SMTP boundary mock recording awaited messages and transport options.
 
     """
     # Keep rendering and MIME composition real while preventing external delivery.
-    messages: list[tuple[EmailMessage, dict[str, object]]] = []
-
-    async def capture(message: EmailMessage, **options: object) -> None:
-        """Record the SMTP message and its delivery configuration."""
-        messages.append((message, options))
-
-    monkeypatch.setattr(mail.aiosmtplib, "send", capture)
-    return messages
+    transport = AsyncMock()
+    monkeypatch.setattr(mail.aiosmtplib, "send", transport)
+    return transport
 
 
 def test_render_mjml_template_rejects_compilation_errors(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -68,7 +63,7 @@ def test_render_mjml_template_preserves_escaped_context_in_html() -> None:
 )
 async def test_send_mail_delivers_multipart_message_with_configured_smtp(
     monkeypatch: pytest.MonkeyPatch,
-    sent_mail: list[tuple[EmailMessage, dict[str, object]]],
+    sent_mail: AsyncMock,
     transport: str,
     *,
     use_tls: bool,
@@ -87,7 +82,10 @@ async def test_send_mail_delivers_multipart_message_with_configured_smtp(
     await mail.send_mail("user@example.com", "Welcome", "Plain message", "<p>HTML message</p>")
 
     # Assert
-    [(message, options)] = sent_mail
+    sent_mail.assert_awaited_once()
+    assert sent_mail.await_args is not None
+    (message,) = sent_mail.await_args.args
+    options = sent_mail.await_args.kwargs
     assert message["From"] == "LongLink <mailer@example.com>"
     assert message["To"] == "user@example.com"
     assert message["Subject"] == "Welcome"
@@ -112,7 +110,7 @@ async def test_send_mail_delivers_multipart_message_with_configured_smtp(
 
 async def test_password_reset_email_keeps_credential_in_url_fragment(
     monkeypatch: pytest.MonkeyPatch,
-    sent_mail: list[tuple[EmailMessage, dict[str, object]]],
+    sent_mail: AsyncMock,
 ) -> None:
     """Build reset links with an encoded credential outside the HTTP request path."""
     # Arrange
@@ -123,7 +121,9 @@ async def test_password_reset_email_keeps_credential_in_url_fragment(
 
     # Assert
     reset_url = "https://longlink.dev/auth/reset-password#token=token+with+spaces"
-    [(message, _)] = sent_mail
+    sent_mail.assert_awaited_once()
+    assert sent_mail.await_args is not None
+    (message,) = sent_mail.await_args.args
     assert message["To"] == "user@example.com"
     assert message["Subject"] == "Reset your LongLink password"
     plain_body = message.get_body(("plain",))
@@ -136,7 +136,7 @@ async def test_password_reset_email_keeps_credential_in_url_fragment(
 
 async def test_organization_invitation_email_prefills_the_recipient(
     monkeypatch: pytest.MonkeyPatch,
-    sent_mail: list[tuple[EmailMessage, dict[str, object]]],
+    sent_mail: AsyncMock,
 ) -> None:
     """Build invitation links from the recipient address and membership role."""
     # Arrange
@@ -146,7 +146,9 @@ async def test_organization_invitation_email_prefills_the_recipient(
     await mail.send_organization_invitation_email("user+team@example.com", "Engineering", OrganizationRoles.maintain)
 
     # Assert
-    [(message, _)] = sent_mail
+    sent_mail.assert_awaited_once()
+    assert sent_mail.await_args is not None
+    (message,) = sent_mail.await_args.args
     assert message["To"] == "user+team@example.com"
     assert message["Subject"] == "Invitation to join Engineering on LongLink"
     plain_body = message.get_body(("plain",))

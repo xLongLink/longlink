@@ -262,16 +262,7 @@ async def test_oauth_callback_rejects_invalid_state_without_provider_exchange(
     credential = token.create_oauth_state_token("google", "expected-state", "pkce-verifier")
     client.cookies.set("longlink_oauth", credential, domain="testserver.local", path="/api/v1/auth/oauth")
 
-    async def unexpected_identity(_provider: oauth.OAuthProvider, _code: str, _verifier: str) -> oauth.OAuthIdentity | None:
-        """Fail if invalid callback state reaches the external provider.
-
-        Raises:
-            AssertionError: Always, because invalid state must be rejected before provider access.
-
-        """
-        msg = "invalid OAuth state must not reach the provider"
-        raise AssertionError(msg)
-
+    unexpected_identity = AsyncMock(side_effect=AssertionError("invalid OAuth state must not reach the provider"))
     monkeypatch.setattr("src.routes.v1.auth.oauth.identity", unexpected_identity)
 
     # Act
@@ -282,6 +273,7 @@ async def test_oauth_callback_rejects_invalid_state_without_provider_exchange(
     )
 
     # Assert
+    unexpected_identity.assert_not_called()
     assert response.status_code == HTTPStatus.FOUND
     assert response.content == b""
     assert response.headers["location"] == f"{env.PUBLIC_URL}/login?oauth_error=1"

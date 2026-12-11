@@ -4,6 +4,7 @@ from http import HTTPStatus
 from httpx2 import AsyncClient
 from factories import create_organization
 from src.utils import images
+from unittest.mock import AsyncMock
 from src.models.types import Image
 from longlink.metadata import EnvironmentMetadata
 from src.models.metadata import LongLinkMetadata
@@ -27,24 +28,15 @@ async def test_inspect_image_requires_authentication_before_metadata_inspection(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Reject anonymous image inspection without reaching the image metadata adapter."""
-
     # Arrange
-    async def unexpected_metadata(_image: Image, _connection: object | None = None) -> None:
-        """Fail if unauthenticated requests reach image inspection.
-
-        Raises:
-            AssertionError: Always, because unauthenticated requests must stop before registry access.
-
-        """
-        msg = "metadata inspection should require authentication"
-        raise AssertionError(msg)
-
+    unexpected_metadata = AsyncMock(side_effect=AssertionError("metadata inspection should require authentication"))
     monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
 
     # Act
     response = await client.get("/api/v1/organizations/00000000-0000-0000-0000-000000000001/image?image=ghcr.io/longlink/dashboard:latest")
 
     # Assert
+    unexpected_metadata.assert_not_called()
     assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Not authenticated"}
 

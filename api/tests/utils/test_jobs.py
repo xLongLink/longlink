@@ -34,10 +34,7 @@ async def test_execute_finishes_terminal_transition_when_cancelled(monkeypatch: 
     release = asyncio.Event()
     complete = operation_worker.operations.complete
 
-    async def complete_handler(claimed: Operation) -> None:
-        """Complete one claimed Operation."""
-        assert claimed.id == operation.id
-
+    complete_handler = AsyncMock()
     monkeypatch.setattr(operation_worker.organizations, "reconcile", complete_handler)
 
     async def delayed_complete(session: AsyncSession, claimed: Operation) -> bool:
@@ -75,6 +72,7 @@ async def test_execute_finishes_terminal_transition_when_cancelled(monkeypatch: 
             await asyncio.gather(execution, return_exceptions=True)
 
     # Read the committed terminal outcome through an independent session.
+    complete_handler.assert_awaited_once_with(operation)
     [persisted] = await fetch_operations()
     assert persisted.id == operation.id
     assert persisted.status == OperationStatus.completed
