@@ -14,6 +14,7 @@ from unittest.mock import AsyncMock
 from sqlalchemy.exc import DBAPIError
 from collections.abc import Callable, AsyncGenerator
 from sqlalchemy.engine import URL
+from sqlalchemy.dialects import postgresql
 from sqlalchemy.ext.asyncio import AsyncConnection, create_async_engine
 from tests.kubernetes.test_tls import CERTIFICATE
 from sqlalchemy.dialects.postgresql import insert
@@ -180,7 +181,7 @@ async def test_postgres_creates_idempotent_runtime_schema_with_local_users(
     assert runtime_name == "Updated Widget"
     assert sibling_name == "Sibling"
     assert runtime_username.startswith("longlink_")
-    assert len(runtime_username) <= 63
+    assert len(runtime_username) <= postgresql.dialect.max_identifier_length
     assert local_name == "Updated User"
     assert sibling_user == "Sibling User"
 

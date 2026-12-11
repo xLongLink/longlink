@@ -251,11 +251,12 @@ async def test_operations_service_failed_creation_updates_targets_and_resolves_r
     assert organization_row.status == Status.failed
     assert solution_row is not None
     assert solution_row.status == Status.failed
-    assert total == 2
+    expected_ids = sorted([organization_operation.id, solution_operation.id])
+    assert sorted(item["id"] for item in items) == expected_ids
+    assert total == len(expected_ids)
 
-    items_by_kind = {item["kind"]: item for item in items}
-    organization_item = items_by_kind[OperationKind.organization_create]
-    solution_item = items_by_kind[OperationKind.solution_deploy]
+    organization_item = next(item for item in items if item["kind"] == OperationKind.organization_create)
+    solution_item = next(item for item in items if item["kind"] == OperationKind.solution_deploy)
     assert organization_item["resource_name"] == organization.name
     assert organization_item["status"] == OperationStatus.failed
 

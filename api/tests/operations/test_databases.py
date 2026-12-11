@@ -271,7 +271,7 @@ async def test_prepare_interrupts_provisioning_without_releasing_replacement_lea
 
     async def renewal_tick(delay: float) -> None:
         """Permit renewal only after the replacement lease has committed."""
-        assert delay == 30
+        assert timedelta(seconds=delay) == timedelta(seconds=30)
         await renew.wait()
 
     # Replace only external SQL and this module's timer; keep lease persistence real.

@@ -386,7 +386,7 @@ async def test_solution_proxy_strips_credential_headers_and_pins_gateway_tls(
         """
         assert follow_redirects is False
         assert trust_env is False
-        assert timeout == 300
+        assert timedelta(seconds=timeout) == timedelta(minutes=5)
 
         # Upstream HTTPS must receive an actual configured trust context.
         assert isinstance(verify, ssl.SSLContext)

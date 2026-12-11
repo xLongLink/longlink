@@ -34,6 +34,7 @@ async def test_operations_endpoint_paginates_history(clients: tuple[AsyncClient,
     # Arrange
     older_operation = await queue_operation(target_id=uuid4())
     newer_operation = await queue_operation(target_id=uuid4())
+    expected_ids = [str(newer_operation.id), str(older_operation.id)]
 
     # Make the expected descending order independent of factory execution timing.
     async with session_scope() as session:
@@ -51,10 +52,10 @@ async def test_operations_endpoint_paginates_history(clients: tuple[AsyncClient,
     assert second_page.status_code == HTTPStatus.OK
     first_payload = first_page.json()
     second_payload = second_page.json()
-    assert first_payload["total"] == 2
-    assert second_payload["total"] == 2
-    assert [item["id"] for item in first_payload["items"]] == [str(newer_operation.id)]
-    assert [item["id"] for item in second_payload["items"]] == [str(older_operation.id)]
+    assert first_payload["total"] == len(expected_ids)
+    assert second_payload["total"] == len(expected_ids)
+    assert [item["id"] for item in first_payload["items"]] == expected_ids[:1]
+    assert [item["id"] for item in second_payload["items"]] == expected_ids[1:]
     assert all(item["failed"] is None for item in [*first_payload["items"], *second_payload["items"]])
     assert all(item["resource_name"] is None for item in [*first_payload["items"], *second_payload["items"]])
 

@@ -61,12 +61,15 @@ async def test_create_organization_persists_desired_state_and_queues_creation(
             select(OrganizationTag).where(OrganizationTag.organization_id == organization.id, OrganizationTag.kind == TagKind.all),
         )
     assert organization.name == "acme"
-    assert organization.compute_cpu_millicores == 250
-    assert organization.database_cpu_millicores == 250
-    assert organization.compute_ram_bytes == 256 * 1024**2
-    assert organization.database_ram_bytes == 256 * 1024**2
-    assert organization.storage_bytes == 1024**3
-    assert organization.database_storage_bytes == 1024**3
+    expected_allocations = {
+        "compute_cpu_millicores": 250,
+        "database_cpu_millicores": 250,
+        "compute_ram_bytes": 256 * 1024**2,
+        "database_ram_bytes": 256 * 1024**2,
+        "storage_bytes": 1024**3,
+        "database_storage_bytes": 1024**3,
+    }
+    assert organization.model_dump(include=set(expected_allocations)) == expected_allocations
     assert default_tag is not None
     assert default_tag.name == "Company"
 
@@ -583,7 +586,8 @@ async def test_create_organization_enforces_the_per_user_beta_limit(
     # Arrange
     owner, other_user, _ = users
     compute = await create_compute()
-    for name in ("acme", "globex", "initech"):
+    names = ("acme", "globex", "initech")
+    for name in names:
         await create_organization(owner, name=name, compute=compute)
 
     # Act
@@ -611,7 +615,7 @@ async def test_create_organization_enforces_the_per_user_beta_limit(
             .select_from(Organization)
             .where(col(Organization.created_id) == other_user.id, col(Organization.deleted_at).is_(None)),
         )
-    assert owner_organization_count == 3
+    assert owner_organization_count == len(names)
     assert other_user_organization_count == 1
 
 

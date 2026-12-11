@@ -61,8 +61,7 @@ async def test_list_apps_returns_requested_page_for_admin(
     user = users[0]
     acme = await create_organization(user)
     globex = await create_organization(user, name="globex")
-    solution = await create_solution(acme)
-    await create_solution(globex, name="console")
+    created_solutions = [await create_solution(acme), await create_solution(globex, name="console")]
 
     # Act
     paged_response = await clients[0].get("/api/v1/solutions?page=2&page_size=1")
@@ -70,8 +69,8 @@ async def test_list_apps_returns_requested_page_for_admin(
     # Assert
     assert paged_response.status_code == HTTPStatus.OK
     payload = paged_response.json()
-    assert [item["id"] for item in payload["items"]] == [str(solution.id)]
-    assert payload["total"] == 2
+    assert [item["id"] for item in payload["items"]] == [str(created_solutions[0].id)]
+    assert payload["total"] == len(created_solutions)
 
 
 async def test_list_solutions_omits_deleted_solutions_from_items_and_total(
@@ -342,9 +341,9 @@ async def test_create_solution_accepts_duplicate_name_with_separate_lifecycle_wo
     async with session_scope() as session:
         result = await session.scalars(select(Solution).where(col(Solution.organization_id) == organization.id))
         solutions = result.all()
-    assert len(solutions) == 2
-    duplicate = next(solution for solution in solutions if solution.id != original.id)
-    assert {solution.name for solution in solutions} == {"Dashboard"}
+    [retained] = [solution for solution in solutions if solution.id == original.id]
+    [duplicate] = [solution for solution in solutions if solution.id != original.id]
+    assert retained.name == duplicate.name == "Dashboard"
     operations = await fetch_operations()
     previous_ids = {operation.id for operation in previous_operations}
     new_operations = [operation for operation in operations if operation.id not in previous_ids]
@@ -1041,7 +1040,8 @@ async def test_update_allows_unchanged_deployments(
     assert unchanged_response.status_code == HTTPStatus.NO_CONTENT
     assert repeat_response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
-        assert await session.scalar(select(func.count()).select_from(Revision).where(col(Revision.solution_id) == solution.id)) == 4
+        revision_count = await session.scalar(select(func.count()).select_from(Revision).where(col(Revision.solution_id) == solution.id))
+        assert revision_count == 1 + len([initial_response, unchanged_response, repeat_response])
 
 
 async def test_update_reresolves_moved_tag_and_enforces_required_envs(
@@ -1560,10 +1560,7 @@ async def test_environment_patch_validates_merged_limits(
     async with session_scope() as session:
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
-        assert len(current.desired_revision.envs) == 100
-        assert isinstance(current.desired_revision.envs["NEW"], str)
-        assert not current.desired_revision.envs["NEW"]
-        assert "KEY_0" not in current.desired_revision.envs
+        assert current.desired_revision.envs == {name: value for name, value in envs.items() if name != "KEY_0"} | {"NEW": ""}
 
     # Individually valid patches must also respect the byte limit after merging retained values.
     large_envs = {f"KEY_{index}": "x" * 32768 for index in range(15)}
@@ -1625,7 +1622,8 @@ async def test_simultaneous_source_updates_create_only_one_revision(
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
         assert current.desired_revision.envs == expected_envs
-        assert await session.scalar(select(func.count()).select_from(Revision).where(col(Revision.solution_id) == solution.id)) == 2
+        result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
+        assert sorted(result.all()) == sorted([solution.desired_revision_id, current.desired_revision_id])
 
 
 @pytest.mark.integration

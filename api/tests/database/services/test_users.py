@@ -169,9 +169,8 @@ async def test_user_service_retains_deleted_accounts_in_email_lookups_and_admini
     # Assert
     assert by_email is not None
     assert by_email.id == deleted_user.id
-    assert len(page) == 3
-    assert deleted_user.id in {user.id for user in page}
-    assert total == 3
+    assert sorted(user.id for user in page) == sorted(user.id for user in users)
+    assert total == len(users)
 
 
 async def test_administrator_handover_keeps_provider_links_on_demoted_account(password_hash: str) -> None:

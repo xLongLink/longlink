@@ -774,9 +774,8 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
         # Assert
         assert discovery.status_code == HTTPStatus.OK, discovery.text
         tools = discovery.json()["result"]["tools"]
-        assert len(tools) == 2
-        assert len({tool["name"] for tool in tools}) == 2
-        assert {tool["title"] for tool in tools} == {f"{solution.name}: Current Identity", "second: Current Identity"}
+        assert len({tool["name"] for tool in tools}) == len(tools)
+        assert sorted(tool["title"] for tool in tools) == sorted([f"{solution.name}: Current Identity", "second: Current Identity"])
         for tool in tools:
             result = await oauth_tool_client.post(
                 "/api/v1/mcp",

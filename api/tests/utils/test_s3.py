@@ -272,6 +272,7 @@ async def test_usage_sums_all_listing_pages(s3: tuple[S3, AioStubber]) -> None:
     """Measure current object bytes across every listing page."""
     # Arrange
     storage, stubber = s3
+    expected_bytes = 35
     stubber.add_response(
         "list_objects_v2",
         {"Contents": [{"Size": 10}, {"Size": 20}], "IsTruncated": True, "NextContinuationToken": "next-page"},
@@ -287,4 +288,4 @@ async def test_usage_sums_all_listing_pages(s3: tuple[S3, AioStubber]) -> None:
     total = await storage.usage("org-bucket")
 
     # Assert
-    assert total == 35
+    assert total == expected_bytes

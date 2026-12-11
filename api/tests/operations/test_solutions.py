@@ -11,7 +11,7 @@ from sqlalchemy.orm import selectinload
 from src.kubernetes import storage
 from src.operations import solutions as solution_operations
 from src.utils.jobs import execute
-from tests.conftest import DatabasePostgres, StorageKubernetes, database_api, reject_provider_construction
+from tests.conftest import RUSTFS_ADMIN_PORT, DatabasePostgres, StorageKubernetes, database_api, reject_provider_construction
 from collections.abc import Callable, Awaitable, AsyncGenerator
 from kr8s.portforward import LocalPortType
 from src.models.types import Image
@@ -177,7 +177,7 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
                 The controlled RustFS administration port 19000.
 
             """
-            assert port == 9000
+            assert port == RUSTFS_ADMIN_PORT
             assert local_port == "auto"
             try:
                 yield 19000
@@ -772,30 +772,28 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
         assert revision is not None
         deployed_at = revision.deployed_at
         assert deployed_at is not None
-    assert captured == [
-        {
-            "API_KEY": "runtime-secret",
-            **persisted.secrets,
-            "LONGLINK_ENV": "production",
-            "LONGLINK_DATABASE_HOST": f"database-rw.longlink-database-{organization.id.hex}.svc.cluster.local",
-            "LONGLINK_DATABASE_NAME": organization.id.hex,
-            "LONGLINK_DATABASE_PORT": "5432",
-            # Reconciliation uses the stable Solution-owned database schema.
-            "LONGLINK_DATABASE_SCHEMA": solution.id.hex,
-            "LONGLINK_STORAGE_BUCKET": f"longlink-{organization.id.hex}",
-            "LONGLINK_STORAGE_PREFIX": f"solutions/{solution.id.hex}/",
-            "LONGLINK_STORAGE_REGION": "us-east-1",
-            "LONGLINK_DATABASE_CERTIFICATE": "test-database-ca",
-            "LONGLINK_STORAGE_ENDPOINT_URL": "https://longlink-storage.rustfs.svc:443",
-            **({"LONGLINK_STORAGE_CERTIFICATE": storage_certificate} if storage_certificate else {}),
-        },
-    ]
+    expected_environment = {
+        "API_KEY": "runtime-secret",
+        **persisted.secrets,
+        "LONGLINK_ENV": "production",
+        "LONGLINK_DATABASE_HOST": f"database-rw.longlink-database-{organization.id.hex}.svc.cluster.local",
+        "LONGLINK_DATABASE_NAME": organization.id.hex,
+        "LONGLINK_DATABASE_PORT": "5432",
+        # Reconciliation uses the stable Solution-owned database schema.
+        "LONGLINK_DATABASE_SCHEMA": solution.id.hex,
+        "LONGLINK_STORAGE_BUCKET": f"longlink-{organization.id.hex}",
+        "LONGLINK_STORAGE_PREFIX": f"solutions/{solution.id.hex}/",
+        "LONGLINK_STORAGE_REGION": "us-east-1",
+        "LONGLINK_DATABASE_CERTIFICATE": "test-database-ca",
+        "LONGLINK_STORAGE_ENDPOINT_URL": "https://longlink-storage.rustfs.svc:443",
+        **({"LONGLINK_STORAGE_CERTIFICATE": storage_certificate} if storage_certificate else {}),
+    }
+    assert captured == [expected_environment]
 
     # Replay the cleaned record without regenerating provider credentials or the identity secret.
     assert solution.desired_revision_id is not None
     await solution_operations.deploy(solution.desired_revision_id)
-    assert len(captured) == 2
-    assert captured[1] == captured[0]
+    assert captured == [expected_environment, expected_environment]
     async with session_scope() as session:
         replayed = await session.get(Solution, solution.id)
         assert replayed is not None
@@ -1363,9 +1361,9 @@ class QueuedRollout:
             }[secrets["KEY"]]
         )
         assert revision_id == self.revisions[secrets["KEY"]]
-        if len(self.revisions) == 3:
+        if "third" in self.revisions:
             return
-        next_key = "second" if len(self.revisions) == 1 else "third"
+        next_key = "second" if "second" not in self.revisions else "third"
         metadata = LongLinkMetadata(image=Image(f"ghcr.io/longlink/dashboard@sha256:{next_key}"), permissions=Catalog(endpoints=[]))
         assert self.solution.organization.created_id is not None
         async with session_scope() as session:

@@ -5,11 +5,15 @@ from http import HTTPStatus
 from uuid import uuid4
 from types import SimpleNamespace
 from typing import Self
+from datetime import timedelta
 from contextlib import asynccontextmanager
+from http.client import HTTPS_PORT
 from kr8s.asyncio import Api
 from src.kubernetes import storage
-from tests.conftest import kubernetes_client
+from tests.conftest import RUSTFS_ADMIN_PORT, kubernetes_client
 from collections.abc import AsyncGenerator
+
+NGINX_UNPRIVILEGED_UID = 101
 
 
 @pytest.mark.parametrize(("data", "error"), [(None, TypeError), ({}, ValueError)])
@@ -92,7 +96,7 @@ def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
 
             """
             assert self.refreshed
-            assert port == 9000
+            assert port == RUSTFS_ADMIN_PORT
             assert local_port == "auto"
             try:
                 yield 19000
@@ -122,7 +126,7 @@ async def test_storage_administration_uses_cluster_tunnel(
 
         """
         requests.append(request)
-        assert request.extensions["timeout"]["read"] == 30
+        assert timedelta(seconds=request.extensions["timeout"]["read"]) == timedelta(seconds=30)
         return httpx2.Response(200, json={})
 
     transport = httpx2.MockTransport(respond)
@@ -209,7 +213,7 @@ async def test_storage_registration_checks_remote_tunnel(
 
         """
         assert trust_env is False
-        assert timeout == 5
+        assert timedelta(seconds=timeout) == timedelta(seconds=5)
         assert follow_redirects is False
         return client(transport=transport, trust_env=trust_env, timeout=timeout, follow_redirects=follow_redirects)
 
@@ -247,7 +251,7 @@ def test_storage_proxy_denies_admin_routes_but_keeps_s3(rendered_chart: list[dic
     assert "@sha256:" in container["image"]
     assert pod["automountServiceAccountToken"] is False
     assert pod["securityContext"]["runAsNonRoot"] is True
-    assert pod["securityContext"]["runAsUser"] == 101
+    assert pod["securityContext"]["runAsUser"] == NGINX_UNPRIVILEGED_UID
     assert pod["securityContext"]["seccompProfile"]["type"] == "RuntimeDefault"
 
     # Storage containers retain the hardened runtime security policy.
@@ -259,5 +263,5 @@ def test_storage_proxy_denies_admin_routes_but_keeps_s3(rendered_chart: list[dic
     assert container["ports"] == [{"containerPort": 8443, "name": "https"}]
     assert "listen 8443 ssl;" in config
     service = next(item for item in resources if item and item.get("kind") == "Service" and item["metadata"]["name"] == "longlink-storage")
-    assert service["spec"]["ports"][0]["port"] == 443
+    assert service["spec"]["ports"][0]["port"] == HTTPS_PORT
     assert service["spec"]["ports"][0]["targetPort"] == "https"

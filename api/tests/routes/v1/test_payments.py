@@ -390,6 +390,7 @@ async def test_invoice_pdf_accepts_exact_ten_mebibyte_stream_and_closes_transpor
     provider.return_value.__aenter__.return_value = connection
     monkeypatch.setattr(stripe_provider, "client", provider)
     consumed: list[int] = []
+    remaining_chunks = range(9)
     closed = False
 
     class DocumentStream(httpx2.AsyncByteStream):
@@ -403,7 +404,7 @@ async def test_invoice_pdf_accepts_exact_ten_mebibyte_stream_and_closes_transpor
 
             """
             yield b"%PDF-" + b"x" * (1024**2 - 5)
-            for index in range(9):
+            for index in remaining_chunks:
                 consumed.append(index)
                 yield b"x" * 1024**2
 
@@ -434,7 +435,7 @@ async def test_invoice_pdf_accepts_exact_ten_mebibyte_stream_and_closes_transpor
     assert response.status_code == HTTPStatus.OK
     assert len(response.content) == 10 * 1024**2
     assert response.content.startswith(b"%PDF-")
-    assert len(consumed) == 9
+    assert consumed == list(remaining_chunks)
     assert closed
     assert http_client.is_closed
 
@@ -464,6 +465,7 @@ async def test_invoice_pdf_rejects_failed_stream_and_closes_transport(
     provider.return_value.__aenter__.return_value = connection
     monkeypatch.setattr(stripe_provider, "client", provider)
     consumed: list[int] = []
+    remaining_chunks = range(9)
     closed = False
 
     class DocumentStream(httpx2.AsyncByteStream):
@@ -490,7 +492,7 @@ async def test_invoice_pdf_rejects_failed_stream_and_closes_transport(
             if download == "deadline":
                 msg = "private provider response"
                 raise TimeoutError(msg)
-            for index in range(9):
+            for index in remaining_chunks:
                 consumed.append(index)
                 yield b"x" * 1024**2
             yield b"x"
@@ -527,7 +529,7 @@ async def test_invoice_pdf_rejects_failed_stream_and_closes_transport(
     assert response.headers["content-type"] == "application/json"
     assert response.json()["detail"].startswith("Invoice PDF")
     if download == "oversized":
-        assert len(consumed) == 9
+        assert consumed == list(remaining_chunks)
 
 
 @pytest.mark.usefixtures("configured_stripe")

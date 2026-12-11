@@ -28,6 +28,10 @@ from src.database.models.organizations import Organization
 
 pytestmark = pytest.mark.usefixtures("reset_db")
 
+LEGACY_USAGE_PRICING_VERSION = 1
+DECIMAL_ALLOCATION_PRICING_VERSION = 2
+BINARY_ALLOCATION_PRICING_VERSION = 3
+
 
 @pytest.mark.parametrize("status", [Status.running, Status.creating, Status.failed])
 async def test_snapshot_freezes_total_allocations_once_without_measuring_consumption(
@@ -73,7 +77,7 @@ async def test_snapshot_freezes_total_allocations_once_without_measuring_consump
         assert invoice.organization_id == organization.id
         assert invoice.customer_id == "cus_usage"
         assert invoice.period_end == period_end
-        assert invoice.pricing_version == 3
+        assert invoice.pricing_version == BINARY_ALLOCATION_PRICING_VERSION
         assert (invoice.cpu_millicores, invoice.ram_bytes, invoice.storage_bytes) == (3000, 2_823_741_824, 17_868_709_120)
         persisted = await session.get(Organization, organization.id)
         assert persisted is not None
@@ -124,6 +128,7 @@ async def test_capture_and_confirmed_allocation_update_share_the_callers_transac
     # Arrange
     organization = await create_organization(users[0])
     period_end = datetime(2026, 11, 1, tzinfo=UTC)
+    initial_cpu_millicores = 1000
     async with session_scope() as session:
         persisted = await session.get(Organization, organization.id)
         assert persisted is not None
@@ -131,7 +136,7 @@ async def test_capture_and_confirmed_allocation_update_share_the_callers_transac
         persisted.stripe_payment_method_id = "pm_transition"
         persisted.invoice_due_at = period_end
         persisted.provisioned_at = period_end
-        persisted.compute_cpu_millicores = 1000
+        persisted.compute_cpu_millicores = initial_cpu_millicores
         persisted.database_cpu_millicores = 1000
         persisted.compute_ram_bytes = 1_000_000_000
         persisted.database_ram_bytes = 1_000_000_000
@@ -160,7 +165,7 @@ async def test_capture_and_confirmed_allocation_update_share_the_callers_transac
         persisted = await session.get(Organization, organization.id)
         assert persisted is not None
         assert persisted.invoice_due_at == period_end
-        assert persisted.compute_cpu_millicores == 1000
+        assert persisted.compute_cpu_millicores == initial_cpu_millicores
         assert persisted.provisioned_at == period_end
 
 
@@ -323,9 +328,15 @@ async def issuance(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPat
         period_end=datetime.now(UTC).replace(day=1, hour=0, minute=0, second=0, microsecond=0),
         users=7,
         cpu_millicores=2500,
-        ram_bytes=7 * 1024**3 // 4 if pricing_version == 3 else 1_750_000_000,
+        ram_bytes=7 * 1024**3 // 4 if pricing_version == BINARY_ALLOCATION_PRICING_VERSION else 1_750_000_000,
         database_bytes=100 * 1024**2 + 1024**3,
-        storage_bytes=2 * 1024**3 + 1 if pricing_version == 1 else 25 * 1024**3 // 2 if pricing_version == 3 else 12_500_000_000,
+        storage_bytes=(
+            2 * 1024**3 + 1
+            if pricing_version == LEGACY_USAGE_PRICING_VERSION
+            else 25 * 1024**3 // 2
+            if pricing_version == BINARY_ALLOCATION_PRICING_VERSION
+            else 12_500_000_000
+        ),
     )
     async with session_scope() as session:
         # Persist pending usage before exercising remote issuance retries.
@@ -396,12 +407,12 @@ async def test_issue_recovers_remote_success_after_crash_without_duplicate_charg
         assert persisted.issued_at is not None
     assert len(remote_invoices) == 1
     assert all(item["metadata"]["longlink_invoice_id"] == str(invoice.id) for item in remote_items)
-    if pricing_version in {2, 3}:
+    if pricing_version in {DECIMAL_ALLOCATION_PRICING_VERSION, BINARY_ALLOCATION_PRICING_VERSION}:
         assert finalized_totals == [3388]
         assert [(item["metadata"]["resource"], item["amount"]) for item in remote_items] == [("cpu", 2500), ("ram", 875), ("storage", 13)]
         assert [item["quantity"] for item in remote_items] == [1, 1, 1]
         assert [item["unit_amount_decimal"] for item in remote_items] == ["2500", "875", "13"]
-        if pricing_version == 2:
+        if pricing_version == DECIMAL_ALLOCATION_PRICING_VERSION:
             assert [item["description"] for item in remote_items] == [
                 "CPU: 2.5 vCPU × CHF 10/vCPU",
                 "RAM: 1.75 GB × CHF 5/GB",
@@ -812,8 +823,7 @@ async def test_polling_rolls_back_failed_invoice_and_commits_next_invoice(monkey
         await asyncio.wait_for(sleeping.wait(), timeout=5)
 
         # Assert
-        assert len(attempted) == 2
-        assert set(attempted) == {first.id, second.id}
+        assert sorted(attempted) == sorted([first.id, second.id])
     finally:
         task.cancel()
         with contextlib.suppress(asyncio.CancelledError):
@@ -964,8 +974,7 @@ async def test_polling_recovers_database_failures_without_losing_due_months(
     async with session_scope() as session:
         result = await session.scalars(select(Invoice))
         captured = result.all()
-        assert {invoice.organization_id for invoice in captured} == {first.id, second.id}
-        assert len(captured) == 2
+        assert sorted(invoice.organization_id for invoice in captured) == sorted([first.id, second.id])
         assert all(invoice.period_end == period_end and invoice.issued_at is None for invoice in captured)
         result = await session.scalars(select(Organization).where(col(Organization.id).in_([first.id, second.id])))
         organizations = result.all()
