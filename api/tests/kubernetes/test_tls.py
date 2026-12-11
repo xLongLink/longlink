@@ -1,7 +1,7 @@
 import base64
 import pytest
-from conftest import kubernetes_client
 from src.kubernetes import tls
+from tests.conftest import kubernetes_client
 
 CERTIFICATE = """-----BEGIN CERTIFICATE-----
 MIIBhjCCASugAwIBAgIUaroYj0qCR9710sCR1wcSoCpSdlYwCgYIKoZIzj0EAwIw

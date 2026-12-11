@@ -218,7 +218,8 @@ async def _consented_solutions(request: Request) -> Sequence[SolutionChoice]:
 class Solutions(Provider):
     """Source individual tools from the current request's consented Solutions."""
 
-    async def _list_tools(self) -> Sequence[Tool]:
+    @staticmethod
+    async def _list_tools() -> Sequence[Tool]:
         """Build a request-local catalog; never cache one user's tools for another user.
 
         Returns:
@@ -245,7 +246,8 @@ class Solutions(Provider):
         catalogs = await asyncio.gather(*(discover(choice.id, choice.name) for choice in selected))
         return [tool for catalog in catalogs for tool in catalog]
 
-    async def _get_tool(self, name: str, version: VersionSpec | None = None) -> Tool | None:
+    @staticmethod
+    async def _get_tool(name: str, version: VersionSpec | None = None) -> Tool | None:
         """Resolve only the named Solution rather than rediscovering every upstream.
 
         Returns:

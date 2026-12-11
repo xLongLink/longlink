@@ -4,9 +4,9 @@ import secrets
 from kr8s import ServerError, NotFoundError
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient
-from conftest import CONTROLLER_CREDENTIALS
 from factories import create_compute, fetch_operations, create_organization
 from sqlalchemy import select
+from tests.conftest import CONTROLLER_CREDENTIALS
 from src.database.session import session_scope
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry

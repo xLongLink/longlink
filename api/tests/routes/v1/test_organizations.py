@@ -4,7 +4,6 @@ from kr8s import NotFoundError
 from main import app
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient, ASGITransport
-from conftest import database_api
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col, select
 from factories import create_compute, create_solution, fetch_operations, create_organization, assert_no_new_operations
@@ -17,6 +16,7 @@ from unittest.mock import AsyncMock
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Mapper, object_session
 from src.kubernetes import databases
+from tests.conftest import database_api
 from collections.abc import AsyncGenerator
 from src.models.tags import TagKind
 from src.models.roles import OrganizationRoles

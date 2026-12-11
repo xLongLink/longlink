@@ -55,7 +55,8 @@ class StorageKubernetes:
     # Keep pure bucket naming identical to production while replacing external I/O.
     bucket_name = staticmethod(storage.Storage.bucket_name)
 
-    async def service_account(self, _organization: UUID, _solution: UUID) -> Credentials:
+    @staticmethod
+    async def service_account(_organization: UUID, _solution: UUID) -> Credentials:
         """Return stable scoped credentials.
 
         Returns:
@@ -94,7 +95,8 @@ class DatabasePostgres:
         """
         yield self
 
-    async def execute(self, statement: object) -> None:
+    @staticmethod
+    async def execute(statement: object) -> None:
         """Accept only the readiness probe used by database coordination."""
         assert str(statement) == "SELECT 1"
 
@@ -161,8 +163,9 @@ def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
         async def refresh(self) -> None:
             """Accept the database Service refresh."""
 
+        @staticmethod
         @asynccontextmanager
-        async def portforward(self, _port: int, **_kwargs: object) -> AsyncGenerator[int]:
+        async def portforward(_port: int, **_kwargs: object) -> AsyncGenerator[int]:
             """Supply a local transport port consumed only by the SQL fake.
 
             Yields:

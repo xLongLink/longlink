@@ -4,12 +4,12 @@ import stripe
 import asyncio
 from uuid import UUID, uuid4
 from fastapi import HTTPException
-from conftest import DatabasePostgres, StorageKubernetes, database_api, reject_provider_construction
 from datetime import UTC, datetime, timedelta
 from pydantic import ValidationError
 from factories import create_compute, claim_operation, create_solution, queue_operation, create_organization
 from urllib.parse import parse_qs, urlsplit
 from src.operations import organizations as organization_operations
+from tests.conftest import DatabasePostgres, StorageKubernetes, database_api, reject_provider_construction
 from collections.abc import Sequence
 from src.environments import env
 from src.models.statuses import Status
@@ -47,7 +47,8 @@ async def test_reconcile_prepares_providers_namespace_and_publishes_organization
         calls.append("ready")
 
     class Database(DatabasePostgres):
-        async def prepare_organization_database(self, _organization: UUID) -> None:
+        @staticmethod
+        async def prepare_organization_database(_organization: UUID) -> None:
             """Record database preparation."""
             calls.append("database")
             async with session_scope() as session:
@@ -182,7 +183,8 @@ async def test_reconcile_rolls_back_publication_when_storage_fails(users: tuple[
         await session.commit()
 
     class Storage(StorageKubernetes):
-        async def apply(self, _organization: UUID, **_kwargs: object) -> None:
+        @staticmethod
+        async def apply(_organization: UUID, **_kwargs: object) -> None:
             """Fail bucket creation.
 
             Raises:
@@ -570,7 +572,8 @@ async def test_delete_tears_down_organization_boundaries_in_order(users: tuple[U
         def __init__(self, *args: object) -> None:
             """Accept registry connection settings."""
 
-        async def delete(self, organization_id: UUID, solutions: Sequence[UUID]) -> None:
+        @staticmethod
+        async def delete(organization_id: UUID, solutions: Sequence[UUID]) -> None:
             """Record Organization bucket and identity deletion."""
             assert organization_id == organization.id
             assert list(solutions) == [solution.id]

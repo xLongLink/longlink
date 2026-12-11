@@ -12,13 +12,13 @@ from types import SimpleNamespace
 from httpx2 import AsyncClient
 from decimal import Decimal
 from fastapi import HTTPException
-from conftest import reject_provider_construction
 from datetime import UTC, datetime
 from factories import add_member, fetch_operations, create_organization, assert_no_new_operations
 from src.utils import stripe as stripe_provider
 from contextlib import asynccontextmanager
 from src.models import pricing
 from unittest.mock import AsyncMock, MagicMock
+from tests.conftest import reject_provider_construction
 from collections.abc import AsyncIterator, AsyncGenerator
 from src.environments import env
 from src.models.roles import OrganizationRoles
@@ -335,7 +335,8 @@ async def test_invoice_pdf_bounds_stream_and_closes_transport(
                 yield b"x"
                 pytest.fail("Download continued after exceeding the PDF size limit")
 
-        async def aclose(self) -> None:
+        @staticmethod
+        async def aclose() -> None:
             """Record cleanup even when reading fails."""
             nonlocal closed
             closed = True

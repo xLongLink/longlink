@@ -2,10 +2,10 @@ import pytest
 import asyncio
 from uuid import UUID, uuid4
 from types import SimpleNamespace
-from conftest import DatabasePostgres, kubernetes_client, reject_provider_construction
 from datetime import UTC, datetime, timedelta
 from factories import create_organization
 from src.operations import databases
+from tests.conftest import DatabasePostgres, kubernetes_client, reject_provider_construction
 from src.models.statuses import Status
 from src.database.session import session_scope
 from src.database.services import organizations
@@ -260,7 +260,8 @@ async def test_prepare_interrupts_provisioning_without_releasing_replacement_lea
     renew = asyncio.Event()
 
     class Database(DatabasePostgres):
-        async def prepare_organization_database(self, _organization: UUID) -> None:
+        @staticmethod
+        async def prepare_organization_database(_organization: UUID) -> None:
             """Hold external SQL provisioning until lease loss interrupts it."""
             started.set()
             try:
@@ -336,7 +337,8 @@ async def test_prepare_cancellation_releases_owned_lease_and_allows_retry(
     interrupted = asyncio.Event()
 
     class Database(DatabasePostgres):
-        async def prepare_organization_database(self, _organization: UUID) -> None:
+        @staticmethod
+        async def prepare_organization_database(_organization: UUID) -> None:
             """Suspend external SQL until worker shutdown interrupts provisioning."""
             started.set()
             try:

@@ -7,7 +7,6 @@ import hashlib
 from src import auth
 from main import app
 from httpx2 import AsyncClient
-from conftest import TEST_PASSWORD, create_client
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col, select
 from factories import create_organization
@@ -15,6 +14,7 @@ from src.utils import oauth, token
 from sqlalchemy import or_
 from src.routes import v1
 from urllib.parse import parse_qs, urlparse
+from tests.conftest import TEST_PASSWORD, create_client
 from collections.abc import AsyncIterator
 from src.environments import env
 from src.models.roles import OrganizationRoles

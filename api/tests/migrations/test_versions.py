@@ -6,7 +6,6 @@ import src.operations.organizations
 from uuid import UUID, uuid4
 from alembic import command
 from pathlib import Path
-from conftest import database_api
 from datetime import UTC, datetime, timedelta
 from longlink import LegalForm, PlatformModel
 from sqlmodel import col
@@ -16,6 +15,7 @@ from src.database import session
 from unittest.mock import AsyncMock
 from alembic.config import Config
 from alembic.script import ScriptDirectory
+from tests.conftest import database_api
 from collections.abc import Iterator
 from src.environments import env
 from sqlalchemy.engine import URL
@@ -30,8 +30,7 @@ from src.database.models.organizations import Organization, OrganizationActivity
 def test_alembic_migrations_have_single_linear_head() -> None:
     """Keep the platform migration graph linear and predictable."""
     # Load the migration graph without opening a database connection.
-    config = Config()
-    config.set_main_option("script_location", str(Path(__file__).resolve().parents[2] / "alembic"))
+    config = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
     script = ScriptDirectory.from_config(config)
 
     assert len(script.get_bases()) == 1

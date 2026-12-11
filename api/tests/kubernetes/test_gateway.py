@@ -2,8 +2,8 @@ import ssl
 import httpx2
 import pytest
 import asyncio
-from conftest import kubernetes_client
 from src.kubernetes import gateway
+from tests.conftest import kubernetes_client
 from kr8s.asyncio.objects import Deployment
 
 READY_STATUS = {"observedGeneration": 3, "replicas": 2, "updatedReplicas": 2, "readyReplicas": 2, "availableReplicas": 2}
@@ -141,7 +141,8 @@ async def test_gateway_obeys_caller_deadline(monkeypatch: pytest.MonkeyPatch, ob
     class PendingDeployment(gateway.Deployment):
         """Retain read-only observations while suspending the Deployment refresh."""
 
-        async def refresh(self) -> None:
+        @staticmethod
+        async def refresh() -> None:
             """Wait until the caller's actual readiness deadline interrupts observation."""
             # Record cancellation of the in-flight read rather than manufacturing a timeout error.
             try:

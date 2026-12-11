@@ -30,11 +30,13 @@ async def test_apply_creates_missing_resources_and_repairs_existing_ones(
             """Initialize the desired resource manifest."""
             self.raw = {"metadata": {"name": "dashboard"}}
 
-        async def create(self) -> None:
+        @staticmethod
+        async def create() -> None:
             """Record resource creation."""
             calls.append(("create", None))
 
-        async def patch(self, manifest: object) -> None:
+        @staticmethod
+        async def patch(manifest: object) -> None:
             """Record a drift-repair manifest.
 
             Raises:
