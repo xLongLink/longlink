@@ -1,4 +1,4 @@
-import runpy
+import sys
 import pytest
 import shutil
 import sqlite3
@@ -8,7 +8,6 @@ from contextlib import chdir, closing
 from longlink.cli import init
 from unittest.mock import Mock
 from longlink.cli.main import main
-from longlink.database import migrations as database_migrations
 
 
 @pytest.mark.parametrize(("folder", "project_name"), [(".", "sample"), ("sample-solution", "a"), ("numeric", "7")])
@@ -232,7 +231,7 @@ def test_init_rejects_invalid_project_name_without_creating_folder(
 
 
 def test_initialized_project_applies_bundled_migration_through_deployment_entrypoint(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """Apply a generated project's initial migration through the deployment entrypoint."""
     # Arrange
@@ -248,8 +247,7 @@ def test_initialized_project_applies_bundled_migration_through_deployment_entryp
         assert not (target / ".git").exists()
 
         # Act
-        with chdir(target):
-            runpy.run_path(str(database_migrations.CURRENT_FILE), run_name="__main__")
+        subprocess.run([sys.executable, "-m", "longlink.database.migrations"], cwd=target, capture_output=True, text=True, check=True)
 
         # Assert
         with closing(sqlite3.connect(target / "dev.db")) as connection:
@@ -262,9 +260,7 @@ def test_initialized_project_applies_bundled_migration_through_deployment_entryp
         assert revision == ("20260713_0001",)
 
         # Keep the bundled revision when the scaffold schema is unchanged.
-        with chdir(target):
-            revisions = set(Path("migrations").glob("*.py"))
-            capsys.readouterr()
-            main(["migrate"])
-            assert set(Path("migrations").glob("*.py")) == revisions
-            assert "No migrations were created" in capsys.readouterr().out
+        revisions = set((target / "migrations").glob("*.py"))
+        result = subprocess.run([sys.executable, "-m", "longlink", "migrate"], cwd=target, capture_output=True, text=True, check=True)
+        assert set((target / "migrations").glob("*.py")) == revisions
+        assert "No migrations were created" in result.stdout

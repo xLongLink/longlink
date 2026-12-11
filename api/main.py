@@ -9,11 +9,12 @@ from src.mcp import MCPMiddleware
 from longlink import errors as solution_errors
 from pydantic import TypeAdapter
 from src.utils import jobs
-from src.routes import v1, mcp
+from src.routes import mcp
+from src.routes.v1 import runtime
 from src.kubernetes import client
 from src.operations import invoices, hibernation
 from collections.abc import Callable, Awaitable, AsyncGenerator
-from longlink.logger import ApiAccessFilter
+from longlink.logger import api_access_filter
 from src.environments import env
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from src.utils.cookies import AUTHENTICATION_COOKIES
@@ -23,7 +24,7 @@ from src.database.session import dispose_engine
 from src.database.services import public
 
 # Keep successful Kubernetes probes out of the Platform API access log.
-logging.getLogger("uvicorn.access").addFilter(ApiAccessFilter())
+logging.getLogger("uvicorn.access").addFilter(api_access_filter)
 
 
 @contextlib.asynccontextmanager
@@ -112,7 +113,7 @@ async def redirect_public_hostname(request: Request, call_next: Callable[[Reques
 
 
 # Register the versioned Platform API after constructing the application.
-app.include_router(v1.router)
+app.include_router(runtime.router)
 app.include_router(mcp.router)
 app.router.routes.append(Route("/api/v1/mcp", endpoint=gateway.endpoint, methods=["GET", "POST", "DELETE"]))
 static_dir = Path(__file__).resolve().parent / "src" / ".static" / "web"

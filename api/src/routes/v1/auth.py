@@ -88,6 +88,7 @@ async def start_oauth_login(
 async def complete_oauth_login(
     session: auth.Session,
     provider: oauth.OAuthProvider,
+    *,
     code: Annotated[str | None, Query(max_length=4096)] = None,
     state: Annotated[str | None, Query(max_length=512)] = None,
     error: Annotated[str | None, Query(max_length=128)] = None,

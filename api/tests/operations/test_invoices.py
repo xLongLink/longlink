@@ -436,7 +436,7 @@ async def test_issue_recovers_remote_success_after_crash_without_duplicate_charg
     ],
 )
 async def test_issue_rejects_unusable_recovered_invoice(
-    monkeypatch: pytest.MonkeyPatch, customer: str, currency: str, pricing_version: int, status: str, detail: str
+    *, monkeypatch: pytest.MonkeyPatch, customer: str, currency: str, pricing_version: int, status: str, detail: str
 ) -> None:
     """Reject mismatched invoices or unsupported pricing without provider mutations."""
     # Arrange

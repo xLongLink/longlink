@@ -276,6 +276,7 @@ COMPUTE_VERIFICATION_CASES = [
 @pytest.mark.parametrize(("verification_boundary", "error", "status_code", "detail"), COMPUTE_VERIFICATION_CASES)
 @pytest.mark.usefixtures("compute_runtime")
 async def test_compute_registry_creation_rejects_failed_inline_verification(
+    *,
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     monkeypatch: pytest.MonkeyPatch,
     verification_boundary: str,

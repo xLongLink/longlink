@@ -107,17 +107,17 @@ preview = true
 select = ["ALL"]
 ignore = [
     # Ruff format owns comma placement; use its compatible docstring conventions.
-    "missing-trailing-comma", "incorrect-blank-line-before-class", "multi-line-summary-second-line",
+    "missing-trailing-comma",
     # Keep concise docstrings without module boilerplate or repeated type information.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
     "docstring-missing-returns", "docstring-missing-yields", "docstring-missing-exception",
     # Inline exception messages and explicit response schemas are project conventions.
     "raw-string-in-exception", "f-string-in-exception", "raise-vanilla-args", "fast-api-redundant-response-model",
-    # Namespace packages and async contracts are intentional.
-    "implicit-namespace-package", "unused-async",
+    # Async contracts are intentional.
+    "unused-async",
     # Prefer readable literals and cohesive functions over metric-driven extractions.
     "magic-value-comparison", "complex-structure", "too-many-arguments", "too-many-locals",
-    "too-many-statements", "too-many-positional-arguments",
+    "too-many-statements",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -136,9 +136,6 @@ ignore = [
 "tests/test_errors.py" = ["hardcoded-password-string"]
 "tests/test_identity.py" = ["hardcoded-password-string"]
 "tests/test_main.py" = ["suspicious-subprocess-import"]
-"longlink/logger.py" = ["no-self-use"]
-"longlink/routes/__init__.py" = ["non-empty-init-module"]
-"longlink/storage/__init__.py" = ["non-empty-init-module"]
 # FastAPI forwarding, cache invalidation, and late-bound shutdown callbacks preserve runtime state.
 "longlink/app.py" = ["any-type", "private-member-access", "unnecessary-lambda"]
 "longlink/routing.py" = ["any-type"]

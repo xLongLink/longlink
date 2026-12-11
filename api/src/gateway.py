@@ -127,41 +127,42 @@ class SolutionTool(Tool):
             raise ToolError("The Solution could not complete the request. Check its availability and your access.") from exc
 
 
+async def solution_tools(solution_id: UUID, name: str) -> list[Tool]:
+    """Isolate catalog failures and exclude operations outside the user's endpoint grants."""
+    try:
+        async with asyncio.timeout(15), upstream(solution_id) as (client, allowed):
+            remote = await client.list_tools(max_pages=20)
+        tools: list[Tool] = []
+        names: set[str] = set()
+        for tool in remote:
+            operation = (tool.meta or {}).get("longlink")
+            if not isinstance(operation, dict) or f"{operation.get('method')} {operation.get('path')}" not in allowed:
+                continue
+            exposed = tool_name(solution_id, tool.name)
+            if exposed in names:
+                raise ValueError("Duplicate Solution tool identity")
+            names.add(exposed)
+            tools.append(
+                SolutionTool(
+                    name=exposed,
+                    title=f"{name}: {tool.title or tool.name}",
+                    description=f"{name}: {tool.description or tool.name}",
+                    parameters=tool.input_schema,
+                    output_schema=tool.output_schema,
+                    annotations=tool.annotations,
+                    solution_id=solution_id,
+                    original_name=tool.name,
+                )
+            )
+    except Exception:
+        logger.warning("MCP catalog unavailable for Solution %s", solution_id)
+        return []
+    else:
+        return tools
+
+
 class Solutions(Provider):
     """Source individual tools from the current request's consented Solutions."""
-
-    async def solution_tools(self, solution_id: UUID, name: str) -> list[Tool]:
-        """Isolate catalog failures and exclude operations outside the user's endpoint grants."""
-        try:
-            async with asyncio.timeout(15), upstream(solution_id) as (client, allowed):
-                remote = await client.list_tools(max_pages=20)
-            tools: list[Tool] = []
-            names: set[str] = set()
-            for tool in remote:
-                operation = (tool.meta or {}).get("longlink")
-                if not isinstance(operation, dict) or f"{operation.get('method')} {operation.get('path')}" not in allowed:
-                    continue
-                exposed = tool_name(solution_id, tool.name)
-                if exposed in names:
-                    raise ValueError("Duplicate Solution tool identity")
-                names.add(exposed)
-                tools.append(
-                    SolutionTool(
-                        name=exposed,
-                        title=f"{name}: {tool.title or tool.name}",
-                        description=f"{name}: {tool.description or tool.name}",
-                        parameters=tool.input_schema,
-                        output_schema=tool.output_schema,
-                        annotations=tool.annotations,
-                        solution_id=solution_id,
-                        original_name=tool.name,
-                    )
-                )
-        except Exception:
-            logger.warning("MCP catalog unavailable for Solution %s", solution_id)
-            return []
-        else:
-            return tools
 
     async def _list_tools(self) -> Sequence[Tool]:
         """Build a request-local catalog; never cache one user's tools for another user."""
@@ -180,7 +181,7 @@ class Solutions(Provider):
         async def discover(solution_id: UUID, name: str) -> list[Tool]:
             """Bound independent upstream catalog requests."""
             async with limit:
-                return await self.solution_tools(solution_id, name)
+                return await solution_tools(solution_id, name)
 
         catalogs = await asyncio.gather(*(discover(choice.id, choice.name) for choice in selected))
         return [tool for catalog in catalogs for tool in catalog]
@@ -202,7 +203,7 @@ class Solutions(Provider):
         )
         if choice is None:
             return None
-        tools = await self.solution_tools(solution_id, choice.name)
+        tools = await solution_tools(solution_id, choice.name)
         return next((tool for tool in tools if tool.name == name and (version is None or version.matches(tool.version))), None)
 
 

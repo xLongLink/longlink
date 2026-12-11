@@ -86,6 +86,7 @@ PAYMENT_ENDPOINTS = [
 @pytest.mark.parametrize(("method", "endpoint", "expected"), PAYMENT_ENDPOINTS)
 @pytest.mark.usefixtures("configured_stripe")
 async def test_payment_endpoints_require_the_organizations_owner_before_stripe(
+    *,
     method: str,
     endpoint: str,
     expected: object,
@@ -206,6 +207,7 @@ async def test_payment_endpoints_require_the_organizations_owner_before_stripe(
     ],
 )
 async def test_invoice_pdf_only_downloads_issued_customer_documents(
+    *,
     status: str,
     customer: str,
     pdf_url: str,
@@ -553,6 +555,7 @@ async def test_delayed_pre_cutover_checkout_cannot_restore_payment_authorization
     ],
 )
 async def test_signed_webhook_validates_card_setup_and_preserves_billing_on_replay(
+    *,
     client: AsyncClient,
     card_organization: Organization,
     monkeypatch: pytest.MonkeyPatch,
@@ -690,7 +693,7 @@ WEBHOOK_SIZES = [(1024 * 1024, 400, "Invalid Stripe signature"), (1024 * 1024 + 
 @pytest.mark.parametrize(("size", "status", "detail"), WEBHOOK_SIZES)
 @pytest.mark.usefixtures("configured_stripe")
 async def test_webhook_enforces_one_mebibyte_limit_before_signature_verification(
-    size: int, status: int, detail: str, client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch
+    *, size: int, status: int, detail: str, client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Check the exact size boundary reaches verification, while oversized bodies do not."""
     # Arrange

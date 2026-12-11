@@ -11,8 +11,7 @@ from dataclasses import dataclass
 from collections.abc import Mapping, Callable, Awaitable, AsyncGenerator
 from fastapi.routing import APIRoute, RouteContext, iter_route_contexts
 from longlink.errors import install_error_handlers
-from longlink.logger import ApiAccessFilter
-from longlink.routes import router
+from longlink.logger import api_access_filter
 from longlink.routing import RouteDecorators
 from longlink.storage import Storage, create_storage
 from fastapi.responses import Response, RedirectResponse
@@ -22,6 +21,7 @@ from longlink.middleware import FrontendMiddleware
 from fastapi.openapi.utils import get_openapi
 from starlette.staticfiles import StaticFiles
 from longlink.database.base import Database
+from longlink.routes.runtime import router
 from longlink.utils.settings import Envs
 from fastmcp.utilities.openapi import HTTPRoute
 from fastmcp.server.dependencies import get_http_headers
@@ -97,8 +97,8 @@ class LongLink(RouteDecorators, FastAPI):
             access_logger = logging.getLogger("uvicorn.access")
 
             # Avoid installing the access filter more than once.
-            if not any(isinstance(item, ApiAccessFilter) for item in access_logger.filters):
-                access_logger.addFilter(ApiAccessFilter())
+            if api_access_filter not in access_logger.filters:
+                access_logger.addFilter(api_access_filter)
 
         # Own framework documentation and SDK endpoints in one private router branch.
         self._runtime_router = APIRouter(routes=self.router.routes[:])

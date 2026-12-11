@@ -120,6 +120,7 @@ async def create_organization(owner: User, name: str = "acme", compute: ComputeR
 
 async def create_solution(
     organization: Organization,
+    *,
     name: str = "dashboard",
     image: str = "ghcr.io/longlink/dashboard:latest",
     envs: dict[str, str] | None = None,
