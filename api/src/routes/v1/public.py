@@ -1,11 +1,10 @@
 from src import auth
 from uuid import UUID
 from typing import Annotated
-from fastapi import Depends, Request, Response, APIRouter, HTTPException
-from contextlib import AsyncExitStack
+from fastapi import Depends, Response, APIRouter, HTTPException
 from collections.abc import Sequence
 from src.models.statuses import Status
-from src.routes.v1.proxy import forward, runtime_scope
+from src.routes.v1.proxy import ProxyRequest, forward
 from longlink.permissions import METHODS, READ_ONLY_METHODS
 from src.models.solutions import PublicSolution
 from src.database.services import public, permissions
@@ -45,9 +44,7 @@ async def get_solution(solution_id: UUID, session: auth.Session) -> Solution:
 async def proxy_solution(
     solution_id: UUID,
     session: auth.Session,
-    request: Request,
-    path: str = "",
-    runtime: AsyncExitStack = Depends(runtime_scope, scope="request"),
+    proxy: Annotated[ProxyRequest, Depends()],
 ) -> Response:
     """Admit public viewers as anonymous principals with only catalog read grants.
 
@@ -59,10 +56,11 @@ async def proxy_solution(
 
     """
     # Publication never grants mutation methods, even when a custom role labels them read.
-    if request.method not in READ_ONLY_METHODS:
+    if proxy.request.method not in READ_ONLY_METHODS:
         raise HTTPException(status_code=403, detail="Public Solutions are read-only")
 
     # MCP transports can multiplex mutations and are never available to public viewers.
+    path = proxy.path
     if path.strip("/").split("/", 1)[0] == "mcp" or any(part in {".", ".."} for part in path.split("/")) or "\\" in path:
         raise HTTPException(status_code=403, detail="Public MCP access is unavailable")
 
@@ -79,4 +77,4 @@ async def proxy_solution(
     await session.commit()
 
     # The runtime's matched-route guards enforce catalog grants, including custom read declarations.
-    return await forward(request, solution, registry, user=None, access=access, path=path, runtime=runtime)
+    return await forward(proxy, solution, registry, user=None, access=access)

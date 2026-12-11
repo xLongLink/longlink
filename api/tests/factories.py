@@ -160,7 +160,6 @@ async def create_solution(
     organization: Organization,
     *,
     name: str = "dashboard",
-    image: str = "ghcr.io/longlink/dashboard:latest",
     envs: dict[str, str] | None = None,
     runtime_secrets: dict[str, str] | None = None,
     catalog: Catalog | None = None,
@@ -174,16 +173,16 @@ async def create_solution(
         ValueError: If the fixture Organization has no creator for release audit attribution.
 
     """
-    parsed_image = Image(image)
-    resolved_image = parsed_image if "@" in image else Image(f"{parsed_image.registry}/{parsed_image.repository}@sha256:test")
-
     # Release fixtures need a real creator for audit attribution.
     if organization.created_id is None:
         msg = "Test organization must have a creator"
         raise ValueError(msg)
 
-    metadata = LongLinkMetadata(image=resolved_image, permissions=catalog if catalog is not None else Catalog(endpoints=[]))
-    payload = SolutionCreate(name=name, image=parsed_image, envs=envs or {})
+    metadata = LongLinkMetadata(
+        image=Image("ghcr.io/longlink/dashboard@sha256:test"),
+        permissions=catalog if catalog is not None else Catalog(endpoints=[]),
+    )
+    payload = SolutionCreate(name=name, image=Image("ghcr.io/longlink/dashboard:latest"), envs=envs or {})
 
     async with session_scope() as session:
         solution = await solutions.create(
@@ -192,7 +191,7 @@ async def create_solution(
             payload,
             # Attribute release creation to the fixture Organization's actual creator.
             user_id=organization.created_id,
-            metadata=metadata,
+            inspected=(metadata, None),
         )
         solution.secrets = runtime_secrets or {}
         if catalog is not None:

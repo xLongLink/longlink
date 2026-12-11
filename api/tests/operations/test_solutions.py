@@ -232,7 +232,7 @@ async def deleted_revision_solution(users: tuple[User, User, User]) -> Solution:
     metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:pending"), permissions=Catalog(endpoints=[]))
     async with session_scope() as session:
         current = await solutions.access(session, solution.id, owner.id)
-        await solutions.deploy(session, current, owner.id, metadata, {"KEY": "desired"}, registry_connection_id=None)
+        await solutions.deploy(session, current, owner.id, (metadata, None), {"KEY": "desired"})
         await solutions.delete(session, solution.id, owner.id)
         await session.commit()
 
@@ -464,8 +464,7 @@ def creation_calls(
     async def apply(
         _client: object,
         organization_id: object,
-        _solution_id: object,
-        _image: object,
+        _revision: Revision,
         secrets: dict[str, str],
         **_kwargs: object,
     ) -> None:
@@ -544,9 +543,8 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
             session,
             current,
             owner.id,
-            metadata,
+            (metadata, revision.registry_connection_id),
             {**revision.envs, "API_KEY": "replacement"},
-            registry_connection_id=revision.registry_connection_id,
         )
         await session.commit()
         revision_id = current.desired_revision_id
@@ -735,8 +733,7 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
     async def apply(
         _client: object,
         _organization_id: object,
-        _solution_id: object,
-        _image: object,
+        _revision: Revision,
         secrets: dict[str, str],
         **_kwargs: object,
     ) -> None:
@@ -844,7 +841,7 @@ async def test_initial_deployment_failure_does_not_schedule_recovery(
         },
     )
 
-    async def apply(_client: object, _organization_id: UUID, _id: UUID, _image: str, _secrets: dict[str, str], **_kwargs: object) -> None:
+    async def apply(_client: object, _organization_id: UUID, _revision: Revision, _secrets: dict[str, str], **_kwargs: object) -> None:
         """Fail the initial Kubernetes rollout.
 
         Raises:
@@ -899,11 +896,8 @@ async def test_shutdown_keeps_deployment_resumable(users: tuple[User, User, User
     async def apply(
         _client: object,
         _organization_id: UUID,
-        _id: UUID,
-        image: str,
+        revision: Revision,
         _secrets: dict[str, str],
-        *,
-        migrate: bool,
         **_kwargs: object,
     ) -> None:
         """Complete the first rollout and cancel its replacement.
@@ -912,7 +906,7 @@ async def test_shutdown_keeps_deployment_resumable(users: tuple[User, User, User
             CancelledError: When the replacement rollout starts.
 
         """
-        if image.endswith("@sha256:new") and migrate:
+        if revision.image.endswith("@sha256:new") and revision.deployed_at is None:
             raise asyncio.CancelledError
 
     monkeypatch.setattr(solution_operations.client, "api", database_api)
@@ -937,9 +931,8 @@ async def test_shutdown_keeps_deployment_resumable(users: tuple[User, User, User
             session,
             current,
             owner.id,
-            metadata,
+            (metadata, revision.registry_connection_id),
             {**revision.envs, "KEY": "new"},
-            registry_connection_id=revision.registry_connection_id,
         )
         await session.commit()
         desired_id = current.desired_revision_id
@@ -1003,11 +996,8 @@ class Rollout:
         self,
         _client: object,
         _organization_id: UUID,
-        _id: UUID,
-        image: str,
+        revision: Revision,
         secrets: dict[str, str],
-        *,
-        migrate: bool,
         **_kwargs: object,
     ) -> None:
         """Capture the exact snapshot and simulate rollout outcomes.
@@ -1016,8 +1006,9 @@ class Rollout:
             RuntimeError: For the configured failing rollout snapshot.
 
         """
-        self.calls.append((image, secrets, migrate))
-        if image.endswith("@sha256:test") and migrate:
+        migrate = revision.deployed_at is None
+        self.calls.append((revision.image, secrets, migrate))
+        if revision.image.endswith("@sha256:test") and migrate:
             return
 
         # Delete through the real lifecycle service while rollout is suspended.
@@ -1093,9 +1084,8 @@ async def pending_update(rollout: Rollout) -> Solution:
             session,
             current,
             solution.organization.created_id,
-            metadata,
+            (metadata, revision.registry_connection_id),
             {**revision.envs, "KEY": "new"},
-            registry_connection_id=revision.registry_connection_id,
         )
         await session.commit()
         await session.refresh(current, attribute_names=["organization", "deployed_revision", "secrets"])
@@ -1270,8 +1260,7 @@ async def test_successful_rollout_cannot_publish_after_deletion(users: tuple[Use
     async def apply(
         _client: object,
         _organization: UUID,
-        _solution: UUID,
-        _image: str,
+        _revision: Revision,
         _secrets: dict[str, str],
         **_kwargs: object,
     ) -> None:
@@ -1343,24 +1332,21 @@ class QueuedRollout:
         self,
         _client: object,
         _organization_id: UUID,
-        _id: UUID,
-        image: str,
+        revision: Revision,
         secrets: dict[str, str],
-        *,
-        revision_id: UUID,
         **_kwargs: object,
     ) -> None:
         """Capture immutable image and environment pairs."""
         self.applied.append(secrets["KEY"])
         assert (
-            image
+            revision.image
             == {
                 "first": "ghcr.io/longlink/dashboard@sha256:test",
                 "second": "ghcr.io/longlink/dashboard@sha256:second",
                 "third": "ghcr.io/longlink/dashboard@sha256:third",
             }[secrets["KEY"]]
         )
-        assert revision_id == self.revisions[secrets["KEY"]]
+        assert revision.id == self.revisions[secrets["KEY"]]
         if "third" in self.revisions:
             return
         next_key = "second" if "second" not in self.revisions else "third"
@@ -1374,9 +1360,8 @@ class QueuedRollout:
                 session,
                 current,
                 self.solution.organization.created_id,
-                metadata,
+                (metadata, revision.registry_connection_id),
                 {**revision.envs, "KEY": next_key},
-                registry_connection_id=revision.registry_connection_id,
             )
             await session.commit()
             self.revisions[next_key] = current.desired_revision_id

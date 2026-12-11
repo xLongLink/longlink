@@ -182,16 +182,16 @@ async def test_database_provisioning_applies_exact_allocations(monkeypatch: pyte
 
     monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
 
-    # Act
-    await databases.apply(
-        kubernetes_client(),
-        uuid4(),
-        "password",
-        "standard",
-        storage_bytes=1_000_000_000,
-        cpu_millicores=250,
-        ram_bytes=1024**3,
+    organization = Organization(
+        name="bootstrap",
+        compute_id=uuid4(),
+        database_storage_bytes=1_000_000_000,
+        database_cpu_millicores=250,
+        database_ram_bytes=1024**3,
     )
+
+    # Act
+    await databases.apply(kubernetes_client(), organization, "standard")
 
     # Assert
     cluster = next(resource for resource in applied if resource.kind == "Cluster")
@@ -243,17 +243,11 @@ async def test_database_reprovisioning_cannot_bypass_disk_shrink_preflight(monke
     monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
     monkeypatch.setattr(databases.utils, "apply", apply)
 
+    organization = Organization(name="shrink", compute_id=uuid4(), database_storage_bytes=1_000_000_000)
+
     # Act
     with pytest.raises(ValueError, match="cannot be reduced"):
-        await databases.apply(
-            kubernetes_client(),
-            uuid4(),
-            "password",
-            "standard",
-            storage_bytes=1_000_000_000,
-            cpu_millicores=500,
-            ram_bytes=500_000_000,
-        )
+        await databases.apply(kubernetes_client(), organization, "standard")
 
     # Assert
     assert mutations == []

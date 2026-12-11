@@ -5,10 +5,12 @@ import asyncio
 from src import auth
 from http import HTTPStatus
 from uuid import UUID
+from typing import Annotated
 from fastapi import Depends, Request, Response, APIRouter, HTTPException
 from datetime import UTC
 from longlink import identity
 from contextlib import AsyncExitStack
+from dataclasses import dataclass
 from urllib.parse import quote
 from src.kubernetes import namespace
 from src.operations import hibernation
@@ -39,16 +41,22 @@ async def runtime_scope() -> AsyncGenerator[AsyncExitStack]:
         yield stack  # ruff: ignore[yield-in-context-manager-in-async-generator]
 
 
+@dataclass
+class ProxyRequest:
+    """Keep the upstream path and resource lifetime with the incoming request."""
+
+    request: Request
+    runtime: Annotated[AsyncExitStack, Depends(runtime_scope, scope="request")]
+    path: str = ""
+
+
 @router.api_route("/solutions/{solution_id}/proxy", methods=sorted(METHODS), include_in_schema=False)
 @router.api_route("/solutions/{solution_id}/proxy/{path:path}", methods=sorted(METHODS), include_in_schema=False)
 async def proxy_solution_request(
     session: auth.Session,
-    request: Request,
+    proxy: Annotated[ProxyRequest, Depends()],
     solution_id: UUID,
     user: auth.CurrentUser,
-    *,
-    path: str = "",
-    runtime: AsyncExitStack = Depends(runtime_scope, scope="request"),
 ) -> Response:
     """Enforce Solution admission and sign scoped permissions before traffic enters its compute gateway.
 
@@ -79,18 +87,16 @@ async def proxy_solution_request(
     await session.commit()
 
     # Share the transport boundary without changing authenticated member identity or grants.
-    return await forward(request, solution, registry, user=user, access=access, path=path, runtime=runtime)
+    return await forward(proxy, solution, registry, user=user, access=access)
 
 
 async def forward(
-    request: Request,
+    proxy: ProxyRequest,
     solution: Solution,
     registry: ComputeRegistry,
     *,
     user: User | None,
     access: Access,
-    path: str,
-    runtime: AsyncExitStack,
 ) -> Response:
     """Forward a request with exactly the caller's resolved identity and endpoint grants.
 
@@ -103,7 +109,7 @@ async def forward(
 
     """
     # Preserve protocol metadata only for authenticated MCP transports.
-    is_mcp = path.rstrip("/") == "mcp"
+    is_mcp = proxy.path.rstrip("/") == "mcp"
     identity_secret = solution.secrets.get("LONGLINK_IDENTITY_SECRET")
     if not identity_secret:
         raise HTTPException(status_code=503, detail="Solution gateway is not ready")
@@ -120,14 +126,14 @@ async def forward(
     try:
         async with asyncio.timeout(PROXY_REQUEST_TIMEOUT_SECONDS):
             upstream = await _acquire_response(
-                request,
+                proxy.request,
                 registry,
-                path=path,
+                path=proxy.path,
                 headers={
                     "host": namespace.solution_hostname(solution.organization_id, solution.id),
                     "x-longlink-identity": identity.create_identity_token(profile, identity_secret, access),
                 },
-                runtime=runtime,
+                runtime=proxy.runtime,
             )
 
     # Keep transport failures behind stable browser-facing errors.
@@ -136,7 +142,7 @@ async def forward(
     except httpx2.HTTPError as exc:
         raise HTTPException(status_code=503, detail="Solution proxy request failed") from exc
 
-    return await _proxy_response(request, upstream, is_mcp=is_mcp)
+    return await _proxy_response(proxy.request, upstream, is_mcp=is_mcp)
 
 
 async def _acquire_response(

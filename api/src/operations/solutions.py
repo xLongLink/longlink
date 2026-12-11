@@ -138,14 +138,9 @@ async def deploy(revision_id: UUID) -> None:
     await solution_resources.apply(
         cluster,
         organization.id,
-        solution.id,
-        revision.image,
+        revision,
         runtime_environment,
-        # Replays reuse the captured release and skip already-completed migrations.
-        revision_id=revision.id,
         cpu_millicores=min(MAX_SOLUTION_CPU_MILLICORES, organization.compute_cpu_millicores),
-        migrate=revision.deployed_at is None,
-        registry_connection_id=revision.registry_connection_id,
     )
 
     # Publish the applied release only after workload readiness.

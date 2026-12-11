@@ -8,7 +8,7 @@ from sqlalchemy.orm import defer, selectinload, contains_eager
 from collections.abc import Mapping, Sequence
 from src.models.roles import OrganizationRoles
 from src.database.types import attr
-from src.models.metadata import LongLinkMetadata
+from src.models.metadata import InspectedImage
 from src.models.solutions import SolutionCreate, validate_environment_variables
 from src.database.services import operations, registries, organizations
 from src.models.operations import OperationKind
@@ -71,11 +71,9 @@ async def create(
     session: AsyncSession,
     organization_id: UUID,
     payload: SolutionCreate,
-    metadata: LongLinkMetadata,
+    inspected: InspectedImage,
     *,
     user_id: UUID,
-    # Private images retain their Organization-owned registry connection.
-    registry_connection_id: UUID | None = None,
 ) -> Solution:
     """Create an Organization-owned LongLink Solution.
 
@@ -132,7 +130,7 @@ async def create(
         session.add(access)
 
     # Creation uses the same immutable release boundary as subsequent updates.
-    await deploy(session, solution, user_id, metadata, payload.envs, registry_connection_id=registry_connection_id)
+    await deploy(session, solution, user_id, inspected, payload.envs)
 
     return solution
 
@@ -186,10 +184,8 @@ async def deploy(
     session: AsyncSession,
     solution: Solution,
     user_id: UUID,
-    metadata: LongLinkMetadata,
+    inspected: InspectedImage,
     envs: Mapping[str, str],
-    *,
-    registry_connection_id: UUID | None,
 ) -> None:
     """Append a snapshot and queue its exact deployment target.
 
@@ -198,6 +194,7 @@ async def deploy(
 
     """
     # Require build-time defaults before accepting an image for deployment.
+    metadata, registry_connection_id = inspected
     if metadata.permissions is None:
         raise HTTPException(status_code=422, detail="Rebuild the Solution with build-time permission metadata before deploying")
 

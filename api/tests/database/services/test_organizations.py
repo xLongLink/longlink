@@ -227,7 +227,7 @@ async def test_soft_delete_tombstones_solutions_and_retains_memberships(users: t
             session,
             organization.id,
             payload,
-            metadata,
+            (metadata, None),
             # Attribute the child Solution to the Organization owner.
             user_id=owner.id,
         )

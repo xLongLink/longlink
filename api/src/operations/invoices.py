@@ -110,14 +110,14 @@ def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]],
     return [
         (
             "cpu",
-            f"CPU: {Decimal(invoice.cpu_millicores) / 1000:f} vCPU × CHF {pricing.CPU_MONTHLY_PRICE / 100:f}/vCPU",
+            f"CPU: {Decimal(invoice.cpu_millicores) / 1000:f} vCPU x CHF {pricing.CPU_MONTHLY_PRICE / 100:f}/vCPU",
             1,
             cpu_amount,
             int(cpu_amount),
         ),
         (
             "ram",
-            (f"RAM: {Decimal(invoice.ram_bytes) / byte_unit:f} {unit_name} × CHF {pricing.RAM_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"),
+            (f"RAM: {Decimal(invoice.ram_bytes) / byte_unit:f} {unit_name} x CHF {pricing.RAM_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"),
             1,
             ram_amount,
             int(ram_amount),
@@ -126,7 +126,7 @@ def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]],
             "storage",
             (
                 f"Storage: {Decimal(invoice.storage_bytes) / byte_unit:f} {unit_name} "
-                f"× CHF {pricing.STORAGE_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"
+                f"x CHF {pricing.STORAGE_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"
             ),
             1,
             storage_amount,

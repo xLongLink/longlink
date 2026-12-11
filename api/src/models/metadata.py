@@ -1,3 +1,4 @@
+from uuid import UUID
 from pydantic import Field, BaseModel
 from src.models.types import Image
 from longlink.metadata import Banner, EnvironmentMetadata
@@ -18,3 +19,6 @@ class LongLinkMetadata(BaseModel):
     # Relationships
     permissions: Catalog | None = None
     environments: list[EnvironmentMetadata] = Field(default_factory=list)
+
+
+type InspectedImage = tuple[LongLinkMetadata, UUID | None]

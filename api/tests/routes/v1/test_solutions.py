@@ -366,25 +366,23 @@ async def secret_solution(
     owner = users[0]
     organization = await create_organization(owner)
     image = "ghcr.io/longlink/dashboard@sha256:first"
-    solution = await create_solution(organization, image=image, envs={"TOKEN": "runtime-secret", "API_KEY": "private-value"})
+    solution = await create_solution(organization, envs={"TOKEN": "runtime-secret", "API_KEY": "private-value"})
     async with session_scope() as session:
         current = await solutions.access(session, solution.id, owner.id)
         await solutions.deploy(
             session,
             current,
             owner.id,
-            LongLinkMetadata(image=Image(image), banner=banner, permissions=Catalog(endpoints=[])),
+            (LongLinkMetadata(image=Image(image), banner=banner, permissions=Catalog(endpoints=[])), None),
             {"TOKEN": "runtime-secret", "API_KEY": "private-value"},
-            registry_connection_id=None,
         )
         current.deployed_revision_id = current.desired_revision_id
         await solutions.deploy(
             session,
             current,
             owner.id,
-            LongLinkMetadata(image=Image(image), banner="https://example.com/pending.png", permissions=Catalog(endpoints=[])),
+            (LongLinkMetadata(image=Image(image), banner="https://example.com/pending.png", permissions=Catalog(endpoints=[])), None),
             {"TOKEN": "runtime-secret", "API_KEY": "private-value"},
-            registry_connection_id=None,
         )
         await session.commit()
     return solution
@@ -1215,9 +1213,8 @@ async def test_update_check_allows_maintainer_without_registry_oracle(
             session,
             current,
             users[0].id,
-            LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:private"), permissions=Catalog(endpoints=[])),
+            (LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:private"), permissions=Catalog(endpoints=[])), connection.id),
             {},
-            registry_connection_id=connection.id,
         )
         await session.commit()
     url = f"/api/v1/solutions/{solution.id}/update"
@@ -1272,9 +1269,8 @@ async def test_release_inspection_revalidates_concurrent_desired_changes(
                 session,
                 current,
                 users[0].id,
-                metadata,
+                (metadata, revision.registry_connection_id),
                 {**revision.envs, "OTHER": "concurrent-secret"},
-                registry_connection_id=revision.registry_connection_id,
             )
             replacement_id = current.desired_revision_id
             await session.commit()
@@ -1378,9 +1374,8 @@ async def deleted_organization_release(
             session,
             current,
             users[0].id,
-            LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:private"), permissions=Catalog(endpoints=[])),
+            (LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:private"), permissions=Catalog(endpoints=[])), connection.id),
             {"KEEP": "private-value"},
-            registry_connection_id=connection.id,
         )
         await session.commit()
 

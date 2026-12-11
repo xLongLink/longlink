@@ -24,7 +24,7 @@ def test_development_identity_preserves_valid_role_names(role: str) -> None:
 def mint_identity_token(
     secret: str = IDENTITY_SECRET,
     claims: dict[str, object] | None = None,
-    algorithm: str = identity.IDENTITY_TOKEN_ALGORITHM,
+    algorithm: str = identity.JWT_ALGORITHM,
     omit: str | None = None,
 ) -> str:
     """Mint one execution-time identity token with controlled defects.

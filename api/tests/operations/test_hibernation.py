@@ -35,17 +35,16 @@ async def run_sweep(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.mark.parametrize(
-    ("age", "paid", "pending", "expected"),
-    [(71, False, False, False), (72, False, False, True), (73, True, False, False), (73, False, True, False)],
+    ("age", "blocker", "expected"),
+    [(71, None, False), (72, None, True), (73, "paid", False), (73, "pending", False)],
 )
 @pytest.mark.usefixtures("database_runtime")
 async def test_sleep_eligibility(
     users: tuple[User, User, User],
     monkeypatch: pytest.MonkeyPatch,
     age: int,
+    blocker: str | None,
     *,
-    paid: bool,
-    pending: bool,
     expected: bool,
 ) -> None:
     """Sleep only idle free tenants without unfinished lifecycle work."""
@@ -57,9 +56,9 @@ async def test_sleep_eligibility(
         current.status = Status.running
         current.database_state = DatabaseState.available
         current.last_active_at = datetime.now(UTC) - timedelta(hours=age)
-        current.stripe_payment_method_id = "pm_authorized" if paid else None
+        current.stripe_payment_method_id = "pm_authorized" if blocker == "paid" else None
         await session.commit()
-    if pending:
+    if blocker == "pending":
         await queue_operation(target_id=organization.id)
     stopped: list[UUID] = []
 

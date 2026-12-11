@@ -8,7 +8,7 @@ from src.utils import images
 from kr8s.asyncio import Api
 from src.kubernetes import namespace
 from src.models.types import Image
-from src.models.metadata import LongLinkMetadata
+from src.models.metadata import InspectedImage
 from kr8s.asyncio.objects import Secret
 from src.database.session import session_scope
 from src.kubernetes.utils import apply
@@ -18,7 +18,7 @@ from src.database.models.registries import RegistryConnection
 REGISTRY_LABEL = "longlink.io/registry-connection-id"
 
 
-async def inspect(organization_id: UUID, image: Image) -> tuple[LongLinkMetadata, UUID | None]:
+async def inspect(organization_id: UUID, image: Image) -> InspectedImage:
     """Inspect anonymously first, then try tenant-owned credentials outside a database session.
 
     Returns:

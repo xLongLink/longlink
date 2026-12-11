@@ -7,7 +7,15 @@ from fastapi import Body, Query, Cookie, Header, Response, APIRouter, HTTPExcept
 from src.utils import mail, oauth, token, cookies, passwords
 from longlink.types import Email
 from sqlalchemy.exc import IntegrityError
-from src.models.auth import EmailPayload, TokenPayload, PasswordLogin, OAuthAvailability, RegistrationComplete, PasswordResetComplete
+from src.models.auth import (
+    EmailPayload,
+    TokenPayload,
+    OAuthCallback,
+    PasswordLogin,
+    OAuthAvailability,
+    RegistrationComplete,
+    PasswordResetComplete,
+)
 from src.environments import env
 from src.models.users import UserSummary
 from fastapi.responses import RedirectResponse
@@ -124,9 +132,7 @@ async def complete_oauth_login(
     session: auth.Session,
     provider: oauth.OAuthProvider,
     *,
-    code: Annotated[str | None, Query(max_length=4096)] = None,
-    state: Annotated[str | None, Query(max_length=512)] = None,
-    error: Annotated[str | None, Query(max_length=128)] = None,
+    callback: Annotated[OAuthCallback, Query()],
     oauth_state: Annotated[str | None, Cookie(alias=cookies.OAUTH_STATE_COOKIE)] = None,
 ) -> RedirectResponse:
     """Complete one verified provider sign-in and issue a LongLink browser session.
@@ -140,11 +146,16 @@ async def complete_oauth_login(
         expected_state, verifier, _ = token.oauth_state_claims(oauth_state or "", provider)
     except jwt.PyJWTError:
         return oauth_failure_response()
-    if state is None or not hmac.compare_digest(expected_state, state) or error is not None or code is None:
+    if (
+        callback.state is None
+        or not hmac.compare_digest(expected_state, callback.state)
+        or callback.error is not None
+        or callback.code is None
+    ):
         return oauth_failure_response()
 
     # Exchange the provider code only after the local callback proof has been verified.
-    identity = await oauth.identity(provider, code, verifier)
+    identity = await oauth.identity(provider, callback.code, verifier)
     if identity is None:
         return oauth_failure_response()
 
