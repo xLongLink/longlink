@@ -107,8 +107,6 @@ ignore = [
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
     # Async contracts are intentional.
     "unused-async",
-    # Prefer cohesive functions over metric-driven extractions.
-    "too-many-arguments",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -121,8 +119,8 @@ ignore = [
     "suspicious-subprocess-import", "subprocess-without-shell-equals-true",
 ]
 "tests/test_main.py" = ["suspicious-subprocess-import"]
-# FastAPI forwarding, cache invalidation, and late-bound shutdown callbacks preserve runtime state.
-"longlink/app.py" = ["any-type", "private-member-access", "unnecessary-lambda"]
+# FastAPI cache invalidation preserves runtime state.
+"longlink/app.py" = ["private-member-access"]
 # The CLI intentionally executes argument lists without a shell.
 "longlink/cli/build.py" = ["suspicious-subprocess-import", "subprocess-without-shell-equals-true"]
 "longlink/cli/init.py" = ["suspicious-subprocess-import", "subprocess-without-shell-equals-true"]

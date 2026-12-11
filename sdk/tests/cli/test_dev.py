@@ -161,7 +161,7 @@ def test_dev_command_applies_migrations_and_refreshes_declarations_before_servin
     monkeypatch.setattr(dev.ChangeReload, "run", run)
 
     # Act
-    main(["dev", "--host", "0.0.0.0"])
+    main(["dev"])
 
     # Assert
     assert applications == ["main:app"]
