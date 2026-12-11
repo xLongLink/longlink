@@ -16,6 +16,8 @@ import { Tailwindcss } from '@/components/svg/tailwindcss';
 const homeDescription =
     'LongLink is the open-source foundation for building, deploying, and operating dedicated business software in Python.';
 
+const orbit = 'M295 456 A685 120 0 0 0 65 546 A685 120 0 0 0 1435 546 A685 120 0 0 0 1215 458';
+
 const technologies = [
     { name: 'Python', logo: Python, position: 'top-6 left-2 sm:top-16 sm:left-10' },
     { name: 'FastAPI', logo: Fastapi, position: 'top-6 right-2 sm:top-10 sm:right-16' },
@@ -33,17 +35,37 @@ export default function Home() {
         <Page description={homeDescription} title="LongLink | Build and Operate business solutions">
             <Stack as="main" gap={0}>
                 <section className="relative isolate flex flex-col overflow-hidden">
-                    <img
-                        alt=""
-                        className="absolute inset-0 size-full -scale-x-100 bg-black object-cover"
-                        fetchPriority="high"
-                        height={941}
-                        src="/images/landing-earth.png"
-                        width={1672}
-                    />
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-0 left-[57%] aspect-1672/941 h-full -translate-x-1/2 mask-x-from-90% portrait:top-[6%] portrait:h-[min(82svh,130vw)] portrait:mask-t-from-90% portrait:mask-b-from-80% landscape:max-lg:left-[75%]"
+                    >
+                        <img
+                            alt=""
+                            className="size-full -scale-x-100"
+                            fetchPriority="high"
+                            height={941}
+                            src="/images/landing-earth.png"
+                            width={1672}
+                        />
+                        <div className="earth-light absolute top-[17.5%] left-[54%] aspect-square w-1/3 -translate-1/2 mix-blend-screen motion-safe:earth-dawn" />
+                        <svg viewBox="0 0 1672 941" className="absolute inset-0 size-full" fill="none">
+                            <g transform="rotate(22 750 546)">
+                                <path d={orbit} stroke="white" strokeOpacity=".54" />
+                                <g
+                                    fill="white"
+                                    style={{ offsetPath: `path('${orbit}')` }}
+                                    className="motion-safe:earth-orbit motion-reduce:hidden"
+                                >
+                                    <circle r="6" className="blur-[4px]" />
+                                    <circle r="3.5" />
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                    <div className="absolute inset-0 bg-radial-[ellipse_44rem_30rem_at_bottom_left] from-black via-black/80 via-65% to-transparent" />
                     <Stack
                         gap={0}
-                        className="relative min-h-svh flex-1 bg-linear-to-t from-black via-black/50 to-transparent p-6 sm:p-10"
+                        className="relative min-h-svh flex-1 bg-linear-to-t from-black via-black/40 to-transparent p-6 sm:p-10"
                         align="start"
                         justify="end"
                     >
