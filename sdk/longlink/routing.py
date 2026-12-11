@@ -57,6 +57,22 @@ class ApiRouteOptions(RouteOptions, total=False):
     methods: set[str] | list[str] | None
 
 
+class IncludeRouterOptions(TypedDict, total=False):
+    """Declare options forwarded unchanged when including a FastAPI router."""
+
+    prefix: str
+    tags: list[str | Enum] | None
+    dependencies: Sequence[Depends] | None
+    responses: dict[int | str, dict[str, object]] | None
+    deprecated: bool | None
+    include_in_schema: bool
+    default_response_class: type[Response]
+    callbacks: list[BaseRoute] | None
+    generate_unique_id_function: Callable[[routing.APIRoute], str]
+    max_body_size: int | None
+    form_limits: FormLimits | None
+
+
 class RouteDecorators:
     """Share role-aware FastAPI decorators between applications and routers."""
 

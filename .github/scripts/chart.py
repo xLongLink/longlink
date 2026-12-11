@@ -1,4 +1,4 @@
-# ruff: noqa: ANN401, S404, S603, S607
+# ruff: noqa: S404, S603, S607
 import os
 import re
 import json
@@ -12,11 +12,78 @@ import textwrap
 import subprocess
 import urllib.parse
 import urllib.request
-from typing import Any
+from enum import Enum, auto
+from typing import IO, overload, override
+from dataclasses import dataclass
+from http.client import HTTPS_PORT, HTTPMessage
+from collections.abc import Iterator
 
 CHART = pathlib.Path("k8s/chart")
 COMPONENTS = ("cloudnative-pg", "knative-stack")
-MISSING = object()
+
+type ManifestValue = str | int | float | bool | list[ManifestValue] | dict[str, ManifestValue] | None
+type Manifest = dict[str, ManifestValue]
+
+
+class Missing(Enum):
+    """Distinguish a removed manifest value from an explicit null."""
+
+    VALUE = auto()
+
+
+MISSING = Missing.VALUE
+
+
+@dataclass(frozen=True)
+class ReleaseAsset:
+    """Identify an upstream release asset."""
+
+    name: str
+    browser_download_url: str
+
+
+@dataclass(frozen=True)
+class Release:
+    """Hold the GitHub release fields consumed by the updater."""
+
+    draft: bool
+    tag_name: str
+    prerelease: bool
+    assets: tuple[ReleaseAsset, ...] = ()
+
+    @classmethod
+    def from_payload(cls, payload: object) -> "Release":
+        """Validate release metadata received from GitHub.
+
+        Returns:
+            The release and its downloadable assets.
+
+        Raises:
+            TypeError: If the response fields have invalid types.
+
+        """
+        if not isinstance(payload, dict):
+            msg = "Invalid GitHub release: expected an object"
+            raise TypeError(msg)
+        tag = payload.get("tag_name")
+        draft = payload.get("draft")
+        prerelease = payload.get("prerelease")
+        assets = payload.get("assets", [])
+        if not isinstance(tag, str) or not isinstance(draft, bool) or not isinstance(prerelease, bool) or not isinstance(assets, list):
+            msg = "Invalid GitHub release fields"
+            raise TypeError(msg)
+        parsed_assets = []
+        for item in assets:
+            if not isinstance(item, dict):
+                msg = "Invalid GitHub release asset: expected an object"
+                raise TypeError(msg)
+            name = item.get("name")
+            url = item.get("browser_download_url")
+            if not isinstance(name, str) or not isinstance(url, str):
+                msg = "Invalid GitHub release asset fields"
+                raise TypeError(msg)
+            parsed_assets.append(ReleaseAsset(name=name, browser_download_url=url))
+        return cls(draft=draft, tag_name=tag, prerelease=prerelease, assets=tuple(parsed_assets))
 
 
 class ManifestDumper(yaml.SafeDumper):
@@ -35,49 +102,143 @@ class ManifestDumper(yaml.SafeDumper):
         return super().represent_scalar(tag, value, style)
 
 
-def download(url: str, *, api: bool = False, headers: dict[str, str] | None = None) -> bytes:
-    """Download only HTTPS resources, keeping GitHub credentials on its API."""
+def _https_url(url: str) -> urllib.parse.ParseResult:
+    """Validate a download destination.
+
+    Returns:
+        The parsed HTTPS URL.
+
+    Raises:
+        ValueError: If the URL is malformed, lacks a host, or includes credentials.
+
+    """
     parsed = urllib.parse.urlparse(url)
-    if parsed.scheme != "https" or parsed.username or parsed.password:
-        raise ValueError(f"Unsafe download URL: {url}")
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username is not None or parsed.password is not None:
+        msg = "Unsafe download URL: HTTPS without embedded credentials is required"
+        raise ValueError(msg)
+    if parsed.port == 0:
+        msg = "Unsafe download URL: port must be positive"
+        raise ValueError(msg)
+    return parsed
+
+
+class HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Keep redirects on HTTPS and credentials within their original origin."""
+
+    @override
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: IO[bytes],
+        code: int,
+        msg: str,
+        headers: HTTPMessage,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        """Apply the download policy before urllib follows a redirect.
+
+        Returns:
+            The redirected request, without credentials after an origin change.
+
+        Raises:
+            ValueError: If a URL violates the HTTPS download policy.
+
+        """
+        try:
+            destination = _https_url(newurl)
+            source = _https_url(req.full_url)
+        except ValueError:
+            fp.close()
+            raise
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirected is not None and (source.hostname, source.port or HTTPS_PORT) != (
+            destination.hostname,
+            destination.port or HTTPS_PORT,
+        ):
+            for name in tuple(redirected.headers):
+                if name.lower() in {"authorization", "cookie", "proxy-authorization"}:
+                    redirected.remove_header(name)
+        return redirected
+
+
+def download(url: str, *, api: bool = False, headers: dict[str, str] | None = None) -> bytes:
+    """Download HTTPS resources without forwarding credentials across origins.
+
+    Returns:
+        The downloaded response body.
+
+    Raises:
+        ValueError: If a URL is unsafe or GitHub authentication targets another host.
+
+    """
+    parsed = _https_url(url)
     request_headers = dict(headers or {})
     if api:
         if parsed.netloc != "api.github.com":
-            raise ValueError("GitHub authentication requires api.github.com")
+            msg = "GitHub authentication requires api.github.com"
+            raise ValueError(msg)
         request_headers["Accept"] = "application/vnd.github+json"
         if os.environ.get("GH_TOKEN"):
             request_headers["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
     request = urllib.request.Request(url, headers=request_headers)  # noqa: S310 - HTTPS checked above.
-    with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310 - HTTPS checked above.
+    opener = urllib.request.build_opener(HTTPSRedirectHandler())
+    with opener.open(request, timeout=60) as response:
         return response.read()
 
 
 def version(value: str) -> tuple[int, ...]:
-    """Parse a stable semantic version."""
+    """Parse a stable semantic version.
+
+    Returns:
+        Major, minor, and patch components.
+
+    Raises:
+        ValueError: If the value is not a supported stable version tag.
+
+    """
     if not re.fullmatch(r"(?:knative-)?v?\d+\.\d+\.\d+", value):
-        raise ValueError(f"Not a stable version: {value}")
+        msg = f"Not a stable version: {value}"
+        raise ValueError(msg)
     return tuple(map(int, value.removeprefix("knative-").removeprefix("v").split(".")))
 
 
-def releases(repository: str) -> list[dict[str, Any]]:
-    """Read stable GitHub releases, including older supported release lines."""
+def releases(repository: str) -> list[Release]:
+    """Read stable GitHub releases, including older supported release lines.
+
+    Returns:
+        Stable, published releases from the bounded GitHub listing.
+
+    Raises:
+        TypeError: If GitHub returns malformed release metadata.
+        ValueError: If pagination exceeds its safety limit.
+
+    """
     result = []
     for page in range(1, 11):
         batch = json.loads(download(f"https://api.github.com/repos/{repository}/releases?per_page=100&page={page}", api=True))
         if not isinstance(batch, list):
-            raise ValueError("Invalid GitHub release response")
-        result.extend(
-            release
-            for release in batch
-            if not release["draft"] and not release["prerelease"] and re.fullmatch(r"(?:knative-)?v?\d+\.\d+\.\d+", release["tag_name"])
-        )
+            msg = "Invalid GitHub release response: expected a list"
+            raise TypeError(msg)
+        for payload in batch:
+            release = Release.from_payload(payload)
+            if not release.draft and not release.prerelease and re.fullmatch(r"(?:knative-)?v?\d+\.\d+\.\d+", release.tag_name):
+                result.append(release)
         if len(batch) < 100:
             return result
-    raise ValueError("Release pagination exceeded its safety limit")
+    msg = "Release pagination exceeded its safety limit"
+    raise ValueError(msg)
 
 
 def registry(repository: str) -> tuple[str, dict[str, str]]:
-    """Authenticate only the two supported public image repositories."""
+    """Authenticate only the two supported public image repositories.
+
+    Returns:
+        Registry image path and its scoped authorization header.
+
+    Raises:
+        ValueError: If the repository is unsupported.
+
+    """
     if repository == "ghcr.io/cloudnative-pg/cloudnative-pg":
         host = "ghcr.io"
         name = "cloudnative-pg/cloudnative-pg"
@@ -89,14 +250,23 @@ def registry(repository: str) -> tuple[str, dict[str, str]]:
         service = "registry.docker.io"
         endpoint = "https://auth.docker.io/token"
     else:
-        raise ValueError(f"Unsupported image repository: {repository}")
+        msg = f"Unsupported image repository: {repository}"
+        raise ValueError(msg)
     query = urllib.parse.urlencode({"service": service, "scope": f"repository:{name}:pull"})
     token = json.loads(download(f"{endpoint}?{query}"))["token"]
     return f"{host}/{name}", {"Authorization": f"Bearer {token}"}
 
 
 def image_digest(repository: str, tag: str) -> str:
-    """Hash the registry's multi-platform index bytes."""
+    """Hash the registry's multi-platform index bytes.
+
+    Returns:
+        SHA-256 digest of the original index response.
+
+    Raises:
+        ValueError: If the repository is unsupported or the index lacks a supported architecture.
+
+    """
     target, headers = registry(repository)
     headers["Accept"] = "application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json"
     host, name = target.split("/", 1)
@@ -104,42 +274,154 @@ def image_digest(repository: str, tag: str) -> str:
     manifest = json.loads(payload)
     platforms = {item.get("platform", {}).get("architecture") for item in manifest.get("manifests", [])}
     if not {"amd64", "arm64"} <= platforms:
-        raise ValueError(f"{repository}:{tag} is not an amd64/arm64 image index")
+        msg = f"{repository}:{tag} is not an amd64/arm64 image index"
+        raise ValueError(msg)
     return f"sha256:{hashlib.sha256(payload).hexdigest()}"
 
 
-def merge(base: Any, local: Any, remote: Any, path: str = "") -> Any:
-    """Three-way merge objects, refusing overlapping upstream and local edits."""
+def _named_items(values: list[ManifestValue], path: str) -> Manifest | None:
+    """Index nonempty named lists for a three-way merge.
+
+    Returns:
+        The indexed values, or None if this is not a named list.
+
+    Raises:
+        ValueError: If names are duplicated.
+
+    """
+    if not values:
+        return None
+    indexed: Manifest = {}
+    for item in values:
+        if not isinstance(item, dict):
+            return None
+        name = item.get("name")
+        if not isinstance(name, str):
+            return None
+        if name in indexed:
+            msg = f"Duplicate list names at {path}"
+            raise ValueError(msg)
+        indexed[name] = item
+    return indexed
+
+
+@overload
+def merge[T: ManifestValue](base: dict[str, T], local: dict[str, T], remote: dict[str, T], path: str = "") -> dict[str, T]: ...
+
+
+@overload
+def merge(
+    base: ManifestValue | Missing,
+    local: ManifestValue | Missing,
+    remote: ManifestValue | Missing,
+    path: str = "",
+) -> ManifestValue | Missing: ...
+
+
+def merge(
+    base: ManifestValue | Missing,
+    local: ManifestValue | Missing,
+    remote: ManifestValue | Missing,
+    path: str = "",
+) -> ManifestValue | Missing:
+    """Three-way merge objects, refusing overlapping upstream and local edits.
+
+    Returns:
+        Merged values, preserving explicit nulls and independent edits.
+
+    Raises:
+        ValueError: If edits conflict or named lists contain duplicate names.
+
+    """
     if local == base:
         return remote
-    if remote == base or local == remote:
+    if remote in (base, local):
         return local
-    if all(isinstance(value, dict) for value in (base, local, remote)):
-        merged = {}
+    if isinstance(base, dict) and isinstance(local, dict) and isinstance(remote, dict):
+        merged: Manifest = {}
         for key in dict.fromkeys([*local, *remote, *base]):
             value = merge(base.get(key, MISSING), local.get(key, MISSING), remote.get(key, MISSING), f"{path}/{key}")
-            if value is not MISSING:
+            if value is not Missing.VALUE:
                 merged[key] = value
         return merged
-    if all(
-        isinstance(value, list) and value and all(isinstance(item, dict) and "name" in item for item in value)
-        for value in (base, local, remote)
-    ):
-        indexed = [{item["name"]: item for item in value} for value in (base, local, remote)]
-        if any(len(index) != len(value) for index, value in zip(indexed, (base, local, remote), strict=True)):
-            raise ValueError(f"Duplicate list names at {path}")
-        return list(merge(*indexed, path).values())
-    raise ValueError(f"Conflicting local and upstream changes at {path}")
+    if isinstance(base, list) and isinstance(local, list) and isinstance(remote, list):
+        base_items = _named_items(base, path)
+        local_items = _named_items(local, path)
+        remote_items = _named_items(remote, path)
+        if base_items is not None and local_items is not None and remote_items is not None:
+            return list(merge(base_items, local_items, remote_items, path).values())
+    msg = f"Conflicting local and upstream changes at {path}"
+    raise ValueError(msg)
 
 
-def documents(payload: bytes | str) -> dict[str, Any]:
-    """Index Kubernetes documents by resource identity."""
+def _manifest_value(value: object, ancestors: frozenset[int] = frozenset()) -> ManifestValue:
+    """Read a JSON-compatible Kubernetes manifest value.
+
+    Returns:
+        The typed manifest value.
+
+    Raises:
+        TypeError: If a value cannot be represented in a Kubernetes JSON document.
+        ValueError: If YAML aliases form a cycle.
+
+    """
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if id(value) in ancestors:
+        msg = "Cyclic Kubernetes manifest"
+        raise ValueError(msg)
+    ancestors |= {id(value)}
+    if isinstance(value, list):
+        return [_manifest_value(item, ancestors) for item in value]
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if not isinstance(key, str):
+                msg = "Kubernetes manifest keys must be strings"
+                raise TypeError(msg)
+            result[key] = _manifest_value(item, ancestors)
+        return result
+    msg = f"Unsupported Kubernetes manifest value: {type(value).__name__}"
+    raise TypeError(msg)
+
+
+def documents(payload: bytes | str) -> dict[str, Manifest]:
+    """Index Kubernetes documents by resource identity.
+
+    Returns:
+        Validated resources indexed by API version, kind, namespace, and name.
+
+    Raises:
+        TypeError: If a document contains unsupported values or invalid identity field types.
+        ValueError: If resources lack an identity, are duplicated, or the manifest is empty or cyclic.
+
+    """
     result = {}
-    for document in yaml.safe_load_all(payload):
-        if document is None:
+    for raw in yaml.safe_load_all(payload):
+        if raw is None:
             continue
-        metadata = document["metadata"]
-        key = "/".join((document["apiVersion"], document["kind"], metadata.get("namespace", ""), metadata["name"]))
+        document = _manifest_value(raw)
+        if not isinstance(document, dict):
+            msg = "Kubernetes resource must be an object"
+            raise TypeError(msg)
+        metadata = document.get("metadata")
+        if not isinstance(metadata, dict):
+            msg = "Kubernetes resource metadata must be an object"
+            raise TypeError(msg)
+        identity = (document.get("apiVersion"), document.get("kind"), metadata.get("namespace", ""), metadata.get("name"))
+        if any(value is None for value in identity):
+            msg = "Kubernetes resource requires apiVersion, kind, and metadata.name"
+            raise ValueError(msg)
+        parts = []
+        for value in identity:
+            if not isinstance(value, str):
+                msg = "Kubernetes resource identity fields must be strings"
+                raise TypeError(msg)
+            parts.append(value)
+        if "" in (parts[0], parts[1], parts[3]):
+            msg = "Kubernetes resource identity fields must not be empty"
+            raise ValueError(msg)
+        key = "/".join(parts)
         if key in result:
             raise ValueError(f"Duplicate Kubernetes resource: {key}")
         result[key] = document
@@ -148,16 +430,16 @@ def documents(payload: bytes | str) -> dict[str, Any]:
     return result
 
 
-def manifest_edits(node: yaml.Node, local: Any, merged: Any, indent: int = 0) -> list[tuple[int, int, str]]:
+def manifest_edits(node: yaml.Node, local: ManifestValue, merged: ManifestValue, indent: int = 0) -> list[tuple[int, int, str]]:
     """Replace changed leaves, serializing only structurally changed subtrees."""
     if local == merged:
         return []
-    if isinstance(node, yaml.MappingNode) and isinstance(merged, dict) and local.keys() == merged.keys():
+    if isinstance(node, yaml.MappingNode) and isinstance(local, dict) and isinstance(merged, dict) and local.keys() == merged.keys():
         edits = []
         for key, value in node.value:
             edits.extend(manifest_edits(value, local[key.value], merged[key.value], key.start_mark.column))
         return edits
-    if isinstance(node, yaml.SequenceNode) and isinstance(merged, list) and len(local) == len(merged):
+    if isinstance(node, yaml.SequenceNode) and isinstance(local, list) and isinstance(merged, list) and len(local) == len(merged):
         edits = []
         for value, before, after in zip(node.value, local, merged, strict=True):
             edits.extend(manifest_edits(value, before, after, max(0, value.start_mark.column - 2)))
@@ -187,7 +469,7 @@ def manifest_edits(node: yaml.Node, local: Any, merged: Any, indent: int = 0) ->
     return [(start.index, end.index, text)]
 
 
-def format_manifests(original: str, merged: dict[str, Any]) -> str:
+def format_manifests(original: str, merged: dict[str, Manifest]) -> str:
     """Apply source edits without reformatting unchanged documents or scalar values."""
     local = documents(original)
     nodes = [
@@ -219,10 +501,10 @@ def format_manifests(original: str, merged: dict[str, Any]) -> str:
     return formatted
 
 
-def asset(repository: str, release: dict[str, Any], filename: str) -> bytes:
+def asset(repository: str, release: Release, filename: str) -> bytes:
     """Download an exact release asset from its trusted upstream URL."""
-    expected = f"https://github.com/{repository}/releases/download/{release['tag_name']}/{filename}"
-    matches = [item for item in release["assets"] if item["name"] == filename and item["browser_download_url"] == expected]
+    expected = f"https://github.com/{repository}/releases/download/{release.tag_name}/{filename}"
+    matches = [item for item in release.assets if item.name == filename and item.browser_download_url == expected]
     if len(matches) != 1:
         raise ValueError(f"Missing trusted release asset: {expected}")
     return download(expected)
@@ -236,36 +518,92 @@ def manifest_version(path: pathlib.Path) -> str:
     return versions.pop()
 
 
-def images(document: Any) -> list[tuple[dict[str, Any], str]]:
-    """Find container image references throughout a manifest."""
-    result = []
+def images(document: ManifestValue) -> Iterator[tuple[Manifest, str, str]]:
+    """Find container image references throughout a manifest.
+
+    Yields:
+        Mutable parent mapping, image key, and current image reference.
+
+    """
     if isinstance(document, dict):
         for key, value in document.items():
-            if key in ("image", "queue-sidecar-image") and isinstance(value, str):
-                result.append((document, key))
+            if key in {"image", "queue-sidecar-image"} and isinstance(value, str):
+                yield document, key, value
             else:
-                result.extend(images(value))
+                yield from images(value)
     elif isinstance(document, list):
         for value in document:
-            result.extend(images(value))
-    return result
+            yield from images(value)
 
 
-def pin_upstream(base: dict[str, Any], local: dict[str, Any], remote: dict[str, Any]) -> None:
+def pin_upstream(base: dict[str, Manifest], local: dict[str, Manifest], remote: dict[str, Manifest]) -> None:
     """Refresh upstream Envoy's supported tag rather than retaining an obsolete pin."""
     envoy = "docker.io/envoyproxy/envoy"
-    local_pins = {parent[key] for parent, key in images(local) if parent[key].startswith(f"{envoy}@sha256:")}
-    for parent, key in images(base):
-        if parent[key].startswith(f"{envoy}:"):
-            if len(local_pins) != 1:
-                raise ValueError("Expected one immutable local Envoy override")
-            parent[key] = next(iter(local_pins))
-    for parent, key in images(remote):
-        reference = parent[key]
-        if "@sha256:" not in reference:
-            if not reference.startswith(f"{envoy}:"):
-                raise ValueError(f"Unexpected mutable upstream image: {reference}")
-            parent[key] = f"{envoy}@{image_digest('envoyproxy/envoy', reference.rsplit(':', 1)[1])}"
+    local_pins = {
+        reference
+        for document in local.values()
+        for _parent, _key, reference in images(document)
+        if reference.startswith(f"{envoy}@sha256:")
+    }
+    for document in base.values():
+        for parent, key, reference in images(document):
+            if reference.startswith(f"{envoy}:"):
+                if len(local_pins) != 1:
+                    raise ValueError("Expected one immutable local Envoy override")
+                parent[key] = next(iter(local_pins))
+    for document in remote.values():
+        for parent, key, reference in images(document):
+            if "@sha256:" not in reference:
+                if not reference.startswith(f"{envoy}:"):
+                    raise ValueError(f"Unexpected mutable upstream image: {reference}")
+                parent[key] = f"{envoy}@{image_digest('envoyproxy/envoy', reference.rsplit(':', 1)[1])}"
+
+
+def merge_manifests(
+    base: dict[str, Manifest],
+    local: dict[str, Manifest],
+    remote: dict[str, Manifest],
+    current: str,
+    latest: str,
+) -> dict[str, Manifest]:
+    """Merge release resources while preserving omissions and immutable images.
+
+    Returns:
+        Merged resources without modifying the input manifests.
+
+    Raises:
+        TypeError: If omitted resource metadata or labels are malformed.
+        ValueError: If edits conflict or a merged image is mutable.
+
+    """
+    latest_version = ".".join(map(str, version(latest)))
+    # Version-only label changes must not restore intentionally omitted resources.
+    for identity in base.keys() - local.keys():
+        if identity not in remote:
+            continue
+        resource = remote[identity]
+        metadata = resource.get("metadata")
+        if not isinstance(metadata, dict):
+            msg = "Kubernetes resource metadata must be an object"
+            raise TypeError(msg)
+        labels = metadata.get("labels", {})
+        if not isinstance(labels, dict):
+            msg = "Kubernetes resource labels must be an object"
+            raise TypeError(msg)
+        if labels.get("app.kubernetes.io/version") == latest_version:
+            unchanged = {
+                **resource,
+                "metadata": {**metadata, "labels": {**labels, "app.kubernetes.io/version": current}},
+            }
+            if unchanged == base[identity]:
+                remote = {**remote, identity: unchanged}
+    merged = merge(base, local, remote)
+    for document in merged.values():
+        for _parent, _key, reference in images(document):
+            if not re.search(r"@sha256:[0-9a-f]{64}$", reference):
+                msg = f"Mutable merged image: {reference}"
+                raise ValueError(msg)
+    return merged
 
 
 def update_manifests(component: str, candidate: pathlib.Path) -> str:
@@ -276,13 +614,13 @@ def update_manifests(component: str, candidate: pathlib.Path) -> str:
     current = manifest_version(CHART / "files" / filename)
     peer = manifest_version(CHART / "files" / ("kourier.yaml" if serving else "serving.yaml"))
     available = releases(repository)
-    compatible = [release for release in available if version(release["tag_name"])[:2] == version(peer)[:2]]
+    compatible = [release for release in available if version(release.tag_name)[:2] == version(peer)[:2]]
     if not compatible:
         raise ValueError(f"No {component} release compatible with peer {peer}")
-    latest = max(compatible, key=lambda release: version(release["tag_name"]))
-    if version(latest["tag_name"]) < version(current):
+    latest = max(compatible, key=lambda release: version(release.tag_name))
+    if version(latest.tag_name) < version(current):
         raise ValueError(f"Refusing to downgrade {component} {current}")
-    previous = next((release for release in available if version(release["tag_name"]) == version(current)), None)
+    previous = next((release for release in available if version(release.tag_name) == version(current)), None)
     if previous is None:
         raise ValueError(f"Cannot find upstream baseline for {component} {current}")
     files = (
@@ -297,37 +635,39 @@ def update_manifests(component: str, candidate: pathlib.Path) -> str:
         base = documents(baseline)
         original = (CHART / local_path).read_text()
         local = documents(original)
-        upstream = baseline if previous["tag_name"] == latest["tag_name"] else asset(repository, latest, upstream_filename)
+        upstream = baseline if previous.tag_name == latest.tag_name else asset(repository, latest, upstream_filename)
         remote = documents(upstream)
         pin_upstream(base, local, remote)
-        # Version-only label changes must not restore intentionally omitted resources.
-        for identity in base.keys() - local.keys():
-            if identity in remote:
-                labels = remote[identity].get("metadata", {}).get("labels", {})
-                upstream_version = labels.get("app.kubernetes.io/version")
-                if upstream_version == ".".join(map(str, version(latest["tag_name"]))):
-                    labels["app.kubernetes.io/version"] = current
-                    if remote[identity] != base[identity]:
-                        labels["app.kubernetes.io/version"] = upstream_version
-        merged = merge(base, local, remote, local_path)
-        for parent, key in images(merged):
-            if not re.search(r"@sha256:[0-9a-f]{64}$", parent[key]):
-                raise ValueError(f"Mutable merged image: {parent[key]}")
+        try:
+            merged = merge_manifests(base, local, remote, current, latest.tag_name)
+        except (TypeError, ValueError) as exc:
+            exc.add_note(f"Manifest: {local_path}")
+            raise
         if merged != local:
             (candidate / local_path).write_text(format_manifests(original, merged))
             changed.append(local_path)
-            old_envoy = {parent[key] for parent, key in images(local) if "envoyproxy/envoy@" in parent[key]}
-            new_envoy = {parent[key] for parent, key in images(merged) if "envoyproxy/envoy@" in parent[key]}
+            old_envoy = {
+                reference
+                for document in local.values()
+                for _parent, _key, reference in images(document)
+                if "envoyproxy/envoy@" in reference
+            }
+            new_envoy = {
+                reference
+                for document in merged.values()
+                for _parent, _key, reference in images(document)
+                if "envoyproxy/envoy@" in reference
+            }
             if old_envoy != new_envoy:
                 envoy_changes.append(f"Envoy {', '.join(sorted(old_envoy))} -> {', '.join(sorted(new_envoy))}")
     report = (
-        f"{component} {current} -> {latest['tag_name']} ({', '.join(changed)})"
+        f"{component} {current} -> {latest.tag_name} ({', '.join(changed)})"
         if changed
         else f"{component} {current} is current on compatible line (peer {peer})"
     )
-    newest = max(available, key=lambda release: version(release["tag_name"]))
-    if version(newest["tag_name"]) > version(latest["tag_name"]):
-        report += f"; blocked {newest['tag_name']}: requires coordinated Serving/Kourier upgrade"
+    newest = max(available, key=lambda release: version(release.tag_name))
+    if version(newest.tag_name) > version(latest.tag_name):
+        report += f"; blocked {newest.tag_name}: requires coordinated Serving/Kourier upgrade"
     return "; ".join([report, *envoy_changes])
 
 

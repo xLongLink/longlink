@@ -1,7 +1,7 @@
 import re
 import httpx2
 import logging
-from typing import Any, Literal
+from typing import Any, Unpack, Literal
 from fastapi import FastAPI, APIRouter
 from fastmcp import FastMCP
 from pathlib import Path
@@ -12,7 +12,7 @@ from collections.abc import Mapping, Callable, AsyncGenerator
 from fastapi.routing import APIRoute, RouteContext, iter_route_contexts
 from longlink.errors import install_error_handlers
 from longlink.logger import api_access_filter
-from longlink.routing import RouteDecorators
+from longlink.routing import ApiRouteOptions, RouteDecorators, IncludeRouterOptions
 from longlink.storage import Storage, create_storage
 from fastapi.responses import Response, RedirectResponse
 from starlette.routing import Match, Mount, Route
@@ -168,6 +168,14 @@ class LongLink(RouteDecorators, FastAPI):
         # Preserve SDK startup and shutdown while giving MCP its own managed lifespan.
         runtime_lifespan = self.router.lifespan_context
 
+        async def dispose_database() -> None:
+            """Dispose the active database after application shutdown."""
+            await self.state.longlink.database.dispose()
+
+        async def close_storage() -> None:
+            """Close the active storage after application shutdown."""
+            await self.state.longlink.storage.close()
+
         @asynccontextmanager
         async def lifespan(app: FastAPI) -> AsyncGenerator[Mapping[str, Any]]:
             """Build the completed Solution catalog and close MCP sessions before runtime services.
@@ -180,8 +188,8 @@ class LongLink(RouteDecorators, FastAPI):
             """
             async with AsyncExitStack() as stack:
                 # Dispose the active database last, even when startup replaces its runtime state.
-                stack.push_async_callback(lambda: self.state.longlink.database.dispose())
-                stack.push_async_callback(lambda: self.state.longlink.storage.close())
+                stack.push_async_callback(dispose_database)
+                stack.push_async_callback(close_storage)
                 guards = ExitStack()
                 stack.enter_context(guards)
                 state = await stack.enter_async_context(runtime_lifespan(app))
@@ -337,8 +345,7 @@ class LongLink(RouteDecorators, FastAPI):
         # A root redirect is registered only when automatic or explicit tabs exist.
         return RedirectResponse(self._view_manifest.resolved_tabs()[0].route)
 
-    # FastAPI accepts framework-defined router options with heterogeneous values.
-    def include_router(self, router: APIRouter, **kwargs: Any) -> None:
+    def include_router(self, router: APIRouter, **kwargs: Unpack[IncludeRouterOptions]) -> None:
         """Include Solution routes after validating them against View endpoints."""
         # Snapshot routes so a colliding include leaves no partial registration.
         added = len(self.router.routes)
@@ -347,12 +354,16 @@ class LongLink(RouteDecorators, FastAPI):
         # Validate only after framework registration succeeds.
         self._validate_added_routes(added)
 
-    # FastAPI accepts framework-defined route arguments with heterogeneous values.
-    def add_api_route(self, *args: Any, **kwargs: Any) -> None:
+    def add_api_route(
+        self,
+        path: str,
+        endpoint: Callable[..., object],
+        **kwargs: Unpack[ApiRouteOptions],
+    ) -> None:
         """Register a Solution route after validating it against View endpoints."""
         # Snapshot routes so a colliding registration leaves no partial registration.
         added = len(self.router.routes)
-        super().add_api_route(*args, **kwargs)
+        super().add_api_route(path, endpoint, **kwargs)
 
         # Validate only after framework registration succeeds.
         self._validate_added_routes(added)
