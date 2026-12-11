@@ -8,24 +8,40 @@ from fsspec.implementations.memory import MemoryFileSystem
 
 
 def create_storage(settings: Envs) -> Storage:
-    """Select an async backend with an isolated Solution storage scope."""
+    """Select an async backend with an isolated Solution storage scope.
+
+    Returns
+    -------
+    Storage
+        Environment-specific filesystem isolated beneath the configured bucket and prefix.
+
+    Raises
+    ------
+    ValueError
+        The bucket or prefix is unsafe, or a prefix is configured without a bucket.
+
+    """
     # Validate configured scopes before constructing a backend.
     bucket = None
     if settings.STORAGE_BUCKET:
         try:
             bucket = PurePosixPath(relative_path(settings.STORAGE_BUCKET))
         except ValueError as exc:
-            raise ValueError("Storage buckets must be bucket names") from exc
+            msg = "Storage buckets must be bucket names"
+            raise ValueError(msg) from exc
         if len(bucket.parts) != 1:
-            raise ValueError("Storage buckets must be bucket names")
+            msg = "Storage buckets must be bucket names"
+            raise ValueError(msg)
     prefix = None
     if settings.STORAGE_PREFIX:
         try:
             prefix = PurePosixPath(relative_path(settings.STORAGE_PREFIX))
         except ValueError as exc:
-            raise ValueError("Storage prefixes must be relative paths inside a bucket") from exc
+            msg = "Storage prefixes must be relative paths inside a bucket"
+            raise ValueError(msg) from exc
     if prefix is not None and bucket is None:
-        raise ValueError("Storage prefixes require a bucket")
+        msg = "Storage prefixes require a bucket"
+        raise ValueError(msg)
 
     # Scope all backends with fsspec while keeping production network I/O native async.
     scope = bucket

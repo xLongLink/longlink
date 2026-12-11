@@ -27,9 +27,18 @@ STORAGE_MIB_MONTHLY_PRICE = Decimal("0.02")
 
 
 def allocation_amounts(
-    cpu_millicores: int, ram_bytes: int, storage_bytes: int, *, byte_unit: int = GIB_BYTES
+    cpu_millicores: int,
+    ram_bytes: int,
+    storage_bytes: int,
+    *,
+    byte_unit: int = GIB_BYTES,
 ) -> tuple[Decimal, Decimal, Decimal]:
-    """Price aggregate allocations, rounding each resource to CHF centimes."""
+    """Price aggregate allocations, rounding each resource to CHF centimes.
+
+    Returns:
+        CPU, RAM, and storage monthly amounts in CHF centimes.
+
+    """
     # Round after combining pools, not after pricing each pool separately.
     cpu = (Decimal(cpu_millicores) * CPU_MONTHLY_PRICE / 1000).quantize(Decimal(1), rounding=ROUND_HALF_UP)
     ram = (Decimal(ram_bytes) * RAM_GIB_MONTHLY_PRICE / byte_unit).quantize(Decimal(1), rounding=ROUND_HALF_UP)

@@ -294,7 +294,10 @@ async def test_operations_service_complete_reenqueues_stale_effective_revision()
 
         # Preserve the observed release independently of the next desired snapshot.
         deployed_revision = Revision(
-            solution_id=solution.id, image="ghcr.io/longlink/dashboard@sha256:one", envs={}, deployed_at=datetime.now(UTC)
+            solution_id=solution.id,
+            image="ghcr.io/longlink/dashboard@sha256:one",
+            envs={},
+            deployed_at=datetime.now(UTC),
         )
         session.add(deployed_revision)
         await session.flush()
@@ -326,7 +329,9 @@ async def test_operations_service_complete_reenqueues_stale_effective_revision()
 @pytest.mark.no_db
 @pytest.mark.parametrize("backend", ["postgresql", "mysql"])
 async def test_claim_globally_leases_one_operation_to_one_concurrent_worker(
-    monkeypatch: pytest.MonkeyPatch, backend: str, request: pytest.FixtureRequest
+    monkeypatch: pytest.MonkeyPatch,
+    backend: str,
+    request: pytest.FixtureRequest,
 ) -> None:
     """Coalesce sequential work while safely consuming duplicates across database workers."""
     # Request only the selected backend and connect to its fresh database asynchronously.
@@ -361,12 +366,22 @@ async def test_claim_globally_leases_one_operation_to_one_concurrent_worker(
         read_ids: list[UUID] = []
 
         async def claim_after_shared_read() -> Operation | None:
-            """Force independent workers to race from the same persisted unleased row."""
+            """Force independent workers to race from the same persisted unleased row.
+
+            Returns:
+                The operation claimed by the real worker, or None if it loses the race.
+
+            """
             async with session_factory() as session:
                 scalar = session.scalar
 
                 async def read(statement: Select[Operation]) -> Operation | None:
-                    """Suspend only after the real queue lookup has returned."""
+                    """Suspend only after the real queue lookup has returned.
+
+                    Returns:
+                        The real queue lookup's operation, or None when no row is available.
+
+                    """
                     operation = await scalar(statement)
                     assert operation is not None
                     assert operation.lease_expires_at is None

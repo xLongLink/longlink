@@ -38,11 +38,25 @@ class RuntimeState:
 
 
 def _view_handler(content: bytes) -> Callable[[], Awaitable[Response]]:
-    """Capture JSX source without exposing it as a request parameter."""
+    """Capture JSX source without exposing it as a request parameter.
+
+    Returns
+    -------
+    Callable[[], Awaitable[Response]]
+        Endpoint serving the captured JSX bytes as plain text.
+
+    """
 
     # Bind each document in its own closure before FastAPI inspects the endpoint signature.
     async def view() -> Response:
-        """Return JSX source captured during application startup without executing it."""
+        """Return JSX source captured during application startup without executing it.
+
+        Returns
+        -------
+        Response
+            Plain-text response containing the captured JSX source.
+
+        """
         return Response(content, media_type="text/plain")
 
     return view
@@ -52,7 +66,16 @@ class LongLink(RouteDecorators, FastAPI):
     """LongLink runtime application with Platform services installed."""
 
     def __init__(self) -> None:
-        """Install runtime services, routes, and the frontend fallback."""
+        """Install runtime services, routes, and the frontend fallback.
+
+        Raises
+        ------
+        FileNotFoundError
+            A required packaged frontend asset is missing.
+        ValueError
+            The Solution source directory is missing.
+
+        """
         super().__init__()
 
         # Validate the Platform-provided runtime environment before loading Solution files.
@@ -63,7 +86,8 @@ class LongLink(RouteDecorators, FastAPI):
         for asset in ("index.html", "views/runtime.js", "views/runtime.css", "views/runtime.json"):
             asset_path = frontend_directory / asset
             if not asset_path.is_file():
-                raise FileNotFoundError(f"Required frontend asset is missing: {asset_path}")
+                msg = f"Required frontend asset is missing: {asset_path}"
+                raise FileNotFoundError(msg)
 
         # Validate the manifest's content version separately from file existence.
         manifest_path = frontend_directory / "views" / "runtime.json"
@@ -72,7 +96,8 @@ class LongLink(RouteDecorators, FastAPI):
         # Solutions provide .jsx files in the generated source layout.
         views_directory = Path.cwd() / "src" / "views"
         if not views_directory.is_dir():
-            raise ValueError(f"Solution source directory is required: {views_directory}")
+            msg = f"Solution source directory is required: {views_directory}"
+            raise ValueError(msg)
 
         # Validate the complete catalog before installing runtime services.
         discovered_views = views.discover(views_directory)
@@ -137,7 +162,14 @@ class LongLink(RouteDecorators, FastAPI):
 
         @asynccontextmanager
         async def lifespan(app: FastAPI) -> AsyncGenerator[Mapping[str, Any]]:
-            """Build the completed Solution catalog and close MCP sessions before runtime services."""
+            """Build the completed Solution catalog and close MCP sessions before runtime services.
+
+            Yields
+            ------
+            Mapping[str, Any]
+                Application lifespan state while runtime services and MCP sessions are open.
+
+            """
             async with AsyncExitStack() as stack:
                 # Dispose the active database last, even when startup replaces its runtime state.
                 stack.push_async_callback(lambda: self.state.longlink.database.dispose())
@@ -170,7 +202,10 @@ class LongLink(RouteDecorators, FastAPI):
                 # Keep MCP calls inside this application with request-scoped credentials.
                 transport = httpx2.ASGITransport(app=self, raise_app_exceptions=False)
                 client = httpx2.AsyncClient(
-                    transport=transport, base_url="http://solution", timeout=10.0, event_hooks={"request": [forward_credentials]}
+                    transport=transport,
+                    base_url="http://solution",
+                    timeout=10.0,
+                    event_hooks={"request": [forward_credentials]},
                 )
                 await stack.enter_async_context(client)
 
@@ -198,7 +233,19 @@ class LongLink(RouteDecorators, FastAPI):
         self.frontend("/", directory=frontend_directory)
 
     def permission_routes(self) -> list[RouteContext]:
-        """Select the same registered business routes during build inspection and startup."""
+        """Select the same registered business routes during build inspection and startup.
+
+        Returns
+        -------
+        list[RouteContext]
+            Business routes excluding SDK endpoints and static file mounts.
+
+        Raises
+        ------
+        ValueError
+            A Solution route is neither a FastAPI API route nor a supported static mount.
+
+        """
         # Keep permission discovery independent of OpenAPI and application lifespan execution.
         # Static assets use application-wide identity admission, not business endpoint grants.
         routes = [
@@ -207,38 +254,58 @@ class LongLink(RouteDecorators, FastAPI):
             if not (isinstance(route.original_route, Mount) and isinstance(route.original_route.app, StaticFiles))
         ]
         if any(not isinstance(route.original_route, APIRoute) for route in routes):
-            raise ValueError("Solution permissions require FastAPI API routes; only StaticFiles mounts are supported")
+            msg = "Solution permissions require FastAPI API routes; only StaticFiles mounts are supported"
+            raise ValueError(msg)
         return routes
 
     def include_view(
-        self, path: str, *, label: str | None = None, icon: str | None = None, width: Literal["wide", "compact"] = "compact"
+        self,
+        path: str,
+        *,
+        label: str | None = None,
+        icon: str | None = None,
+        width: Literal["wide", "compact"] = "compact",
     ) -> None:
-        """Include a View as a tab with optional labeling and full-width or compact content."""
+        """Include a View as a tab with optional labeling and full-width or compact content.
+
+        Raises
+        ------
+        ValueError
+            The View path, tab options, or target is invalid, unknown, or already included.
+
+        """
         # Accept only canonical JSX paths relative to the Solution's Views directory.
         if not isinstance(path, str) or not path.endswith(".jsx"):
-            raise ValueError("View path must be a relative .jsx file name")
+            msg = "View path must be a relative .jsx file name"
+            raise ValueError(msg)
 
         definition = next((view for view in self._view_manifest.views if f"{view.path.removeprefix('views/')}.jsx" == path), None)
         if definition is None:
-            raise ValueError(f"Unknown View: {path}")
+            msg = f"Unknown View: {path}"
+            raise ValueError(msg)
 
         # Navigation targets must resolve without route parameters or a root redirect loop.
         if definition.route == "/" or ":" in definition.route:
-            raise ValueError("Tabs must target a non-root static View")
+            msg = "Tabs must target a non-root static View"
+            raise ValueError(msg)
 
         if label is not None and (not isinstance(label, str) or not label.strip()):
-            raise ValueError("Tab label must contain non-whitespace text")
+            msg = "Tab label must contain non-whitespace text"
+            raise ValueError(msg)
 
         if icon is not None and (not isinstance(icon, str) or re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", icon) is None):
-            raise ValueError("Tab icon must be a Lucide kebab-case name")
+            msg = "Tab icon must be a Lucide kebab-case name"
+            raise ValueError(msg)
 
         if not isinstance(width, str) or width not in {"wide", "compact"}:
-            raise ValueError("View width must be 'wide' or 'compact'")
+            msg = "View width must be 'wide' or 'compact'"
+            raise ValueError(msg)
 
         # Validate before switching from automatic tabs to explicit navigation.
         tabs = self._view_manifest.tabs
         if tabs is not None and any(tab.route == definition.route for tab in tabs):
-            raise ValueError(f"View is already included: {path}")
+            msg = f"View is already included: {path}"
+            raise ValueError(msg)
 
         needs_root_redirect = not self._view_manifest.resolved_tabs()
         definition.width = width
@@ -254,7 +321,14 @@ class LongLink(RouteDecorators, FastAPI):
             self._runtime_router.add_api_route("/", self._redirect_root, methods=["GET"], include_in_schema=False)
 
     async def _redirect_root(self) -> RedirectResponse:
-        """Resolve the first tab after Solution navigation registration is complete."""
+        """Resolve the first tab after Solution navigation registration is complete.
+
+        Returns
+        -------
+        RedirectResponse
+            Redirect to the first resolved navigation tab.
+
+        """
         # A root redirect is registered only when automatic or explicit tabs exist.
         return RedirectResponse(self._view_manifest.resolved_tabs()[0].route)
 
@@ -279,7 +353,14 @@ class LongLink(RouteDecorators, FastAPI):
         self._validate_added_routes(added)
 
     def _validate_added_routes(self, added: int) -> None:
-        """Roll back appended routes when View overlap validation fails."""
+        """Roll back appended routes when View overlap validation fails.
+
+        Raises
+        ------
+        ValueError
+            An appended route shadows a registered View endpoint.
+
+        """
         # Internal routes are installed before publishing the manifest for collision checks.
         manifest = getattr(self, "_view_manifest", None)
         if manifest is None:
@@ -294,4 +375,5 @@ class LongLink(RouteDecorators, FastAPI):
             # Reject full route matches before they shadow a registered View.
             if any(route.matches(scope)[0] is Match.FULL for route in routes):
                 del self.router.routes[added:]
-                raise ValueError(f"View endpoint '{view_path}' overlaps a Solution route")
+                msg = f"View endpoint '{view_path}' overlaps a Solution route"
+                raise ValueError(msg)

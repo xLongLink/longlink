@@ -18,9 +18,18 @@ from src.database.models.organizations import Organization
 
 
 def storage_quantity(used: int) -> int:
-    """Round nonnegative storage bytes up to whole MiB."""
+    """Round nonnegative storage bytes up to whole MiB.
+
+    Returns:
+        The storage quantity in MiB, rounded up.
+
+    Raises:
+        ValueError: If the byte quantity is negative.
+
+    """
     if used < 0:
-        raise ValueError("Storage usage cannot be negative")
+        msg = "Storage usage cannot be negative"
+        raise ValueError(msg)
     return (used + 1024**2 - 1) // 1024**2
 
 
@@ -60,7 +69,15 @@ async def snapshot(organization_id: UUID, period_end: datetime) -> None:
 
 
 def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]], int]:
-    """Calculate frozen resource charges and the historical free-tier discount."""
+    """Calculate frozen resource charges and the historical free-tier discount.
+
+    Returns:
+        The resource line items and free-tier discount in currency minor units.
+
+    Raises:
+        HTTPException: With status 409 if the invoice uses an unsupported pricing version.
+
+    """
     discount = 0
     if invoice.pricing_version == 1:
         resources = (
@@ -84,7 +101,10 @@ def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]],
     byte_unit = pricing.GB_BYTES if invoice.pricing_version == 2 else pricing.GIB_BYTES
     unit_name = "GB" if invoice.pricing_version == 2 else "GiB"
     cpu_amount, ram_amount, storage_amount = pricing.allocation_amounts(
-        invoice.cpu_millicores, invoice.ram_bytes, invoice.storage_bytes, byte_unit=byte_unit
+        invoice.cpu_millicores,
+        invoice.ram_bytes,
+        invoice.storage_bytes,
+        byte_unit=byte_unit,
     )
     return [
         (
@@ -115,7 +135,13 @@ def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]],
 
 
 async def issue(session: AsyncSession, invoice_id: UUID) -> None:
-    """Create one itemized Stripe invoice and delegate collection and payment retries to Stripe."""
+    """Create one itemized Stripe invoice and delegate collection and payment retries to Stripe.
+
+    Raises:
+        HTTPException: With status 409 if recovered invoice identity, state, items, totals, or discount need administrator review.
+        InvalidRequestError: If a Stripe request fails for a reason other than a recoverable missing discount coupon.
+
+    """
     # A no-op write serializes invoice issuance on SQLite as well as production databases.
     await session.execute(update(Invoice).where(col(Invoice.id) == invoice_id).values(users=col(Invoice.users)))
     invoice = await session.get(Invoice, invoice_id, populate_existing=True)
@@ -235,13 +261,17 @@ async def issue(session: AsyncSession, invoice_id: UUID) -> None:
 
                 # Apply only the verified invoice-specific allowance coupon.
                 await connection.v1.invoices.update_async(
-                    remote.id, {"discounts": [{"coupon": coupon.id}]}, options={"idempotency_key": f"invoice:{invoice.id}:discount"}
+                    remote.id,
+                    {"discounts": [{"coupon": coupon.id}]},
+                    options={"idempotency_key": f"invoice:{invoice.id}:discount"},
                 )
 
             # Remove a recovered discount when no free-tier credit applies.
             else:
                 await connection.v1.invoices.update_async(
-                    remote.id, {"discounts": ""}, options={"idempotency_key": f"invoice:{invoice.id}:discount"}
+                    remote.id,
+                    {"discounts": ""},
+                    options={"idempotency_key": f"invoice:{invoice.id}:discount"},
                 )
 
             # Reject unexpected edits that change the calculated invoice total.
@@ -250,7 +280,9 @@ async def issue(session: AsyncSession, invoice_id: UUID) -> None:
             if remote.total != total:
                 raise HTTPException(status_code=409, detail="Stripe invoice total does not match measured usage")
             await connection.v1.invoices.finalize_invoice_async(
-                remote.id, {"auto_advance": True}, options={"idempotency_key": f"invoice:{invoice.id}:finalize"}
+                remote.id,
+                {"auto_advance": True},
+                options={"idempotency_key": f"invoice:{invoice.id}:finalize"},
             )
 
     # Mark issuance complete only after Stripe accepts the invoice.
@@ -272,7 +304,7 @@ async def run() -> None:
                         col(Organization.deleted_at).is_(None),
                         # Capture only Organizations whose current period has closed.
                         col(Organization.invoice_due_at) <= period_end,
-                    )
+                    ),
                 )
                 organization_ids = result.all()
 

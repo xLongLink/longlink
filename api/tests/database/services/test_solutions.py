@@ -30,7 +30,8 @@ from src.database.models.permissions import SolutionMemberAccess
 
 @pytest.mark.parametrize("member_role", [OrganizationRoles.read, OrganizationRoles.maintain])
 async def test_create_grants_write_access_only_to_organization_administrators(
-    users: tuple[User, User, User], member_role: OrganizationRoles
+    users: tuple[User, User, User],
+    member_role: OrganizationRoles,
 ) -> None:
     """Grant local owners and administrators write access with the creator's audit identity."""
     # Arrange
@@ -192,7 +193,12 @@ async def test_revision_ownership_constraints_and_cleanup(monkeypatch: pytest.Mo
         barrier = asyncio.Barrier(2)
 
         async def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
-            """Release both registry inspections together to exercise real row locking."""
+            """Release both registry inspections together to exercise real row locking.
+
+            Returns:
+                Metadata for the shared immutable updated image with an empty endpoint catalog.
+
+            """
             await asyncio.wait_for(barrier.wait(), timeout=5)
             return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:updated"), permissions=Catalog(endpoints=[]))
 
@@ -218,7 +224,7 @@ async def test_revision_ownership_constraints_and_cleanup(monkeypatch: pytest.Mo
                     # Commit-time and statement-time constraint failures share this transaction boundary.
                     async with session.begin():
                         await session.execute(
-                            update(Solution).where(col(Solution.id) == first.id).values({reference: second.desired_revision_id})
+                            update(Solution).where(col(Solution.id) == first.id).values({reference: second.desired_revision_id}),
                         )
 
         # PostgreSQL cascades parent deletion through only its owned snapshots.

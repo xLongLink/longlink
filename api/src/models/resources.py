@@ -42,5 +42,6 @@ class OrganizationSolutionSummary(BaseModel):
     # Deployed release
     banner: str | None = None
     deployed_version: str | None = Field(
-        default=None, description="Recorded image version of the last successfully deployed revision, when available."
+        default=None,
+        description="Recorded image version of the last successfully deployed revision, when available.",
     )

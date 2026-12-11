@@ -69,17 +69,26 @@ class OrganizationUsageUpdate(BaseModel):
 
     @model_validator(mode="after")
     def validate_price(self) -> "OrganizationUsageUpdate":
-        """Keep summed pool prices within the payment provider limit."""
+        """Keep summed pool prices within the payment provider limit.
+
+        Returns:
+            This allocation update after checking the total monthly price.
+
+        Raises:
+            ValueError: If the allocation price exceeds the payment provider's amount limit.
+
+        """
         # Reject capacity that cannot be charged as a Stripe CHF invoice.
         monthly_price = sum(
             pricing.allocation_amounts(
                 self.compute_cpu_millicores + self.database_cpu_millicores,
                 self.compute_ram_bytes + self.database_ram_bytes,
                 self.storage_bytes + self.database_storage_bytes,
-            )
+            ),
         )
         if monthly_price > 99_999_999:
-            raise ValueError("Monthly capacity price exceeds the payment provider limit")
+            msg = "Monthly capacity price exceeds the payment provider limit"
+            raise ValueError(msg)
         return self
 
 

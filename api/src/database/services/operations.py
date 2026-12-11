@@ -19,7 +19,12 @@ if TYPE_CHECKING:
 
 
 async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[dict[str, object]], int]:
-    """Return one newest-first page of platform operations."""
+    """Return one newest-first page of platform operations.
+
+    Returns:
+        The operation summaries and total matching count.
+
+    """
     # Resolve names by operation kind while retaining missing and tombstoned targets.
     resource_name = case(
         (
@@ -59,7 +64,7 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
                 attr(Operation.created_at),
                 # Include completion state without loading unrelated resource credentials.
                 attr(Operation.finished_at),
-            )
+            ),
         )
         # Stable ordering prevents equal timestamps from shifting page boundaries.
         .order_by(col(Operation.created_at).desc(), col(Operation.id).desc())
@@ -90,14 +95,19 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
 
 
 async def enqueue(session: AsyncSession, *, kind: OperationKind, target_id: UUID, allocation: dict[str, int] | None = None) -> Operation:
-    """Queue fresh Organization reconciliation and reuse other visible unfinished work."""
+    """Queue fresh Organization reconciliation and reuse other visible unfinished work.
+
+    Returns:
+        The newly queued operation or an existing reusable unfinished operation.
+
+    """
     # Mutable Organization state needs fresh work even when an earlier reconciliation is active.
     if kind != OperationKind.organization_create:
         operation = await session.scalar(
             select(Operation)
             .where(col(Operation.kind) == kind, col(Operation.target_id) == target_id, col(Operation.finished_at).is_(None))
             .order_by(col(Operation.created_at), col(Operation.id))
-            .limit(1)
+            .limit(1),
         )
 
         # Reuse unfinished work instead of enqueuing a duplicate command.
@@ -111,7 +121,12 @@ async def enqueue(session: AsyncSession, *, kind: OperationKind, target_id: UUID
 
 
 async def claim(session: AsyncSession) -> Operation | None:
-    """Claim the next unfinished Operation."""
+    """Claim the next unfinished Operation.
+
+    Returns:
+        The leased operation, or None if no claim is available or a competing worker wins.
+
+    """
     # A single active lease prevents conflicting provider and gateway mutations across Platform replicas.
     now = datetime.now(UTC)
 
@@ -124,7 +139,7 @@ async def claim(session: AsyncSession) -> Operation | None:
             col(Operation.created_at).asc(),
             col(Operation.id).asc(),
         )
-        .limit(1)
+        .limit(1),
     )
 
     # An active lease belongs to another worker.
@@ -142,7 +157,7 @@ async def claim(session: AsyncSession) -> Operation | None:
                 or_(col(Operation.lease_expires_at).is_(None), col(Operation.lease_expires_at) <= now),
             )
             # Claim only work whose lease is still available at update time.
-            .values(lease_expires_at=now.replace(microsecond=0) + timedelta(minutes=30))
+            .values(lease_expires_at=now.replace(microsecond=0) + timedelta(minutes=30)),
         ),
     )
     if result.rowcount != 1:
@@ -152,7 +167,12 @@ async def claim(session: AsyncSession) -> Operation | None:
 
 
 def _leased_operation_update(operation: Operation, now: datetime) -> Update:
-    """Return the guarded update used only while the current worker owns a lease."""
+    """Return the guarded update used only while the current worker owns a lease.
+
+    Returns:
+        An update restricted to the unfinished operation and its current unexpired lease.
+
+    """
     return (
         update(Operation)
         .where(
@@ -166,7 +186,12 @@ def _leased_operation_update(operation: Operation, now: datetime) -> Update:
 
 
 async def complete(session: AsyncSession, operation: Operation) -> bool:
-    """Complete one operation while the caller owns its unexpired lease."""
+    """Complete one operation while the caller owns its unexpired lease.
+
+    Returns:
+        Whether the terminal transition was accepted under the caller's lease.
+
+    """
     # Complete only the currently leased operation.
     now = datetime.now(UTC)
     result = cast(
@@ -210,17 +235,28 @@ async def complete(session: AsyncSession, operation: Operation) -> bool:
 
 
 async def release(session: AsyncSession, operation: Operation) -> bool:
-    """Release one interrupted Operation for another worker to resume."""
+    """Release one interrupted Operation for another worker to resume.
+
+    Returns:
+        Whether the caller's leased operation was released.
+
+    """
     # Release only work still owned by this worker.
     now = datetime.now(UTC)
     result = cast(
-        "CursorResult[tuple[object, ...]]", await session.execute(_leased_operation_update(operation, now).values(lease_expires_at=None))
+        "CursorResult[tuple[object, ...]]",
+        await session.execute(_leased_operation_update(operation, now).values(lease_expires_at=None)),
     )
     return result.rowcount == 1
 
 
 async def has_pending_allocation(session: AsyncSession, organization_id: UUID) -> bool:
-    """Check for unfinished capacity reconciliation, including unleased work."""
+    """Check for unfinished capacity reconciliation, including unleased work.
+
+    Returns:
+        Whether the Organization has a pending allocation operation.
+
+    """
     pending = await session.scalar(
         select(col(Operation.id))
         .where(
@@ -229,21 +265,28 @@ async def has_pending_allocation(session: AsyncSession, organization_id: UUID) -
             col(Operation.finished_at).is_(None),
             col(Operation.allocation).is_not(None),
         )
-        .limit(1)
+        .limit(1),
     )
     return pending is not None
 
 
 async def fail(session: AsyncSession, operation: Operation, reason: str) -> bool:
-    """Fail one leased Operation."""
+    """Fail one leased Operation.
+
+    Returns:
+        Whether the failure transition was accepted under the caller's lease.
+
+    """
     # Mark only an unfinished Operation that remains leased terminal.
     now = datetime.now(UTC)
     result = cast(
         "CursorResult[tuple[object, ...]]",
         await session.execute(
             _leased_operation_update(operation, now).values(
-                failed=(reason.strip() or "Operation failed")[:500], finished_at=now, lease_expires_at=None
-            )
+                failed=(reason.strip() or "Operation failed")[:500],
+                finished_at=now,
+                lease_expires_at=None,
+            ),
         ),
     )
 
@@ -256,7 +299,7 @@ async def fail(session: AsyncSession, operation: Operation, reason: str) -> bool
         await session.execute(
             update(Organization)
             .where(col(Organization.id) == operation.target_id, col(Organization.status) == Status.creating)
-            .values(status=Status.failed)
+            .values(status=Status.failed),
         )
 
     # Persist recovery alongside failure, including timeout failures from jobs.execute.
@@ -266,7 +309,9 @@ async def fail(session: AsyncSession, operation: Operation, reason: str) -> bool
 
     # Load observed revision state without decrypting runtime environments.
     revision = await session.get(
-        Revision, operation.target_id, options=(load_only(attr(Revision.id), attr(Revision.solution_id), attr(Revision.deployed_at)),)
+        Revision,
+        operation.target_id,
+        options=(load_only(attr(Revision.id), attr(Revision.solution_id), attr(Revision.deployed_at)),),
     )
     if revision is None:
         return True

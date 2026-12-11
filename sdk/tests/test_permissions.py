@@ -13,7 +13,14 @@ def test_discovery_rejects_unsupported_route_methods() -> None:
 
     @app.api_route("/items", methods=["TRACE"], response_model=int)
     async def endpoint() -> int:
-        """Return a business response."""
+        """Return a business response.
+
+        Returns
+        -------
+        int
+            Business value used to verify route registration and permission metadata.
+
+        """
         return 1
 
     # Act and assert
@@ -43,7 +50,14 @@ def test_invalid_roles_fail_at_declaration_boundary(declaration: str, roles: obj
     router = APIRouter()
 
     async def endpoint() -> int:
-        """Return a business response."""
+        """Return a business response.
+
+        Returns
+        -------
+        int
+            Business value used to verify route registration and permission metadata.
+
+        """
         return 1
 
     # Act and assert
@@ -71,7 +85,14 @@ def test_role_sequences_are_normalized_without_changing_order(declaration: str) 
 
     @router.get("/items", response_model=int, **options)
     async def endpoint() -> int:
-        """Return a business response."""
+        """Return a business response.
+
+        Returns
+        -------
+        int
+            Business value used to verify route registration and permission metadata.
+
+        """
         return 1
 
     app = LongLink()
@@ -94,12 +115,26 @@ def test_catalog_digest_ignores_handler_names_and_summaries() -> None:
 
     @original.get("/items", response_model=int, summary="Original summary")
     async def read_items() -> int:
-        """Return a business response."""
+        """Return a business response.
+
+        Returns
+        -------
+        int
+            Business value used to verify route registration and permission metadata.
+
+        """
         return 1
 
     @renamed.get("/items", response_model=int, summary="Revised summary")
     async def list_items() -> int:
-        """Return the same business response."""
+        """Return the same business response.
+
+        Returns
+        -------
+        int
+            Business value shared by independently registered operations.
+
+        """
         return 1
 
     # Act

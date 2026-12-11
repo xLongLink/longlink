@@ -50,7 +50,9 @@ class Authentication:
             if authorization:
                 challenge += ', error="invalid_token"'
             response = JSONResponse(
-                {"detail": "Not authenticated"}, status_code=401, headers={"WWW-Authenticate": challenge, "Cache-Control": "no-store"}
+                {"detail": "Not authenticated"},
+                status_code=401,
+                headers={"WWW-Authenticate": challenge, "Cache-Control": "no-store"},
             )
             await response(scope, receive, send)
             return
@@ -63,7 +65,15 @@ class Authentication:
 
 @asynccontextmanager
 async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]:
-    """Connect only to a consented, currently authorized Solution through trusted compute TLS."""
+    """Connect only to a consented, currently authorized Solution through trusted compute TLS.
+
+    Yields:
+        The connected MCP client and endpoint keys allowed by the current runtime role.
+
+    Raises:
+        HTTPException: With status 403 for absent consent or access, or 503 for an unavailable runtime or gateway.
+
+    """
     request = get_http_request()
     user = request.state.user
     grant = request.state.mcp_grant
@@ -84,7 +94,9 @@ async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]
         headers = {
             "host": namespace.solution_hostname(solution.organization_id, solution.id),
             "x-longlink-identity": identity.create_identity_token(
-                users.User.model_validate(user, update={"updated_at": user.updated_at.replace(tzinfo=UTC)}), secret, access
+                users.User.model_validate(user, update={"updated_at": user.updated_at.replace(tzinfo=UTC)}),
+                secret,
+                access,
             ),
         }
         tls = ssl.create_default_context(cadata=registry.gateway_certificate)
@@ -93,9 +105,17 @@ async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]
     await hibernation.ensure_ready(organization_id)
 
     def http_client(
-        headers: dict[str, str] | None = None, timeout: httpx2.Timeout | None = None, auth: httpx2.Auth | None = None, **_kwargs: object
+        headers: dict[str, str] | None = None,
+        timeout: httpx2.Timeout | None = None,
+        auth: httpx2.Auth | None = None,
+        **_kwargs: object,
     ) -> httpx2.AsyncClient:
-        """Never follow redirects or inherit browser credentials and workstation proxies."""
+        """Never follow redirects or inherit browser credentials and workstation proxies.
+
+        Returns:
+            An isolated HTTP client verifying the persisted compute CA.
+
+        """
         return httpx2.AsyncClient(headers=headers, verify=tls, follow_redirects=False, trust_env=False, timeout=timeout or 120.0, auth=auth)
 
     transport = StreamableHttpTransport(url, headers=headers, httpx_client_factory=http_client)
@@ -105,7 +125,12 @@ async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]
 
 
 def tool_name(solution_id: UUID, name: str) -> str:
-    """Keep tool identities stable across renames of Solutions and distinct across catalogs."""
+    """Keep tool identities stable across renames of Solutions and distinct across catalogs.
+
+    Returns:
+        The sanitized tool prefix, original-name digest, and owning Solution UUID.
+
+    """
     digest = hashlib.sha256(name.encode()).hexdigest()[:16]
     prefix = re.sub(r"[^A-Za-z0-9_.-]", "_", name[:14])
     return f"{prefix}_{digest}_{solution_id.hex}"
@@ -118,17 +143,34 @@ class SolutionTool(Tool):
     original_name: str
 
     async def run(self, arguments: dict[str, Any]) -> ToolResult:
-        """Recheck current Solution admission and preserve the upstream MCP result."""
+        """Recheck current Solution admission and preserve the upstream MCP result.
+
+        Returns:
+            The upstream tool result converted to FastMCP's result representation.
+
+        Raises:
+            ToolError: If admission, transport, timeout, or upstream execution fails.
+
+        """
         try:
             async with asyncio.timeout(120), upstream(self.solution_id) as (client, _allowed):
                 result = await client.call_tool_mcp(self.original_name, arguments)
                 return ToolResult.from_mcp_result(result)
         except Exception as exc:
-            raise ToolError("The Solution could not complete the request. Check its availability and your access.") from exc
+            msg = "The Solution could not complete the request. Check its availability and your access."
+            raise ToolError(msg) from exc
 
 
 async def solution_tools(solution_id: UUID, name: str) -> list[Tool]:
-    """Isolate catalog failures and exclude operations outside the user's endpoint grants."""
+    """Isolate catalog failures and exclude operations outside the user's endpoint grants.
+
+    Returns:
+        The allowed Solution tools, or an empty list if discovery or catalog validation fails.
+
+    Raises:
+        ValueError: Internally for duplicate tool identities; caught here and converted to an empty catalog.
+
+    """
     try:
         async with asyncio.timeout(15), upstream(solution_id) as (client, allowed):
             remote = await client.list_tools(max_pages=20)
@@ -140,7 +182,8 @@ async def solution_tools(solution_id: UUID, name: str) -> list[Tool]:
                 continue
             exposed = tool_name(solution_id, tool.name)
             if exposed in names:
-                raise ValueError("Duplicate Solution tool identity")
+                msg = "Duplicate Solution tool identity"
+                raise ValueError(msg)
             names.add(exposed)
             tools.append(
                 SolutionTool(
@@ -152,7 +195,7 @@ async def solution_tools(solution_id: UUID, name: str) -> list[Tool]:
                     annotations=tool.annotations,
                     solution_id=solution_id,
                     original_name=tool.name,
-                )
+                ),
             )
     except Exception:
         logger.warning("MCP catalog unavailable for Solution %s", solution_id)
@@ -165,7 +208,12 @@ class Solutions(Provider):
     """Source individual tools from the current request's consented Solutions."""
 
     async def _list_tools(self) -> Sequence[Tool]:
-        """Build a request-local catalog; never cache one user's tools for another user."""
+        """Build a request-local catalog; never cache one user's tools for another user.
+
+        Returns:
+            Tools from currently accessible consented Solutions, or an empty sequence outside an HTTP request.
+
+        """
         try:
             request = get_http_request()
         except RuntimeError:
@@ -179,7 +227,12 @@ class Solutions(Provider):
         limit = asyncio.Semaphore(4)
 
         async def discover(solution_id: UUID, name: str) -> list[Tool]:
-            """Bound independent upstream catalog requests."""
+            """Bound independent upstream catalog requests.
+
+            Returns:
+                The Solution's allowed tools, or an empty list when discovery fails.
+
+            """
             async with limit:
                 return await solution_tools(solution_id, name)
 
@@ -187,7 +240,12 @@ class Solutions(Provider):
         return [tool for catalog in catalogs for tool in catalog]
 
     async def _get_tool(self, name: str, version: VersionSpec | None = None) -> Tool | None:
-        """Resolve only the named Solution rather than rediscovering every upstream."""
+        """Resolve only the named Solution rather than rediscovering every upstream.
+
+        Returns:
+            The accessible tool matching the requested name and version, or None.
+
+        """
         try:
             solution_id = UUID(hex=name.rsplit("_", 1)[-1])
         except ValueError:
@@ -199,7 +257,8 @@ class Solutions(Provider):
         async with session_scope() as session:
             available = await mcp.choices(session, request.state.user.id)
         choice = next(
-            (choice for choice in available if choice.id == solution_id and choice.organization_id == grant.organization_id), None
+            (choice for choice in available if choice.id == solution_id and choice.organization_id == grant.organization_id),
+            None,
         )
         if choice is None:
             return None

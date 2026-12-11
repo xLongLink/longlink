@@ -30,7 +30,7 @@ def test_database_url_preserves_ssl_and_other_query_params() -> None:
     """Preserve valid SSL and unrelated PostgreSQL query options."""
     # Act
     connection = urls.database(
-        "postgresql+asyncpg://control:secret@db:5432/longlink?ssl=disable&search_path=%22public%22&application_name=longlink"
+        "postgresql+asyncpg://control:secret@db:5432/longlink?ssl=disable&search_path=%22public%22&application_name=longlink",
     )
 
     # Assert
@@ -85,7 +85,10 @@ def test_mysql_database_url_rejects_invalid_tls_configuration(query: str, messag
 )
 # Verify actual SSLContext behavior for each supported MySQL verification mode.
 def test_mysql_database_url_builds_tls_context_for_verification_mode(
-    query: str, *, check_hostname: bool, verify_mode: ssl.VerifyMode
+    query: str,
+    *,
+    check_hostname: bool,
+    verify_mode: ssl.VerifyMode,
 ) -> None:
     """Build the configured TLS context without passing mode options to the driver."""
     # Act

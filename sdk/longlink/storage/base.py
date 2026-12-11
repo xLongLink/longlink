@@ -40,9 +40,22 @@ class Storage(Protocol):
 
 
 def relative_path(path: str) -> str:
-    """Reject object paths that could escape the configured storage scope."""
+    """Reject object paths that could escape the configured storage scope.
+
+    Returns
+    -------
+    str
+        Validated relative object key in POSIX form.
+
+    Raises
+    ------
+    ValueError
+        The path is empty, absolute, or contains unsafe traversal or separator syntax.
+
+    """
     # Use the same relative POSIX paths for local files and remote object keys.
     value = PurePosixPath(path)
     if not value.parts or value.is_absolute() or ".." in value.parts or "\\" in path or "\x00" in path:
-        raise ValueError("Storage paths must be relative paths inside the Solution")
+        msg = "Storage paths must be relative paths inside the Solution"
+        raise ValueError(msg)
     return value.as_posix()

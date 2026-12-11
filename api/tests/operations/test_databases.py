@@ -22,7 +22,11 @@ LEASE_OWNERSHIP_CASES = [
 
 @pytest.mark.parametrize(("expiry_seconds", "lease_offset_seconds", "expected"), LEASE_OWNERSHIP_CASES)
 async def test_owned_requires_matching_unexpired_row(
-    users: tuple[User, User, User], expiry_seconds: int, lease_offset_seconds: int, *, expected: bool
+    users: tuple[User, User, User],
+    expiry_seconds: int,
+    lease_offset_seconds: int,
+    *,
+    expected: bool,
 ) -> None:
     """Require a matching, unexpired persisted lease before accepting ownership."""
     # Arrange
@@ -93,7 +97,9 @@ async def test_claim_preserves_active_ownership_and_fences_expired_owner(users: 
 @pytest.mark.usefixtures("database_runtime")
 @pytest.mark.parametrize("status", [Status.creating, Status.running])
 async def test_prepare_verifies_readiness_before_opening_postgres(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, status: Status
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
+    status: Status,
 ) -> None:
     """Require ready infrastructure before SQL access on both provisioning paths."""
     # Arrange
@@ -138,7 +144,10 @@ async def test_prepare_verifies_readiness_before_opening_postgres(
 @pytest.mark.usefixtures("database_runtime")
 @pytest.mark.parametrize("ready", [True, False], ids=["ready", "unready"])
 async def test_prepare_available_database_checks_readiness_without_reinitializing(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, *, ready: bool
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
+    *,
+    ready: bool,
 ) -> None:
     """Own existing database readiness without rewriting its published availability."""
     # Arrange
@@ -155,13 +164,19 @@ async def test_prepare_available_database_checks_readiness_without_reinitializin
     verified = False
 
     async def wait_ready(client: object, organization_id: UUID) -> None:
-        """Check the captured infrastructure without opening SQL."""
+        """Check the captured infrastructure without opening SQL.
+
+        Raises:
+            RuntimeError: Always, to model database readiness failure.
+
+        """
         nonlocal verified
         assert client is cluster
         assert organization_id == organization.id
         verified = True
         if not ready:
-            raise RuntimeError("database is unready")
+            msg = "database is unready"
+            raise RuntimeError(msg)
 
     monkeypatch.setattr(databases.database_resources, "wait_ready", wait_ready)
     reject_provider_construction(monkeypatch, (databases.database_resources, "apply"), (databases.database_resources.postgres, "Postgres"))
@@ -186,7 +201,8 @@ async def test_prepare_available_database_checks_readiness_without_reinitializin
 
 @pytest.mark.usefixtures("database_runtime")
 async def test_prepare_interrupts_provisioning_without_releasing_replacement_lease(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Cancel stale provisioning without publishing or altering a successor's state."""
     # Arrange
@@ -262,7 +278,8 @@ async def test_prepare_interrupts_provisioning_without_releasing_replacement_lea
 
 @pytest.mark.usefixtures("database_runtime")
 async def test_prepare_cancellation_releases_owned_lease_and_allows_retry(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Release an interrupted owner's activity and allow real provisioning to retry."""
     # Arrange

@@ -9,7 +9,9 @@ def test_production_migrations_rejects_missing_revisions_before_upgrade(tmp_path
     # Arrange
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(
-        database_migrations.command, "upgrade", lambda *_: pytest.fail("Alembic upgrade must not run without Solution migrations")
+        database_migrations.command,
+        "upgrade",
+        lambda *_: pytest.fail("Alembic upgrade must not run without Solution migrations"),
     )
 
     # Act and assert

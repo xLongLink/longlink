@@ -10,7 +10,12 @@ pytestmark = pytest.mark.no_db
 
 @pytest.fixture
 def sent_mail(monkeypatch: pytest.MonkeyPatch) -> list[tuple[EmailMessage, dict[str, object]]]:
-    """Capture composed messages and options at the SMTP boundary."""
+    """Capture composed messages and options at the SMTP boundary.
+
+    Returns:
+        The mutable list collecting composed messages and SMTP transport options.
+
+    """
     # Keep rendering and MIME composition real while preventing external delivery.
     messages: list[tuple[EmailMessage, dict[str, object]]] = []
 
@@ -41,7 +46,10 @@ def test_render_mjml_template_preserves_escaped_context_in_html() -> None:
 
     # Act
     rendered = mail.render_mjml_template(
-        "organization_invitation.mjml", invitation_url=invitation_url, organization_name=organization_name, role_label=role_label
+        "organization_invitation.mjml",
+        invitation_url=invitation_url,
+        organization_name=organization_name,
+        role_label=role_label,
     )
 
     # Assert
@@ -105,7 +113,8 @@ async def test_send_mail_delivers_multipart_message_with_configured_smtp(
 
 
 async def test_password_reset_email_keeps_credential_in_url_fragment(
-    monkeypatch: pytest.MonkeyPatch, sent_mail: list[tuple[EmailMessage, dict[str, object]]]
+    monkeypatch: pytest.MonkeyPatch,
+    sent_mail: list[tuple[EmailMessage, dict[str, object]]],
 ) -> None:
     """Build reset links with an encoded credential outside the HTTP request path."""
     # Arrange
@@ -128,7 +137,8 @@ async def test_password_reset_email_keeps_credential_in_url_fragment(
 
 
 async def test_organization_invitation_email_prefills_the_recipient(
-    monkeypatch: pytest.MonkeyPatch, sent_mail: list[tuple[EmailMessage, dict[str, object]]]
+    monkeypatch: pytest.MonkeyPatch,
+    sent_mail: list[tuple[EmailMessage, dict[str, object]]],
 ) -> None:
     """Build invitation links from the recipient address and membership role."""
     # Arrange

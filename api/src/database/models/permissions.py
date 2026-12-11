@@ -22,7 +22,9 @@ class SolutionMemberAccess(AuditTable, table=True):
     __table_args__ = (
         ForeignKeyConstraint(["organization_id", "solution_id"], ["solutions.organization_id", "solutions.id"], ondelete="CASCADE"),
         ForeignKeyConstraint(
-            ["user_id", "organization_id"], ["user_organizations.user_id", "user_organizations.organization_id"], ondelete="CASCADE"
+            ["user_id", "organization_id"],
+            ["user_organizations.user_id", "user_organizations.organization_id"],
+            ondelete="CASCADE",
         ),
     )
 

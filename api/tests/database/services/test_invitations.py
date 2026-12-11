@@ -61,7 +61,7 @@ async def test_accept_preserves_active_membership_role(users: tuple[User, User, 
         await session.commit()
         membership = await session.get(UserOrganization, (invitee.id, organization.id))
         invitation = await session.scalar(
-            select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id)
+            select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id),
         )
 
     # Assert
@@ -71,14 +71,18 @@ async def test_accept_preserves_active_membership_role(users: tuple[User, User, 
 
 
 async def test_accept_rejects_invitation_revoked_after_initial_lookup(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Refresh a cached invitation before admitting its recipient after revocation."""
     # Arrange
     owner, invitee = users[0], users[1]
     organization = await create_organization(owner)
     pending_invitation = OrganizationInvitation(
-        organization_id=organization.id, email=invitee.email, role=OrganizationRoles.write, created_at=datetime.now(UTC)
+        organization_id=organization.id,
+        email=invitee.email,
+        role=OrganizationRoles.write,
+        created_at=datetime.now(UTC),
     )
     invitation_id = pending_invitation.id
     async with session_scope() as session:
@@ -87,7 +91,12 @@ async def test_accept_rejects_invitation_revoked_after_initial_lookup(
     real_lock = organizations.lock
 
     async def revoke_before_lock(session: AsyncSession, organization_id: UUID) -> Organization:
-        """Commit revocation between the initial read and the real admission lock."""
+        """Commit revocation between the initial read and the real admission lock.
+
+        Returns:
+            The Organization acquired by the real admission lock after revocation.
+
+        """
         # Control stale-read timing, not database lock contention.
         async with session_scope() as revocation_session:
             invitation = await revocation_session.get(OrganizationInvitation, invitation_id)
@@ -137,7 +146,7 @@ async def test_accept_rejects_invitations_for_deleted_organizations(users: tuple
             await invitations.accept(session, invitee, invitation_id)
         membership = await session.get(UserOrganization, (invitee.id, organization.id))
         invitation = await session.scalar(
-            select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id)
+            select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id),
         )
 
     # Assert

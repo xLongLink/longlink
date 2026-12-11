@@ -25,7 +25,8 @@ from src.database.models.organizations import Organization, OrganizationActivity
 
 @pytest.mark.usefixtures("database_runtime")
 async def test_reconcile_prepares_providers_namespace_and_publishes_organization(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Reconcile every Organization boundary before publishing the Organization."""
     # Arrange an unpublished Organization with ready immutable infrastructure.
@@ -106,7 +107,8 @@ async def test_reconcile_prepares_providers_namespace_and_publishes_organization
 
 @pytest.mark.usefixtures("database_runtime")
 async def test_reconcile_available_database_requires_readiness_before_provider_work(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Keep published availability and capacity when the existing database is unready."""
     # Arrange
@@ -125,9 +127,15 @@ async def test_reconcile_available_database_requires_readiness_before_provider_w
     assert operation is not None
 
     async def wait_ready(_client: object, organization_id: UUID) -> None:
-        """Fail readiness for the previously published database."""
+        """Fail readiness for the previously published database.
+
+        Raises:
+            RuntimeError: Always, to model an unavailable previously published database.
+
+        """
         assert organization_id == organization.id
-        raise RuntimeError("database is unready")
+        msg = "database is unready"
+        raise RuntimeError(msg)
 
     monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations.database_resources, "wait_ready", wait_ready)
@@ -173,8 +181,14 @@ async def test_reconcile_rolls_back_publication_when_storage_fails(users: tuple[
 
     class Storage(StorageKubernetes):
         async def apply(self, _organization: UUID, **_kwargs: object) -> None:
-            """Fail bucket creation."""
-            raise RuntimeError("storage failed")
+            """Fail bucket creation.
+
+            Raises:
+                RuntimeError: Always, to interrupt Organization bucket provisioning.
+
+            """
+            msg = "storage failed"
+            raise RuntimeError(msg)
 
     monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations, "Storage", Storage)
@@ -196,7 +210,8 @@ async def test_reconcile_rolls_back_publication_when_storage_fails(users: tuple[
 
 @pytest.mark.usefixtures("database_runtime")
 async def test_reconcile_does_not_publish_over_newer_desired_allocation(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Leave a newer allocation pending rather than publishing stale provider results."""
     # Arrange
@@ -241,7 +256,9 @@ async def test_reconcile_skips_missing_organization_without_constructing_provide
     """Treat a missing Organization as an already completed reconciliation target."""
     # Arrange
     reject_provider_construction(
-        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations.client, "api")
+        monkeypatch,
+        (organization_operations.database_resources.postgres, "Postgres"),
+        (organization_operations.client, "api"),
     )
 
     # Act and assert
@@ -252,7 +269,8 @@ async def test_reconcile_skips_missing_organization_without_constructing_provide
 
 
 async def test_reconcile_validates_stored_allocation_before_provider_work(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Reject corrupt durable payloads instead of applying unvalidated capacities."""
     # Arrange
@@ -261,7 +279,9 @@ async def test_reconcile_validates_stored_allocation_before_provider_work(
     operation = await claim_operation()
     assert operation is not None
     reject_provider_construction(
-        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations.client, "api")
+        monkeypatch,
+        (organization_operations.database_resources.postgres, "Postgres"),
+        (organization_operations.client, "api"),
     )
 
     # Act and assert
@@ -270,7 +290,8 @@ async def test_reconcile_validates_stored_allocation_before_provider_work(
 
 
 async def test_reconcile_skips_deleted_organization_without_constructing_providers(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Avoid provider work after an Organization has been tombstoned."""
     # Arrange
@@ -284,7 +305,9 @@ async def test_reconcile_skips_deleted_organization_without_constructing_provide
         persisted.deleted_at = datetime.now(UTC)
         await session.commit()
     reject_provider_construction(
-        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations.client, "api")
+        monkeypatch,
+        (organization_operations.database_resources.postgres, "Postgres"),
+        (organization_operations.client, "api"),
     )
 
     # Act and assert
@@ -293,7 +316,8 @@ async def test_reconcile_skips_deleted_organization_without_constructing_provide
 
 @pytest.mark.usefixtures("database_runtime")
 async def test_reconcile_generic_request_does_not_publish_pending_allocation(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Keep a distinct allocation pending after generic infrastructure reconciliation."""
     # Arrange
@@ -333,7 +357,8 @@ async def test_reconcile_generic_request_does_not_publish_pending_allocation(
 
 @pytest.mark.usefixtures("database_runtime")
 async def test_reconcile_rejects_reclaimed_operation_before_publication(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Never publish capacity after another worker replaces the operation lease."""
     # Arrange
@@ -374,7 +399,8 @@ async def test_reconcile_rejects_reclaimed_operation_before_publication(
 
 @pytest.mark.usefixtures("database_runtime")
 async def test_reconcile_resumes_frozen_allocation_after_partial_failure(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Retry persisted desired pools without changing the last confirmed allocation early."""
     # Arrange
@@ -389,10 +415,16 @@ async def test_reconcile_resumes_frozen_allocation_after_partial_failure(
 
     class Storage(StorageKubernetes):
         async def apply(self, organization_id: UUID, *, quota_bytes: int) -> None:
-            """Fail the first file update after compute capacity has changed."""
+            """Fail the first file update after compute capacity has changed.
+
+            Raises:
+                OSError: On the first storage update after the compute allocation changes.
+
+            """
             observed.append(quota_bytes)
             if len(observed) == 1:
-                raise OSError("Storage temporarily unavailable")
+                msg = "Storage temporarily unavailable"
+                raise OSError(msg)
             await super().apply(organization_id, quota_bytes=quota_bytes)
 
     async def synchronize(_client: object, _organization_id: UUID) -> None:
@@ -431,13 +463,16 @@ async def test_reconcile_resumes_frozen_allocation_after_partial_failure(
 
 
 async def test_delete_rejects_active_organization_without_external_cleanup(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Reject cleanup for an active Organization before constructing providers."""
     # Arrange
     organization = await create_organization(users[0])
     reject_provider_construction(
-        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations.client, "api")
+        monkeypatch,
+        (organization_operations.database_resources.postgres, "Postgres"),
+        (organization_operations.client, "api"),
     )
 
     # Act and assert
@@ -449,7 +484,9 @@ async def test_delete_skips_missing_organization_without_external_cleanup(monkey
     """Treat a missing Organization tombstone as completed cleanup."""
     # Arrange
     reject_provider_construction(
-        monkeypatch, (organization_operations.database_resources.postgres, "Postgres"), (organization_operations.client, "api")
+        monkeypatch,
+        (organization_operations.database_resources.postgres, "Postgres"),
+        (organization_operations.client, "api"),
     )
 
     # Act and assert
@@ -471,9 +508,15 @@ async def test_delete_stops_when_namespace_deletion_fails(users: tuple[User, Use
         await session.commit()
 
     async def delete(_client: object, name: str) -> None:
-        """Fail namespace deletion before destructive provider cleanup."""
+        """Fail namespace deletion before destructive provider cleanup.
+
+        Raises:
+            RuntimeError: Always, to block downstream destructive provider cleanup.
+
+        """
         assert name == f"longlink-compute-{organization.id.hex}"
-        raise RuntimeError("namespace deletion failed")
+        msg = "namespace deletion failed"
+        raise RuntimeError(msg)
 
     monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations.utils, "delete_namespace", delete)
@@ -500,7 +543,10 @@ async def test_delete_tears_down_organization_boundaries_in_order(users: tuple[U
             session.add(registry)
             await session.flush()
             revision = Revision(
-                solution_id=target.id, image="ghcr.io/owner/private@sha256:test", envs={}, registry_connection_id=registry.id
+                solution_id=target.id,
+                image="ghcr.io/owner/private@sha256:test",
+                envs={},
+                registry_connection_id=registry.id,
             )
             session.add(revision)
             await session.flush()
@@ -560,7 +606,8 @@ async def test_delete_tears_down_organization_boundaries_in_order(users: tuple[U
 
 
 async def test_delete_retains_tombstones_and_releases_lease_after_storage_failure_then_retries(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Retain committed cleanup targets after late failure and purge them on retry."""
     # Arrange
@@ -587,14 +634,20 @@ async def test_delete_retains_tombstones_and_releases_lease_after_storage_failur
         calls.append("storage")
 
     async def fail_storage(_self: object, organization_id: UUID, solutions: Sequence[UUID]) -> None:
-        """Fail after namespace teardown under a real committed deletion lease."""
+        """Fail after namespace teardown under a real committed deletion lease.
+
+        Raises:
+            OSError: Always, to interrupt storage cleanup after namespace teardown.
+
+        """
         assert organization_id == organization.id
         assert list(solutions) == [solution.id]
         assert calls == [compute_namespace, database_namespace]
         async with session_scope() as session:
             assert await session.get(OrganizationActivity, organization.id) is not None
         calls.append("storage failed")
-        raise OSError("storage deletion unavailable")
+        msg = "storage deletion unavailable"
+        raise OSError(msg)
 
     monkeypatch.setattr(organization_operations.client, "api", database_api)
     monkeypatch.setattr(organization_operations.utils, "delete_namespace", delete_namespace)
@@ -630,7 +683,8 @@ async def test_delete_retains_tombstones_and_releases_lease_after_storage_failur
 
 
 async def test_delete_expires_only_open_checkouts_across_pages_before_namespaces(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Drain every open customer checkout before destructive namespace cleanup."""
     # Arrange
@@ -645,9 +699,21 @@ async def test_delete_expires_only_open_checkouts_across_pages_before_namespaces
     calls: list[str] = []
 
     async def request(
-        _self: stripe.HTTPXClient, method: str, url: str, _headers: object, _post_data: str | None = None
+        _self: stripe.HTTPXClient,
+        method: str,
+        url: str,
+        _headers: object,
+        _post_data: str | None = None,
     ) -> tuple[bytes, int, dict[str, str]]:
-        """Return two fixed Stripe pages through the real SDK's HTTP boundary."""
+        """Return two fixed Stripe pages through the real SDK's HTTP boundary.
+
+        Returns:
+            The requested encoded Stripe page, status 200, and empty headers.
+
+        Raises:
+            AssertionError: If the application requests an unexpected Stripe page.
+
+        """
         # Inspect SDK filtering and continuation instead of replacing its pagination.
         parsed = urlsplit(url)
         if method == "get" and parsed.path == "/v1/checkout/sessions":
@@ -677,7 +743,8 @@ async def test_delete_expires_only_open_checkouts_across_pages_before_namespaces
             calls.append(checkout_id)
             payload = {"id": checkout_id, "object": "checkout.session", "status": "expired"}
         else:
-            raise AssertionError(f"Unexpected Stripe request: {method} {url}")
+            msg = f"Unexpected Stripe request: {method} {url}"
+            raise AssertionError(msg)
         return json.dumps(payload).encode(), 200, {}
 
     async def delete_namespace(_client: object, name: str) -> None:

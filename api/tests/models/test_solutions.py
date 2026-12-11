@@ -19,7 +19,9 @@ pytestmark = pytest.mark.no_db
     ],
 )
 def test_solution_models_reject_invalid_environment_variables(
-    model: type[SolutionCreate] | type[SolutionPatch], envs: dict[str, str], match: str
+    model: type[SolutionCreate] | type[SolutionPatch],
+    envs: dict[str, str],
+    match: str,
 ) -> None:
     """Reject environment variables that the runtime cannot safely own."""
     # Invalid environment values fail at the API model boundary.

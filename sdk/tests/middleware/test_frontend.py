@@ -8,13 +8,27 @@ from longlink.middleware.frontend import FrontendMiddleware, accepts_gzip
 
 
 def create_text_app(headers: dict[str, str], path: str = "/text", media_type: str = "text/plain") -> FastAPI:
-    """Create a frontend application serving one eligible text response."""
+    """Create a frontend application serving one eligible text response.
+
+    Returns
+    -------
+    FastAPI
+        Application serving the selected response through the frontend middleware.
+
+    """
     # Configure the response representation used by compression tests.
     app = FastAPI()
 
     @app.get(path)
     def get_text() -> Response:
-        """Return a compressible text representation."""
+        """Return a compressible text representation.
+
+        Returns
+        -------
+        Response
+            Text payload with the selected media type and headers.
+
+        """
         return Response("x" * 1000, media_type=media_type, headers=headers)
 
     app.add_middleware(FrontendMiddleware)
@@ -102,7 +116,14 @@ def test_frontend_middleware_preserves_precompressed_text_representation() -> No
 
     @app.get("/text")
     def get_text() -> Response:
-        """Return a pre-compressed text representation."""
+        """Return a pre-compressed text representation.
+
+        Returns
+        -------
+        Response
+            Gzip-encoded payload carrying its original encoding and entity tag.
+
+        """
         return Response(gzip.compress(b"x" * 1000), media_type="text/plain", headers={"content-encoding": "gzip", "etag": '"text-v1"'})
 
     app.add_middleware(FrontendMiddleware)
@@ -133,7 +154,14 @@ async def test_frontend_middleware_passes_websocket_scopes_through_unchanged() -
     middleware = FrontendMiddleware(application)
 
     async def receive() -> Message:
-        """Provide one unused WebSocket receive callable."""
+        """Provide one unused WebSocket receive callable.
+
+        Returns
+        -------
+        Message
+            WebSocket disconnect event.
+
+        """
         return {"type": "websocket.disconnect"}
 
     async def send(_message: Message) -> None:
@@ -154,7 +182,11 @@ async def test_frontend_middleware_passes_websocket_scopes_through_unchanged() -
         pytest.param("/dashboard", "text/html", 206, "no-cache", id="partial-html"),
         pytest.param("/_longlink/assets/app-abcdef12.js", "text/javascript", 200, "public, max-age=31536000, immutable", id="hashed-asset"),
         pytest.param(
-            "/_longlink/assets/app-abcdef12.js", "text/javascript", 304, "public, max-age=31536000, immutable", id="not-modified-asset"
+            "/_longlink/assets/app-abcdef12.js",
+            "text/javascript",
+            304,
+            "public, max-age=31536000, immutable",
+            id="not-modified-asset",
         ),
         pytest.param("/_longlink/assets/app.js", "text/javascript", 200, "no-cache", id="unhashed-asset"),
         # Failed asset requests must not inherit immutable caching.
@@ -163,7 +195,10 @@ async def test_frontend_middleware_passes_websocket_scopes_through_unchanged() -
     ],
 )
 def test_frontend_middleware_applies_default_cache_policy(
-    path: str, media_type: str, status_code: int, expected_cache_control: str
+    path: str,
+    media_type: str,
+    status_code: int,
+    expected_cache_control: str,
 ) -> None:
     """Apply cache defaults according to the frontend resource type."""
     # Arrange
@@ -171,7 +206,14 @@ def test_frontend_middleware_applies_default_cache_policy(
 
     @app.get(path)
     def get_resource() -> Response:
-        """Return a frontend resource without an explicit cache policy."""
+        """Return a frontend resource without an explicit cache policy.
+
+        Returns
+        -------
+        Response
+            Resource with the scenario's media type and status but no cache-control header.
+
+        """
         return Response("content", media_type=media_type, status_code=status_code)
 
     app.add_middleware(FrontendMiddleware)

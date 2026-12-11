@@ -36,7 +36,7 @@ async def test_user_relationships_persist_required_and_optional_roles() -> None:
             # User relationships
             owner: User = Relationship(sa_relationship_kwargs={"foreign_keys": "[UserRoleItem.owner_id]", "lazy": "selectin"})
             approved_by: User | None = Relationship(
-                sa_relationship_kwargs={"foreign_keys": "[UserRoleItem.approved_by_id]", "lazy": "selectin"}
+                sa_relationship_kwargs={"foreign_keys": "[UserRoleItem.approved_by_id]", "lazy": "selectin"},
             )
 
         owner = User(id=UUID("00000000-0000-0000-0000-000000000002"), name="Owner", email="owner@example.com")

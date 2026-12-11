@@ -18,7 +18,12 @@ class CompanyLocation(BaseModel):
     @field_validator("map_url", "source_url")
     @classmethod
     def validate_url(cls, value: str | None) -> str | None:
-        """Allow only HTTP links in public location maps and sources."""
+        """Allow only HTTP links in public location maps and sources.
+
+        Returns:
+            The normalized HTTP URL, or None for an empty value.
+
+        """
         return str(HttpUrl(value)) if value else None
 
 

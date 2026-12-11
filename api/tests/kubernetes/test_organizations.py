@@ -13,7 +13,12 @@ def no_live_pods(monkeypatch: pytest.MonkeyPatch) -> None:
     """Default cluster-boundary tests to a namespace without running applications."""
 
     async def pods(**_kwargs: object) -> AsyncGenerator[organizations.Pod]:
-        """Provide an empty external Pod listing."""
+        """Provide an empty external Pod listing.
+
+        Yields:
+            No Pods, representing an empty namespace.
+
+        """
         if False:
             yield
 
@@ -39,7 +44,10 @@ async def test_organization_apply_creates_namespace_boundary_resources(monkeypat
 
     # Act
     await organizations.apply(
-        kubernetes_client(), UUID("00000000-0000-4000-8000-000000000001"), cpu_millicores=750, ram_bytes=1_000_000_000
+        kubernetes_client(),
+        UUID("00000000-0000-4000-8000-000000000001"),
+        cpu_millicores=750,
+        ram_bytes=1_000_000_000,
     )
 
     # Assert
@@ -93,7 +101,12 @@ async def test_quota_rejects_older_revision_with_unbounded_sidecar(monkeypatch: 
         applied.append(resource.kind)
 
     async def pods(**_kwargs: object) -> AsyncGenerator[organizations.Pod]:
-        """Expose an existing Pod whose injected sidecar lacks limits."""
+        """Expose an existing Pod whose injected sidecar lacks limits.
+
+        Yields:
+            The old revision Pod with an unbounded queue-proxy sidecar.
+
+        """
         yield organizations.Pod(
             {
                 "metadata": {"name": "old-revision"},
@@ -104,7 +117,7 @@ async def test_quota_rejects_older_revision_with_unbounded_sidecar(monkeypatch: 
                             "resources": {"requests": {"cpu": "100m", "memory": "128Mi"}, "limits": {"cpu": "500m", "memory": "256Mi"}},
                         },
                         {"name": "queue-proxy", "resources": {"requests": {"cpu": "25m", "memory": "64Mi"}}},
-                    ]
+                    ],
                 },
             },
             api=kubernetes_client(),
@@ -132,7 +145,12 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(monkeypatch:
         applied.append(resource.kind)
 
     async def pods(**_kwargs: object) -> AsyncGenerator[organizations.Pod]:
-        """Expose bounded old and new Knative revision Pods."""
+        """Expose bounded old and new Knative revision Pods.
+
+        Yields:
+            Each running revision Pod with bounded application and sidecar resources.
+
+        """
         api = kubernetes_client()
         for index in range(revisions):
             yield organizations.Pod(
@@ -149,7 +167,7 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(monkeypatch:
                                 "name": "queue-proxy",
                                 "resources": {"requests": {"cpu": "25m", "memory": "64Mi"}, "limits": {"cpu": "200m", "memory": "128Mi"}},
                             },
-                        ]
+                        ],
                     },
                 },
                 api=api,

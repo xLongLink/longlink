@@ -2,7 +2,14 @@ import logging
 
 
 def api_access_filter(record: logging.LogRecord) -> bool:
-    """Allow relevant access logs while hiding frontend and successful probe noise."""
+    """Allow relevant access logs while hiding frontend and successful probe noise.
+
+    Returns
+    -------
+    bool
+        Whether the record should remain visible in the access log.
+
+    """
     # Keep non-HTTP access records visible because their structure is unknown.
     if not isinstance(record.args, tuple) or len(record.args) < 3:
         return True

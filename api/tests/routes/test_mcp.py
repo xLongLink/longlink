@@ -58,14 +58,21 @@ async def connector_lifespan() -> AsyncGenerator[None]:
 
 @pytest_asyncio.fixture
 async def authorization_request(
-    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient], users: tuple[User, User, User]
+    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
+    users: tuple[User, User, User],
 ) -> tuple[Solution, dict[str, str]]:
-    """Register a real client and prepare a Solution authorization request without granting access."""
+    """Register a real client and prepare a Solution authorization request without granting access.
+
+    Returns:
+        The selectable Solution and the registered client's authorization parameters.
+
+    """
     # Create current Organization access and a public client without granting anything at registration.
     organization = await create_organization(users[0])
     solution = await create_solution(organization, catalog=IDENTITY_CATALOG)
     registration = await clients[0].post(
-        "/api/v1/mcp/register", json={"client_name": "Test client", "redirect_uris": ["https://client.example/callback?keep=1"]}
+        "/api/v1/mcp/register",
+        json={"client_name": "Test client", "redirect_uris": ["https://client.example/callback?keep=1"]},
     )
     assert registration.status_code == 201, registration.text
     request = {
@@ -83,9 +90,15 @@ async def authorization_request(
 
 @pytest_asyncio.fixture
 async def authorization(
-    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient], authorization_request: tuple[Solution, dict[str, str]]
+    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
+    authorization_request: tuple[Solution, dict[str, str]],
 ) -> tuple[Solution, dict[str, str], dict[str, str]]:
-    """Approve the registered request through browser authentication and prepare its code exchange."""
+    """Approve the registered request through browser authentication and prepare its code exchange.
+
+    Returns:
+        The Solution, authorization request, and single-use code-exchange parameters.
+
+    """
     # Approve explicitly with a real browser cookie and capture only the client's authorization code.
     solution, request = authorization_request
     verifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
@@ -177,10 +190,13 @@ async def test_mcp_authorization_navigates_to_first_party_approval_and_loads_con
 
 # Discovery cannot authorize arbitrary origins or non-MCP runtime paths.
 @pytest.mark.parametrize(
-    "resource", ["https://attacker.example/mcp", "not-a-resource", f"{env.PUBLIC_URL}/api/v1/solutions/{UUID(int=2)}/proxy/api/data"]
+    "resource",
+    ["https://attacker.example/mcp", "not-a-resource", f"{env.PUBLIC_URL}/api/v1/solutions/{UUID(int=2)}/proxy/api/data"],
 )
 async def test_mcp_exchange_rejects_non_mcp_resource_audiences(
-    client: httpx2.AsyncClient, authorization: tuple[Solution, dict[str, str], dict[str, str]], resource: str
+    client: httpx2.AsyncClient,
+    authorization: tuple[Solution, dict[str, str], dict[str, str]],
+    resource: str,
 ) -> None:
     """Reject foreign or non-MCP audiences before consuming the approved code."""
     # Act
@@ -195,7 +211,8 @@ async def test_mcp_exchange_rejects_non_mcp_resource_audiences(
 
 
 async def test_mcp_expired_code_cannot_be_exchanged(
-    client: httpx2.AsyncClient, authorization: tuple[Solution, dict[str, str], dict[str, str]]
+    client: httpx2.AsyncClient,
+    authorization: tuple[Solution, dict[str, str], dict[str, str]],
 ) -> None:
     """Reject expired authorization proof even with the correct verifier and callback."""
     # Arrange
@@ -294,7 +311,8 @@ async def test_mcp_consent_rejects_membership_in_another_organization(
 
 
 async def test_mcp_concurrent_code_exchange_issues_only_one_token(
-    client: httpx2.AsyncClient, authorization: tuple[Solution, dict[str, str], dict[str, str]]
+    client: httpx2.AsyncClient,
+    authorization: tuple[Solution, dict[str, str], dict[str, str]],
 ) -> None:
     """Keep single-use authorization proof single-use when requests overlap."""
     # Race two independent client requests against the same approved code.
@@ -351,7 +369,10 @@ MISMATCHED_BINDINGS = [("code_verifier", "x" * 43), ("client_id", str(UUID(int=2
 
 @pytest.mark.parametrize(("field", "value"), MISMATCHED_BINDINGS)
 async def test_mcp_exchange_rejects_mismatched_bindings(
-    client: httpx2.AsyncClient, authorization: tuple[Solution, dict[str, str], dict[str, str]], field: str, value: str
+    client: httpx2.AsyncClient,
+    authorization: tuple[Solution, dict[str, str], dict[str, str]],
+    field: str,
+    value: str,
 ) -> None:
     """Require the exact approved client, callback, and PKCE verifier."""
     # Act
@@ -403,7 +424,8 @@ async def test_mcp_registration_rejects_unsafe_callbacks(client: httpx2.AsyncCli
 
 
 async def test_mcp_consent_rejects_unregistered_callbacks_and_untrusted_origins(
-    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient], authorization_request: tuple[Solution, dict[str, str]]
+    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
+    authorization_request: tuple[Solution, dict[str, str]],
 ) -> None:
     """Keep explicit consent inside the same-origin browser trust boundary."""
     # Act
@@ -431,7 +453,8 @@ async def test_mcp_consent_rejects_unregistered_callbacks_and_untrusted_origins(
 
 
 async def test_mcp_bearer_is_limited_to_its_resource_and_cannot_authenticate_platform_routes(
-    client: httpx2.AsyncClient, authorization: tuple[Solution, dict[str, str], dict[str, str]]
+    client: httpx2.AsyncClient,
+    authorization: tuple[Solution, dict[str, str], dict[str, str]],
 ) -> None:
     """Admit the scoped token only to the approved MCP endpoint, without browser cookies."""
     # Arrange
@@ -500,7 +523,8 @@ async def test_mcp_grants_recheck_expiry_revocation_identity_and_permissions(
 
 
 async def test_mcp_client_revocation_cannot_revoke_another_clients_grant(
-    client: httpx2.AsyncClient, authorization: tuple[Solution, dict[str, str], dict[str, str]]
+    client: httpx2.AsyncClient,
+    authorization: tuple[Solution, dict[str, str], dict[str, str]],
 ) -> None:
     """Keep client-bound grants intact when another registered client requests revocation."""
     # Arrange
@@ -587,7 +611,10 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
         await session.commit()
     second_secret = secrets.token_urlsafe(32)
     second = await create_solution(
-        organization, name="second", runtime_secrets={"LONGLINK_IDENTITY_SECRET": second_secret}, catalog=IDENTITY_CATALOG
+        organization,
+        name="second",
+        runtime_secrets={"LONGLINK_IDENTITY_SECRET": second_secret},
+        catalog=IDENTITY_CATALOG,
     )
     unavailable = await create_solution(organization, name="unavailable", catalog=IDENTITY_CATALOG)
     unselected = await create_solution(organization, name="unselected", catalog=IDENTITY_CATALOG)
@@ -619,7 +646,12 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
     second_transport = httpx2.ASGITransport(app=other_sdk)
 
     async def route(_transport: object, upstream_request: httpx2.Request) -> httpx2.Response:
-        """Replace only compute network I/O, retaining real SDK identity and endpoint guards."""
+        """Replace only compute network I/O, retaining real SDK identity and endpoint guards.
+
+        Returns:
+            The response from the isolated SDK runtime selected by the gateway request.
+
+        """
         host = upstream_request.headers["host"]
         if host == namespace.solution_hostname(organization.id, solution.id):
             return await first_transport.handle_async_request(upstream_request)
@@ -668,7 +700,8 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
         listing = await clients[0].get("/api/v1/mcp/tokens")
         grant_id = listing.json()[0]["id"]
         expansion = await clients[0].patch(
-            f"/api/v1/mcp/tokens/{grant_id}", json={"solution_ids": [str(solution.id), str(second.id), str(unselected.id)]}
+            f"/api/v1/mcp/tokens/{grant_id}",
+            json={"solution_ids": [str(solution.id), str(second.id), str(unselected.id)]},
         )
         assert expansion.status_code == 403
         foreign_update = await clients[1].patch(f"/api/v1/mcp/tokens/{grant_id}", json={"solution_ids": [str(second.id)]})
@@ -680,7 +713,9 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
         assert [tool["title"] for tool in remaining] == ["second: Current Identity"]
         removed = next(tool for tool in tools if tool["name"] != remaining[0]["name"])
         rejected = await client.post(
-            path, headers=headers, json={"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": removed["name"]}}
+            path,
+            headers=headers,
+            json={"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": removed["name"]}},
         )
         assert rejected.json()["result"]["isError"] is True
 
@@ -692,14 +727,21 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
         discovery = await client.post(path, headers=headers, json=LIST_TOOLS)
         assert discovery.json()["result"]["tools"] == []
         revoked = await client.post(
-            path, headers=headers, json={"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": remaining[0]["name"]}}
+            path,
+            headers=headers,
+            json={"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": remaining[0]["name"]}},
         )
         assert revoked.json()["result"]["isError"] is True
 
 
 @pytest_asyncio.fixture
 async def mcp_gateway(users: tuple[User, User, User], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Solution, LongLink]:
-    """Route the external gateway transport into a real isolated Solution runtime."""
+    """Route the external gateway transport into a real isolated Solution runtime.
+
+    Returns:
+        The deployed test Solution and its isolated SDK runtime.
+
+    """
     # Create valid persisted runtime state without contacting Kubernetes.
     secret = secrets.token_urlsafe(32)
     organization = await create_organization(users[0])
@@ -803,7 +845,8 @@ async def test_mcp_proxy_supports_current_protocol_without_a_session(
 
 
 async def test_mcp_proxy_explains_browser_navigation_without_a_session(
-    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient], mcp_gateway: tuple[Solution, LongLink]
+    clients: tuple[httpx2.AsyncClient, httpx2.AsyncClient, httpx2.AsyncClient],
+    mcp_gateway: tuple[Solution, LongLink],
 ) -> None:
     """Explain an actual uninitialized MCP GET instead of leaking its JSON-RPC error."""
     # Arrange
@@ -812,12 +855,13 @@ async def test_mcp_proxy_explains_browser_navigation_without_a_session(
     # Act
     async with sdk.router.lifespan_context(sdk):
         response = await clients[0].get(
-            f"/api/v1/solutions/{solution.id}/proxy/mcp", headers={"accept": "text/html,application/xhtml+xml,*/*"}
+            f"/api/v1/solutions/{solution.id}/proxy/mcp",
+            headers={"accept": "text/html,application/xhtml+xml,*/*"},
         )
 
     # Assert
     assert response.status_code == 400
     assert response.json() == {
-        "detail": "This is an MCP endpoint, not a browser page. Connect using an MCP client to initialize a session."
+        "detail": "This is an MCP endpoint, not a browser page. Connect using an MCP client to initialize a session.",
     }
     assert response.headers["cache-control"] == "no-store"

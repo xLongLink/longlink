@@ -16,17 +16,31 @@ ROLE_PATTERN = re.compile(r"[a-z][a-z0-9_-]{0,63}")
 
 
 def validate_roles(roles: object) -> list[str]:
-    """Normalize role sequences and reject ambiguous or malformed declarations."""
+    """Normalize role sequences and reject ambiguous or malformed declarations.
+
+    Returns
+    -------
+    list[str]
+        Unique valid role names in their declared order.
+
+    Raises
+    ------
+    ValueError
+        Roles are not a sequence of at most 64 unique lowercase identifiers.
+
+    """
     # Keep decorator and catalog inputs subject to the same role contract.
     if isinstance(roles, str) or not isinstance(roles, Sequence):
-        raise ValueError("Roles must be a sequence of names")
+        msg = "Roles must be a sequence of names"
+        raise ValueError(msg)
     names = list(roles)
     if (
         len(names) > 64
         or any(not isinstance(name, str) or ROLE_PATTERN.fullmatch(name) is None for name in names)
         or len(set(names)) != len(names)
     ):
-        raise ValueError("Roles must be unique lowercase identifiers of at most 64 characters, with at most 64 roles")
+        msg = "Roles must be unique lowercase identifiers of at most 64 characters, with at most 64 roles"
+        raise ValueError(msg)
     return names
 
 
@@ -43,7 +57,14 @@ class Endpoint(BaseModel):
     @field_validator("roles", mode="before")
     @classmethod
     def validate_roles(cls, roles: object) -> list[str]:
-        """Apply the shared role declaration contract to catalog inputs."""
+        """Apply the shared role declaration contract to catalog inputs.
+
+        Returns
+        -------
+        list[str]
+            Validated role names in their declared order.
+
+        """
         return validate_roles(roles)
 
     @property
@@ -62,10 +83,23 @@ class Catalog(BaseModel):
 
     @model_validator(mode="after")
     def validate_catalog(self) -> "Catalog":
-        """Require unique sorted identities and bounded image metadata."""
+        """Require unique sorted identities and bounded image metadata.
+
+        Returns
+        -------
+        Catalog
+            Catalog with validated ordering, uniqueness, and serialized size.
+
+        Raises
+        ------
+        ValueError
+            Endpoint keys are duplicated or unsorted, or serialized metadata exceeds 262144 bytes.
+
+        """
         keys = [endpoint.key for endpoint in self.endpoints]
         if keys != sorted(set(keys)) or len(self.model_dump_json().encode()) > 262144:
-            raise ValueError("Permission catalog must be bounded, unique, and sorted")
+            msg = "Permission catalog must be bounded, unique, and sorted"
+            raise ValueError(msg)
         return self
 
     @property
@@ -79,7 +113,14 @@ class Catalog(BaseModel):
         return sorted({"read", "write"} | {role for endpoint in self.endpoints for role in endpoint.roles})
 
     def access(self, role: str) -> "Access":
-        """Resolve catalog-bound endpoint grants for a Solution role."""
+        """Resolve catalog-bound endpoint grants for a Solution role.
+
+        Returns
+        -------
+        Access
+            Catalog digest and indices of endpoints granted to the role.
+
+        """
         # Bind endpoint indices to the exact catalog used to resolve the role.
         indices = [index for index, endpoint in enumerate(self.endpoints) if role in endpoint.roles]
         return Access(catalog=self.digest, endpoints=indices)
@@ -96,14 +137,21 @@ class Access(BaseModel):
 
 
 def discover(routes: Sequence[RouteContext]) -> Catalog:
-    """Discover actual registered methods and paths independently of OpenAPI visibility."""
+    """Discover actual registered methods and paths independently of OpenAPI visibility.
+
+    Returns
+    -------
+    Catalog
+        Sorted business operation catalog with declared or method-default roles.
+
+    """
     endpoints: list[Endpoint] = []
     for route in routes:
         declared = (route.openapi_extra or {}).get("x-longlink-roles")
         for method in route.methods or set():
             defaults = ["read", "write"] if method in READ_ONLY_METHODS else ["write"]
             endpoint = Endpoint.model_validate(
-                {"path": route.path, "method": method, "roles": declared if declared is not None else defaults}
+                {"path": route.path, "method": method, "roles": declared if declared is not None else defaults},
             )
             endpoints.append(endpoint)
     endpoints.sort(key=lambda endpoint: endpoint.key)
@@ -112,7 +160,14 @@ def discover(routes: Sequence[RouteContext]) -> Catalog:
 
 @contextmanager
 def guarded(routes: Sequence[RouteContext], catalog: Catalog) -> Generator[None]:
-    """Install catalog-bound guards and restore handlers when their lifetime ends."""
+    """Install catalog-bound guards and restore handlers when their lifetime ends.
+
+    Raises
+    ------
+    RuntimeError
+        A route has no initialized executable handler.
+
+    """
     # Compile grants against the same catalog identity and endpoint order.
     digest = catalog.digest
     indices: dict[str, dict[str, int]] = {}
@@ -126,7 +181,8 @@ def guarded(routes: Sequence[RouteContext], catalog: Catalog) -> Generator[None]
             target = route._route_context or cast("APIRoute", route.original_route)
             original = target.app
             if original is None:
-                raise RuntimeError("Endpoint guards require initialized route handlers")
+                msg = "Endpoint guards require initialized route handlers"
+                raise RuntimeError(msg)
             guard = Guard(original, digest, indices.get(route.path or "", {}))
             target.app = guard
             stack.callback(setattr, target, "app", original)

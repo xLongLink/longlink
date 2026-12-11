@@ -18,11 +18,21 @@ class OAuthRoute(APIRoute):
     """Translate OAuth failures at this router's HTTP boundary, not in global application handlers."""
 
     def get_route_handler(self) -> Callable[[Request], Coroutine[None, None, Response]]:
-        """Keep discovery validation and unrelated API error contracts unchanged."""
+        """Keep discovery validation and unrelated API error contracts unchanged.
+
+        Returns:
+            A route handler translating MCP OAuth errors without changing unrelated API responses.
+
+        """
         handler = super().get_route_handler()
 
         async def handle(request: Request) -> Response:
-            """Return standard OAuth errors without submitted credentials or internal diagnostics."""
+            """Return standard OAuth errors without submitted credentials or internal diagnostics.
+
+            Returns:
+                The route response, or a non-cacheable OAuth error response with status 400.
+
+            """
             try:
                 return await handler(request)
 
@@ -58,7 +68,12 @@ router = APIRouter(prefix="/mcp", tags=["mcp"], route_class=OAuthRoute, response
 
 @router.post("/register", status_code=201, response_model=models.RegisteredClient)
 async def register(session: auth.Session, payload: models.ClientRegistration) -> dict[str, object]:
-    """Register immutable callbacks for a public client; registration grants no access."""
+    """Register immutable callbacks for a public client; registration grants no access.
+
+    Returns:
+        The validated registration fields and newly assigned client_id.
+
+    """
     # Persist registration before returning its identifier and validated public metadata.
     client = MCPClient(name=payload.client_name, redirects=payload.redirect_uris)
     session.add(client)
@@ -68,7 +83,12 @@ async def register(session: auth.Session, payload: models.ClientRegistration) ->
 
 @router.get("/authorize", response_model=None)
 async def authorize(session: auth.Session, request: Annotated[models.AuthorizationRequest, Query()]) -> RedirectResponse:
-    """Validate the client request before navigating to first-party login and consent."""
+    """Validate the client request before navigating to first-party login and consent.
+
+    Returns:
+        A redirect to the first-party authorization page carrying the validated request.
+
+    """
     # Validate the callback and audience before navigating to first-party approval.
     await mcp.validate_request(session, request)
     query = urlencode(request.model_dump(mode="json"))
@@ -77,15 +97,27 @@ async def authorize(session: auth.Session, request: Annotated[models.Authorizati
 
 @router.get("/consent", response_model=models.Consent)
 async def consent(
-    session: auth.Session, user: auth.CurrentUser, request: Annotated[models.AuthorizationRequest, Query()]
+    session: auth.Session,
+    user: auth.CurrentUser,
+    request: Annotated[models.AuthorizationRequest, Query()],
 ) -> dict[str, object]:
-    """Describe the registered callback and currently accessible Solutions."""
+    """Describe the registered callback and currently accessible Solutions.
+
+    Returns:
+        The client name, callback, selectable Solutions, and token lifetime for consent.
+
+    """
     return await mcp.consent(session, user, request)
 
 
 @router.post("/consent", response_model=models.AuthorizationRedirect)
 async def approve(session: auth.Session, user: auth.CurrentUser, payload: models.Approval) -> dict[str, str]:
-    """Issue one short-lived PKCE code only after an explicit same-origin browser decision."""
+    """Issue one short-lived PKCE code only after an explicit same-origin browser decision.
+
+    Returns:
+        The registered callback URL containing the approval code or access-denied error.
+
+    """
     # Persist approved proof before exposing the code; declined consent remains read-only.
     url = await mcp.approve(session, user, payload)
     if payload.approve:
@@ -95,7 +127,12 @@ async def approve(session: auth.Session, user: auth.CurrentUser, payload: models
 
 @router.post("/token", response_model=models.AccessToken)
 async def exchange(session: auth.Session, response: Response, payload: Annotated[models.TokenExchange, Form()]) -> dict[str, str | int]:
-    """Exchange a single-use code with exact client, resource, redirect, and PKCE binding."""
+    """Exchange a single-use code with exact client, resource, redirect, and PKCE binding.
+
+    Returns:
+        The access token, lifetime, and token type for the authorized grant.
+
+    """
     # Commit code consumption and token issuance together before returning credentials.
     result = await mcp.exchange(session, payload)
     await session.commit()
@@ -105,7 +142,12 @@ async def exchange(session: auth.Session, response: Response, payload: Annotated
 
 @router.post("/revoke", status_code=200, response_model=None)
 async def revoke(session: auth.Session, token: Annotated[str, Form(max_length=128)], client_id: Annotated[UUID, Form()]) -> Response:
-    """Let a public client revoke its credential without exposing credential existence."""
+    """Let a public client revoke its credential without exposing credential existence.
+
+    Returns:
+        An empty success response whether or not a matching credential existed.
+
+    """
     # Persist client-bound revocation before acknowledging the request.
     await mcp.revoke(session, token, client_id)
     await session.commit()
@@ -114,13 +156,23 @@ async def revoke(session: auth.Session, token: Annotated[str, Form(max_length=12
 
 @router.get("/tokens", response_model=list[models.TokenSummary])
 async def tokens(session: auth.Session, user: auth.CurrentUser) -> Sequence[RowMapping]:
-    """List the current user's revocation handles without exposing credentials."""
+    """List the current user's revocation handles without exposing credentials.
+
+    Returns:
+        The user's unexpired connection summaries without token secrets.
+
+    """
     return await mcp.tokens(session, user.id)
 
 
 @router.get("/solutions", response_model=list[models.SolutionChoice])
 async def choices(session: auth.Session, user: auth.CurrentUser) -> list[models.SolutionChoice]:
-    """List the current user's selectable Solutions for connection management."""
+    """List the current user's selectable Solutions for connection management.
+
+    Returns:
+        Active Solutions with valid assigned endpoint permissions.
+
+    """
     return await mcp.choices(session, user.id)
 
 

@@ -19,7 +19,12 @@ LOCAL_ORIGIN = "http://localhost:15000"
 
 
 def missing_envs(metadata: LongLinkMetadata, envs: Mapping[str, str]) -> list[str]:
-    """Return sorted image-required environment names missing from submitted values."""
+    """Return sorted image-required environment names missing from submitted values.
+
+    Returns:
+        Required variable names that are platform-reserved or lack a nonblank supplied value.
+
+    """
     # Platform-reserved requirements cannot be supplied by users and remain unsatisfied.
     return sorted(
         item.name
@@ -37,7 +42,15 @@ async def registry_json(
     ghcr_blob: bool = False,
     auth: httpx2.BasicAuth | None = None,
 ) -> tuple[object, httpx2.Headers] | None:
-    """Fetch a successful, bounded JSON registry response with its headers."""
+    """Fetch a successful, bounded JSON registry response with its headers.
+
+    Returns:
+        The decoded payload and response headers, or None for an unsupported, unsuccessful, or invalid response.
+
+    Raises:
+        HTTPException: With status 403 if the registry denies image access.
+
+    """
     # GHCR blobs may redirect only to the fixed GitHub CDN, without the registry token.
     async with client.stream("GET", url, headers=headers, params=params, auth=auth, follow_redirects=False) as response:
         if ghcr_blob and response.status_code in {302, 307}:
@@ -65,7 +78,12 @@ async def registry_json(
 
 
 async def _payload(response: httpx2.Response) -> object:
-    """Decode registry JSON within the declared and streamed metadata size limit."""
+    """Decode registry JSON within the declared and streamed metadata size limit.
+
+    Returns:
+        The decoded JSON payload, or None if declared or streamed content exceeds the size limit.
+
+    """
     content_length = response.headers.get("Content-Length")
     if content_length is not None and (not content_length.isdecimal() or int(content_length) > 1024 * 1024):
         return None
@@ -79,7 +97,15 @@ async def _payload(response: httpx2.Response) -> object:
 
 
 async def required_metadata(image: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata:
-    """Fetch image metadata or raise the stable missing-image response."""
+    """Fetch image metadata or raise the stable missing-image response.
+
+    Returns:
+        Validated metadata for the resolved immutable image.
+
+    Raises:
+        HTTPException: With status 404 if the image metadata cannot be resolved.
+
+    """
     # Keep registry inspection and transport cleanup within one client lifetime.
     async with httpx2.AsyncClient(follow_redirects=False, timeout=5.0, trust_env=False) as client:
         # Bound the whole lookup as well as individual network reads.
@@ -98,7 +124,15 @@ async def required_metadata(image: Image, connection: RegistryConnection | None 
 
 
 async def inspect(client: httpx2.AsyncClient, image: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata | None:
-    """Resolve one manifest or linux/amd64 index child and inspect its configuration."""
+    """Resolve one manifest or linux/amd64 index child and inspect its configuration.
+
+    Returns:
+        The resolved immutable image metadata, or None if the manifest or configuration is unavailable or invalid.
+
+    Raises:
+        HTTPException: With status 403 for a disallowed registry or a credential host mismatch.
+
+    """
     # Only the image's supported registry origin may receive requests or credentials.
     base = {"ghcr.io": GHCR_ORIGIN, "localhost:15000": LOCAL_ORIGIN}.get(image.registry)
     if base is None:
@@ -150,7 +184,12 @@ async def inspect(client: httpx2.AsyncClient, image: Image, connection: Registry
 
 
 async def _headers(client: httpx2.AsyncClient, image: Image, connection: RegistryConnection | None) -> dict[str, str] | None:
-    """Exchange GHCR credentials for repository-scoped manifest pull headers."""
+    """Exchange GHCR credentials for repository-scoped manifest pull headers.
+
+    Returns:
+        Repository-scoped authorization headers, or None if the registry token exchange fails.
+
+    """
     headers = {"Accept": MANIFEST_ACCEPT}
     if image.registry != "ghcr.io":
         return headers
@@ -173,9 +212,17 @@ async def _headers(client: httpx2.AsyncClient, image: Image, connection: Registr
 
 
 async def _manifest(
-    client: httpx2.AsyncClient, repository: str, reference: str, headers: Mapping[str, str]
+    client: httpx2.AsyncClient,
+    repository: str,
+    reference: str,
+    headers: Mapping[str, str],
 ) -> tuple[dict[str, object], str] | None:
-    """Fetch an object manifest bound to its immutable content digest."""
+    """Fetch an object manifest bound to its immutable content digest.
+
+    Returns:
+        The manifest object and validated digest, or None if either is unavailable or inconsistent.
+
+    """
     result = await registry_json(client, f"{repository}/manifests/{reference}", headers=headers)
     if result is None:
         return None
@@ -193,9 +240,18 @@ async def _manifest(
 
 
 async def _metadata(
-    client: httpx2.AsyncClient, image: Image, repository: str, manifest: dict[str, object], headers: Mapping[str, str]
+    client: httpx2.AsyncClient,
+    image: Image,
+    repository: str,
+    manifest: dict[str, object],
+    headers: Mapping[str, str],
 ) -> LongLinkMetadata | None:
-    """Validate image configuration and decode its LongLink labels."""
+    """Validate image configuration and decode its LongLink labels.
+
+    Returns:
+        Parsed LongLink metadata, or None if the configuration or labels are invalid.
+
+    """
     manifest_config = manifest.get("config")
     if not isinstance(manifest_config, dict):
         return None

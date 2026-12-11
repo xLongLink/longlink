@@ -25,7 +25,7 @@ async def test_replace_password_preserves_snapshot_and_caller_transaction(users:
         replaced = await user_service.replace_password(session, user, "replacement-password")
         repeated = await user_service.replace_password(session, user, "replayed-password")
         result = await session.execute(
-            select(col(User.password), col(User.name), col(User.updated_at), col(User.updated_id)).where(col(User.id) == user.id)
+            select(col(User.password), col(User.name), col(User.updated_at), col(User.updated_id)).where(col(User.id) == user.id),
         )
         persisted = result.one()
 
@@ -177,7 +177,11 @@ async def test_administrator_handover_keeps_provider_links_on_demoted_account(pa
     # Arrange
     async with session_scope() as session:
         former = User(
-            email="former@example.com", password=password_hash, administrator=True, google_id="google-old", github_id="github-old"
+            email="former@example.com",
+            password=password_hash,
+            administrator=True,
+            google_id="google-old",
+            github_id="github-old",
         )
         incoming = User(email=env.ADMIN_EMAIL, password=password_hash)
         session.add_all([former, incoming])
@@ -215,12 +219,22 @@ async def test_administrator_password_work_runs_outside_event_loop(monkeypatch: 
     configured_hash = "configured-credential"
 
     def hash_password(_self: PasswordHash, password: str) -> str:
-        """Record the hashing thread at the credential-library boundary."""
+        """Record the hashing thread at the credential-library boundary.
+
+        Returns:
+            The configured administrator hash or retired-account hash according to the supplied password.
+
+        """
         operations.append(("hash", threading.get_ident()))
         return configured_hash if password == env.ADMIN_PASSWORD else retired_hash
 
     def verify_password(_self: PasswordHash, _password: str | bytes, _hashed_password: str | bytes) -> bool:
-        """Record the verification thread and reject the stale credential."""
+        """Record the verification thread and reject the stale credential.
+
+        Returns:
+            False to represent a stale password hash.
+
+        """
         operations.append(("verify", threading.get_ident()))
         return False
 

@@ -8,19 +8,29 @@ if TYPE_CHECKING:
 
 
 async def certificate(api: "Api", namespace: str, name: str, *, entry: str = "tls.crt") -> str:
-    """Read one valid TLS certificate from a Kubernetes Secret."""
+    """Read one valid TLS certificate from a Kubernetes Secret.
+
+    Returns:
+        The decoded PEM certificate from the requested Secret entry.
+
+    Raises:
+        ValueError: If the entry is missing or does not contain a valid TLS certificate.
+
+    """
     # Decode the Kubernetes TLS Secret into the PEM trust data used by Platform clients.
     secret = Secret(name, namespace=namespace, api=api)
     await secret.refresh()
     data = secret.raw.get("data", {})
     encoded_certificate = data.get(entry) if isinstance(data, dict) else None
     if not isinstance(encoded_certificate, str):
-        raise ValueError(f"{namespace}/{name} must contain a TLS certificate")
+        msg = f"{namespace}/{name} must contain a TLS certificate"
+        raise ValueError(msg)
 
     # Validate both the Secret encoding and the PEM trust material.
     try:
         value = base64.b64decode(encoded_certificate, validate=True).decode("utf-8")
         ssl.create_default_context(cadata=value)
     except (ValueError, UnicodeDecodeError, ssl.SSLError) as exc:
-        raise ValueError(f"{namespace}/{name} must contain a valid TLS certificate") from exc
+        msg = f"{namespace}/{name} must contain a valid TLS certificate"
+        raise ValueError(msg) from exc
     return value

@@ -18,7 +18,15 @@ REGISTRY_LABEL = "longlink.io/registry-connection-id"
 
 
 async def inspect(organization_id: UUID, image: Image) -> tuple[LongLinkMetadata, UUID | None]:
-    """Inspect anonymously first, then try tenant-owned credentials outside a database session."""
+    """Inspect anonymously first, then try tenant-owned credentials outside a database session.
+
+    Returns:
+        The immutable image metadata and the successful registry connection UUID, or None for anonymous access.
+
+    Raises:
+        HTTPException: If inspection fails; denied credentials produce status 403 after all eligible connections are tried.
+
+    """
     # Public images must not depend on saved credentials; retry only registry access denials.
     try:
         metadata = await images.required_metadata(image)

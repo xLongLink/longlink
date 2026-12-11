@@ -14,7 +14,10 @@ from uvicorn.supervisors import basereload
 
 @pytest.mark.parametrize("interrupted", [pytest.param(False, id="normal"), pytest.param(True, id="keyboard-interrupt")])
 def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, *, interrupted: bool
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    *,
+    interrupted: bool,
 ) -> None:
     """Keep an OS-selected port reserved throughout reload supervision and release it afterward."""
     # Arrange
@@ -24,7 +27,14 @@ def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(
     original_path = sys.path.copy()
 
     def run(supervisor: basereload.BaseReload) -> None:
-        """Attempt a competing bind while the real reload supervisor owns the socket."""
+        """Attempt a competing bind while the real reload supervisor owns the socket.
+
+        Raises
+        ------
+        KeyboardInterrupt
+            The scenario requests interruption after socket ownership is verified.
+
+        """
         assert sys.path[0] == str(tmp_path)
         selected = supervisor.sockets[0]
         sockets.append(selected)
@@ -49,7 +59,10 @@ def test_dev_command_reserves_ephemeral_port_until_reload_supervisor_exits(
 
 @pytest.mark.parametrize("port", ["-1", "65536", "not-a-port", "8000.5", "1707.0000000000001"])
 def test_dev_command_rejects_invalid_port_before_side_effects(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str], port: str
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    port: str,
 ) -> None:
     """Reject invalid ports before changing declarations, migrating, or serving."""
     # Arrange
@@ -83,9 +96,20 @@ def test_dev_command_rejects_invalid_port_before_side_effects(
     ],
 )
 def test_dev_command_warns_only_for_public_hosts(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, caplog: pytest.LogCaptureFixture, host: str, expected_warnings: list[str]
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    caplog: pytest.LogCaptureFixture,
+    host: str,
+    expected_warnings: list[str],
 ) -> None:
-    """Warn only when the development server is exposed beyond loopback interfaces."""
+    """Warn only when the development server is exposed beyond loopback interfaces.
+
+    Raises
+    ------
+    OSError
+        Socket binding fails for a reason other than unavailable IPv6 loopback.
+
+    """
     # Arrange
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("LONGLINK_ENV", "development")
@@ -173,9 +197,19 @@ def test_dev_command_does_not_serve_when_committed_migration_fails(monkeypatch: 
 
 @pytest.mark.parametrize(("host", "family"), [("127.0.0.1", socket.AF_INET), ("::1", socket.AF_INET6)])
 def test_dev_command_skips_consecutive_occupied_ports(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, host: str, family: socket.AddressFamily
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    host: str,
+    family: socket.AddressFamily,
 ) -> None:
-    """Pass a real CLI port through successive collision handling into reload supervision."""
+    """Pass a real CLI port through successive collision handling into reload supervision.
+
+    Raises
+    ------
+    OSError
+        Reserving local ports fails for a reason other than address contention or unavailable IPv6.
+
+    """
     # Arrange
     monkeypatch.chdir(tmp_path)
     if family == socket.AF_INET6 and not socket.has_ipv6:
@@ -254,7 +288,14 @@ def test_bind_socket_propagates_errors_without_retry(monkeypatch: pytest.MonkeyP
 
 
 def test_bind_socket_does_not_wrap_after_last_occupied_port() -> None:
-    """Propagate address-in-use when the final valid port is occupied."""
+    """Propagate address-in-use when the final valid port is occupied.
+
+    Raises
+    ------
+    OSError
+        Reserving port 65535 fails for a reason other than external address contention.
+
+    """
     # Arrange
     with socket.socket() as occupied:
         try:

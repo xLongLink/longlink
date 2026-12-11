@@ -23,7 +23,14 @@ from fsspec.implementations.local import LocalFileSystem
 
 @pytest.fixture(scope="module")
 def task_routes() -> Iterator[ModuleType]:
-    """Import the shipped Solution routes without retaining their table metadata."""
+    """Import the shipped Solution routes without retaining their table metadata.
+
+    Yields
+    ------
+    ModuleType
+        Imported task routes with table metadata removed during fixture cleanup.
+
+    """
     # Load the actual scaffold, rather than a copy of its streaming implementation.
     existing_modules = set(sys.modules)
     existing_tables = set(SQLModel.metadata.tables)
@@ -41,9 +48,18 @@ def task_routes() -> Iterator[ModuleType]:
 
 @pytest.fixture
 async def stored_file(
-    task_routes: ModuleType, solution_source: Path, monkeypatch: pytest.MonkeyPatch
+    task_routes: ModuleType,
+    solution_source: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> AsyncIterator[tuple[LongLink, bytes, list[BinaryIO]]]:
-    """Keep real request services and observe local file handles through app shutdown."""
+    """Keep real request services and observe local file handles through app shutdown.
+
+    Yields
+    ------
+    tuple[LongLink, bytes, list[BinaryIO]]
+        Running application, stored attachment bytes, and observed backend file handles.
+
+    """
     # Include binary values and exceed one chunk to expose truncation and text conversion.
     content = bytes(range(256)) * 8193
     path = solution_source.parent / "tasks" / "1" / "attachment"
@@ -56,7 +72,14 @@ async def stored_file(
 
     @asynccontextmanager
     async def observe_open(path: str) -> AsyncGenerator[File]:
-        """Retain real handles without replacing reads or close operations."""
+        """Retain real handles without replacing reads or close operations.
+
+        Yields
+        ------
+        File
+            Real open file while its backend handle is recorded for cleanup assertions.
+
+        """
         async with original_open(path) as handle:
             reader = cast("AsyncFile[bytes]", handle)
             handles.append(cast("BinaryIO", reader.wrapped))
@@ -90,7 +113,14 @@ async def stored_file(
 
 @pytest.fixture
 def scope() -> Scope:
-    """Describe a real HTTP request using ASGI send-failure disconnect semantics."""
+    """Describe a real HTTP request using ASGI send-failure disconnect semantics.
+
+    Returns
+    -------
+    Scope
+        HTTP request scope advertising ASGI 2.4 disconnect handling.
+
+    """
     return {
         "type": "http",
         "asgi": {"version": "3.0", "spec_version": "2.4"},
@@ -108,7 +138,14 @@ def scope() -> Scope:
 
 
 async def receive() -> Message:
-    """Keep the request connected until the server transport finishes or fails."""
+    """Keep the request connected until the server transport finishes or fails.
+
+    Returns
+    -------
+    Message
+        Disconnect event only after transport completion or failure.
+
+    """
     await sleep_forever()
     return {"type": "http.disconnect"}
 
@@ -168,7 +205,10 @@ async def test_uploaded_attachment_can_be_streamed(stored_file: tuple[LongLink, 
     ids=["missing-task", "no-attachment", "missing-storage"],
 )
 async def test_missing_attachment_returns_404_before_streaming(
-    stored_file: tuple[LongLink, bytes, list[BinaryIO]], scope: Scope, task_id: int, detail: str
+    stored_file: tuple[LongLink, bytes, list[BinaryIO]],
+    scope: Scope,
+    task_id: int,
+    detail: str,
 ) -> None:
     """Resolve missing tasks and files before committing successful stream headers."""
     # Arrange

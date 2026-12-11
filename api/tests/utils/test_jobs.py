@@ -15,7 +15,12 @@ from src.database.models.operations import Operation
 
 
 def leased_operation() -> Operation:
-    """Build one claimed Operation."""
+    """Build one claimed Operation.
+
+    Returns:
+        An Organization-create operation with a live one-minute worker lease.
+
+    """
     return Operation(
         kind=OperationKind.organization_create,
         target_id=UUID("22222222-2222-2222-2222-222222222222"),
@@ -37,7 +42,12 @@ async def test_execute_finishes_terminal_transition_when_cancelled(monkeypatch: 
     monkeypatch.setattr(operation_worker.organizations, "reconcile", complete_handler)
 
     async def delayed_complete(session: AsyncSession, claimed: Operation) -> bool:
-        """Delay the terminal transition until after worker cancellation."""
+        """Delay the terminal transition until after worker cancellation.
+
+        Returns:
+            The real completion result after the controlled persistence delay.
+
+        """
         assert claimed.id == operation.id
         started.set()
         await release.wait()
@@ -81,11 +91,17 @@ async def test_finish_transition_preserves_cancellation_when_terminal_persistenc
     release = asyncio.Event()
 
     async def fail(_session: object, _operation: Operation, reason: str) -> bool:
-        """Fail only after cancellation reaches the protected transition."""
+        """Fail only after cancellation reaches the protected transition.
+
+        Raises:
+            RuntimeError: After cancellation reaches the protected persistence task.
+
+        """
         assert reason == "Operation cancelled"
         started.set()
         await release.wait()
-        raise RuntimeError("database unavailable")
+        msg = "database unavailable"
+        raise RuntimeError(msg)
 
     # Act
     transition = asyncio.create_task(operation_worker._finish_transition(partial(fail, reason="Operation cancelled"), leased_operation()))
@@ -108,7 +124,12 @@ async def test_finish_transition_preserves_cancellation_when_terminal_persistenc
 
 @pytest_asyncio.fixture
 async def operation() -> Operation:
-    """Provide one persisted Operation with its active worker claim."""
+    """Provide one persisted Operation with its active worker claim.
+
+    Returns:
+        The persisted operation after its worker claim is committed.
+
+    """
     # Arrange the same committed queue and claim prerequisites for execution tests.
     queued = await queue_operation(target_id=UUID("22222222-2222-2222-2222-222222222222"))
     claimed = await claim_operation()
@@ -182,7 +203,10 @@ HANDLER_FAILURES = [
 # Handler failures persist a stable queue-visible reason.
 @pytest.mark.parametrize(("failure", "expected_reason"), HANDLER_FAILURES)
 async def test_execute_persists_handler_failure(
-    monkeypatch: pytest.MonkeyPatch, operation: Operation, failure: HTTPException | RuntimeError, expected_reason: str
+    monkeypatch: pytest.MonkeyPatch,
+    operation: Operation,
+    failure: HTTPException | RuntimeError,
+    expected_reason: str,
 ) -> None:
     """Persist a handler failure as the one claimed Operation's terminal outcome."""
 
@@ -287,13 +311,16 @@ async def test_execute_releases_operation_when_handler_is_cancelled(monkeypatch:
 
 @pytest.mark.no_db
 @pytest.mark.parametrize(
-    "lease_expires_at", [pytest.param(None, id="missing"), pytest.param(datetime(2020, 1, 1, tzinfo=UTC), id="expired")]
+    "lease_expires_at",
+    [pytest.param(None, id="missing"), pytest.param(datetime(2020, 1, 1, tzinfo=UTC), id="expired")],
 )
 async def test_execute_rejects_operation_without_a_live_worker_lease(lease_expires_at: datetime | None) -> None:
     """Reject Operations with missing or expired leases before reaching a handler."""
     # Arrange
     operation = Operation(
-        kind=OperationKind.organization_create, target_id=UUID("22222222-2222-2222-2222-222222222222"), lease_expires_at=lease_expires_at
+        kind=OperationKind.organization_create,
+        target_id=UUID("22222222-2222-2222-2222-222222222222"),
+        lease_expires_at=lease_expires_at,
     )
 
     # Act and assert
@@ -340,7 +367,9 @@ SCHEDULER_FAILURES = [
 @pytest.mark.no_db
 @pytest.mark.parametrize(("polling_failure", "execution_failure"), SCHEDULER_FAILURES)
 async def test_scheduler_recovers_from_worker_failures(
-    monkeypatch: pytest.MonkeyPatch, polling_failure: RuntimeError | None, execution_failure: RuntimeError | None
+    monkeypatch: pytest.MonkeyPatch,
+    polling_failure: RuntimeError | None,
+    execution_failure: RuntimeError | None,
 ) -> None:
     """Continue polling after claim and execution failures."""
     # Arrange
@@ -350,7 +379,12 @@ async def test_scheduler_recovers_from_worker_failures(
     idle = asyncio.Event()
 
     async def claim(_session: AsyncSession) -> Operation | None:
-        """Raise once when configured, then return queued Operations."""
+        """Raise once when configured, then return queued Operations.
+
+        Returns:
+            The next configured operation, or None when the controlled queue is empty.
+
+        """
         result = next(claims)
         if isinstance(result, Exception):
             raise result

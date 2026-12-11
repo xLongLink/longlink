@@ -13,20 +13,35 @@ router = APIRouter()
 
 @router.get("/me", response_model=CurrentUser)
 async def get_me(user: auth.CurrentUser) -> User:
-    """Return the authenticated user's details."""
+    """Return the authenticated user's details.
+
+    Returns:
+        The authenticated active user.
+
+    """
     return user
 
 
 @router.get("/me/organizations", response_model=list[UserOrganizationMembership])
 async def get_my_organizations(session: auth.Session, user: auth.CurrentUser) -> Sequence[UserOrganization]:
-    """Return the authenticated user's organization memberships."""
+    """Return the authenticated user's organization memberships.
+
+    Returns:
+        The user's memberships in active Organizations.
+
+    """
     # Return active membership response data through the Organization persistence service.
     return await organizations.memberships(session, user.id)
 
 
 @router.get("/me/invitations", response_model=list[UserOrganizationInvitation])
 async def get_my_invitations(session: auth.Session, user: auth.CurrentUser) -> Sequence[OrganizationInvitation]:
-    """Return the authenticated user's pending Organization invitations."""
+    """Return the authenticated user's pending Organization invitations.
+
+    Returns:
+        Unexpired invitations addressed to the user's email for active Organizations.
+
+    """
     # Match unexpired invitations to the account's email address.
     return await invitations.pending(session, user)
 
@@ -49,7 +64,12 @@ async def decline_my_invitation(session: auth.Session, invitation_id: UUID, user
 
 @router.patch("/me", response_model=CurrentUser)
 async def patch_me(session: auth.Session, payload: UserUpdate, user: auth.CurrentUser) -> User:
-    """Update the authenticated user's details."""
+    """Update the authenticated user's details.
+
+    Returns:
+        The user with updated profile details.
+
+    """
     # Persist the authoritative profile; Solutions refresh it on the user's next request.
     user.sqlmodel_update(payload.model_dump(exclude_none=True))
     await session.commit()

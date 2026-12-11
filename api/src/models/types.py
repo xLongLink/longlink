@@ -19,7 +19,12 @@ class Image(str):
     tag_or_digest: str
 
     def __new__(cls, image: str) -> Self:
-        """Parse and validate one fully-qualified OCI image reference."""
+        """Parse and validate one fully-qualified OCI image reference.
+
+        Raises:
+            ValueError: If the reference has an invalid registry, repository, tag, digest, or URL structure.
+
+        """
         # Preserve already-validated values across API and service boundaries.
         if isinstance(image, cls):
             return image
@@ -28,50 +33,61 @@ class Image(str):
 
         # Require one bounded plain reference rather than a URL.
         if not value:
-            raise ValueError("Image reference is required")
+            msg = "Image reference is required"
+            raise ValueError(msg)
         if len(value) > 255:
-            raise ValueError("Image reference is too long")
+            msg = "Image reference is too long"
+            raise ValueError(msg)
         if value.startswith("//") or "://" in value:
-            raise ValueError("Image reference must not be a URL")
+            msg = "Image reference must not be a URL"
+            raise ValueError(msg)
 
         # Reject invisible separators before parsing registry and repository boundaries.
         if any(character.isspace() or ord(character) < 32 or ord(character) == 127 for character in value):
-            raise ValueError("Image reference contains invalid characters")
+            msg = "Image reference contains invalid characters"
+            raise ValueError(msg)
 
         registry, separator, remainder = value.partition("/")
 
         # Require an explicit registry host.
         if not separator:
-            raise ValueError("Image registry host is required")
+            msg = "Image registry host is required"
+            raise ValueError(msg)
 
         # Parse digest references separately from tags.
         if "@" in remainder:
             repository, _, tag_or_digest = remainder.partition("@")
             if not IMAGE_DIGEST_PATTERN.fullmatch(tag_or_digest):
-                raise ValueError("Image digest is invalid")
+                msg = "Image digest is invalid"
+                raise ValueError(msg)
 
         # Tagged references require an explicit, valid tag.
         else:
             repository, separator, tag_or_digest = remainder.rpartition(":")
             if not separator:
-                raise ValueError("Image reference tag or digest is required")
+                msg = "Image reference tag or digest is required"
+                raise ValueError(msg)
             if not images.DOCKER_TAG_PATTERN.fullmatch(tag_or_digest):
-                raise ValueError("Image tag is invalid")
+                msg = "Image tag is invalid"
+                raise ValueError(msg)
 
         # Validate the registry authority separately from the image selector.
         parsed_registry = urllib.parse.urlsplit(f"//{registry}")
 
         # Reject malformed registry hosts, credentials, and ports.
         if parsed_registry.hostname is None or parsed_registry.username or parsed_registry.password:
-            raise ValueError("Image registry is invalid")
+            msg = "Image registry is invalid"
+            raise ValueError(msg)
         try:
             _ = parsed_registry.port
         except ValueError as exc:
-            raise ValueError("Image registry port is invalid") from exc
+            msg = "Image registry port is invalid"
+            raise ValueError(msg) from exc
 
         # Require valid repository path components.
         if any(not images.DOCKER_NAME_COMPONENT_PATTERN.fullmatch(component) for component in repository.split("/")):
-            raise ValueError("Image repository is invalid")
+            msg = "Image repository is invalid"
+            raise ValueError(msg)
 
         reference = str.__new__(cls, value)
         reference.registry = registry
@@ -81,5 +97,10 @@ class Image(str):
 
     @classmethod
     def __get_pydantic_core_schema__(cls, _source_type: object, _handler: GetCoreSchemaHandler) -> CoreSchema:
-        """Expose the image as a validated string in Pydantic and OpenAPI schemas."""
+        """Expose the image as a validated string in Pydantic and OpenAPI schemas.
+
+        Returns:
+            A string schema validated by the Image constructor and serialized as text.
+
+        """
         return core_schema.no_info_after_validator_function(cls, core_schema.str_schema(), serialization=core_schema.to_string_ser_schema())

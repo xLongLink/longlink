@@ -15,7 +15,14 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 
 @pytest.fixture(params=[Company, CompanyDB])
 def company_model(request: pytest.FixtureRequest) -> type[Company]:
-    """Exercise company rules with and without ORM instrumentation."""
+    """Exercise company rules with and without ORM instrumentation.
+
+    Returns
+    -------
+    type[Company]
+        Public profile model or its ORM-instrumented table model.
+
+    """
     return request.param
 
 
@@ -70,7 +77,7 @@ async def test_company_collector_persists_profile_outside_solution_metadata() ->
             "address": "Bahnhofstrasse 1, 8001 Zürich",
             "locations": [{"kind": "office", "address": "Bundesplatz 1, 3011 Bern"}],
             "legal_form": "0106",
-        }
+        },
     )
     assert company.logo_url == "/api/v1/companies/collected-company/logo"
     assert company.legal_form is LegalForm.CORPORATION
@@ -328,7 +335,8 @@ def test_company_collector_preserves_descriptions_within_byte_capacity(company_m
 
 
 @pytest.mark.parametrize(
-    "description", [pytest.param("a" * 65536, id="ascii-overflow"), pytest.param("😀" * 16383 + "éxx", id="multibyte-overflow")]
+    "description",
+    [pytest.param("a" * 65536, id="ascii-overflow"), pytest.param("😀" * 16383 + "éxx", id="multibyte-overflow")],
 )
 def test_company_collector_rejects_descriptions_exceeding_byte_capacity(company_model: type[Company], description: str) -> None:
     """Reject UTF-8 byte overflow even when the character count fits."""
@@ -437,7 +445,14 @@ async def test_create_engine_selects_database_url_and_options(
     captured: list[dict[str, object]] = []
 
     def record_create_async_engine(database_url: URL, **kwargs: object) -> AsyncEngine:
-        """Record async engine settings and forward them to SQLAlchemy."""
+        """Record async engine settings and forward them to SQLAlchemy.
+
+        Returns
+        -------
+        AsyncEngine
+            Real SQLAlchemy engine using the captured connection settings.
+
+        """
         # Preserve the exact arguments accepted by the real engine factory.
         captured.append(kwargs)
         return create_async_engine(database_url, **kwargs)
@@ -478,7 +493,14 @@ async def test_concurrent_sessions_share_a_usable_engine_until_disposal() -> Non
     database = database_base.Database(Envs(ENV="testing"))
 
     async def open_session() -> AsyncEngine | AsyncConnection | None:
-        """Query through an SDK-managed session and return its public bind."""
+        """Query through an SDK-managed session and return its public bind.
+
+        Returns
+        -------
+        AsyncEngine | AsyncConnection | None
+            Public session bind after the query completes.
+
+        """
         async with database.session() as session:
             result = await session.exec(select(literal(1)))
             assert result.one() == 1

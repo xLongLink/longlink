@@ -11,7 +11,14 @@ logger = logging.getLogger(__name__)
 
 
 async def http_error_response(_request: Request, error: HTTPException) -> Response:
-    """Keep HTTP status and headers while returning a readable error detail."""
+    """Keep HTTP status and headers while returning a readable error detail.
+
+    Returns
+    -------
+    Response
+        Error response preserving status and headers, without a body when the status forbids one.
+
+    """
     # Preserve responses whose status prohibits a body.
     if not is_body_allowed_for_status_code(error.status_code):
         return Response(status_code=error.status_code, headers=error.headers)
@@ -21,24 +28,47 @@ async def http_error_response(_request: Request, error: HTTPException) -> Respon
 
 
 async def validation_error_response(_request: Request, _error: RequestValidationError) -> JSONResponse:
-    """Reject invalid input without exposing submitted values or validator diagnostics."""
+    """Reject invalid input without exposing submitted values or validator diagnostics.
+
+    Returns
+    -------
+    JSONResponse
+        Generic 422 response without input values or internal validation details.
+
+    """
     return JSONResponse(status_code=422, content={"detail": "Invalid request. Please check your input and try again."})
 
 
 async def missing_file_response(_request: Request, _error: MissingFileError) -> JSONResponse:
-    """Report an absent stored file without exposing its backend path."""
+    """Report an absent stored file without exposing its backend path.
+
+    Returns
+    -------
+    JSONResponse
+        Generic 404 response without the storage path.
+
+    """
     return JSONResponse(status_code=404, content={"detail": "File not found"})
 
 
 async def unexpected_error_response(_request: Request, error: Exception) -> JSONResponse:
-    """Log unexpected failures server-side and return a safe public message."""
+    """Log unexpected failures server-side and return a safe public message.
+
+    Returns
+    -------
+    JSONResponse
+        Non-cacheable 500 response without internal exception details.
+
+    """
     # Record the failure type and stack locations without exception values, SQL parameters, or submitted inputs.
     stack = "\n".join(
         f"  {frame.f_code.co_filename}:{lineno} in {frame.f_code.co_name}" for frame, lineno in traceback.walk_tb(error.__traceback__)
     )
     logger.error("Unhandled error %s\n%s", type(error).__name__, stack)
     return JSONResponse(
-        status_code=500, content={"detail": "An unexpected error occurred. Please try again later."}, headers={"cache-control": "no-store"}
+        status_code=500,
+        content={"detail": "An unexpected error occurred. Please try again later."},
+        headers={"cache-control": "no-store"},
     )
 
 

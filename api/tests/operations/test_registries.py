@@ -18,7 +18,8 @@ from src.database.models.registries import RegistryConnection
 
 
 async def test_private_image_fallback_never_uses_foreign_credentials(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Retry denied local credentials without disclosing another Organization's token."""
     # Arrange
@@ -37,7 +38,15 @@ async def test_private_image_fallback_never_uses_foreign_credentials(
     attempts: list[str | None] = []
 
     async def required_metadata(requested: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata:
-        """Model anonymous denial, a rejected local token, and an accepted local token."""
+        """Model anonymous denial, a rejected local token, and an accepted local token.
+
+        Returns:
+            The configured image metadata for the accepted local connection.
+
+        Raises:
+            HTTPException: With status 403 for anonymous access or the rejected credential.
+
+        """
         assert requested == image
         if connection is not None:
             assert object_session(connection) is None
@@ -61,7 +70,10 @@ async def test_private_image_fallback_never_uses_foreign_credentials(
 
 @pytest.mark.parametrize("failure_after_authentication", [False, True])
 async def test_private_image_fallback_stops_on_invalid_metadata(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, *, failure_after_authentication: bool
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
+    *,
+    failure_after_authentication: bool,
 ) -> None:
     """Propagate invalid metadata without sending any further saved credentials."""
     # Arrange
@@ -75,7 +87,12 @@ async def test_private_image_fallback_stops_on_invalid_metadata(
     attempts: list[str | None] = []
 
     async def required_metadata(_image: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata:
-        """Deny anonymous access only for the credentialed failure scenario."""
+        """Deny anonymous access only for the credentialed failure scenario.
+
+        Raises:
+            HTTPException: With status 403 on the anonymous attempt when testing credential fallback.
+
+        """
         attempts.append(connection.credential if connection is not None else None)
         if connection is None and failure_after_authentication:
             raise HTTPException(status_code=403, detail="Registry denied access")
@@ -93,7 +110,8 @@ async def test_private_image_fallback_stops_on_invalid_metadata(
 
 
 async def test_registry_synchronization_updates_active_secret_and_removes_stale_credentials(
-    monkeypatch: pytest.MonkeyPatch, users: tuple[User, User, User]
+    monkeypatch: pytest.MonkeyPatch,
+    users: tuple[User, User, User],
 ) -> None:
     """Publish current credentials under stable names and prune only removed connections."""
     # Arrange
@@ -117,7 +135,12 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
         applied.append(secret.to_dict())
 
     async def listed(**kwargs: object) -> AsyncIterator[registries.Secret]:
-        """Return only credentials managed by this Organization's synchronization."""
+        """Return only credentials managed by this Organization's synchronization.
+
+        Yields:
+            The retained and stale managed registry Secrets for synchronization.
+
+        """
         assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
         assert kwargs["label_selector"] == registries.REGISTRY_LABEL
         yield registries.Secret(active_name, api=api)
@@ -145,7 +168,7 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
     assert secret["type"] == "kubernetes.io/dockerconfigjson"
     assert json.loads(secret["stringData"][".dockerconfigjson"]) == {
         # The applied Secret must contain the rotated pull credential.
-        "auths": {"ghcr.io": {"auth": base64.b64encode(b"acme:rotated-token").decode()}}
+        "auths": {"ghcr.io": {"auth": base64.b64encode(b"acme:rotated-token").decode()}},
     }
 
     # Stale registry Secrets are removed after current credentials are applied.
@@ -153,7 +176,8 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
 
 
 async def test_registry_synchronization_preserves_secrets_when_publication_fails(
-    monkeypatch: pytest.MonkeyPatch, users: tuple[User, User, User]
+    monkeypatch: pytest.MonkeyPatch,
+    users: tuple[User, User, User],
 ) -> None:
     """Propagate failed credential publication without pruning existing Secrets."""
     # Arrange
@@ -172,7 +196,12 @@ async def test_registry_synchronization_preserves_secrets_when_publication_fails
         raise failure
 
     async def listed(**kwargs: object) -> AsyncIterator[registries.Secret]:
-        """Expose a stale Secret that must survive a failed publication."""
+        """Expose a stale Secret that must survive a failed publication.
+
+        Yields:
+            The stale managed registry Secret.
+
+        """
         assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
         assert kwargs["label_selector"] == registries.REGISTRY_LABEL
         yield registries.Secret("registry-removed", api=api)

@@ -11,7 +11,16 @@ class Profile(BaseModel):
 
 
 async def username(credential: SecretStr, *, transport: httpx2.AsyncBaseTransport | None = None) -> str:
-    """Resolve the owner of a GitHub token without exposing the credential."""
+    """Resolve the owner of a GitHub token without exposing the credential.
+
+    Returns:
+        The authenticated GitHub account's login name.
+
+    Raises:
+        HTTPException: With status 422 for an invalid token, 403 for denied account access,
+            or 503 for provider failure or an invalid account profile.
+
+    """
     # Reject characters that cannot safely form a bearer authorization header.
     token = credential.get_secret_value()
     if not token.isascii() or not token.isprintable():

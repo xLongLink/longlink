@@ -4,7 +4,14 @@ from pathlib import Path
 
 @pytest.fixture
 def production_settings() -> dict[str, str | int]:
-    """Provide the complete Platform runtime contract for database and storage tests."""
+    """Provide the complete Platform runtime contract for database and storage tests.
+
+    Returns
+    -------
+    dict[str, str | int]
+        Production runtime settings with offline database and storage credentials.
+
+    """
     # Share production inputs while keeping each test's overrides isolated.
     return {
         "ENV": "production",
@@ -35,7 +42,14 @@ def production_environment(monkeypatch: pytest.MonkeyPatch, production_settings:
 
 @pytest.fixture
 def ca_certificate() -> str:
-    """Provide a valid CA certificate for offline database and storage TLS checks."""
+    """Provide a valid CA certificate for offline database and storage TLS checks.
+
+    Returns
+    -------
+    str
+        PEM-encoded test CA certificate.
+
+    """
     # Share one certificate input without replacing standard-library TLS behavior.
     return """-----BEGIN CERTIFICATE-----
 MIIDFzCCAf+gAwIBAgIUKH8LlV2LrpFgbzaNntn8wzcwxcowDQYJKoZIhvcNAQEL
@@ -61,7 +75,14 @@ OEByyXcs3Bef0FLkH/Mp/KriexKxoCEGaBXq
 
 @pytest.fixture
 def solution_source(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
-    """Create the minimum generated Solution source layout."""
+    """Create the minimum generated Solution source layout.
+
+    Returns
+    -------
+    Path
+        Source directory containing the Solution's Views directory.
+
+    """
     # Create the source directories required by the runtime.
     source_directory = tmp_path / "src"
     (source_directory / "views").mkdir(parents=True)

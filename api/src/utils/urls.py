@@ -12,7 +12,15 @@ class DatabaseConnection:
 
 
 def database(database_url: str) -> DatabaseConnection:
-    """Validate and normalize the Platform database connection."""
+    """Validate and normalize the Platform database connection.
+
+    Returns:
+        The normalized async database URL and driver-specific connection arguments.
+
+    Raises:
+        ValueError: If the database URL, backend, credentials, TLS options, or query arguments are unsupported or invalid.
+
+    """
     parsed_url = sqlalchemy.engine.make_url(database_url)
 
     # Local development and tests use the supported asynchronous SQLite driver unchanged.
@@ -24,37 +32,45 @@ def database(database_url: str) -> DatabaseConnection:
         tls_parameters = {"ssl-mode", "ssl_ca", "ssl_cert", "ssl_key", "ssl_check_hostname"}
         unsupported = {key for key in parsed_url.query if key.lower().startswith("ssl") and key not in tls_parameters}
         if unsupported:
-            raise ValueError(f"MySQL database URL has unsupported TLS parameters: {', '.join(sorted(unsupported))}")
+            msg = f"MySQL database URL has unsupported TLS parameters: {', '.join(sorted(unsupported))}"
+            raise ValueError(msg)
 
         # Default MySQL connections to certificate and hostname verification.
         sslmode = parsed_url.query.get("ssl-mode", "VERIFY_IDENTITY")
         if not isinstance(sslmode, str) or sslmode not in {"DISABLED", "REQUIRED", "VERIFY_CA", "VERIFY_IDENTITY"}:
-            raise ValueError("MySQL database URL has an invalid ssl-mode")
+            msg = "MySQL database URL has an invalid ssl-mode"
+            raise ValueError(msg)
 
         ssl_ca = parsed_url.query.get("ssl_ca")
         if ssl_ca is not None and not isinstance(ssl_ca, str):
-            raise ValueError("MySQL database URL must define one ssl_ca value")
+            msg = "MySQL database URL must define one ssl_ca value"
+            raise ValueError(msg)
 
         # Client certificate paths are scalar query values, never repeated parameters.
         ssl_cert = parsed_url.query.get("ssl_cert")
         if ssl_cert is not None and not isinstance(ssl_cert, str):
-            raise ValueError("MySQL database URL must define one ssl_cert value")
+            msg = "MySQL database URL must define one ssl_cert value"
+            raise ValueError(msg)
 
         ssl_key = parsed_url.query.get("ssl_key")
         if ssl_key is not None and not isinstance(ssl_key, str):
-            raise ValueError("MySQL database URL must define one ssl_key value")
+            msg = "MySQL database URL must define one ssl_key value"
+            raise ValueError(msg)
 
         # A client private key has no meaning without its certificate.
         if ssl_key is not None and ssl_cert is None:
-            raise ValueError("MySQL database URL requires ssl_cert with ssl_key")
+            msg = "MySQL database URL requires ssl_cert with ssl_key"
+            raise ValueError(msg)
 
         ssl_check_hostname = parsed_url.query.get("ssl_check_hostname")
         if ssl_check_hostname is not None and (not isinstance(ssl_check_hostname, str) or ssl_check_hostname not in {"true", "false"}):
-            raise ValueError("MySQL database URL has an invalid ssl_check_hostname")
+            msg = "MySQL database URL has an invalid ssl_check_hostname"
+            raise ValueError(msg)
 
         # Hostname policy must agree with the selected MySQL verification mode.
         if ssl_check_hostname is not None and (ssl_check_hostname == "true") != (sslmode == "VERIFY_IDENTITY"):
-            raise ValueError("MySQL ssl_check_hostname conflicts with ssl-mode")
+            msg = "MySQL ssl_check_hostname conflicts with ssl-mode"
+            raise ValueError(msg)
 
         normalized_url = parsed_url.difference_update_query(tls_parameters)
 
@@ -62,13 +78,15 @@ def database(database_url: str) -> DatabaseConnection:
         connect_args: dict[str, object] = {"init_command": "SET time_zone = '+00:00'"}
         if sslmode == "DISABLED":
             if ssl_ca is not None or ssl_cert is not None:
-                raise ValueError("Disabled MySQL TLS cannot include certificates")
+                msg = "Disabled MySQL TLS cannot include certificates"
+                raise ValueError(msg)
             return DatabaseConnection(normalized_url, connect_args)
 
         # REQUIRED encrypts transport without authenticating the server.
         if sslmode == "REQUIRED":
             if ssl_ca is not None:
-                raise ValueError("MySQL ssl_ca requires VERIFY_CA or VERIFY_IDENTITY")
+                msg = "MySQL ssl_ca requires VERIFY_CA or VERIFY_IDENTITY"
+                raise ValueError(msg)
 
             # REQUIRED encrypts traffic without authenticating a server certificate.
             context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
@@ -87,15 +105,18 @@ def database(database_url: str) -> DatabaseConnection:
 
     # PostgreSQL Platform access requires the supported asynchronous driver.
     if parsed_url.drivername != "postgresql+asyncpg":
-        raise ValueError("Database URL must use sqlite+aiosqlite, mysql+aiomysql, or postgresql+asyncpg")
+        msg = "Database URL must use sqlite+aiosqlite, mysql+aiomysql, or postgresql+asyncpg"
+        raise ValueError(msg)
 
     # Reject libpq and case variants instead of silently normalizing unsupported options.
     if any(key.lower() in {"ssl", "sslmode"} and key != "ssl" for key in parsed_url.query):
-        raise ValueError("PostgreSQL database URL must use the lowercase ssl parameter")
+        msg = "PostgreSQL database URL must use the lowercase ssl parameter"
+        raise ValueError(msg)
 
     # Validate an explicit SSL mode or apply the secure deployment default.
     sslmode = parsed_url.query.get("ssl", "require")
     if not isinstance(sslmode, str) or sslmode not in {"disable", "require"}:
-        raise ValueError("PostgreSQL database URL has an invalid SSL mode")
+        msg = "PostgreSQL database URL has an invalid SSL mode"
+        raise ValueError(msg)
 
     return DatabaseConnection(parsed_url.update_query_dict({"ssl": sslmode}), {"server_settings": {"timezone": "UTC"}})

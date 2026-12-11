@@ -19,4 +19,5 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Require a backup to recover discarded pricing snapshots."""
-    raise NotImplementedError("Removed invoice pricing cannot be reconstructed; restore a database backup to downgrade")
+    msg = "Removed invoice pricing cannot be reconstructed; restore a database backup to downgrade"
+    raise NotImplementedError(msg)

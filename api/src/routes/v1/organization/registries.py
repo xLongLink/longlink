@@ -12,14 +12,24 @@ router = APIRouter()
 
 @router.get("/organizations/{organization_id}/registries", response_model=list[RegistryResponse])
 async def list_registries(session: auth.Session, membership: auth.OrganizationMember) -> Sequence[RegistryConnection]:
-    """List connection identities visible to organization members."""
+    """List connection identities visible to organization members.
+
+    Returns:
+        Registry connection identities owned by the member's Organization.
+
+    """
     # Load only connection metadata belonging to the authorized Organization.
     return await registries.fetch(session, membership.organization_id)
 
 
 @router.post("/organizations/{organization_id}/registries", response_model=RegistryResponse, status_code=201)
 async def create_registry(session: auth.Session, payload: RegistryCreate, membership: auth.OrganizationMaintainer) -> RegistryConnection:
-    """Create an organization-owned connection and queue secret synchronization."""
+    """Create an organization-owned connection and queue secret synchronization.
+
+    Returns:
+        The newly persisted registry connection.
+
+    """
     # Release the authorization transaction before waiting for GitHub.
     await session.commit()
     username = await github.username(payload.credential)

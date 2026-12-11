@@ -9,7 +9,12 @@ if TYPE_CHECKING:
 
 
 def _deployment_is_ready(deployment: Deployment) -> bool:
-    """Return whether every replica belongs to the observed Deployment generation."""
+    """Return whether every replica belongs to the observed Deployment generation.
+
+    Returns:
+        Whether observed, updated, ready, and available replica counts match the current generation.
+
+    """
     # Require the controller to observe this generation and make every desired replica available.
     generation = deployment.metadata.get("generation")
     replicas = deployment.spec.get("replicas", 1)
@@ -28,7 +33,12 @@ def _deployment_is_ready(deployment: Deployment) -> bool:
 
 
 async def verify(api: "Api", gateway_url: str, gateway_certificate: str | None = None) -> None:
-    """Inspect package compatibility and readiness without changing infrastructure."""
+    """Inspect package compatibility and readiness without changing infrastructure.
+
+    Raises:
+        ValueError: If the installed Compute package version is incompatible.
+
+    """
     # Configure trust before opening the operator-configured endpoint.
     context = ssl.create_default_context(cadata=gateway_certificate)
 
@@ -37,7 +47,8 @@ async def verify(api: "Api", gateway_url: str, gateway_certificate: str | None =
     await release.refresh()
     data = release.raw.get("data", {})
     if data.get("contract") != "1":
-        raise ValueError("Compute package is incompatible; deploy a supported Compute package")
+        msg = "Compute package is incompatible; deploy a supported Compute package"
+        raise ValueError(msg)
 
     # Observe current rollouts under the caller's deadline; registration never repairs these controllers.
     for namespace, name in (

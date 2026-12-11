@@ -30,7 +30,12 @@ class RustFS:
 
     @staticmethod
     def policy(bucket: str, solution: UUID) -> dict[str, object]:
-        """Grant a Solution service account shared reads and private-prefix access."""
+        """Grant a Solution service account shared reads and private-prefix access.
+
+        Returns:
+            The S3 policy allowing shared reads and access to the Solution's private prefix.
+
+        """
         # Service-account policies are identity policies, so no bucket principal matching is required.
         arn = f"arn:aws:s3:::{bucket}"
         prefix = s3.solution_prefix(solution)
@@ -66,7 +71,15 @@ class RustFS:
         return {"Version": "2012-10-17", "Statement": statements}
 
     async def _request(self, method: str, path: str, payload: dict[str, object] | None = None) -> httpx2.Response:
-        """Send one signed request to the native RustFS administration endpoint."""
+        """Send one signed request to the native RustFS administration endpoint.
+
+        Returns:
+            The successful signed administration response.
+
+        Raises:
+            Error: If RustFS returns a non-success status.
+
+        """
         # Sign the exact JSON body accepted by the canonical RustFS admin routes.
         body = json.dumps(payload).encode() if payload is not None else b""
         request = AWSRequest(
@@ -88,7 +101,15 @@ class RustFS:
         return response
 
     async def service_account(self, bucket: str, solution: UUID) -> s3.Credentials:
-        """Create a stable scoped service account, replacing abandoned unpublished credentials."""
+        """Create a stable scoped service account, replacing abandoned unpublished credentials.
+
+        Returns:
+            The generated scoped service-account credentials.
+
+        Raises:
+            Error: If creation fails for a reason other than an existing account, or replacement fails.
+
+        """
         # A deploy retry can follow a failure before Platform secrets were persisted.
         credentials = s3.Credentials(f"solution-{solution.hex}", secrets.token_hex(20))
         payload: dict[str, object] = {
@@ -110,7 +131,12 @@ class RustFS:
         return credentials
 
     async def revoke(self, solution: UUID) -> None:
-        """Delete a Solution's deterministic service account when it exists."""
+        """Delete a Solution's deterministic service account when it exists.
+
+        Raises:
+            Error: If revocation fails for a reason other than an already absent service account.
+
+        """
         # Missing accounts are already converged during failed provisioning and cleanup retries.
         try:
             await self._request("DELETE", f"/rustfs/admin/v3/delete-service-account?accessKey=solution-{solution.hex}")
@@ -121,7 +147,13 @@ class RustFS:
                 raise
 
     async def quota(self, bucket: str, quota_bytes: int) -> None:
-        """Apply and acknowledge the Organization's hard byte quota."""
+        """Apply and acknowledge the Organization's hard byte quota.
+
+        Raises:
+            Error: If quota submission fails or acknowledgement fails with a status other than temporary unavailability.
+            RuntimeError: If the quota acknowledgement contains a non-object JSON value.
+
+        """
         # RustFS fails closed while its durable usage ledger initializes, so wait for an acknowledged value.
         await self._request("PUT", f"/rustfs/admin/v3/quota/{bucket}", {"quota": quota_bytes, "quota_type": "HARD"})
         async with asyncio.timeout(300):
@@ -140,7 +172,8 @@ class RustFS:
                 if response.content:
                     current = response.json()
                     if not isinstance(current, dict):
-                        raise RuntimeError("RustFS administration returned a non-object response")
+                        msg = "RustFS administration returned a non-object response"
+                        raise RuntimeError(msg)
                     if current.get("quota") == quota_bytes:
                         return
                 await asyncio.sleep(2)

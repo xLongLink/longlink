@@ -46,39 +46,56 @@ class Env(BaseSettings):
 
     @model_validator(mode="after")
     def validate_authentication(self) -> Self:
-        """Validate authentication email-delivery configuration."""
+        """Validate authentication email-delivery configuration.
+
+        Returns:
+            These settings after validating authentication and mail configuration.
+
+        Raises:
+            ValueError: If the public origin is invalid or Stripe, SMTP, or OAuth settings are invalid or incomplete.
+
+        """
         # Only loopback browser origins may use plaintext HTTP, independently of deployment mode.
         public = HttpUrl(self.PUBLIC_URL)
         if public.scheme != "https" and public.host not in {"localhost", "127.0.0.1", "[::1]"}:
-            raise ValueError("PUBLIC_URL must use HTTPS except on loopback")
+            msg = "PUBLIC_URL must use HTTPS except on loopback"
+            raise ValueError(msg)
         if public.username is not None or public.password is not None or public.path not in {None, "/"} or public.query or public.fragment:
-            raise ValueError("PUBLIC_URL must be an origin without credentials, path, query, or fragment")
+            msg = "PUBLIC_URL must be an origin without credentials, path, query, or fragment"
+            raise ValueError(msg)
         self.PUBLIC_URL = str(public).rstrip("/")
 
         # Paid deployments require a complete Stripe configuration; unconfigured installations remain free.
         if self.STRIPE_SECRET_KEY or self.STRIPE_WEBHOOK_SECRET:
             if self.STRIPE_SECRET_KEY is None or self.STRIPE_WEBHOOK_SECRET is None:
-                raise ValueError("Stripe requires STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET")
+                msg = "Stripe requires STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET"
+                raise ValueError(msg)
             if not self.STRIPE_SECRET_KEY.startswith(("sk_test_", "sk_live_", "rk_test_", "rk_live_")):
-                raise ValueError("STRIPE_SECRET_KEY must be a Stripe secret or restricted key")
+                msg = "STRIPE_SECRET_KEY must be a Stripe secret or restricted key"
+                raise ValueError(msg)
 
             # Webhooks use a separate signing secret, not the API key.
             if not self.STRIPE_WEBHOOK_SECRET.startswith("whsec_"):
-                raise ValueError("STRIPE_WEBHOOK_SECRET must be a Stripe signing secret")
+                msg = "STRIPE_WEBHOOK_SECRET must be a Stripe signing secret"
+                raise ValueError(msg)
 
         # All authentication workflows use a real SMTP server, including local mail capture.
         if not self.SMTP_HOST.strip():
-            raise ValueError("SMTP_HOST is required")
+            msg = "SMTP_HOST is required"
+            raise ValueError(msg)
 
         # Authenticated SMTP requires a complete credential pair and a delivery host.
         if (self.SMTP_USERNAME is None) != (self.SMTP_PASSWORD is None):
-            raise ValueError("SMTP_USERNAME and SMTP_PASSWORD must be configured together")
+            msg = "SMTP_USERNAME and SMTP_PASSWORD must be configured together"
+            raise ValueError(msg)
 
         # OAuth providers require both confidential client credentials before their routes are enabled.
         if (self.GOOGLE_OAUTH_CLIENT_ID is None) != (self.GOOGLE_OAUTH_CLIENT_SECRET is None):
-            raise ValueError("GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET must be configured together")
+            msg = "GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET must be configured together"
+            raise ValueError(msg)
         if (self.GITHUB_OAUTH_CLIENT_ID is None) != (self.GITHUB_OAUTH_CLIENT_SECRET is None):
-            raise ValueError("GITHUB_OAUTH_CLIENT_ID and GITHUB_OAUTH_CLIENT_SECRET must be configured together")
+            msg = "GITHUB_OAUTH_CLIENT_ID and GITHUB_OAUTH_CLIENT_SECRET must be configured together"
+            raise ValueError(msg)
 
         return self
 

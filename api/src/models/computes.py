@@ -6,7 +6,16 @@ from pydantic import Field, HttpUrl, BaseModel, ConfigDict, BeforeValidator, fie
 
 
 def kubeconfig_mapping(value: object) -> dict[str, object]:
-    """Parse one YAML or mapping kubeconfig into a JSON-compatible mapping."""
+    """Parse one YAML or mapping kubeconfig into a JSON-compatible mapping.
+
+    Returns:
+        The validated JSON-compatible kubeconfig mapping.
+
+    Raises:
+        ValueError: If YAML is invalid, the value is not a JSON-compatible mapping,
+            selected context references are invalid, or exec authentication is present.
+
+    """
     # Parse user-supplied YAML only at the API boundary.
     if isinstance(value, str):
         try:
@@ -14,17 +23,20 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
 
         # Normalize parser errors into model validation failures.
         except yaml.YAMLError as exc:
-            raise ValueError("Kubernetes kubeconfig must be valid YAML") from exc
+            msg = "Kubernetes kubeconfig must be valid YAML"
+            raise ValueError(msg) from exc
 
     # Persist only object-shaped Kubernetes configurations.
     if not isinstance(value, dict):
-        raise ValueError("Kubernetes kubeconfig must be a mapping")
+        msg = "Kubernetes kubeconfig must be a mapping"
+        raise ValueError(msg)
 
     # Canonicalize values so the database JSON column never receives YAML-only types or non-string keys.
     try:
         value = cast("dict[str, object]", json.loads(json.dumps(value)))
     except TypeError as exc:
-        raise ValueError("Kubernetes kubeconfig must be JSON-compatible") from exc
+        msg = "Kubernetes kubeconfig must be JSON-compatible"
+        raise ValueError(msg) from exc
 
     # Require a selected context with resolvable cluster and user entries before persisting the connection.
     clusters = value.get("clusters")
@@ -38,7 +50,8 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
         # The selected context must be named explicitly.
         or not isinstance(current_context, str)
     ):
-        raise ValueError("Kubernetes kubeconfig requires clusters, contexts, users, and current-context")
+        msg = "Kubernetes kubeconfig requires clusters, contexts, users, and current-context"
+        raise ValueError(msg)
 
     cluster_names = {
         entry.get("name")
@@ -65,14 +78,16 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
             selected_context = cast("dict[str, object]", context)
             break
     if selected_context is None:
-        raise ValueError("Kubernetes kubeconfig current-context must reference a configured cluster and user")
+        msg = "Kubernetes kubeconfig current-context must reference a configured cluster and user"
+        raise ValueError(msg)
     if (
         not isinstance(selected_context.get("cluster"), str)
         or not isinstance(selected_context.get("user"), str)
         or selected_context.get("cluster") not in cluster_names
         or selected_context.get("user") not in user_names
     ):
-        raise ValueError("Kubernetes kubeconfig current-context must reference a configured cluster and user")
+        msg = "Kubernetes kubeconfig current-context must reference a configured cluster and user"
+        raise ValueError(msg)
 
     # Kubeconfig exec authentication runs administrator-supplied commands in the API worker.
     for entry in users:
@@ -82,7 +97,8 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
         # Stored kubeconfig data must never launch local authentication programs.
         user = entry.get("user")
         if isinstance(user, dict) and "exec" in user:
-            raise ValueError("Kubernetes kubeconfig exec authentication is not allowed")
+            msg = "Kubernetes kubeconfig exec authentication is not allowed"
+            raise ValueError(msg)
 
     return value
 
@@ -97,7 +113,15 @@ class ComputeRegistryCreate(BaseModel):
     @field_validator("gateway_url", "storage_endpoint")
     @classmethod
     def validate_endpoint(cls, value: str) -> str:
-        """Normalize and validate one credential-free HTTPS endpoint origin."""
+        """Normalize and validate one credential-free HTTPS endpoint origin.
+
+        Returns:
+            The HTTPS origin with an explicit port.
+
+        Raises:
+            ValueError: If the endpoint is not HTTPS or includes credentials, a non-root path, a query, or a fragment.
+
+        """
         # Supply HTTPS when an administrator enters only a host and optional port.
         if "://" not in value:
             value = f"https://{value}"
@@ -109,7 +133,8 @@ class ComputeRegistryCreate(BaseModel):
             or url.path not in {None, "/"}
             or any(part is not None for part in (url.username, url.password, url.query, url.fragment))
         ):
-            raise ValueError("Endpoint must be an HTTPS origin without credentials, path, query, or fragment")
+            msg = "Endpoint must be an HTTPS origin without credentials, path, query, or fragment"
+            raise ValueError(msg)
         return f"https://{url.host}:{url.port}"
 
     # Metadata

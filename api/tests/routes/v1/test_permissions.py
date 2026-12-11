@@ -20,7 +20,12 @@ from src.database.models.organizations import Organization
 
 @pytest_asyncio.fixture
 async def permission_solution(users: tuple[User, User, User]) -> tuple[Solution, User, User]:
-    """Persist a deployed catalog, regular administrators, and independent tenant members."""
+    """Persist a deployed catalog, regular administrators, and independent tenant members.
+
+    Returns:
+        The deployed Solution, local member, and foreign Organization owner.
+
+    """
     # Arrange ordinary identities without Platform administrator privileges.
     administrator = users[1]
     maintainer = users[2]
@@ -96,7 +101,9 @@ async def test_permission_management_requires_administration_in_the_solution_org
 
 @pytest.mark.parametrize("membership", ["foreign", "removed"])
 async def test_administrator_cannot_manage_access_without_target_membership(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], permission_solution: tuple[Solution, User, User], membership: str
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    permission_solution: tuple[Solution, User, User],
+    membership: str,
 ) -> None:
     """Reject foreign and removed members before checking catalog revisions or saving access."""
     # Arrange
@@ -131,7 +138,9 @@ async def test_administrator_cannot_manage_access_without_target_membership(
 
 
 async def test_stale_revision_cannot_change_member_role_or_audit_history(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], permission_solution: tuple[Solution, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    permission_solution: tuple[Solution, User, User],
 ) -> None:
     """Reject an otherwise-valid role change reviewed against an outdated catalog."""
     # Arrange
@@ -154,7 +163,8 @@ async def test_stale_revision_cannot_change_member_role_or_audit_history(
 
     # Act
     response = await clients[1].put(
-        f"/api/v1/solutions/{solution.id}/members/{member.id}/access", json={"role": "approver", "revision_id": str(stale_revision_id)}
+        f"/api/v1/solutions/{solution.id}/members/{member.id}/access",
+        json={"role": "approver", "revision_id": str(stale_revision_id)},
     )
 
     # Assert
@@ -171,7 +181,9 @@ async def test_stale_revision_cannot_change_member_role_or_audit_history(
 
 
 async def test_administrator_can_assign_declared_role_and_explicitly_disable_member_access(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], permission_solution: tuple[Solution, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    permission_solution: tuple[Solution, User, User],
 ) -> None:
     """Attribute changed assignments to their administrators and preserve audit history on unchanged saves."""
     # Arrange
@@ -249,7 +261,9 @@ async def test_administrator_can_assign_declared_role_and_explicitly_disable_mem
 
 
 async def test_unassigned_member_does_not_inherit_other_user_or_solution_access(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], permission_solution: tuple[Solution, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    permission_solution: tuple[Solution, User, User],
 ) -> None:
     """Keep absent assignments null even when both join dimensions have unrelated grants."""
     # Arrange
@@ -263,9 +277,12 @@ async def test_unassigned_member_does_not_inherit_other_user_or_solution_access(
             [
                 SolutionMemberAccess(user_id=users[2].id, solution_id=solution.id, organization_id=solution.organization_id, role="write"),
                 SolutionMemberAccess(
-                    user_id=member.id, solution_id=other_solution.id, organization_id=solution.organization_id, role="read"
+                    user_id=member.id,
+                    solution_id=other_solution.id,
+                    organization_id=solution.organization_id,
+                    role="read",
                 ),
-            ]
+            ],
         )
         await session.commit()
 
@@ -279,7 +296,9 @@ async def test_unassigned_member_does_not_inherit_other_user_or_solution_access(
 
 @pytest.mark.parametrize("missing", ["revision", "catalog"])
 async def test_member_access_requires_a_deployed_catalog(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], permission_solution: tuple[Solution, User, User], missing: str
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    permission_solution: tuple[Solution, User, User],
+    missing: str,
 ) -> None:
     """Reject saved-role reads until a deployed permission catalog exists."""
     # Arrange
@@ -306,7 +325,10 @@ async def test_member_access_requires_a_deployed_catalog(
 
 @pytest.mark.parametrize(("field", "value"), [("key", "POST /api/approve"), ("summary", "approve")])
 async def test_legacy_catalog_requires_redeployment_before_permission_management(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], permission_solution: tuple[Solution, User, User], field: str, value: str
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    permission_solution: tuple[Solution, User, User],
+    field: str,
+    value: str,
 ) -> None:
     """Reject legacy permission reads and writes without changing stored access or catalog data."""
     # Arrange
@@ -340,7 +362,8 @@ async def test_legacy_catalog_requires_redeployment_before_permission_management
 
 @pytest.mark.parametrize("membership", ["missing", "deleted-organization"])
 async def test_member_access_checks_active_membership_before_missing_catalog(
-    permission_solution: tuple[Solution, User, User], membership: str
+    permission_solution: tuple[Solution, User, User],
+    membership: str,
 ) -> None:
     """Keep membership rejection ahead of catalog availability for administrative reads."""
     # Arrange
@@ -372,7 +395,9 @@ async def test_member_access_checks_active_membership_before_missing_catalog(
 @pytest.mark.parametrize("assignment", ["missing", "disabled"])
 @pytest.mark.parametrize("invalid", ["legacy", "malformed"])
 async def test_runtime_catalog_validation_precedes_assignment_denial(
-    permission_solution: tuple[Solution, User, User], assignment: str, invalid: str
+    permission_solution: tuple[Solution, User, User],
+    assignment: str,
+    invalid: str,
 ) -> None:
     """Reject invalid deployed catalogs even when the caller has no usable role."""
     # Arrange
@@ -409,13 +434,18 @@ async def test_runtime_catalog_validation_precedes_assignment_denial(
         ),
         pytest.param({"endpoints": [{"key": None}] * 513}, True, id="legacy-key-over-endpoint-limit"),
         pytest.param(
-            {"endpoints": [{"path": "/api/tasks", "method": "GET", "roles": [], "unexpected": True}]}, False, id="nonlegacy-extra"
+            {"endpoints": [{"path": "/api/tasks", "method": "GET", "roles": [], "unexpected": True}]},
+            False,
+            id="nonlegacy-extra",
         ),
         pytest.param({"endpoints": [], "key": "GET /api/tasks", "summary": None}, False, id="legacy-names-outside-endpoints"),
     ],
 )
 async def test_deployed_catalog_rejects_only_endpoint_legacy_fields_as_redeployment(
-    permission_solution: tuple[Solution, User, User], catalog: dict[str, object], *, legacy: bool
+    permission_solution: tuple[Solution, User, User],
+    catalog: dict[str, object],
+    *,
+    legacy: bool,
 ) -> None:
     """Preserve legacy rejection for mixed errors without translating unrelated malformed catalogs."""
     # Arrange
@@ -444,7 +474,9 @@ async def test_deployed_catalog_rejects_only_endpoint_legacy_fields_as_redeploym
 
 @pytest.mark.parametrize("missing", ["assignment", "role", "revision", "catalog"])
 async def test_runtime_requires_deployed_catalog_and_exact_caller_assignment(
-    permission_solution: tuple[Solution, User, User], users: tuple[User, User, User], missing: str
+    permission_solution: tuple[Solution, User, User],
+    users: tuple[User, User, User],
+    missing: str,
 ) -> None:
     """Never borrow another user's role or another Solution's deployed catalog."""
     # Arrange
@@ -458,9 +490,12 @@ async def test_runtime_requires_deployed_catalog_and_exact_caller_assignment(
             [
                 SolutionMemberAccess(user_id=users[2].id, solution_id=solution.id, organization_id=solution.organization_id, role="write"),
                 SolutionMemberAccess(
-                    user_id=member.id, solution_id=other_solution.id, organization_id=solution.organization_id, role="write"
+                    user_id=member.id,
+                    solution_id=other_solution.id,
+                    organization_id=solution.organization_id,
+                    role="write",
                 ),
-            ]
+            ],
         )
         if missing != "assignment":
             session.add(
@@ -469,7 +504,7 @@ async def test_runtime_requires_deployed_catalog_and_exact_caller_assignment(
                     solution_id=solution.id,
                     organization_id=solution.organization_id,
                     role=None if missing == "role" else "read",
-                )
+                ),
             )
         if missing == "revision":
             solution.deployed_revision_id = None
@@ -502,7 +537,7 @@ async def test_permission_reads_use_deployed_catalog_instead_of_pending_revision
         assert persisted is not None
         persisted.desired_revision_id = revision.id
         session.add(
-            SolutionMemberAccess(user_id=member.id, solution_id=solution.id, organization_id=solution.organization_id, role="approver")
+            SolutionMemberAccess(user_id=member.id, solution_id=solution.id, organization_id=solution.organization_id, role="approver"),
         )
         await session.commit()
 

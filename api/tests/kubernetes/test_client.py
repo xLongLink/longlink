@@ -26,17 +26,29 @@ def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pyte
     }
 
     async def version(_api: Api) -> dict[str, str]:
-        """Replace only the external Kubernetes version endpoint."""
+        """Replace only the external Kubernetes version endpoint.
+
+        Returns:
+            A fixed Kubernetes version discovery payload.
+
+        """
         return {"gitVersion": "v1.35.0"}
 
     monkeypatch.setattr(Api, "async_version", version)
 
     async def borrow() -> Api:
-        """Borrow concurrently and release ownership before this event loop shuts down."""
+        """Borrow concurrently and release ownership before this event loop shuts down.
+
+        Returns:
+            The shared loop-local API client after concurrent borrowers agree.
+
+        """
         # Act
         try:
             first, second, third = await asyncio.gather(
-                kubernetes_client.api(kubeconfig), kubernetes_client.api(kubeconfig), kubernetes_client.api(kubeconfig)
+                kubernetes_client.api(kubeconfig),
+                kubernetes_client.api(kubeconfig),
+                kubernetes_client.api(kubeconfig),
             )
             repeated = await kubernetes_client.api(kubeconfig)
 
@@ -113,14 +125,24 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
 
         @asynccontextmanager
         async def portforward(self, _port: int, **_kwargs: object) -> AsyncGenerator[int]:
-            """Record tunnel cleanup before lifespan transport disposal."""
+            """Record tunnel cleanup before lifespan transport disposal.
+
+            Yields:
+                The local PostgreSQL port while recording tunnel entry and exit.
+
+            """
             try:
                 yield 15432
             finally:
                 closed.append("tunnel")
 
     async def create_api(**_kwargs: object) -> Api:
-        """Share the same API between borrowers, matching the kr8s factory."""
+        """Share the same API between borrowers, matching the kr8s factory.
+
+        Returns:
+            The shared test API instance.
+
+        """
         return api
 
     monkeypatch.setattr(kubernetes_client.kr8s.asyncio, "api", create_api)

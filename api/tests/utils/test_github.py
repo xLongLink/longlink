@@ -21,7 +21,12 @@ async def test_github_lookup_uses_fixed_authenticated_endpoint() -> None:
     requests: list[httpx2.Request] = []
 
     async def send(request: httpx2.Request) -> httpx2.Response:
-        """Capture the real HTTP request without external network access."""
+        """Capture the real HTTP request without external network access.
+
+        Returns:
+            A successful account response identifying octocat.
+
+        """
         requests.append(request)
         return httpx2.Response(200, json={"login": "octocat"})
 
@@ -63,7 +68,12 @@ async def test_github_provider_failures_are_classified(status: int, payload: dic
 
     # Arrange
     async def send(_request: httpx2.Request) -> httpx2.Response:
-        """Supply an external provider response."""
+        """Supply an external provider response.
+
+        Returns:
+            The configured provider status and JSON payload with an untrusted redirect header.
+
+        """
         return httpx2.Response(status, json=payload, headers={"Location": "https://attacker.example"})
 
     transport = httpx2.MockTransport(send)

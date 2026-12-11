@@ -26,7 +26,14 @@ def mint_identity_token(
     algorithm: str = identity.IDENTITY_TOKEN_ALGORITHM,
     omit: str | None = None,
 ) -> str:
-    """Mint one execution-time identity token with controlled defects."""
+    """Mint one execution-time identity token with controlled defects.
+
+    Returns
+    -------
+    str
+        Signed token with the scenario's overridden claims, secret, and algorithm.
+
+    """
     # Start with a real current assertion and decode it only to construct controlled test defects.
     access = permissions.Access(catalog="a" * 64, endpoints=[0])
     token = identity.create_identity_token(User(id=UUID(int=1), name="Test User", email="test@example.com"), secret, access)
@@ -81,8 +88,13 @@ def test_identity_token_data_uses_subject_and_normalizes_profile_timestamp() -> 
     # Arrange
     token = mint_identity_token(
         claims={
-            "profile": {"id": str(UUID(int=2)), "name": "Test User", "email": "test@example.com", "updated_at": "2026-10-18T03:00:00+03:00"}
-        }
+            "profile": {
+                "id": str(UUID(int=2)),
+                "name": "Test User",
+                "email": "test@example.com",
+                "updated_at": "2026-10-18T03:00:00+03:00",
+            },
+        },
     )
 
     # Act
@@ -104,7 +116,10 @@ INVALID_SIGNED_TOKENS = [
     pytest.param(IDENTITY_SECRET, {"profile": None}, jwt.InvalidTokenError, id="invalid-profile"),
     pytest.param(IDENTITY_SECRET, {"sub": "anonymous"}, jwt.InvalidTokenError, id="anonymous-with-profile"),
     pytest.param(
-        IDENTITY_SECRET, {"profile": {"name": "User", "email": "user@example.com"}}, jwt.InvalidTokenError, id="missing-profile-timestamp"
+        IDENTITY_SECRET,
+        {"profile": {"name": "User", "email": "user@example.com"}},
+        jwt.InvalidTokenError,
+        id="missing-profile-timestamp",
     ),
     # Signed profiles still require valid domain fields.
     pytest.param(
@@ -125,7 +140,9 @@ INVALID_SIGNED_TOKENS = [
 
 @pytest.mark.parametrize(("secret", "claims", "expected_error"), INVALID_SIGNED_TOKENS)
 def test_identity_token_data_rejects_invalid_signed_token(
-    secret: str, claims: dict[str, object], expected_error: type[jwt.InvalidTokenError]
+    secret: str,
+    claims: dict[str, object],
+    expected_error: type[jwt.InvalidTokenError],
 ) -> None:
     """Reject expired, wrongly scoped, and incorrectly signed identity assertions."""
     # Arrange

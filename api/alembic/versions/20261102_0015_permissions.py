@@ -32,10 +32,14 @@ def upgrade() -> None:
             ],
             [
                 sa.ForeignKeyConstraint(
-                    ["organization_id", "solution_id"], ["solutions.organization_id", "solutions.id"], ondelete="CASCADE"
+                    ["organization_id", "solution_id"],
+                    ["solutions.organization_id", "solutions.id"],
+                    ondelete="CASCADE",
                 ),
                 sa.ForeignKeyConstraint(
-                    ["user_id", "organization_id"], ["user_organizations.user_id", "user_organizations.organization_id"], ondelete="CASCADE"
+                    ["user_id", "organization_id"],
+                    ["user_organizations.user_id", "user_organizations.organization_id"],
+                    ondelete="CASCADE",
                 ),
             ],
         ),
@@ -55,4 +59,5 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     """Require explicit restoration rather than silently removing authorization enforcement."""
-    raise NotImplementedError("Restore a backup to downgrade endpoint permissions")
+    msg = "Restore a backup to downgrade endpoint permissions"
+    raise NotImplementedError(msg)

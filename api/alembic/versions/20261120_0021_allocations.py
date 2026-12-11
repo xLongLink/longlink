@@ -58,7 +58,7 @@ def upgrade() -> None:
             stripe_checkout_key=None,
             stripe_payment_method_id=None,
             invoice_due_at=sa.case((organizations.c.invoice_due_at > deadline, organizations.c.invoice_due_at), else_=deadline),
-        )
+        ),
     )
 
     # Preserve per-solution workload budgets plus one live revision overlap under shared namespace quotas.
@@ -88,7 +88,7 @@ def upgrade() -> None:
     now = datetime.now(UTC)
     for organization_id in connection.scalars(sa.select(organizations.c.id).where(organizations.c.deleted_at.is_(None))):
         connection.execute(
-            operations.insert().values(id=uuid4(), kind="organization.create", target_id=organization_id, created_at=now, updated_at=now)
+            operations.insert().values(id=uuid4(), kind="organization.create", target_id=organization_id, created_at=now, updated_at=now),
         )
 
     # Remove legacy storage columns and temporary backfill defaults.
@@ -115,13 +115,19 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    """Restore legacy capacity columns without silently restoring obsolete billing consent."""
+    """Restore legacy capacity columns without silently restoring obsolete billing consent.
+
+    Raises:
+        RuntimeError: If allocation-priced invoices remain and would be reinterpreted as legacy metered charges.
+
+    """
     # Refuse to reinterpret new allocation invoices as legacy metered charges.
     invoices = sa.table("invoices", sa.column("pricing_version", sa.Integer()))
     connection = op.get_bind()
     allocated = connection.scalar(sa.select(sa.func.count()).select_from(invoices).where(invoices.c.pricing_version != 1))
     if allocated:
-        raise RuntimeError("Allocation invoices must be archived before downgrading billing")
+        msg = "Allocation invoices must be archived before downgrading billing"
+        raise RuntimeError(msg)
 
     # Round database storage upward only when returning to the legacy MiB-only schema.
     with op.batch_alter_table("organizations") as batch:
@@ -139,7 +145,7 @@ def downgrade() -> None:
         organizations.update().values(
             database_size_mib=sa.cast((organizations.c.database_storage_bytes + 1048575) // 1048576, sa.Integer()),
             storage_quota_bytes=organizations.c.storage_bytes,
-        )
+        ),
     )
 
     with op.batch_alter_table("organizations") as batch:

@@ -38,7 +38,14 @@ UNSAFE_STORAGE_SCOPES = [
 
 
 def scoped_storage(backend: str, root: Path) -> storage.Storage:
-    """Construct real normalized filesystems for the shared storage contract tests."""
+    """Construct real normalized filesystems for the shared storage contract tests.
+
+    Returns
+    -------
+    Storage
+        Real local or in-memory filesystem with the scenario's configured scope.
+
+    """
     if backend == "memory":
         return storage.create_storage(Envs(ENV="testing"))
     filesystem = DirFileSystem(path=root.as_posix(), fs=LocalFileSystem(auto_mkdir=True, skip_instance_cache=True))
@@ -61,7 +68,11 @@ def test_storage_requires_safe_bucket_scope(bucket: str | None, prefix: str, mes
     [(None, None, "report"), ("", "", "report"), ("./acme//", "./solutions//dashboard/", "acme/solutions/dashboard/report")],
 )
 async def test_development_storage_normalizes_optional_scopes(
-    bucket: str | None, prefix: str | None, location: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    bucket: str | None,
+    prefix: str | None,
+    location: str,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
 ) -> None:
     """Write to the normalized local scope while retaining unscoped storage support."""
     # Arrange
@@ -254,12 +265,26 @@ class ObjectServer:
 
 @pytest.fixture
 async def object_server() -> AsyncGenerator[ObjectServer]:
-    """Serve S3-shaped HTTP responses while retaining the real aiobotocore client."""
+    """Serve S3-shaped HTTP responses while retaining the real aiobotocore client.
+
+    Yields
+    ------
+    ObjectServer
+        Running object service recording requests and stored bytes.
+
+    """
     # Keep the protocol substitute at the external object-storage boundary.
     server = ObjectServer(url="")
 
     async def handle(request: web.Request) -> web.Response:
-        """Implement the object operations exercised by the storage contract."""
+        """Implement the object operations exercised by the storage contract.
+
+        Returns
+        -------
+        web.Response
+            S3-shaped response for the requested object operation.
+
+        """
         prefix = request.query.get("prefix")
         path = f"{request.path}/{prefix}" if prefix is not None else request.path
         server.requests.append((request.method, path))
@@ -292,12 +317,13 @@ async def object_server() -> AsyncGenerator[ObjectServer]:
 
 
 async def test_s3_streams_and_mutates_only_its_configured_scope(
-    object_server: ObjectServer, production_settings: dict[str, str | int]
+    object_server: ObjectServer,
+    production_settings: dict[str, str | int],
 ) -> None:
     """Exercise native S3 I/O without disclosing or changing another Solution's objects."""
     # Arrange
     settings = Envs.model_validate(
-        production_settings | {"STORAGE_ENDPOINT_URL": object_server.url, "STORAGE_PREFIX": "./solutions//dashboard/"}
+        production_settings | {"STORAGE_ENDPOINT_URL": object_server.url, "STORAGE_PREFIX": "./solutions//dashboard/"},
     )
     objects = storage.create_storage(settings)
     content = bytes(range(256)) * 8193
@@ -333,7 +359,8 @@ async def test_s3_streams_and_mutates_only_its_configured_scope(
 
 
 async def test_s3_distinguishes_missing_objects_from_access_denied(
-    object_server: ObjectServer, production_settings: dict[str, str | int]
+    object_server: ObjectServer,
+    production_settings: dict[str, str | int],
 ) -> None:
     """Return absence only for missing objects, never for denied access."""
     # Arrange
@@ -383,7 +410,9 @@ async def test_s3_closes_an_interrupted_object_body(object_server: ObjectServer,
 
 
 async def test_production_storage_owns_ca_until_client_shutdown(
-    production_settings: dict[str, str | int], ca_certificate: str, monkeypatch: pytest.MonkeyPatch
+    production_settings: dict[str, str | int],
+    ca_certificate: str,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Retain the actual CA file through client lifetime and remove it at shutdown."""
     # Arrange
@@ -392,7 +421,14 @@ async def test_production_storage_owns_ca_until_client_shutdown(
 
     @contextmanager
     def observe_certificate(pem: str) -> Generator[str]:
-        """Observe the real certificate resource without replacing its cleanup."""
+        """Observe the real certificate resource without replacing its cleanup.
+
+        Yields
+        ------
+        str
+            Real temporary CA certificate filename within its managed lifetime.
+
+        """
         with original_certificate_file(pem) as filename:
             certificates.append(Path(filename))
             yield filename

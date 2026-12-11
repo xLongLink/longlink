@@ -4,7 +4,15 @@ from importlib.resources.abc import Traversable
 
 
 def readyml_list(template_path: Traversable, **context: object) -> list[dict[str, object]]:
-    """Render one YAML template file into a manifest list."""
+    """Render one YAML template file into a manifest list.
+
+    Returns:
+        The rendered YAML documents as manifest mappings.
+
+    Raises:
+        ValueError: If a rendered document is not a string-keyed mapping or the template contains no nonempty documents.
+
+    """
     docs: list[dict[str, object]] = []
 
     # Parse each non-empty rendered YAML document separately.
@@ -14,12 +22,14 @@ def readyml_list(template_path: Traversable, **context: object) -> list[dict[str
 
         # Manifests must render as mapping documents.
         if not isinstance(document, dict) or not all(isinstance(key, str) for key in document):
-            raise ValueError("Rendered YAML templates must contain mapping documents")
+            msg = "Rendered YAML templates must contain mapping documents"
+            raise ValueError(msg)
 
         docs.append(document)
 
     # Reject templates that only render empty documents.
     if not docs:
-        raise ValueError("Rendered YAML template did not contain any documents")
+        msg = "Rendered YAML template did not contain any documents"
+        raise ValueError(msg)
 
     return docs

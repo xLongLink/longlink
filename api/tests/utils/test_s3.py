@@ -13,7 +13,12 @@ pytestmark = pytest.mark.no_db
 
 @pytest.fixture
 async def s3(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[tuple[S3, AioStubber]]:
-    """Supply one local S3 client with validated responses and no network requests."""
+    """Supply one local S3 client with validated responses and no network requests.
+
+    Yields:
+        The S3 adapter and active response stubber for the isolated local client.
+
+    """
     # Keep explicit dummy credentials and a loopback endpoint independent of host AWS settings.
     credentials = Credentials("access", secrets.token_urlsafe(32))
     session = get_session()
@@ -33,7 +38,12 @@ async def s3(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[tuple[S3, AioStub
         # Replace only the transport lifetime; production operations and paginators remain real.
         @asynccontextmanager
         async def stubbed_client(_self: S3) -> AsyncGenerator[S3Client]:
-            """Yield the client owned by this test's fixture."""
+            """Yield the client owned by this test's fixture.
+
+            Yields:
+                The stubbed S3 client for this fixture's transport scope.
+
+            """
             yield client
 
         monkeypatch.setattr(S3, "client", stubbed_client)
@@ -229,7 +239,9 @@ async def test_delete_prefix_cleans_uploads_versions_and_markers_across_listing_
         {"Bucket": "org-bucket", "Prefix": "solutions/abc/"},
     )
     stubber.add_response(
-        "abort_multipart_upload", {}, {"Bucket": "org-bucket", "Key": "solutions/abc/first-upload", "UploadId": "upload-1"}
+        "abort_multipart_upload",
+        {},
+        {"Bucket": "org-bucket", "Key": "solutions/abc/first-upload", "UploadId": "upload-1"},
     )
     stubber.add_response(
         "list_multipart_uploads",
@@ -237,7 +249,9 @@ async def test_delete_prefix_cleans_uploads_versions_and_markers_across_listing_
         {"Bucket": "org-bucket", "Prefix": "solutions/abc/", "KeyMarker": "solutions/abc/first-upload", "UploadIdMarker": "upload-1"},
     )
     stubber.add_response(
-        "abort_multipart_upload", {}, {"Bucket": "org-bucket", "Key": "solutions/abc/second-upload", "UploadId": "upload-2"}
+        "abort_multipart_upload",
+        {},
+        {"Bucket": "org-bucket", "Key": "solutions/abc/second-upload", "UploadId": "upload-2"},
     )
     stubber.add_response(
         "list_object_versions",
@@ -266,7 +280,9 @@ async def test_usage_sums_all_listing_pages(s3: tuple[S3, AioStubber]) -> None:
         {"Bucket": "org-bucket"},
     )
     stubber.add_response(
-        "list_objects_v2", {"Contents": [{"Size": 5}], "IsTruncated": False}, {"Bucket": "org-bucket", "ContinuationToken": "next-page"}
+        "list_objects_v2",
+        {"Contents": [{"Size": 5}], "IsTruncated": False},
+        {"Bucket": "org-bucket", "ContinuationToken": "next-page"},
     )
 
     # Act

@@ -19,7 +19,12 @@ if TYPE_CHECKING:
 
 
 async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[User], int]:
-    """Return one newest-first page of Platform users for administrators."""
+    """Return one newest-first page of Platform users for administrators.
+
+    Returns:
+        The requested users and total matching count.
+
+    """
     # Match literal text without changing visibility of tombstoned users.
     query = select(User)
     if search:
@@ -28,7 +33,7 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
     # Preserve the existing administrator list visibility, including tombstoned users.
     statement = (
         query.options(
-            load_only(attr(User.id), attr(User.name), attr(User.email), attr(User.avatar), attr(User.administrator), attr(User.created_at))
+            load_only(attr(User.id), attr(User.name), attr(User.email), attr(User.avatar), attr(User.administrator), attr(User.created_at)),
         )
         .order_by(col(User.created_at).desc(), col(User.id).desc())
         .offset(pagination.offset)
@@ -42,20 +47,35 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
 
 
 async def by_email(session: AsyncSession, email: Email) -> User | None:
-    """Return one user by email, including soft-deleted accounts."""
+    """Return one user by email, including soft-deleted accounts.
+
+    Returns:
+        The matching user, or None if no account has that email.
+
+    """
     # Account-existence checks must include deleted rows because email addresses remain unique.
     return await session.scalar(select(User).where(col(User.email) == email))
 
 
 async def by_oauth_identity(session: AsyncSession, provider: oauth.OAuthProvider, subject: str) -> User | None:
-    """Return one user by a stable external OAuth provider identity."""
+    """Return one user by a stable external OAuth provider identity.
+
+    Returns:
+        The linked user, or None if the provider identity is unknown.
+
+    """
     # Provider subjects remain stable when an account's primary email address changes.
     identity_column = col(User.google_id) if provider == "google" else col(User.github_id)
     return await session.scalar(select(User).where(identity_column == subject))
 
 
 async def resolve_oauth_user(session: AsyncSession, provider: oauth.OAuthProvider, identity: oauth.OAuthIdentity) -> User | None:
-    """Resolve or link one verified provider identity without committing."""
+    """Resolve or link one verified provider identity without committing.
+
+    Returns:
+        The resolved user, or None if the identity conflicts or resolves to an inactive account.
+
+    """
     # Resolve a stable provider identity before safely linking verified email ownership.
     user = await by_oauth_identity(session, provider, identity.subject)
     if user is not None:
@@ -87,7 +107,12 @@ async def resolve_oauth_user(session: AsyncSession, provider: oauth.OAuthProvide
 
 
 async def register(session: AsyncSession, name: str, email: str, password: str, avatar: str = "") -> User:
-    """Add one user and assign its database-generated state without committing."""
+    """Add one user and assign its database-generated state without committing.
+
+    Returns:
+        The inserted user with database-generated fields refreshed.
+
+    """
     # Keep expensive credential hashing outside the request event loop.
     hashed_password = await passwords.hash_password(password)
     user = User(name=name, email=email, avatar=avatar, password=hashed_password)
@@ -99,7 +124,12 @@ async def register(session: AsyncSession, name: str, email: str, password: str, 
 
 
 async def replace_password(session: AsyncSession, user: User, password: str) -> bool:
-    """Replace an active user's password only while its validated credential snapshot remains current, without committing."""
+    """Replace an active user's password only while its validated credential snapshot remains current, without committing.
+
+    Returns:
+        Whether the active account still matched the credential snapshot and was updated.
+
+    """
     # Keep expensive credential hashing outside the request event loop.
     hashed_password = await passwords.hash_password(password)
 
@@ -110,14 +140,19 @@ async def replace_password(session: AsyncSession, user: User, password: str) -> 
             update(User)
             .where(col(User.id) == user.id, col(User.password) == user.password, col(User.deleted_at).is_(None))
             .values(password=hashed_password, updated_at=datetime.now(UTC), updated_id=user.id)
-            .execution_options(synchronize_session=False)
+            .execution_options(synchronize_session=False),
         ),
     )
     return result.rowcount == 1
 
 
 async def ensure_administrator(session: AsyncSession) -> None:
-    """Reconcile the configured account as the sole Platform administrator."""
+    """Reconcile the configured account as the sole Platform administrator.
+
+    Raises:
+        IntegrityError: If account reconciliation fails for a reason other than a concurrent account insertion.
+
+    """
     # Keep provider identities and memberships attached to their original accounts.
     administrator = await session.scalar(select(User).where(col(User.administrator).is_(True)).with_for_update())
     if administrator is not None and administrator.email != env.ADMIN_EMAIL:

@@ -25,7 +25,9 @@ from src.database.models.organizations import Organization
 
 
 async def test_registry_creation_rejects_maintainer_demoted_during_github_lookup(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Recheck maintenance permission after GitHub lookup without persisting credentials or work."""
     # Arrange
@@ -37,7 +39,12 @@ async def test_registry_creation_rejects_maintainer_demoted_during_github_lookup
     credential = "ghp-maintainer-token"
 
     async def demote_during_lookup(token: SecretStr) -> str:
-        """Commit permission revocation while the request awaits its external account lookup."""
+        """Commit permission revocation while the request awaits its external account lookup.
+
+        Returns:
+            The fixed registry-maintainer account name after committing demotion.
+
+        """
         # Demote the otherwise valid maintainer through an independent database session.
         assert token.get_secret_value() == credential
         async with session_scope() as session:
@@ -52,7 +59,8 @@ async def test_registry_creation_rejects_maintainer_demoted_during_github_lookup
 
     # Act
     response = await clients[1].post(
-        f"/api/v1/organizations/{organization.id}/registries", json={"provider": "ghcr", "credential": credential}
+        f"/api/v1/organizations/{organization.id}/registries",
+        json={"provider": "ghcr", "credential": credential},
     )
 
     # Assert
@@ -75,7 +83,8 @@ async def test_registry_creation_rejects_maintainer_demoted_during_github_lookup
 
 
 async def test_registry_list_is_tenant_scoped_and_redacts_credentials(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Return ordered connection identities for a read member without exposing credentials."""
     # Arrange
@@ -83,16 +92,27 @@ async def test_registry_list_is_tenant_scoped_and_redacts_credentials(
     foreign_organization = await create_organization(users[2], name="foreign")
     await add_member(user=users[1], organization=organization, role=OrganizationRoles.read)
     connection = RegistryConnection(
-        id=UUID(int=3), organization_id=organization.id, username="selected-account", credential="selected-credential-must-not-leak"
+        id=UUID(int=3),
+        organization_id=organization.id,
+        username="selected-account",
+        credential="selected-credential-must-not-leak",
     )
     earlier_connection = RegistryConnection(
-        id=UUID(int=2), organization_id=organization.id, username="selected-account", credential="earlier-credential-must-not-leak"
+        id=UUID(int=2),
+        organization_id=organization.id,
+        username="selected-account",
+        credential="earlier-credential-must-not-leak",
     )
     first_connection = RegistryConnection(
-        id=UUID(int=4), organization_id=organization.id, username="first-account", credential="first-credential-must-not-leak"
+        id=UUID(int=4),
+        organization_id=organization.id,
+        username="first-account",
+        credential="first-credential-must-not-leak",
     )
     foreign_connection = RegistryConnection(
-        organization_id=foreign_organization.id, username="foreign-account", credential="foreign-credential-must-not-leak"
+        organization_id=foreign_organization.id,
+        username="foreign-account",
+        credential="foreign-credential-must-not-leak",
     )
 
     # Persist both tenant-owned and foreign credentials before the lookup.
@@ -113,12 +133,13 @@ async def test_registry_list_is_tenant_scoped_and_redacts_credentials(
     ]
     assert foreign_response.status_code == 200
     assert foreign_response.json() == [
-        {"id": str(foreign_connection.id), "host": "ghcr.io", "provider": "ghcr", "username": "foreign-account"}
+        {"id": str(foreign_connection.id), "host": "ghcr.io", "provider": "ghcr", "username": "foreign-account"},
     ]
 
 
 async def test_registry_delete_rejects_foreign_connection_without_mutation(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Hide foreign credentials from an authorized Organization owner without queuing work."""
     # Arrange
@@ -148,7 +169,8 @@ async def test_registry_delete_rejects_foreign_connection_without_mutation(
 
 
 async def test_registry_delete_preserves_credentials_used_by_historical_revision(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Keep credentials needed by retained releases even when current pointers do not use them."""
     # Arrange
@@ -156,7 +178,10 @@ async def test_registry_delete_preserves_credentials_used_by_historical_revision
     solution = await create_solution(organization)
     connection = RegistryConnection(organization_id=organization.id, username="historical", credential="retained-token")
     historical = Revision(
-        solution_id=solution.id, image="ghcr.io/acme/private@sha256:historical", registry_connection_id=connection.id, envs={}
+        solution_id=solution.id,
+        image="ghcr.io/acme/private@sha256:historical",
+        registry_connection_id=connection.id,
+        envs={},
     )
     async with session_scope() as session:
         session.add(connection)
@@ -189,7 +214,9 @@ async def test_registry_delete_preserves_credentials_used_by_historical_revision
 
 
 async def test_registry_create_commits_credentials_and_fresh_reconciliation(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Persist a maintainer's credentials and new demand rather than reuse unfinished work."""
     # Arrange
@@ -204,7 +231,12 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
     credential = "ghp-create-token-must-not-leak"
 
     async def username(token: SecretStr) -> str:
-        """Resolve the submitted credential without contacting GitHub."""
+        """Resolve the submitted credential without contacting GitHub.
+
+        Returns:
+            The fixed registry-maintainer GitHub account name.
+
+        """
         assert token.get_secret_value() == credential
         return "registry-maintainer"
 
@@ -212,7 +244,8 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
 
     # Act
     response = await clients[1].post(
-        f"/api/v1/organizations/{organization.id}/registries", json={"provider": "ghcr", "credential": credential}
+        f"/api/v1/organizations/{organization.id}/registries",
+        json={"provider": "ghcr", "credential": credential},
     )
 
     # Assert
@@ -237,7 +270,8 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
 
 
 async def test_registry_delete_commits_removal_and_fresh_reconciliation(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Remove unreadable credentials with new demand despite unfinished reconciliation."""
     # Arrange
@@ -251,7 +285,7 @@ async def test_registry_delete_commits_removal_and_fresh_reconciliation(
         await session.execute(
             update(RegistryConnection)
             .where(col(RegistryConnection.id) == connection.id)
-            .values(credential=literal("unreadable-ciphertext"))
+            .values(credential=literal("unreadable-ciphertext")),
         )
         await session.commit()
     await queue_operation(target_id=organization.id)

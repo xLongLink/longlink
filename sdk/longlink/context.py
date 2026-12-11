@@ -18,7 +18,19 @@ class _ContextData:
 
 
 async def _data(request: Request) -> AsyncGenerator[_ContextData, None]:
-    """Yield the request context for a FastAPI dependency."""
+    """Yield the request context for a FastAPI dependency.
+
+    Yields
+    ------
+    _ContextData
+        Verified user, storage service, and request-scoped database session.
+
+    Raises
+    ------
+    HTTPException
+        Authentication is required or the authenticated user cannot be found.
+
+    """
     # Signed guests receive request services without a synthetic persisted user.
     async with request.app.state.longlink.database.session() as database:
         user_id = audit.current_actor.get()

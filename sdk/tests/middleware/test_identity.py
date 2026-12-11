@@ -29,7 +29,14 @@ def test_development_cookie_rejects_malformed_role_before_dispatch(role: object)
 
     @app.get("/", response_model=bool)
     async def endpoint() -> bool:
-        """Record whether an invalid identity reached application code."""
+        """Record whether an invalid identity reached application code.
+
+        Returns
+        -------
+        bool
+            True if the supposedly rejected request reaches the endpoint.
+
+        """
         nonlocal dispatched
         dispatched = True
         return True
@@ -49,13 +56,20 @@ def test_development_cookie_rejects_malformed_role_before_dispatch(role: object)
 
 
 def identity_headers(user_id: UUID) -> dict[str, str]:
-    """Build a current Platform identity assertion for middleware admission."""
+    """Build a current Platform identity assertion for middleware admission.
+
+    Returns
+    -------
+    dict[str, str]
+        Identity header carrying a signed assertion for the requested user.
+
+    """
     return {
         "x-longlink-identity": identity.create_identity_token(
             User(id=user_id, name="Test User", email="test@example.com"),
             IDENTITY_SECRET,
             permissions.Access(catalog="a" * 64, endpoints=[]),
-        )
+        ),
     }
 
 
@@ -64,7 +78,9 @@ def identity_headers(user_id: UUID) -> dict[str, str]:
     [(IDENTITY_SECRET, "invalid-token", str(LOCAL_USER_ID)), ("", None, str(LOCAL_USER_ID)), (IDENTITY_SECRET, "guest", None)],
 )
 def test_context_middleware_distinguishes_signed_guests_from_untrusted_identity(
-    secret: str, identity_header: str | None, actor_id: str | None
+    secret: str,
+    identity_header: str | None,
+    actor_id: str | None,
 ) -> None:
     """Use the local audit identity only for unsigned callers, never signed guests."""
     # Install the real context middleware around the shared anonymous probe route.
@@ -73,7 +89,14 @@ def test_context_middleware_distinguishes_signed_guests_from_untrusted_identity(
 
     @app.get("/", response_model=dict[str, str | None])
     async def get_identity() -> dict[str, str | None]:
-        """Expose whether the middleware accepted the supplied identity."""
+        """Expose whether the middleware accepted the supplied identity.
+
+        Returns
+        -------
+        dict[str, str | None]
+            Actor identifier admitted by middleware, or None for an anonymous request.
+
+        """
         actor = audit.current_actor.get()
         return {"actor_id": str(actor) if actor is not None else None}
 
@@ -97,7 +120,14 @@ def test_context_middleware_distinguishes_signed_guests_from_untrusted_identity(
 
 @pytest.fixture
 def production_client() -> Iterator[TestClient]:
-    """Provide a production identity boundary with HTTP and WebSocket routes."""
+    """Provide a production identity boundary with HTTP and WebSocket routes.
+
+    Yields
+    ------
+    TestClient
+        Client with production identity middleware and live HTTP and WebSocket handlers.
+
+    """
     # Install the same production identity boundary used by the Solution application.
     app = FastAPI()
     database = Database(Envs(ENV="testing"))
@@ -106,13 +136,27 @@ def production_client() -> Iterator[TestClient]:
 
     @app.get("/views.json", response_model=dict[str, bool])
     async def views() -> dict[str, bool]:
-        """Expose whether the request carried a verified user."""
+        """Expose whether the request carried a verified user.
+
+        Returns
+        -------
+        dict[str, bool]
+            Authentication state observed inside the request.
+
+        """
         return {"authenticated": audit.current_actor.get() is not None}
 
     @app.get("/health", response_model=dict[str, bool])
     @app.get("/ready", response_model=dict[str, bool])
     async def probe() -> dict[str, bool]:
-        """Provide anonymous liveness and readiness probes."""
+        """Provide anonymous liveness and readiness probes.
+
+        Returns
+        -------
+        dict[str, bool]
+            Successful probe result.
+
+        """
         return {"ok": True}
 
     @app.websocket("/events")
@@ -142,7 +186,11 @@ HTTP_IDENTITY_CASES = [
 
 @pytest.mark.parametrize(("headers", "identity_case", "status", "payload"), HTTP_IDENTITY_CASES)
 def test_production_context_requires_signed_http_identity(
-    production_client: TestClient, headers: dict[str, str], identity_case: str | None, status: int, payload: dict[str, str | bool]
+    production_client: TestClient,
+    headers: dict[str, str],
+    identity_case: str | None,
+    status: int,
+    payload: dict[str, str | bool],
 ) -> None:
     """Admit protected HTTP requests only with a valid Platform assertion."""
     # Arrange
@@ -224,7 +272,14 @@ async def test_context_middleware_isolates_concurrent_audit_identities() -> None
 
     @app.get("/", response_model=dict[str, str | None])
     async def current_user(background_tasks: BackgroundTasks) -> dict[str, str | None]:
-        """Return the audit identity after both requests reach the handler."""
+        """Return the audit identity after both requests reach the handler.
+
+        Returns
+        -------
+        dict[str, str | None]
+            Current request's actor identifier after concurrent request synchronization.
+
+        """
         # Read each request's identity only after both handlers have arrived.
         await both_requests_arrived.wait()
         user_id = audit.current_actor.get()
@@ -243,7 +298,14 @@ async def test_context_middleware_isolates_concurrent_audit_identities() -> None
     client = httpx2.AsyncClient(transport=transport, base_url="http://test")
 
     async def request(user_id: UUID, outer_id: UUID) -> httpx2.Response:
-        """Verify the middleware restores the caller's actor before returning."""
+        """Verify the middleware restores the caller's actor before returning.
+
+        Returns
+        -------
+        httpx2.Response
+            Completed response after checking the caller's restored audit context.
+
+        """
         # Assert restoration in the same task that executes the ASGI middleware.
         with audit.actor(outer_id):
             response = await client.get("/", headers=identity_headers(user_id))
@@ -256,7 +318,8 @@ async def test_context_middleware_isolates_concurrent_audit_identities() -> None
             async with asyncio.timeout(5):
                 # Overlap both handlers to exercise task-local identity isolation.
                 first_response, second_response = await asyncio.gather(
-                    request(first_id, first_outer_id), request(second_id, second_outer_id)
+                    request(first_id, first_outer_id),
+                    request(second_id, second_outer_id),
                 )
     finally:
         await database.dispose()

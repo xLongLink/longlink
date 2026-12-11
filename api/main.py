@@ -72,7 +72,12 @@ solution_errors.install_error_handlers(app)
 
 @app.middleware("http")
 async def apply_response_policies(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
-    """Enforce browser write origins and protect authenticated or missing-page responses."""
+    """Enforce browser write origins and protect authenticated or missing-page responses.
+
+    Returns:
+        The policy-adjusted response, or a 403 response for an untrusted write origin.
+
+    """
     # Cookie-authenticated browser writes must originate from a trusted frontend origin.
     if (
         request.method in UNSAFE_METHODS
@@ -101,7 +106,12 @@ app.add_middleware(MCPMiddleware)
 
 @app.middleware("http")
 async def redirect_public_hostname(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
-    """Redirect the production apex hostname without affecting other installations."""
+    """Redirect the production apex hostname without affecting other installations.
+
+    Returns:
+        A permanent hostname redirect, or the downstream response for other hosts.
+
+    """
     # Normalize the public hostname before frontend routing or authentication runs.
     if request.url.hostname == "longlink.dev":
         raw_path = request.scope.get("raw_path")
@@ -121,12 +131,22 @@ if static_dir.exists():
     # Serve the prerendered home document before registering the generic SPA fallback.
     @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
     def frontend_root() -> FileResponse:
-        """Return the prerendered LongLink home page."""
+        """Return the prerendered LongLink home page.
+
+        Returns:
+            The prerendered home document.
+
+        """
         return FileResponse(static_dir / "__root.html")
 
     @app.api_route("/index.html", methods=["GET", "HEAD"], include_in_schema=False)
     def redirect_frontend_index(request: Request) -> RedirectResponse:
-        """Redirect the generic frontend fallback document to the prerendered home page."""
+        """Redirect the generic frontend fallback document to the prerendered home page.
+
+        Returns:
+            A permanent home-page redirect preserving the query string.
+
+        """
         query = f"?{request.url.query}" if request.url.query else ""
         return RedirectResponse(f"/{query}", status_code=308)
 
@@ -135,7 +155,12 @@ if static_dir.exists():
     spa_paths = spa_paths_adapter.validate_json((static_dir / "spa.json").read_bytes())
 
     def frontend_spa() -> FileResponse:
-        """Return the client-rendered application for a known route."""
+        """Return the client-rendered application for a known route.
+
+        Returns:
+            The application shell.
+
+        """
         return FileResponse(static_dir / "index.html")
 
     for spa_path in spa_paths:
@@ -152,13 +177,23 @@ if static_dir.exists():
     @app.api_route("/explore/solutions", methods=["GET", "HEAD"], include_in_schema=False)
     @app.api_route("/explore/solutions/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     def frontend_not_found() -> FileResponse:
-        """Return the prerendered missing-page document without indexing it."""
+        """Return the prerendered missing-page document without indexing it.
+
+        Returns:
+            The prerendered error document with status 404.
+
+        """
         return FileResponse(static_dir / "404.html", status_code=404)
 
     @app.api_route("/{organization:uuid}/{solution:uuid}", methods=["GET", "HEAD"], include_in_schema=False)
     @app.api_route("/{organization:uuid}/{solution:uuid}/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     async def frontend_public_solution(organization: UUID, solution: UUID, session: auth.Session) -> FileResponse:
-        """Serve published Solution views only under their owning Organization."""
+        """Serve published Solution views only under their owning Organization.
+
+        Returns:
+            An uncached application shell for a published Solution, otherwise a 404 document.
+
+        """
         # UUID converters keep reserved namespaces and static assets out of this route.
         if not await public.is_published(session, organization, solution):
             return frontend_not_found()

@@ -13,7 +13,12 @@ from src.database.models.organizations import Organization
 
 
 def _publication_query() -> Select[Solution]:
-    """Select public, active Solutions belonging to active Organizations."""
+    """Select public, active Solutions belonging to active Organizations.
+
+    Returns:
+        The query restricted to published Solutions and their active Organizations.
+
+    """
     return (
         select(Solution)
         .join(Organization, col(Organization.id) == col(Solution.organization_id))
@@ -22,7 +27,12 @@ def _publication_query() -> Select[Solution]:
 
 
 def _metadata_query() -> Select[Solution]:
-    """Select published display metadata without management or infrastructure fields."""
+    """Select published display metadata without management or infrastructure fields.
+
+    Returns:
+        The publication query with only public display relationships and fields loaded.
+
+    """
     # Keep infrastructure, release configuration, and secrets outside public metadata reads.
     return _publication_query().options(
         load_only(
@@ -40,7 +50,12 @@ def _metadata_query() -> Select[Solution]:
 
 
 async def fetch(session: AsyncSession, pagination: Pagination) -> tuple[Sequence[Solution], int]:
-    """Read one page of explicitly published Solutions in active Organizations."""
+    """Read one page of explicitly published Solutions in active Organizations.
+
+    Returns:
+        The requested published Solutions and total matching count.
+
+    """
     # Apply pagination only after the shared publication and metadata restrictions.
     query = _metadata_query()
     statement = (
@@ -52,7 +67,15 @@ async def fetch(session: AsyncSession, pagination: Pagination) -> tuple[Sequence
 
 
 async def detail(session: AsyncSession, solution_id: UUID) -> Solution:
-    """Read one published Solution's display metadata."""
+    """Read one published Solution's display metadata.
+
+    Returns:
+        The published Solution with public display fields loaded.
+
+    Raises:
+        HTTPException: With status 404 if the Solution is not actively published.
+
+    """
     # Private, deleted, and unknown Solutions share the same response.
     statement = _metadata_query().where(col(Solution.id) == solution_id)
     result = await session.scalars(statement)
@@ -63,7 +86,12 @@ async def detail(session: AsyncSession, solution_id: UUID) -> Solution:
 
 
 async def is_published(session: AsyncSession, organization_id: UUID, solution_id: UUID) -> bool:
-    """Check publication and ownership before serving a public browser route."""
+    """Check publication and ownership before serving a public browser route.
+
+    Returns:
+        Whether the active Solution is published under the requested Organization.
+
+    """
     # Select only the identifier; browser admission needs no runtime or display metadata.
     statement = (
         _publication_query()
@@ -75,7 +103,15 @@ async def is_published(session: AsyncSession, organization_id: UUID, solution_id
 
 
 async def runtime(session: AsyncSession, solution_id: UUID) -> tuple[Solution, ComputeRegistry]:
-    """Resolve a published runtime without borrowing any member's authority."""
+    """Resolve a published runtime without borrowing any member's authority.
+
+    Returns:
+        The published Solution and its assigned compute registry.
+
+    Raises:
+        HTTPException: With status 404 if no published runtime matches.
+
+    """
     # Recheck publication on every request, including requests from logged-in viewers.
     statement = (
         _publication_query()

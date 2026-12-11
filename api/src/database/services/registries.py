@@ -16,7 +16,12 @@ from src.database.models.registries import RegistryConnection
 
 
 async def lock(session: AsyncSession, organization_id: UUID) -> None:
-    """Serialize registry mutations, secret synchronization, and revision admission."""
+    """Serialize registry mutations, secret synchronization, and revision admission.
+
+    Raises:
+        HTTPException: With status 409 if the Organization cannot admit registry mutations.
+
+    """
     # Lock and refresh Organization state before checking availability.
     organization = await organizations.lock_row(session, organization_id)
     if organization is None or organization.deleted_at is not None:
@@ -24,19 +29,29 @@ async def lock(session: AsyncSession, organization_id: UUID) -> None:
 
 
 async def fetch(session: AsyncSession, organization_id: UUID) -> Sequence[RegistryConnection]:
-    """List organization-owned connection identities without loading credentials."""
+    """List organization-owned connection identities without loading credentials.
+
+    Returns:
+        The Organization's registry connection identities.
+
+    """
     # Load only connection metadata belonging to the authorized Organization.
     result = await session.scalars(
         select(RegistryConnection)
         .options(defer(attr(RegistryConnection.credential)))
         .where(col(RegistryConnection.organization_id) == organization_id)
-        .order_by(col(RegistryConnection.username), col(RegistryConnection.id))
+        .order_by(col(RegistryConnection.username), col(RegistryConnection.id)),
     )
     return result.all()
 
 
 async def create(session: AsyncSession, organization_id: UUID, credential: SecretStr, user_id: UUID, username: str) -> RegistryConnection:
-    """Authorize a registry connection and queue secret synchronization in the caller's final transaction."""
+    """Authorize a registry connection and queue secret synchronization in the caller's final transaction.
+
+    Returns:
+        The newly persisted registry connection.
+
+    """
     # Revalidate access after the external lookup and serialize creation with secret synchronization.
     await lock(session, organization_id)
     await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
@@ -51,7 +66,12 @@ async def create(session: AsyncSession, organization_id: UUID, credential: Secre
 
 
 async def delete(session: AsyncSession, organization_id: UUID, connection_id: UUID, user_id: UUID) -> None:
-    """Authorize removal of unused registry credentials and queue secret synchronization."""
+    """Authorize removal of unused registry credentials and queue secret synchronization.
+
+    Raises:
+        HTTPException: With status 404 for a missing connection or 409 if retained revisions still reference it.
+
+    """
     # Refresh maintenance access under the Organization lock after route authorization.
     await lock(session, organization_id)
     await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
@@ -60,7 +80,7 @@ async def delete(session: AsyncSession, organization_id: UUID, connection_id: UU
     connection = await session.scalar(
         select(RegistryConnection)
         .options(load_only(attr(RegistryConnection.id), raiseload=True))
-        .where(col(RegistryConnection.id) == connection_id, col(RegistryConnection.organization_id) == organization_id)
+        .where(col(RegistryConnection.id) == connection_id, col(RegistryConnection.organization_id) == organization_id),
     )
     if connection is None:
         raise HTTPException(status_code=404, detail="Registry connection not found")
@@ -76,7 +96,15 @@ async def delete(session: AsyncSession, organization_id: UUID, connection_id: UU
 
 
 async def resolve(session: AsyncSession, organization_id: UUID, connection_id: UUID | None, image: Image) -> RegistryConnection | None:
-    """Resolve a retained connection within its organization and image host."""
+    """Resolve a retained connection within its organization and image host.
+
+    Returns:
+        The matching connection, or None when no connection UUID was supplied.
+
+    Raises:
+        HTTPException: With status 404 for a missing tenant-owned connection or 422 for an image-host mismatch.
+
+    """
     # Public images do not need a registry connection.
     if connection_id is None:
         return None
@@ -85,7 +113,7 @@ async def resolve(session: AsyncSession, organization_id: UUID, connection_id: U
     connection = await session.scalar(
         select(RegistryConnection)
         .where(col(RegistryConnection.id) == connection_id, col(RegistryConnection.organization_id) == organization_id)
-        .execution_options(populate_existing=True)
+        .execution_options(populate_existing=True),
     )
     if connection is None:
         raise HTTPException(status_code=404, detail="Registry connection not found")
@@ -95,9 +123,14 @@ async def resolve(session: AsyncSession, organization_id: UUID, connection_id: U
 
 
 async def credentials(session: AsyncSession, organization_id: UUID) -> Sequence[RegistryConnection]:
-    """Load tenant-owned credentials in deterministic inspection order."""
+    """Load tenant-owned credentials in deterministic inspection order.
+
+    Returns:
+        The Organization's registry credentials in inspection order.
+
+    """
     # Only credentials in the caller-authorized organization may reach the registry.
     result = await session.scalars(
-        select(RegistryConnection).where(col(RegistryConnection.organization_id) == organization_id).order_by(col(RegistryConnection.id))
+        select(RegistryConnection).where(col(RegistryConnection.organization_id) == organization_id).order_by(col(RegistryConnection.id)),
     )
     return result.all()

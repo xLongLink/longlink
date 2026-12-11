@@ -15,7 +15,14 @@ def test_installed_http_handler_preserves_bodyless_status_and_headers() -> None:
 
     @app.delete("/resource", response_model=None)
     async def delete_resource() -> None:
-        """Return a response with a body-prohibited status."""
+        """Return a response with a body-prohibited status.
+
+        Raises
+        ------
+        HTTPException
+            A 204 result with an operation identifier for error-handler processing.
+
+        """
         raise HTTPException(status_code=204, headers={"x-operation-id": "operation-123"})
 
     install_error_handlers(app)
@@ -38,7 +45,14 @@ def test_installed_http_handler_falls_back_for_blank_detail_and_preserves_header
 
     @app.get("/resource", response_model=None)
     async def get_resource() -> None:
-        """Return an HTTP error without a useful detail."""
+        """Return an HTTP error without a useful detail.
+
+        Raises
+        ------
+        HTTPException
+            A forbidden response carrying blank detail and an operation identifier.
+
+        """
         raise HTTPException(status_code=403, detail="   ", headers={"x-operation-id": "operation-123"})
 
     install_error_handlers(app)
@@ -66,7 +80,14 @@ def test_installed_validation_handler_hides_submitted_values() -> None:
 
     @app.post("/orders", response_model=Payload)
     async def create_order(payload: Payload) -> Payload:
-        """Return validated request data."""
+        """Return validated request data.
+
+        Returns
+        -------
+        Payload
+            Request payload accepted by the route's validation schema.
+
+        """
         return payload
 
     install_error_handlers(app)
@@ -88,12 +109,26 @@ def test_installed_handlers_preserve_a_solution_owned_http_handler() -> None:
 
     @app.exception_handler(HTTPException)
     async def solution_http_handler(_request: object, error: HTTPException) -> JSONResponse:
-        """Return the Solution-owned error envelope."""
+        """Return the Solution-owned error envelope.
+
+        Returns
+        -------
+        JSONResponse
+            Solution-specific error body preserving the exception status.
+
+        """
         return JSONResponse(status_code=error.status_code, content={"solution": error.detail})
 
     @app.get("/orders", response_model=None)
     async def get_orders() -> None:
-        """Return a Solution-owned HTTP error."""
+        """Return a Solution-owned HTTP error.
+
+        Raises
+        ------
+        HTTPException
+            A custom 418 error handled by the Solution's registered handler.
+
+        """
         raise HTTPException(status_code=418, detail="Custom response")
 
     install_error_handlers(app)
@@ -110,7 +145,8 @@ def test_installed_handlers_preserve_a_solution_owned_http_handler() -> None:
 
 @pytest.mark.parametrize("error_type", [RuntimeError, FileNotFoundError])
 def test_installed_unexpected_error_handler_keeps_exception_values_out_of_logs_and_response(
-    caplog: pytest.LogCaptureFixture, error_type: type[Exception]
+    caplog: pytest.LogCaptureFixture,
+    error_type: type[Exception],
 ) -> None:
     """Retain diagnostic stack locations without logging or returning sensitive exception values."""
     # Arrange
@@ -146,13 +182,28 @@ def test_installed_handlers_preserve_a_solution_owned_storage_handler() -> None:
 
     @app.exception_handler(MissingFileError)
     async def missing_report(_request: object, _error: MissingFileError) -> JSONResponse:
-        """Return the Solution's own missing-file contract."""
+        """Return the Solution's own missing-file contract.
+
+        Returns
+        -------
+        JSONResponse
+            Solution-specific 410 response for an expired report.
+
+        """
         return JSONResponse(status_code=410, content={"detail": "Report expired"})
 
     @app.get("/report", response_model=None)
     async def report() -> None:
-        """Raise the same dedicated error used by missing stored files."""
-        raise MissingFileError("private/reports/report.pdf")
+        """Raise the same dedicated error used by missing stored files.
+
+        Raises
+        ------
+        MissingFileError
+            The report is absent from its backend storage location.
+
+        """
+        msg = "private/reports/report.pdf"
+        raise MissingFileError(msg)
 
     install_error_handlers(app)
 

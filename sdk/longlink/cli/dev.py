@@ -15,13 +15,27 @@ from longlink.database.migrations import apply_migrations
 
 
 def _bind_socket(host: str, port: int) -> socket.socket:
-    """Reserve the first available development port without releasing it before serving."""
+    """Reserve the first available development port without releasing it before serving.
+
+    Returns
+    -------
+    socket.socket
+        Bound listening socket for the first available port at or above the requested port.
+
+    Raises
+    ------
+    OSError
+        Binding fails for a reason other than an occupied port, or no valid higher port remains.
+
+    """
     # Let the standard library own socket setup and cleanup on binding failures.
     family = socket.AF_INET6 if ":" in host else socket.AF_INET
     while True:
         try:
             return socket.create_server(
-                (host, port), family=family, dualstack_ipv6=family == socket.AF_INET6 and socket.has_dualstack_ipv6()
+                (host, port),
+                family=family,
+                dualstack_ipv6=family == socket.AF_INET6 and socket.has_dualstack_ipv6(),
             )
         except OSError as error:
             if error.errno != errno.EADDRINUSE or port in {0, 65535}:

@@ -10,7 +10,15 @@ COMPUTE_INFRASTRUCTURE_UNAVAILABLE = "Compute infrastructure is unavailable; ver
 
 
 async def prepare(payload: ComputeRegistryCreate) -> ComputeRegistry:
-    """Discover and verify an unpersisted Compute registration."""
+    """Discover and verify an unpersisted Compute registration.
+
+    Returns:
+        The verified compute registry candidate, not yet persisted.
+
+    Raises:
+        HTTPException: With status 422 for invalid infrastructure configuration or 503 for unavailable infrastructure.
+
+    """
     # Include cluster discovery and verification in the same deadline.
     try:
         async with asyncio.timeout(7):

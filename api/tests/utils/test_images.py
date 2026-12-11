@@ -30,7 +30,9 @@ def mock_async_client(monkeypatch: pytest.MonkeyPatch, respond: Callable[[httpx2
     ],
 )
 async def test_metadata_fetches_digest_image_references(
-    monkeypatch: pytest.MonkeyPatch, manifest_headers: dict[str, str], environment_label: str
+    monkeypatch: pytest.MonkeyPatch,
+    manifest_headers: dict[str, str],
+    environment_label: str,
 ) -> None:
     """Inspect public GHCR digest-pinned image references."""
     # Arrange
@@ -44,7 +46,12 @@ async def test_metadata_fetches_digest_image_references(
     captured: list[httpx2.Request] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Capture GHCR requests and return the matching public image resource."""
+        """Capture GHCR requests and return the matching public image resource.
+
+        Returns:
+            The requested public pull token, image manifest, or labelled configuration response.
+
+        """
         captured.append(request)
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "pull-token"})
@@ -60,8 +67,8 @@ async def test_metadata_fetches_digest_image_references(
                         "dev.longlink.banner": "https://example.com/banner.png",
                         "org.opencontainers.image.description": "Demo app",
                         "dev.longlink.environments": environment_label,
-                    }
-                }
+                    },
+                },
             },
         )
 
@@ -90,7 +97,12 @@ async def test_metadata_rejects_legacy_permission_catalog(monkeypatch: pytest.Mo
 
     # Arrange
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Return a complete image with legacy endpoint metadata."""
+        """Return a complete image with legacy endpoint metadata.
+
+        Returns:
+            The requested pull token, manifest, or configuration containing legacy permission labels.
+
+        """
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "pull-token"})
         if "/manifests/" in request.url.path:
@@ -116,7 +128,15 @@ async def test_metadata_rejects_mismatched_registry_digest(monkeypatch: pytest.M
     requested_paths: list[str] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Authenticate successfully and return a different valid manifest digest."""
+        """Authenticate successfully and return a different valid manifest digest.
+
+        Returns:
+            A successful pull token or manifest response with the mismatched content digest.
+
+        Raises:
+            AssertionError: If digest rejection incorrectly proceeds to configuration retrieval.
+
+        """
         # Record authentication and manifest requests while forbidding blob inspection.
         requested_paths.append(request.url.path)
         if request.url.path == "/token":
@@ -124,11 +144,14 @@ async def test_metadata_rejects_mismatched_registry_digest(monkeypatch: pytest.M
         if request.url.path == f"/v2/longlink/dashboard/manifests/{digest}":
             assert request.headers["Authorization"] == "Bearer pull-token"
             return httpx2.Response(
-                200, json={"config": {"digest": "sha256:config"}}, headers={"Docker-Content-Digest": f"sha256:{'b' * 64}"}
+                200,
+                json={"config": {"digest": "sha256:config"}},
+                headers={"Docker-Content-Digest": f"sha256:{'b' * 64}"},
             )
 
         # Stop inspection before reading metadata from the wrong immutable image.
-        raise AssertionError("Mismatched registry digests must not fetch config blobs")
+        msg = "Mismatched registry digests must not fetch config blobs"
+        raise AssertionError(msg)
 
     mock_async_client(monkeypatch, respond)
 
@@ -145,7 +168,12 @@ async def test_metadata_follows_config_blob_redirects(monkeypatch: pytest.Monkey
 
     # Arrange
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Return a GHCR metadata sequence with a redirected config blob."""
+        """Return a GHCR metadata sequence with a redirected config blob.
+
+        Returns:
+            The requested authentication, manifest, redirect, or final configuration response.
+
+        """
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "pull-token"})
         if "/manifests/" in request.url.path:
@@ -179,7 +207,12 @@ async def test_registry_json_rejects_invalid_declared_response_sizes(headers: di
 
     # Arrange
     def respond(_request: httpx2.Request) -> httpx2.Response:
-        """Return bounded JSON with an invalid declared length."""
+        """Return bounded JSON with an invalid declared length.
+
+        Returns:
+            An empty JSON object with the configured invalid Content-Length header.
+
+        """
         return httpx2.Response(200, content=b"{}", headers=headers)
 
     # Act
@@ -198,14 +231,24 @@ async def test_registry_json_rejects_streamed_metadata_larger_than_limit() -> No
         """Yield metadata exceeding the configured in-memory boundary."""
 
         async def __aiter__(self) -> AsyncIterator[bytes]:
-            """Yield one oversized metadata chunk."""
+            """Yield one oversized metadata chunk.
+
+            Yields:
+                A single chunk one byte larger than the registry metadata limit.
+
+            """
             yield b"x" * (1024 * 1024 + 1)
 
         async def aclose(self) -> None:
             """Close the in-memory stream."""
 
     def respond(_request: httpx2.Request) -> httpx2.Response:
-        """Return oversized metadata without a declared length."""
+        """Return oversized metadata without a declared length.
+
+        Returns:
+            A successful response streaming oversized metadata without a Content-Length header.
+
+        """
         return httpx2.Response(200, stream=OversizedStream())
 
     # Act
@@ -265,7 +308,9 @@ async def test_registry_json_rejects_streamed_metadata_larger_than_limit() -> No
     ],
 )
 async def test_metadata_stops_when_registry_responses_are_invalid(
-    monkeypatch: pytest.MonkeyPatch, responses: list[httpx2.Response], expected_paths: list[str]
+    monkeypatch: pytest.MonkeyPatch,
+    responses: list[httpx2.Response],
+    expected_paths: list[str],
 ) -> None:
     """Reject missing metadata without requesting later registry resources after invalid responses."""
     # Arrange
@@ -273,7 +318,12 @@ async def test_metadata_stops_when_registry_responses_are_invalid(
     response_queue = responses.copy()
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Return the configured invalid registry response."""
+        """Return the configured invalid registry response.
+
+        Returns:
+            The next controlled invalid response in the request sequence.
+
+        """
         requested_paths.append(request.url.path)
         return response_queue.pop(0)
 
@@ -292,7 +342,12 @@ async def test_metadata_accepts_config_without_labels(monkeypatch: pytest.Monkey
 
     # Arrange
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Return a valid GHCR metadata sequence with unlabeled config data."""
+        """Return a valid GHCR metadata sequence with unlabeled config data.
+
+        Returns:
+            The requested pull token, manifest, or configuration with no LongLink labels.
+
+        """
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "pull-token"})
         if "/manifests/" in request.url.path:
@@ -335,7 +390,12 @@ async def test_metadata_rejects_malformed_config_metadata(monkeypatch: pytest.Mo
     requested_paths: list[str] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Return valid authentication and manifest resources before malformed config data."""
+        """Return valid authentication and manifest resources before malformed config data.
+
+        Returns:
+            The requested pull token or manifest, followed by the configured malformed image configuration.
+
+        """
         requested_paths.append(request.url.path)
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "pull-token"})
@@ -371,7 +431,8 @@ def test_missing_envs_returns_required_unconfigured_values(envs: dict[str, str],
     """Return required environment names whose supplied values are blank or absent."""
     # Arrange
     metadata = LongLinkMetadata(
-        image=Image("ghcr.io/longlink/dashboard:latest"), environments=[EnvironmentMetadata(name="API_KEY", required=True)]
+        image=Image("ghcr.io/longlink/dashboard:latest"),
+        environments=[EnvironmentMetadata(name="API_KEY", required=True)],
     )
 
     # Act
@@ -408,14 +469,20 @@ async def test_registry_allowlist_is_exact(registry: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "index_type", ["application/vnd.oci.image.index.v1+json", "application/vnd.docker.distribution.manifest.list.v2+json"]
+    "index_type",
+    ["application/vnd.oci.image.index.v1+json", "application/vnd.docker.distribution.manifest.list.v2+json"],
 )
 async def test_local_registry_selects_amd64_child_without_authentication(monkeypatch: pytest.MonkeyPatch, index_type: str) -> None:
     """Inspect the selected child, not an index or a different architecture's metadata."""
     paths: list[str] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Serve an index containing an arm64 entry before the intended amd64 manifest."""
+        """Serve an index containing an arm64 entry before the intended amd64 manifest.
+
+        Returns:
+            The multi-platform index, selected manifest, or linux/amd64 configuration requested by inspection.
+
+        """
         assert request.url.scheme == "http"
         assert request.url.host == "localhost"
         assert request.url.port == 15000
@@ -455,7 +522,8 @@ async def test_local_registry_selects_amd64_child_without_authentication(monkeyp
 
     # Multi-platform inspection returns metadata from the selected immutable architecture image.
     assert result == LongLinkMetadata(
-        image=Image("localhost:15000/sample@sha256:amd"), environments=[EnvironmentMetadata(name="NEW", required=True)]
+        image=Image("localhost:15000/sample@sha256:amd"),
+        environments=[EnvironmentMetadata(name="NEW", required=True)],
     )
 
     # The real request sequence must follow index, selected manifest, then config blob.
@@ -478,7 +546,12 @@ async def test_registry_rejects_arbitrary_blob_redirects(monkeypatch: pytest.Mon
     """Never follow redirects to arbitrary hosts, insecure transports, credentials, or ports."""
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Return only resources on the allowed origin and reject any unexpected request."""
+        """Return only resources on the allowed origin and reject any unexpected request.
+
+        Returns:
+            The controlled token, manifest, or blob redirect response on the allowed registry origin.
+
+        """
         assert request.url.host == "ghcr.io"
         if request.url.path == "/token":
             return httpx2.Response(200, json={"token": "public-pull"})
@@ -509,7 +582,12 @@ async def test_registry_rejects_indexes_without_supported_platform(monkeypatch: 
     requested_paths: list[str] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Record registry requests and return the unsupported image index."""
+        """Record registry requests and return the unsupported image index.
+
+        Returns:
+            A successful image-index response containing the configured unsupported children.
+
+        """
         requested_paths.append(request.url.path)
         return httpx2.Response(200, headers={"Docker-Content-Digest": "sha256:index"}, json={"manifests": children})
 

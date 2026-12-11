@@ -47,7 +47,19 @@ class Filesystem:
                     self._stack = stack.pop_all()
 
     async def _path(self, path: str) -> str:
-        """Validate object paths before fsspec adds the configured directory prefix."""
+        """Validate object paths before fsspec adds the configured directory prefix.
+
+        Returns
+        -------
+        str
+            Validated key relative to the configured filesystem root.
+
+        Raises
+        ------
+        ValueError
+            The resolved object path escapes the configured local storage root.
+
+        """
         # Local symlinks must not redirect operations outside the Solution root.
         key = relative_path(path)
         if isinstance(self.filesystem.fs, LocalFileSystem):
@@ -55,13 +67,26 @@ class Filesystem:
             candidate = anyio.Path(root / key)
             resolved = Path(await candidate.resolve())
             if not resolved.is_relative_to(root):
-                raise ValueError("Storage paths must be relative paths inside the Solution")
+                msg = "Storage paths must be relative paths inside the Solution"
+                raise ValueError(msg)
             return resolved.relative_to(root).as_posix()
         return key
 
     @asynccontextmanager
     async def open(self, path: str) -> AsyncGenerator[File]:
-        """Open before response headers and release readers on completion or cancellation."""
+        """Open before response headers and release readers on completion or cancellation.
+
+        Yields
+        ------
+        File
+            Async-readable file or S3 streaming body, kept open until context exit.
+
+        Raises
+        ------
+        MissingFileError
+            The backend reports that the requested object is missing.
+
+        """
         # Use s3fs's scoped client directly to own the HTTP streaming body's lifetime.
         key = await self._path(path)
         await self._connect()
@@ -103,7 +128,14 @@ class Filesystem:
             await self._async._pipe_file(key, content)
 
     async def exists(self, path: str) -> bool:
-        """Check for a file without confusing denied access with absence."""
+        """Check for a file without confusing denied access with absence.
+
+        Returns
+        -------
+        bool
+            Whether the path identifies a regular file; access errors still propagate.
+
+        """
         key = await self._path(path)
         await self._connect()
         try:

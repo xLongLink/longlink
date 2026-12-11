@@ -35,7 +35,19 @@ class Envs(BaseSettings):
 
     @model_validator(mode="after")
     def validate_production_settings(self) -> Self:
-        """Require the complete Platform runtime contract in production."""
+        """Require the complete Platform runtime contract in production.
+
+        Returns
+        -------
+        Self
+            Settings unchanged after environment-specific validation.
+
+        Raises
+        ------
+        ValueError
+            Production settings are missing or the database schema is not a valid PostgreSQL identifier.
+
+        """
         # Local environments supply their own SQLite and filesystem defaults.
         if self.ENV != "production":
             return self
@@ -63,10 +75,12 @@ class Envs(BaseSettings):
 
         # Report every missing production setting in one validation error.
         if missing_settings:
-            raise ValueError(f"Production settings are required: {', '.join(missing_settings)}")
+            msg = f"Production settings are required: {', '.join(missing_settings)}"
+            raise ValueError(msg)
 
         # PostgreSQL identifiers cannot be safely bound as query parameters.
         if not DATABASE_SCHEMA_PATTERN.fullmatch(self.DATABASE_SCHEMA or ""):
-            raise ValueError("DATABASE_SCHEMA must be a valid PostgreSQL identifier")
+            msg = "DATABASE_SCHEMA must be a valid PostgreSQL identifier"
+            raise ValueError(msg)
 
         return self

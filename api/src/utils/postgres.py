@@ -10,7 +10,12 @@ from sqlalchemy.sql.elements import quoted_name
 
 
 def _solution_role(organization: UUID, solution: UUID) -> str:
-    """Resolve the stable runtime role used for provisioning and deletion."""
+    """Resolve the stable runtime role used for provisioning and deletion.
+
+    Returns:
+        The deterministic PostgreSQL role name derived from the Organization and Solution UUIDs.
+
+    """
     return f"longlink_{organization.hex[:16]}_{solution.hex[:16]}"
 
 
@@ -58,6 +63,10 @@ class Postgres:
         """Open one managed SQLAlchemy connection for a database.
 
         The provisioning utility owns the engine lifecycle and disposes it after every operation.
+
+        Yields:
+            The open connection to the requested database, closed before engine disposal.
+
         """
         # Keep the optional CA file alive until the connection and engine have been released.
         with contextlib.ExitStack() as stack:
@@ -79,7 +88,12 @@ class Postgres:
                 await engine.dispose()
 
     async def usage(self, organization: UUID) -> int:
-        """Measure all schemas and indexes in one Organization database without modifying it."""
+        """Measure all schemas and indexes in one Organization database without modifying it.
+
+        Returns:
+            The database's schema and index usage in bytes.
+
+        """
         # Ask PostgreSQL for the current database's on-disk size through the managed connection.
         async with self.connection(organization.hex) as conn:
             result = await conn.execute(text("SELECT pg_database_size(current_database())"))
@@ -106,6 +120,10 @@ class Postgres:
         """Converge one solution schema and runtime role, rotating to the supplied password on every retry.
 
         Grant access only to the Solution schema, then return the runtime username.
+
+        Returns:
+            The provisioned runtime role's username.
+
         """
         # Derive the solution-scoped role while the cluster-owned password remains stable across retries.
         runtime_username = _solution_role(organization, solution)
@@ -139,7 +157,7 @@ class Postgres:
                 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA {schema} TO {role};
                 GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA {schema} TO {role};
                 ALTER ROLE {role} IN DATABASE {database} SET search_path = {schema};
-                """
+                """,
             )
 
         return runtime_username
@@ -166,7 +184,7 @@ class Postgres:
                     f"""
                     REVOKE ALL PRIVILEGES ON DATABASE {database} FROM {role};
                     ALTER ROLE {role} IN DATABASE {database} RESET search_path;
-                    """
+                    """,
                 )
             await conn.exec_driver_sql(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
 

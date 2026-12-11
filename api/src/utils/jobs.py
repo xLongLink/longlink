@@ -15,11 +15,24 @@ OPERATION_TIMEOUT_SECONDS = 180
 
 
 async def _finish_transition(transition: Callable[[AsyncSession, Operation], Awaitable[bool]], operation: Operation) -> bool:
-    """Finish one terminal transition before propagating worker cancellation."""
+    """Finish one terminal transition before propagating worker cancellation.
+
+    Returns:
+        Whether the protected terminal transition updated the leased operation.
+
+    Raises:
+        CancelledError: If the worker was cancelled, after terminal persistence finishes.
+
+    """
 
     # Run persistence independently so repeated cancellation cannot interrupt it.
     async def persist() -> bool:
-        """Persist one terminal transition in a fresh transaction."""
+        """Persist one terminal transition in a fresh transaction.
+
+        Returns:
+            Whether the transition updated the leased operation before commit.
+
+        """
         async with session_scope() as session:
             updated = await transition(session, operation)
             await session.commit()
@@ -46,10 +59,18 @@ async def _finish_transition(transition: Callable[[AsyncSession, Operation], Awa
 
 
 async def execute(operation: Operation) -> None:
-    """Execute one claimed operation and persist the outcome that releases its lock."""
+    """Execute one claimed operation and persist the outcome that releases its lock.
+
+    Raises:
+        ValueError: If the operation has no live claim. Unsupported kinds are recorded as operation failures.
+        RuntimeError: If the worker loses its lease before persisting the outcome.
+        CancelledError: If shutdown interrupts execution, after attempting to release the claim.
+
+    """
     # Claimed operations must carry a live worker lock.
     if operation.lease_expires_at is None or operation.lease_expires_at <= datetime.now(UTC):
-        raise ValueError("Operation must be claimed before execution")
+        msg = "Operation must be claimed before execution"
+        raise ValueError(msg)
 
     # Bound one complete handler execution under its worker lease.
     try:
@@ -64,7 +85,8 @@ async def execute(operation: Operation) -> None:
                 case OperationKind.organization_delete:
                     await organizations.delete(operation.target_id)
                 case _:
-                    raise ValueError(f"Unsupported operation kind: {operation.kind}")
+                    msg = f"Unsupported operation kind: {operation.kind}"
+                    raise ValueError(msg)
 
     # Graceful shutdown leaves interrupted work available for the next scheduler.
     except asyncio.CancelledError:
@@ -95,7 +117,8 @@ async def execute(operation: Operation) -> None:
 
     # Reject completion when the worker no longer owns its leased Operation.
     if not updated:
-        raise RuntimeError(f"Operation '{operation.id}' lock was lost")
+        msg = f"Operation '{operation.id}' lock was lost"
+        raise RuntimeError(msg)
 
 
 async def run_operation_scheduler() -> None:

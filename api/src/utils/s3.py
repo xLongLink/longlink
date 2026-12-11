@@ -15,7 +15,12 @@ if TYPE_CHECKING:
 
 
 def solution_prefix(solution: UUID) -> str:
-    """Resolve the private object prefix shared by authorization and lifecycle operations."""
+    """Resolve the private object prefix shared by authorization and lifecycle operations.
+
+    Returns:
+        The Solution's private object prefix with a trailing slash.
+
+    """
     return f"solutions/{solution.hex}/"
 
 
@@ -39,7 +44,12 @@ class S3:
 
     @asynccontextmanager
     async def client(self) -> AsyncGenerator["S3Client"]:
-        """Keep the CA file alive for the entire S3 transport lifetime."""
+        """Keep the CA file alive for the entire S3 transport lifetime.
+
+        Yields:
+            The S3 client while its transport and optional CA file remain open.
+
+        """
         # Private CA verification follows the same lifetime as the client session.
         with tls.certificate_file(self._certificate) if self._certificate is not None else nullcontext(None) as certificate:
             verify: bool | str = certificate if certificate is not None else True
@@ -60,7 +70,12 @@ class S3:
                 yield client
 
     async def usage(self, bucket: str) -> int:
-        """Measure current object bytes without including replicas or old versions."""
+        """Measure current object bytes without including replicas or old versions.
+
+        Returns:
+            The sum of current object sizes in bytes.
+
+        """
         # Sum current objects across every listing page.
         total = 0
         async with self.client() as client:
@@ -69,7 +84,12 @@ class S3:
         return total
 
     async def create_bucket(self, bucket: str) -> None:
-        """Create a deterministic Organization bucket and block public access."""
+        """Create a deterministic Organization bucket and block public access.
+
+        Raises:
+            ClientError: If bucket creation fails for a reason other than an already owned bucket.
+
+        """
         # A reconciler retry owns the same bucket name and must not treat that as a failure.
         async with self.client() as client:
             try:
@@ -92,7 +112,12 @@ class S3:
             )
 
     async def delete_prefix(self, bucket: str, prefix: str) -> None:
-        """Remove uploads and all object versions after runtime credentials are revoked."""
+        """Remove uploads and all object versions after runtime credentials are revoked.
+
+        Raises:
+            ClientError: If prefix cleanup fails for a reason other than an absent bucket.
+
+        """
         # Owner credentials retain cleanup access even when a Solution identity has disappeared.
         async with self.client() as client:
             try:
@@ -104,7 +129,12 @@ class S3:
                     raise
 
     async def delete(self, bucket: str) -> None:
-        """Remove every object and delete one bucket through a single client session."""
+        """Remove every object and delete one bucket through a single client session.
+
+        Raises:
+            ClientError: If cleanup or deletion fails for a reason other than an absent bucket.
+
+        """
         # Keep complete Organization cleanup in one transport lifetime after every account is revoked.
         async with self.client() as client:
             try:
@@ -118,12 +148,18 @@ class S3:
 
 
 async def _delete_prefix(client: "S3Client", bucket: str, prefix: str) -> None:
-    """Remove uploads and all object versions through an existing owner client."""
+    """Remove uploads and all object versions through an existing owner client.
+
+    Raises:
+        RuntimeError: If an upload or object-version listing omits identifiers, or an S3 delete batch reports errors.
+
+    """
     # Abort incomplete uploads before deleting object versions under the requested prefix.
     async for page in client.get_paginator("list_multipart_uploads").paginate(Bucket=bucket, Prefix=prefix):
         for upload in page.get("Uploads", []):
             if "Key" not in upload or "UploadId" not in upload:
-                raise RuntimeError("S3 returned an incomplete multipart upload")
+                msg = "S3 returned an incomplete multipart upload"
+                raise RuntimeError(msg)
             await client.abort_multipart_upload(Bucket=bucket, Key=upload["Key"], UploadId=upload["UploadId"])
 
     # Remove every version and delete marker, not just visible objects.
@@ -131,7 +167,8 @@ async def _delete_prefix(client: "S3Client", bucket: str, prefix: str) -> None:
         versions: list[ObjectIdentifierTypeDef] = []
         for item in chain(page.get("Versions", []), page.get("DeleteMarkers", [])):
             if "Key" not in item or "VersionId" not in item:
-                raise RuntimeError("S3 returned an incomplete object version")
+                msg = "S3 returned an incomplete object version"
+                raise RuntimeError(msg)
             versions.append({"Key": item["Key"], "VersionId": item["VersionId"]})
 
         # S3 accepts at most 1,000 identifiers and can report partial failures in successful responses.
@@ -139,4 +176,5 @@ async def _delete_prefix(client: "S3Client", bucket: str, prefix: str) -> None:
             response = await client.delete_objects(Bucket=bucket, Delete={"Objects": list(batch), "Quiet": True})
             errors = response.get("Errors", [])
             if errors:
-                raise RuntimeError(f"S3 failed to delete {len(errors)} objects")
+                msg = f"S3 failed to delete {len(errors)} objects"
+                raise RuntimeError(msg)

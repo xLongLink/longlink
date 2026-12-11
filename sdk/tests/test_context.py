@@ -9,7 +9,14 @@ IDENTITY_SECRET = "test-identity-secret-01234567890"
 
 
 def identity_headers(user: User, catalog: permissions.Catalog) -> dict[str, str]:
-    """Build one current Platform identity assertion for context tests."""
+    """Build one current Platform identity assertion for context tests.
+
+    Returns
+    -------
+    dict[str, str]
+        Signed identity header carrying the supplied user and write-role grants.
+
+    """
     # Use the shared token constructor used by the Platform gateway.
     return {"x-longlink-identity": identity.create_identity_token(user, IDENTITY_SECRET, catalog.access("write"))}
 
@@ -26,11 +33,25 @@ def test_data_resolves_request_services(monkeypatch: pytest.MonkeyPatch) -> None
 
     @app.get("/")
     async def get_context(value: context.Context) -> dict[str, str | bool]:
-        """Expose dependency values for the request-boundary test."""
+        """Expose dependency values for the request-boundary test.
+
+        Returns
+        -------
+        dict[str, str | bool]
+            User name and whether request storage matches application storage.
+
+        """
         return {"name": value.user.name if value.user is not None else "", "storage_matches": value.storage is app.state.longlink.storage}
 
     async def read_profile() -> tuple[str, str, str]:
-        """Read committed profile fields outside the request's identity map."""
+        """Read committed profile fields outside the request's identity map.
+
+        Returns
+        -------
+        tuple[str, str, str]
+            Persisted user name, email, and avatar.
+
+        """
         async with app.state.longlink.database.session() as session:
             persisted = await session.get(User, user_id)
             assert persisted is not None
@@ -47,11 +68,11 @@ def test_data_resolves_request_services(monkeypatch: pytest.MonkeyPatch) -> None
                 "email": "updated@example.com",
                 "avatar": "https://example.com/updated.png",
                 "updated_at": user.updated_at + timedelta(seconds=1),
-            }
+            },
         )
         refreshed = client.get("/", headers=identity_headers(updated, app.state.permission_catalog))
         conflicting = updated.model_copy(
-            update={"name": "Conflicting", "email": "conflicting@example.com", "avatar": "https://example.com/conflicting.png"}
+            update={"name": "Conflicting", "email": "conflicting@example.com", "avatar": "https://example.com/conflicting.png"},
         )
         same_version = client.get("/", headers=identity_headers(conflicting, app.state.permission_catalog))
         stale = client.get("/", headers=identity_headers(user, app.state.permission_catalog))
@@ -85,14 +106,29 @@ def test_data_closes_database_session_when_endpoint_fails(monkeypatch: pytest.Mo
 
     @app.get("/")
     async def fail(value: context.Context) -> None:
-        """Fail after the context dependency opens its session."""
+        """Fail after the context dependency opens its session.
+
+        Raises
+        ------
+        RuntimeError
+            The request deliberately fails after database session initialization.
+
+        """
         assert value.user is not None
         value.user.name = "Rolled back"
         await value.database.flush()
-        raise RuntimeError("endpoint failed")
+        msg = "endpoint failed"
+        raise RuntimeError(msg)
 
     async def persisted_name() -> str:
-        """Read the profile independently of the failed request session."""
+        """Read the profile independently of the failed request session.
+
+        Returns
+        -------
+        str
+            User name persisted before the failing request.
+
+        """
         async with app.state.longlink.database.session() as session:
             persisted = await session.get(User, user.id)
             assert persisted is not None

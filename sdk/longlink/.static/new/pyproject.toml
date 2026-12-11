@@ -25,20 +25,14 @@ dev = [
   "ruff",
 ]
 
-[tool.ruff.format]
-skip-magic-trailing-comma = true
-
 [tool.ruff.lint]
 preview = true
 select = ["ALL"]
 ignore = [
-    # Ruff format owns comma placement; use its compatible docstring conventions.
-    "missing-trailing-comma", "incorrect-blank-line-before-class", "multi-line-summary-second-line",
+    "incorrect-blank-line-before-class", "multi-line-summary-second-line",
     # Keep concise docstrings without module boilerplate or repeated type information.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
-    "docstring-missing-returns", "docstring-missing-yields", "docstring-missing-exception",
-    # Inline exception messages and explicit response schemas are project conventions.
-    "raw-string-in-exception", "f-string-in-exception", "raise-vanilla-args", "fast-api-redundant-response-model",
+    "raise-vanilla-args", "fast-api-redundant-response-model",
     # Prefer readable literals.
     "magic-value-comparison",
 ]

@@ -47,12 +47,26 @@ class Component(BaseModel):
 
     @model_validator(mode="after")
     def validate_provenance(self) -> Self:
-        """Require native references and explicit reasons for custom behavior."""
+        """Require native references and explicit reasons for custom behavior.
+
+        Returns
+        -------
+        Self
+            Component with validated provenance.
+
+        Raises
+        ------
+        ValueError
+            A custom justification or native upstream reference is missing.
+
+        """
         # Reject undocumented ownership instead of publishing misleading component guidance.
         if self.source == "custom" and not self.justification.strip():
-            raise ValueError(f"Custom component {self.name} needs a justification.")
+            msg = f"Custom component {self.name} needs a justification."
+            raise ValueError(msg)
         if self.source != "custom" and not self.reference.strip():
-            raise ValueError(f"Native component {self.name} needs an upstream reference.")
+            msg = f"Native component {self.name} needs an upstream reference."
+            raise ValueError(msg)
         return self
 
 
@@ -77,32 +91,67 @@ class Catalog(BaseModel):
 
     @model_validator(mode="after")
     def validate_references(self) -> Self:
-        """Require unambiguous components and complete catalog references."""
+        """Require unambiguous components and complete catalog references.
+
+        Returns
+        -------
+        Self
+            Catalog with unique names and resolved references.
+
+        Raises
+        ------
+        ValueError
+            Component names collide or a category or pattern reference is unknown.
+
+        """
         names = {component.name for component in self.components}
         if len({name.casefold() for name in names}) != len(self.components):
-            raise ValueError("Component names must be unique case-insensitively")
+            msg = "Component names must be unique case-insensitively"
+            raise ValueError(msg)
         for component in self.components:
             if component.category not in self.groups:
-                raise ValueError(f"Component {component.name} references unknown group: {component.category}")
+                msg = f"Component {component.name} references unknown group: {component.category}"
+                raise ValueError(msg)
         for pattern in self.patterns:
             for name in pattern.components:
                 if name not in names:
-                    raise ValueError(f"Pattern {pattern.name} references unknown component: {name}")
+                    msg = f"Pattern {pattern.name} references unknown component: {name}"
+                    raise ValueError(msg)
         return self
 
 
 def catalog() -> Catalog:
-    """Read and validate the packaged catalog shared with the website."""
+    """Read and validate the packaged catalog shared with the website.
+
+    Returns
+    -------
+    Catalog
+        Validated packaged API documentation.
+
+    Raises
+    ------
+    errors.Error
+        The catalog cannot be read or fails schema validation.
+
+    """
     # Validate generated documentation at the file boundary.
     try:
         source = (ROOT / ".static" / "jsx" / "components.json").read_text(encoding="utf-8")
         return Catalog.model_validate_json(source)
     except (OSError, ValidationError) as error:
-        raise errors.Error(f"Unable to load documentation catalog: {error}") from error
+        msg = f"Unable to load documentation catalog: {error}"
+        raise errors.Error(msg) from error
 
 
 def score(query: str, name: str, keywords: list[str], description: str) -> float:
-    """Rank a normalized query by explicit intent, with typo tolerance only for short lookups."""
+    """Rank a normalized query by explicit intent, with typo tolerance only for short lookups.
+
+    Returns
+    -------
+    float
+        Relevance score, with exact names and explicit phrases ranked above fuzzy matches.
+
+    """
     # Normalize CamelCase names and punctuation into searchable words.
     name = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name).casefold()
     names = [name, name.replace(" ", "")]
@@ -149,17 +198,37 @@ def score(query: str, name: str, keywords: list[str], description: str) -> float
 
 
 def parse_query(query: str) -> tuple[str, str]:
-    """Validate a CLI query and retain display text alongside normalized search terms."""
+    """Validate a CLI query and retain display text alongside normalized search terms.
+
+    Returns
+    -------
+    tuple[str, str]
+        Trimmed display query and normalized searchable terms.
+
+    Raises
+    ------
+    errors.Error
+        The query contains no searchable terms.
+
+    """
     # Require at least one searchable term before ranking.
     query = query.strip()
     normalized_query = " ".join(re.findall(r"\w+", query.casefold()))
     if not normalized_query:
-        raise errors.Error("Provide a non-empty query, or run `longlink docs` to browse groups.")
+        msg = "Provide a non-empty query, or run `longlink docs` to browse groups."
+        raise errors.Error(msg)
     return query, normalized_query
 
 
 def search(query: str, components: Sequence[Component]) -> list[Component]:
-    """Return the best documented API matches for a validated query."""
+    """Return the best documented API matches for a validated query.
+
+    Returns
+    -------
+    list[Component]
+        At most six relevant components ordered by score, then name.
+
+    """
     # Include callable names as explicit search signals for runtime collections.
     ranked = []
     for component in components:
@@ -212,11 +281,17 @@ def component_command(name: str, /) -> None:
     name
         Public component or runtime collection name.
 
+    Raises
+    ------
+    errors.Error
+        No component matches the supplied name.
+
     """
     # Resolve the public entry case-insensitively before rendering its contract.
     component = next((component for component in catalog().components if component.name.casefold() == name.strip().casefold()), None)
     if component is None:
-        raise errors.Error(f'Unknown component: {name}. Run `longlink docs search "{name}"` to find available APIs.')
+        msg = f'Unknown component: {name}. Run `longlink docs search "{name}"` to find available APIs.'
+        raise errors.Error(msg)
     print(f"{component.name} [{component.category}]")
     if component.introduction:
         print(component.introduction)
@@ -246,13 +321,19 @@ def group_command(name: str, /) -> None:
     name
         Category name, such as Form or Layouts.
 
+    Raises
+    ------
+    errors.Error
+        No category matches the supplied name.
+
     """
     # Keep the category lookup and existence check together at the CLI boundary.
     documentation = catalog()
     categories = sorted({component.category for component in documentation.components})
     category = next((category for category in categories if category.casefold() == name.strip().casefold()), None)
     if category is None:
-        raise errors.Error(f"Unknown group: {name}. Available groups: {', '.join(categories)}.")
+        msg = f"Unknown group: {name}. Available groups: {', '.join(categories)}."
+        raise errors.Error(msg)
     print(f"{category}\n{documentation.groups[category]}")
     render_matches([component for component in documentation.components if component.category == category])
 

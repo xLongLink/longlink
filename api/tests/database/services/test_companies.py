@@ -30,7 +30,7 @@ async def test_company_profiles_serialize_detached_without_loading_logos_or_refe
     )
     async with session_scope() as session:
         session.add_all(
-            [company, CompanyDB(uid="CHE987654321", name="Retained second company", slug="retained-second-company", locations=[])]
+            [company, CompanyDB(uid="CHE987654321", name="Retained second company", slug="retained-second-company", locations=[])],
         )
         await session.commit()
     statements: list[str] = []
@@ -67,7 +67,7 @@ async def test_company_profiles_serialize_detached_without_loading_logos_or_refe
     assert public.canton == "ZH"
     assert public.address == "Bahnhofstrasse 1, 8001 Zürich"
     assert [location.model_dump(exclude_none=True) for location in public.locations] == [
-        {"kind": "office", "address": "Bundesplatz 1, 3011 Bern"}
+        {"kind": "office", "address": "Bundesplatz 1, 3011 Bern"},
     ]
     assert payload["slug"] == company.slug
     assert payload["logo"] == "/api/v1/companies/retained-company-123/logo"

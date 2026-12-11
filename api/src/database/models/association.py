@@ -23,7 +23,7 @@ class UserOrganization(AuditTable, table=True):
 
     # State
     role: OrganizationRoles = Field(
-        sa_column=Column(Enum(OrganizationRoles, name="organization_role_enum", native_enum=False), nullable=False)
+        sa_column=Column(Enum(OrganizationRoles, name="organization_role_enum", native_enum=False), nullable=False),
     )
 
     # Relationships
