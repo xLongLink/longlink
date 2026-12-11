@@ -76,6 +76,25 @@ def test_identity_token_data_rejects_empty_identity_secret() -> None:
         identity.identity_token_data("token", "")
 
 
+def test_identity_token_data_uses_subject_and_normalizes_profile_timestamp() -> None:
+    """Keep the signed subject authoritative and profile timestamps comparable."""
+    # Arrange
+    token = mint_identity_token(
+        claims={
+            "profile": {"id": str(UUID(int=2)), "name": "Test User", "email": "test@example.com", "updated_at": "2026-10-18T03:00:00+03:00"}
+        }
+    )
+
+    # Act
+    user, _ = identity.identity_token_data(token, IDENTITY_SECRET)
+
+    # Assert
+    assert user is not None
+    assert user.id == UUID(int=1)
+    assert user.updated_at == datetime(2026, 10, 18, tzinfo=UTC)
+    assert user.updated_at.tzinfo is UTC
+
+
 INVALID_SIGNED_TOKENS = [
     pytest.param(IDENTITY_SECRET, {"access": None}, jwt.InvalidTokenError, id="null-access"),
     pytest.param(IDENTITY_SECRET, {"access": {"catalog": "invalid", "endpoints": []}}, jwt.InvalidTokenError, id="invalid-access"),
@@ -83,6 +102,7 @@ INVALID_SIGNED_TOKENS = [
     pytest.param(IDENTITY_SECRET, {"aud": "other-audience"}, jwt.InvalidAudienceError, id="wrong-audience"),
     pytest.param("other-identity-secret-01234567890", {}, jwt.InvalidSignatureError, id="wrong-secret"),
     pytest.param(IDENTITY_SECRET, {"profile": None}, jwt.InvalidTokenError, id="invalid-profile"),
+    pytest.param(IDENTITY_SECRET, {"sub": "anonymous"}, jwt.InvalidTokenError, id="anonymous-with-profile"),
     pytest.param(
         IDENTITY_SECRET, {"profile": {"name": "User", "email": "user@example.com"}}, jwt.InvalidTokenError, id="missing-profile-timestamp"
     ),

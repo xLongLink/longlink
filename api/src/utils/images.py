@@ -60,24 +60,22 @@ async def registry_json(
         if not response.is_success:
             return None
 
-        # Reject declared oversized or malformed response lengths before consuming the body.
-        content_length = response.headers.get("Content-Length")
-        if content_length is not None and (not content_length.isdecimal() or int(content_length) > 1024 * 1024):
+        payload = await _payload(response)
+        return None if payload is None else (payload, response.headers)
+
+
+async def _payload(response: httpx2.Response) -> object:
+    """Decode registry JSON within the declared and streamed metadata size limit."""
+    content_length = response.headers.get("Content-Length")
+    if content_length is not None and (not content_length.isdecimal() or int(content_length) > 1024 * 1024):
+        return None
+    content = bytearray()
+    async for chunk in response.aiter_bytes():
+        content.extend(chunk)
+        if len(content) > 1024 * 1024:
             return None
 
-        # Stop reading once streamed response data exceeds the metadata boundary.
-        content = bytearray()
-        async for chunk in response.aiter_bytes():
-            content.extend(chunk)
-            if len(content) > 1024 * 1024:
-                return None
-
-        # Return decoded metadata only when the registry supplied a non-null JSON value.
-        payload = json.loads(content)
-        if payload is None:
-            return None
-
-        return payload, response.headers
+    return json.loads(content)
 
 
 async def required_metadata(image: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata:
@@ -108,52 +106,17 @@ async def inspect(client: httpx2.AsyncClient, image: Image, connection: Registry
     if connection is not None and connection.host != image.registry:
         raise HTTPException(status_code=403, detail="Registry connection does not match the image host")
 
-    # GHCR exchanges anonymous or explicit credentials for a repository-scoped pull token.
-    is_ghcr = base == GHCR_ORIGIN
-
-    headers = {"Accept": MANIFEST_ACCEPT}
-    if is_ghcr:
-        token_result = await registry_json(
-            client,
-            f"{GHCR_ORIGIN}/token",
-            params={"service": "ghcr.io", "scope": f"repository:{image.repository}:pull"},
-            auth=httpx2.BasicAuth(connection.username, connection.credential) if connection is not None else None,
-        )
-
-        # Validate the registry token response before constructing pull headers.
-        if token_result is None:
-            return None
-        token_payload, _ = token_result
-        if not isinstance(token_payload, dict):
-            return None
-        token = token_payload.get("token")
-
-        # Only non-empty bearer credentials may authenticate the registry pull.
-        if not isinstance(token, str) or not token:
-            return None
-        headers["Authorization"] = f"Bearer {token}"
+    headers = await _headers(client, image, connection)
+    if headers is None:
+        return None
 
     # At most one index and one child manifest may be traversed.
     reference = image.tag_or_digest
     for depth in range(2):
-        manifest_result = await registry_json(client, f"{base}/v2/{image.repository}/manifests/{reference}", headers=headers)
+        manifest_result = await _manifest(client, f"{base}/v2/{image.repository}", reference, headers)
         if manifest_result is None:
             return None
-        manifest, manifest_headers = manifest_result
-
-        # Reject non-object manifests before interpreting their descriptors.
-        if not isinstance(manifest, dict):
-            return None
-
-        digest = manifest_headers.get("Docker-Content-Digest")
-        if digest is None:
-            digest = reference
-
-        # Immutable metadata must identify a syntactically valid content digest.
-        if not IMAGE_DIGEST_PATTERN.fullmatch(digest):
-            return None
-        if IMAGE_DIGEST_PATTERN.fullmatch(reference) and digest != reference:
-            return None
+        manifest, digest = manifest_result
 
         children = manifest.get("manifests")
 
@@ -179,50 +142,89 @@ async def inspect(client: httpx2.AsyncClient, image: Image, connection: Registry
                 return None
             continue
 
-        # A concrete image manifest must identify its configuration blob.
-        manifest_config = manifest.get("config")
-        if not isinstance(manifest_config, dict):
-            return None
-
-        config_digest = manifest_config.get("digest")
-        if not isinstance(config_digest, str) or not IMAGE_DIGEST_PATTERN.fullmatch(config_digest):
-            return None
-
-        # Fetch only the validated configuration digest from the selected manifest.
-        config_result = await registry_json(
-            client, f"{base}/v2/{image.repository}/blobs/{config_digest}", headers=headers, ghcr_blob=is_ghcr
-        )
-        if config_result is None:
-            return None
-        config_blob, _ = config_result
-
-        # Validate config shape and runtime platform before interpreting image labels.
-        if not isinstance(config_blob, dict):
-            return None
-        if config_blob.get("os", "linux") != "linux" or config_blob.get("architecture", "amd64") != "amd64":
-            return None
-
-        # LongLink metadata is carried in the image's config labels.
-        image_config = config_blob.get("config")
-        if not isinstance(image_config, dict):
-            return None
-
-        raw_labels = image_config.get("Labels")
-        labels: dict[str, str] = {} if raw_labels is None else LABELS_ADAPTER.validate_python(raw_labels)
-
-        # Prefer the domain-namespaced label while supporting previously built images.
-        environments = labels.get("dev.longlink.environments", labels.get("longlink.environments"))
-        permissions = labels.get("dev.longlink.permissions")
-
-        # Validate the complete image metadata before returning it to release workflows.
-        return LongLinkMetadata(
-            image=Image(f"{image.registry}/{image.repository}@{digest}"),
-            banner=labels.get("dev.longlink.banner"),
-            version=labels.get("org.opencontainers.image.version", "").strip() or None,
-            description=labels.get("org.opencontainers.image.description"),
-            environments=pydantic_core.from_json(environments) if environments is not None else [],
-            permissions=pydantic_core.from_json(permissions) if permissions is not None else None,
-        )
+        resolved_image = Image(f"{image.registry}/{image.repository}@{digest}")
+        return await _metadata(client, resolved_image, f"{base}/v2/{image.repository}", manifest, headers)
 
     # Keep an explicit fallback for the bounded traversal's return contract.
     return None
+
+
+async def _headers(client: httpx2.AsyncClient, image: Image, connection: RegistryConnection | None) -> dict[str, str] | None:
+    """Exchange GHCR credentials for repository-scoped manifest pull headers."""
+    headers = {"Accept": MANIFEST_ACCEPT}
+    if image.registry != "ghcr.io":
+        return headers
+    result = await registry_json(
+        client,
+        f"{GHCR_ORIGIN}/token",
+        params={"service": "ghcr.io", "scope": f"repository:{image.repository}:pull"},
+        auth=httpx2.BasicAuth(connection.username, connection.credential) if connection is not None else None,
+    )
+    if result is None:
+        return None
+    payload, _ = result
+    if not isinstance(payload, dict):
+        return None
+    token = payload.get("token")
+    if not isinstance(token, str) or not token:
+        return None
+    headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
+async def _manifest(
+    client: httpx2.AsyncClient, repository: str, reference: str, headers: Mapping[str, str]
+) -> tuple[dict[str, object], str] | None:
+    """Fetch an object manifest bound to its immutable content digest."""
+    result = await registry_json(client, f"{repository}/manifests/{reference}", headers=headers)
+    if result is None:
+        return None
+    manifest, response_headers = result
+    if not isinstance(manifest, dict):
+        return None
+    digest = response_headers.get("Docker-Content-Digest")
+    if digest is None:
+        digest = reference
+    if not IMAGE_DIGEST_PATTERN.fullmatch(digest):
+        return None
+    if IMAGE_DIGEST_PATTERN.fullmatch(reference) and digest != reference:
+        return None
+    return manifest, digest
+
+
+async def _metadata(
+    client: httpx2.AsyncClient, image: Image, repository: str, manifest: dict[str, object], headers: Mapping[str, str]
+) -> LongLinkMetadata | None:
+    """Validate image configuration and decode its LongLink labels."""
+    manifest_config = manifest.get("config")
+    if not isinstance(manifest_config, dict):
+        return None
+    config_digest = manifest_config.get("digest")
+    if not isinstance(config_digest, str) or not IMAGE_DIGEST_PATTERN.fullmatch(config_digest):
+        return None
+    result = await registry_json(client, f"{repository}/blobs/{config_digest}", headers=headers, ghcr_blob=image.registry == "ghcr.io")
+    if result is None:
+        return None
+    config_blob, _ = result
+    if (
+        not isinstance(config_blob, dict)
+        or config_blob.get("os", "linux") != "linux"
+        or config_blob.get("architecture", "amd64") != "amd64"
+    ):
+        return None
+    image_config = config_blob.get("config")
+    if not isinstance(image_config, dict):
+        return None
+
+    raw_labels = image_config.get("Labels")
+    labels: dict[str, str] = {} if raw_labels is None else LABELS_ADAPTER.validate_python(raw_labels)
+    environments = labels.get("dev.longlink.environments", labels.get("longlink.environments"))
+    permissions = labels.get("dev.longlink.permissions")
+    return LongLinkMetadata(
+        image=image,
+        banner=labels.get("dev.longlink.banner"),
+        version=labels.get("org.opencontainers.image.version", "").strip() or None,
+        description=labels.get("org.opencontainers.image.description"),
+        environments=pydantic_core.from_json(environments) if environments is not None else [],
+        permissions=pydantic_core.from_json(permissions) if permissions is not None else None,
+    )

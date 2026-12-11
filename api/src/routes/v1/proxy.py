@@ -30,7 +30,7 @@ PROXY_RESPONSE_TIMEOUT_SECONDS = 30
 async def runtime_scope() -> AsyncGenerator[AsyncExitStack]:
     """Keep runtime activity alive until FastAPI finishes sending the response."""
     async with AsyncExitStack() as stack:
-        yield stack  # noqa: ASYNC119
+        yield stack  # ruff: ignore[yield-in-context-manager-in-async-generator]
 
 
 @router.api_route("/solutions/{solution_id}/proxy", methods=sorted(METHODS), include_in_schema=False)
@@ -86,50 +86,48 @@ async def forward(
 
     # Proxy authenticated API requests through the trusted HTTPS compute gateway boundary.
     try:
-        async with asyncio.timeout(PROXY_REQUEST_TIMEOUT_SECONDS):
-            # Close partial acquisitions immediately if request submission fails or is cancelled.
-            async with AsyncExitStack() as acquisition:
-                tls = ssl.create_default_context(cadata=registry.gateway_certificate)
-                client = httpx2.AsyncClient(follow_redirects=False, trust_env=False, timeout=300.0, verify=tls)
-                acquisition.push_async_callback(client.aclose)
+        async with asyncio.timeout(PROXY_REQUEST_TIMEOUT_SECONDS), AsyncExitStack() as acquisition:
+            tls = ssl.create_default_context(cadata=registry.gateway_certificate)
+            client = httpx2.AsyncClient(follow_redirects=False, trust_env=False, timeout=300.0, verify=tls)
+            acquisition.push_async_callback(client.aclose)
 
-                # Sign platform identity while keeping Knative's Host independent of the verified TLS hostname.
-                headers = {
-                    "host": namespace.solution_hostname(solution.organization_id, solution.id),
-                    "x-longlink-identity": identity.create_identity_token(profile, identity_secret, access),
-                }
+            # Sign platform identity while keeping Knative's Host independent of the verified TLS hostname.
+            headers = {
+                "host": namespace.solution_hostname(solution.organization_id, solution.id),
+                "x-longlink-identity": identity.create_identity_token(profile, identity_secret, access),
+            }
 
-                # Preserve body encoding without forwarding arbitrary browser headers.
-                content_type = request.headers.get("content-type")
-                if content_type is not None:
-                    headers["content-type"] = content_type
+            # Preserve body encoding without forwarding arbitrary browser headers.
+            content_type = request.headers.get("content-type")
+            if content_type is not None:
+                headers["content-type"] = content_type
 
-                # Keep negotiated sessions intact without forwarding bearer tokens or browser credentials.
-                if is_mcp:
-                    # MCP forwards an explicit allowlist, never arbitrary browser credentials.
-                    for name in ("accept", "mcp-session-id", "mcp-protocol-version", "mcp-method", "mcp-name", "last-event-id"):
-                        value = request.headers.get(name)
+            # Keep negotiated sessions intact without forwarding bearer tokens or browser credentials.
+            if is_mcp:
+                # MCP forwards an explicit allowlist, never arbitrary browser credentials.
+                for name in ("accept", "mcp-session-id", "mcp-protocol-version", "mcp-method", "mcp-name", "last-event-id"):
+                    value = request.headers.get(name)
 
-                        # Missing optional negotiation headers remain absent upstream.
-                        if value is not None:
-                            headers[name] = value
+                    # Missing optional negotiation headers remain absent upstream.
+                    if value is not None:
+                        headers[name] = value
 
-                # Quote the decoded path so filename characters cannot become URL delimiters.
-                suffix = quote(path, safe="/").encode("ascii")
+            # Quote the decoded path so filename characters cannot become URL delimiters.
+            suffix = quote(path, safe="/").encode("ascii")
 
-                # Preserve raw query bytes while keeping the trusted gateway authority fixed.
-                query = request.scope.get("query_string", b"")
-                target = b"/" + suffix + (b"?" + query if query else b"")
-                url = httpx2.URL(registry.gateway_url).copy_with(raw_path=target)
+            # Preserve raw query bytes while keeping the trusted gateway authority fixed.
+            query = request.scope.get("query_string", b"")
+            target = b"/" + suffix + (b"?" + query if query else b"")
+            url = httpx2.URL(registry.gateway_url).copy_with(raw_path=target)
 
-                # Build the upstream request with the original method and encoded request target.
-                upstream_request = client.build_request(request.method, url, content=request.stream(), headers=headers)
-                upstream = await client.send(upstream_request, stream=True)
-                acquisition.push_async_callback(upstream.aclose)
+            # Build the upstream request with the original method and encoded request target.
+            upstream_request = client.build_request(request.method, url, content=request.stream(), headers=headers)
+            upstream = await client.send(upstream_request, stream=True)
+            acquisition.push_async_callback(upstream.aclose)
 
-                # Keep acquired resources open until the streamed response finishes.
-                resources = acquisition.pop_all()
-                runtime.push_async_callback(resources.aclose)
+            # Keep acquired resources open until the streamed response finishes.
+            resources = acquisition.pop_all()
+            runtime.push_async_callback(resources.aclose)
 
     # Keep transport failures behind stable browser-facing errors.
     except TimeoutError as exc:
@@ -217,6 +215,6 @@ async def forward(
         # The request-scoped exit stack owns upstream resources through completion or disconnect.
         async with asyncio.timeout(PROXY_RESPONSE_TIMEOUT_SECONDS):
             async for chunk in upstream.aiter_bytes():
-                yield chunk  # noqa: ASYNC119
+                yield chunk  # ruff: ignore[yield-in-context-manager-in-async-generator]
 
     return StreamingResponse(response_content(), status_code=upstream.status_code, headers=response_headers)

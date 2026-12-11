@@ -13,6 +13,8 @@ from src.database.models.organizations import Organization
 
 async def save_card(organization: Organization, hosted: stripe.checkout.Session, connection: stripe.StripeClient) -> None:
     """Save the verified invoice payment method directly on its Organization."""
+    if organization.stripe_customer_id is None:
+        return
     # A delayed or unrelated Checkout cannot replace this Organization's default card.
     if (
         hosted.id != organization.stripe_checkout_id
@@ -20,7 +22,6 @@ async def save_card(organization: Organization, hosted: stripe.checkout.Session,
         or hosted.mode != "setup"
         or hosted.status != "complete"
         or not isinstance(hosted.setup_intent, str)
-        or organization.stripe_customer_id is None
     ):
         return
 

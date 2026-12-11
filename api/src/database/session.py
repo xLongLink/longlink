@@ -82,7 +82,7 @@ async def session_dependency() -> AsyncGenerator[AsyncSession, None]:
 
     # Open one session for the caller's scoped work.
     async with session_factory() as session:
-        yield session  # noqa: ASYNC119
+        yield session  # ruff: ignore[yield-in-context-manager-in-async-generator]
 
 
 session_scope = contextlib.asynccontextmanager(session_dependency)

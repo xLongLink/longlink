@@ -82,7 +82,7 @@ async def _stop_migrations(api: Api, namespace: str, solution_id: UUID, resume_j
         # Controller acknowledgement precedes checking for remaining migration Pods.
         await job.patch({"spec": {"suspend": True}})
         await _wait_for_job_condition(job, {"Suspended"})
-        while await _has_active_pods(api, namespace, {"job-name": job.name}):  # noqa: ASYNC110 - Poll external Kubernetes state.
+        while await _has_active_pods(api, namespace, {"job-name": job.name}):  # ruff: ignore[async-busy-wait] - Poll external Kubernetes state.
             # Suspension is safe only after every migration Pod has stopped.
             await asyncio.sleep(5)
 

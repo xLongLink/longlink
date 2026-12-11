@@ -205,52 +205,55 @@ async def wait_ready(api: "Api", organization_id: UUID) -> None:
             conditions = status.get("conditions", [])
 
             # False hibernation conditions still mean shutdown; after removal, verify live Pod state too.
-            if (
+            if not (
                 cluster.metadata.get("deletionTimestamp") is None
                 and status.get("readyInstances") == cluster.spec["instances"]
                 and any(condition.get("type") == "Ready" and condition.get("status") == "True" for condition in conditions)
                 and not any(condition.get("type") == "cnpg.io/hibernation" for condition in conditions)
             ):
-                # Controller conditions must be confirmed by ready instance Pods.
-                ready_pods = 0
-                async for candidate in Pod.list(
-                    api=api, namespace=database_namespace, label_selector={"cnpg.io/cluster": "database", "cnpg.io/podRole": "instance"}
-                ):
-                    pod = cast("Pod", candidate)
+                await asyncio.sleep(1)
+                continue
 
-                    # Require a live, non-terminating instance Pod.
-                    pod_status = pod.raw.get("status", {})
-                    if (
-                        pod.metadata.get("deletionTimestamp") is not None
-                        or pod_status.get("phase") != "Running"
-                        # Pod readiness must be explicitly acknowledged.
-                        or not any(
-                            condition.get("type") == "Ready" and condition.get("status") == "True"
-                            for condition in pod_status.get("conditions", [])
-                        )
+            # Controller conditions must be confirmed by ready instance Pods.
+            ready_pods = 0
+            async for candidate in Pod.list(
+                api=api, namespace=database_namespace, label_selector={"cnpg.io/cluster": "database", "cnpg.io/podRole": "instance"}
+            ):
+                pod = cast("Pod", candidate)
+
+                # Require a live, non-terminating instance Pod.
+                pod_status = pod.raw.get("status", {})
+                if (
+                    pod.metadata.get("deletionTimestamp") is not None
+                    or pod_status.get("phase") != "Running"
+                    # Pod readiness must be explicitly acknowledged.
+                    or not any(
+                        condition.get("type") == "Ready" and condition.get("status") == "True"
+                        for condition in pod_status.get("conditions", [])
+                    )
+                ):
+                    break
+
+                # An old ready Pod cannot acknowledge a just-updated database allocation.
+                desired_resources = cluster.spec.get("resources", {})
+                if desired_resources:
+                    postgres_container = next(
+                        (container for container in pod.spec.get("containers", []) if container.get("name") == "postgres"), None
+                    )
+                    if postgres_container is None:
+                        break
+                    actual_resources = postgres_container.get("resources", {})
+                    if any(
+                        utils.quantity(actual_resources.get(section, {}).get(resource, "0")) != utils.quantity(capacity)
+                        for section, allocations in desired_resources.items()
+                        for resource, capacity in allocations.items()
                     ):
                         break
-
-                    # An old ready Pod cannot acknowledge a just-updated database allocation.
-                    desired_resources = cluster.spec.get("resources", {})
-                    if desired_resources:
-                        postgres_container = next(
-                            (container for container in pod.spec.get("containers", []) if container.get("name") == "postgres"), None
-                        )
-                        if postgres_container is None:
-                            break
-                        actual_resources = postgres_container.get("resources", {})
-                        if any(
-                            utils.quantity(actual_resources.get(section, {}).get(resource, "0")) != utils.quantity(capacity)
-                            for section, allocations in desired_resources.items()
-                            for resource, capacity in allocations.items()
-                        ):
-                            break
-                    ready_pods += 1
-                else:
-                    # Every configured PostgreSQL instance must be ready.
-                    if ready_pods == cluster.spec["instances"]:
-                        return
+                ready_pods += 1
+            else:
+                # Every configured PostgreSQL instance must be ready.
+                if ready_pods == cluster.spec["instances"]:
+                    return
             await asyncio.sleep(1)
 
 

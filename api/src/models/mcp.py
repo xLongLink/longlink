@@ -20,15 +20,13 @@ class ClientMetadata(BaseModel):
         # Permit HTTPS and local HTTP clients, but never credentials, fragments, or control characters.
         for value in values:
             parsed = HttpUrl(value)
+            if parsed.scheme != "https" and (parsed.scheme != "http" or parsed.host not in {"localhost", "127.0.0.1", "[::1]"}):
+                raise ValueError("Callbacks must use HTTPS (or loopback HTTP) without credentials or fragments")
             if (
                 len(value) > 2048
                 or any(character.isspace() or ord(character) < 32 for character in value)
                 or "\\" in value
-                or parsed.username is not None
-                # Registered callbacks cannot carry credentials or fragments.
-                or parsed.password is not None
-                or parsed.fragment is not None
-                or (parsed.scheme != "https" and not (parsed.scheme == "http" and parsed.host in {"localhost", "127.0.0.1", "[::1]"}))
+                or any(part is not None for part in (parsed.username, parsed.password, parsed.fragment))
             ):
                 raise ValueError("Callbacks must use HTTPS (or loopback HTTP) without credentials or fragments")
         return values

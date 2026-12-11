@@ -49,7 +49,7 @@ async def authuser(
 
     # Keep the current user available to database audit hooks for the whole route lifecycle.
     with audit.actor(user.id):
-        yield user  # noqa: ASYNC119
+        yield user  # ruff: ignore[yield-in-context-manager-in-async-generator]
 
 
 CurrentUser = Annotated[User, Depends(authuser)]

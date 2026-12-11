@@ -84,7 +84,7 @@ def test_solution_template_constrains_workloads() -> None:
 
         assert requests["ephemeral-storage"] == "256Mi"
         assert limits["ephemeral-storage"] == "512Mi"
-        assert container["volumeMounts"] == [{"name": "tmp", "mountPath": "/tmp"}]  # noqa: S108
+        assert container["volumeMounts"] == [{"name": "tmp", "mountPath": "/tmp"}]  # ruff: ignore[hardcoded-temp-file]
         assert pod_spec["volumes"] == [{"name": "tmp", "emptyDir": {"sizeLimit": "256Mi"}}]
 
         # Only the runtime is probed; database outages must not trigger liveness restarts.

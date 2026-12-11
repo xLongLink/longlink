@@ -64,12 +64,10 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
         if isinstance(context, dict):
             selected_context = cast("dict[str, object]", context)
             break
+    if selected_context is None:
+        raise ValueError("Kubernetes kubeconfig current-context must reference a configured cluster and user")
     if (
-        not cluster_names
-        or not user_names
-        # The chosen context must provide scalar cluster and user references.
-        or selected_context is None
-        or not isinstance(selected_context.get("cluster"), str)
+        not isinstance(selected_context.get("cluster"), str)
         or not isinstance(selected_context.get("user"), str)
         or selected_context.get("cluster") not in cluster_names
         or selected_context.get("user") not in user_names
@@ -108,12 +106,8 @@ class ComputeRegistryCreate(BaseModel):
         url = HttpUrl(value)
         if (
             url.scheme != "https"
-            or url.username is not None
-            or url.password is not None
             or url.path not in {None, "/"}
-            or url.query is not None
-            # Persist only an origin; resource paths and fragments have no routing meaning.
-            or url.fragment is not None
+            or any(part is not None for part in (url.username, url.password, url.query, url.fragment))
         ):
             raise ValueError("Endpoint must be an HTTPS origin without credentials, path, query, or fragment")
         return f"https://{url.host}:{url.port}"

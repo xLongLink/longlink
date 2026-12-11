@@ -182,9 +182,10 @@ async def exchange(session: AsyncSession, payload: mcp.TokenExchange) -> dict[st
 
     # Keep the proof lookup and complete binding validation together before consuming the code.
     proof = await session.get(MCPCode, digest(payload.code))
+    if proof is None:
+        raise OAuthError("invalid_grant", "Invalid or expired authorization code")
     if (
-        proof is None
-        or proof.expires_at <= datetime.now(UTC)
+        proof.expires_at <= datetime.now(UTC)
         or proof.client_id != payload.client_id
         or proof.resource != payload.resource
         or proof.redirect_uri != payload.redirect_uri

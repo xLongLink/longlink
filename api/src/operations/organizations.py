@@ -10,7 +10,7 @@ from src.kubernetes import databases as database_resources
 from src.operations import invoices, databases, registries
 from src.models.statuses import Status
 from src.database.session import session_scope
-from src.models.operations import OperationKind
+from src.models.operations import OperationKind, OperationStatus
 from src.kubernetes.storage import Storage
 from src.models.organizations import OrganizationUsageUpdate
 from src.database.models.solutions import Solution
@@ -27,10 +27,8 @@ async def reconcile(operation: Operation) -> None:
             claimed is None
             or claimed.kind != OperationKind.organization_create
             or claimed.target_id != operation.target_id
-            or claimed.finished_at is not None
+            or claimed.status != OperationStatus.active
             or claimed.lease_expires_at != operation.lease_expires_at
-            or claimed.lease_expires_at is None
-            or claimed.lease_expires_at <= datetime.now(UTC)
         ):
             raise RuntimeError("Operation lease was lost")
         allocation = OrganizationUsageUpdate.model_validate(claimed.allocation) if claimed.allocation is not None else None
@@ -76,16 +74,9 @@ async def reconcile(operation: Operation) -> None:
         async with session_scope() as session:
             current = await src.database.services.organizations.lock_row(session, organization.id)
             claimed = await session.get(Operation, operation.id, populate_existing=True, with_for_update=True)
-            if (
-                current is None
-                or current.deleted_at is not None
-                or not await lease.owned(session)
-                or claimed is None
-                or claimed.finished_at is not None
-                or claimed.lease_expires_at != operation.lease_expires_at
-                or claimed.lease_expires_at is None
-                or claimed.lease_expires_at <= datetime.now(UTC)
-            ):
+            if current is None or current.deleted_at is not None or not await lease.owned(session):
+                raise RuntimeError("Operation lease was lost")
+            if claimed is None or claimed.status != OperationStatus.active or claimed.lease_expires_at != operation.lease_expires_at:
                 raise RuntimeError("Operation lease was lost")
 
             # A different allocation request supersedes these provider results without lending its payload.

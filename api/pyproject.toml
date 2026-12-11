@@ -91,11 +91,11 @@ ignore = [
     # Namespace packages, router assembly, and async contracts are intentional.
     "implicit-namespace-package", "unused-async", "non-empty-init-module", "no-self-use",
     # Prefer readable literals and cohesive functions over metric-driven extractions.
-    "magic-value-comparison", "complex-structure", "too-many-return-statements", "too-many-branches", "too-many-arguments",
-    "too-many-locals", "too-many-statements", "too-many-boolean-expressions", "too-many-positional-arguments", "too-many-nested-blocks",
+    "magic-value-comparison", "complex-structure", "too-many-branches", "too-many-arguments",
+    "too-many-locals", "too-many-statements", "too-many-positional-arguments",
     "too-many-statements-in-try-clause",
-    # Keep named lifecycle resources and existing suppression syntax.
-    "unnecessary-assign-before-yield", "noqa-comments",
+    # Keep named lifecycle resources.
+    "unnecessary-assign-before-yield",
 ]
 
 [tool.ruff.lint.per-file-ignores]
