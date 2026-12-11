@@ -6,7 +6,7 @@ from uuid import uuid4
 from typing import cast
 from contextlib import asynccontextmanager
 from kr8s.asyncio import Api
-from unittest.mock import Mock
+from unittest.mock import Mock, AsyncMock
 from src.kubernetes import client as kubernetes_client
 from src.kubernetes import databases
 from collections.abc import AsyncGenerator
@@ -25,15 +25,7 @@ def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pyte
         "users": [{"name": "test", "user": {"token": credential}}],
     }
 
-    async def version(_api: Api) -> dict[str, str]:
-        """Replace only the external Kubernetes version endpoint.
-
-        Returns:
-            A fixed Kubernetes version discovery payload.
-
-        """
-        return {"gitVersion": "v1.35.0"}
-
+    version = AsyncMock(return_value={"gitVersion": "v1.35.0"})
     monkeypatch.setattr(Api, "async_version", version)
     transport = Mock(side_effect=AssertionError("Borrowing a Kubernetes client must not construct an HTTP transport"))
     monkeypatch.setattr(httpx, "AsyncClient", transport)

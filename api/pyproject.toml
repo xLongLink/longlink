@@ -80,15 +80,13 @@ allowed-confusables = ["×"]
 ignore = [
     # Intentional: no per-file copyright notices or module/package docstrings.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
-    # Async contracts are intentional.
-    "unused-async",
     # Prefer cohesive functions over metric-driven extractions.
     "too-many-arguments",
 ]
 
 [tool.ruff.lint.per-file-ignores]
-# Assertions are pytest test oracles.
-"tests/**" = ["assert"]
+# Assertions are pytest test oracles; async doubles preserve awaited contracts.
+"tests/**" = ["assert", "unused-async"]
 # Image must remain a real str subtype and Pydantic consumes its schema hook.
 "src/models/types.py" = ["subclass-builtin", "bad-dunder-method-name"]
 # These integration points have no equivalent public lifecycle API.
@@ -96,8 +94,6 @@ ignore = [
 # Worker and catalog boundaries isolate arbitrary upstream failures without exposing exception details.
 "src/utils/jobs.py" = ["blind-except"]
 "src/gateway.py" = ["blind-except"]
-# Solution path identifiers are resolved by the authorization dependency.
-"src/routes/v1/solutions.py" = ["fast-api-unused-path-parameter"]
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["fastapi.Depends"]

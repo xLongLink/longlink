@@ -11,7 +11,7 @@ from src.database.services import solutions, registries
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.solutions import Revision, Solution
 
-router = APIRouter()
+router = APIRouter(prefix="/solutions/{solution_id}")
 
 
 async def _inspect_update(session: AsyncSession, solution: Solution) -> tuple[Revision, LongLinkMetadata]:
@@ -43,7 +43,7 @@ async def _inspect_update(session: AsyncSession, solution: Solution) -> tuple[Re
     return revision, metadata
 
 
-@router.patch("/solutions/{solution_id}/visibility", response_model=SolutionVisibility)
+@router.patch("/visibility", response_model=SolutionVisibility)
 async def update_visibility(solution_id: UUID, payload: SolutionVisibility, session: auth.Session, user: auth.CurrentUser) -> Solution:
     """Publish or unpublish a Solution with current maintenance authority.
 
@@ -59,7 +59,7 @@ async def update_visibility(solution_id: UUID, payload: SolutionVisibility, sess
     return solution
 
 
-@router.get("/solutions/{solution_id}/update", response_model=SolutionUpdateCheck)
+@router.get("/update", response_model=SolutionUpdateCheck)
 async def check_update(session: auth.Session, user: auth.CurrentUser, solution: auth.SolutionMaintainer) -> dict[str, object]:
     """Inspect the repository's latest image without changing deployment state.
 
@@ -86,7 +86,7 @@ async def check_update(session: auth.Session, user: auth.CurrentUser, solution: 
     }
 
 
-@router.post("/solutions/{solution_id}/update", status_code=204)
+@router.post("/update", status_code=204)
 async def apply_update(session: auth.Session, user: auth.CurrentUser, solution: auth.SolutionMaintainer, payload: SolutionPatch) -> None:
     """Re-resolve latest and deploy a changed immutable image or configuration.
 
@@ -120,7 +120,7 @@ async def apply_update(session: auth.Session, user: auth.CurrentUser, solution: 
     await session.commit()
 
 
-@router.get("/solutions/{solution_id}/logs")
+@router.get("/logs")
 async def get_solution_logs(solution_id: UUID, access: auth.SolutionLogAccess) -> list[str]:
     """Return recent pod logs for one managed solution.
 
@@ -144,7 +144,7 @@ async def get_solution_logs(solution_id: UUID, access: auth.SolutionLogAccess) -
         raise HTTPException(status_code=503, detail="Solution logs unavailable") from exc
 
 
-@router.delete("/solutions/{solution_id}", status_code=204)
+@router.delete("", status_code=204)
 async def delete_solution(solution_id: UUID, session: auth.Session, user: auth.CurrentUser) -> None:
     """Mark one Solution absent and queue explicit lifecycle cleanup."""
     await solutions.delete(session, solution_id, user.id)
