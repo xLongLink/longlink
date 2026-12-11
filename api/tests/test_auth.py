@@ -29,10 +29,19 @@ async def test_request_session_is_shared_and_preserves_caller_transactions(monke
 
     @app.post("/session", response_model=bool)
     async def use_session(first: auth.Session, second: Annotated[AsyncSession, Depends(auth.get_session)], *, fail: bool = False) -> bool:
-        """Write without committing through the shared dependency."""
+        """Write without committing through the shared dependency.
+
+        Returns:
+            Whether both dependency requests received the same session.
+
+        Raises:
+            RuntimeError: If the scenario interrupts the request after its write.
+
+        """
         await first.execute(text("INSERT INTO request_work (id) VALUES (1)"))
         if fail:
-            raise RuntimeError("Route failed after write")
+            msg = "Route failed after write"
+            raise RuntimeError(msg)
         return first is second
 
     try:
@@ -58,7 +67,12 @@ async def test_request_session_is_shared_and_preserves_caller_transactions(monke
                 assert await database.scalar(text("SELECT COUNT(*) FROM request_work")) == 0
 
                 async def override_session() -> AsyncSession:
-                    """Expose the caller-owned session through the public override key."""
+                    """Expose the caller-owned session through the public override key.
+
+                    Returns:
+                        The caller's real database session.
+
+                    """
                     return database
 
                 # Route work stays in the caller's transaction when the dependency is overridden.
@@ -78,7 +92,8 @@ async def test_request_session_is_shared_and_preserves_caller_transactions(monke
 
 @pytest.mark.parametrize(("dependency", "role"), INSUFFICIENT_ORGANIZATION_ROLES)
 async def test_organization_role_dependencies_reject_insufficient_privileges(
-    dependency: Callable[[UserOrganization], UserOrganization], role: OrganizationRoles
+    dependency: Callable[[UserOrganization], UserOrganization],
+    role: OrganizationRoles,
 ) -> None:
     """Deny authenticated members immediately below each privileged role boundary."""
     # Arrange
@@ -86,14 +101,24 @@ async def test_organization_role_dependencies_reject_insufficient_privileges(
     membership = UserOrganization(user_id=uuid4(), organization_id=uuid4(), role=role)
 
     async def current_membership() -> UserOrganization:
-        """Supply an authenticated member without the requested privilege."""
+        """Supply an authenticated member without the requested privilege.
+
+        Returns:
+            The configured membership with insufficient privileges.
+
+        """
         return membership
 
     app.dependency_overrides[auth.authmember] = current_membership
 
     @app.get("/organization", response_model=dict[str, str])
     async def privileged_organization(member: Annotated[UserOrganization, Depends(dependency)]) -> dict[str, str]:
-        """Expose the role only if the privilege dependency accepts it."""
+        """Expose the role only if the privilege dependency accepts it.
+
+        Returns:
+            The admitted member role under role.
+
+        """
         return {"role": member.role}
 
     # Act

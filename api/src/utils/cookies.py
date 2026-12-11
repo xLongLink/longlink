@@ -27,7 +27,12 @@ class CookiePolicy(TypedDict):
 
 
 def _policy(name: str) -> CookiePolicy:
-    """Return the security parameters shared by cookie creation and deletion."""
+    """Return the security parameters shared by cookie creation and deletion.
+
+    Returns:
+        The cookie path, HTTPS-only flag, HTTP-only flag, and same-site policy.
+
+    """
     # Deletion must mirror creation or browsers retain the credential.
     return {"path": _COOKIE_PATHS[name], "secure": env.PUBLIC_URL.startswith("https://"), "httponly": True, "samesite": "lax"}
 

@@ -6,7 +6,12 @@ from kr8s.asyncio.objects import APIObject, Namespace
 
 
 def quantity(value: str | int) -> Decimal:
-    """Read Kubernetes decimal and binary resource quantities."""
+    """Read Kubernetes decimal and binary resource quantities.
+
+    Returns:
+        The resource quantity as a Decimal in base units.
+
+    """
     # Kubernetes quantities use decimal exponents or a fixed unit suffix.
     text = str(value)
     for suffix, multiplier in (

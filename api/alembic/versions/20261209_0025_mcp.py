@@ -22,7 +22,11 @@ def upgrade() -> None:
             batch.add_column(sa.Column("organization_id", sa.Uuid(), nullable=False))
             batch.add_column(sa.Column("solution_ids", sa.JSON(), nullable=False))
             batch.create_foreign_key(
-                f"fk_{table}_organization_id_organizations", "organizations", ["organization_id"], ["id"], ondelete="CASCADE"
+                f"fk_{table}_organization_id_organizations",
+                "organizations",
+                ["organization_id"],
+                ["id"],
+                ondelete="CASCADE",
             )
 
 

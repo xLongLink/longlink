@@ -10,12 +10,18 @@ depends_on = None
 
 
 def upgrade() -> None:
-    """Remove replica configuration only for single-instance Organizations."""
+    """Remove replica configuration only for single-instance Organizations.
+
+    Raises:
+        RuntimeError: If an Organization still uses multiple database replicas.
+
+    """
     # Refuse to discard configurations that require an explicit topology migration.
     organizations = sa.table("organizations", sa.column("database_instances", sa.Integer()))
     nondefault = op.get_bind().scalar(sa.select(organizations.c.database_instances).where(organizations.c.database_instances != 1).limit(1))
     if nondefault is not None:
-        raise RuntimeError("Cannot remove database_instances while nondefault values exist; migrate multi-instance databases first")
+        msg = "Cannot remove database_instances while nondefault values exist; migrate multi-instance databases first"
+        raise RuntimeError(msg)
 
     # Keep Organization identities and storage capacity unchanged.
     with op.batch_alter_table("organizations") as batch:

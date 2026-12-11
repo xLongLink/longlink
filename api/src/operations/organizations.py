@@ -19,7 +19,12 @@ from src.database.models.organizations import Organization
 
 
 async def reconcile(operation: Operation) -> None:
-    """Provision the Organization database, then reconcile its boundary and publish it."""
+    """Provision the Organization database, then reconcile its boundary and publish it.
+
+    Raises:
+        RuntimeError: If the database transition lease is lost before reconciliation or publication.
+
+    """
     # Read only this claimed request, never another request's desired allocation.
     async with session_scope() as session:
         claimed = await session.get(Operation, operation.id)
@@ -30,7 +35,8 @@ async def reconcile(operation: Operation) -> None:
             or claimed.status != OperationStatus.active
             or claimed.lease_expires_at != operation.lease_expires_at
         ):
-            raise RuntimeError("Operation lease was lost")
+            msg = "Operation lease was lost"
+            raise RuntimeError(msg)
         allocation = OrganizationUsageUpdate.model_validate(claimed.allocation) if claimed.allocation is not None else None
 
     # Fence preparation and capacity changes against deletion and competing transitions.
@@ -56,7 +62,10 @@ async def reconcile(operation: Operation) -> None:
         # Reconcile independent pools using only the frozen desired snapshot.
         await lease.check()
         await organizations.apply(
-            cluster, organization.id, cpu_millicores=desired.compute_cpu_millicores, ram_bytes=desired.compute_ram_bytes
+            cluster,
+            organization.id,
+            cpu_millicores=desired.compute_cpu_millicores,
+            ram_bytes=desired.compute_ram_bytes,
         )
         storage = Storage(compute, cluster)
         await storage.apply(organization.id, quota_bytes=desired.storage_bytes)
@@ -75,9 +84,11 @@ async def reconcile(operation: Operation) -> None:
             current = await src.database.services.organizations.lock_row(session, organization.id)
             claimed = await session.get(Operation, operation.id, populate_existing=True, with_for_update=True)
             if current is None or current.deleted_at is not None or not await lease.owned(session):
-                raise RuntimeError("Operation lease was lost")
+                msg = "Operation lease was lost"
+                raise RuntimeError(msg)
             if claimed is None or claimed.status != OperationStatus.active or claimed.lease_expires_at != operation.lease_expires_at:
-                raise RuntimeError("Operation lease was lost")
+                msg = "Operation lease was lost"
+                raise RuntimeError(msg)
 
             # A different allocation request supersedes these provider results without lending its payload.
             pending_statement = select(col(Operation.id)).where(
@@ -91,7 +102,7 @@ async def reconcile(operation: Operation) -> None:
                     or_(
                         col(Operation.created_at) > claimed.created_at,
                         (col(Operation.created_at) == claimed.created_at) & (col(Operation.id) > claimed.id),
-                    )
+                    ),
                 )
             else:
                 pending_statement = pending_statement.where(col(Operation.finished_at).is_(None))
@@ -154,7 +165,7 @@ async def delete(organization_id: UUID) -> None:
             await session.execute(
                 update(Solution)
                 .where(col(Solution.organization_id) == organization.id)
-                .values(desired_revision_id=None, deployed_revision_id=None)
+                .values(desired_revision_id=None, deployed_revision_id=None),
             )
 
             # Remove revisions before Organization cascades reach their registry connections.

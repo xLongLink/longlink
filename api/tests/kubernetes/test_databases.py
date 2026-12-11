@@ -28,7 +28,12 @@ pytestmark = pytest.mark.no_db
     ],
 )
 async def test_idle_requires_no_live_compute_or_postgres_clients(
-    monkeypatch: pytest.MonkeyPatch, phase: str | None, *, terminating: bool, clients: bool, expected: bool
+    monkeypatch: pytest.MonkeyPatch,
+    phase: str | None,
+    *,
+    terminating: bool,
+    clients: bool,
+    expected: bool,
 ) -> None:
     """Protect autonomous work and direct SQL clients before admitting database shutdown."""
     # Arrange
@@ -38,21 +43,36 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
     opened = False
 
     async def pods(**kwargs: object) -> AsyncGenerator[SimpleNamespace]:
-        """Expose the Organization's external compute workload."""
+        """Expose the Organization's external compute workload.
+
+        Yields:
+            The configured Pod phase and optional deletion timestamp.
+
+        """
         assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
         if phase is not None:
             yield SimpleNamespace(
-                raw={"metadata": {"deletionTimestamp": "2026-12-07T00:00:00Z"} if terminating else {}, "status": {"phase": phase}}
+                raw={"metadata": {"deletionTimestamp": "2026-12-07T00:00:00Z"} if terminating else {}, "status": {"phase": phase}},
             )
 
     @asynccontextmanager
     async def sql_connection(_database: str) -> AsyncGenerator[AsyncMock]:
-        """Supply the external PostgreSQL query boundary."""
+        """Supply the external PostgreSQL query boundary.
+
+        Yields:
+            The SQL mock used to inspect client activity.
+
+        """
         yield sql
 
     @asynccontextmanager
     async def connection(_organization: Organization, _api: Api) -> AsyncGenerator[SimpleNamespace]:
-        """Record whether eligibility opens a PostgreSQL tunnel."""
+        """Record whether eligibility opens a PostgreSQL tunnel.
+
+        Yields:
+            The database adapter exposing the controlled SQL connection.
+
+        """
         nonlocal opened
         opened = True
         yield SimpleNamespace(connection=sql_connection)
@@ -108,7 +128,7 @@ async def test_wake_only_removes_owned_sleep(monkeypatch: pytest.MonkeyPatch, *,
             [
                 {"op": "test", "path": "/metadata/resourceVersion", "value": "12"},
                 {"op": "add", "path": "/metadata/annotations", "value": {"example.com/retained": "yes"}},
-            ]
+            ],
         ]
         if managed
         else []
@@ -122,7 +142,12 @@ async def test_database_certificate_reads_cnpg_ca_in_database_namespace(monkeypa
     observed: list[tuple[str, str, str]] = []
 
     async def certificate(_client: Api, namespace: str, name: str, *, entry: str) -> str:
-        """Capture the external trust lookup coordinates."""
+        """Capture the external trust lookup coordinates.
+
+        Returns:
+            The fixed database CA marker after recording the requested Secret.
+
+        """
         observed.append((namespace, name, entry))
         return "database-ca-pem"
 
@@ -148,14 +173,26 @@ async def test_database_provisioning_applies_exact_allocations(monkeypatch: pyte
     monkeypatch.setattr(databases.utils, "apply", apply)
 
     async def refresh(_resource: APIObject) -> None:
-        """Represent first provisioning without an existing CNPG cluster."""
-        raise NotFoundError("missing")
+        """Represent first provisioning without an existing CNPG cluster.
+
+        Raises:
+            NotFoundError: Always, to represent an absent CNPG Cluster.
+
+        """
+        msg = "missing"
+        raise NotFoundError(msg)
 
     monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
 
     # Act
     await databases.apply(
-        kubernetes_client(), uuid4(), "password", "standard", storage_bytes=1_000_000_000, cpu_millicores=250, ram_bytes=1024**3
+        kubernetes_client(),
+        uuid4(),
+        "password",
+        "standard",
+        storage_bytes=1_000_000_000,
+        cpu_millicores=250,
+        ram_bytes=1024**3,
     )
 
     # Assert
@@ -211,7 +248,13 @@ async def test_database_reprovisioning_cannot_bypass_disk_shrink_preflight(monke
     # Act
     with pytest.raises(ValueError, match="cannot be reduced"):
         await databases.apply(
-            kubernetes_client(), uuid4(), "password", "standard", storage_bytes=1_000_000_000, cpu_millicores=500, ram_bytes=500_000_000
+            kubernetes_client(),
+            uuid4(),
+            "password",
+            "standard",
+            storage_bytes=1_000_000_000,
+            cpu_millicores=500,
+            ram_bytes=500_000_000,
         )
 
     # Assert
@@ -244,5 +287,5 @@ async def test_database_resize_updates_live_compute_and_storage(monkeypatch: pyt
         "spec": {
             "storage": {"size": "2000000000"},
             "resources": {"requests": {"cpu": "50m", "memory": "268435456"}, "limits": {"cpu": "750m", "memory": "750000000"}},
-        }
+        },
     }

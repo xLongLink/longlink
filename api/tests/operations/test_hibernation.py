@@ -21,7 +21,13 @@ from src.database.models.organizations import Organization, OrganizationActivity
 )
 @pytest.mark.usefixtures("database_runtime")
 async def test_sleep_eligibility(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, age: int, *, paid: bool, pending: bool, expected: bool
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
+    age: int,
+    *,
+    paid: bool,
+    pending: bool,
+    expected: bool,
 ) -> None:
     """Sleep only idle free tenants without unfinished lifecycle work."""
     # Arrange
@@ -39,11 +45,21 @@ async def test_sleep_eligibility(
     stopped: list[UUID] = []
 
     async def idle(_client: object, _organization: Organization) -> bool:
-        """Represent a quiescent external compute boundary."""
+        """Represent a quiescent external compute boundary.
+
+        Returns:
+            True to admit the database to the idle check.
+
+        """
         return True
 
     async def hibernate(_client: object, organization_id: UUID) -> bool:
-        """Record annotation mutation without touching Kubernetes."""
+        """Record annotation mutation without touching Kubernetes.
+
+        Returns:
+            True to acknowledge managed provider hibernation.
+
+        """
         stopped.append(organization_id)
         return True
 
@@ -125,7 +141,8 @@ async def test_activity_does_not_starve_reconciliation(users: tuple[User, User, 
 
 @pytest.mark.usefixtures("database_runtime")
 async def test_failed_visit_wake_returns_service_unavailable_and_retries(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Return a retryable visit failure without publishing false database availability."""
     # Arrange
@@ -142,9 +159,15 @@ async def test_failed_visit_wake_returns_service_unavailable_and_retries(
         """Accept the external owned annotation removal."""
 
     async def wait_ready(_client: object, _organization_id: UUID) -> None:
-        """Fail the first readiness attempt after annotation removal."""
+        """Fail the first readiness attempt after annotation removal.
+
+        Raises:
+            RuntimeError: On the first attempt, to model interrupted wake readiness.
+
+        """
         if not ready:
-            raise RuntimeError("not ready")
+            msg = "not ready"
+            raise RuntimeError(msg)
 
     monkeypatch.setattr(hibernation.database_resources, "wake", wake)
     monkeypatch.setattr(hibernation.database_resources, "wait_ready", wait_ready)
@@ -173,7 +196,10 @@ async def test_failed_visit_wake_returns_service_unavailable_and_retries(
 @pytest.mark.usefixtures("database_runtime")
 @pytest.mark.parametrize("visit", [False, True], ids=["payment-authorized", "new-visit"])
 async def test_activity_during_idle_check_prevents_sleep(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, *, visit: bool
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
+    *,
+    visit: bool,
 ) -> None:
     """Recheck billing and activity after slow Kubernetes eligibility checks."""
     # Arrange
@@ -187,7 +213,12 @@ async def test_activity_during_idle_check_prevents_sleep(
         await session.commit()
 
     async def idle(_client: object, _organization: Organization) -> bool:
-        """Change eligibility while the external lookup is in flight."""
+        """Change eligibility while the external lookup is in flight.
+
+        Returns:
+            True after mutating the state that the real admission check must revalidate.
+
+        """
         if visit:
             await hibernation.ensure_ready(organization.id)
         else:
@@ -252,7 +283,12 @@ async def test_visit_after_sleep_intent_prevents_provider_shutdown(users: tuple[
 
     @asynccontextmanager
     async def visiting_session() -> AsyncGenerator[AsyncSession]:
-        """Commit an authorized visit immediately after durable sleep intent."""
+        """Commit an authorized visit immediately after durable sleep intent.
+
+        Yields:
+            The real session after arranging the concurrent authorized visit.
+
+        """
         nonlocal visited
         async with session_scope() as session:
             yield session
@@ -268,7 +304,12 @@ async def test_visit_after_sleep_intent_prevents_provider_shutdown(users: tuple[
                 await session.commit()
 
     async def idle(_client: object, _organization: Organization) -> bool:
-        """Represent an idle provider before the visit arrives."""
+        """Represent an idle provider before the visit arrives.
+
+        Returns:
+            True to model provider idleness before the concurrent visit.
+
+        """
         return True
 
     async def hibernate(_client: object, _organization_id: UUID) -> bool:
@@ -293,7 +334,10 @@ async def test_visit_after_sleep_intent_prevents_provider_shutdown(users: tuple[
 @pytest.mark.parametrize("annotated", [False, True], ids=["crashed-before-provider-write", "already-asleep"])
 @pytest.mark.usefixtures("database_runtime")
 async def test_sweep_recovers_durable_sleep_intent(
-    users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, *, annotated: bool
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
+    *,
+    annotated: bool,
 ) -> None:
     """Finish crashed sleep transitions without waking databases that already hibernated."""
     # Arrange
@@ -308,16 +352,31 @@ async def test_sweep_recovers_durable_sleep_intent(
     stopped: list[UUID] = []
 
     async def hibernated(_client: object, _organization_id: UUID) -> bool:
-        """Expose whether the previous worker reached its provider write."""
+        """Expose whether the previous worker reached its provider write.
+
+        Returns:
+            The configured provider hibernation annotation state.
+
+        """
         return annotated
 
     async def idle(_client: object, _organization: Organization) -> bool:
-        """Require fresh idle eligibility only when no provider sleep exists."""
+        """Require fresh idle eligibility only when no provider sleep exists.
+
+        Returns:
+            True after checking that eligibility is queried only for a new sleep.
+
+        """
         assert not annotated
         return True
 
     async def hibernate(_client: object, organization_id: UUID) -> bool:
-        """Complete the previously interrupted annotation mutation."""
+        """Complete the previously interrupted annotation mutation.
+
+        Returns:
+            True to acknowledge the recovered provider sleep write.
+
+        """
         stopped.append(organization_id)
         return True
 

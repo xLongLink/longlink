@@ -10,7 +10,15 @@ from importlib.resources import files
 
 
 def render_mjml_template(template_name: str, **context: object) -> str:
-    """Render one bundled MJML template to HTML."""
+    """Render one bundled MJML template to HTML.
+
+    Returns:
+        The rendered HTML document.
+
+    Raises:
+        ValueError: If MJML rendering reports template errors.
+
+    """
     # Render the MJML source with escaped string context values.
     escaped_context = {name: escape(str(value), quote=True) for name, value in context.items()}
     template = files("src").joinpath(".static", "email", template_name)
@@ -19,7 +27,8 @@ def render_mjml_template(template_name: str, **context: object) -> str:
     # Compile the rendered MJML markup to email-safe HTML.
     result = mjml_to_html(source)
     if result.errors:
-        raise ValueError(f"Failed to render MJML template {template_name}: {result.errors}")
+        msg = f"Failed to render MJML template {template_name}: {result.errors}"
+        raise ValueError(msg)
 
     return result.html
 
@@ -75,7 +84,10 @@ async def send_organization_invitation_email(recipient: str, organization_name: 
         "Contact: info@longlink.dev\n"
     )
     html = render_mjml_template(
-        "organization_invitation.mjml", invitation_url=invitation_url, organization_name=organization_name, role_label=role_label
+        "organization_invitation.mjml",
+        invitation_url=invitation_url,
+        organization_name=organization_name,
+        role_label=role_label,
     )
 
     await send_mail(recipient, subject, text, html)

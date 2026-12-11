@@ -9,7 +9,8 @@ pytestmark = pytest.mark.no_db
 @pytest.mark.parametrize("model", [PasswordLogin, RegistrationComplete, PasswordResetComplete])
 @pytest.mark.parametrize("password", ["", "x" * 1025])
 def test_authentication_rejects_password_outside_bounds(
-    model: type[PasswordLogin | RegistrationComplete | PasswordResetComplete], password: str
+    model: type[PasswordLogin | RegistrationComplete | PasswordResetComplete],
+    password: str,
 ) -> None:
     """Reject empty or oversized credentials before authentication work."""
     # Arrange
@@ -23,7 +24,8 @@ def test_authentication_rejects_password_outside_bounds(
 @pytest.mark.parametrize("model", [PasswordLogin, RegistrationComplete, PasswordResetComplete])
 @pytest.mark.parametrize("password", [" ", " " + "x" * 1022 + " "])
 def test_authentication_preserves_password_at_bounds(
-    model: type[PasswordLogin | RegistrationComplete | PasswordResetComplete], password: str
+    model: type[PasswordLogin | RegistrationComplete | PasswordResetComplete],
+    password: str,
 ) -> None:
     """Keep raw credentials unchanged across every password request boundary."""
     # Arrange

@@ -18,10 +18,15 @@ ISSUED_INVOICE_STATUSES = frozenset({"open", "paid", "void", "uncollectible"})
 
 @router.get("/organizations/{organization_id}/cards", response_model=list[PaymentCard])
 async def get_cards(session: auth.Session, membership: auth.OrganizationOwner) -> list[dict[str, str | int | bool]]:
-    """List masked saved cards for the current Organization owner."""
+    """List masked saved cards for the current Organization owner.
+
+    Returns:
+        Saved card identities, masked details, expiry, and default flags; empty if billing or customer state is absent.
+
+    """
     # Resolve ownership before accessing the Organization's Stripe customer.
     customer_id = await session.scalar(
-        select(col(Organization.stripe_customer_id)).where(col(Organization.id) == membership.organization_id)
+        select(col(Organization.stripe_customer_id)).where(col(Organization.id) == membership.organization_id),
     )
     if not env.stripe_enabled or customer_id is None:
         return []
@@ -55,10 +60,15 @@ async def get_cards(session: auth.Session, membership: auth.OrganizationOwner) -
 
 @router.get("/organizations/{organization_id}/invoices", response_model=list[PaymentInvoice])
 async def get_invoices(session: auth.Session, membership: auth.OrganizationOwner) -> list[dict[str, str | int | bool | datetime | None]]:
-    """List issued invoices and hosted documents for the current Organization owner."""
+    """List issued invoices and hosted documents for the current Organization owner.
+
+    Returns:
+        Issued invoice summaries and document availability; empty if no Stripe customer is assigned.
+
+    """
     # Keep accounting documents private to owners of the mapped Organization.
     customer_id = await session.scalar(
-        select(col(Organization.stripe_customer_id)).where(col(Organization.id) == membership.organization_id)
+        select(col(Organization.stripe_customer_id)).where(col(Organization.id) == membership.organization_id),
     )
     if not env.stripe_enabled or customer_id is None:
         return []
@@ -94,10 +104,19 @@ async def get_invoices(session: auth.Session, membership: auth.OrganizationOwner
     responses={200: {"content": {"application/pdf": {"schema": {"type": "string", "format": "binary"}}}}},
 )
 async def get_invoice_pdf(invoice_id: str, session: auth.Session, membership: auth.OrganizationOwner) -> Response:
-    """Display an owner's invoice PDF inline without forwarding Stripe's download headers."""
+    """Display an owner's invoice PDF inline without forwarding Stripe's download headers.
+
+    Returns:
+        The bounded PDF bytes in a private, non-cacheable inline response.
+
+    Raises:
+        HTTPException: With status 404 for an unavailable owned PDF, 502 for an invalid or oversized provider response,
+            or 503 for a provider transport failure.
+
+    """
     # Authorize the invoice against this Organization's Stripe customer.
     customer_id = await session.scalar(
-        select(col(Organization.stripe_customer_id)).where(col(Organization.id) == membership.organization_id)
+        select(col(Organization.stripe_customer_id)).where(col(Organization.id) == membership.organization_id),
     )
     if not env.stripe_enabled or customer_id is None:
         raise HTTPException(status_code=404, detail="Invoice PDF unavailable")
@@ -154,7 +173,12 @@ async def get_invoice_pdf(invoice_id: str, session: auth.Session, membership: au
 
 @router.post("/organizations/{organization_id}/cards/checkout", response_model=PaymentRedirect)
 async def create_checkout(session: auth.Session, membership: auth.OrganizationOwner) -> dict[str, str]:
-    """Save an invoice payment method without taking an immediate payment."""
+    """Save an invoice payment method without taking an immediate payment.
+
+    Returns:
+        The hosted card-registration or completed-registration return URL under url.
+
+    """
     # The service serializes card registration and revalidates ownership across its commits.
     async with stripe.client() as connection:
         url = await payments.checkout(session, membership.organization_id, membership.user_id, connection)

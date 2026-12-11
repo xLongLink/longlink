@@ -36,45 +36,88 @@ class OAuthError(Exception):
 
 
 def digest(credential: str) -> str:
-    """Hash high-entropy authorization credentials for lookup without storing their plaintext."""
+    """Hash high-entropy authorization credentials for lookup without storing their plaintext.
+
+    Returns:
+        The credential's hexadecimal SHA-256 digest.
+
+    """
     return hashlib.sha256(credential.encode()).hexdigest()
 
 
 def resource() -> str:
-    """Return the canonical audience for the LongLink connector."""
+    """Return the canonical audience for the LongLink connector.
+
+    Returns:
+        The public MCP resource URL.
+
+    """
     return f"{env.PUBLIC_URL}/api/v1/mcp"
 
 
 def validate_resource(value: str) -> None:
-    """Reject foreign audiences and alternate paths or queries."""
+    """Reject foreign audiences and alternate paths or queries.
+
+    Raises:
+        OAuthError: If the requested resource differs from the canonical MCP audience.
+
+    """
     if value != resource():
-        raise OAuthError("invalid_target", "The LongLink MCP resource is required")
+        msg = "invalid_target"
+        raise OAuthError(msg, "The LongLink MCP resource is required")
 
 
 def challenge(verifier: str) -> str:
-    """Produce the standard S256 PKCE challenge."""
+    """Produce the standard S256 PKCE challenge.
+
+    Returns:
+        The unpadded URL-safe base64 SHA-256 challenge for the ASCII verifier.
+
+    """
     return base64.urlsafe_b64encode(hashlib.sha256(verifier.encode("ascii")).digest()).decode().rstrip("=")
 
 
 def redirect(uri: str, values: dict[str, str]) -> str:
-    """Append OAuth response parameters only to a previously validated registered callback."""
+    """Append OAuth response parameters only to a previously validated registered callback.
+
+    Returns:
+        The callback URL with the supplied response parameters and no fragment.
+
+    """
     parsed = urlsplit(uri)
     query = urlencode([*parse_qsl(parsed.query, keep_blank_values=True), *values.items()])
     return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, query, ""))
 
 
 async def validate_request(session: AsyncSession, request: mcp.AuthorizationRequest) -> MCPClient:
-    """Require an immutable registered callback and the exact platform audience."""
+    """Require an immutable registered callback and the exact platform audience.
+
+    Returns:
+        The registered client matching the authorization request.
+
+    Raises:
+        OAuthError: If the client, registered callback, or resource is invalid.
+
+    """
     # Keep callback lookup and validation together before permitting any navigation.
     client = await session.get(MCPClient, request.client_id)
     if client is None or request.redirect_uri not in client.redirects:
-        raise OAuthError("invalid_request", "Unknown client or unregistered callback")
+        msg = "invalid_request"
+        raise OAuthError(msg, "Unknown client or unregistered callback")
     validate_resource(request.resource)
     return client
 
 
 async def choices(session: AsyncSession, user_id: UUID) -> list[mcp.SolutionChoice]:
-    """List only active Solutions with an assigned, valid runtime role."""
+    """List only active Solutions with an assigned, valid runtime role.
+
+    Returns:
+        Accessible Solutions with endpoint grants, ordered by Organization and Solution.
+
+    Raises:
+        HTTPException: If runtime-role validation fails with a status other than 403 or 409.
+
+    """
     result = await session.execute(
         select(
             col(Solution.id),
@@ -92,7 +135,7 @@ async def choices(session: AsyncSession, user_id: UUID) -> list[mcp.SolutionChoi
             (col(SolutionMemberAccess.solution_id) == col(Solution.id)) & (col(SolutionMemberAccess.user_id) == user_id),
         )
         .where(col(Solution.deleted_at).is_(None), col(Organization.deleted_at).is_(None), col(UserOrganization.user_id) == user_id)
-        .order_by(col(Organization.name), col(Solution.name), col(Solution.id))
+        .order_by(col(Organization.name), col(Solution.name), col(Solution.id)),
     )
     available = []
     for row in result:
@@ -105,13 +148,18 @@ async def choices(session: AsyncSession, user_id: UUID) -> list[mcp.SolutionChoi
         if not definition.access(role).endpoints:
             continue
         available.append(
-            mcp.SolutionChoice(id=row.id, name=row.name, organization_id=row.organization_id, organization_name=row.organization_name)
+            mcp.SolutionChoice(id=row.id, name=row.name, organization_id=row.organization_id, organization_name=row.organization_name),
         )
     return available
 
 
 async def validate_selection(session: AsyncSession, user_id: UUID, organization_id: UUID, solution_ids: Sequence[UUID]) -> None:
-    """Reject mixed tenants, duplicate choices, and access not held by the approving user."""
+    """Reject mixed tenants, duplicate choices, and access not held by the approving user.
+
+    Raises:
+        HTTPException: With status 403 if the selection is duplicated, crosses tenants, or lacks access.
+
+    """
     available = await choices(session, user_id)
     permitted = {choice.id for choice in available if choice.organization_id == organization_id}
     if not solution_ids or len(set(solution_ids)) != len(solution_ids) or not set(solution_ids).issubset(permitted):
@@ -119,7 +167,12 @@ async def validate_selection(session: AsyncSession, user_id: UUID, organization_
 
 
 async def authenticate(session: AsyncSession, credential: str) -> tuple[User, MCPToken] | None:
-    """Resolve an unexpired platform grant without admitting it to browser APIs."""
+    """Resolve an unexpired platform grant without admitting it to browser APIs.
+
+    Returns:
+        The active user and unexpired grant, or None if either is unavailable.
+
+    """
     grant = await session.scalar(select(MCPToken).where(col(MCPToken.hash) == digest(credential)))
     if grant is None or grant.resource != resource() or grant.expires_at <= datetime.now(UTC):
         return None
@@ -132,7 +185,12 @@ async def authenticate(session: AsyncSession, credential: str) -> tuple[User, MC
 
 
 async def consent(session: AsyncSession, user: User, request: mcp.AuthorizationRequest) -> dict[str, object]:
-    """Describe the client and current choices without granting access."""
+    """Describe the client and current choices without granting access.
+
+    Returns:
+        The client name, registered callback, selectable Solutions, and access-token lifetime.
+
+    """
     client = await validate_request(session, request)
     return {
         "client_name": client.name,
@@ -143,7 +201,15 @@ async def consent(session: AsyncSession, user: User, request: mcp.AuthorizationR
 
 
 async def approve(session: AsyncSession, user: User, payload: mcp.Approval) -> str:
-    """Recheck authorization and persist single-use PKCE proof for an explicit browser decision."""
+    """Recheck authorization and persist single-use PKCE proof for an explicit browser decision.
+
+    Returns:
+        The registered callback URL carrying an authorization code or access-denied error.
+
+    Raises:
+        HTTPException: With status 422 if approval omits the Organization, or when selection lacks access.
+
+    """
     # Revalidate both the client callback and user permissions at the approval boundary.
     client = await validate_request(session, payload)
     if not payload.approve:
@@ -174,16 +240,27 @@ async def approve(session: AsyncSession, user: User, payload: mcp.Approval) -> s
 
 
 async def exchange(session: AsyncSession, payload: mcp.TokenExchange) -> dict[str, str | int]:
-    """Atomically exchange valid PKCE proof for one hashed, resource-bound access credential."""
+    """Atomically exchange valid PKCE proof for one hashed, resource-bound access credential.
+
+    Returns:
+        The plaintext access token and its lifetime in seconds.
+
+    Raises:
+        OAuthError: If the grant type, resource, code, PKCE proof, or current authorization is invalid.
+        HTTPException: If current Solution access cannot be validated outside the translated error cases.
+
+    """
     # Accept only the advertised grant and the exact local resource audience.
     if payload.grant_type != "authorization_code":
-        raise OAuthError("unsupported_grant_type", "Only authorization_code is supported")
+        msg = "unsupported_grant_type"
+        raise OAuthError(msg, "Only authorization_code is supported")
     validate_resource(payload.resource)
 
     # Keep the proof lookup and complete binding validation together before consuming the code.
     proof = await session.get(MCPCode, digest(payload.code))
     if proof is None:
-        raise OAuthError("invalid_grant", "Invalid or expired authorization code")
+        msg = "invalid_grant"
+        raise OAuthError(msg, "Invalid or expired authorization code")
     if (
         proof.expires_at <= datetime.now(UTC)
         or proof.client_id != payload.client_id
@@ -192,12 +269,14 @@ async def exchange(session: AsyncSession, payload: mcp.TokenExchange) -> dict[st
         # Compare PKCE proof without exposing timing differences.
         or not hmac.compare_digest(proof.challenge, challenge(payload.code_verifier))
     ):
-        raise OAuthError("invalid_grant", "Invalid or expired authorization code")
+        msg = "invalid_grant"
+        raise OAuthError(msg, "Invalid or expired authorization code")
 
     # Previous approval cannot outlive the user's account, credential, or Organization permissions.
     user = await token.credential_user(session, proof.user_id, proof.fingerprint)
     if user is None:
-        raise OAuthError("invalid_grant", "Authorization is no longer valid")
+        msg = "invalid_grant"
+        raise OAuthError(msg, "Authorization is no longer valid")
 
     # Recheck access because membership can change after browser approval.
     try:
@@ -206,7 +285,8 @@ async def exchange(session: AsyncSession, payload: mcp.TokenExchange) -> dict[st
         # Only revoked access becomes an invalid grant; infrastructure errors propagate.
         if exc.status_code != 403:
             raise
-        raise OAuthError("invalid_grant", "Authorization is no longer valid") from exc
+        msg = "invalid_grant"
+        raise OAuthError(msg, "Authorization is no longer valid") from exc
 
     # Exactly one overlapping exchange may consume this code and issue a token.
     consumed = cast(
@@ -214,7 +294,8 @@ async def exchange(session: AsyncSession, payload: mcp.TokenExchange) -> dict[st
         await session.execute(delete(MCPCode).where(col(MCPCode.hash) == proof.hash, col(MCPCode.expires_at) > datetime.now(UTC))),
     )
     if consumed.rowcount != 1:
-        raise OAuthError("invalid_grant", "Authorization code already used")
+        msg = "invalid_grant"
+        raise OAuthError(msg, "Authorization code already used")
 
     # Return the opaque credential once and persist only its digest.
     credential = secrets.token_urlsafe(32)
@@ -240,7 +321,12 @@ async def revoke(session: AsyncSession, credential: str, client_id: UUID) -> Non
 
 
 async def tokens(session: AsyncSession, user_id: UUID) -> Sequence[RowMapping]:
-    """Load only the current user's unexpired public revocation handles."""
+    """Load only the current user's unexpired public revocation handles.
+
+    Returns:
+        The user's unexpired connection summaries without token secrets.
+
+    """
     result = await session.execute(
         select(
             col(MCPToken.id),
@@ -251,18 +337,23 @@ async def tokens(session: AsyncSession, user_id: UUID) -> Sequence[RowMapping]:
             col(MCPToken.organization_id),
         )
         .join(MCPClient, col(MCPClient.id) == col(MCPToken.client_id))
-        .where(col(MCPToken.user_id) == user_id, col(MCPToken.expires_at) > datetime.now(UTC))
+        .where(col(MCPToken.user_id) == user_id, col(MCPToken.expires_at) > datetime.now(UTC)),
     )
     return result.mappings().all()
 
 
 async def update_token(session: AsyncSession, user_id: UUID, token_id: UUID, payload: mcp.GrantUpdate) -> None:
-    """Allow the owner to narrow consent; adding Solutions requires OAuth authorization."""
+    """Allow the owner to narrow consent; adding Solutions requires OAuth authorization.
+
+    Raises:
+        HTTPException: With status 404 for a missing owned connection or 403 when adding Solutions.
+
+    """
     grant = await session.scalar(
         select(MCPToken)
         .where(col(MCPToken.id) == token_id, col(MCPToken.user_id) == user_id, col(MCPToken.expires_at) > datetime.now(UTC))
         .with_for_update()
-        .execution_options(populate_existing=True)
+        .execution_options(populate_existing=True),
     )
     if grant is None:
         raise HTTPException(status_code=404, detail="Connection not found")

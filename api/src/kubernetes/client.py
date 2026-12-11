@@ -22,7 +22,12 @@ async def dispose_clients() -> None:
 
 
 async def api(kubeconfig: dict[str, object]) -> Api:
-    """Borrow the loop-local kr8s client owned by the Platform lifespan."""
+    """Borrow the loop-local kr8s client owned by the Platform lifespan.
+
+    Returns:
+        The shared Kubernetes client for this event loop and kubeconfig.
+
+    """
     # kr8s caches clients by configuration and event loop.
     connection = await kr8s.asyncio.api(kubeconfig=cast("str", kubeconfig), serviceaccount="")
     _api_clients.setdefault(asyncio.get_running_loop(), set()).add(connection)
@@ -30,12 +35,21 @@ async def api(kubeconfig: dict[str, object]) -> Api:
 
 
 async def cluster_uid(api: Api) -> str:
-    """Return the stable UID of the configured Kubernetes cluster."""
+    """Return the stable UID of the configured Kubernetes cluster.
+
+    Returns:
+        The kube-system namespace UID identifying the cluster.
+
+    Raises:
+        RuntimeError: If the cluster does not expose a nonempty identity.
+
+    """
     # The system Namespace provides an identity independent of kubeconfig aliases.
     system = Namespace("kube-system", api=api)
     await system.refresh()
     metadata = system.raw.get("metadata")
     uid = metadata.get("uid") if isinstance(metadata, dict) else None
     if not isinstance(uid, str) or not uid:
-        raise RuntimeError("Kubernetes cluster identity is unavailable")
+        msg = "Kubernetes cluster identity is unavailable"
+        raise RuntimeError(msg)
     return uid

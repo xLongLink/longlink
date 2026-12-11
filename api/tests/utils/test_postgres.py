@@ -17,7 +17,12 @@ pytestmark = pytest.mark.no_db
 
 @pytest.fixture
 def postgres_database(postgres_server: PostgresContainer) -> tuple[postgres.Postgres, UUID, UUID]:
-    """Provide SQL provisioning with fresh database and runtime-role identities for each test."""
+    """Provide SQL provisioning with fresh database and runtime-role identities for each test.
+
+    Returns:
+        The PostgreSQL adapter, Organization UUID, and Solution UUID for the isolated database.
+
+    """
     # Isolate Organization databases and cluster-wide roles without restarting PostgreSQL.
     organization_id = uuid4()
     solution_id = uuid4()
@@ -33,7 +38,8 @@ def postgres_database(postgres_server: PostgresContainer) -> tuple[postgres.Post
 # Provisioning must preserve schema and role ownership across retries.
 @pytest.mark.integration
 async def test_postgres_creates_idempotent_runtime_schema_with_local_users(
-    postgres_database: tuple[postgres.Postgres, UUID, UUID], postgres_server: PostgresContainer
+    postgres_database: tuple[postgres.Postgres, UUID, UUID],
+    postgres_server: PostgresContainer,
 ) -> None:
     """Keep runtime users writable locally and isolated from sibling Solutions."""
     # Arrange
@@ -133,7 +139,8 @@ async def test_postgres_creates_idempotent_runtime_schema_with_local_users(
 # Tenant cleanup removes runtime access without requiring a one-shot execution.
 @pytest.mark.integration
 async def test_postgres_removes_runtime_identity_and_tolerates_repeated_schema_cleanup(
-    postgres_database: tuple[postgres.Postgres, UUID, UUID], postgres_server: PostgresContainer
+    postgres_database: tuple[postgres.Postgres, UUID, UUID],
+    postgres_server: PostgresContainer,
 ) -> None:
     """Repeatedly remove a populated runtime schema and role while preserving its sibling."""
     # Arrange
@@ -189,7 +196,8 @@ async def test_postgres_removes_runtime_identity_and_tolerates_repeated_schema_c
         async with adapter.connection(organization_id.hex) as conn:
             role_after_cleanup = await conn.scalar(text("SELECT rolname FROM pg_roles WHERE rolname = :role"), {"role": runtime_username})
             schema_after_cleanup = await conn.scalar(
-                text("SELECT nspname FROM pg_namespace WHERE nspname = :schema"), {"schema": solution_id.hex}
+                text("SELECT nspname FROM pg_namespace WHERE nspname = :schema"),
+                {"schema": solution_id.hex},
             )
         assert role_after_cleanup is None
         assert schema_after_cleanup is None

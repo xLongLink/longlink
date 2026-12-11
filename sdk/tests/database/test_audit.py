@@ -15,7 +15,14 @@ pytestmark = pytest.mark.usefixtures("audit_model_cleanup")
 
 @pytest_asyncio.fixture
 async def audit_engine() -> AsyncIterator[database_base.Database]:
-    """Bind an isolated SQLite engine to the SDK session lifecycle."""
+    """Bind an isolated SQLite engine to the SDK session lifecycle.
+
+    Yields
+    ------
+    Database
+        SDK database service backed by an isolated SQLite engine.
+
+    """
     database = database_base.Database(Envs(ENV="testing"))
 
     try:
@@ -38,7 +45,8 @@ def audit_model_cleanup() -> Iterator[None]:
 
 
 async def test_audit_hook_persists_fields_and_leaves_deletes_hard(
-    audit_engine: database_base.Database, monkeypatch: pytest.MonkeyPatch
+    audit_engine: database_base.Database,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Persist creation and update audit fields while retaining ordinary hard deletes."""
 

@@ -15,7 +15,15 @@ router = APIRouter()
 
 @router.post("/computes", response_model=ComputeRegistryResponse, status_code=201)
 async def create_compute_registry(session: auth.Session, payload: ComputeRegistryCreate) -> ComputeRegistry:
-    """Register a compute target after verifying its infrastructure inline."""
+    """Register a compute target after verifying its infrastructure inline.
+
+    Returns:
+        The newly persisted and verified compute registry.
+
+    Raises:
+        HTTPException: With status 409 if the compute registry already exists.
+
+    """
     # Discover and verify infrastructure without writing an unverified registration.
     candidate = await computes.prepare(payload)
 
@@ -32,9 +40,16 @@ async def create_compute_registry(session: auth.Session, payload: ComputeRegistr
 
 @router.get("/computes", response_model=Page[ComputeRegistryResponse])
 async def list_compute_registries(
-    session: auth.Session, pagination: Annotated[Pagination, Depends()], search: Annotated[str, Query(max_length=200)] = ""
+    session: auth.Session,
+    pagination: Annotated[Pagination, Depends()],
+    search: Annotated[str, Query(max_length=200)] = "",
 ) -> dict[str, Sequence[ComputeRegistry] | int]:
-    """Return all registered compute backends."""
+    """Return all registered compute backends.
+
+    Returns:
+        The requested registry page under items and total matching count under total.
+
+    """
     # Search the full administrator listing before pagination.
     items, total = await compute.fetch(session, pagination, search.strip())
     return {"items": items, "total": total}

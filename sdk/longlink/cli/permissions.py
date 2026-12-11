@@ -6,7 +6,19 @@ from longlink import LongLink, permissions
 
 
 def read_catalog(root: Path) -> permissions.Catalog:
-    """Inspect registered routes without starting Solution services or running migrations."""
+    """Inspect registered routes without starting Solution services or running migrations.
+
+    Returns
+    -------
+    permissions.Catalog
+        Catalog of the imported Solution's registered business routes.
+
+    Raises
+    ------
+    TypeError
+        The imported main:app is not a LongLink application.
+
+    """
     # Use the same entry point and working directory as the built container.
     os.chdir(root)
     sys.path.insert(0, str(root))
@@ -19,7 +31,8 @@ def read_catalog(root: Path) -> permissions.Catalog:
     module = importlib.import_module("main")
     app = getattr(module, "app", None)
     if not isinstance(app, LongLink):
-        raise TypeError("main:app must be a LongLink application")
+        msg = "main:app must be a LongLink application"
+        raise TypeError(msg)
     return permissions.discover(app.permission_routes())
 
 

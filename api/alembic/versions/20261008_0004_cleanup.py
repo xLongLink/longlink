@@ -8,19 +8,26 @@ depends_on = None
 
 
 def upgrade() -> None:
-    """Remove redundant persisted fields without discarding historical rows."""
+    """Remove redundant persisted fields without discarding historical rows.
+
+    Raises:
+        RuntimeError: If activity identities are noncanonical or registry providers are unsupported.
+
+    """
     # Refuse to collapse independently identified activities or multiple rows for one Organization.
     connection = op.get_bind()
     activities = sa.table("organization_activities", sa.column("id", sa.Uuid()), sa.column("organization_id", sa.Uuid()))
     noncanonical = connection.scalar(sa.select(activities.c.id).where(activities.c.id != activities.c.organization_id).limit(1))
     if noncanonical is not None:
-        raise RuntimeError("Resolve noncanonical Organization activity rows before upgrading transition leases")
+        msg = "Resolve noncanonical Organization activity rows before upgrading transition leases"
+        raise RuntimeError(msg)
 
     # Validate registry identities before changing either table on nontransactional DDL backends.
     registries = sa.table("registry_connections", sa.column("provider", sa.String()))
     unsupported = connection.scalar(sa.select(registries.c.provider).where(registries.c.provider != "ghcr").limit(1))
     if unsupported is not None:
-        raise RuntimeError("Resolve unsupported registry providers before removing the persisted provider")
+        msg = "Resolve unsupported registry providers before removing the persisted provider"
+        raise RuntimeError(msg)
 
     # Name SQLite's reflected unnamed primary key while retaining existing backend constraint names.
     primary_key = sa.inspect(connection).get_pk_constraint("organization_activities")["name"] or "pk_organization_activities"

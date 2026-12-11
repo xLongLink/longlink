@@ -27,12 +27,17 @@ READY_STATUS = {"observedGeneration": 3, "replicas": 2, "updatedReplicas": 2, "r
     ],
 )
 def test_deployment_is_ready_requires_current_replicas(
-    generation: int | None, replicas: int | None, status: dict[str, int], *, expected: bool
+    generation: int | None,
+    replicas: int | None,
+    status: dict[str, int],
+    *,
+    expected: bool,
 ) -> None:
     """Require every requested replica to belong to the current Deployment generation."""
     # Arrange
     deployment = Deployment(
-        {"metadata": {"generation": generation}, "spec": {"replicas": replicas}, "status": status}, api=kubernetes_client()
+        {"metadata": {"generation": generation}, "spec": {"replicas": replicas}, "status": status},
+        api=kubernetes_client(),
     )
 
     # Assert
@@ -41,7 +46,12 @@ def test_deployment_is_ready_requires_current_replicas(
 
 @pytest.fixture
 def observed_resources(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]:
-    """Expose read-only Kubernetes and HTTP boundaries to the real verifier."""
+    """Expose read-only Kubernetes and HTTP boundaries to the real verifier.
+
+    Returns:
+        The mutable list recording observed resource kinds and names.
+
+    """
     observed: list[tuple[str, str]] = []
 
     class Resource:
@@ -62,7 +72,12 @@ def observed_resources(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]
 
     # Exercise the real HTTP client with only its network transport replaced.
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Preserve endpoint TLS authority and Kourier's readiness vhost."""
+        """Preserve endpoint TLS authority and Kourier's readiness vhost.
+
+        Returns:
+            A successful HTTP readiness response after checking the request destination.
+
+        """
         # Inspect the actual request sent to the readiness endpoint.
         assert request.url == "https://gateway.example/ready"
         assert request.headers["Host"] == "internalkourier"
@@ -72,7 +87,12 @@ def observed_resources(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]
     client = httpx2.AsyncClient
 
     def local_client(*, verify: ssl.SSLContext, trust_env: bool, timeout: float, follow_redirects: bool) -> httpx2.AsyncClient:
-        """Require isolated HTTP configuration and certificate validation."""
+        """Require isolated HTTP configuration and certificate validation.
+
+        Returns:
+            The real HTTP client using the controlled readiness transport.
+
+        """
         # Retain the verifier's transport-policy assertions before constructing its client.
         assert trust_env is False
         assert follow_redirects is False

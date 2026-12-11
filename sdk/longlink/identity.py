@@ -23,12 +23,26 @@ class DevelopmentIdentity(BaseModel):
     @field_validator("role", mode="before")
     @classmethod
     def validate_role(cls, role: object) -> str:
-        """Apply the shared permission role contract to local identities."""
+        """Apply the shared permission role contract to local identities.
+
+        Returns
+        -------
+        str
+            Role name accepted by the permission declaration contract.
+
+        """
         return permissions.validate_roles([role])[0]
 
 
 def development_users(catalog: permissions.Catalog) -> list[DevelopmentIdentity]:
-    """Create stable local personas for the discovered Solution roles."""
+    """Create stable local personas for the discovered Solution roles.
+
+    Returns
+    -------
+    list[DevelopmentIdentity]
+        One deterministic local user profile per catalog role.
+
+    """
     users: list[DevelopmentIdentity] = []
 
     # Preserve existing built-in identities while deriving custom ones from their role.
@@ -49,7 +63,14 @@ def development_users(catalog: permissions.Catalog) -> list[DevelopmentIdentity]
 
 
 def create_identity_token(user: User | None, secret: str, access: permissions.Access) -> str:
-    """Create one short-lived Platform identity assertion for a Solution request."""
+    """Create one short-lived Platform identity assertion for a Solution request.
+
+    Returns
+    -------
+    str
+        Signed JWT containing the principal profile and catalog-bound endpoint grants.
+
+    """
     # Bind the assertion to one user and a fixed runtime-only token purpose.
     issued_at = datetime.now(UTC)
     return jwt.encode(
@@ -68,10 +89,23 @@ def create_identity_token(user: User | None, secret: str, access: permissions.Ac
 
 
 def identity_token_data(token: str, secret: str) -> tuple[User | None, permissions.Access]:
-    """Validate the user profile carried by a signed Platform identity assertion."""
+    """Validate the user profile carried by a signed Platform identity assertion.
+
+    Returns
+    -------
+    tuple[User | None, permissions.Access]
+        Verified user with a UTC profile timestamp, or anonymous principal, and endpoint grants.
+
+    Raises
+    ------
+    jwt.InvalidTokenError
+        The secret, signature, claims, grants, profile, or profile timestamp is invalid.
+
+    """
     # Reject missing runtime credentials before attempting JWT verification.
     if not secret:
-        raise jwt.InvalidTokenError("Identity secret is required")
+        msg = "Identity secret is required"
+        raise jwt.InvalidTokenError(msg)
 
     # Restrict verification to LongLink's fixed algorithm and token purpose.
     data = jwt.decode(
@@ -84,29 +118,35 @@ def identity_token_data(token: str, secret: str) -> tuple[User | None, permissio
 
     # Validate profile fields and require an authoritative timestamp for ordered updates.
     if "profile" not in data:
-        raise jwt.InvalidTokenError("Identity profile is required")
+        msg = "Identity profile is required"
+        raise jwt.InvalidTokenError(msg)
     try:
         access = permissions.Access.model_validate(data["access"])
     except ValidationError as exc:
-        raise jwt.InvalidTokenError("Invalid identity token user") from exc
+        msg = "Invalid identity token user"
+        raise jwt.InvalidTokenError(msg) from exc
 
     # A signed anonymous principal has no profile and always has explicit endpoint grants.
     if data["sub"] == "anonymous":
         if data["profile"] is not None:
-            raise jwt.InvalidTokenError("Invalid anonymous identity")
+            msg = "Invalid anonymous identity"
+            raise jwt.InvalidTokenError(msg)
         return None, access
 
     profile = data["profile"]
     if not isinstance(profile, dict) or "updated_at" not in profile:
-        raise jwt.InvalidTokenError("Invalid identity token profile")
+        msg = "Invalid identity token profile"
+        raise jwt.InvalidTokenError(msg)
 
     # The JWT subject is authoritative even if a profile contains an identifier.
     try:
         user = User.model_validate({**profile, "id": data["sub"]})
     # Invalid signed profiles share the JWT authentication error boundary.
     except ValidationError as exc:
-        raise jwt.InvalidTokenError("Invalid identity token user") from exc
+        msg = "Invalid identity token user"
+        raise jwt.InvalidTokenError(msg) from exc
     if user.updated_at.tzinfo is None:
-        raise jwt.InvalidTokenError("Profile timestamp must include a timezone")
+        msg = "Profile timestamp must include a timezone"
+        raise jwt.InvalidTokenError(msg)
     user.updated_at = user.updated_at.astimezone(UTC)
     return user, access

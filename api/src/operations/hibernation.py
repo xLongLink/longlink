@@ -26,7 +26,12 @@ ADMISSION_TIMEOUT = 150
 
 
 async def wake(organization_id: UUID) -> None:
-    """Resume managed sleep, including an interrupted previous wake attempt."""
+    """Resume managed sleep, including an interrupted previous wake attempt.
+
+    Raises:
+        HTTPException: With status 404 if the Organization is absent or deleted.
+
+    """
     # Exclusive transitions prevent wake and sleep from modifying annotations concurrently.
     async with asyncio.timeout(ADMISSION_TIMEOUT), databases.reconciling(organization_id) as lease:
         if lease is None:
@@ -42,7 +47,12 @@ async def wake(organization_id: UUID) -> None:
 
 
 async def touch(organization_id: UUID) -> None:
-    """Record an authorized visit without requiring unfinished provisioning to be ready."""
+    """Record an authorized visit without requiring unfinished provisioning to be ready.
+
+    Raises:
+        HTTPException: With status 404 for a missing Organization or 503 if a sleeping database cannot be resumed.
+
+    """
     # Metadata visits reset the grace period even while provisioning has not completed.
     async with session_scope() as session:
         organization = await organizations.lock_row(session, organization_id)
@@ -61,7 +71,12 @@ async def touch(organization_id: UUID) -> None:
 
 
 async def ensure_ready(organization_id: UUID) -> None:
-    """Record activity and resume managed sleep before database-dependent work."""
+    """Record activity and resume managed sleep before database-dependent work.
+
+    Raises:
+        HTTPException: With status 404 for a missing Organization or 503 if the database is unavailable or cannot be resumed.
+
+    """
     # A recent visit excludes sleep without holding a lease for the whole request.
     try:
         async with asyncio.timeout(ADMISSION_TIMEOUT):
@@ -100,11 +115,11 @@ async def _sweep(organization_id: UUID) -> None:
                         col(Operation.target_id).in_(
                             select(col(Revision.id))
                             .join(Solution, col(Revision.solution_id) == col(Solution.id))
-                            .where(col(Solution.organization_id) == organization_id)
+                            .where(col(Solution.organization_id) == organization_id),
                         ),
                     ),
                 )
-                .limit(1)
+                .limit(1),
             )
             if pending is not None:
                 return
@@ -128,7 +143,12 @@ async def _sweep(organization_id: UUID) -> None:
 
 
 async def _sleep(lease: databases.Lease, organization: Organization, cluster: "Api") -> None:
-    """Recheck shutdown eligibility and fence the recoverable provider sleep write."""
+    """Recheck shutdown eligibility and fence the recoverable provider sleep write.
+
+    Raises:
+        RuntimeError: If the transition lease is lost before the provider write or state publication.
+
+    """
     organization_id = organization.id
     if organization.database_state == DatabaseState.sleeping:
         async with asyncio.timeout(30):
@@ -139,7 +159,8 @@ async def _sleep(lease: databases.Lease, organization: Organization, cluster: "A
         async with session_scope() as session:
             current = await organizations.lock_row(session, organization_id)
             if current is None or current.deleted_at is not None or not await lease.owned(session):
-                raise RuntimeError("Organization transition lease was lost")
+                msg = "Organization transition lease was lost"
+                raise RuntimeError(msg)
             current.database_state = DatabaseState.available
             await session.commit()
         organization.database_state = DatabaseState.available
@@ -167,7 +188,8 @@ async def _sleep(lease: databases.Lease, organization: Organization, cluster: "A
     async with asyncio.timeout(30), session_scope() as session:
         current = await organizations.lock_row(session, organization_id)
         if current is None or current.deleted_at is not None or not await lease.owned(session):
-            raise RuntimeError("Organization transition lease was lost")
+            msg = "Organization transition lease was lost"
+            raise RuntimeError(msg)
         if current.stripe_payment_method_id is not None or current.last_active_at > datetime.now(UTC) - INACTIVITY:
             current.database_state = DatabaseState.available
             await session.commit()
@@ -196,7 +218,7 @@ async def _reconcile() -> None:
                     col(Organization.last_active_at) <= datetime.now(UTC) - INACTIVITY,
                     col(Organization.database_state).in_((DatabaseState.sleeping, DatabaseState.waking)),
                 ),
-            )
+            ),
         )
         candidates = result.all()
     for organization_id in candidates:

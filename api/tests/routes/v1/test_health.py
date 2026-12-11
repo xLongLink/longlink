@@ -14,8 +14,14 @@ async def test_healthz_returns_liveness_without_database_access(client: AsyncCli
 
     # Arrange
     def unexpected_session_scope() -> object:
-        """Fail if liveness opens a database session."""
-        raise AssertionError("liveness accessed the database")
+        """Fail if liveness opens a database session.
+
+        Raises:
+            AssertionError: Always, because liveness must not access the database.
+
+        """
+        msg = "liveness accessed the database"
+        raise AssertionError(msg)
 
     monkeypatch.setattr(health, "session_scope", unexpected_session_scope)
 

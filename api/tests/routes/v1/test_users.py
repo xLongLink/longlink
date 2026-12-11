@@ -12,7 +12,8 @@ from src.database.models.invitations import OrganizationInvitation
 
 
 async def test_get_me_returns_authenticated_user_profile_and_separate_org_memberships(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Return profile and organization memberships from separate endpoints."""
     # Arrange
@@ -40,12 +41,13 @@ async def test_get_me_returns_authenticated_user_profile_and_separate_org_member
     assert organizations_response.status_code == 200
     assert organizations_response.headers["cache-control"] == "no-store"
     assert organizations_response.json() == [
-        {"organization": {"id": str(organization.id), "name": "acme", "status": "creating"}, "role": "owner"}
+        {"organization": {"id": str(organization.id), "name": "acme", "status": "creating"}, "role": "owner"},
     ]
 
 
 async def test_get_my_organizations_excludes_soft_deleted_organizations(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Hide soft-deleted Organizations from the authenticated user's organization switcher."""
     # Arrange
@@ -66,7 +68,8 @@ async def test_get_my_organizations_excludes_soft_deleted_organizations(
 
 
 async def test_list_users_returns_administrator_page_and_total(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Return a bounded administrator page with the full visible-user total."""
     # Act
@@ -94,7 +97,8 @@ async def test_list_users_rejects_anonymous_requests(client: AsyncClient) -> Non
 
 
 async def test_list_users_rejects_authenticated_non_administrator(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Deny regular authenticated users access to the populated administrator directory."""
     # Arrange
@@ -109,7 +113,8 @@ async def test_list_users_rejects_authenticated_non_administrator(
 
 
 async def test_patch_me_ignores_privileged_fields_while_persisting_name(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Allow profile changes without accepting administrator, password, or email updates."""
     # Arrange
@@ -145,7 +150,9 @@ async def test_patch_me_ignores_privileged_fields_while_persisting_name(
 
 
 async def test_patch_me_persists_without_organization_database_access(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Update and repeat a profile change without contacting Organization infrastructure."""
     # Arrange
@@ -183,7 +190,8 @@ async def test_patch_me_persists_without_organization_database_access(
 
 
 async def test_accept_my_invitation_adds_membership(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """List only the account's unexpired invitations and turn an accepted one into membership."""
     # Arrange
@@ -204,7 +212,7 @@ async def test_accept_my_invitation_adds_membership(
                 email=invitee.email,
                 role=OrganizationRoles.read,
                 created_at=datetime.now(UTC) - timedelta(days=7, seconds=1),
-            )
+            ),
         )
         await session.commit()
     organization_payload = {"id": str(organization.id), "name": "acme", "status": "creating"}
@@ -224,7 +232,8 @@ async def test_accept_my_invitation_adds_membership(
 
 
 async def test_decline_my_invitation_removes_it_from_the_organization(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Delete a declined invitation from the inviter's list without creating membership."""
     # Arrange
@@ -249,7 +258,8 @@ async def test_decline_my_invitation_removes_it_from_the_organization(
 
 
 async def test_my_invitation_actions_reject_other_accounts(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Hide invitations addressed to another account from accept and decline."""
     # Arrange
@@ -277,7 +287,8 @@ async def test_my_invitation_actions_reject_other_accounts(
 
 @pytest.mark.usefixtures("captured_mail")
 async def test_accept_my_invitation_has_no_cardless_member_limit(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Invite and admit a sixth member without requiring a payment method."""
     # Arrange
@@ -294,12 +305,13 @@ async def test_accept_my_invitation_has_no_cardless_member_limit(
 
     # Act
     invitation_response = await clients[0].post(
-        f"/api/v1/organizations/{organization.id}/invitations", json={"email": invitee.email, "role": "write"}
+        f"/api/v1/organizations/{organization.id}/invitations",
+        json={"email": invitee.email, "role": "write"},
     )
     assert invitation_response.status_code == 204
     async with session_scope() as session:
         invitation = await session.scalar(
-            select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id)
+            select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id),
         )
         assert invitation is not None
         assert invitation.email == invitee.email

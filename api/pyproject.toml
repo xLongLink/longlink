@@ -73,23 +73,17 @@ src = [".static/kubernetes/*.yml", ".static/email/*.mjml"]
 line-length = 140
 target-version = "py312"
 
-[tool.ruff.format]
-skip-magic-trailing-comma = true
-
 [tool.ruff.lint]
 preview = true
 select = ["ALL"]
 allowed-confusables = ["×"]
 ignore = [
-    # Ruff format owns comma placement; use its compatible docstring conventions.
-    "missing-trailing-comma",
     # Keep concise docstrings without module boilerplate or repeated type information.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
-    "docstring-missing-returns", "docstring-missing-yields", "docstring-missing-exception",
-    # Inline exception messages and explicit response schemas are project conventions.
-    "raw-string-in-exception", "f-string-in-exception", "raise-vanilla-args", "raise-within-try", "fast-api-redundant-response-model",
+    # Explicit response schemas are a project convention.
+    "raise-vanilla-args", "raise-within-try", "fast-api-redundant-response-model",
     # Namespace packages, router assembly, and async contracts are intentional.
-    "implicit-namespace-package", "unused-async", "non-empty-init-module", "no-self-use",
+    "implicit-namespace-package", "unused-async", "no-self-use",
     # Prefer readable literals and cohesive functions over metric-driven extractions.
     "magic-value-comparison", "complex-structure", "too-many-branches", "too-many-arguments",
     "too-many-locals", "too-many-statements",

@@ -29,7 +29,12 @@ def enable_sqlite_foreign_keys(engine: AsyncEngine) -> None:
 
 
 def get_session() -> async_sessionmaker[AsyncSession]:
-    """Return a SQLAlchemy sessionmaker instance."""
+    """Return a SQLAlchemy sessionmaker instance.
+
+    Returns:
+        The process-owned async session factory, initializing its engine if needed.
+
+    """
     global Session
 
     # Reuse the initialized session factory.
@@ -77,7 +82,12 @@ async def dispose_engine() -> None:
 
 
 async def session_dependency() -> AsyncGenerator[AsyncSession, None]:
-    """Yield one SQLAlchemy session from the shared session factory."""
+    """Yield one SQLAlchemy session from the shared session factory.
+
+    Yields:
+        A caller-scoped session, closed on exit without implicitly committing the caller's work.
+
+    """
     session_factory = get_session()
 
     # Open one session for the caller's scoped work.

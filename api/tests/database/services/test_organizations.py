@@ -89,7 +89,10 @@ async def test_membership_mutation_services_revalidate_demoted_administrator_acc
     # Preserve legitimate owner invitation access before revoking the administrator.
     async with session_scope() as session:
         await invitations.create(
-            session, organization.id, OrganizationInvitationCreate(email="owner-invited@example.com", role=OrganizationRoles.read), owner.id
+            session,
+            organization.id,
+            OrganizationInvitationCreate(email="owner-invited@example.com", role=OrganizationRoles.read),
+            owner.id,
         )
         await session.commit()
 

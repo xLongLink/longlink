@@ -10,12 +10,22 @@ from src.database.models.users import User
 
 
 def signed_token(claims: Mapping[str, object]) -> str:
-    """Sign controlled test claims with the configured session key and algorithm."""
+    """Sign controlled test claims with the configured session key and algorithm.
+
+    Returns:
+        The JWT encoding the supplied claims with the test session key.
+
+    """
     return jwt.encode(dict(claims), token.env.SESSION_KEY, algorithm=token.JWT_ALGORITHM)
 
 
 def expired_token(claims: dict[str, str]) -> str:
-    """Encode expired test credentials without repeating the expiry construction."""
+    """Encode expired test credentials without repeating the expiry construction.
+
+    Returns:
+        A signed JWT containing the supplied claims and an expired timestamp.
+
+    """
     # Expire the credential one second before the validating clock reads it.
     return signed_token({**claims, "exp": datetime.now(UTC) - timedelta(seconds=1)})
 
@@ -29,7 +39,9 @@ WRONG_AUDIENCE_TOKEN_READERS = [
 @pytest.mark.no_db
 @pytest.mark.parametrize(("create_token", "read_claims"), WRONG_AUDIENCE_TOKEN_READERS)
 def test_token_claims_reject_wrong_audience(
-    create_token: Callable[[User], str], read_claims: Callable[[str], str | tuple[UUID, str]], password_hash: str
+    create_token: Callable[[User], str],
+    read_claims: Callable[[str], str | tuple[UUID, str]],
+    password_hash: str,
 ) -> None:
     """Keep registration, browser session, and password-reset credentials separate."""
     # Arrange
@@ -103,7 +115,7 @@ def test_oauth_state_claims_reject_expired_token() -> None:
     """Reject expired OAuth browser credentials before exchanging an authorization code."""
     # Arrange
     encoded = expired_token(
-        {"provider": "google", "state": "expected-state", "verifier": "pkce-verifier", "aud": token.OAUTH_STATE_AUDIENCE}
+        {"provider": "google", "state": "expected-state", "verifier": "pkce-verifier", "aud": token.OAUTH_STATE_AUDIENCE},
     )
 
     # Act and assert
@@ -193,7 +205,9 @@ INVALID_PASSWORD_RESET_CLAIMS = [
 @pytest.mark.no_db
 @pytest.mark.parametrize(("claims", "encode", "message"), INVALID_PASSWORD_RESET_CLAIMS)
 async def test_password_reset_user_rejects_invalid_claims(
-    claims: dict[str, str], encode: Callable[[dict[str, str]], str], message: str | None
+    claims: dict[str, str],
+    encode: Callable[[dict[str, str]], str],
+    message: str | None,
 ) -> None:
     """Reject invalid recovery credentials before loading an account."""
     # Arrange

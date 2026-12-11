@@ -45,7 +45,14 @@ class ViewManifest:
     development_users: list[DevelopmentIdentity] | None = None
 
     def resolved_tabs(self) -> list[ViewTab]:
-        """Resolve explicit navigation or derive top-level static tabs in catalog order."""
+        """Resolve explicit navigation or derive top-level static tabs in catalog order.
+
+        Returns
+        -------
+        list[ViewTab]
+            Explicit tabs when supplied, otherwise non-root top-level static Views.
+
+        """
         # Explicit selection replaces automatic navigation, including an empty selection.
         if self.tabs is not None:
             return self.tabs
@@ -56,12 +63,25 @@ class ViewManifest:
 
 
 def view_stem_route(view_stem: str) -> str:
-    """Return the browser route pattern for one suffix-free view path."""
+    """Return the browser route pattern for one suffix-free view path.
+
+    Returns
+    -------
+    str
+        Absolute browser route with index segments omitted and bracket parameters converted.
+
+    Raises
+    ------
+    ValueError
+        The path is empty or contains unsafe static segments or invalid dynamic parameter names.
+
+    """
     route_segments: list[str] = []
 
     # Empty file stems cannot provide either an endpoint or browser route.
     if not view_stem:
-        raise ValueError("View file routes must include a file name")
+        msg = "View file routes must include a file name"
+        raise ValueError(msg)
 
     # Convert filesystem route conventions into React Router-style route patterns.
     for segment in view_stem.split("/"):
@@ -75,18 +95,21 @@ def view_stem_route(view_stem: str) -> str:
 
             # Dynamic route parameters must include a name.
             if not parameter_name:
-                raise ValueError("Dynamic View parameters cannot be empty")
+                msg = "Dynamic View parameters cannot be empty"
+                raise ValueError(msg)
 
             # Dynamic route parameters must be safe identifiers.
             if not parameter_name.isascii() or not parameter_name.isidentifier():
-                raise ValueError("Dynamic View parameters must be valid identifier names")
+                msg = "Dynamic View parameters must be valid identifier names"
+                raise ValueError(msg)
 
             route_segments.append(f":{parameter_name}")
             continue
 
         # Static routes must satisfy the web manifest's normalized path grammar.
         if segment in {".", ".."} or STATIC_ROUTE_SEGMENT_PATTERN.fullmatch(segment) is None:
-            raise ValueError("Static View route segments must use URL-safe file names")
+            msg = "Static View route segments must use URL-safe file names"
+            raise ValueError(msg)
 
         route_segments.append(segment)
 
@@ -94,7 +117,19 @@ def view_stem_route(view_stem: str) -> str:
 
 
 def discover(views_directory: Path) -> list[tuple[ViewDefinition, bytes]]:
-    """Discover and validate all Views before registering any route."""
+    """Discover and validate all Views before registering any route.
+
+    Returns
+    -------
+    list[tuple[ViewDefinition, bytes]]
+        Deterministically ordered View definitions paired with their startup JSX source bytes.
+
+    Raises
+    ------
+    ValueError
+        A View source is blank or its normalized browser route collides with another View.
+
+    """
     # Track the catalog and normalized routes for the complete discovery operation.
     registered_route_keys: set[str] = set()
     discovered_views: list[tuple[ViewDefinition, bytes]] = []
@@ -107,7 +142,8 @@ def discover(views_directory: Path) -> list[tuple[ViewDefinition, bytes]]:
         # Read source without parsing or executing JavaScript.
         content = view_file.read_bytes()
         if not content.decode("utf-8").strip():
-            raise ValueError(f"View source must contain non-whitespace text: {view_file}")
+            msg = f"View source must contain non-whitespace text: {view_file}"
+            raise ValueError(msg)
 
         # Normalize static case and dynamic parameter names for collision detection.
         view_route = view_stem_route(path_without_suffix)
@@ -116,7 +152,8 @@ def discover(views_directory: Path) -> list[tuple[ViewDefinition, bytes]]:
 
         # View endpoints and browser routes must remain unique across all directories.
         if route_key in registered_route_keys:
-            raise ValueError(f"Browser route '{view_route}' is already registered")
+            msg = f"Browser route '{view_route}' is already registered"
+            raise ValueError(msg)
 
         # Keep each validated definition paired with its startup source snapshot.
         definition = ViewDefinition(path=view_path, route=view_route)

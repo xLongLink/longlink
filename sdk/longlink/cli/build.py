@@ -59,7 +59,14 @@ DOCKER_CONTEXT_IGNORE_RULES = ("Dockerfile", ".dockerignore")
 
 
 def _inspect(root: Path, script: str, arguments: Sequence[str]) -> bytes:
-    """Run an SDK inspector with isolated imports and a separate metadata file."""
+    """Run an SDK inspector with isolated imports and a separate metadata file.
+
+    Returns
+    -------
+    bytes
+        Inspector metadata read from its temporary result file.
+
+    """
     # Let the child own Solution imports and discard its metadata after reading it.
     with tempfile.TemporaryDirectory(prefix=f"longlink-{script}-") as directory:
         result_path = Path(directory) / "result.json"
@@ -71,19 +78,33 @@ def _inspect(root: Path, script: str, arguments: Sequence[str]) -> bytes:
 
 
 def read_env_spec(root: Path, pyproject_data: Mapping[str, object]) -> list[metadata.EnvironmentMetadata]:
-    """Parse the configured Solution environment model."""
+    """Parse the configured Solution environment model.
+
+    Returns
+    -------
+    list[metadata.EnvironmentMetadata]
+        Validated environment declarations from the isolated inspector.
+
+    Raises
+    ------
+    errors.Error
+        The environment import is invalid, inspection fails, or child metadata is invalid.
+
+    """
     # Require the project configuration that selects the environment model.
     tool_data = pyproject_data.get("tool")
     longlink_data = tool_data.get("longlink") if isinstance(tool_data, dict) else None
     environment_import = longlink_data.get("environments") if isinstance(longlink_data, dict) else None
     if not isinstance(environment_import, str):
-        raise errors.Error("[tool.longlink].environments must be a module:Class import string")
+        msg = "[tool.longlink].environments must be a module:Class import string"
+        raise errors.Error(msg)
 
     # Parse the configured module and class names without importing Solution code.
     module_name, separator, class_name = environment_import.strip().partition(":")
     module_parts = module_name.split(".")
     if separator != ":" or not all(part.isidentifier() for part in module_parts) or not class_name.isidentifier():
-        raise errors.Error("[tool.longlink].environments must be a module:Class import string")
+        msg = "[tool.longlink].environments must be a module:Class import string"
+        raise errors.Error(msg)
 
     # Validate the child response before using it as image metadata or a CLI error.
     adapter = TypeAdapter(list[metadata.EnvironmentMetadata] | str)
@@ -91,11 +112,13 @@ def read_env_spec(root: Path, pyproject_data: Mapping[str, object]) -> list[meta
         response = _inspect(root, "environments", [environment_import])
         environments = adapter.validate_json(response, strict=True)
     except subprocess.CalledProcessError as error:
+        msg = f"Unable to inspect environment model {environment_import}: child process exited with code {error.returncode}"
         raise errors.Error(
-            f"Unable to inspect environment model {environment_import}: child process exited with code {error.returncode}"
+            msg,
         ) from error
     except (OSError, ValidationError) as error:
-        raise errors.Error(f"Unable to inspect environment model {environment_import}: invalid child response") from error
+        msg = f"Unable to inspect environment model {environment_import}: invalid child response"
+        raise errors.Error(msg) from error
 
     # The inspector reports expected validation errors as strings.
     if isinstance(environments, str):
@@ -103,12 +126,25 @@ def read_env_spec(root: Path, pyproject_data: Mapping[str, object]) -> list[meta
 
     # Inspectors omit absent descriptions; only legacy image labels may contain null.
     if any(environment.description is None and "description" in environment.model_fields_set for environment in environments):
-        raise errors.Error(f"Unable to inspect environment model {environment_import}: invalid child response")
+        msg = f"Unable to inspect environment model {environment_import}: invalid child response"
+        raise errors.Error(msg)
     return environments
 
 
 def read_permission_spec(root: Path) -> permissions.Catalog:
-    """Require reproducible permission metadata from isolated Solution imports."""
+    """Require reproducible permission metadata from isolated Solution imports.
+
+    Returns
+    -------
+    permissions.Catalog
+        Catalog reproduced identically by two isolated imports.
+
+    Raises
+    ------
+    errors.Error
+        Inspection fails or returns invalid or nondeterministic permission metadata.
+
+    """
     # Inspect twice in fresh processes so import state cannot hide nondeterministic declarations.
     catalogs: list[permissions.Catalog] = []
     for _ in range(2):
@@ -117,58 +153,105 @@ def read_permission_spec(root: Path) -> permissions.Catalog:
             response = _inspect(root, "permissions", [])
             catalog = permissions.Catalog.model_validate_json(response)
         except subprocess.CalledProcessError as error:
-            raise errors.Error("Unable to inspect main:app permissions; routes must be registered without runtime configuration") from error
+            msg = "Unable to inspect main:app permissions; routes must be registered without runtime configuration"
+            raise errors.Error(msg) from error
         except (OSError, ValidationError) as error:
-            raise errors.Error("Unable to inspect main:app permissions: invalid child response") from error
+            msg = "Unable to inspect main:app permissions: invalid child response"
+            raise errors.Error(msg) from error
         catalogs.append(catalog)
     if catalogs[0] != catalogs[1]:
-        raise errors.Error("Solution permissions must be deterministic at build time")
+        msg = "Solution permissions must be deterministic at build time"
+        raise errors.Error(msg)
     return catalogs[0]
 
 
 def read_pyproject(root: Path) -> dict[str, object]:
-    """Read and parse the Solution `pyproject.toml`."""
+    """Read and parse the Solution `pyproject.toml`.
+
+    Returns
+    -------
+    dict[str, object]
+        Parsed project configuration.
+
+    Raises
+    ------
+    errors.Error
+        The project file is missing or contains invalid TOML.
+
+    """
     # Resolve and require the project file before parsing metadata.
     pyproject = root / "pyproject.toml"
     if not pyproject.is_file():
-        raise errors.Error(f"Project file not found: {pyproject}")
+        msg = f"Project file not found: {pyproject}"
+        raise errors.Error(msg)
 
     # Parse TOML into project metadata.
     try:
         return tomllib.loads(pyproject.read_text(encoding="utf-8"))
     except tomllib.TOMLDecodeError as error:
-        raise errors.Error(f"Invalid project file {pyproject}: {error}") from error
+        msg = f"Invalid project file {pyproject}: {error}"
+        raise errors.Error(msg) from error
 
 
 def read_project_metadata(pyproject_data: Mapping[str, object]) -> tuple[str, str]:
-    """Validate the Solution name, version, and optional description."""
+    """Validate the Solution name, version, and optional description.
+
+    Returns
+    -------
+    tuple[str, str]
+        Project name and version used for image metadata.
+
+    Raises
+    ------
+    errors.Error
+        Project metadata is missing or has invalid name, version, or description values.
+
+    """
     # Require the image metadata before creating any build artifacts.
     project_data = pyproject_data.get("project")
     if not isinstance(project_data, dict):
-        raise errors.Error("[project] metadata is required")
+        msg = "[project] metadata is required"
+        raise errors.Error(msg)
     project_name = project_data.get("name")
     project_version = project_data.get("version")
     project_description = project_data.get("description")
     if not isinstance(project_name, str) or not project_name.strip():
-        raise errors.Error("[project].name is required")
+        msg = "[project].name is required"
+        raise errors.Error(msg)
 
     # Versions and descriptions become image metadata and must have explicit types.
     if not isinstance(project_version, str) or not project_version.strip():
-        raise errors.Error("[project].version is required")
+        msg = "[project].version is required"
+        raise errors.Error(msg)
     if project_description is not None and not isinstance(project_description, str):
-        raise errors.Error("[project].description must be a string")
+        msg = "[project].description must be a string"
+        raise errors.Error(msg)
 
     return project_name, project_version
 
 
 def normalize_package_name(name: str) -> str:
-    """Normalize package names consistently across requirements and UV sources."""
+    """Normalize package names consistently across requirements and UV sources.
+
+    Returns
+    -------
+    str
+        Lowercase package name with separator runs replaced by hyphens.
+
+    """
     # Treat runs of dots, underscores, and hyphens as the same package-name separator.
     return re.sub(r"[-_.]+", "-", name).lower()
 
 
 def _discover_dependency_names(pyproject_data: Mapping[str, object]) -> set[str]:
-    """Collect normalized dependency names from all supported requirement sections."""
+    """Collect normalized dependency names from all supported requirement sections.
+
+    Returns
+    -------
+    set[str]
+        Dependency names from project requirements, extras, groups, and build requirements.
+
+    """
     # Collect declared dependencies conservatively across optional extras and dependency groups.
     project_data = pyproject_data.get("project")
     dependencies = project_data.get("dependencies", []) if isinstance(project_data, dict) else []
@@ -202,20 +285,41 @@ def _discover_dependency_names(pyproject_data: Mapping[str, object]) -> set[str]
 
 
 def _validate_metadata_target(path: Path, workspace_root: Path, label: str) -> None:
-    """Keep metadata targets inside the workspace and outside ignored paths."""
+    """Keep metadata targets inside the workspace and outside ignored paths.
+
+    Raises
+    ------
+    errors.Error
+        The target escapes the workspace or a symlink references an ignored path.
+
+    """
     # Prevent metadata copying from following links outside the approved workspace.
     target = path.resolve()
     if not target.is_relative_to(workspace_root):
-        raise errors.Error(f"{label} must be inside the UV workspace: {path}")
+        msg = f"{label} must be inside the UV workspace: {path}"
+        raise errors.Error(msg)
 
     # Keep symbolic metadata files from bypassing the sensitive-path exclusion policy.
     ignore_patterns = shutil.ignore_patterns(*CONTEXT_IGNORE_PATTERNS)
     if path.is_symlink() and ignore_patterns(str(workspace_root), list(target.relative_to(workspace_root).parts)):
-        raise errors.Error(f"{label} must not reference an ignored path: {path}")
+        msg = f"{label} must not reference an ignored path: {path}"
+        raise errors.Error(msg)
 
 
 def _resolve_workspace(root: Path, pyproject_data: Mapping[str, object]) -> tuple[Path, set[Path], Mapping[str, object]]:
-    """Discover and validate the Solution's declared UV workspace."""
+    """Discover and validate the Solution's declared UV workspace.
+
+    Returns
+    -------
+    tuple[Path, set[Path], Mapping[str, object]]
+        Workspace root, admitted project directories, and root project configuration.
+
+    Raises
+    ------
+    errors.Error
+        Workspace patterns or members are unsafe, malformed, or exclude the Solution.
+
+    """
     # Require an explicit UV workspace before expanding the build context beyond the Solution root.
     workspace_root = root
     workspace_paths = {root}
@@ -241,14 +345,16 @@ def _resolve_workspace(root: Path, pyproject_data: Mapping[str, object]) -> tupl
         for field in ("members", "exclude"):
             patterns = workspace_data.get(field, [])
             if not isinstance(patterns, list) or not all(isinstance(pattern, str) for pattern in patterns):
-                raise errors.Error(f"[tool.uv.workspace].{field} must be a list of path patterns")
+                msg = f"[tool.uv.workspace].{field} must be a list of path patterns"
+                raise errors.Error(msg)
 
             # Expand member and exclusion patterns only inside the workspace.
             declared_paths[field] = set()
             for pattern in patterns:
                 # Workspace membership patterns cannot escape their root.
                 if not pattern or Path(pattern).is_absolute() or ".." in Path(pattern).parts:
-                    raise errors.Error(f"UV workspace path pattern must stay inside the workspace: {pattern}")
+                    msg = f"UV workspace path pattern must stay inside the workspace: {pattern}"
+                    raise errors.Error(msg)
 
                 # Resolve member paths before applying workspace containment checks.
                 for member in candidate.glob(pattern):
@@ -262,11 +368,13 @@ def _resolve_workspace(root: Path, pyproject_data: Mapping[str, object]) -> tupl
         workspace_paths = {workspace_root} | (declared_paths["members"] - declared_paths["exclude"])
         for member in workspace_paths:
             if not member.is_relative_to(workspace_root):
-                raise errors.Error(f"UV workspace member must be inside the UV workspace: {member}")
+                msg = f"UV workspace member must be inside the UV workspace: {member}"
+                raise errors.Error(msg)
 
         # Require the Solution to belong to the discovered workspace, including its implicit root project.
         if root not in workspace_paths:
-            raise errors.Error(f"Solution must be a member of the UV workspace: {root}")
+            msg = f"Solution must be a member of the UV workspace: {root}"
+            raise errors.Error(msg)
         break
     return workspace_root, workspace_paths, workspace_pyproject_data
 
@@ -280,7 +388,19 @@ def _resolve_source_path(
     workspace_paths: Sequence[Path],
     project_data_by_path: dict[Path, Mapping[str, object]],
 ) -> Path | None:
-    """Resolve a local UV source, looking up workspace projects lazily by package name."""
+    """Resolve a local UV source, looking up workspace projects lazily by package name.
+
+    Returns
+    -------
+    Path | None
+        Local project directory, or None for an unused source or a path without a project manifest.
+
+    Raises
+    ------
+    errors.Error
+        A declared workspace dependency has no matching workspace project.
+
+    """
     if not isinstance(source_config, dict):
         return None
     source_path = source_config.get("path")
@@ -307,7 +427,8 @@ def _resolve_source_path(
                 resolved_source_path = member
                 break
         if resolved_source_path is None:
-            raise errors.Error(f"Local dependency must be a member of the UV workspace: {source_name}")
+            msg = f"Local dependency must be a member of the UV workspace: {source_name}"
+            raise errors.Error(msg)
     else:
         return None
 
@@ -317,7 +438,14 @@ def _resolve_source_path(
 
 
 def _read_uv_sources(pyproject_data: Mapping[str, object]) -> dict[str, object]:
-    """Read UV sources only from valid configuration tables."""
+    """Read UV sources only from valid configuration tables.
+
+    Returns
+    -------
+    dict[str, object]
+        UV source table, or an empty mapping when its configuration is absent or malformed.
+
+    """
     tool_data = pyproject_data.get("tool")
     uv_data = tool_data.get("uv") if isinstance(tool_data, dict) else None
     sources = uv_data.get("sources") if isinstance(uv_data, dict) else None
@@ -325,7 +453,19 @@ def _read_uv_sources(pyproject_data: Mapping[str, object]) -> dict[str, object]:
 
 
 def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tuple[Path, list[Path], list[Path]]:
-    """Resolve the workspace root, local source directories, and required project manifests."""
+    """Resolve the workspace root, local source directories, and required project manifests.
+
+    Returns
+    -------
+    tuple[Path, list[Path], list[Path]]
+        Workspace root, local dependency directories, and sorted required manifests.
+
+    Raises
+    ------
+    errors.Error
+        A local dependency escapes the workspace, encloses the Solution, or lacks workspace membership.
+
+    """
     root = root.resolve()
     workspace_root, workspace_paths, workspace_pyproject_data = _resolve_workspace(root, pyproject_data)
 
@@ -405,15 +545,18 @@ def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tu
 
             # Reject dependencies outside the permitted workspace boundary.
             if not resolved_source_path.is_relative_to(workspace_root):
-                raise errors.Error(f"Local dependency must be inside the UV workspace: {resolved_source_path}")
+                msg = f"Local dependency must be inside the UV workspace: {resolved_source_path}"
+                raise errors.Error(msg)
 
             # Never recursively copy a dependency that encloses the Solution.
             if include_source and resolved_source_path != root and root.is_relative_to(resolved_source_path):
-                raise errors.Error(f"Local dependency must not be an ancestor of the Solution: {resolved_source_path}")
+                msg = f"Local dependency must not be an ancestor of the Solution: {resolved_source_path}"
+                raise errors.Error(msg)
 
             # Admit contained Solution dependencies or declared workspace members, not arbitrary sibling projects.
             if include_source and not resolved_source_path.is_relative_to(root) and resolved_source_path not in workspace_paths:
-                raise errors.Error(f"Local dependency must be a member of the UV workspace: {resolved_source_path}")
+                msg = f"Local dependency must be a member of the UV workspace: {resolved_source_path}"
+                raise errors.Error(msg)
             pending_paths.append((resolved_source_path, include_source))
 
     # Use a shared build context so relative source paths remain valid in container.
@@ -422,15 +565,30 @@ def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tu
 
 
 def validate_lockfile(lockfile: Path, workspace_root: Path) -> None:
-    """Require a safe lockfile at each operation boundary that relies on it."""
+    """Require a safe lockfile at each operation boundary that relies on it.
+
+    Raises
+    ------
+    errors.Error
+        The lockfile is missing, escapes the workspace, or references an ignored path.
+
+    """
     # Require the actual file before following its resolved target.
     if not lockfile.is_file():
-        raise errors.Error(f"Lockfile not found: {lockfile}")
+        msg = f"Lockfile not found: {lockfile}"
+        raise errors.Error(msg)
     _validate_metadata_target(lockfile, workspace_root, "Lockfile")
 
 
 def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[str, object], version: str) -> None:
-    """Create Docker build artifacts from validated Solution metadata."""
+    """Create Docker build artifacts from validated Solution metadata.
+
+    Raises
+    ------
+    errors.Error
+        A banner URL is invalid or the Docker build path contains line breaks or glob characters.
+
+    """
     # Resolve build paths using the project metadata prepared by the command.
     tool_data = pyproject_data.get("tool")
     longlink_data = tool_data.get("longlink") if isinstance(tool_data, dict) else None
@@ -440,7 +598,8 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
         try:
             banner = banner_adapter.validate_python(banner)
         except ValidationError as error:
-            raise errors.Error("[tool.longlink].banner must be an HTTPS URL without credentials (maximum 2048 characters)") from error
+            msg = "[tool.longlink].banner must be an HTTPS URL without credentials (maximum 2048 characters)"
+            raise errors.Error(msg) from error
     source_root, local_source_paths, project_manifests = resolve_docker_paths(root, pyproject_data)
 
     # Require the authoritative lockfile before importing Solution code or copying source files.
@@ -450,9 +609,11 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
     # Reject unsafe Solution paths before embedding the working directory in Docker instructions.
     relative_path = root.relative_to(source_root).as_posix()
     if "\r" in relative_path or "\n" in relative_path:
-        raise errors.Error(f"Docker build paths must not contain line breaks: {relative_path!r}")
+        msg = f"Docker build paths must not contain line breaks: {relative_path!r}"
+        raise errors.Error(msg)
     if any(character in relative_path for character in "*?["):
-        raise errors.Error(f"Docker build paths must not contain glob characters: {relative_path!r}")
+        msg = f"Docker build paths must not contain glob characters: {relative_path!r}"
+        raise errors.Error(msg)
 
     # Use the installed package version when available, falling back for editable source trees.
     try:
@@ -483,7 +644,14 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
     ignore_patterns = shutil.ignore_patterns(*CONTEXT_IGNORE_PATTERNS)
 
     def ignore_context_paths(directory: str, contents: list[str]) -> set[str]:
-        """Return ignored paths and unsafe or ignored symlinks."""
+        """Return ignored paths and unsafe or ignored symlinks.
+
+        Returns
+        -------
+        set[str]
+            Entry names excluded from the Docker build context.
+
+        """
         # Apply the same fixed exclusion policy to copied names and resolved link targets.
         ignored = ignore_patterns(directory, contents)
         if Path(directory) == source_root:
@@ -539,7 +707,11 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
     # Copy only the Solution and its local dependencies, keeping workspace-relative paths.
     for selected in selected_paths:
         shutil.copytree(
-            selected, build_context / selected.relative_to(source_root), dirs_exist_ok=True, symlinks=True, ignore=ignore_context_paths
+            selected,
+            build_context / selected.relative_to(source_root),
+            dirs_exist_ok=True,
+            symlinks=True,
+            ignore=ignore_context_paths,
         )
 
     # Keep all project metadata available without copying unrelated workspace source trees.
@@ -571,17 +743,31 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
 
 
 def resolve_image_tag(solution_name: str, version: str, registry: str | None = None) -> str:
-    """Return the Docker image tag for a Solution name, version, and optional registry."""
+    """Return the Docker image tag for a Solution name, version, and optional registry.
+
+    Returns
+    -------
+    str
+        Image reference with the version tag and optional registry prefix.
+
+    Raises
+    ------
+    errors.Error
+        The image name, version tag, or registry prefix is invalid.
+
+    """
     image_name = solution_name.strip().lower().replace(" ", "-").replace("_", "-")
     registry_prefix = (registry or "").strip().rstrip("/")
 
     # Reject generated names Docker cannot accept.
     if not images.DOCKER_NAME_COMPONENT_PATTERN.fullmatch(image_name):
-        raise errors.Error(f"Invalid Docker image name '{image_name}' generated from project name '{solution_name}'")
+        msg = f"Invalid Docker image name '{image_name}' generated from project name '{solution_name}'"
+        raise errors.Error(msg)
 
     # Reject invalid Docker tags.
     if not images.DOCKER_TAG_PATTERN.fullmatch(version):
-        raise errors.Error(f"Invalid Docker image tag '{version}'")
+        msg = f"Invalid Docker image tag '{version}'"
+        raise errors.Error(msg)
 
     # Add a registry prefix when requested.
     if registry_prefix:
@@ -590,15 +776,18 @@ def resolve_image_tag(solution_name: str, version: str, registry: str | None = N
         registry_host = registry_parts[0]
         host, separator, port = registry_host.partition(":")
         if separator and (not port.isdecimal() or not 1 <= int(port) <= 65535):
-            raise errors.Error("Docker registry port is invalid")
+            msg = "Docker registry port is invalid"
+            raise errors.Error(msg)
 
         # GHCR requires one owner namespace; localhost remains available for development.
         if host != "localhost" and (host != "ghcr.io" or separator or len(registry_parts) != 2):
-            raise errors.Error("Docker registry must be ghcr.io/<owner> or localhost")
+            msg = "Docker registry must be ghcr.io/<owner> or localhost"
+            raise errors.Error(msg)
 
         # Validate registry namespace components.
         if any(not images.DOCKER_NAME_COMPONENT_PATTERN.fullmatch(component) for component in registry_parts[1:]):
-            raise errors.Error(f"Invalid Docker image path '{registry_prefix}/{image_name}'")
+            msg = f"Invalid Docker image path '{registry_prefix}/{image_name}'"
+            raise errors.Error(msg)
         return f"{registry_prefix}/{image_name}:{version}"
 
     return f"{image_name}:{version}"
@@ -617,7 +806,12 @@ def _build_image(root: Path, docker_command: str, image_tags: Sequence[str], *, 
 
 
 def build_command(
-    *, tag: str | None = None, version: str | None = None, registry: str | None = None, push: bool = False, latest: bool = False
+    *,
+    tag: str | None = None,
+    version: str | None = None,
+    registry: str | None = None,
+    push: bool = False,
+    latest: bool = False,
 ) -> None:
     """Create temporary Docker build artifacts and build the image locally.
 
@@ -634,13 +828,19 @@ def build_command(
     latest
         Also tag the built image as latest.
 
+    Raises
+    ------
+    errors.Error
+        Project or build metadata is invalid, Docker is unavailable, or a Docker command fails.
+
     """
     # Validate the project and Docker prerequisites before copying source files.
     root = Path.cwd().resolve()
     pyproject_data = read_pyproject(root)
     solution_name, project_version = read_project_metadata(pyproject_data)
     if version is not None and (not version or any(character.isspace() or not character.isprintable() for character in version)):
-        raise errors.Error("Image version must be nonempty and contain no whitespace or control characters")
+        msg = "Image version must be nonempty and contain no whitespace or control characters"
+        raise errors.Error(msg)
     embedded_version = version if version is not None else project_version
     image_tag = resolve_image_tag(solution_name, tag or project_version, registry)
     image_tags = [image_tag]
@@ -654,7 +854,8 @@ def build_command(
     # Require Docker before preparing the build context.
     docker_command = shutil.which("docker")
     if docker_command is None:
-        raise errors.Error("Docker is required to build images")
+        msg = "Docker is required to build images"
+        raise errors.Error(msg)
 
     # Run the Docker build and optional push with a shared CLI error boundary.
     try:
@@ -667,7 +868,8 @@ def build_command(
 
     # Preserve Docker's exit status in the CLI's stable error boundary.
     except subprocess.CalledProcessError as error:
-        raise errors.Error(f"Docker command failed with exit code {error.returncode}") from error
+        msg = f"Docker command failed with exit code {error.returncode}"
+        raise errors.Error(msg) from error
 
     # Report every tag attached to the built image.
     for image_tag in image_tags:

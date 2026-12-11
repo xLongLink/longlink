@@ -15,8 +15,16 @@ def test_certificate_file_rejects_invalid_pem_before_creating_file(monkeypatch: 
 
     # Arrange
     def unexpected_file(*_args: object, **_kwargs: object) -> None:
-        """Reject temporary file creation before CA validation."""
-        raise AssertionError("Invalid CA must not create a temporary file")
+        """Reject temporary file creation before CA validation.
+
+        Raises
+        ------
+        AssertionError
+            Certificate validation incorrectly attempts to create a temporary file.
+
+        """
+        msg = "Invalid CA must not create a temporary file"
+        raise AssertionError(msg)
 
     monkeypatch.setattr(tls.tempfile, "NamedTemporaryFile", unexpected_file)
 
@@ -27,14 +35,17 @@ def test_certificate_file_rejects_invalid_pem_before_creating_file(monkeypatch: 
 
 @pytest.mark.parametrize("custom_ca", [False, True])
 async def test_session_restores_hostname_verification(
-    production_settings: dict[str, str | int], ca_certificate: str, *, custom_ca: bool
+    production_settings: dict[str, str | int],
+    ca_certificate: str,
+    *,
+    custom_ca: bool,
 ) -> None:
     """Verify the S3 hostname as well as its CA on asynchronous connections."""
     # Arrange
     settings = Envs.model_validate(
         production_settings
         | {"STORAGE_ENDPOINT_URL": "https://storage.example.invalid"}
-        | ({"STORAGE_CERTIFICATE": ca_certificate} if custom_ca else {})
+        | ({"STORAGE_CERTIFICATE": ca_certificate} if custom_ca else {}),
     )
     objects = cast("Filesystem", storage.create_storage(settings))
     backend = cast("S3FileSystem", objects.filesystem.fs)

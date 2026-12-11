@@ -21,7 +21,10 @@ pytestmark = pytest.mark.no_db
     ],
 )
 def test_atleast_enforces_organization_role_hierarchy(
-    value: OrganizationRoles, required_role: OrganizationRoles, *, expected: bool
+    value: OrganizationRoles,
+    required_role: OrganizationRoles,
+    *,
+    expected: bool,
 ) -> None:
     """Authorize only organization roles at or above the requested privilege."""
     # Assert

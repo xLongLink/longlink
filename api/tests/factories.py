@@ -20,9 +20,17 @@ from src.database.models.organizations import Organization
 
 
 async def queue_operation(
-    *, kind: OperationKind = OperationKind.organization_create, target_id: UUID, allocation: dict[str, int] | None = None
+    *,
+    kind: OperationKind = OperationKind.organization_create,
+    target_id: UUID,
+    allocation: dict[str, int] | None = None,
 ) -> Operation:
-    """Queue one standalone Operation through an explicit test transaction."""
+    """Queue one standalone Operation through an explicit test transaction.
+
+    Returns:
+        The committed queued operation.
+
+    """
     # Tests without a resource command transaction commit their queued work here.
     async with session_scope() as session:
         operation = await operations.enqueue(session, kind=kind, target_id=target_id, allocation=allocation)
@@ -31,7 +39,12 @@ async def queue_operation(
 
 
 async def claim_operation() -> Operation | None:
-    """Claim one queued Operation in a committed test transaction."""
+    """Claim one queued Operation in a committed test transaction.
+
+    Returns:
+        The claimed operation, or None when no operation can be claimed.
+
+    """
     async with session_scope() as session:
         operation = await operations.claim(session)
         await session.commit()
@@ -39,7 +52,12 @@ async def claim_operation() -> Operation | None:
 
 
 async def complete_operation(operation: Operation) -> bool:
-    """Complete one queued Operation in a committed test transaction."""
+    """Complete one queued Operation in a committed test transaction.
+
+    Returns:
+        Whether the operation's completion transition was accepted.
+
+    """
     async with session_scope() as session:
         completed = await operations.complete(session, operation)
         await session.commit()
@@ -47,7 +65,12 @@ async def complete_operation(operation: Operation) -> bool:
 
 
 async def fail_operation(operation: Operation, reason: str = "Operation failed") -> bool:
-    """Fail one queued Operation in a committed test transaction."""
+    """Fail one queued Operation in a committed test transaction.
+
+    Returns:
+        Whether the operation's failure transition was accepted.
+
+    """
     async with session_scope() as session:
         failed = await operations.fail(session, operation, reason)
         await session.commit()
@@ -55,7 +78,12 @@ async def fail_operation(operation: Operation, reason: str = "Operation failed")
 
 
 async def fetch_operations() -> Sequence[Operation]:
-    """Fetch queued Operations through an explicit test session."""
+    """Fetch queued Operations through an explicit test session.
+
+    Returns:
+        The operation records selected by the fixture query.
+
+    """
     async with session_scope() as session:
         result = await session.scalars(select(Operation).order_by(col(Operation.created_at).desc()))
         return result.all()
@@ -79,7 +107,12 @@ async def add_member(*, user: User, organization: Organization, role: Organizati
 
 
 async def create_compute() -> ComputeRegistry:
-    """Persist one Compute registry with shared connection fields."""
+    """Persist one Compute registry with shared connection fields.
+
+    Returns:
+        The persisted compute registry with the supplied overrides.
+
+    """
     # Keep the registry field set in one owner.
     suffix = uuid4().hex[:8]
 
@@ -101,7 +134,12 @@ async def create_compute() -> ComputeRegistry:
 
 
 async def create_organization(owner: User, name: str = "acme", compute: ComputeRegistry | None = None) -> Organization:
-    """Persist deterministic Organization fixture state without production admission."""
+    """Persist deterministic Organization fixture state without production admission.
+
+    Returns:
+        The persisted Organization owned by the supplied user.
+
+    """
     # Use the specified registry or give the fixture independent infrastructure.
     if compute is None:
         compute = await create_compute()
@@ -127,13 +165,22 @@ async def create_solution(
     runtime_secrets: dict[str, str] | None = None,
     catalog: Catalog | None = None,
 ) -> Solution:
-    """Create one Solution with explicit release envs and runtime credentials."""
+    """Create one Solution with explicit release envs and runtime credentials.
+
+    Returns:
+        The persisted Solution with its configured revision and runtime secrets.
+
+    Raises:
+        ValueError: If the fixture Organization has no creator for release audit attribution.
+
+    """
     parsed_image = Image(image)
     resolved_image = parsed_image if "@" in image else Image(f"{parsed_image.registry}/{parsed_image.repository}@sha256:test")
 
     # Release fixtures need a real creator for audit attribution.
     if organization.created_id is None:
-        raise ValueError("Test organization must have a creator")
+        msg = "Test organization must have a creator"
+        raise ValueError(msg)
 
     metadata = LongLinkMetadata(image=resolved_image, permissions=catalog if catalog is not None else Catalog(endpoints=[]))
     payload = SolutionCreate(name=name, image=parsed_image, envs=envs or {})

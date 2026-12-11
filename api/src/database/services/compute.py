@@ -12,7 +12,12 @@ from src.database.models.organizations import Organization
 
 
 async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[ComputeRegistry], int]:
-    """Return one newest-first page of compute registries."""
+    """Return one newest-first page of compute registries.
+
+    Returns:
+        The requested registries and total matching count.
+
+    """
     # Match literal names and infrastructure endpoints before pagination.
     query = select(ComputeRegistry)
     if search:
@@ -21,7 +26,7 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
                 col(ComputeRegistry.name).icontains(search, autoescape=True),
                 col(ComputeRegistry.gateway_url).icontains(search, autoescape=True),
                 col(ComputeRegistry.storage_endpoint).icontains(search, autoescape=True),
-            )
+            ),
         )
 
     # Load only the fields exposed by the administrator response.
@@ -33,7 +38,7 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
                 attr(ComputeRegistry.gateway_url),
                 attr(ComputeRegistry.database_storage_class),
                 attr(ComputeRegistry.storage_endpoint),
-            )
+            ),
         )
         # Keep pagination deterministic when registrations share a timestamp.
         .order_by(col(ComputeRegistry.created_at).desc(), col(ComputeRegistry.id).desc())
@@ -48,7 +53,12 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
 
 
 async def delete(session: AsyncSession, registry_id: UUID) -> None:
-    """Remove an unused compute registration without modifying external resources."""
+    """Remove an unused compute registration without modifying external resources.
+
+    Raises:
+        HTTPException: With status 404 for a missing registry or 409 if Organizations still use it.
+
+    """
     # Lock the target before checking assignments and deleting it.
     registry = await session.get(ComputeRegistry, registry_id, options=(load_only(attr(ComputeRegistry.id)),), with_for_update=True)
     if registry is None:

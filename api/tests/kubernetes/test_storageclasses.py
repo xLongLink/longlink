@@ -21,7 +21,12 @@ def storage_class_listing(monkeypatch: pytest.MonkeyPatch, classes: list[Storage
 
     # Preserve asynchronous iteration while replacing only the Kubernetes listing.
     async def listed_classes(**_kwargs: object) -> AsyncIterator[StorageClass]:
-        """Yield the available cluster StorageClasses."""
+        """Yield the available cluster StorageClasses.
+
+        Yields:
+            Each configured StorageClass object.
+
+        """
         for storage_class in classes:
             yield storage_class
 

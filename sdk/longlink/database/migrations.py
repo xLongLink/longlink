@@ -10,7 +10,14 @@ CURRENT_FILE = Path(__file__).resolve()
 
 
 def migration_config(migrations_path: Path) -> Config:
-    """Configure Alembic to use the packaged environment and Solution revisions."""
+    """Configure Alembic to use the packaged environment and Solution revisions.
+
+    Returns
+    -------
+    Config
+        Alembic configuration pointing to the SDK environment and Solution revision directory.
+
+    """
     # Point Alembic at the SDK environment and the Solution-owned revision directory.
     config = Config()
     config.set_main_option("script_location", str(CURRENT_FILE.parent))
@@ -65,11 +72,19 @@ def make_migrations() -> bool:
 
 
 def apply_migrations() -> None:
-    """Apply all pending Alembic migrations."""
+    """Apply all pending Alembic migrations.
+
+    Raises
+    ------
+    RuntimeError
+        A production Solution has no committed migration revisions.
+
+    """
     # Production images must include committed Solution migrations.
     migrations_path = Path.cwd() / "migrations"
     if Envs().ENV == "production" and all(path.name == "__init__.py" for path in migrations_path.glob("*.py")):
-        raise RuntimeError(f"Production Solutions require migrations in {migrations_path}")
+        msg = f"Production Solutions require migrations in {migrations_path}"
+        raise RuntimeError(msg)
     migrations_path.mkdir(exist_ok=True)
 
     # Configure Alembic to apply revisions from the Solution directory.

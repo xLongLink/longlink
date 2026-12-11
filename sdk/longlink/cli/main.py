@@ -22,7 +22,14 @@ app.command(documentation)
 
 
 def main(tokens: Sequence[str] | None = None) -> None:
-    """Run the CLI and render expected command failures at a single boundary."""
+    """Run the CLI and render expected command failures at a single boundary.
+
+    Raises
+    ------
+    SystemExit
+        A command reports an expected error or the user cancels execution.
+
+    """
     # Keep framework parsing errors separate from expected command and prompt failures.
     try:
         app(tokens, result_action="return_value")

@@ -26,11 +26,20 @@ def require_docker_daemon() -> None:
 
 @pytest.fixture(scope="session")
 def postgres_server() -> Iterator[PostgresContainer]:
-    """Own one PostgreSQL server until all test-local databases and connections are released."""
+    """Own one PostgreSQL server until all test-local databases and connections are released.
+
+    Yields:
+        The running PostgreSQL container shared by database-isolated tests.
+
+    """
     # Probe Docker before delegating server startup and cleanup to Testcontainers.
     require_docker_daemon()
     container = PostgresContainer(
-        "postgres:16-alpine", username="longlink", password=f"{secrets.token_urlsafe(24)}@test", dbname="postgres", driver="psycopg"
+        "postgres:16-alpine",
+        username="longlink",
+        password=f"{secrets.token_urlsafe(24)}@test",
+        dbname="postgres",
+        driver="psycopg",
     )
 
     with container:
@@ -39,7 +48,12 @@ def postgres_server() -> Iterator[PostgresContainer]:
 
 @pytest.fixture(scope="session")
 def mysql_server() -> Iterator[MySqlContainer]:
-    """Own one MySQL server while tests receive fresh, independently granted databases."""
+    """Own one MySQL server while tests receive fresh, independently granted databases.
+
+    Yields:
+        The running MySQL container shared by database-isolated tests.
+
+    """
     # Keep root credentials confined to test-local database provisioning and cleanup.
     require_docker_daemon()
     container = MySqlContainer(
@@ -57,7 +71,12 @@ def mysql_server() -> Iterator[MySqlContainer]:
 
 @pytest.fixture
 def postgres_url(postgres_server: PostgresContainer) -> Iterator[URL]:
-    """Provide a fresh PostgreSQL database with cleanup after consuming engines are disposed."""
+    """Provide a fresh PostgreSQL database with cleanup after consuming engines are disposed.
+
+    Yields:
+        The isolated test database URL, dropping the database during cleanup.
+
+    """
     # CREATE DATABASE requires a maintenance connection outside a transaction.
     server_url = make_url(postgres_server.get_connection_url())
     database = f"test{uuid4().hex}"
@@ -80,7 +99,12 @@ def postgres_url(postgres_server: PostgresContainer) -> Iterator[URL]:
 
 @pytest.fixture
 def mysql_url(mysql_server: MySqlContainer) -> Iterator[URL]:
-    """Provide a fresh MySQL database without exposing root credentials to tests."""
+    """Provide a fresh MySQL database without exposing root credentials to tests.
+
+    Yields:
+        The isolated test database URL with independently granted non-root credentials.
+
+    """
     # Grant only the test database to the ordinary application user.
     server_url = make_url(mysql_server.get_connection_url())
     administrator_url = server_url.set(username="root", password=mysql_server.root_password)

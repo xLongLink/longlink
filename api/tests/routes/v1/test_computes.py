@@ -14,7 +14,9 @@ from src.database.models.computes import ComputeRegistry
 
 @pytest.mark.parametrize(("method", "payload"), [("GET", None), ("POST", {})])
 async def test_platform_user_cannot_access_administrator_computes(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], method: str, payload: dict[str, object] | None
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    method: str,
+    payload: dict[str, object] | None,
 ) -> None:
     """Reject Compute registry reads and creation before payload validation."""
     # Act
@@ -133,13 +135,19 @@ async def test_compute_registry_creation_redacts_credentials_and_rejects_duplica
 
 @pytest.mark.usefixtures("compute_runtime")
 async def test_create_rejects_duplicate_compute_clusters(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Translate duplicate physical clusters into the stable HTTP conflict."""
 
     # Arrange a single physical cluster behind differently named registrations.
     async def cluster_uid(_cluster: object) -> str:
-        """Return the same physical cluster identity for each registration."""
+        """Return the same physical cluster identity for each registration.
+
+        Returns:
+            The fixed cluster-uid identity shared by both registration attempts.
+
+        """
         return "cluster-uid"
 
     monkeypatch.setattr("src.kubernetes.client.cluster_uid", cluster_uid)
@@ -165,7 +173,8 @@ async def test_create_rejects_duplicate_compute_clusters(
 
 
 async def test_compute_registry_delete_rejects_assigned_registry(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
 ) -> None:
     """Keep a Compute registry while an Organization references it."""
     # Arrange
@@ -185,14 +194,21 @@ async def test_compute_registry_delete_rejects_assigned_registry(
 
 
 async def test_compute_registry_rejects_exec_authentication_before_constructing_kubernetes(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Reject executable kubeconfig credentials before any cluster access."""
 
     # Arrange
     def unexpected_kubernetes(*_args: object) -> object:
-        """Reject cluster construction after invalid request validation."""
-        raise AssertionError("Kubernetes must not be constructed")
+        """Reject cluster construction after invalid request validation.
+
+        Raises:
+            AssertionError: Always, because invalid requests must not construct a Kubernetes client.
+
+        """
+        msg = "Kubernetes must not be constructed"
+        raise AssertionError(msg)
 
     monkeypatch.setattr("src.kubernetes.client.api", unexpected_kubernetes)
     payload = {

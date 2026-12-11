@@ -17,7 +17,9 @@ async def test_browser_credential_rejects_untrusted_origin_write(credential: str
     async with AsyncClient(transport=transport, base_url="http://test") as client:
         # Act
         response = await client.post(
-            "/api/v1/organizations", headers={"cookie": f"{credential}=credential", "origin": "https://attacker.example"}, json={}
+            "/api/v1/organizations",
+            headers={"cookie": f"{credential}=credential", "origin": "https://attacker.example"},
+            json={},
         )
 
     # Assert

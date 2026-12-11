@@ -12,7 +12,12 @@ from src.database.models.organizations import Organization
 
 
 async def save_card(organization: Organization, hosted: stripe.checkout.Session, connection: stripe.StripeClient) -> None:
-    """Save the verified invoice payment method directly on its Organization."""
+    """Save the verified invoice payment method directly on its Organization.
+
+    Raises:
+        HTTPException: With status 409 if the card-registration session is incomplete.
+
+    """
     if organization.stripe_customer_id is None:
         return
     # A delayed or unrelated Checkout cannot replace this Organization's default card.
@@ -46,7 +51,15 @@ async def save_card(organization: Organization, hosted: stripe.checkout.Session,
 
 
 async def _lock_checkout_owner(session: AsyncSession, organization_id: UUID, user_id: UUID) -> Organization:
-    """Lock the Organization and verify its active checkout owner."""
+    """Lock the Organization and verify its active checkout owner.
+
+    Returns:
+        The locked Organization authorized for the checkout owner.
+
+    Raises:
+        HTTPException: With status 403 if the Organization or active owner is unavailable.
+
+    """
     # Preserve the checkout lock order and authorization errors before checking deletion.
     organization = await organizations.lock(session, organization_id)
     await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.owner)
@@ -56,7 +69,15 @@ async def _lock_checkout_owner(session: AsyncSession, organization_id: UUID, use
 
 
 async def checkout(session: AsyncSession, organization_id: UUID, user_id: UUID, connection: stripe.StripeClient) -> str:
-    """Create or reuse an owner-authorized, durable hosted card-registration attempt."""
+    """Create or reuse an owner-authorized, durable hosted card-registration attempt.
+
+    Returns:
+        The hosted checkout URL, or the return URL if registration already completed.
+
+    Raises:
+        HTTPException: With status 409 for conflicting checkout or customer state, or 503 for a missing hosted URL.
+
+    """
     # Serialize card registration with membership changes and deletion before contacting Stripe.
     organization = await _lock_checkout_owner(session, organization_id, user_id)
 
@@ -121,8 +142,8 @@ async def checkout(session: AsyncSession, organization_id: UUID, user_id: UUID, 
                     f"month-end application and database CPU at CHF {pricing.CPU_MONTHLY_PRICE / 100:f}/vCPU, "
                     f"RAM at CHF {pricing.RAM_GIB_MONTHLY_PRICE / 100:f}/GiB, "
                     f"and file storage plus database disk at CHF {pricing.STORAGE_GIB_MONTHLY_PRICE / 100:f}/GiB. "
-                    "No payment is taken now."
-                }
+                    "No payment is taken now.",
+                },
             },
             # Both outcomes return to the same Organization billing page.
             "success_url": return_url,

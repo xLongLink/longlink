@@ -28,7 +28,12 @@ PROXY_RESPONSE_TIMEOUT_SECONDS = 30
 
 
 async def runtime_scope() -> AsyncGenerator[AsyncExitStack]:
-    """Keep runtime activity alive until FastAPI finishes sending the response."""
+    """Keep runtime activity alive until FastAPI finishes sending the response.
+
+    Yields:
+        The resource stack whose contexts stay open until response transmission finishes.
+
+    """
     async with AsyncExitStack() as stack:
         yield stack  # ruff: ignore[yield-in-context-manager-in-async-generator]
 
@@ -47,6 +52,13 @@ async def proxy_solution_request(
     """Enforce Solution admission and sign scoped permissions before traffic enters its compute gateway.
 
     The API is the trust boundary: it injects authenticated identity and trusts only the persisted compute CA.
+
+    Returns:
+        The admitted runtime's proxied response.
+
+    Raises:
+        HTTPException: With status 503 if the Solution is not running.
+
     """
     # Release the request snapshot before independent runtime transactions begin.
     await session.commit()
@@ -57,7 +69,9 @@ async def proxy_solution_request(
     # Report readiness explicitly; the frontend owns its loading presentation.
     if solution.status != Status.running:
         raise HTTPException(
-            status_code=503, detail="Solution is not ready yet. Please try again shortly.", headers={"cache-control": "no-store"}
+            status_code=503,
+            detail="Solution is not ready yet. Please try again shortly.",
+            headers={"cache-control": "no-store"},
         )
     definition, role = permissions.validate_runtime_role(catalog, role)
     access = definition.access(role)
@@ -77,7 +91,16 @@ async def forward(
     path: str,
     runtime: AsyncExitStack,
 ) -> Response:
-    """Forward a request with exactly the caller's resolved identity and endpoint grants."""
+    """Forward a request with exactly the caller's resolved identity and endpoint grants.
+
+    Returns:
+        The streamed upstream response, or a sanitized JSON upstream error response.
+
+    Raises:
+        HTTPException: With status 503 for missing gateway readiness or transport failure,
+            504 for a request timeout, or 502 for an unsupported response content type.
+
+    """
     # Preserve protocol metadata only for authenticated MCP transports.
     is_mcp = path.rstrip("/") == "mcp"
     identity_secret = solution.secrets.get("LONGLINK_IDENTITY_SECRET")
@@ -219,7 +242,12 @@ async def forward(
         response_headers["content-type"] = response_content_type
 
     async def response_content() -> AsyncIterator[bytes]:
-        """Stream the upstream response and release network resources on completion."""
+        """Stream the upstream response and release network resources on completion.
+
+        Yields:
+            Upstream response body chunks until completion or cancellation.
+
+        """
         # The request-scoped exit stack owns upstream resources through completion or disconnect.
         async with asyncio.timeout(PROXY_RESPONSE_TIMEOUT_SECONDS):
             async for chunk in upstream.aiter_bytes():

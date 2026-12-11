@@ -20,7 +20,12 @@ INVITATION_LIFETIME = timedelta(days=7)
 
 
 def _active_query() -> Select[OrganizationInvitation]:
-    """Select unexpired grants for active Organizations, newest first."""
+    """Select unexpired grants for active Organizations, newest first.
+
+    Returns:
+        The query restricted to unexpired invitations and active Organizations.
+
+    """
     return (
         select(OrganizationInvitation)
         .join(Organization, col(Organization.id) == col(OrganizationInvitation.organization_id))
@@ -30,7 +35,12 @@ def _active_query() -> Select[OrganizationInvitation]:
 
 
 async def fetch(session: AsyncSession, organization_id: UUID) -> Sequence[OrganizationInvitation]:
-    """Return active email grants for one Organization."""
+    """Return active email grants for one Organization.
+
+    Returns:
+        The Organization's unexpired invitations, newest first.
+
+    """
     # Scope the shared active grant query to the requested Organization.
     statement = _active_query().where(col(OrganizationInvitation.organization_id) == organization_id)
     result = await session.scalars(statement)
@@ -38,14 +48,21 @@ async def fetch(session: AsyncSession, organization_id: UUID) -> Sequence[Organi
 
 
 async def pending(session: AsyncSession, user: User) -> Sequence[OrganizationInvitation]:
-    """Return unexpired invitations addressed to the user's email."""
+    """Return unexpired invitations addressed to the user's email.
+
+    Returns:
+        The user's pending invitations for active Organizations.
+
+    """
     # Load response-ready Organizations and hide grants for deleted Organizations.
     statement = (
         _active_query()
         .options(
             contains_eager(attr(OrganizationInvitation.organization)).load_only(
-                attr(Organization.id), attr(Organization.name), attr(Organization.status)
-            )
+                attr(Organization.id),
+                attr(Organization.name),
+                attr(Organization.status),
+            ),
         )
         .where(col(OrganizationInvitation.email) == user.email)
     )
@@ -54,12 +71,17 @@ async def pending(session: AsyncSession, user: User) -> Sequence[OrganizationInv
 
 
 async def accept(session: AsyncSession, user: User, invitation_id: UUID) -> None:
-    """Admit the user to an Organization through one unexpired invitation."""
+    """Admit the user to an Organization through one unexpired invitation.
+
+    Raises:
+        HTTPException: With status 404 if no active invitation matches the user and Organization.
+
+    """
     # Resolve the recipient's grant without taking its lock before the Organization admission lock.
     result = await session.execute(
         select(col(OrganizationInvitation.email), col(OrganizationInvitation.organization_id)).where(
-            col(OrganizationInvitation.id) == invitation_id
-        )
+            col(OrganizationInvitation.id) == invitation_id,
+        ),
     )
     pending_invitation = result.one_or_none()
     if pending_invitation is None or pending_invitation.email != user.email:
@@ -82,7 +104,12 @@ async def accept(session: AsyncSession, user: User, invitation_id: UUID) -> None
 
 
 async def create(session: AsyncSession, organization_id: UUID, payload: OrganizationInvitationCreate, user_id: UUID) -> None:
-    """Authorize and create one Organization invitation."""
+    """Authorize and create one Organization invitation.
+
+    Raises:
+        HTTPException: With status 403 for insufficient role authority or 409 for an existing member.
+
+    """
     # Lock the Organization before revalidating the caller's active invitation permission.
     _, membership = await organizations.lock_active_access(session, user_id, organization_id, OrganizationRoles.maintain)
     if not roles.atleast(membership.role, payload.role):
@@ -93,7 +120,7 @@ async def create(session: AsyncSession, organization_id: UUID, payload: Organiza
         await session.scalar(
             select(col(User.id))
             .join(UserOrganization, col(UserOrganization.user_id) == col(User.id))
-            .where(col(UserOrganization.organization_id) == organization_id, col(User.email) == payload.email)
+            .where(col(UserOrganization.organization_id) == organization_id, col(User.email) == payload.email),
         )
         is not None
     ):
@@ -123,7 +150,12 @@ async def create(session: AsyncSession, organization_id: UUID, payload: Organiza
 
 
 async def revoke(session: AsyncSession, organization_id: UUID, invitation_id: UUID, user_id: UUID) -> None:
-    """Authorize and revoke one active Organization invitation."""
+    """Authorize and revoke one active Organization invitation.
+
+    Raises:
+        HTTPException: With status 404 for a missing invitation or 403 for insufficient role authority.
+
+    """
     # Lock the Organization before revalidating the caller's active invitation permission.
     _, membership = await organizations.lock_active_access(session, user_id, organization_id, OrganizationRoles.maintain)
 
@@ -138,7 +170,12 @@ async def revoke(session: AsyncSession, organization_id: UUID, invitation_id: UU
 
 
 async def decline(session: AsyncSession, user: User, invitation_id: UUID) -> None:
-    """Delete one invitation addressed to the user's email."""
+    """Delete one invitation addressed to the user's email.
+
+    Raises:
+        HTTPException: With status 404 if the user has no matching active invitation.
+
+    """
     # Hide grants addressed to other accounts behind the same response as missing grants.
     invitation = await session.get(OrganizationInvitation, invitation_id, with_for_update=True)
     if invitation is None or invitation.email != user.email:

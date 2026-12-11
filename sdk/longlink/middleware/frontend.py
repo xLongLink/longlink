@@ -9,7 +9,14 @@ CACHEABLE_RESPONSE_STATUSES = frozenset((200, 206, 304))
 
 
 def accepts_gzip(value: str) -> bool:
-    """Return whether an Accept-Encoding value permits gzip."""
+    """Return whether an Accept-Encoding value permits gzip.
+
+    Returns
+    -------
+    bool
+        Whether gzip has positive quality after explicit and wildcard preferences are resolved.
+
+    """
     gzip_quality: float | None = None
     wildcard_quality = 0.0
 

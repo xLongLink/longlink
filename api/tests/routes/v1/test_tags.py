@@ -12,7 +12,12 @@ from src.database.models.organizations import Organization
 
 @pytest_asyncio.fixture
 async def organizations(users: tuple[User, User, User]) -> tuple[Organization, Organization]:
-    """Persist active tenants owned by separate regular users."""
+    """Persist active tenants owned by separate regular users.
+
+    Returns:
+        The local and foreign Organizations owned by independent users.
+
+    """
     # Arrange
     local = await create_organization(users[1], name="Local")
     foreign = await create_organization(users[2], name="Foreign")
@@ -25,7 +30,8 @@ async def organizations(users: tuple[User, User, User]) -> tuple[Organization, O
 
 
 async def test_assign_tags_rejects_mixed_tenants_without_partial_replacement(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], organizations: tuple[Organization, Organization]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    organizations: tuple[Organization, Organization],
 ) -> None:
     """Reject a foreign tag atomically and permit the valid local replacement."""
     # Arrange
@@ -44,7 +50,7 @@ async def test_assign_tags_rejects_mixed_tenants_without_partial_replacement(
             [
                 SolutionTag(organization_id=local.id, solution_id=solution.id, tag_id=original.id),
                 SolutionTag(organization_id=foreign.id, solution_id=witness.id, tag_id=foreign_tag.id),
-            ]
+            ],
         )
         await session.commit()
     url = f"/api/v1/organizations/{local.id}/solutions/{solution.id}/tags"
@@ -83,7 +89,8 @@ async def test_assign_tags_rejects_mixed_tenants_without_partial_replacement(
 
 
 async def test_delete_tag_removes_only_selected_tag_and_its_assignments(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], organizations: tuple[Organization, Organization]
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    organizations: tuple[Organization, Organization],
 ) -> None:
     """Cascade selected assignments without deleting Solutions or unrelated tags."""
     # Arrange
@@ -106,7 +113,7 @@ async def test_delete_tag_removes_only_selected_tag_and_its_assignments(
                 SolutionTag(organization_id=local.id, solution_id=second.id, tag_id=selected.id),
                 SolutionTag(organization_id=local.id, solution_id=first.id, tag_id=sibling.id),
                 SolutionTag(organization_id=foreign.id, solution_id=witness.id, tag_id=foreign_tag.id),
-            ]
+            ],
         )
         await session.commit()
 

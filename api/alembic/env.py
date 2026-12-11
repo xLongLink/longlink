@@ -3,10 +3,10 @@ import logging.config
 from alembic import context
 from src.utils import urls
 from sqlalchemy import Enum, pool
-from src.database import models
 from src.environments import env
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
+from src.database.models.base import PlatformModel
 from alembic.runtime.environment import NameFilterType, NameFilterParentNames
 
 # Configure Alembic with the current Platform database URL.
@@ -18,7 +18,7 @@ if config.config_file_name is not None:
     logging.config.fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 # Expose the complete Platform model registry to migration autogeneration.
-target_metadata = models.metadata
+target_metadata = PlatformModel.metadata
 
 # Track type-bound enum checks, which Alembic excludes from model-side constraint comparison.
 enum_check_constraints = {
@@ -30,7 +30,12 @@ enum_check_constraints = {
 
 
 def include_name(name: str | None, type_: NameFilterType, parent_names: NameFilterParentNames) -> bool:
-    """Exclude reflected enum checks that Alembic cannot compare with type-bound metadata."""
+    """Exclude reflected enum checks that Alembic cannot compare with type-bound metadata.
+
+    Returns:
+        Whether Alembic should include the reflected object.
+
+    """
     return type_ != "check_constraint" or (parent_names["table_name"], name) not in enum_check_constraints
 
 
@@ -39,7 +44,11 @@ def run_migrations_offline() -> None:
     # Configure deterministic SQL generation from the database URL.
     url = config.get_main_option("sqlalchemy.url")
     context.configure(
-        url=url, target_metadata=target_metadata, literal_binds=True, dialect_opts={"paramstyle": "named"}, include_name=include_name
+        url=url,
+        target_metadata=target_metadata,
+        literal_binds=True,
+        dialect_opts={"paramstyle": "named"},
+        include_name=include_name,
     )
 
     # Emit all pending migrations within one Alembic transaction.
@@ -48,11 +57,17 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
-    """Run migrations through a live database connection."""
+    """Run migrations through a live database connection.
+
+    Raises:
+        RuntimeError: If Alembic has no configured database URL.
+
+    """
     # Validate and normalize the configured database URL.
     configured_url = config.get_main_option("sqlalchemy.url")
     if configured_url is None:
-        raise RuntimeError("Alembic sqlalchemy.url is not configured")
+        msg = "Alembic sqlalchemy.url is not configured"
+        raise RuntimeError(msg)
 
     database = urls.database(configured_url)
 

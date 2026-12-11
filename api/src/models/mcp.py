@@ -16,19 +16,29 @@ class ClientMetadata(BaseModel):
     @field_validator("redirect_uris")
     @classmethod
     def validate_redirects(cls, values: list[str]) -> list[str]:
-        """Reject ambiguous or unsafe callbacks without fetching client-controlled URLs."""
+        """Reject ambiguous or unsafe callbacks without fetching client-controlled URLs.
+
+        Returns:
+            The supplied callback URLs after validation.
+
+        Raises:
+            ValueError: If callbacks are duplicated or contain an unsafe or ambiguous redirect URL.
+
+        """
         # Permit HTTPS and local HTTP clients, but never credentials, fragments, or control characters.
         for value in values:
             parsed = HttpUrl(value)
             if parsed.scheme != "https" and (parsed.scheme != "http" or parsed.host not in {"localhost", "127.0.0.1", "[::1]"}):
-                raise ValueError("Callbacks must use HTTPS (or loopback HTTP) without credentials or fragments")
+                msg = "Callbacks must use HTTPS (or loopback HTTP) without credentials or fragments"
+                raise ValueError(msg)
             if (
                 len(value) > 2048
                 or any(character.isspace() or ord(character) < 32 for character in value)
                 or "\\" in value
                 or any(part is not None for part in (parsed.username, parsed.password, parsed.fragment))
             ):
-                raise ValueError("Callbacks must use HTTPS (or loopback HTTP) without credentials or fragments")
+                msg = "Callbacks must use HTTPS (or loopback HTTP) without credentials or fragments"
+                raise ValueError(msg)
         return values
 
 
@@ -41,10 +51,19 @@ class ClientRegistration(ClientMetadata):
     @field_validator("grant_types")
     @classmethod
     def negotiate_grants(cls, values: list[Literal["authorization_code", "refresh_token"]]) -> list[Literal["authorization_code"]]:
-        """Return only the implemented grant even when a client also requests refresh tokens."""
+        """Return only the implemented grant even when a client also requests refresh tokens.
+
+        Returns:
+            A list containing only the authorization-code grant.
+
+        Raises:
+            ValueError: If the client does not request the authorization-code grant.
+
+        """
         # RFC 7591 permits replacing requested metadata with the server's supported values.
         if "authorization_code" not in values:
-            raise ValueError("The authorization_code grant is required")
+            msg = "The authorization_code grant is required"
+            raise ValueError(msg)
         return ["authorization_code"]
 
 
@@ -129,7 +148,12 @@ class TokenExchange(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def omit_empty_fields(cls, value: object) -> object:
-        """Preserve individual Form fields' treatment of empty values as missing."""
+        """Preserve individual Form fields' treatment of empty values as missing.
+
+        Returns:
+            The mapping without empty string fields, or the unchanged non-mapping input.
+
+        """
         # Model-backed forms otherwise accept empty strings that individual required forms reject.
         if isinstance(value, dict):
             return {name: field for name, field in value.items() if not isinstance(field, str) or field}

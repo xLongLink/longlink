@@ -32,7 +32,12 @@ from src.database.models.organizations import Organization
 
 @pytest.fixture
 def configured_stripe(monkeypatch: pytest.MonkeyPatch) -> str:
-    """Configure test-mode credentials without contacting Stripe."""
+    """Configure test-mode credentials without contacting Stripe.
+
+    Returns:
+        The generated test-mode Stripe credential.
+
+    """
     credential = secrets.token_urlsafe(32)
     monkeypatch.setattr(env, "STRIPE_SECRET_KEY", "sk_test_payments")
     monkeypatch.setattr(env, "STRIPE_WEBHOOK_SECRET", credential)
@@ -41,7 +46,12 @@ def configured_stripe(monkeypatch: pytest.MonkeyPatch) -> str:
 
 @pytest_asyncio.fixture
 async def card_organization(users: tuple[User, User, User]) -> Organization:
-    """Persist an owned Organization with a real customer and checkout mapping."""
+    """Persist an owned Organization with a real customer and checkout mapping.
+
+    Returns:
+        The owned Organization with Stripe customer and checkout identifiers.
+
+    """
     organization = await create_organization(users[1])
     async with session_scope() as session:
         organization = await session.get(Organization, organization.id)
@@ -75,7 +85,7 @@ PAYMENT_ENDPOINTS = [
                 "created_at": "2026-01-01T00:00:00Z",
                 "has_pdf": True,
                 "hosted_invoice_url": "https://stripe.example/invoice",
-            }
+            },
         ],
         id="invoices",
     ),
@@ -102,7 +112,7 @@ async def test_payment_endpoints_require_the_organizations_owner_before_stripe(
     await create_organization(users[0], name="other-tenant")
     connection = MagicMock()
     connection.v1.customers.retrieve_async = AsyncMock(
-        return_value=stripe.Customer.construct_from({"id": "cus_acme", "invoice_settings": {"default_payment_method": "pm_acme"}}, None)
+        return_value=stripe.Customer.construct_from({"id": "cus_acme", "invoice_settings": {"default_payment_method": "pm_acme"}}, None),
     )
     connection.v1.payment_methods.list_async = AsyncMock(
         return_value=stripe.ListObject.construct_from(
@@ -115,11 +125,11 @@ async def test_payment_endpoints_require_the_organizations_owner_before_stripe(
                         "object": "payment_method",
                         # Only display-safe card metadata is returned by the provider boundary.
                         "card": {"brand": "visa", "last4": "4242", "exp_year": 2030, "exp_month": 12},
-                    }
+                    },
                 ],
             },
             None,
-        )
+        ),
     )
     connection.v1.invoices.list_async = AsyncMock(
         return_value=stripe.ListObject.construct_from(
@@ -143,14 +153,15 @@ async def test_payment_endpoints_require_the_organizations_owner_before_stripe(
                 ],
             },
             None,
-        )
+        ),
     )
 
     # Owner-only reads may resolve the Organization's outstanding hosted checkout.
     connection.v1.checkout.sessions.retrieve_async = AsyncMock(
         return_value=stripe.checkout.Session.construct_from(
-            {"id": "cs_acme", "status": "open", "url": "https://stripe.example/checkout"}, None
-        )
+            {"id": "cs_acme", "status": "open", "url": "https://stripe.example/checkout"},
+            None,
+        ),
     )
     provider = MagicMock()
     provider.return_value.__aenter__.return_value = connection
@@ -222,8 +233,9 @@ async def test_invoice_pdf_only_downloads_issued_customer_documents(
     connection = MagicMock()
     connection.v1.invoices.retrieve_async = AsyncMock(
         return_value=stripe.Invoice.construct_from(
-            {"id": "in_acme", "object": "invoice", "status": status, "customer": customer, "invoice_pdf": pdf_url}, None
-        )
+            {"id": "in_acme", "object": "invoice", "status": status, "customer": customer, "invoice_pdf": pdf_url},
+            None,
+        ),
     )
     provider = MagicMock()
     provider.return_value.__aenter__.return_value = connection
@@ -232,7 +244,12 @@ async def test_invoice_pdf_only_downloads_issued_customer_documents(
     requests: list[httpx2.Request] = []
 
     def fetch_pdf(request: httpx2.Request) -> httpx2.Response:
-        """Record external access and return a provider PDF."""
+        """Record external access and return a provider PDF.
+
+        Returns:
+            The configured PDF response or redirect used to test provider-origin restrictions.
+
+        """
         requests.append(request)
         if request.url.host != "invoice.stripe.com":
             return httpx2.Response(200, content=document)
@@ -262,7 +279,8 @@ async def test_invoice_pdf_only_downloads_issued_customer_documents(
 
 @pytest.mark.usefixtures("configured_stripe")
 @pytest.mark.parametrize(
-    ("download", "expected_status"), [("limit", 200), ("oversized", 502), ("timeout", 503), ("deadline", 503), ("non_pdf", 502)]
+    ("download", "expected_status"),
+    [("limit", 200), ("oversized", 502), ("timeout", 503), ("deadline", 503), ("non_pdf", 502)],
 )
 async def test_invoice_pdf_bounds_stream_and_closes_transport(
     download: str,
@@ -276,8 +294,9 @@ async def test_invoice_pdf_bounds_stream_and_closes_transport(
     connection = MagicMock()
     connection.v1.invoices.retrieve_async = AsyncMock(
         return_value=stripe.Invoice.construct_from(
-            {"id": "in_acme", "customer": "cus_acme", "status": "paid", "invoice_pdf": "https://invoice.stripe.com/acme.pdf"}, None
-        )
+            {"id": "in_acme", "customer": "cus_acme", "status": "paid", "invoice_pdf": "https://invoice.stripe.com/acme.pdf"},
+            None,
+        ),
     )
     provider = MagicMock()
     provider.return_value.__aenter__.return_value = connection
@@ -289,15 +308,26 @@ async def test_invoice_pdf_bounds_stream_and_closes_transport(
         """Supply bounded chunks and failures at the HTTP response boundary."""
 
         async def __aiter__(self) -> AsyncIterator[bytes]:
-            """Yield a PDF at the limit before optional overflow or failure."""
+            """Yield a PDF at the limit before optional overflow or failure.
+
+            Yields:
+                The configured PDF or invalid body chunks up to and optionally beyond the size limit.
+
+            Raises:
+                ReadTimeout: If the scenario interrupts the provider stream with an HTTP timeout.
+                TimeoutError: If the scenario exceeds the overall PDF deadline.
+
+            """
             if download == "non_pdf":
                 yield b"<html>private provider response</html>"
                 return
             yield b"%PDF-" + b"x" * (1024**2 - 5)
             if download == "timeout":
-                raise httpx2.ReadTimeout("private provider response")
+                msg = "private provider response"
+                raise httpx2.ReadTimeout(msg)
             if download == "deadline":
-                raise TimeoutError("private provider response")
+                msg = "private provider response"
+                raise TimeoutError(msg)
             for index in range(9):
                 consumed.append(index)
                 yield b"x" * 1024**2
@@ -311,7 +341,12 @@ async def test_invoice_pdf_bounds_stream_and_closes_transport(
             closed = True
 
     def fetch_pdf(_request: httpx2.Request) -> httpx2.Response:
-        """Return an unbuffered provider document."""
+        """Return an unbuffered provider document.
+
+        Returns:
+            A successful response backed by the controlled asynchronous body stream.
+
+        """
         stream = DocumentStream()
         return httpx2.Response(200, stream=stream)
 
@@ -347,7 +382,11 @@ async def test_invoice_pdf_bounds_stream_and_closes_transport(
     ],
 )
 async def test_checkout_rechecks_owner_and_checkout_after_releasing_locks(
-    *, customer_exists: bool, competing_checkout: bool, users: tuple[User, User, User], card_organization: Organization
+    *,
+    customer_exists: bool,
+    competing_checkout: bool,
+    users: tuple[User, User, User],
+    card_organization: Organization,
 ) -> None:
     """Observe another transaction's revocation or checkout before creating a hosted session."""
     # Arrange
@@ -387,13 +426,15 @@ async def test_checkout_rechecks_owner_and_checkout_after_releasing_locks(
     connection.v1.customers.create_async = AsyncMock(return_value=stripe.Customer.construct_from({"id": "cus_acme"}, None))
     connection.v1.checkout.sessions.retrieve_async = AsyncMock(
         return_value=stripe.checkout.Session.construct_from(
-            {"id": "cs_competing", "status": "open", "url": "https://checkout.stripe.com/competing"}, None
-        )
+            {"id": "cs_competing", "status": "open", "url": "https://checkout.stripe.com/competing"},
+            None,
+        ),
     )
     connection.v1.checkout.sessions.create_async = AsyncMock(
         return_value=stripe.checkout.Session.construct_from(
-            {"id": "cs_unwanted", "status": "open", "url": "https://checkout.stripe.com/unwanted"}, None
-        )
+            {"id": "cs_unwanted", "status": "open", "url": "https://checkout.stripe.com/unwanted"},
+            None,
+        ),
     )
 
     # Act
@@ -426,7 +467,12 @@ async def test_checkout_rechecks_owner_and_checkout_after_releasing_locks(
 
 
 def signed_webhook(secret: str, *, livemode: bool = False) -> tuple[bytes, str]:
-    """Sign an otherwise actionable checkout event with a current Stripe timestamp."""
+    """Sign an otherwise actionable checkout event with a current Stripe timestamp.
+
+    Returns:
+        The encoded webhook body and matching timestamped Stripe signature header.
+
+    """
     body = json.dumps(
         {
             "id": "evt_acme",
@@ -434,7 +480,7 @@ def signed_webhook(secret: str, *, livemode: bool = False) -> tuple[bytes, str]:
             "type": "checkout.session.completed",
             "livemode": livemode,
             "data": {"object": {"id": "cs_acme", "object": "checkout.session", "customer": "cus_acme"}},
-        }
+        },
         # Stripe signs the exact encoded JSON body.
     ).encode()
 
@@ -488,8 +534,9 @@ async def test_new_checkout_obtains_allocation_billing_consent(
     connection = MagicMock()
     connection.v1.checkout.sessions.create_async = AsyncMock(
         return_value=stripe.checkout.Session.construct_from(
-            {"id": "cs_allocations", "status": "open", "url": "https://stripe.example/allocations"}, None
-        )
+            {"id": "cs_allocations", "status": "open", "url": "https://stripe.example/allocations"},
+            None,
+        ),
     )
     provider = MagicMock()
     provider.return_value.__aenter__.return_value = connection
@@ -519,7 +566,10 @@ async def test_new_checkout_obtains_allocation_billing_consent(
 
 
 async def test_delayed_pre_cutover_checkout_cannot_restore_payment_authorization(
-    client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch, configured_stripe: str
+    client: AsyncClient,
+    card_organization: Organization,
+    monkeypatch: pytest.MonkeyPatch,
+    configured_stripe: str,
 ) -> None:
     """Cleared legacy checkout ownership cannot authorize new allocation charges."""
     # Arrange
@@ -572,13 +622,15 @@ async def test_signed_webhook_validates_card_setup_and_preserves_billing_on_repl
     monkeypatch.setattr(payments, "datetime", clock)
     retrieve_checkout = AsyncMock(
         return_value=stripe.checkout.Session.construct_from(
-            {"id": "cs_acme", "customer": "cus_acme", "mode": "setup", "status": "complete", "setup_intent": "seti_acme"}, None
-        )
+            {"id": "cs_acme", "customer": "cus_acme", "mode": "setup", "status": "complete", "setup_intent": "seti_acme"},
+            None,
+        ),
     )
     retrieve_intent = AsyncMock(
         return_value=stripe.SetupIntent.construct_from(
-            {"id": "seti_acme", "customer": intent_customer, "status": intent_status, "payment_method": payment_method}, None
-        )
+            {"id": "seti_acme", "customer": intent_customer, "status": intent_status, "payment_method": payment_method},
+            None,
+        ),
     )
     update_customer = AsyncMock(return_value=None)
     connection = SimpleNamespace(
@@ -586,12 +638,17 @@ async def test_signed_webhook_validates_card_setup_and_preserves_billing_on_repl
             checkout=SimpleNamespace(sessions=SimpleNamespace(retrieve_async=retrieve_checkout)),
             setup_intents=SimpleNamespace(retrieve_async=retrieve_intent),
             customers=SimpleNamespace(update_async=update_customer),
-        )
+        ),
     )
 
     @asynccontextmanager
     async def stripe_client() -> AsyncGenerator[SimpleNamespace]:
-        """Expose only the Stripe operations consumed by card registration."""
+        """Expose only the Stripe operations consumed by card registration.
+
+        Yields:
+            The controlled Stripe adapter implementing card-registration operations.
+
+        """
         yield connection
 
     monkeypatch.setattr(stripe_provider, "client", stripe_client)
@@ -624,7 +681,9 @@ async def test_signed_webhook_validates_card_setup_and_preserves_billing_on_repl
     retrieve_checkout.assert_awaited_once_with("cs_acme")
     retrieve_intent.assert_awaited_once_with("seti_acme")
     update_customer.assert_awaited_once_with(
-        "cus_acme", {"invoice_settings": {"default_payment_method": "pm_acme"}}, options={"idempotency_key": "card:seti_acme"}
+        "cus_acme",
+        {"invoice_settings": {"default_payment_method": "pm_acme"}},
+        options={"idempotency_key": "card:seti_acme"},
     )
 
     # Act
@@ -645,12 +704,17 @@ async def test_signed_webhook_validates_card_setup_and_preserves_billing_on_repl
     retrieve_checkout.assert_awaited_with("cs_acme")
     retrieve_intent.assert_awaited_with("seti_acme")
     update_customer.assert_awaited_with(
-        "cus_acme", {"invoice_settings": {"default_payment_method": "pm_acme"}}, options={"idempotency_key": "card:seti_acme"}
+        "cus_acme",
+        {"invoice_settings": {"default_payment_method": "pm_acme"}},
+        options={"idempotency_key": "card:seti_acme"},
     )
 
 
 async def test_webhook_rejects_invalid_signature_without_registering_card(
-    client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch, configured_stripe: str
+    client: AsyncClient,
+    card_organization: Organization,
+    monkeypatch: pytest.MonkeyPatch,
+    configured_stripe: str,
 ) -> None:
     """Reject a correctly formed checkout event signed with the wrong secret."""
     # Arrange
@@ -669,7 +733,10 @@ async def test_webhook_rejects_invalid_signature_without_registering_card(
 
 
 async def test_webhook_rejects_signed_event_from_the_wrong_stripe_mode(
-    client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch, configured_stripe: str
+    client: AsyncClient,
+    card_organization: Organization,
+    monkeypatch: pytest.MonkeyPatch,
+    configured_stripe: str,
 ) -> None:
     """Reject a valid live-mode signature on a test-mode deployment."""
     # Arrange
@@ -693,7 +760,13 @@ WEBHOOK_SIZES = [(1024 * 1024, 400, "Invalid Stripe signature"), (1024 * 1024 + 
 @pytest.mark.parametrize(("size", "status", "detail"), WEBHOOK_SIZES)
 @pytest.mark.usefixtures("configured_stripe")
 async def test_webhook_enforces_one_mebibyte_limit_before_signature_verification(
-    *, size: int, status: int, detail: str, client: AsyncClient, card_organization: Organization, monkeypatch: pytest.MonkeyPatch
+    *,
+    size: int,
+    status: int,
+    detail: str,
+    client: AsyncClient,
+    card_organization: Organization,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Check the exact size boundary reaches verification, while oversized bodies do not."""
     # Arrange

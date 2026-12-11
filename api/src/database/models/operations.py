@@ -27,7 +27,7 @@ class Operation(AuditTable, table=True):
             ),
             # Every queued command has a registered operation kind.
             nullable=False,
-        )
+        ),
     )
 
     # The target type is determined by the operation kind.

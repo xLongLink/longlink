@@ -33,14 +33,24 @@ class OAuthIdentity:
 
 
 def login_destination(value: str | None) -> str:
-    """Continue provider login only to first-party MCP approval, never an arbitrary callback."""
+    """Continue provider login only to first-party MCP approval, never an arbitrary callback.
+
+    Returns:
+        The allowed MCP approval path, or the default user Organizations path.
+
+    """
     if value is not None and value.startswith("/mcp/authorize?") and len(value) <= 8192 and "\r" not in value and "\n" not in value:
         return value
     return "/user/organizations"
 
 
 def is_configured(provider: OAuthProvider) -> bool:
-    """Return whether one OAuth provider has complete runtime credentials."""
+    """Return whether one OAuth provider has complete runtime credentials.
+
+    Returns:
+        Whether the provider's client credentials are configured.
+
+    """
     # The environment validator guarantees client credentials arrive as a complete pair.
     if provider == "google":
         return env.GOOGLE_OAUTH_CLIENT_ID is not None
@@ -48,13 +58,23 @@ def is_configured(provider: OAuthProvider) -> bool:
 
 
 def redirect_uri(provider: OAuthProvider) -> str:
-    """Return the registered public callback URL for one OAuth provider."""
+    """Return the registered public callback URL for one OAuth provider.
+
+    Returns:
+        The provider's callback URL under the configured public API origin.
+
+    """
     # The frontend proxy exposes API routes at the same browser-facing public origin.
     return f"{env.PUBLIC_URL}/api/v1/auth/oauth/{provider}/callback"
 
 
 def authorization_url(provider: OAuthProvider, state: str, verifier: str) -> str:
-    """Build one provider authorization URL with PKCE protection."""
+    """Build one provider authorization URL with PKCE protection.
+
+    Returns:
+        The provider authorization URL containing state and the S256 PKCE challenge.
+
+    """
     # Build PKCE authorization without allocating an HTTP client.
     client = OAuth2Client(
         session=None,
@@ -66,13 +86,20 @@ def authorization_url(provider: OAuthProvider, state: str, verifier: str) -> str
 
     # Bind browser state and PKCE proof to the provider authorization request.
     url, _ = client.create_authorization_url(
-        GOOGLE_AUTHORIZATION_URL if provider == "google" else GITHUB_AUTHORIZATION_URL, state=state, code_verifier=verifier
+        GOOGLE_AUTHORIZATION_URL if provider == "google" else GITHUB_AUTHORIZATION_URL,
+        state=state,
+        code_verifier=verifier,
     )
     return url
 
 
 async def identity(provider: OAuthProvider, code: str, verifier: str) -> OAuthIdentity | None:
-    """Exchange one authorization code for a verified provider identity."""
+    """Exchange one authorization code for a verified provider identity.
+
+    Returns:
+        The verified provider identity, or None if token exchange, profile lookup, or identity validation fails.
+
+    """
     # Refuse provider traffic without a complete confidential client configuration.
     if not is_configured(provider):
         return None
@@ -121,7 +148,12 @@ async def identity(provider: OAuthProvider, code: str, verifier: str) -> OAuthId
 
 
 def _google_identity(payload: object) -> OAuthIdentity | None:
-    """Validate one Google userinfo response as a verified LongLink identity."""
+    """Validate one Google userinfo response as a verified LongLink identity.
+
+    Returns:
+        The Google identity with verified email, or None if required profile fields are invalid.
+
+    """
     # Google authorizes account creation only when its OpenID profile confirms the email ownership.
     if not isinstance(payload, dict) or payload.get("email_verified") is not True:
         return None
@@ -133,7 +165,12 @@ def _google_identity(payload: object) -> OAuthIdentity | None:
 
 
 def _github_identity(profile: object, emails: object) -> OAuthIdentity | None:
-    """Validate GitHub profile and email responses as a verified LongLink identity."""
+    """Validate GitHub profile and email responses as a verified LongLink identity.
+
+    Returns:
+        The GitHub identity with a verified primary email, or None if the profile or email list is invalid.
+
+    """
     # GitHub profiles omit private emails, so use its dedicated email endpoint and require primary verification.
     if not isinstance(profile, dict) or not isinstance(emails, list):
         return None
@@ -155,7 +192,12 @@ def _github_identity(profile: object, emails: object) -> OAuthIdentity | None:
 
 
 def _email(payload: object) -> Email | None:
-    """Return one valid email field from an untrusted provider response."""
+    """Return one valid email field from an untrusted provider response.
+
+    Returns:
+        The validated email, or None for a missing, non-string, or invalid field.
+
+    """
     # Apply the same canonical email validation used at LongLink's HTTP boundaries.
     value = _text(payload, "email", 254)
     if value is None:
@@ -169,13 +211,23 @@ def _email(payload: object) -> Email | None:
 
 
 def _name(payload: object, email: Email) -> str:
-    """Return a bounded profile name with an email-derived fallback."""
+    """Return a bounded profile name with an email-derived fallback.
+
+    Returns:
+        The valid profile name, login, or email local part in that order.
+
+    """
     # Keep an immediately usable local profile when providers omit an optional display name.
     return _text(payload, "name", 255) or _text(payload, "login", 255) or email.partition("@")[0]
 
 
 def _text(payload: object, field: str, maximum_length: int) -> str | None:
-    """Return one nonempty bounded string from an untrusted JSON object."""
+    """Return one nonempty bounded string from an untrusted JSON object.
+
+    Returns:
+        The requested nonempty bounded field, or None if the object or field is invalid.
+
+    """
     # Reject unexpected response structures and oversized provider fields before persisting them.
     if not isinstance(payload, dict):
         return None

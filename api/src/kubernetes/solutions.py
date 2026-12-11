@@ -16,7 +16,12 @@ KnativeServiceResource = new_class("Service", "serving.knative.dev/v1", asyncio=
 
 
 async def _has_active_pods(api: Api, namespace: str, selector: dict[str, str]) -> bool:
-    """Return whether matching Pods still need to terminate before cleanup proceeds."""
+    """Return whether matching Pods still need to terminate before cleanup proceeds.
+
+    Returns:
+        Whether any matching Pod remains outside a terminal phase.
+
+    """
     # Missing or non-terminal phases still block schema and credential cleanup.
     async for candidate in Pod.list(api=api, namespace=namespace, label_selector=selector):
         pod = cast("Pod", candidate)
@@ -26,7 +31,12 @@ async def _has_active_pods(api: Api, namespace: str, selector: dict[str, str]) -
 
 
 async def _delete_resources(resources: AsyncIterator[APIObject]) -> bool:
-    """Delete listed resources that Kubernetes is not already terminating."""
+    """Delete listed resources that Kubernetes is not already terminating.
+
+    Returns:
+        Whether matching resources remain, including those already terminating.
+
+    """
     remaining = False
 
     # Deletion is asynchronous; any observed resource requires another poll.
@@ -38,7 +48,15 @@ async def _delete_resources(resources: AsyncIterator[APIObject]) -> bool:
 
 
 async def _wait_for_job_condition(job: Job, wanted: set[str]) -> set[str]:
-    """Poll one Job until Kubernetes reports a wanted condition as true."""
+    """Poll one Job until Kubernetes reports a wanted condition as true.
+
+    Returns:
+        The Job's true condition types once a wanted condition appears.
+
+    Raises:
+        RuntimeError: If the migration Job disappears while polling.
+
+    """
     # Poll with refresh so a dropped watch stream cannot fail the operation.
     while True:
         try:
@@ -46,7 +64,8 @@ async def _wait_for_job_condition(job: Job, wanted: set[str]) -> set[str]:
 
         # A vanished migration cannot be treated as a successful completion.
         except NotFoundError as exc:
-            raise RuntimeError(f"Migration Job '{job.name}' disappeared while waiting") from exc
+            msg = f"Migration Job '{job.name}' disappeared while waiting"
+            raise RuntimeError(msg) from exc
 
         # Transient transport failures retry under the operation timeout.
         except (APITimeoutError, ConnectionClosedError, ServerError, httpx.HTTPError):
@@ -88,7 +107,12 @@ async def _stop_migrations(api: Api, namespace: str, solution_id: UUID, resume_j
 
 
 async def _wait_for_rollout(deployed: APIObject) -> None:
-    """Wait for the current Knative revision, surfacing explicit rollout failures."""
+    """Wait for the current Knative revision, surfacing explicit rollout failures.
+
+    Raises:
+        RuntimeError: If the Service disappears, Kubernetes capacity is exhausted, or Knative reports rollout failure.
+
+    """
     # Poll status without repeatedly applying the same Solution revision.
     while True:
         try:
@@ -96,7 +120,8 @@ async def _wait_for_rollout(deployed: APIObject) -> None:
 
         # A deleted Knative Service cannot complete this rollout.
         except NotFoundError as exc:
-            raise RuntimeError("Knative Solution Service disappeared during rollout") from exc
+            msg = "Knative Solution Service disappeared during rollout"
+            raise RuntimeError(msg) from exc
 
         # Transient transport failures retry under the operation timeout.
         except (APITimeoutError, ConnectionClosedError, ServerError, httpx.HTTPError):
@@ -120,11 +145,13 @@ async def _wait_for_rollout(deployed: APIObject) -> None:
             message = condition.get("message", "")
             reason = condition.get("reason", "Unknown")
             if "exceeded quota" in message.lower():
-                raise RuntimeError("Kubernetes Solution capacity exhausted")
+                msg = "Kubernetes Solution capacity exhausted"
+                raise RuntimeError(msg)
 
             # Other terminal controller failures retain their rollout diagnostics.
             if condition.get("type") in {"Ready", "ConfigurationsReady", "RoutesReady"}:
-                raise RuntimeError(f"Knative Solution rollout failed ({reason}): {message}")
+                msg = f"Knative Solution rollout failed ({reason}): {message}"
+                raise RuntimeError(msg)
 
         # An older ready route cannot satisfy readiness for the desired revision.
         desired_revision = status.get("latestCreatedRevisionName")
@@ -153,10 +180,17 @@ async def apply(
     # Private images use the Organization's retained registry connection.
     registry_connection_id: UUID | None,
 ) -> None:
-    """Deploy one Solution and wait for its rollout."""
+    """Deploy one Solution and wait for its rollout.
+
+    Raises:
+        ValueError: If the application CPU limit is below its request.
+        RuntimeError: If the migration Job fails or the Solution rollout fails.
+
+    """
     # Render workload resources before the first cluster mutation.
     if cpu_millicores < 100:
-        raise ValueError("Application CPU limit cannot be lower than its request")
+        msg = "Application CPU limit cannot be lower than its request"
+        raise ValueError(msg)
     compute_namespace = namespace.compute(organization_id)
     migration_id = f"migration-{revision_id}"
     secret_id = f"revision-{revision_id}"
@@ -193,7 +227,8 @@ async def apply(
 
         # Treat the Kubernetes terminal condition as the authoritative Job outcome.
         if "Failed" in conditions:
-            raise RuntimeError(f"Solution migration Job '{migration_id}' failed")
+            msg = f"Solution migration Job '{migration_id}' failed"
+            raise RuntimeError(msg)
 
     # Knative owns revision Deployments, Services, routing, and scale-to-zero activation.
     deployed = KnativeServiceResource(service, api=api)
@@ -226,7 +261,15 @@ async def delete(api: "Api", organization_id: UUID, solution_id: UUID) -> None:
 
 
 async def logs(api: "Api", organization_id: UUID, solution_id: UUID) -> list[str]:
-    """Return recent logs for one managed Solution Pod."""
+    """Return recent logs for one managed Solution Pod.
+
+    Returns:
+        Recent Solution log lines, or migration logs and status when no Solution Pod is available.
+
+    Raises:
+        RuntimeError: If no suitable Pod is available or Kubernetes log retrieval times out.
+
+    """
     # Scope the Solution Pod lookup to its Organization Namespace.
     try:
         compute_namespace = namespace.compute(organization_id)
@@ -254,8 +297,10 @@ async def logs(api: "Api", organization_id: UUID, solution_id: UUID) -> list[str
                 output = [line async for line in migration_pod.logs(tail_lines=200)]
                 return [f"Migration Pod {migration_name} failed:", *output]
             return [f"Migration Pod {migration_name} is {migration_phase or 'unknown'}; Solution Pod unavailable"]
-        raise RuntimeError("Solution logs unavailable")
+        msg = "Solution logs unavailable"
+        raise RuntimeError(msg)
 
     # Cluster lookup failures share the same public logs-unavailable contract.
     except (APITimeoutError, ConnectionClosedError, NotFoundError, ServerError) as exc:
-        raise RuntimeError("Solution logs unavailable") from exc
+        msg = "Solution logs unavailable"
+        raise RuntimeError(msg) from exc

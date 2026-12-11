@@ -1,8 +1,8 @@
 import re
 import unicodedata
 from uuid import UUID, uuid4
-from typing import ClassVar
-from pydantic import HttpUrl, BaseModel, field_validator, model_validator
+from typing import ClassVar, Annotated
+from pydantic import Strict, HttpUrl, BaseModel, field_validator, model_validator
 from sqlmodel import Field, col
 from sqlalchemy import JSON, Enum, Text, Column, LargeBinary
 from sqlalchemy.orm import Mapped, column_property, add_mapped_attribute
@@ -11,7 +11,14 @@ from longlink.database.legalforms import LegalForm
 
 
 def normalize_website(value: str | None) -> str | None:
-    """Normalize nullable company websites before enforcing field length limits."""
+    """Normalize nullable company websites before enforcing field length limits.
+
+    Returns
+    -------
+    str | None
+        Canonical HTTP URL, or None when no website was supplied.
+
+    """
     return str(HttpUrl(value)) if value is not None else None
 
 
@@ -49,12 +56,23 @@ class Company(BaseModel):
     description: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
 
     # Imported image
-    logo: bytes | None = Field(default=None, sa_column=Column(LargeBinary, nullable=True), repr=False)
+    logo: Annotated[bytes, Strict()] | None = Field(
+        default=None,
+        sa_column=Column(LargeBinary, nullable=True),
+        repr=False,
+    )
 
     @model_validator(mode="before")
     @classmethod
     def generate_slug(cls, value: object) -> object:
-        """Generate omitted slugs from company names and complete EHRA identifiers."""
+        """Generate omitted slugs from company names and complete EHRA identifiers.
+
+        Returns
+        -------
+        object
+            Profile with a generated slug, or unchanged input when a slug cannot be inferred.
+
+        """
         # Preserve supplied slugs and leave invalid source values to field validation.
         if not isinstance(value, dict) or "slug" in value:
             return value
@@ -74,38 +92,75 @@ class Company(BaseModel):
     @field_validator("legal_form", mode="before")
     @classmethod
     def validate_legal_form(cls, value: object) -> LegalForm | None:
-        """Resolve SDK codes and exact official English labels."""
+        """Resolve SDK codes and exact official English labels.
+
+        Returns
+        -------
+        LegalForm | None
+            Matching legal form, or None for an explicit null.
+
+        Raises
+        ------
+        ValueError
+            The value is neither a supported code nor an exact official English label.
+
+        """
         if value is None:
             return None
         if isinstance(value, str):
             for form in LegalForm:
                 if value in {form.value, form.label}:
                     return form
-        raise ValueError(f"Unknown legal form {value!r}; use a supported SDK legal-form code")
+        msg = f"Unknown legal form {value!r}; use a supported SDK legal-form code"
+        raise ValueError(msg)
 
     @field_validator("description")
     @classmethod
     def validate_description(cls, value: str | None) -> str | None:
-        """Keep descriptions within the database TEXT byte capacity."""
+        """Keep descriptions within the database TEXT byte capacity.
+
+        Returns
+        -------
+        str | None
+            Unchanged description within the storage limit.
+
+        Raises
+        ------
+        ValueError
+            The UTF-8 description exceeds 65535 bytes.
+
+        """
         if value is not None and len(value.encode("utf-8")) > 65535:
-            raise ValueError("description exceeds database byte capacity 65535")
+            msg = "description exceeds database byte capacity 65535"
+            raise ValueError(msg)
         return value
 
-    @field_validator("logo", mode="before")
+    @field_validator("logo")
     @classmethod
-    def validate_logo(cls, value: object) -> bytes | None:
-        """Check optional WebP container signatures and byte limits without decoding."""
-        # Reject coercible values before inspecting image contents.
+    def validate_logo(cls, value: bytes | None) -> bytes | None:
+        """Check optional WebP container signatures and byte limits without decoding.
+
+        Returns
+        -------
+        bytes | None
+            Unchanged WebP bytes, or None when no logo was supplied.
+
+        Raises
+        ------
+        ValueError
+            The logo exceeds the byte limit or has an invalid WebP signature or container length.
+
+        """
         if value is None:
             return None
-        if not isinstance(value, bytes):
-            raise ValueError("Logo must contain valid bytes")
         if len(value) > cls.MAX_LOGO_BYTES:
-            raise ValueError(f"Logo must contain at most {cls.MAX_LOGO_BYTES} bytes of image data")
+            msg = f"Logo must contain at most {cls.MAX_LOGO_BYTES} bytes of image data"
+            raise ValueError(msg)
 
         # Match the WebP signature and declared container size, excluding trailing bytes.
         if len(value) < 12 or value[:4] != b"RIFF" or value[8:12] != b"WEBP" or int.from_bytes(value[4:8], "little") != len(value) - 8:
-            raise ValueError("Company logos must use the WebP format")
+            msg = "Company logos must use the WebP format"
+            raise ValueError(msg)
 
         return value
 

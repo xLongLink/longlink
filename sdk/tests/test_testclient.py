@@ -28,7 +28,14 @@ def test_solution_test_client_replaces_development_services_with_testing_service
 
     @app.get("/api/me", response_model=str)
     async def testing_user(value: Context) -> str:
-        """Return the user selected by the testing client."""
+        """Return the user selected by the testing client.
+
+        Returns
+        -------
+        str
+            Name of the user installed by the SDK testing client.
+
+        """
         # Observe disposal of the replacement services rather than the original development database.
         event.listen(value.database.get_bind(), "engine_disposed", disposed.append)
         assert value.user is not None
@@ -64,7 +71,14 @@ def test_solution_test_client_preserves_request_and_error_options() -> None:
 
     @app.get("/request")
     async def request_details(request: Request) -> dict[str, object]:
-        """Expose request configuration received through the SDK client."""
+        """Expose request configuration received through the SDK client.
+
+        Returns
+        -------
+        dict[str, object]
+            Host, header, cookie, client address, and root path observed by the application.
+
+        """
         return {
             "host": request.url.hostname,
             "header": request.headers.get("x-client"),
@@ -75,13 +89,28 @@ def test_solution_test_client_preserves_request_and_error_options() -> None:
 
     @app.get("/redirect")
     async def redirect() -> RedirectResponse:
-        """Redirect to the request configuration endpoint."""
+        """Redirect to the request configuration endpoint.
+
+        Returns
+        -------
+        RedirectResponse
+            Redirect used to exercise the client's follow-redirects policy.
+
+        """
         return RedirectResponse("/request")
 
     @app.get("/fail")
     async def fail() -> None:
-        """Raise an application exception for the client's error policy."""
-        raise RuntimeError("endpoint failed")
+        """Raise an application exception for the client's error policy.
+
+        Raises
+        ------
+        RuntimeError
+            Deliberate application failure used to exercise the client's exception policy.
+
+        """
+        msg = "endpoint failed"
+        raise RuntimeError(msg)
 
     client = SolutionTestClient(
         app,

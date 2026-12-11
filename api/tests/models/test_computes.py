@@ -32,7 +32,7 @@ def test_compute_registry_create_rejects_non_origin_gateway_url(gateway_url: str
                     "current-context": "context",
                     "users": [{"name": "user", "user": {}}],
                 },
-            }
+            },
         )
 
 
@@ -51,7 +51,7 @@ def test_compute_registry_create_parses_yaml_kubeconfig() -> None:
                 "current-context: context\n"
                 "users:\n- name: user\n  user:\n    token: secret\n"
             ),
-        }
+        },
     )
 
     # Assert
@@ -73,7 +73,7 @@ def test_compute_registry_create_parses_yaml_kubeconfig() -> None:
                 "current-context": "context",
                 "users": [
                     # Authentication data must never cause subprocess execution.
-                    {"name": "worker", "user": {"exec": {"apiVersion": "client.authentication.k8s.io/v1", "command": "untrusted-command"}}}
+                    {"name": "worker", "user": {"exec": {"apiVersion": "client.authentication.k8s.io/v1", "command": "untrusted-command"}}},
                 ],
             },
             # Executable authentication is rejected even in otherwise valid kubeconfig.
@@ -103,7 +103,7 @@ def test_compute_registry_create_rejects_invalid_kubeconfigs(kubeconfig: object,
                 "kubeconfig": kubeconfig,
                 "gateway_url": "https://gateway.example",
                 "storage_endpoint": "https://storage.example",
-            }
+            },
         )
 
 
@@ -130,5 +130,5 @@ def test_compute_registry_create_rejects_non_string_context_references(field: st
                 "kubeconfig": kubeconfig,
                 "gateway_url": "https://gateway.example",
                 "storage_endpoint": "https://storage.example",
-            }
+            },
         )

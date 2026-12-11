@@ -14,7 +14,12 @@ async def test_get_session_applies_mysql_engine_options(monkeypatch: pytest.Monk
     real_create_async_engine = session.create_async_engine
 
     def create_async_engine(url: str | URL, **kwargs: object) -> AsyncEngine:
-        """Capture engine construction without opening a database connection."""
+        """Capture engine construction without opening a database connection.
+
+        Returns:
+            The real lazily connecting async engine.
+
+        """
         captured["kwargs"] = kwargs
         return real_create_async_engine(url, **kwargs)
 

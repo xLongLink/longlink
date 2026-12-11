@@ -40,7 +40,12 @@ class GatewayStream(httpx2.AsyncByteStream):
         self.on_close = on_close
 
     async def __aiter__(self) -> AsyncGenerator[bytes, None]:
-        """Stream the configured upstream body, optionally failed."""
+        """Stream the configured upstream body, optionally failed.
+
+        Yields:
+            Each configured upstream body chunk before any injected stream failure.
+
+        """
         # Preserve lazy streaming so failure tests observe partial response bodies.
         for chunk in self._chunks:
             yield chunk
@@ -62,7 +67,12 @@ def make_upstream(
     error: Exception | None = None,
     on_close: Callable[[], None] = lambda: None,
 ) -> httpx2.Response:
-    """Build a real upstream response with a controllable asynchronous body."""
+    """Build a real upstream response with a controllable asynchronous body.
+
+    Returns:
+        The HTTP response backed by the controlled body stream.
+
+    """
     # Accept a single body for the common case without hiding the chunked stream.
     chunks = [body] if isinstance(body, bytes) else list(body)
 
@@ -72,10 +82,20 @@ def make_upstream(
 
 
 def fake_gateway_request(response: httpx2.Response) -> Callable[..., Awaitable[httpx2.Response]]:
-    """Return one gateway request handler that serves a fixed response."""
+    """Return one gateway request handler that serves a fixed response.
+
+    Returns:
+        An asynchronous handler returning the supplied upstream response.
+
+    """
 
     async def request(*_args: object, **_kwargs: object) -> httpx2.Response:
-        """Return the configured gateway response."""
+        """Return the configured gateway response.
+
+        Returns:
+            The supplied upstream HTTP response.
+
+        """
         return response
 
     return request
@@ -86,21 +106,34 @@ def reject_gateway_access(monkeypatch: pytest.MonkeyPatch) -> None:
 
     # Rejected requests must return before opening the compute transport.
     def unexpected_gateway(*_args: object, **_kwargs: object) -> object:
-        """Fail if a rejected request reaches the gateway boundary."""
-        raise AssertionError("Gateway client must not be constructed")
+        """Fail if a rejected request reaches the gateway boundary.
+
+        Raises:
+            AssertionError: Always, because rejected requests must not open the gateway transport.
+
+        """
+        msg = "Gateway client must not be constructed"
+        raise AssertionError(msg)
 
     monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", unexpected_gateway)
 
 
 async def create_running_solution(user: User) -> tuple[Solution, ComputeRegistry]:
-    """Create one Solution with the running state required for gateway tests."""
+    """Create one Solution with the running state required for gateway tests.
+
+    Returns:
+        The running Solution and its assigned compute registry.
+
+    """
     # Arrange an assignable gateway target and its running Solution.
     compute = await create_compute()
     organization = await create_organization(user, compute=compute)
 
     # Persist a deployed catalog and explicit creator access before proxy admission.
     solution = await create_solution(
-        organization, catalog=Catalog(endpoints=[]), runtime_secrets={"LONGLINK_IDENTITY_SECRET": "test-identity-secret-01234567890"}
+        organization,
+        catalog=Catalog(endpoints=[]),
+        runtime_secrets={"LONGLINK_IDENTITY_SECRET": "test-identity-secret-01234567890"},
     )
     solution.status = Status.running
     async with session_scope() as session:
@@ -116,7 +149,10 @@ async def create_running_solution(user: User) -> tuple[Solution, ComputeRegistry
 @pytest.mark.parametrize("entry", ["member", "public", "mcp"])
 @pytest.mark.usefixtures("database_runtime")
 async def test_proxy_wakes_before_forwarding_and_resets_inactivity(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, entry: str
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
+    entry: str,
 ) -> None:
     """Wake admitted member, public, and MCP traffic before any gateway I/O."""
     # Arrange
@@ -139,7 +175,12 @@ async def test_proxy_wakes_before_forwarding_and_resets_inactivity(
         wakes.append(organization_id)
 
     async def send(_transport: object, _request: httpx2.Request) -> httpx2.Response:
-        """Return a lazy external gateway stream."""
+        """Return a lazy external gateway stream.
+
+        Returns:
+            A successful text response streaming first and second chunks.
+
+        """
         assert wakes == [solution.organization_id]
         async with session_scope() as session:
             current = await session.get(Organization, solution.organization_id)
@@ -188,7 +229,12 @@ async def test_solution_proxy_forwards_safe_content(
     captured: dict[str, object] = {}
 
     async def send(_transport: object, request: httpx2.Request) -> httpx2.Response:
-        """Record the actual signed HTTP request and return a safe response."""
+        """Record the actual signed HTTP request and return a safe response.
+
+        Returns:
+            The configured text response with a provider cookie that must not reach the browser.
+
+        """
         assert request.headers["host"] == f"solution-{solution.id}.longlink-compute-{solution.organization_id.hex}.svc.cluster.local"
         captured["method"] = request.method
         captured["url"] = str(request.url)
@@ -241,7 +287,7 @@ async def test_solution_proxy_forwards_safe_content(
             Endpoint(path="/anything", method="GET", roles=["read"]),
             Endpoint(path="/private", method="GET", roles=["write"]),
             Endpoint(path="/anything", method="POST", roles=["read"]),
-        ]
+        ],
     )
     async with session_scope() as session:
         record = await session.get(PermissionCatalog, solution.deployed_revision_id)
@@ -262,7 +308,9 @@ async def test_solution_proxy_forwards_safe_content(
 
 
 async def test_solution_proxy_strips_credential_headers_and_pins_gateway_tls(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Keep browser credentials out of tenant workloads and pin gateway TLS."""
     # Arrange a running Solution with a deterministic gateway certificate.
@@ -288,13 +336,23 @@ async def test_solution_proxy_strips_credential_headers_and_pins_gateway_tls(
         _capath: str | None = None,
         cadata: str | None = None,
     ) -> ssl.SSLContext:
-        """Record the CA bundle used for gateway verification."""
+        """Record the CA bundle used for gateway verification.
+
+        Returns:
+            The real default TLS context used by the gateway client.
+
+        """
         captured["cadata"] = cadata
 
         return real_create_context()
 
     def record_client(*, follow_redirects: bool, trust_env: bool, timeout: float, verify: ssl.SSLContext) -> httpx2.AsyncClient:
-        """Record client trust configuration while delegating to the real client."""
+        """Record client trust configuration while delegating to the real client.
+
+        Returns:
+            The real HTTP client with the supplied trust and timeout settings.
+
+        """
         assert follow_redirects is False
         assert trust_env is False
         assert timeout == 300
@@ -305,11 +363,18 @@ async def test_solution_proxy_strips_credential_headers_and_pins_gateway_tls(
         return real_client(follow_redirects=follow_redirects, trust_env=trust_env, timeout=timeout, verify=verify)
 
     async def send(_transport: object, request: httpx2.Request) -> httpx2.Response:
-        """Record the exact headers crossing into the tenant workload."""
+        """Record the exact headers crossing into the tenant workload.
+
+        Returns:
+            A text response carrying MCP headers for response-header filtering assertions.
+
+        """
         captured["upstream_headers"] = {key.lower(): value for key, value in request.headers.items()}
 
         return make_upstream(
-            200, {"content-type": "text/plain", "mcp-session-id": "private-session", "mcp-protocol-version": "2025-11-25"}, b"proxied"
+            200,
+            {"content-type": "text/plain", "mcp-session-id": "private-session", "mcp-protocol-version": "2025-11-25"},
+            b"proxied",
         )
 
     monkeypatch.setattr(ssl, "create_default_context", record_context)
@@ -358,7 +423,10 @@ async def test_solution_proxy_strips_credential_headers_and_pins_gateway_tls(
 # Both MCP endpoint spellings preserve the protocol's session metadata.
 @pytest.mark.parametrize("path", ["mcp", "mcp/"])
 async def test_solution_proxy_preserves_mcp_transport_metadata(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, path: str
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
+    path: str,
 ) -> None:
     """Forward resumability and negotiation metadata without exposing browser credentials."""
     # Arrange
@@ -366,7 +434,12 @@ async def test_solution_proxy_preserves_mcp_transport_metadata(
     captured: dict[str, str] = {}
 
     async def send(_transport: object, request: httpx2.Request) -> httpx2.Response:
-        """Record transport metadata at the external gateway boundary."""
+        """Record transport metadata at the external gateway boundary.
+
+        Returns:
+            A JSON-RPC tool-list response with negotiated MCP headers and a private runtime cookie.
+
+        """
         captured.update(request.headers)
         return make_upstream(
             200,
@@ -421,7 +494,9 @@ async def test_solution_proxy_preserves_mcp_transport_metadata(
 
 
 async def test_solution_proxy_sanitizes_json_upstream_error(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Preserve public error details and retry metadata without exposing private diagnostics."""
     # Arrange
@@ -463,7 +538,9 @@ async def test_solution_proxy_sanitizes_json_upstream_error(
 
 
 async def test_solution_proxy_sanitizes_html_upstream_error(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Replace private HTML errors with the public fallback while preserving upstream status."""
     # Arrange
@@ -543,7 +620,9 @@ async def test_solution_proxy_replaces_nonpublic_upstream_error_detail(
 
 @pytest.mark.parametrize("origin", UNTRUSTED_ORIGINS)
 async def test_solution_proxy_rejects_untrusted_origin_before_gateway_request(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], monkeypatch: pytest.MonkeyPatch, origin: str | None
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    monkeypatch: pytest.MonkeyPatch,
+    origin: str | None,
 ) -> None:
     """Reject missing, empty, and foreign origins before an authenticated write reaches the gateway."""
     # Fail if CSRF protection allows the request to reach the gateway.
@@ -558,7 +637,9 @@ async def test_solution_proxy_rejects_untrusted_origin_before_gateway_request(
 
 
 async def test_solution_proxy_streams_response_without_upstream_content_type(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Keep proxy safety headers when the gateway omits a content type."""
     # Arrange
@@ -586,16 +667,24 @@ async def test_solution_proxy_streams_response_without_upstream_content_type(
 
 
 async def test_solution_proxy_times_out_before_gateway_response(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Reject a gateway request that does not produce response headers in time."""
     # Arrange a running Solution and a gateway that delays its initial response.
     solution, _infrastructure = await create_running_solution(users[0])
 
     async def send(_transport: object, _request: httpx2.Request) -> httpx2.Response:
-        """Wait longer than the configured request deadline."""
+        """Wait longer than the configured request deadline.
+
+        Raises:
+            AssertionError: If execution outlives the deadline instead of being cancelled.
+
+        """
         await asyncio.sleep(0.01)
-        raise AssertionError("timed-out gateway request must not complete")
+        msg = "timed-out gateway request must not complete"
+        raise AssertionError(msg)
 
     monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", send)
     monkeypatch.setattr(proxy_routes, "PROXY_REQUEST_TIMEOUT_SECONDS", 0.001)
@@ -609,7 +698,9 @@ async def test_solution_proxy_times_out_before_gateway_response(
 
 
 async def test_solution_proxy_propagates_timed_out_response_stream(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Report and close a solution response that streams too slowly."""
     # Arrange
@@ -623,7 +714,15 @@ async def test_solution_proxy_propagates_timed_out_response_stream(
         """Suspend upstream iteration until the production deadline cancels it."""
 
         async def __aiter__(self) -> AsyncGenerator[bytes, None]:
-            """Signal entry and record the cancellation that interrupts the body."""
+            """Signal entry and record the cancellation that interrupts the body.
+
+            Yields:
+                The delayed body chunk if cancellation does not interrupt it first.
+
+            Raises:
+                CancelledError: When the test cancels the body stream, after recording cancellation.
+
+            """
             # Block without a sleep or a test-generated timeout error.
             nonlocal cancellation
             entered.set()
@@ -661,7 +760,8 @@ async def test_solution_proxy_propagates_timed_out_response_stream(
 
 
 @pytest.mark.parametrize(
-    "content_type", ["image/svg+xml; charset=utf-8", "application/xhtml+xml; charset=utf-8", "application/json, text/html; charset=utf-8"]
+    "content_type",
+    ["image/svg+xml; charset=utf-8", "application/xhtml+xml; charset=utf-8", "application/json, text/html; charset=utf-8"],
 )
 async def test_solution_proxy_rejects_active_content(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
@@ -692,7 +792,9 @@ async def test_solution_proxy_rejects_active_content(
 
 
 async def test_solution_proxy_closes_gateway_response_when_upstream_stream_fails(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Release gateway resources when an upstream response fails mid-stream."""
     # Arrange
@@ -705,7 +807,11 @@ async def test_solution_proxy_closes_gateway_response_when_upstream_stream_fails
         close_count += 1
 
     gateway_response = make_upstream(
-        200, {"content-type": "text/plain"}, b"partial", error=RuntimeError("upstream interrupted"), on_close=close
+        200,
+        {"content-type": "text/plain"},
+        b"partial",
+        error=RuntimeError("upstream interrupted"),
+        on_close=close,
     )
     monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", fake_gateway_request(gateway_response))
 
@@ -716,7 +822,9 @@ async def test_solution_proxy_closes_gateway_response_when_upstream_stream_fails
 
 
 async def test_solution_proxy_forwards_streamed_request_body(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Forward a streamed request body without applying a Platform byte limit."""
     # Arrange
@@ -724,14 +832,24 @@ async def test_solution_proxy_forwards_streamed_request_body(
     captured: list[bytes] = []
 
     async def send(_transport: object, request: httpx2.Request) -> httpx2.Response:
-        """Consume and record the body forwarded to the gateway."""
+        """Consume and record the body forwarded to the gateway.
+
+        Returns:
+            A successful uploaded acknowledgement after consuming the request body.
+
+        """
         captured.append(await request.aread())
         return httpx2.Response(200, text="uploaded")
 
     monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", send)
 
     async def content() -> AsyncIterator[bytes]:
-        """Stream request chunks without a Platform byte limit."""
+        """Stream request chunks without a Platform byte limit.
+
+        Yields:
+            The 512-byte and 513-byte upload chunks.
+
+        """
         yield b"x" * 512
         yield b"x" * 513
 
@@ -745,7 +863,9 @@ async def test_solution_proxy_forwards_streamed_request_body(
 
 
 async def test_solution_proxy_allows_organization_read_members(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Sign exact endpoint grants for an Organization read member's current Solution role."""
     # Give a regular Organization member read access.
@@ -758,13 +878,18 @@ async def test_solution_proxy_allows_organization_read_members(
                 {"path": "/api/tasks", "method": "GET", "roles": ["read", "write"]},
                 {"path": "/api/approve", "method": "POST", "roles": ["approver"]},
                 {"path": "/api/tasks", "method": "POST", "roles": ["write"]},
-            ]
-        }
+            ],
+        },
     )
     grants: list[list[int]] = []
 
     async def request(_transport: object, request: httpx2.Request) -> httpx2.Response:
-        """Observe the real signed grants delivered to the gateway."""
+        """Observe the real signed grants delivered to the gateway.
+
+        Returns:
+            A successful empty JSON response after recording the signed request.
+
+        """
         _, access = identity.identity_token_data(request.headers["x-longlink-identity"], "test-identity-secret-01234567890")
         assert access is not None
         assert access.catalog == definition.digest
@@ -837,7 +962,9 @@ async def test_solution_proxy_rejects_legacy_catalog_before_gateway_access(
 
 
 async def test_solution_proxy_rejects_cross_organization_access(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Reject a tenant's request to another Organization's Solution."""
     # Create a Solution owned by a separate Organization.
@@ -857,7 +984,9 @@ async def test_solution_proxy_rejects_cross_organization_access(
 
 
 async def test_solution_proxy_rejects_membership_revoked_before_access_lookup(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Resolve revoked membership before forwarding any request to the gateway."""
     # Arrange
@@ -871,9 +1000,16 @@ async def test_solution_proxy_rejects_membership_revoked_before_access_lookup(
     real_access = proxy_routes.organizations.solution_runtime_access
 
     async def access(
-        session: AsyncSession, user_id: UUID, solution_id: UUID
+        session: AsyncSession,
+        user_id: UUID,
+        solution_id: UUID,
     ) -> tuple[Solution, ComputeRegistry, dict[str, object] | None, str | None]:
-        """Delete the member grant before resolving current access."""
+        """Delete the member grant before resolving current access.
+
+        Returns:
+            The real runtime-access result if access remains after revocation.
+
+        """
         async with session_scope() as revocation_session:
             membership = await revocation_session.get(UserOrganization, (member.id, solution.organization_id))
             assert membership is not None
@@ -894,7 +1030,9 @@ async def test_solution_proxy_rejects_membership_revoked_before_access_lookup(
 
 
 async def test_solution_proxy_returns_unavailable_when_gateway_request_fails(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Return unavailable when the authenticated cluster gateway request fails."""
     # Prepare a running Solution and a gateway client that fails transport.
@@ -902,8 +1040,14 @@ async def test_solution_proxy_returns_unavailable_when_gateway_request_fails(
     solution, _ = await create_running_solution(user)
 
     async def send(_transport: object, _request: httpx2.Request) -> httpx2.Response:
-        """Raise a proxy transport error."""
-        raise httpx2.HTTPError("gateway unavailable")
+        """Raise a proxy transport error.
+
+        Raises:
+            HTTPError: Always, to model an upstream transport failure.
+
+        """
+        msg = "gateway unavailable"
+        raise httpx2.HTTPError(msg)
 
     monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", send)
     client = clients[0]
@@ -918,7 +1062,10 @@ async def test_solution_proxy_returns_unavailable_when_gateway_request_fails(
 
 @pytest.mark.parametrize("method", ["PATCH", "POST", "PUT"])
 async def test_solution_proxy_rejects_disabled_access(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], method: str, monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    method: str,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Reject mutating proxy requests when Solution access is disabled."""
     # Restrict the caller to Organization read access.
@@ -946,7 +1093,9 @@ async def test_solution_proxy_rejects_disabled_access(
 
 
 async def test_solution_proxy_allows_write_member_to_post(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Forward a write-method proxy request from an Organization write member."""
     # Arrange
@@ -970,7 +1119,9 @@ async def test_solution_proxy_allows_write_member_to_post(
 
 
 async def test_solution_proxy_delete_rejects_disabled_solution_member(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Organization write access cannot bypass disabled Solution access."""
     # Arrange
@@ -996,7 +1147,9 @@ async def test_solution_proxy_delete_rejects_disabled_solution_member(
 
 
 async def test_solution_proxy_delete_allows_maintain_member(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Forward proxy DELETE from an Organization maintain member to the gateway."""
     # Arrange
@@ -1023,7 +1176,9 @@ async def test_solution_proxy_delete_allows_maintain_member(
 
 
 async def test_solution_proxy_shows_loading_when_solution_is_not_ready(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Return a loading response while solution reconciliation is pending."""
     # Prepare a Solution whose reconciliation is still pending.
@@ -1065,7 +1220,7 @@ async def test_solution_proxy_checks_readiness_before_deployed_permissions(
             await session.delete(assignment)
             session.add(UserOrganization(user_id=users[1].id, organization_id=solution.organization_id, role=OrganizationRoles.read))
             session.add(
-                SolutionMemberAccess(user_id=users[1].id, solution_id=solution.id, organization_id=solution.organization_id, role="write")
+                SolutionMemberAccess(user_id=users[1].id, solution_id=solution.id, organization_id=solution.organization_id, role="write"),
             )
         elif missing == "revision":
             persisted.deployed_revision_id = None
@@ -1100,7 +1255,9 @@ async def test_solution_proxy_checks_readiness_before_deployed_permissions(
 
 
 async def test_solution_proxy_returns_unavailable_when_gateway_requirement_is_missing(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Return unavailable when the Solution's signed identity key is absent."""
     # Arrange a running Solution with one persisted readiness requirement omitted.
@@ -1122,7 +1279,9 @@ async def test_solution_proxy_returns_unavailable_when_gateway_requirement_is_mi
 
 
 async def test_solution_proxy_forwards_error_negotiation_headers(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Forward actionable error metadata without upstream cookies or body headers."""
     # Arrange
@@ -1155,7 +1314,12 @@ async def test_solution_proxy_forwards_error_negotiation_headers(
 
 @pytest.fixture
 async def request_scope(users: tuple[User, User, User]) -> AsyncGenerator[SimpleNamespace]:
-    """Supply real authorized runtime state while exercising proxy resource ownership."""
+    """Supply real authorized runtime state while exercising proxy resource ownership.
+
+    Yields:
+        The running Solution, user, close observations, and proxy invocation arguments.
+
+    """
     # Keep HTTP cleanup observable through the production runtime scope.
     closed: list[str] = []
     solution, _ = await create_running_solution(users[0])
@@ -1170,7 +1334,7 @@ async def request_scope(users: tuple[User, User, User]) -> AsyncGenerator[Simple
             "raw_path": b"/proxy/health%2Fstatus",
             "query_string": b"verbose=true&raw=%2F+%25",
             "headers": [(b"content-type", b"application/json"), (b"authorization", b"untrusted"), (b"host", b"untrusted")],
-        }
+        },
     )
     async with session_scope() as session:
         yield SimpleNamespace(
@@ -1195,7 +1359,8 @@ class GatewayClient(httpx2.AsyncClient):
 
 
 async def test_gateway_response_closes_client_when_response_close_fails(
-    monkeypatch: pytest.MonkeyPatch, request_scope: SimpleNamespace
+    monkeypatch: pytest.MonkeyPatch,
+    request_scope: SimpleNamespace,
 ) -> None:
     """Close the client even when the streamed response fails to close."""
 
@@ -1208,17 +1373,33 @@ async def test_gateway_response_closes_client_when_response_close_fails(
             super().__init__(200, headers={"content-type": "text/plain"})
 
         async def aclose(self) -> None:
-            """Fail response cleanup."""
+            """Fail response cleanup.
+
+            Raises:
+                RuntimeError: Always, to model an upstream response-close failure.
+
+            """
             request_scope.closed.append("response")
-            raise RuntimeError("response close failed")
+            msg = "response close failed"
+            raise RuntimeError(msg)
 
     class Client(GatewayClient):
-        """Return the upstream response."""
+        """Return the upstream response.
+
+        Returns:
+            The controlled upstream response whose cleanup fails.
+
+        """
 
         closed = request_scope.closed
 
         async def send(self, _request: httpx2.Request, **_kwargs: object) -> httpx2.Response:
-            """Return the upstream response."""
+            """Return the upstream response.
+
+            Returns:
+                The controlled upstream response whose cleanup fails.
+
+            """
             return Response()
 
     monkeypatch.setattr(proxy_routes.httpx2, "AsyncClient", Client)
@@ -1234,7 +1415,8 @@ async def test_gateway_response_closes_client_when_response_close_fails(
 
 
 async def test_gateway_request_closes_client_when_send_is_cancelled(
-    monkeypatch: pytest.MonkeyPatch, request_scope: SimpleNamespace
+    monkeypatch: pytest.MonkeyPatch,
+    request_scope: SimpleNamespace,
 ) -> None:
     """Close partial acquisitions immediately when cancellation interrupts response creation."""
     # Arrange a send that remains pending until its caller is cancelled.
@@ -1246,7 +1428,12 @@ async def test_gateway_request_closes_client_when_send_is_cancelled(
         closed = request_scope.closed
 
         async def send(self, _request: httpx2.Request, **_kwargs: object) -> httpx2.Response:
-            """Signal entry and wait for task cancellation."""
+            """Signal entry and wait for task cancellation.
+
+            Returns:
+                The unresolved future's response only if the test supplies one before cancellation.
+
+            """
             entered.set()
             return await asyncio.Future[httpx2.Response]()
 
@@ -1275,7 +1462,8 @@ async def test_gateway_request_closes_client_when_send_is_cancelled(
 
 
 async def test_gateway_request_forwards_identity_and_defers_cleanup(
-    monkeypatch: pytest.MonkeyPatch, request_scope: SimpleNamespace
+    monkeypatch: pytest.MonkeyPatch,
+    request_scope: SimpleNamespace,
 ) -> None:
     """Retain exact signed request construction and defer upstream cleanup until runtime exit."""
     # Use the real HTTP request builder while recording transport and cleanup.
@@ -1299,7 +1487,12 @@ async def test_gateway_request_forwards_identity_and_defers_cleanup(
         closed = request_scope.closed
 
         async def send(self, request: httpx2.Request, *, stream: bool = False, **_kwargs: object) -> httpx2.Response:
-            """Capture the actual outbound request without closing its response."""
+            """Capture the actual outbound request without closing its response.
+
+            Returns:
+                The controlled upstream response retained for lifecycle assertions.
+
+            """
             nonlocal captured_request
             captured_request = request
             assert stream is True

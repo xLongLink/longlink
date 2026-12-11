@@ -10,7 +10,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 
 async def fetch(session: AsyncSession, pagination: Pagination, query: str | None) -> tuple[Sequence[CompanyDB], int]:
-    """List public companies using a stable name and identity ordering."""
+    """List public companies using a stable name and identity ordering.
+
+    Returns:
+        The requested company page and total matching count.
+
+    """
     # Search literal text rather than interpreting SQL wildcard input.
     statement = select(CompanyDB).options(defer(attr(CompanyDB.logo), raiseload=True))
     if query:
@@ -19,19 +24,27 @@ async def fetch(session: AsyncSession, pagination: Pagination, query: str | None
                 col(CompanyDB.name).icontains(query, autoescape=True),
                 col(CompanyDB.uid).icontains(query, autoescape=True),
                 col(CompanyDB.sector).icontains(query, autoescape=True),
-            )
+            ),
         )
 
     # Count before applying deterministic pagination.
     count_result = await session.execute(select(func.count()).select_from(statement.subquery()))
     result = await session.scalars(
-        statement.order_by(func.lower(col(CompanyDB.name)), col(CompanyDB.id)).offset(pagination.offset).limit(pagination.page_size)
+        statement.order_by(func.lower(col(CompanyDB.name)), col(CompanyDB.id)).offset(pagination.offset).limit(pagination.page_size),
     )
     return result.all(), count_result.scalar_one()
 
 
 async def detail(session: AsyncSession, slug: str) -> CompanyDB:
-    """Find an exact slug, EHRA identity, or unambiguous Swiss UID alias."""
+    """Find an exact slug, EHRA identity, or unambiguous Swiss UID alias.
+
+    Returns:
+        The uniquely identified company.
+
+    Raises:
+        HTTPException: With status 404 for no match or 409 for an ambiguous UID.
+
+    """
     # Canonical slugs take precedence over every alias.
     statement = select(CompanyDB).options(defer(attr(CompanyDB.logo), raiseload=True))
     result = await session.scalars(statement.where(col(CompanyDB.slug) == slug))
@@ -52,7 +65,15 @@ async def detail(session: AsyncSession, slug: str) -> CompanyDB:
 
 
 async def logo(session: AsyncSession, slug: str) -> bytes:
-    """Read imported WebP image bytes."""
+    """Read imported WebP image bytes.
+
+    Returns:
+        The company's stored WebP logo bytes.
+
+    Raises:
+        HTTPException: With status 404 if the company has no imported logo.
+
+    """
     # Missing companies and companies without a logo share one response.
     result = await session.scalars(select(col(CompanyDB.logo)).where(col(CompanyDB.slug) == slug))
     data = result.one_or_none()

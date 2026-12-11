@@ -28,5 +28,5 @@ def pytest_load_initial_conftests() -> None:
             "GOOGLE_OAUTH_CLIENT_ID": "null",
             "GITHUB_OAUTH_CLIENT_SECRET": "null",
             "GOOGLE_OAUTH_CLIENT_SECRET": "null",
-        }
+        },
     )

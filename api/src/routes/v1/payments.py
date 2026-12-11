@@ -13,7 +13,13 @@ router = APIRouter()
 
 @router.post("/stripe/webhook", status_code=204)
 async def receive_webhook(session: auth.Session, request: Request) -> None:
-    """Verify card-registration events and apply them directly to the Organization."""
+    """Verify card-registration events and apply them directly to the Organization.
+
+    Raises:
+        HTTPException: With status 503 when Stripe is disabled, 413 for an oversized webhook,
+            or 400 for an invalid signature or mismatched Stripe mode.
+
+    """
     # Signed webhooks do not use browser credentials, and unconfigured deployments reject them.
     if not env.stripe_enabled or env.STRIPE_WEBHOOK_SECRET is None:
         raise HTTPException(status_code=503, detail="Stripe is not configured")

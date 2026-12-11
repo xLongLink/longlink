@@ -32,15 +32,22 @@ class Audit(SQLModel):
 
     # Audit user relationships
     created_by: ClassVar[declared_attr[User]] = declared_attr(
-        lambda cls: relationship(User, foreign_keys=[cls.created_id], lazy="selectin")
+        lambda cls: relationship(User, foreign_keys=[cls.created_id], lazy="selectin"),
     )
     updated_by: ClassVar[declared_attr[User]] = declared_attr(
-        lambda cls: relationship(User, foreign_keys=[cls.updated_id], lazy="selectin")
+        lambda cls: relationship(User, foreign_keys=[cls.updated_id], lazy="selectin"),
     )
 
 
 def database_url(env: Envs) -> URL:
-    """Select the database URL for the current environment."""
+    """Select the database URL for the current environment.
+
+    Returns
+    -------
+    URL
+        Production PostgreSQL URL or the environment's local SQLite URL.
+
+    """
     # Testing uses an isolated in-memory SQLite database.
     if env.ENV == "testing":
         return make_url("sqlite+aiosqlite:///:memory:")
@@ -61,7 +68,14 @@ def database_url(env: Envs) -> URL:
 
 
 def create_engine(env: Envs) -> AsyncEngine:
-    """Create the async SQLModel engine for the current environment."""
+    """Create the async SQLModel engine for the current environment.
+
+    Returns
+    -------
+    AsyncEngine
+        Engine configured for the environment's database, schema, and TLS settings.
+
+    """
     # Hide bound values in SQL logging and database exceptions, including runtime credentials.
     dburl = database_url(env)
     engine_kwargs: dict[str, object] = {"hide_parameters": True}
@@ -92,7 +106,14 @@ class Database:
         self._initialization_lock = asyncio.Lock()
 
     async def _get_engine(self) -> AsyncEngine:
-        """Initialize and return the Solution database engine."""
+        """Initialize and return the Solution database engine.
+
+        Returns
+        -------
+        AsyncEngine
+            Shared engine after its required initialization has completed.
+
+        """
         # Initialize the engine once when concurrent requests arrive before startup completes.
         if self._engine is not None:
             return self._engine
@@ -114,8 +135,12 @@ class Database:
                         users = SQLModel.metadata.tables["users"]
                         await conn.execute(
                             users.insert().values(
-                                id=LOCAL_USER_ID, name="Testing user", email="local@example.com", avatar="", updated_at=datetime.now(UTC)
-                            )
+                                id=LOCAL_USER_ID,
+                                name="Testing user",
+                                email="local@example.com",
+                                avatar="",
+                                updated_at=datetime.now(UTC),
+                            ),
                         )
 
                 # Failed or cancelled initialization must dispose the unpublished engine.
@@ -129,7 +154,14 @@ class Database:
 
     @asynccontextmanager
     async def session(self) -> AsyncGenerator[AsyncSession, None]:
-        """Yield one Solution-owned database session."""
+        """Yield one Solution-owned database session.
+
+        Yields
+        ------
+        AsyncSession
+            Session bound to the initialized Solution engine and closed on exit.
+
+        """
         # Open one session bound to the initialized Solution engine.
         engine = await self._get_engine()
         session = AsyncSession(engine, expire_on_commit=False)
@@ -161,7 +193,7 @@ class Database:
                     set_={name: statement.excluded[name] for name in profile if name != "id"},
                     # Older assertions must not overwrite a newer local profile.
                     where=users.c.updated_at < statement.excluded.updated_at,
-                )
+                ),
             )
 
 

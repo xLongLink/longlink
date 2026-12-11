@@ -85,7 +85,9 @@ def upgrade() -> None:
         sa.Index("ix_solution_tags_organization_tag", "organization_id", "tag_id"),
         sa.ForeignKeyConstraint(["organization_id", "solution_id"], ["solutions.organization_id", "solutions.id"], ondelete="CASCADE"),
         sa.ForeignKeyConstraint(
-            ["organization_id", "tag_id"], ["organization_tags.organization_id", "organization_tags.id"], ondelete="CASCADE"
+            ["organization_id", "tag_id"],
+            ["organization_tags.organization_id", "organization_tags.id"],
+            ondelete="CASCADE",
         ),
     )
 

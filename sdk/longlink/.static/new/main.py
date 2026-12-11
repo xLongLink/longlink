@@ -12,7 +12,10 @@ app.mount("/assets", assets, name="assets")
 
 # Declare root tabs in display order.
 app.include_view(
-    "models.jsx", label="Models", icon="chart-no-axes-combined", width="wide"
+    "models.jsx",
+    label="Models",
+    icon="chart-no-axes-combined",
+    width="wide",
 )
 app.include_view("list.jsx", label="List", icon="list")
 app.include_view("maps.jsx", label="Maps", icon="map", width="wide")

@@ -87,7 +87,7 @@ async def deploy(revision_id: UUID) -> None:
                 "LONGLINK_DATABASE_USERNAME": database_username,
                 "LONGLINK_STORAGE_PASSWORD": credentials.secret_key,
                 "LONGLINK_STORAGE_USERNAME": credentials.access_key,
-            }
+            },
         )
 
     # Issue a solution-specific key so only Platform-originated requests can assert an audit identity.
@@ -111,7 +111,7 @@ async def deploy(revision_id: UUID) -> None:
                     update(Solution)
                     .where(col(Solution.id) == solution.id, col(Solution.deleted_at).is_(None))
                     # Store generated credentials only on a still-active Solution.
-                    .values(secrets=runtime_secrets)
+                    .values(secrets=runtime_secrets),
                 ),
             )
 
@@ -144,7 +144,7 @@ async def deploy(revision_id: UUID) -> None:
             await session.execute(
                 update(Solution)
                 .where(col(Solution.id) == solution.id, col(Solution.deleted_at).is_(None))
-                .values(status=Status.running, deployed_revision_id=revision.id)
+                .values(status=Status.running, deployed_revision_id=revision.id),
             ),
         )
         if result.rowcount != 1:
@@ -183,7 +183,7 @@ async def delete(solution_id: UUID) -> None:
     # Purge the locked tombstone only after all external resources are absent.
     async with session_scope() as session:
         await session.execute(
-            update(Solution).where(col(Solution.id) == solution_id).values(desired_revision_id=None, deployed_revision_id=None)
+            update(Solution).where(col(Solution.id) == solution_id).values(desired_revision_id=None, deployed_revision_id=None),
         )
         await session.execute(sql_delete(Solution).where(col(Solution.id) == solution_id))
         await session.commit()

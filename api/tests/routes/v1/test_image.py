@@ -12,20 +12,32 @@ from src.database.models.organizations import Organization
 
 @pytest_asyncio.fixture
 async def organization(users: tuple[User, User, User]) -> Organization:
-    """Provide an Organization owned by the authenticated image inspector."""
+    """Provide an Organization owned by the authenticated image inspector.
+
+    Returns:
+        The Organization persisted for the administrator fixture user.
+
+    """
     return await create_organization(users[0])
 
 
 @pytest.mark.no_db
 async def test_inspect_image_requires_authentication_before_metadata_inspection(
-    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+    client: AsyncClient,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Reject anonymous image inspection without reaching the image metadata adapter."""
 
     # Arrange
     async def unexpected_metadata(_image: Image, _connection: object | None = None) -> None:
-        """Fail if unauthenticated requests reach image inspection."""
-        raise AssertionError("metadata inspection should require authentication")
+        """Fail if unauthenticated requests reach image inspection.
+
+        Raises:
+            AssertionError: Always, because unauthenticated requests must stop before registry access.
+
+        """
+        msg = "metadata inspection should require authentication"
+        raise AssertionError(msg)
 
     monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
 
@@ -38,13 +50,20 @@ async def test_inspect_image_requires_authentication_before_metadata_inspection(
 
 
 async def test_inspect_image_returns_declared_metadata(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], organization: Organization, monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    organization: Organization,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Return the immutable image and declared runtime environment metadata."""
 
     # Arrange
     async def fake_metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
-        """Verify the requested image and return its declared metadata."""
+        """Verify the requested image and return its declared metadata.
+
+        Returns:
+            Immutable image metadata declaring the required API_KEY environment variable.
+
+        """
         assert image == Image("ghcr.io/longlink/dashboard:latest")
         return LongLinkMetadata(
             image=Image("ghcr.io/longlink/dashboard@sha256:test"),
@@ -69,7 +88,8 @@ async def test_inspect_image_returns_declared_metadata(
 
 
 async def test_inspect_image_rejects_disallowed_registry(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], organization: Organization
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    organization: Organization,
 ) -> None:
     """Reject image inspection for a well-formed reference from an unconfigured registry."""
     # Act
@@ -82,7 +102,10 @@ async def test_inspect_image_rejects_disallowed_registry(
 
 @pytest.mark.parametrize("user_index", [0, 2], ids=["platform-admin", "regular-user"])
 async def test_inspect_image_rejects_non_members_before_metadata_inspection(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient], users: tuple[User, User, User], user_index: int, monkeypatch: pytest.MonkeyPatch
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    user_index: int,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Deny cross-tenant inspection even for a Platform administrator."""
     # Arrange
@@ -92,8 +115,14 @@ async def test_inspect_image_rejects_non_members_before_metadata_inspection(
     assert owner_response.json()[0]["user"]["id"] == str(users[1].id)
 
     async def unexpected_metadata(_image: Image, _connection: object | None = None) -> None:
-        """Fail if a non-member reaches the metadata adapter."""
-        raise AssertionError("metadata inspection should require Organization membership")
+        """Fail if a non-member reaches the metadata adapter.
+
+        Raises:
+            AssertionError: Always, because Organization access must be checked before registry inspection.
+
+        """
+        msg = "metadata inspection should require Organization membership"
+        raise AssertionError(msg)
 
     monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
 

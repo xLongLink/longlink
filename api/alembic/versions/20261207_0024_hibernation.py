@@ -19,11 +19,17 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    """Remove activity tracking only after sleeping databases have been resumed."""
+    """Remove activity tracking only after sleeping databases have been resumed.
+
+    Raises:
+        RuntimeError: If any Organization database remains sleeping or waking.
+
+    """
     # Downgrading must not leave a sleeping database marked available.
     connection = op.get_bind()
     if connection.scalar(sa.text("SELECT 1 FROM organizations WHERE database_state IN ('sleeping', 'waking') LIMIT 1")):
-        raise RuntimeError("Wake sleeping Organizations before downgrading")
+        msg = "Wake sleeping Organizations before downgrading"
+        raise RuntimeError(msg)
     with op.batch_alter_table("organizations") as batch:
         batch.drop_constraint("database_state_enum", type_="check")
         batch.create_check_constraint("database_state_enum", "database_state IN ('available', 'failed')")

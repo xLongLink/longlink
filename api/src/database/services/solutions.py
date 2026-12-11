@@ -22,7 +22,12 @@ from src.database.models.organizations import Organization
 
 
 async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[Solution], int]:
-    """Return one newest-first page of active solutions for administrator views."""
+    """Return one newest-first page of active solutions for administrator views.
+
+    Returns:
+        The requested Solutions and total matching count.
+
+    """
     # Match literal Solution details and owning Organization names before pagination.
     query = (
         select(Solution).join(Organization, col(Organization.id) == col(Solution.organization_id)).where(col(Solution.deleted_at).is_(None))
@@ -34,14 +39,16 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
                 col(Solution.description).icontains(search, autoescape=True),
                 # Administrators can also locate Solutions by their owning Organization.
                 col(Organization.name).icontains(search, autoescape=True),
-            )
+            ),
         )
 
     # Load response image and deployment state without decrypting secrets or revision environments.
     statement = (
         query.options(
             contains_eager(attr(Solution.organization)).load_only(
-                attr(Organization.id), attr(Organization.name), attr(Organization.status)
+                attr(Organization.id),
+                attr(Organization.name),
+                attr(Organization.status),
             ),
             defer(attr(Solution.secrets)),
             selectinload(attr(Solution.desired_revision)).load_only(attr(Revision.image), attr(Revision.failed), raiseload=True),
@@ -70,7 +77,15 @@ async def create(
     # Private images retain their Organization-owned registry connection.
     registry_connection_id: UUID | None = None,
 ) -> Solution:
-    """Create an Organization-owned LongLink Solution."""
+    """Create an Organization-owned LongLink Solution.
+
+    Returns:
+        The newly persisted Solution.
+
+    Raises:
+        HTTPException: With status 404 for a missing Organization or 409 for unavailable state or exhausted Solution capacity.
+
+    """
     # Serialize creation against Organization deletion and capacity checks.
     organization = await organizations.lock_row(session, organization_id)
     if organization is None:
@@ -87,7 +102,7 @@ async def create(
         select(col(Solution.id))
         .where(col(Solution.organization_id) == organization_id, col(Solution.deleted_at).is_(None))
         .offset(max_solutions - 1)
-        .limit(1)
+        .limit(1),
     )
 
     # Reject creation before allocating a Solution or release snapshot.
@@ -104,11 +119,15 @@ async def create(
         select(col(UserOrganization.user_id)).where(
             col(UserOrganization.organization_id) == organization_id,
             col(UserOrganization.role).in_((OrganizationRoles.admin, OrganizationRoles.owner)),
-        )
+        ),
     )
     for administrator_id in administrator_ids:
         access = SolutionMemberAccess(
-            role="write", user_id=administrator_id, solution_id=solution.id, organization_id=organization_id, created_id=user_id
+            role="write",
+            user_id=administrator_id,
+            solution_id=solution.id,
+            organization_id=organization_id,
+            created_id=user_id,
         )
         session.add(access)
 
@@ -119,7 +138,15 @@ async def create(
 
 
 async def access(session: AsyncSession, solution_id: UUID, user_id: UUID, *, lock: bool = True, include_deleted: bool = False) -> Solution:
-    """Revalidate maintenance access, including tombstones only for deletion retries."""
+    """Revalidate maintenance access, including tombstones only for deletion retries.
+
+    Returns:
+        The Solution authorized for maintenance.
+
+    Raises:
+        HTTPException: With status 403 for missing access or insufficient maintenance privileges.
+
+    """
     # SQLite needs a write reservation because SELECT FOR UPDATE is a no-op there.
     if lock and session.get_bind().dialect.name == "sqlite":
         await session.execute(update(Solution).where(col(Solution.id) == solution_id).values(updated_at=col(Solution.updated_at)))
@@ -164,7 +191,12 @@ async def deploy(
     *,
     registry_connection_id: UUID | None,
 ) -> None:
-    """Append a snapshot and queue its exact deployment target."""
+    """Append a snapshot and queue its exact deployment target.
+
+    Raises:
+        HTTPException: With status 422 for missing build-time permissions, required environment values, or invalid release data.
+
+    """
     # Require build-time defaults before accepting an image for deployment.
     if metadata.permissions is None:
         raise HTTPException(status_code=422, detail="Rebuild the Solution with build-time permission metadata before deploying")

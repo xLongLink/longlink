@@ -34,7 +34,10 @@ class Solution(AuditTable, table=True):
         ),
         # Observed revisions must belong to the same Solution too.
         ForeignKeyConstraint(
-            ["id", "deployed_revision_id"], ["revisions.solution_id", "revisions.id"], name="solution_deployed_revision", use_alter=True
+            ["id", "deployed_revision_id"],
+            ["revisions.solution_id", "revisions.id"],
+            name="solution_deployed_revision",
+            use_alter=True,
         ),
     )
 
@@ -60,7 +63,8 @@ class Solution(AuditTable, table=True):
     status: Status = Field(
         default=Status.creating,
         sa_column=Column(
-            Enum(Status, name="solution_status_enum", native_enum=False, create_constraint=True, validate_strings=True), nullable=False
+            Enum(Status, name="solution_status_enum", native_enum=False, create_constraint=True, validate_strings=True),
+            nullable=False,
         ),
     )
 
@@ -72,14 +76,14 @@ class Solution(AuditTable, table=True):
             "primaryjoin": "Solution.desired_revision_id == Revision.id",
             "foreign_keys": "Solution.desired_revision_id",
             "lazy": "raise",
-        }
+        },
     )
     deployed_revision: Optional["Revision"] = Relationship(
         sa_relationship_kwargs={
             "primaryjoin": "Solution.deployed_revision_id == Revision.id",
             "foreign_keys": "Solution.deployed_revision_id",
             "lazy": "raise",
-        }
+        },
     )
 
     @property
@@ -137,11 +141,17 @@ class Revision(AuditTable, table=True):
 
 @event.listens_for(Revision, "before_update")
 def protect_snapshot(_mapper: Mapper[Revision], _connection: Connection, revision: Revision) -> None:
-    """Reject edits to persisted snapshot fields while allowing observed outcomes."""
+    """Reject edits to persisted snapshot fields while allowing observed outcomes.
+
+    Raises:
+        ValueError: If an immutable field of a persisted revision was changed.
+
+    """
     # Release configuration and ownership are append-only.
     state = inspect(revision)
     if any(
         state.attrs[name].history.has_changes()
         for name in ("id", "solution_id", "image", "banner", "version", "envs", "registry_connection_id", "created_at", "created_id")
     ):
-        raise ValueError("Revision snapshots are immutable")
+        msg = "Revision snapshots are immutable"
+        raise ValueError(msg)

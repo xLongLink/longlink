@@ -86,7 +86,11 @@ def test_docs_rejects_queries_without_search_terms(command: str, capsys: pytest.
     ],
 )
 def test_docs_rejects_invalid_catalog_references(
-    problem: str, message: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    problem: str,
+    message: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     """Reject broken packaged relationships through the CLI error boundary."""
     # Arrange

@@ -124,17 +124,21 @@ def test_init_preserves_invalid_git_metadata(tmp_path: Path, capsys: pytest.Capt
 
 
 def test_init_reports_git_initialization_failure(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     """Render a failed Git initialization as a CLI error."""
     # Arrange
     initialize = Mock(
         side_effect=[
             subprocess.CompletedProcess(
-                ["git", "rev-parse", "--git-dir"], 128, stderr="fatal: not a git repository (or any of the parent directories): .git"
+                ["git", "rev-parse", "--git-dir"],
+                128,
+                stderr="fatal: not a git repository (or any of the parent directories): .git",
             ),
             subprocess.CalledProcessError(128, ["git", "init"], stderr="permission denied"),
-        ]
+        ],
     )
     monkeypatch.setattr(subprocess, "run", initialize)
     target = tmp_path / "nested" / "sample-solution"
@@ -188,7 +192,9 @@ def test_init_ignores_excluded_scaffold_collisions(monkeypatch: pytest.MonkeyPat
     root = tmp_path / "sdk"
     scaffold = root / ".static" / "new"
     shutil.copytree(
-        init.ROOT / ".static" / "new", scaffold, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", ".ruff_cache", ".venv")
+        init.ROOT / ".static" / "new",
+        scaffold,
+        ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", ".ruff_cache", ".venv"),
     )
     target = tmp_path / "sample-solution"
     target.mkdir()
@@ -214,7 +220,9 @@ def test_init_ignores_excluded_scaffold_collisions(monkeypatch: pytest.MonkeyPat
 
 @pytest.mark.parametrize("project_name", ["../invalid", "sample-", "sample.", "sample_", "-sample", ".", "_"])
 def test_init_rejects_invalid_project_name_without_creating_folder(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], project_name: str
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    project_name: str,
 ) -> None:
     """Reject invalid project metadata before creating the requested scaffold."""
     # Arrange
@@ -231,7 +239,8 @@ def test_init_rejects_invalid_project_name_without_creating_folder(
 
 
 def test_initialized_project_applies_bundled_migration_through_deployment_entrypoint(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
 ) -> None:
     """Apply a generated project's initial migration through the deployment entrypoint."""
     # Arrange
@@ -253,7 +262,7 @@ def test_initialized_project_applies_bundled_migration_through_deployment_entryp
         with closing(sqlite3.connect(target / "dev.db")) as connection:
             tables = connection.execute(
                 "SELECT name FROM sqlite_master WHERE type = 'table' "
-                "AND name IN ('alembic_version', 'project', 'task', 'users') ORDER BY name"
+                "AND name IN ('alembic_version', 'project', 'task', 'users') ORDER BY name",
             ).fetchall()
             revision = connection.execute("SELECT version_num FROM alembic_version").fetchone()
         assert tables == [("alembic_version",), ("task",), ("users",)]

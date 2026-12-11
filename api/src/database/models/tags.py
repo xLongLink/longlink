@@ -59,7 +59,9 @@ class SolutionTag(PlatformModel, table=True):
         Index("ix_solution_tags_organization_tag", "organization_id", "tag_id"),
         ForeignKeyConstraint(["organization_id", "solution_id"], ["solutions.organization_id", "solutions.id"], ondelete="CASCADE"),
         ForeignKeyConstraint(
-            ["organization_id", "tag_id"], ["organization_tags.organization_id", "organization_tags.id"], ondelete="CASCADE"
+            ["organization_id", "tag_id"],
+            ["organization_tags.organization_id", "organization_tags.id"],
+            ondelete="CASCADE",
         ),
     )
 

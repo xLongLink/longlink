@@ -10,7 +10,12 @@ pytestmark = pytest.mark.no_db
 
 
 def create_client(handler: Callable[[httpx2.Request], httpx2.Response]) -> httpx2.AsyncClient:
-    """Create an isolated client for signed administrative requests."""
+    """Create an isolated client for signed administrative requests.
+
+    Returns:
+        A real HTTP client using the supplied mock transport with proxies and redirects disabled.
+
+    """
     # Keep transport configuration consistent without sharing client state.
     transport = httpx2.MockTransport(handler)
     return httpx2.AsyncClient(transport=transport, trust_env=False, timeout=30, follow_redirects=False)
@@ -54,7 +59,12 @@ async def test_service_account_replaces_abandoned_credentials() -> None:
     responses = iter([httpx2.Response(409, text="access key is already in use"), httpx2.Response(200), httpx2.Response(200, json={})])
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Return a conflict followed by successful revocation and creation."""
+        """Return a conflict followed by successful revocation and creation.
+
+        Returns:
+            The next configured response in the account-replacement sequence.
+
+        """
         assert request.url.scheme == "https"
         assert request.url.host == "storage.example.com"
         calls.append(f"{request.method} {request.url.raw_path.decode()}")
@@ -82,7 +92,12 @@ async def test_service_account_reraises_unexpected_error() -> None:
     requests: list[tuple[str, str]] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Simulate an administrative outage."""
+        """Simulate an administrative outage.
+
+        Returns:
+            A status-500 administration response with an internal-error body.
+
+        """
         assert request.url.scheme == "https"
         assert request.url.host == "storage.example.com"
         requests.append((request.method, request.url.raw_path.decode()))
@@ -116,7 +131,12 @@ async def test_revoke_handles_administrative_errors(status_code: int, message: s
     requests: list[tuple[str, str]] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Record the revocation request and return the configured error."""
+        """Record the revocation request and return the configured error.
+
+        Returns:
+            The configured revocation failure status and body.
+
+        """
         assert request.url.scheme == "https"
         assert request.url.host == "storage.example.com"
         requests.append((request.method, request.url.raw_path.decode()))

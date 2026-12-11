@@ -17,7 +17,9 @@ pytestmark = pytest.mark.no_db
     ],
 )
 async def test_apply_creates_missing_resources_and_repairs_existing_ones(
-    *, exists: bool, expected_calls: list[tuple[str, object | None]]
+    *,
+    exists: bool,
+    expected_calls: list[tuple[str, object | None]],
 ) -> None:
     """Create absent resources and patch existing resources with their desired manifest."""
     # Arrange
@@ -35,10 +37,16 @@ async def test_apply_creates_missing_resources_and_repairs_existing_ones(
             calls.append(("create", None))
 
         async def patch(self, manifest: object) -> None:
-            """Record a drift-repair manifest."""
+            """Record a drift-repair manifest.
+
+            Raises:
+                NotFoundError: If the configured resource disappears during drift repair.
+
+            """
             calls.append(("patch", manifest))
             if not exists:
-                raise NotFoundError("Resource missing")
+                msg = "Resource missing"
+                raise NotFoundError(msg)
 
     # Act
     await apply(cast("APIObject", Resource()))

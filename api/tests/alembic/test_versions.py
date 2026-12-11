@@ -8,11 +8,11 @@ from alembic import command
 from pathlib import Path
 from conftest import database_api
 from datetime import UTC, datetime, timedelta
-from longlink import LegalForm
+from longlink import LegalForm, PlatformModel
 from sqlmodel import col
 from factories import create_compute
 from src.utils import urls
-from src.database import models, session
+from src.database import session
 from unittest.mock import AsyncMock
 from alembic.config import Config
 from alembic.script import ScriptDirectory
@@ -21,6 +21,7 @@ from src.environments import env
 from sqlalchemy.engine import URL
 from sqlmodel.sql.sqltypes import UTCDateTime
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
 from src.database.models.registries import RegistryConnection
 from src.database.models.organizations import Organization, OrganizationActivity
@@ -40,10 +41,15 @@ def test_alembic_migrations_have_single_linear_head() -> None:
 
 
 @pytest.fixture(
-    params=[pytest.param("postgresql", marks=pytest.mark.integration), pytest.param("mysql", marks=pytest.mark.integration), "sqlite"]
+    params=[pytest.param("postgresql", marks=pytest.mark.integration), pytest.param("mysql", marks=pytest.mark.integration), "sqlite"],
 )
 def migration_urls(request: pytest.FixtureRequest, tmp_path: Path) -> Iterator[str]:
-    """Provide a migration URL for each supported production database."""
+    """Provide a migration URL for each supported production database.
+
+    Yields:
+        An isolated SQLite, PostgreSQL, or MySQL async database URL for migration testing.
+
+    """
     # Resolve isolated databases lazily so SQLite-only runs never need Docker.
     if request.param == "postgresql":
         url: URL = request.getfixturevalue("postgres_url")
@@ -72,7 +78,7 @@ async def test_company_creation_preserves_schema_and_values(monkeypatch: pytest.
     monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
     config = Config(str(Path(__file__).parents[2] / "alembic.ini"))
     await asyncio.to_thread(command.upgrade, config, "20261124_0022")
-    current = models.metadata.tables["companies"]
+    current = PlatformModel.metadata.tables["companies"]
     image = bytes.fromhex("52494646220000005745425056503820160000003001009d012a010001000ec0fe25a400037000000000")
     profile = {
         "id": UUID("00000000-0000-4000-8000-000000000002"),
@@ -106,7 +112,7 @@ async def test_company_creation_preserves_schema_and_values(monkeypatch: pytest.
                     name="Retained second company",
                     slug="x" * 255,
                     locations=[],
-                )
+                ),
             )
 
         # Assert
@@ -128,7 +134,7 @@ async def test_company_creation_preserves_schema_and_values(monkeypatch: pytest.
             indexes = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_indexes("companies"))
             assert any(index["name"] == "ix_companies_source" and index["column_names"] == ["source"] for index in indexes)
             await connection.execute(
-                current.update().where(current.c.id == profile["id"]).values(source="ch", legal_form=LegalForm.CORPORATION)
+                current.update().where(current.c.id == profile["id"]).values(source="ch", legal_form=LegalForm.CORPORATION),
             )
             result = await connection.execute(current.select().where(current.c.id == profile["id"]))
             updated = result.mappings().one()
@@ -184,7 +190,7 @@ async def test_hibernation_grants_existing_organizations_fresh_grace(monkeypatch
     monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
     config = Config(str(Path(__file__).parents[2] / "alembic.ini"))
     await asyncio.to_thread(command.upgrade, config, "20261201_0023")
-    current = models.metadata.tables["organizations"]
+    current = PlatformModel.metadata.tables["organizations"]
     retained = {
         "id": uuid4(),
         "name": "Existing tenant",
@@ -213,7 +219,7 @@ async def test_hibernation_grants_existing_organizations_fresh_grace(monkeypatch
     try:
         async with engine.begin() as connection:
             await connection.execute(
-                models.metadata.tables["compute_registries"]
+                PlatformModel.metadata.tables["compute_registries"]
                 .insert()
                 .values(
                     id=retained["compute_id"],
@@ -225,7 +231,7 @@ async def test_hibernation_grants_existing_organizations_fresh_grace(monkeypatch
                     storage_endpoint="https://storage.example",
                     storage_access_key="migration",
                     storage_secret_key=secrets.token_urlsafe(32),
-                )
+                ),
             )
             await connection.execute(legacy.insert().values(**retained))
 
@@ -278,7 +284,10 @@ async def test_mysql_organization_deletion_removes_registry_backed_revisions(mon
     await asyncio.to_thread(command.upgrade, config, "head")
     database = urls.database(migration_url)
     engine = create_async_engine(
-        database.url, connect_args=database.connect_args, poolclass=sqlalchemy.NullPool, isolation_level="READ COMMITTED"
+        database.url,
+        connect_args=database.connect_args,
+        poolclass=sqlalchemy.NullPool,
+        isolation_level="READ COMMITTED",
     )
     monkeypatch.setattr(session, "Session", async_sessionmaker(engine, expire_on_commit=False))
     namespace_cleanup = AsyncMock()
@@ -342,7 +351,7 @@ async def test_mysql_organization_deletion_removes_registry_backed_revisions(mon
             assert retained.desired_revision_id == sibling_revisions[2].id
             assert retained.deployed_revision_id == sibling_revisions[1].id
             assert await connection.get(OrganizationActivity, removed.id) is None
-            assert await connection.get(models.computes.ComputeRegistry, compute.id) is not None
+            assert await connection.get(ComputeRegistry, compute.id) is not None
         assert namespace_cleanup.await_count == 2
         storage_cleanup.assert_awaited_once()
         assert storage_cleanup.await_args is not None
@@ -370,7 +379,7 @@ async def test_invoice_timestamp_cleanup_preserves_billing_snapshots(monkeypatch
         "storage_bytes": 2**33,
         "database_bytes": 2**32,
     }
-    current = models.metadata.tables["invoices"]
+    current = PlatformModel.metadata.tables["invoices"]
     invoices = sqlalchemy.Table(
         "invoices",
         sqlalchemy.MetaData(),
@@ -416,7 +425,9 @@ async def test_invoice_timestamp_cleanup_preserves_billing_snapshots(monkeypatch
 
 @pytest.mark.parametrize("pricing_version", [2, 3])
 async def test_downgrade_rejects_allocation_invoices_without_losing_charges(
-    monkeypatch: pytest.MonkeyPatch, migration_urls: str, pricing_version: int
+    monkeypatch: pytest.MonkeyPatch,
+    migration_urls: str,
+    pricing_version: int,
 ) -> None:
     """Refuse a rollback that would reinterpret allocation snapshots as legacy metered usage."""
     # Arrange
@@ -425,7 +436,7 @@ async def test_downgrade_rejects_allocation_invoices_without_losing_charges(
     await asyncio.to_thread(command.upgrade, config, "head")
     database = urls.database(migration_urls)
     engine = create_async_engine(database.url, connect_args=database.connect_args, poolclass=sqlalchemy.NullPool)
-    invoices = models.metadata.tables["invoices"]
+    invoices = PlatformModel.metadata.tables["invoices"]
     try:
         async with engine.begin() as connection:
             await connection.execute(
@@ -438,7 +449,7 @@ async def test_downgrade_rejects_allocation_invoices_without_losing_charges(
                     database_bytes=0,
                     cpu_millicores=500,
                     pricing_version=pricing_version,
-                )
+                ),
             )
 
         # Act
@@ -474,7 +485,7 @@ async def test_independent_allocations_preserve_legacy_capacity_and_billing(monk
     failed_id = uuid4()
     deleted_id = uuid4()
     now = datetime(2026, 11, 1, tzinfo=UTC)
-    current = models.metadata.tables["organizations"]
+    current = PlatformModel.metadata.tables["organizations"]
     legacy = sqlalchemy.Table(
         "organizations",
         sqlalchemy.MetaData(),
@@ -498,7 +509,7 @@ async def test_independent_allocations_preserve_legacy_capacity_and_billing(monk
     try:
         async with engine.begin() as connection:
             await connection.execute(
-                models.metadata.tables["compute_registries"]
+                PlatformModel.metadata.tables["compute_registries"]
                 .insert()
                 .values(
                     id=compute_id,
@@ -510,7 +521,7 @@ async def test_independent_allocations_preserve_legacy_capacity_and_billing(monk
                     storage_endpoint="https://storage.example",
                     storage_access_key="migration",
                     storage_secret_key=secrets.token_urlsafe(32),
-                )
+                ),
             )
             for organization_id, status, deleted_at in (
                 (running_id, "running", None),
@@ -530,11 +541,11 @@ async def test_independent_allocations_preserve_legacy_capacity_and_billing(monk
                         deleted_at=deleted_at,
                         database_size_mib=5000,
                         storage_quota_bytes=3 * 1024**3 + 7,
-                    )
+                    ),
                 )
             for index in range(4):
                 await connection.execute(
-                    models.metadata.tables["solutions"]
+                    PlatformModel.metadata.tables["solutions"]
                     .insert()
                     .values(
                         organization_id=running_id,
@@ -542,7 +553,7 @@ async def test_independent_allocations_preserve_legacy_capacity_and_billing(monk
                         secrets={},
                         status="running",
                         deleted_at=now if index == 3 else None,
-                    )
+                    ),
                 )
 
         # Act
@@ -564,7 +575,7 @@ async def test_independent_allocations_preserve_legacy_capacity_and_billing(monk
             assert failed["compute_cpu_millicores"] == 1500
             assert failed["compute_ram_bytes"] == 1024**3
             assert failed["provisioned_at"] is None
-            result = await connection.execute(sqlalchemy.select(models.metadata.tables["operations"].c.target_id))
+            result = await connection.execute(sqlalchemy.select(PlatformModel.metadata.tables["operations"].c.target_id))
             assert set(result.scalars()) == {running_id, failed_id}
 
         # Act

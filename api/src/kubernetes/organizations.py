@@ -12,15 +12,23 @@ if TYPE_CHECKING:
 
 
 async def apply(api: "Api", organization_id: UUID, *, cpu_millicores: int, ram_bytes: int) -> None:
-    """Create one Organization Namespace boundary for its explicit lifecycle."""
+    """Create one Organization Namespace boundary for its explicit lifecycle.
+
+    Raises:
+        ValueError: If CPU or RAM capacity is invalid, existing Pods omit resource bounds,
+            or the requested allocation is below admitted Kubernetes usage.
+
+    """
     # Render and apply only the requested Organization boundary.
     compute_namespace = namespace.compute(organization_id)
     if cpu_millicores <= 0 or ram_bytes <= 0:
-        raise ValueError("Applications require positive CPU and RAM capacity")
+        msg = "Applications require positive CPU and RAM capacity"
+        raise ValueError(msg)
     application_cpu = min(MAX_SOLUTION_CPU_MILLICORES, cpu_millicores)
     slots = min(MAX_SOLUTIONS, cpu_millicores // application_cpu, ram_bytes // (256 * 1024**2))
     if slots < 1:
-        raise ValueError("Applications require at least 256Mi RAM capacity")
+        msg = "Applications require at least 256Mi RAM capacity"
+        raise ValueError(msg)
 
     # Fund bounded queue proxies and one migration/revision overlap, not billable capacity.
     namespace_manifest, quota_manifest, network_policy = templates.readyml_list(
@@ -54,7 +62,8 @@ async def apply(api: "Api", organization_id: UUID, *, cpu_millicores: int, ram_b
             for container in pod.spec.get("containers", []):
                 capacity = container.get("resources", {}).get(section, {}).get(name)
                 if capacity is None:
-                    raise ValueError("Existing application Pods and sidecars must declare CPU and RAM requests and limits")
+                    msg = "Existing application Pods and sidecars must declare CPU and RAM requests and limits"
+                    raise ValueError(msg)
                 regular += utils.quantity(capacity)
             initial = max(
                 (
@@ -65,7 +74,8 @@ async def apply(api: "Api", organization_id: UUID, *, cpu_millicores: int, ram_b
             )
             allocated[resource] += max(regular, initial) + utils.quantity(pod.spec.get("overhead", {}).get(name, "0"))
     if any(allocated[resource] > utils.quantity(desired) for resource, desired in desired_capacity.items()):
-        raise ValueError("Application capacity cannot shrink below admitted Kubernetes usage")
+        msg = "Application capacity cannot shrink below admitted Kubernetes usage"
+        raise ValueError(msg)
 
     # The controller's accounting also includes admission that raced the live-Pod listing.
     try:
@@ -76,7 +86,8 @@ async def apply(api: "Api", organization_id: UUID, *, cpu_millicores: int, ram_b
         used = quota.raw.get("status", {}).get("used", {})
         for resource, desired in desired_capacity.items():
             if utils.quantity(used.get(resource, "0")) > utils.quantity(desired):
-                raise ValueError("Application capacity cannot shrink below admitted Kubernetes usage")
+                msg = "Application capacity cannot shrink below admitted Kubernetes usage"
+                raise ValueError(msg)
 
     # Namespace quotas include bounded platform headroom in addition to purchased capacity.
     quota = ResourceQuota(quota_manifest, api=api)
