@@ -2,6 +2,7 @@ import json
 import httpx2
 import asyncio
 import secrets
+from http import HTTPStatus
 from uuid import UUID
 from hashlib import sha256
 from src.utils import s3
@@ -122,7 +123,7 @@ class RustFS:
 
         # Replays may encounter the service account created by an earlier attempt.
         except Error as error:
-            if error.status_code != 409 and "access key is already in use" not in str(error):
+            if error.status_code != HTTPStatus.CONFLICT and "access key is already in use" not in str(error):
                 raise
             await self.revoke(solution)
             await self._request("PUT", "/rustfs/admin/v3/add-service-account", payload)
@@ -143,7 +144,7 @@ class RustFS:
 
         # Revocation is idempotent when the service account is already absent.
         except Error as error:
-            if error.status_code != 404 and "service account not exist" not in str(error):
+            if error.status_code != HTTPStatus.NOT_FOUND and "service account not exist" not in str(error):
                 raise
 
     async def quota(self, bucket: str, quota_bytes: int) -> None:
@@ -163,7 +164,7 @@ class RustFS:
                     response = await self._request("GET", f"/rustfs/admin/v3/quota/{bucket}")
                 except Error as error:
                     # Only temporary quota unavailability should be retried.
-                    if error.status_code != 503:
+                    if error.status_code != HTTPStatus.SERVICE_UNAVAILABLE:
                         raise
                     await asyncio.sleep(2)
                     continue

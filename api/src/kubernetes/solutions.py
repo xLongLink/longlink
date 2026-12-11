@@ -270,37 +270,54 @@ async def logs(api: "Api", organization_id: UUID, solution_id: UUID) -> list[str
         RuntimeError: If no suitable Pod is available or Kubernetes log retrieval times out.
 
     """
-    # Scope the Solution Pod lookup to its Organization Namespace.
     try:
-        compute_namespace = namespace.compute(organization_id)
-        migration_pod: Pod | None = None
-        async for candidate in Pod.list(api=api, namespace=compute_namespace, label_selector={SOLUTION_ID_LABEL: str(solution_id)}):
-            pod = cast("Pod", candidate)
-            phase = pod.raw.get("status", {}).get("phase")
-
-            # Prefer a live application Pod over migration diagnostics.
-            component = pod.metadata.get("labels", {}).get("longlink.io/component")
-            if component != "migration" and phase not in {"Succeeded", "Failed"}:
-                return [line async for line in pod.logs(container="solution", tail_lines=200)]
-
-            # Retain migration diagnostics only when no live application Pod was found.
-            if component == "migration":
-                migration_pod = pod
-
-        # Derive fallback context only from the selected migration Pod.
-        if migration_pod is not None:
-            migration_phase = migration_pod.raw.get("status", {}).get("phase")
-            migration_name = migration_pod.metadata["name"]
-
-            # Preserve the failing migration's output when no application Pod exists.
-            if migration_phase == "Failed":
-                output = [line async for line in migration_pod.logs(tail_lines=200)]
-                return [f"Migration Pod {migration_name} failed:", *output]
-            return [f"Migration Pod {migration_name} is {migration_phase or 'unknown'}; Solution Pod unavailable"]
-        msg = "Solution logs unavailable"
-        raise RuntimeError(msg)
+        pod = await _log_pod(api, organization_id, solution_id)
+        return await _pod_logs(pod)
 
     # Cluster lookup failures share the same public logs-unavailable contract.
     except (APITimeoutError, ConnectionClosedError, NotFoundError, ServerError) as exc:
         msg = "Solution logs unavailable"
         raise RuntimeError(msg) from exc
+
+
+async def _log_pod(api: "Api", organization_id: UUID, solution_id: UUID) -> Pod:
+    """Select a live application Pod before falling back to migration diagnostics.
+
+    Returns:
+        The first live application Pod, or the last migration Pod if no application is live.
+
+    Raises:
+        RuntimeError: If no suitable Pod is available.
+
+    """
+    compute_namespace = namespace.compute(organization_id)
+    migration_pod: Pod | None = None
+    async for candidate in Pod.list(api=api, namespace=compute_namespace, label_selector={SOLUTION_ID_LABEL: str(solution_id)}):
+        pod = cast("Pod", candidate)
+        phase = pod.raw.get("status", {}).get("phase")
+        component = pod.metadata.get("labels", {}).get("longlink.io/component")
+        if component != "migration" and phase not in {"Succeeded", "Failed"}:
+            return pod
+        if component == "migration":
+            migration_pod = pod
+    if migration_pod is None:
+        msg = "Solution logs unavailable"
+        raise RuntimeError(msg)
+    return migration_pod
+
+
+async def _pod_logs(pod: Pod) -> list[str]:
+    """Read bounded application logs or explain the selected migration's status.
+
+    Returns:
+        Recent application output, failed migration output, or migration status.
+
+    """
+    if pod.metadata.get("labels", {}).get("longlink.io/component") != "migration":
+        return [line async for line in pod.logs(container="solution", tail_lines=200)]
+    phase = pod.raw.get("status", {}).get("phase")
+    name = pod.metadata["name"]
+    if phase == "Failed":
+        output = [line async for line in pod.logs(tail_lines=200)]
+        return [f"Migration Pod {name} failed:", *output]
+    return [f"Migration Pod {name} is {phase or 'unknown'}; Solution Pod unavailable"]

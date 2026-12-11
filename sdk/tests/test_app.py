@@ -10,8 +10,9 @@ from fastapi import Header, Depends, Request, Response, APIRouter, HTTPException
 from pathlib import Path
 from longlink import User, Context, identity, permissions
 from longlink import app as longlink_app
-from pydantic import ValidationError
+from pydantic import JsonValue, ValidationError
 from sqlalchemy import event
+from dataclasses import dataclass
 from longlink.app import LongLink
 from urllib.parse import quote
 from longlink.logger import api_access_filter
@@ -819,10 +820,28 @@ def test_permission_catalog_preserves_included_router_roles_and_hidden_routes() 
     assert catalog.access("reviewer") == permissions.Access(catalog=catalog.digest, endpoints=[2])
 
 
-@pytest.mark.usefixtures("solution_source", "production_environment")
-@pytest.mark.parametrize("protocol_version", ["2025-11-25", "2026-07-28"])
-def test_mcp_preserves_identity_and_endpoint_authorization(monkeypatch: pytest.MonkeyPatch, protocol_version: str) -> None:
-    """Reject unauthenticated MCP requests and authorize every invocation independently."""
+@dataclass
+class MCPAuthorization:
+    """Keep the private endpoint's signed callers and invocation log together."""
+
+    client: TestClient
+    allowed_user: UUID
+    invocations: list[UUID | None]
+    allowed_identity: str
+    revoked_identity: str
+    denied_identity: str
+
+
+@pytest.fixture
+def mcp_authorization(monkeypatch: pytest.MonkeyPatch) -> MCPAuthorization:
+    """Prepare the private endpoint and real signed authorization transitions.
+
+    Returns
+    -------
+    MCPAuthorization
+        Client and identities for one request-isolation scenario.
+
+    """
     # Use real signed assertions and an endpoint checking the current audit actor.
     secret = "test-mcp-identity-secret-01234567890"
     monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
@@ -854,62 +873,77 @@ def test_mcp_preserves_identity_and_endpoint_authorization(monkeypatch: pytest.M
         return str(audit.current_actor.get())
 
     catalog = permissions.discover(app.permission_routes())
-    client = TestClient(app)
+    access = permissions.Access(catalog=catalog.digest, endpoints=list(range(len(catalog.endpoints))))
+    user = User(id=allowed_user, name="Allowed", email="allowed@example.com")
+    return MCPAuthorization(
+        client=TestClient(app),
+        allowed_user=allowed_user,
+        invocations=invocations,
+        allowed_identity=identity.create_identity_token(user, secret, access),
+        revoked_identity=identity.create_identity_token(user, secret, permissions.Access(catalog=catalog.digest, endpoints=[])),
+        denied_identity=identity.create_identity_token(User(id=denied_user, name="Denied", email="denied@example.com"), secret, access),
+    )
+
+
+def negotiate_private_mcp(client: TestClient, protocol_version: str) -> dict[str, JsonValue]:
+    """Negotiate the protocol and construct its private tool invocation.
+
+    Returns
+    -------
+    dict[str, JsonValue]
+        Tool invocation with protocol-specific metadata.
+
+    """
+    params: dict[str, JsonValue] = {"name": "private_data", "arguments": {}}
+    if protocol_version == "2026-07-28":
+        client.headers["accept"] = "application/json, text/event-stream"
+        client.headers["mcp-protocol-version"] = protocol_version
+        client.headers["mcp-method"] = "tools/call"
+        client.headers["mcp-name"] = "private_data"
+        params["_meta"] = {
+            "io.modelcontextprotocol/protocolVersion": protocol_version,
+            "io.modelcontextprotocol/clientCapabilities": {},
+        }
+    else:
+        initialize_mcp(client)
+    return {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": params}
+
+
+@pytest.mark.usefixtures("solution_source", "production_environment")
+@pytest.mark.parametrize("protocol_version", ["2025-11-25", "2026-07-28"])
+def test_mcp_preserves_identity_and_endpoint_authorization(mcp_authorization: MCPAuthorization, protocol_version: str) -> None:
+    """Reject unauthenticated MCP requests and authorize every invocation independently."""
+    # Arrange
+    client = mcp_authorization.client
     request = {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "private_data", "arguments": {}}}
 
     # Validate both outer MCP admission and inner endpoint authorization.
     with client:
         anonymous = client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
         forged = client.post("/mcp", json=request, headers={"x-longlink-identity": "forged"})
-        access = permissions.Access(catalog=catalog.digest, endpoints=list(range(len(catalog.endpoints))))
-        allowed_identity = identity.create_identity_token(
-            User(id=allowed_user, name="Allowed", email="allowed@example.com"),
-            secret,
-            access,
-        )
-        client.headers["x-longlink-identity"] = allowed_identity
+        client.headers["x-longlink-identity"] = mcp_authorization.allowed_identity
         client.headers["authorization"] = "Bearer allowed-bearer"
 
-        # Legacy negotiation uses the event-stream-compatible Accept header.
-        if protocol_version == "2026-07-28":
-            client.headers["accept"] = "application/json, text/event-stream"
-            client.headers["mcp-protocol-version"] = protocol_version
-            client.headers["mcp-method"] = "tools/call"
-            client.headers["mcp-name"] = "private_data"
-            request["params"]["_meta"] = {
-                "io.modelcontextprotocol/protocolVersion": protocol_version,
-                # Legacy clients carry negotiated capabilities in tool-call metadata.
-                "io.modelcontextprotocol/clientCapabilities": {},
-            }
-        else:
-            initialize_mcp(client)
+        request = negotiate_private_mcp(client, protocol_version)
         allowed = client.post("/mcp", json=request)
         direct_allowed = client.get("/api/private")
-        assert invocations == [allowed_user, allowed_user]
+        assert mcp_authorization.invocations == [mcp_authorization.allowed_user, mcp_authorization.allowed_user]
 
         # Revoke only the endpoint grant without changing the caller, bearer, catalog, or session.
-        client.headers["x-longlink-identity"] = identity.create_identity_token(
-            User(id=allowed_user, name="Allowed", email="allowed@example.com"),
-            secret,
-            permissions.Access(catalog=catalog.digest, endpoints=[]),
-        )
+        client.headers["x-longlink-identity"] = mcp_authorization.revoked_identity
         revoked = client.post("/mcp", json=request)
         assert revoked.json()["result"]["isError"] is True
         assert "403" in revoked.json()["result"]["content"][0]["text"]
-        assert invocations == [allowed_user, allowed_user]
+        assert mcp_authorization.invocations == [mcp_authorization.allowed_user, mcp_authorization.allowed_user]
 
         # Restore endpoint access so later failures isolate bearer and actor checks.
-        client.headers["x-longlink-identity"] = allowed_identity
+        client.headers["x-longlink-identity"] = mcp_authorization.allowed_identity
         del client.headers["authorization"]
         missing_bearer = client.post("/mcp", json=request)
         client.headers["authorization"] = "Bearer allowed-bearer"
 
         # A valid session must still enforce the next tool call's signed user identity.
-        client.headers["x-longlink-identity"] = identity.create_identity_token(
-            User(id=denied_user, name="Denied", email="denied@example.com"),
-            secret,
-            access,
-        )
+        client.headers["x-longlink-identity"] = mcp_authorization.denied_identity
         denied = client.post("/mcp", json=request)
         direct_denied = client.get("/api/private")
         del client.headers["x-longlink-identity"]
@@ -918,8 +952,8 @@ def test_mcp_preserves_identity_and_endpoint_authorization(monkeypatch: pytest.M
     # A session must not capture or reuse the actor from initialization or a previous call.
     assert anonymous.status_code == 401
     assert forged.status_code == 401
-    assert allowed.json()["result"]["structuredContent"] == {"result": str(allowed_user)}
-    assert direct_allowed.json() == str(allowed_user)
+    assert allowed.json()["result"]["structuredContent"] == {"result": str(mcp_authorization.allowed_user)}
+    assert direct_allowed.json() == str(mcp_authorization.allowed_user)
     assert missing_bearer.json()["result"]["isError"] is True
     assert "401" in missing_bearer.json()["result"]["content"][0]["text"]
     assert denied.json()["result"]["isError"] is True

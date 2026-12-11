@@ -465,14 +465,9 @@ async def test_oauth_callback_links_existing_email_and_authenticates_browser(
     assert getattr(linked_user, f"{provider}_id") == "12345"
 
 
-@pytest.mark.parametrize("provider", OAUTH_PROVIDERS)
-async def test_oauth_first_login_commits_regular_account_and_repeat_login_reuses_it(
-    client: AsyncClient,
-    oauth_responses: dict[str, object],
-    provider: oauth.OAuthProvider,
-) -> None:
-    """Create one linked ordinary account for a new verified email and reuse it on a fresh login."""
-    # Arrange
+@pytest.fixture
+def new_oauth_identity(oauth_responses: dict[str, object]) -> None:
+    """Expose a verified provider identity without a matching local account."""
     email = "new-oauth-user@example.com"
     avatar = "https://avatars.example.com/new-user"
     oauth_responses[oauth.GOOGLE_USERINFO_URL] = {
@@ -484,6 +479,18 @@ async def test_oauth_first_login_commits_regular_account_and_repeat_login_reuses
     }
     oauth_responses[oauth.GITHUB_USER_URL] = {"id": 67890, "email": email, "name": "New OAuth User", "avatar_url": avatar}
     oauth_responses[oauth.GITHUB_EMAILS_URL] = [{"email": email, "primary": True, "verified": True}]
+
+
+@pytest.mark.parametrize("provider", OAUTH_PROVIDERS)
+@pytest.mark.usefixtures("new_oauth_identity")
+async def test_oauth_first_login_commits_regular_account_and_repeat_login_reuses_it(
+    client: AsyncClient,
+    provider: oauth.OAuthProvider,
+) -> None:
+    """Create one linked ordinary account for a new verified email and reuse it on a fresh login."""
+    # Arrange
+    email = "new-oauth-user@example.com"
+    avatar = "https://avatars.example.com/new-user"
     identity_column = col(User.google_id) if provider == "google" else col(User.github_id)
     matching_accounts = select(User).where(or_(col(User.email) == email, identity_column == "67890"))
     async with session_scope() as session:
@@ -1092,8 +1099,7 @@ async def test_forgot_and_reset_password(
     """Reset a local password with the emailed one-time recovery token."""
     # Arrange
     user = users[0]
-    authenticated_client = clients[0]
-    existing_session = await authenticated_client.get("/api/v1/me")
+    existing_session = await clients[0].get("/api/v1/me")
     assert existing_session.status_code == 200
     assert existing_session.json()["id"] == str(user.id)
 
@@ -1106,8 +1112,7 @@ async def test_forgot_and_reset_password(
     assert len(captured_mail) == 1
     assert captured_mail[0][0] == user.email
     reset_url = next(line for line in captured_mail[0][2].splitlines() if line.startswith("http"))
-    parsed_reset_url = urlparse(reset_url)
-    assert parse_qs(parsed_reset_url.query) == {}
+    assert parse_qs(urlparse(reset_url).query) == {}
 
     # Exchange fragment proof for an HTTP-only cookie before replacing the credential.
     reset_token = password_reset_token(captured_mail)
@@ -1115,7 +1120,7 @@ async def test_forgot_and_reset_password(
     setup_response = await client.get("/api/v1/auth/reset-password/setup")
     reset_response = await client.post("/api/v1/auth/reset-password", json={"password": "replacement-password"})
     reused_token_response = await client.post("/api/v1/auth/reset-password/verify", json={"token": reset_token})
-    revoked_session = await authenticated_client.get("/api/v1/me")
+    revoked_session = await clients[0].get("/api/v1/me")
 
     # Assert
     assert verify_response.status_code == 204

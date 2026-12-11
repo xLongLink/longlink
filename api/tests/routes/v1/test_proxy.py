@@ -2,6 +2,7 @@ import ssl
 import httpx2
 import pytest
 import asyncio
+import pytest_asyncio
 from uuid import UUID
 from types import SimpleNamespace
 from httpx2 import AsyncClient
@@ -214,16 +215,18 @@ async def test_proxy_wakes_before_forwarding_and_resets_inactivity(
     assert wakes == [solution.organization_id]
 
 
-@pytest.mark.parametrize(("request_content_type", "upstream_status"), [("text/plain", 201), (None, 200)])
-async def test_solution_proxy_forwards_safe_content(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+@pytest_asyncio.fixture
+async def signed_proxy(
     users: tuple[User, User, User],
     monkeypatch: pytest.MonkeyPatch,
-    request_content_type: str | None,
     upstream_status: int,
-) -> None:
-    """Forward an authenticated request through the Organization's compute gateway."""
-    # Arrange
+) -> tuple[Solution, dict[str, object]]:
+    """Capture signed upstream requests and observe response cleanup.
+
+    Returns:
+        The running Solution and requests observed at the network boundary.
+
+    """
     user = users[0]
     solution, _ = await create_running_solution(user)
     captured: dict[str, object] = {}
@@ -252,6 +255,20 @@ async def test_solution_proxy_forwards_safe_content(
         return make_upstream(upstream_status, {"content-type": "text/plain", "set-cookie": "ignored=1"}, b"proxied", on_close=close)
 
     monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", send)
+    return solution, captured
+
+
+@pytest.mark.parametrize(("request_content_type", "upstream_status"), [("text/plain", 201), (None, 200)])
+async def test_solution_proxy_forwards_safe_content(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    signed_proxy: tuple[Solution, dict[str, object]],
+    request_content_type: str | None,
+    upstream_status: int,
+) -> None:
+    """Forward authenticated content while stripping cookies and closing the upstream."""
+    # Arrange
+    solution, captured = signed_proxy
     client = clients[0]
 
     # Act
@@ -277,10 +294,23 @@ async def test_solution_proxy_forwards_safe_content(
     assert captured.get("method") == "POST"
     assert captured.get("url") == "https://gateway.example/anything?answer=42"
     assert captured.get("content") == b"payload"
-    assert captured.get("user_id") == str(user.id)
+    assert captured.get("user_id") == str(users[0].id)
     assert captured["content_type"] == request_content_type
     assert captured["has_content_type"] is (request_content_type is not None)
 
+
+@pytest.mark.parametrize("upstream_status", [200, 201])
+async def test_public_solution_proxy_uses_anonymous_safe_grants(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    signed_proxy: tuple[Solution, dict[str, object]],
+    upstream_status: int,
+) -> None:
+    """Apply publication changes to the same browser without leaking its signed identity."""
+    # Arrange
+    solution, captured = signed_proxy
+    client = clients[0]
+
+    # Act and Assert
     # A logged-in maintainer using the public viewer still receives only anonymous safe read grants.
     catalog = Catalog(
         endpoints=[
@@ -928,19 +958,21 @@ async def test_solution_proxy_allows_organization_read_members(
         assert grants[-1] == expected
 
 
-@pytest.mark.parametrize(("field", "value"), [("key", "GET /api/tasks"), ("summary", "tasks")])
-@pytest.mark.parametrize("public", [False, True])
-async def test_solution_proxy_rejects_legacy_catalog_before_gateway_access(
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+@pytest_asyncio.fixture
+async def legacy_catalog_solution(
     users: tuple[User, User, User],
     monkeypatch: pytest.MonkeyPatch,
     field: str,
     value: str,
     *,
     public: bool,
-) -> None:
-    """Fail closed rather than signing a normalized catalog for a legacy runtime guard."""
-    # Arrange
+) -> Solution:
+    """Persist a legacy runtime catalog and reject any attempted gateway connection.
+
+    Returns:
+        The Solution with a legacy permission catalog.
+
+    """
     solution, _compute = await create_running_solution(users[0])
     async with session_scope() as session:
         record = await session.get(PermissionCatalog, solution.deployed_revision_id)
@@ -951,6 +983,20 @@ async def test_solution_proxy_rejects_legacy_catalog_before_gateway_access(
         persisted.public = public
         await session.commit()
     reject_gateway_access(monkeypatch)
+    return solution
+
+
+@pytest.mark.parametrize(("field", "value"), [("key", "GET /api/tasks"), ("summary", "tasks")])
+@pytest.mark.parametrize("public", [False, True])
+async def test_solution_proxy_rejects_legacy_catalog_before_gateway_access(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    legacy_catalog_solution: Solution,
+    *,
+    public: bool,
+) -> None:
+    """Fail closed rather than signing a normalized catalog for a legacy runtime guard."""
+    # Arrange
+    solution = legacy_catalog_solution
     prefix = "/api/v1/public/solutions" if public else "/api/v1/solutions"
 
     # Act

@@ -15,10 +15,46 @@ from src.database.session import session_scope
 from src.database.services import organizations
 from src.kubernetes.storage import Storage
 from src.models.organizations import MAX_SOLUTION_CPU_MILLICORES
+from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
+from src.database.models.organizations import Organization
 
 if TYPE_CHECKING:
+    from kr8s.asyncio import Api
     from sqlalchemy.engine import CursorResult
+
+
+async def _runtime_credentials(
+    solution: Solution,
+    organization: Organization,
+    compute: ComputeRegistry,
+    cluster: "Api",
+    database_certificate: str,
+) -> dict[str, str]:
+    """Reuse durable credentials and provision only missing Solution accounts.
+
+    Returns:
+        The captured Solution secrets with any newly provisioned credentials.
+
+    """
+    runtime_secrets = dict(solution.secrets)
+    if "LONGLINK_DATABASE_PASSWORD" not in runtime_secrets:
+        database_password = secrets.token_urlsafe(24)
+        storage = Storage(compute, cluster)
+        credentials = await storage.service_account(organization.id, solution.id)
+        async with database_resources.connection(organization, cluster, ca_certificate=database_certificate) as database:
+            database_username = await database.solution_schema(organization.id, solution.id, database_password)
+        runtime_secrets.update(
+            {
+                "LONGLINK_DATABASE_PASSWORD": database_password,
+                "LONGLINK_DATABASE_USERNAME": database_username,
+                "LONGLINK_STORAGE_PASSWORD": credentials.secret_key,
+                "LONGLINK_STORAGE_USERNAME": credentials.access_key,
+            },
+        )
+    if "LONGLINK_IDENTITY_SECRET" not in runtime_secrets:
+        runtime_secrets["LONGLINK_IDENTITY_SECRET"] = secrets.token_urlsafe(32)
+    return runtime_secrets
 
 
 async def deploy(revision_id: UUID) -> None:
@@ -35,15 +71,10 @@ async def deploy(revision_id: UUID) -> None:
         if target is None:
             return
         solution, organization, compute = target
-        if revision.id != solution.effective_revision_id:
-            return
-
-        # Tombstoned Solutions cannot accept a captured deployment command.
-        if solution.deleted_at is not None:
+        if revision.id != solution.effective_revision_id or solution.deleted_at is not None:
             return
         await session.execute(update(Solution).where(col(Solution.id) == solution_id).values(status=Status.creating))
         await session.commit()
-        runtime_secrets = dict(solution.secrets)
 
     # Wake retained PostgreSQL before schema provisioning or workload startup.
     await hibernation.ensure_ready(organization.id)
@@ -69,30 +100,10 @@ async def deploy(revision_id: UUID) -> None:
         "LONGLINK_DATABASE_CERTIFICATE": database_certificate,
         "LONGLINK_STORAGE_CERTIFICATE": compute.storage_certificate or None,
     }
+    # Reuse generated credentials; new RustFS accounts remain scoped to this Solution.
+    runtime_secrets = await _runtime_credentials(solution, organization, compute, cluster, database_certificate)
     for name in infrastructure_environment:
         runtime_secrets.pop(name, None)
-
-    # Reuse generated credentials; new RustFS accounts remain scoped to this Solution.
-    if "LONGLINK_DATABASE_PASSWORD" not in runtime_secrets:
-        database_password = secrets.token_urlsafe(24)
-        storage = Storage(compute, cluster)
-        credentials = await storage.service_account(organization.id, solution.id)
-        async with database_resources.connection(organization, cluster, ca_certificate=database_certificate) as database:
-            database_username = await database.solution_schema(organization.id, solution.id, database_password)
-
-        # Build the durable runtime credentials before creating the workload.
-        runtime_secrets.update(
-            {
-                "LONGLINK_DATABASE_PASSWORD": database_password,
-                "LONGLINK_DATABASE_USERNAME": database_username,
-                "LONGLINK_STORAGE_PASSWORD": credentials.secret_key,
-                "LONGLINK_STORAGE_USERNAME": credentials.access_key,
-            },
-        )
-
-    # Issue a solution-specific key so only Platform-originated requests can assert an audit identity.
-    if "LONGLINK_IDENTITY_SECRET" not in runtime_secrets:
-        runtime_secrets["LONGLINK_IDENTITY_SECRET"] = secrets.token_urlsafe(32)
 
     # Resolve current infrastructure settings without persisting a second configuration owner.
     runtime_environment = {

@@ -196,8 +196,7 @@ async def test_administrator_can_assign_declared_role_and_explicitly_disable_mem
         assert membership is not None
         membership.role = OrganizationRoles.admin
         await session.commit()
-        initial_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
-        assert initial_access is None
+        assert await session.get(SolutionMemberAccess, (member.id, solution.id)) is None
 
     # Act
     assigned = await client.put(access_url, json={"role": "approver", "revision_id": revision_id})
@@ -232,17 +231,6 @@ async def test_administrator_can_assign_declared_role_and_explicitly_disable_mem
         assert unchanged_access.updated_at == updated_at
 
     # Act
-    rejected = await client.put(access_url, json={"role": "unknown", "revision_id": revision_id})
-
-    # Assert
-    assert rejected.status_code == 422
-    assert rejected.json() == {"detail": "Unknown Solution role"}
-    async with session_scope() as session:
-        unchanged_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
-        assert unchanged_access is not None
-        assert unchanged_access.role == "approver"
-
-    # Act
     disabled = await clients[2].put(access_url, json={"role": None, "revision_id": revision_id})
     access = await client.get(access_url)
 
@@ -252,12 +240,40 @@ async def test_administrator_can_assign_declared_role_and_explicitly_disable_mem
     assert access.status_code == 200
     assert access.json() == {"role": None, "revision_id": revision_id}
     async with session_scope() as session:
-        disabled_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
-        assert disabled_access is not None
-        assert disabled_access.role is None
-        assert disabled_access.created_id == users[1].id
-        assert disabled_access.updated_id == users[2].id
-        assert disabled_access.created_at == created_at
+        saved_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
+        assert saved_access is not None
+        assert saved_access.role is None
+        assert saved_access.created_id == users[1].id
+        assert saved_access.updated_id == users[2].id
+        assert saved_access.created_at == created_at
+
+
+async def test_unknown_role_preserves_member_access(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    permission_solution: tuple[Solution, User, User],
+) -> None:
+    """Reject undeclared roles without replacing an existing assignment."""
+    # Arrange
+    solution, member, _foreign_owner = permission_solution
+    async with session_scope() as session:
+        session.add(
+            SolutionMemberAccess(user_id=member.id, solution_id=solution.id, organization_id=solution.organization_id, role="approver"),
+        )
+        await session.commit()
+
+    # Act
+    rejected = await clients[1].put(
+        f"/api/v1/solutions/{solution.id}/members/{member.id}/access",
+        json={"role": "unknown", "revision_id": str(solution.deployed_revision_id)},
+    )
+
+    # Assert
+    assert rejected.status_code == 422
+    assert rejected.json() == {"detail": "Unknown Solution role"}
+    async with session_scope() as session:
+        unchanged_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
+        assert unchanged_access is not None
+        assert unchanged_access.role == "approver"
 
 
 async def test_unassigned_member_does_not_inherit_other_user_or_solution_access(

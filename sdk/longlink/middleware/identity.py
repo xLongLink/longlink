@@ -8,6 +8,7 @@ from longlink.database import audit
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from longlink.database.base import LOCAL_USER_ID
+from longlink.database.users import User
 
 
 class IdentityMiddleware:
@@ -18,6 +19,22 @@ class IdentityMiddleware:
         self.app = app
         self.identity_secret = identity_secret
         self.mode = mode
+
+    def _platform_identity(self, request: Request) -> tuple[User | None, permissions.Access | None]:
+        """Resolve a verified Platform assertion without granting invalid tokens access.
+
+        Returns
+        -------
+        tuple[User | None, permissions.Access | None]
+            The signed principal and grants, or no identity when verification fails.
+
+        """
+        if self.identity_secret:
+            try:
+                return identity.identity_token_data(request.headers.get("x-longlink-identity", ""), self.identity_secret)
+            except jwt.PyJWTError:
+                pass
+        return None, None
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         """Keep request identity bound until the downstream application finishes."""
@@ -33,16 +50,9 @@ class IdentityMiddleware:
 
         # Verify the Platform-signed user assertion before exposing it to Solution code.
         request = Request(scope)
-        user = None
-        signed_access: permissions.Access | None = None
-        if self.identity_secret:
-            try:
-                user, signed_access = identity.identity_token_data(request.headers.get("x-longlink-identity", ""), self.identity_secret)
-                scope["longlink.access"] = signed_access
-
-            # Invalid assertions remain anonymous until the route's identity policy is enforced.
-            except jwt.PyJWTError:
-                pass
+        user, signed_access = self._platform_identity(request)
+        if signed_access is not None:
+            scope["longlink.access"] = signed_access
 
         # Local profiles come from the SDK frontend, never from production credentials.
         development_cookie = request.cookies.get("longlink-development-user") if self.mode == "development" else None

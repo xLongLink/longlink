@@ -1,6 +1,7 @@
 import ssl
 import httpx2
 import asyncio
+from http import HTTPStatus
 from typing import TYPE_CHECKING
 from kr8s.asyncio.objects import ConfigMap, Deployment
 
@@ -81,6 +82,6 @@ async def verify(api: "Api", gateway_url: str, gateway_certificate: str | None =
                 continue
 
             # Only a successful gateway probe completes readiness.
-            if response.status_code == 200:
+            if response.status_code == HTTPStatus.OK:
                 return
             await asyncio.sleep(5)

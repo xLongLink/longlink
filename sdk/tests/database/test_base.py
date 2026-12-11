@@ -5,7 +5,9 @@ from typing import Literal
 from longlink import Company, CompanyDB, LegalForm, PlatformModel
 from pydantic import BaseModel, ValidationError
 from sqlmodel import SQLModel, select
+from contextlib import asynccontextmanager
 from sqlalchemy import text, event, literal
+from collections.abc import AsyncGenerator
 from longlink.database import base as database_base
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncConnection, create_async_engine
@@ -561,6 +563,34 @@ async def test_session_disposes_sqlite_engine_after_schema_initialization_failur
         await engine.dispose()
 
 
+@asynccontextmanager
+async def timed_initialization(
+    database: database_base.Database,
+    deadline: asyncio.Timeout,
+    body_entered: asyncio.Event,
+) -> AsyncGenerator[asyncio.Task[None]]:
+    """Own the timed session task until cancellation cleanup completes.
+
+    Yields
+    ------
+    asyncio.Task[None]
+        Initialization task whose deadline the caller can arm.
+
+    """
+
+    async def open_session() -> None:
+        """Initialize the database under the caller-controlled deadline."""
+        async with deadline, database.session():
+            body_entered.set()
+
+    task = asyncio.create_task(open_session())
+    try:
+        yield task
+    finally:
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+
+
 async def test_session_disposes_sqlite_engine_after_initialization_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
     """Clean up cancelled schema initialization and allow the same database to retry."""
     # Arrange
@@ -570,7 +600,7 @@ async def test_session_disposes_sqlite_engine_after_initialization_timeout(monke
     schema_started = asyncio.Event()
     schema_release = asyncio.Event()
     schema_connection: AsyncConnection | None = None
-    body_entered = False
+    body_entered = asyncio.Event()
     initialization_timeout = asyncio.timeout(None)
     database = database_base.Database(Envs(ENV="testing"))
 
@@ -588,13 +618,6 @@ async def test_session_disposes_sqlite_engine_after_initialization_timeout(monke
         schema_started.set()
         await schema_release.wait()
 
-    async def open_session() -> None:
-        """Apply a real timeout to database initialization before yielding a session."""
-        # Leave the deadline unarmed until initialization reaches the suspension.
-        nonlocal body_entered
-        async with initialization_timeout, database.session():
-            body_entered = True
-
     event.listen(engine.sync_engine, "close", record_connection_close)
 
     try:
@@ -602,8 +625,7 @@ async def test_session_disposes_sqlite_engine_after_initialization_timeout(monke
         with monkeypatch.context() as suspended_initialization:
             suspended_initialization.setattr(database_base, "create_engine", lambda _env: engine)
             suspended_initialization.setattr(AsyncConnection, "run_sync", suspend_schema_creation)
-            task = asyncio.create_task(open_session())
-            try:
+            async with timed_initialization(database, initialization_timeout, body_entered) as task:
                 # Cancel only after schema creation has actually started.
                 async with asyncio.timeout(5):
                     await schema_started.wait()
@@ -616,15 +638,11 @@ async def test_session_disposes_sqlite_engine_after_initialization_timeout(monke
                 # Assert cleanup happened before any test finalizer could dispose the engine.
                 assert initialization_timeout.expired()
                 assert isinstance(error.value.__cause__, asyncio.CancelledError)
-                assert not body_entered
+                assert not body_entered.is_set()
                 assert schema_connection is not None
                 assert schema_connection.closed
                 assert len(closed_connections) == 1
                 assert engine.pool is not original_pool
-            finally:
-                # Reap the initialization task even if a diagnostic assertion fails.
-                task.cancel()
-                await asyncio.gather(task, return_exceptions=True)
 
         # Restore schema creation and prove the same Database can initialize and query.
         async with database.session() as database_session:

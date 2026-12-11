@@ -4,6 +4,7 @@ import httpx2
 import asyncio
 import hashlib
 import logging
+import mcp_types
 from uuid import UUID
 from typing import Any
 from fastapi import Request, HTTPException
@@ -100,10 +101,26 @@ async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]
                 access,
             ),
         }
-        tls = ssl.create_default_context(cadata=registry.gateway_certificate)
-        url = f"{registry.gateway_url.rstrip('/')}/mcp"
+        transport = _upstream_transport(
+            registry.gateway_url,
+            headers,
+            ssl.create_default_context(cadata=registry.gateway_certificate),
+        )
         organization_id = solution.organization_id
     await hibernation.ensure_ready(organization_id)
+
+    client = Client(transport, timeout=120, init_timeout=10, cache=False)
+    async with client:
+        yield client, allowed
+
+
+def _upstream_transport(gateway_url: str, headers: dict[str, str], tls: ssl.SSLContext) -> StreamableHttpTransport:
+    """Construct isolated MCP transport using the already-verified compute trust context.
+
+    Returns:
+        The gateway transport with redirects and ambient credentials disabled.
+
+    """
 
     def http_client(
         headers: dict[str, str] | None = None,
@@ -119,10 +136,7 @@ async def upstream(solution_id: UUID) -> AsyncGenerator[tuple[Client, set[str]]]
         """
         return httpx2.AsyncClient(headers=headers, verify=tls, follow_redirects=False, trust_env=False, timeout=timeout or 120.0, auth=auth)
 
-    transport = StreamableHttpTransport(url, headers=headers, httpx_client_factory=http_client)
-    client = Client(transport, timeout=120, init_timeout=10, cache=False)
-    async with client:
-        yield client, allowed
+    return StreamableHttpTransport(f"{gateway_url.rstrip('/')}/mcp", headers=headers, httpx_client_factory=http_client)
 
 
 def tool_name(solution_id: UUID, name: str) -> str:
@@ -162,6 +176,39 @@ class SolutionTool(Tool):
             raise ToolError(msg) from exc
 
 
+def _catalog_tools(remote: Sequence[mcp_types.Tool], allowed: set[str], solution_id: UUID, name: str) -> list[Tool]:
+    """Project only granted tools and reject ambiguous upstream names.
+
+    Returns:
+        The allowed tools, or an empty list if their exposed names collide.
+
+    """
+    tools: list[Tool] = []
+    names: set[str] = set()
+    for tool in remote:
+        operation = (tool.meta or {}).get("longlink")
+        if not isinstance(operation, dict) or f"{operation.get('method')} {operation.get('path')}" not in allowed:
+            continue
+        exposed = tool_name(solution_id, tool.name)
+        if exposed in names:
+            logger.warning("MCP catalog unavailable for Solution %s", solution_id)
+            return []
+        names.add(exposed)
+        tools.append(
+            SolutionTool(
+                name=exposed,
+                title=f"{name}: {tool.title or tool.name}",
+                description=f"{name}: {tool.description or tool.name}",
+                parameters=tool.input_schema,
+                output_schema=tool.output_schema,
+                annotations=tool.annotations,
+                solution_id=solution_id,
+                original_name=tool.name,
+            ),
+        )
+    return tools
+
+
 async def solution_tools(solution_id: UUID, name: str) -> list[Tool]:
     """Isolate catalog failures and exclude operations outside the user's endpoint grants.
 
@@ -172,29 +219,7 @@ async def solution_tools(solution_id: UUID, name: str) -> list[Tool]:
     try:
         async with asyncio.timeout(15), upstream(solution_id) as (client, allowed):
             remote = await client.list_tools(max_pages=20)
-        tools: list[Tool] = []
-        names: set[str] = set()
-        for tool in remote:
-            operation = (tool.meta or {}).get("longlink")
-            if not isinstance(operation, dict) or f"{operation.get('method')} {operation.get('path')}" not in allowed:
-                continue
-            exposed = tool_name(solution_id, tool.name)
-            if exposed in names:
-                logger.warning("MCP catalog unavailable for Solution %s", solution_id)
-                return []
-            names.add(exposed)
-            tools.append(
-                SolutionTool(
-                    name=exposed,
-                    title=f"{name}: {tool.title or tool.name}",
-                    description=f"{name}: {tool.description or tool.name}",
-                    parameters=tool.input_schema,
-                    output_schema=tool.output_schema,
-                    annotations=tool.annotations,
-                    solution_id=solution_id,
-                    original_name=tool.name,
-                ),
-            )
+        tools = _catalog_tools(remote, allowed, solution_id, name)
     except Exception:
         logger.warning("MCP catalog unavailable for Solution %s", solution_id)
         return []

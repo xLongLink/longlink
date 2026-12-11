@@ -1,4 +1,5 @@
 import httpx2
+from http import HTTPStatus
 from fastapi import HTTPException
 from pydantic import Field, BaseModel, SecretStr
 
@@ -40,9 +41,9 @@ async def username(credential: SecretStr, *, transport: httpx2.AsyncBaseTranspor
         raise HTTPException(status_code=503, detail="GitHub account lookup is unavailable. Try again later.") from None
 
     # Reject invalid credentials and surface provider failures before persisting a connection.
-    if response.status_code == 401:
+    if response.status_code == HTTPStatus.UNAUTHORIZED:
         raise HTTPException(status_code=422, detail="GitHub token is invalid or expired")
-    if response.status_code == 403:
+    if response.status_code == HTTPStatus.FORBIDDEN:
         raise HTTPException(status_code=403, detail="GitHub denied account access. Check the token permissions or try again later.")
     if not response.is_success:
         raise HTTPException(status_code=503, detail="GitHub account lookup is unavailable. Try again later.")

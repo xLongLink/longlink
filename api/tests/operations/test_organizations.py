@@ -2,6 +2,7 @@ import json
 import pytest
 import stripe
 import asyncio
+import pytest_asyncio
 from uuid import UUID, uuid4
 from fastapi import HTTPException
 from datetime import UTC, datetime, timedelta
@@ -531,14 +532,29 @@ async def test_delete_stops_when_namespace_deletion_fails(users: tuple[User, Use
         await organization_operations.delete(organization.id)
 
 
-async def test_delete_tears_down_organization_boundaries_in_order(users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch) -> None:
-    """Delete the namespace, database and roles, storage, then the Organization tombstone."""
-    # Arrange a tombstoned Organization and an active sibling on the same infrastructure.
+@pytest_asyncio.fixture
+async def sibling_solutions(users: tuple[User, User, User]) -> tuple[Solution, Solution]:
+    """Create Solutions in separate Organizations on shared infrastructure.
+
+    Returns:
+        The cleanup target and its isolated sibling.
+
+    """
     compute = await create_compute()
     organization = await create_organization(users[0], compute=compute)
     solution = await create_solution(organization)
     sibling_organization = await create_organization(users[1], name="sibling", compute=compute)
     sibling_solution = await create_solution(sibling_organization)
+    return solution, sibling_solution
+
+
+async def test_delete_tears_down_organization_boundaries_in_order(
+    sibling_solutions: tuple[Solution, Solution],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Delete the namespace, database and roles, storage, then the Organization tombstone."""
+    # Arrange
+    solution, sibling_solution = sibling_solutions
     registries: list[RegistryConnection] = []
     revisions: list[Revision] = []
     async with session_scope() as session:
@@ -562,7 +578,7 @@ async def test_delete_tears_down_organization_boundaries_in_order(users: tuple[U
             revisions.append(revision)
 
         # Publish the deletion tombstone before starting external cleanup.
-        row = await session.get(Organization, organization.id)
+        row = await session.get(Organization, solution.organization_id)
         assert row is not None
         row.deleted_at = datetime.now(UTC)
         await session.commit()
@@ -575,16 +591,16 @@ async def test_delete_tears_down_organization_boundaries_in_order(users: tuple[U
         @staticmethod
         async def delete(organization_id: UUID, solutions: Sequence[UUID]) -> None:
             """Record Organization bucket and identity deletion."""
-            assert organization_id == organization.id
+            assert organization_id == solution.organization_id
             assert list(solutions) == [solution.id]
             calls.append("bucket")
 
     async def delete(_client: object, name: str) -> None:
         """Record compute and database namespace deletion."""
-        if name == f"longlink-compute-{organization.id.hex}":
+        if name == f"longlink-compute-{solution.organization_id.hex}":
             calls.append("namespace")
         else:
-            assert name == f"longlink-database-{organization.id.hex}"
+            assert name == f"longlink-database-{solution.organization_id.hex}"
             calls.append("database")
 
     monkeypatch.setattr(organization_operations.client, "api", database_api)
@@ -592,14 +608,14 @@ async def test_delete_tears_down_organization_boundaries_in_order(users: tuple[U
     monkeypatch.setattr(organization_operations.utils, "delete_namespace", delete)
 
     # Complete cleanup and inspect irreversible resource deletion order.
-    assert await organization_operations.delete(organization.id) is None
+    assert await organization_operations.delete(solution.organization_id) is None
     async with session_scope() as session:
-        assert await session.get(Organization, organization.id) is None
+        assert await session.get(Organization, solution.organization_id) is None
         assert await session.get(Solution, solution.id) is None
         assert await session.get(Revision, solution.desired_revision_id) is None
         assert await session.get(Revision, revisions[0].id) is None
         assert await session.get(RegistryConnection, registries[0].id) is None
-        assert await session.get(Organization, sibling_organization.id) is not None
+        assert await session.get(Organization, sibling_solution.organization_id) is not None
         retained_solution = await session.get(Solution, sibling_solution.id)
         assert retained_solution is not None
         assert retained_solution.desired_revision_id == revisions[1].id
@@ -610,19 +626,30 @@ async def test_delete_tears_down_organization_boundaries_in_order(users: tuple[U
     assert calls == ["namespace", "database", "bucket"]
 
 
-async def test_delete_retains_tombstones_and_releases_lease_after_storage_failure_then_retries(
-    users: tuple[User, User, User],
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Retain committed cleanup targets after late failure and purge them on retry."""
-    # Arrange
+@pytest_asyncio.fixture
+async def deleted_organization(users: tuple[User, User, User]) -> tuple[Organization, Solution]:
+    """Persist an Organization deletion together with its Solution tombstone.
+
+    Returns:
+        The committed cleanup targets.
+
+    """
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
     async with session_scope() as session:
         tombstone = await organizations.soft_delete(session, organization.id, users[0])
-        deleted_at = tombstone.deleted_at
         await session.commit()
-    assert deleted_at is not None
+    assert tombstone.deleted_at is not None
+    return tombstone, solution
+
+
+async def test_delete_retains_tombstones_and_releases_lease_after_storage_failure_then_retries(
+    deleted_organization: tuple[Organization, Solution],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Retain committed cleanup targets after late failure and purge them on retry."""
+    # Arrange
+    organization, solution = deleted_organization
     calls: list[str] = []
     compute_namespace = f"longlink-compute-{organization.id.hex}"
     database_namespace = f"longlink-database-{organization.id.hex}"
@@ -668,10 +695,10 @@ async def test_delete_retains_tombstones_and_releases_lease_after_storage_failur
     async with session_scope() as session:
         retained_organization = await session.get(Organization, organization.id)
         assert retained_organization is not None
-        assert retained_organization.deleted_at == deleted_at
+        assert retained_organization.deleted_at == organization.deleted_at
         retained_solution = await session.get(Solution, solution.id)
         assert retained_solution is not None
-        assert retained_solution.deleted_at == deleted_at
+        assert retained_solution.deleted_at == organization.deleted_at
         assert await session.get(OrganizationActivity, organization.id) is None
     assert calls == [compute_namespace, database_namespace, "storage failed"]
 

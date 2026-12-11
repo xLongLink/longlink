@@ -18,6 +18,61 @@ from src.database.models.operations import Operation
 from src.database.models.organizations import Organization
 
 
+async def _publish_allocation(
+    operation: Operation,
+    organization_id: UUID,
+    allocation: OrganizationUsageUpdate | None,
+    lease: databases.Lease,
+) -> None:
+    """Publish confirmed capacity only while both transition claims remain current.
+
+    Raises:
+        RuntimeError: If the Organization or operation lease was lost before publication.
+
+    """
+    # Lock both ownership records before publishing any confirmed capacity.
+    async with session_scope() as session:
+        current = await src.database.services.organizations.lock_row(session, organization_id)
+        claimed = await session.get(Operation, operation.id, populate_existing=True, with_for_update=True)
+        if current is None or current.deleted_at is not None or not await lease.owned(session):
+            msg = "Operation lease was lost"
+            raise RuntimeError(msg)
+        if claimed is None or claimed.status != OperationStatus.active or claimed.lease_expires_at != operation.lease_expires_at:
+            msg = "Operation lease was lost"
+            raise RuntimeError(msg)
+
+        # A different allocation request supersedes these provider results without lending its payload.
+        pending_statement = select(col(Operation.id)).where(
+            col(Operation.id) != operation.id,
+            col(Operation.target_id) == organization_id,
+            col(Operation.kind) == OperationKind.organization_create,
+            col(Operation.allocation).is_not(None),
+        )
+        if allocation is not None:
+            pending_statement = pending_statement.where(
+                or_(
+                    col(Operation.created_at) > claimed.created_at,
+                    (col(Operation.created_at) == claimed.created_at) & (col(Operation.id) > claimed.id),
+                ),
+            )
+        else:
+            pending_statement = pending_statement.where(col(Operation.finished_at).is_(None))
+        pending = await session.scalar(pending_statement.limit(1))
+        if pending is not None:
+            return
+
+        # Close elapsed billing periods using the old confirmed allocation.
+        period_end = datetime.now(UTC).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+        invoices.capture(session, current, period_end)
+        if allocation is not None:
+            for name, value in allocation.model_dump().items():
+                setattr(current, name, value)
+        if current.provisioned_at is None or allocation is not None:
+            current.provisioned_at = current.provisioned_at or datetime.now(UTC)
+            current.status = Status.running
+        await session.commit()
+
+
 async def reconcile(operation: Operation) -> None:
     """Provision the Organization database, then reconcile its boundary and publish it.
 
@@ -79,47 +134,7 @@ async def reconcile(operation: Operation) -> None:
         await database_resources.wait_ready(cluster, organization.id)
         await registries.synchronize(cluster, organization.id)
 
-        # Lock both ownership records before publishing any confirmed capacity.
-        async with session_scope() as session:
-            current = await src.database.services.organizations.lock_row(session, organization.id)
-            claimed = await session.get(Operation, operation.id, populate_existing=True, with_for_update=True)
-            if current is None or current.deleted_at is not None or not await lease.owned(session):
-                msg = "Operation lease was lost"
-                raise RuntimeError(msg)
-            if claimed is None or claimed.status != OperationStatus.active or claimed.lease_expires_at != operation.lease_expires_at:
-                msg = "Operation lease was lost"
-                raise RuntimeError(msg)
-
-            # A different allocation request supersedes these provider results without lending its payload.
-            pending_statement = select(col(Operation.id)).where(
-                col(Operation.id) != operation.id,
-                col(Operation.target_id) == organization.id,
-                col(Operation.kind) == OperationKind.organization_create,
-                col(Operation.allocation).is_not(None),
-            )
-            if allocation is not None:
-                pending_statement = pending_statement.where(
-                    or_(
-                        col(Operation.created_at) > claimed.created_at,
-                        (col(Operation.created_at) == claimed.created_at) & (col(Operation.id) > claimed.id),
-                    ),
-                )
-            else:
-                pending_statement = pending_statement.where(col(Operation.finished_at).is_(None))
-            pending = await session.scalar(pending_statement.limit(1))
-            if pending is not None:
-                return
-
-            # Close elapsed billing periods using the old confirmed allocation.
-            period_end = datetime.now(UTC).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-            invoices.capture(session, current, period_end)
-            if allocation is not None:
-                for name, value in allocation.model_dump().items():
-                    setattr(current, name, value)
-            if current.provisioned_at is None or allocation is not None:
-                current.provisioned_at = current.provisioned_at or datetime.now(UTC)
-                current.status = Status.running
-            await session.commit()
+        await _publish_allocation(operation, organization.id, allocation, lease)
 
 
 async def delete(organization_id: UUID) -> None:

@@ -143,6 +143,24 @@ def catalog() -> Catalog:
         raise errors.Error(msg) from error
 
 
+def _term_weight(term: str, words: Sequence[str], prose: set[str]) -> int:
+    """Rank exact, prefix, and prose matches for one search term.
+
+    Returns
+    -------
+    int
+        The term's relevance weight, or zero for no match.
+
+    """
+    if term in words:
+        return 100
+    if len(term) >= 3 and any(word.startswith(term) for word in words):
+        return 70
+    if term in prose:
+        return 20
+    return 0
+
+
 def score(query: str, name: str, keywords: list[str], description: str) -> float:
     """Rank a normalized query by explicit intent, with typo tolerance only for short lookups.
 
@@ -169,20 +187,7 @@ def score(query: str, name: str, keywords: list[str], description: str) -> float
     terms = query.split()
     words = " ".join([*names, *phrases]).split()
     prose = set(re.findall(r"\w+", description.casefold()))
-    weights = []
-    for term in terms:
-        if term in words:
-            weights.append(100)
-
-        # Partial words rank below exact terms and above prose-only matches.
-        elif len(term) >= 3 and any(word.startswith(term) for word in words):
-            weights.append(70)
-
-        # Prose-only matches rank below names and explicit keywords.
-        elif term in prose:
-            weights.append(20)
-        else:
-            weights.append(0)
+    weights = [_term_weight(term, words, prose) for term in terms]
 
     # Reward queries whose every term matches a name or keyword.
     relevance = sum(weights) / len(terms)

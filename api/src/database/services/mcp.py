@@ -2,6 +2,7 @@ import hmac
 import base64
 import hashlib
 import secrets
+from http import HTTPStatus
 from uuid import UUID
 from typing import cast
 from fastapi import HTTPException
@@ -283,7 +284,7 @@ async def exchange(session: AsyncSession, payload: mcp.TokenExchange) -> dict[st
         await validate_selection(session, user.id, proof.organization_id, [UUID(value) for value in proof.solution_ids])
     except HTTPException as exc:
         # Only revoked access becomes an invalid grant; infrastructure errors propagate.
-        if exc.status_code != 403:
+        if exc.status_code != HTTPStatus.FORBIDDEN:
             raise
         msg = "invalid_grant"
         raise OAuthError(msg, "Authorization is no longer valid") from exc

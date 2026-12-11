@@ -1,5 +1,6 @@
 import pytest
 import asyncio
+import pytest_asyncio
 from uuid import UUID, uuid4
 from factories import claim_operation, create_solution, fetch_operations, complete_operation, create_organization
 from src.utils import jobs
@@ -217,12 +218,14 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
         assert await session.get(Solution, solution.id) is None
 
 
-async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
-    users: tuple[User, User, User],
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Retain the tombstone and both release pointers until storage cleanup succeeds."""
-    # Arrange
+@pytest_asyncio.fixture
+async def deleted_revision_solution(users: tuple[User, User, User]) -> Solution:
+    """Persist a tombstone with distinct desired and deployed immutable releases.
+
+    Returns:
+        The committed Solution with both release snapshots loaded.
+
+    """
     owner = users[0]
     organization = await create_ready_organization(owner)
     solution = await create_solution(organization, envs={"KEY": "deployed"}, catalog=Catalog(endpoints=[]))
@@ -235,28 +238,39 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
 
     # Snapshot committed deletion state independently of the command transaction.
     async with session_scope() as session:
-        tombstone = await session.get(Solution, solution.id)
+        tombstone = await session.get(
+            Solution,
+            solution.id,
+            options=(selectinload(attr(Solution.desired_revision)), selectinload(attr(Solution.deployed_revision))),
+        )
         assert tombstone is not None
-        deleted_at = tombstone.deleted_at
-        desired_id = tombstone.desired_revision_id
-        deployed_id = tombstone.deployed_revision_id
-        assert deleted_at is not None
-        assert desired_id is not None
-        assert deployed_id is not None
-        assert desired_id != deployed_id
-        desired = await session.get(Revision, desired_id)
-        assert desired is not None
-        desired_snapshot = desired.model_dump()
-        deployed = await session.get(Revision, deployed_id)
-        assert deployed is not None
-        deployed_snapshot = deployed.model_dump()
+        assert tombstone.deleted_at is not None
+        assert tombstone.deleted_id == owner.id
+        assert tombstone.desired_revision_id is not None
+        assert tombstone.deployed_revision_id is not None
+        assert tombstone.desired_revision_id != tombstone.deployed_revision_id
+        assert tombstone.desired_revision is not None
+        assert tombstone.deployed_revision is not None
+    return tombstone
 
+
+@pytest.fixture
+def solution_cleanup_calls(
+    deleted_revision_solution: Solution,
+    monkeypatch: pytest.MonkeyPatch,
+) -> list[tuple[str, UUID]]:
+    """Install successful external cleanup boundaries.
+
+    Returns:
+        The observed workload, schema, and storage cleanup calls.
+
+    """
+    solution = deleted_revision_solution
     calls: list[tuple[str, UUID]] = []
-    failure = RuntimeError("storage cleanup failed")
 
     async def delete(_client: object, organization_id: UUID, solution_id: UUID) -> None:
         """Complete external workload cleanup before storage fails."""
-        assert organization_id == organization.id
+        assert organization_id == solution.organization_id
         calls.append(("workload", solution_id))
 
     class Postgres(DatabasePostgres):
@@ -265,24 +279,38 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
         @staticmethod
         async def delete_solution_schema(organization_id: UUID, solution_id: UUID) -> None:
             """Record successful schema cleanup."""
-            assert organization_id == organization.id
+            assert organization_id == solution.organization_id
             calls.append(("schema", solution_id))
-
-    async def fail_storage(_self: StorageKubernetes, organization_id: UUID, solution_id: UUID) -> None:
-        """Fail only the final external cleanup boundary."""
-        assert organization_id == organization.id
-        calls.append(("storage", solution_id))
-        raise failure
 
     async def delete_storage(_self: StorageKubernetes, organization_id: UUID, solution_id: UUID) -> None:
         """Record successful storage cleanup on retry."""
-        assert organization_id == organization.id
+        assert organization_id == solution.organization_id
         calls.append(("storage", solution_id))
 
     monkeypatch.setattr(solution_operations.client, "api", database_api)
     monkeypatch.setattr(solution_operations.solution_resources, "delete", delete)
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", Postgres)
     monkeypatch.setattr(solution_operations, "Storage", StorageKubernetes)
+    monkeypatch.setattr(StorageKubernetes, "delete_solution", delete_storage)
+    return calls
+
+
+async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
+    deleted_revision_solution: Solution,
+    solution_cleanup_calls: list[tuple[str, UUID]],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Retain the tombstone and both release pointers until storage cleanup succeeds."""
+    # Arrange
+    solution = deleted_revision_solution
+    calls = solution_cleanup_calls
+    failure = RuntimeError("storage cleanup failed")
+
+    async def fail_storage(_self: StorageKubernetes, organization_id: UUID, solution_id: UUID) -> None:
+        """Fail only the final external cleanup boundary."""
+        assert organization_id == solution.organization_id
+        calls.append(("storage", solution_id))
+        raise failure
 
     # Act
     with monkeypatch.context() as storage_failure:
@@ -296,19 +324,19 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
     async with session_scope() as session:
         retained = await session.get(Solution, solution.id)
         assert retained is not None
-        assert retained.deleted_at == deleted_at
-        assert retained.deleted_id == owner.id
-        assert retained.desired_revision_id == desired_id
-        assert retained.deployed_revision_id == deployed_id
-        desired = await session.get(Revision, desired_id)
+        assert retained.deleted_at == solution.deleted_at
+        assert retained.deleted_id == solution.deleted_id
+        assert retained.desired_revision_id == solution.desired_revision_id
+        assert retained.deployed_revision_id == solution.deployed_revision_id
+        desired = await session.get(Revision, solution.desired_revision_id)
         assert desired is not None
-        assert desired.model_dump() == desired_snapshot
-        deployed = await session.get(Revision, deployed_id)
+        assert desired.model_dump() == solution.desired_revision.model_dump()
+        deployed = await session.get(Revision, solution.deployed_revision_id)
         assert deployed is not None
-        assert deployed.model_dump() == deployed_snapshot
+        assert solution.deployed_revision is not None
+        assert deployed.model_dump() == solution.deployed_revision.model_dump()
 
     # Retry the real lifecycle after restoring successful external storage cleanup.
-    monkeypatch.setattr(StorageKubernetes, "delete_solution", delete_storage)
     await solution_operations.delete(solution.id)
     assert calls == [
         ("workload", solution.id),
@@ -320,28 +348,67 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
     ]
     async with session_scope() as session:
         assert await session.get(Solution, solution.id) is None
-        assert await session.get(Revision, desired_id) is None
-        assert await session.get(Revision, deployed_id) is None
+        assert await session.get(Revision, solution.desired_revision_id) is None
+        assert await session.get(Revision, solution.deployed_revision_id) is None
 
 
-async def test_solution_creation_applies_user_and_managed_environment_values(
-    users: tuple[User, User, User],
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Apply credentials and current infrastructure settings on initial deployment."""
-    # Persist a Solution with a user-owned runtime value.
-    owner = users[0]
-    organization = await create_ready_organization(owner)
+@pytest_asyncio.fixture
+async def sleeping_solution(users: tuple[User, User, User]) -> Solution:
+    """Create a pending Solution whose Organization database needs waking.
+
+    Returns:
+        The initial Solution and its loaded Organization.
+
+    """
+    organization = await create_ready_organization(users[0])
     solution = await create_solution(organization, envs={"API_KEY": "runtime-secret"})
-    captured: dict[str, dict[str, str]] = {}
-    database_passwords: list[str] = []
-    calls: list[str] = []
-
     async with session_scope() as session:
         current = await session.get(Organization, organization.id)
         assert current is not None
         current.database_state = DatabaseState.sleeping
         await session.commit()
+        loaded = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.organization)),))
+        assert loaded is not None
+    return loaded
+
+
+@pytest.fixture
+def applied_environment() -> dict[str, dict[str, str]]:
+    """Capture environments submitted to Kubernetes.
+
+    Returns:
+        The latest captured runtime secrets.
+
+    """
+    return {}
+
+
+@pytest.fixture
+def database_passwords() -> list[str]:
+    """Observe passwords submitted to the external schema provider.
+
+    Returns:
+        The generated database passwords.
+
+    """
+    return []
+
+
+@pytest.fixture
+def creation_calls(
+    sleeping_solution: Solution,
+    monkeypatch: pytest.MonkeyPatch,
+    applied_environment: dict[str, dict[str, str]],
+    database_passwords: list[str],
+) -> list[str]:
+    """Install deployment boundaries that observe provisioning and tunnel order.
+
+    Returns:
+        The external provisioning calls.
+
+    """
+    organization = sleeping_solution.organization
+    calls: list[str] = []
 
     async def wake(_cluster: Api, organization_id: UUID) -> None:
         """Observe wake before schema provisioning and deployment."""
@@ -404,7 +471,7 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
     ) -> None:
         """Capture the generated runtime environment."""
         assert organization_id == organization.id
-        captured["secrets"] = secrets
+        applied_environment["secrets"] = secrets
         calls.append("workload")
 
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", FakePostgres)
@@ -413,6 +480,23 @@ async def test_solution_creation_applies_user_and_managed_environment_values(
     monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
     monkeypatch.setattr(solution_operations, "Storage", Storage)
     monkeypatch.setattr(solution_operations.database_resources, "wake", wake)
+    return calls
+
+
+async def test_solution_creation_applies_user_and_managed_environment_values(
+    sleeping_solution: Solution,
+    creation_calls: list[str],
+    applied_environment: dict[str, dict[str, str]],
+    database_passwords: list[str],
+    users: tuple[User, User, User],
+) -> None:
+    """Apply credentials and current infrastructure settings on initial deployment."""
+    # Arrange
+    owner = users[0]
+    solution = sleeping_solution
+    organization = solution.organization
+    calls = creation_calls
+    captured = applied_environment
 
     # Run the actual lifecycle handler with fake external providers.
     assert solution.desired_revision_id is not None
@@ -557,21 +641,14 @@ async def test_solution_creation_preserves_schema_failure_before_storage_authori
         assert revision.envs == {"API_KEY": "runtime-secret"}
 
 
-@pytest.mark.parametrize(
-    ("identity", "storage_certificate"),
-    [(None, None), ("persisted-secret", ""), ("persisted-secret", "current-storage-ca")],
-    ids=["missing-identity", "empty-storage-certificate", "current-storage-certificate"],
-)
-async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
-    users: tuple[User, User, User],
-    monkeypatch: pytest.MonkeyPatch,
-    identity: str | None,
-    storage_certificate: str | None,
-) -> None:
-    """Apply a retry without rotating persisted provider credentials."""
-    # Arrange
-    organization = await create_ready_organization(users[0])
-    solution = await create_solution(organization, envs={"API_KEY": "runtime-secret"})
+@pytest.fixture
+def persisted_credentials(identity: str | None) -> dict[str, str]:
+    """Provide previously generated provider credentials.
+
+    Returns:
+        The stable credentials, including an identity secret when already assigned.
+
+    """
     credentials = {
         "LONGLINK_DATABASE_PASSWORD": "persisted-database-password",
         "LONGLINK_DATABASE_USERNAME": "persisted-database-user",
@@ -580,8 +657,26 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
     }
     if identity is not None:
         credentials["LONGLINK_IDENTITY_SECRET"] = identity
+    return credentials
+
+
+@pytest_asyncio.fixture
+async def retry_solution(
+    users: tuple[User, User, User],
+    persisted_credentials: dict[str, str],
+    identity: str | None,
+    storage_certificate: str | None,
+) -> Solution:
+    """Persist a retry target with stale managed settings and stable credentials.
+
+    Returns:
+        The pending Solution with its Organization loaded.
+
+    """
+    organization = await create_ready_organization(users[0])
+    solution = await create_solution(organization, envs={"API_KEY": "runtime-secret"})
     initial_secrets = {
-        **credentials,
+        **persisted_credentials,
         "LONGLINK_ENV": "production",
         "LONGLINK_STORAGE_BUCKET": organization.id.hex,
         "LONGLINK_DATABASE_HOST": "old-database.example",
@@ -605,7 +700,26 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
         persisted.secrets = dict(initial_secrets)
         persisted.status = Status.creating if identity is None else Status.running
         await session.commit()
+        await session.refresh(persisted, attribute_names=["organization"])
+    return persisted
 
+
+@pytest.mark.parametrize(
+    ("identity", "storage_certificate"),
+    [(None, None), ("persisted-secret", ""), ("persisted-secret", "current-storage-ca")],
+    ids=["missing-identity", "empty-storage-certificate", "current-storage-certificate"],
+)
+async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
+    retry_solution: Solution,
+    monkeypatch: pytest.MonkeyPatch,
+    identity: str | None,
+    storage_certificate: str | None,
+    persisted_credentials: dict[str, str],
+) -> None:
+    """Apply a retry without rotating persisted provider credentials."""
+    # Arrange
+    solution = retry_solution
+    organization = solution.organization
     captured: list[dict[str, str]] = []
 
     def unexpected_provider(*_args: object, **_kwargs: object) -> object:
@@ -651,7 +765,7 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
             assert identity_secret == identity
 
         # Reconciliation preserves generated credentials and the existing identity secret.
-        assert persisted.secrets == {**credentials, "LONGLINK_IDENTITY_SECRET": identity_secret}
+        assert persisted.secrets == {**persisted_credentials, "LONGLINK_IDENTITY_SECRET": identity_secret}
         assert persisted.status == Status.running
         assert persisted.deployed_revision_id == solution.desired_revision_id
         revision = await session.get(Revision, solution.desired_revision_id)
@@ -851,12 +965,15 @@ async def test_shutdown_keeps_deployment_resumable(users: tuple[User, User, User
         assert not revision.failed
 
 
-@pytest.mark.parametrize("failure", ["error", "timeout", "restoration", "deleted_during_rollout", "deleted_before_recovery"])
-async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch, failure: str) -> None:
-    """Finalize timed-out rollouts before returning and recover failed updates."""
-    # Arrange: use real persisted revisions and the actual worker; replace only Kubernetes.
-    owner = users[0]
-    organization = await create_ready_organization(owner)
+@pytest_asyncio.fixture
+async def rollout_solution(users: tuple[User, User, User]) -> Solution:
+    """Persist an initial release with stable provider credentials.
+
+    Returns:
+        The pending Solution with its owning Organization loaded.
+
+    """
+    organization = await create_ready_organization(users[0])
     solution = await create_solution(
         organization,
         envs={"KEY": "old"},
@@ -868,11 +985,24 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
             "LONGLINK_IDENTITY_SECRET": "stable",
         },
     )
-    calls: list[tuple[str, dict[str, str], bool]] = []
-    rollout_finalized = asyncio.Event()
-    failing = False
+    async with session_scope() as session:
+        loaded = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.organization)),))
+        assert loaded is not None
+    return loaded
+
+
+class Rollout:
+    """Retain external rollout observations across update failure and recovery."""
+
+    def __init__(self, solution: Solution, failure: str) -> None:
+        """Configure the rollout failure while preserving successful initial deployment."""
+        self.solution = solution
+        self.failure = failure
+        self.calls: list[tuple[str, dict[str, str], bool]] = []
+        self.finalized = asyncio.Event()
 
     async def apply(
+        self,
         _client: object,
         _organization_id: UUID,
         _id: UUID,
@@ -888,31 +1018,59 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
             RuntimeError: For the configured failing rollout snapshot.
 
         """
-        calls.append((image, secrets, migrate))
-        if not failing:
+        self.calls.append((image, secrets, migrate))
+        if image.endswith("@sha256:test") and migrate:
             return
 
         # Delete through the real lifecycle service while rollout is suspended.
-        if failure == "deleted_during_rollout":
+        if self.failure == "deleted_during_rollout":
             async with session_scope() as session:
-                await solutions.delete(session, solution.id, owner.id)
+                assert self.solution.organization.created_id is not None
+                await solutions.delete(session, self.solution.id, self.solution.organization.created_id)
                 await session.commit()
-        if not migrate and failure != "restoration":
+        if not migrate and self.failure != "restoration":
             return
 
         # Suspend rollout until the real worker timeout cancels and finalizes it.
-        if failure == "timeout":
+        if self.failure == "timeout":
             try:
                 await asyncio.Event().wait()
             finally:
-                rollout_finalized.set()
+                self.finalized.set()
         msg = "rollout failed"
         raise RuntimeError(msg)
 
-    # Execute the real worker with deterministic rollout failure and recovery boundaries.
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
-    monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
 
+@pytest.fixture
+def rollout(
+    rollout_solution: Solution,
+    monkeypatch: pytest.MonkeyPatch,
+    failure: str,
+    request: pytest.FixtureRequest,
+) -> Rollout:
+    """Install only the external Kubernetes boundary.
+
+    Returns:
+        The rollout provider retained across attempts.
+
+    """
+    request.getfixturevalue("database_runtime")
+    provider = Rollout(rollout_solution, failure)
+    monkeypatch.setattr(solution_operations.client, "api", database_api)
+    monkeypatch.setattr(solution_operations.solution_resources, "apply", provider.apply)
+    return provider
+
+
+@pytest_asyncio.fixture
+async def pending_update(rollout: Rollout) -> Solution:
+    """Complete an initial deployment and persist a distinct replacement.
+
+    Returns:
+        The replacement target with its previous successful release loaded.
+
+    """
+    solution = rollout.solution
+    assert solution.organization.created_id is not None
     # Execute the initial claim before observing replacement recovery.
     initial = await claim_operation()
     assert initial is not None
@@ -922,39 +1080,49 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
     async with session_scope() as session:
         result = await session.get(Operation, initial.id)
         assert result is not None
+        assert result.failed is None
         initial_revision = await session.get(Revision, initial.target_id)
         assert initial_revision is not None
-        deployed_at = initial_revision.deployed_at
-        assert deployed_at is not None
-    assert result.failed is None
-    good_id = initial.target_id
+        assert initial_revision.deployed_at is not None
 
     # Replace only release configuration, leaving credentials and successful identity intact.
     metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:new"), permissions=Catalog(endpoints=[]))
     async with session_scope() as session:
-        current = await solutions.access(session, solution.id, owner.id)
+        current = await solutions.access(session, solution.id, solution.organization.created_id)
         revision = await session.get(Revision, current.desired_revision_id)
         assert revision is not None
         await solutions.deploy(
             session,
             current,
-            owner.id,
+            solution.organization.created_id,
             metadata,
             {**revision.envs, "KEY": "new"},
             registry_connection_id=revision.registry_connection_id,
         )
         await session.commit()
-        desired_id = current.desired_revision_id
-    failing = True
+        await session.refresh(current, attribute_names=["organization", "deployed_revision", "secrets"])
+        assert current.deployed_revision_id == initial.target_id
+        assert current.deployed_revision is not None
+    return current
+
+
+@pytest_asyncio.fixture
+async def failed_update(pending_update: Solution, rollout: Rollout, monkeypatch: pytest.MonkeyPatch) -> Operation:
+    """Execute the replacement failure, including timeout cancellation finalization.
+
+    Returns:
+        The committed failed update operation.
+
+    """
     update = await claim_operation()
 
     # Replacement work targets the requested immutable revision.
     assert update is not None
-    assert update.target_id == desired_id
+    assert update.target_id == pending_update.desired_revision_id
 
     # Act: limit the timeout override to the failing attempt, not recovery work.
     with monkeypatch.context() as timeout:
-        if failure == "timeout":
+        if rollout.failure == "timeout":
             timeout.setattr(jobs, "OPERATION_TIMEOUT_SECONDS", 0.5)
         await execute(update)
 
@@ -963,92 +1131,107 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
         failed = await session.get(Operation, update.id)
         assert failed is not None
     assert failed.failed is not None
-    if failure == "timeout":
-        assert rollout_finalized.is_set()
+    if rollout.failure == "timeout":
+        assert rollout.finalized.is_set()
         assert failed.failed == "Operation timed out after 0.5 seconds"
+    return failed
 
-    # Tombstones suppress both new recovery requests and already queued recovery work.
-    if failure in {"deleted_during_rollout", "deleted_before_recovery"}:
-        if failure == "deleted_before_recovery":
-            async with session_scope() as session:
-                # Queue deletion while failed rollout recovery is still pending.
-                await solutions.delete(session, solution.id, owner.id)
-                await session.commit()
 
-            # Deletion recovery must outrank obsolete deployment work.
-            recovery = await claim_operation()
-            assert recovery is not None
-            assert recovery.kind == OperationKind.solution_deploy
-            await execute(recovery)
+@pytest.mark.parametrize("failure", ["deleted_during_rollout", "deleted_before_recovery"])
+@pytest.mark.usefixtures("failed_update")
+async def test_deleted_solution_suppresses_failed_update_recovery(pending_update: Solution, rollout: Rollout) -> None:
+    """Suppress new recovery requests and already queued recovery after deletion."""
+    # Arrange
+    solution = pending_update
 
-            # Read the committed outcome for the tombstoned recovery target.
-            async with session_scope() as session:
-                recovered = await session.get(Operation, recovery.id)
-                assert recovered is not None
-                assert recovered.failed is None
-        deletion = await claim_operation()
-        assert deletion is not None
-        assert deletion.kind == OperationKind.solution_delete
-
-        # Finishing deletion leaves no obsolete work claimable.
-        await complete_operation(deletion)
-        assert await claim_operation() is None
-        assert [image for image, _, _ in calls] == ["ghcr.io/longlink/dashboard@sha256:test", "ghcr.io/longlink/dashboard@sha256:new"]
+    # Act
+    if rollout.failure == "deleted_before_recovery":
         async with session_scope() as session:
-            current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
-            assert current is not None
-            assert current.deleted_at is not None
-            assert current.deployed_revision_id == good_id
+            assert solution.organization.created_id is not None
+            await solutions.delete(session, solution.id, solution.organization.created_id)
+            await session.commit()
 
-            # Recovery retains the newest requested snapshot without publishing it as observed.
-            assert current.desired_revision_id == desired_id
-            assert current.desired_revision.failed
-        return
+        recovery = await claim_operation()
+        assert recovery is not None
+        assert recovery.kind == OperationKind.solution_deploy
+        await execute(recovery)
+        async with session_scope() as session:
+            recovered = await session.get(Operation, recovery.id)
+            assert recovered is not None
+            assert recovered.failed is None
+
+    # Assert
+    deletion = await claim_operation()
+    assert deletion is not None
+    assert deletion.kind == OperationKind.solution_delete
+    await complete_operation(deletion)
+    assert await claim_operation() is None
+    assert [image for image, _, _ in rollout.calls] == [
+        "ghcr.io/longlink/dashboard@sha256:test",
+        "ghcr.io/longlink/dashboard@sha256:new",
+    ]
+    async with session_scope() as session:
+        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
+        assert current is not None
+        assert current.deleted_at is not None
+        assert current.deployed_revision_id == solution.deployed_revision_id
+        assert current.desired_revision_id == solution.desired_revision_id
+        assert current.desired_revision.failed
+
+
+@pytest.mark.parametrize("failure", ["error", "timeout", "restoration"])
+@pytest.mark.usefixtures("failed_update")
+async def test_failed_update_recovery(pending_update: Solution, rollout: Rollout) -> None:
+    """Recover the exact last successful release without erasing failed desired history."""
+    # Arrange
+    solution = pending_update
+    organization = solution.organization
 
     # Assert: failure state is committed before the queued fallback is consumed.
     async with session_scope() as session:
         persisted_solution = await session.get(Solution, solution.id)
         assert persisted_solution is not None
         assert persisted_solution.status == Status.failed
-        persisted_revision = await session.get(Revision, desired_id)
+        persisted_revision = await session.get(Revision, solution.desired_revision_id)
         assert persisted_revision is not None
         assert persisted_revision.failed is True
 
     # Act: consume the exact fallback queued by the failed update.
     recovery = await claim_operation()
     assert recovery is not None
-    assert (recovery.kind, recovery.target_id) == (OperationKind.solution_deploy, good_id)
+    assert (recovery.kind, recovery.target_id) == (OperationKind.solution_deploy, solution.deployed_revision_id)
     await execute(recovery)
 
     # Read the committed recovery outcome independently of worker execution.
     async with session_scope() as session:
         restored = await session.get(Operation, recovery.id)
         assert restored is not None
-        assert (restored.failed is not None) == (failure == "restoration")
+        assert (restored.failed is not None) == (rollout.failure == "restoration")
 
     # Failed desired/history survives successful fallback; failed fallback cannot claim running.
     async with session_scope() as session:
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
-        assert current.desired_revision_id == desired_id
-        assert current.deployed_revision_id == good_id
+        assert current.desired_revision_id == solution.desired_revision_id
+        assert current.deployed_revision_id == solution.deployed_revision_id
         assert current.desired_revision.failed
-        good = await session.get(Revision, good_id)
+        good = await session.get(Revision, solution.deployed_revision_id)
         assert good is not None
         assert not good.failed
-        assert good.deployed_at == deployed_at
+        assert solution.deployed_revision is not None
+        assert good.deployed_at == solution.deployed_revision.deployed_at
 
         # Only failed restoration leaves the Solution unavailable.
-        assert current.status == (Status.failed if failure == "restoration" else Status.running)
+        assert current.status == (Status.failed if rollout.failure == "restoration" else Status.running)
 
         # Failed replacement preserves the last working runtime credentials.
         assert current.secrets == solution.secrets
-    assert [image for image, _, _ in calls] == [
+    assert [image for image, _, _ in rollout.calls] == [
         "ghcr.io/longlink/dashboard@sha256:test",
         "ghcr.io/longlink/dashboard@sha256:new",
         "ghcr.io/longlink/dashboard@sha256:test",
     ]
-    assert calls[-1][1] == {
+    assert rollout.calls[-1][1] == {
         "KEY": "old",
         **solution.secrets,
         "LONGLINK_ENV": "production",
@@ -1063,7 +1246,7 @@ async def test_failed_update_recovery(users: tuple[User, User, User], monkeypatc
         "LONGLINK_DATABASE_CERTIFICATE": "test-database-ca",
         "LONGLINK_STORAGE_ENDPOINT_URL": "https://longlink-storage.rustfs.svc:443",
     }
-    assert calls[-1][2] is False
+    assert rollout.calls[-1][2] is False
     assert await claim_operation() is None
 
 
@@ -1123,8 +1306,14 @@ async def test_successful_rollout_cannot_publish_after_deletion(users: tuple[Use
     assert await claim_operation() is None
 
 
-async def test_queued_deployments_keep_exact_targets(users: tuple[User, User, User], monkeypatch: pytest.MonkeyPatch) -> None:
-    """A newer desired revision cannot change the image or envs of queued work."""
+@pytest_asyncio.fixture
+async def queued_solution(users: tuple[User, User, User]) -> Solution:
+    """Persist the first of three releases queued during active rollouts.
+
+    Returns:
+        The initial Solution with already provisioned credentials.
+
+    """
     organization = await create_ready_organization(users[0])
     solution = await create_solution(
         organization,
@@ -1137,22 +1326,23 @@ async def test_queued_deployments_keep_exact_targets(users: tuple[User, User, Us
             "LONGLINK_IDENTITY_SECRET": "stable",
         },
     )
-    initial = await claim_operation()
-    assert initial is not None
-    second = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:second"), permissions=Catalog(endpoints=[]))
-    third = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:third"), permissions=Catalog(endpoints=[]))
+    async with session_scope() as session:
+        loaded = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.organization)),))
+        assert loaded is not None
+    return loaded
 
-    # Track revisions requested while earlier rollouts are still active.
-    second_id: UUID | None = None
-    third_id: UUID | None = None
-    applied: list[str] = []
-    expected_images = {
-        "first": "ghcr.io/longlink/dashboard@sha256:test",
-        "second": "ghcr.io/longlink/dashboard@sha256:second",
-        "third": "ghcr.io/longlink/dashboard@sha256:third",
-    }
+
+class QueuedRollout:
+    """Queue newer release requests while observing immutable rollout targets."""
+
+    def __init__(self, solution: Solution) -> None:
+        """Retain the initial target and subsequent queued revision identities."""
+        self.solution = solution
+        self.revisions = {"first": solution.desired_revision_id}
+        self.applied: list[str] = []
 
     async def apply(
+        self,
         _client: object,
         _organization_id: UUID,
         _id: UUID,
@@ -1163,58 +1353,72 @@ async def test_queued_deployments_keep_exact_targets(users: tuple[User, User, Us
         **_kwargs: object,
     ) -> None:
         """Capture immutable image and environment pairs."""
-        nonlocal second_id, third_id
-        applied.append(secrets["KEY"])
-        assert image == expected_images[secrets["KEY"]]
-        assert revision_id == {"first": initial.target_id, "second": second_id, "third": third_id}[secrets["KEY"]]
-        if second_id is None:
-            # A newer request during an active rollout must not change its captured target.
-            async with session_scope() as session:
-                current = await solutions.access(session, solution.id, users[0].id)
-                revision = await session.get(Revision, current.desired_revision_id)
-                assert revision is not None
-                await solutions.deploy(
-                    session,
-                    current,
-                    users[0].id,
-                    second,
-                    {**revision.envs, "KEY": "second"},
-                    registry_connection_id=revision.registry_connection_id,
-                )
-                await session.commit()
-                second_id = current.desired_revision_id
-        elif third_id is None:
-            # The second rollout still uses its snapshot while a third revision becomes desired.
-            async with session_scope() as session:
-                current = await solutions.access(session, solution.id, users[0].id)
-                revision = await session.get(Revision, current.desired_revision_id)
-                assert revision is not None
-                await solutions.deploy(
-                    session,
-                    current,
-                    users[0].id,
-                    third,
-                    {**revision.envs, "KEY": "third"},
-                    registry_connection_id=revision.registry_connection_id,
-                )
-                await session.commit()
-                third_id = current.desired_revision_id
+        self.applied.append(secrets["KEY"])
+        assert (
+            image
+            == {
+                "first": "ghcr.io/longlink/dashboard@sha256:test",
+                "second": "ghcr.io/longlink/dashboard@sha256:second",
+                "third": "ghcr.io/longlink/dashboard@sha256:third",
+            }[secrets["KEY"]]
+        )
+        assert revision_id == self.revisions[secrets["KEY"]]
+        if len(self.revisions) == 3:
+            return
+        next_key = "second" if len(self.revisions) == 1 else "third"
+        metadata = LongLinkMetadata(image=Image(f"ghcr.io/longlink/dashboard@sha256:{next_key}"), permissions=Catalog(endpoints=[]))
+        assert self.solution.organization.created_id is not None
+        async with session_scope() as session:
+            current = await solutions.access(session, self.solution.id, self.solution.organization.created_id)
+            revision = await session.get(Revision, current.desired_revision_id)
+            assert revision is not None
+            await solutions.deploy(
+                session,
+                current,
+                self.solution.organization.created_id,
+                metadata,
+                {**revision.envs, "KEY": next_key},
+                registry_connection_id=revision.registry_connection_id,
+            )
+            await session.commit()
+            self.revisions[next_key] = current.desired_revision_id
 
+
+@pytest.fixture
+def queued_rollout(queued_solution: Solution, monkeypatch: pytest.MonkeyPatch) -> QueuedRollout:
+    """Install a Kubernetes boundary that submits competing desired revisions.
+
+    Returns:
+        The rollout provider and the release identities it observes.
+
+    """
+    provider = QueuedRollout(queued_solution)
     monkeypatch.setattr(solution_operations.client, "api", database_api)
+    monkeypatch.setattr(solution_operations.solution_resources, "apply", provider.apply)
+    return provider
 
-    # Exercise queue transitions with the controlled rollout boundary.
-    monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
+
+async def test_queued_deployments_keep_exact_targets(queued_solution: Solution, queued_rollout: QueuedRollout) -> None:
+    """A newer desired revision cannot change the image or envs of queued work."""
+    # Arrange
+    solution = queued_solution
+    initial = await claim_operation()
+    assert initial is not None
+
+    # Act
     await execute(initial)
+
+    # Assert
     async with session_scope() as session:
         current = await session.get(Solution, solution.id)
         assert current is not None
         assert current.deployed_revision_id == initial.target_id
-        assert current.desired_revision_id == second_id
+        assert current.desired_revision_id == queued_rollout.revisions["second"]
     second_operation = await claim_operation()
     assert second_operation is not None
 
     # A newer desired release cannot rewrite the queued second snapshot.
-    assert second_operation.target_id == second_id
+    assert second_operation.target_id == queued_rollout.revisions["second"]
     await execute(second_operation)
 
     # Read the committed outcome before consuming the next queued deployment.
@@ -1224,7 +1428,7 @@ async def test_queued_deployments_keep_exact_targets(users: tuple[User, User, Us
         assert completed.failed is None
     third_operation = await claim_operation()
     assert third_operation is not None
-    assert third_operation.target_id == third_id
+    assert third_operation.target_id == queued_rollout.revisions["third"]
     await execute(third_operation)
 
     # Read the final committed outcome before checking deployment order.
@@ -1232,7 +1436,7 @@ async def test_queued_deployments_keep_exact_targets(users: tuple[User, User, Us
         completed = await session.get(Operation, third_operation.id)
         assert completed is not None
         assert completed.failed is None
-    assert applied == ["first", "second", "third"]
+    assert queued_rollout.applied == ["first", "second", "third"]
     assert await claim_operation() is None
     async with session_scope() as session:
         # Reload the final Solution state after all captured rollouts complete.
@@ -1240,7 +1444,7 @@ async def test_queued_deployments_keep_exact_targets(users: tuple[User, User, Us
         assert current is not None
 
         # Final reconciliation publishes the latest requested revision.
-        assert current.desired_revision_id == current.deployed_revision_id == third_id
+        assert current.desired_revision_id == current.deployed_revision_id == queued_rollout.revisions["third"]
 
 
 @pytest.mark.parametrize(

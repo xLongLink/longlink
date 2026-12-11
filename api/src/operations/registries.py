@@ -1,5 +1,6 @@
 import json
 import base64
+from http import HTTPStatus
 from uuid import UUID
 from typing import cast
 from fastapi import HTTPException
@@ -33,7 +34,7 @@ async def inspect(organization_id: UUID, image: Image) -> tuple[LongLinkMetadata
 
     # Retry only GHCR authorization failures with tenant-owned credentials.
     except HTTPException as exc:
-        if exc.status_code != 403 or image.registry != RegistryConnection.host:
+        if exc.status_code != HTTPStatus.FORBIDDEN or image.registry != RegistryConnection.host:
             raise
     else:
         return metadata, None
@@ -49,7 +50,7 @@ async def inspect(organization_id: UUID, image: Image) -> tuple[LongLinkMetadata
 
         # Do not mask registry or metadata failures with another credential attempt.
         except HTTPException as exc:
-            if exc.status_code != 403:
+            if exc.status_code != HTTPStatus.FORBIDDEN:
                 raise
         else:
             return metadata, connection.id

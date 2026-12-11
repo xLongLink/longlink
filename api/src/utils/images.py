@@ -136,6 +136,25 @@ async def required_metadata(image: Image, connection: RegistryConnection | None 
     return result
 
 
+def _platform_digest(children: object) -> str | None:
+    """Select the first Linux AMD64 descriptor and validate its digest.
+
+    Returns:
+        The selected digest, or None if the index has no valid supported descriptor.
+
+    """
+    if not isinstance(children, list):
+        return None
+    for child in children:
+        if not isinstance(child, dict):
+            continue
+        platform = child.get("platform")
+        if isinstance(platform, dict) and platform.get("os") == "linux" and platform.get("architecture") == "amd64":
+            digest = child.get("digest")
+            return digest if isinstance(digest, str) and IMAGE_DIGEST_PATTERN.fullmatch(digest) else None
+    return None
+
+
 async def inspect(client: httpx2.AsyncClient, image: Image, connection: RegistryConnection | None = None) -> LongLinkMetadata | None:
     """Resolve one manifest or linux/amd64 index child and inspect its configuration.
 
@@ -169,23 +188,10 @@ async def inspect(client: httpx2.AsyncClient, image: Image, connection: Registry
 
         # Resolve at most one manifest-index level for the selected platform.
         if children is not None:
-            if depth != 0 or not isinstance(children, list):
+            if depth != 0:
                 return None
-            reference = ""
-
-            # Select only a valid descriptor for the supported runtime platform.
-            for child in children:
-                if not isinstance(child, dict):
-                    continue
-
-                # Runtime images require the supported Linux AMD64 descriptor.
-                platform = child.get("platform")
-                if isinstance(platform, dict) and platform.get("os") == "linux" and platform.get("architecture") == "amd64":
-                    reference = child.get("digest")
-                    break
-
-            # An index without a valid supported-platform digest cannot be inspected.
-            if not isinstance(reference, str) or not IMAGE_DIGEST_PATTERN.fullmatch(reference):
+            reference = _platform_digest(children)
+            if reference is None:
                 return None
             continue
 

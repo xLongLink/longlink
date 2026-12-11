@@ -148,6 +148,14 @@ class LongLink(RouteDecorators, FastAPI):
         # Share the manifest catalog after registering Views so they cannot collide with themselves.
         self._view_manifest = view_manifest
 
+        self._install_lifespan(settings, view_manifest)
+
+        # Serve the embedded frontend as low-priority routes so Solution routes take precedence.
+        self.frontend("/", directory=frontend_directory)
+
+    def _install_lifespan(self, settings: Envs, view_manifest: views.ViewManifest) -> None:
+        """Own MCP startup and cleanup around the application's existing lifespan."""
+
         # Credentials come from the current MCP request, never tool arguments or a previous caller.
         async def forward_credentials(request: httpx2.Request) -> None:
             """Forward only request-owned credentials into the Solution's identity boundary."""
@@ -228,9 +236,6 @@ class LongLink(RouteDecorators, FastAPI):
                 yield state or {}
 
         self.router.lifespan_context = lifespan
-
-        # Serve the embedded frontend as low-priority routes so Solution routes take precedence.
-        self.frontend("/", directory=frontend_directory)
 
     def permission_routes(self) -> list[RouteContext]:
         """Select the same registered business routes during build inspection and startup.

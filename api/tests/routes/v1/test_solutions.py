@@ -1,5 +1,6 @@
 import pytest
 import asyncio
+import pytest_asyncio
 from main import app
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient, ASGITransport
@@ -190,6 +191,22 @@ async def test_create_app_enforces_the_per_organization_limit(
     assert len(solutions) == limit
 
 
+@pytest.fixture
+def inspected_image_metadata(monkeypatch: pytest.MonkeyPatch, metadata: LongLinkMetadata | None) -> None:
+    """Control parsed metadata while retaining real missing-image translation."""
+
+    async def inspect_image(_client: AsyncClient, _image: Image, _base: str, _connection: object | None = None) -> LongLinkMetadata | None:
+        """Return the image parser result from the external registry boundary.
+
+        Returns:
+            The configured metadata or a missing image result.
+
+        """
+        return metadata
+
+    monkeypatch.setattr(images, "inspect", inspect_image)
+
+
 @pytest.mark.parametrize(
     ("metadata", "expected_status", "expected_detail"),
     [
@@ -208,12 +225,11 @@ async def test_create_app_enforces_the_per_organization_limit(
         ),
     ],
 )
+@pytest.mark.usefixtures("inspected_image_metadata")
 async def test_create_app_rejects_invalid_image_metadata(
     *,
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
-    monkeypatch: pytest.MonkeyPatch,
-    metadata: LongLinkMetadata | None,
     expected_status: int,
     expected_detail: str,
 ) -> None:
@@ -221,16 +237,6 @@ async def test_create_app_rejects_invalid_image_metadata(
     # Arrange
     organization = await create_organization(users[0])
 
-    async def inspect_image(_client: AsyncClient, _image: Image, _base: str, _connection: object | None = None) -> LongLinkMetadata | None:
-        """Keep missing-metadata translation real while returning the configured parser result.
-
-        Returns:
-            The configured parsed image metadata, or None to exercise missing-metadata translation.
-
-        """
-        return metadata
-
-    monkeypatch.setattr(images, "inspect", inspect_image)
     previous_operations = await fetch_operations()
 
     # Act
@@ -345,15 +351,17 @@ async def test_create_solution_accepts_duplicate_name_with_separate_lifecycle_wo
     assert new_operations[0].target_id == duplicate.desired_revision_id
 
 
-@pytest.mark.parametrize("banner", [None, "https://example.com/deployed.png"])
-async def test_solution_responses_do_not_expose_environment_secrets(
-    client: AsyncClient,
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+@pytest_asyncio.fixture
+async def secret_solution(
     users: tuple[User, User, User],
-    monkeypatch: pytest.MonkeyPatch,
     banner: str | None,
-) -> None:
-    """Redact persisted Solution environment values from every response surface."""
+) -> Solution:
+    """Persist deployed and pending revisions containing private environment values.
+
+    Returns:
+        The Solution whose deployed banner differs from its pending revision.
+
+    """
     # Persist runtime-only values with environment names deliberately out of alphabetical order.
     owner = users[0]
     organization = await create_organization(owner)
@@ -379,8 +387,13 @@ async def test_solution_responses_do_not_expose_environment_secrets(
             registry_connection_id=None,
         )
         await session.commit()
+    return solution
 
-    # Resolve update metadata at the external boundary without registry I/O.
+
+@pytest.fixture
+def unchanged_image_metadata(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Resolve unchanged image metadata without registry I/O."""
+
     async def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Resolve latest and the current digest to the same immutable test image.
 
@@ -393,10 +406,24 @@ async def test_solution_responses_do_not_expose_environment_secrets(
 
     monkeypatch.setattr(images, "required_metadata", metadata)
 
+
+@pytest.mark.parametrize("banner", [None, "https://example.com/deployed.png"])
+@pytest.mark.usefixtures("unchanged_image_metadata")
+async def test_solution_responses_do_not_expose_environment_secrets(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    secret_solution: Solution,
+    banner: str | None,
+) -> None:
+    """Redact private environment values from authenticated response surfaces."""
+    # Arrange
+    organization_id = secret_solution.organization_id
+
+    # Act
     # Read the administrator list and Organization solution response surfaces.
     list_response = await clients[0].get("/api/v1/solutions")
-    organization_response = await clients[0].get(f"/api/v1/organizations/{organization.id}/solutions")
+    organization_response = await clients[0].get(f"/api/v1/organizations/{organization_id}/solutions")
 
+    # Assert
     # Response models must omit both the secret field and its raw value.
     assert list_response.status_code == 200
     assert organization_response.status_code == 200
@@ -418,7 +445,7 @@ async def test_solution_responses_do_not_expose_environment_secrets(
     # Assert
     assert check_response.status_code == 200
     check_payload = check_response.json()
-    assert check_payload["current_image"] == check_payload["metadata"]["image"] == image
+    assert check_payload["current_image"] == check_payload["metadata"]["image"] == "ghcr.io/longlink/dashboard@sha256:first"
     assert {"source", "image", "available"}.isdisjoint(check_payload)
     assert check_payload["configured_envs"] == ["API_KEY", "TOKEN"]
     assert "secrets" not in check_payload
@@ -426,6 +453,19 @@ async def test_solution_responses_do_not_expose_environment_secrets(
     assert "runtime-secret" not in check_response.text
     assert "private-value" not in check_response.text
 
+
+@pytest.mark.parametrize("banner", [None, "https://example.com/deployed.png"])
+async def test_public_solution_visibility_preserves_secret_redaction(
+    client: AsyncClient,
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    secret_solution: Solution,
+    banner: str | None,
+) -> None:
+    """Require maintenance authority and hide private values throughout publication."""
+    # Arrange
+    solution_id = str(secret_solution.id)
+
+    # Act and Assert
     # Public responses retain redaction, while publication requires maintenance authority.
     assert (await client.get(f"/api/v1/public/solutions/{solution_id}")).status_code == 404
     assert (await client.get("/api/v1/public/solutions")).json() == {"items": [], "total": 0}
@@ -1011,7 +1051,6 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
     organization = await create_organization(users[0])
     solution = await create_solution(organization, envs={"KEEP": "private-value", "DROP": "old-value"})
     url = f"/api/v1/solutions/{solution.id}/update"
-    source = "ghcr.io/longlink/dashboard:latest"
     resolved = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:first"), permissions=Catalog(endpoints=[]))
     inspected: list[str] = []
 
@@ -1032,8 +1071,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
     async with session_scope() as session:
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
-        previous_revision_id = current.desired_revision_id
-        previous_envs = dict(current.desired_revision.envs)
+        previous_revision = current.desired_revision
         result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
         previous_revisions = set(result.all())
     previous_operations = await fetch_operations()
@@ -1053,55 +1091,29 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
         environments=[EnvironmentMetadata(name="NEW", required=True), EnvironmentMetadata(name="KEEP", required=True)],
     )
 
-    # Act
-    missing = await clients[0].post(url, json={})
+    for envs in ({}, {"LONGLINK_KEY": "private-value"}, {"NEW": "new-value", "KEEP": None}):
+        # Act
+        response = await clients[0].post(url, json={"envs": envs} if envs else {})
 
-    # Assert
-    assert missing.status_code == 422
-    assert "NEW" in missing.text
-    async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
-        assert current is not None
-        assert current.desired_revision_id == previous_revision_id
-        assert current.desired_revision.envs == previous_envs
-        result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
-        assert set(result.all()) == previous_revisions
-    await assert_no_new_operations(previous_operations)
-
-    # Act
-    invalid = await clients[0].post(url, json={"envs": {"LONGLINK_KEY": "private-value"}})
-
-    # Assert
-    assert invalid.status_code == 422
-    assert "private-value" not in invalid.text
-    async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
-        assert current is not None
-        assert current.desired_revision_id == previous_revision_id
-        assert current.desired_revision.envs == previous_envs
-        result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
-        assert set(result.all()) == previous_revisions
-    await assert_no_new_operations(previous_operations)
+        # Assert
+        assert response.status_code == 422
+        if not envs:
+            assert "NEW" in response.text
+        assert "private-value" not in response.text
+        async with session_scope() as session:
+            current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
+            assert current is not None
+            assert current.desired_revision_id == previous_revision.id
+            assert current.desired_revision.envs == previous_revision.envs
+            result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
+            assert set(result.all()) == previous_revisions
+        await assert_no_new_operations(previous_operations)
 
     # Act
-    keep_removed = await clients[0].post(url, json={"envs": {"NEW": "new-value", "KEEP": None}})
+    response = await clients[0].post(url, json={"envs": {"NEW": "new-value", "DROP": None}})
 
     # Assert
-    assert keep_removed.status_code == 422
-    async with session_scope() as session:
-        current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
-        assert current is not None
-        assert current.desired_revision_id == previous_revision_id
-        assert current.desired_revision.envs == previous_envs
-        result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
-        assert set(result.all()) == previous_revisions
-    await assert_no_new_operations(previous_operations)
-
-    # Act
-    success = await clients[0].post(url, json={"envs": {"NEW": "new-value", "DROP": None}})
-
-    # Assert
-    assert success.status_code == 204
+    assert response.status_code == 204
     async with session_scope() as session:
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
@@ -1115,7 +1127,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
         prior = await session.get(Revision, solution.desired_revision_id)
         assert prior is not None
         assert prior.envs == {"KEEP": "private-value", "DROP": "old-value"}
-    assert inspected[-1] == source
+    assert inspected[-1] == "ghcr.io/longlink/dashboard:latest"
 
 
 # Update inspection requires active maintenance access.
@@ -1126,25 +1138,24 @@ UPDATE_CHECK_REJECTIONS = [
 ]
 
 
-@pytest.mark.parametrize(("role", "status", "detail"), UPDATE_CHECK_REJECTIONS)
-async def test_update_check_rejects_callers_without_maintain_access(
-    *,
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+@pytest_asyncio.fixture
+async def denied_update_solution(
     users: tuple[User, User, User],
     monkeypatch: pytest.MonkeyPatch,
     role: OrganizationRoles | None,
-    status: int,
-    detail: str,
-) -> None:
-    """Require maintain access before inspecting or re-resolving a desired release."""
-    # Arrange
+) -> Solution:
+    """Create a Solution without maintenance access and prohibit registry inspection.
+
+    Returns:
+        The Solution whose update requests must be denied.
+
+    """
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
     if role is not None:
         async with session_scope() as session:
             session.add(UserOrganization(user_id=users[1].id, organization_id=organization.id, role=role))
             await session.commit()
-    url = f"/api/v1/solutions/{solution.id}/update"
 
     async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Fail if denied inspection reaches remote image resolution.
@@ -1157,6 +1168,19 @@ async def test_update_check_rejects_callers_without_maintain_access(
         raise AssertionError(msg)
 
     monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
+    return solution
+
+
+@pytest.mark.parametrize(("role", "status", "detail"), UPDATE_CHECK_REJECTIONS)
+async def test_update_check_rejects_callers_without_maintain_access(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    denied_update_solution: Solution,
+    status: int,
+    detail: str,
+) -> None:
+    """Require maintain access before inspecting or re-resolving a desired release."""
+    # Arrange
+    url = f"/api/v1/solutions/{denied_update_solution.id}/update"
 
     # Act
     get_response = await clients[1].get(url)
@@ -1329,18 +1353,17 @@ async def test_release_inspection_rejects_demotion_during_metadata_wait(
     await assert_no_new_operations(previous_operations)
 
 
-@pytest.mark.parametrize(("method", "status", "detail"), [("GET", 403, "Access required"), ("POST", 409, "Organization is not available")])
-async def test_release_inspection_rejects_organization_deletion_during_metadata_wait(
-    *,
-    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+@pytest_asyncio.fixture
+async def deleted_organization_release(
     users: tuple[User, User, User],
     monkeypatch: pytest.MonkeyPatch,
-    method: str,
-    status: int,
-    detail: str,
-) -> None:
-    """Reject a private release after its Organization is deleted without changing deployment state."""
-    # Arrange
+) -> Solution:
+    """Delete a private release's Organization during remote metadata inspection.
+
+    Returns:
+        The persisted private release before the deletion race.
+
+    """
     organization = await create_organization(users[0])
     solution = await create_solution(organization, envs={"KEEP": "private-value"})
     async with session_scope() as session:
@@ -1357,12 +1380,6 @@ async def test_release_inspection_rejects_organization_deletion_during_metadata_
             registry_connection_id=connection.id,
         )
         await session.commit()
-        previous_revision_id = current.desired_revision_id
-        previous_status = current.status
-        previous_deployed_id = current.deployed_revision_id
-        result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
-        previous_revisions = set(result.all())
-    previous_operations = await fetch_operations()
 
     async def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Tombstone the parent during the unlocked registry wait.
@@ -1379,12 +1396,30 @@ async def test_release_inspection_rejects_organization_deletion_during_metadata_
         return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:candidate"), permissions=Catalog(endpoints=[]))
 
     monkeypatch.setattr(images, "required_metadata", metadata)
+    return current
+
+
+@pytest.mark.parametrize(("method", "status", "detail"), [("GET", 403, "Access required"), ("POST", 409, "Organization is not available")])
+async def test_release_inspection_rejects_organization_deletion_during_metadata_wait(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    deleted_organization_release: Solution,
+    method: str,
+    status: int,
+    detail: str,
+) -> None:
+    """Reject a private release after its Organization is deleted without changing deployment state."""
+    # Arrange
+    solution = deleted_organization_release
+    async with session_scope() as session:
+        result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
+        previous_revisions = set(result.all())
+    previous_operations = await fetch_operations()
 
     # Act
     response = await clients[0].request(
         method,
         f"/api/v1/solutions/{solution.id}/update",
-        json={"expected_revision_id": str(previous_revision_id), "envs": {"NEW": "new-value"}},
+        json={"expected_revision_id": str(solution.desired_revision_id), "envs": {"NEW": "new-value"}},
     )
 
     # Assert
@@ -1393,9 +1428,9 @@ async def test_release_inspection_rejects_organization_deletion_during_metadata_
     async with session_scope() as session:
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
-        assert current.status == previous_status
-        assert current.deployed_revision_id == previous_deployed_id
-        assert current.desired_revision_id == previous_revision_id
+        assert current.status == solution.status
+        assert current.deployed_revision_id == solution.deployed_revision_id
+        assert current.desired_revision_id == solution.desired_revision_id
         assert current.desired_revision.envs == {"KEEP": "private-value"}
         result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
         assert set(result.all()) == previous_revisions

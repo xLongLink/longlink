@@ -11,7 +11,7 @@ from pathlib import Path
 from longlink import images, metadata, permissions
 from pydantic import Field, BaseModel, ConfigDict, TypeAdapter, ValidationError
 from longlink.cli import errors
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping, Iterator, Sequence
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as package_version
 from importlib.resources import files
@@ -396,6 +396,31 @@ class _WorkspaceProjects:
                 return self._names[name]
         return None
 
+    def dependencies(self, root: Path, inherited_sources: Mapping[str, object], workspace_root: Path) -> Iterator[Path]:
+        """Resolve a project's own and inherited local dependencies in authored order.
+
+        Yields
+        ------
+        Path
+            Local dependency directories resolved against their configuration origin.
+
+        """
+        data = self.read(root)
+        sources = _read_uv_sources(data)
+        dependency_names = _discover_dependency_names(data)
+        source_configs = list(_source_entries(sources, root))
+        own_source_names = {normalize_package_name(name) for name in sources}
+        inherited_source_names = dependency_names - own_source_names
+        source_configs.extend(
+            (name, config, workspace_root)
+            for name, config, _ in _source_entries(inherited_sources, workspace_root)
+            if normalize_package_name(name) in inherited_source_names
+        )
+        for name, config, config_root in source_configs:
+            path = _resolve_source_path(name, config, config_root=config_root, dependency_names=dependency_names, projects=self)
+            if path is not None:
+                yield path
+
 
 def _resolve_workspace(root: Path, pyproject_data: Mapping[str, object]) -> tuple[Path, set[Path], Mapping[str, object]]:
     """Discover and validate the Solution's declared UV workspace.
@@ -499,6 +524,37 @@ def _read_uv_sources(pyproject_data: Mapping[str, object]) -> dict[str, object]:
     return sources if isinstance(sources, dict) else {}
 
 
+def _source_entries(sources: Mapping[str, object], root: Path) -> Iterator[tuple[str, object, Path]]:
+    """Normalize UV source alternatives while retaining their configuration directory.
+
+    Yields
+    ------
+    tuple[str, object, Path]
+        Source name, individual configuration, and directory for relative paths.
+
+    """
+    for name, configs in sources.items():
+        for config in configs if isinstance(configs, list) else [configs]:
+            yield name, config, root
+
+
+def _validate_dependency_path(source: Path, root: Path, workspace_paths: set[Path]) -> None:
+    """Reject source directories that cannot be copied as Solution dependencies.
+
+    Raises
+    ------
+    errors.Error
+        A dependency encloses the Solution or is outside it without workspace membership.
+
+    """
+    if source != root and root.is_relative_to(source):
+        msg = f"Local dependency must not be an ancestor of the Solution: {source}"
+        raise errors.Error(msg)
+    if not source.is_relative_to(root) and source not in workspace_paths:
+        msg = f"Local dependency must be a member of the UV workspace: {source}"
+        raise errors.Error(msg)
+
+
 def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tuple[Path, list[Path], list[Path]]:
     """Resolve the workspace root, local source directories, and required project manifests.
 
@@ -546,65 +602,22 @@ def resolve_docker_paths(root: Path, pyproject_data: Mapping[str, object]) -> tu
         _validate_metadata_target(pyproject_path, workspace_root, "Project manifest")
         manifest_paths.add(pyproject_path)
 
-        # Read each dependency manifest once while traversing local sources.
-        source_pyproject_data = projects.read(source_root)
-
-        # Follow local sources only when their containing TOML tables are valid mappings.
-        uv_sources = _read_uv_sources(source_pyproject_data)
-
-        # Collect declared dependencies conservatively across optional extras and dependency groups.
-        dependency_names = _discover_dependency_names(source_pyproject_data)
-
-        # Normalize single and multiple UV source entries while preserving their authored order.
-        source_configs = [
-            (name, config, source_root)
-            for name, configs in uv_sources.items()
-            for config in (configs if isinstance(configs, list) else [configs])
-        ]
-
         # Preserve all own path sources, but inherit root sources only for declared dependencies.
-        if source_root in workspace_paths and source_root != workspace_root:
-            own_source_names = {normalize_package_name(name) for name in uv_sources}
-            inherited_source_names = dependency_names - own_source_names
-            source_configs.extend(
-                (name, config, workspace_root)
-                for name, configs in workspace_sources.items()
-                if normalize_package_name(name) in inherited_source_names
-                # UV accepts either one source mapping or a list of alternatives.
-                for config in (configs if isinstance(configs, list) else [configs])
-            )
+        inherited_sources = workspace_sources if source_root in workspace_paths and source_root != workspace_root else {}
 
         # Add local path dependencies to the context.
-        for source_name, source_config, config_root in source_configs:
-            resolved_source_path = _resolve_source_path(
-                source_name,
-                source_config,
-                config_root=config_root,
-                dependency_names=dependency_names,
-                projects=projects,
-            )
-            if resolved_source_path is None:
-                continue
-
+        for resolved_source_path in projects.dependencies(source_root, inherited_sources, workspace_root):
             # Reject dependencies outside the permitted workspace boundary.
             if not resolved_source_path.is_relative_to(workspace_root):
                 msg = f"Local dependency must be inside the UV workspace: {resolved_source_path}"
                 raise errors.Error(msg)
 
-            # Never recursively copy a dependency that encloses the Solution.
-            if include_source and resolved_source_path != root and root.is_relative_to(resolved_source_path):
-                msg = f"Local dependency must not be an ancestor of the Solution: {resolved_source_path}"
-                raise errors.Error(msg)
-
-            # Admit contained Solution dependencies or declared workspace members, not arbitrary sibling projects.
-            if include_source and not resolved_source_path.is_relative_to(root) and resolved_source_path not in workspace_paths:
-                msg = f"Local dependency must be a member of the UV workspace: {resolved_source_path}"
-                raise errors.Error(msg)
+            if include_source:
+                _validate_dependency_path(resolved_source_path, root, workspace_paths)
             pending_paths.append((resolved_source_path, include_source))
 
     # Use a shared build context so relative source paths remain valid in container.
-    local_source_paths = sorted(seen_paths - {root})
-    return workspace_root, local_source_paths, sorted(manifest_paths)
+    return workspace_root, sorted(seen_paths - {root}), sorted(manifest_paths)
 
 
 def validate_lockfile(lockfile: Path, workspace_root: Path) -> None:
@@ -877,6 +890,26 @@ def _build_image(root: Path, docker_command: str, image_tags: Sequence[str], *, 
         subprocess.run(docker_build_command, check=True)
 
 
+def _image_version(version: str | None, project_version: str) -> str:
+    """Resolve the embedded image version independently of its registry tag.
+
+    Returns
+    -------
+    str
+        The explicit image version or the project's version when omitted.
+
+    Raises
+    ------
+    errors.Error
+        An explicit version is empty or contains whitespace or control characters.
+
+    """
+    if version is not None and (not version or any(character.isspace() or not character.isprintable() for character in version)):
+        msg = "Image version must be nonempty and contain no whitespace or control characters"
+        raise errors.Error(msg)
+    return version if version is not None else project_version
+
+
 def build_command(
     *,
     tag: str | None = None,
@@ -910,10 +943,7 @@ def build_command(
     root = Path.cwd().resolve()
     pyproject_data = read_pyproject(root)
     solution_name, project_version = read_project_metadata(pyproject_data)
-    if version is not None and (not version or any(character.isspace() or not character.isprintable() for character in version)):
-        msg = "Image version must be nonempty and contain no whitespace or control characters"
-        raise errors.Error(msg)
-    embedded_version = version if version is not None else project_version
+    embedded_version = _image_version(version, project_version)
     image_tag = resolve_image_tag(solution_name, tag or project_version, registry)
     image_tags = [image_tag]
 

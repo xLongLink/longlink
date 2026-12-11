@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 from sqlalchemy import text
 from src.kubernetes import tls, utils, namespace
 from collections.abc import AsyncGenerator
+from sqlalchemy.engine import URL
 from importlib.resources import files
 from kr8s.asyncio.objects import Pod, Secret, Service, ResourceQuota, new_class, object_from_spec
 from src.database.models.organizations import Organization
@@ -327,15 +328,16 @@ async def connection(organization: Organization, api: "Api", *, ca_certificate: 
         # Preserve the cluster DNS hostname for certificate verification even through a local tunnel.
         if ca_certificate is None:
             ca_certificate = await certificate(api, organization.id)
-        yield postgres.Postgres(
+        url = URL.create(
+            "postgresql+psycopg",
             host=namespace.database_hostname(organization.id),
             port=port,
             username="postgres",
             password=organization.database_password,
-            certificate=ca_certificate,
             # Connect through the tunnel while validating the cluster hostname.
-            hostaddr="127.0.0.1",
+            query={"hostaddr": "127.0.0.1"},
         )
+        yield postgres.Postgres(url, certificate=ca_certificate)
 
 
 async def certificate(api: "Api", organization_id: UUID) -> str:

@@ -1,5 +1,6 @@
 import pytest
 import asyncio
+import pytest_asyncio
 from uuid import UUID, uuid4
 from typing import TYPE_CHECKING
 from datetime import UTC, datetime, timedelta
@@ -8,12 +9,13 @@ from factories import create_compute, fail_operation, claim_operation, fetch_ope
 from factories import queue_operation as queue
 from sqlalchemy import Select, select
 from src.database import session as database_session
+from collections.abc import AsyncIterator
 from src.models.statuses import Status
 from src.database.session import session_scope
 from src.database.services import operations
 from src.models.operations import OperationKind, OperationStatus
 from src.models.pagination import Pagination
-from sqlalchemy.ext.asyncio import create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from src.database.models.users import User
 from src.database.models.solutions import Revision, Solution
 from src.database.models.operations import Operation
@@ -335,15 +337,18 @@ async def test_operations_service_complete_reenqueues_stale_effective_revision()
     assert follow_ups[0].kind == OperationKind.solution_deploy
 
 
-@pytest.mark.integration
-@pytest.mark.parametrize("backend", ["postgresql", "mysql"])
-async def test_claim_globally_leases_one_operation_to_one_concurrent_worker(
+@pytest_asyncio.fixture
+async def worker_database(
     monkeypatch: pytest.MonkeyPatch,
     backend: str,
     request: pytest.FixtureRequest,
-) -> None:
-    """Coalesce sequential work while safely consuming duplicates across database workers."""
-    # Request only the selected backend and connect to its fresh database asynchronously.
+) -> AsyncIterator[async_sessionmaker[AsyncSession]]:
+    """Own the real worker database and its process-global session factory.
+
+    Yields:
+        The isolated backend's session factory, disposed before database removal.
+
+    """
     if backend == "postgresql":
         database_url: URL = request.getfixturevalue("postgres_url")
         database_url = database_url.set(drivername="postgresql+asyncpg")
@@ -357,132 +362,143 @@ async def test_claim_globally_leases_one_operation_to_one_concurrent_worker(
         monkeypatch.setattr(database_session, "create_async_engine", lambda *_args, **_kwargs: engine)
         session_factory = database_session.get_session()
 
-        # Create the queue and its audit-user dependency before exercising the production session service.
         async with engine.begin() as connection:
             await connection.run_sync(User.metadata.tables["users"].create)
             await connection.run_sync(Operation.metadata.tables["operations"].create)
 
-        # Sequential enqueue coalesces; direct insertion deterministically models a best-effort race.
-        target_id = uuid4()
-        first = await queue(kind=OperationKind.solution_delete, target_id=target_id)
-        coalesced = await queue(kind=first.kind, target_id=target_id)
-        assert coalesced.id == first.id
-        duplicate = Operation(kind=first.kind, target_id=target_id)
+        yield session_factory
+    finally:
+        await database_session.dispose_engine()
+        await engine.dispose()
+
+
+async def race_duplicate_workers(
+    first: Operation,
+    session_factory: async_sessionmaker[AsyncSession],
+    monkeypatch: pytest.MonkeyPatch,
+) -> tuple[Operation, list[Operation | None]]:
+    """Seed a duplicate enqueue race and synchronize two workers' real initial reads.
+
+    Returns:
+        The duplicate row and both committed claims after worker tasks and sessions finish.
+
+    """
+    duplicate = Operation(kind=first.kind, target_id=first.target_id)
+    async with session_factory() as session:
+        session.add(duplicate)
+        await session.commit()
+
+    barrier = asyncio.Barrier(2)
+    read_ids: list[UUID] = []
+
+    async def claim_after_shared_read() -> Operation | None:
+        """Force independent workers to race from the same persisted unleased row.
+
+        Returns:
+            The operation claimed by the real worker, or None if it loses the race.
+
+        """
         async with session_factory() as session:
-            session.add(duplicate)
-            await session.commit()
+            scalar = session.scalar
 
-        # Hold both real initial reads before either worker can attempt its guarded UPDATE.
-        barrier = asyncio.Barrier(2)
-        read_ids: list[UUID] = []
+            async def read(statement: Select[Operation]) -> Operation | None:
+                """Suspend only after the real queue lookup has returned.
 
-        async def claim_after_shared_read() -> Operation | None:
-            """Force independent workers to race from the same persisted unleased row.
+                Returns:
+                    The real queue lookup's operation, or None when no row is available.
 
-            Returns:
-                The operation claimed by the real worker, or None if it loses the race.
+                """
+                operation = await scalar(statement)
+                assert operation is not None
+                assert operation.lease_expires_at is None
+                read_ids.append(operation.id)
+                async with asyncio.timeout(5):
+                    await barrier.wait()
 
-            """
-            async with session_factory() as session:
-                scalar = session.scalar
-
-                async def read(statement: Select[Operation]) -> Operation | None:
-                    """Suspend only after the real queue lookup has returned.
-
-                    Returns:
-                        The real queue lookup's operation, or None when no row is available.
-
-                    """
-                    operation = await scalar(statement)
-                    assert operation is not None
-                    assert operation.lease_expires_at is None
-                    read_ids.append(operation.id)
-                    async with asyncio.timeout(5):
-                        await barrier.wait()
-
-                    # Both workers must contend for the same queued identity.
-                    assert operation.id == read_ids[0]
-                    return operation
-
-                # Restore the read seam before commit and all later lifecycle assertions.
-                with monkeypatch.context() as reads:
-                    reads.setattr(session, "scalar", read)
-                    operation = await operations.claim(session)
-                await session.commit()
+                assert operation.id == read_ids[0]
                 return operation
 
-        # Act with bounded execution and guaranteed cleanup of both worker sessions.
-        async with asyncio.timeout(10):
-            async with asyncio.TaskGroup() as workers:
-                first_worker = workers.create_task(claim_after_shared_read())
-                second_worker = workers.create_task(claim_after_shared_read())
-        claims = [first_worker.result(), second_worker.result()]
-
-        # Exactly one competing worker may publish a lease.
-        claimed = [claim for claim in claims if claim is not None]
-
-        # Assert one winner both in the returned claims and in committed database state.
-        assert len(claimed) == 1
-        assert claimed[0].status == OperationStatus.active
-        assert claimed[0].lease_expires_at is not None
-        async with session_factory() as session:
-            result = await session.scalars(select(Operation).where(col(Operation.lease_expires_at).is_not(None)))
-            [active] = result.all()
-            assert active.id == claimed[0].id
-            assert active.status == OperationStatus.active
-
-        # A live claim must not be handed to another worker.
-        assert await claim_operation() is None
-
-        # Releasing work remains safe with multiple unfinished rows for the same target.
-        async with session_factory() as session:
-            assert await operations.release(session, claimed[0]) is True
-
-            # Read the persisted lease state after the guarded transition.
-            released = await session.get(Operation, claimed[0].id, populate_existing=True)
-            assert released is not None
-            assert released.status == OperationStatus.scheduled
-            assert released.lease_expires_at is None
-            assert released.finished_at is None
+            with monkeypatch.context() as reads:
+                reads.setattr(session, "scalar", read)
+                operation = await operations.claim(session)
             await session.commit()
+            return operation
 
-        # Complete released work and verify persisted state reflects the guarded update.
-        resumed = await claim_operation()
-        assert resumed is not None
-        assert resumed.id == claimed[0].id
-        async with session_factory() as session:
-            assert await operations.complete(session, resumed) is True
+    async with asyncio.timeout(10):
+        async with asyncio.TaskGroup() as workers:
+            first_worker = workers.create_task(claim_after_shared_read())
+            second_worker = workers.create_task(claim_after_shared_read())
+    return duplicate, [first_worker.result(), second_worker.result()]
 
-            # Read the persisted completion after the guarded transition.
-            completed = await session.get(Operation, resumed.id, populate_existing=True)
-            assert completed is not None
-            assert completed.status == OperationStatus.completed
-            assert completed.lease_expires_at is None
-            assert completed.finished_at is not None
-            await session.commit()
 
-        # Fail the remaining duplicate and verify the queue has no unfinished work.
-        remaining = await claim_operation()
-        assert remaining is not None
-        assert {completed.id, remaining.id} == {first.id, duplicate.id}
-        async with session_factory() as session:
-            assert await operations.fail(session, remaining, "worker failed") is True
+@pytest.mark.integration
+@pytest.mark.parametrize("backend", ["postgresql", "mysql"])
+async def test_claim_globally_leases_one_operation_to_one_concurrent_worker(
+    monkeypatch: pytest.MonkeyPatch,
+    worker_database: async_sessionmaker[AsyncSession],
+) -> None:
+    """Coalesce sequential work while safely consuming duplicates across database workers."""
+    # Arrange
+    first = await queue(kind=OperationKind.solution_delete, target_id=uuid4())
+    coalesced = await queue(kind=first.kind, target_id=first.target_id)
+    assert coalesced.id == first.id
 
-            # Read the persisted failure after the guarded transition.
-            failed = await session.get(Operation, remaining.id, populate_existing=True)
-            assert failed is not None
-            assert failed.status == OperationStatus.failed
-            assert failed.failed == "worker failed"
-            assert failed.lease_expires_at is None
-            assert failed.finished_at is not None
-            await session.commit()
+    # Act
+    duplicate, claims = await race_duplicate_workers(first, worker_database, monkeypatch)
+    claimed = [claim for claim in claims if claim is not None]
 
-        # Completed recovery leaves no work available to a new worker.
-        assert await claim_operation() is None
-        async with session_factory() as session:
-            # Recovery must leave no unfinished queue entries.
-            unfinished = await session.scalar(select(Operation).where(col(Operation.finished_at).is_(None)))
-            assert unfinished is None
-    finally:
-        # Dispose database connections before the fixture removes the database.
-        await database_session.dispose_engine()
+    # Assert
+    assert len(claimed) == 1
+    assert claimed[0].status == OperationStatus.active
+    assert claimed[0].lease_expires_at is not None
+    async with worker_database() as session:
+        result = await session.scalars(select(Operation).where(col(Operation.lease_expires_at).is_not(None)))
+        [active] = result.all()
+        assert active.id == claimed[0].id
+        assert active.status == OperationStatus.active
+
+    # A live claim must not be handed to another worker.
+    assert await claim_operation() is None
+
+    # Releasing work remains safe with multiple unfinished rows for the same target.
+    async with worker_database() as session:
+        assert await operations.release(session, claimed[0]) is True
+        released = await session.get(Operation, claimed[0].id, populate_existing=True)
+        assert released is not None
+        assert released.status == OperationStatus.scheduled
+        assert released.lease_expires_at is None
+        assert released.finished_at is None
+        await session.commit()
+
+    # Complete released work and verify persisted state reflects the guarded update.
+    resumed = await claim_operation()
+    assert resumed is not None
+    assert resumed.id == claimed[0].id
+    async with worker_database() as session:
+        assert await operations.complete(session, resumed) is True
+        completed = await session.get(Operation, resumed.id, populate_existing=True)
+        assert completed is not None
+        assert completed.status == OperationStatus.completed
+        assert completed.lease_expires_at is None
+        assert completed.finished_at is not None
+        await session.commit()
+
+    # Fail the remaining duplicate and verify the queue has no unfinished work.
+    remaining = await claim_operation()
+    assert remaining is not None
+    assert {completed.id, remaining.id} == {first.id, duplicate.id}
+    async with worker_database() as session:
+        assert await operations.fail(session, remaining, "worker failed") is True
+        failed = await session.get(Operation, remaining.id, populate_existing=True)
+        assert failed is not None
+        assert failed.status == OperationStatus.failed
+        assert failed.failed == "worker failed"
+        assert failed.lease_expires_at is None
+        assert failed.finished_at is not None
+        await session.commit()
+
+    # Completed recovery leaves no work available to a new worker.
+    assert await claim_operation() is None
+    async with worker_database() as session:
+        unfinished = await session.scalar(select(Operation).where(col(Operation.finished_at).is_(None)))
+        assert unfinished is None
