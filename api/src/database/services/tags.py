@@ -48,9 +48,11 @@ async def save(
     # Scope both name uniqueness and identity to the authorized Organization.
     await organizations.lock_active_access(session, user_id, organization_id, OrganizationRoles.maintain)
     existing = await fetch(session, organization_id)
-    tag = next((item for item in existing if item.id == tag_id), None)
-    if tag_id is not None and tag is None:
-        raise HTTPException(status_code=404, detail="Tag not found")
+    tag = None
+    if tag_id is not None:
+        tag = next((item for item in existing if item.id == tag_id), None)
+        if tag is None:
+            raise HTTPException(status_code=404, detail="Tag not found")
 
     # Reject case-insensitive duplicates, including Unicode names.
     if any(item.id != tag_id and item.name.casefold() == payload.name.casefold() for item in existing):
@@ -62,7 +64,7 @@ async def save(
             organization_id=organization_id,
             name=payload.name,
             icon=payload.icon,
-            position=max((item.position for item in existing), default=-1) + 1,
+            position=existing[-1].position + 1 if existing else 0,
         )
         session.add(tag)
     else:
@@ -148,7 +150,7 @@ async def assign(session: AsyncSession, organization_id: UUID, user_id: UUID, so
         )
 
         # Every requested identifier must resolve within this Organization.
-        if set(result.all()) != unique_ids:
+        if set(result) != unique_ids:
             raise HTTPException(status_code=404, detail="Tag not found")
 
     # Replace the set atomically in the caller's transaction.

@@ -161,7 +161,7 @@ async def authsolutionmaintainer(solution_id: UUID, user: CurrentUser, session: 
 
     """
     # Resolve maintenance access without loading Solution secrets.
-    return await solutions.access(session, solution_id, user.id, lock=False)
+    return await solutions.access(session, solution_id, user.id, mode="inspect")
 
 
 SolutionMaintainer = Annotated[Solution, Depends(authsolutionmaintainer)]

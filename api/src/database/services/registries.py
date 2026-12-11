@@ -28,6 +28,12 @@ async def lock(session: AsyncSession, organization_id: UUID) -> None:
         raise HTTPException(status_code=409, detail="Organization is not available")
 
 
+async def _lock_maintainer(session: AsyncSession, organization_id: UUID, user_id: UUID) -> None:
+    """Revalidate maintenance access under the Organization lock."""
+    await lock(session, organization_id)
+    await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
+
+
 async def fetch(session: AsyncSession, organization_id: UUID) -> Sequence[RegistryConnection]:
     """List organization-owned connection identities without loading credentials.
 
@@ -53,8 +59,7 @@ async def create(session: AsyncSession, organization_id: UUID, credential: Secre
 
     """
     # Revalidate access after the external lookup and serialize creation with secret synchronization.
-    await lock(session, organization_id)
-    await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
+    await _lock_maintainer(session, organization_id, user_id)
 
     # Store new credentials within the authorized Organization.
     connection = RegistryConnection(organization_id=organization_id, username=username, credential=credential.get_secret_value())
@@ -73,8 +78,7 @@ async def delete(session: AsyncSession, organization_id: UUID, connection_id: UU
 
     """
     # Refresh maintenance access under the Organization lock after route authorization.
-    await lock(session, organization_id)
-    await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
+    await _lock_maintainer(session, organization_id, user_id)
 
     # Resolve the tenant-owned identity without decrypting credentials.
     connection = await session.scalar(

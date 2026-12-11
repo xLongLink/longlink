@@ -1,4 +1,5 @@
 from uuid import UUID
+from typing import Literal
 from fastapi import HTTPException
 from datetime import UTC, datetime
 from sqlmodel import col
@@ -63,7 +64,7 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
     result = await session.scalars(statement)
 
     # Count matches before pagination using the same visibility and search filters.
-    count_result = await session.execute(select(func.count()).select_from(query.subquery()))
+    count_result = await session.execute(query.with_only_columns(func.count(), maintain_column_froms=True))
     return result.all(), count_result.scalar_one()
 
 
@@ -96,7 +97,7 @@ async def create(
 
     # Serialize solution creation through the locked Organization to enforce its limit.
     max_solutions = MAX_SOLUTIONS if organization.stripe_payment_method_id is not None else FREE_MAX_SOLUTIONS
-    solution_limit_result = await session.execute(
+    limit_solution_id = await session.scalar(
         select(col(Solution.id))
         .where(col(Solution.organization_id) == organization_id, col(Solution.deleted_at).is_(None))
         .offset(max_solutions - 1)
@@ -104,7 +105,7 @@ async def create(
     )
 
     # Reject creation before allocating a Solution or release snapshot.
-    if solution_limit_result.scalar_one_or_none() is not None:
+    if limit_solution_id is not None:
         raise HTTPException(status_code=409, detail=f"Organization Solution limit reached ({max_solutions}).")
 
     # Persist the Solution with its UUID identity independently of its display name.
@@ -135,7 +136,13 @@ async def create(
     return solution
 
 
-async def access(session: AsyncSession, solution_id: UUID, user_id: UUID, *, lock: bool = True, include_deleted: bool = False) -> Solution:
+async def access(
+    session: AsyncSession,
+    solution_id: UUID,
+    user_id: UUID,
+    *,
+    mode: Literal["inspect", "mutate", "delete"] = "mutate",
+) -> Solution:
     """Revalidate maintenance access, including tombstones only for deletion retries.
 
     Returns:
@@ -146,7 +153,7 @@ async def access(session: AsyncSession, solution_id: UUID, user_id: UUID, *, loc
 
     """
     # SQLite needs a write reservation because SELECT FOR UPDATE is a no-op there.
-    if lock and session.get_bind().dialect.name == "sqlite":
+    if mode != "inspect" and session.get_bind().dialect.name == "sqlite":
         await session.execute(update(Solution).where(col(Solution.id) == solution_id).values(updated_at=col(Solution.updated_at)))
 
     # Serialize commands and permission changes before recording a deployment.
@@ -164,9 +171,9 @@ async def access(session: AsyncSession, solution_id: UUID, user_id: UUID, *, loc
         # Refresh any identity-map state before a command takes its lock.
         .execution_options(populate_existing=True)
     )
-    if not include_deleted:
+    if mode != "delete":
         statement = statement.where(col(Solution.deleted_at).is_(None))
-    if lock:
+    if mode != "inspect":
         statement = statement.with_for_update(of=(Solution, UserOrganization))
     result = await session.execute(statement)
     row = result.one_or_none()
@@ -238,7 +245,7 @@ async def deploy(
 async def delete(session: AsyncSession, solution_id: UUID, user_id: UUID) -> None:
     """Authorize, tombstone, and queue cleanup for one LongLink Solution."""
     # Revalidate current maintenance access while allowing unfinished deletion to resume.
-    solution = await access(session, solution_id, user_id, include_deleted=True)
+    solution = await access(session, solution_id, user_id, mode="delete")
 
     # Record the tombstone and schedule external cleanup in one transaction.
     if solution.deleted_at is None:
