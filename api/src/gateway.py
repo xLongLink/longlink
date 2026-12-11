@@ -31,6 +31,7 @@ from fastmcp.utilities.versions import VersionSpec
 from fastmcp.server.dependencies import get_http_request
 
 logger = logging.getLogger(__name__)
+MAX_BEARER_TOKEN_LENGTH = 128
 
 
 class Authentication:
@@ -46,7 +47,11 @@ class Authentication:
         authorization = request.headers.get("authorization", "")
         scheme, _, credential = authorization.partition(" ")
         async with session_scope() as session:
-            principal = await mcp.authenticate(session, credential) if scheme.lower() == "bearer" and 0 < len(credential) <= 128 else None
+            principal = (
+                await mcp.authenticate(session, credential)
+                if scheme.lower() == "bearer" and 0 < len(credential) <= MAX_BEARER_TOKEN_LENGTH
+                else None
+            )
         if principal is None:
             challenge = f'Bearer resource_metadata="{env.PUBLIC_URL}/.well-known/oauth-protected-resource/api/v1/mcp", scope="mcp"'
             if authorization:

@@ -9,7 +9,7 @@ from src.database.models.tags import OrganizationTag
 router = APIRouter()
 
 
-@router.get("/organizations/{organization_id}/tags", response_model=list[OrganizationTagResponse])
+@router.get("/tags", response_model=list[OrganizationTagResponse])
 async def get_tags(session: auth.Session, membership: auth.OrganizationMember) -> Sequence[OrganizationTag]:
     """List categories visible to every Organization member.
 
@@ -20,7 +20,7 @@ async def get_tags(session: auth.Session, membership: auth.OrganizationMember) -
     return await tags.fetch(session, membership.organization_id)
 
 
-@router.post("/organizations/{organization_id}/tags", response_model=OrganizationTagResponse, status_code=201)
+@router.post("/tags", response_model=OrganizationTagResponse, status_code=201)
 async def create_tag(session: auth.Session, payload: OrganizationTagWrite, membership: auth.OrganizationMaintainer) -> OrganizationTag:
     """Create a shared category without deploying any Solutions.
 
@@ -33,7 +33,7 @@ async def create_tag(session: auth.Session, payload: OrganizationTagWrite, membe
     return tag
 
 
-@router.patch("/organizations/{organization_id}/tags/{tag_id}", response_model=OrganizationTagResponse)
+@router.patch("/tags/{tag_id}", response_model=OrganizationTagResponse)
 async def update_tag(
     session: auth.Session,
     tag_id: UUID,
@@ -51,21 +51,21 @@ async def update_tag(
     return tag
 
 
-@router.delete("/organizations/{organization_id}/tags/{tag_id}", status_code=204)
+@router.delete("/tags/{tag_id}", status_code=204)
 async def delete_tag(session: auth.Session, tag_id: UUID, membership: auth.OrganizationMaintainer) -> None:
     """Remove only the category and its assignments."""
     await tags.remove(session, membership.organization_id, membership.user_id, tag_id)
     await session.commit()
 
 
-@router.post("/organizations/{organization_id}/tags/{tag_id}/move", status_code=204)
+@router.post("/tags/{tag_id}/move", status_code=204)
 async def move_tag(session: auth.Session, tag_id: UUID, payload: OrganizationTagMove, membership: auth.OrganizationMaintainer) -> None:
     """Persist a one-place tab move without changing its contents."""
     await tags.move(session, membership.organization_id, membership.user_id, tag_id, payload.direction)
     await session.commit()
 
 
-@router.patch("/organizations/{organization_id}/solutions/{solution_id}/tags", status_code=204)
+@router.patch("/solutions/{solution_id}/tags", status_code=204)
 async def assign_tags(
     session: auth.Session,
     solution_id: UUID,

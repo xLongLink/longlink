@@ -8,6 +8,11 @@ from src.models.metadata import LongLinkMetadata
 from src.models.statuses import Status
 from src.models.resources import OrganizationIdentity, OrganizationSolutionSummary
 
+MAX_ENVIRONMENT_VARIABLES = 100
+MAX_ENVIRONMENT_NAME_LENGTH = 253
+MAX_ENVIRONMENT_VALUE_LENGTH = 32768
+MAX_ENVIRONMENT_BYTES = 512 * 1024
+
 
 def validate_environment_variables(envs: dict[str, str]) -> dict[str, str]:
     """Validate solution environment names, ownership, and bounded value sizes.
@@ -21,13 +26,13 @@ def validate_environment_variables(envs: dict[str, str]) -> dict[str, str]:
 
     """
     # Limit the number of environment values accepted per solution.
-    if len(envs) > 100:
+    if len(envs) > MAX_ENVIRONMENT_VARIABLES:
         msg = "Solution environment contains too many variables"
         raise ValueError(msg)
 
     # Validate each environment name and value independently.
     for name, value in envs.items():
-        if len(name) > 253:
+        if len(name) > MAX_ENVIRONMENT_NAME_LENGTH:
             msg = f"Environment variable '{name}' is too long"
             raise ValueError(msg)
 
@@ -42,12 +47,12 @@ def validate_environment_variables(envs: dict[str, str]) -> dict[str, str]:
             raise ValueError(msg)
 
         # Bound environment values to avoid oversized runtime secrets.
-        if len(value) > 32768:
+        if len(value) > MAX_ENVIRONMENT_VALUE_LENGTH:
             msg = f"Environment variable '{name}' value is too long"
             raise ValueError(msg)
 
     # Leave room for base64 expansion and Kubernetes Secret metadata.
-    if sum(len(name.encode("utf-8")) + len(value.encode("utf-8")) for name, value in envs.items()) > 512 * 1024:
+    if sum(len(name.encode("utf-8")) + len(value.encode("utf-8")) for name, value in envs.items()) > MAX_ENVIRONMENT_BYTES:
         msg = "Solution environment is too large"
         raise ValueError(msg)
 

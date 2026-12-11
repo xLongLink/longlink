@@ -7,6 +7,14 @@ from longlink.cli import errors
 from collections.abc import Sequence
 from longlink.constants import ROOT
 
+MIN_PREFIX_LENGTH = 3
+MIN_PHRASE_WORDS = 2
+MIN_FUZZY_QUERY_LENGTH = 4
+PREFIX_MATCH_WEIGHT = 70
+MIN_FUZZY_SIMILARITY = 80
+MIN_SEARCH_RELEVANCE = 15
+MIN_PATTERN_RELEVANCE = 70
+
 
 class Property(BaseModel):
     """A supported View component property."""
@@ -154,8 +162,8 @@ def _term_weight(term: str, words: Sequence[str], prose: set[str]) -> int:
     """
     if term in words:
         return 100
-    if len(term) >= 3 and any(word.startswith(term) for word in words):
-        return 70
+    if len(term) >= MIN_PREFIX_LENGTH and any(word.startswith(term) for word in words):
+        return PREFIX_MATCH_WEIGHT
     if term in prose:
         return 20
     return 0
@@ -180,7 +188,7 @@ def score(query: str, name: str, keywords: list[str], description: str) -> float
         return 900
 
     # Prefer full multiword phrases to individual term matches.
-    if any(len(phrase.split()) >= 2 and f" {phrase} " in f" {query} " for phrase in [*names, *phrases]):
+    if any(len(phrase.split()) >= MIN_PHRASE_WORDS and f" {phrase} " in f" {query} " for phrase in [*names, *phrases]):
         return 600
 
     # Reward multi-word coverage without letting incidental prose outrank intent.
@@ -191,13 +199,13 @@ def score(query: str, name: str, keywords: list[str], description: str) -> float
 
     # Reward queries whose every term matches a name or keyword.
     relevance = sum(weights) / len(terms)
-    if all(weight >= 70 for weight in weights):
+    if all(weight >= PREFIX_MATCH_WEIGHT for weight in weights):
         relevance += 200
 
     # Keep fuzzy fallback below explicit matches and out of sentence/prose matching.
-    if len(terms) == 1 and len(query) >= 4:
+    if len(terms) == 1 and len(query) >= MIN_FUZZY_QUERY_LENGTH:
         similarity = max((fuzz.ratio(query, word) for word in words), default=0)
-        if similarity >= 80:
+        if similarity >= MIN_FUZZY_SIMILARITY:
             relevance = max(relevance, similarity / 2)
     return relevance
 
@@ -240,7 +248,7 @@ def search(query: str, components: Sequence[Component]) -> list[Component]:
         keywords = [*component.keywords, *(member.name.split("(")[0] for member in component.members)]
         description = " ".join([component.introduction, component.guidance, *(member.description for member in component.members)])
         relevance = score(query, component.name, keywords, description)
-        if relevance >= 15:
+        if relevance >= MIN_SEARCH_RELEVANCE:
             ranked.append((relevance, component))
 
     # Resolve equal relevance deterministically before limiting suggestions.
@@ -379,7 +387,7 @@ def build_command(query: str, /) -> None:
         key=operator.itemgetter(0),
         default=None,
     )
-    pattern = best[1] if best is not None and best[0] >= 70 else None
+    pattern = best[1] if best is not None and best[0] >= MIN_PATTERN_RELEVANCE else None
     print(f'Build guidance for "{query}"')
 
     # Use only verified pattern references; unknown ideas get search results, not invented guidance.

@@ -31,9 +31,6 @@ select = ["ALL"]
 ignore = [
     # Intentional: no per-file copyright notices or module/package docstrings.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
-    "fast-api-redundant-response-model",
-    # Prefer readable literals.
-    "magic-value-comparison",
 ]
 
 [tool.ruff.lint.per-file-ignores]

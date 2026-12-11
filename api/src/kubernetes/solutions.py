@@ -12,6 +12,7 @@ from importlib.resources import files
 from kr8s.asyncio.objects import Job, Pod, Secret, APIObject, Namespace, new_class
 
 SOLUTION_ID_LABEL = "longlink.io/solution-id"
+SOLUTION_CPU_REQUEST_MILLICORES = 100
 KnativeServiceResource = new_class("Service", "serving.knative.dev/v1", asyncio=True, plural="services")
 
 
@@ -188,7 +189,7 @@ async def apply(
 
     """
     # Render workload resources before the first cluster mutation.
-    if cpu_millicores < 100:
+    if cpu_millicores < SOLUTION_CPU_REQUEST_MILLICORES:
         msg = "Application CPU limit cannot be lower than its request"
         raise ValueError(msg)
     compute_namespace = namespace.compute(organization_id)

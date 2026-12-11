@@ -4,6 +4,7 @@ import shutil
 import asyncio
 import secrets
 import pytest_asyncio
+from http import HTTPStatus
 from main import app
 from uuid import UUID, uuid4
 from httpx2 import Cookies, Response, AsyncClient, ASGITransport
@@ -17,6 +18,7 @@ from sqlalchemy import create_engine
 from kr8s.asyncio import Api
 from src.database import session
 from src.utils.s3 import Credentials
+from unittest.mock import AsyncMock
 from src.kubernetes import storage, organizations
 from src.kubernetes import databases as database_resources
 from collections.abc import AsyncIterator, AsyncGenerator
@@ -234,7 +236,7 @@ def untrusted_origin_headers(client: AsyncClient, origin: str | None) -> dict[st
 
 def assert_origin_rejected(response: Response) -> None:
     """Assert one response was rejected by CSRF protection before mutation."""
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Origin required"}
 
 
@@ -319,22 +321,17 @@ def compute_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture
-def captured_mail(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str, str, str | None]]:
+def captured_mail(monkeypatch: pytest.MonkeyPatch) -> AsyncMock:
     """Capture outbound email without sending it through SMTP.
 
     Returns:
-        The mutable list collecting recipient, subject, text, and optional HTML for each delivery.
+        The mock recording awaited mail deliveries and their arguments.
 
     """
     # Replace the mail transport at its external-system boundary.
-    messages: list[tuple[str, str, str, str | None]] = []
-
-    async def capture(recipient: str, subject: str, text: str, html: str | None = None) -> None:
-        """Record one attempted email delivery."""
-        messages.append((recipient, subject, text, html))
-
-    monkeypatch.setattr(mail, "send_mail", capture)
-    return messages
+    delivery = AsyncMock(spec=mail.send_mail, return_value=None)
+    monkeypatch.setattr(mail, "send_mail", delivery)
+    return delivery
 
 
 @pytest.fixture(scope="session")

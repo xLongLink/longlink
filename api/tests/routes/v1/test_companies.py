@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from httpx2 import AsyncClient
 from longlink import CompanyDB
 from src.database.session import session_scope
@@ -17,14 +18,14 @@ async def test_company_logo_serves_stored_webp_from_public_profile(client: Async
 
     # Act
     profile = await client.get("/api/v1/companies/123")
-    assert profile.status_code == 200
+    assert profile.status_code == HTTPStatus.OK
     payload = profile.json()
     response = await client.get(payload["logo"])
 
     # Assert
     assert payload["slug"] == "company-123"
     assert payload["logo"] == "/api/v1/companies/company-123/logo"
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.content == image
     assert response.headers["content-type"] == "image/webp"
     assert response.headers["x-content-type-options"] == "nosniff"
@@ -43,5 +44,5 @@ async def test_company_logo_returns_not_found_for_absent_images(client: AsyncCli
     response = await client.get(f"/api/v1/companies/{slug}/logo")
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.json() == {"detail": "Company logo not found"}

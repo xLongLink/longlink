@@ -3,6 +3,9 @@ from typing import Literal
 from datetime import datetime
 from pydantic import Field, HttpUrl, BaseModel, field_validator, model_validator
 
+MAX_REDIRECT_URI_LENGTH = 2048
+ASCII_CONTROL_CHARACTER_LIMIT = 32
+
 
 class ClientMetadata(BaseModel):
     """Describe public clients with fixed safe callbacks."""
@@ -32,8 +35,8 @@ class ClientMetadata(BaseModel):
                 msg = "Callbacks must use HTTPS (or loopback HTTP) without credentials or fragments"
                 raise ValueError(msg)
             if (
-                len(value) > 2048
-                or any(character.isspace() or ord(character) < 32 for character in value)
+                len(value) > MAX_REDIRECT_URI_LENGTH
+                or any(character.isspace() or ord(character) < ASCII_CONTROL_CHARACTER_LIMIT for character in value)
                 or "\\" in value
                 or any(part is not None for part in (parsed.username, parsed.password, parsed.fragment))
             ):
@@ -85,7 +88,7 @@ class AuthorizationRequest(BaseModel):
     scope: Literal["mcp"] = "mcp"
     resource: str = Field(max_length=2048)
     client_id: UUID
-    redirect_uri: str = Field(max_length=2048)
+    redirect_uri: str = Field(max_length=MAX_REDIRECT_URI_LENGTH)
     response_type: Literal["code"]
     code_challenge: str = Field(pattern=r"^[A-Za-z0-9_-]{43}$")
     code_challenge_method: Literal["S256"]
@@ -142,7 +145,7 @@ class TokenExchange(BaseModel):
     resource: str = Field(max_length=2048)
     client_id: UUID
     grant_type: str = Field(max_length=64)
-    redirect_uri: str = Field(max_length=2048)
+    redirect_uri: str = Field(max_length=MAX_REDIRECT_URI_LENGTH)
     code_verifier: str = Field(pattern=r"^[A-Za-z0-9._~-]{43,128}$")
 
     @model_validator(mode="before")

@@ -1,6 +1,7 @@
 import pytest
 import asyncio
 import pytest_asyncio
+from http import HTTPStatus
 from main import app
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient, ASGITransport
@@ -67,7 +68,7 @@ async def test_list_apps_returns_requested_page_for_admin(
     paged_response = await clients[0].get("/api/v1/solutions?page=2&page_size=1")
 
     # Assert
-    assert paged_response.status_code == 200
+    assert paged_response.status_code == HTTPStatus.OK
     payload = paged_response.json()
     assert [item["id"] for item in payload["items"]] == [str(solution.id)]
     assert payload["total"] == 2
@@ -83,13 +84,13 @@ async def test_list_solutions_omits_deleted_solutions_from_items_and_total(
     active_solution = await create_solution(organization, name="active")
     deleted_solution = await create_solution(organization, name="deleted")
     delete_response = await clients[0].delete(f"/api/v1/solutions/{deleted_solution.id}")
-    assert delete_response.status_code == 204
+    assert delete_response.status_code == HTTPStatus.NO_CONTENT
 
     # Act
     response = await clients[0].get("/api/v1/solutions")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     payload = response.json()
     assert [item["id"] for item in payload["items"]] == [str(active_solution.id)]
     assert payload["total"] == 1
@@ -125,7 +126,7 @@ async def test_create_app_persists_desired_state_and_queues_reconciliation(
     )
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
 
     async with session_scope() as session:
         persisted = await session.scalar(
@@ -181,8 +182,8 @@ async def test_create_app_enforces_the_per_organization_limit(
     usage = await clients[0].get(f"/api/v1/organizations/{organization.id}/usage")
 
     # Assert
-    assert [response.status_code for response in responses] == [204] * limit + [409]
-    assert usage.status_code == 200
+    assert [response.status_code for response in responses] == [HTTPStatus.NO_CONTENT] * limit + [HTTPStatus.CONFLICT]
+    assert usage.status_code == HTTPStatus.OK
     assert usage.json()["max_solutions"] == limit
     assert usage.json()["solutions"] == limit
     async with session_scope() as session:
@@ -277,7 +278,7 @@ async def test_create_app_checks_organization_access_before_validating_payload(
     response = await clients[1].post(f"/api/v1/organizations/{organization_id}/solutions", json={"name": "dashboard"})
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Access required"}
 
 
@@ -311,7 +312,7 @@ async def test_create_app_rejects_non_member_without_creating_state(
     )
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Access required"}
     async with session_scope() as session:
         assert await session.scalar(select(Solution).where(col(Solution.organization_id) == organization.id)) is None
@@ -337,7 +338,7 @@ async def test_create_solution_accepts_duplicate_name_with_separate_lifecycle_wo
     )
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         result = await session.scalars(select(Solution).where(col(Solution.organization_id) == organization.id))
         solutions = result.all()
@@ -425,8 +426,8 @@ async def test_solution_responses_do_not_expose_environment_secrets(
 
     # Assert
     # Response models must omit both the secret field and its raw value.
-    assert list_response.status_code == 200
-    assert organization_response.status_code == 200
+    assert list_response.status_code == HTTPStatus.OK
+    assert organization_response.status_code == HTTPStatus.OK
     list_solutions = list_response.json()["items"]
     organization_solutions = organization_response.json()
     assert list_solutions[0]["banner"] == banner
@@ -443,7 +444,7 @@ async def test_solution_responses_do_not_expose_environment_secrets(
     check_response = await clients[0].get(f"/api/v1/solutions/{solution_id}/update")
 
     # Assert
-    assert check_response.status_code == 200
+    assert check_response.status_code == HTTPStatus.OK
     check_payload = check_response.json()
     assert check_payload["current_image"] == check_payload["metadata"]["image"] == "ghcr.io/longlink/dashboard@sha256:first"
     assert {"source", "image", "available"}.isdisjoint(check_payload)
@@ -467,15 +468,17 @@ async def test_public_solution_visibility_preserves_secret_redaction(
 
     # Act and Assert
     # Public responses retain redaction, while publication requires maintenance authority.
-    assert (await client.get(f"/api/v1/public/solutions/{solution_id}")).status_code == 404
+    assert (await client.get(f"/api/v1/public/solutions/{solution_id}")).status_code == HTTPStatus.NOT_FOUND
     assert (await client.get("/api/v1/public/solutions")).json() == {"items": [], "total": 0}
-    assert (await client.patch(f"/api/v1/solutions/{solution_id}/visibility", json={"public": True})).status_code == 401
-    assert (await clients[2].patch(f"/api/v1/solutions/{solution_id}/visibility", json={"public": True})).status_code == 403
+    assert (await client.patch(f"/api/v1/solutions/{solution_id}/visibility", json={"public": True})).status_code == HTTPStatus.UNAUTHORIZED
+    assert (
+        await clients[2].patch(f"/api/v1/solutions/{solution_id}/visibility", json={"public": True})
+    ).status_code == HTTPStatus.FORBIDDEN
     published = await clients[0].patch(f"/api/v1/solutions/{solution_id}/visibility", json={"public": True})
-    assert published.status_code == 200
+    assert published.status_code == HTTPStatus.OK
     assert published.json() == {"public": True}
     public_response = await client.get(f"/api/v1/public/solutions/{solution_id}")
-    assert public_response.status_code == 200
+    assert public_response.status_code == HTTPStatus.OK
     assert public_response.json()["public"] is True
     assert public_response.json()["banner"] == banner
     assert {"secrets", "envs", "image_desired", "desired_revision_id", "deployed_revision_id"}.isdisjoint(public_response.json())
@@ -486,9 +489,9 @@ async def test_public_solution_visibility_preserves_secret_redaction(
     assert page["items"][0]["banner"] == banner
     assert page["total"] == 1
     unpublished = await clients[0].patch(f"/api/v1/solutions/{solution_id}/visibility", json={"public": False})
-    assert unpublished.status_code == 200
+    assert unpublished.status_code == HTTPStatus.OK
     assert unpublished.json() == {"public": False}
-    assert (await client.get(f"/api/v1/public/solutions/{solution_id}")).status_code == 404
+    assert (await client.get(f"/api/v1/public/solutions/{solution_id}")).status_code == HTTPStatus.NOT_FOUND
     assert (await client.get("/api/v1/public/solutions")).json() == {"items": [], "total": 0}
 
 
@@ -503,7 +506,7 @@ async def test_public_solutions_hide_deleted_targets(client: AsyncClient, users:
         assert published is not None
         published.public = True
         await session.commit()
-    assert (await client.get(f"/api/v1/public/solutions/{solution.id}")).status_code == 200
+    assert (await client.get(f"/api/v1/public/solutions/{solution.id}")).status_code == HTTPStatus.OK
 
     # Tombstone the parent independently so its visibility predicate is exercised before child cleanup.
     async with session_scope() as session:
@@ -521,9 +524,9 @@ async def test_public_solutions_hide_deleted_targets(client: AsyncClient, users:
     missing = await client.get(f"/api/v1/public/solutions/{uuid4()}")
 
     # Assert
-    assert detail.status_code == missing.status_code == 404
+    assert detail.status_code == missing.status_code == HTTPStatus.NOT_FOUND
     assert detail.json() == missing.json() == {"detail": "Solution not found"}
-    assert page.status_code == 200
+    assert page.status_code == HTTPStatus.OK
     assert page.json() == {"items": [], "total": 0}
 
 
@@ -559,7 +562,7 @@ async def test_create_app_returns_403_for_regular_member(
     )
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Permission required"}
     async with session_scope() as session:
         assert await session.scalar(select(Solution).where(col(Solution.organization_id) == organization.id)) is None
@@ -585,7 +588,7 @@ async def test_create_app_allows_maintainer(
     )
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
 
     # Verify committed creation and deployment work belong to the authenticated maintainer.
     async with session_scope() as session:
@@ -652,7 +655,7 @@ async def test_get_app_logs_returns_pod_logs(
     response = await clients[client_index].get(f"/api/v1/solutions/{app.id}/logs")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == ["line 1", "line 2"]
     assert captured["logs"] == app.id
     assert captured["organization"] == organization.id
@@ -698,7 +701,7 @@ async def test_app_logs_reject_non_maintainers_before_constructing_kubernetes(
     response = await clients[1].get(f"/api/v1/solutions/{app.id}/logs")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": expected_detail}
 
 
@@ -748,7 +751,7 @@ async def test_app_logs_return_unavailable_when_backend_fails(
     response = await clients[0].get(f"/api/v1/solutions/{app.id}/logs")
 
     # Assert
-    assert response.status_code == 503
+    assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     assert response.json() == {"detail": "Solution logs unavailable"}
     assert "cluster credential unavailable" not in response.text
 
@@ -763,7 +766,7 @@ async def test_solution_logs_reject_deleted_solution_before_constructing_kuberne
     organization = await create_organization(users[0])
     solution = await create_solution(organization)
     delete_response = await clients[0].delete(f"/api/v1/solutions/{solution.id}")
-    assert delete_response.status_code == 204
+    assert delete_response.status_code == HTTPStatus.NO_CONTENT
 
     async def unexpected_kubernetes(*_args: object) -> object:
         """Fail if a deleted Solution reaches the cluster boundary.
@@ -781,7 +784,7 @@ async def test_solution_logs_reject_deleted_solution_before_constructing_kuberne
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/logs")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Access required"}
 
 
@@ -799,7 +802,7 @@ async def test_delete_solution_soft_deletes_and_queues_reconciliation(
     response = await clients[0].delete(f"/api/v1/solutions/{app.id}")
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         deleted_solution = await session.get(Solution, app.id)
         operation = await session.scalar(
@@ -830,7 +833,7 @@ async def test_delete_solution_rejects_write_member_without_mutating_solution(
     response = await clients[1].delete(f"/api/v1/solutions/{app.id}")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Permission required"}
     async with session_scope() as session:
         solution = await session.get(Solution, app.id)
@@ -850,7 +853,7 @@ async def test_list_solutions_rejects_anonymous_without_admin_lookup(client: Asy
     response = await client.get("/api/v1/solutions")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Not authenticated"}
 
 
@@ -870,7 +873,7 @@ async def test_create_solution_rejects_invalid_payload_without_mutating_state(
     )
 
     # Assert
-    assert response.status_code == 422
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     async with session_scope() as session:
         assert await session.scalar(select(Solution).where(col(Solution.organization_id) == organization.id)) is None
     await assert_no_new_operations(previous_operations)
@@ -904,7 +907,7 @@ async def test_create_solution_accepts_long_display_name(
     )
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         solution = await session.scalar(select(Solution).where(col(Solution.organization_id) == organization.id))
         assert solution is not None
@@ -922,7 +925,7 @@ async def test_solution_plugin_export_is_not_available(client: AsyncClient) -> N
     response = await client.get(f"/api/v1/solutions/{UUID(int=1)}/plugin")
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
 
 
 async def test_update_rejects_stale_revision(
@@ -952,7 +955,7 @@ async def test_update_rejects_stale_revision(
     stale_response = await clients[0].post(url, json={"expected_revision_id": str(uuid4())})
 
     # Assert
-    assert stale_response.status_code == 409
+    assert stale_response.status_code == HTTPStatus.CONFLICT
 
 
 async def test_update_rejects_solution_without_desired_revision(
@@ -988,9 +991,9 @@ async def test_update_rejects_solution_without_desired_revision(
     post_response = await clients[0].post(url, json={})
 
     # Assert
-    assert get_response.status_code == 409
+    assert get_response.status_code == HTTPStatus.CONFLICT
     assert get_response.json() == {"detail": "Solution has no desired revision"}
-    assert post_response.status_code == 409
+    assert post_response.status_code == HTTPStatus.CONFLICT
     assert post_response.json() == {"detail": "Solution has no desired revision"}
 
 
@@ -1021,7 +1024,7 @@ async def test_update_allows_unchanged_deployments(
 
     # Verify the first update saves the resolved digest while preserving environment values.
     initial_response = await clients[0].post(url, json={})
-    assert initial_response.status_code == 204
+    assert initial_response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         current = await session.get(Solution, solution.id)
         assert current is not None
@@ -1035,8 +1038,8 @@ async def test_update_allows_unchanged_deployments(
     repeat_response = await clients[0].post(url, json={})
 
     # Assert
-    assert unchanged_response.status_code == 204
-    assert repeat_response.status_code == 204
+    assert unchanged_response.status_code == HTTPStatus.NO_CONTENT
+    assert repeat_response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         assert await session.scalar(select(func.count()).select_from(Revision).where(col(Revision.solution_id) == solution.id)) == 4
 
@@ -1065,7 +1068,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
         return resolved
 
     monkeypatch.setattr(images, "required_metadata", metadata)
-    assert (await clients[0].post(url, json={})).status_code == 204
+    assert (await clients[0].post(url, json={})).status_code == HTTPStatus.NO_CONTENT
 
     # Snapshot the committed release and queued work before any rejected update.
     async with session_scope() as session:
@@ -1096,7 +1099,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
         response = await clients[0].post(url, json={"envs": envs} if envs else {})
 
         # Assert
-        assert response.status_code == 422
+        assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
         if not envs:
             assert "NEW" in response.text
         assert "private-value" not in response.text
@@ -1113,7 +1116,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
     response = await clients[0].post(url, json={"envs": {"NEW": "new-value", "DROP": None}})
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
@@ -1236,7 +1239,7 @@ async def test_update_check_allows_maintainer_without_registry_oracle(
         response = await asyncio.wait_for(clients[1].get(url), timeout=2)
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json()["configured_envs"] == []
 
 
@@ -1281,7 +1284,7 @@ async def test_release_inspection_revalidates_concurrent_desired_changes(
     monkeypatch.setattr(images, "required_metadata", inspect)
     url = f"/api/v1/solutions/{solution.id}/update"
     response = await clients[0].request(method, url, json={})
-    assert response.status_code == 409
+    assert response.status_code == HTTPStatus.CONFLICT
     async with session_scope() as session:
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
@@ -1337,7 +1340,7 @@ async def test_release_inspection_rejects_demotion_during_metadata_wait(
     )
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Permission required"}
     async with session_scope() as session:
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
@@ -1495,7 +1498,7 @@ async def test_update_rolls_back_revision_and_pointer_after_queue_insert_failure
         event.remove(Operation, "after_insert", fail_insert)
 
     # Assert
-    assert response.status_code == 500
+    assert response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR
     assert response.json() == {"detail": "An unexpected error occurred. Please try again later."}
     assert len(inserted_targets) == 1
     assert inserted_targets[0] not in previous_revisions
@@ -1542,7 +1545,7 @@ async def test_environment_patch_validates_merged_limits(
     response = await clients[0].post(url, json={"envs": {"NEW": "secret"}})
 
     # Assert
-    assert response.status_code == 422
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     assert response.json() == {"detail": "Solution environment contains too many variables"}
     async with session_scope() as session:
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
@@ -1553,7 +1556,7 @@ async def test_environment_patch_validates_merged_limits(
     await assert_no_new_operations(previous_operations)
 
     # Verify explicit removal permits the otherwise rejected addition.
-    assert (await clients[0].post(url, json={"envs": {"NEW": "", "KEY_0": None}})).status_code == 204
+    assert (await clients[0].post(url, json={"envs": {"NEW": "", "KEY_0": None}})).status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         current = await session.get(Solution, solution.id, options=(selectinload(attr(Solution.desired_revision)),))
         assert current is not None
@@ -1571,7 +1574,7 @@ async def test_environment_patch_validates_merged_limits(
     response = await clients[0].post(f"/api/v1/solutions/{large.id}/update", json={"envs": {"NEW": "x" * 32768}})
 
     # Assert
-    assert response.status_code == 422
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     assert response.json() == {"detail": "Solution environment is too large"}
     async with session_scope() as session:
         current = await session.get(Solution, large.id, options=(selectinload(attr(Solution.desired_revision)),))
@@ -1613,8 +1616,8 @@ async def test_simultaneous_source_updates_create_only_one_revision(
     )
 
     # Assert
-    assert sorted(response.status_code for response in responses) == [204, 409]
-    winning_patch = {"LEFT": "left"} if responses[0].status_code == 204 else {"RIGHT": "right"}
+    assert sorted(response.status_code for response in responses) == [HTTPStatus.NO_CONTENT, HTTPStatus.CONFLICT]
+    winning_patch = {"LEFT": "left"} if responses[0].status_code == HTTPStatus.NO_CONTENT else {"RIGHT": "right"}
     expected_envs = {"KEEP": "private-value", **winning_patch}
 
     # Verify the successful request's complete snapshot was persisted.
@@ -1642,7 +1645,7 @@ async def test_local_registry_release_roundtrip(
         metadata = await images.required_metadata(source)
     except HTTPException as exc:
         # Only absence is expected when probing a deleted Solution.
-        if exc.status_code != 404:
+        if exc.status_code != HTTPStatus.NOT_FOUND:
             raise
         pytest.skip("Local sample registry image is unavailable")
     if metadata.permissions is None:
@@ -1654,23 +1657,23 @@ async def test_local_registry_release_roundtrip(
         f"/api/v1/organizations/{organization.id}/solutions",
         json={"name": "Local sample", "image": source, "envs": envs},
     )
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     listing = await clients[0].get(f"/api/v1/organizations/{organization.id}/solutions")
-    assert listing.status_code == 200
+    assert listing.status_code == HTTPStatus.OK
     assert listing.json()[0]["deployment_pending"]
     solution_id = UUID(listing.json()[0]["id"])
 
     # Inspect the created sample through its public update-check endpoint.
     url = f"/api/v1/solutions/{solution_id}/update"
     check = await clients[0].get(url)
-    assert check.status_code == 200
+    assert check.status_code == HTTPStatus.OK
 
     # Update checks retain the resolved immutable image without legacy availability fields.
     assert check.json()["current_image"] == check.json()["metadata"]["image"] == metadata.image
     assert {"source", "image", "available"}.isdisjoint(check.json())
     assert "integration-value" not in check.text
-    assert (await clients[0].post(url, json={})).status_code == 204
-    assert (await clients[0].post(url, json={"envs": {"EXTRA": "replacement"}})).status_code == 204
+    assert (await clients[0].post(url, json={})).status_code == HTTPStatus.NO_CONTENT
+    assert (await clients[0].post(url, json={"envs": {"EXTRA": "replacement"}})).status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         current = await session.get(Solution, solution_id)
         assert current is not None

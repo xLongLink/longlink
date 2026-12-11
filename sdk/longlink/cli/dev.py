@@ -9,7 +9,7 @@ from typing import Annotated
 from pathlib import Path
 from longlink.logger import logger
 from uvicorn.logging import DefaultFormatter
-from longlink.constants import ROOT
+from longlink.constants import ROOT, MAX_TCP_PORT
 from uvicorn.supervisors import ChangeReload
 from longlink.database.migrations import apply_migrations
 
@@ -38,7 +38,7 @@ def _bind_socket(host: str, port: int) -> socket.socket:
                 dualstack_ipv6=family == socket.AF_INET6 and socket.has_dualstack_ipv6(),
             )
         except OSError as error:
-            if error.errno != errno.EADDRINUSE or port in {0, 65535}:
+            if error.errno != errno.EADDRINUSE or port in {0, MAX_TCP_PORT}:
                 raise
             logger.info("Port %s is in use, trying port %s", port, port + 1)
             port += 1
@@ -49,7 +49,10 @@ def dev_command(
     host: str = "127.0.0.1",
     port: Annotated[
         int,
-        cyclopts.Parameter(converter=lambda _type, tokens: int(tokens[0].value), validator=cyclopts.validators.Number(gte=0, lte=65535)),
+        cyclopts.Parameter(
+            converter=lambda _type, tokens: int(tokens[0].value),
+            validator=cyclopts.validators.Number(gte=0, lte=MAX_TCP_PORT),
+        ),
     ] = 1707,
 ) -> None:
     """Run a LongLink Solution locally with auto-reload enabled.

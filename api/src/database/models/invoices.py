@@ -3,6 +3,7 @@ from typing import ClassVar
 from datetime import datetime
 from sqlmodel import Field
 from sqlalchemy import BigInteger, UniqueConstraint
+from src.models import pricing
 from src.database.models.base import PlatformModel
 
 
@@ -23,7 +24,7 @@ class Invoice(PlatformModel, table=True):
     period_end: datetime
 
     # Frozen allocation pricing version
-    pricing_version: int = Field(default=3, ge=1)
+    pricing_version: int = Field(default=pricing.BINARY_ALLOCATION_PRICING_VERSION, ge=pricing.LEGACY_USAGE_PRICING_VERSION)
 
     # Month-end organization allocation
     ram_bytes: int = Field(default=0, ge=0, sa_type=BigInteger)

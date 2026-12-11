@@ -15,7 +15,7 @@ def router(manifest: ViewManifest) -> APIRouter:
     """
     routes = APIRouter()
 
-    @routes.get("/health", response_model=dict[str, bool], include_in_schema=False)
+    @routes.get("/health", include_in_schema=False)
     async def health() -> dict[str, bool]:
         """Return process liveness without accessing runtime dependencies.
 
@@ -27,7 +27,7 @@ def router(manifest: ViewManifest) -> APIRouter:
         """
         return {"ok": True}
 
-    @routes.get("/ready", response_model=dict[str, bool], include_in_schema=False)
+    @routes.get("/ready", include_in_schema=False)
     async def ready(request: Request) -> dict[str, bool]:
         """Return readiness after verifying Solution database connectivity.
 
@@ -43,7 +43,7 @@ def router(manifest: ViewManifest) -> APIRouter:
 
         return {"ok": True}
 
-    @routes.get("/views.json", response_model=ViewManifest, response_model_exclude_none=True)
+    @routes.get("/views.json", response_model_exclude_none=True)
     async def get_views() -> ViewManifest:
         """Return the registered SDK runtime views.
 

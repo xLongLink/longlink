@@ -80,7 +80,7 @@ def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]],
 
     """
     discount = 0
-    if invoice.pricing_version == 1:
+    if invoice.pricing_version == pricing.LEGACY_USAGE_PRICING_VERSION:
         resources = (
             ("users", "Users", invoice.users, pricing.FREE_USERS, Decimal(pricing.USER_MONTHLY_PRICE)),
             ("database", "Database (MiB)", invoice.database_bytes, pricing.FREE_DATABASE_BYTES, pricing.DATABASE_MIB_MONTHLY_PRICE),
@@ -97,10 +97,10 @@ def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]],
             items.append((resource, description, quantity, unit_price, gross))
         return items, discount
 
-    if invoice.pricing_version not in {2, 3}:
+    if invoice.pricing_version not in {pricing.DECIMAL_ALLOCATION_PRICING_VERSION, pricing.BINARY_ALLOCATION_PRICING_VERSION}:
         raise HTTPException(status_code=409, detail="Invoice pricing version requires administrator review")
-    byte_unit = pricing.GB_BYTES if invoice.pricing_version == 2 else pricing.GIB_BYTES
-    unit_name = "GB" if invoice.pricing_version == 2 else "GiB"
+    byte_unit = pricing.GB_BYTES if invoice.pricing_version == pricing.DECIMAL_ALLOCATION_PRICING_VERSION else pricing.GIB_BYTES
+    unit_name = "GB" if invoice.pricing_version == pricing.DECIMAL_ALLOCATION_PRICING_VERSION else "GiB"
     cpu_amount, ram_amount, storage_amount = pricing.allocation_amounts(
         invoice.cpu_millicores,
         invoice.ram_bytes,

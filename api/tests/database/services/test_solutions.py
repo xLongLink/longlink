@@ -1,5 +1,6 @@
 import pytest
 import asyncio
+from http import HTTPStatus
 from uuid import uuid4
 from alembic import command
 from fastapi import HTTPException
@@ -209,7 +210,7 @@ async def test_revision_ownership_constraints_and_cleanup(monkeypatch: pytest.Mo
             responses = await asyncio.gather(client.post(url, json={}), client.post(url, json={}))
 
             # Competing updates must yield one winner and one revision conflict.
-            assert sorted(response.status_code for response in responses) == [204, 409]
+            assert sorted(response.status_code for response in responses) == [HTTPStatus.NO_CONTENT, HTTPStatus.CONFLICT]
             async with session_factory() as session:
                 current = await session.get(Solution, first.id)
                 assert current is not None

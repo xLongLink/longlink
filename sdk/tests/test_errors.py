@@ -1,5 +1,6 @@
 import pytest
 import logging
+from http import HTTPStatus
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from longlink.errors import install_error_handlers
@@ -33,7 +34,7 @@ def test_installed_http_handler_preserves_bodyless_status_and_headers() -> None:
         response = client.delete("/resource")
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     assert response.content == b""
     assert response.headers["x-operation-id"] == "operation-123"
 
@@ -63,7 +64,7 @@ def test_installed_http_handler_falls_back_for_blank_detail_and_preserves_header
         response = client.get("/resource")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "The request could not be completed."}
     assert response.headers["x-operation-id"] == "operation-123"
 
@@ -78,7 +79,7 @@ def test_installed_validation_handler_hides_submitted_values() -> None:
 
         quantity: int
 
-    @app.post("/orders", response_model=Payload)
+    @app.post("/orders")
     async def create_order(payload: Payload) -> Payload:
         """Return validated request data.
 
@@ -98,7 +99,7 @@ def test_installed_validation_handler_hides_submitted_values() -> None:
         response = client.post("/orders", json={"quantity": "secret-value"})
 
     # Assert
-    assert response.status_code == 422
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     assert response.json() == {"detail": "Invalid request. Please check your input and try again."}
 
 
@@ -108,7 +109,7 @@ def test_installed_handlers_preserve_a_solution_owned_http_handler() -> None:
     app = FastAPI()
 
     @app.exception_handler(HTTPException)
-    async def solution_http_handler(_request: object, error: HTTPException) -> JSONResponse:
+    def solution_http_handler(_request: object, error: HTTPException) -> JSONResponse:
         """Return the Solution-owned error envelope.
 
         Returns
@@ -139,7 +140,7 @@ def test_installed_handlers_preserve_a_solution_owned_http_handler() -> None:
         response = client.get("/orders")
 
     # Assert
-    assert response.status_code == 418
+    assert response.status_code == HTTPStatus.IM_A_TEAPOT
     assert response.json() == {"solution": "Custom response"}
 
 
@@ -166,7 +167,7 @@ def test_installed_unexpected_error_handler_keeps_exception_values_out_of_logs_a
         response = client.get("/orders")
 
     # Assert
-    assert response.status_code == 500
+    assert response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR
     assert response.json() == {"detail": "An unexpected error occurred. Please try again later."}
     assert response.headers["cache-control"] == "no-store"
     assert f"Unhandled error {error_type.__name__}" in caplog.text
@@ -181,7 +182,7 @@ def test_installed_handlers_preserve_a_solution_owned_storage_handler() -> None:
     app = FastAPI()
 
     @app.exception_handler(MissingFileError)
-    async def missing_report(_request: object, _error: MissingFileError) -> JSONResponse:
+    def missing_report(_request: object, _error: MissingFileError) -> JSONResponse:
         """Return the Solution's own missing-file contract.
 
         Returns
@@ -212,5 +213,5 @@ def test_installed_handlers_preserve_a_solution_owned_storage_handler() -> None:
         response = client.get("/report")
 
     # Assert
-    assert response.status_code == 410
+    assert response.status_code == HTTPStatus.GONE
     assert response.json() == {"detail": "Report expired"}

@@ -11,6 +11,7 @@ Method = Literal["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]
 
 METHODS = frozenset(get_args(Method))
 READ_ONLY_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
+MAX_CATALOG_BYTES = 262144
 ROLE_NAMES = TypeAdapter(
     Annotated[
         Sequence[Annotated[str, StringConstraints(strict=True, pattern=r"^[a-z][a-z0-9_-]{0,63}$")]],
@@ -98,7 +99,7 @@ class Catalog(BaseModel):
 
         """
         keys = [endpoint.key for endpoint in self.endpoints]
-        if keys != sorted(set(keys)) or len(self.model_dump_json().encode()) > 262144:
+        if keys != sorted(set(keys)) or len(self.model_dump_json().encode()) > MAX_CATALOG_BYTES:
             msg = "Permission catalog must be bounded, unique, and sorted"
             raise ValueError(msg)
         return self

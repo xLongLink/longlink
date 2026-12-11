@@ -1,5 +1,9 @@
 from decimal import ROUND_HALF_UP, Decimal
 
+LEGACY_USAGE_PRICING_VERSION = 1
+DECIMAL_ALLOCATION_PRICING_VERSION = 2
+BINARY_ALLOCATION_PRICING_VERSION = 3
+
 # Monthly organization allocation prices in CHF centimes.
 GIB_BYTES = 1024**3
 CPU_MONTHLY_PRICE = Decimal(1000)

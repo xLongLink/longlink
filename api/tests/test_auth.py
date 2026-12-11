@@ -1,5 +1,6 @@
 import pytest
 from src import auth
+from http import HTTPStatus
 from uuid import uuid4
 from httpx2 import AsyncClient, ASGITransport
 from typing import Annotated
@@ -25,7 +26,7 @@ async def test_request_session_is_shared_and_preserves_caller_transactions(monke
     await session.dispose_engine()
     app = FastAPI()
 
-    @app.post("/session", response_model=bool)
+    @app.post("/session")
     async def use_session(first: auth.Session, second: Annotated[AsyncSession, Depends(auth.get_session)], *, fail: bool = False) -> bool:
         """Write without committing through the shared dependency.
 
@@ -59,7 +60,7 @@ async def test_request_session_is_shared_and_preserves_caller_transactions(monke
             response = await client.post("/session")
 
             # Assert
-            assert response.status_code == 200
+            assert response.status_code == HTTPStatus.OK
             assert response.json() is True
             async with session.session_scope() as database:
                 assert await database.scalar(text("SELECT COUNT(*) FROM request_work")) == 0
@@ -76,7 +77,7 @@ async def test_request_session_is_shared_and_preserves_caller_transactions(monke
                 # Route work stays in the caller's transaction when the dependency is overridden.
                 app.dependency_overrides[auth.get_session] = override_session
                 overridden = await client.post("/session")
-                assert overridden.status_code == 200
+                assert overridden.status_code == HTTPStatus.OK
                 assert overridden.json() is True
                 assert await database.scalar(text("SELECT COUNT(*) FROM request_work")) == 1
                 await database.commit()
@@ -109,7 +110,7 @@ async def test_organization_role_dependencies_reject_insufficient_privileges(
 
     app.dependency_overrides[auth.authmember] = current_membership
 
-    @app.get("/organization", response_model=dict[str, str])
+    @app.get("/organization")
     async def privileged_organization(member: Annotated[UserOrganization, Depends(dependency)]) -> dict[str, str]:
         """Expose the role only if the privilege dependency accepts it.
 
@@ -127,5 +128,5 @@ async def test_organization_role_dependencies_reject_insufficient_privileges(
         app.dependency_overrides.clear()
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Permission required"}

@@ -9,6 +9,7 @@ from src.database.services import payments, organizations
 from src.database.models.organizations import Organization
 
 router = APIRouter()
+MAX_STRIPE_CUSTOMER_ID_LENGTH = 255
 
 
 @router.post("/stripe/webhook", status_code=204)
@@ -47,7 +48,7 @@ async def receive_webhook(session: auth.Session, request: Request) -> None:
         return
     checkout = event.data.object.to_dict()
     customer_id = checkout.get("customer")
-    if not isinstance(customer_id, str) or not customer_id.startswith("cus_") or len(customer_id) > 255:
+    if not isinstance(customer_id, str) or not customer_id.startswith("cus_") or len(customer_id) > MAX_STRIPE_CUSTOMER_ID_LENGTH:
         return
 
     # Bind the event to the locally owned customer, not webhook metadata.

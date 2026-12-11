@@ -1,5 +1,6 @@
 import anyio
 import pytest
+from http import HTTPStatus
 from typing import TYPE_CHECKING
 from fastapi import Request
 from pathlib import Path
@@ -26,8 +27,8 @@ def test_solution_test_client_replaces_development_services_with_testing_service
     assert Path(app.state.longlink.storage.filesystem.path) == Path.cwd() / ".storage"
     disposed: list[Engine] = []
 
-    @app.get("/api/me", response_model=str)
-    async def testing_user(value: Context) -> str:
+    @app.get("/api/me")
+    def testing_user(value: Context) -> str:
         """Return the user selected by the testing client.
 
         Returns
@@ -52,7 +53,7 @@ def test_solution_test_client_replaces_development_services_with_testing_service
         assert client.portal.call(objects.exists, "report.txt")
 
     # Assert
-    assert user_response.status_code == 200
+    assert user_response.status_code == HTTPStatus.OK
     assert user_response.json() == "Testing user"
     assert len(disposed) == 1
     assert not anyio.run(objects.exists, "report.txt")
@@ -70,7 +71,7 @@ def test_solution_test_client_preserves_request_and_error_options() -> None:
     app = LongLink()
 
     @app.get("/request")
-    async def request_details(request: Request) -> dict[str, object]:
+    def request_details(request: Request) -> dict[str, object]:
         """Expose request configuration received through the SDK client.
 
         Returns
@@ -88,7 +89,7 @@ def test_solution_test_client_preserves_request_and_error_options() -> None:
         }
 
     @app.get("/redirect")
-    async def redirect() -> RedirectResponse:
+    def redirect() -> RedirectResponse:
         """Redirect to the request configuration endpoint.
 
         Returns
@@ -100,7 +101,7 @@ def test_solution_test_client_preserves_request_and_error_options() -> None:
         return RedirectResponse("/request")
 
     @app.get("/fail")
-    async def fail() -> None:
+    def fail() -> None:
         """Raise an application exception for the client's error policy.
 
         Raises
@@ -132,7 +133,7 @@ def test_solution_test_client_preserves_request_and_error_options() -> None:
         failed = client.get("/fail")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {
         "host": "solution.example",
         "header": "configured",
@@ -140,6 +141,6 @@ def test_solution_test_client_preserves_request_and_error_options() -> None:
         "client": "192.0.2.10",
         "root_path": "/solution",
     }
-    assert redirected.status_code == 307
+    assert redirected.status_code == HTTPStatus.TEMPORARY_REDIRECT
     assert redirected.headers["location"] == "/request"
-    assert failed.status_code == 500
+    assert failed.status_code == HTTPStatus.INTERNAL_SERVER_ERROR

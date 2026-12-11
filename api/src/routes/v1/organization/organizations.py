@@ -25,7 +25,7 @@ from src.database.models.invitations import OrganizationInvitation
 router = APIRouter()
 
 
-@router.get("/organizations/{organization_id}/members", response_model=list[OrganizationMemberAccessResponse])
+@router.get("/members", response_model=list[OrganizationMemberAccessResponse])
 async def get_organization_members(session: auth.Session, membership: auth.OrganizationMember) -> Sequence[UserOrganization]:
     """Return the active Organization members without unrelated invitation data.
 
@@ -36,7 +36,7 @@ async def get_organization_members(session: auth.Session, membership: auth.Organ
     return await organizations.members(session, membership.organization_id)
 
 
-@router.get("/organizations/{organization_id}/invitations", response_model=list[OrganizationInvitationResponse])
+@router.get("/invitations", response_model=list[OrganizationInvitationResponse])
 async def get_organization_invitations(session: auth.Session, membership: auth.OrganizationMember) -> Sequence[OrganizationInvitation]:
     """Return pending invitations only to Organization managers.
 
@@ -50,7 +50,7 @@ async def get_organization_invitations(session: auth.Session, membership: auth.O
     return await invitations.fetch(session, membership.organization_id)
 
 
-@router.get("/organizations/{organization_id}/solutions", response_model=list[OrganizationSolutionSummary])
+@router.get("/solutions", response_model=list[OrganizationSolutionSummary])
 async def get_organization_solutions(session: auth.Session, membership: auth.OrganizationMember) -> Sequence[Solution]:
     """Return solutions visible to the current organization member.
 
@@ -61,7 +61,7 @@ async def get_organization_solutions(session: auth.Session, membership: auth.Org
     return await organizations.solutions(session, membership.organization_id)
 
 
-@router.get("/organizations/{organization_id}/usage", response_model=OrganizationUsage)
+@router.get("/usage", response_model=OrganizationUsage)
 async def get_organization_usage(session: auth.Session, membership: auth.OrganizationMember) -> dict[str, int | bool | str | None]:
     """Show current Solutions, capacity, and the same monthly rates used for invoicing.
 
@@ -73,7 +73,7 @@ async def get_organization_usage(session: auth.Session, membership: auth.Organiz
     return {**usage, "stripe_enabled": env.stripe_enabled}
 
 
-@router.patch("/organizations/{organization_id}/usage", response_model=OrganizationUsage)
+@router.patch("/usage", response_model=OrganizationUsage)
 async def update_organization_usage(
     session: auth.Session,
     payload: OrganizationUsageUpdate,
@@ -92,7 +92,7 @@ async def update_organization_usage(
     return {**usage, "stripe_enabled": env.stripe_enabled}
 
 
-@router.get("/organizations/{organization_id}/storage", response_model=OrganizationByteUsage)
+@router.get("/storage", response_model=OrganizationByteUsage)
 async def get_organization_storage_usage(session: auth.Session, membership: auth.OrganizationMember) -> dict[str, int]:
     """Return live logical object bytes against the Organization bucket's quota.
 
@@ -111,7 +111,7 @@ async def get_organization_storage_usage(session: auth.Session, membership: auth
     return {"space_used": used_bytes, "quota_bytes": membership.organization.storage_bytes}
 
 
-@router.get("/organizations/{organization_id}/database", response_model=OrganizationByteUsage)
+@router.get("/database", response_model=OrganizationByteUsage)
 async def get_organization_database_usage(session: auth.Session, membership: auth.OrganizationMember) -> dict[str, int]:
     """Return PostgreSQL schema and index bytes, excluding WAL, backups, and replicas, against provisioned capacity.
 
@@ -130,7 +130,7 @@ async def get_organization_database_usage(session: auth.Session, membership: aut
     return {"space_used": used_bytes, "quota_bytes": organization.database_storage_bytes}
 
 
-@router.post("/organizations/{organization_id}/invitations", status_code=204)
+@router.post("/invitations", status_code=204)
 async def create_organization_invitation(
     session: auth.Session,
     payload: OrganizationInvitationCreate,
@@ -158,14 +158,14 @@ async def create_organization_invitation(
         ) from exc
 
 
-@router.delete("/organizations/{organization_id}/invitations/{invitation_id}", status_code=204)
+@router.delete("/invitations/{invitation_id}", status_code=204)
 async def revoke_organization_invitation(session: auth.Session, invitation_id: UUID, membership: auth.OrganizationMaintainer) -> None:
     """Revoke one pending Organization invitation."""
     await invitations.revoke(session, membership.organization_id, invitation_id, membership.user_id)
     await session.commit()
 
 
-@router.patch("/organizations/{organization_id}/members/{member_id}", status_code=204)
+@router.patch("/members/{member_id}", status_code=204)
 async def update_organization_member(
     session: auth.Session,
     member_id: UUID,
@@ -178,7 +178,7 @@ async def update_organization_member(
     await session.commit()
 
 
-@router.delete("/organizations/{organization_id}/members/{member_id}", status_code=204)
+@router.delete("/members/{member_id}", status_code=204)
 async def remove_organization_member(session: auth.Session, member_id: UUID, membership: auth.OrganizationAdmin) -> None:
     """Revoke access so the member no longer counts toward month-end usage."""
     # The service revalidates permissions and protects the last owner under the organization lock.

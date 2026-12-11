@@ -9,6 +9,7 @@ from pathlib import Path
 from contextlib import ExitStack, closing
 from longlink.cli import dev
 from longlink.cli.main import main
+from longlink.constants import MAX_TCP_PORT
 from uvicorn.supervisors import basereload
 
 
@@ -238,7 +239,7 @@ def test_dev_command_skips_consecutive_occupied_ports(
                     pytest.skip("IPv6 loopback is unavailable")
                 raise
             port = occupied.getsockname()[1]
-            if port > 65533:
+            if port > MAX_TCP_PORT - 2:
                 continue
             occupied.listen()
             second = sockets.enter_context(socket.socket(family))

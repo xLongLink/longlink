@@ -1,6 +1,7 @@
 import json
 import httpx2
 import pytest
+from http import HTTPStatus
 from fastapi import HTTPException
 from src.utils import images
 from collections.abc import Callable, AsyncIterator
@@ -115,7 +116,7 @@ async def test_metadata_rejects_legacy_permission_catalog(monkeypatch: pytest.Mo
         await images.required_metadata(Image("ghcr.io/longlink/dashboard@sha256:deadbeef"))
 
     # Assert
-    assert error.value.status_code == 404
+    assert error.value.status_code == HTTPStatus.NOT_FOUND
     assert error.value.detail == "Image metadata not found"
 
 

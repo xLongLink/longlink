@@ -16,7 +16,7 @@ router = APIRouter()
 ISSUED_INVOICE_STATUSES = frozenset({"open", "paid", "void", "uncollectible"})
 
 
-@router.get("/organizations/{organization_id}/cards", response_model=list[PaymentCard])
+@router.get("/cards", response_model=list[PaymentCard])
 async def get_cards(session: auth.Session, membership: auth.OrganizationOwner) -> list[dict[str, str | int | bool]]:
     """List masked saved cards for the current Organization owner.
 
@@ -58,7 +58,7 @@ async def get_cards(session: auth.Session, membership: auth.OrganizationOwner) -
         ]
 
 
-@router.get("/organizations/{organization_id}/invoices", response_model=list[PaymentInvoice])
+@router.get("/invoices", response_model=list[PaymentInvoice])
 async def get_invoices(session: auth.Session, membership: auth.OrganizationOwner) -> list[dict[str, str | int | bool | datetime | None]]:
     """List issued invoices and hosted documents for the current Organization owner.
 
@@ -125,7 +125,7 @@ async def _download_pdf(url: httpx2.URL) -> bytes:
 
 
 @router.get(
-    "/organizations/{organization_id}/invoices/{invoice_id}/pdf",
+    "/invoices/{invoice_id}/pdf",
     response_class=Response,
     # The endpoint streams PDF bytes rather than a JSON response model.
     response_model=None,
@@ -180,7 +180,7 @@ async def get_invoice_pdf(invoice_id: str, session: auth.Session, membership: au
     )
 
 
-@router.post("/organizations/{organization_id}/cards/checkout", response_model=PaymentRedirect)
+@router.post("/cards/checkout", response_model=PaymentRedirect)
 async def create_checkout(session: auth.Session, membership: auth.OrganizationOwner) -> dict[str, str]:
     """Save an invoice payment method without taking an immediate payment.
 

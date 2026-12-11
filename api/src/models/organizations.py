@@ -11,6 +11,7 @@ from src.models.statuses import Status
 MAX_SOLUTIONS = 100
 FREE_MAX_SOLUTIONS = 10
 MAX_SOLUTION_CPU_MILLICORES = 500
+MAX_STRIPE_AMOUNT = 99_999_999
 
 
 class DatabaseState(StrEnum):
@@ -86,7 +87,7 @@ class OrganizationUsageUpdate(BaseModel):
                 self.storage_bytes + self.database_storage_bytes,
             ),
         )
-        if monthly_price > 99_999_999:
+        if monthly_price > MAX_STRIPE_AMOUNT:
             msg = "Monthly capacity price exceeds the payment provider limit"
             raise ValueError(msg)
         return self

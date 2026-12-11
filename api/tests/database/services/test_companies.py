@@ -106,4 +106,4 @@ async def test_company_search_matches_literal_text_across_paginated_fields(query
     # Assert
     assert [item.slug for item in first] == ["alpha", "bravo"]
     assert [item.slug for item in second] == ["charlie"]
-    assert first_total == second_total == 3
+    assert first_total == second_total == len(matches)

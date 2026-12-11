@@ -11,8 +11,8 @@ def test_discovery_rejects_unsupported_route_methods() -> None:
     # Arrange
     app = LongLink()
 
-    @app.api_route("/items", methods=["TRACE"], response_model=int)
-    async def endpoint() -> int:
+    @app.api_route("/items", methods=["TRACE"])
+    def endpoint() -> int:
         """Return a business response.
 
         Returns
@@ -50,7 +50,7 @@ def test_invalid_roles_fail_at_declaration_boundary(declaration: str, roles: obj
     # Arrange
     router = APIRouter()
 
-    async def endpoint() -> int:
+    def endpoint() -> int:
         """Return a business response.
 
         Returns
@@ -68,7 +68,7 @@ def test_invalid_roles_fail_at_declaration_boundary(declaration: str, roles: obj
             router.get("/items", **options)(endpoint)
         assert router.routes == []
     else:
-        router.get("/items", response_model=int, openapi_extra={"x-longlink-roles": roles})(endpoint)
+        router.get("/items", openapi_extra={"x-longlink-roles": roles})(endpoint)
         app = LongLink()
         app.include_router(router)
         with pytest.raises(ValidationError, match="Roles must"):
@@ -84,8 +84,8 @@ def test_role_sequences_are_normalized_without_changing_order(declaration: str) 
     roles = ("write", "reviewer")
     options: dict[str, Any] = {"roles": roles} if declaration == "decorator" else {"openapi_extra": {"x-longlink-roles": roles}}
 
-    @router.get("/items", response_model=int, **options)
-    async def endpoint() -> int:
+    @router.get("/items", **options)
+    def endpoint() -> int:
         """Return a business response.
 
         Returns
@@ -114,8 +114,8 @@ def test_catalog_digest_ignores_handler_names_and_summaries() -> None:
     original = LongLink()
     renamed = LongLink()
 
-    @original.get("/items", response_model=int, summary="Original summary")
-    async def read_items() -> int:
+    @original.get("/items", summary="Original summary")
+    def read_items() -> int:
         """Return a business response.
 
         Returns
@@ -126,8 +126,8 @@ def test_catalog_digest_ignores_handler_names_and_summaries() -> None:
         """
         return 1
 
-    @renamed.get("/items", response_model=int, summary="Revised summary")
-    async def list_items() -> int:
+    @renamed.get("/items", summary="Revised summary")
+    def list_items() -> int:
         """Return the same business response.
 
         Returns

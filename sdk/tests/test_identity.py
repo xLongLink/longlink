@@ -1,7 +1,7 @@
 import jwt
 import pytest
 from uuid import UUID
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from longlink import User, identity, permissions
 
 IDENTITY_SECRET = "test-identity-secret-01234567890"
@@ -67,7 +67,7 @@ def test_identity_token_data_returns_identity_from_created_token() -> None:
     claims = jwt.decode(token, IDENTITY_SECRET, algorithms=["HS256"], audience="longlink:identity")
     assert claims["sub"] == str(user_id)
     assert claims["aud"] == "longlink:identity"
-    assert claims["exp"] - claims["iat"] == 300
+    assert timedelta(seconds=claims["exp"] - claims["iat"]) == timedelta(minutes=5)
 
     # Anonymous assertions preserve grants without inventing a persisted user.
     guest_token = identity.create_identity_token(None, IDENTITY_SECRET, access)

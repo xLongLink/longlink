@@ -1,6 +1,7 @@
 import httpx2
 import pytest
 import contextlib
+from http import HTTPStatus
 from uuid import uuid4
 from src.utils import s3
 from collections.abc import Callable
@@ -110,7 +111,7 @@ async def test_service_account_reraises_unexpected_error() -> None:
             await storage.service_account("org-bucket", uuid4())
 
     # Assert
-    assert captured.value.status_code == 500
+    assert captured.value.status_code == HTTPStatus.INTERNAL_SERVER_ERROR
     assert str(captured.value) == "RustFS administration failed with HTTP 500: internal error"
     assert requests == [("PUT", "/rustfs/admin/v3/add-service-account")]
 

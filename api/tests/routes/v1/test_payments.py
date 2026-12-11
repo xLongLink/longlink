@@ -7,6 +7,7 @@ import stripe
 import hashlib
 import secrets
 import pytest_asyncio
+from http import HTTPStatus
 from uuid import uuid4
 from types import SimpleNamespace
 from httpx2 import AsyncClient
@@ -162,7 +163,7 @@ async def test_owner_lists_display_safe_cards(
     response = await clients[1].get(f"/api/v1/organizations/{card_organization.id}/cards")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == [{"id": "pm_acme", "brand": "visa", "last4": "4242", "exp_year": 2030, "exp_month": 12, "is_default": True}]
     payment_provider.assert_called_once_with()
     connection = payment_provider.return_value.__aenter__.return_value
@@ -186,7 +187,7 @@ async def test_owner_lists_issued_provider_invoices(
     response = await clients[1].get(f"/api/v1/organizations/{card_organization.id}/invoices")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == [
         {
             "id": "in_acme",
@@ -220,7 +221,7 @@ async def test_owner_resumes_hosted_checkout(
     response = await clients[1].post(f"/api/v1/organizations/{card_organization.id}/cards/checkout")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"url": "https://stripe.example/checkout"}
     payment_provider.assert_called_once_with()
     connection = payment_provider.return_value.__aenter__.return_value
@@ -250,9 +251,9 @@ async def test_payment_endpoints_require_the_organizations_owner_before_stripe(
     outsider_response = await clients[0].request(method, url)
 
     # Assert
-    assert member_response.status_code == 403
+    assert member_response.status_code == HTTPStatus.FORBIDDEN
     assert member_response.json() == {"detail": "Permission required"}
-    assert outsider_response.status_code == 403
+    assert outsider_response.status_code == HTTPStatus.FORBIDDEN
     assert outsider_response.json() == {"detail": "Access required"}
     async with session_scope() as session:
         persisted = await session.get(Organization, organization.id)
@@ -307,7 +308,7 @@ async def pdf_download(monkeypatch: pytest.MonkeyPatch, download_status: int) ->
         requests.append(request)
         if request.url.host != "invoice.stripe.com":
             return httpx2.Response(200, content=document)
-        if download_status == 302:
+        if download_status == HTTPStatus.FOUND:
             return httpx2.Response(302, headers={"Location": "http://127.0.0.1/private"})
         return httpx2.Response(200, content=document)
 
@@ -360,7 +361,7 @@ async def test_invoice_pdf_only_downloads_issued_customer_documents(
 
     # Assert
     assert response.status_code == expected_status
-    if expected_status == 200:
+    if expected_status == HTTPStatus.OK:
         assert response.content == b"%PDF-1.7\ninvoice document"
         assert response.headers["content-type"] == "application/pdf"
         assert response.headers["content-disposition"] == 'inline; filename="invoice.pdf"'
@@ -430,7 +431,7 @@ async def test_invoice_pdf_accepts_exact_ten_mebibyte_stream_and_closes_transpor
     response = await clients[1].get(f"/api/v1/organizations/{card_organization.id}/invoices/in_acme/pdf")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert len(response.content) == 10 * 1024**2
     assert response.content.startswith(b"%PDF-")
     assert len(consumed) == 9
@@ -602,7 +603,7 @@ async def test_checkout_rechecks_owner_and_checkout_after_releasing_locks(
         else:
             with pytest.raises(HTTPException) as error:
                 await payments.checkout(checkout_session, card_organization.id, users[1].id, connection)
-            assert error.value.status_code == 403
+            assert error.value.status_code == HTTPStatus.FORBIDDEN
 
     # Assert
     assert interrupted
@@ -704,7 +705,7 @@ async def test_new_checkout_obtains_allocation_billing_consent(
     response = await clients[1].post(f"/api/v1/organizations/{card_organization.id}/cards/checkout")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"url": "https://stripe.example/allocations"}
     assert connection.v1.checkout.sessions.create_async.await_args is not None
     parameters = connection.v1.checkout.sessions.create_async.await_args.args[0]
@@ -744,7 +745,7 @@ async def test_delayed_pre_cutover_checkout_cannot_restore_payment_authorization
     response = await client.post("/api/v1/stripe/webhook", content=body, headers={"stripe-signature": signature})
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         organization = await session.get(Organization, card_organization.id)
         assert organization is not None
@@ -859,7 +860,7 @@ async def test_signed_webhook_rejects_incomplete_or_foreign_card_setup(
     response = await client.post("/api/v1/stripe/webhook", content=body, headers={"stripe-signature": signature})
 
     # Assert
-    assert response.status_code == 409
+    assert response.status_code == HTTPStatus.CONFLICT
     assert response.json() == {"detail": "Card registration is not complete"}
     card_setup_provider.v1.customers.update_async.assert_not_awaited()
     await assert_card_registration_unchanged(card_organization)
@@ -881,7 +882,7 @@ async def test_signed_webhook_validates_card_setup_and_preserves_billing_on_repl
     response = await client.post("/api/v1/stripe/webhook", content=body, headers={"stripe-signature": signature})
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     assert response.content == b""
     async with session_scope() as session:
         persisted = await session.get(Organization, card_organization.id)
@@ -907,7 +908,7 @@ async def test_signed_webhook_validates_card_setup_and_preserves_billing_on_repl
     replay = await client.post("/api/v1/stripe/webhook", content=body, headers={"stripe-signature": signature})
 
     # Assert
-    assert replay.status_code == 204
+    assert replay.status_code == HTTPStatus.NO_CONTENT
     assert replay.content == b""
     async with session_scope() as session:
         persisted = await session.get(Organization, card_organization.id)
@@ -941,7 +942,7 @@ async def test_webhook_rejects_invalid_signature_without_registering_card(
     response = await client.post("/api/v1/stripe/webhook", content=body, headers={"stripe-signature": signature})
 
     # Assert
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json() == {"detail": "Invalid Stripe signature"}
     await assert_card_registration_unchanged(card_organization)
     await assert_no_new_operations(previous_operations)
@@ -962,7 +963,7 @@ async def test_webhook_rejects_signed_event_from_the_wrong_stripe_mode(
     response = await client.post("/api/v1/stripe/webhook", content=body, headers={"stripe-signature": signature})
 
     # Assert
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json() == {"detail": "Stripe mode mismatch"}
     await assert_card_registration_unchanged(card_organization)
     await assert_no_new_operations(previous_operations)

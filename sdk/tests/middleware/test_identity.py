@@ -3,12 +3,14 @@ import json
 import httpx2
 import pytest
 import asyncio
+from http import HTTPStatus
 from uuid import UUID
 from types import SimpleNamespace
 from fastapi import FastAPI, WebSocket, BackgroundTasks
 from longlink import User, identity, permissions
 from urllib.parse import quote
 from collections.abc import Iterator
+from starlette.status import WS_1008_POLICY_VIOLATION
 from longlink.database import audit
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
@@ -27,7 +29,7 @@ def test_development_cookie_rejects_malformed_role_before_dispatch(role: object)
     app.add_middleware(IdentityMiddleware, identity_secret=None, mode="development")
     dispatched = False
 
-    @app.get("/", response_model=bool)
+    @app.get("/")
     async def endpoint() -> bool:
         """Record whether an invalid identity reached application code.
 
@@ -50,7 +52,7 @@ def test_development_cookie_rejects_malformed_role_before_dispatch(role: object)
         response = client.get("/")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Invalid development identity"}
     assert not dispatched
 
@@ -87,7 +89,7 @@ def test_context_middleware_distinguishes_signed_guests_from_untrusted_identity(
     app = FastAPI()
     app.add_middleware(IdentityMiddleware, identity_secret=secret, mode="testing")
 
-    @app.get("/", response_model=dict[str, str | None])
+    @app.get("/")
     async def get_identity() -> dict[str, str | None]:
         """Expose whether the middleware accepted the supplied identity.
 
@@ -114,7 +116,7 @@ def test_context_middleware_distinguishes_signed_guests_from_untrusted_identity(
         response = client.get("/", headers=headers)
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"actor_id": actor_id}
 
 
@@ -134,7 +136,7 @@ def production_client() -> Iterator[TestClient]:
     app.state.longlink = SimpleNamespace(database=database)
     app.add_middleware(IdentityMiddleware, identity_secret=IDENTITY_SECRET, mode="production")
 
-    @app.get("/views.json", response_model=dict[str, bool])
+    @app.get("/views.json")
     async def views() -> dict[str, bool]:
         """Expose whether the request carried a verified user.
 
@@ -146,8 +148,8 @@ def production_client() -> Iterator[TestClient]:
         """
         return {"authenticated": audit.current_actor.get() is not None}
 
-    @app.get("/health", response_model=dict[str, bool])
-    @app.get("/ready", response_model=dict[str, bool])
+    @app.get("/health")
+    @app.get("/ready")
     async def probe() -> dict[str, bool]:
         """Provide anonymous liveness and readiness probes.
 
@@ -209,9 +211,9 @@ def test_production_context_requires_signed_http_identity(
     assert response.json() == payload
 
     # A verified guest remains anonymous and cannot enter mutation or MCP transports.
-    if status == 200 and payload == {"authenticated": False}:
-        assert production_client.post("/views.json", headers=headers).status_code == 403
-        assert production_client.get("/mcp", headers=headers).status_code == 403
+    if status == HTTPStatus.OK and payload == {"authenticated": False}:
+        assert production_client.post("/views.json", headers=headers).status_code == HTTPStatus.FORBIDDEN
+        assert production_client.get("/mcp", headers=headers).status_code == HTTPStatus.FORBIDDEN
 
 
 def test_production_context_rejects_signed_identity_without_endpoint_permissions(production_client: TestClient) -> None:
@@ -226,7 +228,7 @@ def test_production_context_rejects_signed_identity_without_endpoint_permissions
     response = production_client.get("/views.json", headers=headers)
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Authentication required"}
 
 
@@ -237,7 +239,7 @@ def test_production_context_allows_anonymous_probes(production_client: TestClien
     response = production_client.get(path)
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"ok": True}
 
 
@@ -252,7 +254,7 @@ def test_production_context_rejects_websockets(production_client: TestClient, *,
         pass
 
     # Assert
-    assert rejection.value.code == 1008
+    assert rejection.value.code == WS_1008_POLICY_VIOLATION
 
 
 async def test_context_middleware_isolates_concurrent_audit_identities() -> None:
@@ -270,7 +272,7 @@ async def test_context_middleware_isolates_concurrent_audit_identities() -> None
     app.state.longlink = SimpleNamespace(database=database)
     app.add_middleware(IdentityMiddleware, identity_secret=IDENTITY_SECRET, mode="testing")
 
-    @app.get("/", response_model=dict[str, str | None])
+    @app.get("/")
     async def current_user(background_tasks: BackgroundTasks) -> dict[str, str | None]:
         """Return the audit identity after both requests reach the handler.
 
@@ -325,10 +327,8 @@ async def test_context_middleware_isolates_concurrent_audit_identities() -> None
         await database.dispose()
 
     # Assert
-    assert first_response.status_code == 200
+    assert first_response.status_code == HTTPStatus.OK
     assert first_response.json() == {"user_id": str(first_id)}
-    assert second_response.status_code == 200
+    assert second_response.status_code == HTTPStatus.OK
     assert second_response.json() == {"user_id": str(second_id)}
-    assert len(background_actors) == 2
-    assert (first_id, first_id) in background_actors
-    assert (second_id, second_id) in background_actors
+    assert sorted(background_actors) == sorted([(first_id, first_id), (second_id, second_id)])
