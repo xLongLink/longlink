@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import traceback
 import contextlib
 from fastapi import HTTPException
 from datetime import UTC, datetime
@@ -116,8 +117,11 @@ async def execute(operation: Operation) -> None:
     except HTTPException as exc:
         reason = str(exc.detail)
     except Exception as exc:
-        message = str(exc)
-        reason = f"{type(exc).__name__}: {message}" if message else type(exc).__name__
+        reason = "Operation failed"
+        stack = "\n".join(
+            f"  {frame.f_code.co_filename}:{lineno} in {frame.f_code.co_name}" for frame, lineno in traceback.walk_tb(exc.__traceback__)
+        )
+        logger.warning("Operation %s failed (%s)\n%s", operation.id, type(exc).__name__, stack)
 
     # Persist exactly one transition that releases the claimed operation.
     transition = operations.complete if reason is None else partial(operations.fail, reason=reason)

@@ -3,6 +3,7 @@ import json
 import httpx2
 import pytest
 import asyncio
+import secrets
 from http import HTTPStatus
 from uuid import UUID
 from types import SimpleNamespace
@@ -18,7 +19,7 @@ from longlink.database.base import LOCAL_USER_ID, Database
 from longlink.utils.settings import Envs
 from longlink.middleware.identity import IdentityMiddleware
 
-IDENTITY_SECRET = "test-identity-secret-01234567890"
+IDENTITY_SECRET = secrets.token_urlsafe(32)
 
 
 @pytest.mark.parametrize("role", ["", "Reviewer", "read\n", "a" * 65, None, 1, ["read"], {"name": "read"}])

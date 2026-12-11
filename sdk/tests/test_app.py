@@ -679,7 +679,7 @@ def test_mcp_discovers_late_routes_and_invokes_with_context(solution_source: Pat
 def test_endpoint_permissions_reject_requests_before_dependencies(monkeypatch: pytest.MonkeyPatch, denial: str) -> None:
     """Reject otherwise valid identities before any business dependency or handler runs."""
     # Arrange
-    secret = "test-http-identity-secret-01234567890"
+    secret = secrets.token_urlsafe(32)
     monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
     app = LongLink()
     app.state.longlink.database = Database(Envs(ENV="testing"))
@@ -849,7 +849,7 @@ def mcp_authorization(monkeypatch: pytest.MonkeyPatch) -> MCPAuthorization:
 
     """
     # Use real signed assertions and an endpoint checking the current audit actor.
-    secret = "test-mcp-identity-secret-01234567890"
+    secret = secrets.token_urlsafe(32)
     monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
     app = LongLink()
     allowed_user = UUID(int=1)
@@ -1125,7 +1125,7 @@ def test_mcp_supports_current_protocol_without_a_legacy_handshake() -> None:
 def test_tool_arguments_cannot_override_request_credentials(monkeypatch: pytest.MonkeyPatch) -> None:
     """Keep declared API header parameters from impersonating another MCP caller."""
     # Expose credential header parameters while checking the real endpoint's audit identity.
-    secret = "test-mcp-identity-secret-01234567890"
+    secret = secrets.token_urlsafe(32)
     monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
     app = LongLink()
 

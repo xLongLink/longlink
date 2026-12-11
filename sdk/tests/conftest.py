@@ -1,4 +1,5 @@
 import pytest
+import secrets
 from pathlib import Path
 
 
@@ -21,7 +22,7 @@ def production_settings() -> dict[str, str | int]:
         "DATABASE_PORT": 5432,
         "DATABASE_SCHEMA": "solution",
         "DATABASE_CERTIFICATE": "database-ca-pem",
-        "DATABASE_PASSWORD": "secret",
+        "DATABASE_PASSWORD": secrets.token_urlsafe(32),
         "DATABASE_USERNAME": "solution",
         "STORAGE_BUCKET": "acme",
         "STORAGE_PREFIX": "solutions/dashboard",

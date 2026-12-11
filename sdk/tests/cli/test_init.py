@@ -10,8 +10,29 @@ from unittest.mock import Mock
 from longlink.cli.main import main
 
 
+@pytest.fixture
+def git_executable() -> str:
+    """Resolve Git before running repository setup and inspection commands.
+
+    Returns
+    -------
+    str
+        Absolute path to the installed Git executable.
+
+    """
+    executable = shutil.which("git")
+    if executable is None:
+        pytest.fail("Git is required for repository initialization tests")
+    return str(Path(executable).resolve())
+
+
 @pytest.mark.parametrize(("folder", "project_name"), [(".", "sample"), ("sample-solution", "a"), ("numeric", "7")])
-def test_init_copies_github_project_scaffold_with_custom_name(tmp_path: Path, folder: str, project_name: str) -> None:
+def test_init_copies_github_project_scaffold_with_custom_name(
+    tmp_path: Path,
+    git_executable: str,
+    folder: str,
+    project_name: str,
+) -> None:
     """Copy the project scaffold with requested GitHub workflows and package name."""
     with chdir(tmp_path):
         # Act
@@ -40,43 +61,71 @@ def test_init_copies_github_project_scaffold_with_custom_name(tmp_path: Path, fo
         assert 'environments = "src.envs:Env"' in pyproject
         assert not (target / "uv.lock").exists()
         assert "*.db\n" in (target / ".gitignore").read_text(encoding="utf-8")
-        branch = subprocess.run(["git", "symbolic-ref", "--short", "HEAD"], cwd=target, capture_output=True, text=True, check=True)
+        branch = subprocess.run(
+            [git_executable, "symbolic-ref", "--short", "HEAD"],
+            cwd=target,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        )
         assert branch.stdout.strip() == "main"
 
 
 @pytest.mark.parametrize("folder", [".", "sample-solution", "nested/sample-solution"])
-def test_init_preserves_existing_repository(tmp_path: Path, folder: str) -> None:
+def test_init_preserves_existing_repository(tmp_path: Path, git_executable: str, folder: str) -> None:
     """Reuse an existing repository without changing its branch or creating a nested repository."""
     # Arrange
-    subprocess.run(["git", "init", "--initial-branch=existing"], cwd=tmp_path, capture_output=True, check=True)
+    subprocess.run([git_executable, "init", "--initial-branch=existing"], cwd=tmp_path, capture_output=True, check=True, timeout=30)
     target = tmp_path / folder
 
     # Act
     main(["init", "--folder", str(target), "--ci", "github"])
 
     # Assert
-    repository = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=target, capture_output=True, text=True, check=True)
-    branch = subprocess.run(["git", "symbolic-ref", "--short", "HEAD"], cwd=target, capture_output=True, text=True, check=True)
+    repository = subprocess.run(
+        [git_executable, "rev-parse", "--show-toplevel"],
+        cwd=target,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=30,
+    )
+    branch = subprocess.run(
+        [git_executable, "symbolic-ref", "--short", "HEAD"],
+        cwd=target,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=30,
+    )
     assert Path(repository.stdout.strip()) == tmp_path
     assert branch.stdout.strip() == "existing"
     if folder != ".":
         assert not (target / ".git").exists()
 
 
-def test_init_preserves_existing_worktree(tmp_path: Path) -> None:
+def test_init_preserves_existing_worktree(tmp_path: Path, git_executable: str) -> None:
     """Reuse a worktree without replacing its Git metadata or branch."""
     # Arrange
     repository = tmp_path / "repository"
     repository.mkdir()
-    subprocess.run(["git", "init", "--initial-branch=main"], cwd=repository, capture_output=True, check=True)
+    subprocess.run([git_executable, "init", "--initial-branch=main"], cwd=repository, capture_output=True, check=True, timeout=30)
     subprocess.run(
-        ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "--allow-empty", "-m", "initial"],
+        [git_executable, "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "--allow-empty", "-m", "initial"],
         cwd=repository,
         capture_output=True,
         check=True,
+        timeout=30,
     )
     target = tmp_path / "worktree"
-    subprocess.run(["git", "worktree", "add", "-b", "existing", str(target)], cwd=repository, capture_output=True, check=True)
+    subprocess.run(
+        [git_executable, "worktree", "add", "-b", "existing", str(target)],
+        cwd=repository,
+        capture_output=True,
+        check=True,
+        timeout=30,
+    )
     metadata = (target / ".git").read_text()
 
     # Act
@@ -84,7 +133,14 @@ def test_init_preserves_existing_worktree(tmp_path: Path) -> None:
 
     # Assert
     assert (target / ".git").read_text() == metadata
-    branch = subprocess.run(["git", "symbolic-ref", "--short", "HEAD"], cwd=target, capture_output=True, text=True, check=True)
+    branch = subprocess.run(
+        [git_executable, "symbolic-ref", "--short", "HEAD"],
+        cwd=target,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=30,
+    )
     assert branch.stdout.strip() == "existing"
 
 
@@ -123,13 +179,24 @@ def test_init_preserves_invalid_git_metadata(tmp_path: Path, capsys: pytest.Capt
     assert set(tmp_path.iterdir()) == {metadata}
 
 
+@pytest.mark.parametrize(
+    ("git_failure", "message"),
+    [
+        pytest.param(subprocess.CalledProcessError(128, ["git", "init"], stderr="permission denied"), "permission denied", id="failed"),
+        pytest.param(subprocess.TimeoutExpired(["git", "init"], 0.5), "Git timed out after 0.5 seconds", id="timeout"),
+    ],
+)
 def test_init_reports_git_initialization_failure(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
+    git_failure: subprocess.CalledProcessError | subprocess.TimeoutExpired,
+    message: str,
 ) -> None:
     """Render a failed Git initialization as a CLI error."""
     # Arrange
+    timeout_seconds = 0.5
+    monkeypatch.setattr(init, "GIT_TIMEOUT_SECONDS", timeout_seconds)
     initialize = Mock(
         side_effect=[
             subprocess.CompletedProcess(
@@ -137,7 +204,7 @@ def test_init_reports_git_initialization_failure(
                 128,
                 stderr="fatal: not a git repository (or any of the parent directories): .git",
             ),
-            subprocess.CalledProcessError(128, ["git", "init"], stderr="permission denied"),
+            git_failure,
         ],
     )
     monkeypatch.setattr(subprocess, "run", initialize)
@@ -151,10 +218,11 @@ def test_init_reports_git_initialization_failure(
     assert failure.value.code == 1
     error = capsys.readouterr().err
     assert "Unable to initialize Git repository" in error
-    assert "permission denied" in error
+    assert message in error
     assert not tuple(target.iterdir())
     assert initialize.call_args_list[0].kwargs["cwd"] == tmp_path
     assert initialize.call_args_list[1].kwargs["cwd"] == target
+    assert all(call.kwargs["timeout"] == timeout_seconds for call in initialize.call_args_list)
 
 
 @pytest.mark.parametrize("conflict", ["pyproject.toml", ".github/workflows/tests.yml", "src"])
@@ -256,7 +324,14 @@ def test_initialized_project_applies_bundled_migration_through_deployment_entryp
         assert not (target / ".git").exists()
 
         # Act
-        subprocess.run([sys.executable, "-m", "longlink.database.migrations"], cwd=target, capture_output=True, text=True, check=True)
+        subprocess.run(
+            [sys.executable, "-m", "longlink.database.migrations"],
+            cwd=target,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        )
 
         # Assert
         with closing(sqlite3.connect(target / "dev.db")) as connection:
@@ -270,6 +345,13 @@ def test_initialized_project_applies_bundled_migration_through_deployment_entryp
 
         # Keep the bundled revision when the scaffold schema is unchanged.
         revisions = set((target / "migrations").glob("*.py"))
-        result = subprocess.run([sys.executable, "-m", "longlink", "migrate"], cwd=target, capture_output=True, text=True, check=True)
+        result = subprocess.run(
+            [sys.executable, "-m", "longlink", "migrate"],
+            cwd=target,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        )
         assert set((target / "migrations").glob("*.py")) == revisions
         assert "No migrations were created" in result.stdout
