@@ -144,12 +144,7 @@ async def _sweep(organization_id: UUID) -> None:
 
 
 async def _sleep(lease: databases.Lease, organization: Organization, cluster: "Api") -> None:
-    """Recheck shutdown eligibility and fence the recoverable provider sleep write.
-
-    Raises:
-        RuntimeError: If the transition lease is lost before the provider write or state publication.
-
-    """
+    """Recheck shutdown eligibility and fence the recoverable provider sleep write."""
     organization_id = organization.id
     if organization.database_state == DatabaseState.sleeping:
         async with asyncio.timeout(30):
@@ -158,10 +153,7 @@ async def _sleep(lease: databases.Lease, organization: Organization, cluster: "A
 
         # Recover an interrupted sleep write before rechecking all shutdown eligibility.
         async with session_scope() as session:
-            current = await organizations.lock_row(session, organization_id)
-            if current is None or current.deleted_at is not None or not await lease.owned(session):
-                msg = "Organization transition lease was lost"
-                raise RuntimeError(msg)
+            current = await lease.lock_active(session)
             current.database_state = DatabaseState.available
             await session.commit()
         organization.database_state = DatabaseState.available
@@ -187,10 +179,7 @@ async def _sleep(lease: databases.Lease, organization: Organization, cluster: "A
 
     # Persist intent first, then fence the bounded provider write against billing and lease replacement.
     async with asyncio.timeout(30), session_scope() as session:
-        current = await organizations.lock_row(session, organization_id)
-        if current is None or current.deleted_at is not None or not await lease.owned(session):
-            msg = "Organization transition lease was lost"
-            raise RuntimeError(msg)
+        current = await lease.lock_active(session)
         if current.stripe_payment_method_id is not None or current.last_active_at > datetime.now(UTC) - INACTIVITY:
             current.database_state = DatabaseState.available
             await session.commit()

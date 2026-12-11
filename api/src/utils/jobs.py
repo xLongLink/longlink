@@ -72,6 +72,8 @@ async def execute(operation: Operation) -> None:
         msg = "Operation must be claimed before execution"
         raise ValueError(msg)
 
+    reason = None
+
     # Bound one complete handler execution under its worker lease.
     try:
         async with asyncio.timeout(OPERATION_TIMEOUT_SECONDS):
@@ -85,8 +87,7 @@ async def execute(operation: Operation) -> None:
                 case OperationKind.organization_delete:
                     await organizations.delete(operation.target_id)
                 case _:
-                    msg = f"Unsupported operation kind: {operation.kind}"
-                    raise ValueError(msg)
+                    reason = f"ValueError: Unsupported operation kind: {operation.kind}"
 
     # Graceful shutdown leaves interrupted work available for the next scheduler.
     except asyncio.CancelledError:
@@ -104,10 +105,6 @@ async def execute(operation: Operation) -> None:
     except Exception as exc:
         message = str(exc)
         reason = f"{type(exc).__name__}: {message}" if message else type(exc).__name__
-
-    # Successful handlers clear any prior failure reason.
-    else:
-        reason = None
 
     # Persist exactly one transition that releases the claimed operation.
     transition = operations.complete if reason is None else partial(operations.fail, reason=reason)

@@ -1,6 +1,7 @@
 import pytest
 import asyncio
 from uuid import UUID
+from types import SimpleNamespace
 from fastapi import HTTPException
 from datetime import UTC, datetime, timedelta
 from factories import queue_operation, create_organization
@@ -13,6 +14,23 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.organizations import Organization, OrganizationActivity
+
+
+async def run_sweep(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Run the public worker until its first completed sweep reaches the timer."""
+
+    async def stop(_delay: float) -> None:
+        """Cancel the worker instead of waiting for another sweep.
+
+        Raises:
+            asyncio.CancelledError: After the real sweep finishes.
+
+        """
+        raise asyncio.CancelledError
+
+    monkeypatch.setattr(hibernation, "asyncio", SimpleNamespace(timeout=asyncio.timeout, sleep=stop))
+    with pytest.raises(asyncio.CancelledError):
+        await hibernation.run()
 
 
 @pytest.mark.parametrize(
@@ -67,7 +85,7 @@ async def test_sleep_eligibility(
     monkeypatch.setattr(hibernation.database_resources, "hibernate", hibernate)
 
     # Act
-    await hibernation._reconcile()
+    await run_sweep(monkeypatch)
 
     # Assert
     assert stopped == ([organization.id] if expected else [])
@@ -99,7 +117,7 @@ async def test_paid_sleeping_organization_wakes_with_pending_work(users: tuple[U
     monkeypatch.setattr(hibernation.database_resources, "wake", wake)
 
     # Act
-    await hibernation._reconcile()
+    await run_sweep(monkeypatch)
 
     # Assert
     assert resumed == [organization.id]
@@ -183,7 +201,7 @@ async def test_failed_visit_wake_returns_service_unavailable_and_retries(
         last_active_at = current.last_active_at
         assert await session.get(OrganizationActivity, organization.id) is None
     ready = True
-    await hibernation._reconcile()
+    await run_sweep(monkeypatch)
 
     # Assert
     async with session_scope() as session:
@@ -237,7 +255,7 @@ async def test_activity_during_idle_check_prevents_sleep(
     monkeypatch.setattr(hibernation.database_resources, "hibernate", hibernate)
 
     # Act
-    await hibernation._reconcile()
+    await run_sweep(monkeypatch)
 
     # Assert
     async with session_scope() as session:
@@ -321,7 +339,7 @@ async def test_visit_after_sleep_intent_prevents_provider_shutdown(users: tuple[
     monkeypatch.setattr(hibernation.database_resources, "hibernate", hibernate)
 
     # Act
-    await hibernation._reconcile()
+    await run_sweep(monkeypatch)
 
     # Assert
     assert visited
@@ -390,7 +408,7 @@ async def test_sweep_recovers_durable_sleep_intent(
     monkeypatch.setattr(hibernation.database_resources, "wake", wake)
 
     # Act
-    await hibernation._reconcile()
+    await run_sweep(monkeypatch)
 
     # Assert
     assert stopped == ([] if annotated else [organization.id])

@@ -2,6 +2,7 @@ import gc
 import pytest
 import weakref
 import anyio.lowlevel
+from s3fs import S3FileSystem
 from anyio import CancelScope, create_task_group
 from typing import TYPE_CHECKING, cast
 from aiohttp import web
@@ -19,6 +20,7 @@ from fsspec.implementations.local import LocalFileSystem
 
 if TYPE_CHECKING:
     from aiobotocore.response import StreamingBody
+    from types_aiobotocore_s3 import S3Client
 
 UNSAFE_STORAGE_SCOPES = [
     pytest.param(None, "generated", "Storage prefixes require a bucket", id="missing-bucket"),
@@ -53,14 +55,11 @@ def scoped_storage(backend: str, root: Path) -> storage.Storage:
 
 
 @pytest.mark.parametrize(("bucket", "prefix", "message"), UNSAFE_STORAGE_SCOPES)
-def test_storage_requires_safe_bucket_scope(bucket: str | None, prefix: str, message: str) -> None:
+def test_settings_require_safe_storage_scope(bucket: str | None, prefix: str, message: str) -> None:
     """Reject unsafe storage scopes before constructing a backend."""
-    # Arrange
-    settings = Envs(ENV="testing", STORAGE_BUCKET=bucket, STORAGE_PREFIX=prefix)
-
     # Act and assert
-    with pytest.raises(ValueError, match=message):
-        storage.create_storage(settings)
+    with pytest.raises(ValidationError, match=message):
+        Envs(ENV="testing", STORAGE_BUCKET=bucket, STORAGE_PREFIX=prefix)
 
 
 @pytest.mark.parametrize(
@@ -410,6 +409,7 @@ async def test_s3_closes_an_interrupted_object_body(object_server: ObjectServer,
 
 
 async def test_production_storage_owns_ca_until_client_shutdown(
+    object_server: ObjectServer,
     production_settings: dict[str, str | int],
     ca_certificate: str,
     monkeypatch: pytest.MonkeyPatch,
@@ -418,6 +418,7 @@ async def test_production_storage_owns_ca_until_client_shutdown(
     # Arrange
     certificates: list[Path] = []
     original_certificate_file = tls.certificate_file
+    initialize = S3FileSystem.set_session
 
     @contextmanager
     def observe_certificate(pem: str) -> Generator[str]:
@@ -433,33 +434,46 @@ async def test_production_storage_owns_ca_until_client_shutdown(
             certificates.append(Path(filename))
             yield filename
 
+    async def connect(backend: S3FileSystem, *, refresh: bool = False) -> "S3Client":
+        """Allow simultaneous writes to contend at the connection boundary.
+
+        Returns
+        -------
+        S3Client
+            The real initialized S3 client.
+
+        """
+        await anyio.lowlevel.checkpoint()
+        return cast("S3Client", await initialize(backend, refresh=refresh))
+
     monkeypatch.setattr(tls, "certificate_file", observe_certificate)
-    settings = Envs.model_validate(production_settings | {"STORAGE_CERTIFICATE": ca_certificate})
-    objects = cast("Filesystem", storage.create_storage(settings))
-    backend = objects.filesystem.fs
+    monkeypatch.setattr(S3FileSystem, "set_session", connect)
+    settings = Envs.model_validate(
+        production_settings | {"STORAGE_CERTIFICATE": ca_certificate, "STORAGE_ENDPOINT_URL": object_server.url},
+    )
+    objects = storage.create_storage(settings)
 
-    # Concurrent initialization must retain one client and one certificate.
-    async with create_task_group() as tasks:
-        tasks.start_soon(objects._connect)
-        tasks.start_soon(objects._connect)
-    first_client = backend.s3
-    await objects._connect()
-    second_client = backend.s3
-
-    # Assert
-    assert first_client is second_client
-    assert len(certificates) == 1
-    assert certificates[0].read_text(encoding="utf-8") == ca_certificate
-    await objects.close()
-    assert not certificates[0].exists()
-
-    # Closing twice must remain safe and reconnecting must acquire fresh resources.
-    await objects.close()
     try:
-        await objects._connect()
-        assert backend.s3 is not first_client
+        # Act
+        async with create_task_group() as tasks:
+            tasks.start_soon(objects.write, "first", b"first")
+            tasks.start_soon(objects.write, "second", b"second")
+        await objects.write("report", b"initial")
+
+        # Assert
+        assert len(certificates) == 1
+        assert certificates[0].read_text(encoding="utf-8") == ca_certificate
+        assert object_server.objects["/acme/solutions/dashboard/first"] == b"first"
+        assert object_server.objects["/acme/solutions/dashboard/second"] == b"second"
+        await objects.close()
+        assert not certificates[0].exists()
+
+        await objects.close()
+        await objects.write("report", b"reopened")
         assert len(certificates) == 2
         assert certificates[1].read_text(encoding="utf-8") == ca_certificate
+        async with objects.open("report") as reader:
+            assert await reader.read() == b"reopened"
     finally:
         await objects.close()
     assert not certificates[1].exists()

@@ -7,38 +7,58 @@ from src.kubernetes import gateway
 from kr8s.asyncio.objects import Deployment
 
 READY_STATUS = {"observedGeneration": 3, "replicas": 2, "updatedReplicas": 2, "readyReplicas": 2, "availableReplicas": 2}
+READY_DEPLOYMENT = {"metadata": {"generation": 3}, "spec": {"replicas": 2}, "status": READY_STATUS}
 
 
 @pytest.mark.parametrize(
-    ("generation", "replicas", "status", "expected"),
+    ("rollout", "expected"),
     [
-        pytest.param(3, 2, READY_STATUS, True, id="current"),
-        pytest.param(None, 2, READY_STATUS, False, id="missing-generation"),
-        pytest.param(3, None, READY_STATUS, False, id="missing-replicas"),
-        pytest.param(3, 2, READY_STATUS | {"observedGeneration": 2}, False, id="stale-generation"),
-        pytest.param(3, 2, READY_STATUS | {"replicas": 1}, False, id="pending-replicas"),
+        pytest.param(READY_DEPLOYMENT, True, id="current"),
+        pytest.param(READY_DEPLOYMENT | {"metadata": {}}, False, id="missing-generation"),
+        pytest.param(READY_DEPLOYMENT | {"spec": {"replicas": None}}, False, id="missing-replicas"),
+        pytest.param(READY_DEPLOYMENT | {"status": READY_STATUS | {"observedGeneration": 2}}, False, id="stale-generation"),
+        pytest.param(READY_DEPLOYMENT | {"status": READY_STATUS | {"replicas": 1}}, False, id="pending-replicas"),
         # Partial rollouts cannot satisfy gateway readiness.
-        pytest.param(3, 2, READY_STATUS | {"updatedReplicas": 1}, False, id="stale-replicas"),
-        pytest.param(3, 2, READY_STATUS | {"readyReplicas": 1}, False, id="unready-replicas"),
-        pytest.param(3, 2, READY_STATUS | {"availableReplicas": 1}, False, id="unavailable-replicas"),
+        pytest.param(READY_DEPLOYMENT | {"status": READY_STATUS | {"updatedReplicas": 1}}, False, id="stale-replicas"),
+        pytest.param(READY_DEPLOYMENT | {"status": READY_STATUS | {"readyReplicas": 1}}, False, id="unready-replicas"),
+        pytest.param(READY_DEPLOYMENT | {"status": READY_STATUS | {"availableReplicas": 1}}, False, id="unavailable-replicas"),
     ],
 )
-def test_deployment_is_ready_requires_current_replicas(
-    generation: int | None,
-    replicas: int | None,
-    status: dict[str, int],
+async def test_gateway_requires_current_replicas(
+    monkeypatch: pytest.MonkeyPatch,
+    observed_resources: list[tuple[str, str]],
+    rollout: dict[str, object],
     *,
     expected: bool,
 ) -> None:
     """Require every requested replica to belong to the current Deployment generation."""
-    # Arrange
-    deployment = Deployment(
-        {"metadata": {"generation": generation}, "spec": {"replicas": replicas}, "status": status},
-        api=kubernetes_client(),
-    )
 
-    # Assert
-    assert gateway._deployment_is_ready(deployment) is expected
+    # Arrange
+    def deployment(_name: str, **_kwargs: object) -> Deployment:
+        """Provide the rollout observed at the Kubernetes boundary.
+
+        Returns:
+            The real Deployment with the scenario's rollout state.
+
+        """
+        return Deployment(rollout, api=kubernetes_client())
+
+    async def refresh(_deployment: Deployment) -> None:
+        """Retain the rollout supplied by the Kubernetes boundary."""
+
+    monkeypatch.setattr(gateway, "Deployment", deployment)
+    monkeypatch.setattr(Deployment, "refresh", refresh)
+
+    # Act and assert
+    if expected:
+        async with asyncio.timeout(1):
+            await gateway.verify(kubernetes_client(), "https://gateway.example")
+        assert ("http", "ready") in observed_resources
+    else:
+        with pytest.raises(TimeoutError):
+            async with asyncio.timeout(0.01):
+                await gateway.verify(kubernetes_client(), "https://gateway.example")
+        assert ("http", "ready") not in observed_resources
 
 
 @pytest.fixture
@@ -78,6 +98,7 @@ def observed_resources(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]
         # Inspect the actual request sent to the readiness endpoint.
         assert request.url == "https://gateway.example/ready"
         assert request.headers["Host"] == "internalkourier"
+        observed.append(("http", "ready"))
         return httpx2.Response(200)
 
     transport = httpx2.MockTransport(respond)

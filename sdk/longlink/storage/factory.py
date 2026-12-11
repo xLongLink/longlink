@@ -1,6 +1,6 @@
 import fsspec
 from pathlib import Path, PurePosixPath
-from longlink.storage.base import Storage, relative_path
+from longlink.storage.base import Storage
 from longlink.utils.settings import Envs
 from longlink.storage.filesystem import Filesystem
 from fsspec.implementations.dirfs import DirFileSystem
@@ -15,38 +15,11 @@ def create_storage(settings: Envs) -> Storage:
     Storage
         Environment-specific filesystem isolated beneath the configured bucket and prefix.
 
-    Raises
-    ------
-    ValueError
-        The bucket or prefix is unsafe, or a prefix is configured without a bucket.
-
     """
-    # Validate configured scopes before constructing a backend.
-    bucket = None
-    if settings.STORAGE_BUCKET:
-        try:
-            bucket = PurePosixPath(relative_path(settings.STORAGE_BUCKET))
-        except ValueError as exc:
-            msg = "Storage buckets must be bucket names"
-            raise ValueError(msg) from exc
-        if len(bucket.parts) != 1:
-            msg = "Storage buckets must be bucket names"
-            raise ValueError(msg)
-    prefix = None
-    if settings.STORAGE_PREFIX:
-        try:
-            prefix = PurePosixPath(relative_path(settings.STORAGE_PREFIX))
-        except ValueError as exc:
-            msg = "Storage prefixes must be relative paths inside a bucket"
-            raise ValueError(msg) from exc
-    if prefix is not None and bucket is None:
-        msg = "Storage prefixes require a bucket"
-        raise ValueError(msg)
-
     # Scope all backends with fsspec while keeping production network I/O native async.
-    scope = bucket
-    if scope is not None and prefix is not None:
-        scope /= prefix
+    scope = PurePosixPath(settings.STORAGE_BUCKET) if settings.STORAGE_BUCKET else None
+    if scope is not None and settings.STORAGE_PREFIX:
+        scope /= settings.STORAGE_PREFIX
     if settings.ENV == "production":
         backend = fsspec.filesystem(
             "s3",

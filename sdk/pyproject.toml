@@ -115,7 +115,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["assert", "private-member-access"]
+"tests/**" = ["assert"]
 "tests/cli/test_build.py" = [
     "suspicious-subprocess-import", "subprocess-without-shell-equals-true", "start-process-with-partial-path",
 ]

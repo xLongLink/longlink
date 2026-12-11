@@ -6,7 +6,6 @@ from types import SimpleNamespace
 from fastapi import HTTPException
 from datetime import UTC, datetime, timedelta
 from factories import claim_operation, queue_operation, fetch_operations
-from functools import partial
 from src.utils import jobs as operation_worker
 from unittest.mock import AsyncMock
 from src.models.operations import OperationKind, OperationStatus
@@ -83,27 +82,35 @@ async def test_execute_finishes_terminal_transition_when_cancelled(monkeypatch: 
     assert persisted.lease_expires_at is None
 
 
-async def test_finish_transition_preserves_cancellation_when_terminal_persistence_fails() -> None:
+async def test_execute_preserves_cancellation_when_terminal_persistence_fails(
+    monkeypatch: pytest.MonkeyPatch,
+    operation: Operation,
+) -> None:
     """Propagate cancellation when its protected terminal transition also fails."""
     # Arrange
     started = asyncio.Event()
     release = asyncio.Event()
 
-    async def fail(_session: object, _operation: Operation, reason: str) -> bool:
+    async def complete_handler(_operation: Operation) -> None:
+        """Finish handler work before terminal persistence starts."""
+
+    async def complete(_session: AsyncSession, _operation: Operation) -> bool:
         """Fail only after cancellation reaches the protected transition.
 
         Raises:
             RuntimeError: After cancellation reaches the protected persistence task.
 
         """
-        assert reason == "Operation cancelled"
         started.set()
         await release.wait()
         msg = "database unavailable"
         raise RuntimeError(msg)
 
+    monkeypatch.setattr(operation_worker.organizations, "reconcile", complete_handler)
+    monkeypatch.setattr(operation_worker.operations, "complete", complete)
+
     # Act
-    transition = asyncio.create_task(operation_worker._finish_transition(partial(fail, reason="Operation cancelled"), leased_operation()))
+    transition = asyncio.create_task(operation_worker.execute(operation))
     try:
         await asyncio.wait_for(started.wait(), timeout=3)
         transition.cancel()

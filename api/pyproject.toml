@@ -81,7 +81,7 @@ ignore = [
     # Keep concise docstrings without module boilerplate or repeated type information.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
     # Explicit response schemas are a project convention.
-    "raise-within-try", "fast-api-redundant-response-model",
+    "fast-api-redundant-response-model",
     # Namespace packages, router assembly, and async contracts are intentional.
     "implicit-namespace-package", "unused-async", "no-self-use",
     # Prefer readable literals and cohesive functions over metric-driven extractions.
@@ -91,8 +91,8 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-# Pytest injects named parameters; assertions and internal observations are test oracles.
-"tests/**" = ["assert", "private-member-access"]
+# Assertions are pytest test oracles.
+"tests/**" = ["assert"]
 # Organization path parameters are consumed by router-level authentication dependencies.
 "src/routes/v1/organization/**" = ["fast-api-unused-path-parameter"]
 # Pydantic consumes ValueError and its own schema hook; Image must remain a real str subtype.
@@ -106,8 +106,6 @@ ignore = [
 # Worker and catalog boundaries isolate arbitrary upstream failures without exposing exception details.
 "src/utils/jobs.py" = ["blind-except"]
 "src/gateway.py" = ["blind-except"]
-# One process-owned session factory is replaced only during initialization and disposal.
-"src/database/session.py" = ["global-statement"]
 # Solution path identifiers are resolved by the authorization dependency.
 "src/routes/v1/solutions.py" = ["fast-api-unused-path-parameter"]
 # This cancellation test intentionally checks entry failure of a timeout context.

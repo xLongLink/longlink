@@ -39,7 +39,6 @@ async def registry_json(
     *,
     headers: Mapping[str, str] | None = None,
     params: Mapping[str, str] | None = None,
-    ghcr_blob: bool = False,
     auth: httpx2.BasicAuth | None = None,
 ) -> tuple[object, httpx2.Headers] | None:
     """Fetch a successful, bounded JSON registry response with its headers.
@@ -47,13 +46,27 @@ async def registry_json(
     Returns:
         The decoded payload and response headers, or None for an unsupported, unsuccessful, or invalid response.
 
-    Raises:
-        HTTPException: With status 403 if the registry denies image access.
+    """
+    async with client.stream("GET", url, headers=headers, params=params, auth=auth, follow_redirects=False) as response:
+        payload = await _payload(response)
+        return None if payload is None else (payload, response.headers)
+
+
+async def _ghcr_blob_json(
+    client: httpx2.AsyncClient,
+    url: str,
+    *,
+    headers: Mapping[str, str],
+) -> tuple[object, httpx2.Headers] | None:
+    """Fetch a GHCR configuration blob through at most one trusted CDN redirect.
+
+    Returns:
+        The bounded JSON payload and headers, or None for an unavailable or unsafe response.
 
     """
     # GHCR blobs may redirect only to the fixed GitHub CDN, without the registry token.
-    async with client.stream("GET", url, headers=headers, params=params, auth=auth, follow_redirects=False) as response:
-        if ghcr_blob and response.status_code in {302, 307}:
+    async with client.stream("GET", url, headers=headers, follow_redirects=False) as response:
+        if response.status_code in {302, 307}:
             destination = httpx2.URL(response.headers.get("Location", ""))
             if (
                 # Redirects must retain the fixed CDN's HTTPS authority.
@@ -66,24 +79,24 @@ async def registry_json(
             ):
                 return await registry_json(client, str(destination))
             return None
-        if response.status_code in {401, 403}:
-            raise HTTPException(status_code=403, detail="Registry denied image access. Check package permissions and registry credentials.")
-
-        # Non-success registry responses cannot supply image metadata.
-        if not response.is_success:
-            return None
-
         payload = await _payload(response)
         return None if payload is None else (payload, response.headers)
 
 
 async def _payload(response: httpx2.Response) -> object:
-    """Decode registry JSON within the declared and streamed metadata size limit.
+    """Validate registry status and decode JSON within the declared and streamed size limit.
 
     Returns:
-        The decoded JSON payload, or None if declared or streamed content exceeds the size limit.
+        The decoded JSON payload, or None for unsuccessful or oversized responses.
+
+    Raises:
+        HTTPException: With status 403 if the registry denies image access.
 
     """
+    if response.status_code in {401, 403}:
+        raise HTTPException(status_code=403, detail="Registry denied image access. Check package permissions and registry credentials.")
+    if not response.is_success:
+        return None
     content_length = response.headers.get("Content-Length")
     if content_length is not None and (not content_length.isdecimal() or int(content_length) > 1024 * 1024):
         return None
@@ -258,7 +271,8 @@ async def _metadata(
     config_digest = manifest_config.get("digest")
     if not isinstance(config_digest, str) or not IMAGE_DIGEST_PATTERN.fullmatch(config_digest):
         return None
-    result = await registry_json(client, f"{repository}/blobs/{config_digest}", headers=headers, ghcr_blob=image.registry == "ghcr.io")
+    fetch = _ghcr_blob_json if image.registry == "ghcr.io" else registry_json
+    result = await fetch(client, f"{repository}/blobs/{config_digest}", headers=headers)
     if result is None:
         return None
     config_blob, _ = result

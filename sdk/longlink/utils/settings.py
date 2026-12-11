@@ -1,6 +1,8 @@
 import re
 from typing import Self, Literal
-from pydantic import model_validator
+from pathlib import PurePosixPath
+from pydantic import field_validator, model_validator
+from longlink.utils import paths
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DATABASE_SCHEMA_PATTERN = re.compile(r"^(?:[A-Za-z_][A-Za-z0-9_]*|[0-9a-f]{32})$")
@@ -32,6 +34,58 @@ class Envs(BaseSettings):
     STORAGE_USERNAME: str | None = None
     STORAGE_ENDPOINT_URL: str | None = None
     STORAGE_CERTIFICATE: str | None = None
+
+    @field_validator("STORAGE_BUCKET")
+    @classmethod
+    def validate_storage_bucket(cls, value: str | None) -> str | None:
+        """Normalize one storage bucket without accepting nested paths.
+
+        Returns
+        -------
+        str | None
+            Normalized bucket name, or the unchanged empty value.
+
+        Raises
+        ------
+        ValueError
+            The bucket contains traversal, unsafe separators, or more than one path component.
+
+        """
+        if not value:
+            return value
+        try:
+            bucket = paths.relative_path(value)
+        except ValueError as exc:
+            msg = "Storage buckets must be bucket names"
+            raise ValueError(msg) from exc
+        if len(PurePosixPath(bucket).parts) != 1:
+            msg = "Storage buckets must be bucket names"
+            raise ValueError(msg)
+        return bucket
+
+    @field_validator("STORAGE_PREFIX")
+    @classmethod
+    def validate_storage_prefix(cls, value: str | None) -> str | None:
+        """Normalize a relative storage prefix without allowing scope traversal.
+
+        Returns
+        -------
+        str | None
+            Normalized prefix, or the unchanged empty value.
+
+        Raises
+        ------
+        ValueError
+            The prefix is absolute, empty after normalization, or contains unsafe traversal or separators.
+
+        """
+        if not value:
+            return value
+        try:
+            return paths.relative_path(value)
+        except ValueError as exc:
+            msg = "Storage prefixes must be relative paths inside a bucket"
+            raise ValueError(msg) from exc
 
     @model_validator(mode="after")
     def validate_production_settings(self) -> Self:
@@ -83,4 +137,24 @@ class Envs(BaseSettings):
             msg = "DATABASE_SCHEMA must be a valid PostgreSQL identifier"
             raise ValueError(msg)
 
+        return self
+
+    @model_validator(mode="after")
+    def validate_storage_scope(self) -> Self:
+        """Require a bucket whenever a storage prefix is configured.
+
+        Returns
+        -------
+        Self
+            Settings with a self-contained storage scope.
+
+        Raises
+        ------
+        ValueError
+            A prefix is configured without a bucket.
+
+        """
+        if self.STORAGE_PREFIX and not self.STORAGE_BUCKET:
+            msg = "Storage prefixes require a bucket"
+            raise ValueError(msg)
         return self

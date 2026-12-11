@@ -47,10 +47,47 @@ class Lease:
         """
         # Release the admission lock before external I/O; Kubernetes still needs its own strict fencing.
         async with session_scope() as session:
-            organization = await organizations.lock_row(session, self.organization_id)
-            if organization is None or organization.deleted_at is not None or self.lost or not await self.owned(session):
-                msg = "Organization transition lease was lost"
+            await self.lock_active(session)
+        if self.lost:
+            msg = "Organization transition lease was lost"
+            raise RuntimeError(msg)
+
+    async def lock_active(self, session: AsyncSession) -> Organization:
+        """Lock an active Organization and validate ownership in the caller's transaction.
+
+        Returns:
+            The locked active Organization protected by this lease.
+
+        Raises:
+            RuntimeError: If the Organization is absent or deleted, or persisted ownership was lost.
+
+        """
+        organization = await organizations.lock_row(session, self.organization_id)
+        if organization is None or organization.deleted_at is not None or not await self.owned(session):
+            msg = "Organization transition lease was lost"
+            raise RuntimeError(msg)
+        return organization
+
+    async def renew(self) -> None:
+        """Extend persisted ownership, including leases held during Organization deletion.
+
+        Raises:
+            RuntimeError: If the persisted transition lease no longer belongs to this worker.
+
+        """
+        async with asyncio.timeout(30), session_scope() as session:
+            await organizations.lock_row(session, self.organization_id)
+            if not await self.owned(session):
+                msg = "Organization activity lease was lost"
                 raise RuntimeError(msg)
+            expires_at = datetime.now(UTC).replace(microsecond=0) + TRANSITION_LEASE_DURATION
+            await session.execute(
+                update(OrganizationActivity)
+                .where(col(OrganizationActivity.organization_id) == self.organization_id)
+                .values(expires_at=expires_at),
+            )
+            self.expires_at = expires_at
+            await session.commit()
 
     @contextlib.asynccontextmanager
     async def maintain(self) -> AsyncGenerator[None]:
@@ -72,34 +109,12 @@ class Lease:
             msg = "Organization activity requires an asynchronous task"
             raise RuntimeError(msg)
 
-        async def renew() -> None:
-            """Extend the lease only while this worker still owns it.
-
-            Raises:
-                RuntimeError: If the persisted transition lease no longer belongs to this worker.
-
-            """
+        async def heartbeat() -> None:
+            """Renew ownership periodically and interrupt the owner on persistence failure."""
             try:
                 while True:
                     await asyncio.sleep(30)
-
-                    # Bound renewal so a stalled database cannot hold the owner indefinitely.
-                    async with asyncio.timeout(30), session_scope() as session:
-                        await organizations.lock_row(session, self.organization_id)
-
-                        # Renewal must not extend a replacement owner's lease.
-                        if not await self.owned(session):
-                            msg = "Organization activity lease was lost"
-                            raise RuntimeError(msg)
-                        expires_at = datetime.now(UTC).replace(microsecond=0) + TRANSITION_LEASE_DURATION
-                        await session.execute(
-                            update(OrganizationActivity)
-                            .where(col(OrganizationActivity.organization_id) == self.organization_id)
-                            # Renew only the current Organization's activity row.
-                            .values(expires_at=expires_at),
-                        )
-                        self.expires_at = expires_at
-                        await session.commit()
+                    await self.renew()
             except Exception:
                 # Losing renewal cancels the operation still running under this lease.
                 self.lost = True
@@ -107,7 +122,7 @@ class Lease:
                     task.cancel()
                 raise
 
-        renewal = asyncio.create_task(renew())
+        renewal = asyncio.create_task(heartbeat())
 
         # Keep renewal alive for the full operation scope, including cancellation cleanup.
         try:
@@ -221,18 +236,10 @@ async def reconciling(organization_id: UUID) -> AsyncGenerator[Lease | None]:
 
 
 async def resume(lease: Lease, organization: Organization, cluster: Api) -> None:
-    """Wake retained resources and publish availability only after a SQL readiness probe.
-
-    Raises:
-        RuntimeError: If the Organization is absent or deleted, the transition lease is lost, or the database is manually hibernated.
-
-    """
+    """Wake retained resources and publish availability only after a SQL readiness probe."""
     # Persist recoverable intent before provider I/O so interrupted workers can retry.
     async with session_scope() as session:
-        current = await organizations.lock_row(session, organization.id)
-        if current is None or current.deleted_at is not None or not await lease.owned(session):
-            msg = "Organization transition lease was lost"
-            raise RuntimeError(msg)
+        current = await lease.lock_active(session)
         current.database_state = DatabaseState.waking
         await session.commit()
 
@@ -240,10 +247,7 @@ async def resume(lease: Lease, organization: Organization, cluster: Api) -> None
     async with asyncio.timeout(130):
         # Hold admission ownership across the short annotation write to fence stale workers.
         async with asyncio.timeout(30), session_scope() as session:
-            current = await organizations.lock_row(session, organization.id)
-            if current is None or current.deleted_at is not None or not await lease.owned(session):
-                msg = "Organization transition lease was lost"
-                raise RuntimeError(msg)
+            await lease.lock_active(session)
             await database_resources.wake(cluster, organization.id)
         await database_resources.wait_ready(cluster, organization.id)
         async with database_resources.connection(organization, cluster) as database, database.connection(organization.id.hex) as sql:
@@ -251,21 +255,13 @@ async def resume(lease: Lease, organization: Organization, cluster: Api) -> None
 
     # Never let a stale worker publish readiness after replacement or deletion.
     async with session_scope() as session:
-        current = await organizations.lock_row(session, organization.id)
-        if current is None or current.deleted_at is not None or not await lease.owned(session):
-            msg = "Organization transition lease was lost"
-            raise RuntimeError(msg)
+        current = await lease.lock_active(session)
         current.database_state = DatabaseState.available
         await session.commit()
 
 
 async def prepare(lease: Lease, organization: Organization, cluster: Api, database_storage_class: str) -> None:
-    """Prepare the captured database assignment under the caller's admitted lease.
-
-    Raises:
-        RuntimeError: If the Organization is absent or deleted, or the transition lease is lost before publication.
-
-    """
+    """Prepare the captured database assignment under the caller's admitted lease."""
     # Resume managed sleep without recreating persistent database resources.
     if organization.database_state in {DatabaseState.sleeping, DatabaseState.waking}:
         await resume(lease, organization, cluster)
@@ -307,10 +303,7 @@ async def prepare(lease: Lease, organization: Organization, cluster: Api, databa
 
             # Publish readiness independently from confirmed allocation.
             async with session_scope() as session:
-                current = await organizations.lock_row(session, organization_id)
-                if current is None or current.deleted_at is not None or not await lease.owned(session):
-                    msg = "Organization transition lease was lost"
-                    raise RuntimeError(msg)
+                current = await lease.lock_active(session)
                 current.database_state = DatabaseState.available
                 await session.commit()
 

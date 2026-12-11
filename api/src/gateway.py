@@ -168,9 +168,6 @@ async def solution_tools(solution_id: UUID, name: str) -> list[Tool]:
     Returns:
         The allowed Solution tools, or an empty list if discovery or catalog validation fails.
 
-    Raises:
-        ValueError: Internally for duplicate tool identities; caught here and converted to an empty catalog.
-
     """
     try:
         async with asyncio.timeout(15), upstream(solution_id) as (client, allowed):
@@ -183,8 +180,8 @@ async def solution_tools(solution_id: UUID, name: str) -> list[Tool]:
                 continue
             exposed = tool_name(solution_id, tool.name)
             if exposed in names:
-                msg = "Duplicate Solution tool identity"
-                raise ValueError(msg)
+                logger.warning("MCP catalog unavailable for Solution %s", solution_id)
+                return []
             names.add(exposed)
             tools.append(
                 SolutionTool(

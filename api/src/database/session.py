@@ -1,5 +1,6 @@
 import contextlib
 from typing import Protocol
+from functools import cache
 from src.utils import urls
 from sqlalchemy import event
 from collections.abc import AsyncGenerator
@@ -7,8 +8,6 @@ from src.environments import env
 from longlink.database import audit
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 from src.database.models.base import AuditTable
-
-Session: async_sessionmaker[AsyncSession] | None = None
 
 
 class SQLiteConnection(Protocol):
@@ -28,6 +27,7 @@ def enable_sqlite_foreign_keys(engine: AsyncEngine) -> None:
         connection.execute("PRAGMA foreign_keys=ON")
 
 
+@cache
 def get_session() -> async_sessionmaker[AsyncSession]:
     """Return a SQLAlchemy sessionmaker instance.
 
@@ -35,12 +35,6 @@ def get_session() -> async_sessionmaker[AsyncSession]:
         The process-owned async session factory, initializing its engine if needed.
 
     """
-    global Session
-
-    # Reuse the initialized session factory.
-    if Session is not None:
-        return Session
-
     connection = urls.database(env.DATABASE_URL)
 
     # Prevent database exceptions and SQL logging from exposing bound configuration values.
@@ -62,21 +56,20 @@ def get_session() -> async_sessionmaker[AsyncSession]:
     if connection.url.drivername.startswith("sqlite+"):
         enable_sqlite_foreign_keys(engine)
 
-    Session = async_sessionmaker(engine, expire_on_commit=False)
-
-    return Session
+    return async_sessionmaker(engine, expire_on_commit=False)
 
 
 async def dispose_engine() -> None:
     """Release the shared Platform database engine during shutdown."""
-    global Session
+    if not get_session.cache_info().currsize:
+        return
 
     # Detach state before disposal so a later application startup creates a new engine.
-    session_factory = Session
-    Session = None
+    session_factory = get_session()
+    get_session.cache_clear()
 
     # Release the engine owned by the detached session factory.
-    engine = session_factory.kw.get("bind") if session_factory is not None else None
+    engine = session_factory.kw.get("bind")
     if isinstance(engine, AsyncEngine):
         await engine.dispose()
 

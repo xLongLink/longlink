@@ -193,6 +193,58 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(monkeypatch:
     assert applied == (["Namespace"] if revisions > 2 else ["Namespace", "ResourceQuota", "NetworkPolicy"])
 
 
+@pytest.mark.parametrize("phase", ["Running", "Succeeded", "Failed"])
+@pytest.mark.parametrize("extra", ["init", "overhead"])
+async def test_quota_counts_init_peak_and_overhead_only_for_live_pods(
+    monkeypatch: pytest.MonkeyPatch,
+    phase: str,
+    extra: str,
+) -> None:
+    """Reject live Pods whose init peak or overhead exceeds the requested namespace quota."""
+    # Arrange
+    applied: list[str] = []
+    bounds = {"requests": {"cpu": "100m", "memory": "64Mi"}, "limits": {"cpu": "100m", "memory": "64Mi"}}
+    spec: dict[str, object] = {"containers": [{"name": "solution", "resources": bounds}]}
+    if extra == "init":
+        spec["initContainers"] = [{"name": "setup", "resources": {"limits": {"cpu": "10"}}}]
+    else:
+        spec["overhead"] = {"cpu": "10"}
+
+    async def pods(**_kwargs: object) -> AsyncGenerator[organizations.Pod]:
+        """Expose the admitted Pod at the Kubernetes boundary.
+
+        Yields:
+            One Pod with resource-intensive startup or runtime overhead.
+
+        """
+        yield organizations.Pod(
+            {"metadata": {"name": "solution"}, "spec": spec, "status": {"phase": phase}},
+            api=kubernetes_client(),
+        )
+
+    async def apply(resource: organizations.Namespace) -> None:
+        """Record namespace and quota writes."""
+        applied.append(resource.kind)
+
+    async def refresh(resource: organizations.ResourceQuota) -> None:
+        """Report no additional quota-controller admissions."""
+        resource.raw["status"] = {"used": {}}
+
+    monkeypatch.setattr(organizations.Pod, "list", pods)
+    monkeypatch.setattr(organizations.utils, "apply", apply)
+    monkeypatch.setattr(organizations.ResourceQuota, "refresh", refresh)
+
+    # Act
+    if phase == "Running":
+        with pytest.raises(ValueError, match="below admitted"):
+            await organizations.apply(kubernetes_client(), UUID(int=1), cpu_millicores=1000, ram_bytes=1024**3)
+    else:
+        await organizations.apply(kubernetes_client(), UUID(int=1), cpu_millicores=1000, ram_bytes=1024**3)
+
+    # Assert
+    assert applied == (["Namespace"] if phase == "Running" else ["Namespace", "ResourceQuota", "NetworkPolicy"])
+
+
 async def test_delete_namespace_waits_for_termination(monkeypatch: pytest.MonkeyPatch) -> None:
     """Delete an Organization Namespace once and wait until it is absent."""
     # Arrange
