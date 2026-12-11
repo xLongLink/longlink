@@ -11,7 +11,7 @@
           "auth"
         ],
         "summary": "Get Oauth Availability",
-        "description": "Return which external sign-in providers have complete configuration.",
+        "description": "Return which external sign-in providers have complete configuration.\n\nReturns:\n    Availability flags for GitHub and Google sign-in.",
         "operationId": "get_oauth_availability_api_v1_auth_oauth_get",
         "responses": {
           "200": {
@@ -33,7 +33,7 @@
           "auth"
         ],
         "summary": "Password Login",
-        "description": "Authenticate a local account and create one signed browser session.",
+        "description": "Authenticate a local account and create one signed browser session.\n\nRaises:\n    HTTPException: With status 400 if the email or password does not identify an active account.",
         "operationId": "password_login_api_v1_auth_password_login_post",
         "requestBody": {
           "content": {
@@ -186,7 +186,7 @@
           "auth"
         ],
         "summary": "Reset Password",
-        "description": "Replace a password using browser-only reset proof.",
+        "description": "Replace a password using browser-only reset proof.\n\nRaises:\n    HTTPException: With status 400 if the validated reset credential is no longer current.",
         "operationId": "reset_password_api_v1_auth_reset_password_post",
         "parameters": [
           {
@@ -279,7 +279,7 @@
           "auth"
         ],
         "summary": "Verify Registration Token",
-        "description": "Validate an emailed registration token without creating an account.",
+        "description": "Validate an emailed registration token without creating an account.\n\nReturns:\n    The verified email under email.",
         "operationId": "verify_registration_token_api_v1_auth_verify_post",
         "requestBody": {
           "content": {
@@ -321,7 +321,7 @@
           "auth"
         ],
         "summary": "Get Registration Setup",
-        "description": "Restore verified registration state from its browser-only cookie.",
+        "description": "Restore verified registration state from its browser-only cookie.\n\nReturns:\n    The email authenticated by the registration setup cookie.",
         "operationId": "get_registration_setup_api_v1_auth_register_setup_get",
         "parameters": [
           {
@@ -371,7 +371,7 @@
           "auth"
         ],
         "summary": "Complete Registration",
-        "description": "Create and authenticate an account after stateless email verification.",
+        "description": "Create and authenticate an account after stateless email verification.\n\nReturns:\n    The newly created user after setting the signed authentication cookie.\n\nRaises:\n    HTTPException: With status 409 if an account with the verified email already exists.",
         "operationId": "complete_registration_api_v1_auth_register_complete_post",
         "parameters": [
           {
@@ -431,7 +431,7 @@
           "mcp"
         ],
         "summary": "Register",
-        "description": "Register immutable callbacks for a public client; registration grants no access.",
+        "description": "Register immutable callbacks for a public client; registration grants no access.\n\nReturns:\n    The validated registration fields and newly assigned client_id.",
         "operationId": "register_api_v1_mcp_register_post",
         "requestBody": {
           "content": {
@@ -483,7 +483,7 @@
           "mcp"
         ],
         "summary": "Authorize",
-        "description": "Validate the client request before navigating to first-party login and consent.",
+        "description": "Validate the client request before navigating to first-party login and consent.\n\nReturns:\n    A redirect to the first-party authorization page carrying the validated request.",
         "operationId": "authorize_api_v1_mcp_authorize_get",
         "parameters": [
           {
@@ -607,7 +607,7 @@
           "mcp"
         ],
         "summary": "Consent",
-        "description": "Describe the registered callback and currently accessible Solutions.",
+        "description": "Describe the registered callback and currently accessible Solutions.\n\nReturns:\n    The client name, callback, selectable Solutions, and token lifetime for consent.",
         "operationId": "consent_api_v1_mcp_consent_get",
         "parameters": [
           {
@@ -747,7 +747,7 @@
           "mcp"
         ],
         "summary": "Approve",
-        "description": "Issue one short-lived PKCE code only after an explicit same-origin browser decision.",
+        "description": "Issue one short-lived PKCE code only after an explicit same-origin browser decision.\n\nReturns:\n    The registered callback URL containing the approval code or access-denied error.",
         "operationId": "approve_api_v1_mcp_consent_post",
         "parameters": [
           {
@@ -817,7 +817,7 @@
           "mcp"
         ],
         "summary": "Exchange",
-        "description": "Exchange a single-use code with exact client, resource, redirect, and PKCE binding.",
+        "description": "Exchange a single-use code with exact client, resource, redirect, and PKCE binding.\n\nReturns:\n    The access token, lifetime, and token type for the authorized grant.",
         "operationId": "exchange_api_v1_mcp_token_post",
         "requestBody": {
           "content": {
@@ -869,7 +869,7 @@
           "mcp"
         ],
         "summary": "Revoke",
-        "description": "Let a public client revoke its credential without exposing credential existence.",
+        "description": "Let a public client revoke its credential without exposing credential existence.\n\nReturns:\n    An empty success response whether or not a matching credential existed.",
         "operationId": "revoke_api_v1_mcp_revoke_post",
         "requestBody": {
           "content": {
@@ -919,7 +919,7 @@
           "mcp"
         ],
         "summary": "Tokens",
-        "description": "List the current user's revocation handles without exposing credentials.",
+        "description": "List the current user's revocation handles without exposing credentials.\n\nReturns:\n    The user's unexpired connection summaries without token secrets.",
         "operationId": "tokens_api_v1_mcp_tokens_get",
         "parameters": [
           {
@@ -983,7 +983,7 @@
           "mcp"
         ],
         "summary": "Choices",
-        "description": "List the current user's selectable Solutions for connection management.",
+        "description": "List the current user's selectable Solutions for connection management.\n\nReturns:\n    Active Solutions with valid assigned endpoint permissions.",
         "operationId": "choices_api_v1_mcp_solutions_get",
         "parameters": [
           {
@@ -1178,7 +1178,7 @@
     "/api/v1/solutions/{solution_id}/visibility": {
       "patch": {
         "summary": "Update Visibility",
-        "description": "Publish or unpublish a Solution with current maintenance authority.",
+        "description": "Publish or unpublish a Solution with current maintenance authority.\n\nReturns:\n    The Solution with its updated publication flag.",
         "operationId": "update_visibility_api_v1_solutions__solution_id__visibility_patch",
         "parameters": [
           {
@@ -1245,7 +1245,7 @@
     "/api/v1/solutions/{solution_id}/update": {
       "get": {
         "summary": "Check Update",
-        "description": "Inspect the repository's latest image without changing deployment state.",
+        "description": "Inspect the repository's latest image without changing deployment state.\n\nReturns:\n    Current release identity, inspected image metadata, revision_id, and configured environment names.\n\nRaises:\n    HTTPException: With status 409 if the desired revision changes during inspection.",
         "operationId": "check_update_api_v1_solutions__solution_id__update_get",
         "parameters": [
           {
@@ -1300,7 +1300,7 @@
       },
       "post": {
         "summary": "Apply Update",
-        "description": "Re-resolve latest and deploy a changed immutable image or configuration.",
+        "description": "Re-resolve latest and deploy a changed immutable image or configuration.\n\nRaises:\n    HTTPException: With status 409 if the desired revision changed since review or during inspection.",
         "operationId": "apply_update_api_v1_solutions__solution_id__update_post",
         "parameters": [
           {
@@ -1360,7 +1360,7 @@
     "/api/v1/solutions/{solution_id}/logs": {
       "get": {
         "summary": "Get Solution Logs",
-        "description": "Return recent pod logs for one managed solution.",
+        "description": "Return recent pod logs for one managed solution.\n\nReturns:\n    Recent Solution or migration log lines.\n\nRaises:\n    HTTPException: With status 503 if cluster access or log retrieval fails.",
         "operationId": "get_solution_logs_api_v1_solutions__solution_id__logs_get",
         "parameters": [
           {
@@ -1471,7 +1471,7 @@
     "/api/v1/solutions/{solution_id}/permissions": {
       "get": {
         "summary": "Settings",
-        "description": "Inspect repository-defined defaults before configuring Solution access.",
+        "description": "Inspect repository-defined defaults before configuring Solution access.\n\nReturns:\n    Deployed role names and revision_id, with an empty role list when no catalog is deployed.",
         "operationId": "settings_api_v1_solutions__solution_id__permissions_get",
         "parameters": [
           {
@@ -1528,7 +1528,7 @@
     "/api/v1/solutions/{solution_id}/members/{member_id}/access": {
       "get": {
         "summary": "Member Access",
-        "description": "Return one active member's saved Solution role.",
+        "description": "Return one active member's saved Solution role.\n\nReturns:\n    The member's saved runtime role and reviewed revision UUID.",
         "operationId": "member_access_api_v1_solutions__solution_id__members__member_id__access_get",
         "parameters": [
           {
@@ -1663,7 +1663,7 @@
     "/api/v1/public/solutions": {
       "get": {
         "summary": "List Solutions",
-        "description": "List explicitly published Solutions without requiring an account.",
+        "description": "List explicitly published Solutions without requiring an account.\n\nReturns:\n    Published Solution items and the total matching count.",
         "operationId": "list_solutions_api_v1_public_solutions_get",
         "parameters": [
           {
@@ -1717,7 +1717,7 @@
     "/api/v1/public/solutions/{solution_id}": {
       "get": {
         "summary": "Get Solution",
-        "description": "Return public display metadata, never management or infrastructure fields.",
+        "description": "Return public display metadata, never management or infrastructure fields.\n\nReturns:\n    The published Solution with only public display fields loaded.",
         "operationId": "get_solution_api_v1_public_solutions__solution_id__get",
         "parameters": [
           {
@@ -1758,7 +1758,7 @@
     "/api/v1/users": {
       "get": {
         "summary": "List Users",
-        "description": "Return all user summaries for administrator views.",
+        "description": "Return all user summaries for administrator views.\n\nReturns:\n    The requested user page under items and total matching count under total.",
         "operationId": "list_users_api_v1_users_get",
         "parameters": [
           {
@@ -1839,7 +1839,7 @@
     "/api/v1/computes": {
       "post": {
         "summary": "Create Compute Registry",
-        "description": "Register a compute target after verifying its infrastructure inline.",
+        "description": "Register a compute target after verifying its infrastructure inline.\n\nReturns:\n    The newly persisted and verified compute registry.\n\nRaises:\n    HTTPException: With status 409 if the compute registry already exists.",
         "operationId": "create_compute_registry_api_v1_computes_post",
         "parameters": [
           {
@@ -1894,7 +1894,7 @@
       },
       "get": {
         "summary": "List Compute Registries",
-        "description": "Return all registered compute backends.",
+        "description": "Return all registered compute backends.\n\nReturns:\n    The requested registry page under items and total matching count under total.",
         "operationId": "list_compute_registries_api_v1_computes_get",
         "parameters": [
           {
@@ -2025,7 +2025,7 @@
     "/api/v1/solutions": {
       "get": {
         "summary": "List Solutions",
-        "description": "Return all solutions for administrator views.",
+        "description": "Return all solutions for administrator views.\n\nReturns:\n    The requested Solution page under items and total matching count under total.",
         "operationId": "list_solutions_api_v1_solutions_get",
         "parameters": [
           {
@@ -2106,7 +2106,7 @@
     "/api/v1/operations": {
       "get": {
         "summary": "List Operations",
-        "description": "Return Platform reconciliation history for administrators.",
+        "description": "Return Platform reconciliation history for administrators.\n\nReturns:\n    Operation summaries under items and total matching count under total.",
         "operationId": "list_operations_api_v1_operations_get",
         "parameters": [
           {
@@ -2187,7 +2187,7 @@
     "/api/v1/organizations": {
       "get": {
         "summary": "List Organizations",
-        "description": "Return all organizations for administrator views.",
+        "description": "Return all organizations for administrator views.\n\nReturns:\n    The requested Organization page under items and total matching count under total.",
         "operationId": "list_organizations_api_v1_organizations_get",
         "parameters": [
           {
@@ -2266,7 +2266,7 @@
       },
       "post": {
         "summary": "Create Organization",
-        "description": "Create Organization desired state and queue infrastructure creation.",
+        "description": "Create Organization desired state and queue infrastructure creation.\n\nReturns:\n    The newly persisted Organization awaiting infrastructure reconciliation.",
         "operationId": "create_organization_api_v1_organizations_post",
         "parameters": [
           {
@@ -2323,7 +2323,7 @@
     "/api/v1/healthz": {
       "get": {
         "summary": "Healthz",
-        "description": "Return a simple liveness response.",
+        "description": "Return a simple liveness response.\n\nReturns:\n    An alive flag set to True without querying infrastructure.",
         "operationId": "healthz_api_v1_healthz_get",
         "responses": {
           "200": {
@@ -2346,7 +2346,7 @@
     "/api/v1/readyz": {
       "get": {
         "summary": "Readyz",
-        "description": "Return readiness after verifying Platform database connectivity.",
+        "description": "Return readiness after verifying Platform database connectivity.\n\nReturns:\n    A ready flag set to True after the database probe succeeds.",
         "operationId": "readyz_api_v1_readyz_get",
         "responses": {
           "200": {
@@ -2369,7 +2369,7 @@
     "/api/v1/organizations/{organization_id}": {
       "get": {
         "summary": "Get Organization",
-        "description": "Return the current user's membership for one Organization UUID.",
+        "description": "Return the current user's membership for one Organization UUID.\n\nReturns:\n    The authorized membership and its response-ready Organization.",
         "operationId": "get_organization_api_v1_organizations__organization_id__get",
         "parameters": [
           {
@@ -2424,7 +2424,7 @@
       },
       "delete": {
         "summary": "Delete Organization",
-        "description": "Mark one Organization absent and queue lifecycle cleanup.",
+        "description": "Mark one Organization absent and queue lifecycle cleanup.\n\nReturns:\n    The tombstoned Organization awaiting lifecycle cleanup.",
         "operationId": "delete_organization_api_v1_organizations__organization_id__delete",
         "parameters": [
           {
@@ -2481,7 +2481,7 @@
     "/api/v1/me": {
       "get": {
         "summary": "Get Me",
-        "description": "Return the authenticated user's details.",
+        "description": "Return the authenticated user's details.\n\nReturns:\n    The authenticated active user.",
         "operationId": "get_me_api_v1_me_get",
         "parameters": [
           {
@@ -2526,7 +2526,7 @@
       },
       "patch": {
         "summary": "Patch Me",
-        "description": "Update the authenticated user's details.",
+        "description": "Update the authenticated user's details.\n\nReturns:\n    The user with updated profile details.",
         "operationId": "patch_me_api_v1_me_patch",
         "parameters": [
           {
@@ -2583,7 +2583,7 @@
     "/api/v1/me/organizations": {
       "get": {
         "summary": "Get My Organizations",
-        "description": "Return the authenticated user's organization memberships.",
+        "description": "Return the authenticated user's organization memberships.\n\nReturns:\n    The user's memberships in active Organizations.",
         "operationId": "get_my_organizations_api_v1_me_organizations_get",
         "parameters": [
           {
@@ -2634,7 +2634,7 @@
     "/api/v1/me/invitations": {
       "get": {
         "summary": "Get My Invitations",
-        "description": "Return the authenticated user's pending Organization invitations.",
+        "description": "Return the authenticated user's pending Organization invitations.\n\nReturns:\n    Unexpired invitations addressed to the user's email for active Organizations.",
         "operationId": "get_my_invitations_api_v1_me_invitations_get",
         "parameters": [
           {
@@ -2785,7 +2785,7 @@
     "/api/v1/organizations/{organization_id}/image": {
       "get": {
         "summary": "Inspect Image",
-        "description": "Inspect a container image and return its LongLink metadata.",
+        "description": "Inspect a container image and return its LongLink metadata.\n\nReturns:\n    The inspected image's immutable LongLink metadata.",
         "operationId": "inspect_image_api_v1_organizations__organization_id__image_get",
         "parameters": [
           {
@@ -2851,7 +2851,7 @@
     "/api/v1/organizations/{organization_id}/tags": {
       "get": {
         "summary": "Get Tags",
-        "description": "List categories visible to every Organization member.",
+        "description": "List categories visible to every Organization member.\n\nReturns:\n    The Organization's categories in navigation order.",
         "operationId": "get_tags_api_v1_organizations__organization_id__tags_get",
         "parameters": [
           {
@@ -2910,7 +2910,7 @@
       },
       "post": {
         "summary": "Create Tag",
-        "description": "Create a shared category without deploying any Solutions.",
+        "description": "Create a shared category without deploying any Solutions.\n\nReturns:\n    The newly persisted Organization category.",
         "operationId": "create_tag_api_v1_organizations__organization_id__tags_post",
         "parameters": [
           {
@@ -2977,7 +2977,7 @@
     "/api/v1/organizations/{organization_id}/tags/{tag_id}": {
       "patch": {
         "summary": "Update Tag",
-        "description": "Update a category's name and icon while preserving its assignments.",
+        "description": "Update a category's name and icon while preserving its assignments.\n\nReturns:\n    The updated Organization category.",
         "operationId": "update_tag_api_v1_organizations__organization_id__tags__tag_id__patch",
         "parameters": [
           {
@@ -3252,7 +3252,7 @@
     "/api/v1/organizations/{organization_id}/cards": {
       "get": {
         "summary": "Get Cards",
-        "description": "List masked saved cards for the current Organization owner.",
+        "description": "List masked saved cards for the current Organization owner.\n\nReturns:\n    Saved card identities, masked details, expiry, and default flags; empty if billing or customer state is absent.",
         "operationId": "get_cards_api_v1_organizations__organization_id__cards_get",
         "parameters": [
           {
@@ -3313,7 +3313,7 @@
     "/api/v1/organizations/{organization_id}/invoices": {
       "get": {
         "summary": "Get Invoices",
-        "description": "List issued invoices and hosted documents for the current Organization owner.",
+        "description": "List issued invoices and hosted documents for the current Organization owner.\n\nReturns:\n    Issued invoice summaries and document availability; empty if no Stripe customer is assigned.",
         "operationId": "get_invoices_api_v1_organizations__organization_id__invoices_get",
         "parameters": [
           {
@@ -3374,7 +3374,7 @@
     "/api/v1/organizations/{organization_id}/invoices/{invoice_id}/pdf": {
       "get": {
         "summary": "Get Invoice Pdf",
-        "description": "Display an owner's invoice PDF inline without forwarding Stripe's download headers.",
+        "description": "Display an owner's invoice PDF inline without forwarding Stripe's download headers.\n\nReturns:\n    The bounded PDF bytes in a private, non-cacheable inline response.\n\nRaises:\n    HTTPException: With status 404 for an unavailable owned PDF, 502 for an invalid or oversized provider response,\n        or 503 for a provider transport failure.",
         "operationId": "get_invoice_pdf_api_v1_organizations__organization_id__invoices__invoice_id__pdf_get",
         "parameters": [
           {
@@ -3441,7 +3441,7 @@
     "/api/v1/organizations/{organization_id}/cards/checkout": {
       "post": {
         "summary": "Create Checkout",
-        "description": "Save an invoice payment method without taking an immediate payment.",
+        "description": "Save an invoice payment method without taking an immediate payment.\n\nReturns:\n    The hosted card-registration or completed-registration return URL under url.",
         "operationId": "create_checkout_api_v1_organizations__organization_id__cards_checkout_post",
         "parameters": [
           {
@@ -3556,7 +3556,7 @@
       },
       "get": {
         "summary": "Get Organization Solutions",
-        "description": "Return solutions visible to the current organization member.",
+        "description": "Return solutions visible to the current organization member.\n\nReturns:\n    Active Solutions belonging to the member's Organization.",
         "operationId": "get_organization_solutions_api_v1_organizations__organization_id__solutions_get",
         "parameters": [
           {
@@ -3617,7 +3617,7 @@
     "/api/v1/organizations/{organization_id}/registries": {
       "get": {
         "summary": "List Registries",
-        "description": "List connection identities visible to organization members.",
+        "description": "List connection identities visible to organization members.\n\nReturns:\n    Registry connection identities owned by the member's Organization.",
         "operationId": "list_registries_api_v1_organizations__organization_id__registries_get",
         "parameters": [
           {
@@ -3676,7 +3676,7 @@
       },
       "post": {
         "summary": "Create Registry",
-        "description": "Create an organization-owned connection and queue secret synchronization.",
+        "description": "Create an organization-owned connection and queue secret synchronization.\n\nReturns:\n    The newly persisted registry connection.",
         "operationId": "create_registry_api_v1_organizations__organization_id__registries_post",
         "parameters": [
           {
@@ -3803,7 +3803,7 @@
     "/api/v1/organizations/{organization_id}/members": {
       "get": {
         "summary": "Get Organization Members",
-        "description": "Return the active Organization members without unrelated invitation data.",
+        "description": "Return the active Organization members without unrelated invitation data.\n\nReturns:\n    The Organization's memberships with active user details.",
         "operationId": "get_organization_members_api_v1_organizations__organization_id__members_get",
         "parameters": [
           {
@@ -3864,7 +3864,7 @@
     "/api/v1/organizations/{organization_id}/invitations": {
       "get": {
         "summary": "Get Organization Invitations",
-        "description": "Return pending invitations only to Organization managers.",
+        "description": "Return pending invitations only to Organization managers.\n\nReturns:\n    Pending Organization invitations, or an empty sequence for members without management authority.",
         "operationId": "get_organization_invitations_api_v1_organizations__organization_id__invitations_get",
         "parameters": [
           {
@@ -3923,7 +3923,7 @@
       },
       "post": {
         "summary": "Create Organization Invitation",
-        "description": "Create one invitation for an organization member.",
+        "description": "Create one invitation for an organization member.\n\nRaises:\n    HTTPException: With status 503 if the invitation was saved but its email could not be delivered.",
         "operationId": "create_organization_invitation_api_v1_organizations__organization_id__invitations_post",
         "parameters": [
           {
@@ -3983,7 +3983,7 @@
     "/api/v1/organizations/{organization_id}/usage": {
       "get": {
         "summary": "Get Organization Usage",
-        "description": "Show current Solutions, capacity, and the same monthly rates used for invoicing.",
+        "description": "Show current Solutions, capacity, and the same monthly rates used for invoicing.\n\nReturns:\n    The usage and billing snapshot including whether Stripe is enabled.",
         "operationId": "get_organization_usage_api_v1_organizations__organization_id__usage_get",
         "parameters": [
           {
@@ -4038,7 +4038,7 @@
       },
       "patch": {
         "summary": "Update Organization Usage",
-        "description": "Change purchased capacity and reconcile the Organization's resource limits.",
+        "description": "Change purchased capacity and reconcile the Organization's resource limits.\n\nReturns:\n    The updated usage and billing snapshot including whether Stripe is enabled.",
         "operationId": "update_organization_usage_api_v1_organizations__organization_id__usage_patch",
         "parameters": [
           {
@@ -4105,7 +4105,7 @@
     "/api/v1/organizations/{organization_id}/storage": {
       "get": {
         "summary": "Get Organization Storage Usage",
-        "description": "Return live logical object bytes against the Organization bucket's quota.",
+        "description": "Return live logical object bytes against the Organization bucket's quota.\n\nReturns:\n    Current object bytes under space_used and the purchased bucket quota under quota_bytes.",
         "operationId": "get_organization_storage_usage_api_v1_organizations__organization_id__storage_get",
         "parameters": [
           {
@@ -4162,7 +4162,7 @@
     "/api/v1/organizations/{organization_id}/database": {
       "get": {
         "summary": "Get Organization Database Usage",
-        "description": "Return PostgreSQL schema and index bytes, excluding WAL, backups, and replicas, against provisioned capacity.",
+        "description": "Return PostgreSQL schema and index bytes, excluding WAL, backups, and replicas, against provisioned capacity.\n\nReturns:\n    Database usage under space_used and the Organization's database capacity under quota_bytes.",
         "operationId": "get_organization_database_usage_api_v1_organizations__organization_id__database_get",
         "parameters": [
           {
@@ -4407,7 +4407,7 @@
     "/api/v1/stripe/webhook": {
       "post": {
         "summary": "Receive Webhook",
-        "description": "Verify card-registration events and apply them directly to the Organization.",
+        "description": "Verify card-registration events and apply them directly to the Organization.\n\nRaises:\n    HTTPException: With status 503 when Stripe is disabled, 413 for an oversized webhook,\n        or 400 for an invalid signature or mismatched Stripe mode.",
         "operationId": "receive_webhook_api_v1_stripe_webhook_post",
         "responses": {
           "204": {
@@ -4419,7 +4419,7 @@
     "/api/v1/companies": {
       "get": {
         "summary": "List Companies",
-        "description": "List public company profiles without requiring an account.",
+        "description": "List public company profiles without requiring an account.\n\nReturns:\n    Company items, total matching count, and the requested page and page size.",
         "operationId": "list_companies_api_v1_companies_get",
         "parameters": [
           {
@@ -4490,7 +4490,7 @@
     "/api/v1/companies/{slug}": {
       "get": {
         "summary": "Get Company",
-        "description": "Return a public profile and its canonical name-based slug.",
+        "description": "Return a public profile and its canonical name-based slug.\n\nReturns:\n    The matched public company profile.",
         "operationId": "get_company_api_v1_companies__slug__get",
         "parameters": [
           {
@@ -4531,7 +4531,7 @@
     "/api/v1/companies/{slug}/logo": {
       "get": {
         "summary": "Get Company Logo",
-        "description": "Serve imported image bytes without exposing external filesystem paths.",
+        "description": "Serve imported image bytes without exposing external filesystem paths.\n\nReturns:\n    A WebP response with a one-day public cache lifetime and content sniffing disabled.",
         "operationId": "get_company_logo_api_v1_companies__slug__logo_get",
         "parameters": [
           {
@@ -4568,7 +4568,7 @@
           "mcp"
         ],
         "summary": "Server Metadata",
-        "description": "Advertise only the implemented public authorization-code and PKCE flow.",
+        "description": "Advertise only the implemented public authorization-code and PKCE flow.\n\nReturns:\n    OAuth discovery metadata with authorization, token, registration, and revocation endpoints.",
         "operationId": "server_metadata__well_known_oauth_authorization_server_get",
         "responses": {
           "200": {
@@ -4600,7 +4600,7 @@
           "mcp"
         ],
         "summary": "Resource Metadata",
-        "description": "Expose authentication discovery for the platform connector.",
+        "description": "Expose authentication discovery for the platform connector.\n\nReturns:\n    The canonical MCP audience, authorization server, and supported scope.",
         "operationId": "resource_metadata__well_known_oauth_protected_resource_api_v1_mcp_get",
         "responses": {
           "200": {
@@ -4632,7 +4632,7 @@
           "mcp"
         ],
         "summary": "Resource Metadata",
-        "description": "Expose authentication discovery for the platform connector.",
+        "description": "Expose authentication discovery for the platform connector.\n\nReturns:\n    The canonical MCP audience, authorization server, and supported scope.",
         "operationId": "resource_metadata__well_known_oauth_protected_resource_get",
         "responses": {
           "200": {
