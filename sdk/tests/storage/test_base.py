@@ -12,7 +12,7 @@ from pydantic import ValidationError
 from contextlib import contextmanager
 from dataclasses import field, dataclass
 from collections.abc import Generator, AsyncGenerator
-from longlink.storage import tls
+from longlink.storage import tls, filesystem
 from longlink.utils.settings import Envs
 from longlink.storage.filesystem import Filesystem
 from fsspec.implementations.dirfs import DirFileSystem
@@ -260,6 +260,30 @@ class ObjectServer:
     url: str
     objects: dict[str, bytes] = field(default_factory=dict)
     requests: list[tuple[str, str]] = field(default_factory=list)
+    uploads: dict[str, list[bytes]] = field(default_factory=dict)
+
+    async def multipart(self, request: web.Request) -> web.Response:
+        """Track staged parts separately from committed objects.
+
+        Returns
+        -------
+        web.Response
+            Upload identifier, part receipt, or terminal response.
+
+        """
+        if "uploads" in request.query:
+            self.uploads[request.path] = []
+            return web.Response(text="<InitiateMultipartUploadResult><UploadId>upload</UploadId></InitiateMultipartUploadResult>")
+        if request.method == "PUT":
+            if request.path.endswith("/interrupted") and request.query["partNumber"] == "2":
+                return web.Response(status=403, text="<Error><Code>AccessDenied</Code></Error>")
+            self.uploads[request.path].append(await request.read())
+            return web.Response(headers={"ETag": request.query["partNumber"]})
+        parts = self.uploads.pop(request.path)
+        if request.method == "POST":
+            self.objects[request.path] = b"".join(parts)
+            return web.Response(text="<CompleteMultipartUploadResult/>")
+        return web.Response(status=204)
 
 
 @pytest.fixture
@@ -284,11 +308,9 @@ async def object_server() -> AsyncGenerator[ObjectServer]:
             S3-shaped response for the requested object operation.
 
         """
-        prefix = request.query.get("prefix")
-        path = f"{request.path}/{prefix}" if prefix is not None else request.path
-        server.requests.append((request.method, path))
-        if request.query.get("list-type") == "2":
-            return web.Response(text="<ListBucketResult><KeyCount>0</KeyCount></ListBucketResult>", content_type="application/xml")
+        server.requests.append((request.method, request.path))
+        if "uploads" in request.query or request.query.get("uploadId") == "upload":
+            return await server.multipart(request)
         if request.path.endswith("/denied"):
             return web.Response(status=403, text="<Error><Code>AccessDenied</Code></Error>", content_type="application/xml")
         if request.method == "PUT":
@@ -353,6 +375,34 @@ async def test_s3_streams_and_mutates_only_its_configured_scope(
         with pytest.raises(ValueError, match="Storage paths must be relative"):
             await objects.write("../other/report.bin", b"overwrite")
         assert object_server.requests == before
+    finally:
+        await objects.close()
+
+
+async def test_s3_finishes_or_aborts_multipart_writes(
+    object_server: ObjectServer,
+    production_settings: dict[str, str | int],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Commit all parts in order or discard the unfinished upload without replacing existing data."""
+    # Arrange
+    monkeypatch.setattr(filesystem, "PART_SIZE", 4)
+    settings = Envs.model_validate(production_settings | {"STORAGE_ENDPOINT_URL": object_server.url})
+    objects = storage.create_storage(settings)
+    try:
+        await objects.write("interrupted", b"old")
+
+        # Act
+        await objects.write("complete", b"first-last")
+        with pytest.raises(PermissionError):
+            await objects.write("interrupted", b"first-last")
+
+        # Assert
+        assert not object_server.uploads
+        assert object_server.objects == {
+            "/acme/solutions/dashboard/complete": b"first-last",
+            "/acme/solutions/dashboard/interrupted": b"old",
+        }
     finally:
         await objects.close()
 

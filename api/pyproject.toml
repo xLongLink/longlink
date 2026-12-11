@@ -82,14 +82,9 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["assert"]
-# Image must remain a real str subtype.
-"src/models/types.py" = ["subclass-builtin"]
+"tests/**/test_*.py" = ["assert"]
 # These integration points have no equivalent public lifecycle API.
 "src/kubernetes/client.py" = ["private-member-access"]
-# Worker and catalog boundaries isolate arbitrary upstream failures without exposing exception details.
-"src/utils/jobs.py" = ["blind-except"]
-"src/gateway.py" = ["blind-except"]
 
 [tool.ruff.lint.isort]
 no-sections = true

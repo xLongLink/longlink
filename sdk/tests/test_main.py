@@ -1,13 +1,14 @@
 import sys
-import subprocess
+import anyio
 
 
-def test_package_execution_exposes_cli_help() -> None:
+async def test_package_execution_exposes_cli_help() -> None:
     """Support python -m longlink without requiring an installed console script."""
     # Act
-    result = subprocess.run([sys.executable, "-m", "longlink", "--help"], capture_output=True, text=True, check=True, timeout=10)
+    with anyio.fail_after(10):
+        result = await anyio.run_process([sys.executable, "-m", "longlink", "--help"])
 
     # Assert
-    assert "build" in result.stdout
-    assert "migrate" in result.stdout
-    assert "init" in result.stdout
+    assert b"build" in result.stdout
+    assert b"migrate" in result.stdout
+    assert b"init" in result.stdout

@@ -1,15 +1,15 @@
 import re
 import sys
 import json
+import anyio
 import shlex
 import shutil
 import tomllib
-import tempfile
-import subprocess
 from typing import cast
 from pathlib import Path
 from longlink import images, metadata, permissions
 from pydantic import Field, BaseModel, ConfigDict, TypeAdapter, ValidationError
+from functools import partial
 from longlink.cli import errors
 from collections.abc import Mapping, Iterator, Sequence
 from importlib.metadata import PackageNotFoundError
@@ -60,7 +60,7 @@ DOCKER_CONTEXT_IGNORE_RULES = ("Dockerfile", ".dockerignore")
 INSPECTION_TIMEOUT_SECONDS = 30
 
 
-def _inspect(root: Path, script: str, arguments: Sequence[str]) -> bytes:
+async def _inspect(root: Path, *, environment: str | None = None) -> bytes:
     """Run an SDK inspector with isolated imports and a separate metadata file.
 
     Returns
@@ -68,19 +68,34 @@ def _inspect(root: Path, script: str, arguments: Sequence[str]) -> bytes:
     bytes
         Inspector metadata read from its temporary result file.
 
+    Raises
+    ------
+    errors.Error
+        The isolated inspector exited unsuccessfully.
+
     """
     # Let the child own Solution imports and discard its metadata after reading it.
-    with tempfile.TemporaryDirectory(prefix=f"longlink-{script}-") as directory:
-        result_path = Path(directory) / "result.json"
-        subprocess.run(
-            [sys.executable, "-P", str(Path(__file__).with_name(f"{script}.py")), str(root.resolve()), *arguments, str(result_path)],
-            check=True,
-            timeout=INSPECTION_TIMEOUT_SECONDS,
-        )
-        return result_path.read_bytes()
+    script = "environments" if environment is not None else "permissions"
+    inspector = Path(__file__).with_name(f"{script}.py")
+    async with anyio.TemporaryDirectory(prefix=f"longlink-{script}-") as directory:
+        result_path = anyio.Path(directory) / "result.json"
+        command = [sys.executable, "-P", str(inspector), str(await anyio.Path(root).resolve())]
+        if environment is not None:
+            command.append(environment)
+        command.append(str(result_path))
+        with anyio.fail_after(INSPECTION_TIMEOUT_SECONDS):
+            result = await anyio.run_process(command, stdout=None, stderr=None, check=False)
+        if result.returncode:
+            msg = (
+                f"Unable to inspect environment model {environment}: child process exited with code {result.returncode}"
+                if environment is not None
+                else "Unable to inspect main:app permissions; routes must be registered without runtime configuration"
+            )
+            raise errors.Error(msg)
+        return await result_path.read_bytes()
 
 
-def read_env_spec(root: Path, pyproject_data: Mapping[str, object]) -> list[metadata.EnvironmentMetadata]:
+async def read_env_spec(root: Path, pyproject_data: Mapping[str, object]) -> list[metadata.EnvironmentMetadata]:
     """Parse the configured Solution environment model.
 
     Returns
@@ -112,16 +127,11 @@ def read_env_spec(root: Path, pyproject_data: Mapping[str, object]) -> list[meta
     # Validate the child response before using it as image metadata or a CLI error.
     adapter = TypeAdapter(list[metadata.EnvironmentMetadata] | str)
     try:
-        response = _inspect(root, "environments", [environment_import])
+        response = await _inspect(root, environment=environment_import)
         environments = adapter.validate_json(response, strict=True)
-    except subprocess.TimeoutExpired as error:
+    except TimeoutError as error:
         msg = f"Unable to inspect environment model {environment_import}: timed out after {INSPECTION_TIMEOUT_SECONDS} seconds"
         raise errors.Error(msg) from error
-    except subprocess.CalledProcessError as error:
-        msg = f"Unable to inspect environment model {environment_import}: child process exited with code {error.returncode}"
-        raise errors.Error(
-            msg,
-        ) from error
     except (OSError, ValidationError) as error:
         msg = f"Unable to inspect environment model {environment_import}: invalid child response"
         raise errors.Error(msg) from error
@@ -137,7 +147,7 @@ def read_env_spec(root: Path, pyproject_data: Mapping[str, object]) -> list[meta
     return environments
 
 
-def read_permission_spec(root: Path) -> permissions.Catalog:
+async def read_permission_spec(root: Path) -> permissions.Catalog:
     """Require reproducible permission metadata from isolated Solution imports.
 
     Returns
@@ -156,13 +166,10 @@ def read_permission_spec(root: Path) -> permissions.Catalog:
     for _ in range(2):
         # Validate child metadata before embedding it in the image configuration.
         try:
-            response = _inspect(root, "permissions", [])
+            response = await _inspect(root)
             catalog = permissions.Catalog.model_validate_json(response)
-        except subprocess.TimeoutExpired as error:
+        except TimeoutError as error:
             msg = f"Unable to inspect main:app permissions: timed out after {INSPECTION_TIMEOUT_SECONDS} seconds"
-            raise errors.Error(msg) from error
-        except subprocess.CalledProcessError as error:
-            msg = "Unable to inspect main:app permissions; routes must be registered without runtime configuration"
             raise errors.Error(msg) from error
         except (OSError, ValidationError) as error:
             msg = "Unable to inspect main:app permissions: invalid child response"
@@ -750,7 +757,7 @@ def _copy_build_context(
     build_context.joinpath(".dockerignore").write_text(f"{'\n'.join(DOCKER_CONTEXT_IGNORE_RULES)}\n", encoding="utf-8")
 
 
-def _render_image_labels(root: Path, pyproject_data: Mapping[str, object], *, version: str, banner: metadata.Banner | None) -> str:
+async def _render_image_labels(root: Path, pyproject_data: Mapping[str, object], *, version: str, banner: metadata.Banner | None) -> str:
     """Render OCI and LongLink labels from project metadata and isolated inspectors.
 
     Returns
@@ -766,16 +773,16 @@ def _render_image_labels(root: Path, pyproject_data: Mapping[str, object], *, ve
         labels.append(f"LABEL org.opencontainers.image.description={json.dumps(project_description)}")
     if banner is not None:
         labels.append(f"LABEL dev.longlink.banner={json.dumps(banner)}")
-    environments = read_env_spec(root, pyproject_data)
+    environments = await read_env_spec(root, pyproject_data)
     if environments:
         environment_labels = [environment.model_dump(exclude_none=True) for environment in environments]
         labels.append(f"LABEL dev.longlink.environments={json.dumps(json.dumps(environment_labels, separators=(',', ':')))}")
-    catalog = read_permission_spec(root)
+    catalog = await read_permission_spec(root)
     labels.append(f"LABEL dev.longlink.permissions={json.dumps(catalog.model_dump_json())}")
     return "\n".join(labels)
 
 
-def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[str, object], version: str) -> None:
+async def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[str, object], version: str) -> None:
     """Create Docker build artifacts from validated Solution metadata.
 
     Raises
@@ -817,9 +824,16 @@ def build_solution(root: Path, build_context: Path, *, pyproject_data: Mapping[s
         sdk_version = "0.0.0"
 
     # Render standard OCI metadata and LongLink-specific runtime metadata.
-    labels = _render_image_labels(root, pyproject_data, version=version, banner=banner)
+    labels = await _render_image_labels(root, pyproject_data, version=version, banner=banner)
 
-    _copy_build_context(source_root, build_context, selected_paths=(root, *local_source_paths), project_manifests=project_manifests)
+    copy_context = partial(
+        _copy_build_context,
+        source_root,
+        build_context,
+        selected_paths=(root, *local_source_paths),
+        project_manifests=project_manifests,
+    )
+    await anyio.to_thread.run_sync(copy_context)
 
     # Write the generated Dockerfile into the temporary build context.
     workdir = "/workspace" if root == source_root else f"/workspace/{root.relative_to(source_root).as_posix()}"
@@ -886,16 +900,38 @@ def resolve_image_tag(solution_name: str, version: str, registry: str | None = N
     return f"{image_name}:{version}"
 
 
-def _build_image(root: Path, docker_command: str, image_tags: Sequence[str], *, pyproject_data: Mapping[str, object], version: str) -> None:
+async def _docker(command: list[str]) -> None:
+    """Stream Docker output and stop the release on a failed command.
+
+    Raises
+    ------
+    errors.Error
+        Docker exited unsuccessfully.
+
+    """
+    result = await anyio.run_process(command, stdout=None, stderr=None, check=False)
+    if result.returncode:
+        msg = f"Docker command failed with exit code {result.returncode}"
+        raise errors.Error(msg)
+
+
+async def _build_image(
+    root: Path,
+    docker_command: str,
+    image_tags: Sequence[str],
+    *,
+    pyproject_data: Mapping[str, object],
+    version: str,
+) -> None:
     """Build all requested image tags and release the temporary source context."""
-    with tempfile.TemporaryDirectory(prefix="longlink-build-") as temp_dir:
+    async with anyio.TemporaryDirectory(prefix="longlink-build-") as temp_dir:
         build_context = Path(temp_dir)
-        build_solution(root, build_context, pyproject_data=pyproject_data, version=version)
+        await build_solution(root, build_context, pyproject_data=pyproject_data, version=version)
         docker_build_command = [docker_command, "build", "--platform", "linux/amd64", "-f", str(build_context / "Dockerfile")]
         for image_tag in image_tags:
             docker_build_command.extend(["-t", image_tag])
         docker_build_command.append(str(build_context))
-        subprocess.run(docker_build_command, check=True)
+        await _docker(docker_build_command)
 
 
 def _image_version(version: str | None, project_version: str) -> str:
@@ -918,7 +954,7 @@ def _image_version(version: str | None, project_version: str) -> str:
     return version if version is not None else project_version
 
 
-def build_command(
+async def build_command(
     *,
     tag: str | None = None,
     version: str | None = None,
@@ -948,7 +984,7 @@ def build_command(
 
     """
     # Validate the project and Docker prerequisites before copying source files.
-    root = Path.cwd().resolve()
+    root = Path(await anyio.Path.cwd())
     pyproject_data = read_pyproject(root)
     solution_name, project_version = read_project_metadata(pyproject_data)
     embedded_version = _image_version(version, project_version)
@@ -967,19 +1003,11 @@ def build_command(
         msg = "Docker is required to build images"
         raise errors.Error(msg)
 
-    # Run the Docker build and optional push with a shared CLI error boundary.
-    try:
-        _build_image(root, docker_command, image_tags, pyproject_data=pyproject_data, version=embedded_version)
+    await _build_image(root, docker_command, image_tags, pyproject_data=pyproject_data, version=embedded_version)
 
-        # Push each built tag only when requested.
-        if push:
-            for image_tag in image_tags:
-                subprocess.run([docker_command, "push", image_tag], check=True)
-
-    # Preserve Docker's exit status in the CLI's stable error boundary.
-    except subprocess.CalledProcessError as error:
-        msg = f"Docker command failed with exit code {error.returncode}"
-        raise errors.Error(msg) from error
+    if push:
+        for image_tag in image_tags:
+            await _docker([docker_command, "push", image_tag])
 
     # Report every tag attached to the built image.
     for image_tag in image_tags:

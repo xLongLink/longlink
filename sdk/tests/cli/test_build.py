@@ -2,17 +2,18 @@ import os
 import sys
 import json
 import uuid
+import anyio
 import shlex
 import pytest
 import shutil
 import tarfile
-import subprocess
+import tempfile
 from pathlib import Path
-from contextlib import chdir, contextmanager
+from contextlib import chdir, asynccontextmanager
 from dataclasses import dataclass
 from longlink.cli import build, errors
-from unittest.mock import Mock
-from collections.abc import Callable, Generator
+from unittest.mock import AsyncMock
+from collections.abc import Callable, AsyncGenerator
 from longlink.cli.main import main
 
 
@@ -63,8 +64,19 @@ def chdir_project(build_project: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 class DockerCapture:
     """Keep Docker commands and generated Dockerfiles available after context cleanup."""
 
-    commands: list[list[str]]
-    dockerfiles: list[str]
+    executable: Path
+
+    @property
+    def commands(self) -> list[list[str]]:
+        """Read the arguments received by each Docker invocation.
+
+        Returns
+        -------
+        list[list[str]]
+            Commands in execution order.
+
+        """
+        return [json.loads(line) for line in self.executable.with_suffix(".jsonl").read_text().splitlines()]
 
 
 @pytest.fixture
@@ -72,7 +84,7 @@ def _inspector_response(monkeypatch: pytest.MonkeyPatch) -> None:
     """Skip inspector subprocesses when a test concerns only build artifacts or Docker."""
 
     # Keep metadata validation and permission determinism checks in the build path.
-    def inspect(_root: Path, script: str, _arguments: list[str]) -> bytes:
+    def inspect(_root: Path, *, environment: str | None = None) -> bytes:
         """Return valid metadata for the minimal Solution.
 
         Returns
@@ -81,13 +93,17 @@ def _inspector_response(monkeypatch: pytest.MonkeyPatch) -> None:
             Valid environment or permission JSON for the selected inspector.
 
         """
-        return {"environments": b"[]", "permissions": b'{"endpoints":[]}'}[script]
+        return b"[]" if environment is not None else b'{"endpoints":[]}'
 
-    monkeypatch.setattr(build, "_inspect", inspect)
+    monkeypatch.setattr(build, "_inspect", AsyncMock(side_effect=inspect))
 
 
 @pytest.fixture
-def docker_commands(monkeypatch: pytest.MonkeyPatch, _inspector_response: None) -> Callable[[tuple[str, int] | None], DockerCapture]:
+def docker_commands(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    _inspector_response: None,
+) -> Callable[[tuple[str, int] | None], DockerCapture]:
     """Record Docker commands, optionally failing one.
 
     Returns
@@ -106,31 +122,24 @@ def docker_commands(monkeypatch: pytest.MonkeyPatch, _inspector_response: None) 
             Recorded command arguments and Dockerfile snapshots.
 
         """
-        # Record commands and artifacts before temporary context cleanup.
-        capture = DockerCapture(commands=[], dockerfiles=[])
-
-        def run_docker(command: list[str], *, check: bool) -> None:
-            """Inspect the live context and simulate the selected Docker outcome.
-
-            Raises
-            ------
-            subprocess.CalledProcessError
-                The command matches the scenario's configured Docker failure.
-
-            """
-            # Check artifacts before the CLI releases its temporary directory.
-            assert command[0] == "/usr/bin/docker"
-            assert check is True
-            capture.commands.append(command)
-            if command[1] == "build":
-                capture.dockerfiles.append(Path(command[-1], "Dockerfile").read_text(encoding="utf-8"))
-            if failure is not None and command[1] == failure[0]:
-                raise subprocess.CalledProcessError(failure[1], command)
-
-        # Replace only Docker discovery and process execution.
-        monkeypatch.setattr(build.shutil, "which", lambda command: "/usr/bin/docker" if command == "docker" else None)
-        monkeypatch.setattr(build.subprocess, "run", run_docker)
-        return capture
+        executable = tmp_path / "docker"
+        executable.write_text(
+            f"#!{sys.executable}\n"
+            "import json, shutil, sys\n"
+            "from pathlib import Path\n"
+            "docker = Path(__file__)\n"
+            "with docker.with_suffix('.jsonl').open('a') as log:\n"
+            "    print(json.dumps(sys.argv), file=log)\n"
+            "if sys.argv[1] == 'build':\n"
+            "    shutil.copyfile(Path(sys.argv[-1]) / 'Dockerfile', docker.with_suffix('.Dockerfile'))\n"
+            f"failure = {failure!r}\n"
+            "if failure and sys.argv[1] == failure[0]:\n"
+            "    sys.exit(failure[1])\n",
+            encoding="utf-8",
+        )
+        executable.chmod(0o700)
+        monkeypatch.setenv("PATH", str(tmp_path))
+        return DockerCapture(executable)
 
     return configure
 
@@ -154,7 +163,6 @@ def test_build_reports_missing_docker_after_validating_project(monkeypatch: pyte
     """Require Docker after validating project metadata but before preparing the context."""
     # Arrange
     monkeypatch.setattr(build.shutil, "which", lambda _command: None)
-    monkeypatch.setattr(build.subprocess, "run", lambda *_args, **_kwargs: pytest.fail("Docker must not run when unavailable"))
 
     # Act
     with pytest.raises(SystemExit) as failure:
@@ -175,7 +183,7 @@ def test_read_pyproject_rejects_invalid_toml(tmp_path: Path) -> None:
         build.read_pyproject(tmp_path)
 
 
-def test_read_env_spec_emits_supported_environment_metadata(tmp_path: Path) -> None:
+async def test_read_env_spec_emits_supported_environment_metadata(tmp_path: Path) -> None:
     """Emit supported metadata while respecting aliases and field defaults."""
     # Arrange
     settings_path = tmp_path / "settings" / "envs.py"
@@ -193,7 +201,7 @@ def test_read_env_spec_emits_supported_environment_metadata(tmp_path: Path) -> N
     (tmp_path / "pyproject.toml").write_text('[tool.longlink]\nenvironments = "settings.envs:Env"\n', encoding="utf-8")
 
     # Act
-    env_spec = build.read_env_spec(tmp_path, build.read_pyproject(tmp_path))
+    env_spec = await build.read_env_spec(tmp_path, build.read_pyproject(tmp_path))
 
     # Assert
     assert [environment.model_dump(exclude_none=True) for environment in env_spec] == [
@@ -206,7 +214,7 @@ def test_read_env_spec_emits_supported_environment_metadata(tmp_path: Path) -> N
 
 
 @pytest.mark.parametrize("module_name", ["settings", "settings.environments"])
-def test_read_env_spec_reads_package_exported_model(tmp_path: Path, module_name: str) -> None:
+async def test_read_env_spec_reads_package_exported_model(tmp_path: Path, module_name: str) -> None:
     """Inspect models exported by packages rather than only Python module files."""
     # Arrange
     package = tmp_path / "settings"
@@ -220,14 +228,14 @@ def test_read_env_spec_reads_package_exported_model(tmp_path: Path, module_name:
     config = {"tool": {"longlink": {"environments": f"{module_name}:Env"}}}
 
     # Act
-    metadata = build.read_env_spec(tmp_path, config)
+    metadata = await build.read_env_spec(tmp_path, config)
 
     # Assert
     assert [environment.model_dump(exclude_none=True) for environment in metadata] == [{"name": "TOKEN", "required": True}]
 
 
 @pytest.mark.parametrize("module_name", ["missing_settings", "missing_settings.envs", "settings.missing"])
-def test_read_env_spec_reports_missing_configured_module(tmp_path: Path, module_name: str) -> None:
+async def test_read_env_spec_reports_missing_configured_module(tmp_path: Path, module_name: str) -> None:
     """Report missing modules and parent packages through the CLI error boundary."""
     # Arrange
     package = tmp_path / "settings"
@@ -237,14 +245,14 @@ def test_read_env_spec_reports_missing_configured_module(tmp_path: Path, module_
 
     # Act
     with pytest.raises(errors.Error) as failure:
-        build.read_env_spec(tmp_path, config)
+        await build.read_env_spec(tmp_path, config)
 
     # Assert
     assert str(failure.value) == f"Environment model not found: {module_name}"
 
 
 @pytest.mark.parametrize("dependency", ["longlink_missing_dependency", "settings.missing"])
-def test_read_env_spec_reports_missing_transitive_dependency(tmp_path: Path, dependency: str) -> None:
+async def test_read_env_spec_reports_missing_transitive_dependency(tmp_path: Path, dependency: str) -> None:
     """Do not misdiagnose an importable model whose own dependency is missing."""
     # Arrange
     package = tmp_path / "settings"
@@ -255,7 +263,7 @@ def test_read_env_spec_reports_missing_transitive_dependency(tmp_path: Path, dep
 
     # Act
     with pytest.raises(errors.Error) as failure:
-        build.read_env_spec(tmp_path, config)
+        await build.read_env_spec(tmp_path, config)
 
     # Assert
     assert str(failure.value) == f"Unable to import environment model settings.envs:Env: No module named '{dependency}'"
@@ -300,7 +308,7 @@ def test_read_env_spec_reports_missing_transitive_dependency(tmp_path: Path, dep
         ),
     ],
 )
-def test_read_env_spec_rejects_invalid_environment_model_configuration(
+async def test_read_env_spec_rejects_invalid_environment_model_configuration(
     tmp_path: Path,
     project_config: str,
     module_path: str | None,
@@ -317,11 +325,11 @@ def test_read_env_spec_rejects_invalid_environment_model_configuration(
 
     # Act and assert
     with pytest.raises(errors.Error, match=message):
-        build.read_env_spec(tmp_path, build.read_pyproject(tmp_path))
+        await build.read_env_spec(tmp_path, build.read_pyproject(tmp_path))
 
 
 @pytest.mark.parametrize("fails", [False, True], ids=["success", "import-error"])
-def test_read_env_spec_isolates_solution_state_and_preserves_output(
+async def test_read_env_spec_isolates_solution_state_and_preserves_output(
     tmp_path: Path,
     capfd: pytest.CaptureFixture[str],
     *,
@@ -355,9 +363,9 @@ def test_read_env_spec_isolates_solution_state_and_preserves_output(
     # Act
     if fails:
         with pytest.raises(errors.Error, match=r"Unable to import environment model longlink\.envs:Env: import failed"):
-            build.read_env_spec(tmp_path, config)
+            await build.read_env_spec(tmp_path, config)
     else:
-        metadata = build.read_env_spec(tmp_path, config)
+        metadata = await build.read_env_spec(tmp_path, config)
         assert [environment.model_dump(exclude_none=True) for environment in metadata] == [{"name": "TOKEN", "required": True}]
 
     # Assert
@@ -370,7 +378,7 @@ def test_read_env_spec_isolates_solution_state_and_preserves_output(
     assert dict(os.environ) == previous_environment
 
 
-def test_read_env_spec_reads_each_solution_without_cached_modules(tmp_path: Path) -> None:
+async def test_read_env_spec_reads_each_solution_without_cached_modules(tmp_path: Path) -> None:
     """Read independent projects with the same module name in successive child processes."""
     # Arrange
     projects = [tmp_path / "first", tmp_path / "second"]
@@ -381,8 +389,8 @@ def test_read_env_spec_reads_each_solution_without_cached_modules(tmp_path: Path
     config = {"tool": {"longlink": {"environments": "settings.envs:Env"}}}
 
     # Act
-    first = build.read_env_spec(projects[0], config)
-    second = build.read_env_spec(projects[1], config)
+    first = await build.read_env_spec(projects[0], config)
+    second = await build.read_env_spec(projects[1], config)
 
     # Assert
     assert [environment.model_dump(exclude_none=True) for environment in first] == [{"name": "FIRST", "required": True}]
@@ -401,15 +409,19 @@ def test_read_env_spec_reads_each_solution_without_cached_modules(tmp_path: Path
         pytest.param(b'[{"name":"TOKEN"}]', id="missing-required"),
     ],
 )
-def test_read_env_spec_rejects_malformed_child_response(build_project: Path, monkeypatch: pytest.MonkeyPatch, response: bytes) -> None:
+async def test_read_env_spec_rejects_malformed_child_response(
+    build_project: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    response: bytes,
+) -> None:
     """Reject corrupted subprocess responses rather than using them as image labels."""
     # Arrange
-    monkeypatch.setattr(build, "_inspect", lambda *_args: response)
+    monkeypatch.setattr(build, "_inspect", AsyncMock(return_value=response))
     config = build.read_pyproject(build_project)
 
     # Act and assert
     with pytest.raises(errors.Error, match="invalid child response"):
-        build.read_env_spec(build_project, config)
+        await build.read_env_spec(build_project, config)
 
 
 @pytest.mark.parametrize(
@@ -419,7 +431,7 @@ def test_read_env_spec_rejects_malformed_child_response(build_project: Path, mon
         pytest.param("permissions", "Unable to inspect main:app permissions", id="permissions"),
     ],
 )
-def test_inspection_reports_timeout_and_removes_metadata_directory(
+async def test_inspection_reports_timeout_and_removes_metadata_directory(
     build_project: Path,
     monkeypatch: pytest.MonkeyPatch,
     specification: str,
@@ -429,25 +441,26 @@ def test_inspection_reports_timeout_and_removes_metadata_directory(
     # Arrange
     timeout_seconds = 0.5
     monkeypatch.setattr(build, "INSPECTION_TIMEOUT_SECONDS", timeout_seconds)
-    runner = Mock(side_effect=subprocess.TimeoutExpired([sys.executable], timeout_seconds))
-    monkeypatch.setattr(subprocess, "run", runner)
+    temporary_root = build_project.parent / "inspectors"
+    temporary_root.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(temporary_root))
+    module = build_project / ("src/envs.py" if specification == "environments" else "main.py")
+    module.write_text("import threading\nthreading.Event().wait()\n", encoding="utf-8")
 
     # Act
     if specification == "environments":
         with pytest.raises(errors.Error) as failure:
-            build.read_env_spec(build_project, build.read_pyproject(build_project))
+            await build.read_env_spec(build_project, build.read_pyproject(build_project))
     else:
         with pytest.raises(errors.Error) as failure:
-            build.read_permission_spec(build_project)
+            await build.read_permission_spec(build_project)
 
     # Assert
     assert str(failure.value) == f"{message}: timed out after {timeout_seconds} seconds"
-    runner.assert_called_once()
-    assert runner.call_args.kwargs["timeout"] == timeout_seconds
-    assert not Path(runner.call_args.args[0][-1]).parent.exists()
+    assert not list(temporary_root.glob(f"longlink-{specification}-*"))
 
 
-def test_read_permission_spec_rejects_roles_that_change_between_fresh_imports(build_project: Path) -> None:
+async def test_read_permission_spec_rejects_roles_that_change_between_fresh_imports(build_project: Path) -> None:
     """Reject valid catalogs whose registered role defaults differ across processes."""
     # Arrange
     counter = build_project / "imports.txt"
@@ -467,7 +480,7 @@ def test_read_permission_spec_rejects_roles_that_change_between_fresh_imports(bu
 
     # Act
     with pytest.raises(errors.Error) as failure:
-        build.read_permission_spec(build_project)
+        await build.read_permission_spec(build_project)
 
     # Assert
     assert str(failure.value) == "Solution permissions must be deterministic at build time"
@@ -475,7 +488,7 @@ def test_read_permission_spec_rejects_roles_that_change_between_fresh_imports(bu
 
 
 @pytest.mark.parametrize("banner", [None, "https://example.com/banner.png?version=1&size=large"])
-def test_build_solution_generates_docker_artifacts_from_project_metadata(
+async def test_build_solution_generates_docker_artifacts_from_project_metadata(
     chdir_project: Path,
     monkeypatch: pytest.MonkeyPatch,
     banner: str | None,
@@ -519,8 +532,8 @@ def test_build_solution_generates_docker_artifacts_from_project_metadata(
     _, project_version = build.read_project_metadata(pyproject_data)
 
     # Act
-    with chdir(chdir_project.parent):
-        build.build_solution(chdir_project, build_context, pyproject_data=pyproject_data, version=project_version)
+    monkeypatch.chdir(chdir_project.parent)
+    await build.build_solution(chdir_project, build_context, pyproject_data=pyproject_data, version=project_version)
 
     # Assert
     dockerfile = build_context.joinpath("Dockerfile").read_text(encoding="utf-8")
@@ -571,11 +584,6 @@ def test_build_rejects_invalid_project_metadata_before_generating_artifacts(
     # Arrange
     chdir_project.joinpath("pyproject.toml").write_text(project_data, encoding="utf-8")
     monkeypatch.setattr(build.shutil, "which", lambda _command: pytest.fail("Project validation must precede Docker discovery"))
-    monkeypatch.setattr(
-        build.tempfile,
-        "TemporaryDirectory",
-        lambda **_kwargs: pytest.fail("Invalid project metadata must not create build artifacts"),
-    )
 
     # Act
     with pytest.raises(SystemExit) as failure:
@@ -587,7 +595,7 @@ def test_build_rejects_invalid_project_metadata_before_generating_artifacts(
 
 
 @pytest.mark.usefixtures("_inspector_response")
-def test_build_solution_filters_symlinks_by_resolved_target(chdir_project: Path) -> None:
+async def test_build_solution_filters_symlinks_by_resolved_target(chdir_project: Path) -> None:
     """Preserve allowed in-tree links while excluding unsafe and ignored targets."""
     # Arrange
     outside_file = chdir_project.parent / "outside-secret.txt"
@@ -612,22 +620,25 @@ def test_build_solution_filters_symlinks_by_resolved_target(chdir_project: Path)
     _, project_version = build.read_project_metadata(pyproject_data)
 
     # Act
-    build.build_solution(chdir_project, build_context, pyproject_data=pyproject_data, version=project_version)
+    await build.build_solution(chdir_project, build_context, pyproject_data=pyproject_data, version=project_version)
 
     # Assert
     assert build_context.joinpath("linked-envs.py").readlink() == Path("src/envs.py")
     assert not build_context.joinpath("dev.db").exists()
-    assert not os.path.lexists(build_context / "linked-database")
-    assert not os.path.lexists(build_context / "absolute-envs.py")
-    assert not os.path.lexists(build_context / "root-link")
-    assert not os.path.lexists(build_context / "cycle-a")
-    assert not os.path.lexists(build_context / "cycle-b")
-    assert not os.path.lexists(build_context / "broken-link")
-    assert not os.path.lexists(build_context / "src" / "parent-link")
-    assert not os.path.lexists(build_context / "relocated-envs.py")
-
-    # Ignored secrets cannot be reintroduced through a symbolic link.
-    assert not os.path.lexists(build_context / "linked-secret.txt")
+    entries = {entry.relative_to(build_context).as_posix() async for entry in anyio.Path(build_context).rglob("*")}
+    assert entries.isdisjoint(
+        {
+            "linked-database",
+            "absolute-envs.py",
+            "root-link",
+            "cycle-a",
+            "cycle-b",
+            "broken-link",
+            "src/parent-link",
+            "relocated-envs.py",
+            "linked-secret.txt",
+        },
+    )
 
 
 @pytest.mark.parametrize("source_kind", ["path", "workspace"])
@@ -867,7 +878,7 @@ def test_resolve_docker_paths_requires_dependency_and_solution_membership(
 
 
 @pytest.mark.usefixtures("_inspector_response")
-def test_build_solution_filters_expanded_context(chdir_project: Path) -> None:
+async def test_build_solution_filters_expanded_context(chdir_project: Path) -> None:
     """Apply the fixed exclusion policy across an expanded context."""
     # Arrange
     dependency = chdir_project.parent / "shared"
@@ -902,7 +913,7 @@ def test_build_solution_filters_expanded_context(chdir_project: Path) -> None:
     _, project_version = build.read_project_metadata(pyproject_data)
 
     # Act
-    build.build_solution(chdir_project, build_context, pyproject_data=pyproject_data, version=project_version)
+    await build.build_solution(chdir_project, build_context, pyproject_data=pyproject_data, version=project_version)
 
     # Assert
     assert not build_context.joinpath("solution", ".env").exists()
@@ -954,7 +965,7 @@ WORKSPACE_SOURCE_CASES = [
 
 @pytest.mark.parametrize(("workspace_source", "project_configuration", "directory_suffix", "shared_source_present"), WORKSPACE_SOURCE_CASES)
 @pytest.mark.usefixtures("_inspector_response")
-def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
+async def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
     build_project: Path,
     workspace_source: str,
     project_configuration: str,
@@ -967,7 +978,7 @@ def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
     workspace = build_project.parent
     member_directories = {name: f"{name}{directory_suffix}" for name in ("solution", "shared", "unrelated")}
     if directory_suffix:
-        build_project = build_project.rename(workspace / member_directories["solution"])
+        build_project = Path(await anyio.Path(build_project).rename(workspace / member_directories["solution"]))
     workspace.joinpath("pyproject.toml").write_text(
         f"[tool.uv.workspace]\nmembers = {json.dumps(list(member_directories.values()))}\n[tool.uv.sources]\nshared = {workspace_source}\n",
         encoding="utf-8",
@@ -993,7 +1004,7 @@ def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
     _, project_version = build.read_project_metadata(metadata)
 
     # Act
-    build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
+    await build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
 
     # Assert
     dockerfile = context.joinpath("Dockerfile").read_text(encoding="utf-8")
@@ -1011,7 +1022,7 @@ def test_build_solution_preserves_workspace_manifests_without_unrelated_sources(
 
 @pytest.mark.parametrize("member_name", ["unrelated[member]", "unrelated\nmember"])
 @pytest.mark.usefixtures("_inspector_response")
-def test_build_solution_copies_literal_manifest_only_paths(build_project: Path, member_name: str) -> None:
+async def test_build_solution_copies_literal_manifest_only_paths(build_project: Path, member_name: str) -> None:
     """Copy unrelated manifests literally without admitting their source files."""
     # Arrange
     workspace = build_project.parent
@@ -1027,7 +1038,7 @@ def test_build_solution_copies_literal_manifest_only_paths(build_project: Path, 
     _, project_version = build.read_project_metadata(metadata)
 
     # Act
-    build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
+    await build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
 
     # Assert
     copied_member = context / "members" / member_name
@@ -1036,7 +1047,7 @@ def test_build_solution_copies_literal_manifest_only_paths(build_project: Path, 
     assert member_name not in context.joinpath("Dockerfile").read_text(encoding="utf-8")
 
 
-def test_build_solution_requires_workspace_lockfile(build_project: Path) -> None:
+async def test_build_solution_requires_workspace_lockfile(build_project: Path) -> None:
     """Reject a missing workspace lock even when the Solution has its own lockfile."""
     # Arrange
     workspace = build_project.parent
@@ -1047,12 +1058,12 @@ def test_build_solution_requires_workspace_lockfile(build_project: Path) -> None
 
     # Act and assert
     with pytest.raises(errors.Error, match="Lockfile not found"):
-        build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
+        await build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
     assert not context.exists()
 
 
 @pytest.mark.parametrize("target_kind", ["outside", "ignored"])
-def test_build_solution_rechecks_lockfile_after_model_import(build_project: Path, target_kind: str) -> None:
+async def test_build_solution_rechecks_lockfile_after_model_import(build_project: Path, target_kind: str) -> None:
     """Do not copy an unsafe lockfile substituted by the inspected Solution."""
     # Arrange a model import that changes the filesystem shared with the inspector process.
     target = build_project.parent / "outside.lock" if target_kind == "outside" else build_project / ".env"
@@ -1075,7 +1086,7 @@ def test_build_solution_rechecks_lockfile_after_model_import(build_project: Path
 
     # Reject the changed lockfile after inspection and before the explicit metadata copy.
     with pytest.raises(errors.Error, match=message):
-        build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
+        await build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
     assert not context.joinpath("uv.lock").exists()
 
 
@@ -1089,11 +1100,11 @@ def test_build_solution_rechecks_lockfile_after_model_import(build_project: Path
         pytest.param("[unsafe", "glob characters", id="bracket"),
     ],
 )
-def test_build_solution_rejects_unsafe_solution_paths(build_project: Path, directory_suffix: str, message: str) -> None:
+async def test_build_solution_rejects_unsafe_solution_paths(build_project: Path, directory_suffix: str, message: str) -> None:
     """Reject unsafe Solution paths embedded in Docker instructions."""
     # Arrange
     workspace = build_project.parent
-    build_project = build_project.rename(workspace / f"solution{directory_suffix}")
+    build_project = Path(await anyio.Path(build_project).rename(workspace / f"solution{directory_suffix}"))
     workspace.joinpath("pyproject.toml").write_text(
         f"[tool.uv.workspace]\nmembers = {json.dumps([build_project.name])}\n",
         encoding="utf-8",
@@ -1105,13 +1116,13 @@ def test_build_solution_rejects_unsafe_solution_paths(build_project: Path, direc
 
     # Act and assert
     with pytest.raises(errors.Error, match=f"must not contain {message}"):
-        build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
+        await build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
     assert not context.exists()
 
 
 @pytest.mark.parametrize("filename", ["pyproject.toml", "uv.lock"], ids=["manifest", "lockfile"])
 @pytest.mark.parametrize("target_kind", ["outside", "ignored"])
-def test_build_solution_rejects_unsafe_metadata_symlinks(build_project: Path, filename: str, target_kind: str) -> None:
+async def test_build_solution_rejects_unsafe_metadata_symlinks(build_project: Path, filename: str, target_kind: str) -> None:
     """Keep manifest-only copying from exposing files excluded by the context policy."""
     # Arrange
     metadata = build.read_pyproject(build_project)
@@ -1127,7 +1138,7 @@ def test_build_solution_rejects_unsafe_metadata_symlinks(build_project: Path, fi
 
     # Act and assert
     with pytest.raises(errors.Error, match=message):
-        build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
+        await build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
     assert not context.joinpath(filename).exists()
 
 
@@ -1204,7 +1215,7 @@ def test_build_command_reports_local_image_without_publishing(
     temporary_context = Path(capture.commands[0][-1])
     assert capture.commands == [
         [
-            "/usr/bin/docker",
+            str(capture.executable),
             "build",
             "--platform",
             "linux/amd64",
@@ -1258,10 +1269,10 @@ def test_build_command_reports_built_image(
 
     # Assert
     temporary_context = Path(capture.commands[0][-1])
-    expected_pushes = [["/usr/bin/docker", "push", image_tag] for image_tag in expected_tags]
+    expected_pushes = [[str(capture.executable), "push", image_tag] for image_tag in expected_tags]
     assert capture.commands == [
         [
-            "/usr/bin/docker",
+            str(capture.executable),
             "build",
             "--platform",
             "linux/amd64",
@@ -1301,16 +1312,22 @@ def test_build_keeps_project_metadata_and_embedded_version_independent(
 
     # Assert
     context = Path(capture.commands[0][-1])
-    version_labels = [
-        line
-        for dockerfile in capture.dockerfiles
-        for line in dockerfile.splitlines()
-        if line.startswith("LABEL org.opencontainers.image.version=")
-    ]
+    dockerfile = capture.executable.with_suffix(".Dockerfile").read_text(encoding="utf-8")
+    version_labels = [line for line in dockerfile.splitlines() if line.startswith("LABEL org.opencontainers.image.version=")]
     assert version_labels == [f'LABEL org.opencontainers.image.version="{expected_version}"']
-    assert 'LABEL org.opencontainers.image.description="Demo Solution"' in capture.dockerfiles[0]
+    assert 'LABEL org.opencontainers.image.description="Demo Solution"' in dockerfile
     assert capture.commands == [
-        ["/usr/bin/docker", "build", "--platform", "linux/amd64", "-f", str(context / "Dockerfile"), "-t", "demo:candidate", str(context)],
+        [
+            str(capture.executable),
+            "build",
+            "--platform",
+            "linux/amd64",
+            "-f",
+            str(context / "Dockerfile"),
+            "-t",
+            "demo:candidate",
+            str(context),
+        ],
     ]
     assert project_file.read_bytes() == original_project
     assert not context.exists()
@@ -1355,17 +1372,17 @@ def test_build_command_stops_publishing_after_push_failure(
     assert failure.value.code == 1
     assert "Docker command failed with exit code 24" in capsys.readouterr().err
     assert [command[1] for command in capture.commands] == ["build", "push"]
-    assert [command for command in capture.commands if command[1] == "push"] == [["/usr/bin/docker", "push", "demo:candidate"]]
+    assert capture.commands[1] == [str(capture.executable), "push", "demo:candidate"]
     assert not Path(capture.commands[0][-1]).exists()
 
 
-def test_generated_python_matches_inspector_and_is_available_in_uv_catalog(build_project: Path, tmp_path: Path) -> None:
+async def test_generated_python_matches_inspector_and_is_available_in_uv_catalog(build_project: Path, tmp_path: Path) -> None:
     """Keep image Python installable and compatible with the Solution's locked requirement."""
     # Arrange
     uv_executable = shutil.which("uv")
     if uv_executable is None:
         pytest.fail("uv is required for generated Python compatibility tests")
-    uv_executable = str(Path(uv_executable).resolve())
+    uv_executable = str(await anyio.Path(uv_executable).resolve())
     context = tmp_path / "context"
     pyproject = build_project / "pyproject.toml"
     pyproject.write_text(
@@ -1376,44 +1393,33 @@ def test_generated_python_matches_inspector_and_is_available_in_uv_catalog(build
         encoding="utf-8",
     )
     build_project.joinpath("uv.lock").unlink()
-    subprocess.run(
-        [uv_executable, "lock", "--project", str(build_project), "--python", sys.executable, "--offline"],
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=30,
-    )
+    with anyio.fail_after(30):
+        await anyio.run_process([uv_executable, "lock", "--project", str(build_project), "--python", sys.executable, "--offline"])
     metadata = build.read_pyproject(build_project)
     _, project_version = build.read_project_metadata(metadata)
-    build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
+    await build.build_solution(build_project, context, pyproject_data=metadata, version=project_version)
     instructions = context.joinpath("Dockerfile").read_text(encoding="utf-8").splitlines()
     python_version = next(line.removeprefix("RUN uv python install ") for line in instructions if line.startswith("RUN uv python install "))
 
     # Act
-    result = subprocess.run(
-        [
-            uv_executable,
-            "python",
-            "list",
-            f"cpython-{python_version}-linux-x86_64-gnu",
-            "--offline",
-            "--only-downloads",
-            "--output-format",
-            "json",
-        ],
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=30,
-    )
+    with anyio.fail_after(30):
+        result = await anyio.run_process(
+            [
+                uv_executable,
+                "python",
+                "list",
+                f"cpython-{python_version}-linux-x86_64-gnu",
+                "--offline",
+                "--only-downloads",
+                "--output-format",
+                "json",
+            ],
+        )
     downloads = json.loads(result.stdout)
-    subprocess.run(
-        [uv_executable, "sync", "--project", str(context), "--python", python_version, "--locked", "--no-dev", "--offline"],
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=30,
-    )
+    with anyio.fail_after(30):
+        await anyio.run_process(
+            [uv_executable, "sync", "--project", str(context), "--python", python_version, "--locked", "--no-dev", "--offline"],
+        )
 
     # Assert
     assert python_version == ".".join(str(part) for part in sys.version_info[:3])
@@ -1424,28 +1430,30 @@ def test_generated_python_matches_inspector_and_is_available_in_uv_catalog(build
     assert context.joinpath("uv.lock").read_bytes() == build_project.joinpath("uv.lock").read_bytes()
 
 
-def run_docker(docker: str, *arguments: str, check: bool = True, timeout: int = 60) -> subprocess.CompletedProcess[str]:
+async def run_docker(docker: str, *arguments: str, check: bool = True) -> bytes:
     """Run bounded Docker commands and report actionable failures when opted in.
 
     Returns
     -------
-    subprocess.CompletedProcess[str]
-        Captured Docker command output, including failed results when checking is disabled.
+    bytes
+        Captured Docker standard output.
 
     """
     # Include Docker diagnostics in test failures rather than silently skipping prerequisites.
     try:
-        result = subprocess.run([docker, *arguments], capture_output=True, text=True, check=False, timeout=timeout)
-    except (OSError, subprocess.TimeoutExpired) as error:
+        with anyio.fail_after(120 if arguments[0] == "build" else 60):
+            result = await anyio.run_process([docker, *arguments], check=False)
+    except (OSError, TimeoutError) as error:
         pytest.fail(f"Docker command {arguments!r} could not complete: {error}")
     if check and result.returncode:
         # Include daemon output when an integration command fails.
-        pytest.fail(f"Docker command {arguments!r} failed ({result.returncode}):\n{result.stdout}\n{result.stderr}")
-    return result
+        output = (result.stdout + result.stderr).decode(errors="replace")
+        pytest.fail(f"Docker command {arguments!r} failed ({result.returncode}):\n{output}")
+    return result.stdout
 
 
-@contextmanager
-def exported_context(docker: str, context: Path, archive_path: Path) -> Generator[tuple[str, dict[str, bytes]]]:
+@asynccontextmanager
+async def exported_context(docker: str, context: Path, archive_path: Path) -> AsyncGenerator[tuple[str, dict[str, bytes]]]:
     """Own a never-started Docker image and container while inspecting their exported files.
 
     Yields
@@ -1458,10 +1466,10 @@ def exported_context(docker: str, context: Path, archive_path: Path) -> Generato
     image_tag = f"longlink-docker-test:{resource_id}"
     container_name = f"longlink-docker-test-{resource_id}"
     try:
-        run_docker(docker, "build", "--network=none", "--tag", image_tag, str(context), timeout=120)
-        inspection = run_docker(docker, "image", "inspect", "--format", "{{json .Config.WorkingDir}}", image_tag)
-        run_docker(docker, "create", "--name", container_name, image_tag, "/never-run")
-        run_docker(docker, "export", "--output", str(archive_path), container_name)
+        await run_docker(docker, "build", "--network=none", "--tag", image_tag, str(context))
+        inspection = await run_docker(docker, "image", "inspect", "--format", "{{json .Config.WorkingDir}}", image_tag)
+        await run_docker(docker, "create", "--name", container_name, image_tag, "/never-run")
+        await run_docker(docker, "export", "--output", str(archive_path), container_name)
         with tarfile.open(archive_path) as archive:
             exported_files: dict[str, bytes] = {}
             for member in archive.getmembers():
@@ -1471,13 +1479,14 @@ def exported_context(docker: str, context: Path, archive_path: Path) -> Generato
                 assert contents is not None
                 with contents:
                     exported_files[member.name] = contents.read()
-        yield json.loads(inspection.stdout), exported_files
+        yield json.loads(inspection), exported_files
     finally:
         # Remove only this test's resources, including names allocated by unsuccessful Docker commands.
-        try:
-            run_docker(docker, "container", "rm", "--force", container_name, check=False)
-        finally:
-            run_docker(docker, "image", "rm", "--force", image_tag, check=False)
+        with anyio.CancelScope(shield=True):
+            try:
+                await run_docker(docker, "container", "rm", "--force", container_name, check=False)
+            finally:
+                await run_docker(docker, "image", "rm", "--force", image_tag, check=False)
 
 
 @pytest.fixture
@@ -1526,20 +1535,20 @@ def literal_solution(tmp_path: Path) -> Path:
 
 @pytest.mark.integration
 @pytest.mark.skipif(os.environ.get("LONGLINK_DOCKER_TESTS") != "1", reason="Set LONGLINK_DOCKER_TESTS=1 to use real Docker")
-def test_generated_context_copy_preserves_literal_workspace_paths(tmp_path: Path, literal_solution: Path) -> None:
+async def test_generated_context_copy_preserves_literal_workspace_paths(tmp_path: Path, literal_solution: Path) -> None:
     """Build raw generated COPY and WORKDIR instructions and inspect the stopped image."""
     # Arrange
     docker = shutil.which("docker")
     if docker is None:
         pytest.fail("LONGLINK_DOCKER_TESTS=1 requires the Docker CLI and a functioning daemon")
-    run_docker(docker, "info")
+    await run_docker(docker, "info")
     workspace = literal_solution.parent
 
     # Generate the actual context and retain copy instructions verbatim, not reconstructed arguments.
     context = tmp_path / "context"
     metadata = build.read_pyproject(literal_solution)
     _, project_version = build.read_project_metadata(metadata)
-    build.build_solution(literal_solution, context, pyproject_data=metadata, version=project_version)
+    await build.build_solution(literal_solution, context, pyproject_data=metadata, version=project_version)
     assert not context.joinpath("unrelated", "private.txt").exists()
     assert context.joinpath("shared", "source.py").is_file()
     generated_lines = context.joinpath("Dockerfile").read_text(encoding="utf-8").splitlines()
@@ -1555,7 +1564,7 @@ def test_generated_context_copy_preserves_literal_workspace_paths(tmp_path: Path
     context.joinpath("Dockerfile").write_text("FROM scratch\n" + "\n".join(context_instructions) + "\n", encoding="utf-8")
 
     # Act
-    with exported_context(docker, context, tmp_path / "image.tar") as (working_directory, exported_files):
+    async with exported_context(docker, context, tmp_path / "image.tar") as (working_directory, exported_files):
         # Assert
         assert working_directory == f"/workspace/{literal_solution.name}"
         # Compare actual filesystem paths and bytes, without repeating production quoting logic.

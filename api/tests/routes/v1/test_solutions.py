@@ -368,7 +368,7 @@ def unchanged_image_metadata(monkeypatch: pytest.MonkeyPatch) -> None:
             Metadata for the unchanged first image digest with an empty endpoint catalog.
 
         """
-        assert image in {"ghcr.io/longlink/dashboard:latest", "ghcr.io/longlink/dashboard@sha256:first"}
+        assert image.value in {"ghcr.io/longlink/dashboard:latest", "ghcr.io/longlink/dashboard@sha256:first"}
         return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:first"), permissions=Catalog(endpoints=[]))
 
     monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=metadata))
@@ -917,7 +917,7 @@ async def test_update_allows_unchanged_deployments(
             The configured latest-image metadata after validating the requested reference.
 
         """
-        assert image == source
+        assert image.value == source
         return resolved
 
     monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=metadata))
@@ -930,7 +930,7 @@ async def test_update_allows_unchanged_deployments(
         assert current is not None
         revision = await session.get(Revision, current.desired_revision_id)
         assert revision is not None
-        assert revision.image == resolved.image
+        assert revision.image == resolved.image.value
         assert revision.envs == {"KEEP": "private-value", "DROP": "old-value"}
 
     # Act
@@ -965,7 +965,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
             The current candidate's configured immutable metadata.
 
         """
-        inspected.append(image)
+        inspected.append(image.value)
         return resolved
 
     monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=metadata))
@@ -986,7 +986,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
 
     # Assert the check is advisory before enforcing the new requirements.
     assert check.json()["current_image"] == "ghcr.io/longlink/dashboard@sha256:first"
-    assert check.json()["metadata"]["image"] == resolved.image
+    assert check.json()["metadata"]["image"] == resolved.image.value
 
     # Arrange the final requirements.
     resolved = LongLinkMetadata(
@@ -1023,7 +1023,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
         assert current is not None
 
         # Published releases use the inspected immutable image, not the mutable request tag.
-        assert current.desired_revision.image == resolved.image
+        assert current.desired_revision.image == resolved.image.value
 
         # Environment patches preserve retained values in the new immutable snapshot.
         assert current.desired_revision.envs == {"KEEP": "private-value", "NEW": "new-value"}
@@ -1542,7 +1542,7 @@ async def test_local_registry_release_roundtrip(
     response = await clients[0].post(
         # Exercise creation with the metadata inspected from the local registry image.
         f"/api/v1/organizations/{organization.id}/solutions",
-        json={"name": "Local sample", "image": source, "envs": envs},
+        json={"name": "Local sample", "image": source.value, "envs": envs},
     )
     assert response.status_code == HTTPStatus.NO_CONTENT
     listing = await clients[0].get(f"/api/v1/organizations/{organization.id}/solutions")
@@ -1556,7 +1556,7 @@ async def test_local_registry_release_roundtrip(
     assert check.status_code == HTTPStatus.OK
 
     # Update checks retain the resolved immutable image without legacy availability fields.
-    assert check.json()["current_image"] == check.json()["metadata"]["image"] == metadata.image
+    assert check.json()["current_image"] == check.json()["metadata"]["image"] == metadata.image.value
     assert {"source", "image", "available"}.isdisjoint(check.json())
     assert "integration-value" not in check.text
     assert (await clients[0].post(url, json={})).status_code == HTTPStatus.NO_CONTENT
@@ -1568,5 +1568,5 @@ async def test_local_registry_release_roundtrip(
         # Verify the local registry's resolved digest reached the persisted release snapshot.
         revision = await session.get(Revision, current.desired_revision_id)
         assert revision is not None
-        assert revision.image == metadata.image
+        assert revision.image == metadata.image.value
         assert revision.envs == {**envs, "EXTRA": "replacement"}

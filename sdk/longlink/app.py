@@ -12,6 +12,7 @@ from collections.abc import Mapping, Callable, AsyncGenerator
 from fastapi.routing import APIRoute, RouteContext, iter_route_contexts
 from longlink.errors import install_error_handlers
 from longlink.logger import api_access_filter
+from starlette.types import Send, Scope, ASGIApp, Receive
 from longlink.routing import ApiRouteOptions, RouteDecorators, IncludeRouterOptions
 from longlink.storage import Storage, create_storage
 from fastapi.responses import Response, RedirectResponse
@@ -27,6 +28,16 @@ from fastmcp.utilities.openapi import HTTPRoute
 from fastmcp.server.dependencies import get_http_headers
 from longlink.middleware.identity import IdentityMiddleware
 from fastmcp.server.providers.openapi import OpenAPITool, OpenAPIResource, OpenAPIResourceTemplate
+
+
+class _MCPEndpoint:
+    """Dispatch the fixed MCP route to the current application lifespan."""
+
+    app: ASGIApp = Response(status_code=404)
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        """Forward requests only while the MCP server is active."""
+        await self.app(scope, receive, send)
 
 
 class _MCPTransport(httpx2.ASGITransport):
@@ -146,7 +157,8 @@ class LongLink(RouteDecorators, FastAPI):
                 access_logger.addFilter(api_access_filter)
 
         # Own framework documentation and SDK endpoints in one private router branch.
-        self._runtime_router = APIRouter(routes=self.router.routes[:])
+        self._mcp_endpoint = _MCPEndpoint()
+        self._runtime_router = APIRouter(routes=[Route("/mcp", endpoint=self._mcp_endpoint), *self.router.routes])
         self.router.routes.clear()
         self._runtime_router.include_router(router(view_manifest))
         self.include_router(self._runtime_router)
@@ -240,16 +252,10 @@ class LongLink(RouteDecorators, FastAPI):
 
                 mcp = FastMCP.from_openapi(openapi_spec=schema, client=client, name=self.title, mcp_component_fn=operation_metadata)
 
-                # Close MCP and remove its exact endpoint before closing the client and application.
                 mcp_app = mcp.http_app(path="/mcp", json_response=True)
-                mcp_route = Route("/mcp", endpoint=mcp_app)
-
-                # Invalidate FastAPI's included-router cache on both insertion and removal.
-                self._runtime_router.routes.insert(0, mcp_route)
-                self._runtime_router._mark_routes_changed()
-                stack.callback(self._runtime_router._mark_routes_changed)
-                stack.callback(self._runtime_router.routes.remove, mcp_route)
                 await stack.enter_async_context(mcp_app.lifespan(mcp_app))
+                stack.callback(setattr, self._mcp_endpoint, "app", self._mcp_endpoint.app)
+                self._mcp_endpoint.app = mcp_app
                 yield state or {}
 
         self.router.lifespan_context = lifespan

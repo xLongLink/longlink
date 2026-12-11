@@ -1,8 +1,8 @@
 import os
 import re
+import anyio
 import shutil
 import cyclopts
-import subprocess
 import importlib.metadata
 from enum import StrEnum
 from typing import Annotated
@@ -42,32 +42,28 @@ def _validate_scaffold(scaffold: Path, target: Path, ignore: Callable[[str, list
                 raise errors.Error(msg)
 
 
-def _initialize_repository(target: Path, git: str) -> None:
-    """Reuse an enclosing Git repository or initialize the target on main."""
-    ancestor = target
-    while not ancestor.exists():
+async def _initialize_repository(target: Path, git: str) -> None:
+    """Reuse an enclosing Git repository or initialize the target on main.
+
+    Raises
+    ------
+    errors.Error
+        Git cannot inspect or initialize the repository.
+
+    """
+    ancestor = anyio.Path(target)
+    while not await ancestor.exists():
         ancestor = ancestor.parent
-    repository = subprocess.run(
-        [git, "rev-parse", "--git-dir"],
-        cwd=ancestor,
-        capture_output=True,
-        text=True,
-        check=False,
-        env=os.environ | {"LC_ALL": "C"},
-        timeout=GIT_TIMEOUT_SECONDS,
-    )
-    if repository.returncode and repository.stderr.startswith("fatal: not a git repository (or any"):
-        target.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            [git, "init", "--initial-branch=main"],
-            cwd=target,
-            capture_output=True,
-            text=True,
-            check=True,
-            timeout=GIT_TIMEOUT_SECONDS,
-        )
-    else:
-        repository.check_returncode()
+    with anyio.fail_after(GIT_TIMEOUT_SECONDS):
+        result = await anyio.run_process([git, "rev-parse", "--git-dir"], cwd=ancestor, check=False, env=os.environ | {"LC_ALL": "C"})
+    if result.returncode and result.stderr.startswith(b"fatal: not a git repository (or any"):
+        await anyio.Path(target).mkdir(parents=True, exist_ok=True)
+        with anyio.fail_after(GIT_TIMEOUT_SECONDS):
+            result = await anyio.run_process([git, "init", "--initial-branch=main"], cwd=target, check=False)
+    if result.returncode:
+        detail = result.stderr.decode(errors="replace").strip() or f"Git exited with code {result.returncode}"
+        msg = f"Unable to initialize Git repository: {detail}"
+        raise errors.Error(msg)
 
 
 def _scaffolds(target: Path, ci_provider: Provider | None) -> list[tuple[Path, Callable[[str, list[str]], set[str]] | None]]:
@@ -97,7 +93,7 @@ def _scaffolds(target: Path, ci_provider: Provider | None) -> list[tuple[Path, C
     return scaffolds
 
 
-def init_command(
+async def init_command(
     *,
     folder: str | None = None,
     project_name: Annotated[str | None, cyclopts.Parameter(name="--name")] = None,
@@ -122,11 +118,11 @@ def init_command(
     """
     # Prompt only when the caller did not supply a target directory.
     if folder is None:
-        folder = input("Enter folder name [.]: ") or "."
+        folder = await anyio.to_thread.run_sync(input, "Enter folder name [.]: ") or "."
 
     # Resolve the requested target directory.
     target = Path(folder)
-    project_name = project_name or target.resolve().name
+    project_name = project_name or (await anyio.Path(target).resolve()).name
 
     # Keep generated package metadata compatible with Python package conventions.
     if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?", project_name):
@@ -142,12 +138,9 @@ def init_command(
             msg = "Unable to initialize Git repository: Git is required"
             raise errors.Error(msg)
         try:
-            _initialize_repository(target, git)
-        except subprocess.TimeoutExpired as error:
+            await _initialize_repository(target, git)
+        except TimeoutError as error:
             msg = f"Unable to initialize Git repository: Git timed out after {GIT_TIMEOUT_SECONDS} seconds"
-            raise errors.Error(msg) from error
-        except subprocess.CalledProcessError as error:
-            msg = f"Unable to initialize Git repository: {error.stderr.strip() or error}"
             raise errors.Error(msg) from error
         except OSError as error:
             msg = f"Unable to initialize Git repository: {error}"

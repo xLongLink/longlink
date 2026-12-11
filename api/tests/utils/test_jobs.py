@@ -381,6 +381,31 @@ async def test_administrator_retries_connection_failure_but_propagates_defects(m
         await operation_worker.run_administrator_reconciler()
 
 
+@pytest.mark.usefixtures("reset_db")
+async def test_scheduler_isolates_unexpected_handler_failures(monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture) -> None:
+    """Fail one claim without leaking provider details or blocking the next claim."""
+    # Arrange
+    await queue_operation(target_id=UUID(int=1))
+    await queue_operation(target_id=UUID(int=2))
+    failure = TypeError("private provider diagnostic")
+    handler = AsyncMock(side_effect=[failure, asyncio.CancelledError()])
+    monkeypatch.setattr(operation_worker.organizations, "reconcile", handler)
+
+    # Act
+    async with asyncio.timeout(3):
+        with pytest.raises(asyncio.CancelledError):
+            await operation_worker.run_operation_scheduler()
+
+    # Assert
+    operations = await fetch_operations()
+    assert {item.status for item in operations} == {OperationStatus.failed, OperationStatus.scheduled}
+    assert all(item.lease_expires_at is None for item in operations)
+    failed = next(item for item in operations if item.status == OperationStatus.failed)
+    assert failed.failed == "Operation failed"
+    assert str(failed.id) in caplog.text
+    assert str(failure) not in caplog.text
+
+
 SCHEDULER_FAILURES = [
     pytest.param(RuntimeError("database unavailable"), None, id="polling"),
     pytest.param(None, RuntimeError("provider unavailable"), id="execution"),

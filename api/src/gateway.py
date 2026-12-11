@@ -5,12 +5,14 @@ import asyncio
 import hashlib
 import logging
 import mcp_types
+from mcp import MCPError
 from uuid import UUID
 from typing import Any
 from fastapi import Request, HTTPException
 from fastmcp import Client, FastMCP
 from datetime import UTC
 from longlink import identity
+from pydantic import ValidationError
 from contextlib import asynccontextmanager
 from fastmcp.tools import Tool, ToolResult
 from src.kubernetes import namespace
@@ -20,7 +22,7 @@ from collections.abc import Sequence, AsyncGenerator
 from starlette.types import Send, Scope, ASGIApp, Receive
 from src.environments import env
 from longlink.database import audit, users
-from fastmcp.exceptions import ToolError
+from fastmcp.exceptions import ToolError, ClientError, FastMCPError
 from src.models.statuses import Status
 from starlette.responses import JSONResponse
 from src.database.session import session_scope
@@ -225,7 +227,7 @@ async def solution_tools(solution_id: UUID, name: str) -> list[Tool]:
         async with asyncio.timeout(15), upstream(solution_id) as (client, allowed):
             remote = await client.list_tools(max_pages=20)
         tools = _catalog_tools(remote, allowed, solution_id, name)
-    except Exception:
+    except (HTTPException, OSError, httpx2.HTTPError, MCPError, ClientError, FastMCPError, RuntimeError, ValidationError):
         logger.warning("MCP catalog unavailable for Solution %s", solution_id)
         return []
     else:

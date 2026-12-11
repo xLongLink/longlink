@@ -1,8 +1,9 @@
 import re
 import urllib.parse
-from typing import Self, Annotated
+from typing import Annotated
 from longlink import images
-from pydantic import ValidateAs
+from pydantic import ValidateAs, WrapValidator, PlainSerializer, ValidatorFunctionWrapHandler
+from dataclasses import dataclass
 
 # Match disjoint algorithm and digest segments without backtracking on untrusted values.
 IMAGE_DIGEST_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9]*+(?:[+._-][A-Za-z][A-Za-z0-9]*+)*+:[A-Za-z0-9=_+.-]++")
@@ -55,26 +56,22 @@ def _validate_registry(registry: str) -> None:
         raise ValueError(msg) from exc
 
 
-class Image(str):
+@dataclass(frozen=True, slots=True, init=False)
+class Image:
     """Represent one validated fully-qualified OCI image reference."""
 
-    __slots__ = ("registry", "repository", "tag_or_digest")
-
+    value: str
     registry: str
     repository: str
     tag_or_digest: str
 
-    def __new__(cls, image: str) -> Self:
+    def __init__(self, image: str) -> None:
         """Parse and validate one fully-qualified OCI image reference.
 
         Raises:
             ValueError: If the reference has an invalid registry, repository, tag, digest, or URL structure.
 
         """
-        # Preserve already-validated values across API and service boundaries.
-        if isinstance(image, cls):
-            return image
-
         value = image.strip()
 
         # Require one bounded plain reference rather than a URL.
@@ -111,11 +108,25 @@ class Image(str):
             msg = "Image repository is invalid"
             raise ValueError(msg)
 
-        reference = str.__new__(cls, value)
-        reference.registry = registry
-        reference.repository = repository
-        reference.tag_or_digest = tag_or_digest
-        return reference
+        object.__setattr__(self, "value", value)
+        object.__setattr__(self, "registry", registry)
+        object.__setattr__(self, "repository", repository)
+        object.__setattr__(self, "tag_or_digest", tag_or_digest)
 
 
-ValidatedImage = Annotated[Image, ValidateAs(str, Image)]
+def _validate_image(value: object, handler: ValidatorFunctionWrapHandler) -> Image:
+    """Reuse immutable image references across model boundaries.
+
+    Returns:
+        The existing reference or a newly validated image.
+
+    """
+    return value if isinstance(value, Image) else handler(value)
+
+
+ValidatedImage = Annotated[
+    Image,
+    ValidateAs(str, Image),
+    WrapValidator(_validate_image),
+    PlainSerializer(lambda image: image.value, return_type=str),
+]

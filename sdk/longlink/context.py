@@ -1,3 +1,4 @@
+import asyncio
 from typing import Annotated
 from fastapi import Depends, Request, HTTPException
 from dataclasses import dataclass
@@ -31,8 +32,8 @@ async def _data(request: Request) -> AsyncGenerator[_ContextData, None]:
         Authentication is required or the authenticated user cannot be found.
 
     """
-    # Signed guests receive request services without a synthetic persisted user.
-    async with request.app.state.longlink.database.session() as database:
+    database = await request.app.state.longlink.database.open_session()
+    try:
         user_id = audit.current_actor.get()
         user = None
         if user_id is None:
@@ -45,6 +46,8 @@ async def _data(request: Request) -> AsyncGenerator[_ContextData, None]:
                 raise HTTPException(status_code=401, detail="User not found")
 
         yield _ContextData(user=user, storage=request.app.state.longlink.storage, database=database)
+    finally:
+        await asyncio.shield(database.close())
 
 
 Context = Annotated[_ContextData, Depends(_data)]
