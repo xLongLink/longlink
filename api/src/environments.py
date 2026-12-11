@@ -1,5 +1,5 @@
 from typing import Self, Literal
-from pydantic import Field, HttpUrl, model_validator
+from pydantic import Field, HttpUrl, field_validator, model_validator
 from longlink.types import Email
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -44,27 +44,39 @@ class Env(BaseSettings):
         """Enable Stripe only when both credentials are configured."""
         return bool(self.STRIPE_SECRET_KEY and self.STRIPE_WEBHOOK_SECRET)
 
-    @model_validator(mode="after")
-    def validate_authentication(self) -> Self:
-        """Validate authentication email-delivery configuration.
+    @field_validator("PUBLIC_URL")
+    @classmethod
+    def validate_public_url(cls, value: str) -> str:
+        """Normalize the public browser origin and require safe transport.
 
         Returns:
-            These settings after validating authentication and mail configuration.
+            The normalized origin without a trailing slash.
 
         Raises:
-            ValueError: If the public origin is invalid or Stripe, SMTP, or OAuth settings are invalid or incomplete.
+            ValueError: If the URL is not a secure origin or loopback HTTP origin.
 
         """
         # Only loopback browser origins may use plaintext HTTP, independently of deployment mode.
-        public = HttpUrl(self.PUBLIC_URL)
+        public = HttpUrl(value)
         if public.scheme != "https" and public.host not in {"localhost", "127.0.0.1", "[::1]"}:
             msg = "PUBLIC_URL must use HTTPS except on loopback"
             raise ValueError(msg)
         if public.username is not None or public.password is not None or public.path not in {None, "/"} or public.query or public.fragment:
             msg = "PUBLIC_URL must be an origin without credentials, path, query, or fragment"
             raise ValueError(msg)
-        self.PUBLIC_URL = str(public).rstrip("/")
+        return str(public).rstrip("/")
 
+    @model_validator(mode="after")
+    def validate_stripe(self) -> Self:
+        """Require a complete pair of correctly prefixed Stripe credentials.
+
+        Returns:
+            These settings after validating optional payment credentials.
+
+        Raises:
+            ValueError: If Stripe credentials are incomplete or have invalid prefixes.
+
+        """
         # Paid deployments require a complete Stripe configuration; unconfigured installations remain free.
         if self.STRIPE_SECRET_KEY or self.STRIPE_WEBHOOK_SECRET:
             if self.STRIPE_SECRET_KEY is None or self.STRIPE_WEBHOOK_SECRET is None:
@@ -78,7 +90,19 @@ class Env(BaseSettings):
             if not self.STRIPE_WEBHOOK_SECRET.startswith("whsec_"):
                 msg = "STRIPE_WEBHOOK_SECRET must be a Stripe signing secret"
                 raise ValueError(msg)
+        return self
 
+    @model_validator(mode="after")
+    def validate_smtp(self) -> Self:
+        """Require an SMTP host and complete optional authentication credentials.
+
+        Returns:
+            These settings after validating email delivery configuration.
+
+        Raises:
+            ValueError: If the SMTP host is blank or authentication credentials are incomplete.
+
+        """
         # All authentication workflows use a real SMTP server, including local mail capture.
         if not self.SMTP_HOST.strip():
             msg = "SMTP_HOST is required"
@@ -88,7 +112,19 @@ class Env(BaseSettings):
         if (self.SMTP_USERNAME is None) != (self.SMTP_PASSWORD is None):
             msg = "SMTP_USERNAME and SMTP_PASSWORD must be configured together"
             raise ValueError(msg)
+        return self
 
+    @model_validator(mode="after")
+    def validate_oauth(self) -> Self:
+        """Require complete credentials for each configured OAuth provider.
+
+        Returns:
+            These settings after validating provider credential pairs.
+
+        Raises:
+            ValueError: If either OAuth provider has incomplete credentials.
+
+        """
         # OAuth providers require both confidential client credentials before their routes are enabled.
         if (self.GOOGLE_OAUTH_CLIENT_ID is None) != (self.GOOGLE_OAUTH_CLIENT_SECRET is None):
             msg = "GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET must be configured together"

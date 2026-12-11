@@ -6,8 +6,6 @@ from src.utils import cookies
 from http.cookies import SimpleCookie
 from src.environments import env
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.mark.parametrize("credential", [cookies.AUTH_COOKIE, cookies.OAUTH_STATE_COOKIE, cookies.RESET_COOKIE, cookies.REGISTRATION_COOKIE])
 async def test_browser_credential_rejects_untrusted_origin_write(credential: str) -> None:

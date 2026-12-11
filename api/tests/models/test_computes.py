@@ -2,8 +2,6 @@ import pytest
 from pydantic import ValidationError
 from src.models.computes import ComputeRegistryCreate
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.mark.parametrize(
     "gateway_url",

@@ -2,8 +2,6 @@ import pytest
 from pydantic import ValidationError
 from src.models.organizations import OrganizationByteUsage, OrganizationUsageUpdate
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.mark.parametrize("field", ["space_used", "quota_bytes"])
 def test_usage_rejects_negative_bytes(field: str) -> None:

@@ -11,8 +11,6 @@ from src.models.roles import OrganizationRoles
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.association import UserOrganization
 
-pytestmark = pytest.mark.no_db
-
 INSUFFICIENT_ORGANIZATION_ROLES = [
     pytest.param(auth.authmaintainer, OrganizationRoles.write, id="maintainer"),
     pytest.param(auth.authorganizationadmin, OrganizationRoles.maintain, id="administrator"),

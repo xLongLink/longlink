@@ -3,6 +3,8 @@ from httpx2 import AsyncClient
 from longlink import CompanyDB
 from src.database.session import session_scope
 
+pytestmark = pytest.mark.usefixtures("reset_db")
+
 
 async def test_company_logo_serves_stored_webp_from_public_profile(client: AsyncClient) -> None:
     """Resolve an EHRA alias and serve its canonical logo without authentication."""

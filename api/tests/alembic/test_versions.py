@@ -26,8 +26,6 @@ from src.database.models.solutions import Revision, Solution
 from src.database.models.registries import RegistryConnection
 from src.database.models.organizations import Organization, OrganizationActivity
 
-pytestmark = pytest.mark.no_db
-
 
 def test_alembic_migrations_have_single_linear_head() -> None:
     """Keep the platform migration graph linear and predictable."""

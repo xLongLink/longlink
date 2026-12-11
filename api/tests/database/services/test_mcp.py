@@ -1,7 +1,4 @@
-import pytest
 from src.database.services import mcp
-
-pytestmark = pytest.mark.no_db
 
 
 def test_redirect_preserves_callback_query_and_encodes_oauth_state() -> None:

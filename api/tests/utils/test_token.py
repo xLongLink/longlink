@@ -36,7 +36,6 @@ WRONG_AUDIENCE_TOKEN_READERS = [
 ]
 
 
-@pytest.mark.no_db
 @pytest.mark.parametrize(("create_token", "read_claims"), WRONG_AUDIENCE_TOKEN_READERS)
 def test_token_claims_reject_wrong_audience(
     create_token: Callable[[User], str],
@@ -53,7 +52,6 @@ def test_token_claims_reject_wrong_audience(
         read_claims(encoded)
 
 
-@pytest.mark.no_db
 async def test_password_reset_user_rejects_registration_token_audience() -> None:
     """Keep recovery credentials separate from registration proof."""
     # Arrange
@@ -65,7 +63,6 @@ async def test_password_reset_user_rejects_registration_token_audience() -> None
             await token.password_reset_user(session, registration)
 
 
-@pytest.mark.no_db
 def test_auth_token_claims_reject_malformed_user_identity() -> None:
     """Reject browser credentials whose subject is not a UUID."""
     # Arrange
@@ -87,7 +84,6 @@ EXPIRED_TOKEN_CLAIMS = [
 ]
 
 
-@pytest.mark.no_db
 @pytest.mark.parametrize(("claims", "function"), EXPIRED_TOKEN_CLAIMS)
 def test_token_claims_reject_expired_token(claims: dict[str, str], function: Callable[[str], str | tuple[UUID, str]]) -> None:
     """Reject expired registration and browser credentials."""
@@ -99,7 +95,6 @@ def test_token_claims_reject_expired_token(claims: dict[str, str], function: Cal
         function(encoded)
 
 
-@pytest.mark.no_db
 def test_oauth_state_claims_rejects_cross_provider_token() -> None:
     """Reject OAuth browser credentials reused on another provider."""
     # Arrange
@@ -110,7 +105,6 @@ def test_oauth_state_claims_rejects_cross_provider_token() -> None:
         token.oauth_state_claims(credential, "github")
 
 
-@pytest.mark.no_db
 def test_oauth_state_claims_reject_expired_token() -> None:
     """Reject expired OAuth browser credentials before exchanging an authorization code."""
     # Arrange
@@ -123,7 +117,6 @@ def test_oauth_state_claims_reject_expired_token() -> None:
         token.oauth_state_claims(encoded, "google")
 
 
-@pytest.mark.no_db
 @pytest.mark.parametrize(
     ("claims", "function", "message"),
     [
@@ -153,7 +146,6 @@ def test_token_claims_reject_missing_required_fields(claims: dict[str, str], fun
         function(encoded)
 
 
-@pytest.mark.no_db
 @pytest.mark.parametrize("email", ["", 123, ["member@example.com"], "not-an-email", None])
 def test_registration_claims_reject_invalid_signed_email(email: object) -> None:
     """Translate invalid signed email claims into the authentication error contract."""
@@ -165,7 +157,6 @@ def test_registration_claims_reject_invalid_signed_email(email: object) -> None:
         token.registration_claims(encoded)
 
 
-@pytest.mark.no_db
 def test_registration_claims_normalize_valid_signed_email() -> None:
     """Return the canonical identity rather than the unvalidated signed text."""
     # Arrange
@@ -202,7 +193,6 @@ INVALID_PASSWORD_RESET_CLAIMS = [
 ]
 
 
-@pytest.mark.no_db
 @pytest.mark.parametrize(("claims", "encode", "message"), INVALID_PASSWORD_RESET_CLAIMS)
 async def test_password_reset_user_rejects_invalid_claims(
     claims: dict[str, str],
@@ -219,6 +209,7 @@ async def test_password_reset_user_rejects_invalid_claims(
             await token.password_reset_user(session, encoded)
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_password_reset_user_rejects_missing_account(password_hash: str) -> None:
     """Reject password-reset credentials whose account is no longer active."""
     # Arrange

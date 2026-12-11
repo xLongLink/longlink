@@ -49,8 +49,7 @@ class Storage:
         async with self._tunnel() as port:
             client = httpx2.AsyncClient(trust_env=False, timeout=30, follow_redirects=False)
             async with client:
-                admin = rustfs.RustFS(f"http://127.0.0.1:{port}", self._credentials, client)
-                yield admin
+                yield rustfs.RustFS(f"http://127.0.0.1:{port}", self._credentials, client)
 
     @staticmethod
     async def controller_credentials(cluster: "Api") -> s3.Credentials:

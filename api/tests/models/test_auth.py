@@ -3,8 +3,6 @@ import secrets
 from pydantic import ValidationError
 from src.models.auth import TokenPayload, PasswordLogin, RegistrationComplete, PasswordResetComplete
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.mark.parametrize("model", [PasswordLogin, RegistrationComplete, PasswordResetComplete])
 @pytest.mark.parametrize("password", ["", "x" * 1025])

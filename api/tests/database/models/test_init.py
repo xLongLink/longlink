@@ -1,10 +1,7 @@
-import pytest
 from longlink import CompanyDB
 from sqlmodel import SQLModel
 from sqlalchemy import Table, inspect
 from src.database.models.base import PlatformModel
-
-pytestmark = pytest.mark.no_db
 
 
 def test_platform_metadata_is_isolated_from_solution_metadata() -> None:

@@ -13,6 +13,7 @@ from longlink import identity
 from contextlib import asynccontextmanager
 from fastmcp.tools import Tool, ToolResult
 from src.kubernetes import namespace
+from src.models.mcp import SolutionChoice
 from src.operations import hibernation
 from collections.abc import Sequence, AsyncGenerator
 from starlette.types import Send, Scope, ASGIApp, Receive
@@ -204,6 +205,19 @@ async def solution_tools(solution_id: UUID, name: str) -> list[Tool]:
         return tools
 
 
+async def _consented_solutions(request: Request) -> Sequence[SolutionChoice]:
+    """Select currently authorized Solutions within this request's consent.
+
+    Returns:
+        Accessible Solutions belonging to the granted Organization and explicit consent.
+
+    """
+    grant = request.state.mcp_grant
+    async with session_scope() as session:
+        available = await mcp.choices(session, request.state.user.id)
+    return [choice for choice in available if choice.organization_id == grant.organization_id and str(choice.id) in grant.solution_ids]
+
+
 class Solutions(Provider):
     """Source individual tools from the current request's consented Solutions."""
 
@@ -218,12 +232,7 @@ class Solutions(Provider):
             request = get_http_request()
         except RuntimeError:
             return []
-        grant = request.state.mcp_grant
-        async with session_scope() as session:
-            available = await mcp.choices(session, request.state.user.id)
-        selected = [
-            choice for choice in available if choice.organization_id == grant.organization_id and str(choice.id) in grant.solution_ids
-        ]
+        selected = await _consented_solutions(request)
         limit = asyncio.Semaphore(4)
 
         async def discover(solution_id: UUID, name: str) -> list[Tool]:
@@ -254,12 +263,8 @@ class Solutions(Provider):
         grant = request.state.mcp_grant
         if str(solution_id) not in grant.solution_ids:
             return None
-        async with session_scope() as session:
-            available = await mcp.choices(session, request.state.user.id)
-        choice = next(
-            (choice for choice in available if choice.id == solution_id and choice.organization_id == grant.organization_id),
-            None,
-        )
+        available = await _consented_solutions(request)
+        choice = next((choice for choice in available if choice.id == solution_id), None)
         if choice is None:
             return None
         tools = await solution_tools(solution_id, choice.name)

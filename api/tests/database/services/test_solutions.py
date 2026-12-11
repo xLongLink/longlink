@@ -88,6 +88,7 @@ async def test_create_rejects_tombstoned_organization(users: tuple[User, User, U
     assert total == 0
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_create_rejects_missing_organization() -> None:
     """Reject solution creation when the Organization does not exist."""
     # Act and assert
@@ -167,7 +168,6 @@ async def test_delete_rejects_read_member_without_mutating_solution(users: tuple
 
 
 @pytest.mark.integration
-@pytest.mark.no_db
 async def test_revision_ownership_constraints_and_cleanup(monkeypatch: pytest.MonkeyPatch, postgres_url: URL, password_hash: str) -> None:
     """Exercise revision ownership, concurrent updates, and cascade cleanup on PostgreSQL."""
     # Migrate the fixture's fresh database using the application's async URL contract.

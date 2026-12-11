@@ -1,8 +1,6 @@
 import pytest
 from src.utils import oauth
 
-pytestmark = pytest.mark.no_db
-
 
 def test_google_identity_accepts_verified_profile() -> None:
     """Return a verified identity for a complete Google userinfo response."""

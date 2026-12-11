@@ -3,8 +3,6 @@ import pytest
 from conftest import kubernetes_client
 from src.kubernetes import tls
 
-pytestmark = pytest.mark.no_db
-
 CERTIFICATE = """-----BEGIN CERTIFICATE-----
 MIIBhjCCASugAwIBAgIUaroYj0qCR9710sCR1wcSoCpSdlYwCgYIKoZIzj0EAwIw
 GDEWMBQGA1UEAwwNbG9uZ2xpbmstdGVzdDAeFw0yNjEwMTYwOTM5MDRaFw0yNjEw

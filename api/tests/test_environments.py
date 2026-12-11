@@ -3,8 +3,6 @@ import secrets
 from pydantic import ValidationError
 from src.environments import Env
 
-pytestmark = pytest.mark.no_db
-
 ENVIRONMENT_SETTINGS = {
     "PUBLIC_URL": "https://platform.example",
     "SESSION_KEY": "test-session-key-that-is-long-enough",

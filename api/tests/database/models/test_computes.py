@@ -1,7 +1,10 @@
+import pytest
 from factories import create_compute
 from sqlalchemy import text
 from src.database.session import session_scope
 from src.database.models.computes import ComputeRegistry
+
+pytestmark = pytest.mark.usefixtures("reset_db")
 
 
 async def test_compute_credentials_are_encrypted_at_rest() -> None:

@@ -83,14 +83,15 @@ async def ensure_ready(organization_id: UUID) -> None:
             await touch(organization_id)
             async with session_scope() as session:
                 organization = await session.get(Organization, organization_id)
-                if organization is None or organization.deleted_at is not None:
-                    raise HTTPException(status_code=404, detail="Organization not found")
-                if organization.database_state != DatabaseState.available:
-                    raise HTTPException(status_code=503, detail="Organization database is unavailable")
     except HTTPException:
         raise
     except Exception as error:
         raise HTTPException(status_code=503, detail="Organization database is unavailable; retry shortly") from error
+
+    if organization is None or organization.deleted_at is not None:
+        raise HTTPException(status_code=404, detail="Organization not found")
+    if organization.database_state != DatabaseState.available:
+        raise HTTPException(status_code=503, detail="Organization database is unavailable")
 
 
 async def _sweep(organization_id: UUID) -> None:

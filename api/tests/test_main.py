@@ -269,7 +269,6 @@ async def test_authenticated_compute_deletion_rejects_untrusted_origin_without_m
         assert await session.get(ComputeRegistry, compute.id) is not None
 
 
-@pytest.mark.no_db
 def test_static_web_bundle_serves_root() -> None:
     """Serve the built API web bundle at the root path."""
     response = TestClient(main.app).get("/")
@@ -278,7 +277,6 @@ def test_static_web_bundle_serves_root() -> None:
     assert "text/html" in response.headers["content-type"]
 
 
-@pytest.mark.no_db
 @pytest.mark.parametrize(
     ("path", "status"),
     [
@@ -367,7 +365,6 @@ async def test_public_browser_route_checks_ownership_and_current_publication(cli
     assert response.status_code == 404
 
 
-@pytest.mark.no_db
 def test_main_skips_static_routes_when_web_bundle_is_absent(monkeypatch: pytest.MonkeyPatch) -> None:
     """Construct the API without frontend routes when the bundle is unavailable."""
     # Arrange
@@ -381,7 +378,6 @@ def test_main_skips_static_routes_when_web_bundle_is_absent(monkeypatch: pytest.
     assert all(getattr(route, "path", None) != "/" for route in app.routes)
 
 
-@pytest.mark.no_db
 async def test_lifespan_starts_and_stops_background_jobs(monkeypatch: pytest.MonkeyPatch) -> None:
     """Start background jobs without delaying serving and stop them before shared cleanup."""
     # Arrange

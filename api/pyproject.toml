@@ -81,24 +81,18 @@ ignore = [
     # Keep concise docstrings without module boilerplate or repeated type information.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
     # Explicit response schemas are a project convention.
-    "raise-vanilla-args", "raise-within-try", "fast-api-redundant-response-model",
+    "raise-within-try", "fast-api-redundant-response-model",
     # Namespace packages, router assembly, and async contracts are intentional.
     "implicit-namespace-package", "unused-async", "no-self-use",
     # Prefer readable literals and cohesive functions over metric-driven extractions.
     "magic-value-comparison", "complex-structure", "too-many-branches", "too-many-arguments",
     "too-many-locals", "too-many-statements",
     "too-many-statements-in-try-clause",
-    # Keep named lifecycle resources.
-    "unnecessary-assign-before-yield",
 ]
 
 [tool.ruff.lint.per-file-ignores]
 # Pytest injects named parameters; assertions and internal observations are test oracles.
 "tests/**" = ["assert", "private-member-access"]
-# Test isolation and transport lifespans must apply even without explicit fixture requests.
-"tests/conftest.py" = ["pytest-fixture-autouse"]
-"tests/kubernetes/test_organizations.py" = ["pytest-fixture-autouse"]
-"tests/routes/test_mcp.py" = ["pytest-fixture-autouse"]
 # Organization path parameters are consumed by router-level authentication dependencies.
 "src/routes/v1/organization/**" = ["fast-api-unused-path-parameter"]
 # Pydantic consumes ValueError and its own schema hook; Image must remain a real str subtype.
@@ -138,7 +132,6 @@ addopts = "-p bootstrap"
 pythonpath = [".", "..", "tests"]
 markers = [
     "integration: marks tests requiring container-backed infrastructure",
-    "no_db: skips the API test database fixture for pure unit tests",
 ]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"

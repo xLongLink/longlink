@@ -5,10 +5,10 @@ from src.kubernetes import utils as kubernetes_utils
 from src.kubernetes import organizations
 from collections.abc import AsyncGenerator
 
-pytestmark = pytest.mark.no_db
+pytestmark = pytest.mark.usefixtures("no_live_pods")
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture
 def no_live_pods(monkeypatch: pytest.MonkeyPatch) -> None:
     """Default cluster-boundary tests to a namespace without running applications."""
 

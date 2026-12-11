@@ -21,6 +21,7 @@ from src.kubernetes import storage, organizations
 from src.kubernetes import databases as database_resources
 from collections.abc import AsyncIterator, AsyncGenerator
 from src.environments import env
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from src.database.models.base import PlatformModel
 from src.database.models.users import User
 
@@ -351,26 +352,30 @@ def database_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
     return path
 
 
-@pytest_asyncio.fixture(autouse=True)
-async def reset_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest) -> AsyncIterator[None]:
-    """Create a fresh SQLite database for each test."""
-    if request.node.get_closest_marker("no_db"):
-        yield
-        return
+@pytest_asyncio.fixture
+async def reset_db(
+    database_template: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> AsyncIterator[async_sessionmaker[AsyncSession]]:
+    """Create a fresh SQLite database for each requesting test.
 
+    Yields:
+        The isolated session factory, disposed after all requesting fixtures finish.
+
+    """
     # Copy only for database-backed tests; never share mutable database files or sessions.
-    template: Path = request.getfixturevalue("database_template")
     path = tmp_path / "test.db"
-    shutil.copyfile(template, path)
+    shutil.copyfile(database_template, path)
     db_url = f"sqlite+aiosqlite:///{path}"
     monkeypatch.setattr(env, "DATABASE_URL", db_url)
 
     await session.dispose_engine()
-    session.get_session()
+    session_factory = session.get_session()
 
     try:
         # Keep shared test services bound for the complete test lifecycle.
-        yield
+        yield session_factory
     finally:
         await session.dispose_engine()
 
@@ -411,7 +416,7 @@ def password_hash() -> str:
 
 
 @pytest_asyncio.fixture
-async def users(password_hash: str) -> tuple[User, User, User]:
+async def users(reset_db: async_sessionmaker[AsyncSession], password_hash: str) -> tuple[User, User, User]:
     """Create one Platform administrator and two regular Platform users.
 
     Returns:
@@ -419,8 +424,7 @@ async def users(password_hash: str) -> tuple[User, User, User]:
 
     """
     # Persist independent users with the shared session-scoped credential.
-    session_factory = session.get_session()
-    async with session_factory() as db_session:
+    async with reset_db() as db_session:
         platform_administrator = User(
             name="Platform Administrator",
             email="platform-administrator@example.com",

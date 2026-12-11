@@ -8,8 +8,6 @@ from src.models.types import Image
 from longlink.metadata import EnvironmentMetadata
 from src.models.metadata import LongLinkMetadata
 
-pytestmark = pytest.mark.no_db
-
 
 def mock_async_client(monkeypatch: pytest.MonkeyPatch, respond: Callable[[httpx2.Request], httpx2.Response]) -> None:
     """Patch image HTTP requests to use a deterministic registry transport."""

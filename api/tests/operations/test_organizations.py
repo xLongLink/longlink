@@ -22,6 +22,8 @@ from src.database.models.operations import Operation
 from src.database.models.registries import RegistryConnection
 from src.database.models.organizations import Organization, OrganizationActivity
 
+pytestmark = pytest.mark.usefixtures("reset_db")
+
 
 @pytest.mark.usefixtures("database_runtime")
 async def test_reconcile_prepares_providers_namespace_and_publishes_organization(

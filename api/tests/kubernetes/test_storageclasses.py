@@ -3,8 +3,6 @@ from conftest import kubernetes_client
 from src.kubernetes import storageclasses
 from collections.abc import AsyncIterator
 
-pytestmark = pytest.mark.no_db
-
 
 class StorageClass:
     """Expose the metadata consumed from one Kubernetes StorageClass."""

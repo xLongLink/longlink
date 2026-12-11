@@ -6,8 +6,6 @@ from src.utils import s3
 from collections.abc import Callable
 from src.utils.rustfs import Error, RustFS
 
-pytestmark = pytest.mark.no_db
-
 
 def create_client(handler: Callable[[httpx2.Request], httpx2.Response]) -> httpx2.AsyncClient:
     """Create an isolated client for signed administrative requests.

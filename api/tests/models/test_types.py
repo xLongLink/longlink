@@ -3,8 +3,6 @@ from pydantic import BaseModel, ValidationError
 from src.models.types import Image
 from src.models.companies import CompanySummary
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.mark.parametrize(
     ("reference", "message"),

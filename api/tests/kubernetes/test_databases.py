@@ -12,8 +12,6 @@ from kr8s.asyncio.objects import APIObject
 from sqlalchemy.ext.asyncio import AsyncConnection
 from src.database.models.organizations import Organization
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.mark.parametrize(
     ("phase", "terminating", "clients", "expected"),

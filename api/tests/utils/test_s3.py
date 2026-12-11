@@ -8,8 +8,6 @@ from aiobotocore.session import get_session
 from botocore.exceptions import ClientError
 from types_aiobotocore_s3.client import S3Client
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.fixture
 async def s3(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[tuple[S3, AioStubber]]:

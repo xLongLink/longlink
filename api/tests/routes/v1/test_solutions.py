@@ -804,7 +804,6 @@ async def test_delete_solution_rejects_write_member_without_mutating_solution(
         assert operation is None
 
 
-@pytest.mark.no_db
 async def test_list_solutions_rejects_anonymous_without_admin_lookup(client: AsyncClient) -> None:
     """Reject unauthenticated solution listing before administrator checks."""
     # Act
@@ -877,7 +876,6 @@ async def test_create_solution_accepts_long_display_name(
     assert new_operations[0].target_id == solution.desired_revision_id
 
 
-@pytest.mark.no_db
 async def test_solution_plugin_export_is_not_available(client: AsyncClient) -> None:
     """Keep the retired per-Solution installation flow unavailable."""
     # Act

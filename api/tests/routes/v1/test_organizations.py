@@ -1783,7 +1783,6 @@ async def test_create_organization_invitation_returns_403_without_maintainer_acc
     assert captured_mail == []
 
 
-@pytest.mark.no_db
 async def test_get_organization_members_rejects_anonymous_without_membership_lookup(client: AsyncClient) -> None:
     """Reject unauthenticated organization reads before membership checks."""
     # Act

@@ -10,7 +10,7 @@ from functools import partial
 from src.utils import jobs as operation_worker
 from unittest.mock import AsyncMock
 from src.models.operations import OperationKind, OperationStatus
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from src.database.models.operations import Operation
 
 
@@ -83,7 +83,6 @@ async def test_execute_finishes_terminal_transition_when_cancelled(monkeypatch: 
     assert persisted.lease_expires_at is None
 
 
-@pytest.mark.no_db
 async def test_finish_transition_preserves_cancellation_when_terminal_persistence_fails() -> None:
     """Propagate cancellation when its protected terminal transition also fails."""
     # Arrange
@@ -123,7 +122,7 @@ async def test_finish_transition_preserves_cancellation_when_terminal_persistenc
 
 
 @pytest_asyncio.fixture
-async def operation() -> Operation:
+async def operation(reset_db: async_sessionmaker[AsyncSession]) -> Operation:
     """Provide one persisted Operation with its active worker claim.
 
     Returns:
@@ -132,7 +131,9 @@ async def operation() -> Operation:
     """
     # Arrange the same committed queue and claim prerequisites for execution tests.
     queued = await queue_operation(target_id=UUID("22222222-2222-2222-2222-222222222222"))
-    claimed = await claim_operation()
+    async with reset_db() as session:
+        claimed = await operation_worker.operations.claim(session)
+        await session.commit()
     assert claimed is not None
     assert claimed.id == queued.id
     assert claimed.status == OperationStatus.active
@@ -148,6 +149,7 @@ async def operation() -> Operation:
         (OperationKind.organization_delete, "organizations", "delete"),
     ],
 )
+@pytest.mark.usefixtures("reset_db")
 async def test_execute_dispatches_claimed_work(monkeypatch: pytest.MonkeyPatch, kind: OperationKind, module: str, handler: str) -> None:
     """Dispatch each durable operation with its required argument and complete its lease."""
     # Arrange
@@ -309,7 +311,6 @@ async def test_execute_releases_operation_when_handler_is_cancelled(monkeypatch:
     assert persisted.lease_expires_at is None
 
 
-@pytest.mark.no_db
 @pytest.mark.parametrize(
     "lease_expires_at",
     [pytest.param(None, id="missing"), pytest.param(datetime(2020, 1, 1, tzinfo=UTC), id="expired")],
@@ -364,7 +365,6 @@ SCHEDULER_FAILURES = [
 
 
 # Polling and execution failures must not stop the scheduler permanently.
-@pytest.mark.no_db
 @pytest.mark.parametrize(("polling_failure", "execution_failure"), SCHEDULER_FAILURES)
 async def test_scheduler_recovers_from_worker_failures(
     monkeypatch: pytest.MonkeyPatch,

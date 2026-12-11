@@ -321,9 +321,6 @@ def _resolve_workspace(root: Path, pyproject_data: Mapping[str, object]) -> tupl
 
     """
     # Require an explicit UV workspace before expanding the build context beyond the Solution root.
-    workspace_root = root
-    workspace_paths = {root}
-    workspace_pyproject_data = pyproject_data
     for candidate in (root, *root.parents):
         # Walk outward until a manifest declares this project's workspace.
         candidate_pyproject = candidate / "pyproject.toml"
@@ -338,7 +335,6 @@ def _resolve_workspace(root: Path, pyproject_data: Mapping[str, object]) -> tupl
         if not isinstance(workspace_data, dict):
             continue
         workspace_root = candidate
-        workspace_pyproject_data = candidate_data
 
         # Resolve declared member and exclusion globs within the workspace boundary.
         declared_paths: dict[str, set[Path]] = {}
@@ -375,8 +371,8 @@ def _resolve_workspace(root: Path, pyproject_data: Mapping[str, object]) -> tupl
         if root not in workspace_paths:
             msg = f"Solution must be a member of the UV workspace: {root}"
             raise errors.Error(msg)
-        break
-    return workspace_root, workspace_paths, workspace_pyproject_data
+        return workspace_root, workspace_paths, candidate_data
+    return root, {root}, pyproject_data
 
 
 def _resolve_source_path(

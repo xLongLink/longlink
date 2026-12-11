@@ -11,6 +11,8 @@ from src.database.services import users as user_service
 from src.models.pagination import Pagination
 from src.database.models.users import User
 
+pytestmark = pytest.mark.usefixtures("reset_db")
+
 
 async def test_replace_password_preserves_snapshot_and_caller_transaction(users: tuple[User, User, User]) -> None:
     """Flush pending changes without mutating credential proof or committing the password replacement."""

@@ -4,8 +4,6 @@ from sqlalchemy.engine import Dialect
 from src.database.types import EncryptedType
 from sqlalchemy.dialects import sqlite, postgresql
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.mark.parametrize("dialect", [sqlite.dialect(), postgresql.dialect()])
 @pytest.mark.parametrize("value", [None, "credential", {"password": "secret", "options": [True, 3]}])

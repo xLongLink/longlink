@@ -570,7 +570,6 @@ async def test_solution_proxy_sanitizes_html_upstream_error(
     assert "x-debug" not in response.headers
 
 
-@pytest.mark.no_db
 async def test_solution_proxy_rejects_anonymous_without_gateway_access(client: AsyncClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """Reject unauthenticated proxy requests before solution access checks."""
     # Arrange
