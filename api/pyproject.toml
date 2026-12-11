@@ -76,12 +76,9 @@ target-version = "py312"
 [tool.ruff.lint]
 preview = true
 select = ["ALL"]
-allowed-confusables = ["×"]
 ignore = [
     # Intentional: no per-file copyright notices or module/package docstrings.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
-    # Prefer cohesive functions over metric-driven extractions.
-    "too-many-arguments",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -94,9 +91,6 @@ ignore = [
 # Worker and catalog boundaries isolate arbitrary upstream failures without exposing exception details.
 "src/utils/jobs.py" = ["blind-except"]
 "src/gateway.py" = ["blind-except"]
-
-[tool.ruff.lint.flake8-bugbear]
-extend-immutable-calls = ["fastapi.Depends"]
 
 [tool.ruff.lint.isort]
 no-sections = true

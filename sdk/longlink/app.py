@@ -29,6 +29,26 @@ from longlink.middleware.identity import IdentityMiddleware
 from fastmcp.server.providers.openapi import OpenAPITool, OpenAPIResource, OpenAPIResourceTemplate
 
 
+class _MCPTransport(httpx2.ASGITransport):
+    """Forward only the current MCP caller's credentials to the Solution."""
+
+    async def handle_async_request(self, request: httpx2.Request) -> httpx2.Response:
+        """Send the request with credentials from the current MCP context.
+
+        Returns
+        -------
+        httpx2.Response
+            The in-process Solution response.
+
+        """
+        headers = get_http_headers(include={"authorization", "cookie"})
+        for name in ("authorization", "cookie", "x-longlink-identity"):
+            request.headers.pop(name, None)
+            if name in headers:
+                request.headers[name] = headers[name]
+        return await super().handle_async_request(request)
+
+
 @dataclass(slots=True)
 class RuntimeState:
     """Hold mutable SDK state for one FastAPI application."""
@@ -155,16 +175,6 @@ class LongLink(RouteDecorators, FastAPI):
 
     def _install_lifespan(self, settings: Envs, view_manifest: views.ViewManifest) -> None:
         """Own MCP startup and cleanup around the application's existing lifespan."""
-
-        # Credentials come from the current MCP request, never tool arguments or a previous caller.
-        async def forward_credentials(request: httpx2.Request) -> None:
-            """Forward only request-owned credentials into the Solution's identity boundary."""
-            headers = get_http_headers(include={"authorization", "cookie"})
-            for name in ("authorization", "cookie", "x-longlink-identity"):
-                request.headers.pop(name, None)
-                if name in headers:
-                    request.headers[name] = headers[name]
-
         # Preserve SDK startup and shutdown while giving MCP its own managed lifespan.
         runtime_lifespan = self.router.lifespan_context
 
@@ -216,12 +226,11 @@ class LongLink(RouteDecorators, FastAPI):
                 )
 
                 # Keep MCP calls inside this application with request-scoped credentials.
-                transport = httpx2.ASGITransport(app=self, raise_app_exceptions=False)
+                transport = _MCPTransport(app=self, raise_app_exceptions=False)
                 client = httpx2.AsyncClient(
                     transport=transport,
                     base_url="http://solution",
                     timeout=10.0,
-                    event_hooks={"request": [forward_credentials]},
                 )
                 await stack.enter_async_context(client)
 

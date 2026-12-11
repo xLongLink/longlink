@@ -1017,7 +1017,7 @@ async def test_solution_proxy_rejects_cross_organization_access(
     # Create a Solution owned by a separate Organization.
     owner = users[0]
     organization = await create_organization(owner)
-    solution = await create_solution(organization, image="ghcr.io/xlonglink/sample:latest")
+    solution = await create_solution(organization)
 
     # Authorization rejection must happen before any gateway connection.
     reject_gateway_access(monkeypatch)
@@ -1389,7 +1389,8 @@ async def request_scope(users: tuple[User, User, User]) -> AsyncGenerator[Simple
             user=user,
             closed=closed,
             # Keep the request-scope inputs explicit for cleanup tests.
-            kwargs={"request": request, "solution_id": solution.id, "path": "health/status", "user": user, "session": session},
+            request=request,
+            kwargs={"solution_id": solution.id, "user": user, "session": session},
         )
 
 
@@ -1456,7 +1457,8 @@ async def test_gateway_response_closes_client_when_response_close_fails(
     # Verify the response stays open until the request scope exits.
     async with AsyncExitStack() as scope:
         runtime = await scope.enter_async_context(asynccontextmanager(proxy_routes.runtime_scope)())
-        await proxy_routes.proxy_solution_request(**request_scope.kwargs, runtime=runtime)
+        proxy = proxy_routes.ProxyRequest(request_scope.request, runtime, "health/status")
+        await proxy_routes.proxy_solution_request(**request_scope.kwargs, proxy=proxy)
         assert request_scope.closed == []
         with pytest.raises(RuntimeError, match="response close failed"):
             await scope.aclose()
@@ -1491,7 +1493,8 @@ async def test_gateway_request_closes_client_when_send_is_cancelled(
 
     # Failed acquisition cleans up before the caller releases runtime resources.
     async with asynccontextmanager(proxy_routes.runtime_scope)() as runtime:
-        task = asyncio.create_task(proxy_routes.proxy_solution_request(**request_scope.kwargs, runtime=runtime))
+        proxy = proxy_routes.ProxyRequest(request_scope.request, runtime, "health/status")
+        task = asyncio.create_task(proxy_routes.proxy_solution_request(**request_scope.kwargs, proxy=proxy))
         try:
             await asyncio.wait_for(entered.wait(), timeout=1)
             task.cancel()
@@ -1553,7 +1556,8 @@ async def test_gateway_request_forwards_identity_and_defers_cleanup(
 
     # Assert the quoted decoded path, raw query, signed identity, and safe header forwarding.
     async with AsyncExitStack() as runtime:
-        await proxy_routes.proxy_solution_request(**request_scope.kwargs, runtime=runtime)
+        proxy = proxy_routes.ProxyRequest(request_scope.request, runtime, "health/status")
+        await proxy_routes.proxy_solution_request(**request_scope.kwargs, proxy=proxy)
         assert captured_request is not None
         request = captured_request
         identity_token = request.headers["x-longlink-identity"]

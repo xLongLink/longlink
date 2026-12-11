@@ -5,6 +5,14 @@ from longlink.types import Email
 Password = Annotated[str, Field(min_length=1, max_length=1024)]
 
 
+class OAuthCallback(BaseModel):
+    """Validate the provider's sign-in callback query."""
+
+    code: str | None = Field(default=None, max_length=4096)
+    state: str | None = Field(default=None, max_length=512)
+    error: str | None = Field(default=None, max_length=128)
+
+
 class TokenPayload(BaseModel):
     """Validate one unchanged authentication token."""
 

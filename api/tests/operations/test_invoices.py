@@ -414,15 +414,15 @@ async def test_issue_recovers_remote_success_after_crash_without_duplicate_charg
         assert [item["unit_amount_decimal"] for item in remote_items] == ["2500", "875", "13"]
         if pricing_version == DECIMAL_ALLOCATION_PRICING_VERSION:
             assert [item["description"] for item in remote_items] == [
-                "CPU: 2.5 vCPU × CHF 10/vCPU",
-                "RAM: 1.75 GB × CHF 5/GB",
-                "Storage: 12.5 GB × CHF 0.01/GB",
+                "CPU: 2.5 vCPU x CHF 10/vCPU",
+                "RAM: 1.75 GB x CHF 5/GB",
+                "Storage: 12.5 GB x CHF 0.01/GB",
             ]
         else:
             assert [item["description"] for item in remote_items] == [
-                "CPU: 2.5 vCPU × CHF 10/vCPU",
-                "RAM: 1.75 GiB × CHF 5/GiB",
-                "Storage: 12.5 GiB × CHF 0.01/GiB",
+                "CPU: 2.5 vCPU x CHF 10/vCPU",
+                "RAM: 1.75 GiB x CHF 5/GiB",
+                "Storage: 12.5 GiB x CHF 0.01/GiB",
             ]
         assert remote_coupons == {}
         return

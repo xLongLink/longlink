@@ -1,14 +1,32 @@
 import pytest
 import asyncio
 from uuid import UUID, uuid4
+from datetime import UTC, datetime
 from src.utils import templates
 from src.kubernetes import solutions
 from tests.conftest import kubernetes_client
 from collections.abc import AsyncIterator
 from importlib.resources import files
+from src.database.models.solutions import Revision
 
 ORGANIZATION_ID = UUID("00000000-0000-4000-8000-000000000002")
 COMPUTE_NAMESPACE = "longlink-compute-00000000000040008000000000000002"
+
+
+def release(revision_id: UUID, *, deployed: bool) -> Revision:
+    """Build a release with a known migration history.
+
+    Returns:
+        A revision for the test Solution.
+
+    """
+    return Revision(
+        id=revision_id,
+        solution_id=UUID("00000000-0000-4000-8000-000000000001"),
+        image="ghcr.io/longlink/dashboard:latest",
+        envs={},
+        deployed_at=datetime(2025, 1, 1, tzinfo=UTC) if deployed else None,
+    )
 
 
 @pytest.fixture
@@ -141,13 +159,9 @@ async def test_solution_apply_stops_after_failed_migration_job(monkeypatch: pyte
         await solutions.apply(
             kubernetes_client(),
             ORGANIZATION_ID,
-            UUID("00000000-0000-4000-8000-000000000001"),
-            "ghcr.io/longlink/dashboard:latest",
+            release(UUID(int=1), deployed=False),
             {},
-            revision_id=UUID(int=1),
             cpu_millicores=500,
-            migrate=True,
-            registry_connection_id=None,
         )
 
     # A failed migration must prevent application Service publication.
@@ -223,13 +237,9 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
         await solutions.apply(
             client,
             ORGANIZATION_ID,
-            UUID("00000000-0000-4000-8000-000000000001"),
-            "ghcr.io/longlink/dashboard:latest",
+            release(revision_id, deployed=not migrate),
             {},
-            revision_id=revision_id,
-            migrate=migrate,
             cpu_millicores=cpu_millicores,
-            registry_connection_id=None,
         )
 
     # Assert
@@ -261,15 +271,9 @@ async def test_solution_apply_reports_quota_admission_failure(monkeypatch: pytes
             await solutions.apply(
                 kubernetes_client(),
                 ORGANIZATION_ID,
-                UUID("00000000-0000-4000-8000-000000000001"),
-                "ghcr.io/longlink/dashboard:latest",
-                # Supply an empty environment so rollout control is tested independently.
+                release(UUID(int=1), deployed=True),
                 {},
-                # Keep the rendered release identity deterministic.
-                revision_id=UUID(int=1),
                 cpu_millicores=500,
-                migrate=False,
-                registry_connection_id=None,
             )
 
 
@@ -299,14 +303,9 @@ async def test_solution_apply_reports_disappeared_deployment(monkeypatch: pytest
         await solutions.apply(
             kubernetes_client(),
             ORGANIZATION_ID,
-            UUID("00000000-0000-4000-8000-000000000001"),
-            "ghcr.io/longlink/dashboard:latest",
+            release(UUID(int=1), deployed=True),
             {},
-            revision_id=UUID(int=1),
             cpu_millicores=500,
-            # Recovery of an already-migrated release must not rerun its Job.
-            migrate=False,
-            registry_connection_id=None,
         )
 
 
@@ -362,13 +361,9 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
     await solutions.apply(
         kubernetes_client(),
         ORGANIZATION_ID,
-        UUID("00000000-0000-4000-8000-000000000001"),
-        "ghcr.io/longlink/dashboard:latest",
+        release(UUID(int=1), deployed=True),
         {},
-        revision_id=UUID(int=1),
         cpu_millicores=500,
-        migrate=False,
-        registry_connection_id=None,
     )
 
     # Assert
@@ -376,12 +371,10 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
 
 
 @pytest.mark.parametrize(
-    ("phase", "component", "line", "log_kwargs", "expected"),
+    ("pod_output", "log_kwargs", "expected"),
     [
         pytest.param(
-            "Failed",
-            "migration",
-            "migration failed",
+            ("Failed", "migration", "migration failed"),
             {"tail_lines": 200},
             # Failing migration diagnostics replace unavailable application logs.
             ["Migration Pod migration-123 failed:", "migration failed"],
@@ -389,9 +382,7 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
             id="failed-migration",
         ),
         pytest.param(
-            "Running",
-            "solution",
-            "solution started",
+            ("Running", "solution", "solution started"),
             {"tail_lines": 200, "container": "solution"},
             ["solution started"],
             # Live application logs take precedence over retained migration output.
@@ -403,14 +394,13 @@ async def test_solution_logs_returns_pod_output(
     *,
     monkeypatch: pytest.MonkeyPatch,
     listed_pods: list[solutions.Pod],
-    phase: str,
-    component: str,
-    line: str,
+    pod_output: tuple[str, str, str],
     log_kwargs: dict[str, object],
     expected: list[str],
 ) -> None:
     """Return recent Pod output with the component-specific log options and context."""
     # Arrange
+    phase, component, line = pod_output
     client = kubernetes_client()
     pod = solutions.Pod(
         {"metadata": {"labels": {"longlink.io/component": component}, "name": "migration-123"}, "status": {"phase": phase}},

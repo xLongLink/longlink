@@ -116,7 +116,7 @@ async def apply_update(session: auth.Session, user: auth.CurrentUser, solution: 
             environment[name] = value
 
     # Admit the reviewed deployment and queue it in the final transaction.
-    await solutions.deploy(session, solution, user.id, metadata, environment, registry_connection_id=revision.registry_connection_id)
+    await solutions.deploy(session, solution, user.id, (metadata, revision.registry_connection_id), environment)
     await session.commit()
 
 

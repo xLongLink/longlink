@@ -105,8 +105,6 @@ select = ["ALL"]
 ignore = [
     # Intentional: no per-file copyright notices or module/package docstrings.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
-    # Async contracts are intentional.
-    "unused-async",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -126,8 +124,6 @@ ignore = [
 "longlink/cli/init.py" = ["suspicious-subprocess-import", "subprocess-without-shell-equals-true"]
 # FastAPI closes the request dependency after the response lifecycle.
 "longlink/context.py" = ["yield-in-context-manager-in-async-generator"]
-# JWT algorithm and audience names are public protocol constants.
-"longlink/identity.py" = ["hardcoded-password-string"]
 # CLI output is user-facing, not debug logging.
 "longlink/cli/**" = ["print"]
 # Runtime guards and async storage use framework extension points without public equivalents.

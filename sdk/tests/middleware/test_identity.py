@@ -223,7 +223,7 @@ def test_production_context_rejects_signed_identity_without_endpoint_permissions
     headers = identity_headers(UUID(int=1))
     payload = jwt.decode(headers["x-longlink-identity"], options={"verify_signature": False})
     del payload["access"]
-    headers["x-longlink-identity"] = jwt.encode(payload, IDENTITY_SECRET, algorithm=identity.IDENTITY_TOKEN_ALGORITHM)
+    headers["x-longlink-identity"] = jwt.encode(payload, IDENTITY_SECRET, algorithm=identity.JWT_ALGORITHM)
 
     # Act
     response = production_client.get("/views.json", headers=headers)

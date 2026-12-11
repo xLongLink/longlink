@@ -306,15 +306,7 @@ async def _provision(
     """
     await lease.check()
     if organization.status != Status.running:
-        await database_resources.apply(
-            cluster,
-            organization.id,
-            organization.database_password,
-            database_storage_class,
-            storage_bytes=organization.database_storage_bytes,
-            cpu_millicores=organization.database_cpu_millicores,
-            ram_bytes=organization.database_ram_bytes,
-        )
+        await database_resources.apply(cluster, organization, database_storage_class)
     await database_resources.wait_ready(cluster, organization.id)
     async with database_resources.connection(organization, cluster) as database:
         if organization.status != Status.running:

@@ -6,8 +6,8 @@ from longlink import permissions
 from pydantic import BaseModel, ConfigDict, BeforeValidator, ValidationError, field_validator
 from longlink.database.users import User
 
-IDENTITY_TOKEN_ALGORITHM = "HS256"
-IDENTITY_TOKEN_AUDIENCE = "longlink:identity"
+JWT_ALGORITHM = "HS256"
+JWT_AUDIENCE = "longlink:identity"
 IDENTITY_TOKEN_LIFETIME_SECONDS = 300
 
 
@@ -78,13 +78,13 @@ def create_identity_token(user: User | None, secret: str, access: permissions.Ac
             "sub": str(user.id) if user is not None else "anonymous",
             "profile": user.model_dump(mode="json", exclude={"id"}) if user is not None else None,
             "access": access.model_dump(mode="json"),
-            "aud": IDENTITY_TOKEN_AUDIENCE,
+            "aud": JWT_AUDIENCE,
             "iat": issued_at,
             "exp": issued_at + timedelta(seconds=IDENTITY_TOKEN_LIFETIME_SECONDS),
         },
         secret,
         # Fix the signing algorithm independently of caller-controlled identity data.
-        algorithm=IDENTITY_TOKEN_ALGORITHM,
+        algorithm=JWT_ALGORITHM,
     )
 
 
@@ -111,8 +111,8 @@ def identity_token_data(token: str, secret: str) -> tuple[User | None, permissio
     data = jwt.decode(
         token,
         secret,
-        audience=IDENTITY_TOKEN_AUDIENCE,
-        algorithms=[IDENTITY_TOKEN_ALGORITHM],
+        audience=JWT_AUDIENCE,
+        algorithms=[JWT_ALGORITHM],
         options={"require": ["exp", "iat", "sub", "access"]},
     )
 

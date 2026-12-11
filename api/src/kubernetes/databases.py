@@ -140,13 +140,8 @@ def _allocation(storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> tupl
 
 async def apply(
     api: "Api",
-    organization_id: UUID,
-    password: str,
+    organization: Organization,
     storage_class: str,
-    *,
-    storage_bytes: int,
-    cpu_millicores: int,
-    ram_bytes: int,
 ) -> None:
     """Create the database boundary and submit the PostgreSQL cluster.
 
@@ -155,10 +150,13 @@ async def apply(
 
     """
     # Render the isolated database boundary before accessing Kubernetes.
+    storage_bytes = organization.database_storage_bytes
+    cpu_millicores = organization.database_cpu_millicores
+    ram_bytes = organization.database_ram_bytes
     if min(storage_bytes, cpu_millicores, ram_bytes) <= 0:
         msg = "Database storage, CPU and RAM capacity must be positive"
         raise ValueError(msg)
-    database_namespace = namespace.database(organization_id)
+    database_namespace = namespace.database(organization.id)
     existing = ClusterResource("database", namespace=database_namespace, api=api)
     try:
         await existing.refresh()
@@ -177,7 +175,7 @@ async def apply(
     documents = templates.readyml_list(
         files("src").joinpath(".static", "kubernetes", "database.yml"),
         namespace=database_namespace,
-        compute_namespace=namespace.compute(organization_id),
+        compute_namespace=namespace.compute(organization.id),
         storage_class=json.dumps(storage_class),
         storage_bytes=storage_bytes,
         quota=json.dumps({"pods": "3", "persistentvolumeclaims": "2", **quota}),
@@ -197,7 +195,7 @@ async def apply(
         {
             "metadata": {"name": "database-superuser", "namespace": database_namespace},
             "type": "kubernetes.io/basic-auth",
-            "stringData": {"username": "postgres", "password": password},
+            "stringData": {"username": "postgres", "password": organization.database_password},
         },
         api=api,
     )

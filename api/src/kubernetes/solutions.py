@@ -10,6 +10,7 @@ from src.kubernetes import utils, namespace
 from collections.abc import AsyncIterator
 from importlib.resources import files
 from kr8s.asyncio.objects import Job, Pod, Secret, APIObject, Namespace, new_class
+from src.database.models.solutions import Revision
 
 SOLUTION_ID_LABEL = "longlink.io/solution-id"
 SOLUTION_CPU_REQUEST_MILLICORES = 100
@@ -171,15 +172,10 @@ async def _wait_for_rollout(deployed: APIObject) -> None:
 async def apply(
     api: "Api",
     organization_id: UUID,
-    solution_id: UUID,
-    image: str,
+    revision: Revision,
     secrets: dict[str, str],
     *,
-    revision_id: UUID,
     cpu_millicores: int,
-    migrate: bool,
-    # Private images use the Organization's retained registry connection.
-    registry_connection_id: UUID | None,
 ) -> None:
     """Deploy one Solution and wait for its rollout.
 
@@ -193,12 +189,15 @@ async def apply(
         msg = "Application CPU limit cannot be lower than its request"
         raise ValueError(msg)
     compute_namespace = namespace.compute(organization_id)
-    migration_id = f"migration-{revision_id}"
-    secret_id = f"revision-{revision_id}"
+    solution_id = revision.solution_id
+    registry_connection_id = revision.registry_connection_id
+    migrate = revision.deployed_at is None
+    migration_id = f"migration-{revision.id}"
+    secret_id = f"revision-{revision.id}"
     migration, service = templates.readyml_list(
         files("src").joinpath(".static", "kubernetes", "solution.yml"),
         solution_id=str(solution_id),
-        image=json.dumps(image),
+        image=json.dumps(revision.image),
         cpu_millicores=cpu_millicores,
         namespace=compute_namespace,
         migration_id=migration_id,

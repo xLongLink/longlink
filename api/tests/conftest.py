@@ -177,16 +177,7 @@ def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
             """
             yield 15432
 
-    async def apply(
-        client: object,
-        organization: UUID,
-        password: str,
-        storage_class: str,
-        *,
-        storage_bytes: int,
-        cpu_millicores: int,
-        ram_bytes: int,
-    ) -> None:
+    async def apply(client: object, organization: database_resources.Organization, storage_class: str) -> None:
         """Accept Organization cluster provisioning."""
 
     async def resize(client: object, organization: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:

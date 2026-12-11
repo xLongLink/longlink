@@ -73,17 +73,20 @@ DAZ8GBXE/KalEMYFcNehu7+yzZKhRANCAAStW+hqpLP7ZkYNAy6bMq3CJ1nwVX/R
     context.load_cert_chain(certificate_path, key_path)
     received: list[str] = []
 
-    async def report(request: web.Request) -> web.Response:
+    async def report(request: web.Request) -> web.StreamResponse:
         """Return an object only after the client completes its TLS handshake.
 
         Returns
         -------
-        web.Response
+        web.StreamResponse
             Stored report bytes.
 
         """
         received.append(request.path)
-        return web.Response(body=b"stored report")
+        response = web.StreamResponse()
+        await response.prepare(request)
+        await response.write(b"stored report")
+        return response
 
     application = web.Application()
     application.router.add_get("/{path:.*}", report)

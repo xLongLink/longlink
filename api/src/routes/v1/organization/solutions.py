@@ -14,15 +14,6 @@ async def create_solution(session: auth.Session, payload: SolutionCreate, member
     await session.commit()
 
     # Resolve immutable image metadata before creating durable Solution state.
-    metadata, connection_id = await registries.inspect(membership.organization_id, payload.image)
-
-    await solutions.create(
-        session,
-        membership.organization_id,
-        payload,
-        metadata=metadata,
-        user_id=membership.user_id,
-        # Retain the credential that successfully resolved this image.
-        registry_connection_id=connection_id,
-    )
+    inspected = await registries.inspect(membership.organization_id, payload.image)
+    await solutions.create(session, membership.organization_id, payload, inspected, user_id=membership.user_id)
     await session.commit()

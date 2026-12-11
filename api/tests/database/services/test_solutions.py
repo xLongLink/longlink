@@ -46,7 +46,7 @@ async def test_create_grants_write_access_only_to_organization_administrators(
 
     # Act
     async with session_scope() as session:
-        solution = await solutions.create(session, organization.id, payload, metadata=metadata, user_id=administrator.id)
+        solution = await solutions.create(session, organization.id, payload, (metadata, None), user_id=administrator.id)
         await session.commit()
 
     # Assert
@@ -77,7 +77,7 @@ async def test_create_rejects_tombstoned_organization(users: tuple[User, User, U
                 session,
                 organization.id,
                 payload,
-                metadata=metadata,
+                (metadata, None),
                 # The authenticated owner supplies audit attribution.
                 user_id=owner.id,
             )
@@ -101,7 +101,7 @@ async def test_create_rejects_missing_organization() -> None:
                 session,
                 uuid4(),
                 payload,
-                metadata=metadata,
+                (metadata, None),
                 # An unrelated identity must not gain creation access.
                 user_id=uuid4(),
             )
@@ -135,14 +135,14 @@ async def test_create_refreshes_cached_maintainer_access_before_authorizing(user
                 session,
                 organization.id,
                 payload,
-                metadata=metadata,
+                (metadata, None),
                 # Maintenance access cannot bypass Organization creation policy.
                 user_id=maintainer.id,
             )
 
         # An authorized creator can proceed after the rejected command.
         payload = SolutionCreate(name="Owner dashboard", image=metadata.image)
-        solution = await solutions.create(session, organization.id, payload, metadata=metadata, user_id=owner.id)
+        solution = await solutions.create(session, organization.id, payload, (metadata, None), user_id=owner.id)
         await session.commit()
 
     assert solution.organization_id == organization.id

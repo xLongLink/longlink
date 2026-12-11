@@ -237,7 +237,7 @@ async def test_attachment_closes_after_send_failure(stored_file: tuple[LongLink,
     app, _content, handles = stored_file
     failure = RuntimeError("transport failed")
 
-    async def send(message: Message) -> None:
+    def send(message: Message) -> None:
         """Fail while the real file is open and the response is incomplete."""
         if message["type"] == "http.response.body":
             assert message["body"]
@@ -248,7 +248,7 @@ async def test_attachment_closes_after_send_failure(stored_file: tuple[LongLink,
     # Act
     async with app.router.lifespan_context(app):
         with pytest.raises(RuntimeError) as error:
-            await app(scope, receive, send)
+            await app(scope, receive, AsyncMock(side_effect=send))
 
     # Assert
     assert error.value is failure
