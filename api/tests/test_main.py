@@ -1,6 +1,7 @@
 import main
 import runpy
 import pytest
+from http import HTTPStatus
 from uuid import uuid4
 from httpx2 import AsyncClient
 from pathlib import Path
@@ -9,6 +10,7 @@ from sqlmodel import col, select
 from factories import add_member, create_compute, create_solution, fetch_operations, create_organization, assert_no_new_operations
 from src.utils import images
 from sqlalchemy import func
+from unittest.mock import AsyncMock
 from tests.conftest import UNTRUSTED_ORIGINS, assert_origin_rejected, untrusted_origin_headers
 from collections.abc import Callable, Awaitable
 from src.models.roles import OrganizationRoles
@@ -49,7 +51,7 @@ async def test_authenticated_solution_update_rejects_untrusted_origin_before_ins
     response = await clients[0].post(f"/api/v1/solutions/{solution.id}/update", json={}, headers={"origin": "https://attacker.example"})
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Origin required"}
     async with session_scope() as session:
         persisted = await session.get(Solution, solution.id)
@@ -74,7 +76,7 @@ async def test_authenticated_deletion_rejects_untrusted_origin_without_mutation(
     response = await clients[0].delete(f"/api/v1/{resource_kind}s/{resource.id}", headers={"origin": "https://attacker.example"})
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Origin required"}
     async with session_scope() as session:
         persisted = await session.get(type(resource), resource.id)
@@ -86,7 +88,7 @@ async def test_authenticated_deletion_rejects_untrusted_origin_without_mutation(
 async def test_authenticated_invitation_creation_rejects_untrusted_origin_before_persistence(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
 ) -> None:
     """Reject cross-origin invitations before persistence or mail delivery."""
     # Arrange
@@ -100,11 +102,11 @@ async def test_authenticated_invitation_creation_rejects_untrusted_origin_before
     )
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Origin required"}
     async with session_scope() as session:
         assert await session.scalar(select(OrganizationInvitation)) is None
-    assert captured_mail == []
+    captured_mail.assert_not_awaited()
 
 
 async def test_authenticated_member_role_update_rejects_untrusted_origin_without_mutation(
@@ -128,7 +130,7 @@ async def test_authenticated_member_role_update_rejects_untrusted_origin_without
     )
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Origin required"}
     async with session_scope() as session:
         unchanged = await session.get(UserOrganization, (users[1].id, organization.id))
@@ -273,7 +275,7 @@ def test_static_web_bundle_serves_root() -> None:
     """Serve the built API web bundle at the root path."""
     response = TestClient(main.app).get("/")
 
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert "text/html" in response.headers["content-type"]
 
 
@@ -325,12 +327,12 @@ async def test_public_browser_route_checks_ownership_and_current_publication(cli
     for suffix in ("", "/", "/nested/view"):
         for method in ("GET", "HEAD"):
             response = await client.request(method, f"{path}{suffix}")
-            assert response.status_code == 200
+            assert response.status_code == HTTPStatus.OK
             assert response.headers["content-type"].startswith("text/html")
             assert response.headers["cache-control"] == "no-store"
     for missing in (f"/{uuid4()}/{solution.id}", f"/{organization.id}/{uuid4()}", "/organization/solution"):
         response = await client.get(missing)
-        assert response.status_code == 404
+        assert response.status_code == HTTPStatus.NOT_FOUND
 
     # Act and assert unpublishing revokes an existing deep link immediately.
     async with session_scope() as session:
@@ -339,7 +341,7 @@ async def test_public_browser_route_checks_ownership_and_current_publication(cli
         persisted.public = False
         await session.commit()
     response = await client.get(f"{path}/nested/view")
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.headers["x-robots-tag"] == "noindex"
 
     # Act and assert a public tombstoned Solution cannot regain browser access.
@@ -350,7 +352,7 @@ async def test_public_browser_route_checks_ownership_and_current_publication(cli
         persisted.deleted_at = datetime.now(UTC)
         await session.commit()
     response = await client.get(path)
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
 
     # Act and assert tombstoning the Organization also revokes a published Solution.
     async with session_scope() as session:
@@ -362,7 +364,7 @@ async def test_public_browser_route_checks_ownership_and_current_publication(cli
         owner.deleted_at = datetime.now(UTC)
         await session.commit()
     response = await client.get(path)
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
 
 
 def test_main_skips_static_routes_when_web_bundle_is_absent(monkeypatch: pytest.MonkeyPatch) -> None:

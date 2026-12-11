@@ -1,6 +1,7 @@
 import httpx2
 import pytest
 import secrets
+from http import HTTPStatus
 from uuid import uuid4
 from types import SimpleNamespace
 from typing import Self
@@ -216,7 +217,7 @@ async def test_storage_registration_checks_remote_tunnel(
     target = storage.Storage(storage_compute, storage_cluster)  # type: ignore[arg-type]
 
     # Storage verification accepts only a successful readiness response.
-    if status == 200:
+    if status == HTTPStatus.OK:
         await target.verify()
     else:
         with pytest.raises(httpx2.HTTPStatusError):

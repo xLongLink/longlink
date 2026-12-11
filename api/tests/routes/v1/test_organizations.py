@@ -1,6 +1,7 @@
 import pytest
 import aiosmtplib
 import pytest_asyncio
+from http import HTTPStatus
 from kr8s import NotFoundError
 from main import app
 from uuid import UUID, uuid4
@@ -49,7 +50,7 @@ async def test_create_organization_persists_desired_state_and_queues_creation(
     response = await clients[0].post("/api/v1/organizations", json={"name": "acme"})
 
     # Assert
-    assert response.status_code == 202
+    assert response.status_code == HTTPStatus.ACCEPTED
     payload = response.json()
     assert payload["name"] == "acme"
     async with session_scope() as session:
@@ -132,7 +133,7 @@ async def test_create_organization_rolls_back_after_queue_insert_failure(
         event.remove(Operation, "after_insert", fail_insert)
 
     # Assert
-    assert response.status_code == 500
+    assert response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR
     assert response.json() == {"detail": "An unexpected error occurred. Please try again later."}
     assert len(inserted_targets) == 1
     async with session_scope() as session:
@@ -175,8 +176,8 @@ async def test_usage_edit_revalidates_ownership_and_payment_authorization(
     unpaid = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=capacity)
 
     # Assert
-    assert denied.status_code == 403
-    assert unpaid.status_code == 402
+    assert denied.status_code == HTTPStatus.FORBIDDEN
+    assert unpaid.status_code == HTTPStatus.PAYMENT_REQUIRED
     unchanged = await clients[0].get(f"/api/v1/organizations/{organization.id}/usage")
     assert unchanged.json()["compute_cpu_millicores"] == capacity["compute_cpu_millicores"] - 1000
 
@@ -186,7 +187,7 @@ async def test_usage_edit_revalidates_ownership_and_payment_authorization(
     capacity["database_cpu_millicores"] += 250
     monkeypatch.setattr(databases, "provisioned_storage_bytes", AsyncMock(return_value=capacity["database_storage_bytes"]))
     split = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=capacity)
-    assert split.status_code == 402
+    assert split.status_code == HTTPStatus.PAYMENT_REQUIRED
 
 
 async def test_usage_counts_only_active_solutions_in_the_organization(
@@ -210,7 +211,7 @@ async def test_usage_counts_only_active_solutions_in_the_organization(
     response = await clients[0].get(f"/api/v1/organizations/{organization.id}/usage")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert "users" not in response.json()
     assert response.json()["solutions"] == 1
 
@@ -258,7 +259,7 @@ async def test_usage_edit_requires_payment_for_each_pool_increase(
     response = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=capacity)
 
     # Assert
-    assert response.status_code == 402
+    assert response.status_code == HTTPStatus.PAYMENT_REQUIRED
     assert await fetch_operations() == []
 
 
@@ -300,7 +301,7 @@ async def test_usage_edit_accepts_database_pools_larger_than_compute_and_files(
     response = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=capacity)
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     [operation] = await fetch_operations()
     assert operation.allocation == capacity
     assert response.json()["storage_bytes"] == organization.storage_bytes
@@ -348,8 +349,8 @@ async def test_usage_edit_rejects_desired_and_provisioned_database_shrinking(
     provisioned_response = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=same_disk)
 
     # Assert
-    assert desired_response.status_code == 409
-    assert provisioned_response.status_code == 409
+    assert desired_response.status_code == HTTPStatus.CONFLICT
+    assert provisioned_response.status_code == HTTPStatus.CONFLICT
     assert "provisioned" in provisioned_response.json()["detail"]
     provisioned.assert_awaited_once()
 
@@ -361,7 +362,7 @@ async def test_usage_edit_rejects_desired_and_provisioned_database_shrinking(
         await session.commit()
     provisioned.return_value = smaller["database_storage_bytes"]
     restored = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=smaller)
-    assert restored.status_code == 409
+    assert restored.status_code == HTTPStatus.CONFLICT
 
 
 @pytest.mark.parametrize("previously_provisioned", [False, True])
@@ -409,12 +410,12 @@ async def test_usage_edit_preserves_current_files_on_downsize(
     pending = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=capacity)
 
     # Assert
-    assert unavailable.status_code == 503
+    assert unavailable.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     assert unavailable.json() == {"detail": "Storage resources unavailable"}
-    assert rejected.status_code == 409
-    assert accepted.status_code == 200
+    assert rejected.status_code == HTTPStatus.CONFLICT
+    assert accepted.status_code == HTTPStatus.OK
     assert accepted.json()["status"] == "creating"
-    assert pending.status_code == 409
+    assert pending.status_code == HTTPStatus.CONFLICT
     assert accepted.json()["storage_bytes"] == capacity["storage_bytes"] * 2
     async with session_scope() as session:
         persisted = await session.get(Organization, organization.id)
@@ -428,18 +429,18 @@ async def test_usage_edit_preserves_current_files_on_downsize(
     # Provider outages must not be mistaken for an absent initial database.
     provisioned.side_effect = TimeoutError()
     unavailable = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=capacity)
-    assert unavailable.status_code == 503
+    assert unavailable.status_code == HTTPStatus.SERVICE_UNAVAILABLE
 
     # Only failed initial provisioning may retry without an existing Cluster.
     provisioned.side_effect = NotFoundError("Database Cluster not found")
     retried = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=capacity)
-    assert retried.status_code == (503 if previously_provisioned else 200)
+    assert retried.status_code == (HTTPStatus.SERVICE_UNAVAILABLE if previously_provisioned else HTTPStatus.OK)
     if previously_provisioned:
         provisioned.side_effect = None
         retried = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=capacity)
 
     # Failed reconciliation remains explicitly retryable with the same desired allocation.
-    assert retried.status_code == 200
+    assert retried.status_code == HTTPStatus.OK
     assert retried.json()["status"] == "creating"
 
 
@@ -483,7 +484,7 @@ async def test_usage_edit_validates_pool_minimums(
     response = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json={**capacity, **changes})
 
     # Assert
-    assert response.status_code == 422
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     unchanged = await clients[0].get(f"/api/v1/organizations/{organization.id}/usage")
     assert all(unchanged.json()[name] == value for name, value in capacity.items())
 
@@ -518,7 +519,7 @@ async def test_usage_edit_accepts_minimum_workload_capacity_and_positive_file_sh
     response = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=capacity)
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json()["compute_cpu_millicores"] == organization.compute_cpu_millicores
     async with session_scope() as session:
         persisted = await session.get(Organization, organization.id)
@@ -566,7 +567,7 @@ async def test_usage_edit_can_update_desired_capacity_before_month_end_snapshot(
     response = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=capacity)
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json()["status"] == "creating"
     async with session_scope() as session:
         persisted = await session.get(Organization, organization.id)
@@ -590,11 +591,11 @@ async def test_create_organization_enforces_the_per_user_beta_limit(
     allowed_response = await clients[1].post("/api/v1/organizations", json={"name": "umbrella"})
 
     # Assert
-    assert blocked_response.status_code == 409
+    assert blocked_response.status_code == HTTPStatus.CONFLICT
     assert blocked_response.json() == {
         "detail": "Organization limit reached during the beta. Contact LongLink to request additional organizations.",
     }
-    assert allowed_response.status_code == 202
+    assert allowed_response.status_code == HTTPStatus.ACCEPTED
     assert allowed_response.json()["name"] == "umbrella"
     async with session_scope() as session:
         owner_organization_count = await session.scalar(
@@ -622,7 +623,7 @@ async def test_create_organization_rejects_when_compute_registry_is_unavailable(
     response = await clients[0].post("/api/v1/organizations", json={"name": "acme"})
 
     # Assert
-    assert response.status_code == 503
+    assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     assert response.json() == {"detail": "No ready compute registry available"}
     async with session_scope() as session:
         assert await session.scalar(select(Organization)) is None
@@ -641,7 +642,7 @@ async def test_get_organization_by_id_returns_owner_membership(
     response = await clients[0].get(f"/api/v1/organizations/{organization.id}")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.headers["cache-control"] == "no-store"
     assert response.json() == {"organization": {"id": str(organization.id), "name": "acme", "status": "creating"}, "role": "owner"}
 
@@ -679,11 +680,11 @@ async def test_organization_visit_wakes_only_after_authorization_and_passive_rea
     members = await clients[0].get(f"/api/v1/organizations/{organization.id}/members")
 
     # Assert
-    assert denied.status_code == 404
-    assert usage.status_code == 200
+    assert denied.status_code == HTTPStatus.NOT_FOUND
+    assert usage.status_code == HTTPStatus.OK
     assert usage.json()["database_state"] == "sleeping"
-    assert measurement.status_code == 503
-    assert members.status_code == 200
+    assert measurement.status_code == HTTPStatus.SERVICE_UNAVAILABLE
+    assert members.status_code == HTTPStatus.OK
     assert wakes == []
     async with session_scope() as session:
         current = await session.get(Organization, organization.id)
@@ -695,7 +696,7 @@ async def test_organization_visit_wakes_only_after_authorization_and_passive_rea
     visit = await clients[0].get(f"/api/v1/organizations/{organization.id}")
 
     # Assert
-    assert visit.status_code == 200
+    assert visit.status_code == HTTPStatus.OK
     assert visit.json()["organization"]["id"] == str(organization.id)
     assert wakes == [organization.id]
     async with session_scope() as session:
@@ -717,7 +718,7 @@ async def test_get_organization_by_id_hides_cross_tenant_organization(
     response = await clients[1].get(f"/api/v1/organizations/{organization.id}")
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.json() == {"detail": "Organization not found"}
 
 
@@ -729,13 +730,13 @@ async def test_get_organization_by_id_hides_deleted_organization(
     # Arrange
     organization = await create_organization(users[0])
     deletion = await clients[0].delete(f"/api/v1/organizations/{organization.id}")
-    assert deletion.status_code == 202
+    assert deletion.status_code == HTTPStatus.ACCEPTED
 
     # Act
     response = await clients[0].get(f"/api/v1/organizations/{organization.id}")
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.json() == {"detail": "Organization not found"}
 
 
@@ -754,7 +755,7 @@ async def test_get_organization_members_returns_access_roles(
     response = await client.get(f"/api/v1/organizations/{organization.id}/members")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.headers["cache-control"] == "no-store"
 
     payload = response.json()
@@ -781,7 +782,7 @@ async def test_get_organization_solutions_omits_deleted_solutions(
     response = await clients[0].get(f"/api/v1/organizations/{organization.id}/solutions")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.headers["cache-control"] == "no-store"
     assert [item["id"] for item in response.json()] == [str(active.id)]
 
@@ -799,7 +800,7 @@ async def test_get_organization_solutions_rejects_another_organization_owner(
     response = await clients[1].get(f"/api/v1/organizations/{target.id}/solutions")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Access required"}
 
 
@@ -813,7 +814,7 @@ async def test_create_organization_rejects_invalid_name_without_persisting_state
     response = await clients[0].post("/api/v1/organizations", json={"name": name})
 
     # Assert
-    assert response.status_code == 422
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     async with session_scope() as session:
         assert await session.scalar(select(Organization)) is None
     assert await fetch_operations() == []
@@ -836,9 +837,9 @@ async def test_delete_organization_soft_deletes_and_returns_reconciliation_opera
     retry_response = await clients[2].delete(f"/api/v1/organizations/{organization.id}")
 
     # Assert
-    assert response.status_code == 202
+    assert response.status_code == HTTPStatus.ACCEPTED
     payload = response.json()
-    assert retry_response.status_code == 202
+    assert retry_response.status_code == HTTPStatus.ACCEPTED
     assert retry_response.json()["id"] == payload["id"]
     assert payload["id"] == str(organization.id)
     recorded_operations = await fetch_operations()
@@ -867,8 +868,8 @@ async def test_delete_organization_rejects_tombstone_retry_from_another_user(
     retry_response = await clients[1].delete(f"/api/v1/organizations/{organization.id}")
 
     # Assert
-    assert first_response.status_code == 202
-    assert retry_response.status_code == 403
+    assert first_response.status_code == HTTPStatus.ACCEPTED
+    assert retry_response.status_code == HTTPStatus.FORBIDDEN
     assert retry_response.json() == {"detail": "Access required"}
 
 
@@ -890,13 +891,13 @@ async def test_delete_organization_requires_owner_or_platform_admin(
     non_owner_response = await clients[1].delete(f"/api/v1/organizations/{owned_organization.id}")
 
     # Assert
-    assert non_owner_response.status_code == 403
+    assert non_owner_response.status_code == HTTPStatus.FORBIDDEN
     assert non_owner_response.json() == {"detail": "Permission required"}
     await assert_no_new_operations(previous_operations)
 
     # Verify a platform administrator can delete without Organization membership.
     platform_admin_response = await clients[0].delete(f"/api/v1/organizations/{admin_owned_organization.id}")
-    assert platform_admin_response.status_code == 202
+    assert platform_admin_response.status_code == HTTPStatus.ACCEPTED
     async with session_scope() as session:
         protected_organization = await session.get(Organization, owned_organization.id)
         deleted_organization = await session.get(Organization, admin_owned_organization.id)
@@ -923,7 +924,7 @@ async def test_other_organization_user_cannot_delete_solution(
     delete_response = await client.delete(f"/api/v1/solutions/{target_solution.id}")
 
     # Verify the denied request leaves the target solution and operation queue unchanged.
-    assert delete_response.status_code == 403
+    assert delete_response.status_code == HTTPStatus.FORBIDDEN
     assert delete_response.json() == {"detail": "Access required"}
     async with session_scope() as session:
         persisted = await session.get(Solution, target_solution.id)
@@ -990,7 +991,7 @@ async def test_organization_storage_usage_returns_usage_or_unavailable(
 
     # Assert
     assert response.status_code == expected_status
-    if expected_status == 200:
+    if expected_status == HTTPStatus.OK:
         expected_payload = {"space_used": expected_usage, "quota_bytes": organization.storage_bytes}
     else:
         expected_payload = {"detail": "Storage resources unavailable"}
@@ -1029,7 +1030,7 @@ async def test_organization_storage_endpoint_allows_members(
     response = await client.get(f"/api/v1/organizations/{organization.id}/storage")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"space_used": 0, "quota_bytes": organization.storage_bytes}
 
 
@@ -1058,7 +1059,7 @@ async def test_organization_storage_endpoint_rejects_non_members(
     response = await clients[1].get(f"/api/v1/organizations/{organization.id}/storage")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Access required"}
 
 
@@ -1127,10 +1128,10 @@ async def test_organization_database_usage_measures_after_commit_and_releases_tu
 
     # Assert
     if isinstance(usage, Exception):
-        assert response.status_code == 503
+        assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
         assert response.json() == {"detail": "Database usage unavailable"}
     else:
-        assert response.status_code == 200
+        assert response.status_code == HTTPStatus.OK
         assert response.json() == {"space_used": 4096, "quota_bytes": 1_000_000_001}
     assert released == [organization.id]
     assert await fetch_operations() == []
@@ -1162,9 +1163,9 @@ async def test_organization_database_usage_rejects_nonmembers_and_unavailable_st
     unavailable = await clients[0].get(f"/api/v1/organizations/{organization.id}/database")
 
     # Assert
-    assert denied.status_code == 403
+    assert denied.status_code == HTTPStatus.FORBIDDEN
     assert denied.json() == {"detail": "Access required"}
-    assert unavailable.status_code == 503
+    assert unavailable.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     assert unavailable.json() == {"detail": "Database usage unavailable"}
     assert await fetch_operations() == []
 
@@ -1197,8 +1198,8 @@ async def test_get_organization_invitations_restricts_visibility(
     regular_member_response = await clients[2].get(f"/api/v1/organizations/{organization.id}/invitations")
 
     # Assert
-    assert response.status_code == 200
-    assert regular_member_response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
+    assert regular_member_response.status_code == HTTPStatus.OK
     assert len(response.json()) == 1
     invitation_payload = response.json()[0]
     assert invitation_payload["id"] == str(invitation.id)
@@ -1222,7 +1223,7 @@ async def test_list_organizations_returns_stable_page_and_active_total(
     response = await client.get("/api/v1/organizations?page=2&page_size=1")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"items": [{"id": str(organization.id), "name": "acme", "status": "creating"}], "total": 2}
 
 
@@ -1232,7 +1233,7 @@ async def test_delete_organization_returns_not_found_for_unknown_identifier(clie
     response = await clients[0].delete(f"/api/v1/organizations/{uuid4()}")
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.json() == {"detail": "Organization not found"}
 
 
@@ -1250,7 +1251,7 @@ async def test_get_organization_members_returns_403_for_non_member(
     response = await client.get(f"/api/v1/organizations/{organization.id}/members")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Access required"}
 
 
@@ -1261,7 +1262,7 @@ async def test_get_organization_members_returns_403_for_non_member(
 async def test_organization_member_creates_organization_invitation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
     client_index: int,
     caller_role: OrganizationRoles | None,
 ) -> None:
@@ -1282,14 +1283,16 @@ async def test_organization_member_creates_organization_invitation(
     )
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     assert response.content == b""
     async with session_scope() as session:
         invitations_list = await invitations.fetch(session, organization.id)
     assert [(item.email, item.role) for item in invitations_list] == [(invitee.email, OrganizationRoles.write)]
-    assert captured_mail[0][0] == invitee.email
-    assert f"http://localhost:5173/login?{urlencode({'email': invitee.email})}" in captured_mail[0][2]
-    assert captured_mail[0][3] is not None
+    captured_mail.assert_awaited_once()
+    message = captured_mail.await_args_list[0].args
+    assert message[0] == invitee.email
+    assert f"http://localhost:5173/login?{urlencode({'email': invitee.email})}" in message[2]
+    assert message[3] is not None
 
 
 async def test_organization_invitation_reports_email_delivery_failure_and_keeps_invitation(
@@ -1318,7 +1321,7 @@ async def test_organization_invitation_reports_email_delivery_failure_and_keeps_
     response = await clients[0].post(f"/api/v1/organizations/{organization.id}/invitations", json={"email": invitee.email, "role": "write"})
 
     # Assert
-    assert response.status_code == 503
+    assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     assert response.json() == {
         "detail": "The invitation was saved, but its email could not be sent. Invite the same address again to resend it.",
     }
@@ -1331,7 +1334,7 @@ async def test_organization_invitation_reports_email_delivery_failure_and_keeps_
 async def test_organization_invitation_rejects_invalid_payload_without_side_effects(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
     payload: dict[str, str],
 ) -> None:
     """Reject malformed invitation fields before persisting or delivering an invitation."""
@@ -1342,17 +1345,17 @@ async def test_organization_invitation_rejects_invalid_payload_without_side_effe
     response = await clients[0].post(f"/api/v1/organizations/{organization.id}/invitations", json=payload)
 
     # Assert
-    assert response.status_code == 422
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     assert response.json() == {"detail": "Invalid request. Please check your input and try again."}
     async with session_scope() as session:
         assert await invitations.fetch(session, organization.id) == []
-    assert captured_mail == []
+    captured_mail.assert_not_awaited()
 
 
 async def test_reinviting_email_replaces_pending_organization_role(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
 ) -> None:
     """Keep one invitation while replacing its role on re-invitation."""
     # Arrange
@@ -1364,7 +1367,7 @@ async def test_reinviting_email_replaces_pending_organization_role(
         f"/api/v1/organizations/{organization.id}/invitations",
         json={"email": invitee.email.upper(), "role": "read"},
     )
-    assert first_response.status_code == 204
+    assert first_response.status_code == HTTPStatus.NO_CONTENT
 
     # Backdate the persisted grant before renewing it through the same endpoint.
     async with session_scope() as session:
@@ -1388,16 +1391,16 @@ async def test_reinviting_email_replaces_pending_organization_role(
         invitations_list = await invitations.fetch(session, organization.id)
 
     # Assert
-    assert second_response.status_code == 204
+    assert second_response.status_code == HTTPStatus.NO_CONTENT
     assert [(item.id, item.email, item.role) for item in invitations_list] == [(invitation_id, invitee.email, OrganizationRoles.write)]
     assert invitations_list[0].created_at > original_created_at
-    assert [item[0] for item in captured_mail] == [invitee.email, invitee.email]
+    assert [delivery.args[0] for delivery in captured_mail.await_args_list] == [invitee.email, invitee.email]
 
 
 async def test_organization_maintainer_cannot_replace_pending_owner_invitation(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
 ) -> None:
     """Reject replacing an existing grant above the caller's role with an allowed role."""
     # Arrange
@@ -1417,9 +1420,9 @@ async def test_organization_maintainer_cannot_replace_pending_owner_invitation(
     response = await clients[1].post(f"/api/v1/organizations/{organization.id}/invitations", json={"email": invitee.email, "role": "write"})
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Invitation role permissions required"}
-    assert captured_mail == []
+    captured_mail.assert_not_awaited()
     async with session_scope() as session:
         invitations_list = await invitations.fetch(session, organization.id)
         assert [(item.id, item.email, item.role, item.created_at) for item in invitations_list] == [
@@ -1444,7 +1447,7 @@ async def test_organization_owner_revokes_pending_invitation(
     response = await clients[0].delete(f"/api/v1/organizations/{organization.id}/invitations/{invitation.id}")
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         assert await session.get(OrganizationInvitation, invitation.id) is None
 
@@ -1467,7 +1470,7 @@ async def test_organization_maintainer_cannot_revoke_invitation_above_their_role
     response = await clients[1].delete(f"/api/v1/organizations/{organization.id}/invitations/{invitation.id}")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Invitation role permissions required"}
     async with session_scope() as session:
         assert await session.get(OrganizationInvitation, invitation.id) is not None
@@ -1491,7 +1494,7 @@ async def test_organization_member_cannot_revoke_another_organizations_invitatio
     response = await clients[0].delete(f"/api/v1/organizations/{first_organization.id}/invitations/{invitation.id}")
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.json() == {"detail": "Invitation not found"}
     async with session_scope() as session:
         persisted = await session.get(OrganizationInvitation, invitation.id)
@@ -1504,7 +1507,7 @@ async def test_organization_member_cannot_revoke_another_organizations_invitatio
 async def test_create_organization_invitation_rejects_active_member(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
 ) -> None:
     """Reject invitations for users who already have active organization access."""
     # Arrange
@@ -1518,17 +1521,17 @@ async def test_create_organization_invitation_rejects_active_member(
     response = await clients[0].post(f"/api/v1/organizations/{organization.id}/invitations", json={"email": member.email, "role": "read"})
 
     # Assert
-    assert response.status_code == 409
+    assert response.status_code == HTTPStatus.CONFLICT
     assert response.json() == {"detail": "User is already a member"}
     async with session_scope() as session:
         assert await invitations.fetch(session, organization.id) == []
-    assert captured_mail == []
+    captured_mail.assert_not_awaited()
 
 
 async def test_create_organization_invitation_rejects_role_above_caller(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
 ) -> None:
     """Reject invitations that grant more access than the caller has."""
     # Arrange
@@ -1543,11 +1546,11 @@ async def test_create_organization_invitation_rejects_role_above_caller(
     response = await client.post(f"/api/v1/organizations/{organization.id}/invitations", json={"email": invitee.email, "role": "admin"})
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Invitation role permissions required"}
     async with session_scope() as session:
         assert await invitations.fetch(session, organization.id) == []
-    assert captured_mail == []
+    captured_mail.assert_not_awaited()
 
 
 async def test_update_organization_member_changes_role(
@@ -1571,7 +1574,7 @@ async def test_update_organization_member_changes_role(
     response = await client.patch(f"/api/v1/organizations/{organization.id}/members/{member.id}", json={"role": "admin"})
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         updated_members = await organizations.members(session, organization.id)
         persisted = await session.get(Organization, organization.id)
@@ -1605,7 +1608,7 @@ async def test_update_organization_member_keeps_unchanged_role_without_persisten
     response = await clients[0].patch(f"/api/v1/organizations/{organization.id}/members/{member.id}", json={"role": "write"})
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         unchanged = next(item for item in await organizations.members(session, organization.id) if item.user_id == member.id)
         persisted = await session.get(Organization, organization.id)
@@ -1627,7 +1630,7 @@ async def test_update_organization_member_returns_not_found_for_non_member(
     response = await clients[0].patch(f"/api/v1/organizations/{organization.id}/members/{users[2].id}", json={"role": "admin"})
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.json() == {"detail": "Organization member not found"}
     async with session_scope() as session:
         assert [membership.user_id for membership in await organizations.members(session, organization.id)] == [users[0].id]
@@ -1649,7 +1652,7 @@ async def test_update_organization_member_cannot_change_another_organizations_me
     response = await clients[0].patch(f"/api/v1/organizations/{requested_organization.id}/members/{users[2].id}", json={"role": "admin"})
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.json() == {"detail": "Organization member not found"}
     async with session_scope() as session:
         other_members = await organizations.members(session, other_organization.id)
@@ -1669,7 +1672,7 @@ async def test_update_organization_member_rejects_demoting_last_owner(
     response = await clients[0].patch(f"/api/v1/organizations/{organization.id}/members/{owner.id}", json={"role": "admin"})
 
     # Assert
-    assert response.status_code == 409
+    assert response.status_code == HTTPStatus.CONFLICT
     assert response.json() == {"detail": "Organization must have at least one owner"}
     async with session_scope() as session:
         membership = next(item for item in await organizations.members(session, organization.id) if item.user_id == owner.id)
@@ -1691,7 +1694,7 @@ async def test_update_organization_member_allows_demoting_owner_when_another_rem
     response = await clients[0].patch(f"/api/v1/organizations/{organization.id}/members/{users[0].id}", json={"role": "admin"})
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         memberships = await organizations.members(session, organization.id)
     assert {member.user_id: member.role for member in memberships} == {
@@ -1718,7 +1721,7 @@ async def test_update_organization_member_rejects_owner_escalation_from_admin(
     response = await client.patch(f"/api/v1/organizations/{organization.id}/members/{member.id}", json={"role": "owner"})
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Owner management permissions required"}
     async with session_scope() as session:
         membership = next(item for item in await organizations.members(session, organization.id) if item.user_id == member.id)
@@ -1755,7 +1758,7 @@ async def test_update_organization_member_returns_403_for_regular_member(
     response = await client.patch(f"/api/v1/organizations/{organization.id}/members/{target_member.id}", json={"role": "admin"})
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Permission required"}
     async with session_scope() as session:
         unchanged = next(item for item in await organizations.members(session, organization.id) if item.user_id == target_member.id)
@@ -1778,7 +1781,7 @@ async def test_update_organization_member_returns_403_for_regular_member(
 async def test_create_organization_invitation_returns_403_without_maintainer_access(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
     caller_role: OrganizationRoles | None,
     expected_detail: str,
 ) -> None:
@@ -1795,11 +1798,11 @@ async def test_create_organization_invitation_returns_403_without_maintainer_acc
     response = await clients[1].post(f"/api/v1/organizations/{organization.id}/invitations", json={"email": invitee.email, "role": "write"})
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": expected_detail}
     async with session_scope() as session:
         assert await invitations.fetch(session, organization.id) == []
-    assert captured_mail == []
+    captured_mail.assert_not_awaited()
 
 
 async def test_get_organization_members_rejects_anonymous_without_membership_lookup(client: AsyncClient) -> None:
@@ -1808,7 +1811,7 @@ async def test_get_organization_members_rejects_anonymous_without_membership_loo
     response = await client.get(f"/api/v1/organizations/{uuid4()}/members")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Not authenticated"}
 
 
@@ -1820,16 +1823,16 @@ async def test_deleted_organization_returns_forbidden_to_former_owner(
     # Arrange
     organization = await create_organization(users[0])
     delete_response = await clients[0].delete(f"/api/v1/organizations/{organization.id}")
-    assert delete_response.status_code == 202
+    assert delete_response.status_code == HTTPStatus.ACCEPTED
 
     # Act
     members_response = await clients[0].get(f"/api/v1/organizations/{organization.id}/members")
     solutions_response = await clients[0].get(f"/api/v1/organizations/{organization.id}/solutions")
 
     # Assert
-    assert members_response.status_code == 403
+    assert members_response.status_code == HTTPStatus.FORBIDDEN
     assert members_response.json() == {"detail": "Access required"}
-    assert solutions_response.status_code == 403
+    assert solutions_response.status_code == HTTPStatus.FORBIDDEN
     assert solutions_response.json() == {"detail": "Access required"}
 
     # Prove the tombstone still exists so forbidden does not mask a missing row.
@@ -1848,7 +1851,7 @@ async def test_create_organization_accepts_long_display_name(clients: tuple[Asyn
     response = await clients[0].post("/api/v1/organizations", json={"name": "a" * 70})
 
     # Assert
-    assert response.status_code == 202
+    assert response.status_code == HTTPStatus.ACCEPTED
     assert response.json()["name"] == "a" * 70
     async with session_scope() as session:
         organization = await session.get(Organization, UUID(response.json()["id"]))

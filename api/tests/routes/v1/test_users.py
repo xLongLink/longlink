@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from httpx2 import AsyncClient
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col, select
@@ -26,7 +27,7 @@ async def test_get_me_returns_authenticated_user_profile_and_separate_org_member
     organizations_response = await client.get("/api/v1/me/organizations")
 
     # Assert
-    assert profile_response.status_code == 200
+    assert profile_response.status_code == HTTPStatus.OK
     assert profile_response.headers["cache-control"] == "no-store"
     assert profile_response.json() == {
         "id": str(user.id),
@@ -38,7 +39,7 @@ async def test_get_me_returns_authenticated_user_profile_and_separate_org_member
         "theme": "system",
     }
 
-    assert organizations_response.status_code == 200
+    assert organizations_response.status_code == HTTPStatus.OK
     assert organizations_response.headers["cache-control"] == "no-store"
     assert organizations_response.json() == [
         {"organization": {"id": str(organization.id), "name": "acme", "status": "creating"}, "role": "owner"},
@@ -63,7 +64,7 @@ async def test_get_my_organizations_excludes_soft_deleted_organizations(
     response = await client.get("/api/v1/me/organizations")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert [item["organization"]["id"] for item in response.json()] == [str(active.id)]
 
 
@@ -76,7 +77,7 @@ async def test_list_users_returns_administrator_page_and_total(
     response = await clients[0].get("/api/v1/users?page=2&page_size=1")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     payload = response.json()
     assert len(payload["items"]) == 1
     assert payload["items"][0]["id"] == str(users[1].id)
@@ -91,7 +92,7 @@ async def test_list_users_rejects_anonymous_requests(client: AsyncClient) -> Non
     response = await client.get("/api/v1/users")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Not authenticated"}
 
 
@@ -107,7 +108,7 @@ async def test_list_users_rejects_authenticated_non_administrator(
     response = await clients[1].get("/api/v1/users")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Permission required"}
 
 
@@ -130,7 +131,7 @@ async def test_patch_me_ignores_privileged_fields_while_persisting_name(
     )
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {
         "id": str(user.id),
         "name": expected_name,
@@ -170,8 +171,8 @@ async def test_patch_me_persists_without_organization_database_access(
     retried = await clients[1].patch("/api/v1/me", json={"name": expected_name})
 
     # Assert
-    assert response.status_code == 200
-    assert retried.status_code == 200
+    assert response.status_code == HTTPStatus.OK
+    assert retried.status_code == HTTPStatus.OK
     assert retried.json() == {
         "id": str(user.id),
         "name": expected_name,
@@ -223,9 +224,9 @@ async def test_accept_my_invitation_adds_membership(
     remaining_response = await clients[1].get("/api/v1/me/invitations")
 
     # Assert
-    assert invitations_response.status_code == 200
+    assert invitations_response.status_code == HTTPStatus.OK
     assert invitations_response.json() == [{"id": str(invitation_id), "organization": organization_payload, "role": "write"}]
-    assert accept_response.status_code == 204
+    assert accept_response.status_code == HTTPStatus.NO_CONTENT
     assert organizations_response.json() == [{"organization": organization_payload, "role": "write"}]
     assert remaining_response.json() == []
 
@@ -250,8 +251,8 @@ async def test_decline_my_invitation_removes_it_from_the_organization(
     organizations_response = await clients[1].get("/api/v1/me/organizations")
 
     # Assert
-    assert decline_response.status_code == 204
-    assert invitations_response.status_code == 200
+    assert decline_response.status_code == HTTPStatus.NO_CONTENT
+    assert invitations_response.status_code == HTTPStatus.OK
     assert invitations_response.json() == []
     assert organizations_response.json() == []
 
@@ -278,8 +279,8 @@ async def test_my_invitation_actions_reject_other_accounts(
         membership = await session.get(UserOrganization, (other_user.id, organization.id))
 
     # Assert
-    assert accept_response.status_code == 404
-    assert decline_response.status_code == 404
+    assert accept_response.status_code == HTTPStatus.NOT_FOUND
+    assert decline_response.status_code == HTTPStatus.NOT_FOUND
     assert remaining_invitation is not None
     assert membership is None
 
@@ -307,7 +308,7 @@ async def test_accept_my_invitation_has_no_cardless_member_limit(
         f"/api/v1/organizations/{organization.id}/invitations",
         json={"email": invitee.email, "role": "write"},
     )
-    assert invitation_response.status_code == 204
+    assert invitation_response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         invitation = await session.scalar(
             select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id),
@@ -324,7 +325,7 @@ async def test_accept_my_invitation_has_no_cardless_member_limit(
         membership = await session.get(UserOrganization, (invitee.id, organization.id))
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     assert remaining_invitation is None
     assert membership is not None
     assert membership.role == OrganizationRoles.write

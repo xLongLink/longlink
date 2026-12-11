@@ -27,6 +27,8 @@ class Company(BaseModel):
 
     MAX_LOGO_BYTES: ClassVar[int] = 65535
     MAX_SLUG_LENGTH: ClassVar[int] = 255
+    MAX_DESCRIPTION_BYTES: ClassVar[int] = 65535
+    WEBP_HEADER_BYTES: ClassVar[int] = 12
 
     # Identity
     id: UUID = Field(default_factory=uuid4, primary_key=True)
@@ -130,8 +132,8 @@ class Company(BaseModel):
             The UTF-8 description exceeds 65535 bytes.
 
         """
-        if value is not None and len(value.encode("utf-8")) > 65535:
-            msg = "description exceeds database byte capacity 65535"
+        if value is not None and len(value.encode("utf-8")) > cls.MAX_DESCRIPTION_BYTES:
+            msg = f"description exceeds database byte capacity {cls.MAX_DESCRIPTION_BYTES}"
             raise ValueError(msg)
         return value
 
@@ -158,7 +160,12 @@ class Company(BaseModel):
             raise ValueError(msg)
 
         # Match the WebP signature and declared container size, excluding trailing bytes.
-        if len(value) < 12 or value[:4] != b"RIFF" or value[8:12] != b"WEBP" or int.from_bytes(value[4:8], "little") != len(value) - 8:
+        if (
+            len(value) < cls.WEBP_HEADER_BYTES
+            or value[:4] != b"RIFF"
+            or value[8 : cls.WEBP_HEADER_BYTES] != b"WEBP"
+            or int.from_bytes(value[4:8], "little") != len(value) - 8
+        ):
             msg = "Company logos must use the WebP format"
             raise ValueError(msg)
 

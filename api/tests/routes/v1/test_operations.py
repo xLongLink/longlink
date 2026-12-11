@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from uuid import uuid4
 from httpx2 import AsyncClient
 from datetime import timedelta
@@ -14,7 +15,7 @@ async def test_operations_endpoint_rejects_anonymous_requests(client: AsyncClien
     response = await client.get("/api/v1/operations")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Not authenticated"}
 
 
@@ -24,7 +25,7 @@ async def test_operations_endpoint_rejects_non_administrators(clients: tuple[Asy
     response = await clients[1].get("/api/v1/operations")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Permission required"}
 
 
@@ -46,8 +47,8 @@ async def test_operations_endpoint_paginates_history(clients: tuple[AsyncClient,
     second_page = await clients[0].get("/api/v1/operations?page=2&page_size=1")
 
     # Assert
-    assert first_page.status_code == 200
-    assert second_page.status_code == 200
+    assert first_page.status_code == HTTPStatus.OK
+    assert second_page.status_code == HTTPStatus.OK
     first_payload = first_page.json()
     second_payload = second_page.json()
     assert first_payload["total"] == 2
@@ -75,7 +76,7 @@ async def test_operations_endpoint_serializes_failed_organization_operation(
     response = await clients[0].get("/api/v1/operations")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     item = next(item for item in response.json()["items"] if item["id"] == str(operation.id))
     assert item["target_id"] == str(organization.id)
     assert item["resource_name"] == organization.name
@@ -102,5 +103,5 @@ async def test_operations_endpoint_rejects_out_of_bounds_pagination(
     response = await clients[0].get(f"/api/v1/operations?{query}")
 
     # Assert
-    assert response.status_code == 422
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     assert response.json() == {"detail": "Invalid request. Please check your input and try again."}

@@ -14,6 +14,7 @@ from longlink.cli import errors
 from collections.abc import Mapping, Iterator, Sequence
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as package_version
+from longlink.constants import MAX_TCP_PORT
 from importlib.resources import files
 
 CONTEXT_IGNORE_PATTERNS = (
@@ -857,20 +858,19 @@ def resolve_image_tag(solution_name: str, version: str, registry: str | None = N
     # Add a registry prefix when requested.
     if registry_prefix:
         # Restrict production registries to GHCR while allowing localhost development registries.
-        registry_parts = registry_prefix.split("/")
-        registry_host = registry_parts[0]
+        registry_host, *namespace_parts = registry_prefix.split("/")
         host, separator, port = registry_host.partition(":")
-        if separator and (not port.isdecimal() or not 1 <= int(port) <= 65535):
+        if separator and (not port.isdecimal() or not 1 <= int(port) <= MAX_TCP_PORT):
             msg = "Docker registry port is invalid"
             raise errors.Error(msg)
 
         # GHCR requires one owner namespace; localhost remains available for development.
-        if host != "localhost" and (host != "ghcr.io" or separator or len(registry_parts) != 2):
+        if host != "localhost" and (host != "ghcr.io" or separator or len(namespace_parts) != 1):
             msg = "Docker registry must be ghcr.io/<owner> or localhost"
             raise errors.Error(msg)
 
         # Validate registry namespace components.
-        if any(not images.DOCKER_NAME_COMPONENT_PATTERN.fullmatch(component) for component in registry_parts[1:]):
+        if any(not images.DOCKER_NAME_COMPONENT_PATTERN.fullmatch(component) for component in namespace_parts):
             msg = f"Invalid Docker image path '{registry_prefix}/{image_name}'"
             raise errors.Error(msg)
         return f"{registry_prefix}/{image_name}:{version}"

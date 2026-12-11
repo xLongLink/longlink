@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from main import app
 from httpx2 import AsyncClient, ASGITransport
 from fastapi import Response
@@ -21,7 +22,7 @@ async def test_browser_credential_rejects_untrusted_origin_write(credential: str
         )
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Origin required"}
 
 

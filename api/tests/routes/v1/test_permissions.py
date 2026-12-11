@@ -1,5 +1,6 @@
 import pytest
 import pytest_asyncio
+from http import HTTPStatus
 from uuid import uuid4
 from httpx2 import AsyncClient
 from fastapi import HTTPException
@@ -74,9 +75,9 @@ async def test_permission_management_requires_administration_in_the_solution_org
     # Establish that the same existing resource and member are readable by a regular Organization administrator.
     settings = await clients[1].get(settings_url)
     access = await clients[1].get(access_url)
-    assert settings.status_code == 200
+    assert settings.status_code == HTTPStatus.OK
     assert settings.json() == {"roles": ["approver", "read", "write"], "revision_id": revision_id}
-    assert access.status_code == 200
+    assert access.status_code == HTTPStatus.OK
     assert access.json() == {"role": "read", "revision_id": revision_id}
 
     # Act
@@ -87,11 +88,11 @@ async def test_permission_management_requires_administration_in_the_solution_org
         denied_update = await client.put(access_url, json={"role": "approver", "revision_id": revision_id})
 
     # Assert
-    assert denied_settings.status_code == 403
+    assert denied_settings.status_code == HTTPStatus.FORBIDDEN
     assert denied_settings.json() == {"detail": detail}
-    assert denied_access.status_code == 403
+    assert denied_access.status_code == HTTPStatus.FORBIDDEN
     assert denied_access.json() == {"detail": detail}
-    assert denied_update.status_code == 403
+    assert denied_update.status_code == HTTPStatus.FORBIDDEN
     assert denied_update.json() == {"detail": detail}
     async with session_scope() as session:
         saved_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
@@ -113,7 +114,7 @@ async def test_administrator_cannot_manage_access_without_target_membership(
     access_url = f"/api/v1/solutions/{solution.id}/members/{target.id}/access"
     client = clients[1]
     local_access = await client.get(f"/api/v1/solutions/{solution.id}/members/{member.id}/access")
-    assert local_access.status_code == 200
+    assert local_access.status_code == HTTPStatus.OK
     assert local_access.json() == {"role": None, "revision_id": revision_id}
     async with session_scope() as session:
         if membership == "removed":
@@ -130,7 +131,7 @@ async def test_administrator_cannot_manage_access_without_target_membership(
 
     # Assert
     for response in (access, update):
-        assert response.status_code == 403
+        assert response.status_code == HTTPStatus.FORBIDDEN
         assert response.json() == {"detail": "Access required"}
     async with session_scope() as session:
         assignment = await session.get(SolutionMemberAccess, (target.id, solution.id))
@@ -168,7 +169,7 @@ async def test_stale_revision_cannot_change_member_role_or_audit_history(
     )
 
     # Assert
-    assert response.status_code == 409
+    assert response.status_code == HTTPStatus.CONFLICT
     assert response.json() == {"detail": "Permission catalog changed; reload before saving"}
     async with session_scope() as session:
         saved_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
@@ -203,9 +204,9 @@ async def test_administrator_can_assign_declared_role_and_explicitly_disable_mem
     access = await client.get(access_url)
 
     # Assert
-    assert assigned.status_code == 204
+    assert assigned.status_code == HTTPStatus.NO_CONTENT
     assert assigned.content == b""
-    assert access.status_code == 200
+    assert access.status_code == HTTPStatus.OK
     assert access.json() == {"role": "approver", "revision_id": revision_id}
     async with session_scope() as session:
         saved_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
@@ -220,7 +221,7 @@ async def test_administrator_can_assign_declared_role_and_explicitly_disable_mem
     unchanged = await clients[2].put(access_url, json={"role": "approver", "revision_id": revision_id})
 
     # Assert
-    assert unchanged.status_code == 204
+    assert unchanged.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         unchanged_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
         assert unchanged_access is not None
@@ -235,9 +236,9 @@ async def test_administrator_can_assign_declared_role_and_explicitly_disable_mem
     access = await client.get(access_url)
 
     # Assert
-    assert disabled.status_code == 204
+    assert disabled.status_code == HTTPStatus.NO_CONTENT
     assert disabled.content == b""
-    assert access.status_code == 200
+    assert access.status_code == HTTPStatus.OK
     assert access.json() == {"role": None, "revision_id": revision_id}
     async with session_scope() as session:
         saved_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
@@ -268,7 +269,7 @@ async def test_unknown_role_preserves_member_access(
     )
 
     # Assert
-    assert rejected.status_code == 422
+    assert rejected.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     assert rejected.json() == {"detail": "Unknown Solution role"}
     async with session_scope() as session:
         unchanged_access = await session.get(SolutionMemberAccess, (member.id, solution.id))
@@ -306,7 +307,7 @@ async def test_unassigned_member_does_not_inherit_other_user_or_solution_access(
     response = await clients[1].get(f"/api/v1/solutions/{solution.id}/members/{member.id}/access")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"role": None, "revision_id": str(solution.deployed_revision_id)}
 
 
@@ -335,7 +336,7 @@ async def test_member_access_requires_a_deployed_catalog(
     response = await clients[1].get(f"/api/v1/solutions/{solution.id}/members/{member.id}/access")
 
     # Assert
-    assert response.status_code == 409
+    assert response.status_code == HTTPStatus.CONFLICT
     assert response.json() == {"detail": "Rebuild and deploy the Solution to load endpoint permissions"}
 
 
@@ -365,7 +366,7 @@ async def test_legacy_catalog_requires_redeployment_before_permission_management
 
     # Assert
     for response in (settings, access, update):
-        assert response.status_code == 409
+        assert response.status_code == HTTPStatus.CONFLICT
         assert response.json() == {"detail": "Rebuild and deploy the Solution to load endpoint permissions"}
     async with session_scope() as session:
         unchanged = await session.get(PermissionCatalog, solution.deployed_revision_id)
@@ -404,7 +405,7 @@ async def test_member_access_checks_active_membership_before_missing_catalog(
             await permissions.member(session, solution, member.id)
 
     # Assert
-    assert error.value.status_code == 403
+    assert error.value.status_code == HTTPStatus.FORBIDDEN
     assert error.value.detail == "Access required"
 
 
@@ -436,7 +437,7 @@ async def test_runtime_catalog_validation_precedes_assignment_denial(
 
     # Assert
     if isinstance(error.value, HTTPException):
-        assert error.value.status_code == 409
+        assert error.value.status_code == HTTPStatus.CONFLICT
         assert error.value.detail == "Rebuild and deploy the Solution to load endpoint permissions"
 
 
@@ -484,7 +485,7 @@ async def test_deployed_catalog_rejects_only_endpoint_legacy_fields_as_redeploym
     # Assert
     for failure in (error.value, member_error.value):
         if isinstance(failure, HTTPException):
-            assert failure.status_code == 409
+            assert failure.status_code == HTTPStatus.CONFLICT
             assert failure.detail == "Rebuild and deploy the Solution to load endpoint permissions"
 
 
@@ -536,7 +537,7 @@ async def test_runtime_requires_deployed_catalog_and_exact_caller_assignment(
             await permissions.runtime_role(session, solution, member.id)
 
     # Assert
-    assert error.value.status_code == 403
+    assert error.value.status_code == HTTPStatus.FORBIDDEN
     assert error.value.detail == "Solution access required"
 
 

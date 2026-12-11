@@ -461,22 +461,23 @@ async def test_production_storage_owns_ca_until_client_shutdown(
         await objects.write("report", b"initial")
 
         # Assert
-        assert len(certificates) == 1
-        assert certificates[0].read_text(encoding="utf-8") == ca_certificate
+        [first_certificate] = certificates
+        assert first_certificate.read_text(encoding="utf-8") == ca_certificate
         assert object_server.objects["/acme/solutions/dashboard/first"] == b"first"
         assert object_server.objects["/acme/solutions/dashboard/second"] == b"second"
         await objects.close()
-        assert not certificates[0].exists()
+        assert not first_certificate.exists()
 
         await objects.close()
         await objects.write("report", b"reopened")
-        assert len(certificates) == 2
-        assert certificates[1].read_text(encoding="utf-8") == ca_certificate
+        closed_certificate, reopened_certificate = certificates
+        assert closed_certificate == first_certificate
+        assert reopened_certificate.read_text(encoding="utf-8") == ca_certificate
         async with objects.open("report") as reader:
             assert await reader.read() == b"reopened"
     finally:
         await objects.close()
-    assert not certificates[1].exists()
+    assert not reopened_certificate.exists()
 
 
 @pytest.mark.parametrize("name", ["DATABASE_HOST", "DATABASE_PASSWORD", "STORAGE_BUCKET", "STORAGE_PREFIX"])

@@ -5,6 +5,7 @@ import pytest
 import asyncio
 import hashlib
 from src import auth
+from http import HTTPStatus
 from main import app
 from httpx2 import AsyncClient
 from datetime import UTC, datetime, timedelta
@@ -14,6 +15,7 @@ from src.utils import oauth, token
 from sqlalchemy import or_
 from src.routes import v1
 from urllib.parse import parse_qs, urlparse
+from unittest.mock import AsyncMock
 from tests.conftest import TEST_PASSWORD, create_client
 from collections.abc import AsyncIterator
 from src.environments import env
@@ -130,7 +132,7 @@ def extract_fragment_token(url: str) -> str:
     return parse_qs(urlparse(url).fragment)["token"][0]
 
 
-def registration_verification_token(captured_mail: list[tuple[str, str, str, str | None]]) -> str:
+def registration_verification_token(captured_mail: AsyncMock) -> str:
     """Extract the registration token from captured verification mail.
 
     Returns:
@@ -140,13 +142,13 @@ def registration_verification_token(captured_mail: list[tuple[str, str, str, str
     # Read the fragment-only credential from the registration link.
     verification_url = next(
         line.removeprefix("Continue account setup: ")
-        for line in captured_mail[0][2].splitlines()
+        for line in captured_mail.await_args_list[0].args[2].splitlines()
         if line.startswith("Continue account setup: ")
     )
     return extract_fragment_token(verification_url)
 
 
-async def register_and_verify(client: AsyncClient, captured_mail: list[tuple[str, str, str, str | None]], email: str) -> str:
+async def register_and_verify(client: AsyncClient, captured_mail: AsyncMock, email: str) -> str:
     """Register and verify an email address, returning its reusable setup token.
 
     Returns:
@@ -155,14 +157,14 @@ async def register_and_verify(client: AsyncClient, captured_mail: list[tuple[str
     """
     # Require successful setup before testing profile completion.
     register_response = await client.post("/api/v1/auth/register", json={"email": email})
-    assert register_response.status_code == 202
+    assert register_response.status_code == HTTPStatus.ACCEPTED
     verification_token = registration_verification_token(captured_mail)
     verify_response = await client.post("/api/v1/auth/verify", json={"token": verification_token})
-    assert verify_response.status_code == 200
+    assert verify_response.status_code == HTTPStatus.OK
     return verification_token
 
 
-def password_reset_token(captured_mail: list[tuple[str, str, str, str | None]]) -> str:
+def password_reset_token(captured_mail: AsyncMock) -> str:
     """Return the reset token from the latest captured password-reset email.
 
     Returns:
@@ -170,7 +172,7 @@ def password_reset_token(captured_mail: list[tuple[str, str, str, str | None]]) 
 
     """
     # Extract browser-only proof from the password-reset link fragment.
-    reset_url = next(line for line in captured_mail[0][2].splitlines() if line.startswith("http"))
+    reset_url = next(line for line in captured_mail.await_args_list[0].args[2].splitlines() if line.startswith("http"))
     return extract_fragment_token(reset_url)
 
 
@@ -188,7 +190,7 @@ async def test_oauth_login_redirects_with_browser_bound_state_and_pkce(
     response = await client.get(f"/api/v1/auth/oauth/{provider}", follow_redirects=False)
 
     # Assert
-    assert response.status_code == 302
+    assert response.status_code == HTTPStatus.FOUND
     assert response.content == b""
     assert response.headers["cache-control"] == "no-store"
     assert "HttpOnly" in response.headers["set-cookie"]
@@ -223,7 +225,7 @@ async def test_oauth_availability_reports_configured_providers(client: AsyncClie
     response = await client.get("/api/v1/auth/oauth")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"github": False, "google": True}
     assert "google-client" not in response.text
     assert "google-secret" not in response.text
@@ -235,7 +237,7 @@ async def test_oauth_login_rejects_unconfigured_provider_without_state_cookie(cl
     response = await client.get("/api/v1/auth/oauth/github", follow_redirects=False)
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.json() == {"detail": "OAuth provider is not configured"}
     assert client.cookies.get("longlink_oauth") is None
 
@@ -280,7 +282,7 @@ async def test_oauth_callback_rejects_invalid_state_without_provider_exchange(
     )
 
     # Assert
-    assert response.status_code == 302
+    assert response.status_code == HTTPStatus.FOUND
     assert response.content == b""
     assert response.headers["location"] == f"{env.PUBLIC_URL}/login?oauth_error=1"
     assert response.headers["cache-control"] == "no-store"
@@ -336,7 +338,7 @@ async def test_oauth_callback_rejects_provider_error_and_missing_code_without_ex
     response = await client.get(f"/api/v1/auth/oauth/{provider}/callback", params=parameters, follow_redirects=False)
 
     # Assert
-    assert response.status_code == 302
+    assert response.status_code == HTTPStatus.FOUND
     assert response.headers["location"] == f"{env.PUBLIC_URL}/login?oauth_error=1"
     assert client.cookies.get("longlink_oauth") is None
     assert client.cookies.get("longlink_auth") is None
@@ -363,7 +365,7 @@ async def test_oauth_callback_rejects_unresolved_identity_without_account_change
     )
 
     # Assert
-    assert response.status_code == 302
+    assert response.status_code == HTTPStatus.FOUND
     assert response.headers["location"] == f"{env.PUBLIC_URL}/login?oauth_error=1"
     assert client.cookies.get("longlink_oauth") is None
     assert client.cookies.get("longlink_auth") is None
@@ -396,7 +398,7 @@ async def test_oauth_callback_rejects_token_shaped_http_error_without_profile_fe
     )
 
     # Assert
-    assert response.status_code == 302
+    assert response.status_code == HTTPStatus.FOUND
     assert response.content == b""
     assert response.headers["location"] == f"{env.PUBLIC_URL}/login?oauth_error=1"
     assert response.headers["cache-control"] == "no-store"
@@ -448,13 +450,13 @@ async def test_oauth_callback_links_existing_email_and_authenticates_browser(
     profile_response = await client.get("/api/v1/me")
 
     # Assert
-    assert response.status_code == 302
+    assert response.status_code == HTTPStatus.FOUND
     assert response.content == b""
     assert response.headers["location"] == f"{env.PUBLIC_URL}{destination}"
     assert response.headers["cache-control"] == "no-store"
     assert client.cookies.get("longlink_oauth") is None
     assert client.cookies.get("longlink_auth") is not None
-    assert profile_response.status_code == 200
+    assert profile_response.status_code == HTTPStatus.OK
     assert profile_response.json()["id"] == str(user.id)
     async with session_scope() as session:
         # Inspect the persisted identity link in a fresh session.
@@ -508,11 +510,11 @@ async def test_oauth_first_login_commits_regular_account_and_repeat_login_reuses
     profile_response = await client.get("/api/v1/me")
 
     # Assert
-    assert response.status_code == 302
+    assert response.status_code == HTTPStatus.FOUND
     assert response.headers["location"] == f"{env.PUBLIC_URL}/user/organizations"
     assert client.cookies.get("longlink_oauth") is None
     assert client.cookies.get("longlink_auth") is not None
-    assert profile_response.status_code == 200
+    assert profile_response.status_code == HTTPStatus.OK
     assert profile_response.json()["email"] == email
     assert profile_response.json()["name"] == "New OAuth User"
     assert profile_response.json()["administrator"] is False
@@ -542,11 +544,11 @@ async def test_oauth_first_login_commits_regular_account_and_repeat_login_reuses
         repeat_profile = await repeat_client.get("/api/v1/me")
 
         # Assert
-        assert repeat_response.status_code == 302
+        assert repeat_response.status_code == HTTPStatus.FOUND
         assert repeat_response.headers["location"] == f"{env.PUBLIC_URL}/user/organizations"
         assert repeat_client.cookies.get("longlink_oauth") is None
         assert repeat_client.cookies.get("longlink_auth") is not None
-        assert repeat_profile.status_code == 200
+        assert repeat_profile.status_code == HTTPStatus.OK
         assert repeat_profile.json() == profile_response.json()
     async with session_scope() as session:
         result = await session.execute(matching_accounts)
@@ -580,7 +582,7 @@ async def test_oauth_callback_rejects_unverified_email_without_account_changes(
     )
 
     # Assert
-    assert response.status_code == 302
+    assert response.status_code == HTTPStatus.FOUND
     assert response.content == b""
     assert response.headers["location"] == f"{env.PUBLIC_URL}/login?oauth_error=1"
     assert response.headers["cache-control"] == "no-store"
@@ -633,11 +635,11 @@ async def test_oauth_callback_prefers_linked_subject_over_another_accounts_email
     profile_response = await client.get("/api/v1/me")
 
     # Assert
-    assert response.status_code == 302
+    assert response.status_code == HTTPStatus.FOUND
     assert response.headers["location"] == f"{env.PUBLIC_URL}/user/organizations"
     assert client.cookies.get("longlink_oauth") is None
     assert client.cookies.get("longlink_auth") is not None
-    assert profile_response.status_code == 200
+    assert profile_response.status_code == HTTPStatus.OK
     assert profile_response.json()["id"] == str(account_a.id)
     assert profile_response.json()["email"] == account_a.email
     async with session_scope() as session:
@@ -679,7 +681,7 @@ async def test_oauth_callback_rejects_deleted_account_without_browser_session(
     )
 
     # Assert
-    assert response.status_code == 302
+    assert response.status_code == HTTPStatus.FOUND
     assert response.content == b""
     assert response.headers["location"] == f"{env.PUBLIC_URL}/login?oauth_error=1"
     assert response.headers["cache-control"] == "no-store"
@@ -697,15 +699,15 @@ async def test_oauth_callback_rejects_deleted_account_without_browser_session(
 async def test_registration_request_does_not_enumerate_existing_accounts(
     client: AsyncClient,
     users: tuple[User, User, User],
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
 ) -> None:
     """Return accepted without sending registration mail for an existing account."""
     # Act
     response = await client.post("/api/v1/auth/register", json={"email": users[0].email})
 
     # Assert
-    assert response.status_code == 202
-    assert captured_mail == []
+    assert response.status_code == HTTPStatus.ACCEPTED
+    captured_mail.assert_not_awaited()
 
 
 @pytest.mark.parametrize("claims", [None, {}, {"email": ""}, {"email": 123}, {"email": ["member@example.com"]}, {"email": "invalid"}])
@@ -722,7 +724,7 @@ async def test_verify_email_rejects_invalid_token_without_cookie(client: AsyncCl
     response = await client.post("/api/v1/auth/verify", json={"token": encoded})
 
     # Assert
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json() == {"detail": INVALID_REGISTRATION_LINK}
     assert client.cookies.get("longlink_registration") is None
 
@@ -758,7 +760,7 @@ async def test_malformed_browser_session_is_rejected_before_database_lookup(clie
     response = await client.get("/api/v1/me")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Not authenticated"}
 
 
@@ -768,7 +770,7 @@ async def test_registration_setup_rejects_missing_verification_cookie(client: As
     response = await client.get("/api/v1/auth/register/setup")
 
     # Assert
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json() == {"detail": INVALID_REGISTRATION_LINK}
 
 
@@ -778,7 +780,7 @@ async def test_registration_completion_rejects_missing_verification_cookie(clien
     response = await client.post("/api/v1/auth/register/complete", json={"name": "Registered User", "password": TEST_PASSWORD})
 
     # Assert
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json() == {"detail": INVALID_REGISTRATION_LINK}
     assert client.cookies.get("longlink_auth") is None
 
@@ -786,7 +788,7 @@ async def test_registration_completion_rejects_missing_verification_cookie(clien
 @pytest.mark.usefixtures("reset_db")
 async def test_registration_verification_is_stateless(
     client: AsyncClient,
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Verify email ownership without creating an account or browser session."""
@@ -800,21 +802,23 @@ async def test_registration_verification_is_stateless(
     register_response = await client.post("/api/v1/auth/register", json={"email": email})
     session_factory = get_session()
 
-    assert register_response.status_code == 202
-    assert captured_mail[0][0] == email
+    assert register_response.status_code == HTTPStatus.ACCEPTED
+    captured_mail.assert_awaited_once()
+    message = captured_mail.await_args_list[0].args
+    assert message[0] == email
     verification_token = registration_verification_token(captured_mail)
-    assert captured_mail[0][3] is not None
-    assert verification_token in captured_mail[0][3]
-    assert "/auth/verify-email#token=" in captured_mail[0][3]
-    assert "email=" not in captured_mail[0][3]
-    assert "code=" not in captured_mail[0][3]
+    assert message[3] is not None
+    assert verification_token in message[3]
+    assert "/auth/verify-email#token=" in message[3]
+    assert "email=" not in message[3]
+    assert "code=" not in message[3]
 
     # Verify email ownership without creating a user or browser session.
     verify_response = await client.post("/api/v1/auth/verify", json={"token": verification_token})
     async with session_factory() as session:
         verified_pending_user = (await session.execute(select(User).where(col(User.email) == email))).scalar_one_or_none()
 
-    assert verify_response.status_code == 200
+    assert verify_response.status_code == HTTPStatus.OK
     assert verify_response.json() == {"email": email}
     assert verified_pending_user is None
     assert client.cookies.get("longlink_auth") is None
@@ -833,7 +837,7 @@ async def test_registration_verification_is_stateless(
 @pytest.mark.usefixtures("reset_db")
 async def test_registration_completion_creates_authenticated_account(
     client: AsyncClient,
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
 ) -> None:
     """Create an authenticated account only after verified profile completion."""
     # Arrange
@@ -850,12 +854,12 @@ async def test_registration_completion_creates_authenticated_account(
     authenticated_login = await client.post("/api/v1/auth/password/login", json=login_payload)
 
     # Assert
-    assert unauthenticated_login.status_code == 400
+    assert unauthenticated_login.status_code == HTTPStatus.BAD_REQUEST
     assert unauthenticated_login.json() == {"detail": "Invalid email or password."}
-    assert restored_setup.status_code == 200
+    assert restored_setup.status_code == HTTPStatus.OK
     assert restored_setup.json() == {"email": email}
     assert restored_setup.headers["cache-control"] == "no-store"
-    assert complete_response.status_code == 201
+    assert complete_response.status_code == HTTPStatus.CREATED
     registered_user = complete_response.json()
     assert registered_user["name"] == "Registered User"
     assert registered_user["email"] == email
@@ -863,9 +867,9 @@ async def test_registration_completion_creates_authenticated_account(
 
     # Successful registration replaces email proof with an authenticated session.
     assert client.cookies.get("longlink_registration") is None
-    assert profile_response.status_code == 200
+    assert profile_response.status_code == HTTPStatus.OK
     assert profile_response.json()["id"] == registered_user["id"]
-    assert authenticated_login.status_code == 204
+    assert authenticated_login.status_code == HTTPStatus.NO_CONTENT
 
 
 async def test_password_login_rejects_wrong_password_and_unknown_email_without_session(
@@ -884,8 +888,8 @@ async def test_password_login_rejects_wrong_password_and_unknown_email_without_s
     )
 
     # Assert
-    assert wrong_password_response.status_code == 400
-    assert unknown_email_response.status_code == 400
+    assert wrong_password_response.status_code == HTTPStatus.BAD_REQUEST
+    assert unknown_email_response.status_code == HTTPStatus.BAD_REQUEST
     assert wrong_password_response.json() == unknown_email_response.json() == {"detail": "Invalid email or password."}
     assert "set-cookie" not in wrong_password_response.headers
     assert "set-cookie" not in unknown_email_response.headers
@@ -909,7 +913,7 @@ async def test_password_login_rejects_deleted_account_with_correct_password_with
     response = await client.post("/api/v1/auth/password/login", json={"email": user.email, "password": TEST_PASSWORD})
 
     # Assert
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json() == {"detail": "Invalid email or password."}
     assert "set-cookie" not in response.headers
     assert client.cookies.get("longlink_auth") is None
@@ -918,7 +922,7 @@ async def test_password_login_rejects_deleted_account_with_correct_password_with
 @pytest.mark.usefixtures("database_runtime")
 async def test_registration_completion_keeps_pending_organization_invitation(
     client: AsyncClient,
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
     users: tuple[User, User, User],
 ) -> None:
     """Leave an email-bound Organization invitation pending until the new account accepts it."""
@@ -941,10 +945,10 @@ async def test_registration_completion_keeps_pending_organization_invitation(
     invitations_response = await client.get("/api/v1/me/invitations")
 
     # Assert
-    assert response.status_code == 201
-    assert organizations_response.status_code == 200
+    assert response.status_code == HTTPStatus.CREATED
+    assert organizations_response.status_code == HTTPStatus.OK
     assert organizations_response.json() == []
-    assert invitations_response.status_code == 200
+    assert invitations_response.status_code == HTTPStatus.OK
     assert [invitation["organization"]["id"] for invitation in invitations_response.json()] == [str(organization.id)]
     assert client.cookies.get("longlink_auth") is not None
 
@@ -966,7 +970,7 @@ async def test_password_login_keeps_pending_organization_invitation(
     response = await clients[1].post("/api/v1/auth/password/login", json={"email": invited_user.email, "password": TEST_PASSWORD})
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         invitation = await session.scalar(
             select(OrganizationInvitation).where(col(OrganizationInvitation.organization_id) == organization.id),
@@ -980,7 +984,7 @@ async def test_password_login_keeps_pending_organization_invitation(
 @pytest.mark.usefixtures("reset_db")
 async def test_registration_completion_rejects_duplicate_account(
     client: AsyncClient,
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
 ) -> None:
     """Reject a repeated completion for an existing verified email address."""
     # Arrange
@@ -988,7 +992,7 @@ async def test_registration_completion_rejects_duplicate_account(
     completion_payload = {"name": "Registered User", "password": TEST_PASSWORD}
     verification_token = await register_and_verify(client, captured_mail, email)
     first_completion = await client.post("/api/v1/auth/register/complete", json=completion_payload, headers={"Origin": env.PUBLIC_URL})
-    assert first_completion.status_code == 201
+    assert first_completion.status_code == HTTPStatus.CREATED
 
     # Act
     async with create_client() as repeat_client:
@@ -999,8 +1003,8 @@ async def test_registration_completion_rejects_duplicate_account(
             headers={"Origin": env.PUBLIC_URL},
         )
 
-    assert repeat_verify_response.status_code == 200
-    assert repeat_response.status_code == 409
+    assert repeat_verify_response.status_code == HTTPStatus.OK
+    assert repeat_response.status_code == HTTPStatus.CONFLICT
     assert repeat_response.json() == {"detail": "An account with this email already exists. Sign in or reset your password to continue."}
     assert repeat_client.cookies.get("longlink_auth") is None
 
@@ -1012,7 +1016,7 @@ async def test_password_reset_setup_rejects_missing_reset_cookie(client: AsyncCl
     response = await client.get("/api/v1/auth/reset-password/setup")
 
     # Assert
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json() == {"detail": "This password reset link is invalid or has expired. Please request a new one."}
     assert "set-cookie" not in response.headers
 
@@ -1023,7 +1027,7 @@ async def test_password_reset_verify_rejects_invalid_token_without_cookie(client
     response = await client.post("/api/v1/auth/reset-password/verify", json={"token": "invalid"})
 
     # Assert
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json() == {"detail": "This password reset link is invalid or has expired. Please request a new one."}
     assert "set-cookie" not in response.headers
     assert client.cookies.get("longlink_password_reset") is None
@@ -1059,7 +1063,7 @@ async def test_password_reset_rejects_missing_reset_cookie(client: AsyncClient, 
     reset_response = await client.post("/api/v1/auth/reset-password", json={"password": "replacement-password"})
 
     # Assert
-    assert reset_response.status_code == 400
+    assert reset_response.status_code == HTTPStatus.BAD_REQUEST
     assert reset_response.json() == {"detail": "This password reset link is invalid or has expired. Please request a new one."}
     assert "set-cookie" not in reset_response.headers
 
@@ -1079,7 +1083,7 @@ async def test_password_reset_verify_sets_secure_browser_only_cookie_in_producti
     response = await client.post("/api/v1/auth/reset-password/verify", json={"token": reset_token})
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     assert response.headers["cache-control"] == "no-store"
     cookie = response.headers["set-cookie"]
     assert "longlink_password_reset=" in cookie
@@ -1094,24 +1098,24 @@ async def test_forgot_and_reset_password(
     client: AsyncClient,
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
 ) -> None:
     """Reset a local password with the emailed one-time recovery token."""
     # Arrange
     user = users[0]
     existing_session = await clients[0].get("/api/v1/me")
-    assert existing_session.status_code == 200
+    assert existing_session.status_code == HTTPStatus.OK
     assert existing_session.json()["id"] == str(user.id)
 
     # Act: Missing and existing accounts receive the same response, while only the account gets mail.
     missing_response = await client.post("/api/v1/auth/forgot-password", json={"email": "missing@example.com"})
     forgot_response = await client.post("/api/v1/auth/forgot-password", json={"email": user.email.upper()})
 
-    assert missing_response.status_code == 202
-    assert forgot_response.status_code == 202
-    assert len(captured_mail) == 1
-    assert captured_mail[0][0] == user.email
-    reset_url = next(line for line in captured_mail[0][2].splitlines() if line.startswith("http"))
+    assert missing_response.status_code == HTTPStatus.ACCEPTED
+    assert forgot_response.status_code == HTTPStatus.ACCEPTED
+    captured_mail.assert_awaited_once()
+    assert captured_mail.await_args_list[0].args[0] == user.email
+    reset_url = next(line for line in captured_mail.await_args_list[0].args[2].splitlines() if line.startswith("http"))
     assert parse_qs(urlparse(reset_url).query) == {}
 
     # Exchange fragment proof for an HTTP-only cookie before replacing the credential.
@@ -1123,31 +1127,31 @@ async def test_forgot_and_reset_password(
     revoked_session = await clients[0].get("/api/v1/me")
 
     # Assert
-    assert verify_response.status_code == 204
-    assert setup_response.status_code == 204
+    assert verify_response.status_code == HTTPStatus.NO_CONTENT
+    assert setup_response.status_code == HTTPStatus.NO_CONTENT
     assert setup_response.headers["cache-control"] == "no-store"
-    assert reset_response.status_code == 204
+    assert reset_response.status_code == HTTPStatus.NO_CONTENT
     assert reset_response.headers["cache-control"] == "no-store"
     reset_cookie = reset_response.headers["set-cookie"]
     assert "longlink_password_reset=" in reset_cookie
     assert "Max-Age=0" in reset_cookie
     assert "Path=/api/v1/auth/reset-password" in reset_cookie
-    assert reused_token_response.status_code == 400
+    assert reused_token_response.status_code == HTTPStatus.BAD_REQUEST
 
     # Password replacement consumes the old password-bound reset proof.
     assert reused_token_response.json() == {"detail": "This password reset link is invalid or has expired. Please request a new one."}
 
     # Replacing the password invalidates previously issued browser credentials.
-    assert revoked_session.status_code == 401
+    assert revoked_session.status_code == HTTPStatus.UNAUTHORIZED
     assert revoked_session.json() == {"detail": "Not authenticated"}
 
     # Prove only the new password can create a fresh session.
     old_login = await client.post("/api/v1/auth/password/login", json={"email": user.email, "password": TEST_PASSWORD})
     new_login = await client.post("/api/v1/auth/password/login", json={"email": user.email, "password": "replacement-password"})
 
-    assert old_login.status_code == 400
+    assert old_login.status_code == HTTPStatus.BAD_REQUEST
     assert old_login.json() == {"detail": "Invalid email or password."}
-    assert new_login.status_code == 204
+    assert new_login.status_code == HTTPStatus.NO_CONTENT
 
     # Password replacement retains account metadata and attributes its audit update to the recovering user.
     async with session_scope() as session:
@@ -1186,7 +1190,7 @@ async def test_password_reset_rejects_overlapping_consumption(
     async with create_client() as other_client:
         for browser in (client, other_client):
             response = await browser.post("/api/v1/auth/reset-password/verify", json={"token": credential})
-            assert response.status_code == 204
+            assert response.status_code == HTTPStatus.NO_CONTENT
 
         # Act: Synchronize admission without replacing hashing, SQL, or transaction behavior.
         with monkeypatch.context() as patch:
@@ -1197,22 +1201,22 @@ async def test_password_reset_rejects_overlapping_consumption(
         responses = (first.result(), second.result())
 
     # Assert: One reset wins; the stale request cannot clear proof or replace the winning password.
-    assert sorted(response.status_code for response in responses) == [204, 400]
-    winner = 0 if responses[0].status_code == 204 else 1
+    assert sorted(response.status_code for response in responses) == [HTTPStatus.NO_CONTENT, HTTPStatus.BAD_REQUEST]
+    winner = 0 if responses[0].status_code == HTTPStatus.NO_CONTENT else 1
     rejected = responses[1 - winner]
     assert rejected.json() == {"detail": "This password reset link is invalid or has expired. Please request a new one."}
     assert "set-cookie" not in rejected.headers
     winning_login = await client.post("/api/v1/auth/password/login", json={"email": user.email, "password": passwords[winner]})
     losing_login = await client.post("/api/v1/auth/password/login", json={"email": user.email, "password": passwords[1 - winner]})
-    assert winning_login.status_code == 204
-    assert losing_login.status_code == 400
+    assert winning_login.status_code == HTTPStatus.NO_CONTENT
+    assert losing_login.status_code == HTTPStatus.BAD_REQUEST
 
 
 @pytest.mark.parametrize("endpoint", ["/api/v1/auth/forgot-password", "/api/v1/auth/register"])
 async def test_password_requests_do_not_send_mail_to_deleted_account(
     client: AsyncClient,
     users: tuple[User, User, User],
-    captured_mail: list[tuple[str, str, str, str | None]],
+    captured_mail: AsyncMock,
     endpoint: str,
 ) -> None:
     """Keep deleted accounts indistinguishable from missing request recipients."""
@@ -1228,8 +1232,8 @@ async def test_password_requests_do_not_send_mail_to_deleted_account(
     response = await client.post(endpoint, json={"email": user.email})
 
     # Assert
-    assert response.status_code == 202
-    assert captured_mail == []
+    assert response.status_code == HTTPStatus.ACCEPTED
+    captured_mail.assert_not_awaited()
 
 
 async def test_logout_rejects_untrusted_origin_without_browser_session(client: AsyncClient) -> None:
@@ -1238,7 +1242,7 @@ async def test_logout_rejects_untrusted_origin_without_browser_session(client: A
     response = await client.post("/api/v1/auth/logout", headers={"origin": "https://attacker.example"})
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Origin required"}
     assert "set-cookie" not in response.headers
 
@@ -1270,10 +1274,10 @@ async def test_authenticated_logout_rejects_untrusted_origin(
     profile_response = await client.get("/api/v1/me")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Origin required"}
     assert "set-cookie" not in response.headers
-    assert profile_response.status_code == 200
+    assert profile_response.status_code == HTTPStatus.OK
 
 
 @pytest.mark.parametrize(
@@ -1302,14 +1306,14 @@ async def test_authenticated_logout_clears_browser_session_for_trusted_origins(
     profile_response = await client.get("/api/v1/me")
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     assert "longlink_auth=" in response.headers["set-cookie"]
     assert "HttpOnly" in response.headers["set-cookie"]
     assert "Max-Age=0" in response.headers["set-cookie"]
     assert "Path=/" in response.headers["set-cookie"]
     assert "SameSite=lax" in response.headers["set-cookie"]
     assert ("Secure" in response.headers["set-cookie"]) is expected_secure
-    assert profile_response.status_code == 401
+    assert profile_response.status_code == HTTPStatus.UNAUTHORIZED
 
 
 async def test_password_login_sets_production_session_security_and_cache_attributes(
@@ -1326,7 +1330,7 @@ async def test_password_login_sets_production_session_security_and_cache_attribu
     response = await client.post("/api/v1/auth/password/login", json={"email": user.email, "password": TEST_PASSWORD})
 
     # Verify the credential cannot be read by scripts, sent insecurely, or cached.
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     assert response.headers["cache-control"] == "no-store"
     cookie = response.headers["set-cookie"]
     assert "longlink_auth=" in cookie
@@ -1354,7 +1358,7 @@ async def test_deleted_user_cannot_use_existing_browser_session(
     response = await clients[0].get("/api/v1/me")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Not authenticated"}
 
 
@@ -1380,7 +1384,7 @@ async def test_expired_browser_session_is_rejected_at_http(client: AsyncClient, 
     response = await client.get("/api/v1/me")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Not authenticated"}
 
 
@@ -1394,7 +1398,7 @@ async def test_wrong_audience_browser_session_is_rejected_at_http(client: AsyncC
     response = await client.get("/api/v1/me")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Not authenticated"}
 
 

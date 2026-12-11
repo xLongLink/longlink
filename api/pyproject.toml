@@ -80,8 +80,6 @@ allowed-confusables = ["×"]
 ignore = [
     # Intentional: no per-file copyright notices or module/package docstrings.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
-    # Explicit response schemas are a project convention.
-    "fast-api-redundant-response-model",
     # Async contracts are intentional.
     "unused-async",
     # Prefer readable literals and cohesive functions over metric-driven extractions.
@@ -91,8 +89,6 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # Assertions are pytest test oracles.
 "tests/**" = ["assert"]
-# Organization path parameters are consumed by router-level authentication dependencies.
-"src/routes/v1/organization/**" = ["fast-api-unused-path-parameter"]
 # Image must remain a real str subtype and Pydantic consumes its schema hook.
 "src/models/types.py" = ["subclass-builtin", "bad-dunder-method-name"]
 # These integration points have no equivalent public lifecycle API.

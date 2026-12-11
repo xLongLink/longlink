@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from uuid import uuid4
 from fastapi import HTTPException
 from factories import add_member, create_compute, fetch_operations, create_organization
@@ -45,7 +46,8 @@ async def test_usage_edit_rejects_unleased_allocation_after_nonallocation_work(u
         persisted = await session.get(Organization, organization.id)
         assert persisted is not None
         assert persisted.status == Status.running
-        assert len(await fetch_operations()) == 2
+        queued = await fetch_operations()
+        assert sorted(operation.id for operation in queued) == sorted([first.id, second.id])
 
 
 async def test_fetch_ignores_deleted_organizations(users: tuple[User, User, User]) -> None:
@@ -261,5 +263,5 @@ async def test_soft_delete_tombstones_solutions_and_retains_memberships(users: t
     assert (deleted_solution.deleted_id, deleted_solution.updated_id) == (owner.id, owner.id)
     assert second_delete is not None
     assert second_delete.id == result.id
-    assert missing_delete.value.status_code == 404
+    assert missing_delete.value.status_code == HTTPStatus.NOT_FOUND
     assert missing_delete.value.detail == "Organization not found"

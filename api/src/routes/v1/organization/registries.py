@@ -10,7 +10,7 @@ from src.database.models.registries import RegistryConnection
 router = APIRouter()
 
 
-@router.get("/organizations/{organization_id}/registries", response_model=list[RegistryResponse])
+@router.get("/registries", response_model=list[RegistryResponse])
 async def list_registries(session: auth.Session, membership: auth.OrganizationMember) -> Sequence[RegistryConnection]:
     """List connection identities visible to organization members.
 
@@ -22,7 +22,7 @@ async def list_registries(session: auth.Session, membership: auth.OrganizationMe
     return await registries.fetch(session, membership.organization_id)
 
 
-@router.post("/organizations/{organization_id}/registries", response_model=RegistryResponse, status_code=201)
+@router.post("/registries", response_model=RegistryResponse, status_code=201)
 async def create_registry(session: auth.Session, payload: RegistryCreate, membership: auth.OrganizationMaintainer) -> RegistryConnection:
     """Create an organization-owned connection and queue secret synchronization.
 
@@ -40,7 +40,7 @@ async def create_registry(session: auth.Session, payload: RegistryCreate, member
     return connection
 
 
-@router.delete("/organizations/{organization_id}/registries/{connection_id}", status_code=204)
+@router.delete("/registries/{connection_id}", status_code=204)
 async def delete_registry(session: auth.Session, connection_id: UUID, membership: auth.OrganizationMaintainer) -> None:
     """Remove unused credentials without breaking retained deployment revisions."""
     # Commit authorized credential removal and synchronization demand together.

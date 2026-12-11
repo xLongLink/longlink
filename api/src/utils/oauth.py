@@ -17,6 +17,7 @@ GITHUB_AUTHORIZATION_URL = "https://github.com/login/oauth/authorize"
 GITHUB_TOKEN_URL = httpx2.URL("https://github.com/login/oauth/access_token")
 GITHUB_USER_URL = "https://api.github.com/user"
 GITHUB_EMAILS_URL = "https://api.github.com/user/emails"
+MAX_LOGIN_DESTINATION_LENGTH = 8192
 
 # Compile canonical email validation once for all provider identity candidates.
 EMAIL_ADAPTER = TypeAdapter(Email)
@@ -39,7 +40,13 @@ def login_destination(value: str | None) -> str:
         The allowed MCP approval path, or the default user Organizations path.
 
     """
-    if value is not None and value.startswith("/mcp/authorize?") and len(value) <= 8192 and "\r" not in value and "\n" not in value:
+    if (
+        value is not None
+        and value.startswith("/mcp/authorize?")
+        and len(value) <= MAX_LOGIN_DESTINATION_LENGTH
+        and "\r" not in value
+        and "\n" not in value
+    ):
         return value
     return "/user/organizations"
 

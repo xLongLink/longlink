@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from uuid import UUID
 from httpx2 import AsyncClient
 from pydantic import SecretStr
@@ -64,7 +65,7 @@ async def test_registry_creation_rejects_maintainer_demoted_during_github_lookup
     )
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Permission required"}
     async with session_scope() as session:
         persisted_organization = await session.get(Organization, organization.id)
@@ -125,13 +126,13 @@ async def test_registry_list_is_tenant_scoped_and_redacts_credentials(
     foreign_response = await clients[2].get(f"/api/v1/organizations/{foreign_organization.id}/registries")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == [
         {"id": str(first_connection.id), "host": "ghcr.io", "provider": "ghcr", "username": "first-account"},
         {"id": str(earlier_connection.id), "host": "ghcr.io", "provider": "ghcr", "username": "selected-account"},
         {"id": str(connection.id), "host": "ghcr.io", "provider": "ghcr", "username": "selected-account"},
     ]
-    assert foreign_response.status_code == 200
+    assert foreign_response.status_code == HTTPStatus.OK
     assert foreign_response.json() == [
         {"id": str(foreign_connection.id), "host": "ghcr.io", "provider": "ghcr", "username": "foreign-account"},
     ]
@@ -157,7 +158,7 @@ async def test_registry_delete_rejects_foreign_connection_without_mutation(
     response = await clients[1].delete(f"/api/v1/organizations/{organization.id}/registries/{connection.id}")
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.json() == {"detail": "Registry connection not found"}
     async with session_scope() as session:
         persisted_connection = await session.get(RegistryConnection, connection.id)
@@ -196,7 +197,7 @@ async def test_registry_delete_preserves_credentials_used_by_historical_revision
     response = await clients[1].delete(f"/api/v1/organizations/{organization.id}/registries/{connection.id}")
 
     # Assert
-    assert response.status_code == 409
+    assert response.status_code == HTTPStatus.CONFLICT
     assert response.json() == {"detail": "Registry connection is used by retained Solution revisions"}
     async with session_scope() as session:
         persisted_connection = await session.get(RegistryConnection, connection.id)
@@ -249,7 +250,7 @@ async def test_registry_create_commits_credentials_and_fresh_reconciliation(
     )
 
     # Assert
-    assert response.status_code == 201
+    assert response.status_code == HTTPStatus.CREATED
     connection_id = UUID(response.json()["id"])
     assert response.json() == {"id": str(connection_id), "host": "ghcr.io", "provider": "ghcr", "username": "registry-maintainer"}
     async with session_scope() as session:
@@ -301,7 +302,7 @@ async def test_registry_delete_commits_removal_and_fresh_reconciliation(
     response = await clients[1].delete(f"/api/v1/organizations/{organization.id}/registries/{connection.id}")
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     assert response.content == b""
     async with session_scope() as session:
         assert await session.get(RegistryConnection, connection.id) is None

@@ -11,7 +11,7 @@ from longlink.storage.base import MissingFileError
 logger = logging.getLogger(__name__)
 
 
-async def http_error_response(_request: Request, error: HTTPException) -> Response:
+def http_error_response(_request: Request, error: HTTPException) -> Response:
     """Keep HTTP status and headers while returning a readable error detail.
 
     Returns
@@ -28,7 +28,7 @@ async def http_error_response(_request: Request, error: HTTPException) -> Respon
     return JSONResponse(status_code=error.status_code, content={"detail": detail}, headers=error.headers)
 
 
-async def validation_error_response(_request: Request, _error: RequestValidationError) -> JSONResponse:
+def validation_error_response(_request: Request, _error: RequestValidationError) -> JSONResponse:
     """Reject invalid input without exposing submitted values or validator diagnostics.
 
     Returns
@@ -40,7 +40,7 @@ async def validation_error_response(_request: Request, _error: RequestValidation
     return JSONResponse(status_code=422, content={"detail": "Invalid request. Please check your input and try again."})
 
 
-async def missing_file_response(_request: Request, _error: MissingFileError) -> JSONResponse:
+def missing_file_response(_request: Request, _error: MissingFileError) -> JSONResponse:
     """Report an absent stored file without exposing its backend path.
 
     Returns
@@ -52,7 +52,7 @@ async def missing_file_response(_request: Request, _error: MissingFileError) -> 
     return JSONResponse(status_code=404, content={"detail": "File not found"})
 
 
-async def unexpected_error_response(_request: Request, error: Exception) -> JSONResponse:
+def unexpected_error_response(_request: Request, error: Exception) -> JSONResponse:
     """Log unexpected failures server-side and return a safe public message.
 
     Returns

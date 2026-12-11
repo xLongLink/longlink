@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from httpx2 import AsyncClient, ASGITransport
 from src.mcp import MCPMiddleware
 from starlette.responses import PlainTextResponse
@@ -25,7 +26,7 @@ async def test_mcp_cors_is_limited_to_public_bearer_endpoints(path: str, *, cors
         response = await client.get(path, headers={"Origin": "https://client.example"})
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.headers.get("access-control-allow-origin") == ("*" if cors else None)
 
 
@@ -39,7 +40,7 @@ async def test_approval_responses_prevent_framing_and_caching() -> None:
         response = await client.get("/mcp/authorize")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.headers["cache-control"] == "no-store"
     assert response.headers["referrer-policy"] == "no-referrer"
     assert response.headers["x-frame-options"] == "DENY"

@@ -1,5 +1,6 @@
 import httpx2
 import pytest
+from http import HTTPStatus
 from fastapi import HTTPException
 from pydantic import SecretStr
 from src.utils import github
@@ -18,7 +19,7 @@ async def test_github_lookup_uses_fixed_authenticated_endpoint() -> None:
     # Arrange
     requests: list[httpx2.Request] = []
 
-    async def send(request: httpx2.Request) -> httpx2.Response:
+    def send(request: httpx2.Request) -> httpx2.Response:
         """Capture the real HTTP request without external network access.
 
         Returns:
@@ -45,7 +46,7 @@ async def test_github_rejects_invalid_credentials_before_transport(token: str) -
     """Reject malformed bearer credentials with the stable format error before HTTP access."""
 
     # Arrange
-    async def send(_request: httpx2.Request) -> httpx2.Response:
+    def send(_request: httpx2.Request) -> httpx2.Response:
         """Reject any attempt to send malformed credentials to the provider."""
         pytest.fail("Invalid credentials must not reach the transport")
 
@@ -56,7 +57,7 @@ async def test_github_rejects_invalid_credentials_before_transport(token: str) -
         await github.username(SecretStr(token), transport=transport)
 
     # Assert
-    assert raised.value.status_code == 422
+    assert raised.value.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     assert raised.value.detail == "GitHub token has an invalid format"
 
 
@@ -65,7 +66,7 @@ async def test_github_provider_failures_are_classified(status: int, payload: dic
     """Expose stable domain failures instead of trusting unusable provider responses."""
 
     # Arrange
-    async def send(_request: httpx2.Request) -> httpx2.Response:
+    def send(_request: httpx2.Request) -> httpx2.Response:
         """Supply an external provider response.
 
         Returns:

@@ -120,7 +120,7 @@ async def apply_update(session: auth.Session, user: auth.CurrentUser, solution: 
     await session.commit()
 
 
-@router.get("/solutions/{solution_id}/logs", response_model=list[str])
+@router.get("/solutions/{solution_id}/logs")
 async def get_solution_logs(solution_id: UUID, access: auth.SolutionLogAccess) -> list[str]:
     """Return recent pod logs for one managed solution.
 

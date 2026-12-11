@@ -1,5 +1,6 @@
 import gzip
 import pytest
+from http import HTTPStatus
 from fastapi import FastAPI
 from starlette.types import Send, Scope, Message, Receive
 from fastapi.responses import Response
@@ -69,7 +70,7 @@ def test_frontend_middleware_varies_eligible_text_representations(accept_encodin
         response = client.get("/text", headers={"accept-encoding": accept_encoding})
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.content == b"x" * 1000
     assert response.headers.get("content-encoding") == expected_content_encoding
     assert response.headers["etag"] == 'W/"text-v1"'
@@ -134,7 +135,7 @@ def test_frontend_middleware_preserves_precompressed_text_representation() -> No
         response = client.get("/text", headers={"accept-encoding": "gzip"})
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.content == b"x" * 1000
     assert response.headers["content-encoding"] == "gzip"
     assert response.headers["etag"] == 'W/"text-v1"'

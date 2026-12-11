@@ -59,12 +59,14 @@ PYTHON:
 - DO use `Protocol` for behavioral interfaces and dependency contracts.
 - PREFER namespaced module APIs to importing many related functions directly.
 - DO represent application state with typed models, enums, or structured objects.
-- DO declare `response_model` on FastAPI routes and let FastAPI validate responses.
+- DO let FastAPI infer response schemas from return types; declare `response_model` only when it differs.
 - DO order Pydantic fields within each section from the shortest name to the longest name.
 - DO use `collections.abc.Sequence` instead of `list` for read-only query result return types.
 - PREFER explicit duplication to a local helper, When duplication makes lifecycle code clearer.
 - DO construct class instances in separate, multi-line assignments before invoking their methods.
 - DO store asynchronous query results in a named variable before calling `.all()`, `.one_or_none()`.
+- DO target Ruff `ALL` through idiomatic code, without new suppressions or lint-only workarounds.
+- DO preserve intentional Ruff ignores for `CPY001`, `D100`, and `D104`; do not add copyright notices or module/package docstrings to remove them.
 
 TESTING:
 

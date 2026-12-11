@@ -3,6 +3,7 @@ import httpx2
 import pytest
 import asyncio
 import pytest_asyncio
+from http import HTTPStatus
 from uuid import UUID
 from types import SimpleNamespace
 from httpx2 import AsyncClient
@@ -199,7 +200,7 @@ async def test_proxy_wakes_before_forwarding_and_resets_inactivity(
     denied = await clients[1].get(f"/api/v1/solutions/{solution.id}/proxy/{path}")
 
     # Assert
-    assert denied.status_code == 403
+    assert denied.status_code == HTTPStatus.FORBIDDEN
     assert wakes == []
     async with session_scope() as session:
         current = await session.get(Organization, solution.organization_id)
@@ -210,7 +211,7 @@ async def test_proxy_wakes_before_forwarding_and_resets_inactivity(
     response = await clients[0].get(f"{prefix}/{solution.id}/proxy/{path}")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.content == b"firstsecond"
     assert wakes == [solution.organization_id]
 
@@ -324,17 +325,17 @@ async def test_public_solution_proxy_uses_anonymous_safe_grants(
         assert record is not None
         record.catalog = catalog.model_dump(mode="json")
         await session.commit()
-    assert (await client.get(f"/api/v1/public/solutions/{solution.id}/proxy/anything")).status_code == 404
+    assert (await client.get(f"/api/v1/public/solutions/{solution.id}/proxy/anything")).status_code == HTTPStatus.NOT_FOUND
     published = await client.patch(f"/api/v1/solutions/{solution.id}/visibility", json={"public": True})
-    assert published.status_code == 200
+    assert published.status_code == HTTPStatus.OK
     response = await client.get(f"/api/v1/public/solutions/{solution.id}/proxy/anything")
     assert response.status_code == upstream_status
     assert captured["user_id"] is None
     assert captured["access"] == catalog.access("read").model_copy(update={"endpoints": [0]})
-    assert (await client.post(f"/api/v1/public/solutions/{solution.id}/proxy/anything")).status_code == 403
-    assert (await client.get(f"/api/v1/public/solutions/{solution.id}/proxy/mcp")).status_code == 403
+    assert (await client.post(f"/api/v1/public/solutions/{solution.id}/proxy/anything")).status_code == HTTPStatus.FORBIDDEN
+    assert (await client.get(f"/api/v1/public/solutions/{solution.id}/proxy/mcp")).status_code == HTTPStatus.FORBIDDEN
     await client.patch(f"/api/v1/solutions/{solution.id}/visibility", json={"public": False})
-    assert (await client.get(f"/api/v1/public/solutions/{solution.id}/proxy/anything")).status_code == 404
+    assert (await client.get(f"/api/v1/public/solutions/{solution.id}/proxy/anything")).status_code == HTTPStatus.NOT_FOUND
 
 
 async def test_solution_proxy_strips_credential_headers_and_pins_gateway_tls(
@@ -429,7 +430,7 @@ async def test_solution_proxy_strips_credential_headers_and_pins_gateway_tls(
     )
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     upstream_headers = captured.get("upstream_headers")
     assert isinstance(upstream_headers, dict)
     assert upstream_headers["content-type"] == "text/plain"
@@ -500,7 +501,7 @@ async def test_solution_proxy_preserves_mcp_transport_metadata(
     )
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"jsonrpc": "2.0", "id": 1, "result": {"tools": []}}
     assert captured["accept"] == "application/json, text/event-stream"
     assert captured["mcp-session-id"] == "caller-session"
@@ -558,7 +559,7 @@ async def test_solution_proxy_sanitizes_json_upstream_error(
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
 
     # Assert
-    assert response.status_code == 429
+    assert response.status_code == HTTPStatus.TOO_MANY_REQUESTS
     assert response.json() == {"detail": "Please retry shortly."}
     assert response.headers["content-type"] == "application/json"
     assert response.headers["retry-after"] == "17"
@@ -592,7 +593,7 @@ async def test_solution_proxy_sanitizes_html_upstream_error(
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
 
     # Assert
-    assert response.status_code == 503
+    assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     assert response.json() == {"detail": "The Solution could not complete the request. Please try again later."}
     assert response.headers["content-type"] == "application/json"
     assert response.headers["retry-after"] == "23"
@@ -609,7 +610,7 @@ async def test_solution_proxy_rejects_anonymous_without_gateway_access(client: A
     response = await client.get(f"/api/v1/solutions/{UUID(int=1)}/proxy/views.json")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Not authenticated"}
 
 
@@ -642,7 +643,7 @@ async def test_solution_proxy_replaces_nonpublic_upstream_error_detail(
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
 
     # Assert
-    assert response.status_code == 502
+    assert response.status_code == HTTPStatus.BAD_GATEWAY
     assert response.json() == {"detail": "The Solution could not complete the request. Please try again later."}
     assert response.headers["content-type"] == "application/json"
 
@@ -687,7 +688,7 @@ async def test_solution_proxy_streams_response_without_upstream_content_type(
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
 
     # Assert
-    assert response.status_code == 201
+    assert response.status_code == HTTPStatus.CREATED
     assert response.content == b"proxied"
     assert response.headers["cache-control"] == "no-store"
     assert response.headers["x-content-type-options"] == "nosniff"
@@ -722,7 +723,7 @@ async def test_solution_proxy_times_out_before_gateway_response(
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
 
     # Assert
-    assert response.status_code == 504
+    assert response.status_code == HTTPStatus.GATEWAY_TIMEOUT
     assert response.json() == {"detail": "Solution proxy request timed out"}
 
 
@@ -816,7 +817,7 @@ async def test_solution_proxy_rejects_active_content(
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
 
     # Assert
-    assert response.status_code == 502
+    assert response.status_code == HTTPStatus.BAD_GATEWAY
     assert response.json() == {"detail": "Solution proxy returned an unsupported content type"}
     assert closed
 
@@ -887,7 +888,7 @@ async def test_solution_proxy_forwards_streamed_request_body(
     response = await clients[0].post(f"/api/v1/solutions/{solution.id}/proxy/upload", content=content())
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.text == "uploaded"
     assert captured == [b"x" * 1025]
 
@@ -953,7 +954,7 @@ async def test_solution_proxy_allows_organization_read_members(
             assignment.role = role
             await session.commit()
         response = await client.get(f"/api/v1/solutions/{solution.id}/proxy/views.json")
-        assert response.status_code == 200
+        assert response.status_code == HTTPStatus.OK
         assert response.json() == {}
         assert grants[-1] == expected
 
@@ -1003,7 +1004,7 @@ async def test_solution_proxy_rejects_legacy_catalog_before_gateway_access(
     response = await clients[0].get(f"{prefix}/{solution.id}/proxy/api/tasks")
 
     # Assert
-    assert response.status_code == 409
+    assert response.status_code == HTTPStatus.CONFLICT
     assert response.json() == {"detail": "Rebuild and deploy the Solution to load endpoint permissions"}
 
 
@@ -1025,7 +1026,7 @@ async def test_solution_proxy_rejects_cross_organization_access(
     response = await clients[1].get(f"/api/v1/solutions/{solution.id}/proxy/views.json")
 
     # Verify authorization rejects the request.
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Access required"}
 
 
@@ -1071,7 +1072,7 @@ async def test_solution_proxy_rejects_membership_revoked_before_access_lookup(
     response = await clients[1].get(f"/api/v1/solutions/{solution.id}/proxy/views.json")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Access required"}
 
 
@@ -1102,7 +1103,7 @@ async def test_solution_proxy_returns_unavailable_when_gateway_request_fails(
     response = await client.get(f"/api/v1/solutions/{solution.id}/proxy/i18n/en.json")
 
     # Verify transport failure is translated without losing the target URL.
-    assert response.status_code == 503
+    assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     assert response.json() == {"detail": "Solution proxy request failed"}
 
 
@@ -1134,7 +1135,7 @@ async def test_solution_proxy_rejects_disabled_access(
     response = await client.request(method, f"/api/v1/solutions/{solution.id}/proxy/api/tasks")
 
     # Disabled Solution access is rejected before any gateway request.
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Solution access required"}
 
 
@@ -1160,7 +1161,7 @@ async def test_solution_proxy_allows_write_member_to_post(
     response = await clients[0].post(f"/api/v1/solutions/{solution.id}/proxy/api/tasks")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {}
 
 
@@ -1188,7 +1189,7 @@ async def test_solution_proxy_delete_rejects_disabled_solution_member(
     response = await clients[0].request("DELETE", f"/api/v1/solutions/{solution.id}/proxy/api/tasks")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Solution access required"}
 
 
@@ -1217,7 +1218,7 @@ async def test_solution_proxy_delete_allows_maintain_member(
     response = await clients[0].request("DELETE", f"/api/v1/solutions/{solution.id}/proxy/api/tasks")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {}
 
 
@@ -1238,7 +1239,7 @@ async def test_solution_proxy_shows_loading_when_solution_is_not_ready(
     response = await client.get(f"/api/v1/solutions/{solution.id}/proxy/views.json")
 
     # Verify readiness has a readable error detail and cannot be cached.
-    assert response.status_code == 503
+    assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     assert response.json() == {"detail": "Solution is not ready yet. Please try again shortly."}
     assert response.headers["cache-control"] == "no-store"
 
@@ -1289,14 +1290,14 @@ async def test_solution_proxy_checks_readiness_before_deployed_permissions(
 
     # Assert
     if not running:
-        assert response.status_code == 503
+        assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
         assert response.json() == {"detail": "Solution is not ready yet. Please try again shortly."}
         assert response.headers["cache-control"] == "no-store"
     elif missing == "legacy":
-        assert response.status_code == 409
+        assert response.status_code == HTTPStatus.CONFLICT
         assert response.json() == {"detail": "Rebuild and deploy the Solution to load endpoint permissions"}
     else:
-        assert response.status_code == 403
+        assert response.status_code == HTTPStatus.FORBIDDEN
         assert response.json() == {"detail": "Solution access required"}
 
 
@@ -1320,7 +1321,7 @@ async def test_solution_proxy_returns_unavailable_when_gateway_requirement_is_mi
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy/views.json")
 
     # Assert
-    assert response.status_code == 503
+    assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     assert response.json() == {"detail": "Solution gateway is not ready"}
 
 
@@ -1350,7 +1351,7 @@ async def test_solution_proxy_forwards_error_negotiation_headers(
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/proxy")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Authentication required."}
     assert response.headers["www-authenticate"] == 'Bearer realm="solution"'
     assert response.headers["allow"] == "GET, POST"

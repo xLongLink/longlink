@@ -1,5 +1,6 @@
 import pytest
 import pytest_asyncio
+from http import HTTPStatus
 from httpx2 import AsyncClient
 from factories import create_organization
 from src.utils import images
@@ -44,7 +45,7 @@ async def test_inspect_image_requires_authentication_before_metadata_inspection(
     response = await client.get("/api/v1/organizations/00000000-0000-0000-0000-000000000001/image?image=ghcr.io/longlink/dashboard:latest")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response.json() == {"detail": "Not authenticated"}
 
 
@@ -75,7 +76,7 @@ async def test_inspect_image_returns_declared_metadata(
     response = await clients[0].get(f"/api/v1/organizations/{organization.id}/image?image=ghcr.io/longlink/dashboard:latest")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {
         "image": "ghcr.io/longlink/dashboard@sha256:test",
         "banner": None,
@@ -95,7 +96,7 @@ async def test_inspect_image_rejects_disallowed_registry(
     response = await clients[0].get(f"/api/v1/organizations/{organization.id}/image?image=registry.example.com/longlink/dashboard:latest")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Image registry is not allowed"}
 
 
@@ -110,7 +111,7 @@ async def test_inspect_image_rejects_non_members_before_metadata_inspection(
     # Arrange
     organization = await create_organization(users[1])
     owner_response = await clients[1].get(f"/api/v1/organizations/{organization.id}/members")
-    assert owner_response.status_code == 200
+    assert owner_response.status_code == HTTPStatus.OK
     assert owner_response.json()[0]["user"]["id"] == str(users[1].id)
 
     async def unexpected_metadata(_image: Image, _connection: object | None = None) -> None:
@@ -129,5 +130,5 @@ async def test_inspect_image_rejects_non_members_before_metadata_inspection(
     response = await clients[user_index].get(f"/api/v1/organizations/{organization.id}/image?image=ghcr.io/longlink/dashboard:latest")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Access required"}

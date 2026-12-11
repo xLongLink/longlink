@@ -7,7 +7,7 @@ from src.models.metadata import LongLinkMetadata
 router = APIRouter()
 
 
-@router.get("/organizations/{organization_id}/image", response_model=LongLinkMetadata)
+@router.get("/image")
 async def inspect_image(session: auth.Session, image: Image, membership: auth.OrganizationMember) -> LongLinkMetadata:
     """Inspect a container image and return its LongLink metadata.
 

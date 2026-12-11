@@ -7,6 +7,9 @@ from pydantic_core import CoreSchema, core_schema
 
 # Match disjoint algorithm and digest segments without backtracking on untrusted values.
 IMAGE_DIGEST_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9]*+(?:[+._-][A-Za-z][A-Za-z0-9]*+)*+:[A-Za-z0-9=_+.-]++")
+MAX_IMAGE_REFERENCE_LENGTH = 255
+ASCII_CONTROL_CHARACTER_LIMIT = 32
+ASCII_DELETE_CHARACTER = 127
 
 
 def _selector(remainder: str) -> tuple[str, str]:
@@ -79,7 +82,7 @@ class Image(str):
         if not value:
             msg = "Image reference is required"
             raise ValueError(msg)
-        if len(value) > 255:
+        if len(value) > MAX_IMAGE_REFERENCE_LENGTH:
             msg = "Image reference is too long"
             raise ValueError(msg)
         if value.startswith("//") or "://" in value:
@@ -87,7 +90,10 @@ class Image(str):
             raise ValueError(msg)
 
         # Reject invisible separators before parsing registry and repository boundaries.
-        if any(character.isspace() or ord(character) < 32 or ord(character) == 127 for character in value):
+        if any(
+            character.isspace() or ord(character) < ASCII_CONTROL_CHARACTER_LIMIT or ord(character) == ASCII_DELETE_CHARACTER
+            for character in value
+        ):
             msg = "Image reference contains invalid characters"
             raise ValueError(msg)
 

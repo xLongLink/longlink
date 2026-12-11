@@ -5,7 +5,7 @@ from src.database.session import session_scope
 router = APIRouter()
 
 
-@router.get("/healthz", response_model=dict[str, bool])
+@router.get("/healthz")
 async def healthz() -> dict[str, bool]:
     """Return a simple liveness response.
 
@@ -17,7 +17,7 @@ async def healthz() -> dict[str, bool]:
 
 
 @router.head("/readyz", include_in_schema=False)
-@router.get("/readyz", response_model=dict[str, bool])
+@router.get("/readyz")
 async def readyz() -> dict[str, bool]:
     """Return readiness after verifying Platform database connectivity.
 

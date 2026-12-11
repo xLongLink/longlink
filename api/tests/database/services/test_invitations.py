@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from uuid import UUID
 from fastapi import HTTPException
 from datetime import UTC, datetime, timedelta
@@ -39,7 +40,7 @@ async def test_accept_rejects_expired_invitation(users: tuple[User, User, User])
         membership = await session.get(UserOrganization, (invitee.id, organization.id))
 
     # Assert
-    assert error.value.status_code == 404
+    assert error.value.status_code == HTTPStatus.NOT_FOUND
     assert membership is None
 
 
@@ -115,7 +116,7 @@ async def test_accept_rejects_invitation_revoked_after_initial_lookup(
             await session.commit()
 
     # Assert
-    assert error.value.status_code == 404
+    assert error.value.status_code == HTTPStatus.NOT_FOUND
     assert error.value.detail == "Invitation not found"
     async with session_scope() as session:
         membership = await session.get(UserOrganization, (invitee.id, organization.id))
@@ -150,7 +151,7 @@ async def test_accept_rejects_invitations_for_deleted_organizations(users: tuple
         )
 
     # Assert
-    assert error.value.status_code == 404
+    assert error.value.status_code == HTTPStatus.NOT_FOUND
     assert membership is None
     assert invitation is not None
     assert invitation.id == invitation_id

@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from main import app
 from httpx2 import AsyncClient, ASGITransport
 from pathlib import Path
@@ -28,7 +29,7 @@ async def test_healthz_returns_liveness_without_database_access(client: AsyncCli
     response = await client.get("/api/v1/healthz")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"alive": True}
 
 
@@ -39,7 +40,7 @@ async def test_readyz_returns_readiness_after_database_query(client: AsyncClient
     response = await client.get("/api/v1/readyz")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"ready": True}
 
 
@@ -59,7 +60,7 @@ async def test_readyz_returns_internal_error_when_database_query_fails(monkeypat
             response = await client.get("/api/v1/readyz")
 
         # Assert
-        assert response.status_code == 500
+        assert response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR
         assert response.json() == {"detail": "An unexpected error occurred. Please try again later."}
         assert response.headers["cache-control"] == "no-store"
     finally:

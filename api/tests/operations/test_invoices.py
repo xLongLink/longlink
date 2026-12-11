@@ -4,6 +4,7 @@ import stripe
 import asyncio
 import contextlib
 import pytest_asyncio
+from http import HTTPStatus
 from uuid import UUID
 from types import SimpleNamespace
 from decimal import ROUND_HALF_UP, Decimal
@@ -471,7 +472,7 @@ async def test_issue_rejects_tampered_coupon_after_remote_success(issuance: Stri
             await invoices.issue(session, invoice.id)
 
     # Assert
-    assert error.value.status_code == 409
+    assert error.value.status_code == HTTPStatus.CONFLICT
     assert error.value.detail == "Stripe invoice discount does not match measured usage"
     assert issuance.provider_mutations == previous_mutations
     assert issuance.finalized_totals == []
@@ -587,7 +588,7 @@ async def test_issue_rejects_unusable_recovered_invoice(
             await invoices.issue(session, invoice.id)
 
     # Assert
-    assert error.value.status_code == 409
+    assert error.value.status_code == HTTPStatus.CONFLICT
     assert error.value.detail == detail
     assert recovered_provider == [("get", "/v1/invoices/in_recovered"), *([("get", "/v1/invoiceitems")] if status == "draft" else [])]
     async with session_scope() as session:
@@ -686,7 +687,7 @@ async def test_issue_rejects_invalid_recovered_resource_lines(monkeypatch: pytes
             await invoices.issue(session, invoice.id)
 
     # Assert
-    assert error.value.status_code == 409
+    assert error.value.status_code == HTTPStatus.CONFLICT
     assert error.value.detail == "Stripe invoice items require administrator review"
     assert requests == [("get", "/v1/invoices/in_recovered"), ("get", "/v1/invoiceitems")]
     async with session_scope() as session:
@@ -753,7 +754,7 @@ async def test_issue_rejects_duplicate_remote_invoices_without_replacement(monke
             await invoices.issue(session, invoice.id)
 
     # Assert
-    assert error.value.status_code == 409
+    assert error.value.status_code == HTTPStatus.CONFLICT
     assert error.value.detail == "Duplicate Stripe invoices require administrator review"
     assert requests == [("get", "/v1/invoices")]
     async with session_scope() as session:

@@ -1,4 +1,5 @@
 import pytest_asyncio
+from http import HTTPStatus
 from httpx2 import AsyncClient
 from factories import create_solution, create_organization
 from sqlalchemy import select
@@ -59,7 +60,7 @@ async def test_assign_tags_rejects_mixed_tenants_without_partial_replacement(
     response = await clients[1].patch(url, json={"tag_ids": [str(replacement.id), str(foreign_tag.id)]})
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.json() == {"detail": "Tag not found"}
     async with session_scope() as session:
         result = await session.scalars(select(SolutionTag))
@@ -78,7 +79,7 @@ async def test_assign_tags_rejects_mixed_tenants_without_partial_replacement(
     control = await clients[1].patch(url, json={"tag_ids": [str(replacement.id)]})
 
     # Assert
-    assert control.status_code == 204
+    assert control.status_code == HTTPStatus.NO_CONTENT
     assert control.content == b""
     async with session_scope() as session:
         result = await session.scalars(select(SolutionTag))
@@ -121,7 +122,7 @@ async def test_delete_tag_removes_only_selected_tag_and_its_assignments(
     response = await clients[1].delete(f"/api/v1/organizations/{local.id}/tags/{selected.id}")
 
     # Assert
-    assert response.status_code == 204
+    assert response.status_code == HTTPStatus.NO_CONTENT
     assert response.content == b""
     async with session_scope() as session:
         assert await session.get(OrganizationTag, selected.id) is None

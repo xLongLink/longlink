@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from pathlib import Path
 from longlink import LongLink
 from longlink.views import view_stem_route
@@ -55,7 +56,7 @@ def test_view_width_is_published_per_registered_view(solution_source: Path, monk
         response = client.get("/views.json")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     definitions = {view["route"]: view for view in response.json()["views"]}
     assert definitions["/dashboard"]["width"] == "wide"
     assert definitions["/settings"]["width"] == "compact"

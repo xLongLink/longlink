@@ -8,7 +8,7 @@ from pathlib import Path
 from longlink import views, identity, permissions
 from contextlib import ExitStack, AsyncExitStack, asynccontextmanager
 from dataclasses import dataclass
-from collections.abc import Mapping, Callable, Awaitable, AsyncGenerator
+from collections.abc import Mapping, Callable, AsyncGenerator
 from fastapi.routing import APIRoute, RouteContext, iter_route_contexts
 from longlink.errors import install_error_handlers
 from longlink.logger import api_access_filter
@@ -37,18 +37,18 @@ class RuntimeState:
     database: Database
 
 
-def _view_handler(content: bytes) -> Callable[[], Awaitable[Response]]:
+def _view_handler(content: bytes) -> Callable[[], Response]:
     """Capture JSX source without exposing it as a request parameter.
 
     Returns
     -------
-    Callable[[], Awaitable[Response]]
+    Callable[[], Response]
         Endpoint serving the captured JSX bytes as plain text.
 
     """
 
     # Bind each document in its own closure before FastAPI inspects the endpoint signature.
-    async def view() -> Response:
+    def view() -> Response:
         """Return JSX source captured during application startup without executing it.
 
         Returns

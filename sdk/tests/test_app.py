@@ -4,6 +4,7 @@ import pytest
 import logging
 import secrets
 import longlink
+from http import HTTPStatus
 from uuid import UUID
 from typing import Annotated
 from fastapi import Header, Depends, Request, Response, APIRouter, HTTPException
@@ -37,8 +38,8 @@ def test_longlink_solution_serves_runtime_routes_and_frontend(monkeypatch: pytes
     app = LongLink()
     disposed: list[Engine] = []
 
-    @app.get("/api/me", response_model=str)
-    async def current_user(value: Context) -> str:
+    @app.get("/api/me")
+    def current_user(value: Context) -> str:
         """Return the request user name.
 
         Returns
@@ -68,15 +69,15 @@ def test_longlink_solution_serves_runtime_routes_and_frontend(monkeypatch: pytes
         user_response = client.get("/api/me")
 
     # Assert
-    assert frontend_response.status_code == 200
+    assert frontend_response.status_code == HTTPStatus.OK
     assert "text/html" in frontend_response.headers["content-type"]
-    assert frontend_route_response.status_code == 200
+    assert frontend_route_response.status_code == HTTPStatus.OK
     assert "text/html" in frontend_route_response.headers["content-type"]
-    assert health_response.status_code == 200
+    assert health_response.status_code == HTTPStatus.OK
     assert health_response.json() == {"ok": True}
-    assert ready_response.status_code == 200
+    assert ready_response.status_code == HTTPStatus.OK
     assert ready_response.json() == {"ok": True}
-    assert user_response.status_code == 200
+    assert user_response.status_code == HTTPStatus.OK
     assert user_response.json() == name
 
     # Application shutdown releases the database runtime exactly once.
@@ -92,8 +93,8 @@ def test_development_users_follow_discovered_roles(monkeypatch: pytest.MonkeyPat
     migrations.apply_migrations()
     app = LongLink()
 
-    @app.get("/api/review", roles=["reviewer"], response_model=str)
-    async def review(context: Context) -> str:
+    @app.get("/api/review", roles=["reviewer"])
+    def review(context: Context) -> str:
         """Return the custom-role user's persisted profile.
 
         Returns
@@ -105,8 +106,8 @@ def test_development_users_follow_discovered_roles(monkeypatch: pytest.MonkeyPat
         assert context.user is not None
         return str(context.user.id)
 
-    @app.post("/api/write", response_model=bool)
-    async def write() -> bool:
+    @app.post("/api/write")
+    def write() -> bool:
         """Expose an operation unavailable to the custom role.
 
         Returns
@@ -137,11 +138,11 @@ def test_development_users_follow_discovered_roles(monkeypatch: pytest.MonkeyPat
     assert profiles["write"]["user"]["id"] == str(UUID(int=3))
     assert profiles["reviewer"]["user"]["name"] == "Reviewer user"
     assert profiles["reviewer"]["user"]["email"] == "reviewer@example.com"
-    assert allowed.status_code == 200
+    assert allowed.status_code == HTTPStatus.OK
     assert allowed.json() == profiles["reviewer"]["user"]["id"]
-    assert forbidden.status_code == 403
-    assert invalid.status_code == 403
-    assert recovery_manifest.status_code == 200
+    assert forbidden.status_code == HTTPStatus.FORBIDDEN
+    assert invalid.status_code == HTTPStatus.FORBIDDEN
+    assert recovery_manifest.status_code == HTTPStatus.OK
     assert repeated == manifest["development_users"]
     independent_catalog = permissions.Catalog(endpoints=[permissions.Endpoint(path="/other", roles=["another", "reviewer"], method="GET")])
     independent_profiles = {profile.role: profile.user for profile in identity.development_users(independent_catalog)}
@@ -175,7 +176,7 @@ def test_development_users_are_not_published_outside_development(
         response = client.get("/views.json", headers={"x-longlink-identity": token})
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert "development_users" not in response.json()
 
 
@@ -187,9 +188,10 @@ async def test_startup_disposes_initialized_database_when_mcp_construction_fails
     secret = secrets.token_urlsafe(32)
     monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
     app = LongLink()
+    response_value = 42
 
-    @app.get("/api/value", response_model=int)
-    async def value() -> int:
+    @app.get("/api/value")
+    def value() -> int:
         """Provide a business handler whose guard must be restored after failure.
 
         Returns
@@ -198,7 +200,7 @@ async def test_startup_disposes_initialized_database_when_mcp_construction_fails
             Business value used to exercise guard restoration.
 
         """
-        return 42
+        return response_value
 
     disposed: list[Engine] = []
     async with app.state.longlink.database.session() as session:
@@ -225,8 +227,8 @@ async def test_startup_disposes_initialized_database_when_mcp_construction_fails
     client = httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url="http://solution")
     async with client:
         response = await client.get("/api/value", headers={"x-longlink-identity": token})
-    assert response.status_code == 200
-    assert response.json() == 42
+    assert response.status_code == HTTPStatus.OK
+    assert response.json() == response_value
 
 
 def test_readiness_fails_when_the_solution_database_is_unavailable(solution_source: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -244,11 +246,11 @@ def test_readiness_fails_when_the_solution_database_is_unavailable(solution_sour
         ready_response = client.get("/ready")
 
     # Assert
-    assert frontend_response.status_code == 200
+    assert frontend_response.status_code == HTTPStatus.OK
     assert "text/html" in frontend_response.headers["content-type"]
-    assert health_response.status_code == 200
+    assert health_response.status_code == HTTPStatus.OK
     assert health_response.json() == {"ok": True}
-    assert ready_response.status_code == 500
+    assert ready_response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR
     assert ready_response.json() == {"detail": "An unexpected error occurred. Please try again later."}
     assert ready_response.headers["cache-control"] == "no-store"
 
@@ -350,10 +352,10 @@ def test_dynamic_view_is_registered_from_jsx_without_sidecar_metadata(solution_s
     views_response = client.get("/views.json")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert "text/plain" in response.headers["content-type"]
     assert response.content == content
-    assert views_response.status_code == 200
+    assert views_response.status_code == HTTPStatus.OK
     assert views_response.json() == {"views": [{"path": "views/issues/[issue]", "route": "/issues/:issue"}], "runtime": runtime, "tabs": []}
 
 
@@ -374,7 +376,7 @@ def test_view_catalog_orders_paths_and_redirects_to_first_static_view(solution_s
     root_response = client.get("/", follow_redirects=False)
 
     # Assert
-    assert catalog_response.status_code == 200
+    assert catalog_response.status_code == HTTPStatus.OK
     assert catalog_response.json() == {
         "views": [
             {"path": "views/admin/[id]", "route": "/admin/:id"},
@@ -384,7 +386,7 @@ def test_view_catalog_orders_paths_and_redirects_to_first_static_view(solution_s
         "runtime": runtime,
         "tabs": [{"route": "/zebra"}],
     }
-    assert root_response.status_code == 307
+    assert root_response.status_code == HTTPStatus.TEMPORARY_REDIRECT
     assert root_response.headers["location"] == "/zebra"
 
 
@@ -436,7 +438,7 @@ def test_solution_router_serves_prefixed_route_before_frontend_fallback() -> Non
     # Arrange
     solution_router = APIRouter(prefix="/api")
 
-    @solution_router.get("/settings", response_model=dict[str, str])
+    @solution_router.get("/settings")
     async def settings_get_endpoint() -> dict[str, str]:
         """Return Solution-owned settings.
 
@@ -457,10 +459,10 @@ def test_solution_router_serves_prefixed_route_before_frontend_fallback() -> Non
     root_response = client.get("/settings", headers={"accept": "application/json"})
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"source": "solution"}
     assert "application/json" in response.headers["content-type"]
-    assert root_response.status_code == 404
+    assert root_response.status_code == HTTPStatus.NOT_FOUND
 
 
 def test_late_nested_tab_redirect_stays_outside_business_permissions(solution_source: Path) -> None:
@@ -471,7 +473,7 @@ def test_late_nested_tab_redirect_stays_outside_business_permissions(solution_so
     (directory / "dashboard.jsx").write_text("export default function Dashboard() { return <Text>Dashboard</Text>; }", encoding="utf-8")
     app = LongLink()
     client = TestClient(app)
-    assert client.get("/", follow_redirects=False).status_code == 200
+    assert client.get("/", follow_redirects=False).status_code == HTTPStatus.OK
 
     # Act
     app.include_view("admin/dashboard.jsx")
@@ -482,10 +484,10 @@ def test_late_nested_tab_redirect_stays_outside_business_permissions(solution_so
         catalog = app.state.permission_catalog
 
     # Assert
-    assert response.status_code == 307
+    assert response.status_code == HTTPStatus.TEMPORARY_REDIRECT
     assert response.headers["location"] == "/admin/dashboard"
     assert manifest.json()["tabs"] == [{"route": "/admin/dashboard"}]
-    assert documentation.status_code == 200
+    assert documentation.status_code == HTTPStatus.OK
     assert catalog.endpoints == []
     assert app.permission_routes() == []
 
@@ -497,7 +499,7 @@ def test_permission_discovery_admits_static_files_but_rejects_unguarded_routes(t
     app = LongLink()
     app.mount("/files", StaticFiles(directory=tmp_path))
 
-    async def unguarded_endpoint(_request: Request) -> Response:
+    def unguarded_endpoint(_request: Request) -> Response:
         """Represent a handler outside FastAPI's permission contract.
 
         Returns
@@ -526,7 +528,7 @@ def test_solution_add_api_route_rejects_view_endpoint_overlap(solution_source: P
     app = LongLink()
     original_routes = app.router.routes.copy()
 
-    async def solution_dashboard() -> dict[str, str]:
+    def solution_dashboard() -> dict[str, str]:
         """Return the Solution dashboard resource.
 
         Returns
@@ -557,13 +559,13 @@ def initialize_mcp(client: TestClient) -> None:
             "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "sdk-tests", "version": "1"}},
         },
     )
-    assert response.status_code == 200, response.text
+    assert response.status_code == HTTPStatus.OK, response.text
     client.headers["mcp-session-id"] = response.headers["mcp-session-id"]
     client.headers["mcp-protocol-version"] = response.json()["result"]["protocolVersion"]
     response = client.post("/mcp", json={"jsonrpc": "2.0", "method": "notifications/initialized"})
 
     # Initialization notifications acknowledge the negotiated MCP session without a body.
-    assert response.status_code == 202
+    assert response.status_code == HTTPStatus.ACCEPTED
 
 
 def test_mcp_discovers_late_routes_and_invokes_with_context(solution_source: Path) -> None:
@@ -577,8 +579,8 @@ def test_mcp_discovers_late_routes_and_invokes_with_context(solution_source: Pat
     app = LongLink()
     app.openapi()
 
-    @app.get("/api/me", response_model=str, operation_id="current_user")
-    async def current_user(value: Context) -> str:
+    @app.get("/api/me", operation_id="current_user")
+    def current_user(value: Context) -> str:
         """Return the contextual user name.
 
         Returns
@@ -590,8 +592,8 @@ def test_mcp_discovers_late_routes_and_invokes_with_context(solution_source: Pat
         assert value.user is not None
         return value.user.name
 
-    @app.post("/views.json", response_model=int, operation_id="business_manifest_action")
-    async def business_manifest_action() -> int:
+    @app.post("/views.json", operation_id="business_manifest_action")
+    def business_manifest_action() -> int:
         """Expose a business method sharing an SDK-owned path.
 
         Returns
@@ -604,7 +606,7 @@ def test_mcp_discovers_late_routes_and_invokes_with_context(solution_source: Pat
 
     routes = APIRouter()
 
-    @routes.get("/items/{item_id}", response_model=dict[str, int], operation_id="get_item")
+    @routes.get("/items/{item_id}", operation_id="get_item")
     async def get_item(item_id: int) -> dict[str, int]:
         """Return the requested item.
 
@@ -664,11 +666,11 @@ def test_mcp_discovers_late_routes_and_invokes_with_context(solution_source: Pat
     assert shared_path.json()["result"]["structuredContent"] == {"result": 42}
     assert invalid.json()["result"]["isError"] is True
     assert direct.json() == {"id": 7}
-    assert frontend.status_code == 200
+    assert frontend.status_code == HTTPStatus.OK
     assert "text/html" in frontend.headers["content-type"]
 
     # Native View source remains available alongside the frontend document.
-    assert view.status_code == 200
+    assert view.status_code == HTTPStatus.OK
     assert "export default" in view.text
 
 
@@ -683,13 +685,14 @@ def test_endpoint_permissions_reject_requests_before_dependencies(monkeypatch: p
     app.state.longlink.database = Database(Envs(ENV="testing"))
     effects: list[str] = []
     router = longlink.APIRouter()
+    requested_item_id = 7
 
-    async def business_dependency() -> None:
+    def business_dependency() -> None:
         """Record a business effect that authorization must prevent."""
         effects.append("dependency")
 
-    @router.get("/items/{item_id}", response_model=int, dependencies=[Depends(business_dependency)])
-    async def read_item(item_id: int) -> int:
+    @router.get("/items/{item_id}", dependencies=[Depends(business_dependency)])
+    def read_item(item_id: int) -> int:
         """Keep reads distinct from writes sharing the same route path.
 
         Returns
@@ -701,8 +704,8 @@ def test_endpoint_permissions_reject_requests_before_dependencies(monkeypatch: p
         effects.append("read")
         return item_id
 
-    @router.post("/items/{item_id}", response_model=int, dependencies=[Depends(business_dependency)])
-    async def update_item(item_id: int) -> int:
+    @router.post("/items/{item_id}", dependencies=[Depends(business_dependency)])
+    def update_item(item_id: int) -> int:
         """Record the requested business operation.
 
         Returns
@@ -725,25 +728,28 @@ def test_endpoint_permissions_reject_requests_before_dependencies(monkeypatch: p
 
     # Act
     with TestClient(app) as client:
-        denied = client.post("/api/items/7", headers={"x-longlink-identity": identity.create_identity_token(user, secret, denied_access)})
+        denied = client.post(
+            f"/api/items/{requested_item_id}",
+            headers={"x-longlink-identity": identity.create_identity_token(user, secret, denied_access)},
+        )
 
         # Assert rejection before attempting the authorized control.
-        assert denied.status_code == 403
+        assert denied.status_code == HTTPStatus.FORBIDDEN
         assert denied.json() == {"detail": "Endpoint permission required"}
         assert denied.headers["cache-control"] == "no-store"
         assert effects == []
 
         # Act with the same identity and endpoint but a current, sufficient grant.
         headers = {"x-longlink-identity": identity.create_identity_token(user, secret, allowed_access)}
-        allowed = client.post("/api/items/7", headers=headers)
+        allowed = client.post(f"/api/items/{requested_item_id}", headers=headers)
 
         # A grant for this path's write must not authorize its separate read operation.
-        forbidden_read = client.get("/api/items/7", headers=headers)
+        forbidden_read = client.get(f"/api/items/{requested_item_id}", headers=headers)
 
     # Assert
-    assert allowed.status_code == 200
-    assert allowed.json() == 7
-    assert forbidden_read.status_code == 403
+    assert allowed.status_code == HTTPStatus.OK
+    assert allowed.json() == requested_item_id
+    assert forbidden_read.status_code == HTTPStatus.FORBIDDEN
     assert effects == ["dependency", "handler"]
 
 
@@ -753,8 +759,8 @@ def test_permission_catalog_preserves_included_router_roles_and_hidden_routes() 
     # Arrange
     router = longlink.APIRouter()
 
-    @router.get("/items", response_model=int)
-    async def read_items() -> int:
+    @router.get("/items")
+    def read_items() -> int:
         """Read items using the default read and write roles.
 
         Returns
@@ -765,8 +771,8 @@ def test_permission_catalog_preserves_included_router_roles_and_hidden_routes() 
         """
         return 1
 
-    @router.post("/items", response_model=int)
-    async def write_items() -> int:
+    @router.post("/items")
+    def write_items() -> int:
         """Write items using the default write role.
 
         Returns
@@ -777,8 +783,8 @@ def test_permission_catalog_preserves_included_router_roles_and_hidden_routes() 
         """
         return 1
 
-    @router.get("/hidden", response_model=int, roles=[], include_in_schema=False)
-    async def hidden_items() -> int:
+    @router.get("/hidden", roles=[], include_in_schema=False)
+    def hidden_items() -> int:
         """Require an explicit grant without providing any default role.
 
         Returns
@@ -789,8 +795,8 @@ def test_permission_catalog_preserves_included_router_roles_and_hidden_routes() 
         """
         return 1
 
-    @router.get("/reports", response_model=int, roles=["reviewer"])
-    async def review_reports() -> int:
+    @router.get("/reports", roles=["reviewer"])
+    def review_reports() -> int:
         """Replace method defaults with a custom role.
 
         Returns
@@ -851,8 +857,8 @@ def mcp_authorization(monkeypatch: pytest.MonkeyPatch) -> MCPAuthorization:
     app.state.longlink.database = Database(Envs(ENV="testing"))
     invocations: list[UUID | None] = []
 
-    @app.get("/api/private", response_model=str, operation_id="private_data")
-    async def private_data(credentials: Annotated[HTTPAuthorizationCredentials, Depends(HTTPBearer())]) -> str:
+    @app.get("/api/private", operation_id="private_data")
+    def private_data(credentials: Annotated[HTTPAuthorizationCredentials, Depends(HTTPBearer())]) -> str:
         """Return private data only to the authorized actor.
 
         Returns
@@ -950,16 +956,16 @@ def test_mcp_preserves_identity_and_endpoint_authorization(mcp_authorization: MC
         missing = client.post("/mcp", json=request)
 
     # A session must not capture or reuse the actor from initialization or a previous call.
-    assert anonymous.status_code == 401
-    assert forged.status_code == 401
+    assert anonymous.status_code == HTTPStatus.UNAUTHORIZED
+    assert forged.status_code == HTTPStatus.UNAUTHORIZED
     assert allowed.json()["result"]["structuredContent"] == {"result": str(mcp_authorization.allowed_user)}
     assert direct_allowed.json() == str(mcp_authorization.allowed_user)
     assert missing_bearer.json()["result"]["isError"] is True
     assert "401" in missing_bearer.json()["result"]["content"][0]["text"]
     assert denied.json()["result"]["isError"] is True
     assert "403" in denied.json()["result"]["content"][0]["text"]
-    assert direct_denied.status_code == 403
-    assert missing.status_code == 401
+    assert direct_denied.status_code == HTTPStatus.FORBIDDEN
+    assert missing.status_code == HTTPStatus.UNAUTHORIZED
 
 
 # SDK-internal routes must never become public MCP tools.
@@ -982,7 +988,7 @@ def test_empty_mcp_catalog_does_not_allow_internal_tools() -> None:
     # Excluding a tool applies to execution, not only discovery.
     assert discovery.json()["result"]["tools"] == []
     assert invocation.json()["result"]["isError"] is True
-    assert slash.status_code == 307
+    assert slash.status_code == HTTPStatus.TEMPORARY_REDIRECT
     assert slash.headers["location"].endswith("/mcp")
 
 
@@ -1023,8 +1029,10 @@ def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch:
     # The first lifespan releases its initialized database before restarting.
     assert disposed == [first_engine]
 
-    @app.get("/api/value", response_model=int, operation_id="value")
-    async def value() -> int:
+    response_value = 42
+
+    @app.get("/api/value", operation_id="value")
+    def value() -> int:
         """Return a value from the newly registered operation.
 
         Returns
@@ -1033,7 +1041,7 @@ def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch:
             Business value proving that a newly registered operation is callable.
 
         """
-        return 42
+        return response_value
 
     async def verify_shutdown_guard() -> None:
         """Keep endpoint authorization installed until runtime shutdown finishes."""
@@ -1041,7 +1049,7 @@ def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch:
         client = httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url="http://solution")
         async with client:
             response = await client.get("/api/value", headers={"x-longlink-identity": token})
-        assert response.status_code == 403
+        assert response.status_code == HTTPStatus.FORBIDDEN
         assert response.json() == {"detail": "Endpoint permission required"}
 
     app.router.on_shutdown.append(verify_shutdown_guard)
@@ -1051,7 +1059,7 @@ def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch:
     with client:
         initialize_mcp(client)
         assert client.headers["mcp-session-id"] != first_session
-        assert client.get("/ready").status_code == 200
+        assert client.get("/ready").status_code == HTTPStatus.OK
         assert client.portal is not None
         second_engine = client.portal.call(database_engine)
         assert second_engine is not first_engine
@@ -1062,12 +1070,12 @@ def test_mcp_can_restart_without_duplicate_routes_or_stale_sessions(monkeypatch:
 
     # Old sessions are unavailable and only current Solution operations are discoverable.
     assert {tool["name"] for tool in discovery.json()["result"]["tools"]} == {"value"}
-    assert stale.status_code == 404
+    assert stale.status_code == HTTPStatus.NOT_FOUND
     assert disposed == [first_engine, second_engine]
     token = identity.create_identity_token(None, secret, permissions.Access(catalog=app.state.permission_catalog.digest, endpoints=[]))
     response = client.get("/api/value", headers={"x-longlink-identity": token})
-    assert response.status_code == 200
-    assert response.json() == 42
+    assert response.status_code == HTTPStatus.OK
+    assert response.json() == response_value
 
 
 @pytest.mark.usefixtures("solution_source")
@@ -1076,8 +1084,8 @@ def test_mcp_supports_current_protocol_without_a_legacy_handshake() -> None:
     # Register a Solution operation and connect using the current protocol's request metadata.
     app = LongLink()
 
-    @app.get("/api/value", response_model=int, operation_id="value")
-    async def value() -> int:
+    @app.get("/api/value", operation_id="value")
+    def value() -> int:
         """Return a value through the current MCP protocol.
 
         Returns
@@ -1106,10 +1114,10 @@ def test_mcp_supports_current_protocol_without_a_legacy_handshake() -> None:
         )
 
     # Both discovery and structured tool results work without the legacy session transport.
-    assert discovery.status_code == 200, discovery.text
+    assert discovery.status_code == HTTPStatus.OK, discovery.text
     assert {tool["name"] for tool in discovery.json()["result"]["tools"]} == {"value"}
     assert "mcp-session-id" not in discovery.headers
-    assert invocation.status_code == 200, invocation.text
+    assert invocation.status_code == HTTPStatus.OK, invocation.text
     assert invocation.json()["result"]["structuredContent"] == {"result": 42}
 
 
@@ -1121,8 +1129,8 @@ def test_tool_arguments_cannot_override_request_credentials(monkeypatch: pytest.
     monkeypatch.setenv("LONGLINK_IDENTITY_SECRET", secret)
     app = LongLink()
 
-    @app.get("/api/credentials", response_model=dict[str, str | None], operation_id="credentials")
-    async def credentials(
+    @app.get("/api/credentials", operation_id="credentials")
+    def credentials(
         response: Response,
         authorization: Annotated[str | None, Header()] = None,
         _assertion: Annotated[str | None, Header(alias="x-longlink-identity")] = None,
@@ -1196,7 +1204,7 @@ def test_solution_router_include_rolls_back_routes_before_a_view_collision(solut
     )
     router = APIRouter()
 
-    @router.get("/safe", response_model=dict[str, str])
+    @router.get("/safe")
     async def safe_endpoint() -> dict[str, str]:
         """Return a route that must be rolled back with the colliding route.
 

@@ -37,13 +37,13 @@ async def test_operations_service_create_coalesces_and_reopens_completed_work() 
     fetched = await fetch_operations()
 
     assert duplicate.id == solution.id
-    assert len(fetched) == 2
 
     # Deduplication preserves distinct operation targets and kinds.
-    assert {(item.kind, item.target_id) for item in fetched} == {
+    expected_operations = [
         (OperationKind.solution_deploy, first_solution_id),
         (OperationKind.organization_create, organization_id),
-    }
+    ]
+    assert sorted((item.kind, item.target_id) for item in fetched) == sorted(expected_operations)
 
     # Claim through the real lease transition before checking worker-visible state.
     claimed = await claim_operation()

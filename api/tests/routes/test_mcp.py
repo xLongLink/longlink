@@ -6,6 +6,7 @@ import hashlib
 import secrets
 import pytest_asyncio
 from src import gateway as connector
+from http import HTTPStatus
 from uuid import UUID
 from pathlib import Path
 from datetime import UTC, datetime, timedelta
@@ -107,7 +108,7 @@ async def authorization_request(
         "/api/v1/mcp/register",
         json={"client_name": "Test client", "redirect_uris": ["https://client.example/callback?keep=1"]},
     )
-    assert registration.status_code == 201, registration.text
+    assert registration.status_code == HTTPStatus.CREATED, registration.text
     request = {
         "client_id": registration.json()["client_id"],
         "redirect_uri": "https://client.example/callback?keep=1",
@@ -139,7 +140,7 @@ async def authorization(
         "/api/v1/mcp/consent",
         json={**request, "approve": True, "organization_id": str(solution.organization_id), "solution_ids": [str(solution.id)]},
     )
-    assert response.status_code == 200, response.text
+    assert response.status_code == HTTPStatus.OK, response.text
     query = parse_qs(urlsplit(response.json()["url"]).query)
     assert query["state"] == [request["state"]]
     assert query["keep"] == ["1"]
@@ -164,7 +165,7 @@ async def test_mcp_discovery_challenge_is_public_and_resource_specific(client: h
     server = await client.get("/.well-known/oauth-authorization-server")
 
     # Assert
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert f'resource_metadata="{env.PUBLIC_URL}{metadata_path}"' in response.headers["www-authenticate"]
     assert metadata.json()["resource"] == mcp.resource()
     assert metadata.json()["authorization_servers"] == [env.PUBLIC_URL]
@@ -186,8 +187,8 @@ async def test_mcp_cors_allows_bearer_clients_but_not_cookie_consent(client: htt
     login = await client.options("/api/v1/auth/password/login", headers=headers)
 
     # Assert
-    assert resource.status_code == 200
-    assert exchange.status_code == 200
+    assert resource.status_code == HTTPStatus.OK
+    assert exchange.status_code == HTTPStatus.OK
     assert "access-control-allow-credentials" not in exchange.headers
     assert "access-control-allow-origin" not in consent.headers
     assert "access-control-allow-origin" not in login.headers
@@ -207,17 +208,17 @@ async def test_mcp_authorization_navigates_to_first_party_approval_and_loads_con
     invalid = await client.get("/api/v1/mcp/authorize", params={**request, "redirect_uri": "https://evil.example"}, follow_redirects=False)
 
     # Assert
-    assert navigation.status_code == 302
+    assert navigation.status_code == HTTPStatus.FOUND
     location = urlsplit(navigation.headers["location"])
     assert navigation.headers["location"].startswith(f"{env.PUBLIC_URL}/mcp/authorize?")
     assert parse_qs(location.query)["resource"] == [request["resource"]]
     assert navigation.headers["x-frame-options"] == "DENY"
-    assert consent.status_code == 200
+    assert consent.status_code == HTTPStatus.OK
     assert consent.json()["client_name"] == "Test client"
     assert consent.json()["redirect_uri"] == request["redirect_uri"]
     assert [choice["id"] for choice in consent.json()["solutions"]] == [str(solution.id)]
-    assert anonymous.status_code == 401
-    assert invalid.status_code == 400
+    assert anonymous.status_code == HTTPStatus.UNAUTHORIZED
+    assert invalid.status_code == HTTPStatus.BAD_REQUEST
     assert "location" not in invalid.headers
 
 
@@ -238,9 +239,9 @@ async def test_mcp_exchange_rejects_non_mcp_resource_audiences(
     valid = await client.post("/api/v1/mcp/token", data=exchange)
 
     # Assert
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json()["error"] == "invalid_target"
-    assert valid.status_code == 200
+    assert valid.status_code == HTTPStatus.OK
 
 
 async def test_mcp_expired_code_cannot_be_exchanged(
@@ -258,7 +259,7 @@ async def test_mcp_expired_code_cannot_be_exchanged(
 
     # Act and Assert
     response = await client.post("/api/v1/mcp/token", data=exchange)
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json()["error"] == "invalid_grant"
 
 
@@ -298,7 +299,7 @@ async def test_mcp_code_exchange_rechecks_identity_and_membership(
     response = await client.post("/api/v1/mcp/token", data=exchange)
 
     # Assert
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json()["error"] == "invalid_grant"
     async with session_scope() as session:
         tokens = await session.scalars(select(MCPToken).where(col(MCPToken.user_id) == users[0].id))
@@ -323,9 +324,9 @@ async def test_mcp_consent_rejects_membership_in_another_organization(
     )
 
     # Assert
-    assert consent.status_code == 200
+    assert consent.status_code == HTTPStatus.OK
     assert consent.json()["solutions"] == []
-    assert approval.status_code == 403
+    assert approval.status_code == HTTPStatus.FORBIDDEN
     other_organization = await create_organization(users[0], name="Other")
     other_solution = await create_solution(other_organization, catalog=IDENTITY_CATALOG)
     mixed = await clients[0].post(
@@ -337,7 +338,7 @@ async def test_mcp_consent_rejects_membership_in_another_organization(
             "solution_ids": [str(solution.id), str(other_solution.id)],
         },
     )
-    assert mixed.status_code == 403
+    assert mixed.status_code == HTTPStatus.FORBIDDEN
     async with session_scope() as session:
         code = await session.scalar(select(MCPCode))
         assert code is None
@@ -351,7 +352,7 @@ async def test_mcp_concurrent_code_exchange_issues_only_one_token(
     # Race two independent client requests against the same approved code.
     _, _, exchange = authorization
     responses = await asyncio.gather(client.post("/api/v1/mcp/token", data=exchange), client.post("/api/v1/mcp/token", data=exchange))
-    assert sorted(response.status_code for response in responses) == [200, 400]
+    assert sorted(response.status_code for response in responses) == [HTTPStatus.OK, HTTPStatus.BAD_REQUEST]
     async with session_scope() as session:
         tokens = await session.scalars(select(MCPToken))
         assert len(tokens.all()) == 1
@@ -375,12 +376,12 @@ async def test_mcp_exchange_is_single_use_and_stores_only_hashes(
     replay = await client.post("/api/v1/mcp/token", data=exchange)
 
     # Assert
-    assert response.status_code == 200, response.text
+    assert response.status_code == HTTPStatus.OK, response.text
     credential = response.json()["access_token"]
     access_hash = hashlib.sha256(credential.encode()).hexdigest()
     assert response.json() == {"access_token": credential, "token_type": "Bearer", "expires_in": 2592000, "scope": "mcp"}
     assert response.headers["cache-control"] == "no-store"
-    assert replay.status_code == 400
+    assert replay.status_code == HTTPStatus.BAD_REQUEST
     assert replay.json()["error"] == "invalid_grant"
     async with session_scope() as session:
         grants = await session.scalars(select(MCPToken))
@@ -414,9 +415,9 @@ async def test_mcp_exchange_rejects_mismatched_bindings(
     valid = await client.post("/api/v1/mcp/token", data=exchange)
 
     # Assert
-    assert invalid.status_code == 400
+    assert invalid.status_code == HTTPStatus.BAD_REQUEST
     assert invalid.json()["error"] == "invalid_grant"
-    assert valid.status_code == 200
+    assert valid.status_code == HTTPStatus.OK
 
 
 async def test_mcp_exchange_rejects_per_solution_audiences_without_consuming_code(
@@ -432,7 +433,7 @@ async def test_mcp_exchange_rejects_per_solution_audiences_without_consuming_cod
     other_solution = await create_solution(organization, name="other-solution", catalog=IDENTITY_CATALOG)
     other_resource = f"{env.PUBLIC_URL}/api/v1/solutions/{other_solution.id}/proxy/mcp"
     consent = await clients[0].get("/api/v1/mcp/consent", params=request)
-    assert consent.status_code == 200, consent.text
+    assert consent.status_code == HTTPStatus.OK, consent.text
     assert str(other_solution.id) in {choice["id"] for choice in consent.json()["solutions"]}
 
     # Act
@@ -440,9 +441,9 @@ async def test_mcp_exchange_rejects_per_solution_audiences_without_consuming_cod
     valid = await client.post("/api/v1/mcp/token", data=exchange)
 
     # Assert
-    assert invalid.status_code == 400
+    assert invalid.status_code == HTTPStatus.BAD_REQUEST
     assert invalid.json()["error"] == "invalid_target"
-    assert valid.status_code == 200, valid.text
+    assert valid.status_code == HTTPStatus.OK, valid.text
 
 
 @pytest.mark.parametrize(
@@ -452,7 +453,7 @@ async def test_mcp_exchange_rejects_per_solution_audiences_without_consuming_cod
 async def test_mcp_registration_rejects_unsafe_callbacks(client: httpx2.AsyncClient, callback: str) -> None:
     """Reject unsafe redirect destinations at the registration boundary."""
     response = await client.post("/api/v1/mcp/register", json={"redirect_uris": [callback]})
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json()["error"] == "invalid_client_metadata"
 
 
@@ -470,9 +471,9 @@ async def test_mcp_consent_rejects_unregistered_callbacks_and_untrusted_origins(
     denied = await clients[0].post("/api/v1/mcp/consent", json={**request, "approve": False})
 
     # Assert
-    assert bad_callback.status_code == 400
-    assert bad_origin.status_code == 403
-    assert unauthorized.status_code == 403
+    assert bad_callback.status_code == HTTPStatus.BAD_REQUEST
+    assert bad_origin.status_code == HTTPStatus.FORBIDDEN
+    assert unauthorized.status_code == HTTPStatus.FORBIDDEN
     query = parse_qs(urlsplit(denied.json()["url"]).query)
     assert query["error"] == ["access_denied"]
     assert "code" not in query
@@ -502,11 +503,11 @@ async def test_mcp_bearer_is_limited_to_its_resource_and_cannot_authenticate_pla
     profile = await client.get("/api/v1/me", headers=headers)
 
     # Assert
-    assert admitted.status_code == 200
+    assert admitted.status_code == HTTPStatus.OK
     assert admitted.json()["result"]["tools"] == []
-    assert wrong_resource.status_code == 401
-    assert other_path.status_code == 401
-    assert profile.status_code == 401
+    assert wrong_resource.status_code == HTTPStatus.UNAUTHORIZED
+    assert other_path.status_code == HTTPStatus.UNAUTHORIZED
+    assert profile.status_code == HTTPStatus.UNAUTHORIZED
 
 
 @pytest.mark.parametrize("invalidation", ["expiry", "revoke", "membership", "password", "deleted-account"])
@@ -525,7 +526,7 @@ async def test_mcp_grants_recheck_expiry_revocation_identity_and_permissions(
     # Invalidate the issued grant through real storage or the standard client revocation endpoint.
     if invalidation == "revoke":
         response = await client.post("/api/v1/mcp/revoke", data={"token": credential, "client_id": request["client_id"]})
-        assert response.status_code == 200
+        assert response.status_code == HTTPStatus.OK
     else:
         async with session_scope() as session:
             # Invalidate a previously accepted token through persisted grant state.
@@ -550,7 +551,7 @@ async def test_mcp_grants_recheck_expiry_revocation_identity_and_permissions(
 
     # Act and Assert
     response = await client.post("/api/v1/mcp", headers={**MCP_HEADERS, "authorization": f"Bearer {credential}"}, json=LIST_TOOLS)
-    assert response.status_code == (200 if invalidation == "membership" else 401)
+    assert response.status_code == (HTTPStatus.OK if invalidation == "membership" else HTTPStatus.UNAUTHORIZED)
     if invalidation == "membership":
         assert response.json()["result"]["tools"] == []
 
@@ -563,17 +564,17 @@ async def test_mcp_client_revocation_cannot_revoke_another_clients_grant(
     # Arrange
     solution, request, exchange = authorization
     issued = await client.post("/api/v1/mcp/token", data=exchange)
-    assert issued.status_code == 200, issued.text
+    assert issued.status_code == HTTPStatus.OK, issued.text
     credential = issued.json()["access_token"]
     registration = await client.post("/api/v1/mcp/register", json={"redirect_uris": ["https://other-client.example/callback"]})
-    assert registration.status_code == 201, registration.text
+    assert registration.status_code == HTTPStatus.CREATED, registration.text
     other_client_id = registration.json()["client_id"]
 
     # Act
     rejected = await client.post("/api/v1/mcp/revoke", data={"token": credential, "client_id": other_client_id})
 
     # Assert
-    assert rejected.status_code == 200
+    assert rejected.status_code == HTTPStatus.OK
     async with session_scope() as session:
         grant = await session.scalar(select(MCPToken).where(col(MCPToken.hash) == mcp.digest(credential)))
         assert grant is not None
@@ -582,7 +583,7 @@ async def test_mcp_client_revocation_cannot_revoke_another_clients_grant(
 
     # Verify the owning client's otherwise identical request removes the persisted grant.
     revoked = await client.post("/api/v1/mcp/revoke", data={"token": credential, "client_id": request["client_id"]})
-    assert revoked.status_code == 200
+    assert revoked.status_code == HTTPStatus.OK
     async with session_scope() as session:
         assert await session.scalar(select(MCPToken).where(col(MCPToken.hash) == mcp.digest(credential))) is None
 
@@ -596,28 +597,28 @@ async def test_mcp_browser_revocation_is_owner_only(
     # Arrange
     _solution, _, exchange = authorization
     issued = await client.post("/api/v1/mcp/token", data=exchange)
-    assert issued.status_code == 200, issued.text
+    assert issued.status_code == HTTPStatus.OK, issued.text
     listing = await clients[0].get("/api/v1/mcp/tokens")
-    assert listing.status_code == 200
+    assert listing.status_code == HTTPStatus.OK
     grant_id = listing.json()[0]["id"]
     headers = {**MCP_HEADERS, "authorization": f"Bearer {issued.json()['access_token']}"}
 
     # Act and Assert
     other_listing = await clients[1].get("/api/v1/mcp/tokens")
-    assert other_listing.status_code == 200
+    assert other_listing.status_code == HTTPStatus.OK
     assert other_listing.json() == []
     other_revocation = await clients[1].delete(f"/api/v1/mcp/tokens/{grant_id}")
-    assert other_revocation.status_code == 204
+    assert other_revocation.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         assert await session.get(MCPToken, UUID(grant_id)) is not None
-    assert (await client.post("/api/v1/mcp", headers=headers, json=LIST_TOOLS)).status_code == 200
+    assert (await client.post("/api/v1/mcp", headers=headers, json=LIST_TOOLS)).status_code == HTTPStatus.OK
     owner_revocation = await clients[0].delete(f"/api/v1/mcp/tokens/{grant_id}")
 
     # The token owner can revoke the grant independently of the client.
-    assert owner_revocation.status_code == 204
+    assert owner_revocation.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         assert await session.get(MCPToken, UUID(grant_id)) is None
-    assert (await client.post("/api/v1/mcp", headers=headers, json=LIST_TOOLS)).status_code == 401
+    assert (await client.post("/api/v1/mcp", headers=headers, json=LIST_TOOLS)).status_code == HTTPStatus.UNAUTHORIZED
 
 
 @pytest_asyncio.fixture
@@ -660,8 +661,8 @@ async def oauth_solutions(
     return solution, second, unavailable, unselected
 
 
-@pytest_asyncio.fixture
-async def oauth_runtimes(
+@pytest.fixture
+def oauth_runtimes(
     oauth_solutions: tuple[Solution, Solution, Solution, Solution],
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
@@ -719,12 +720,12 @@ async def oauth_tool_client(
             "solution_ids": [str(solution.id), str(second.id), str(unavailable.id)],
         },
     )
-    assert approval.status_code == 200, approval.text
+    assert approval.status_code == HTTPStatus.OK, approval.text
     exchange["code"] = parse_qs(urlsplit(approval.json()["url"]).query)["code"][0]
     issued = await client.post("/api/v1/mcp/token", data=exchange)
 
     # Use the credential returned by the real authorization-code exchange.
-    assert issued.status_code == 200, issued.text
+    assert issued.status_code == HTTPStatus.OK, issued.text
 
     path = "/api/v1/mcp"
     headers = {"authorization": f"Bearer {issued.json()['access_token']}", "accept": "application/json, text/event-stream"}
@@ -740,7 +741,7 @@ async def oauth_tool_client(
             "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "oauth-test", "version": "1"}},
         },
     )
-    assert initialized.status_code == 200, initialized.text
+    assert initialized.status_code == HTTPStatus.OK, initialized.text
     assert "mcp-session-id" not in initialized.headers
 
     # Subsequent calls must use the protocol actually negotiated by initialization.
@@ -748,7 +749,7 @@ async def oauth_tool_client(
 
     # Continue the negotiated MCP session before invoking tools.
     ready = await client.post(path, headers=headers, json={"jsonrpc": "2.0", "method": "notifications/initialized"})
-    assert ready.status_code == 202, ready.text
+    assert ready.status_code == HTTPStatus.ACCEPTED, ready.text
     client.headers.update(headers)
     return client
 
@@ -771,7 +772,7 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
         discovery = await oauth_tool_client.post("/api/v1/mcp", json=LIST_TOOLS)
 
         # Assert
-        assert discovery.status_code == 200, discovery.text
+        assert discovery.status_code == HTTPStatus.OK, discovery.text
         tools = discovery.json()["result"]["tools"]
         assert len(tools) == 2
         assert len({tool["name"] for tool in tools}) == 2
@@ -781,7 +782,7 @@ async def test_oauth_mcp_session_discovers_and_calls_real_sdk_tools(
                 "/api/v1/mcp",
                 json={"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": tool["name"], "arguments": {}}},
             )
-            assert result.status_code == 200, result.text
+            assert result.status_code == HTTPStatus.OK, result.text
             assert result.json()["result"]["structuredContent"] == {"user": str(users[0].id), "authorization": None, "cookie": None}
 
 
@@ -808,11 +809,11 @@ async def test_oauth_mcp_session_enforces_live_consent_and_permissions(
             f"/api/v1/mcp/tokens/{grant_id}",
             json={"solution_ids": [str(solution.id), str(second.id), str(unselected.id)]},
         )
-        assert response.status_code == 403
+        assert response.status_code == HTTPStatus.FORBIDDEN
         response = await clients[1].patch(f"/api/v1/mcp/tokens/{grant_id}", json={"solution_ids": [str(second.id)]})
-        assert response.status_code == 404
+        assert response.status_code == HTTPStatus.NOT_FOUND
         response = await clients[0].patch(f"/api/v1/mcp/tokens/{grant_id}", json={"solution_ids": [str(second.id)]})
-        assert response.status_code == 204
+        assert response.status_code == HTTPStatus.NO_CONTENT
         response = await oauth_tool_client.post("/api/v1/mcp", json=LIST_TOOLS)
         remaining = response.json()["result"]["tools"]
         assert [tool["title"] for tool in remaining] == ["second: Current Identity"]
@@ -886,7 +887,7 @@ async def test_mcp_proxy_supports_session_initialization_discovery_and_invocatio
                 "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "proxy-tests", "version": "1"}},
             },
         )
-        assert initialized.status_code == 200, initialized.text
+        assert initialized.status_code == HTTPStatus.OK, initialized.text
 
         # Preserve session identity and protocol negotiation for subsequent calls.
         assert initialized.headers.get("mcp-session-id")
@@ -901,10 +902,10 @@ async def test_mcp_proxy_supports_session_initialization_discovery_and_invocatio
         )
 
     # Assert
-    assert notification.status_code == 202, notification.text
-    assert discovery.status_code == 200, discovery.text
+    assert notification.status_code == HTTPStatus.ACCEPTED, notification.text
+    assert discovery.status_code == HTTPStatus.OK, discovery.text
     assert {tool["name"] for tool in discovery.json()["result"]["tools"]} == {"current_identity"}
-    assert invocation.status_code == 200, invocation.text
+    assert invocation.status_code == HTTPStatus.OK, invocation.text
     assert invocation.json()["result"]["structuredContent"] == {"user": str(users[0].id), "cookie": None, "authorization": None}
 
 
@@ -940,10 +941,10 @@ async def test_mcp_proxy_supports_current_protocol_without_a_session(
         )
 
     # Assert
-    assert discovery.status_code == 200, discovery.text
+    assert discovery.status_code == HTTPStatus.OK, discovery.text
     assert {tool["name"] for tool in discovery.json()["result"]["tools"]} == {"current_identity"}
     assert "mcp-session-id" not in discovery.headers
-    assert invocation.status_code == 200, invocation.text
+    assert invocation.status_code == HTTPStatus.OK, invocation.text
     assert invocation.json()["result"]["structuredContent"] == {"user": str(users[0].id), "cookie": None, "authorization": None}
 
 
@@ -963,7 +964,7 @@ async def test_mcp_proxy_explains_browser_navigation_without_a_session(
         )
 
     # Assert
-    assert response.status_code == 400
+    assert response.status_code == HTTPStatus.BAD_REQUEST
     assert response.json() == {
         "detail": "This is an MCP endpoint, not a browser page. Connect using an MCP client to initialize a session.",
     }

@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from fastapi import HTTPException
 from factories import create_organization
 from sqlalchemy import text
@@ -31,7 +32,7 @@ async def test_resolve_rejects_existing_connection_from_another_organization(use
             await registries.resolve(session, foreign_organization.id, connection.id, image)
 
     # Assert
-    assert error.value.status_code == 404
+    assert error.value.status_code == HTTPStatus.NOT_FOUND
     assert error.value.detail == "Registry connection not found"
 
 
@@ -57,4 +58,4 @@ async def test_resolve_does_not_decrypt_foreign_credentials(users: tuple[User, U
             await registries.resolve(session, foreign_organization.id, connection.id, image)
 
     # Assert
-    assert error.value.status_code == 404
+    assert error.value.status_code == HTTPStatus.NOT_FOUND

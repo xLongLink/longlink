@@ -3,6 +3,7 @@ import json
 import httpx2
 import pytest
 import importlib
+from http import HTTPStatus
 from anyio import Event, AsyncFile, CancelScope, fail_after, sleep_forever, create_task_group
 from types import ModuleType
 from typing import BinaryIO, cast
@@ -165,7 +166,7 @@ async def test_attachment_streams_binary_and_closes(stored_file: tuple[LongLink,
         await app(scope, receive, send)
 
     # Assert
-    assert messages[0]["status"] == 200
+    assert messages[0]["status"] == HTTPStatus.OK
     headers = dict(messages[0]["headers"])
     assert headers[b"content-type"] == b"application/pdf"
     assert b"content-disposition" not in headers
@@ -185,13 +186,13 @@ async def test_uploaded_attachment_can_be_streamed(stored_file: tuple[LongLink, 
     # Act
     async with app.router.lifespan_context(app), httpx2.AsyncClient(transport=transport, base_url="http://solution") as client:
         created = await client.post("/api/tasks", data={"title": "Uploaded report"}, files={"attachment": ("résumé.pdf", content)})
-        assert created.status_code == 201
+        assert created.status_code == HTTPStatus.CREATED
         task_id = created.json()["id"]
         response = await client.get(f"/api/tasks/{task_id}/attachment")
 
     # Assert
     assert created.json()["attachment"] == "résumé.pdf"
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.content == content
     assert response.headers["content-type"] == "application/pdf"
     assert "content-disposition" not in response.headers
@@ -226,7 +227,7 @@ async def test_missing_attachment_returns_404_before_streaming(
         await app(scope, receive, send)
 
     # Assert
-    assert messages[0]["status"] == 404
+    assert messages[0]["status"] == HTTPStatus.NOT_FOUND
     assert dict(messages[0]["headers"])[b"content-type"] == b"application/json"
     content = b"".join(message["body"] for message in messages if message["type"] == "http.response.body")
     assert json.loads(content) == {"detail": detail}

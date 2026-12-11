@@ -1,5 +1,6 @@
 import pytest
 import asyncio
+from http import HTTPStatus
 from uuid import UUID
 from types import SimpleNamespace
 from fastapi import HTTPException
@@ -193,7 +194,7 @@ async def test_failed_visit_wake_returns_service_unavailable_and_retries(
     # Act
     with pytest.raises(HTTPException) as error:
         await hibernation.touch(organization.id)
-    assert error.value.status_code == 503
+    assert error.value.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     async with session_scope() as session:
         current = await session.get(Organization, organization.id)
         assert current is not None
@@ -277,7 +278,7 @@ async def test_metadata_visit_permits_failed_provisioning_but_sql_work_does_not(
         await hibernation.ensure_ready(organization.id)
 
     # Assert
-    assert error.value.status_code == 503
+    assert error.value.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     async with session_scope() as session:
         current = await session.get(Organization, organization.id)
         assert current is not None

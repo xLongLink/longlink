@@ -1,4 +1,5 @@
 import pytest
+from http import HTTPStatus
 from uuid import UUID
 from datetime import UTC, datetime, timedelta
 from longlink import User, context, identity, permissions
@@ -32,7 +33,7 @@ def test_data_resolves_request_services(monkeypatch: pytest.MonkeyPatch) -> None
     user = User(id=user_id, name="Original", email="user@example.com", updated_at=datetime.now(UTC))
 
     @app.get("/")
-    async def get_context(value: context.Context) -> dict[str, str | bool]:
+    def get_context(value: context.Context) -> dict[str, str | bool]:
         """Expose dependency values for the request-boundary test.
 
         Returns
@@ -82,16 +83,16 @@ def test_data_resolves_request_services(monkeypatch: pytest.MonkeyPatch) -> None
         guest_response = client.get("/", headers={"x-longlink-identity": guest_token})
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"name": "Original", "storage_matches": True}
-    assert refreshed.status_code == 200
+    assert refreshed.status_code == HTTPStatus.OK
     assert refreshed.json() == {"name": "Updated", "storage_matches": True}
-    assert same_version.status_code == 200
+    assert same_version.status_code == HTTPStatus.OK
     assert same_version.json() == refreshed.json()
-    assert stale.status_code == 200
+    assert stale.status_code == HTTPStatus.OK
     assert stale.json() == refreshed.json()
     assert persisted_profile == ("Updated", "updated@example.com", "https://example.com/updated.png")
-    assert guest_response.status_code == 200
+    assert guest_response.status_code == HTTPStatus.OK
     assert guest_response.json() == {"name": "", "storage_matches": True}
 
 

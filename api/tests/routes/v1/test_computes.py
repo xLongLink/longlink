@@ -1,6 +1,7 @@
 import pytest
 import asyncio
 import secrets
+from http import HTTPStatus
 from kr8s import ServerError, NotFoundError
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient
@@ -23,7 +24,7 @@ async def test_platform_user_cannot_access_administrator_computes(
     response = await clients[1].request(method, "/api/v1/computes", json=payload)
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Permission required"}
 
 
@@ -37,9 +38,9 @@ async def test_platform_user_cannot_delete_compute_registry(clients: tuple[Async
     list_response = await clients[0].get("/api/v1/computes")
 
     # Assert
-    assert response.status_code == 403
+    assert response.status_code == HTTPStatus.FORBIDDEN
     assert response.json() == {"detail": "Permission required"}
-    assert list_response.status_code == 200
+    assert list_response.status_code == HTTPStatus.OK
     assert str(compute.id) in {item["id"] for item in list_response.json()["items"]}
 
 
@@ -83,7 +84,7 @@ async def test_compute_list_returns_ordered_page_and_total(clients: tuple[AsyncC
     response = await clients[0].get("/api/v1/computes?page=2&page_size=1")
 
     # Assert
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     assert response.json() == {"items": [{"id": beta_id, "name": "Beta Registry"} | expected_item], "total": 2}
 
 
@@ -110,7 +111,7 @@ async def test_compute_registry_creation_redacts_credentials_and_rejects_duplica
     created = create_response.json()
 
     # Assert
-    assert create_response.status_code == 201
+    assert create_response.status_code == HTTPStatus.CREATED
     assert created["name"] == payload["name"]
     assert created["database_storage_class"] == "local-path"
     assert "kubeconfig" not in created
@@ -129,7 +130,7 @@ async def test_compute_registry_creation_redacts_credentials_and_rejects_duplica
 
     # Reject a duplicate after checking the successful registration's persisted outcome.
     duplicate_response = await clients[0].post("/api/v1/computes", json=payload)
-    assert duplicate_response.status_code == 409
+    assert duplicate_response.status_code == HTTPStatus.CONFLICT
     assert duplicate_response.json() == {"detail": "Compute registry already exists"}
 
 
@@ -164,11 +165,11 @@ async def test_create_rejects_duplicate_compute_clusters(
         "storage_endpoint": "https://storage.example:443",
     }
     create_response = await clients[0].post("/api/v1/computes", json=payload)
-    assert create_response.status_code == 201
+    assert create_response.status_code == HTTPStatus.CREATED
 
     # Act and assert the physical identity conflicts even when the name differs.
     duplicate_response = await clients[0].post("/api/v1/computes", json=payload | {"name": "Cluster Alias"})
-    assert duplicate_response.status_code == 409
+    assert duplicate_response.status_code == HTTPStatus.CONFLICT
     assert duplicate_response.json() == {"detail": "Compute registry already exists"}
 
 
@@ -187,9 +188,9 @@ async def test_compute_registry_delete_rejects_assigned_registry(
     list_response = await clients[0].get("/api/v1/computes")
 
     # Assert
-    assert response.status_code == 409
+    assert response.status_code == HTTPStatus.CONFLICT
     assert response.json() == {"detail": "Compute registry is used by organizations"}
-    assert list_response.status_code == 200
+    assert list_response.status_code == HTTPStatus.OK
     assert str(registry_id) in {item["id"] for item in list_response.json()["items"]}
 
 
@@ -227,7 +228,7 @@ async def test_compute_registry_rejects_exec_authentication_before_constructing_
     response = await clients[0].post("/api/v1/computes", json=payload)
 
     # Assert
-    assert response.status_code == 422
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     assert response.json() == {"detail": "Invalid request. Please check your input and try again."}
     assert await fetch_operations() == []
 
@@ -361,8 +362,8 @@ async def test_compute_registry_deletes_unused_registration(clients: tuple[Async
     list_response = await clients[0].get("/api/v1/computes")
 
     # Assert
-    assert response.status_code == 204
-    assert list_response.status_code == 200
+    assert response.status_code == HTTPStatus.NO_CONTENT
+    assert list_response.status_code == HTTPStatus.OK
     assert str(compute.id) not in {item["id"] for item in list_response.json()["items"]}
 
 
@@ -375,5 +376,5 @@ async def test_compute_registry_deletion_rejects_unknown_registry(clients: tuple
     response = await clients[0].delete(f"/api/v1/computes/{registry_id}")
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
     assert response.json() == {"detail": "Compute registry not found"}
