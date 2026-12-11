@@ -2,8 +2,6 @@ import pytest
 from pathlib import Path
 from src.utils import templates
 
-pytestmark = pytest.mark.no_db
-
 INVALID_RENDERED_DOCUMENTS = [
     pytest.param("---\n---\n", "Rendered YAML template did not contain any documents", id="empty-documents"),
     pytest.param("- application\n", "Rendered YAML templates must contain mapping documents", id="list-document"),

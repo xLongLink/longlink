@@ -4,8 +4,6 @@ from fastapi import HTTPException
 from pydantic import SecretStr
 from src.utils import github
 
-pytestmark = pytest.mark.no_db
-
 PROVIDER_FAILURES = [
     (401, {}, 422, "invalid or expired"),
     (403, {}, 403, "denied account access"),

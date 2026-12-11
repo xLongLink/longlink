@@ -4,8 +4,6 @@ from datetime import UTC, datetime, timedelta
 from src.models.operations import OperationKind, OperationStatus
 from src.database.models.operations import Operation
 
-pytestmark = pytest.mark.no_db
-
 OPERATION_STATES = [
     (False, None, None, OperationStatus.scheduled),
     (False, None, -60, OperationStatus.scheduled),

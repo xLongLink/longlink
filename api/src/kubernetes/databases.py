@@ -327,7 +327,7 @@ async def connection(organization: Organization, api: "Api", *, ca_certificate: 
         # Preserve the cluster DNS hostname for certificate verification even through a local tunnel.
         if ca_certificate is None:
             ca_certificate = await certificate(api, organization.id)
-        database = postgres.Postgres(
+        yield postgres.Postgres(
             host=namespace.database_hostname(organization.id),
             port=port,
             username="postgres",
@@ -336,7 +336,6 @@ async def connection(organization: Organization, api: "Api", *, ca_certificate: 
             # Connect through the tunnel while validating the cluster hostname.
             hostaddr="127.0.0.1",
         )
-        yield database
 
 
 async def certificate(api: "Api", organization_id: UUID) -> str:

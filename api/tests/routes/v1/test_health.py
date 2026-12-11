@@ -8,7 +8,6 @@ from sqlalchemy.engine import URL
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 
-@pytest.mark.no_db
 async def test_healthz_returns_liveness_without_database_access(client: AsyncClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """Report liveness without requiring a database connection."""
 
@@ -33,6 +32,7 @@ async def test_healthz_returns_liveness_without_database_access(client: AsyncCli
     assert response.json() == {"alive": True}
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_readyz_returns_readiness_after_database_query(client: AsyncClient) -> None:
     """Report readiness when the Platform database is available."""
     # Act
@@ -43,7 +43,6 @@ async def test_readyz_returns_readiness_after_database_query(client: AsyncClient
     assert response.json() == {"ready": True}
 
 
-@pytest.mark.no_db
 async def test_readyz_returns_internal_error_when_database_query_fails(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Keep replicas unready when the Platform database cannot be queried."""
     # Arrange

@@ -10,8 +10,6 @@ from src.kubernetes import databases
 from collections.abc import AsyncGenerator
 from src.database.models.organizations import Organization
 
-pytestmark = pytest.mark.no_db
-
 
 def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pytest.MonkeyPatch) -> None:
     """Share real factory clients within each loop without network I/O or cross-loop reuse."""

@@ -1242,6 +1242,7 @@ async def test_queued_deployments_keep_exact_targets(users: tuple[User, User, Us
     "operation",
     [pytest.param(solution_operations.deploy, id="deployment"), pytest.param(solution_operations.delete, id="deletion")],
 )
+@pytest.mark.usefixtures("reset_db")
 async def test_solution_lifecycle_skips_missing_target_without_constructing_providers(
     monkeypatch: pytest.MonkeyPatch,
     operation: Callable[[UUID], Awaitable[None]],

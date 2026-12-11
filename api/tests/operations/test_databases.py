@@ -13,6 +13,8 @@ from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.organizations import Organization, OrganizationActivity
 
+pytestmark = pytest.mark.usefixtures("reset_db")
+
 LEASE_OWNERSHIP_CASES = [
     pytest.param(180, 0, True, id="matching-unexpired-row"),
     pytest.param(300, -120, False, id="replacement-expiry"),

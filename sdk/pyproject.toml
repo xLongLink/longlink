@@ -105,8 +105,8 @@ select = ["ALL"]
 ignore = [
     # Document callable contracts without module boilerplate.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
-    # Explicit response schemas and multi-argument exceptions are project conventions.
-    "raise-vanilla-args", "fast-api-redundant-response-model",
+    # Explicit response schemas are a project convention.
+    "fast-api-redundant-response-model",
     # Async contracts are intentional.
     "unused-async",
     # Prefer readable literals and cohesive functions over metric-driven extractions.

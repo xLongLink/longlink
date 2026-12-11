@@ -6,8 +6,6 @@ from src.kubernetes.utils import apply
 if TYPE_CHECKING:
     from kr8s.asyncio.objects import APIObject
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.mark.parametrize(
     ("exists", "expected_calls"),

@@ -7,7 +7,6 @@ from src.kubernetes import solutions
 from collections.abc import AsyncIterator
 from importlib.resources import files
 
-pytestmark = pytest.mark.no_db
 ORGANIZATION_ID = UUID("00000000-0000-4000-8000-000000000002")
 COMPUTE_NAMESPACE = "longlink-compute-00000000000040008000000000000002"
 
@@ -547,8 +546,7 @@ async def test_solution_delete_removes_resources_before_waiting_for_pods(monkeyp
             The configured Pod observation for the current cleanup poll.
 
         """
-        pod = solutions.Pod({"status": {"phase": next(pod_phases)}}, api=api)
-        yield pod
+        yield solutions.Pod({"status": {"phase": next(pod_phases)}}, api=api)
 
     class Clock:
         """Replace only the deletion module's clock without mutating asyncio."""
@@ -636,8 +634,7 @@ async def test_solution_delete_does_not_repeat_deletions_for_terminating_resourc
             The terminating resources still visible to Kubernetes.
 
         """
-        resource = resource_type({"metadata": {"name": "terminating", "deletionTimestamp": "2026-08-24T00:00:00Z"}}, api=api)
-        yield resource
+        yield resource_type({"metadata": {"name": "terminating", "deletionTimestamp": "2026-08-24T00:00:00Z"}}, api=api)
 
     async def delete(resource: solutions.APIObject) -> None:
         """Record an invalid duplicate deletion request."""

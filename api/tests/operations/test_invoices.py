@@ -23,6 +23,8 @@ from src.database.models.users import User
 from src.database.models.invoices import Invoice
 from src.database.models.organizations import Organization
 
+pytestmark = pytest.mark.usefixtures("reset_db")
+
 
 @pytest.mark.parametrize("status", [Status.running, Status.creating, Status.failed])
 async def test_snapshot_freezes_total_allocations_once_without_measuring_consumption(

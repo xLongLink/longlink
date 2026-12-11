@@ -6,9 +6,6 @@ from conftest import kubernetes_client
 from src.kubernetes import gateway
 from kr8s.asyncio.objects import Deployment
 
-pytestmark = pytest.mark.no_db
-
-
 READY_STATUS = {"observedGeneration": 3, "replicas": 2, "updatedReplicas": 2, "readyReplicas": 2, "availableReplicas": 2}
 
 

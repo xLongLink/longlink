@@ -1,8 +1,5 @@
-import pytest
 from uuid import UUID
 from src.kubernetes import namespace
-
-pytestmark = pytest.mark.no_db
 
 
 def test_organization_workloads_and_databases_use_separate_network_boundaries() -> None:

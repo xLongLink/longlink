@@ -4,8 +4,6 @@ from src.database import session
 from sqlalchemy.engine import URL
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-pytestmark = pytest.mark.no_db
-
 
 async def test_get_session_applies_mysql_engine_options(monkeypatch: pytest.MonkeyPatch) -> None:
     """Apply transaction and pooling options to the MySQL database driver."""

@@ -3,8 +3,6 @@ from httpx2 import AsyncClient, ASGITransport
 from src.mcp import MCPMiddleware
 from starlette.responses import PlainTextResponse
 
-pytestmark = pytest.mark.no_db
-
 SOLUTION = "12345678-1234-5678-1234-567812345678"
 CORS_PATHS = [
     ("/api/v1/mcp/token", True),

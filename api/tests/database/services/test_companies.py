@@ -7,6 +7,8 @@ from src.models.companies import CompanyProfile, CompanySummary
 from src.database.services import companies
 from src.models.pagination import Pagination
 
+pytestmark = pytest.mark.usefixtures("reset_db")
+
 
 async def test_company_profiles_serialize_detached_without_loading_logos_or_references() -> None:
     """Read public profiles with bounded queries and no implicit serialization I/O."""

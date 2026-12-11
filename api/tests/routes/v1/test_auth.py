@@ -175,7 +175,6 @@ def password_reset_token(captured_mail: list[tuple[str, str, str, str | None]]) 
 
 
 @pytest.mark.parametrize("provider", OAUTH_PROVIDERS)
-@pytest.mark.no_db
 async def test_oauth_login_redirects_with_browser_bound_state_and_pkce(
     client: AsyncClient,
     monkeypatch: pytest.MonkeyPatch,
@@ -214,7 +213,6 @@ async def test_oauth_login_redirects_with_browser_bound_state_and_pkce(
 
 
 # Availability depends on complete provider configuration, not account state.
-@pytest.mark.no_db
 async def test_oauth_availability_reports_configured_providers(client: AsyncClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """Report OAuth availability without disclosing confidential client credentials."""
     # Arrange
@@ -231,7 +229,6 @@ async def test_oauth_availability_reports_configured_providers(client: AsyncClie
     assert "google-secret" not in response.text
 
 
-@pytest.mark.no_db
 async def test_oauth_login_rejects_unconfigured_provider_without_state_cookie(client: AsyncClient) -> None:
     """Return not-found for an OAuth provider without complete server configuration."""
     # Act
@@ -243,7 +240,6 @@ async def test_oauth_login_rejects_unconfigured_provider_without_state_cookie(cl
     assert client.cookies.get("longlink_oauth") is None
 
 
-@pytest.mark.no_db
 @pytest.mark.parametrize(
     ("callback_provider", "state"),
     [
@@ -292,7 +288,6 @@ async def test_oauth_callback_rejects_invalid_state_without_provider_exchange(
     assert client.cookies.get("longlink_auth") is None
 
 
-@pytest.mark.no_db
 @pytest.mark.parametrize("provider", OAUTH_PROVIDERS)
 @pytest.mark.parametrize(
     # Malformed callback parameters must not reach the provider exchange.
@@ -706,7 +701,6 @@ async def test_registration_request_does_not_enumerate_existing_accounts(
     assert captured_mail == []
 
 
-@pytest.mark.no_db
 @pytest.mark.parametrize("claims", [None, {}, {"email": ""}, {"email": 123}, {"email": ["member@example.com"]}, {"email": "invalid"}])
 async def test_verify_email_rejects_invalid_token_without_cookie(client: AsyncClient, claims: dict[str, object] | None) -> None:
     """Reject an invalid verification token without creating a browser session."""
@@ -726,7 +720,6 @@ async def test_verify_email_rejects_invalid_token_without_cookie(client: AsyncCl
     assert client.cookies.get("longlink_registration") is None
 
 
-@pytest.mark.no_db
 async def test_malformed_browser_session_is_rejected_before_database_lookup(client: AsyncClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """Reject malformed browser credentials without opening an identity lookup."""
 
@@ -762,7 +755,6 @@ async def test_malformed_browser_session_is_rejected_before_database_lookup(clie
     assert response.json() == {"detail": "Not authenticated"}
 
 
-@pytest.mark.no_db
 async def test_registration_setup_rejects_missing_verification_cookie(client: AsyncClient) -> None:
     """Require verified browser registration state before exposing setup details."""
     # Act
@@ -773,7 +765,6 @@ async def test_registration_setup_rejects_missing_verification_cookie(client: As
     assert response.json() == {"detail": INVALID_REGISTRATION_LINK}
 
 
-@pytest.mark.no_db
 async def test_registration_completion_rejects_missing_verification_cookie(client: AsyncClient) -> None:
     """Prevent account creation without verified browser registration state."""
     # Act
@@ -785,6 +776,7 @@ async def test_registration_completion_rejects_missing_verification_cookie(clien
     assert client.cookies.get("longlink_auth") is None
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_registration_verification_is_stateless(
     client: AsyncClient,
     captured_mail: list[tuple[str, str, str, str | None]],
@@ -831,6 +823,7 @@ async def test_registration_verification_is_stateless(
     assert "Secure" in cookie
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_registration_completion_creates_authenticated_account(
     client: AsyncClient,
     captured_mail: list[tuple[str, str, str, str | None]],
@@ -977,6 +970,7 @@ async def test_password_login_keeps_pending_organization_invitation(
     assert membership is None
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_registration_completion_rejects_duplicate_account(
     client: AsyncClient,
     captured_mail: list[tuple[str, str, str, str | None]],
@@ -1005,7 +999,6 @@ async def test_registration_completion_rejects_duplicate_account(
 
 
 # Reset setup must never infer proof from an ordinary browser session.
-@pytest.mark.no_db
 async def test_password_reset_setup_rejects_missing_reset_cookie(client: AsyncClient) -> None:
     """Reject reset setup without browser-only reset proof."""
     # Act
@@ -1017,7 +1010,6 @@ async def test_password_reset_setup_rejects_missing_reset_cookie(client: AsyncCl
     assert "set-cookie" not in response.headers
 
 
-@pytest.mark.no_db
 async def test_password_reset_verify_rejects_invalid_token_without_cookie(client: AsyncClient) -> None:
     """Reject invalid reset proof before creating browser-only state."""
     # Act
@@ -1030,7 +1022,6 @@ async def test_password_reset_verify_rejects_invalid_token_without_cookie(client
     assert client.cookies.get("longlink_password_reset") is None
 
 
-@pytest.mark.no_db
 async def test_password_reset_rejects_missing_reset_cookie(client: AsyncClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """Reject password replacement without browser-only reset proof."""
 
@@ -1236,7 +1227,6 @@ async def test_password_requests_do_not_send_mail_to_deleted_account(
     assert captured_mail == []
 
 
-@pytest.mark.no_db
 async def test_logout_rejects_untrusted_origin_without_browser_session(client: AsyncClient) -> None:
     """Reject an uncredentialed logout request from an untrusted origin."""
     # Act

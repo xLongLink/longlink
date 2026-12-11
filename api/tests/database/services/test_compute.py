@@ -1,8 +1,11 @@
+import pytest
 from factories import create_compute
 from src.database.session import session_scope
 from src.database.services import compute
 from src.models.pagination import Pagination
 from src.database.models.computes import ComputeRegistry
+
+pytestmark = pytest.mark.usefixtures("reset_db")
 
 
 async def test_compute_search_treats_sql_wildcards_as_literal_characters() -> None:

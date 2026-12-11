@@ -29,10 +29,9 @@ dev = [
 preview = true
 select = ["ALL"]
 ignore = [
-    "incorrect-blank-line-before-class", "multi-line-summary-second-line",
     # Keep concise docstrings without module boilerplate or repeated type information.
     "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
-    "raise-vanilla-args", "fast-api-redundant-response-model",
+    "fast-api-redundant-response-model",
     # Prefer readable literals.
     "magic-value-comparison",
 ]

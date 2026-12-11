@@ -2,8 +2,6 @@ import pytest
 from pydantic import ValidationError
 from src.models.solutions import SolutionPatch, SolutionCreate
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.mark.parametrize("model", [SolutionCreate, SolutionPatch])
 @pytest.mark.parametrize(

@@ -5,8 +5,6 @@ from email.message import EmailMessage
 from src.environments import env
 from src.models.roles import OrganizationRoles
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.fixture
 def sent_mail(monkeypatch: pytest.MonkeyPatch) -> list[tuple[EmailMessage, dict[str, object]]]:

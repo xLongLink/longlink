@@ -9,8 +9,6 @@ from kr8s.asyncio import Api
 from src.kubernetes import storage
 from collections.abc import AsyncGenerator
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.fixture
 def storage_compute() -> SimpleNamespace:

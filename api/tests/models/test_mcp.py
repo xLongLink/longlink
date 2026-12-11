@@ -2,8 +2,6 @@ import pytest
 from pydantic import ValidationError
 from src.models.mcp import TokenExchange, ClientRegistration
 
-pytestmark = pytest.mark.no_db
-
 
 def test_registration_negotiates_only_supported_grant() -> None:
     """Accept refresh-capable clients without advertising refresh-token support."""

@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from sqlalchemy.engine import URL
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_operations_service_create_coalesces_and_reopens_completed_work() -> None:
     """Coalesce unfinished work by target and create successors after completion."""
     first_solution_id = uuid4()
@@ -53,6 +54,7 @@ async def test_operations_service_create_coalesces_and_reopens_completed_work() 
     assert replacement.id != solution.id
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_operations_service_claim_claims_oldest_available_operation() -> None:
     """Claim the oldest available Operation first."""
     older_operation = await queue(target_id=uuid4())
@@ -71,6 +73,7 @@ async def test_operations_service_claim_claims_oldest_available_operation() -> N
     assert claimed.id == older_operation.id
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_operations_service_claim_serializes_active_work() -> None:
     """Allow only one active operation at a time."""
     await queue(target_id=uuid4())
@@ -91,6 +94,7 @@ async def test_operations_service_claim_serializes_active_work() -> None:
     assert await claim_operation() is None
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_operations_service_claim_reclaims_expired_work() -> None:
     """Reclaim an operation abandoned by a worker after its lease expires."""
     # Seed and claim work that its worker will abandon.
@@ -116,6 +120,7 @@ async def test_operations_service_claim_reclaims_expired_work() -> None:
     assert expired_row.failed is None
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_operations_service_expired_leases_cannot_finish() -> None:
     """Keep expired work available for another worker instead of finishing it."""
     # Claim an operation and expire its only lease.
@@ -140,6 +145,7 @@ async def test_operations_service_expired_leases_cannot_finish() -> None:
     assert row.finished_at is None
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_operations_service_records_bounded_failure_reason() -> None:
     """Persist a bounded failure reason in the failed operation field."""
     # Arrange
@@ -160,6 +166,7 @@ async def test_operations_service_records_bounded_failure_reason() -> None:
     assert persisted.failed == ("migration job failed" * 100)[:500]
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_failed_creation_waits_for_other_unfinished_allocation() -> None:
     """Keep creation pending until every unfinished allocation has failed."""
     # Arrange
@@ -197,6 +204,7 @@ async def test_failed_creation_waits_for_other_unfinished_allocation() -> None:
         assert persisted.status == Status.failed
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_operations_service_failed_creation_updates_targets_and_resolves_resource_names() -> None:
     """Expose failed creation work with its concrete failed resource names."""
     # Arrange
@@ -254,6 +262,7 @@ async def test_operations_service_failed_creation_updates_targets_and_resolves_r
     assert solution_item["status"] == OperationStatus.failed
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_operations_service_coalesces_claimed_work() -> None:
     """Reuse claimed work and release it for another attempt."""
     # Seed and claim one operation.
@@ -280,6 +289,7 @@ async def test_operations_service_coalesces_claimed_work() -> None:
         assert released.lease_expires_at is None
 
 
+@pytest.mark.usefixtures("reset_db")
 async def test_operations_service_complete_reenqueues_stale_effective_revision() -> None:
     """Requeue the effective revision when an outdated deploy completes."""
     # Create both revisions in the same Organization before either operation runs.
@@ -326,7 +336,6 @@ async def test_operations_service_complete_reenqueues_stale_effective_revision()
 
 
 @pytest.mark.integration
-@pytest.mark.no_db
 @pytest.mark.parametrize("backend", ["postgresql", "mysql"])
 async def test_claim_globally_leases_one_operation_to_one_concurrent_worker(
     monkeypatch: pytest.MonkeyPatch,

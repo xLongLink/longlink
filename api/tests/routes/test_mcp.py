@@ -34,8 +34,10 @@ IDENTITY_CATALOG = Catalog(endpoints=[Endpoint(path="/api/identity", method="GET
 MCP_HEADERS = {"accept": "application/json, text/event-stream"}
 LIST_TOOLS = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
 
+pytestmark = pytest.mark.usefixtures("reset_db", "connector_lifespan")
 
-@pytest_asyncio.fixture(autouse=True)
+
+@pytest_asyncio.fixture
 async def connector_lifespan() -> AsyncGenerator[None]:
     """Run only the MCP transport lifespan without starting platform background jobs."""
     ready = asyncio.Event()

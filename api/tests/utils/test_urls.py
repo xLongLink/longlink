@@ -2,8 +2,6 @@ import ssl
 import pytest
 from src.utils import urls
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.mark.parametrize(
     ("source", "expected", "expected_connect_args"),

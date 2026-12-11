@@ -21,7 +21,6 @@ async def organization(users: tuple[User, User, User]) -> Organization:
     return await create_organization(users[0])
 
 
-@pytest.mark.no_db
 async def test_inspect_image_requires_authentication_before_metadata_inspection(
     client: AsyncClient,
     monkeypatch: pytest.MonkeyPatch,
