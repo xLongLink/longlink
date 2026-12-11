@@ -1663,14 +1663,22 @@ async def test_update_organization_member_cannot_change_another_organizations_me
     assert next(member for member in other_members if member.user_id == users[2].id).role == OrganizationRoles.write
 
 
+@pytest.mark.parametrize("deleted_coowner", [False, True])
 async def test_update_organization_member_rejects_demoting_last_owner(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
+    *,
+    deleted_coowner: bool,
 ) -> None:
-    """Keep an organization owner when it has no other owners."""
+    """Keep the last active owner even when a deleted user retains an owner membership."""
     # Arrange
     owner = users[0]
     organization = await create_organization(owner)
+    if deleted_coowner:
+        async with session_scope() as session:
+            session.add(UserOrganization(user_id=users[1].id, organization_id=organization.id, role=OrganizationRoles.owner))
+            await session.execute(update(User).where(col(User.id) == users[1].id).values(deleted_at=datetime.now(UTC)))
+            await session.commit()
 
     # Act
     response = await clients[0].patch(f"/api/v1/organizations/{organization.id}/members/{owner.id}", json={"role": "admin"})

@@ -90,7 +90,7 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
     ]
 
     # Count matches before pagination using the same search filters.
-    count_result = await session.execute(select(func.count()).select_from(query.subquery()))
+    count_result = await session.execute(query.with_only_columns(func.count(), maintain_column_froms=True))
     return items, count_result.scalar_one()
 
 

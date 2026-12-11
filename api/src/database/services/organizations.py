@@ -359,7 +359,7 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
     result = await session.scalars(statement)
 
     # Count matches before pagination using the same visibility and search filters.
-    count_result = await session.execute(select(func.count()).select_from(query.subquery()))
+    count_result = await session.execute(query.with_only_columns(func.count(), maintain_column_froms=True))
     return result.all(), count_result.scalar_one()
 
 
@@ -538,8 +538,7 @@ async def update_usage(session: AsyncSession, organization_id: UUID, user_id: UU
     # Serialize payment authorization, capacity changes, and ownership revocation.
     organization, _ = await lock_active_access(session, user_id, organization_id, OrganizationRoles.owner)
     values = payload.model_dump()
-    pending = await operations.has_pending_allocation(session, organization_id)
-    if pending or organization.status not in {Status.running, Status.failed}:
+    if organization.status not in {Status.running, Status.failed} or await operations.has_pending_allocation(session, organization_id):
         raise HTTPException(status_code=409, detail="Organization capacity reconciliation is pending")
     if organization.status == Status.running and all(getattr(organization, name) == value for name, value in values.items()):
         return
@@ -575,6 +574,26 @@ async def update_usage(session: AsyncSession, organization_id: UUID, user_id: UU
     # Freeze desired capacity without changing the last confirmed allocation.
     organization.status = Status.creating
     await operations.enqueue(session, kind=OperationKind.organization_create, target_id=organization_id, allocation=values)
+
+
+def _other_owner_query(organization_id: UUID, member_id: UUID) -> Select[UUID]:
+    """Find another active owner in the same Organization.
+
+    Returns:
+        A query selecting at most one remaining owner's identifier.
+
+    """
+    return (
+        select(col(UserOrganization.user_id))
+        .join(User, col(User.id) == col(UserOrganization.user_id))
+        .where(
+            col(UserOrganization.organization_id) == organization_id,
+            col(UserOrganization.role) == OrganizationRoles.owner,
+            col(UserOrganization.user_id) != member_id,
+            col(User.deleted_at).is_(None),
+        )
+        .limit(1)
+    )
 
 
 async def update_member_role(session: AsyncSession, organization_id: UUID, member_id: UUID, role: OrganizationRoles, user_id: UUID) -> None:
@@ -616,19 +635,7 @@ async def update_member_role(session: AsyncSession, organization_id: UUID, membe
 
     # Reject demotion when no other active owner remains.
     if membership.role == OrganizationRoles.owner:
-        other_owner_id = await session.scalar(
-            select(col(UserOrganization.user_id))
-            .where(
-                col(UserOrganization.organization_id) == organization_id,
-                col(UserOrganization.role) == OrganizationRoles.owner,
-                col(UserOrganization.user_id) != member_id,
-            )
-            # Lock the surviving owner before permitting demotion.
-            .limit(1)
-            .with_for_update(),
-        )
-
-        # Demoting the final active owner would make the Organization unmanageable.
+        other_owner_id = await session.scalar(_other_owner_query(organization_id, member_id).with_for_update(of=UserOrganization))
         if other_owner_id is None:
             raise HTTPException(status_code=409, detail="Organization must have at least one owner")
 
@@ -656,19 +663,7 @@ async def remove_member(session: AsyncSession, organization_id: UUID, member_id:
     if membership.role == OrganizationRoles.owner:
         if caller.role != OrganizationRoles.owner:
             raise HTTPException(status_code=403, detail="Owner management permissions required")
-        other_owner = await session.scalar(
-            select(col(UserOrganization.user_id))
-            .join(User, col(User.id) == col(UserOrganization.user_id))
-            .where(
-                # Other tenants cannot satisfy the remaining-owner requirement.
-                col(UserOrganization.organization_id) == organization_id,
-                col(UserOrganization.role) == OrganizationRoles.owner,
-                # Only another active owner can make this removal safe.
-                col(UserOrganization.user_id) != member_id,
-                col(User.deleted_at).is_(None),
-            )
-            .limit(1),
-        )
+        other_owner = await session.scalar(_other_owner_query(organization_id, member_id))
         if other_owner is None:
             raise HTTPException(status_code=409, detail="Organization must have at least one owner")
 

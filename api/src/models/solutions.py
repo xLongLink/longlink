@@ -2,7 +2,7 @@ import re
 from uuid import UUID
 from typing import Annotated
 from datetime import datetime
-from pydantic import Field, BaseModel, AfterValidator, field_validator
+from pydantic import Field, BaseModel, AfterValidator
 from src.models.types import Image
 from src.models.metadata import LongLinkMetadata
 from src.models.statuses import Status
@@ -14,15 +14,14 @@ MAX_ENVIRONMENT_VALUE_LENGTH = 32768
 MAX_ENVIRONMENT_BYTES = 512 * 1024
 
 
-def validate_environment_variables(envs: dict[str, str]) -> dict[str, str]:
+def validate_environment_variables[T: str | None](envs: dict[str, T]) -> dict[str, T]:
     """Validate solution environment names, ownership, and bounded value sizes.
 
     Returns:
         The supplied environment mapping after validation.
 
     Raises:
-        ValueError: If names are invalid or reserved, values have invalid types,
-            or variable count or encoded sizes exceed the configured limits.
+        ValueError: If names are invalid or reserved, or variable count or encoded sizes exceed the configured limits.
 
     """
     # Limit the number of environment values accepted per solution.
@@ -47,12 +46,12 @@ def validate_environment_variables(envs: dict[str, str]) -> dict[str, str]:
             raise ValueError(msg)
 
         # Bound environment values to avoid oversized runtime secrets.
-        if len(value) > MAX_ENVIRONMENT_VALUE_LENGTH:
+        if value is not None and len(value) > MAX_ENVIRONMENT_VALUE_LENGTH:
             msg = f"Environment variable '{name}' value is too long"
             raise ValueError(msg)
 
     # Leave room for base64 expansion and Kubernetes Secret metadata.
-    if sum(len(name.encode("utf-8")) + len(value.encode("utf-8")) for name, value in envs.items()) > MAX_ENVIRONMENT_BYTES:
+    if sum(len(name.encode("utf-8")) + len((value or "").encode("utf-8")) for name, value in envs.items()) > MAX_ENVIRONMENT_BYTES:
         msg = "Solution environment is too large"
         raise ValueError(msg)
 
@@ -72,20 +71,8 @@ class SolutionCreate(BaseModel):
 class SolutionPatch(BaseModel):
     """Preserve omitted values and remove variables explicitly set to null."""
 
-    envs: dict[str, str | None] = Field(default_factory=dict)
+    envs: Annotated[dict[str, str | None], AfterValidator(validate_environment_variables)] = Field(default_factory=dict)
     expected_revision_id: UUID | None = None
-
-    @field_validator("envs")
-    @classmethod
-    def validate_patch(cls, envs: dict[str, str | None]) -> dict[str, str | None]:
-        """Validate names and supplied values, including removal names.
-
-        Returns:
-            The validated patch preserving None values that request removal.
-
-        """
-        validate_environment_variables({name: value or "" for name, value in envs.items()})
-        return envs
 
 
 class SolutionUpdateCheck(BaseModel):

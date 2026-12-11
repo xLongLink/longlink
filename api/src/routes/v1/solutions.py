@@ -72,7 +72,7 @@ async def check_update(session: auth.Session, user: auth.CurrentUser, solution: 
     """
     # Revalidate maintenance access and the source after unlocked inspection.
     revision, metadata = await _inspect_update(session, solution)
-    solution = await solutions.access(session, solution.id, user.id, lock=False)
+    solution = await solutions.access(session, solution.id, user.id, mode="inspect")
     if solution.desired_revision_id != revision.id:
         raise HTTPException(status_code=409, detail="Desired revision changed during inspection. Check again.")
 
