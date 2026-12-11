@@ -16,7 +16,7 @@ from src.database import session
 from unittest.mock import AsyncMock
 from alembic.config import Config
 from alembic.script import ScriptDirectory
-from tests.conftest import database_api
+from tests.conftest import kubernetes_client
 from collections.abc import Iterator, AsyncIterator
 from src.environments import env
 from sqlalchemy.engine import URL
@@ -418,7 +418,7 @@ async def test_mysql_organization_deletion_removes_registry_backed_revisions(
     scenario = registry_deletion_scenario
     namespace_cleanup = AsyncMock()
     storage_cleanup = AsyncMock()
-    monkeypatch.setattr(src.operations.organizations.client, "api", database_api)
+    monkeypatch.setattr(src.operations.organizations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(src.operations.organizations.utils, "delete_namespace", namespace_cleanup)
     monkeypatch.setattr(src.operations.organizations.Storage, "delete", storage_cleanup)
 

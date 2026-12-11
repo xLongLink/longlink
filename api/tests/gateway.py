@@ -41,7 +41,7 @@ def create_runtime(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, secret: str)
     sdk = LongLink()
 
     @sdk.get("/api/identity", response_model=dict[str, str | None], operation_id="current_identity")
-    async def current_identity(request: Request) -> dict[str, str | None]:
+    def current_identity(request: Request) -> dict[str, str | None]:
         """Expose the admitted actor and credentials at the real Solution boundary.
 
         Returns:

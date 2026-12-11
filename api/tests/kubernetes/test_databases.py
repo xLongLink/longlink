@@ -4,10 +4,10 @@ from uuid import uuid4
 from types import SimpleNamespace
 from contextlib import asynccontextmanager
 from kr8s.asyncio import Api
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, create_autospec
 from src.kubernetes import databases
-from tests.conftest import kubernetes_client
-from collections.abc import AsyncGenerator
+from tests.conftest import async_items, kubernetes_client
+from collections.abc import AsyncIterable, AsyncGenerator
 from kr8s.asyncio.objects import APIObject
 from sqlalchemy.ext.asyncio import AsyncConnection
 from src.database.models.organizations import Organization
@@ -40,18 +40,23 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
     sql.execute.return_value = SimpleNamespace(scalar_one=lambda: clients)
     opened = False
 
-    async def pods(**kwargs: object) -> AsyncGenerator[SimpleNamespace]:
+    def pods(**kwargs: object) -> AsyncIterable[SimpleNamespace]:
         """Expose the Organization's external compute workload.
 
-        Yields:
+        Returns:
             The configured Pod phase and optional deletion timestamp.
 
         """
         assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
-        if phase is not None:
-            yield SimpleNamespace(
-                raw={"metadata": {"deletionTimestamp": "2026-12-07T00:00:00Z"} if terminating else {}, "status": {"phase": phase}},
-            )
+        if phase is None:
+            return async_items(())
+        return async_items(
+            [
+                SimpleNamespace(
+                    raw={"metadata": {"deletionTimestamp": "2026-12-07T00:00:00Z"} if terminating else {}, "status": {"phase": phase}},
+                ),
+            ],
+        )
 
     @asynccontextmanager
     async def sql_connection(_database: str) -> AsyncGenerator[AsyncMock]:
@@ -94,7 +99,7 @@ async def test_wake_only_removes_owned_sleep(monkeypatch: pytest.MonkeyPatch, *,
     # Arrange
     mutations: list[object] = []
 
-    async def refresh(resource: APIObject) -> None:
+    def refresh(resource: APIObject) -> None:
         """Expose a previously stopped cluster with unrelated annotations."""
         resource.raw["metadata"] = {
             "resourceVersion": "12",
@@ -105,13 +110,13 @@ async def test_wake_only_removes_owned_sleep(monkeypatch: pytest.MonkeyPatch, *,
             },
         }
 
-    async def patch(_resource: APIObject, payload: object, **kwargs: object) -> None:
+    def patch(_resource: APIObject, payload: object, **kwargs: object) -> None:
         """Capture annotation-only JSON mutations."""
         assert kwargs["type"] == "json"
         mutations.append(payload)
 
-    monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
-    monkeypatch.setattr(databases.ClusterResource, "patch", patch)
+    monkeypatch.setattr(databases.ClusterResource, "refresh", create_autospec(databases.ClusterResource.refresh, side_effect=refresh))
+    monkeypatch.setattr(databases.ClusterResource, "patch", create_autospec(databases.ClusterResource.patch, side_effect=patch))
 
     # Act
     if managed:
@@ -139,7 +144,7 @@ async def test_database_certificate_reads_cnpg_ca_in_database_namespace(monkeypa
     organization = uuid4()
     observed: list[tuple[str, str, str]] = []
 
-    async def certificate(_client: Api, namespace: str, name: str, *, entry: str) -> str:
+    def certificate(_client: Api, namespace: str, name: str, *, entry: str) -> str:
         """Capture the external trust lookup coordinates.
 
         Returns:
@@ -149,7 +154,7 @@ async def test_database_certificate_reads_cnpg_ca_in_database_namespace(monkeypa
         observed.append((namespace, name, entry))
         return "database-ca-pem"
 
-    monkeypatch.setattr(databases.tls, "certificate", certificate)
+    monkeypatch.setattr(databases.tls, "certificate", AsyncMock(side_effect=certificate))
 
     # Act
     result = await databases.certificate(kubernetes_client(), organization)
@@ -164,23 +169,9 @@ async def test_database_provisioning_applies_exact_allocations(monkeypatch: pyte
     # Arrange
     applied: list[APIObject] = []
 
-    async def apply(resource: APIObject) -> None:
-        """Record Kubernetes manifests without contacting a cluster."""
-        applied.append(resource)
+    monkeypatch.setattr(databases.utils, "apply", AsyncMock(side_effect=applied.append))
 
-    monkeypatch.setattr(databases.utils, "apply", apply)
-
-    async def refresh(_resource: APIObject) -> None:
-        """Represent first provisioning without an existing CNPG cluster.
-
-        Raises:
-            NotFoundError: Always, to represent an absent CNPG Cluster.
-
-        """
-        msg = "missing"
-        raise NotFoundError(msg)
-
-    monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
+    monkeypatch.setattr(databases.ClusterResource, "refresh", AsyncMock(side_effect=NotFoundError("missing")))
 
     organization = Organization(
         name="bootstrap",
@@ -207,17 +198,17 @@ async def test_database_resize_rejects_shrink_before_mutation(monkeypatch: pytes
     # Arrange
     mutations: list[object] = []
 
-    async def refresh(resource: APIObject) -> None:
+    def refresh(resource: APIObject) -> None:
         """Expose the existing binary-sized disk from an older deployment."""
         resource.raw["spec"] = {"storage": {"size": "1Gi"}}
 
-    async def patch(_resource: APIObject, payload: object) -> None:
+    def patch(_resource: APIObject, payload: object) -> None:
         """Record unexpected external mutations."""
         mutations.append(payload)
 
-    monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
-    monkeypatch.setattr(databases.ClusterResource, "patch", patch)
-    monkeypatch.setattr(databases.ResourceQuota, "patch", patch)
+    monkeypatch.setattr(databases.ClusterResource, "refresh", create_autospec(databases.ClusterResource.refresh, side_effect=refresh))
+    monkeypatch.setattr(databases.ClusterResource, "patch", create_autospec(databases.ClusterResource.patch, side_effect=patch))
+    monkeypatch.setattr(databases.ResourceQuota, "patch", create_autospec(databases.ResourceQuota.patch, side_effect=patch))
 
     # Act
     with pytest.raises(ValueError, match="cannot be reduced"):
@@ -232,16 +223,16 @@ async def test_database_reprovisioning_cannot_bypass_disk_shrink_preflight(monke
     # Arrange
     mutations: list[object] = []
 
-    async def refresh(resource: APIObject) -> None:
+    def refresh(resource: APIObject) -> None:
         """Expose an existing database even though its Organization is creating."""
         resource.raw["spec"] = {"storage": {"size": "2Gi"}}
 
-    async def apply(resource: APIObject) -> None:
+    def apply(resource: APIObject) -> None:
         """Record unexpected bootstrap mutations."""
         mutations.append(resource.raw)
 
-    monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
-    monkeypatch.setattr(databases.utils, "apply", apply)
+    monkeypatch.setattr(databases.ClusterResource, "refresh", create_autospec(databases.ClusterResource.refresh, side_effect=refresh))
+    monkeypatch.setattr(databases.utils, "apply", AsyncMock(side_effect=apply))
 
     organization = Organization(name="shrink", compute_id=uuid4(), database_storage_bytes=1_000_000_000)
 
@@ -258,17 +249,17 @@ async def test_database_resize_updates_live_compute_and_storage(monkeypatch: pyt
     # Arrange
     mutations: list[tuple[str, object]] = []
 
-    async def refresh(resource: APIObject) -> None:
+    def refresh(resource: APIObject) -> None:
         """Expose the live database allocation."""
         resource.raw["spec"] = {"storage": {"size": "1000000000"}}
 
-    async def patch(resource: APIObject, payload: object) -> None:
+    def patch(resource: APIObject, payload: object) -> None:
         """Record quota and cluster updates in order."""
         mutations.append((resource.kind, payload))
 
-    monkeypatch.setattr(databases.ClusterResource, "refresh", refresh)
-    monkeypatch.setattr(databases.ClusterResource, "patch", patch)
-    monkeypatch.setattr(databases.ResourceQuota, "patch", patch)
+    monkeypatch.setattr(databases.ClusterResource, "refresh", create_autospec(databases.ClusterResource.refresh, side_effect=refresh))
+    monkeypatch.setattr(databases.ClusterResource, "patch", create_autospec(databases.ClusterResource.patch, side_effect=patch))
+    monkeypatch.setattr(databases.ResourceQuota, "patch", create_autospec(databases.ResourceQuota.patch, side_effect=patch))
 
     # Act
     await databases.resize(kubernetes_client(), uuid4(), storage_bytes=2_000_000_000, cpu_millicores=750, ram_bytes=750_000_000)

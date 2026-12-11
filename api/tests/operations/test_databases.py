@@ -4,6 +4,7 @@ from uuid import UUID, uuid4
 from types import SimpleNamespace
 from datetime import UTC, datetime, timedelta
 from factories import create_organization
+from unittest.mock import AsyncMock
 from src.operations import databases
 from tests.conftest import DatabasePostgres, kubernetes_client, reject_provider_construction
 from src.models.statuses import Status
@@ -158,7 +159,7 @@ async def test_prepare_verifies_readiness_before_opening_postgres(
     cluster = kubernetes_client()
     verified = False
 
-    async def wait_ready(_client: object, _organization: UUID) -> None:
+    def wait_ready(_client: object, _organization: UUID) -> None:
         """Complete the external readiness check before SQL construction."""
         nonlocal verified
         verified = True
@@ -169,7 +170,7 @@ async def test_prepare_verifies_readiness_before_opening_postgres(
             assert verified
             super().__init__(*args, **kwargs)
 
-    monkeypatch.setattr(databases.database_resources, "wait_ready", wait_ready)
+    monkeypatch.setattr(databases.database_resources, "wait_ready", AsyncMock(side_effect=wait_ready))
     monkeypatch.setattr(databases.database_resources.postgres, "Postgres", Database)
 
     # Act
@@ -206,7 +207,7 @@ async def test_prepare_available_database_checks_readiness_without_reinitializin
     cluster = kubernetes_client()
     verified = False
 
-    async def wait_ready(client: object, organization_id: UUID) -> None:
+    def wait_ready(client: object, organization_id: UUID) -> None:
         """Check the captured infrastructure without opening SQL.
 
         Raises:
@@ -221,7 +222,7 @@ async def test_prepare_available_database_checks_readiness_without_reinitializin
             msg = "database is unready"
             raise RuntimeError(msg)
 
-    monkeypatch.setattr(databases.database_resources, "wait_ready", wait_ready)
+    monkeypatch.setattr(databases.database_resources, "wait_ready", AsyncMock(side_effect=wait_ready))
     reject_provider_construction(monkeypatch, (databases.database_resources, "apply"), (databases.database_resources.postgres, "Postgres"))
 
     # Act

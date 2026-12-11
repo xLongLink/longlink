@@ -3,7 +3,7 @@ from uuid import UUID
 from typing import Annotated
 from datetime import datetime
 from pydantic import Field, BaseModel, AfterValidator
-from src.models.types import Image
+from src.models.types import ValidatedImage
 from src.models.metadata import LongLinkMetadata
 from src.models.statuses import Status
 from src.models.resources import OrganizationIdentity, OrganizationSolutionSummary
@@ -64,7 +64,7 @@ class SolutionCreate(BaseModel):
     # Release configuration
     envs: Annotated[dict[str, str], AfterValidator(validate_environment_variables)] = Field(default_factory=dict)
     name: str = Field(min_length=1, max_length=100)
-    image: Image
+    image: ValidatedImage
     description: str | None = Field(default=None, max_length=255)
 
 

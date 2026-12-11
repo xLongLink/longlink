@@ -7,11 +7,12 @@ from src.utils import jobs
 from contextlib import asynccontextmanager
 from kr8s.asyncio import Api
 from src.utils.s3 import Credentials
+from unittest.mock import AsyncMock
 from sqlalchemy.orm import selectinload
 from src.kubernetes import storage
 from src.operations import solutions as solution_operations
 from src.utils.jobs import execute
-from tests.conftest import RUSTFS_ADMIN_PORT, DatabasePostgres, StorageKubernetes, database_api, reject_provider_construction
+from tests.conftest import RUSTFS_ADMIN_PORT, DatabasePostgres, StorageKubernetes, kubernetes_client, reject_provider_construction
 from collections.abc import Callable, Awaitable, AsyncGenerator
 from kr8s.portforward import LocalPortType
 from src.models.types import Image
@@ -85,16 +86,6 @@ async def test_solution_delete_failure_stops_before_provider_credential_cleanup(
     assert claimed is not None
     assert claimed.target_id == solution.id
 
-    async def delete(_client: object, *_args: object) -> None:
-        """Raise the Kubernetes deletion failure under test.
-
-        Raises:
-            RuntimeError: Always, to interrupt Kubernetes deletion.
-
-        """
-        msg = "Kubernetes workload deletion failed"
-        raise RuntimeError(msg)
-
     def unexpected_provider(*args: object, **_kwargs: object) -> object:
         """Record and reject provider construction before Kubernetes deletion completes.
 
@@ -106,8 +97,12 @@ async def test_solution_delete_failure_stops_before_provider_credential_cleanup(
         msg = "provider cleanup ran before Kubernetes deletion completed"
         raise AssertionError(msg)
 
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
-    monkeypatch.setattr(solution_operations.solution_resources, "delete", delete)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
+    monkeypatch.setattr(
+        solution_operations.solution_resources,
+        "delete",
+        AsyncMock(side_effect=RuntimeError("Kubernetes workload deletion failed")),
+    )
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", unexpected_provider)
 
     # Act
@@ -140,11 +135,11 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
         current.database_state = DatabaseState.sleeping
         await session.commit()
 
-    async def wake(_cluster: Api, organization_id: UUID) -> None:
+    def wake(_cluster: Api, organization_id: UUID) -> None:
         """Observe PostgreSQL wake before Solution cleanup starts."""
         calls.append(("wake", organization_id))
 
-    async def delete(_client: object, _organization_id: object, solution_id: object) -> None:
+    def delete(_client: object, _organization_id: object, solution_id: object) -> None:
         """Record workload removal."""
         calls.append(("workload", solution_id))
 
@@ -184,23 +179,23 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
             finally:
                 calls.append(("admin_closed", solution.id))
 
-    async def revoke(_self: storage.rustfs.RustFS, solution: UUID) -> None:
+    def revoke(solution: UUID) -> None:
         """Record credential revocation at the provider boundary."""
         calls.append(("revoke", solution))
 
-    async def delete_prefix(_self: storage.s3.S3, bucket: str, prefix: str) -> None:
+    def delete_prefix(bucket: str, prefix: str) -> None:
         """Record solution file removal from its canonical Organization bucket."""
         assert bucket == f"longlink-{organization.id.hex}"
         calls.append(("prefix", prefix))
 
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(storage, "Service", Service)
-    monkeypatch.setattr(solution_operations.solution_resources, "delete", delete)
+    monkeypatch.setattr(solution_operations.solution_resources, "delete", AsyncMock(side_effect=delete))
     monkeypatch.setattr(solution_operations, "Storage", storage.Storage)
-    monkeypatch.setattr(storage.rustfs.RustFS, "revoke", revoke)
-    monkeypatch.setattr(storage.s3.S3, "delete_prefix", delete_prefix)
+    monkeypatch.setattr(storage.rustfs.RustFS, "revoke", AsyncMock(side_effect=revoke))
+    monkeypatch.setattr(storage.s3.S3, "delete_prefix", AsyncMock(side_effect=delete_prefix))
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", FakePostgres)
-    monkeypatch.setattr(solution_operations.database_resources, "wake", wake)
+    monkeypatch.setattr(solution_operations.database_resources, "wake", AsyncMock(side_effect=wake))
 
     # Act
     await solution_operations.delete(solution.id)
@@ -268,7 +263,7 @@ def solution_cleanup_calls(
     solution = deleted_revision_solution
     calls: list[tuple[str, UUID]] = []
 
-    async def delete(_client: object, organization_id: UUID, solution_id: UUID) -> None:
+    def delete(_client: object, organization_id: UUID, solution_id: UUID) -> None:
         """Complete external workload cleanup before storage fails."""
         assert organization_id == solution.organization_id
         calls.append(("workload", solution_id))
@@ -282,16 +277,16 @@ def solution_cleanup_calls(
             assert organization_id == solution.organization_id
             calls.append(("schema", solution_id))
 
-    async def delete_storage(_self: StorageKubernetes, organization_id: UUID, solution_id: UUID) -> None:
+    def delete_storage(organization_id: UUID, solution_id: UUID) -> None:
         """Record successful storage cleanup on retry."""
         assert organization_id == solution.organization_id
         calls.append(("storage", solution_id))
 
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
-    monkeypatch.setattr(solution_operations.solution_resources, "delete", delete)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
+    monkeypatch.setattr(solution_operations.solution_resources, "delete", AsyncMock(side_effect=delete))
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", Postgres)
     monkeypatch.setattr(solution_operations, "Storage", StorageKubernetes)
-    monkeypatch.setattr(StorageKubernetes, "delete_solution", delete_storage)
+    monkeypatch.setattr(StorageKubernetes, "delete_solution", AsyncMock(side_effect=delete_storage))
     return calls
 
 
@@ -306,7 +301,7 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
     calls = solution_cleanup_calls
     failure = RuntimeError("storage cleanup failed")
 
-    async def fail_storage(_self: StorageKubernetes, organization_id: UUID, solution_id: UUID) -> None:
+    def fail_storage(organization_id: UUID, solution_id: UUID) -> None:
         """Fail only the final external cleanup boundary."""
         assert organization_id == solution.organization_id
         calls.append(("storage", solution_id))
@@ -314,7 +309,7 @@ async def test_solution_delete_storage_failure_preserves_revisions_for_retry(
 
     # Act
     with monkeypatch.context() as storage_failure:
-        storage_failure.setattr(StorageKubernetes, "delete_solution", fail_storage)
+        storage_failure.setattr(StorageKubernetes, "delete_solution", AsyncMock(side_effect=fail_storage))
         with pytest.raises(RuntimeError, match=r"^storage cleanup failed$") as raised:
             await solution_operations.delete(solution.id)
 
@@ -410,7 +405,7 @@ def creation_calls(
     organization = sleeping_solution.organization
     calls: list[str] = []
 
-    async def wake(_cluster: Api, organization_id: UUID) -> None:
+    def wake(_cluster: Api, organization_id: UUID) -> None:
         """Observe wake before schema provisioning and deployment."""
         assert organization_id == organization.id
         calls.append("wake")
@@ -461,7 +456,7 @@ def creation_calls(
             finally:
                 calls.append("close")
 
-    async def apply(
+    def apply(
         _client: object,
         organization_id: object,
         _revision: Revision,
@@ -475,10 +470,10 @@ def creation_calls(
 
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", FakePostgres)
     monkeypatch.setattr(solution_operations.database_resources, "Service", Service)
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
-    monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
+    monkeypatch.setattr(solution_operations.solution_resources, "apply", AsyncMock(side_effect=apply))
     monkeypatch.setattr(solution_operations, "Storage", Storage)
-    monkeypatch.setattr(solution_operations.database_resources, "wake", wake)
+    monkeypatch.setattr(solution_operations.database_resources, "wake", AsyncMock(side_effect=wake))
     return calls
 
 
@@ -604,10 +599,10 @@ async def test_solution_creation_preserves_schema_failure_before_storage_authori
             raise RuntimeError(msg)
 
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", FailingPostgres)
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(solution_operations, "Storage", StorageKubernetes)
 
-    async def service_account(_self: StorageKubernetes, _organization: UUID, _solution: UUID) -> Credentials:
+    def service_account(_organization: UUID, _solution: UUID) -> Credentials:
         """Record credential creation at the external boundary.
 
         Returns:
@@ -617,7 +612,7 @@ async def test_solution_creation_preserves_schema_failure_before_storage_authori
         calls.append("credentials")
         return Credentials("solution", "generated-secret")
 
-    monkeypatch.setattr(StorageKubernetes, "service_account", service_account)
+    monkeypatch.setattr(StorageKubernetes, "service_account", AsyncMock(side_effect=service_account))
 
     # Act and assert
     assert solution.desired_revision_id is not None
@@ -730,7 +725,7 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
         msg = "retry regenerated provider credentials"
         raise AssertionError(msg)
 
-    async def apply(
+    def apply(
         _client: object,
         _organization_id: object,
         _revision: Revision,
@@ -744,8 +739,8 @@ async def test_solution_creation_retry_reuses_persisted_runtime_secrets(
     monkeypatch.setattr(StorageKubernetes, "service_account", unexpected_provider)
 
     # Control only deployment boundaries while exercising real worker transitions.
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
-    monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
+    monkeypatch.setattr(solution_operations.solution_resources, "apply", AsyncMock(side_effect=apply))
     monkeypatch.setattr(solution_operations, "Storage", StorageKubernetes)
 
     # Act
@@ -841,19 +836,9 @@ async def test_initial_deployment_failure_does_not_schedule_recovery(
         },
     )
 
-    async def apply(_client: object, _organization_id: UUID, _revision: Revision, _secrets: dict[str, str], **_kwargs: object) -> None:
-        """Fail the initial Kubernetes rollout.
-
-        Raises:
-            RuntimeError: Always, to model initial rollout failure.
-
-        """
-        msg = "rollout failed"
-        raise RuntimeError(msg)
-
     # Run the real queue worker against the controlled rollout boundary.
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
-    monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
+    monkeypatch.setattr(solution_operations.solution_resources, "apply", AsyncMock(side_effect=RuntimeError("rollout failed")))
     initial = await claim_operation()
     assert initial is not None
 
@@ -893,7 +878,7 @@ async def test_shutdown_keeps_deployment_resumable(users: tuple[User, User, User
         },
     )
 
-    async def apply(
+    def apply(
         _client: object,
         _organization_id: UUID,
         revision: Revision,
@@ -909,8 +894,8 @@ async def test_shutdown_keeps_deployment_resumable(users: tuple[User, User, User
         if revision.image.endswith("@sha256:new") and revision.deployed_at is None:
             raise asyncio.CancelledError
 
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
-    monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
+    monkeypatch.setattr(solution_operations.solution_resources, "apply", AsyncMock(side_effect=apply))
 
     # Execute the initial immutable snapshot before scheduling its replacement.
     initial = await claim_operation()
@@ -1045,7 +1030,7 @@ def rollout(
     """
     request.getfixturevalue("database_runtime")
     provider = Rollout(rollout_solution, failure)
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(solution_operations.solution_resources, "apply", provider.apply)
     return provider
 
@@ -1269,7 +1254,7 @@ async def test_successful_rollout_cannot_publish_after_deletion(users: tuple[Use
             await solutions.delete(session, solution.id, owner.id)
             await session.commit()
 
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(solution_operations.solution_resources, "apply", apply)
     await execute(operation)
 
@@ -1376,7 +1361,7 @@ def queued_rollout(queued_solution: Solution, monkeypatch: pytest.MonkeyPatch) -
 
     """
     provider = QueuedRollout(queued_solution)
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(solution_operations.solution_resources, "apply", provider.apply)
     return provider
 
@@ -1481,7 +1466,7 @@ async def test_solution_creation_skips_deployment_when_deleted_before_credential
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", Postgres)
 
     # Replace only cluster and storage boundaries for deletion cleanup.
-    monkeypatch.setattr(solution_operations.client, "api", database_api)
+    monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(solution_operations, "Storage", StorageKubernetes)
 
     # Act

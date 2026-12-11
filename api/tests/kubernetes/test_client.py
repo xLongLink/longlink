@@ -132,16 +132,7 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
             finally:
                 closed.append("tunnel")
 
-    async def create_api(**_kwargs: object) -> Api:
-        """Share the same API between borrowers, matching the kr8s factory.
-
-        Returns:
-            The shared test API instance.
-
-        """
-        return api
-
-    monkeypatch.setattr(kubernetes_client.kr8s.asyncio, "api", create_api)
+    monkeypatch.setattr(kubernetes_client.kr8s.asyncio, "api", AsyncMock(return_value=api))
     monkeypatch.setattr(databases, "Service", Service)
     kubernetes = await kubernetes_client.api({"apiVersion": "v1"})
     assert await kubernetes_client.api({"apiVersion": "v1"}) is api

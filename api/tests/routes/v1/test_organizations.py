@@ -18,7 +18,7 @@ from unittest.mock import AsyncMock
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Mapper, object_session
 from src.kubernetes import databases
-from tests.conftest import database_api
+from tests.conftest import kubernetes_client
 from collections.abc import AsyncGenerator
 from src.models.tags import TagKind
 from src.models.roles import OrganizationRoles
@@ -296,7 +296,7 @@ async def test_usage_edit_accepts_database_pools_larger_than_compute_and_files(
         "database_storage_bytes": organization.database_storage_bytes,
         "database_cpu_millicores": 1000,
     }
-    monkeypatch.setattr("src.kubernetes.client.api", database_api)
+    monkeypatch.setattr("src.kubernetes.client.api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(databases, "provisioned_storage_bytes", AsyncMock(return_value=organization.database_storage_bytes))
     monkeypatch.setattr(s3.S3, "usage", AsyncMock(return_value=17))
 
@@ -342,7 +342,7 @@ async def test_usage_edit_rejects_desired_and_provisioned_database_shrinking(
         )
     }
     provisioned = AsyncMock(return_value=capacity["database_storage_bytes"] * 2)
-    monkeypatch.setattr("src.kubernetes.client.api", database_api)
+    monkeypatch.setattr("src.kubernetes.client.api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(databases, "provisioned_storage_bytes", provisioned)
     smaller = {**capacity, "database_storage_bytes": capacity["database_storage_bytes"] // 2}
     same_disk = {**capacity, "compute_cpu_millicores": capacity["compute_cpu_millicores"] - 250}
@@ -401,7 +401,7 @@ async def test_usage_edit_preserves_current_files_on_downsize(
     capacity["storage_bytes"] //= 2
     quota = capacity["storage_bytes"]
     provisioned = AsyncMock(return_value=capacity["database_storage_bytes"])
-    monkeypatch.setattr("src.kubernetes.client.api", database_api)
+    monkeypatch.setattr("src.kubernetes.client.api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(databases, "provisioned_storage_bytes", provisioned)
     measurement = AsyncMock(side_effect=[TimeoutError(), quota + 1, quota, quota])
     monkeypatch.setattr(s3.S3, "usage", measurement)
@@ -514,7 +514,7 @@ async def test_usage_edit_accepts_minimum_workload_capacity_and_positive_file_sh
         "database_ram_bytes": 256 * 1024**2,
         "database_storage_bytes": 100 * 1024**2,
     }
-    monkeypatch.setattr("src.kubernetes.client.api", database_api)
+    monkeypatch.setattr("src.kubernetes.client.api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(databases, "provisioned_storage_bytes", AsyncMock(return_value=capacity["database_storage_bytes"]))
     monkeypatch.setattr(s3.S3, "usage", AsyncMock(return_value=0))
 
@@ -562,7 +562,7 @@ async def test_usage_edit_can_update_desired_capacity_before_month_end_snapshot(
         )
     }
     capacity["storage_bytes"] //= 2
-    monkeypatch.setattr("src.kubernetes.client.api", database_api)
+    monkeypatch.setattr("src.kubernetes.client.api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(databases, "provisioned_storage_bytes", AsyncMock(return_value=capacity["database_storage_bytes"]))
     monkeypatch.setattr(s3.S3, "usage", AsyncMock(return_value=0))
 
@@ -671,11 +671,11 @@ async def test_organization_visit_wakes_only_after_authorization_and_passive_rea
         await session.commit()
     wakes: list[UUID] = []
 
-    async def wake(_cluster: Api, organization_id: UUID) -> None:
+    def wake(_cluster: Api, organization_id: UUID) -> None:
         """Observe retained database wake at the Kubernetes boundary."""
         wakes.append(organization_id)
 
-    monkeypatch.setattr(databases, "wake", wake)
+    monkeypatch.setattr(databases, "wake", AsyncMock(side_effect=wake))
 
     # Act
     denied = await clients[1].get(f"/api/v1/organizations/{organization.id}")
@@ -951,7 +951,7 @@ async def measured_storage_organization(
     """
     organization = await create_organization(users[0])
 
-    async def storage_usage(_self: s3.S3, bucket: str) -> int:
+    def storage_usage(bucket: str) -> int:
         """Return usage or raise the configured storage backend failure.
 
         Returns:
@@ -964,7 +964,7 @@ async def measured_storage_organization(
             raise usage
         return usage
 
-    monkeypatch.setattr(s3.S3, "usage", storage_usage)
+    monkeypatch.setattr(s3.S3, "usage", AsyncMock(side_effect=storage_usage))
     return organization
 
 
@@ -1016,7 +1016,7 @@ async def test_organization_storage_endpoint_allows_members(
         session.add(UserOrganization(user_id=regular_member.id, organization_id=organization.id, role=OrganizationRoles.write))
         await session.commit()
 
-    async def storage_usage(_self: s3.S3, bucket: str) -> int:
+    def storage_usage(bucket: str) -> int:
         """Return the bucket's live usage.
 
         Returns:
@@ -1027,7 +1027,7 @@ async def test_organization_storage_endpoint_allows_members(
         assert bucket == f"longlink-{organization.id.hex}"
         return 0
 
-    monkeypatch.setattr(s3.S3, "usage", storage_usage)
+    monkeypatch.setattr(s3.S3, "usage", AsyncMock(side_effect=storage_usage))
     client = clients[1]
 
     # Act
@@ -1086,7 +1086,7 @@ async def test_organization_database_usage_measures_after_commit_and_releases_tu
         await session.commit()
     released: list[UUID] = []
 
-    async def measure(_database: postgres.Postgres, organization_id: UUID) -> int:
+    def measure(organization_id: UUID) -> int:
         """Measure or fail at the external SQL boundary.
 
         Returns:
@@ -1123,9 +1123,9 @@ async def test_organization_database_usage_measures_after_commit_and_releases_tu
         finally:
             released.append(target.id)
 
-    monkeypatch.setattr("src.kubernetes.client.api", database_api)
+    monkeypatch.setattr("src.kubernetes.client.api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(databases, "connection", connection)
-    monkeypatch.setattr(postgres.Postgres, "usage", measure)
+    monkeypatch.setattr(postgres.Postgres, "usage", AsyncMock(side_effect=measure))
 
     # Act
     response = await clients[1].get(f"/api/v1/organizations/{organization.id}/database")
@@ -1309,17 +1309,7 @@ async def test_organization_invitation_reports_email_delivery_failure_and_keeps_
     owner, _, invitee = users
     organization = await create_organization(owner)
 
-    async def refuse(*_args: object) -> None:
-        """Simulate an unreachable SMTP server.
-
-        Raises:
-            SMTPConnectError: Always, to model mail delivery failure after invitation persistence.
-
-        """
-        msg = "Connection refused"
-        raise aiosmtplib.SMTPConnectError(msg)
-
-    monkeypatch.setattr(mail, "send_mail", refuse)
+    monkeypatch.setattr(mail, "send_mail", AsyncMock(side_effect=aiosmtplib.SMTPConnectError("Connection refused")))
 
     # Act
     response = await clients[0].post(f"/api/v1/organizations/{organization.id}/invitations", json={"email": invitee.email, "role": "write"})

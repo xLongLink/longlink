@@ -7,7 +7,7 @@ from fastapi import HTTPException
 from datetime import UTC, datetime, timedelta
 from factories import claim_operation, queue_operation, fetch_operations
 from src.utils import jobs as operation_worker
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 from src.models.operations import OperationKind, OperationStatus
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from src.database.models.operations import Operation
@@ -219,12 +219,12 @@ async def test_execute_persists_handler_failure(
     """Persist a handler failure as the one claimed Operation's terminal outcome."""
 
     # Arrange
-    async def failing_handler(claimed: Operation) -> None:
+    def failing_handler(claimed: Operation) -> None:
         """Raise one expected terminal failure."""
         assert claimed.id == operation.id
         raise failure
 
-    monkeypatch.setattr(operation_worker.organizations, "reconcile", failing_handler)
+    monkeypatch.setattr(operation_worker.organizations, "reconcile", AsyncMock(side_effect=failing_handler))
 
     # Act
     await operation_worker.execute(operation)
@@ -369,6 +369,18 @@ async def test_execute_rejects_lost_terminal_operation_lock(monkeypatch: pytest.
     assert persisted.failed is None
 
 
+async def test_administrator_retries_connection_failure_but_propagates_defects(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Retry unavailable connections without masking unexpected reconciliation errors."""
+    # Arrange
+    sessions = MagicMock(side_effect=[ConnectionRefusedError, TypeError("invalid session")])
+    monkeypatch.setattr(operation_worker, "session_scope", sessions)
+    monkeypatch.setattr(operation_worker, "asyncio", SimpleNamespace(sleep=AsyncMock(side_effect=[None])))
+
+    # Act and assert
+    with pytest.raises(TypeError, match="invalid session"):
+        await operation_worker.run_administrator_reconciler()
+
+
 SCHEDULER_FAILURES = [
     pytest.param(RuntimeError("database unavailable"), None, id="polling"),
     pytest.param(None, RuntimeError("provider unavailable"), id="execution"),
@@ -390,7 +402,7 @@ async def test_scheduler_recovers_from_worker_failures(
     executed: list[Operation] = []
     idle = asyncio.Event()
 
-    async def claim(_session: AsyncSession) -> Operation | None:
+    def claim(_session: AsyncSession) -> Operation | None:
         """Raise once when configured, then return queued Operations.
 
         Returns:
@@ -404,7 +416,7 @@ async def test_scheduler_recovers_from_worker_failures(
             idle.set()
         return result
 
-    async def execute(claimed: Operation) -> None:
+    def execute(claimed: Operation) -> None:
         """Record dispatched Operations before simulating an execution failure."""
         executed.append(claimed)
         if execution_failure is not None:
@@ -417,8 +429,8 @@ async def test_scheduler_recovers_from_worker_failures(
 
     # Replace only the scheduler module's timer boundary, not the shared asyncio module.
     monkeypatch.setattr(operation_worker, "asyncio", SimpleNamespace(sleep=sleep))
-    monkeypatch.setattr(operation_worker.operations, "claim", claim)
-    monkeypatch.setattr(operation_worker, "execute", execute)
+    monkeypatch.setattr(operation_worker.operations, "claim", AsyncMock(side_effect=claim))
+    monkeypatch.setattr(operation_worker, "execute", AsyncMock(side_effect=execute))
 
     # Act
     scheduler = asyncio.create_task(operation_worker.run_operation_scheduler())

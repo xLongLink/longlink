@@ -1,7 +1,7 @@
 import pytest
+from unittest.mock import MagicMock
 from src.kubernetes import storageclasses
-from tests.conftest import kubernetes_client
-from collections.abc import AsyncIterator
+from tests.conftest import async_items, kubernetes_client
 
 
 class StorageClass:
@@ -16,19 +16,7 @@ class StorageClass:
 @pytest.fixture
 def storage_class_listing(monkeypatch: pytest.MonkeyPatch, classes: list[StorageClass]) -> None:
     """Supply the selected test case's StorageClasses to the discovery boundary."""
-
-    # Preserve asynchronous iteration while replacing only the Kubernetes listing.
-    async def listed_classes(**_kwargs: object) -> AsyncIterator[StorageClass]:
-        """Yield the available cluster StorageClasses.
-
-        Yields:
-            Each configured StorageClass object.
-
-        """
-        for storage_class in classes:
-            yield storage_class
-
-    monkeypatch.setattr(storageclasses.StorageClassResource, "list", listed_classes)
+    monkeypatch.setattr(storageclasses.StorageClassResource, "list", MagicMock(return_value=async_items(classes)))
 
 
 @pytest.mark.parametrize(

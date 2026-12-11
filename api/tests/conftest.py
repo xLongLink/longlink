@@ -18,10 +18,10 @@ from sqlalchemy import create_engine
 from kr8s.asyncio import Api
 from src.database import session
 from src.utils.s3 import Credentials
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 from src.kubernetes import storage, organizations
 from src.kubernetes import databases as database_resources
-from collections.abc import AsyncIterator, AsyncGenerator
+from collections.abc import Iterable, AsyncIterable, AsyncIterator, AsyncGenerator
 from src.environments import env
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from src.database.models.base import PlatformModel
@@ -70,16 +70,6 @@ class StorageKubernetes:
 
     async def delete_solution(self, organization: UUID, solution: UUID) -> None:
         """Accept revocation and private-object cleanup without storage I/O."""
-
-
-async def database_api(_kubeconfig: dict[str, object]) -> Api:
-    """Return an opaque API client consumed only by infrastructure fakes.
-
-    Returns:
-        An opaque placeholder typed as a Kubernetes API client.
-
-    """
-    return cast("Api", object())
 
 
 class DatabasePostgres:
@@ -189,22 +179,13 @@ def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
     async def wait_ready(client: object, organization: UUID) -> None:
         """Accept database readiness verification."""
 
-    async def certificate(_client: object, _organization: UUID) -> str:
-        """Return a synthetic certificate consumed only by the SQL fake.
-
-        Returns:
-            The fixed test database CA marker.
-
-        """
-        return "test-database-ca"
-
-    monkeypatch.setattr("src.kubernetes.client.api", database_api)
+    monkeypatch.setattr("src.kubernetes.client.api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(database_resources, "Service", Service)
     monkeypatch.setattr(database_resources, "apply", apply)
     monkeypatch.setattr(database_resources, "resize", resize)
     monkeypatch.setattr(organizations, "apply", boundary)
     monkeypatch.setattr(database_resources, "wait_ready", wait_ready)
-    monkeypatch.setattr(database_resources, "certificate", certificate)
+    monkeypatch.setattr(database_resources, "certificate", AsyncMock(return_value="test-database-ca"))
     monkeypatch.setattr(database_resources.postgres, "Postgres", DatabasePostgres)
 
 
@@ -250,6 +231,18 @@ def reject_provider_construction(monkeypatch: pytest.MonkeyPatch, *targets: tupl
         monkeypatch.setattr(holder, name, unexpected_provider)
 
 
+def async_items[T](items: Iterable[T]) -> AsyncIterable[T]:
+    """Model asynchronous resource listings.
+
+    Returns:
+        An asynchronous listing of the supplied observations.
+
+    """
+    listing = MagicMock()
+    listing.__aiter__.return_value = items
+    return listing
+
+
 def kubernetes_client() -> Api:
     """Return an opaque Kubernetes API boundary.
 
@@ -261,7 +254,7 @@ def kubernetes_client() -> Api:
     return cast("Api", object())
 
 
-async def cluster_uid(_api: Api) -> str:
+def cluster_uid(_api: Api) -> str:
     """Return an independent identity for each registered test cluster.
 
     Returns:
@@ -275,7 +268,7 @@ async def verify_compute_gateway(_cluster: object, _url: str, _certificate: str 
     """Accept inline Compute verification without external Kubernetes I/O."""
 
 
-async def tls_certificate(_cluster: object, namespace: str, name: str) -> str:
+def tls_certificate(_cluster: object, namespace: str, name: str) -> str:
     """Return the requested chart-managed TLS certificate without cluster I/O.
 
     Returns:
@@ -289,25 +282,15 @@ async def tls_certificate(_cluster: object, namespace: str, name: str) -> str:
     ]
 
 
-async def database_storage_class(_cluster: object) -> str:
-    """Return the StorageClass selected from the test Compute cluster.
-
-    Returns:
-        The fixed local-path StorageClass name.
-
-    """
-    return "local-path"
-
-
 @pytest.fixture
 def compute_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
     """Replace external infrastructure discovery and verification for Compute registration."""
     # Keep provider replacements local to tests that explicitly register Compute infrastructure.
-    monkeypatch.setattr("src.kubernetes.client.api", database_api)
-    monkeypatch.setattr("src.kubernetes.client.cluster_uid", cluster_uid)
-    monkeypatch.setattr("src.kubernetes.tls.certificate", tls_certificate)
+    monkeypatch.setattr("src.kubernetes.client.api", AsyncMock(return_value=kubernetes_client()))
+    monkeypatch.setattr("src.kubernetes.client.cluster_uid", AsyncMock(side_effect=cluster_uid))
+    monkeypatch.setattr("src.kubernetes.tls.certificate", AsyncMock(side_effect=tls_certificate))
     monkeypatch.setattr("src.kubernetes.gateway.verify", verify_compute_gateway)
-    monkeypatch.setattr("src.kubernetes.storageclasses.resolve", database_storage_class)
+    monkeypatch.setattr("src.kubernetes.storageclasses.resolve", AsyncMock(return_value="local-path"))
     monkeypatch.setattr("src.kubernetes.storage.Storage.controller_credentials", StorageKubernetes.controller_credentials)
     monkeypatch.setattr("src.kubernetes.storage.Storage.verify", StorageKubernetes.verify)
 

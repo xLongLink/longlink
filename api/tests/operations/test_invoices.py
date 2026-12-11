@@ -14,6 +14,7 @@ from sqlmodel import col
 from factories import create_organization
 from sqlalchemy import event, select
 from urllib.parse import parse_qs, urlsplit
+from unittest.mock import AsyncMock
 from src.operations import invoices
 from collections.abc import AsyncGenerator
 from src.environments import env
@@ -535,8 +536,7 @@ def recovered_provider(
     monkeypatch.setattr(env, "STRIPE_WEBHOOK_SECRET", "whsec_invoices")
     requests: list[tuple[str, str]] = []
 
-    async def request(
-        _self: stripe.HTTPXClient,
+    def request(
         method: str,
         url: str,
         _headers: object,
@@ -571,7 +571,7 @@ def recovered_provider(
             raise AssertionError(msg)
         return json.dumps(payload).encode(), 200, {}
 
-    monkeypatch.setattr(stripe.HTTPXClient, "request_async", request)
+    monkeypatch.setattr(stripe.HTTPXClient, "request_async", AsyncMock(side_effect=request))
     return requests
 
 
@@ -634,8 +634,7 @@ async def test_issue_rejects_invalid_recovered_resource_lines(monkeypatch: pytes
     monkeypatch.setattr(env, "STRIPE_WEBHOOK_SECRET", "whsec_invoices")
     requests: list[tuple[str, str]] = []
 
-    async def request(
-        _self: stripe.HTTPXClient,
+    def request(
         method: str,
         url: str,
         _headers: object,
@@ -690,7 +689,7 @@ async def test_issue_rejects_invalid_recovered_resource_lines(monkeypatch: pytes
             raise AssertionError(msg)
         return json.dumps(payload).encode(), 200, {}
 
-    monkeypatch.setattr(stripe.HTTPXClient, "request_async", request)
+    monkeypatch.setattr(stripe.HTTPXClient, "request_async", AsyncMock(side_effect=request))
 
     # Act
     with pytest.raises(HTTPException) as error:
@@ -723,8 +722,7 @@ async def test_issue_rejects_duplicate_remote_invoices_without_replacement(monke
     monkeypatch.setattr(env, "STRIPE_WEBHOOK_SECRET", "whsec_invoices")
     requests: list[tuple[str, str]] = []
 
-    async def request(
-        _self: stripe.HTTPXClient,
+    def request(
         method: str,
         url: str,
         _headers: object,
@@ -757,7 +755,7 @@ async def test_issue_rejects_duplicate_remote_invoices_without_replacement(monke
         }
         return json.dumps(payload).encode(), 200, {}
 
-    monkeypatch.setattr(stripe.HTTPXClient, "request_async", request)
+    monkeypatch.setattr(stripe.HTTPXClient, "request_async", AsyncMock(side_effect=request))
 
     # Act
     with pytest.raises(HTTPException) as error:
@@ -920,17 +918,7 @@ async def invoice_polling_cycle(
     monkeypatch.setattr(env, "STRIPE_SECRET_KEY", "sk_test_invoices")
     monkeypatch.setattr(env, "STRIPE_WEBHOOK_SECRET", "whsec_invoices")
 
-    async def request(_self: stripe.HTTPXClient, *_args: object, **_kwargs: object) -> tuple[bytes, int, dict[str, str]]:
-        """Keep captured invoices pending while replacing only external Stripe HTTP.
-
-        Raises:
-            RuntimeError: Always, to keep invoices pending after provider unavailability.
-
-        """
-        msg = "private provider credentials"
-        raise RuntimeError(msg)
-
-    monkeypatch.setattr(stripe.HTTPXClient, "request_async", request)
+    monkeypatch.setattr(stripe.HTTPXClient, "request_async", AsyncMock(side_effect=RuntimeError("private provider credentials")))
     monkeypatch.setattr(invoices, "asyncio", SimpleNamespace(sleep=poller.sleep))
 
     event.listen(engine.sync_engine, "before_cursor_execute", interrupt_database, named=True)

@@ -11,6 +11,7 @@ from sqlmodel import col
 from factories import add_member, create_solution, fetch_operations, create_organization, assert_no_new_operations
 from src.utils import images
 from sqlalchemy import func, event, select
+from unittest.mock import AsyncMock
 from sqlalchemy.orm import Mapper, selectinload
 from src.models.roles import OrganizationRoles
 from src.models.types import Image
@@ -40,16 +41,7 @@ def mock_image_metadata(monkeypatch: pytest.MonkeyPatch, metadata: LongLinkMetad
         else LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))
     )
 
-    async def inspect_image(_image: object, _connection: object | None = None) -> LongLinkMetadata:
-        """Return the configured metadata response.
-
-        Returns:
-            The immutable image metadata selected by the fixture.
-
-        """
-        return resolved
-
-    monkeypatch.setattr(images, "required_metadata", inspect_image)
+    monkeypatch.setattr(images, "required_metadata", AsyncMock(return_value=resolved))
 
 
 async def test_list_apps_returns_requested_page_for_admin(
@@ -194,17 +186,7 @@ async def test_create_app_enforces_the_per_organization_limit(
 @pytest.fixture
 def inspected_image_metadata(monkeypatch: pytest.MonkeyPatch, metadata: LongLinkMetadata | None) -> None:
     """Control parsed metadata while retaining real missing-image translation."""
-
-    async def inspect_image(_client: AsyncClient, _image: Image, _base: str, _connection: object | None = None) -> LongLinkMetadata | None:
-        """Return the image parser result from the external registry boundary.
-
-        Returns:
-            The configured metadata or a missing image result.
-
-        """
-        return metadata
-
-    monkeypatch.setattr(images, "inspect", inspect_image)
+    monkeypatch.setattr(images, "inspect", AsyncMock(return_value=metadata))
 
 
 @pytest.mark.parametrize(
@@ -261,17 +243,11 @@ async def test_create_app_checks_organization_access_before_validating_payload(
     # Arrange
     organization_id = UUID(int=1)
 
-    async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
-        """Fail if invalid input reaches remote image inspection.
-
-        Raises:
-            AssertionError: Always, because invalid payloads must stop before registry access.
-
-        """
-        msg = "invalid solution payload must not inspect image metadata"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
+    monkeypatch.setattr(
+        images,
+        "required_metadata",
+        AsyncMock(side_effect=AssertionError("invalid solution payload must not inspect image metadata")),
+    )
 
     # Act
     response = await clients[1].post(f"/api/v1/organizations/{organization_id}/solutions", json={"name": "dashboard"})
@@ -291,18 +267,11 @@ async def test_create_app_rejects_non_member_without_creating_state(
     organization = await create_organization(users[0])
     previous_operations = await fetch_operations()
 
-    # Prevent unauthorized requests from reaching the external registry boundary.
-    async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
-        """Fail if denied creation reaches remote image inspection.
-
-        Raises:
-            AssertionError: Always, because denied creation must stop before registry access.
-
-        """
-        msg = "denied solution creation must not inspect image metadata"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
+    monkeypatch.setattr(
+        images,
+        "required_metadata",
+        AsyncMock(side_effect=AssertionError("denied solution creation must not inspect image metadata")),
+    )
 
     # Act
     response = await clients[1].post(
@@ -392,7 +361,7 @@ async def secret_solution(
 def unchanged_image_metadata(monkeypatch: pytest.MonkeyPatch) -> None:
     """Resolve unchanged image metadata without registry I/O."""
 
-    async def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
+    def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Resolve latest and the current digest to the same immutable test image.
 
         Returns:
@@ -402,7 +371,7 @@ def unchanged_image_metadata(monkeypatch: pytest.MonkeyPatch) -> None:
         assert image in {"ghcr.io/longlink/dashboard:latest", "ghcr.io/longlink/dashboard@sha256:first"}
         return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:first"), permissions=Catalog(endpoints=[]))
 
-    monkeypatch.setattr(images, "required_metadata", metadata)
+    monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=metadata))
 
 
 @pytest.mark.parametrize("banner", [None, "https://example.com/deployed.png"])
@@ -540,17 +509,11 @@ async def test_create_app_returns_403_for_regular_member(
     await add_member(user=regular_member, organization=organization, role=OrganizationRoles.write)
     previous_operations = await fetch_operations()
 
-    async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
-        """Fail if denied creation reaches remote image inspection.
-
-        Raises:
-            AssertionError: Always, because denied creation must stop before registry access.
-
-        """
-        msg = "denied solution creation must not inspect image metadata"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
+    monkeypatch.setattr(
+        images,
+        "required_metadata",
+        AsyncMock(side_effect=AssertionError("denied solution creation must not inspect image metadata")),
+    )
 
     # Act
     response = await clients[1].post(
@@ -625,7 +588,7 @@ async def test_get_app_logs_returns_pod_logs(
     await add_member(user=users[1], organization=organization, role=OrganizationRoles.maintain)
     captured: dict[str, UUID | str] = {}
 
-    async def logs(_client: object, organization_id: UUID, solution_id: UUID) -> list[str]:
+    def logs(_client: object, organization_id: UUID, solution_id: UUID) -> list[str]:
         """Record the requested Solution and return its recent output.
 
         Returns:
@@ -636,17 +599,8 @@ async def test_get_app_logs_returns_pod_logs(
         captured["organization"] = organization_id
         return ["line 1", "line 2"]
 
-    async def cluster_api(_kubeconfig: object) -> object:
-        """Return an opaque cluster connection for log retrieval.
-
-        Returns:
-            An opaque object consumed by the controlled log adapter.
-
-        """
-        return object()
-
-    monkeypatch.setattr("src.routes.v1.solutions.client.api", cluster_api)
-    monkeypatch.setattr("src.routes.v1.solutions.solution_resources.logs", logs)
+    monkeypatch.setattr("src.routes.v1.solutions.client.api", AsyncMock(return_value=object()))
+    monkeypatch.setattr("src.routes.v1.solutions.solution_resources.logs", AsyncMock(side_effect=logs))
 
     # Act
     response = await clients[client_index].get(f"/api/v1/solutions/{app.id}/logs")
@@ -682,17 +636,7 @@ async def test_app_logs_reject_non_maintainers_before_constructing_kubernetes(
     if role is not None:
         await add_member(user=member, organization=organization, role=role)
 
-    async def unexpected_kubernetes(*_args: object) -> object:
-        """Fail if authorization reaches the external cluster boundary.
-
-        Raises:
-            AssertionError: Always, because denied log access must stop before cluster construction.
-
-        """
-        msg = "Kubernetes client was constructed"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr("src.routes.v1.solutions.client.api", unexpected_kubernetes)
+    monkeypatch.setattr("src.routes.v1.solutions.client.api", AsyncMock(side_effect=AssertionError("Kubernetes client was constructed")))
 
     # Act
     response = await clients[1].get(f"/api/v1/solutions/{app.id}/logs")
@@ -715,7 +659,7 @@ async def test_app_logs_return_unavailable_when_backend_fails(
     organization = await create_organization(owner)
     app = await create_solution(organization)
 
-    async def unavailable_kubernetes(_kubeconfig: object) -> object:
+    def unavailable_kubernetes(_kubeconfig: object) -> object:
         """Fail at the configured Kubernetes boundary.
 
         Returns:
@@ -731,18 +675,8 @@ async def test_app_logs_return_unavailable_when_backend_fails(
             raise RuntimeError(msg)
         return object()
 
-    async def unavailable_logs(_client: object, _organization_id: UUID, _solution_id: UUID) -> list[str]:
-        """Fail retrieval separately from client construction.
-
-        Raises:
-            RuntimeError: Always, to model log retrieval failure after client construction.
-
-        """
-        msg = "logs unavailable"
-        raise RuntimeError(msg)
-
-    monkeypatch.setattr("src.routes.v1.solutions.client.api", unavailable_kubernetes)
-    monkeypatch.setattr("src.routes.v1.solutions.solution_resources.logs", unavailable_logs)
+    monkeypatch.setattr("src.routes.v1.solutions.client.api", AsyncMock(side_effect=unavailable_kubernetes))
+    monkeypatch.setattr("src.routes.v1.solutions.solution_resources.logs", AsyncMock(side_effect=RuntimeError("logs unavailable")))
 
     # Act
     response = await clients[0].get(f"/api/v1/solutions/{app.id}/logs")
@@ -765,17 +699,7 @@ async def test_solution_logs_reject_deleted_solution_before_constructing_kuberne
     delete_response = await clients[0].delete(f"/api/v1/solutions/{solution.id}")
     assert delete_response.status_code == HTTPStatus.NO_CONTENT
 
-    async def unexpected_kubernetes(*_args: object) -> object:
-        """Fail if a deleted Solution reaches the cluster boundary.
-
-        Raises:
-            AssertionError: Always, because deleted Solutions must not access the cluster.
-
-        """
-        msg = "Kubernetes client was constructed"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr("src.routes.v1.solutions.client.api", unexpected_kubernetes)
+    monkeypatch.setattr("src.routes.v1.solutions.client.api", AsyncMock(side_effect=AssertionError("Kubernetes client was constructed")))
 
     # Act
     response = await clients[0].get(f"/api/v1/solutions/{solution.id}/logs")
@@ -886,16 +810,11 @@ async def test_create_solution_accepts_long_display_name(
     organization = await create_organization(users[0])
     previous_operations = await fetch_operations()
 
-    async def inspect_image(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
-        """Return valid immutable image metadata.
-
-        Returns:
-            Metadata for the fixed test digest with an empty endpoint catalog.
-
-        """
-        return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))
-
-    monkeypatch.setattr(images, "required_metadata", inspect_image)
+    monkeypatch.setattr(
+        images,
+        "required_metadata",
+        AsyncMock(return_value=LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))),
+    )
 
     # Act
     response = await clients[0].post(
@@ -936,17 +855,7 @@ async def test_update_rejects_stale_revision(
     solution = await create_solution(organization, envs={"KEEP": "private-value", "DROP": "old-value"})
     url = f"/api/v1/solutions/{solution.id}/update"
 
-    async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
-        """Fail if a stale submission reaches image resolution.
-
-        Raises:
-            AssertionError: Always, because stale revision review must stop before image resolution.
-
-        """
-        msg = "stale update must not inspect image metadata"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
+    monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=AssertionError("stale update must not inspect image metadata")))
 
     # Act
     stale_response = await clients[0].post(url, json={"expected_revision_id": str(uuid4())})
@@ -971,17 +880,11 @@ async def test_update_rejects_solution_without_desired_revision(
         current.desired_revision_id = None
         await session.commit()
 
-    async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
-        """Fail if a revision-less candidate reaches image resolution.
-
-        Raises:
-            AssertionError: Always, because an absent desired revision must stop before image resolution.
-
-        """
-        msg = "revision-less update must not inspect image metadata"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
+    monkeypatch.setattr(
+        images,
+        "required_metadata",
+        AsyncMock(side_effect=AssertionError("revision-less update must not inspect image metadata")),
+    )
 
     # Act
     get_response = await clients[0].get(url)
@@ -1007,7 +910,7 @@ async def test_update_allows_unchanged_deployments(
     source = "ghcr.io/longlink/dashboard:latest"
     resolved = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:first"), permissions=Catalog(endpoints=[]))
 
-    async def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
+    def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Require latest at the external registry boundary.
 
         Returns:
@@ -1017,7 +920,7 @@ async def test_update_allows_unchanged_deployments(
         assert image == source
         return resolved
 
-    monkeypatch.setattr(images, "required_metadata", metadata)
+    monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=metadata))
 
     # Verify the first update saves the resolved digest while preserving environment values.
     initial_response = await clients[0].post(url, json={})
@@ -1055,7 +958,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
     resolved = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:first"), permissions=Catalog(endpoints=[]))
     inspected: list[str] = []
 
-    async def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
+    def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Resolve the current candidate metadata at the external boundary.
 
         Returns:
@@ -1065,7 +968,7 @@ async def test_update_reresolves_moved_tag_and_enforces_required_envs(
         inspected.append(image)
         return resolved
 
-    monkeypatch.setattr(images, "required_metadata", metadata)
+    monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=metadata))
     assert (await clients[0].post(url, json={})).status_code == HTTPStatus.NO_CONTENT
 
     # Snapshot the committed release and queued work before any rejected update.
@@ -1158,17 +1061,11 @@ async def denied_update_solution(
             session.add(UserOrganization(user_id=users[1].id, organization_id=organization.id, role=role))
             await session.commit()
 
-    async def unexpected_metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
-        """Fail if denied inspection reaches remote image resolution.
-
-        Raises:
-            AssertionError: Always, because denied inspection must stop before image resolution.
-
-        """
-        msg = "denied update check must not inspect image metadata"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr(images, "required_metadata", unexpected_metadata)
+    monkeypatch.setattr(
+        images,
+        "required_metadata",
+        AsyncMock(side_effect=AssertionError("denied update check must not inspect image metadata")),
+    )
     return solution
 
 
@@ -1219,7 +1116,7 @@ async def test_update_check_allows_maintainer_without_registry_oracle(
         await session.commit()
     url = f"/api/v1/solutions/{solution.id}/update"
 
-    async def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
+    def metadata(image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Resolve metadata for the persisted source at the external boundary.
 
         Returns:
@@ -1228,7 +1125,7 @@ async def test_update_check_allows_maintainer_without_registry_oracle(
         """
         return LongLinkMetadata(image=image, permissions=Catalog(endpoints=[]))
 
-    monkeypatch.setattr(images, "required_metadata", metadata)
+    monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=metadata))
 
     # Act
     async with session_scope() as session:
@@ -1450,15 +1347,6 @@ async def test_update_rolls_back_revision_and_pointer_after_queue_insert_failure
     previous_operations = await fetch_operations()
     inserted_targets: list[UUID] = []
 
-    async def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
-        """Provide a changed valid release at the metadata transport boundary.
-
-        Returns:
-            Metadata for the candidate image digest with an empty endpoint catalog.
-
-        """
-        return LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:candidate"), permissions=Catalog(endpoints=[]))
-
     def fail_insert(_mapper: Mapper[Operation], connection: Connection, operation: Operation) -> None:
         """Fail only after the real queue INSERT and release snapshot flush.
 
@@ -1473,7 +1361,13 @@ async def test_update_rolls_back_revision_and_pointer_after_queue_insert_failure
         msg = "queue INSERT failed"
         raise RuntimeError(msg)
 
-    monkeypatch.setattr(images, "required_metadata", metadata)
+    monkeypatch.setattr(
+        images,
+        "required_metadata",
+        AsyncMock(
+            return_value=LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:candidate"), permissions=Catalog(endpoints=[])),
+        ),
+    )
     event.listen(Operation, "after_insert", fail_insert)
     try:
         # Act
@@ -1523,7 +1417,7 @@ async def test_environment_patch_validates_merged_limits(
     solution = await create_solution(organization, envs=envs)
     image = Image("ghcr.io/longlink/dashboard@sha256:next")
 
-    async def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
+    def metadata(_image: Image, _connection: object | None = None) -> LongLinkMetadata:
         """Provide a valid release without additional required variables.
 
         Returns:
@@ -1532,7 +1426,7 @@ async def test_environment_patch_validates_merged_limits(
         """
         return LongLinkMetadata(image=image, permissions=Catalog(endpoints=[]))
 
-    monkeypatch.setattr(images, "required_metadata", metadata)
+    monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=metadata))
     url = f"/api/v1/solutions/{solution.id}/update"
     previous_operations = await fetch_operations()
 

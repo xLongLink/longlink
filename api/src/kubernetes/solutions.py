@@ -5,6 +5,7 @@ from kr8s import ServerError, NotFoundError, APITimeoutError, ConnectionClosedEr
 from uuid import UUID
 from typing import cast
 from src.utils import templates
+from contextlib import aclosing
 from kr8s.asyncio import Api
 from src.kubernetes import utils, namespace
 from collections.abc import AsyncIterator
@@ -14,22 +15,39 @@ from src.database.models.solutions import Revision
 
 SOLUTION_ID_LABEL = "longlink.io/solution-id"
 SOLUTION_CPU_REQUEST_MILLICORES = 100
+TERMINAL_POD_PHASES = frozenset({"Succeeded", "Failed"})
 KnativeServiceResource = new_class("Service", "serving.knative.dev/v1", asyncio=True, plural="services")
 
 
-async def _has_active_pods(api: Api, namespace: str, selector: dict[str, str]) -> bool:
-    """Return whether matching Pods still need to terminate before cleanup proceeds.
+async def _active_pod(api: Api, namespace: str, selector: dict[str, str]) -> Pod | None:
+    """Find a Pod that still blocks cleanup.
 
     Returns:
-        Whether any matching Pod remains outside a terminal phase.
+        The first non-terminal Pod, or None when cleanup can proceed.
 
     """
     # Missing or non-terminal phases still block schema and credential cleanup.
     async for candidate in Pod.list(api=api, namespace=namespace, label_selector=selector):
         pod = cast("Pod", candidate)
-        if pod.raw.get("status", {}).get("phase") not in {"Succeeded", "Failed"}:
-            return True
-    return False
+        if pod.raw.get("status", {}).get("phase") not in TERMINAL_POD_PHASES:
+            return pod
+    return None
+
+
+async def _wait_for_migration_pods(api: Api, namespace: str, job_name: str) -> None:
+    """Recheck all migration Pods after termination or a dropped watch."""
+    while pod := await _active_pod(api, namespace, {"job-name": job_name}):
+        try:
+            async with asyncio.timeout(30), aclosing(pod.watch()) as events:
+                async for event, updated in events:
+                    if event == "DELETED" or updated.raw.get("status", {}).get("phase") in TERMINAL_POD_PHASES:
+                        break
+                else:
+                    await asyncio.sleep(1)
+        except TimeoutError:
+            continue
+        except (APITimeoutError, ConnectionClosedError, ServerError, httpx.HTTPError):
+            await asyncio.sleep(5)
 
 
 async def _delete_resources(resources: AsyncIterator[APIObject]) -> bool:
@@ -103,9 +121,7 @@ async def _stop_migrations(api: Api, namespace: str, solution_id: UUID, resume_j
         # Controller acknowledgement precedes checking for remaining migration Pods.
         await job.patch({"spec": {"suspend": True}})
         await _wait_for_job_condition(job, {"Suspended"})
-        while await _has_active_pods(api, namespace, {"job-name": job.name}):  # ruff: ignore[async-busy-wait] - Poll external Kubernetes state.
-            # Suspension is safe only after every migration Pod has stopped.
-            await asyncio.sleep(5)
+        await _wait_for_migration_pods(api, namespace, job.name)
 
 
 async def _wait_for_rollout(deployed: APIObject) -> None:
@@ -255,7 +271,7 @@ async def delete(api: "Api", organization_id: UUID, solution_id: UUID) -> None:
                 remaining = True
 
         # Provider cleanup must not race a remaining Pod that can still use runtime credentials.
-        if not remaining and not await _has_active_pods(api, compute_namespace, {SOLUTION_ID_LABEL: str(solution_id)}):
+        if not remaining and await _active_pod(api, compute_namespace, {SOLUTION_ID_LABEL: str(solution_id)}) is None:
             return
         await asyncio.sleep(5)
 
@@ -296,7 +312,7 @@ async def _log_pod(api: "Api", organization_id: UUID, solution_id: UUID) -> Pod:
         pod = cast("Pod", candidate)
         phase = pod.raw.get("status", {}).get("phase")
         component = pod.metadata.get("labels", {}).get("longlink.io/component")
-        if component != "migration" and phase not in {"Succeeded", "Failed"}:
+        if component != "migration" and phase not in TERMINAL_POD_PHASES:
             return pod
         if component == "migration":
             migration_pod = pod

@@ -1,7 +1,9 @@
 import asyncio
+import asyncpg
 import logging
 import traceback
 import contextlib
+import sqlalchemy.exc
 from fastapi import HTTPException
 from datetime import UTC, datetime
 from functools import partial
@@ -161,15 +163,18 @@ async def run_operation_scheduler() -> None:
 
 async def run_administrator_reconciler() -> None:
     """Reconcile the Platform administrator after the database becomes available."""
-    # Retry database initialization without delaying process startup and static route serving.
     while True:
         try:
-            # Retry initialization until the configured administrator is persisted.
             async with session_scope() as session:
                 await users.ensure_administrator(session)
                 await session.commit()
-        # Keep startup alive while administrator persistence is temporarily unavailable.
-        except Exception as exc:
+        except (
+            OSError,
+            asyncpg.CannotConnectNowError,
+            asyncpg.TooManyConnectionsError,
+            sqlalchemy.exc.OperationalError,
+            sqlalchemy.exc.TimeoutError,
+        ) as exc:
             logger.warning("Administrator reconciliation failed (%s); retrying", type(exc).__name__)
             await asyncio.sleep(1)
         else:

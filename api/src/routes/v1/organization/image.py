@@ -1,14 +1,14 @@
 from src import auth
 from fastapi import APIRouter
 from src.operations import registries
-from src.models.types import Image
+from src.models.types import ValidatedImage
 from src.models.metadata import LongLinkMetadata
 
 router = APIRouter()
 
 
 @router.get("/image")
-async def inspect_image(session: auth.Session, image: Image, membership: auth.OrganizationMember) -> LongLinkMetadata:
+async def inspect_image(session: auth.Session, image: ValidatedImage, membership: auth.OrganizationMember) -> LongLinkMetadata:
     """Inspect a container image and return its LongLink metadata.
 
     Returns:

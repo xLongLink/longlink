@@ -65,7 +65,7 @@ async def test_request_session_is_shared_and_preserves_caller_transactions(monke
             async with session.session_scope() as database:
                 assert await database.scalar(text("SELECT COUNT(*) FROM request_work")) == 0
 
-                async def override_session() -> AsyncSession:
+                def override_session() -> AsyncSession:
                     """Expose the caller-owned session through the public override key.
 
                     Returns:
@@ -99,7 +99,7 @@ async def test_organization_role_dependencies_reject_insufficient_privileges(
     app = FastAPI()
     membership = UserOrganization(user_id=uuid4(), organization_id=uuid4(), role=role)
 
-    async def current_membership() -> UserOrganization:
+    def current_membership() -> UserOrganization:
         """Supply an authenticated member without the requested privilege.
 
         Returns:
