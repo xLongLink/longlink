@@ -35,8 +35,8 @@ export default function CreateOrganization({ onClose }: { onClose: () => void })
     return (
         <Dialog
             open
-            showHeader={false}
-            bodyPadding={false}
+            size="lg"
+            layout="custom"
             onOpenChange={(nextOpen) => {
                 if (!nextOpen) onClose();
             }}

@@ -119,7 +119,7 @@ export default function List() {
                 </Frame>
             </DataGrid>
             {preview !== null && (
-                <Dialog open fullscreen title={preview} onOpenChange={() => setPreview(null)}>
+                <Dialog open size="full" title={preview} onOpenChange={() => setPreview(null)}>
                     <FileViewer src={`/assets/${preview}`} title={preview} />
                 </Dialog>
             )}

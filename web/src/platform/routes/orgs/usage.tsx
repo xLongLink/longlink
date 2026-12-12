@@ -279,8 +279,8 @@ function CapacityEditor({
     return (
         <Dialog
             open
-            showHeader={false}
-            bodyPadding={false}
+            size="lg"
+            layout="custom"
             dismissible={!form.formState.isSubmitting}
             title={`Edit ${sections[section].title.toLowerCase()} capacity`}
             onOpenChange={(open) => {

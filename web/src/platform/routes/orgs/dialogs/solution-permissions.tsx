@@ -32,6 +32,7 @@ export function SolutionPermissionsDialog({
                 if (!open) onClose();
             }}
             title="Solution permissions"
+            size="lg"
         >
             <ApiBoundary key={solutionId}>
                 <SolutionPermissions solutionId={solutionId} organizationId={organizationId} onClose={onClose} />

@@ -13,7 +13,7 @@ export default function FileViewerPage() {
                 preview: <FileViewerExample />,
                 code: `function Example() {
   return (
-    <Dialog title="Report" fullscreen trigger={<Button>Open report</Button>}>
+    <Dialog title="Report" size="full" trigger={<Button>Open report</Button>}>
       <Box width="100%" height="100%">
         <FileViewer src="/api/reports/latest" title="report.pdf" fit="page" />
       </Box>
@@ -40,7 +40,7 @@ function FileViewerExample() {
     // Scope the sample request capability to this example.
     return (
         <RequestContext value={requestPreviewFile}>
-            <Dialog title="Report" fullscreen trigger={<Button>Open report</Button>}>
+            <Dialog title="Report" size="full" trigger={<Button>Open report</Button>}>
                 <Box width="100%" height="100%">
                     <FileViewer src="/api/reports/latest" title="report.pdf" fit="page" />
                 </Box>

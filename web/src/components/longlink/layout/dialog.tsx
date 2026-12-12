@@ -2,7 +2,9 @@ import { cn } from 'cn';
 import { use, useEffect } from 'react';
 import * as dialog from '@/components/shadcn/dialog';
 import { DialogActivityContext } from '@/lib/view-capabilities';
-import type { ComponentProps, CSSProperties, ReactElement, ReactNode } from 'react';
+import type { ComponentProps, ReactElement, ReactNode } from 'react';
+
+const sizes = { sm: 'w-md', md: 'w-xl', lg: 'h-140 w-240', full: 'h-[95dvh] w-[95dvw]' };
 
 function DialogPopup({ open, ...props }: ComponentProps<'div'> & { open: boolean }) {
     const activity = use(DialogActivityContext);
@@ -23,29 +25,26 @@ export function Dialog({
     defaultOpen,
     onOpenChange,
     title,
-    showHeader = true,
-    bodyPadding = true,
+    size = 'md',
+    layout = 'default',
     description,
     trigger,
     footer,
     children,
-    width = 960,
-    height = 'min(560px, calc(100dvh - var(--spacing) * 40))',
-    fullscreen = false,
     dismissible = true
 }: Pick<ComponentProps<typeof dialog.Dialog>, 'open' | 'defaultOpen' | 'onOpenChange'> & {
     title: string;
-    showHeader?: boolean;
-    bodyPadding?: boolean;
+    size?: keyof typeof sizes;
+    layout?: 'default' | 'custom';
     description?: string;
     trigger?: ReactElement;
     footer?: ReactNode;
     children?: ReactNode;
-    width?: CSSProperties['width'];
-    height?: CSSProperties['height'];
-    fullscreen?: boolean;
     dismissible?: boolean;
 }) {
+    if (!Object.hasOwn(sizes, size)) throw new Error('Dialog size must be sm, md, lg, or full.');
+    if (layout !== 'default' && layout !== 'custom') throw new Error('Dialog layout must be default or custom.');
+    const standard = layout === 'default';
     const hasBody = children != null && children !== false;
 
     return (
@@ -66,25 +65,23 @@ export function Dialog({
             <dialog.DialogContent
                 render={(props, state) => <DialogPopup {...props} open={state.open} />}
                 showCloseButton={dismissible}
-                className="flex min-h-0 max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden! p-0"
-                style={{
-                    width: fullscreen ? '95dvw' : width,
-                    maxWidth: 'calc(100dvw - var(--spacing) * 8)',
-                    height: fullscreen ? '95dvh' : height
-                }}
+                className={cn(
+                    'flex min-h-0 max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden! p-0 sm:max-w-[calc(100dvw-2rem)]',
+                    sizes[size]
+                )}
             >
                 <dialog.DialogHeader
                     className={cn(
-                        showHeader ? 'shrink-0 p-4' : 'sr-only',
-                        showHeader && hasBody && 'pb-0',
-                        showHeader && dismissible && 'pr-12'
+                        standard ? 'shrink-0 p-4' : 'sr-only',
+                        standard && hasBody && 'pb-0',
+                        standard && dismissible && 'pr-12'
                     )}
                 >
                     <dialog.DialogTitle>{title}</dialog.DialogTitle>
                     {description && <dialog.DialogDescription>{description}</dialog.DialogDescription>}
                 </dialog.DialogHeader>
                 {hasBody && (
-                    <div data-slot="dialog-body" className={cn('min-h-0 flex-1 overflow-auto', bodyPadding && 'p-4')}>
+                    <div data-slot="dialog-body" className={cn('min-h-0 flex-auto overflow-auto', standard && 'p-4')}>
                         {children}
                     </div>
                 )}
