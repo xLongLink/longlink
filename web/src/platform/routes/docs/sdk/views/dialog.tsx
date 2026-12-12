@@ -3,7 +3,7 @@ import ViewLayout from './view-layout';
 import { Input, Stack, Button, Dialog } from '@/components/longlink';
 
 /** Shows the same owned dialog API in centered and fullscreen layouts. */
-function DialogExample({ fullscreen = false }: { fullscreen?: boolean }) {
+function DialogExample({ size }: { size: 'md' | 'full' }) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -12,10 +12,8 @@ function DialogExample({ fullscreen = false }: { fullscreen?: boolean }) {
             onOpenChange={setOpen}
             title="Order details"
             description="Review this order before continuing."
-            fullscreen={fullscreen}
-            width={640}
-            height="auto"
-            trigger={<Button variant="outline">{fullscreen ? 'Open fullscreen' : 'Open dialog'}</Button>}
+            size={size}
+            trigger={<Button variant="outline">{size === 'full' ? 'Open fullscreen' : 'Open dialog'}</Button>}
             footer={
                 <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                     Done
@@ -36,8 +34,8 @@ export default function DialogPage() {
                 title: 'Dialog',
                 preview: (
                     <Stack direction="horizontal" wrap="wrap" gap={2}>
-                        <DialogExample />
-                        <DialogExample fullscreen />
+                        <DialogExample size="md" />
+                        <DialogExample size="full" />
                     </Stack>
                 ),
                 code: `function Example() {
@@ -49,8 +47,6 @@ export default function DialogPage() {
       onOpenChange={setOpen}
       title="Order details"
       description="Review this order before continuing."
-      width={640}
-      height="auto"
       trigger={<Button variant="outline">Open dialog</Button>}
       footer={<Button type="button" variant="outline" onClick={() => setOpen(false)}>Done</Button>}
     >

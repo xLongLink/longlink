@@ -61,8 +61,8 @@ export function SolutionTags({
                 if (!open) onClose();
             }}
             title={`Tags for ${solution.name}`}
-            showHeader={false}
-            bodyPadding={false}
+            size="lg"
+            layout="custom"
         >
             <IllustratedForm
                 image={{ src: '/images/tabs.png', width: 768, height: 768 }}

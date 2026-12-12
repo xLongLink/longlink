@@ -115,8 +115,8 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                 if (!open) onClose();
             }}
             title={`Update ${item.name}`}
-            showHeader={false}
-            bodyPadding={false}
+            size="lg"
+            layout="custom"
         >
             <IllustratedForm
                 image={{ src: '/images/solution.png', width: 272, height: 279 }}

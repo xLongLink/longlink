@@ -101,8 +101,8 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
                 if (!open) close();
             }}
             title="Register Compute"
-            showHeader={false}
-            bodyPadding={false}
+            size="lg"
+            layout="custom"
         >
             <IllustratedForm
                 image={{ src: '/images/capacity-dialog.png', width: 768, height: 768 }}

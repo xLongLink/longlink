@@ -65,8 +65,8 @@ export function InviteMember({
                 if (!open) onClose();
             }}
             title="Invite user"
-            showHeader={false}
-            bodyPadding={false}
+            size="lg"
+            layout="custom"
         >
             <IllustratedForm
                 image={{ src: '/images/organization.png', width: 1254, height: 1254 }}

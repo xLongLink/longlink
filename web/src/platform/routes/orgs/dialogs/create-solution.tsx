@@ -122,8 +122,8 @@ export default function CreateSolution({
                 if (!open) onClose();
             }}
             title="Create solution"
-            showHeader={false}
-            bodyPadding={false}
+            size="lg"
+            layout="custom"
         >
             <IllustratedForm
                 image={{

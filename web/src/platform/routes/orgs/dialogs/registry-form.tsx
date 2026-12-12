@@ -35,8 +35,8 @@ export function RegistryForm({ base, onClose }: { onClose: () => void; base: str
                 if (!open) onClose();
             }}
             title="Connect a registry"
-            showHeader={false}
-            bodyPadding={false}
+            size="lg"
+            layout="custom"
         >
             <IllustratedForm
                 image={{ src: '/images/lock.png', width: 1327, height: 1186 }}

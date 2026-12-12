@@ -1306,8 +1306,8 @@
             "source": "custom",
             "reference": "https://ui.shadcn.com/docs/components/base/dialog",
             "justification": "Owns modal composition, responsive sizing, body scrolling, and dismissal while Base UI retains focus management and isolated View host coordination.",
-            "guidance": "Supply a required title, optional description and footer, and body content as children. Use trigger for an internally connected button or control open from an external action. Configure width and height directly because the dialog is portaled; use height=\"auto\" for content-sized dialogs. Fullscreen takes precedence over width and height. Viewport constraints and body scrolling remain component-owned. Set dismissible=false during noninterruptible work and close through controlled open state when complete. Validation, submission, and pending state remain caller-owned. Use useConfirm for destructive confirmations.",
-            "introduction": "A props-based modal with centered or fullscreen sizing and internally composed accessible chrome.",
+            "guidance": "Use <Dialog title=\"Details\" trigger={<Button>View</Button>}>...</Dialog> for a self-contained dialog. Use open and onOpenChange to control visibility from the View. Choose size=\"full\" for document previews. The body scrolls while the header and footer stay in place. Set dismissible={false} during noninterruptible work and close through controlled state. Use useConfirm for destructive confirmations.",
+            "introduction": "A responsive dialog with a required title, scrollable body, and optional footer.",
             "properties": [
                 { "name": "open", "type": "boolean", "description": "Controlled visibility." },
                 {
@@ -1322,39 +1322,22 @@
                     "description": "Native visibility callback; eventDetails.cancel() cancels the change."
                 },
                 {
-                    "name": "fullscreen",
-                    "type": "boolean",
-                    "default": false,
-                    "description": "Default is 960px wide and up to 560px high, constrained to the available viewport. Fullscreen uses 95% of the viewport with an outer inset and expands the isolated View host."
-                },
-                {
-                    "name": "width",
-                    "type": "string | number",
-                    "default": 960,
-                    "description": "Dialog width, constrained to the viewport. Ignored when fullscreen."
-                },
-                {
-                    "name": "height",
-                    "type": "string | number",
-                    "default": "min(560px, calc(100dvh - var(--spacing) * 40))",
-                    "description": "Dialog height; use auto to fit content. Ignored when fullscreen."
+                    "name": "size",
+                    "type": "\"sm\" | \"md\" | \"lg\" | \"full\"",
+                    "default": "md",
+                    "description": "Small and medium fit their content. Large gives forms and tables a fixed workspace. Full fills the viewport with an outer inset."
                 },
                 {
                     "name": "title",
                     "type": "string",
-                    "description": "Required accessible title; visually hidden when showHeader is false."
+                    "required": true,
+                    "description": "Accessible name, visible in the default header."
                 },
                 {
-                    "name": "showHeader",
-                    "type": "boolean",
-                    "default": true,
-                    "description": "Shows title and description; false keeps them available to assistive technology."
-                },
-                {
-                    "name": "bodyPadding",
-                    "type": "boolean",
-                    "default": true,
-                    "description": "Disable for edge-to-edge body content. Scrolling remains owned by the dialog."
+                    "name": "layout",
+                    "type": "\"default\" | \"custom\"",
+                    "default": "default",
+                    "description": "Use custom for edge-to-edge content with its own heading. The title and description remain available to assistive technology."
                 },
                 { "name": "description", "type": "string", "description": "Optional accessible supporting text." },
                 {

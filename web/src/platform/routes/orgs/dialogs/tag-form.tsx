@@ -61,8 +61,8 @@ export function TagForm({
                 if (!open) onClose();
             }}
             title={tag ? 'Edit tab' : 'New tab'}
-            showHeader={false}
-            bodyPadding={false}
+            size="lg"
+            layout="custom"
         >
             <IllustratedForm
                 image={{ src: '/images/tabs.png', width: 768, height: 768 }}

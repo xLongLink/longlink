@@ -1345,7 +1345,7 @@ it('keeps the host modal active until the last nested dialog closes', async () =
     const runtime = await initializeRuntime(`export default function View() {
         return <div style={{height: 6000}}>
             <Dialog title="Order details" defaultOpen>
-                <Dialog title="Attachment" fullscreen trigger={<Button>Preview</Button>} />
+                <Dialog title="Attachment" size="full" trigger={<Button>Preview</Button>} />
             </Dialog>
         </div>;
     }`);

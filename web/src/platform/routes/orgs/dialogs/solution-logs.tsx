@@ -16,6 +16,7 @@ export function SolutionLogsDialog({ solutionId, onClose }: { solutionId: string
                 if (!open) onClose();
             }}
             title="Solution logs"
+            size="lg"
         >
             <ApiBoundary key={solutionId}>
                 <SolutionLogs solutionId={solutionId} onClose={onClose} />
