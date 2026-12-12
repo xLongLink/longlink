@@ -1224,11 +1224,11 @@
             "name": "Card",
             "category": "Layouts",
             "introduction": "A standalone card with optional header and footer content and accessible surface interactions.",
-            "guidance": "Pass title, description, and a right-aligned action directly. The header is omitted when all three are absent; action alone creates a full-width header. Pass footer as JSX and body content as children. Supply label with onClick, href, or onChange for interactive cards. Selection takes priority over onClick and href; nested controls remain independent. Use Box for sizing.",
+            "guidance": "Cards are static by default. Choose one surface interaction: href for navigation, onClick for an action, or selected with onSelectedChange for controlled selection. For example, <Card title=\"Weekly report\" selected={included} onSelectedChange={setIncluded} />. Supply label when the title is not plain text. Header actions and nested controls remain independent. Use Box for sizing.",
             "properties": [
                 { "name": "title", "type": "ReactNode" },
                 { "name": "description", "type": "ReactNode" },
-                { "name": "action", "type": "ReactNode" },
+                { "name": "action", "type": "ReactNode", "description": "An independent control in the card header." },
                 { "name": "children", "type": "ReactNode" },
                 { "name": "footer", "type": "ReactNode" },
                 { "name": "size", "type": "\"default\" | \"sm\"", "default": "default" },
@@ -1243,7 +1243,11 @@
                     "type": "Native div props",
                     "description": "Native DOM attributes, events, and refs are supported without className or style overrides."
                 },
-                { "name": "label", "type": "string", "default": "Card" },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "description": "Accessible name of the primary control. Defaults to the text title, otherwise Card."
+                },
                 {
                     "name": "inert",
                     "type": "boolean",
@@ -1254,29 +1258,32 @@
                     "type": "(event: ViewMouseEvent) => void",
                     "description": "Runs when the card surface is activated."
                 },
-                { "name": "href", "type": "string", "description": "Link destination, used when onChange is absent." },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "description": "Makes the card a link to a Solution path or HTTP(S) URL."
+                },
                 {
                     "name": "target",
                     "type": "string",
-                    "description": "Link target; external URLs open in a new tab in Views.",
+                    "description": "Requires href. External URLs open in a new tab in Views.",
                     "default": "_self"
                 },
                 {
-                    "name": "isDisabled",
+                    "name": "disabled",
                     "type": "boolean",
-                    "description": "Disables activation of an interactive card.",
+                    "description": "Disables the primary interaction without disabling nested controls.",
                     "default": false
                 },
                 {
-                    "name": "isSelected",
+                    "name": "selected",
                     "type": "boolean",
-                    "description": "Whether the card is selected.",
-                    "default": false
+                    "description": "Current selection state. Requires onSelectedChange."
                 },
                 {
-                    "name": "onChange",
-                    "type": "(isSelected: boolean) => void",
-                    "description": "Enables selection and receives its next state, overriding onClick and href."
+                    "name": "onSelectedChange",
+                    "type": "(selected: boolean) => void",
+                    "description": "Receives the next selection state. Requires selected."
                 }
             ],
             "source": "custom",
