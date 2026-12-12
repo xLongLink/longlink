@@ -1,10 +1,11 @@
 import hashlib
-from typing import Literal, Annotated, cast, get_args
+from typing import Literal, Annotated, get_args
 from pydantic import Field, BaseModel, ConfigDict, TypeAdapter, ValidationError, StringConstraints, field_validator, model_validator
 from contextlib import ExitStack, contextmanager
 from collections.abc import Mapping, Sequence, Generator
-from fastapi.routing import APIRoute, RouteContext
+from fastapi.routing import RouteContext
 from starlette.types import Send, Scope, ASGIApp, Receive
+from starlette.routing import BaseRoute
 from starlette.responses import JSONResponse
 
 Method = Literal["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]
@@ -161,7 +162,7 @@ def discover(routes: Sequence[RouteContext]) -> Catalog:
 
 
 @contextmanager
-def guarded(routes: Sequence[RouteContext], catalog: Catalog) -> Generator[None]:
+def guarded(routes: Sequence[RouteContext], catalog: Catalog, branches: Sequence[BaseRoute]) -> Generator[None]:
     """Install catalog-bound guards and restore handlers when their lifetime ends.
 
     Raises
@@ -176,13 +177,20 @@ def guarded(routes: Sequence[RouteContext], catalog: Catalog) -> Generator[None]
     for index, endpoint in enumerate(catalog.endpoints):
         indices.setdefault(endpoint.path, {})[endpoint.method] = index
 
+    # Each inclusion of a router owns a separate executable handler.
+    included = {
+        id(context.app): context
+        for branch in branches
+        if (contexts := getattr(branch, "effective_route_contexts", None)) is not None
+        for context in contexts()
+    }
+
     # Restore installed handlers even when a later installation fails.
     with ExitStack() as stack:
         for route in routes:
-            # FastAPI owns a separate executable handler for each included-router context.
-            target = route._route_context or cast("APIRoute", route.original_route)
-            original = target.app
-            if original is None:
+            original = route.app
+            target = included.get(id(original), route.original_route)
+            if original is None or target.app is not original:
                 msg = "Endpoint guards require initialized route handlers"
                 raise RuntimeError(msg)
             guard = Guard(original, digest, indices.get(route.path or "", {}))
