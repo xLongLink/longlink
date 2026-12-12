@@ -1,8 +1,13 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["PyYAML==6.0.3", "httpx2==2.18.0"]
+# ///
 # ruff: noqa: S404, S603
 import os
 import re
 import json
 import yaml
+import httpx2
 import shutil
 import hashlib
 import pathlib
@@ -11,11 +16,9 @@ import tempfile
 import textwrap
 import subprocess
 import urllib.parse
-import urllib.request
 from enum import Enum, auto
-from typing import IO, overload, override
+from typing import overload, override
 from dataclasses import dataclass
-from http.client import HTTPS_PORT, HTTPMessage
 from collections.abc import Iterator
 
 CHART = pathlib.Path("k8s/chart")
@@ -89,14 +92,20 @@ class Release:
 class ManifestDumper(yaml.SafeDumper):
     """Match the vendored manifests' indented lists and literal multiline strings."""
 
-    def increase_indent(self, flow: bool = False, indentless: bool = False) -> None:  # noqa: ARG002 - Always indent manifest sequences.
+    @override
+    def increase_indent(self, flow: bool = False, indentless: bool = False) -> None:
         """Indent sequences beneath keys, keeping one space after each dash."""
         super().increase_indent(flow, indentless=False)
         if self.sequence_context and self.indent is not None:
             self.indent -= self.best_indent - 2
 
     def represent_scalar(self, tag: str, value: str, style: str | None = None) -> yaml.nodes.ScalarNode:
-        """Keep multiline string values readable without changing their contents."""
+        """Keep multiline string values readable without changing their contents.
+
+        Returns:
+            The scalar node with literal style for multiline strings.
+
+        """
         if tag == "tag:yaml.org,2002:str" and "\n" in value:
             style = "|"
         return super().represent_scalar(tag, value, style)
@@ -122,45 +131,6 @@ def _https_url(url: str) -> urllib.parse.ParseResult:
     return parsed
 
 
-class HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Keep redirects on HTTPS and credentials within their original origin."""
-
-    @override
-    def redirect_request(
-        self,
-        req: urllib.request.Request,
-        fp: IO[bytes],
-        code: int,
-        msg: str,
-        headers: HTTPMessage,
-        newurl: str,
-    ) -> urllib.request.Request | None:
-        """Apply the download policy before urllib follows a redirect.
-
-        Returns:
-            The redirected request, without credentials after an origin change.
-
-        Raises:
-            ValueError: If a URL violates the HTTPS download policy.
-
-        """
-        try:
-            destination = _https_url(newurl)
-            source = _https_url(req.full_url)
-        except ValueError:
-            fp.close()
-            raise
-        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
-        if redirected is not None and (source.hostname, source.port or HTTPS_PORT) != (
-            destination.hostname,
-            destination.port or HTTPS_PORT,
-        ):
-            for name in tuple(redirected.headers):
-                if name.lower() in {"authorization", "cookie", "proxy-authorization"}:
-                    redirected.remove_header(name)
-        return redirected
-
-
 def download(url: str, *, api: bool = False, headers: dict[str, str] | None = None) -> bytes:
     """Download HTTPS resources without forwarding credentials across origins.
 
@@ -172,7 +142,7 @@ def download(url: str, *, api: bool = False, headers: dict[str, str] | None = No
 
     """
     parsed = _https_url(url)
-    request_headers = dict(headers or {})
+    request_headers = httpx2.Headers(headers)
     if api:
         if parsed.netloc != "api.github.com":
             msg = "GitHub authentication requires api.github.com"
@@ -180,10 +150,25 @@ def download(url: str, *, api: bool = False, headers: dict[str, str] | None = No
         request_headers["Accept"] = "application/vnd.github+json"
         if os.environ.get("GH_TOKEN"):
             request_headers["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
-    request = urllib.request.Request(url, headers=request_headers)  # noqa: S310 - HTTPS checked above.
-    opener = urllib.request.build_opener(HTTPSRedirectHandler())
-    with opener.open(request, timeout=60) as response:
-        return response.read()
+    origin = (parsed.hostname, parsed.port or 443)
+    credentials_allowed = True
+
+    def validate_request(request: httpx2.Request) -> None:
+        """Reject unsafe destinations before sending any request headers."""
+        nonlocal credentials_allowed
+        destination = _https_url(str(request.url))
+        credentials_allowed = credentials_allowed and (destination.hostname, destination.port or 443) == origin
+        for name in ("authorization", "cookie", "proxy-authorization"):
+            if not credentials_allowed:
+                request.headers.pop(name, None)
+            elif name in request_headers:
+                request.headers.setdefault(name, request_headers[name])
+
+    client = httpx2.Client(timeout=60, follow_redirects=True, event_hooks={"request": [validate_request]})
+    with client:
+        response = client.get(url, headers=request_headers)
+        response.raise_for_status()
+        return response.content
 
 
 def version(value: str) -> tuple[int, ...]:
@@ -385,6 +370,37 @@ def _manifest_value(value: object, ancestors: frozenset[int] = frozenset()) -> M
     raise TypeError(msg)
 
 
+def _resource_identity(document: Manifest) -> str:
+    """Validate the fields identifying a Kubernetes resource.
+
+    Returns:
+        API version, kind, namespace, and name joined as a resource key.
+
+    Raises:
+        TypeError: If metadata or identity fields have invalid types.
+        ValueError: If a required identity field is absent or empty.
+
+    """
+    metadata = document.get("metadata")
+    if not isinstance(metadata, dict):
+        msg = "Kubernetes resource metadata must be an object"
+        raise TypeError(msg)
+    identity = (document.get("apiVersion"), document.get("kind"), metadata.get("namespace", ""), metadata.get("name"))
+    if any(value is None for value in identity):
+        msg = "Kubernetes resource requires apiVersion, kind, and metadata.name"
+        raise ValueError(msg)
+    parts = []
+    for value in identity:
+        if not isinstance(value, str):
+            msg = "Kubernetes resource identity fields must be strings"
+            raise TypeError(msg)
+        parts.append(value)
+    if "" in {parts[0], parts[1], parts[3]}:
+        msg = "Kubernetes resource identity fields must not be empty"
+        raise ValueError(msg)
+    return "/".join(parts)
+
+
 def documents(payload: bytes | str) -> dict[str, Manifest]:
     """Index Kubernetes documents by resource identity.
 
@@ -404,34 +420,27 @@ def documents(payload: bytes | str) -> dict[str, Manifest]:
         if not isinstance(document, dict):
             msg = "Kubernetes resource must be an object"
             raise TypeError(msg)
-        metadata = document.get("metadata")
-        if not isinstance(metadata, dict):
-            msg = "Kubernetes resource metadata must be an object"
-            raise TypeError(msg)
-        identity = (document.get("apiVersion"), document.get("kind"), metadata.get("namespace", ""), metadata.get("name"))
-        if any(value is None for value in identity):
-            msg = "Kubernetes resource requires apiVersion, kind, and metadata.name"
-            raise ValueError(msg)
-        parts = []
-        for value in identity:
-            if not isinstance(value, str):
-                msg = "Kubernetes resource identity fields must be strings"
-                raise TypeError(msg)
-            parts.append(value)
-        if "" in (parts[0], parts[1], parts[3]):
-            msg = "Kubernetes resource identity fields must not be empty"
-            raise ValueError(msg)
-        key = "/".join(parts)
+        key = _resource_identity(document)
         if key in result:
-            raise ValueError(f"Duplicate Kubernetes resource: {key}")
+            msg = f"Duplicate Kubernetes resource: {key}"
+            raise ValueError(msg)
         result[key] = document
     if not result:
-        raise ValueError("Empty Kubernetes manifest")
+        msg = "Empty Kubernetes manifest"
+        raise ValueError(msg)
     return result
 
 
 def manifest_edits(node: yaml.Node, local: ManifestValue, merged: ManifestValue, indent: int = 0) -> list[tuple[int, int, str]]:
-    """Replace changed leaves, serializing only structurally changed subtrees."""
+    """Replace changed leaves, serializing only structurally changed subtrees.
+
+    Returns:
+        Source spans and replacement text for changed values.
+
+    Raises:
+        ValueError: If a changed node lacks source marks.
+
+    """
     if local == merged:
         return []
     if isinstance(node, yaml.MappingNode) and isinstance(local, dict) and isinstance(merged, dict) and local.keys() == merged.keys():
@@ -445,11 +454,29 @@ def manifest_edits(node: yaml.Node, local: ManifestValue, merged: ManifestValue,
             edits.extend(manifest_edits(value, before, after, max(0, value.start_mark.column - 2)))
         return edits
 
-    # Preserve scalar quoting; inline collection replacements must remain valid after their key.
     start = node.start_mark
     end = node.end_mark
     if start is None or end is None:
-        raise ValueError("Manifest source marks are required for formatting")
+        msg = "Manifest source marks are required for formatting"
+        raise ValueError(msg)
+    text = _replacement_text(node, merged, indent)
+
+    # Implicit nulls occupy no source text after their colon or dash.
+    if start.index == end.index:
+        text = " " + text
+    return [(start.index, end.index, text)]
+
+
+def _replacement_text(node: yaml.Node, merged: ManifestValue, indent: int) -> str:
+    """Serialize a changed subtree using its original quoting and indentation.
+
+    Returns:
+        Replacement YAML aligned with the original source node.
+
+    """
+    start = node.start_mark
+    end = node.end_mark
+    # Preserve scalar quoting; inline collection replacements must remain valid after their key.
     replacement = yaml.compose(yaml.safe_dump(merged))
     if isinstance(node, yaml.ScalarNode) and isinstance(replacement, yaml.ScalarNode) and isinstance(merged, str):
         replacement.style = node.style
@@ -463,14 +490,19 @@ def manifest_edits(node: yaml.Node, local: ManifestValue, merged: ManifestValue,
     elif end.column != 0:
         text = text.removesuffix("\n")
 
-    # Implicit nulls occupy no source text after their colon or dash.
-    if start.index == end.index:
-        text = " " + text
-    return [(start.index, end.index, text)]
+    return text
 
 
 def format_manifests(original: str, merged: dict[str, Manifest]) -> str:
-    """Apply source edits without reformatting unchanged documents or scalar values."""
+    """Apply source edits without reformatting unchanged documents or scalar values.
+
+    Returns:
+        YAML text representing the merged resources.
+
+    Raises:
+        ValueError: If source documents are invalid or formatting changes the merged values.
+
+    """
     local = documents(original)
     nodes = [
         (index, node) for index, node in enumerate(yaml.compose_all(original)) if node is not None and node.tag != "tag:yaml.org,2002:null"
@@ -494,27 +526,52 @@ def format_manifests(original: str, merged: dict[str, Manifest]) -> str:
         if formatted and not formatted.endswith("\n"):
             formatted += "\n"
         formatted += yaml.dump_all(
-            added, Dumper=ManifestDumper, explicit_start=True, sort_keys=True, indent=4, width=100, allow_unicode=True
+            added,
+            Dumper=ManifestDumper,
+            explicit_start=True,
+            sort_keys=True,
+            indent=4,
+            width=100,
+            allow_unicode=True,
         )
     if documents(formatted) != merged:
-        raise ValueError("Formatted manifests do not match the merged resources")
+        msg = "Formatted manifests do not match the merged resources"
+        raise ValueError(msg)
     return formatted
 
 
 def asset(repository: str, release: Release, filename: str) -> bytes:
-    """Download an exact release asset from its trusted upstream URL."""
+    """Download an exact release asset from its trusted upstream URL.
+
+    Returns:
+        The release asset's downloaded bytes.
+
+    Raises:
+        ValueError: If the asset is missing, duplicated, or has an untrusted URL.
+
+    """
     expected = f"https://github.com/{repository}/releases/download/{release.tag_name}/{filename}"
     matches = [item for item in release.assets if item.name == filename and item.browser_download_url == expected]
     if len(matches) != 1:
-        raise ValueError(f"Missing trusted release asset: {expected}")
+        msg = f"Missing trusted release asset: {expected}"
+        raise ValueError(msg)
     return download(expected)
 
 
 def manifest_version(path: pathlib.Path) -> str:
-    """Require a single consistent upstream release label."""
-    versions = set(re.findall(r"app\.kubernetes\.io/version: ['\"]?(\d+\.\d+\.\d+)", path.read_text()))
+    """Require a single consistent upstream release label.
+
+    Returns:
+        The unique version label found in the UTF-8 manifest.
+
+    Raises:
+        ValueError: If the manifest has no version label or has conflicting versions.
+
+    """
+    versions = set(re.findall(r"app\.kubernetes\.io/version: ['\"]?(\d+\.\d+\.\d+)", path.read_text(encoding="utf-8")))
     if len(versions) != 1:
-        raise ValueError(f"Expected one release version in {path}")
+        msg = f"Expected one release version in {path}"
+        raise ValueError(msg)
     return versions.pop()
 
 

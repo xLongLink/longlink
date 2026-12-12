@@ -41,17 +41,14 @@ jobs:
               with:
                   version: v4.3.0
 
-            - name: Install updater dependency
-              run: |
-                  python3 -m venv "$RUNNER_TEMP/updater"
-                  "$RUNNER_TEMP/updater/bin/pip" install PyYAML==6.0.3
-                  echo "$RUNNER_TEMP/updater/bin" >> "$GITHUB_PATH"
+            - name: Set up uv
+              uses: astral-sh/setup-uv@v10.4.2
 
             - name: Refresh and validate dependency
               env:
                   TMPDIR: ${{ runner.temp }}
                   GH_TOKEN: ${{ github.token }}
-              run: python3 .github/scripts/chart.py --component '${{ matrix.component }}'
+              run: uv run .github/scripts/chart.py --component '${{ matrix.component }}'
 
             - name: Open update pull request
               if: github.event_name == 'schedule' || inputs.publish
