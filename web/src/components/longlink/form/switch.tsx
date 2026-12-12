@@ -1,10 +1,11 @@
 import { FieldFrame } from './field';
+import { bindField } from './binding';
 import type * as fields from './fields';
 import type { ComponentProps } from 'react';
 import * as toggle from '@/components/shadcn/switch';
 
 /** Presents a labeled boolean control without duplicating checked state. */
-export function Switch({
+function SwitchControl({
     label,
     description,
     error,
@@ -32,3 +33,5 @@ export function Switch({
         </FieldFrame>
     );
 }
+
+export const Switch = bindField(SwitchControl, 'checked');

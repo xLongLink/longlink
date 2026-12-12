@@ -1,10 +1,11 @@
+import { bindField } from './binding';
 import { FieldLayout } from './field';
 import type * as fields from './fields';
 import type { ComponentProps } from 'react';
 import * as textarea from '@/components/shadcn/textarea';
 
 /** Preserves native textarea behavior with automatically associated field feedback. */
-export function Textarea({
+function TextareaControl({
     label,
     description,
     error,
@@ -16,3 +17,5 @@ export function Textarea({
         </FieldLayout>
     );
 }
+
+export const Textarea = bindField(TextareaControl, 'text');

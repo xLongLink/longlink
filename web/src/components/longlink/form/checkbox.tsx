@@ -1,10 +1,11 @@
 import { FieldFrame } from './field';
+import { bindField } from './binding';
 import type * as fields from './fields';
 import type { ComponentProps } from 'react';
 import * as checkbox from '@/components/shadcn/checkbox';
 
 /** Keeps checked state and native form participation inside the installed checkbox. */
-export function Checkbox({
+function CheckboxControl({
     label,
     description,
     error,
@@ -23,3 +24,5 @@ export function Checkbox({
         </FieldFrame>
     );
 }
+
+export const Checkbox = bindField(CheckboxControl, 'checked');

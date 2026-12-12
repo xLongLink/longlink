@@ -1,12 +1,13 @@
 import { useId } from 'react';
 import { FieldFrame } from './field';
+import { bindField } from './binding';
 import type * as fields from './fields';
 import { FieldLabel } from '@/components/shadcn/field';
 import * as radio from '@/components/shadcn/radio-group';
 import type { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 
 /** Builds a named radio group from string options with independent option labels. */
-export function RadioGroup({
+function RadioGroupControl({
     options,
     label,
     description,
@@ -51,3 +52,5 @@ export function RadioGroup({
         </FieldFrame>
     );
 }
+
+export const RadioGroup = bindField(RadioGroupControl, 'choice');

@@ -1,12 +1,13 @@
-/* oxlint-disable react/no-array-index-key -- Thumb identity must survive changes to its value. */
 import { FieldFrame } from './field';
+/* oxlint-disable react/no-array-index-key -- Thumb identity must survive changes to its value. */
+import { bindField } from './binding';
 import type * as fields from './fields';
 import type { ComponentProps } from 'react';
 import * as slider from '@/components/shadcn/slider';
 import type { Slider as SliderPrimitive } from '@base-ui/react/slider';
 
 /** Builds one thumb per value and associates every thumb with field feedback. */
-export function Slider<Value extends number | readonly number[] = number>({
+function SliderControl<Value extends number | readonly number[] = number>({
     label,
     description,
     error,
@@ -68,3 +69,5 @@ export function Slider<Value extends number | readonly number[] = number>({
         </FieldFrame>
     );
 }
+
+export const Slider = bindField(SliderControl, 'slider');
