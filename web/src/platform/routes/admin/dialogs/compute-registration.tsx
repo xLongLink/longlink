@@ -1,18 +1,12 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
-import { Input } from '@/components/shadcn/input';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Textarea } from '@/components/shadcn/textarea';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Button } from '@/components/longlink/action/button';
-import { Dialog } from '@/components/longlink/layout/dialog';
-import { Heading } from '@/components/longlink/display/heading';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Field, FieldError, FieldLabel } from '@/components/shadcn/field';
+import { Text, Input, Stack, Button, Dialog, Heading, Textarea } from '@/components/longlink';
 
 const registrationSchema = schemas.zComputeRegistryCreate.extend({
     name: z.string().trim().pipe(schemas.zComputeRegistryCreate.shape.name),
@@ -93,6 +87,8 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
     const submit = useSubmit(registerCompute, () =>
         form.setError('root', { message: 'Could not register the Compute. Please try again.' })
     );
+    const { errors, isSubmitting } = form.formState;
+    const reading = fileRead.kind === 'reading';
 
     return (
         <Dialog
@@ -108,9 +104,9 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
                 image={{ src: '/images/capacity-dialog.png', width: 768, height: 768 }}
                 onSubmit={form.handleSubmit(submit)}
                 noValidate
-                aria-busy={form.formState.isSubmitting}
+                aria-busy={isSubmitting}
             >
-                <fieldset disabled={form.formState.isSubmitting} className="flex min-w-0 flex-col gap-4 border-0 p-6">
+                <Stack gap={4} padding={6}>
                     <Heading level={2} size={4} align="center">
                         Register Compute
                     </Heading>
@@ -121,65 +117,55 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
                             ['storage_endpoint', 'Storage endpoint']
                         ] as const
                     ).map(([name, label]) => (
-                        <Field key={name} data-invalid={Boolean(form.formState.errors[name])}>
-                            <FieldLabel htmlFor={`compute-${name}`}>{label}</FieldLabel>
-                            <Input
-                                {...form.register(name)}
-                                id={`compute-${name}`}
-                                aria-invalid={Boolean(form.formState.errors[name])}
-                            />
-                            <FieldError errors={[form.formState.errors[name]]} />
-                        </Field>
-                    ))}
-                    <Field data-invalid={fileRead.kind === 'error'}>
-                        <FieldLabel htmlFor="compute-kubeconfig-file">Kubeconfig file</FieldLabel>
                         <Input
-                            id="compute-kubeconfig-file"
-                            type="file"
-                            accept=".yaml,.yml"
-                            aria-invalid={fileRead.kind === 'error'}
-                            aria-describedby={fileRead.kind === 'error' ? 'compute-file-error' : undefined}
-                            onChange={async (event) => {
-                                await selectKubeconfig(event.target.files?.[0]);
-                            }}
+                            key={name}
+                            {...form.register(name)}
+                            label={label}
+                            disabled={isSubmitting}
+                            error={errors[name]?.message}
                         />
-                        {fileRead.kind === 'error' && (
-                            <FieldError id="compute-file-error">{fileRead.message}</FieldError>
-                        )}
-                    </Field>
-                    <Field data-invalid={Boolean(form.formState.errors.kubeconfig)}>
-                        <FieldLabel htmlFor="compute-kubeconfig">Kubeconfig</FieldLabel>
-                        <Textarea
-                            {...form.register('kubeconfig')}
-                            id="compute-kubeconfig"
-                            rows={8}
-                            placeholder="Paste the Compute kubeconfig"
-                            required
-                            disabled={fileRead.kind === 'reading'}
-                            aria-busy={fileRead.kind === 'reading' || undefined}
-                            spellCheck={false}
-                            aria-invalid={Boolean(form.formState.errors.kubeconfig)}
-                        />
-                        {fileRead.kind === 'reading' && (
-                            <span role="status" className="sr-only">
-                                Loading
-                            </span>
-                        )}
-                        <FieldError errors={[form.formState.errors.kubeconfig]} />
-                    </Field>
-                    <FieldError errors={[form.formState.errors.root]} />
+                    ))}
+                    <Input
+                        id="compute-file"
+                        label="Kubeconfig file"
+                        type="file"
+                        accept=".yaml,.yml"
+                        disabled={isSubmitting}
+                        error={fileRead.kind === 'error' ? fileRead.message : undefined}
+                        onChange={async (event) => {
+                            await selectKubeconfig(event.target.files?.[0]);
+                        }}
+                    />
+                    <Textarea
+                        {...form.register('kubeconfig')}
+                        label="Kubeconfig"
+                        rows={8}
+                        placeholder="Paste the Compute kubeconfig"
+                        required
+                        disabled={isSubmitting || reading}
+                        aria-busy={reading || undefined}
+                        spellCheck={false}
+                        error={errors.kubeconfig?.message}
+                    />
+                    {reading && (
+                        <Text role="status" tone="muted">
+                            Loading
+                        </Text>
+                    )}
+                    {errors.root?.message && (
+                        <Text role="alert" tone="destructive">
+                            {errors.root.message}
+                        </Text>
+                    )}
                     <Stack direction="horizontal" gap={2} align="center" justify="between">
-                        <Button type="button" variant="link" disabled={form.formState.isSubmitting} onClick={close}>
+                        <Button type="button" variant="link" disabled={isSubmitting} onClick={close}>
                             Cancel
                         </Button>
-                        <Button
-                            type="submit"
-                            disabled={form.formState.isSubmitting || fileRead.kind === 'reading' || !kubeconfig.trim()}
-                        >
+                        <Button type="submit" disabled={isSubmitting || reading || !kubeconfig.trim()}>
                             Register
                         </Button>
                     </Stack>
-                </fieldset>
+                </Stack>
             </IllustratedForm>
         </Dialog>
     );
