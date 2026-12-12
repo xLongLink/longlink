@@ -90,7 +90,7 @@ VIEWS:
 - PREFER table items with a title and muted subtitle.
 - AVOID filler; numbers and actions can stay single-line.
 - PREFER a paginated `DataGrid` for long or growing datasets; keep plain `Table` for small, bounded summaries.
-- DO wrap long grids in `Frame padding="none"` with `DataGridPagination` in the footer; keep headings and filters outside.
+- PREFER `<DataGrid data={rows} />` for local records. Use `table={table}` for server pagination or custom composition.
 - DO use concurrency only for independent operations.
 - DO extract components only for meaningful UI boundaries.
 - AVOID unnecessary UI microcopy or decorative text elements.

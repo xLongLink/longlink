@@ -27,13 +27,7 @@ export default function ItemsGrid() {
     features: dataGridFeatures
   });
 
-  return (
-    <DataGrid table={table}>
-      <DataGridContainer>
-        <DataGridTable />
-      </DataGridContainer>
-    </DataGrid>
-  );
+  return <DataGrid table={table} />;
 }`}
             >
                 <CodeBlockCopyButton />
