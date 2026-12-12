@@ -1,9 +1,7 @@
-import contextlib
 from typing import Protocol
 from functools import cache
 from src.utils import urls
 from sqlalchemy import event
-from collections.abc import AsyncGenerator
 from src.environments import env
 from longlink.database import audit
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
@@ -74,21 +72,15 @@ async def dispose_engine() -> None:
         await engine.dispose()
 
 
-async def session_dependency() -> AsyncGenerator[AsyncSession, None]:
-    """Yield one SQLAlchemy session from the shared session factory.
+def session_scope() -> AsyncSession:
+    """Create one SQLAlchemy session from the shared session factory.
 
-    Yields:
-        A caller-scoped session, closed on exit without implicitly committing the caller's work.
+    Returns:
+        A session for the caller to manage with `async with`.
 
     """
     session_factory = get_session()
-
-    # Open one session for the caller's scoped work.
-    async with session_factory() as session:
-        yield session  # ruff: ignore[yield-in-context-manager-in-async-generator]
-
-
-session_scope = contextlib.asynccontextmanager(session_dependency)
+    return session_factory()
 
 
 # Register shared audit listeners after the Platform audit models are available.

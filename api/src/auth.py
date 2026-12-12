@@ -3,18 +3,28 @@ from uuid import UUID
 from typing import Annotated
 from fastapi import Cookie, Depends, Request, HTTPException
 from src.utils import roles, token
-from src.database import session as database
-from collections.abc import AsyncGenerator
+from src.dependencies import RequestScope
 from src.models.roles import OrganizationRoles
 from longlink.database import audit
 from src.utils.cookies import AUTH_COOKIE
+from src.database.session import session_scope
 from src.database.services import solutions, organizations
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.users import User
 from src.database.models.solutions import Solution
 from src.database.models.association import UserOrganization
 
-get_session = database.session_dependency
+
+async def get_session(scope: RequestScope) -> AsyncSession:
+    """Open the request's shared database session.
+
+    Returns:
+        A session closed at the end of the request without an implicit commit.
+
+    """
+    return await scope.enter_async_context(session_scope())
+
+
 Session = Annotated[AsyncSession, Depends(get_session)]
 
 
@@ -48,11 +58,12 @@ async def browseruser(session: AsyncSession, credential: str | None) -> User:
 async def authuser(
     request: Request,
     session: Session,
+    scope: RequestScope,
     credential: str | None = Cookie(default=None, alias=AUTH_COOKIE),
-) -> AsyncGenerator[User, None]:
+) -> User:
     """Authenticate a browser session and bind its user to the request audit scope.
 
-    Yields:
+    Returns:
         The authenticated user while their audit identity is bound to the request.
 
     """
@@ -63,8 +74,8 @@ async def authuser(
     request.state.user = user
 
     # Keep the current user available to database audit hooks for the whole route lifecycle.
-    with audit.actor(user.id):
-        yield user  # ruff: ignore[yield-in-context-manager-in-async-generator]
+    scope.enter_context(audit.actor(user.id))
+    return user
 
 
 CurrentUser = Annotated[User, Depends(authuser)]

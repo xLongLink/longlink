@@ -34,9 +34,8 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["assert"]
-# FastAPI closes the yielded file after the streaming response lifecycle.
-"src/routes/tasks.py" = ["yield-in-context-manager-in-async-generator"]
+# Intentional: pytest rewrites assert statements to show detailed failures.
+"tests/**/test_*.py" = ["assert"]
 
 [tool.ruff.lint.isort]
 no-sections = true

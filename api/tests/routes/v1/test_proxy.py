@@ -3,6 +3,7 @@ import httpx2
 import pytest
 import asyncio
 import pytest_asyncio
+from src import dependencies
 from http import HTTPStatus
 from uuid import UUID
 from types import SimpleNamespace
@@ -1429,7 +1430,7 @@ async def test_gateway_response_closes_client_when_response_close_fails(
 
     # Verify the response stays open until the request scope exits.
     async with AsyncExitStack() as scope:
-        runtime = await scope.enter_async_context(asynccontextmanager(proxy_routes.runtime_scope)())
+        runtime = await scope.enter_async_context(asynccontextmanager(dependencies.request_scope)())
         proxy = proxy_routes.ProxyRequest(request_scope.request, runtime, "health/status")
         await proxy_routes.proxy_solution_request(**request_scope.kwargs, proxy=proxy)
         assert request_scope.closed == []
@@ -1465,7 +1466,7 @@ async def test_gateway_request_closes_client_when_send_is_cancelled(
     monkeypatch.setattr(proxy_routes.httpx2, "AsyncClient", Client)
 
     # Failed acquisition cleans up before the caller releases runtime resources.
-    async with asynccontextmanager(proxy_routes.runtime_scope)() as runtime:
+    async with asynccontextmanager(dependencies.request_scope)() as runtime:
         proxy = proxy_routes.ProxyRequest(request_scope.request, runtime, "health/status")
         task = asyncio.create_task(proxy_routes.proxy_solution_request(**request_scope.kwargs, proxy=proxy))
         try:
