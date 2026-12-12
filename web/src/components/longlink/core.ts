@@ -40,23 +40,7 @@ export const FileType: PublicComponent<typeof fileType.FileType> = fileType.File
 export const Card: PublicComponent<typeof card.Card> = card.Card;
 export const Button: PublicComponent<typeof button.Button> = button.Button;
 export { ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from '@/components/longlink/action/button-group';
-export {
-    Dropdown,
-    DropdownPortal,
-    DropdownTrigger,
-    DropdownContent,
-    DropdownGroup,
-    DropdownLabel,
-    DropdownItem,
-    DropdownCheckboxItem,
-    DropdownRadioGroup,
-    DropdownRadioItem,
-    DropdownSeparator,
-    DropdownShortcut,
-    DropdownSub,
-    DropdownSubTrigger,
-    DropdownSubContent
-} from '@/components/longlink/action/dropdown';
+export { Dropdown, type DropdownItem } from '@/components/longlink/action/dropdown';
 export { Separator } from '@/components/longlink/layout/separator';
 export { Dialog } from '@/components/longlink/layout/dialog';
 export {
