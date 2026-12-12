@@ -19,6 +19,79 @@ import {
 
 type Shipment = { id: string; name: string; price: number };
 
+it('sorts computed values before pagination and keeps selection across searches', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    const rows = [
+        { id: 1, price: 20 },
+        { id: 2, price: 3 }
+    ];
+    let selected: typeof rows = [];
+    await withMounted(
+        <DataGrid
+            data={rows}
+            pageSize={1}
+            searchable
+            sortable
+            selectable
+            onSelectionChange={(value) => {
+                selected = value;
+            }}
+            columns={[{ key: 'total', accessor: (row) => row.price * 2, render: (value) => `$${String(value)}` }]}
+        />,
+        async (output) => {
+            const sort = output.querySelector<HTMLButtonElement>('thead button:not([role="checkbox"])');
+            const search = output.querySelector('input[type="search"]');
+            if (!sort || !(search instanceof HTMLInputElement)) throw new Error('Missing grid controls');
+            // Act
+            await act(async () => user.click(sort));
+            // Assert
+            expect(output.querySelector('tbody')?.textContent).toContain('$6');
+            const select = output.querySelector<HTMLElement>('tbody [aria-label="Select row"]');
+            const next = [...output.querySelectorAll('button')].find(
+                (button) => button.textContent === 'Go to next page'
+            );
+            if (!select || !next) throw new Error('Missing selection or pagination');
+            // Act
+            await act(async () => user.click(select));
+            await act(async () => user.click(next));
+            // Assert
+            expect(selected).toEqual([rows[1]]);
+            expect(output.querySelector('tbody')?.textContent).toContain('$40');
+            // Act
+            await act(async () => user.type(search, '6'));
+            // Assert
+            expect(output.textContent).toContain('1 - 1 of 1');
+            expect(output.querySelector('tbody [aria-label="Select row"]')?.getAttribute('aria-checked')).toBe('true');
+        }
+    );
+});
+
+it('replaces the selected record in single mode without activating the row', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    const data = [{ code: 'a' }, { code: 'b' }];
+    const events: string[] = [];
+    await withMounted(
+        <DataGrid
+            data={data}
+            rowKey="code"
+            selectable="single"
+            onRowClick={() => events.push('row')}
+            onSelectionChange={(rows) => events.push(rows.map((row) => row.code).join(','))}
+        />,
+        async (output) => {
+            // Act
+            for (const checkbox of output.querySelectorAll<HTMLElement>('tbody [aria-label="Select row"]')) {
+                await act(async () => user.click(checkbox));
+            }
+            // Assert
+            expect(events).toEqual(['a', 'b']);
+            expect(output.querySelectorAll('tbody [aria-checked="true"]')).toHaveLength(1);
+        }
+    );
+});
+
 const columns: ColumnDef<DataGridFeatures, Shipment>[] = [
     {
         id: 'selection',
@@ -29,6 +102,33 @@ const columns: ColumnDef<DataGridFeatures, Shipment>[] = [
     { accessorKey: 'name', header: 'Shipment', enableSorting: false },
     { accessorKey: 'price', header: ({ column }) => <DataGridColumnHeader column={column} title="Price" /> }
 ];
+
+it('paginates an externally controlled table without requiring child primitives', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    function Orders() {
+        const [pagination, setPagination] = useState({ pageSize: 10, pageIndex: 0 });
+        const table = useTable({
+            features: dataGridFeatures,
+            data: [{ name: pagination.pageIndex ? 'Second' : 'First' }],
+            columns: [{ accessorKey: 'name', header: 'Name' }],
+            state: { pagination },
+            onPaginationChange: setPagination,
+            manualPagination: true,
+            rowCount: 11
+        });
+        return <DataGrid table={table} />;
+    }
+    await withMounted(<Orders />, async (output) => {
+        const next = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Go to next page');
+        if (!next) throw new Error('Missing server pagination');
+        // Act
+        await act(async () => user.click(next));
+        // Assert
+        expect(output.querySelector('tbody')?.textContent).toContain('Second');
+        expect(output.textContent).toContain('11 - 11 of 11');
+    });
+});
 
 it('uses server totals for pagination while preserving displayed rows and their ARIA bounds', async () => {
     // Arrange

@@ -130,6 +130,7 @@ export {
     DataGridScrollArea,
     type DataGridTableInstance,
     type DataGridProps,
+    type DataGridColumn,
     type DataGridColumnMeta
 } from '@/components/longlink/display/data-grid';
 
