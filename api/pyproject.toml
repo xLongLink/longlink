@@ -69,9 +69,9 @@ include = ['scripts*', 'src*']
 [tool.setuptools.package-data]
 src = [".static/kubernetes/*.yml", ".static/email/*.mjml"]
 
+# BEGIN openconfig:ruff
 [tool.ruff]
 line-length = 140
-target-version = "py312"
 
 [tool.ruff.lint]
 preview = true
@@ -84,13 +84,23 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # Intentional: pytest rewrites assert statements to show detailed failures.
 "tests/**/test_*.py" = ["assert"]
-# These integration points have no equivalent public lifecycle API.
-"src/kubernetes/client.py" = ["private-member-access"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.pylint]
+max-branches = 18
+max-statements = 75
+max-locals = 20
+max-returns = 8
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
 
 [tool.ruff.lint.isort]
 no-sections = true
 length-sort = true
-split-on-trailing-comma = false
+# END openconfig:ruff
 
 [tool.ty.environment]
 extra-paths = ["../sdk"]
