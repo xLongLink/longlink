@@ -4,6 +4,7 @@ from typing import Annotated
 from fastapi import File, Form, Depends, Response, UploadFile, HTTPException
 from longlink import Context, APIRouter, storage
 from sqlmodel import select
+from contextlib import AsyncExitStack
 from collections.abc import Sequence, AsyncIterator
 from src.models.tasks import Task
 from fastapi.responses import StreamingResponse
@@ -96,8 +97,11 @@ async def attachment_file(
     response.headers["content-type"] = (
         mimetypes.guess_type(task.attachment)[0] or "application/octet-stream"
     )
-    async with ctx.storage.open(path) as stored_file:
-        yield stored_file
+    stack = AsyncExitStack()
+    try:
+        yield await stack.enter_async_context(ctx.storage.open(path))
+    finally:
+        await stack.aclose()
 
 
 @router.get(

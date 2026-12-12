@@ -82,6 +82,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
+# Intentional: pytest rewrites assert statements to show detailed failures.
 "tests/**/test_*.py" = ["assert"]
 # These integration points have no equivalent public lifecycle API.
 "src/kubernetes/client.py" = ["private-member-access"]

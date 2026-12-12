@@ -14,8 +14,8 @@ from dataclasses import dataclass
 from urllib.parse import quote
 from src.kubernetes import namespace
 from src.operations import hibernation
-from collections.abc import AsyncGenerator
 from starlette.types import Send
+from src.dependencies import RequestScope
 from fastapi.responses import JSONResponse, StreamingResponse
 from longlink.database import users
 from src.models.statuses import Status
@@ -31,23 +31,12 @@ PROXY_REQUEST_TIMEOUT_SECONDS = 120
 PROXY_RESPONSE_TIMEOUT_SECONDS = 30
 
 
-async def runtime_scope() -> AsyncGenerator[AsyncExitStack]:
-    """Keep runtime activity alive until FastAPI finishes sending the response.
-
-    Yields:
-        The resource stack whose contexts stay open until response transmission finishes.
-
-    """
-    async with AsyncExitStack() as stack:
-        yield stack  # ruff: ignore[yield-in-context-manager-in-async-generator]
-
-
 @dataclass
 class ProxyRequest:
     """Keep the upstream path and resource lifetime with the incoming request."""
 
     request: Request
-    runtime: Annotated[AsyncExitStack, Depends(runtime_scope, scope="request")]
+    runtime: RequestScope
     path: str = ""
 
 
