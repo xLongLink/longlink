@@ -1,9 +1,9 @@
 # ruff: noqa: S404
-import io
 import re
 import json
 import yaml
 import chart
+import httpx2
 import pytest
 import shutil
 import pathlib
@@ -11,8 +11,6 @@ import tempfile
 import subprocess
 from http import HTTPStatus
 from unittest import mock
-from http.client import HTTPResponse
-from email.message import Message
 
 
 def test_release_filtering() -> None:
@@ -218,20 +216,29 @@ def test_multiarch_digest_rejects_single_arch() -> None:
 def test_download_timeout_and_token_scope() -> None:
     """Send GitHub tokens only for explicit API requests with a timeout."""
     # Arrange.
-    response = mock.MagicMock()
-    response.__enter__.return_value.read.return_value = b"payload"
-    opener = mock.Mock()
-    opener.open.return_value = response
+    requests: list[httpx2.Request] = []
+    timeout_seconds = 60
+
+    def transport(_transport: httpx2.HTTPTransport, request: httpx2.Request) -> httpx2.Response:
+        """Capture outgoing requests without network access.
+
+        Returns:
+            A successful download response.
+
+        """
+        requests.append(request)
+        return httpx2.Response(HTTPStatus.OK, content=b"payload")
+
     with (
         mock.patch.dict(chart.os.environ, {"GH_TOKEN": "secret"}),
-        mock.patch.object(chart.urllib.request, "build_opener", return_value=opener),
+        mock.patch.object(httpx2.HTTPTransport, "handle_request", autospec=True, side_effect=transport),
     ):
         # Act and assert.
         chart.download("https://api.github.com/repos/knative/serving/releases", api=True)
-        assert opener.open.call_args.args[0].get_header("Authorization") == "Bearer secret"
-        assert opener.open.call_args.kwargs["timeout"] == 60
+        assert requests[-1].headers["authorization"] == "Bearer secret"
+        assert all(value == timeout_seconds for value in requests[-1].extensions["timeout"].values())
         chart.download("https://github.com/knative/serving/releases/download/v1.24.0/serving-core.yaml")
-        assert opener.open.call_args.args[0].get_header("Authorization") is None
+        assert "authorization" not in requests[-1].headers
         with pytest.raises(ValueError, match="GitHub authentication"):
             chart.download("https://evil.test/asset", api=True)
 
@@ -248,67 +255,55 @@ def test_download_timeout_and_token_scope() -> None:
 def test_download_keeps_credentials_within_origin(target: str, expected_authorization: str | None) -> None:
     """Follow HTTPS redirects while limiting credentials to their original origin."""
     # Arrange
-    requests: list[chart.urllib.request.Request] = []
+    requests: list[httpx2.Request] = []
 
-    def transport(_handler: chart.urllib.request.HTTPSHandler, request: chart.urllib.request.Request) -> mock.MagicMock:
-        """Serve redirects at the HTTP transport boundary."""
+    def transport(_transport: httpx2.HTTPTransport, request: httpx2.Request) -> httpx2.Response:
+        """Serve redirects at the HTTP transport boundary.
+
+        Returns:
+            A redirect followed by the downloaded content.
+
+        """
         requests.append(request)
-        headers = Message()
         if len(requests) == 1:
-            headers["Location"] = target
-        response = mock.MagicMock(spec=HTTPResponse)
-        response.code = HTTPStatus.FOUND if len(requests) == 1 else HTTPStatus.OK
-        response.msg = HTTPStatus(response.code).phrase
-        response.headers = headers
-        response.info.return_value = headers
-        response.read.side_effect = io.BytesIO(b"payload").read
-        response.__enter__.return_value = response
-        return response
+            return httpx2.Response(HTTPStatus.FOUND, headers={"location": target})
+        return httpx2.Response(HTTPStatus.OK, content=b"payload")
 
     # Act
     with (
         mock.patch.dict(chart.os.environ, {"GH_TOKEN": "dummy-token"}),
-        mock.patch.object(chart.urllib.request.HTTPSHandler, "https_open", autospec=True, side_effect=transport),
+        mock.patch.object(httpx2.HTTPTransport, "handle_request", autospec=True, side_effect=transport),
     ):
-        payload = chart.download("https://api.github.com/start", api=True)
+        payload = chart.download(
+            "https://api.github.com/start",
+            api=True,
+            headers={"cookie": "session=dummy", "proxy-authorization": "Bearer proxy-token"},
+        )
 
     # Assert
     assert payload == b"payload"
     assert len(requests) == 2
-    assert requests[0].get_header("Authorization") == "Bearer dummy-token"
-    assert requests[1].get_header("Authorization") == expected_authorization
+    assert requests[0].headers["authorization"] == "Bearer dummy-token"
+    assert requests[1].headers.get("authorization") == expected_authorization
+    for name, value in (("cookie", "session=dummy"), ("proxy-authorization", "Bearer proxy-token")):
+        assert requests[1].headers.get(name) == (value if expected_authorization else None)
 
 
 @pytest.mark.parametrize("target", ["http://downloads.example/asset", "https://user:password@downloads.example/asset"])
 def test_download_rejects_unsafe_redirect_before_contacting_destination(target: str) -> None:
     """Reject a redirect before another host can receive the authenticated request."""
     # Arrange
-    headers = Message()
-    headers["Location"] = target
-    response = mock.MagicMock(spec=HTTPResponse)
-    response.code = HTTPStatus.FOUND
-    response.msg = HTTPStatus.FOUND.phrase
-    response.info.return_value = headers
-    response.headers = headers
-    body = io.BytesIO(b"redirect body")
-    response.read.side_effect = body.read
-    response.close.side_effect = body.close
+    response = httpx2.Response(HTTPStatus.FOUND, headers={"location": target}, stream=httpx2.ByteStream(b"redirect body"))
 
     # Act and assert
     with (
         mock.patch.dict(chart.os.environ, {"GH_TOKEN": "dummy-token"}),
-        mock.patch.object(chart.urllib.request.HTTPSHandler, "https_open", return_value=response) as transport,
-        mock.patch.object(
-            chart.urllib.request.HTTPHandler,
-            "http_open",
-            side_effect=AssertionError("Unsafe HTTP redirect was followed"),
-        ) as http_transport,
+        mock.patch.object(httpx2.HTTPTransport, "handle_request", return_value=response) as transport,
         pytest.raises(ValueError, match="Unsafe download URL"),
     ):
         chart.download("https://api.github.com/start", api=True)
     assert transport.call_count == 1
-    http_transport.assert_not_called()
-    assert body.closed
+    assert response.is_closed
 
 
 def test_same_release_asset_reuse_preserves_envoy_refresh() -> None:
