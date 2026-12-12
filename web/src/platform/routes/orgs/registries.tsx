@@ -1,15 +1,20 @@
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks/use-api';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Empty } from '@/components/longlink/display/empty';
-import { Button } from '@/components/longlink/action/button';
-import { Heading } from '@/components/longlink/display/heading';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useConfirm } from '@/components/longlink/hooks/use-confirm';
 import { RegistryForm } from '@/platform/routes/orgs/dialogs/registry-form';
-import { Table, TableBody, TableRow, TableCell } from '@/components/longlink/display/table';
+import {
+    Empty,
+    Stack,
+    Table,
+    Button,
+    Heading,
+    TableRow,
+    Separator,
+    TableBody,
+    TableCell,
+    useConfirm
+} from '@/components/longlink';
 
 /** Lists organization-owned registry connections without loading credentials. */
 export default function Registries({ base, canMaintain }: { base: string; canMaintain: boolean }) {
@@ -17,15 +22,12 @@ export default function Registries({ base, canMaintain }: { base: string; canMai
     const [connections, invalidate] = useApi(`${base}/registries`, schemas.zRegistryResponse.array());
     const [action, setAction, closeAction] = useSelection<symbol>();
 
-    // Retain the settings shell's 260px navigation and show dense, edge-to-edge rows.
     return (
         <>
             <Stack gap={0}>
                 <Stack gap={4}>
-                    <Stack gap={0} direction="horizontal" justify="between" align="end" wrap="wrap" className="min-h-8">
-                        <Heading level={2} trim>
-                            Private registries
-                        </Heading>
+                    <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
+                        <Heading level={2}>Private registries</Heading>
                         {canMaintain && (
                             <Button size="sm" onClick={() => setAction((current) => current ?? Symbol())}>
                                 Add registry
