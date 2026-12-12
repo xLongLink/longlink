@@ -4,6 +4,7 @@ import secrets
 from uuid import UUID
 from pathlib import Path
 from datetime import UTC, datetime
+from longlink import Company, CompanyDB, LegalForm
 from pydantic import Field
 from sqlmodel import col
 from src.utils import stripe
@@ -243,6 +244,74 @@ async def create_invited_organization() -> None:
     print(f"Pending invitation to ACME Studio ready: {env.PUBLIC_URL}/orgs")
 
 
+async def create_companies() -> None:
+    """Add fictional directory profiles without replacing existing companies."""
+    companies = [
+        Company(
+            uid="CHE000000001",
+            name="Alpine Construction AG",
+            slug="seed-alpine-construction",
+            source="development-seed",
+            canton="ZH",
+            sector="Construction",
+            address="Sample Street 12, 8001 Zürich",
+            website="https://alpine-construction.example",
+            email="hello@alpine-construction.example",
+            legal_form=LegalForm.CORPORATION,
+            description="Fictional construction company for development, managing residential and commercial building projects.",
+            locations=[{"kind": "Headquarters", "address": "Sample Street 12, 8001 Zürich"}],
+        ),
+        Company(
+            uid="CHE000000002",
+            name="Léman Digital Sàrl",
+            slug="seed-leman-digital",
+            source="development-seed",
+            canton="GE",
+            sector="Information technology",
+            address="Sample Avenue 8, 1201 Genève",
+            website="https://leman-digital.example",
+            email="hello@leman-digital.example",
+            legal_form=LegalForm.LIMITED_LIABILITY_COMPANY,
+            description="Fictional software studio for development, building business applications and data integrations.",
+            locations=[
+                {"kind": "Headquarters", "address": "Sample Avenue 8, 1201 Genève"},
+                {"kind": "Office", "address": "Sample Lane 4, 1003 Lausanne"},
+            ],
+        ),
+        Company(
+            uid="CHE000000003",
+            name="Ticino Design Sagl",
+            slug="seed-ticino-design",
+            source="development-seed",
+            canton="TI",
+            sector="Architecture and design",
+            address="Sample Piazza 3, 6900 Lugano",
+            website="https://ticino-design.example",
+            legal_form=LegalForm.LIMITED_LIABILITY_COMPANY,
+            description="Fictional design practice for development, specializing in architecture and interior planning.",
+        ),
+        Company(
+            uid="CHE000000004",
+            name="Bern Solar Cooperative",
+            slug="seed-bern-solar",
+            source="development-seed",
+            canton="BE",
+            sector="Renewable energy",
+            address="Sample Way 6, 3011 Bern",
+            legal_form=LegalForm.COOPERATIVE,
+            description="Fictional energy cooperative for development, supporting community solar installations.",
+        ),
+    ]
+    async with session.session_scope() as database:
+        for company in companies:
+            existing = await database.scalar(select(col(CompanyDB.id)).where(col(CompanyDB.slug) == company.slug))
+            if existing is None:
+                database.add(CompanyDB.model_validate(company))
+        await database.commit()
+
+    print(f"Sample companies ready: {env.PUBLIC_URL}/explore/companies/")
+
+
 async def register_card(organization_id: UUID) -> None:
     """Register a reusable Stripe test Visa for the development Organization."""
 
@@ -350,6 +419,7 @@ async def seed(settings: SeedSettings) -> None:
 
             await register_compute(client, settings)
             await create_invited_organization()
+            await create_companies()
 
             organization = await create_organization(client)
             await register_card(organization.id)
