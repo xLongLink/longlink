@@ -29,11 +29,10 @@ export default function AppearanceSettings() {
                             key={value}
                             label={label}
                             size="sm"
-                            isSelected={appearance.theme === value}
-                            isDisabled={userUpdate.isPending}
-                            onChange={() => {
-                                if (!userUpdate.isPending && appearance.theme !== value)
-                                    userUpdate.mutate({ theme: value });
+                            selected={appearance.theme === value}
+                            disabled={userUpdate.isPending}
+                            onSelectedChange={(selected) => {
+                                if (selected) userUpdate.mutate({ theme: value });
                             }}
                         >
                             <Stack gap={2}>

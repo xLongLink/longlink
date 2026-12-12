@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
-import { withMounted } from '../../render';
+import { compileView } from '@/views/compiler';
 import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
+import { withMounted, renderStatic } from '../../render';
 import { Card } from '@/components/longlink/layout/card';
 import { LinkNavigationContext } from '@/lib/view-capabilities';
 
@@ -47,8 +48,21 @@ it('keeps header and footer actions independent of surface activation', async ()
     );
 });
 
-it('gives selection priority over actions and navigation and leaves nested controls independent', async () => {
-    const action = vi.fn();
+it.each([
+    ['href="/orders" onClick={() => {}}', 'only one'],
+    ['href="/orders" selected={false} onSelectedChange={() => {}}', 'only one'],
+    ['onClick={() => {}} selected={true} onSelectedChange={() => {}}', 'only one'],
+    ['selected={false}', 'both selected and onSelectedChange'],
+    ['onSelectedChange={() => {}}', 'both selected and onSelectedChange'],
+    ['target="_blank"', 'target requires href']
+])('rejects ambiguous or incomplete Card props in JSX: %s', (props, message) => {
+    // Arrange
+    const View = compileView(`export default function Example() { return <Card ${props} />; }`);
+    // Act and assert
+    expect(() => renderStatic(<View params={{}} />)).toThrow(message);
+});
+
+it('toggles controlled selection without stealing clicks from nested controls', async () => {
     const nested = vi.fn();
     const changed = vi.fn();
 
@@ -59,10 +73,8 @@ it('gives selection priority over actions and navigation and leaves nested contr
         return (
             <Card
                 label="Order"
-                isSelected={selected}
-                href="/orders"
-                onClick={action}
-                onChange={(next) => {
+                selected={selected}
+                onSelectedChange={(next) => {
                     changed(next);
                     setSelected(next);
                 }}
@@ -102,15 +114,13 @@ it('gives selection priority over actions and navigation and leaves nested contr
         });
         expect(checkbox.checked).toBe(true);
         expect(changed.mock.calls).toEqual([[true], [false], [true]]);
-        expect(action).not.toHaveBeenCalled();
-        expect(output.querySelector('a')).toBeNull();
     });
 });
 
-it('gives an action priority over href with native button keyboard activation', async () => {
+it('names the native button from the title and supports surface and keyboard activation', async () => {
     const action = vi.fn();
     await withMounted(
-        <Card label="Open order" href="/orders" onClick={action}>
+        <Card title="Open order" onClick={action}>
             <p>Order</p>
         </Card>,
         async (output) => {
@@ -128,7 +138,7 @@ it('gives an action priority over href with native button keyboard activation', 
                 await user.keyboard('{Enter} ');
             });
             expect(action).toHaveBeenCalledTimes(3);
-            expect(output.querySelector('a')).toBeNull();
+            expect(button.getAttribute('aria-label')).toBe('Open order');
         }
     );
 });
@@ -140,14 +150,14 @@ it('keeps disabled primary controls focusable without live destinations or activ
     const navigate = vi.fn();
     await withMounted(
         <LinkNavigationContext value={{ baseUrl: 'https://example.com/app/', navigate, download: vi.fn() }}>
-            <Card label="Action" isDisabled onClick={action}>
+            <Card label="Action" disabled onClick={action}>
                 <p>Action</p>
                 <button onClick={nested}>Nested</button>
             </Card>
-            <Card label="Selection" isDisabled onChange={changed}>
+            <Card label="Selection" disabled selected={false} onSelectedChange={changed}>
                 <p>Selection</p>
             </Card>
-            <Card label="Link" isDisabled href="/orders">
+            <Card label="Link" disabled href="/orders">
                 <p>Link</p>
             </Card>
         </LinkNavigationContext>,

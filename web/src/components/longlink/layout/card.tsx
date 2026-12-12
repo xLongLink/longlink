@@ -68,82 +68,91 @@ function activateLink(event: MouseEvent<HTMLElement>) {
     );
 }
 
-type CardProps = Omit<ComponentProps<typeof card.Card>, 'onClick' | 'onChange' | 'className' | 'style' | 'title'> & {
-    title?: ReactNode;
-    description?: ReactNode;
-    action?: ReactNode;
-    footer?: ReactNode;
-    padding?: 'default' | 'none';
-    /** Accessible label for interactive cards; supply a descriptive label. */
-    label?: string;
-    /** Makes the card clickable when its surface is activated; nested controls act independently. */
-    onClick?: (event: MouseEvent<HTMLElement>) => void;
-    /** Solution-relative destination or HTTP(S) URL to open in a new tab when no selection callback is supplied. */
-    href?: string;
-    /** Native link target; isolated Views use the current Solution for relative paths and a new tab for HTTP(S) URLs. */
-    target?: string;
-    /** Disables activation of an interactive card. */
-    isDisabled?: boolean;
-    /** Selection state; supply onChange to let users toggle it. */
-    isSelected?: boolean;
-    /** Makes the card selectable and receives its next selection state; takes priority over onClick and href. */
-    onChange?: (isSelected: boolean) => void;
-};
+type CardInteraction =
+    | {
+          onClick?: (event: MouseEvent<HTMLElement>) => void;
+          href?: never;
+          target?: never;
+          selected?: never;
+          onSelectedChange?: never;
+      }
+    | { href: string; target?: string; onClick?: never; selected?: never; onSelectedChange?: never }
+    | {
+          selected: boolean;
+          onSelectedChange: (selected: boolean) => void;
+          onClick?: never;
+          href?: never;
+          target?: never;
+      };
 
-/** Keeps native controls separate from card content, with selection taking priority over actions and links. */
+type CardProps = CardInteraction &
+    Omit<ComponentProps<typeof card.Card>, 'onClick' | 'onChange' | 'className' | 'style' | 'title'> & {
+        title?: ReactNode;
+        description?: ReactNode;
+        action?: ReactNode;
+        footer?: ReactNode;
+        padding?: 'default' | 'none';
+        label?: string;
+        disabled?: boolean;
+    };
+
+/** The surface has at most one primary interaction, independent of nested controls. */
 export function Card({
     title,
     description,
     action,
     footer,
     padding = 'default',
-    label = 'Card',
+    label = typeof title === 'string' ? title : 'Card',
     onClick,
     href,
-    target = '_self',
-    isDisabled = false,
-    isSelected = false,
-    onChange,
+    target,
+    disabled = false,
+    selected,
+    onSelectedChange,
     children,
     onMouseUp,
     inert,
     ...props
 }: CardProps) {
-    const mode =
-        onChange !== undefined
-            ? 'selection'
-            : onClick !== undefined
-              ? 'action'
-              : href !== undefined
-                ? 'link'
-                : undefined;
+    const interactions = [href, onClick, onSelectedChange].filter((value) => value !== undefined);
+    if (interactions.length > 1) throw new Error('Card accepts only one of href, onClick, or onSelectedChange.');
+    if (href !== undefined && typeof href !== 'string') throw new Error('Card href must be a string.');
+    if (onClick !== undefined && typeof onClick !== 'function') throw new Error('Card onClick must be a function.');
+    if (
+        (selected !== undefined || onSelectedChange !== undefined) &&
+        (typeof selected !== 'boolean' || typeof onSelectedChange !== 'function')
+    )
+        throw new Error('Selectable cards require both selected and onSelectedChange.');
+    if (target !== undefined && href === undefined) throw new Error('Card target requires href.');
 
-    const blocked = isDisabled || inert;
+    const interactive = interactions.length === 1;
+    const blocked = disabled || inert;
+    const hasBody = children != null && children !== false;
 
     // The surface forwards only its own gestures; native controls supply keyboard and accessibility semantics.
     return (
         <card.Card
             {...props}
             className={cn(
-                mode &&
-                    'relative cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring',
-                mode && isDisabled && 'cursor-default opacity-50',
-                mode === 'selection' && isSelected && 'outline-2 -outline-offset-2 outline-ring',
-                mode && '[&>[data-slot=card-control]]:sr-only',
+                interactive &&
+                    'relative cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring [&>[data-slot=card-control]]:sr-only',
+                interactive && disabled && 'cursor-default opacity-50',
+                selected && 'outline-2 -outline-offset-2 outline-ring',
                 padding === 'none' && 'py-0'
             )}
             style={undefined}
-            data-pressable-container={mode ? '' : undefined}
-            data-selected={mode === 'selection' && isSelected ? '' : undefined}
-            data-disabled={mode && isDisabled ? '' : undefined}
+            data-pressable-container={interactive ? '' : undefined}
+            data-selected={selected ? '' : undefined}
+            data-disabled={interactive && disabled ? '' : undefined}
             inert={inert}
             onClick={
-                mode && !blocked
+                interactive && !blocked
                     ? (event) => {
                           if (event.button !== 0 || !isSurfaceActivation(event)) return;
 
-                          if (mode === 'selection') onChange?.(!isSelected);
-                          else if (mode === 'action') onClick?.(event);
+                          if (onSelectedChange) onSelectedChange(!selected);
+                          else if (onClick) onClick(event);
                           else activateLink(event);
                       }
                     : undefined
@@ -151,20 +160,20 @@ export function Card({
             onMouseUp={(event) => {
                 onMouseUp?.(event);
 
-                if (mode === 'link' && !blocked && event.button === 1 && isSurfaceActivation(event))
+                if (href !== undefined && !blocked && event.button === 1 && isSurfaceActivation(event))
                     activateLink(event);
             }}
         >
-            {mode === 'selection' ? (
+            {onSelectedChange && (
                 <input
                     data-slot="card-control"
                     type="checkbox"
                     aria-label={label}
-                    aria-disabled={isDisabled || undefined}
-                    checked={isSelected}
+                    aria-disabled={disabled || undefined}
+                    checked={selected}
                     onClick={blocked ? preventActivation : undefined}
                     onChange={() => {
-                        if (!blocked) onChange?.(!isSelected);
+                        if (!blocked) onSelectedChange(!selected);
                     }}
                     onKeyDown={(event) => {
                         if (event.nativeEvent.isComposing || event.keyCode === 229) return;
@@ -172,31 +181,33 @@ export function Card({
                         if (blocked) preventActivationKey(event);
                         else if (event.key === 'Enter') {
                             event.preventDefault();
-                            onChange?.(!isSelected);
+                            onSelectedChange(!selected);
                         }
                     }}
                 />
-            ) : mode === 'action' ? (
+            )}
+            {onClick && (
                 <button
                     data-slot="card-control"
                     type="button"
                     aria-label={label}
-                    aria-disabled={isDisabled || undefined}
+                    aria-disabled={disabled || undefined}
                     onClick={blocked ? preventActivation : onClick}
                     onKeyDown={blocked ? preventActivationKey : undefined}
                 />
-            ) : mode === 'link' ? (
+            )}
+            {href !== undefined && (
                 <Link
                     data-slot="card-control"
-                    href={href ?? ''}
+                    href={href}
                     disabled={blocked}
-                    target={target}
+                    target={target ?? '_self'}
                     aria-label={label}
                     onKeyDown={blocked ? preventActivationKey : undefined}
                 />
-            ) : null}
+            )}
             {(title != null || description != null || action != null) && (
-                <card.CardHeader className="gap-x-3 gap-y-0 border-b">
+                <card.CardHeader className={cn('gap-x-3 gap-y-0', hasBody && 'border-b')}>
                     {title != null && <card.CardTitle>{title}</card.CardTitle>}
                     {description != null && <card.CardDescription>{description}</card.CardDescription>}
                     {action != null && (
@@ -210,7 +221,11 @@ export function Card({
                     )}
                 </card.CardHeader>
             )}
-            <card.CardContent className={padding === 'none' ? 'flex-1 px-0' : 'flex-1'}>{children}</card.CardContent>
+            {hasBody && (
+                <card.CardContent className={padding === 'none' ? 'flex-1 px-0' : 'flex-1'}>
+                    {children}
+                </card.CardContent>
+            )}
             {footer != null && (
                 <card.CardFooter className="justify-between gap-2 bg-transparent py-1.5 text-xs text-muted-foreground">
                     {footer}

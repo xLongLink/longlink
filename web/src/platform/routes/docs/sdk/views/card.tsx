@@ -65,7 +65,14 @@ export default function CardPage() {
   );
 }`
             }}
-        />
+        >
+            <p>
+                Cards are static by default. Use <code>href</code> for navigation, <code>onClick</code> for an action,
+                or <code>selected</code> with <code>onSelectedChange</code> for selection. Choose one per card. The
+                header action works independently.
+            </p>
+            <code>{'<Card title="Weekly report" selected={included} onSelectedChange={setIncluded} />'}</code>
+        </ViewLayout>
     );
 }
 
