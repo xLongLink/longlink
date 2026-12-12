@@ -226,7 +226,7 @@ class LongLink(RouteDecorators, FastAPI):
                     view_manifest.development_users = identity.development_users(catalog)
 
                 # Keep guards installed through runtime lifespan shutdown.
-                guards.enter_context(permissions.guarded(business_routes, catalog))
+                guards.enter_context(permissions.guarded(business_routes, catalog, self.routes))
 
                 # Use a fresh schema, including routes registered after an earlier OpenAPI request.
                 schema = get_openapi(
