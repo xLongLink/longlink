@@ -9,6 +9,7 @@ export default function UseFormPage() {
             properties={[
                 { name: 'path', type: 'string' },
                 { name: 'options.schema', type: 'Zod schema' },
+                { name: 'options.serialize', type: '(values: Output) => FormData' },
                 { name: 'options.defaultValues', type: 'DefaultValues<Input>' },
                 { name: 'options.method', type: '"POST" | "PUT" | "PATCH" | "DELETE" (default "POST")' },
                 { name: 'options.onSuccess', type: '(data: ViewData) => void | Promise<void>' },
@@ -22,6 +23,8 @@ export default function UseFormPage() {
                 { name: 'reset', type: 'UseFormReset<Input>' },
                 { name: 'setError', type: 'UseFormSetError<Input>' },
                 { name: 'setValue', type: 'UseFormSetValue<Input>' },
+                { name: 'setValues', type: 'UseFormSetValues<Input>' },
+                { name: 'schema', type: 'Zod schema | undefined' },
                 { name: 'getValues', type: 'UseFormGetValues<Input>' },
                 { name: 'watch', type: 'UseFormWatch<Input>' }
             ]}
@@ -37,22 +40,25 @@ export default function ItemForm() {
   });
 
   return (
-    <Form onSubmit={form.onSubmit} noValidate>
-      <Input
-        {...form.register('name')}
-        label="Item name"
-        error={form.formState.errors.name?.message}
-      />
+    <Form form={form}>
+      <Input name="name" label="Item name" />
       {form.formState.errors.root && (
         <Text role="alert">{form.formState.errors.root.message}</Text>
       )}
-      <Button type="submit" disabled={form.formState.isSubmitting}>Save</Button>
+      <Button type="submit">Save</Button>
     </Form>
   );
 }`}
             >
                 <CodeBlockCopyButton />
             </CodeBlock>
+            <p>
+                Use form.setValue('name', 'Chair') for a single edit or form.setValues(
+                {'{ name: "Chair", quantity: 2 }'}) to update several fields without replacing the rest of the draft.
+                Pass {'{ shouldDirty: true, shouldValidate: true }'}
+                as the final argument to mark changes and run validation immediately. The supplied schema is available
+                as form.schema.
+            </p>
             <p>
                 For actions without a form, await form.submit(values) or form.submit(formData). Calling form.submit()
                 submits the current values, or an empty payload when no fields are configured. Successful writes refresh
@@ -107,9 +113,10 @@ export default function ItemForm() {
             <p>
                 Values are encoded as multipart FormData: strings are preserved, numbers and booleans become strings,
                 and File and Blob values remain binary. Arrays produce repeated entries under the same field name; null
-                and undefined are omitted. Nested objects are not supported. Pass FormData directly when you need
-                explicit multipart entries. With a schema, FormData fields become scalars for a single entry and arrays
-                for repeated entries; submit an object to preserve single-item arrays.
+                and undefined are omitted. For nested values, supply a serialize function returning FormData after
+                validation. Pass FormData directly when you need explicit multipart entries. With a schema, FormData
+                fields become scalars for a single entry and arrays for repeated entries; submit an object to preserve
+                single-item arrays.
             </p>
         </ViewLayout>
     );

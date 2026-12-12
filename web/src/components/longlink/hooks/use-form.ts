@@ -13,6 +13,7 @@ export type FormOptions<T extends forms.FieldValues = forms.FieldValues, U exten
     schema?: z.ZodType<U, T>;
     defaultValues?: forms.DefaultValues<T>;
     method?: 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+    serialize?: (values: U) => FormData;
     onSuccess?: (data: ViewData) => void | Promise<void>;
     onError?: (error: Error) => void | Promise<void>;
 };
@@ -54,6 +55,7 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
     path: string,
     options?: FormOptions<T, U>
 ): forms.UseFormReturn<T, unknown, U> & {
+    schema: z.ZodType<U, T> | undefined;
     submit: (data?: T | FormData) => Promise<void>;
     onSubmit: (event?: FormEvent<HTMLFormElement>) => Promise<void>;
 } {
@@ -97,7 +99,13 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
             if (!request) throw new Error('Scoped submissions require the Solution runtime');
             if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) throw new Error('Unsupported write method');
             if (typeof path !== 'string') throw new Error('Scoped submissions require an endpoint path');
-            const data = encodeValues(!schema && supplied.current instanceof FormData ? supplied.current : values);
+            let payload: FormData | U = values;
+            if (!schema && supplied.current instanceof FormData) payload = supplied.current;
+            else if (options?.serialize) {
+                payload = options.serialize(values);
+                if (!(payload instanceof FormData)) throw new Error('Form serialize must return FormData');
+            }
+            const data = encodeValues(payload);
             const result = await request(path, { method, form: data });
             await options?.onSuccess?.(result);
         } catch (cause) {
@@ -128,5 +136,5 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
         }
     };
 
-    return { ...form, onSubmit, submit };
+    return { ...form, schema, onSubmit, submit };
 }

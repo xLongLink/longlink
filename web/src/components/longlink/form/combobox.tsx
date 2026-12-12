@@ -1,11 +1,12 @@
 import { FieldFrame } from './field';
+import { bindField } from './binding';
 import type * as fields from './fields';
 import { useRef, type ComponentProps } from 'react';
 import * as combobox from '@/components/shadcn/combobox';
 import type { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 
 /** Keeps search, keyboard selection, and chips inside a single options-based control. */
-export function Combobox<Multiple extends boolean = false>({
+function ComboboxControl<Multiple extends boolean = false>({
     options,
     label,
     description,
@@ -130,3 +131,5 @@ export function Combobox<Multiple extends boolean = false>({
         </FieldFrame>
     );
 }
+
+export const Combobox = bindField(ComboboxControl, 'choice');

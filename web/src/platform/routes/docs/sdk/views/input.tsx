@@ -21,19 +21,13 @@ function Example() {
   });
 
   return (
-    <form onSubmit={form.onSubmit} noValidate>
+    <Form form={form}>
       <Stack gap={4}>
-        <Input
-          {...form.register("name")}
-          label="Name"
-          description="The order name."
-          error={form.formState.errors.name?.message}
-          disabled={form.formState.isSubmitting}
-        />
-        <Button type="submit" disabled={form.formState.isSubmitting}>Save</Button>
+        <Input name="name" label="Name" description="The order name." />
+        <Button type="submit">Save</Button>
         {form.formState.errors.root?.message && <p role="alert">{form.formState.errors.root.message}</p>}
       </Stack>
-    </form>
+    </Form>
   );
 }`}
         />

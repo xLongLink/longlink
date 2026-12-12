@@ -26,16 +26,12 @@ function Draft({ onSuccess }) {
         onSuccess
     });
     return (
-        <form onSubmit={form.onSubmit} noValidate>
-            <Input {...form.register('title')} label="Title" error={form.formState.errors.title?.message} />
-            <Controller name="attachment" control={form.control} render={({ field, fieldState }) => (
-                <Input name={field.name} type="file" ref={field.ref} onBlur={field.onBlur}
-                    onChange={(event) => field.onChange(event.target.files?.[0] ?? null)}
-                    label="Attachment" error={fieldState.error?.message} />
-            )} />
+        <Form form={form}>
+            <Input name="title" label="Title" />
+            <Input name="attachment" type="file" label="Attachment" />
             <Button type="submit">Create item</Button>
             {form.formState.errors.root?.message && <Text role="alert">{form.formState.errors.root.message}</Text>}
-        </form>
+        </Form>
     );
 }
 
@@ -130,6 +126,95 @@ it('validates a compiled form, retains the file and draft on failure, and closes
                 ]
             ]);
             expect(document.querySelector('[role="dialog"]')).toBeNull();
+        }
+    );
+});
+
+it('shares draft updates, validation and reset between custom and named controls', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    let complete: () => void;
+    const pending = new Promise<null>((resolve) => {
+        complete = () => resolve(null);
+    });
+    const request = vi.fn(() => pending);
+    const Editor = compileView(`
+        export default function Editor() {
+            const form = useForm('/api/orders', {
+                defaultValues: { title: '', point: { x: 0 }, active: false, status: 'draft' },
+                schema: z.object({
+                    title: z.string().trim(),
+                    point: z.object({ x: z.number().min(2, 'Move further') }),
+                    active: z.boolean(),
+                    status: z.string()
+                }),
+                serialize(values) {
+                    const data = new FormData();
+                    data.set('order', JSON.stringify(values));
+                    return data;
+                }
+            });
+            return <Form form={form}>
+                <Input name="title" label="Title" />
+                <Checkbox name="active" label="Active" />
+                <Select name="status" label="Status" options={[{ value: 'draft', label: 'Draft' }, { value: 'ready', label: 'Ready' }]} />
+                <Field name="point" label="Point">
+                    {({ value, onChange, ...control }) =>
+                        <button type="button" {...control} onClick={() => onChange({ x: value.x + 1 })}>{value.x}</button>}
+                </Field>
+                <button type="button" id="fill" onClick={() => form.setValues({ point: { x: 1 }, status: 'ready' })}>Fill</button>
+                <button type="reset">Reset</button>
+                <Button type="submit">Save</Button>
+            </Form>;
+        }
+    `);
+    await withMounted(
+        <RequestContext value={request}>
+            <Suspense>
+                <Editor params={{}} />
+            </Suspense>
+        </RequestContext>,
+        async (output) => {
+            const title = output.querySelector<HTMLInputElement>('input[name="title"]');
+            const active = output.querySelector<HTMLElement>('[role="checkbox"]');
+            const point = output.querySelector<HTMLButtonElement>('button[name="point"]');
+            const fill = output.querySelector('#fill');
+            const save = output.querySelector('button[type="submit"]');
+            const reset = output.querySelector('button[type="reset"]');
+            if (!title || !active || !point || !fill || !save || !reset) throw new Error('Missing order controls');
+
+            // Act
+            await act(async () => user.type(title, ' Order '));
+            await act(async () => user.click(active));
+            await act(async () => user.click(fill));
+            await act(async () => user.click(save));
+
+            // Assert
+            expect(request).not.toHaveBeenCalled();
+            expect(point.textContent).toBe('1');
+            expect(point.getAttribute('aria-invalid')).toBe('true');
+            expect(document.getElementById(point.getAttribute('aria-describedby') ?? '')?.textContent).toContain(
+                'Move further'
+            );
+            expect(output.querySelector('[role="combobox"]')?.textContent).toContain('Ready');
+
+            // Act
+            await act(async () => user.click(point));
+            await act(async () => user.click(save));
+
+            // Assert
+            expect(request).toHaveBeenCalledExactlyOnceWith('/api/orders', {
+                method: 'POST',
+                form: [['order', JSON.stringify({ title: 'Order', point: { x: 2 }, active: true, status: 'ready' })]]
+            });
+            expect(save.hasAttribute('disabled')).toBe(true);
+            await act(async () => complete());
+            expect(save.hasAttribute('disabled')).toBe(false);
+            await act(async () => user.click(reset));
+            expect(point.textContent).toBe('0');
+            expect(title.value).toBe('');
+            expect(active.getAttribute('aria-checked')).toBe('false');
+            expect(output.querySelector('[role="combobox"]')?.textContent).toContain('Draft');
         }
     );
 });

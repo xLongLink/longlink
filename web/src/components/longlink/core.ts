@@ -74,6 +74,7 @@ export { useApi } from '@/components/longlink/hooks/use-api';
 export { useForm, type FormOptions } from '@/components/longlink/hooks/use-form';
 export { useConfirm, type ConfirmationOptions } from '@/components/longlink/hooks/use-confirm';
 export { Form, Controller } from '@/components/longlink/form/form';
+export { Field } from '@/components/longlink/form/field';
 export { Input } from '@/components/longlink/form/input';
 export { Textarea } from '@/components/longlink/form/textarea';
 export { Checkbox } from '@/components/longlink/form/checkbox';

@@ -1,11 +1,12 @@
 import { FieldFrame } from './field';
+import { bindField } from './binding';
 import type * as fields from './fields';
 import type { ComponentProps } from 'react';
 import * as select from '@/components/shadcn/select';
 import type { Select as SelectPrimitive } from '@base-ui/react/select';
 
 /** Owns select composition while preserving single and multiple selection contracts. */
-export function Select<Multiple extends boolean = false>({
+function SelectControl<Multiple extends boolean = false>({
     options,
     label,
     description,
@@ -79,3 +80,5 @@ export function Select<Multiple extends boolean = false>({
         </FieldFrame>
     );
 }
+
+export const Select = bindField(SelectControl, 'choice');
