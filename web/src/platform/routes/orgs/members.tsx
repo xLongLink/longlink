@@ -1,28 +1,28 @@
 import { api } from '@/lib/api';
-import { Ellipsis } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { useApi } from '@/lib/hooks/use-api';
-import { Button } from '@/components/shadcn/button';
 import * as permissions from '@/platform/permissions';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Empty } from '@/components/longlink/display/empty';
-import { Avatar } from '@/components/longlink/display/avatar';
-import { Heading } from '@/components/longlink/display/heading';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
-import { Table, TableBody, TableRow, TableCell } from '@/components/longlink/display/table';
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger
-} from '@/components/shadcn/dropdown-menu';
+    Icon,
+    Text,
+    Empty,
+    Stack,
+    Table,
+    Avatar,
+    Button,
+    Heading,
+    Dropdown,
+    TableRow,
+    Separator,
+    TableBody,
+    TableCell
+} from '@/components/longlink';
 
 /** Owns role-change and seat-removal confirmations only while the members section is active. */
 export default function MembersSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
@@ -49,11 +49,7 @@ export default function MembersSection({ base, role }: { base: string; role: Org
         <>
             <Stack gap={0}>
                 <Stack gap={4}>
-                    <Stack gap={0} justify="end" className="min-h-8">
-                        <Heading level={2} trim>
-                            Members
-                        </Heading>
-                    </Stack>
+                    <Heading level={2}>Members</Heading>
                     <Separator />
                 </Stack>
                 <Table wrap>
@@ -65,7 +61,7 @@ export default function MembersSection({ base, role }: { base: string; role: Org
                                         <Avatar name={row.user.name} src={row.user.avatar} />
                                         <Stack gap={0} align="start">
                                             <Stack direction="horizontal" gap={1} align="center">
-                                                <span>{row.user.name}</span>
+                                                <Text>{row.user.name}</Text>
                                                 <Text size="xs" tone="muted">
                                                     {row.role}
                                                 </Text>
@@ -79,44 +75,35 @@ export default function MembersSection({ base, role }: { base: string; role: Org
                                 {canAdminister && (
                                     <TableCell align="end">
                                         {permissions.canManageMember(role, row.role) && (
-                                            <DropdownMenu>
-                                                <DropdownMenuTrigger
-                                                    render={
-                                                        <Button
-                                                            type="button"
-                                                            variant="ghost"
-                                                            size="icon"
-                                                            aria-label={`Actions for ${row.user.name}`}
-                                                        >
-                                                            <Ellipsis aria-hidden="true" />
-                                                        </Button>
-                                                    }
-                                                />
-                                                <DropdownMenuContent align="end">
-                                                    {permissions.assignableRoleSchema.options.map((role) =>
-                                                        role === row.role ? null : (
-                                                            <DropdownMenuItem
-                                                                key={role}
-                                                                onClick={() =>
-                                                                    setMember({
-                                                                        id: row.user.id,
-                                                                        action: { kind: 'role', role }
-                                                                    })
-                                                                }
-                                                            >
-                                                                {`Set as ${role[0].toUpperCase() + role.slice(1)}`}
-                                                            </DropdownMenuItem>
-                                                        )
-                                                    )}
-                                                    <DropdownMenuItem
-                                                        onClick={() =>
-                                                            setMember({ id: row.user.id, action: { kind: 'remove' } })
-                                                        }
+                                            <Dropdown
+                                                align="end"
+                                                trigger={
+                                                    <Button
+                                                        variant="ghost"
+                                                        size="icon"
+                                                        aria-label={`Actions for ${row.user.name}`}
                                                     >
-                                                        Remove member
-                                                    </DropdownMenuItem>
-                                                </DropdownMenuContent>
-                                            </DropdownMenu>
+                                                        <Icon icon="ellipsis" size="sm" />
+                                                    </Button>
+                                                }
+                                                items={[
+                                                    ...permissions.assignableRoleSchema.options
+                                                        .filter((candidate) => candidate !== row.role)
+                                                        .map((candidate) => ({
+                                                            label: `Set as ${candidate[0].toUpperCase() + candidate.slice(1)}`,
+                                                            onClick: () =>
+                                                                setMember({
+                                                                    id: row.user.id,
+                                                                    action: { kind: 'role', role: candidate }
+                                                                })
+                                                        })),
+                                                    {
+                                                        label: 'Remove member',
+                                                        onClick: () =>
+                                                            setMember({ id: row.user.id, action: { kind: 'remove' } })
+                                                    }
+                                                ]}
+                                            />
                                         )}
                                     </TableCell>
                                 )}

@@ -1,159 +1,141 @@
-import { z } from 'zod';
+import type { z } from 'zod';
 import { api } from '@/lib/api';
-import * as tabs from '@/platform/tabs';
 import { useApiError } from '@/lib/errors';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Empty } from '@/components/longlink/display/empty';
-import { Button } from '@/components/longlink/action/button';
-import { Heading } from '@/components/longlink/display/heading';
 import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
-import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useConfirm } from '@/components/longlink/hooks/use-confirm';
-import { ArrowDown, ArrowUp, Ellipsis, Pencil, Trash } from 'lucide-react';
-import { Table, TableBody, TableRow, TableCell } from '@/components/longlink/display/table';
+import type { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger
-} from '@/components/shadcn/dropdown-menu';
+    Icon,
+    Text,
+    Empty,
+    Stack,
+    Table,
+    Button,
+    Heading,
+    Dropdown,
+    TableRow,
+    Separator,
+    TableBody,
+    TableCell,
+    useConfirm,
+    type DropdownItem
+} from '@/components/longlink';
 
-type Tag = z.output<typeof schemas.zOrganizationTagResponse>;
-
+type Tag = z.output<typeof zOrganizationTagResponse>;
 type TagAction = { kind: 'create' } | { kind: 'edit'; tag: Tag };
 
-/** Lists and manages the shared tags used as top-level Organization tabs. */
 export default function TabsSection({ base, tags, canMaintain }: { base: string; tags: Tag[]; canMaintain: boolean }) {
     const confirm = useConfirm();
-    const queryClient = useQueryClient();
+    const client = useQueryClient();
     const [action, setAction, closeAction] = useSelection<TagAction>();
     const reportError = useApiError();
 
-    // Keep moves pending until the shared navigation and table rows refresh.
+    function refreshTags() {
+        return client.invalidateQueries({ queryKey: ['api', `${base}/tags`], exact: true });
+    }
+
     const move = useMutation({
-        mutationFn: async ({ tag, direction }: { tag: Tag; direction: 'up' | 'down' }) => {
-            await api.post(`${base}/tags/${tag.id}/move`, { json: { direction } });
-            await queryClient.invalidateQueries({ queryKey: ['api', `${base}/tags`], exact: true });
+        mutationFn: async ({ id, direction }: { id: string; direction: 'up' | 'down' }) => {
+            await api.post(`${base}/tags/${id}/move`, { json: { direction } });
+            await refreshTags();
         },
         onError: reportError,
         retry: false,
         networkMode: 'always'
     });
 
-    // Keep category editing separate from Solution deployments and assignments.
-    return (
-        <>
-            <Stack gap={0}>
-                <Stack gap={3}>
-                    <Stack gap={0} direction="horizontal" justify="between" align="center" wrap="wrap">
-                        <Heading level={3} size={4}>
-                            Tabs
-                        </Heading>
-                        {canMaintain && (
-                            <Button size="sm" onClick={() => setAction({ kind: 'create' })}>
-                                New tab
-                            </Button>
-                        )}
-                    </Stack>
-                    <Separator />
-                </Stack>
-                <Table wrap>
-                    <TableBody>
-                        {tags.map((row) => {
-                            const Icon = tabs.icons[row.icon].component;
+    function actions(tag: Tag, index: number): DropdownItem[] {
+        if (move.isPending) return [];
+        return [
+            { label: 'Edit', icon: 'pencil', onClick: () => setAction({ kind: 'edit', tag }) },
+            {
+                label: 'Move Up',
+                icon: 'arrow-up',
+                disabled: index === 0,
+                onClick: () => move.mutate({ id: tag.id, direction: 'up' })
+            },
+            {
+                label: 'Move Down',
+                icon: 'arrow-down',
+                disabled: index === tags.length - 1,
+                onClick: () => move.mutate({ id: tag.id, direction: 'down' })
+            },
+            {
+                label: 'Delete',
+                icon: 'trash',
+                variant: 'destructive',
+                onClick: () =>
+                    confirm({
+                        title: 'Delete tab',
+                        description: `Delete tab ${tag.name}? Solutions will not be deleted and will keep their other tags.`,
+                        actionLabel: 'Delete',
+                        actionVariant: 'destructive',
+                        onAction: async () => {
+                            await api.delete(`${base}/tags/${tag.id}`);
+                            await Promise.all([
+                                refreshTags(),
+                                client.invalidateQueries({ queryKey: ['api', `${base}/solutions`], exact: true })
+                            ]);
+                        }
+                    })
+            }
+        ];
+    }
 
-                            return (
-                                <TableRow key={row.id}>
-                                    <TableCell>
-                                        <Stack direction="horizontal" gap={2} align="center">
-                                            <Icon className="size-4" aria-hidden="true" />
-                                            <span>{row.name}</span>
-                                        </Stack>
-                                    </TableCell>
-                                    {canMaintain && (
-                                        <TableCell align="end">
-                                            <DropdownMenu>
-                                                <DropdownMenuTrigger
-                                                    render={
-                                                        <Button
-                                                            type="button"
-                                                            variant="ghost"
-                                                            size="icon-sm"
-                                                            aria-label={`Actions for ${row.name}`}
-                                                            disabled={move.isPending}
-                                                        >
-                                                            <Ellipsis aria-hidden="true" />
-                                                        </Button>
-                                                    }
-                                                />
-                                                <DropdownMenuContent align="end">
-                                                    <DropdownMenuItem
-                                                        onClick={() => setAction({ kind: 'edit', tag: row })}
-                                                    >
-                                                        <Pencil aria-hidden="true" />
-                                                        Edit
-                                                    </DropdownMenuItem>
-                                                    <DropdownMenuItem
-                                                        disabled={tags[0]?.id === row.id}
-                                                        onClick={() => move.mutate({ tag: row, direction: 'up' })}
-                                                    >
-                                                        <ArrowUp aria-hidden="true" />
-                                                        Move Up
-                                                    </DropdownMenuItem>
-                                                    <DropdownMenuItem
-                                                        disabled={tags[tags.length - 1]?.id === row.id}
-                                                        onClick={() => move.mutate({ tag: row, direction: 'down' })}
-                                                    >
-                                                        <ArrowDown aria-hidden="true" />
-                                                        Move Down
-                                                    </DropdownMenuItem>
-                                                    <DropdownMenuItem
-                                                        variant="destructive"
-                                                        onClick={() =>
-                                                            confirm({
-                                                                title: 'Delete tab',
-                                                                description: `Delete tab ${row.name}? Solutions will not be deleted and will keep their other tags.`,
-                                                                actionLabel: 'Delete',
-                                                                actionVariant: 'destructive',
-                                                                onAction: async () => {
-                                                                    await api.delete(`${base}/tags/${row.id}`);
-                                                                    await Promise.all([
-                                                                        queryClient.invalidateQueries({
-                                                                            queryKey: ['api', `${base}/tags`],
-                                                                            exact: true
-                                                                        }),
-                                                                        queryClient.invalidateQueries({
-                                                                            queryKey: ['api', `${base}/solutions`],
-                                                                            exact: true
-                                                                        })
-                                                                    ]);
-                                                                }
-                                                            })
-                                                        }
-                                                    >
-                                                        <Trash aria-hidden="true" />
-                                                        Delete
-                                                    </DropdownMenuItem>
-                                                </DropdownMenuContent>
-                                            </DropdownMenu>
-                                        </TableCell>
-                                    )}
-                                </TableRow>
-                            );
-                        })}
-                        {tags.length === 0 && (
-                            <TableRow>
-                                <TableCell colSpan={canMaintain ? 2 : 1} align="center">
-                                    <Empty title="No data" />
-                                </TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
+    return (
+        <Stack gap={0}>
+            <Stack gap={3}>
+                <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
+                    <Heading level={3} size={4}>
+                        Tabs
+                    </Heading>
+                    {canMaintain && (
+                        <Button size="sm" onClick={() => setAction({ kind: 'create' })}>
+                            New tab
+                        </Button>
+                    )}
+                </Stack>
+                <Separator />
             </Stack>
+            <Table wrap>
+                <TableBody>
+                    {tags.map((tag, index) => (
+                        <TableRow key={tag.id}>
+                            <TableCell>
+                                <Stack direction="horizontal" gap={2} align="center">
+                                    <Icon icon={tag.icon} size="sm" aria-hidden="true" />
+                                    <Text>{tag.name}</Text>
+                                </Stack>
+                            </TableCell>
+                            {canMaintain && (
+                                <TableCell align="end">
+                                    <Dropdown
+                                        align="end"
+                                        trigger={
+                                            <Button
+                                                variant="ghost"
+                                                size="icon-sm"
+                                                aria-label={`Actions for ${tag.name}`}
+                                            >
+                                                <Icon icon="ellipsis" size="sm" />
+                                            </Button>
+                                        }
+                                        items={actions(tag, index)}
+                                    />
+                                </TableCell>
+                            )}
+                        </TableRow>
+                    ))}
+                    {tags.length === 0 && (
+                        <TableRow>
+                            <TableCell colSpan={canMaintain ? 2 : 1} align="center">
+                                <Empty title="No data" />
+                            </TableCell>
+                        </TableRow>
+                    )}
+                </TableBody>
+            </Table>
             {action && (
                 <TagForm
                     key={action.kind === 'create' ? 'create' : action.tag.id}
@@ -161,12 +143,11 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
                     tag={action.kind === 'create' ? null : action.tag}
                     onClose={closeAction}
                     onSuccess={async () => {
-                        // Refresh shared data before dismissing only the completed edit.
-                        await queryClient.invalidateQueries({ queryKey: ['api', `${base}/tags`], exact: true });
+                        await refreshTags();
                         closeAction();
                     }}
                 />
             )}
-        </>
+        </Stack>
     );
 }

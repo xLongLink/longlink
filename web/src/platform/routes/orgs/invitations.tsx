@@ -1,18 +1,23 @@
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks/use-api';
-import { Button } from '@/components/shadcn/button';
 import * as permissions from '@/platform/permissions';
 import { useAction } from '@/platform/hooks/use-action';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Empty } from '@/components/longlink/display/empty';
-import { Heading } from '@/components/longlink/display/heading';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import { InviteMember } from '@/platform/routes/orgs/dialogs/invite-member';
-import { Table, TableBody, TableRow, TableCell } from '@/components/longlink/display/table';
+import {
+    Text,
+    Empty,
+    Stack,
+    Table,
+    Button,
+    Heading,
+    TableRow,
+    Separator,
+    TableBody,
+    TableCell
+} from '@/components/longlink';
 
 /** Owns invitation drafts and actions only while their section is active. */
 export default function InvitationsSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
@@ -40,10 +45,8 @@ export default function InvitationsSection({ base, role }: { base: string; role:
         <>
             <Stack gap={0}>
                 <Stack gap={4}>
-                    <Stack gap={0} direction="horizontal" justify="between" align="end" wrap="wrap" className="min-h-8">
-                        <Heading level={2} trim>
-                            Invitations
-                        </Heading>
+                    <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
+                        <Heading level={2}>Invitations</Heading>
                         {canMaintain && (
                             <Button size="sm" onClick={() => setInvitationAttempt(Symbol())}>
                                 Invite

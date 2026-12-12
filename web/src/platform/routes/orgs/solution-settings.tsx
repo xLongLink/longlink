@@ -1,36 +1,37 @@
-import { z } from 'zod';
 import { api } from '@/lib/api';
 import * as permissions from '@/platform/permissions';
-import { Link } from '@/components/longlink/action/link';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
 import { SolutionVisibility } from './solution-visibility';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Empty } from '@/components/longlink/display/empty';
-import { Button } from '@/components/longlink/action/button';
-import { Heading } from '@/components/longlink/display/heading';
-import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useConfirm } from '@/components/longlink/hooks/use-confirm';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 import { SolutionTags } from '@/platform/routes/orgs/dialogs/solution-tags';
-import { Ellipsis, Logs, RefreshCw, Shield, Tags, Trash } from 'lucide-react';
 import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
 import { SolutionLogsDialog } from '@/platform/routes/orgs/dialogs/solution-logs';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
-import { Table, TableBody, TableRow, TableCell } from '@/components/longlink/display/table';
 import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger
-} from '@/components/shadcn/dropdown-menu';
+    Icon,
+    Link,
+    Text,
+    Empty,
+    Stack,
+    Table,
+    Button,
+    Heading,
+    Dropdown,
+    TableRow,
+    Separator,
+    TableBody,
+    TableCell,
+    useConfirm,
+    type DropdownItem
+} from '@/components/longlink';
+
+type Solution = ReturnType<typeof useOrganizationSolutions>[0][number];
 
 type SolutionAction =
     | { kind: 'create' }
-    | { kind: 'tags'; solution: Pick<z.output<typeof schemas.zOrganizationSolutionSummary>, 'id' | 'name' | 'tag_ids'> }
+    | { kind: 'tags'; solution: Pick<Solution, 'id' | 'name' | 'tag_ids'> }
     | { kind: 'update'; item: { id: string; name: string } }
     | { kind: 'logs'; id: string }
     | { kind: 'permissions'; id: string };
@@ -38,9 +39,8 @@ type SolutionAction =
 /** Owns settings actions and their dialogs while the settings section is active. */
 export default function SolutionSettings({ membership }: { membership: OrganizationContext }) {
     const confirm = useConfirm();
-    const [solutions, invalidateSolutions] = useOrganizationSolutions(membership.organization.id);
-    // Derive Solution actions from the same membership that supplies organization-scoped resources.
     const { organization, tags, role } = membership;
+    const [solutions, invalidateSolutions] = useOrganizationSolutions(organization.id);
     const canMaintain = permissions.canMaintain(role);
     const canAdminister = permissions.canAdminister(role);
 
@@ -51,14 +51,54 @@ export default function SolutionSettings({ membership }: { membership: Organizat
         setSelected((current) => (current?.kind === 'create' ? current : { kind: 'create' }));
     }
 
+    function actions(solution: Solution) {
+        const { id, name } = solution;
+        const items: DropdownItem[] = [];
+        if (canAdminister) {
+            items.push({
+                label: 'Permissions',
+                icon: 'shield',
+                onClick: () => setSelected({ kind: 'permissions', id })
+            });
+        }
+        items.push({ label: 'Tags', icon: 'tags', onClick: () => setSelected({ kind: 'tags', solution }) });
+        if (solution.desired_revision_id && !solution.deployment_pending && solution.status !== 'creating') {
+            items.push({
+                label: 'Update',
+                icon: 'refresh-cw',
+                onClick: () =>
+                    setSelected((current) =>
+                        current?.kind === 'update' ? current : { kind: 'update', item: { id, name } }
+                    )
+            });
+        }
+        items.push(
+            { label: 'Logs', icon: 'logs', onClick: () => setSelected({ kind: 'logs', id }) },
+            {
+                label: 'Delete',
+                icon: 'trash',
+                onClick: () =>
+                    confirm({
+                        title: 'Delete solution',
+                        description: `Delete solution ${name}?`,
+                        actionLabel: 'Delete',
+                        actionVariant: 'destructive',
+                        onAction: async () => {
+                            await api.delete(`/api/v1/solutions/${id}`);
+                            await invalidateSolutions();
+                        }
+                    })
+            }
+        );
+        return items;
+    }
+
     return (
         <>
             <Stack gap={0}>
                 <Stack gap={4}>
-                    <Stack gap={0} direction="horizontal" justify="between" align="end" wrap="wrap" className="min-h-8">
-                        <Heading level={2} trim>
-                            Solutions
-                        </Heading>
+                    <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
+                        <Heading level={2}>Solutions</Heading>
                         {canMaintain && (
                             <Button size="sm" onClick={openCreate}>
                                 New Solution
@@ -91,79 +131,19 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                                 </TableCell>
                                 {canMaintain && (
                                     <TableCell align="end">
-                                        <DropdownMenu>
-                                            <DropdownMenuTrigger
-                                                render={
-                                                    <Button
-                                                        type="button"
-                                                        variant="ghost"
-                                                        size="icon-sm"
-                                                        aria-label={`Actions for ${row.name}`}
-                                                    >
-                                                        <Ellipsis aria-hidden="true" />
-                                                    </Button>
-                                                }
-                                            />
-                                            <DropdownMenuContent align="end">
-                                                {canAdminister && (
-                                                    <DropdownMenuItem
-                                                        onClick={() => setSelected({ kind: 'permissions', id: row.id })}
-                                                    >
-                                                        <Shield aria-hidden="true" />
-                                                        Permissions
-                                                    </DropdownMenuItem>
-                                                )}
-                                                <DropdownMenuItem
-                                                    onClick={() => setSelected({ kind: 'tags', solution: row })}
+                                        <Dropdown
+                                            align="end"
+                                            trigger={
+                                                <Button
+                                                    variant="ghost"
+                                                    size="icon-sm"
+                                                    aria-label={`Actions for ${row.name}`}
                                                 >
-                                                    <Tags aria-hidden="true" />
-                                                    Tags
-                                                </DropdownMenuItem>
-                                                {row.desired_revision_id &&
-                                                    !row.deployment_pending &&
-                                                    row.status !== 'creating' && (
-                                                        <DropdownMenuItem
-                                                            onClick={() => {
-                                                                // Retain an active attempt so repeated activation cannot replace its draft.
-                                                                setSelected((current) =>
-                                                                    current?.kind === 'update'
-                                                                        ? current
-                                                                        : {
-                                                                              kind: 'update',
-                                                                              item: { id: row.id, name: row.name }
-                                                                          }
-                                                                );
-                                                            }}
-                                                        >
-                                                            <RefreshCw aria-hidden="true" />
-                                                            Update
-                                                        </DropdownMenuItem>
-                                                    )}
-                                                <DropdownMenuItem
-                                                    onClick={() => setSelected({ kind: 'logs', id: row.id })}
-                                                >
-                                                    <Logs aria-hidden="true" />
-                                                    Logs
-                                                </DropdownMenuItem>
-                                                <DropdownMenuItem
-                                                    onClick={() =>
-                                                        confirm({
-                                                            title: 'Delete solution',
-                                                            description: `Delete solution ${row.name}?`,
-                                                            actionLabel: 'Delete',
-                                                            actionVariant: 'destructive',
-                                                            onAction: async () => {
-                                                                await api.delete(`/api/v1/solutions/${row.id}`);
-                                                                await invalidateSolutions();
-                                                            }
-                                                        })
-                                                    }
-                                                >
-                                                    <Trash aria-hidden="true" />
-                                                    Delete
-                                                </DropdownMenuItem>
-                                            </DropdownMenuContent>
-                                        </DropdownMenu>
+                                                    <Icon icon="ellipsis" size="sm" />
+                                                </Button>
+                                            }
+                                            items={actions(row)}
+                                        />
                                     </TableCell>
                                 )}
                             </TableRow>

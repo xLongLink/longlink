@@ -1,27 +1,28 @@
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
-import { Link } from '@/components/longlink/action/link';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Badge } from '@/components/longlink/display/badge';
-import { Empty } from '@/components/longlink/display/empty';
-import { Heading } from '@/components/longlink/display/heading';
-import { Currency } from '@/components/longlink/display/currency';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { Timestamp } from '@/components/longlink/display/timestamp';
-import { Table, TableBody, TableRow, TableCell } from '@/components/longlink/display/table';
+import {
+    Link,
+    Text,
+    Badge,
+    Empty,
+    Stack,
+    Table,
+    Heading,
+    Currency,
+    TableRow,
+    Separator,
+    TableBody,
+    TableCell,
+    Timestamp
+} from '@/components/longlink';
 
 /** Keeps private invoice reads scoped to the active owner-only settings section. */
 export default function Invoices({ base, canManage }: { base: string; canManage: boolean }) {
     return (
         <Stack gap={0}>
             <Stack gap={4}>
-                <Stack gap={0} justify="end" className="min-h-8">
-                    <Heading level={2} trim>
-                        Invoices
-                    </Heading>
-                </Stack>
+                <Heading level={2}>Invoices</Heading>
                 <Separator />
             </Stack>
             {canManage ? (
@@ -58,7 +59,7 @@ function InvoiceTable({ base }: { base: string }) {
                                         {row.number ?? row.id}
                                     </Link>
                                 ) : (
-                                    <span>{row.number ?? row.id}</span>
+                                    (row.number ?? row.id)
                                 )}
                             </TableCell>
                             <TableCell>
