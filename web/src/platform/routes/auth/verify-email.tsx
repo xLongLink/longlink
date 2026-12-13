@@ -1,23 +1,17 @@
 import { z } from 'zod';
-import { TextField } from './field';
-import type { ReactNode } from 'react';
 import { api, ApiError } from '@/lib/api';
-import { useForm } from 'react-hook-form';
 import { AuthLayout } from './auth-layout';
 import { useNavigate } from 'react-router';
 import { passwordSchema } from './validation';
 import { useSubmit } from '@/lib/hooks/use-submit';
-import { Button } from '@/components/shadcn/button';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
 import { clearSessionQueries } from '@/lib/react-query';
-import { Link } from '@/components/longlink/action/link';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
+import { useForm, FormProvider } from 'react-hook-form';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useVerification } from '@/lib/hooks/use-verification';
 import { zEmailPayload } from '@/lib/generated/platform-api-v1/zod.gen';
+import { Form, Link, Text, Input, Stack, Button, Separator } from '@/components/longlink';
 
 const REGISTRATION_TOKEN_KEY = 'longlink.registration.token';
 
@@ -62,11 +56,9 @@ export default function VerifyEmail() {
         >
             <title>Verify Your Email | LongLink</title>
             {verification?.status === 'error' ? (
-                <Stack gap={3}>
-                    <Link href="/auth/register" variant="primary">
-                        Request a new registration link
-                    </Link>
-                </Stack>
+                <Link href="/auth/register" variant="primary">
+                    Request a new registration link
+                </Link>
             ) : (
                 <Button disabled aria-busy="true">
                     Verifying your email...
@@ -108,63 +100,43 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
     }
     const save = useSubmit(handleComplete, (error) => form.setError('root', { message: error.message }));
 
-    const recoveryRegisterHref = `/auth/register?${new URLSearchParams({ email })}`;
-
-    let title: ReactNode;
-    let description: string | null = 'Request a new registration link to continue.';
-    let headingSize: 3 | undefined;
-    let body: ReactNode;
-
     if (form.formState.errors.root?.accountConflict) {
-        // Account races cannot succeed by resubmitting the same form.
-        title = 'Complete your account';
-        body = (
-            <Link href={recoveryRegisterHref} variant="primary">
-                Request a new registration link
-            </Link>
+        return (
+            <AuthLayout title="Complete your account" description="Request a new registration link to continue.">
+                <title>Verify Your Email | LongLink</title>
+                <Link href={`/auth/register?${new URLSearchParams({ email })}`} variant="primary">
+                    Request a new registration link
+                </Link>
+            </AuthLayout>
         );
-    } else {
-        title = <span className="block text-nowrap">Welcome to LongLink</span>;
-        description = null;
-        headingSize = 3;
-        body = (
+    }
+    return (
+        <AuthLayout>
+            <title>Verify Your Email | LongLink</title>
             <Stack gap={3}>
                 <Separator />
-                <form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
-                    <Stack gap={2}>
-                        <TextField
-                            {...form.register('name')}
-                            error={form.formState.errors.name?.message}
-                            autoComplete="name"
-                            required
-                            label="Name"
-                        />
-                        <TextField
-                            {...form.register('password')}
-                            error={form.formState.errors.password?.message}
-                            autoComplete="new-password"
-                            required
-                            label="Password"
-                            type="password"
-                        />
-                        <Button className="w-full" type="submit">
-                            Create account
-                        </Button>
-                    </Stack>
-                </form>
+                <FormProvider {...form}>
+                    <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
+                        <Stack gap={2}>
+                            <Input name="name" aria-required="true" autoComplete="name" required label="Name" />
+                            <Input
+                                name="password"
+                                aria-required="true"
+                                autoComplete="new-password"
+                                required
+                                label="Password"
+                                type="password"
+                            />
+                            <Button type="submit">Create account</Button>
+                        </Stack>
+                    </Form>
+                </FormProvider>
                 <Separator />
                 <Text as="p" size="xs" align="center" tone="muted">
                     By continuing, you agree to our <br />
                     <Link href="/terms/">Terms of Service</Link> and <Link href="/privacy/">Privacy Policy</Link>.
                 </Text>
             </Stack>
-        );
-    }
-
-    return (
-        <AuthLayout title={title} description={description} headingSize={headingSize}>
-            <title>Verify Your Email | LongLink</title>
-            {body}
         </AuthLayout>
     );
 }

@@ -1,46 +1,51 @@
 import type { ReactNode } from 'react';
-import { Text } from '@/components/longlink/display/text';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Heading } from '@/components/longlink/display/heading';
+import { Icon, Link, Text, Stack, Heading } from '@/components/longlink';
 
 /** Renders the shared standalone account page frame. */
 export function AuthLayout({
     children,
     description,
-    title,
-    headingSize = 1
+    title = 'Welcome to LongLink'
 }: {
     children: ReactNode;
-    description: string | null;
-    title: ReactNode;
-    headingSize?: 1 | 3;
+    description?: string;
+    title?: string;
 }) {
     return (
-        <Stack
-            direction="horizontal"
-            gap={0}
-            align="center"
-            justify="center"
-            className="min-h-(--surface-content-height) w-full"
-        >
-            <Stack
-                gap={description === null ? 2 : 4}
-                paddingInline={4}
-                paddingBlock={8}
-                className="box-border w-full max-w-96"
-            >
-                <Stack gap={1} className="font-sans wrap-anywhere text-foreground">
-                    <Heading level={1} size={headingSize} align="center">
-                        {title}
-                    </Heading>
-                    {description !== null && (
-                        <Text as="p" size="sm" weight="normal" tone="muted" align="center">
-                            {description}
-                        </Text>
-                    )}
+        <div className="grid min-h-(--surface-content-height) w-full place-items-center">
+            <div className="w-full max-w-96 min-w-0 wrap-anywhere">
+                <Stack gap={description ? 4 : 2} paddingInline={4} paddingBlock={8}>
+                    <Stack gap={1}>
+                        <Heading level={1} size={description ? 1 : 3} align="center">
+                            {title}
+                        </Heading>
+                        {description && (
+                            <Text as="p" size="sm" weight="normal" tone="muted" align="center">
+                                {description}
+                            </Text>
+                        )}
+                    </Stack>
+                    {children}
                 </Stack>
-                {children}
-            </Stack>
+            </div>
+        </div>
+    );
+}
+
+export function PasswordConfirmation({ children }: { children: string }) {
+    return (
+        <Stack gap={4}>
+            <div className="native-auth-banner rounded-xl bg-success/10 text-success-foreground forced-colors:outline">
+                <Stack direction="horizontal" gap={2} align="start" paddingInline={4} paddingBlock={3}>
+                    <Icon icon="circle-check" />
+                    <Text as="p" role="status" aria-atomic="true" size="sm" weight="semibold">
+                        {children}
+                    </Text>
+                </Stack>
+            </div>
+            <Link href="/login" variant="primary">
+                Back to sign in
+            </Link>
         </Stack>
     );
 }

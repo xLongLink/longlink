@@ -16,6 +16,21 @@ const solution = {
     organization_name: 'Acme'
 };
 
+async function selectSolution(output: HTMLElement) {
+    const events = userEvent.setup();
+    const organization = output.querySelector('[role="combobox"]');
+    if (!organization) throw new Error('Expected organization selection');
+    await act(async () => events.click(organization));
+    const option = Array.from(document.querySelectorAll('[role="option"]')).find(
+        (item) => item.textContent === solution.organization_name
+    );
+    if (!option) throw new Error('Expected the organization option');
+    await act(async () => events.click(option));
+    const checkbox = output.querySelector('[role="checkbox"]');
+    if (!checkbox) throw new Error('Expected Solution selection');
+    await act(async () => events.click(checkbox));
+}
+
 it('withholds approval actions until the server has validated the consent request', async () => {
     // Arrange
     let resolveConsent: ((response: Response) => void) | undefined;
@@ -134,17 +149,11 @@ it.each([
                             );
                         });
 
-                        const events = userEvent.setup();
-                        const organization = output.querySelector('select');
-                        if (!organization) throw new Error('Expected organization selection');
                         if (approve) {
                             expect(output.querySelector<HTMLButtonElement>('button[value="allow"]')?.disabled).toBe(
                                 true
                             );
-                            await act(async () => events.selectOptions(organization, solution.organization_id));
-                            const checkbox = output.querySelector<HTMLInputElement>('input[type="checkbox"]');
-                            if (!checkbox) throw new Error('Expected Solution selection');
-                            await act(async () => events.click(checkbox));
+                            await selectSolution(output);
                         }
                         const button = Array.from(output.querySelectorAll('button')).find(
                             (candidate) => candidate.textContent === label
@@ -237,13 +246,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 const deny = output.querySelector<HTMLButtonElement>('button[value="deny"]');
 
                 if (!form || !fieldset || !allow || !deny) throw new Error('Expected consent controls');
-                const events = userEvent.setup();
-                const organization = output.querySelector('select');
-                if (!organization) throw new Error('Expected organization selection');
-                await act(async () => events.selectOptions(organization, solution.organization_id));
-                const checkbox = output.querySelector<HTMLInputElement>('input[type="checkbox"]');
-                if (!checkbox) throw new Error('Expected Solution selection');
-                await act(async () => events.click(checkbox));
+                await selectSolution(output);
 
                 // Activate both decisions before React can disable the fieldset.
                 await act(async () => {

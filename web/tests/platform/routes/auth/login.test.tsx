@@ -1,7 +1,7 @@
+import { act } from 'react';
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost","settings":{"navigation":{"disableChildPageNavigation":true}}}
 import { user } from '../../render';
-import { act, useState } from 'react';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
 import Page from '@/platform/routes/auth/login';
@@ -11,58 +11,10 @@ import userEvent from '@testing-library/user-event';
 import { AccountProvider } from '@/platform/account';
 import AccountLayout from '@/platform/layouts/account';
 import Register from '@/platform/routes/auth/register';
-import { TextField } from '@/platform/routes/auth/field';
 import McpAuthorization from '@/platform/routes/auth/mcp';
 import { Route, Routes, useLocation } from 'react-router';
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import AuthenticatedLayout from '@/platform/layouts/authenticated';
-
-it('keeps the auth-owned label and external descriptions when clearing a field error', async () => {
-    // Arrange
-    function Example() {
-        const [error, setError] = useState<string | undefined>('Enter an email.');
-
-        return (
-            <>
-                <p id="policy">Use your work email.</p>
-                <p id="external-label">External label</p>
-                <TextField
-                    label="Email"
-                    labelHidden
-                    required
-                    error={error}
-                    aria-labelledby="external-label"
-                    aria-describedby="policy"
-                    onChange={() => setError(undefined)}
-                />
-            </>
-        );
-    }
-
-    await withMounted(<Example />, async (output) => {
-        const input = output.querySelector('input');
-        const label = output.querySelector('label');
-
-        if (!input || !label) throw new Error('Expected the auth field');
-        const user = userEvent.setup();
-
-        // Act
-        await act(async () => user.click(label));
-
-        // Assert
-        expect(document.activeElement).toBe(input);
-        expect(label.classList.contains('sr-only')).toBe(true);
-        expect(input.getAttribute('aria-labelledby')).toBe(label.id);
-        expect(input.getAttribute('aria-required')).toBe('true');
-        expect(input.getAttribute('aria-invalid')).toBe('true');
-        expect(input.getAttribute('aria-describedby')?.split(' ')).toEqual(['policy', `${input.id}-error`]);
-
-        await act(async () => user.type(input, 'mara@example.com'));
-        expect(input.getAttribute('aria-invalid')).not.toBe('true');
-        expect(input.getAttribute('aria-describedby')?.split(' ')).toEqual(['policy']);
-        expect(document.getElementById(`${input.id}-error`)).toBeNull();
-    });
-});
 
 /** Exposes the actual router destination without replacing navigation. */
 function LocationProbe() {
@@ -169,12 +121,17 @@ it.each([
                     expect(attempts).toEqual([]);
 
                     await act(async () => events.click(submit));
+                    expect(password.getAttribute('aria-required')).toBe('true');
+                    expect(password.getAttribute('aria-invalid')).toBe('true');
                     expect(document.getElementById(password.getAttribute('aria-describedby') ?? '')?.textContent).toBe(
                         'Password is required'
                     );
 
                     await act(async () => {
-                        await events.click(password);
+                        const label = output.querySelector(`label[for="${password.id}"]`);
+                        if (!label) throw new Error('Expected the password label');
+                        await events.click(label);
+                        expect(document.activeElement).toBe(password);
                         await events.paste('x'.repeat(1025));
                         await events.click(submit);
                     });
@@ -189,6 +146,8 @@ it.each([
                     });
 
                     // Revealing and masking the draft must not submit or erase the credentials.
+                    expect(password.getAttribute('aria-invalid')).not.toBe('true');
+                    expect(password.hasAttribute('aria-describedby')).toBe(false);
                     const reveal = output.querySelector<HTMLButtonElement>('button[aria-label="Show password"]');
 
                     if (!reveal) throw new Error('Expected password visibility control');
