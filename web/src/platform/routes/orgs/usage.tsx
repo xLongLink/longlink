@@ -1,25 +1,16 @@
 import { z } from 'zod';
 import { useState } from 'react';
-import type { FocusEvent } from 'react';
 import { api, ApiError } from '@/lib/api';
 import { useForm } from 'react-hook-form';
 import { ExternalLink } from 'lucide-react';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
-import { Input } from '@/components/shadcn/input';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from '@/components/longlink/action/link';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Button } from '@/components/longlink/action/button';
-import { Dialog } from '@/components/longlink/layout/dialog';
-import { Heading } from '@/components/longlink/display/heading';
-import { Progress } from '@/components/longlink/display/progress';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { Card, CardHeader, CardContent } from '@/components/shadcn/card';
-import { Field, FieldError, FieldLabel, FieldDescription } from '@/components/shadcn/field';
+import { IllustratedForm } from '@/platform/components/illustrated-form';
+import { Link, Text, Input, Stack, Button, Heading, Progress, Separator, Controller } from '@/components/longlink';
 
 const resources = [
     { key: 'cpu', label: 'CPU', unit: 'vCPU', step: 0.25, scale: 1000 },
@@ -64,11 +55,7 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
 
     return (
         <Stack gap={4}>
-            <Stack gap={0} justify="end" className="min-h-8">
-                <Heading level={2} trim>
-                    Usage
-                </Heading>
-            </Stack>
+            <Heading level={2}>Usage</Heading>
             <Separator />
             <Stack gap={4}>
                 {(['compute', 'database', 'storage'] as const).map((section) => {
@@ -82,7 +69,7 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                                 <Heading level={3} size={4}>
                                     {title}
                                 </Heading>
-                                <Stack direction="horizontal" wrap="wrap" justify="end" gap={2} className="sm:ml-auto">
+                                <Stack direction="horizontal" wrap="wrap" justify="end" gap={2}>
                                     {section === 'compute' && (
                                         <Link variant="outline" size="sm" href="/pricing/" target="_blank">
                                             See prices
@@ -277,82 +264,44 @@ function CapacityEditor({
     );
 
     return (
-        <Dialog
-            open
-            size="lg"
-            layout="custom"
+        <IllustratedForm
+            form={form}
             dismissible={!form.formState.isSubmitting}
             title={`Edit ${sections[section].title.toLowerCase()} capacity`}
-            onOpenChange={(open) => {
-                if (!open) onClose();
-            }}
+            image={{ src: '/images/capacity.png', width: 1254, height: 1254 }}
+            onSubmit={form.handleSubmit(submit)}
+            onClose={onClose}
+            action="Save capacity"
         >
-            <form
-                onSubmit={form.handleSubmit(submit)}
-                noValidate
-                aria-busy={form.formState.isSubmitting}
-                className="grid min-h-full grid-cols-1 items-center sm:grid-cols-2"
-            >
-                <fieldset
-                    disabled={form.formState.isSubmitting}
-                    className="flex min-w-0 flex-col gap-4 border-0 p-6"
-                    aria-label={`${sections[section].title} capacity`}
-                >
-                    <Heading level={2} size={4}>
-                        Edit {sections[section].title.toLowerCase()} capacity
-                    </Heading>
-                    {activeResources.map(({ key, label, unit, step, minimum }) => {
-                        const name = `${section}_${key}`;
-                        return (
-                            <Field key={name} data-invalid={Boolean(form.formState.errors[key])}>
-                                <Stack direction="horizontal" wrap="wrap" align="center" justify="between" gap={2}>
-                                    <FieldLabel htmlFor={`capacity-${name}`}>
-                                        {label} ({unit})
-                                    </FieldLabel>
-                                    <FieldDescription>
-                                        Minimum {minimum} {unit}
-                                    </FieldDescription>
-                                </Stack>
-                                <Input
-                                    {...form.register(key, {
-                                        valueAsNumber: true,
-                                        onBlur: (event: FocusEvent<HTMLInputElement>) => {
-                                            const value = event.target.valueAsNumber;
-                                            if (!Number.isFinite(value)) return;
-                                            const next = Math.max(minimum, Math.ceil(value / step) * step);
-                                            form.setValue(key, next, { shouldValidate: true, shouldDirty: true });
-                                        }
-                                    })}
-                                    id={`capacity-${name}`}
-                                    type="number"
-                                    min={minimum}
-                                    step={step}
-                                    aria-invalid={Boolean(form.formState.errors[key])}
-                                />
-                                <FieldError errors={[form.formState.errors[key]]} />
-                            </Field>
-                        );
-                    })}
-                    <FieldError errors={[form.formState.errors.root]} />
-                    <Stack direction="horizontal" wrap="wrap" align="center" justify="between" gap={2}>
-                        <Link disabled={form.formState.isSubmitting} onClick={onClose}>
-                            Cancel
-                        </Link>
-                        <Button type="submit" disabled={form.formState.isSubmitting}>
-                            Save capacity
-                        </Button>
-                    </Stack>
-                </fieldset>
-                <Stack direction="horizontal" gap={0} align="center" justify="center" padding={6}>
-                    <img
-                        src="/images/capacity.png"
-                        alt=""
-                        decoding="async"
-                        className="w-full max-w-72 object-contain invert dark:invert-0"
-                    />
-                </Stack>
-            </form>
-        </Dialog>
+            {activeResources.map(({ key, label, unit, step, minimum }) => (
+                <Controller
+                    key={key}
+                    name={key}
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                        <Input
+                            {...field}
+                            id={`capacity-${section}_${key}`}
+                            label={`${label} (${unit})`}
+                            description={`Minimum ${minimum} ${unit}`}
+                            error={fieldState.error?.message}
+                            type="number"
+                            min={minimum}
+                            step={step}
+                            value={Number.isFinite(field.value) ? field.value : ''}
+                            onChange={(event) => field.onChange(event.target.valueAsNumber)}
+                            onBlur={(event) => {
+                                field.onBlur();
+                                const value = event.target.valueAsNumber;
+                                if (!Number.isFinite(value)) return;
+                                const next = Math.max(minimum, Math.ceil(value / step) * step);
+                                form.setValue(key, next, { shouldValidate: true, shouldDirty: true });
+                            }}
+                        />
+                    )}
+                />
+            ))}
+        </IllustratedForm>
     );
 }
 
