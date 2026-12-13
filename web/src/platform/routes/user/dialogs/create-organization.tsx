@@ -1,17 +1,11 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
-import { Input } from '@/components/shadcn/input';
+import { Input } from '@/components/longlink';
 import { useSubmit } from '@/lib/hooks/use-submit';
-import { Button } from '@/components/shadcn/button';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
-import { Link } from '@/components/longlink/action/link';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Dialog } from '@/components/longlink/layout/dialog';
-import { Heading } from '@/components/longlink/display/heading';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Field, FieldError, FieldLabel } from '@/components/shadcn/field';
 import { zOrganizationCreate } from '@/lib/generated/platform-api-v1/zod.gen';
 
 const organizationSchema = zOrganizationCreate.extend({
@@ -33,48 +27,22 @@ export default function CreateOrganization({ onClose }: { onClose: () => void })
     );
 
     return (
-        <Dialog
-            open
-            size="lg"
-            layout="custom"
-            onOpenChange={(nextOpen) => {
-                if (!nextOpen) onClose();
-            }}
+        <IllustratedForm
+            form={form}
             title="New organization"
+            image={{ src: '/images/new-organization.png', width: 768, height: 768 }}
+            onSubmit={form.handleSubmit(submit)}
+            onClose={onClose}
+            action="Create organization"
         >
-            <IllustratedForm
-                image={{ src: '/images/new-organization.png', width: 768, height: 768 }}
-                onSubmit={form.handleSubmit(submit)}
-                noValidate
-                aria-busy={form.formState.isSubmitting}
-            >
-                <fieldset disabled={form.formState.isSubmitting} className="flex min-w-0 flex-col gap-4 border-0 p-6">
-                    <Heading level={2} size={4} align="center">
-                        New organization
-                    </Heading>
-                    <Field data-invalid={Boolean(form.formState.errors.name)}>
-                        <FieldLabel htmlFor="organization-name">Name</FieldLabel>
-                        <Input
-                            {...form.register('name')}
-                            id="organization-name"
-                            placeholder="Example LongLink"
-                            required
-                            aria-required="true"
-                            aria-invalid={Boolean(form.formState.errors.name)}
-                        />
-                        <FieldError errors={[form.formState.errors.name]} />
-                    </Field>
-                    <FieldError errors={[form.formState.errors.root]} />
-                    <Stack direction="horizontal" wrap="wrap" align="center" justify="between" gap={2}>
-                        <Link disabled={form.formState.isSubmitting} onClick={onClose}>
-                            Cancel
-                        </Link>
-                        <Button type="submit" disabled={form.formState.isSubmitting}>
-                            Create organization
-                        </Button>
-                    </Stack>
-                </fieldset>
-            </IllustratedForm>
-        </Dialog>
+            <Input
+                id="organization-name"
+                name="name"
+                label="Name"
+                placeholder="Example LongLink"
+                required
+                aria-required="true"
+            />
+        </IllustratedForm>
     );
 }

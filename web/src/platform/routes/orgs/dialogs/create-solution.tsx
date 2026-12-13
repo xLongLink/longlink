@@ -1,17 +1,12 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
-import { Input } from '@/components/shadcn/input';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Button } from '@/components/longlink/action/button';
-import { Dialog } from '@/components/longlink/layout/dialog';
-import { Heading } from '@/components/longlink/display/heading';
+import { Link, Input, Stack, Button } from '@/components/longlink';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Field, FieldError, FieldLabel } from '@/components/shadcn/field';
 
 /** Owns image inspection and configuration for one creation attempt. */
 export default function CreateSolution({
@@ -116,119 +111,73 @@ export default function CreateSolution({
     );
 
     return (
-        <Dialog
-            open
-            onOpenChange={(open) => {
-                if (!open) onClose();
-            }}
+        <IllustratedForm
+            form={form}
             title="Create solution"
-            size="lg"
-            layout="custom"
-        >
-            <IllustratedForm
-                image={{
-                    src: stage === 'image' ? '/images/solution.png' : '/images/nametag.png',
-                    width: stage === 'image' ? 272 : 1448,
-                    height: stage === 'image' ? 279 : 1086
-                }}
-                onSubmit={(event) => {
-                    event.preventDefault();
-                    startSubmission(async () => {
-                        await submit();
-                    });
-                }}
-                noValidate
-                aria-busy={pending}
-            >
-                <fieldset disabled={pending} className="flex min-w-0 flex-col gap-4 border-0 p-6">
-                    <Heading level={2} size={4} align="center">
-                        {stage === 'image' ? 'Create solution' : 'Configure solution'}
-                    </Heading>
-                    {stage === 'image' ? (
-                        <>
-                            <Field data-invalid={Boolean(form.formState.errors.image)}>
-                                <Stack direction="horizontal" align="center" justify="between" gap={2}>
-                                    <FieldLabel htmlFor="solution-image">Image</FieldLabel>
-                                    <button
-                                        type="button"
-                                        className="cursor-pointer text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
-                                        onClick={() => form.setValue('image', 'ghcr.io/xlonglink/sample:latest')}
-                                    >
-                                        Use sample image
-                                    </button>
-                                </Stack>
-                                <Input
-                                    {...form.register('image')}
-                                    id="solution-image"
-                                    autoFocus
-                                    placeholder="ghcr.io/longlink/dashboard:latest"
-                                    aria-invalid={Boolean(form.formState.errors.image)}
-                                />
-                                <FieldError errors={[form.formState.errors.image]} />
-                            </Field>
-                        </>
-                    ) : (
-                        <>
-                            {(['name', 'description'] as const).map((name) => (
-                                <Field key={name} data-invalid={Boolean(form.formState.errors[name])}>
-                                    <FieldLabel htmlFor={`solution-${name}`}>
-                                        {name === 'name' ? 'Name' : 'Description'}
-                                    </FieldLabel>
-                                    <Input
-                                        {...form.register(name)}
-                                        id={`solution-${name}`}
-                                        autoFocus={name === 'name'}
-                                        aria-invalid={Boolean(form.formState.errors[name])}
-                                    />
-                                    <FieldError errors={[form.formState.errors[name]]} />
-                                </Field>
-                            ))}
-                            {(inspection?.metadata.environments ?? []).map((environment) => (
-                                <Field
-                                    key={environment.name}
-                                    data-invalid={Boolean(form.formState.errors.envs?.[environment.name])}
-                                >
-                                    <FieldLabel htmlFor={`solution-env-${environment.name}`}>
-                                        {environment.name}
-                                    </FieldLabel>
-                                    <Input
-                                        {...form.register(`envs.${environment.name}`)}
-                                        id={`solution-env-${environment.name}`}
-                                        type="password"
-                                        placeholder={environment.description ?? undefined}
-                                        aria-invalid={Boolean(form.formState.errors.envs?.[environment.name])}
-                                    />
-                                    <FieldError errors={[form.formState.errors.envs?.[environment.name]]} />
-                                </Field>
-                            ))}
-                        </>
-                    )}
-                    <FieldError errors={[form.formState.errors.root]} />
-                    <Stack direction="horizontal" align="center" justify="between" gap={2}>
-                        <Button type="button" variant="link" disabled={pending} onClick={onClose}>
-                            Cancel
+            heading={stage === 'image' ? 'Create solution' : 'Configure solution'}
+            onClose={onClose}
+            pending={pending}
+            image={{
+                src: stage === 'image' ? '/images/solution.png' : '/images/nametag.png',
+                width: stage === 'image' ? 272 : 1448,
+                height: stage === 'image' ? 279 : 1086
+            }}
+            onSubmit={(event) => {
+                event.preventDefault();
+                startSubmission(async () => {
+                    await submit();
+                });
+            }}
+            action={
+                <Stack direction="horizontal" align="center" gap={2}>
+                    {stage === 'configure' && (
+                        <Button
+                            type="button"
+                            variant="outline"
+                            disabled={pending}
+                            onClick={() => {
+                                form.clearErrors('root');
+                                setStage('image');
+                            }}
+                        >
+                            Back
                         </Button>
-                        <Stack direction="horizontal" align="center" gap={2}>
-                            {stage === 'configure' && (
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    disabled={pending}
-                                    onClick={() => {
-                                        form.clearErrors('root');
-                                        setStage('image');
-                                    }}
-                                >
-                                    Back
-                                </Button>
-                            )}
-                            <Button type="submit" disabled={pending}>
-                                {stage === 'image' ? 'Inspect' : 'Create'}
-                            </Button>
-                        </Stack>
-                    </Stack>
-                </fieldset>
-            </IllustratedForm>
-        </Dialog>
+                    )}
+                    <Button type="submit" disabled={pending}>
+                        {stage === 'image' ? 'Inspect' : 'Create'}
+                    </Button>
+                </Stack>
+            }
+        >
+            {stage === 'image' ? (
+                <Stack gap={2} align="start">
+                    <Input
+                        name="image"
+                        label="Image"
+                        id="solution-image"
+                        autoFocus
+                        placeholder="ghcr.io/longlink/dashboard:latest"
+                    />
+                    <Link disabled={pending} onClick={() => form.setValue('image', 'ghcr.io/xlonglink/sample:latest')}>
+                        Use sample image
+                    </Link>
+                </Stack>
+            ) : (
+                <>
+                    <Input name="name" label="Name" id="solution-name" autoFocus />
+                    <Input name="description" label="Description" id="solution-description" />
+                    {inspection?.metadata.environments?.map((environment) => (
+                        <Input
+                            key={environment.name}
+                            name={`envs.${environment.name}`}
+                            id={`solution-env-${environment.name}`}
+                            label={environment.name}
+                            type="password"
+                            placeholder={environment.description ?? undefined}
+                        />
+                    ))}
+                </>
+            )}
+        </IllustratedForm>
     );
 }
