@@ -34,7 +34,7 @@ async def certificate(api: "DynamicClient", namespace: str, name: str, *, entry:
     try:
         value = base64.b64decode(encoded_certificate, validate=True).decode("utf-8")
         ssl.create_default_context(cadata=value)
-    except (ValueError, UnicodeDecodeError, ssl.SSLError) as exc:
+    except (ValueError, ssl.SSLError) as exc:
         msg = f"{namespace}/{name} must contain a valid TLS certificate"
         raise ValueError(msg) from exc
     return value

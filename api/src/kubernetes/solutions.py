@@ -8,7 +8,7 @@ from src.kubernetes import utils, namespace
 from collections.abc import Collection, AsyncIterator
 from importlib.resources import files
 from kubernetes.aio.dynamic import DynamicClient
-from src.kubernetes.resources import TERMINAL_POD_PHASES, Job, Pod, Secret, Manifest, Namespace, KnativeServiceResource
+from src.kubernetes.resources import Job, Pod, Secret, Manifest, Namespace, KnativeServiceResource
 from src.database.models.solutions import Revision
 from kubernetes.aio.client.exceptions import ApiException
 from kubernetes.aio.dynamic.exceptions import NotFoundError
@@ -27,7 +27,7 @@ async def _active_pod(api: DynamicClient, namespace: str, selector: str) -> Pod 
     """
     # Missing or non-terminal phases still block schema and credential cleanup.
     async for pod in Pod.list(api=api, namespace=namespace, label_selector=selector):
-        if pod.raw.get("status", {}).get("phase") not in TERMINAL_POD_PHASES:
+        if not pod.terminal:
             return pod
     return None
 
@@ -38,7 +38,7 @@ async def _wait_for_migration_pods(api: DynamicClient, namespace: str, job_name:
         try:
             async with asyncio.timeout(30), aclosing(pod.watch()) as events:
                 async for event, updated in events:
-                    if event == "DELETED" or updated.raw.get("status", {}).get("phase") in TERMINAL_POD_PHASES:
+                    if event == "DELETED" or updated.terminal:
                         break
                 else:
                     await asyncio.sleep(1)
@@ -79,31 +79,34 @@ def _true_job_conditions(job: Job) -> set[str]:
     }
 
 
+async def _refresh(resource: Manifest, missing: str) -> None:
+    """Retry transient refresh failures under the operation timeout.
+
+    Raises:
+        RuntimeError: If the resource disappears while polling.
+
+    """
+    while True:
+        try:
+            await resource.refresh()
+        except NotFoundError as exc:
+            raise RuntimeError(missing) from exc
+        except (TimeoutError, ApiException, aiohttp.ClientError):
+            await asyncio.sleep(5)
+        else:
+            return
+
+
 async def _wait_for_job_condition(job: Job, wanted: Collection[str]) -> set[str]:
     """Poll one Job until Kubernetes reports a wanted condition as true.
 
     Returns:
         The Job's true condition types once a wanted condition appears.
 
-    Raises:
-        RuntimeError: If the migration Job disappears while polling.
-
     """
-    # Poll with refresh so a dropped watch stream cannot fail the operation.
+    missing = f"Migration Job '{job.name}' disappeared while waiting"
     while True:
-        try:
-            await job.refresh()
-
-        # A vanished migration cannot be treated as a successful completion.
-        except NotFoundError as exc:
-            msg = f"Migration Job '{job.name}' disappeared while waiting"
-            raise RuntimeError(msg) from exc
-
-        # Transient transport failures retry under the operation timeout.
-        except (TimeoutError, ApiException, aiohttp.ClientError):
-            await asyncio.sleep(5)
-            continue
-
+        await _refresh(job, missing)
         conditions = _true_job_conditions(job)
         if not conditions.isdisjoint(wanted):
             return conditions
@@ -136,18 +139,7 @@ async def _wait_for_rollout(deployed: KnativeServiceResource) -> None:
     """
     # Poll status without repeatedly applying the same Solution revision.
     while True:
-        try:
-            await deployed.refresh()
-
-        # A deleted Knative Service cannot complete this rollout.
-        except NotFoundError as exc:
-            msg = "Knative Solution Service disappeared during rollout"
-            raise RuntimeError(msg) from exc
-
-        # Transient transport failures retry under the operation timeout.
-        except (TimeoutError, ApiException, aiohttp.ClientError):
-            await asyncio.sleep(5)
-            continue
+        await _refresh(deployed, "Knative Solution Service disappeared during rollout")
 
         # Ignore stale failures while the controller observes a replacement or fallback revision.
         status = deployed.raw.get("status")
@@ -296,8 +288,8 @@ async def logs(api: DynamicClient, organization_id: UUID, solution_id: UUID) -> 
         async for pod in Pod.list(api=api, namespace=compute_namespace, label_selector=f"{SOLUTION_ID_LABEL}={solution_id}"):
             if pod.metadata.get("labels", {}).get("longlink.io/component") == "migration":
                 migration_pod = pod
-            elif pod.raw.get("status", {}).get("phase") not in TERMINAL_POD_PHASES:
-                return await pod.logs(container="solution", tail_lines=200)
+            elif not pod.terminal:
+                return await pod.logs(container="solution")
 
         if migration_pod is not None:
             return await _migration_logs(migration_pod)
@@ -318,6 +310,6 @@ async def _migration_logs(pod: Pod) -> list[str]:
     """
     phase = pod.raw.get("status", {}).get("phase")
     if phase == "Failed":
-        output = await pod.logs(tail_lines=200)
+        output = await pod.logs()
         return [f"Migration Pod {pod.name} failed:", *output]
     return [f"Migration Pod {pod.name} is {phase or 'unknown'}; Solution Pod unavailable"]

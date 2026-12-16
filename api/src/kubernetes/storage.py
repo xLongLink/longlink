@@ -3,7 +3,7 @@ import httpx2
 from uuid import UUID
 from typing import TYPE_CHECKING
 from src.utils import s3, rustfs
-from contextlib import AbstractAsyncContextManager, asynccontextmanager
+from contextlib import asynccontextmanager
 from collections.abc import Sequence, AsyncGenerator
 from src.kubernetes.resources import Secret
 from src.kubernetes.forwarding import Service
@@ -24,29 +24,31 @@ class Storage:
         self._credentials = credentials
         self._cluster = cluster
 
-    def _tunnel(self) -> AbstractAsyncContextManager[int]:
-        """Forward RustFS administration directly, bypassing the public storage proxy.
+    @asynccontextmanager
+    async def _tunnel(self, *, request_timeout: float) -> AsyncGenerator[tuple[str, httpx2.AsyncClient]]:
+        """Keep the private RustFS tunnel open until the HTTP client closes.
 
-        Returns:
-            A tunnel providing a local port for RustFS administration.
+        Yields:
+            The loopback endpoint and its HTTP client.
 
         """
         service = Service("rustfs-svc", namespace="rustfs", api=self._cluster)
-        return service.portforward(9000)
+        async with (
+            service.portforward(9000) as port,
+            httpx2.AsyncClient(trust_env=False, timeout=request_timeout, follow_redirects=False) as client,
+        ):
+            yield f"http://127.0.0.1:{port}", client
 
     @asynccontextmanager
     async def _admin(self) -> AsyncGenerator[rustfs.RustFS, None]:
-        """Own one administrative HTTP client inside the authenticated cluster tunnel's lifetime.
+        """Bind controller credentials to the private RustFS endpoint.
 
         Yields:
             The signed RustFS administration adapter while its HTTP client and tunnel remain open.
 
         """
-        # Close the workflow's HTTP transport before the Kubernetes tunnel is released.
-        async with self._tunnel() as port:
-            client = httpx2.AsyncClient(trust_env=False, timeout=30, follow_redirects=False)
-            async with client:
-                yield rustfs.RustFS(f"http://127.0.0.1:{port}", self._credentials, client)
+        async with self._tunnel(request_timeout=30) as (endpoint, client):
+            yield rustfs.RustFS(endpoint, self._credentials, client)
 
     @staticmethod
     async def controller_credentials(cluster: "DynamicClient") -> s3.Credentials:
@@ -72,7 +74,7 @@ class Storage:
         try:
             access_key = base64.b64decode(data["RUSTFS_ACCESS_KEY"], validate=True).decode("utf-8")
             secret_key = base64.b64decode(data["RUSTFS_SECRET_KEY"], validate=True).decode("utf-8")
-        except (KeyError, ValueError, UnicodeDecodeError) as exc:
+        except (KeyError, ValueError) as exc:
             msg = "rustfs/longlink-rustfs must contain RUSTFS credentials"
             raise ValueError(msg) from exc
 
@@ -88,12 +90,9 @@ class Storage:
         async with self._storage.client() as client:
             await client.list_buckets()
 
-        # Release the readiness HTTP client before closing its tunnel.
-        async with self._tunnel() as port:
-            client = httpx2.AsyncClient(trust_env=False, timeout=5.0, follow_redirects=False)
-            async with client:
-                response = await client.get(f"http://127.0.0.1:{port}/health/ready")
-                response.raise_for_status()
+        async with self._tunnel(request_timeout=5) as (endpoint, readiness):
+            response = await readiness.get(f"{endpoint}/health/ready")
+            response.raise_for_status()
 
     @staticmethod
     def bucket_name(organization: UUID) -> str:

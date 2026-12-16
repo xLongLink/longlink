@@ -9,6 +9,7 @@ from src.kubernetes import solutions
 from tests.conftest import async_items, kubernetes_client
 from collections.abc import AsyncIterable, AsyncIterator
 from importlib.resources import files
+from kubernetes.aio.client import CoreV1Api
 from src.database.models.solutions import Revision
 
 ORGANIZATION_ID = UUID("00000000-0000-4000-8000-000000000002")
@@ -330,6 +331,7 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
 
     rollout_states = iter(
         [
+            None,
             {},
             {
                 "status": {
@@ -351,9 +353,17 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
     )
 
     def refresh(resource: solutions.Manifest) -> None:
-        """Supply missing status, an old ready revision, then the current revision."""
+        """Supply successive controller observations.
+
+        Raises:
+            TimeoutError: On the first refresh, before rollout progress is available.
+
+        """
+        state = next(rollout_states)
+        if state is None:
+            raise TimeoutError
         resource.metadata["generation"] = 1
-        resource.raw.update(next(rollout_states))
+        resource.raw.update(state)
 
     async def apply(_resource: solutions.Manifest) -> None:
         """Accept a resource without contacting Kubernetes."""
@@ -384,15 +394,15 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
     )
 
     # Assert
-    assert sleeps == [5, 5]
+    assert sleeps == [5, 5, 5]
 
 
 @pytest.mark.parametrize(
-    ("pod_output", "log_kwargs", "expected"),
+    ("pod_output", "container", "expected"),
     [
         pytest.param(
             ("Failed", "migration", "migration failed"),
-            {"tail_lines": 200},
+            None,
             # Failing migration diagnostics replace unavailable application logs.
             ["Migration Pod migration-123 failed:", "migration failed"],
             # When no application Pod exists, expose useful migration diagnostics.
@@ -400,7 +410,7 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
         ),
         pytest.param(
             ("Running", "solution", "solution started"),
-            {"tail_lines": 200, "container": "solution"},
+            "solution",
             ["solution started"],
             # Live application logs take precedence over retained migration output.
             id="running-solution",
@@ -412,13 +422,13 @@ async def test_solution_logs_returns_pod_output(
     monkeypatch: pytest.MonkeyPatch,
     listed_pods: list[solutions.Pod],
     pod_output: tuple[str, str, str],
-    log_kwargs: dict[str, object],
+    container: str | None,
     expected: list[str],
 ) -> None:
     """Return recent Pod output with the component-specific log options and context."""
     # Arrange
     phase, component, line = pod_output
-    client = kubernetes_client()
+    client = MagicMock()
     if component == "solution":
         listed_pods.append(
             solutions.Pod(
@@ -427,20 +437,23 @@ async def test_solution_logs_returns_pod_output(
             ),
         )
     pod = solutions.Pod(
-        {"metadata": {"labels": {"longlink.io/component": component}, "name": "migration-123"}, "status": {"phase": phase}},
+        {
+            "metadata": {"labels": {"longlink.io/component": component}, "name": "migration-123", "namespace": COMPUTE_NAMESPACE},
+            "status": {"phase": phase},
+        },
         api=client,
     )
     listed_pods.append(pod)
 
-    logs = AsyncMock(return_value=[line])
-    monkeypatch.setattr(solutions.Pod, "logs", logs)
+    logs = AsyncMock(return_value=f"{line}\n")
+    monkeypatch.setattr(CoreV1Api, "read_namespaced_pod_log", logs)
 
     # Act
     output = await solutions.logs(client, ORGANIZATION_ID, UUID("00000000-0000-4000-8000-000000000001"))
 
     # Assert
     assert output == expected
-    logs.assert_awaited_once_with(**log_kwargs)
+    logs.assert_awaited_once_with(pod.name, COMPUTE_NAMESPACE, container=container, tail_lines=200)
 
 
 async def test_solution_logs_reports_completed_migration_when_solution_pod_is_unavailable(listed_pods: list[solutions.Pod]) -> None:
