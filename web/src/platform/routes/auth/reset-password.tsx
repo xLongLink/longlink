@@ -1,18 +1,13 @@
 import { z } from 'zod';
-import { TextField } from './field';
 import type { ReactNode } from 'react';
 import { api, ApiError } from '@/lib/api';
-import { useForm } from 'react-hook-form';
-import { AuthLayout } from './auth-layout';
-import { CircleCheck } from 'lucide-react';
 import { passwordSchema } from './validation';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from '@/components/longlink/action/link';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Button } from '@/components/longlink/action/button';
+import { useForm, FormProvider } from 'react-hook-form';
 import { useVerification } from '@/lib/hooks/use-verification';
+import { AuthLayout, PasswordConfirmation } from './auth-layout';
+import { Form, Link, Input, Stack, Button, Separator } from '@/components/longlink';
 
 const PASSWORD_RESET_TOKEN_KEY = 'longlink.password-reset.token';
 
@@ -67,8 +62,6 @@ function ResetPasswordForm() {
         resolver: zodResolver(resetPasswordSchema)
     });
 
-    const confirmation = 'Your password has been reset. You can now sign in.';
-
     const save = useSubmit(
         async (payload: ResetPasswordValues) => {
             try {
@@ -93,45 +86,24 @@ function ResetPasswordForm() {
             </Link>
         );
     } else if (form.formState.isSubmitSuccessful) {
-        body = (
-            <Stack gap={4}>
-                <Stack
-                    direction="horizontal"
-                    gap={2}
-                    align="start"
-                    paddingInline={4}
-                    paddingBlock={3}
-                    className="native-auth-banner max-w-full rounded-xl bg-success/10 font-[inherit] text-success-foreground forced-colors:outline forced-colors:outline-offset-[-1px] forced-colors:outline-[CanvasText]"
-                    data-status="success"
-                >
-                    <CircleCheck aria-hidden="true" className="size-5 shrink-0" />
-                    <p
-                        role="status"
-                        aria-atomic="true"
-                        className="m-0 min-w-0 text-sm leading-(--text-sm--line-height) font-semibold wrap-anywhere"
-                    >
-                        {confirmation}
-                    </p>
-                </Stack>
-                <Link href="/login" variant="primary">
-                    Back to sign in
-                </Link>
-            </Stack>
-        );
+        body = <PasswordConfirmation>Your password has been reset. You can now sign in.</PasswordConfirmation>;
     } else {
         body = (
-            <form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
-                <Stack gap={4}>
-                    <TextField
-                        {...form.register('password')}
-                        error={form.formState.errors.password?.message}
-                        required
-                        label="New password"
-                        type="password"
-                    />
-                    <Button type="submit">Reset password</Button>
-                </Stack>
-            </form>
+            <FormProvider {...form}>
+                <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
+                    <Stack gap={4}>
+                        <Input
+                            name="password"
+                            autoComplete="new-password"
+                            aria-required="true"
+                            required
+                            label="New password"
+                            type="password"
+                        />
+                        <Button type="submit">Reset password</Button>
+                    </Stack>
+                </Form>
+            </FormProvider>
         );
     }
 

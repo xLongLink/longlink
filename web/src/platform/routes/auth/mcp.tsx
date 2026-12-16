@@ -2,15 +2,11 @@ import { api } from '@/lib/api';
 import { useState } from 'react';
 import { AuthLayout } from './auth-layout';
 import { useSubmit } from '@/lib/hooks/use-submit';
-import { Button } from '@/components/shadcn/button';
 import { Navigate, useSearchParams } from 'react-router';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Field, FieldError, FieldLabel } from '@/components/shadcn/field';
 import { zConsent, zAuthorizationRedirect } from '@/lib/generated/platform-api-v1/zod.gen';
+import { Form, Text, Stack, Button, Select, Checkbox, Separator } from '@/components/longlink';
 
 /** Reuses browser login before granting selected Solutions to an account-level connector. */
 export default function McpAuthorization() {
@@ -62,14 +58,18 @@ export default function McpAuthorization() {
         return <Navigate replace to={`/login?${new URLSearchParams({ return_to: `/mcp/authorize?${query}` })}`} />;
     }
 
+    const organizations = new Map(
+        consent?.solutions.map((solution) => [solution.organization_id, solution.organization_name])
+    );
+
     return (
-        <AuthLayout headingSize={3} title="Authorize MCP access" description={null}>
+        <AuthLayout title="Authorize MCP access">
             <title>Authorize MCP | LongLink</title>
             <Separator />
             {isLoading ? <Text as="p">Loading authorization request…</Text> : null}
             {error ? <Text as="p">This authorization request is invalid.</Text> : null}
             {consent ? (
-                <form
+                <Form
                     onSubmit={(event) => {
                         event.preventDefault();
                         const data = new FormData(event.currentTarget, event.nativeEvent.submitter);
@@ -97,54 +97,42 @@ export default function McpAuthorization() {
                                     </Stack>
                                 </details>
                             </Stack>
-                            <Field className="min-w-0">
-                                <FieldLabel htmlFor="mcp-organization">Organization</FieldLabel>
-                                <select
-                                    id="mcp-organization"
-                                    className="h-8 w-full min-w-0 rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50 dark:bg-input/30"
-                                    value={organization}
-                                    onChange={(event) => {
-                                        setOrganization(event.target.value);
-                                        setSelected([]);
-                                    }}
-                                >
-                                    <option value="">Select an organization</option>
-                                    {Array.from(
-                                        new Map(
-                                            consent.solutions.map((solution) => [
-                                                solution.organization_id,
-                                                solution.organization_name
-                                            ])
-                                        )
-                                    ).map(([id, name]) => (
-                                        <option key={id} value={id}>
-                                            {name}
-                                        </option>
-                                    ))}
-                                </select>
-                            </Field>
+                            <Select
+                                id="mcp-organization"
+                                label="Organization"
+                                disabled={decision.isPending}
+                                options={[
+                                    { value: '', label: 'Select an organization' },
+                                    ...Array.from(organizations, ([value, label]) => ({ value, label }))
+                                ]}
+                                value={organization}
+                                onValueChange={(value) => {
+                                    setOrganization(value ?? '');
+                                    setSelected([]);
+                                }}
+                            />
                             {organization ? (
                                 <fieldset className="flex flex-col gap-2">
                                     <legend className="mb-2 text-sm font-medium">Solutions</legend>
                                     {consent.solutions
                                         .filter((solution) => solution.organization_id === organization)
                                         .map((solution) => (
-                                            <label key={solution.id} className="flex items-start gap-2 text-sm">
-                                                <input
-                                                    type="checkbox"
-                                                    className="mt-1 shrink-0"
-                                                    checked={selected.includes(solution.id)}
-                                                    disabled={selected.length >= 100 && !selected.includes(solution.id)}
-                                                    onChange={(event) =>
-                                                        setSelected((current) =>
-                                                            event.target.checked
-                                                                ? [...current, solution.id]
-                                                                : current.filter((id) => id !== solution.id)
-                                                        )
-                                                    }
-                                                />
-                                                {solution.name}
-                                            </label>
+                                            <Checkbox
+                                                key={solution.id}
+                                                label={solution.name}
+                                                checked={selected.includes(solution.id)}
+                                                disabled={
+                                                    decision.isPending ||
+                                                    (selected.length >= 100 && !selected.includes(solution.id))
+                                                }
+                                                onCheckedChange={(checked) =>
+                                                    setSelected((current) =>
+                                                        checked
+                                                            ? [...current, solution.id]
+                                                            : current.filter((id) => id !== solution.id)
+                                                    )
+                                                }
+                                            />
                                         ))}
                                 </fieldset>
                             ) : null}
@@ -156,7 +144,6 @@ export default function McpAuthorization() {
                             <Stack gap={2}>
                                 <Button
                                     variant="primary"
-                                    className="w-full"
                                     type="submit"
                                     name="decision"
                                     value="allow"
@@ -164,22 +151,18 @@ export default function McpAuthorization() {
                                 >
                                     Allow access
                                 </Button>
-                                <Button
-                                    variant="secondary"
-                                    className="w-full"
-                                    type="submit"
-                                    name="decision"
-                                    value="deny"
-                                >
+                                <Button variant="secondary" type="submit" name="decision" value="deny">
                                     Deny
                                 </Button>
                             </Stack>
                         </Stack>
                     </fieldset>
-                    <FieldError>
-                        {decision.isError ? 'Could not submit the decision. Please try again.' : null}
-                    </FieldError>
-                </form>
+                    {decision.isError && (
+                        <Text as="p" role="alert" size="sm" tone="destructive">
+                            Could not submit the decision. Please try again.
+                        </Text>
+                    )}
+                </Form>
             ) : null}
         </AuthLayout>
     );

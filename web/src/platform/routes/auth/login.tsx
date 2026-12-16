@@ -1,26 +1,20 @@
 import { z } from 'zod';
-import { TextField } from './field';
 import { api, ApiError } from '@/lib/api';
 import { AuthLayout } from './auth-layout';
 import { useApiError } from '@/lib/errors';
 import { useEffect, useState } from 'react';
-import { Eye, EyeOff, LogIn } from 'lucide-react';
 import { useSubmit } from '@/lib/hooks/use-submit';
-import { Button } from '@/components/shadcn/button';
-import { useForm, useWatch } from 'react-hook-form';
 import { GitHubIcon } from '@/components/svg/github';
 import { GoogleIcon } from '@/components/svg/google';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { clearSessionQueries } from '@/lib/react-query';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
+import { Navigate, useSearchParams } from 'react-router';
 import { emailSchema, passwordSchema } from './validation';
-import { Stack } from '@/components/longlink/layout/stack';
-import { FieldSeparator } from '@/components/shadcn/field';
 import { useCurrentUser } from '@/platform/hooks/use-user';
-import { Link, Navigate, useSearchParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useForm, useWatch, FormProvider } from 'react-hook-form';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
+import { Form, Icon, Link, Text, Input, Stack, Button, Separator } from '@/components/longlink';
 
 const loginSchema = z.object({ email: emailSchema, password: passwordSchema });
 
@@ -88,103 +82,79 @@ export default function Login() {
     }
 
     return (
-        <AuthLayout
-            headingSize={3}
-            title={<span className="block text-nowrap">Welcome to LongLink</span>}
-            description={null}
-        >
+        <AuthLayout>
             <title>Sign In | LongLink</title>
             <Stack gap={4}>
                 <Separator />
                 <Stack gap={2}>
-                    <form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
-                        <Stack gap={2}>
-                            <TextField
-                                {...form.register('email')}
-                                error={form.formState.errors.email?.message}
-                                label="Email"
-                                type="email"
-                            />
-                            <Stack gap={1}>
-                                <Stack direction="horizontal" gap={0} align="center" justify="between">
-                                    <Text size="sm" weight="medium">
-                                        Password
-                                    </Text>
-                                    <Link
-                                        to="/auth/forgot-password"
-                                        className="text-sm leading-(--text-sm--line-height) font-normal text-primary no-underline hover:underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2"
-                                    >
-                                        Forgot password?
-                                    </Link>
+                    <FormProvider {...form}>
+                        <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
+                            <Stack gap={2}>
+                                <Input name="email" autoComplete="username" label="Email" type="email" />
+                                <Stack gap={1}>
+                                    <Stack direction="horizontal" gap={0} align="center" justify="between">
+                                        <label htmlFor="login-password">
+                                            <Text size="sm" weight="medium">
+                                                Password
+                                            </Text>
+                                        </label>
+                                        <Link href="/auth/forgot-password">Forgot password?</Link>
+                                    </Stack>
+                                    <Stack direction="horizontal" gap={1} align="start">
+                                        <Input
+                                            id="login-password"
+                                            name="password"
+                                            autoComplete="current-password"
+                                            aria-required="true"
+                                            required
+                                            type={isPasswordVisible ? 'text' : 'password'}
+                                        />
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
+                                            onClick={() => setIsPasswordVisible((visible) => !visible)}
+                                            title={isPasswordVisible ? 'Hide password' : 'Show password'}
+                                            type="button"
+                                        >
+                                            <Icon icon={isPasswordVisible ? 'eye-off' : 'eye'} size="sm" />
+                                        </Button>
+                                    </Stack>
                                 </Stack>
-                                <Stack gap={0} className="relative">
-                                    <TextField
-                                        {...form.register('password')}
-                                        error={form.formState.errors.password?.message}
-                                        className="pr-10"
-                                        labelHidden
-                                        required
-                                        label="Password"
-                                        type={isPasswordVisible ? 'text' : 'password'}
-                                    />
-                                    <button
-                                        className="absolute start-auto end-0 top-0 inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent p-0 text-foreground hover:bg-muted active:bg-accent focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2"
-                                        aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
-                                        onClick={() => {
-                                            // Toggle visibility without changing the password value.
-                                            setIsPasswordVisible((visible) => !visible);
-                                        }}
-                                        title={isPasswordVisible ? 'Hide password' : 'Show password'}
-                                        type="button"
-                                    >
-                                        {isPasswordVisible ? (
-                                            <EyeOff aria-hidden="true" size={16} />
-                                        ) : (
-                                            <Eye aria-hidden="true" size={16} />
-                                        )}
-                                    </button>
-                                </Stack>
+                                <Button type="submit">
+                                    <Icon icon="log-in" size="sm" />
+                                    Sign In
+                                </Button>
                             </Stack>
-                            <Button className="w-full max-w-full" type="submit" variant="primary">
-                                <LogIn aria-hidden="true" size={16} />
-                                Sign In
-                            </Button>
-                        </Stack>
-                    </form>
+                        </Form>
+                    </FormProvider>
                     {availableOAuthProviders.length > 0 ? (
                         <Stack gap={2}>
-                            <FieldSeparator>or</FieldSeparator>
-                            <Stack gap={2}>
-                                {availableOAuthProviders.map((provider) => (
-                                    <Button
-                                        key={provider.availability}
-                                        className="w-full max-w-full"
-                                        variant="secondary"
-                                        type="button"
-                                        onClick={() =>
-                                            window.location.assign(
-                                                `${provider.path}?${new URLSearchParams({ return_to: destination })}`
-                                            )
-                                        }
-                                    >
-                                        <provider.icon aria-hidden="true" className="size-4 shrink-0" />
-                                        {provider.label}
-                                    </Button>
-                                ))}
-                            </Stack>
+                            <Text align="center" size="sm" tone="muted">
+                                or
+                            </Text>
+                            {availableOAuthProviders.map((provider) => (
+                                <Button
+                                    key={provider.availability}
+                                    variant="secondary"
+                                    type="button"
+                                    onClick={() =>
+                                        window.location.assign(
+                                            `${provider.path}?${new URLSearchParams({ return_to: destination })}`
+                                        )
+                                    }
+                                >
+                                    <provider.icon aria-hidden="true" className="size-4 shrink-0" />
+                                    {provider.label}
+                                </Button>
+                            ))}
                         </Stack>
                     ) : null}
                 </Stack>
 
-                <FieldSeparator>
-                    New to LongLink?{' '}
-                    <Link
-                        to={`/auth/register${registerSearch}`}
-                        className="font-medium text-primary no-underline hover:underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2"
-                    >
-                        Create account
-                    </Link>
-                </FieldSeparator>
+                <Text size="sm" align="center" tone="muted">
+                    New to LongLink? <Link href={`/auth/register${registerSearch}`}>Create account</Link>
+                </Text>
             </Stack>
         </AuthLayout>
     );

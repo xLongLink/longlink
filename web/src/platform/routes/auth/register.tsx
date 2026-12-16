@@ -1,18 +1,12 @@
 import { api } from '@/lib/api';
-import { TextField } from './field';
-import { Mail } from 'lucide-react';
 import { AuthLayout } from './auth-layout';
 import { useSearchParams } from 'react-router';
 import { useSubmit } from '@/lib/hooks/use-submit';
-import { Button } from '@/components/shadcn/button';
-import { useForm, useWatch } from 'react-hook-form';
 import { useNotification } from '@/lib/notifications';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from '@/components/longlink/action/link';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
-import { FieldSeparator } from '@/components/shadcn/field';
+import { useForm, useWatch, FormProvider } from 'react-hook-form';
 import { emailPayloadSchema, type EmailPayload } from './validation';
+import { Form, Icon, Link, Text, Input, Stack, Button, Separator } from '@/components/longlink';
 
 /** Starts stateless account registration with an email verification link. */
 export default function Register() {
@@ -35,33 +29,31 @@ export default function Register() {
     );
 
     return (
-        <AuthLayout
-            description={null}
-            headingSize={3}
-            title={<span className="block text-nowrap">Welcome to LongLink</span>}
-        >
+        <AuthLayout>
             <title>Create Account | LongLink</title>
             <Stack gap={3}>
                 <Separator />
-                <form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
-                    <Stack gap={3}>
-                        <TextField
-                            {...form.register('email')}
-                            error={form.formState.errors.email?.message}
-                            autoComplete="email"
-                            required
-                            label="Email"
-                            type="email"
-                        />
-                        <Button type="submit" variant="primary" className="w-full">
-                            <Mail aria-hidden="true" size={16} />
-                            Send registration link
-                        </Button>
-                    </Stack>
-                </form>
-                <FieldSeparator>
+                <FormProvider {...form}>
+                    <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
+                        <Stack gap={3}>
+                            <Input
+                                name="email"
+                                aria-required="true"
+                                autoComplete="email"
+                                required
+                                label="Email"
+                                type="email"
+                            />
+                            <Button type="submit">
+                                <Icon icon="mail" size="sm" />
+                                Send registration link
+                            </Button>
+                        </Stack>
+                    </Form>
+                </FormProvider>
+                <Text size="sm" tone="muted" align="center">
                     Already have an account? <Link href={`/login${signInSearch}`}>Sign In</Link>
-                </FieldSeparator>
+                </Text>
             </Stack>
         </AuthLayout>
     );
