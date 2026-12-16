@@ -1,7 +1,3 @@
-# /// script
-# requires-python = ">=3.12"
-# dependencies = ["PyYAML==6.0.3", "httpx2==2.18.0"]
-# ///
 # ruff: noqa: S404, S603
 import os
 import re
