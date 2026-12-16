@@ -1,6 +1,6 @@
 cloudnative-pg:
     image:
-        tag: 1.30.2@sha256:f96f6be3d81ec93819b443c665c575c609342fca840df90d4d87dae314a5b913
+        tag: 1.31.0@sha256:6ed63fb1eabc68487e1abdc5ca70973ccb8caced885f887a8953f0260ca9293e
     fullnameOverride: cnpg-controller-manager
     namespaceOverride: cnpg-system
 
