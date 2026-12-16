@@ -1,11 +1,12 @@
 from enum import Enum
-from typing import TYPE_CHECKING, Unpack, TypedDict
+from typing import TYPE_CHECKING, Any, Unpack, TypedDict
 from fastapi import routing
 from longlink import permissions
 from fastapi.types import IncEx, DecoratedCallable
 from fastapi.params import Depends
 from collections.abc import Callable, Sequence
 from starlette.routing import BaseRoute
+from typing_extensions import TypeForm
 from starlette.responses import Response
 from fastapi.datastructures import DefaultPlaceholder
 
@@ -26,7 +27,7 @@ class RouteOptions(TypedDict, total=False):
     response_model: object
     status_code: int | None
     tags: list[str | Enum] | None
-    dependencies: Sequence[Depends] | None
+    dependencies: Sequence[Depends | TypeForm[Any]] | None
     summary: str | None
     description: str | None
     response_description: str
@@ -62,7 +63,7 @@ class IncludeRouterOptions(TypedDict, total=False):
 
     prefix: str
     tags: list[str | Enum] | None
-    dependencies: Sequence[Depends] | None
+    dependencies: Sequence[Depends | TypeForm[Any]] | None
     responses: dict[int | str, dict[str, object]] | None
     deprecated: bool | None
     include_in_schema: bool
