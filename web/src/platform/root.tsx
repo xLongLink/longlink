@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 import Content from '@/components/layouts/content';
 import { PageLoading } from '@/components/ui/utils';
 import { AccountProvider } from '@/platform/account';
-import { appearanceBootstrap } from '@/lib/appearance';
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { AppearanceProvider } from '@/components/appearance';
 import { PlatformLoading } from '@/platform/layouts/loading';
+import { appearanceBootstrap, marketingPath } from '@/lib/appearance';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router';
 import '@/index.css';
 
@@ -26,10 +26,7 @@ export function HydrateFallback() {
 /** Provides the Platform runtime and native fonts. */
 export default function PlatformRoot() {
     const { pathname } = useLocation();
-    const isHome = pathname === '/';
-
-    // The public landing page has no account queries or personal appearance synchronization.
-    return isHome ? (
+    return marketingPath.test(pathname) ? (
         <AppearanceProvider preference={{ theme: 'dark' }}>
             <Outlet />
         </AppearanceProvider>
@@ -47,7 +44,6 @@ export default function PlatformRoot() {
 /** Adds website analytics only to production Platform documents. */
 export function Layout({ children }: { children: ReactNode }) {
     const { pathname } = useLocation();
-    const isHome = pathname === '/';
 
     return (
         <html
@@ -60,7 +56,7 @@ export function Layout({ children }: { children: ReactNode }) {
                     : undefined
             }
             data-theme-scope="stone"
-            data-theme={isHome ? 'dark' : undefined}
+            data-theme={marketingPath.test(pathname) ? 'dark' : undefined}
             suppressHydrationWarning
         >
             <head>

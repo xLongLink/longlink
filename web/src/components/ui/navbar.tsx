@@ -16,13 +16,13 @@ const publicLinks = [
 
 /** Renders public navigation at the page's content width. */
 export function Navbar({
-    maxWidth = 1000,
+    maxWidth,
     navigation,
-    expandOnTop = false
+    fixed = false
 }: {
-    maxWidth?: number;
+    maxWidth?: number | string;
     navigation?: ReactNode;
-    expandOnTop?: boolean;
+    fixed?: boolean;
 }) {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
@@ -36,19 +36,19 @@ export function Navbar({
 
     // Expand the landing navigation only while the page is at the top.
     useEffect(() => {
-        if (!expandOnTop) return;
+        if (!fixed) return;
         const onScroll = () => setScrolled(window.scrollY > 0);
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
 
         return () => window.removeEventListener('scroll', onScroll);
-    }, [expandOnTop]);
+    }, [fixed]);
 
     return (
         <header
             className={cn(
                 'border-b px-6',
-                expandOnTop
+                fixed
                     ? [
                           'fixed inset-x-0 top-0 z-30',
                           scrolled
@@ -58,9 +58,12 @@ export function Navbar({
                     : 'border-border bg-background'
             )}
         >
-            <div className="mx-auto w-full" style={{ maxWidth: expandOnTop && !scrolled ? '100%' : maxWidth }}>
+            <div className="mx-auto w-full" style={{ maxWidth: maxWidth ?? (fixed && !scrolled ? '100%' : 1000) }}>
                 <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-                    <nav className="flex w-full flex-wrap items-center px-2 py-3" aria-label="Main navigation">
+                    <nav
+                        className={cn('flex w-full flex-wrap items-center py-3', !(fixed && maxWidth) && 'px-2')}
+                        aria-label="Main navigation"
+                    >
                         <RouterLink
                             to="/"
                             aria-label="LongLink home"

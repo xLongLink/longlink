@@ -8,11 +8,12 @@ export type Appearance = z.output<typeof appearanceSchema>;
 export const defaultAppearance: Appearance = { theme: 'system' };
 export const appearanceCacheKey = 'longlink:appearance';
 export const uncachedAppearancePath = /^\/(login|register|auth)(\/|$)/;
+export const marketingPath = /^\/(pricing\/?)?$/;
 
 // Restore the saved appearance before the shared stylesheet renders the document.
 export const appearanceBootstrap = `(() => {
     try {
-        if (location.pathname === '/' && document.currentScript?.hasAttribute('data-platform')) return;
+        if (${marketingPath}.test(location.pathname) && document.currentScript?.hasAttribute('data-platform')) return;
         if (${uncachedAppearancePath}.test(location.pathname)) return;
         const preference = JSON.parse(localStorage.getItem(${JSON.stringify(appearanceCacheKey)}) || 'null');
         const modes = ${JSON.stringify(zCurrentUser.shape.theme.options)};

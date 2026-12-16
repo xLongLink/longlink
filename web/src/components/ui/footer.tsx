@@ -6,7 +6,7 @@ import { LinkedInIcon } from '@/components/svg/linkedin';
 import { Separator } from '@/components/shadcn/separator';
 
 /** Renders the public footer at the page's content width. */
-export function Footer({ maxWidth = 1000 }: { maxWidth?: number }) {
+export function Footer({ maxWidth = 1000 }: { maxWidth?: number | string }) {
     return (
         <footer className="border-t border-border px-6 py-10 font-sans [&_a]:inline-flex [&_a]:items-center [&_a]:no-underline [&_a]:hover:underline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-ring [&_a:focus-visible]:outline-solid [&_a:focus-visible]:outline-offset-2 [&_a:not(.site-footer-home)]:text-muted-foreground [@media(hover:hover)]:[&_a:not(.site-footer-home):hover]:text-[color-mix(in_srgb,var(--muted-foreground),var(--foreground)_15%)]">
             <div className="mx-auto flex w-full flex-col gap-6 max-sm:text-center" style={{ maxWidth }}>
