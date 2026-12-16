@@ -104,10 +104,10 @@ length-sort = true
 # END openconfig:ruff
 
 [tool.ty.environment]
-extra-paths = ["../sdk"]
+extra-paths = [".", "tests/support", "../sdk"]
 
 [tool.ty.src]
-include = ["main.py", "scripts", "src"]
+include = ["main.py", "scripts", "src", "tests"]
 
 [tool.pytest.ini_options]
 addopts = "-p bootstrap"

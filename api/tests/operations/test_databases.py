@@ -262,7 +262,7 @@ async def test_prepare_interrupts_provisioning_without_releasing_replacement_lea
 
     class Database(DatabasePostgres):
         @staticmethod
-        async def prepare_organization_database(_organization: UUID) -> None:
+        async def prepare_organization_database(*_args: object, **_kwargs: object) -> None:
             """Hold external SQL provisioning until lease loss interrupts it."""
             started.set()
             try:
@@ -339,7 +339,7 @@ async def test_prepare_cancellation_releases_owned_lease_and_allows_retry(
 
     class Database(DatabasePostgres):
         @staticmethod
-        async def prepare_organization_database(_organization: UUID) -> None:
+        async def prepare_organization_database(*_args: object, **_kwargs: object) -> None:
             """Suspend external SQL until worker shutdown interrupts provisioning."""
             started.set()
             try:

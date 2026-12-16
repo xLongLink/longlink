@@ -1417,7 +1417,7 @@ async def test_gateway_response_closes_client_when_response_close_fails(
         closed = request_scope.closed
 
         @staticmethod
-        async def send(_request: httpx2.Request, **_kwargs: object) -> httpx2.Response:
+        async def send(*_args: object, **_kwargs: object) -> httpx2.Response:
             """Return the upstream response.
 
             Returns:
@@ -1453,7 +1453,7 @@ async def test_gateway_request_closes_client_when_send_is_cancelled(
         closed = request_scope.closed
 
         @staticmethod
-        async def send(_request: httpx2.Request, **_kwargs: object) -> httpx2.Response:
+        async def send(*_args: object, **_kwargs: object) -> httpx2.Response:
             """Signal entry and wait for task cancellation.
 
             Returns:
@@ -1536,6 +1536,7 @@ async def test_gateway_request_forwards_identity_and_defers_cleanup(
         request = captured_request
         identity_token = request.headers["x-longlink-identity"]
         profile, _access = proxy_routes.identity.identity_token_data(identity_token, "test-identity-secret-01234567890")
+        assert profile is not None
         assert profile.id == request_scope.user.id
         assert request.method == "POST"
         assert request.url == "https://gateway.example/health/status?verbose=true&raw=%2F+%25"

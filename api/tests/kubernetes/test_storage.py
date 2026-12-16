@@ -3,7 +3,6 @@ import pytest
 import secrets
 from http import HTTPStatus
 from uuid import uuid4
-from types import SimpleNamespace
 from typing import Self
 from datetime import timedelta
 from contextlib import asynccontextmanager
@@ -13,6 +12,7 @@ from src.kubernetes import storage
 from tests.conftest import RUSTFS_ADMIN_PORT, kubernetes_client
 from collections.abc import AsyncGenerator
 from kubernetes.aio.dynamic import DynamicClient
+from src.database.models.computes import ComputeRegistry
 
 NGINX_UNPRIVILEGED_UID = 101
 
@@ -38,14 +38,19 @@ async def test_controller_credentials_rejects_malformed_secret(
 
 
 @pytest.fixture
-def storage_compute() -> SimpleNamespace:
+def storage_compute() -> ComputeRegistry:
     """Supply the same public S3 connection settings to each storage test.
 
     Returns:
         The storage endpoint, controller credentials, and optional CA settings.
 
     """
-    return SimpleNamespace(
+    return ComputeRegistry(
+        name="storage-test",
+        cluster_uid="storage-test",
+        kubeconfig={},
+        gateway_url="https://gateway.example",
+        database_storage_class="standard",
         storage_endpoint="https://public-storage.example",
         storage_access_key="controller",
         storage_secret_key=secrets.token_urlsafe(32),
@@ -54,7 +59,7 @@ def storage_compute() -> SimpleNamespace:
 
 
 @pytest.fixture
-def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
+def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> DynamicClient:
     """Replace the Service boundary while retaining storage tunnel ownership.
 
     Returns:
@@ -62,7 +67,7 @@ def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
 
     """
     clients: list[httpx2.AsyncClient] = []
-    api = object()
+    api = kubernetes_client()
 
     class Client(httpx2.AsyncClient):
         async def __aenter__(self) -> Self:
@@ -105,8 +110,8 @@ def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
 
 async def test_storage_administration_uses_cluster_tunnel(
     monkeypatch: pytest.MonkeyPatch,
-    storage_compute: SimpleNamespace,
-    storage_cluster: object,
+    storage_compute: ComputeRegistry,
+    storage_cluster: DynamicClient,
 ) -> None:
     """Sign admin requests for the loopback tunnel, not the public S3 endpoint."""
     # Supply a real RustFS HTTP client with only its network transport replaced.
@@ -125,7 +130,7 @@ async def test_storage_administration_uses_cluster_tunnel(
 
     transport = httpx2.MockTransport(respond)
     monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", transport.handle_async_request)
-    target = storage.Storage(storage_compute, storage_cluster)  # type: ignore[arg-type]
+    target = storage.Storage(storage_compute, storage_cluster)
 
     # A legitimate controller operation succeeds without sending admin traffic to the public endpoint.
     solution = uuid4()
@@ -141,8 +146,8 @@ async def test_storage_administration_uses_cluster_tunnel(
 async def test_storage_registration_checks_remote_tunnel(
     monkeypatch: pytest.MonkeyPatch,
     status: int,
-    storage_compute: SimpleNamespace,
-    storage_cluster: object,
+    storage_compute: ComputeRegistry,
+    storage_cluster: DynamicClient,
 ) -> None:
     """Verify public S3 credentials before exercising the tunneled readiness connection."""
     # Replace only the S3 transport boundary, retaining the real connection and TLS configuration.
@@ -212,7 +217,7 @@ async def test_storage_registration_checks_remote_tunnel(
         return client(transport=transport, trust_env=trust_env, timeout=timeout, follow_redirects=follow_redirects)
 
     monkeypatch.setattr(storage.httpx2, "AsyncClient", local_client)
-    target = storage.Storage(storage_compute, storage_cluster)  # type: ignore[arg-type]
+    target = storage.Storage(storage_compute, storage_cluster)
 
     # Storage verification accepts only a successful readiness response.
     if status == HTTPStatus.OK:

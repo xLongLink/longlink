@@ -17,7 +17,7 @@ def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pyte
     """Share real factory clients within each loop without network I/O or cross-loop reuse."""
     # Arrange
     credential = secrets.token_urlsafe(32)
-    kubeconfig = {
+    kubeconfig: dict[str, object] = {
         "apiVersion": "v1",
         "clusters": [{"name": "test", "cluster": {"server": "https://cluster.example"}}],
         "contexts": [{"name": "test", "context": {"cluster": "test", "user": "test"}}],
@@ -91,7 +91,7 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
     # Arrange
     closed: list[str] = []
 
-    config = {
+    config: dict[str, object] = {
         "clusters": [{"name": "test", "cluster": {"server": "https://cluster.example"}}],
         "contexts": [{"name": "test", "context": {"cluster": "test", "user": "test"}}],
         "current-context": "test",

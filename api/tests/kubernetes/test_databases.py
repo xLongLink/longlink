@@ -293,7 +293,7 @@ async def test_database_resize_updates_live_compute_and_storage(monkeypatch: pyt
 
     def patch(manifest: Manifest, payload: object) -> None:
         """Record quota and cluster updates in order."""
-        mutations.append((manifest.resource.kind, payload))
+        mutations.append((str(manifest.resource.kind), payload))
 
     monkeypatch.setattr(databases.ClusterResource, "refresh", create_autospec(databases.ClusterResource.refresh, side_effect=refresh))
     monkeypatch.setattr(databases.ClusterResource, "patch", create_autospec(databases.ClusterResource.patch, side_effect=patch))

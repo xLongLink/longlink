@@ -1452,7 +1452,7 @@ async def test_environment_patch_validates_merged_limits(
         assert current.desired_revision.envs == {name: value for name, value in envs.items() if name != "KEY_0"} | {"NEW": ""}
 
     # Individually valid patches must also respect the byte limit after merging retained values.
-    large_envs = {f"KEY_{index}": "x" * 32768 for index in range(15)}
+    large_envs: dict[str, str] = {f"KEY_{index}": "x" * 32768 for index in range(15)}
     large = await create_solution(organization, name="large", envs=large_envs)
     previous_operations = await fetch_operations()
 
@@ -1512,6 +1512,8 @@ async def test_simultaneous_source_updates_create_only_one_revision(
         assert current is not None
         assert current.desired_revision.envs == expected_envs
         result = await session.scalars(select(col(Revision.id)).where(col(Revision.solution_id) == solution.id))
+        assert solution.desired_revision_id is not None
+        assert current.desired_revision_id is not None
         assert sorted(result.all()) == sorted([solution.desired_revision_id, current.desired_revision_id])
 
 

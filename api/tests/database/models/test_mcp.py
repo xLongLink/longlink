@@ -1,5 +1,6 @@
 import pytest
 from uuid import uuid4
+from typing import Any
 from datetime import UTC, datetime, timedelta
 from factories import create_solution, create_organization
 from sqlalchemy.exc import IntegrityError
@@ -15,7 +16,7 @@ async def test_mcp_token_hash_cannot_identify_two_grants(users: tuple[User, User
     organization = await create_organization(owner)
     solution = await create_solution(organization)
     client = MCPClient(name="Local client", redirects=["http://localhost/callback"])
-    values = {
+    values: dict[str, Any] = {
         "hash": "a" * 64,
         "user_id": owner.id,
         "client_id": client.id,

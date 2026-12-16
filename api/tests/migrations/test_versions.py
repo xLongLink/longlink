@@ -177,7 +177,7 @@ async def test_company_creation_matches_schema_contract(company_database: tuple[
         assert any(index["name"] == "ix_companies_source" and index["column_names"] == ["source"] for index in indexes)
         code = next(column for column in columns if column["name"] == "legal_form")
         assert isinstance(code["type"], sqlalchemy.String)
-        assert {column["name"]: column["type"].length for column in (name, source, code)} == {
+        assert {"name": name["type"].length, "source": source["type"].length, "legal_form": code["type"].length} == {
             "name": 255,
             "source": 100,
             "legal_form": 4,

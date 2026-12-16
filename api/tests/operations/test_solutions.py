@@ -408,7 +408,7 @@ def creation_calls(
     class Storage(StorageKubernetes):
         """Observe bucket resolution and authorization around persisted credentials."""
 
-        async def service_account(self, organization: UUID, solution: UUID) -> Credentials:
+        async def service_account(self, _organization: UUID, _solution: UUID) -> Credentials:
             """Record credential creation after quota admission.
 
             Returns:
@@ -416,7 +416,7 @@ def creation_calls(
 
             """
             calls.append("credentials")
-            return await super().service_account(organization, solution)
+            return await super().service_account(_organization, _solution)
 
     class FakePostgres(DatabasePostgres):
         """Provide generated schema credentials without contacting PostgreSQL."""
@@ -1334,14 +1334,14 @@ class QueuedRollout:
         assert self.solution.organization.created_id is not None
         async with session_scope() as session:
             current = await solutions.access(session, self.solution.id, self.solution.organization.created_id)
-            revision = await session.get(Revision, current.desired_revision_id)
-            assert revision is not None
+            current_revision = await session.get(Revision, current.desired_revision_id)
+            assert current_revision is not None
             await solutions.deploy(
                 session,
                 current,
                 self.solution.organization.created_id,
-                (metadata, revision.registry_connection_id),
-                {**revision.envs, "KEY": next_key},
+                (metadata, current_revision.registry_connection_id),
+                {**current_revision.envs, "KEY": next_key},
             )
             await session.commit()
             self.revisions[next_key] = current.desired_revision_id

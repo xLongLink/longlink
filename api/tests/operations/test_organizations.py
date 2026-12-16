@@ -50,11 +50,11 @@ async def test_reconcile_prepares_providers_namespace_and_publishes_organization
 
     class Database(DatabasePostgres):
         @staticmethod
-        async def prepare_organization_database(_organization: UUID) -> None:
+        async def prepare_organization_database(organization: UUID) -> None:
             """Record database preparation."""
             calls.append("database")
             async with session_scope() as session:
-                assert await session.get(OrganizationActivity, _organization) is not None
+                assert await session.get(OrganizationActivity, organization) is not None
 
     class Storage(StorageKubernetes):
         async def apply(self, organization: UUID, *, quota_bytes: int) -> None:
@@ -186,7 +186,7 @@ async def test_reconcile_rolls_back_publication_when_storage_fails(users: tuple[
 
     class Storage(StorageKubernetes):
         @staticmethod
-        async def apply(_organization: UUID, **_kwargs: object) -> None:
+        async def apply(*_args: object, **_kwargs: object) -> None:
             """Fail bucket creation.
 
             Raises:
@@ -420,7 +420,7 @@ async def test_reconcile_resumes_frozen_allocation_after_partial_failure(
     observed: list[int] = []
 
     class Storage(StorageKubernetes):
-        async def apply(self, organization_id: UUID, *, quota_bytes: int) -> None:
+        async def apply(self, organization: UUID, *, quota_bytes: int) -> None:
             """Fail the first file update after compute capacity has changed.
 
             Raises:
@@ -431,7 +431,7 @@ async def test_reconcile_resumes_frozen_allocation_after_partial_failure(
             if len(observed) == 1:
                 msg = "Storage temporarily unavailable"
                 raise OSError(msg)
-            await super().apply(organization_id, quota_bytes=quota_bytes)
+            await super().apply(organization, quota_bytes=quota_bytes)
 
     async def synchronize(_client: object, _organization_id: UUID) -> None:
         """Accept external registry synchronization."""

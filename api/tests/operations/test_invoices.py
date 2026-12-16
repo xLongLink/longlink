@@ -944,6 +944,7 @@ async def test_polling_recovers_database_failures_without_losing_due_months(
     # Arrange
     first, second = invoice_polling_cycle.organizations
     period_end = first.invoice_due_at
+    assert period_end is not None
 
     # Assert
     assert invoice_polling_cycle.failed.is_set()
@@ -962,7 +963,7 @@ async def test_polling_recovers_database_failures_without_losing_due_months(
     async with session_scope() as session:
         result = await session.scalars(select(Invoice))
         captured = result.all()
-        assert sorted(invoice.organization_id for invoice in captured) == sorted([first.id, second.id])
+        assert sorted((invoice.organization_id for invoice in captured), key=str) == sorted([first.id, second.id])
         assert all(invoice.period_end == period_end and invoice.issued_at is None for invoice in captured)
         result = await session.scalars(select(Organization).where(col(Organization.id).in_([first.id, second.id])))
         organizations = result.all()
