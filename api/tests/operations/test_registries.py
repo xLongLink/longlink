@@ -133,7 +133,7 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
 
     def apply(secret: registries.Secret) -> None:
         """Capture the Kubernetes write without changing credential generation."""
-        applied.append(secret.to_dict())
+        applied.append(secret.raw)
 
     def listed(**kwargs: object) -> AsyncIterable[registries.Secret]:
         """Return only credentials managed by this Organization's synchronization.

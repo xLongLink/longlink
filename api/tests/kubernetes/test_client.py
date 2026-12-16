@@ -1,15 +1,15 @@
-import httpx
 import pytest
+import aiohttp
 import asyncio
 import secrets
 from uuid import uuid4
 from typing import cast
 from contextlib import asynccontextmanager
-from kr8s.asyncio import Api
 from unittest.mock import Mock, AsyncMock
 from src.kubernetes import client as kubernetes_client
 from src.kubernetes import databases
 from collections.abc import AsyncGenerator
+from kubernetes.aio.dynamic import DynamicClient
 from src.database.models.organizations import Organization
 
 
@@ -25,12 +25,10 @@ def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pyte
         "users": [{"name": "test", "user": {"token": credential}}],
     }
 
-    version = AsyncMock(return_value={"gitVersion": "v1.35.0"})
-    monkeypatch.setattr(Api, "async_version", version)
     transport = Mock(side_effect=AssertionError("Borrowing a Kubernetes client must not construct an HTTP transport"))
-    monkeypatch.setattr(httpx, "AsyncClient", transport)
+    monkeypatch.setattr(aiohttp, "ClientSession", transport)
 
-    async def borrow() -> Api:
+    async def borrow() -> DynamicClient:
         """Borrow concurrently and release ownership before this event loop shuts down.
 
         Returns:
@@ -48,8 +46,8 @@ def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pyte
 
             # Assert
             assert first is second is third is repeated
-            assert first.auth.server == "https://cluster.example"
-            assert first.auth.token == credential
+            assert first.configuration.host == "https://cluster.example"
+            assert first.configuration.api_key["BearerToken"] == f"Bearer {credential}"
             transport.assert_not_called()
             return first
         finally:
@@ -85,7 +83,7 @@ async def test_cluster_uid_rejects_unavailable_namespace_identity(monkeypatch: p
 
     # Act and assert
     with pytest.raises(RuntimeError, match="Kubernetes cluster identity is unavailable"):
-        await kubernetes_client.cluster_uid(cast("Api", object()))
+        await kubernetes_client.cluster_uid(cast("DynamicClient", object()))
 
 
 async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -93,26 +91,17 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
     # Arrange
     closed: list[str] = []
 
-    class Session:
-        """Record asynchronous HTTP session closure."""
-
-        @staticmethod
-        async def aclose() -> None:
-            """Record one session closure."""
-            # Record closure after dependent tunnels have finished cleanup.
-            closed.append("http")
-
-    class Api:
-        """Expose the kr8s session retained by the client."""
-
-        _session = Session()
-
-    api = Api()
+    config = {
+        "clusters": [{"name": "test", "cluster": {"server": "https://cluster.example"}}],
+        "contexts": [{"name": "test", "context": {"cluster": "test", "user": "test"}}],
+        "current-context": "test",
+        "users": [{"name": "test", "user": {"token": secrets.token_urlsafe(32)}}],
+    }
 
     class Service:
         """Provide a tunnel while borrowing the shared Kubernetes API."""
 
-        def __init__(self, name: str, *, namespace: str, api: Api) -> None:
+        def __init__(self, name: str, *, namespace: str, api: DynamicClient) -> None:
             """Accept the database Service lookup."""
 
         async def refresh(self) -> None:
@@ -132,10 +121,9 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
             finally:
                 closed.append("tunnel")
 
-    monkeypatch.setattr(kubernetes_client.kr8s.asyncio, "api", AsyncMock(return_value=api))
     monkeypatch.setattr(databases, "Service", Service)
-    kubernetes = await kubernetes_client.api({"apiVersion": "v1"})
-    assert await kubernetes_client.api({"apiVersion": "v1"}) is api
+    kubernetes = await kubernetes_client.api(config)
+    monkeypatch.setattr(kubernetes.client, "close", AsyncMock(side_effect=lambda: closed.append("http")))
 
     organization = Organization(name="test", compute_id=uuid4())
 
@@ -145,7 +133,7 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
 
     # Assert
     assert closed == ["tunnel"]
-    assert await kubernetes_client.api({"apiVersion": "v1"}) is api
+    assert await kubernetes_client.api(config) is kubernetes
 
     # Shut down only after both borrowers have finished, then repeat disposal to check idempotency.
     await kubernetes_client.dispose_clients()

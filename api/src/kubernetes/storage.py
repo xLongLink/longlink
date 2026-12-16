@@ -5,17 +5,18 @@ from typing import TYPE_CHECKING
 from src.utils import s3, rustfs
 from contextlib import asynccontextmanager
 from collections.abc import Sequence, AsyncGenerator
-from kr8s.asyncio.objects import Secret, Service
+from src.kubernetes.resources import Secret
+from src.kubernetes.forwarding import Service
 
 if TYPE_CHECKING:
-    from kr8s.asyncio import Api
+    from kubernetes.aio.dynamic import DynamicClient
     from src.database.models.computes import ComputeRegistry
 
 
 class Storage:
     """Verify RustFS and reconcile Organization buckets with Solution service accounts."""
 
-    def __init__(self, compute: "ComputeRegistry", cluster: "Api") -> None:
+    def __init__(self, compute: "ComputeRegistry", cluster: "DynamicClient") -> None:
         """Bind controller connections without opening a transport."""
         # The controller identity owns bucket lifecycle and service-account administration.
         credentials = s3.Credentials(compute.storage_access_key, compute.storage_secret_key)
@@ -34,7 +35,7 @@ class Storage:
         # Forward the cluster service directly so administrator requests never traverse the public storage proxy.
         service = Service("rustfs-svc", namespace="rustfs", api=self._cluster)
         await service.refresh()
-        async with service.portforward(9000, local_port="auto") as port:
+        async with service.portforward(9000) as port:
             yield port
 
     @asynccontextmanager
@@ -52,7 +53,7 @@ class Storage:
                 yield rustfs.RustFS(f"http://127.0.0.1:{port}", self._credentials, client)
 
     @staticmethod
-    async def controller_credentials(cluster: "Api") -> s3.Credentials:
+    async def controller_credentials(cluster: "DynamicClient") -> s3.Credentials:
         """Read the chart-managed RustFS administrator credentials without operator input.
 
         Returns:

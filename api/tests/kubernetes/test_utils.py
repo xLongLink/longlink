@@ -1,55 +1,48 @@
 import pytest
-from kr8s import NotFoundError
-from typing import TYPE_CHECKING, cast
+from http import HTTPStatus
+from aiohttp import web
+from aiohttp.test_utils import TestServer
 from src.kubernetes.utils import apply
+from kubernetes.aio.client import ApiClient, Configuration
+from kubernetes.aio.dynamic import DynamicClient
+from src.kubernetes.resources import ClusterResource
+from kubernetes.aio.client.exceptions import ApiException
 
-if TYPE_CHECKING:
-    from kr8s.asyncio.objects import APIObject
 
-
-@pytest.mark.parametrize(
-    ("exists", "expected_calls"),
-    [
-        pytest.param(False, [("patch", {"metadata": {"name": "dashboard"}}), ("create", None)], id="missing"),
-        pytest.param(True, [("patch", {"metadata": {"name": "dashboard"}})], id="existing"),
-    ],
-)
-async def test_apply_creates_missing_resources_and_repairs_existing_ones(
-    *,
-    exists: bool,
-    expected_calls: list[tuple[str, object | None]],
-) -> None:
-    """Create absent resources and patch existing resources with their desired manifest."""
+@pytest.mark.parametrize("status", [200, 404, 403])
+async def test_apply_creates_only_missing_resources(status: int) -> None:
+    """Repair drift with a merge patch and only bootstrap a missing cluster."""
     # Arrange
-    calls: list[tuple[str, object | None]] = []
+    collection = "/apis/postgresql.cnpg.io/v1/namespaces/tenant/clusters"
+    manifest = {"metadata": {"name": "database", "namespace": "tenant"}, "spec": {"instances": 1}}
+    writes = []
 
-    class Resource:
-        """Record Kubernetes resource mutation requests."""
+    async def handle(request: web.Request) -> web.Response:
+        """Record writes at the API boundary.
 
-        def __init__(self) -> None:
-            """Initialize the desired resource manifest."""
-            self.raw = {"metadata": {"name": "dashboard"}}
+        Returns:
+            The configured patch result or successful creation.
 
-        @staticmethod
-        async def create() -> None:
-            """Record resource creation."""
-            calls.append(("create", None))
+        """
+        writes.append((request.method, request.path, request.content_type, await request.json()))
+        return web.json_response({}, status=status if request.method == "PATCH" else 201)
 
-        @staticmethod
-        async def patch(manifest: object) -> None:
-            """Record a drift-repair manifest.
+    app = web.Application()
+    app.router.add_route("*", "/{path:.*}", handle)
+    async with TestServer(app) as server:
+        configuration = Configuration(host=str(server.make_url("")).rstrip("/"))
+        async with ApiClient(configuration) as api:
+            cluster = ClusterResource(manifest, api=DynamicClient(api))
 
-            Raises:
-                NotFoundError: If the configured resource disappears during drift repair.
-
-            """
-            calls.append(("patch", manifest))
-            if not exists:
-                msg = "Resource missing"
-                raise NotFoundError(msg)
-
-    # Act
-    await apply(cast("APIObject", Resource()))
+            # Act
+            if status == HTTPStatus.FORBIDDEN:
+                with pytest.raises(ApiException):
+                    await apply(cluster)
+            else:
+                await apply(cluster)
 
     # Assert
-    assert calls == expected_calls
+    expected = [("PATCH", f"{collection}/database", "application/merge-patch+json", manifest)]
+    if status == HTTPStatus.NOT_FOUND:
+        expected.append(("POST", collection, "application/json", manifest))
+    assert writes == expected

@@ -2,17 +2,16 @@ import json
 import base64
 from http import HTTPStatus
 from uuid import UUID
-from typing import cast
 from fastapi import HTTPException
 from src.utils import images
-from kr8s.asyncio import Api
 from src.kubernetes import namespace
 from src.models.types import Image
 from src.models.metadata import InspectedImage
-from kr8s.asyncio.objects import Secret
 from src.database.session import session_scope
 from src.kubernetes.utils import apply
 from src.database.services import registries
+from kubernetes.aio.dynamic import DynamicClient
+from src.kubernetes.resources import Secret
 from src.database.models.registries import RegistryConnection
 
 REGISTRY_LABEL = "longlink.io/registry-connection-id"
@@ -59,7 +58,7 @@ async def inspect(organization_id: UUID, image: Image) -> InspectedImage:
     raise HTTPException(status_code=403, detail="Registry denied image access. Check package permissions and registry credentials.")
 
 
-async def synchronize(api: Api, organization_id: UUID) -> None:
+async def synchronize(api: DynamicClient, organization_id: UUID) -> None:
     """Own the transaction that serializes registry credentials and shared pull secrets."""
     # Never let an older deployment overwrite a newly rotated registry credential.
     async with session_scope() as session:
@@ -84,7 +83,6 @@ async def synchronize(api: Api, organization_id: UUID) -> None:
             await apply(secret)
 
         # Delete only secrets for explicitly removed, unused connections.
-        async for candidate in Secret.list(api=api, namespace=compute_namespace, label_selector=REGISTRY_LABEL):
-            secret = cast("Secret", candidate)
+        async for secret in Secret.list(api=api, namespace=compute_namespace, label_selector=REGISTRY_LABEL):
             if secret.name not in active:
                 await secret.delete()

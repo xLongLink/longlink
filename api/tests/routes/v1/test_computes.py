@@ -2,9 +2,9 @@ import pytest
 import asyncio
 import secrets
 from http import HTTPStatus
-from kr8s import ServerError, NotFoundError
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient
+from aiohttp import ClientError
 from factories import create_compute, fetch_operations, create_organization
 from sqlalchemy import select
 from unittest.mock import AsyncMock
@@ -12,6 +12,7 @@ from tests.conftest import CONTROLLER_CREDENTIALS
 from src.database.session import session_scope
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry
+from kubernetes.aio.client.exceptions import ApiException
 
 
 @pytest.mark.parametrize(("method", "payload"), [("GET", None), ("POST", {})])
@@ -250,7 +251,7 @@ COMPUTE_VERIFICATION_CASES = [
             "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates",
             id=f"cluster-identity-{error.__name__}",
         )
-        for error in (NotFoundError, ServerError, TimeoutError, OSError)
+        for error in (ApiException, ClientError, TimeoutError, OSError)
     ),
     pytest.param(
         "client.cluster_uid",

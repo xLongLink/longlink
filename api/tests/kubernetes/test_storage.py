@@ -8,11 +8,11 @@ from typing import Self
 from datetime import timedelta
 from contextlib import asynccontextmanager
 from http.client import HTTPS_PORT
-from kr8s.asyncio import Api
 from unittest.mock import create_autospec
 from src.kubernetes import storage
 from tests.conftest import RUSTFS_ADMIN_PORT, kubernetes_client
 from collections.abc import AsyncGenerator
+from kubernetes.aio.dynamic import DynamicClient
 
 NGINX_UNPRIVILEGED_UID = 101
 
@@ -76,7 +76,7 @@ def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
             return await super().__aenter__()
 
     class Service:
-        def __init__(self, name: str, *, namespace: str, api: Api) -> None:
+        def __init__(self, name: str, *, namespace: str, api: DynamicClient) -> None:
             """Require the private RustFS service rather than its public proxy."""
             assert name == "rustfs-svc"
             assert namespace == "rustfs"
@@ -89,7 +89,7 @@ def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
             self.refreshed = True
 
         @asynccontextmanager
-        async def portforward(self, port: int, *, local_port: str) -> AsyncGenerator[int, None]:
+        async def portforward(self, port: int) -> AsyncGenerator[int, None]:
             """Require automatic local allocation and HTTP cleanup before release.
 
             Yields:
@@ -98,7 +98,6 @@ def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
             """
             assert self.refreshed
             assert port == RUSTFS_ADMIN_PORT
-            assert local_port == "auto"
             try:
                 yield 19000
             finally:
@@ -189,7 +188,7 @@ async def test_storage_registration_checks_remote_tunnel(
     # Replace the transport boundary while exercising real storage ownership.
     monkeypatch.setattr(storage.s3.aiobotocore.session, "get_session", Session)
 
-    # kr8s opens its remote connection only after the first local HTTP request.
+    # The tunnel opens its remote connection only after the first local HTTP request.
     requests: list[httpx2.Request] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:

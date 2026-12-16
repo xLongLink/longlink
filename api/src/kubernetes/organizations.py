@@ -1,16 +1,16 @@
-from kr8s import NotFoundError
 from uuid import UUID
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 from decimal import Decimal
 from src.utils import templates
 from src.kubernetes import utils, namespace
 from collections.abc import Collection
 from importlib.resources import files
-from kr8s.asyncio.objects import Pod, Namespace, NetworkPolicy, ResourceQuota
+from src.kubernetes.resources import Pod, Namespace, NetworkPolicy, ResourceQuota
 from src.models.organizations import MAX_SOLUTIONS, MAX_SOLUTION_CPU_MILLICORES
+from kubernetes.aio.dynamic.exceptions import NotFoundError
 
 if TYPE_CHECKING:
-    from kr8s.asyncio import Api
+    from kubernetes.aio.dynamic import DynamicClient
 
 
 def pod_capacity(pod: Pod, resources: Collection[str]) -> dict[str, Decimal]:
@@ -49,7 +49,7 @@ def pod_capacity(pod: Pod, resources: Collection[str]) -> dict[str, Decimal]:
     return allocated
 
 
-async def apply(api: "Api", organization_id: UUID, *, cpu_millicores: int, ram_bytes: int) -> None:
+async def apply(api: "DynamicClient", organization_id: UUID, *, cpu_millicores: int, ram_bytes: int) -> None:
     """Create one Organization Namespace boundary for its explicit lifecycle.
 
     Raises:
@@ -88,7 +88,7 @@ async def apply(api: "Api", organization_id: UUID, *, cpu_millicores: int, ram_b
 
     # Old revisions and injected sidecars must be bounded even before a quota exists.
     async for candidate in Pod.list(api=api, namespace=compute_namespace):
-        usage = pod_capacity(cast("Pod", candidate), desired_capacity.keys())
+        usage = pod_capacity(candidate, desired_capacity.keys())
         for resource, capacity in usage.items():
             allocated[resource] += capacity
     if any(allocated[resource] > utils.quantity(desired) for resource, desired in desired_capacity.items()):

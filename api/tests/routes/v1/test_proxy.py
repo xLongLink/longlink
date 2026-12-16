@@ -14,7 +14,6 @@ from longlink import identity
 from pydantic import ValidationError
 from factories import create_compute, create_solution, create_organization
 from contextlib import AsyncExitStack, asynccontextmanager
-from kr8s.asyncio import Api
 from src.routes.v1 import proxy as proxy_routes
 from unittest.mock import AsyncMock
 from tests.conftest import UNTRUSTED_ORIGINS, assert_origin_rejected, untrusted_origin_headers
@@ -23,6 +22,7 @@ from src.models.roles import OrganizationRoles
 from src.models.statuses import Status
 from longlink.permissions import Catalog, Endpoint
 from src.database.session import session_scope
+from kubernetes.aio.dynamic import DynamicClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.models.organizations import DatabaseState
 from src.database.models.users import User
@@ -154,7 +154,7 @@ async def test_proxy_wakes_before_forwarding_and_resets_inactivity(
         await session.commit()
     wakes: list[UUID] = []
 
-    def wake(_cluster: Api, organization_id: UUID) -> None:
+    def wake(_cluster: DynamicClient, organization_id: UUID) -> None:
         """Observe database wake at the Kubernetes boundary."""
         wakes.append(organization_id)
 

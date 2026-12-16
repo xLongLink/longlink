@@ -1,0 +1,215 @@
+from typing import Any, Self, ClassVar
+from kubernetes.aio import watch, client
+from collections.abc import AsyncIterator, AsyncGenerator
+from kubernetes.aio.dynamic import DynamicClient
+from kubernetes.aio.dynamic.resource import Resource
+from kubernetes.aio.dynamic.exceptions import NotFoundError
+
+
+def _manifest(_client: DynamicClient, data: dict[str, Any]) -> dict[str, Any]:
+    """Keep Kubernetes JSON field names and arbitrary custom resource fields intact.
+
+    Returns:
+        The decoded manifest.
+
+    """
+    return data
+
+
+class Manifest:
+    """Bind a desired or observed manifest to one cluster and API resource."""
+
+    resource: ClassVar[Resource]
+
+    def __init__(self, document: str | dict[str, Any], *, api: DynamicClient, namespace: str | None = None) -> None:
+        """Accept a rendered manifest or a named lookup."""
+        self.api = api
+        self.raw = {"metadata": {"name": document}} if isinstance(document, str) else document
+        if namespace is not None:
+            self.raw["metadata"]["namespace"] = namespace
+
+    @property
+    def metadata(self) -> dict[str, Any]:
+        """Kubernetes object identity and annotations."""
+        return self.raw["metadata"]
+
+    @property
+    def kind(self) -> str:
+        """Kubernetes resource kind."""
+        return str(self.resource.kind)
+
+    @property
+    def name(self) -> str:
+        """Name within the resource scope."""
+        return self.metadata["name"]
+
+    @property
+    def spec(self) -> dict[str, Any]:
+        """Desired state."""
+        return self.raw["spec"]
+
+    async def refresh(self) -> None:
+        """Replace local state with the current API object."""
+        self.raw = await self.api.get(self.resource, name=self.name, namespace=self.metadata.get("namespace"), serializer=_manifest)
+
+    async def create(self) -> None:
+        """Submit the desired manifest to its collection."""
+        await self.api.create(self.resource, body=self.raw, serializer=_manifest)
+
+    async def patch(self, payload: dict[str, Any] | list[dict[str, Any]]) -> None:
+        """Merge desired fields or apply a conditional JSON patch."""
+        await self.api.patch(
+            self.resource,
+            name=self.name,
+            namespace=self.metadata.get("namespace"),
+            body=payload,
+            content_type="application/json-patch+json" if isinstance(payload, list) else "application/merge-patch+json",
+            serializer=_manifest,
+        )
+
+    async def delete(self) -> None:
+        """Request deletion by name within the manifest's namespace."""
+        await self.api.delete(self.resource, name=self.name, namespace=self.metadata.get("namespace"), serializer=_manifest)
+
+    @classmethod
+    async def list(
+        cls,
+        *,
+        api: DynamicClient,
+        namespace: str | None = None,
+        label_selector: str | None = None,
+        field_selector: str | None = None,
+    ) -> AsyncIterator[Self]:
+        """List matching resources.
+
+        Yields:
+            Each observed manifest bound to the originating cluster.
+
+        """
+        response = await api.get(
+            cls.resource,
+            namespace=namespace,
+            label_selector=label_selector,
+            field_selector=field_selector,
+            serializer=_manifest,
+        )
+        for item in response["items"]:
+            yield cls(item, api=api)
+
+
+class Namespace(Manifest):
+    """Cluster-scoped tenant boundary."""
+
+    resource = Resource(prefix="api", api_version="v1", kind="Namespace", name="namespaces")
+
+    async def exists(self) -> bool:
+        """Check namespace presence.
+
+        Returns:
+            Whether the namespace still exists, including while terminating.
+
+        """
+        try:
+            await self.refresh()
+        except NotFoundError:
+            return False
+        return True
+
+
+class Secret(Manifest):
+    """Namespaced credentials and trust material."""
+
+    resource = Resource(prefix="api", api_version="v1", kind="Secret", name="secrets", namespaced=True)
+
+
+class ConfigMap(Manifest):
+    """Compute release configuration."""
+
+    resource = Resource(prefix="api", api_version="v1", kind="ConfigMap", name="configmaps", namespaced=True)
+
+
+class ResourceQuota(Manifest):
+    """Namespace admission limits."""
+
+    resource = Resource(prefix="api", api_version="v1", kind="ResourceQuota", name="resourcequotas", namespaced=True)
+
+
+class NetworkPolicy(Manifest):
+    """Tenant network isolation policy."""
+
+    resource = Resource(
+        prefix="apis",
+        group="networking.k8s.io",
+        api_version="v1",
+        kind="NetworkPolicy",
+        name="networkpolicies",
+        namespaced=True,
+    )
+
+
+class Deployment(Manifest):
+    """Controller rollout state."""
+
+    resource = Resource(prefix="apis", group="apps", api_version="v1", kind="Deployment", name="deployments", namespaced=True)
+
+
+class Job(Manifest):
+    """Revision migration workload."""
+
+    resource = Resource(prefix="apis", group="batch", api_version="v1", kind="Job", name="jobs", namespaced=True)
+
+
+class StorageClassResource(Manifest):
+    """Cluster-wide storage provisioner."""
+
+    resource = Resource(prefix="apis", group="storage.k8s.io", api_version="v1", kind="StorageClass", name="storageclasses")
+
+
+class ClusterResource(Manifest):
+    """CloudNativePG database cluster."""
+
+    resource = Resource(prefix="apis", group="postgresql.cnpg.io", api_version="v1", kind="Cluster", name="clusters", namespaced=True)
+
+
+class KnativeServiceResource(Manifest):
+    """Knative revision and routing state."""
+
+    resource = Resource(prefix="apis", group="serving.knative.dev", api_version="v1", kind="Service", name="services", namespaced=True)
+
+
+class Pod(Manifest):
+    """Workload state and diagnostics."""
+
+    resource = Resource(prefix="api", api_version="v1", kind="Pod", name="pods", namespaced=True)
+
+    async def watch(self) -> AsyncGenerator[tuple[str, Self]]:
+        """Follow this Pod from its last observed resource version.
+
+        Yields:
+            Event type and updated Pod.
+
+        """
+        core = client.CoreV1Api(self.api.client)
+        events = watch.Watch()
+        try:
+            async for event in events.stream(
+                core.list_namespaced_pod,
+                namespace=self.metadata["namespace"],
+                field_selector=f"metadata.name={self.name}",
+                resource_version=self.metadata["resourceVersion"],
+                timeout_seconds=30,
+            ):
+                yield event["type"], self.__class__(event["raw_object"], api=self.api)
+        finally:
+            await events.close()
+
+    async def logs(self, *, tail_lines: int, container: str | None = None) -> list[str]:
+        """Read recent Pod output.
+
+        Returns:
+            Log lines from the selected container.
+
+        """
+        core = client.CoreV1Api(self.api.client)
+        output = await core.read_namespaced_pod_log(self.name, self.metadata["namespace"], container=container, tail_lines=tail_lines)
+        return output.splitlines()

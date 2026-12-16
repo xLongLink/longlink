@@ -23,7 +23,7 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
 
     Raises:
         ValueError: If YAML is invalid, the value is not a JSON-compatible mapping,
-            selected context references are invalid, or exec authentication is present.
+            selected context references are invalid, or credentials depend on local files or providers.
 
     """
     # Parse user-supplied YAML only at the API boundary.
@@ -88,6 +88,18 @@ def kubeconfig_mapping(value: object) -> dict[str, object]:
         user = entry.get("user")
         if isinstance(user, dict) and "exec" in user:
             msg = "Kubernetes kubeconfig exec authentication is not allowed"
+            raise ValueError(msg)
+        if isinstance(user, dict) and user.keys() & {"auth-provider", "tokenFile", "client-key", "client-certificate"}:
+            msg = "Kubernetes kubeconfig requires inline credentials"
+            raise ValueError(msg)
+
+    for entry in config.clusters:
+        cluster = entry.get("cluster") if isinstance(entry, dict) else None
+        if isinstance(cluster, dict) and "server" in cluster and not isinstance(cluster["server"], str):
+            msg = "Kubernetes cluster server must be a URL string"
+            raise ValueError(msg)
+        if isinstance(cluster, dict) and "certificate-authority" in cluster:
+            msg = "Kubernetes kubeconfig requires inline certificate authority data"
             raise ValueError(msg)
 
     return value

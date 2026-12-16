@@ -2,7 +2,6 @@ import pytest
 import aiosmtplib
 import pytest_asyncio
 from http import HTTPStatus
-from kr8s import NotFoundError
 from main import app
 from uuid import UUID, uuid4
 from httpx2 import AsyncClient, ASGITransport
@@ -12,7 +11,6 @@ from factories import create_compute, create_solution, fetch_operations, create_
 from src.utils import s3, mail, postgres
 from contextlib import asynccontextmanager
 from sqlalchemy import func, event, update, literal_column
-from kr8s.asyncio import Api
 from urllib.parse import urlencode
 from unittest.mock import AsyncMock
 from sqlalchemy.exc import SQLAlchemyError
@@ -28,6 +26,7 @@ from src.models.statuses import Status
 from src.database.session import session_scope
 from src.database.services import operations, invitations, organizations
 from src.models.operations import OperationKind
+from kubernetes.aio.dynamic import DynamicClient
 from src.database.models.tags import OrganizationTag
 from src.models.organizations import DatabaseState
 from src.database.models.users import User
@@ -35,6 +34,8 @@ from src.database.models.solutions import Solution
 from src.database.models.operations import Operation
 from src.database.models.association import UserOrganization
 from src.database.models.invitations import OrganizationInvitation
+from kubernetes.aio.client.exceptions import ApiException
+from kubernetes.aio.dynamic.exceptions import NotFoundError
 from src.database.models.organizations import Organization
 
 
@@ -435,7 +436,7 @@ async def test_usage_edit_preserves_current_files_on_downsize(
     assert unavailable.status_code == HTTPStatus.SERVICE_UNAVAILABLE
 
     # Only failed initial provisioning may retry without an existing Cluster.
-    provisioned.side_effect = NotFoundError("Database Cluster not found")
+    provisioned.side_effect = NotFoundError(ApiException(status=404))
     retried = await clients[0].patch(f"/api/v1/organizations/{organization.id}/usage", json=capacity)
     assert retried.status_code == (HTTPStatus.SERVICE_UNAVAILABLE if previously_provisioned else HTTPStatus.OK)
     if previously_provisioned:
@@ -671,7 +672,7 @@ async def test_organization_visit_wakes_only_after_authorization_and_passive_rea
         await session.commit()
     wakes: list[UUID] = []
 
-    def wake(_cluster: Api, organization_id: UUID) -> None:
+    def wake(_cluster: DynamicClient, organization_id: UUID) -> None:
         """Observe retained database wake at the Kubernetes boundary."""
         wakes.append(organization_id)
 
@@ -1099,7 +1100,7 @@ async def test_organization_database_usage_measures_after_commit_and_releases_tu
         return usage
 
     @asynccontextmanager
-    async def connection(target: Organization, _cluster: Api) -> AsyncGenerator[postgres.Postgres]:
+    async def connection(target: Organization, _cluster: DynamicClient) -> AsyncGenerator[postgres.Postgres]:
         """Provide the external tunnel while checking the caller released its transaction.
 
         Yields:

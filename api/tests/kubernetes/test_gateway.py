@@ -4,7 +4,7 @@ import pytest
 import asyncio
 from src.kubernetes import gateway
 from tests.conftest import kubernetes_client
-from kr8s.asyncio.objects import Deployment
+from src.kubernetes.resources import Deployment
 
 READY_STATUS = {"observedGeneration": 3, "replicas": 2, "updatedReplicas": 2, "readyReplicas": 2, "availableReplicas": 2}
 READY_DEPLOYMENT = {"metadata": {"generation": 3}, "spec": {"replicas": 2}, "status": READY_STATUS}

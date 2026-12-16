@@ -5,7 +5,6 @@ from uuid import UUID, uuid4
 from factories import claim_operation, create_solution, fetch_operations, complete_operation, create_organization
 from src.utils import jobs
 from contextlib import asynccontextmanager
-from kr8s.asyncio import Api
 from src.utils.s3 import Credentials
 from unittest.mock import AsyncMock
 from sqlalchemy.orm import selectinload
@@ -14,7 +13,6 @@ from src.operations import solutions as solution_operations
 from src.utils.jobs import execute
 from tests.conftest import RUSTFS_ADMIN_PORT, DatabasePostgres, StorageKubernetes, kubernetes_client, reject_provider_construction
 from collections.abc import Callable, Awaitable, AsyncGenerator
-from kr8s.portforward import LocalPortType
 from src.models.types import Image
 from src.database.types import attr
 from src.models.metadata import LongLinkMetadata
@@ -23,6 +21,7 @@ from longlink.permissions import Catalog
 from src.database.session import session_scope
 from src.database.services import solutions
 from src.models.operations import OperationKind, OperationStatus
+from kubernetes.aio.dynamic import DynamicClient
 from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry
@@ -135,7 +134,7 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
         current.database_state = DatabaseState.sleeping
         await session.commit()
 
-    def wake(_cluster: Api, organization_id: UUID) -> None:
+    def wake(_cluster: DynamicClient, organization_id: UUID) -> None:
         """Observe PostgreSQL wake before Solution cleanup starts."""
         calls.append(("wake", organization_id))
 
@@ -154,7 +153,7 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
     class Service:
         """Provide the RustFS Service boundary and observe tunnel cleanup."""
 
-        def __init__(self, name: str, *, namespace: str, api: Api) -> None:
+        def __init__(self, name: str, *, namespace: str, api: DynamicClient) -> None:
             """Accept the private administration service."""
             assert name == "rustfs-svc"
             assert namespace == "rustfs"
@@ -165,7 +164,7 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
 
         @staticmethod
         @asynccontextmanager
-        async def portforward(port: int, *, local_port: str) -> AsyncGenerator[int, None]:
+        async def portforward(port: int) -> AsyncGenerator[int, None]:
             """Release the administration tunnel before object removal.
 
             Yields:
@@ -173,7 +172,6 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
 
             """
             assert port == RUSTFS_ADMIN_PORT
-            assert local_port == "auto"
             try:
                 yield 19000
             finally:
@@ -405,7 +403,7 @@ def creation_calls(
     organization = sleeping_solution.organization
     calls: list[str] = []
 
-    def wake(_cluster: Api, organization_id: UUID) -> None:
+    def wake(_cluster: DynamicClient, organization_id: UUID) -> None:
         """Observe wake before schema provisioning and deployment."""
         assert organization_id == organization.id
         calls.append("wake")
@@ -442,7 +440,7 @@ def creation_calls(
         """Record the database tunnel scope during deployment."""
 
         @asynccontextmanager
-        async def portforward(self, port: int, *, local_port: LocalPortType) -> AsyncGenerator[int]:
+        async def portforward(self, port: int) -> AsyncGenerator[int]:
             """Release the database tunnel after schema provisioning.
 
             Yields:
@@ -451,7 +449,7 @@ def creation_calls(
             """
             calls.append("open")
             try:
-                async with super().portforward(port, local_port=local_port) as forwarded_port:
+                async with super().portforward(port) as forwarded_port:
                     yield forwarded_port
             finally:
                 calls.append("close")
