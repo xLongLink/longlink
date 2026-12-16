@@ -31,7 +31,7 @@ ENV PYTHONDONTWRITEBYTECODE="1"
 RUN /usr/local/bin/python -m pip uninstall --yes pip \
     && apt-get update \
     && apt-get install --yes --no-install-recommends \
-        ca-certificates libc6 libc-bin libssl3t64 libzstd1 openssl openssl-provider-legacy zlib1g \
+        ca-certificates libc6 libc-bin libssl3t64 libzstd1 login.defs openssl openssl-provider-legacy passwd zlib1g \
     && apt-get remove --yes --no-auto-remove --allow-remove-essential \
         libblkid1 liblastlog2-2 libmount1 libsmartcols1 mount ncurses-bin util-linux \
     && rm -rf /var/lib/apt/lists/*
