@@ -5,8 +5,6 @@ from kubernetes.aio.dynamic import DynamicClient
 from kubernetes.aio.dynamic.resource import Resource
 from kubernetes.aio.dynamic.exceptions import NotFoundError
 
-TERMINAL_POD_PHASES = frozenset({"Succeeded", "Failed"})
-
 
 def _manifest(_client: DynamicClient, data: dict[str, Any]) -> dict[str, Any]:
     """Keep Kubernetes JSON field names and arbitrary custom resource fields intact.
@@ -179,6 +177,12 @@ class Pod(Manifest):
 
     resource = Resource(prefix="api", api_version="v1", kind="Pod", name="pods", namespaced=True)
 
+    @property
+    def terminal(self) -> bool:
+        """Whether Kubernetes has confirmed that the Pod finished."""
+        phase = self.raw.get("status", {}).get("phase")
+        return isinstance(phase, str) and phase in {"Succeeded", "Failed"}
+
     async def watch(self) -> AsyncGenerator[tuple[str, Self]]:
         """Follow this Pod from its last observed resource version.
 
@@ -200,7 +204,7 @@ class Pod(Manifest):
         finally:
             await events.close()
 
-    async def logs(self, *, tail_lines: int, container: str | None = None) -> list[str]:
+    async def logs(self, *, container: str | None = None) -> list[str]:
         """Read recent Pod output.
 
         Returns:
@@ -208,5 +212,5 @@ class Pod(Manifest):
 
         """
         core = client.CoreV1Api(self.api.client)
-        output = await core.read_namespaced_pod_log(self.name, self.metadata["namespace"], container=container, tail_lines=tail_lines)
+        output = await core.read_namespaced_pod_log(self.name, self.metadata["namespace"], container=container, tail_lines=200)
         return output.splitlines()

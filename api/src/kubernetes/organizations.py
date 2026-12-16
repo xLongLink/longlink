@@ -3,9 +3,9 @@ from typing import TYPE_CHECKING
 from decimal import Decimal
 from src.utils import templates
 from src.kubernetes import utils, namespace
-from collections.abc import Collection
+from collections.abc import Mapping, Collection
 from importlib.resources import files
-from src.kubernetes.resources import TERMINAL_POD_PHASES, Pod, Namespace, NetworkPolicy, ResourceQuota
+from src.kubernetes.resources import Pod, Namespace, NetworkPolicy, ResourceQuota
 from src.models.organizations import MAX_SOLUTIONS, MAX_SOLUTION_CPU_MILLICORES
 from kubernetes.utils.quantity import parse_quantity
 from kubernetes.aio.dynamic.exceptions import NotFoundError
@@ -25,7 +25,7 @@ def pod_capacity(pod: Pod, resources: Collection[str]) -> dict[str, Decimal]:
 
     """
     allocated = dict.fromkeys(resources, Decimal(0))
-    if pod.raw.get("status", {}).get("phase") in TERMINAL_POD_PHASES:
+    if pod.terminal:
         return allocated
     for resource in resources:
         if resource == "pods":
@@ -48,6 +48,19 @@ def pod_capacity(pod: Pod, resources: Collection[str]) -> dict[str, Decimal]:
         )
         allocated[resource] = max(regular, initial) + parse_quantity(pod.spec.get("overhead", {}).get(name, "0"))
     return allocated
+
+
+def _validate_quota(limits: Mapping[str, str], usage: Mapping[str, str | Decimal]) -> None:
+    """Check usage against the requested namespace quota.
+
+    Raises:
+        ValueError: If any resource exceeds its requested limit.
+
+    """
+    for resource, limit in limits.items():
+        if parse_quantity(usage.get(resource, "0")) > parse_quantity(limit):
+            msg = "Application capacity cannot shrink below admitted Kubernetes usage"
+            raise ValueError(msg)
 
 
 async def apply(api: "DynamicClient", organization_id: UUID, *, cpu_millicores: int, ram_bytes: int) -> None:
@@ -92,9 +105,7 @@ async def apply(api: "DynamicClient", organization_id: UUID, *, cpu_millicores: 
         usage = pod_capacity(candidate, desired_capacity.keys())
         for resource, capacity in usage.items():
             allocated[resource] += capacity
-    if any(allocated[resource] > parse_quantity(desired) for resource, desired in desired_capacity.items()):
-        msg = "Application capacity cannot shrink below admitted Kubernetes usage"
-        raise ValueError(msg)
+    _validate_quota(desired_capacity, allocated)
 
     # The controller's accounting also includes admission that raced the live-Pod listing.
     observed = ResourceQuota(quota.name, namespace=compute_namespace, api=api)
@@ -103,11 +114,7 @@ async def apply(api: "DynamicClient", organization_id: UUID, *, cpu_millicores: 
     except NotFoundError:
         pass
     else:
-        used = observed.raw.get("status", {}).get("used", {})
-        for resource, desired in desired_capacity.items():
-            if parse_quantity(used.get(resource, "0")) > parse_quantity(desired):
-                msg = "Application capacity cannot shrink below admitted Kubernetes usage"
-                raise ValueError(msg)
+        _validate_quota(desired_capacity, observed.raw.get("status", {}).get("used", {}))
 
     # Namespace quotas include bounded platform headroom in addition to purchased capacity.
     await utils.apply(quota)

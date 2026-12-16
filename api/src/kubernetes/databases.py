@@ -9,7 +9,7 @@ from src.kubernetes import tls, utils, namespace
 from collections.abc import AsyncGenerator
 from sqlalchemy.engine import URL
 from importlib.resources import files
-from src.kubernetes.resources import TERMINAL_POD_PHASES, Pod, Secret, Namespace, NetworkPolicy, ResourceQuota, ClusterResource
+from src.kubernetes.resources import Pod, Secret, Namespace, NetworkPolicy, ResourceQuota, ClusterResource
 from kubernetes.utils.quantity import parse_quantity
 from src.kubernetes.forwarding import Service
 from kubernetes.aio.dynamic.exceptions import NotFoundError
@@ -22,6 +22,18 @@ HIBERNATION_ANNOTATION = "cnpg.io/hibernation"
 HIBERNATION_OWNER = "longlink.io/hibernation"
 
 
+async def _load_cluster(api: "DynamicClient", database_namespace: str) -> ClusterResource:
+    """Read the current CNPG database state.
+
+    Returns:
+        The refreshed Cluster in the Organization's database namespace.
+
+    """
+    cluster = ClusterResource("database", namespace=database_namespace, api=api)
+    await cluster.refresh()
+    return cluster
+
+
 async def hibernated(api: "DynamicClient", organization_id: UUID) -> bool:
     """Observe provider sleep intent without waking or adopting manually stopped databases.
 
@@ -30,8 +42,7 @@ async def hibernated(api: "DynamicClient", organization_id: UUID) -> bool:
 
     """
     # A persisted sleeping state can precede the annotation write when its worker crashes.
-    cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
-    await cluster.refresh()
+    cluster = await _load_cluster(api, namespace.database(organization_id))
     return cluster.metadata.get("annotations", {}).get(HIBERNATION_ANNOTATION) == "on"
 
 
@@ -44,8 +55,7 @@ async def idle(api: "DynamicClient", organization: Organization) -> bool:
     """
     # A live compute Pod can open SQL after this check, even without an API request.
     async for pod in Pod.list(api=api, namespace=namespace.compute(organization.id)):
-        phase = pod.raw.get("status", {}).get("phase")
-        if not isinstance(phase, str) or phase not in TERMINAL_POD_PHASES:
+        if not pod.terminal:
             return False
 
     # Include idle connections: they can resume work without a new activity admission.
@@ -77,8 +87,7 @@ async def hibernate(api: "DynamicClient", organization_id: UUID) -> bool:
 
     """
     # Do not adopt an operator's manually hibernated database.
-    cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
-    await cluster.refresh()
+    cluster = await _load_cluster(api, namespace.database(organization_id))
     annotations = cluster.metadata.get("annotations", {})
     if annotations.get(HIBERNATION_ANNOTATION) == "on":
         return annotations.get(HIBERNATION_OWNER) == "managed"
@@ -95,8 +104,7 @@ async def wake(api: "DynamicClient", organization_id: UUID) -> None:
 
     """
     # Refresh ownership on every retry rather than trusting a persisted availability state.
-    cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
-    await cluster.refresh()
+    cluster = await _load_cluster(api, namespace.database(organization_id))
     annotations = cluster.metadata.get("annotations", {})
     if annotations.get(HIBERNATION_OWNER) != "managed":
         if annotations.get(HIBERNATION_ANNOTATION) == "on":
@@ -137,30 +145,33 @@ def _allocation(storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> tupl
     return quota, resources
 
 
+def _validate_storage(cluster: ClusterResource, storage_bytes: int) -> None:
+    """Reject a reduction before mutating the database or its quota.
+
+    Raises:
+        ValueError: If the requested size is below the current allocation.
+
+    """
+    if parse_quantity(cluster.spec["storage"]["size"]) > storage_bytes:
+        msg = "Database persistent storage cannot be reduced"
+        raise ValueError(msg)
+
+
 async def apply(
     api: "DynamicClient",
     organization: Organization,
     storage_class: str,
 ) -> None:
-    """Create the database boundary and submit the PostgreSQL cluster.
-
-    Raises:
-        ValueError: If any capacity is nonpositive or the requested persistent storage would shrink.
-
-    """
+    """Create the database boundary and submit the PostgreSQL cluster."""
     storage_bytes = organization.database_storage_bytes
     quota, resources = _allocation(storage_bytes, organization.database_cpu_millicores, organization.database_ram_bytes)
     database_namespace = namespace.database(organization.id)
-    existing = ClusterResource("database", namespace=database_namespace, api=api)
     try:
-        await existing.refresh()
+        existing = await _load_cluster(api, database_namespace)
     except NotFoundError:
         pass
     else:
-        if parse_quantity(existing.spec["storage"]["size"]) > storage_bytes:
-            msg = "Database persistent storage cannot be reduced"
-            raise ValueError(msg)
-
+        _validate_storage(existing, storage_bytes)
         # The Organization reconciler orders existing compute changes against the app remainder.
         return
 
@@ -190,25 +201,16 @@ async def apply(
     )
     await utils.apply(secret)
     cluster = ClusterResource(cluster_document, api=api)
-
     await utils.apply(cluster)
 
 
 async def resize(api: "DynamicClient", organization_id: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:
-    """Reconcile running database resources without shrinking persistent storage.
-
-    Raises:
-        ValueError: If any capacity is nonpositive or the requested persistent storage would shrink.
-
-    """
+    """Reconcile running database resources without shrinking persistent storage."""
     # Reject unsafe PVC shrink before mutating any quota or database configuration.
     capacity, resources = _allocation(storage_bytes, cpu_millicores, ram_bytes)
     database_namespace = namespace.database(organization_id)
-    cluster = ClusterResource("database", namespace=database_namespace, api=api)
-    await cluster.refresh()
-    if parse_quantity(cluster.spec["storage"]["size"]) > storage_bytes:
-        msg = "Database persistent storage cannot be reduced"
-        raise ValueError(msg)
+    cluster = await _load_cluster(api, database_namespace)
+    _validate_storage(cluster, storage_bytes)
 
     # Admit replacement Pods and PVC expansion before updating the live CNPG cluster.
     quota = ResourceQuota("longlink-database", namespace=database_namespace, api=api)
@@ -224,8 +226,7 @@ async def provisioned_storage_bytes(api: "DynamicClient", organization_id: UUID)
 
     """
     # Preserve historic binary allocations exactly when validating decimal-byte requests.
-    cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
-    await cluster.refresh()
+    cluster = await _load_cluster(api, namespace.database(organization_id))
     return int(parse_quantity(cluster.spec["storage"]["size"]))
 
 

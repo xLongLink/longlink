@@ -41,7 +41,7 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
     sql.execute.return_value = SimpleNamespace(scalar_one=lambda: clients)
     opened = False
 
-    def pods(**kwargs: object) -> AsyncIterable[SimpleNamespace]:
+    def pods(**kwargs: object) -> AsyncIterable[databases.Pod]:
         """Expose the Organization's external compute workload.
 
         Returns:
@@ -51,13 +51,11 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
         assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
         if phase is None:
             return async_items(())
-        return async_items(
-            [
-                SimpleNamespace(
-                    raw={"metadata": {"deletionTimestamp": "2026-12-07T00:00:00Z"} if terminating else {}, "status": {"phase": phase}},
-                ),
-            ],
+        pod = databases.Pod(
+            {"metadata": {"deletionTimestamp": "2026-12-07T00:00:00Z"} if terminating else {}, "status": {"phase": phase}},
+            api=kubernetes_client(),
         )
+        return async_items((pod,))
 
     @asynccontextmanager
     async def sql_connection(_database: str) -> AsyncGenerator[AsyncMock]:

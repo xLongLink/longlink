@@ -5,6 +5,8 @@ from src.kubernetes import utils as kubernetes_utils
 from src.kubernetes import organizations
 from tests.conftest import async_items, kubernetes_client
 from collections.abc import AsyncIterable
+from kubernetes.aio.client.exceptions import ApiException
+from kubernetes.aio.dynamic.exceptions import NotFoundError
 
 pytestmark = pytest.mark.usefixtures("no_live_pods")
 
@@ -257,33 +259,20 @@ async def test_quota_counts_init_peak_and_overhead_only_for_live_pods(
     assert applied == (["Namespace"] if phase == "Running" else ["Namespace", "ResourceQuota", "NetworkPolicy"])
 
 
-async def test_delete_namespace_waits_for_termination(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_delete_namespace_waits_for_termination() -> None:
     """Delete an Organization Namespace once and wait until it is absent."""
     # Arrange
-    deleted: list[str] = []
-    observations = iter([True, False])
-
-    def delete(resource: kubernetes_utils.Namespace) -> None:
-        """Record the Namespace receiving the deletion request."""
-        deleted.append(resource.name)
-
-    def exists(resource: kubernetes_utils.Namespace) -> bool:
-        """Observe termination before the namespace disappears.
-
-        Returns:
-            The next namespace observation.
-
-        """
-        assert resource.name == "longlink-compute-00000000000040008000000000000001"
-        return next(observations)
-
-    monkeypatch.setattr(kubernetes_utils.Namespace, "delete", create_autospec(kubernetes_utils.Namespace.delete, side_effect=delete))
-    monkeypatch.setattr(kubernetes_utils.Namespace, "exists", create_autospec(kubernetes_utils.Namespace.exists, side_effect=exists))
+    name = "longlink-compute-00000000000040008000000000000001"
+    client = AsyncMock()
+    client.get.side_effect = [
+        {"metadata": {"name": name}, "status": {"phase": "Terminating"}},
+        NotFoundError(ApiException(status=404)),
+    ]
 
     # Act
-    client = kubernetes_client()
-    await kubernetes_utils.delete_namespace(client, "longlink-compute-00000000000040008000000000000001")
+    await kubernetes_utils.delete_namespace(client, name)
 
     # Assert
-    assert deleted == ["longlink-compute-00000000000040008000000000000001"]
-    assert list(observations) == []
+    client.delete.assert_awaited_once()
+    assert client.delete.await_args.kwargs["name"] == name
+    assert [request.kwargs["name"] for request in client.get.await_args_list] == [name, name]
