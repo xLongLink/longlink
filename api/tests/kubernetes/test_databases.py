@@ -185,7 +185,7 @@ async def test_database_provisioning_applies_exact_allocations(monkeypatch: pyte
     await databases.apply(kubernetes_client(), organization, "standard")
 
     # Assert
-    cluster = next(resource for resource in applied if resource.kind == "Cluster")
+    cluster = next(manifest for manifest in applied if manifest.resource.kind == "Cluster")
     assert cluster.spec["storage"]["size"] == "1000000000"
     assert cluster.spec["resources"] == {
         "requests": {"cpu": "50m", "memory": "268435456"},
@@ -253,9 +253,9 @@ async def test_database_resize_updates_live_compute_and_storage(monkeypatch: pyt
         """Expose the live database allocation."""
         resource.raw["spec"] = {"storage": {"size": "1000000000"}}
 
-    def patch(resource: Manifest, payload: object) -> None:
+    def patch(manifest: Manifest, payload: object) -> None:
         """Record quota and cluster updates in order."""
-        mutations.append((resource.kind, payload))
+        mutations.append((manifest.resource.kind, payload))
 
     monkeypatch.setattr(databases.ClusterResource, "refresh", create_autospec(databases.ClusterResource.refresh, side_effect=refresh))
     monkeypatch.setattr(databases.ClusterResource, "patch", create_autospec(databases.ClusterResource.patch, side_effect=patch))

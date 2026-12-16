@@ -5,6 +5,8 @@ from kubernetes.aio.dynamic import DynamicClient
 from kubernetes.aio.dynamic.resource import Resource
 from kubernetes.aio.dynamic.exceptions import NotFoundError
 
+TERMINAL_POD_PHASES = frozenset({"Succeeded", "Failed"})
+
 
 def _manifest(_client: DynamicClient, data: dict[str, Any]) -> dict[str, Any]:
     """Keep Kubernetes JSON field names and arbitrary custom resource fields intact.
@@ -32,11 +34,6 @@ class Manifest:
     def metadata(self) -> dict[str, Any]:
         """Kubernetes object identity and annotations."""
         return self.raw["metadata"]
-
-    @property
-    def kind(self) -> str:
-        """Kubernetes resource kind."""
-        return str(self.resource.kind)
 
     @property
     def name(self) -> str:

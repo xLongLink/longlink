@@ -81,12 +81,6 @@ def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
             assert name == "rustfs-svc"
             assert namespace == "rustfs"
             self.api = api
-            self.refreshed = False
-
-        async def refresh(self) -> None:
-            """Refresh the service before selecting a forwarding target."""
-            assert self.api is api
-            self.refreshed = True
 
         @asynccontextmanager
         async def portforward(self, port: int) -> AsyncGenerator[int, None]:
@@ -96,7 +90,7 @@ def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> object:
                 The controlled local RustFS administration port 19000.
 
             """
-            assert self.refreshed
+            assert self.api is api
             assert port == RUSTFS_ADMIN_PORT
             try:
                 yield 19000

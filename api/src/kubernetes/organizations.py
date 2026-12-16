@@ -5,8 +5,9 @@ from src.utils import templates
 from src.kubernetes import utils, namespace
 from collections.abc import Collection
 from importlib.resources import files
-from src.kubernetes.resources import Pod, Namespace, NetworkPolicy, ResourceQuota
+from src.kubernetes.resources import TERMINAL_POD_PHASES, Pod, Namespace, NetworkPolicy, ResourceQuota
 from src.models.organizations import MAX_SOLUTIONS, MAX_SOLUTION_CPU_MILLICORES
+from kubernetes.utils.quantity import parse_quantity
 from kubernetes.aio.dynamic.exceptions import NotFoundError
 
 if TYPE_CHECKING:
@@ -23,29 +24,29 @@ def pod_capacity(pod: Pod, resources: Collection[str]) -> dict[str, Decimal]:
         ValueError: If a regular container omits a required resource bound.
 
     """
-    allocated = dict.fromkeys(resources, utils.quantity("0"))
-    if pod.raw.get("status", {}).get("phase") in {"Succeeded", "Failed"}:
+    allocated = dict.fromkeys(resources, Decimal(0))
+    if pod.raw.get("status", {}).get("phase") in TERMINAL_POD_PHASES:
         return allocated
     for resource in resources:
         if resource == "pods":
             allocated[resource] = Decimal(1)
             continue
         section, name = resource.split(".")
-        regular = utils.quantity("0")
+        regular = Decimal(0)
         for container in pod.spec.get("containers", []):
             capacity = container.get("resources", {}).get(section, {}).get(name)
             if capacity is None:
                 msg = "Existing application Pods and sidecars must declare CPU and RAM requests and limits"
                 raise ValueError(msg)
-            regular += utils.quantity(capacity)
+            regular += parse_quantity(capacity)
         initial = max(
             (
-                utils.quantity(container.get("resources", {}).get(section, {}).get(name, "0"))
+                parse_quantity(container.get("resources", {}).get(section, {}).get(name, "0"))
                 for container in pod.spec.get("initContainers", [])
             ),
-            default=utils.quantity("0"),
+            default=Decimal(0),
         )
-        allocated[resource] = max(regular, initial) + utils.quantity(pod.spec.get("overhead", {}).get(name, "0"))
+        allocated[resource] = max(regular, initial) + parse_quantity(pod.spec.get("overhead", {}).get(name, "0"))
     return allocated
 
 
@@ -83,32 +84,32 @@ async def apply(api: "DynamicClient", organization_id: UUID, *, cpu_millicores: 
 
     # Lowering admission does not evict running Pods; reject an overcommitted shrink.
     quota = ResourceQuota(quota_manifest, api=api)
-    desired_capacity = dict(quota.spec["hard"])
-    allocated = dict.fromkeys(desired_capacity, utils.quantity("0"))
+    desired_capacity = quota.spec["hard"]
+    allocated = dict.fromkeys(desired_capacity, Decimal(0))
 
     # Old revisions and injected sidecars must be bounded even before a quota exists.
     async for candidate in Pod.list(api=api, namespace=compute_namespace):
         usage = pod_capacity(candidate, desired_capacity.keys())
         for resource, capacity in usage.items():
             allocated[resource] += capacity
-    if any(allocated[resource] > utils.quantity(desired) for resource, desired in desired_capacity.items()):
+    if any(allocated[resource] > parse_quantity(desired) for resource, desired in desired_capacity.items()):
         msg = "Application capacity cannot shrink below admitted Kubernetes usage"
         raise ValueError(msg)
 
     # The controller's accounting also includes admission that raced the live-Pod listing.
+    observed = ResourceQuota(quota.name, namespace=compute_namespace, api=api)
     try:
-        await quota.refresh()
+        await observed.refresh()
     except NotFoundError:
         pass
     else:
-        used = quota.raw.get("status", {}).get("used", {})
+        used = observed.raw.get("status", {}).get("used", {})
         for resource, desired in desired_capacity.items():
-            if utils.quantity(used.get(resource, "0")) > utils.quantity(desired):
+            if parse_quantity(used.get(resource, "0")) > parse_quantity(desired):
                 msg = "Application capacity cannot shrink below admitted Kubernetes usage"
                 raise ValueError(msg)
 
     # Namespace quotas include bounded platform headroom in addition to purchased capacity.
-    quota = ResourceQuota(quota_manifest, api=api)
     await utils.apply(quota)
     boundary_policy = NetworkPolicy(network_policy, api=api)
     await utils.apply(boundary_policy)

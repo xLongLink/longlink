@@ -159,9 +159,6 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
             assert namespace == "rustfs"
             assert api is not None
 
-        async def refresh(self) -> None:
-            """Accept the Service refresh."""
-
         @staticmethod
         @asynccontextmanager
         async def portforward(port: int) -> AsyncGenerator[int, None]:

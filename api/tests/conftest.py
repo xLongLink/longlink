@@ -154,9 +154,6 @@ def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
         def __init__(self, name: str, *, namespace: str, api: DynamicClient) -> None:
             """Accept the database Service lookup."""
 
-        async def refresh(self) -> None:
-            """Accept the database Service refresh."""
-
         @staticmethod
         @asynccontextmanager
         async def portforward(_port: int, **_kwargs: object) -> AsyncGenerator[int]:

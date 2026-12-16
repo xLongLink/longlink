@@ -92,6 +92,7 @@ class Service(Manifest):
             The ephemeral local port.
 
         """
+        await self.refresh()
         pod, target = await self._target(port)
         connections: set[asyncio.Task[None]] = set()
 

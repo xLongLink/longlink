@@ -24,7 +24,11 @@ async def test_organization_apply_creates_namespace_boundary_resources(monkeypat
 
     def refresh(resource: organizations.ResourceQuota) -> None:
         """Supply the current quota usage reported by Kubernetes."""
-        resource.raw["status"] = {"used": {"limits.cpu": "250m", "limits.memory": "128Mi"}}
+        resource.raw = {
+            "metadata": resource.metadata,
+            "spec": {"hard": {"limits.cpu": "2"}},
+            "status": {"used": {"limits.cpu": "250m", "limits.memory": "128Mi"}},
+        }
 
     monkeypatch.setattr(organizations.ResourceQuota, "refresh", create_autospec(organizations.ResourceQuota.refresh, side_effect=refresh))
 
@@ -37,11 +41,12 @@ async def test_organization_apply_creates_namespace_boundary_resources(monkeypat
     )
 
     # Assert
-    assert [resource.kind for resource in applied] == ["Namespace", "ResourceQuota", "NetworkPolicy"]
+    assert [manifest.resource.kind for manifest in applied] == ["Namespace", "ResourceQuota", "NetworkPolicy"]
     assert applied[0].raw["metadata"] == {
         "name": "longlink-compute-00000000000040008000000000000001",
         "labels": {"pod-security.kubernetes.io/enforce": "restricted"},
     }
+    assert "status" not in applied[1].raw
     assert applied[1].raw["spec"]["hard"]["limits.cpu"] == "1650m"
     assert applied[1].raw["spec"]["hard"]["limits.memory"] == "1536870912"
     assert applied[1].raw["spec"]["hard"]["pods"] == "2"
@@ -58,9 +63,9 @@ async def test_organization_rejects_remainder_below_live_application_usage(monke
     # Arrange
     applied: list[str] = []
 
-    def apply(resource: organizations.Namespace) -> None:
+    def apply(manifest: organizations.Namespace) -> None:
         """Record boundary mutations."""
-        applied.append(resource.kind)
+        applied.append(manifest.resource.kind)
 
     def refresh(resource: organizations.ResourceQuota) -> None:
         """Expose existing app allocations."""
@@ -82,9 +87,9 @@ async def test_quota_rejects_older_revision_with_unbounded_sidecar(monkeypatch: 
     # Arrange
     applied: list[str] = []
 
-    def apply(resource: organizations.Namespace) -> None:
+    def apply(manifest: organizations.Namespace) -> None:
         """Record Kubernetes changes."""
-        applied.append(resource.kind)
+        applied.append(manifest.resource.kind)
 
     def pods(**_kwargs: object) -> AsyncIterable[organizations.Pod]:
         """Expose an existing Pod whose injected sidecar lacks limits.
@@ -141,9 +146,9 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(
     # Arrange
     applied: list[str] = []
 
-    def apply(resource: organizations.Namespace) -> None:
+    def apply(manifest: organizations.Namespace) -> None:
         """Record Kubernetes changes."""
-        applied.append(resource.kind)
+        applied.append(manifest.resource.kind)
 
     def pods(**_kwargs: object) -> AsyncIterable[organizations.Pod]:
         """Expose bounded old and new Knative revision Pods.
@@ -229,9 +234,9 @@ async def test_quota_counts_init_peak_and_overhead_only_for_live_pods(
             ],
         )
 
-    def apply(resource: organizations.Namespace) -> None:
+    def apply(manifest: organizations.Namespace) -> None:
         """Record namespace and quota writes."""
-        applied.append(resource.kind)
+        applied.append(manifest.resource.kind)
 
     def refresh(resource: organizations.ResourceQuota) -> None:
         """Report no additional quota-controller admissions."""

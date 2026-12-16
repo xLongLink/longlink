@@ -66,28 +66,6 @@ async def database_usage(organization: Organization, compute: ComputeRegistry) -
         raise HTTPException(status_code=503, detail="Database usage unavailable") from exc
 
 
-async def provisioned_database_storage(compute: ComputeRegistry, organization_id: UUID) -> int:
-    """Observe provisioned database capacity, leaving missing-cluster policy to admission.
-
-    Returns:
-        The database Cluster's provisioned persistent storage in bytes.
-
-    Raises:
-        HTTPException: With status 503 if infrastructure discovery fails other than for a missing Cluster.
-        NotFoundError: If the database Cluster does not exist.
-
-    """
-    # Bound provider observation without changing infrastructure.
-    try:
-        async with asyncio.timeout(15):
-            cluster = await client.api(compute.kubeconfig)
-            return await databases.provisioned_storage_bytes(cluster, organization_id)
-    except NotFoundError:
-        raise
-    except (TimeoutError, OSError, ApiException, aiohttp.ClientError) as exc:
-        raise HTTPException(status_code=503, detail="Database resources unavailable") from exc
-
-
 async def validate_capacity(organization: Organization, compute: ComputeRegistry, payload: OrganizationUsageUpdate) -> None:
     """Reject desired capacity that cannot retain provisioned disks or stored files.
 
@@ -96,11 +74,16 @@ async def validate_capacity(organization: Organization, compute: ComputeRegistry
 
     """
     try:
-        provisioned = await provisioned_database_storage(compute, organization.id)
+        async with asyncio.timeout(15):
+            cluster = await client.api(compute.kubeconfig)
+            provisioned = await databases.provisioned_storage_bytes(cluster, organization.id)
     except NotFoundError as exc:
         if organization.status != Status.failed or organization.provisioned_at is not None:
             raise HTTPException(status_code=503, detail="Database resources unavailable") from exc
         provisioned = 0
+    except (TimeoutError, OSError, ApiException, aiohttp.ClientError) as exc:
+        raise HTTPException(status_code=503, detail="Database resources unavailable") from exc
+
     if payload.database_storage_bytes < provisioned:
         raise HTTPException(status_code=409, detail="Database storage cannot be reduced below provisioned capacity")
 

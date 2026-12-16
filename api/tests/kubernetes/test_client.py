@@ -104,9 +104,6 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
         def __init__(self, name: str, *, namespace: str, api: DynamicClient) -> None:
             """Accept the database Service lookup."""
 
-        async def refresh(self) -> None:
-            """Accept the database Service refresh."""
-
         @staticmethod
         @asynccontextmanager
         async def portforward(_port: int, **_kwargs: object) -> AsyncGenerator[int]:
