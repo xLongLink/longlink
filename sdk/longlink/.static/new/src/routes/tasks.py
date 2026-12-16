@@ -94,9 +94,7 @@ async def attachment_file(
 
     # Open before streaming so the SDK can return 404 for missing stored files.
     path = f"tasks/{task.id}/attachment"
-    response.headers["content-type"] = (
-        mimetypes.guess_type(task.attachment)[0] or "application/octet-stream"
-    )
+    response.headers["content-type"] = mimetypes.guess_type(task.attachment)[0] or "application/octet-stream"
     stack = AsyncExitStack()
     try:
         yield await stack.enter_async_context(ctx.storage.open(path))
