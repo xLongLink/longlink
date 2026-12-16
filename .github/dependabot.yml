@@ -1,7 +1,9 @@
 version: 2
 updates:
     - package-ecosystem: 'github-actions'
-      directory: '/'
+      directories:
+          - '/'
+          - '/sdk/longlink/.static/ci/github/.github/workflows'
       schedule:
           interval: 'weekly'
       cooldown:
@@ -151,6 +153,7 @@ updates:
 
     - package-ecosystem: 'docker'
       directories:
+          - '/dev'
           - '/k8s/chart'
           - '/k8s/chart/tests'
       schedule:
@@ -158,6 +161,7 @@ updates:
       cooldown:
           default-days: 3
       allow:
+          - dependency-name: 'rancher/k3s'
           - dependency-name: 'nginx'
           - dependency-name: 'rustfs/rustfs'
           - dependency-name: 'e2e-test-images/agnhost'

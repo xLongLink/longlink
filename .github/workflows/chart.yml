@@ -48,7 +48,7 @@ jobs:
               env:
                   TMPDIR: ${{ runner.temp }}
                   GH_TOKEN: ${{ github.token }}
-              run: uv run .github/scripts/chart.py --component '${{ matrix.component }}'
+              run: uv run --project api --locked .github/scripts/chart.py --component '${{ matrix.component }}'
 
             - name: Open update pull request
               if: github.event_name == 'schedule' || inputs.publish

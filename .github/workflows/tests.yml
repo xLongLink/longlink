@@ -58,6 +58,7 @@ jobs:
                   filters: |
                       compute:
                           - 'k8s/**'
+                          - 'dev/cluster.yaml'
                           - '.github/scripts/**'
                           - '.github/workflows/chart.yml'
 
