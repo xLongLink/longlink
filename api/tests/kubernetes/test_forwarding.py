@@ -52,18 +52,17 @@ async def test_private_tunnel_routes_to_ready_pod_and_closes_active_peers() -> N
         return socket
 
     app = web.Application()
+    document = {
+        "metadata": {"name": "database-rw", "namespace": "tenant"},
+        "spec": {"selector": {"role": "primary"}, "ports": [{"port": 5432, "targetPort": "postgres"}]},
+    }
+    app.router.add_get(f"{namespace}/services/database-rw", AsyncMock(return_value=web.json_response(document)))
     app.router.add_get(f"{namespace}/pods", AsyncMock(side_effect=pods))
     app.router.add_get(f"{namespace}/pods/primary/portforward", forward)
     async with asyncio.timeout(5), TestServer(app) as server:
         configuration = Configuration(host=str(server.make_url("")).rstrip("/"), api_key={"BearerToken": f"Bearer {token}"})
         async with ApiClient(configuration) as api:
-            service = Service(
-                {
-                    "metadata": {"name": "database-rw", "namespace": "tenant"},
-                    "spec": {"selector": {"role": "primary"}, "ports": [{"port": 5432, "targetPort": "postgres"}]},
-                },
-                api=DynamicClient(api),
-            )
+            service = Service("database-rw", namespace="tenant", api=DynamicClient(api))
 
             # Act
             async with service.portforward(5432) as port:

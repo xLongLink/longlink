@@ -231,7 +231,7 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
             assert isinstance(spec, dict)
             pod_templates.append(spec["template"])
             assert spec["template"]["spec"]["containers"][0]["envFrom"] == [{"secretRef": {"name": f"revision-{revision_id}"}}]
-        if resource.kind in {"Job", "Service"}:
+        if resource.raw.get("kind") in {"Job", "Service"}:
             resources = resource.raw["spec"]["template"]["spec"]["containers"][0]["resources"]
             assert resources["limits"]["cpu"] == f"{cpu_millicores}m"
             assert resources["requests"]["cpu"] == "100m"
@@ -419,6 +419,13 @@ async def test_solution_logs_returns_pod_output(
     # Arrange
     phase, component, line = pod_output
     client = kubernetes_client()
+    if component == "solution":
+        listed_pods.append(
+            solutions.Pod(
+                {"metadata": {"labels": {"longlink.io/component": "migration"}, "name": "previous"}, "status": {"phase": "Failed"}},
+                api=client,
+            ),
+        )
     pod = solutions.Pod(
         {"metadata": {"labels": {"longlink.io/component": component}, "name": "migration-123"}, "status": {"phase": phase}},
         api=client,
@@ -521,12 +528,12 @@ async def test_solution_delete_removes_resources_before_waiting_for_pods(monkeyp
         if resource_type is solutions.KnativeServiceResource:
             assert selectors == {"field_selector": "metadata.name=solution-00000000-0000-4000-8000-000000000001"}
 
-        resource = resource_type({"metadata": {"name": "retained"}}, api=api)
-        return async_items([] if resource.kind in deleted else [resource])
+        manifest = resource_type({"metadata": {"name": "retained"}}, api=api)
+        return async_items([] if manifest.resource.kind in deleted else [manifest])
 
-    def delete(resource: solutions.Manifest) -> None:
+    def delete(manifest: solutions.Manifest) -> None:
         """Record the resource cleanup request."""
-        deleted.append(resource.kind)
+        deleted.append(manifest.resource.kind)
 
     def list_pods(*, api: solutions.DynamicClient, **_kwargs: object) -> AsyncIterable[solutions.Pod]:
         """Yield a running Pod followed by a terminal Pod.
@@ -611,9 +618,9 @@ async def test_solution_delete_does_not_repeat_deletions_for_terminating_resourc
         """
         return async_items([resource_type({"metadata": {"name": "terminating", "deletionTimestamp": "2026-08-24T00:00:00Z"}}, api=api)])
 
-    def delete(resource: solutions.Manifest) -> None:
+    def delete(manifest: solutions.Manifest) -> None:
         """Record an invalid duplicate deletion request."""
-        deleted.append(resource.kind)
+        deleted.append(manifest.resource.kind)
 
     class Clock:
         """Replace only the deletion module's clock without mutating asyncio."""

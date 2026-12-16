@@ -3,7 +3,7 @@ import httpx2
 from uuid import UUID
 from typing import TYPE_CHECKING
 from src.utils import s3, rustfs
-from contextlib import asynccontextmanager
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from collections.abc import Sequence, AsyncGenerator
 from src.kubernetes.resources import Secret
 from src.kubernetes.forwarding import Service
@@ -24,19 +24,15 @@ class Storage:
         self._credentials = credentials
         self._cluster = cluster
 
-    @asynccontextmanager
-    async def _tunnel(self) -> AsyncGenerator[int, None]:
-        """Own the private RustFS administration tunnel for one storage workflow.
+    def _tunnel(self) -> AbstractAsyncContextManager[int]:
+        """Forward RustFS administration directly, bypassing the public storage proxy.
 
-        Yields:
-            The locally allocated port forwarding to RustFS administration.
+        Returns:
+            A tunnel providing a local port for RustFS administration.
 
         """
-        # Forward the cluster service directly so administrator requests never traverse the public storage proxy.
         service = Service("rustfs-svc", namespace="rustfs", api=self._cluster)
-        await service.refresh()
-        async with service.portforward(9000) as port:
-            yield port
+        return service.portforward(9000)
 
     @asynccontextmanager
     async def _admin(self) -> AsyncGenerator[rustfs.RustFS, None]:

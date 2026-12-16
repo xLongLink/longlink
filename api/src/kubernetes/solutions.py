@@ -5,17 +5,17 @@ from uuid import UUID
 from src.utils import templates
 from contextlib import aclosing
 from src.kubernetes import utils, namespace
-from collections.abc import AsyncIterator
+from collections.abc import Collection, AsyncIterator
 from importlib.resources import files
 from kubernetes.aio.dynamic import DynamicClient
-from src.kubernetes.resources import Job, Pod, Secret, Manifest, Namespace, KnativeServiceResource
+from src.kubernetes.resources import TERMINAL_POD_PHASES, Job, Pod, Secret, Manifest, Namespace, KnativeServiceResource
 from src.database.models.solutions import Revision
 from kubernetes.aio.client.exceptions import ApiException
 from kubernetes.aio.dynamic.exceptions import NotFoundError
 
 SOLUTION_ID_LABEL = "longlink.io/solution-id"
 SOLUTION_CPU_REQUEST_MILLICORES = 100
-TERMINAL_POD_PHASES = frozenset({"Succeeded", "Failed"})
+TERMINAL_JOB_CONDITIONS = frozenset({"Complete", "Failed"})
 
 
 async def _active_pod(api: DynamicClient, namespace: str, selector: str) -> Pod | None:
@@ -65,7 +65,21 @@ async def _delete_resources(resources: AsyncIterator[Manifest]) -> bool:
     return remaining
 
 
-async def _wait_for_job_condition(job: Job, wanted: set[str]) -> set[str]:
+def _true_job_conditions(job: Job) -> set[str]:
+    """Return the condition types explicitly acknowledged by the Job controller.
+
+    Returns:
+        The names of conditions with status True.
+
+    """
+    return {
+        condition["type"]
+        for condition in job.raw.get("status", {}).get("conditions", [])
+        if condition.get("status") == "True" and isinstance(condition.get("type"), str)
+    }
+
+
+async def _wait_for_job_condition(job: Job, wanted: Collection[str]) -> set[str]:
     """Poll one Job until Kubernetes reports a wanted condition as true.
 
     Returns:
@@ -90,13 +104,8 @@ async def _wait_for_job_condition(job: Job, wanted: set[str]) -> set[str]:
             await asyncio.sleep(5)
             continue
 
-        # Treat only explicit true conditions as terminal acknowledgement.
-        conditions = {
-            condition["type"]
-            for condition in job.raw.get("status", {}).get("conditions", [])
-            if condition.get("status") == "True" and isinstance(condition.get("type"), str)
-        }
-        if conditions & wanted:
+        conditions = _true_job_conditions(job)
+        if not conditions.isdisjoint(wanted):
             return conditions
         await asyncio.sleep(5)
 
@@ -109,10 +118,7 @@ async def _stop_migrations(api: DynamicClient, namespace: str, solution_id: UUID
             continue
 
         # Completed Jobs cannot still mutate the database.
-        if any(
-            condition.get("type") in {"Complete", "Failed"} and condition.get("status") == "True"
-            for condition in job.raw.get("status", {}).get("conditions", [])
-        ):
+        if _true_job_conditions(job) & TERMINAL_JOB_CONDITIONS:
             continue
 
         # Controller acknowledgement precedes checking for remaining migration Pods.
@@ -236,7 +242,7 @@ async def apply(
     if migrate:
         migration_job = Job(migration, api=api)
         await utils.apply(migration_job)
-        conditions = await _wait_for_job_condition(migration_job, {"Complete", "Failed"})
+        conditions = await _wait_for_job_condition(migration_job, TERMINAL_JOB_CONDITIONS)
 
         # Treat the Kubernetes terminal condition as the authoritative Job outcome.
         if "Failed" in conditions:
@@ -284,53 +290,34 @@ async def logs(api: DynamicClient, organization_id: UUID, solution_id: UUID) -> 
         RuntimeError: If no suitable Pod is available or Kubernetes log retrieval times out.
 
     """
+    compute_namespace = namespace.compute(organization_id)
+    migration_pod: Pod | None = None
     try:
-        pod = await _log_pod(api, organization_id, solution_id)
-        return await _pod_logs(pod)
+        async for pod in Pod.list(api=api, namespace=compute_namespace, label_selector=f"{SOLUTION_ID_LABEL}={solution_id}"):
+            if pod.metadata.get("labels", {}).get("longlink.io/component") == "migration":
+                migration_pod = pod
+            elif pod.raw.get("status", {}).get("phase") not in TERMINAL_POD_PHASES:
+                return await pod.logs(container="solution", tail_lines=200)
 
-    # Cluster lookup failures share the same public logs-unavailable contract.
+        if migration_pod is not None:
+            return await _migration_logs(migration_pod)
     except (TimeoutError, ApiException, aiohttp.ClientError) as exc:
         msg = "Solution logs unavailable"
         raise RuntimeError(msg) from exc
 
-
-async def _log_pod(api: DynamicClient, organization_id: UUID, solution_id: UUID) -> Pod:
-    """Select a live application Pod before falling back to migration diagnostics.
-
-    Returns:
-        The first live application Pod, or the last migration Pod if no application is live.
-
-    Raises:
-        RuntimeError: If no suitable Pod is available.
-
-    """
-    compute_namespace = namespace.compute(organization_id)
-    migration_pod: Pod | None = None
-    async for pod in Pod.list(api=api, namespace=compute_namespace, label_selector=f"{SOLUTION_ID_LABEL}={solution_id}"):
-        phase = pod.raw.get("status", {}).get("phase")
-        component = pod.metadata.get("labels", {}).get("longlink.io/component")
-        if component != "migration" and phase not in TERMINAL_POD_PHASES:
-            return pod
-        if component == "migration":
-            migration_pod = pod
-    if migration_pod is None:
-        msg = "Solution logs unavailable"
-        raise RuntimeError(msg)
-    return migration_pod
+    msg = "Solution logs unavailable"
+    raise RuntimeError(msg)
 
 
-async def _pod_logs(pod: Pod) -> list[str]:
-    """Read bounded application logs or explain the selected migration's status.
+async def _migration_logs(pod: Pod) -> list[str]:
+    """Explain the migration outcome when no application Pod is available.
 
     Returns:
-        Recent application output, failed migration output, or migration status.
+        The migration status or the failed migration's recent output.
 
     """
-    if pod.metadata.get("labels", {}).get("longlink.io/component") != "migration":
-        return await pod.logs(container="solution", tail_lines=200)
     phase = pod.raw.get("status", {}).get("phase")
-    name = pod.metadata["name"]
     if phase == "Failed":
         output = await pod.logs(tail_lines=200)
-        return [f"Migration Pod {name} failed:", *output]
-    return [f"Migration Pod {name} is {phase or 'unknown'}; Solution Pod unavailable"]
+        return [f"Migration Pod {pod.name} failed:", *output]
+    return [f"Migration Pod {pod.name} is {phase or 'unknown'}; Solution Pod unavailable"]

@@ -9,7 +9,8 @@ from src.kubernetes import tls, utils, namespace
 from collections.abc import AsyncGenerator
 from sqlalchemy.engine import URL
 from importlib.resources import files
-from src.kubernetes.resources import Pod, Secret, Namespace, NetworkPolicy, ResourceQuota, ClusterResource
+from src.kubernetes.resources import TERMINAL_POD_PHASES, Pod, Secret, Namespace, NetworkPolicy, ResourceQuota, ClusterResource
+from kubernetes.utils.quantity import parse_quantity
 from src.kubernetes.forwarding import Service
 from kubernetes.aio.dynamic.exceptions import NotFoundError
 from src.database.models.organizations import Organization
@@ -44,7 +45,7 @@ async def idle(api: "DynamicClient", organization: Organization) -> bool:
     # A live compute Pod can open SQL after this check, even without an API request.
     async for pod in Pod.list(api=api, namespace=namespace.compute(organization.id)):
         phase = pod.raw.get("status", {}).get("phase")
-        if not isinstance(phase, str) or phase not in {"Succeeded", "Failed"}:
+        if not isinstance(phase, str) or phase not in TERMINAL_POD_PHASES:
             return False
 
     # Include idle connections: they can resume work without a new activity admission.
@@ -56,6 +57,16 @@ async def idle(api: "DynamicClient", organization: Organization) -> bool:
             ),
         )
         return not result.scalar_one()
+
+
+async def _patch_annotations(cluster: ClusterResource, annotations: dict[str, str]) -> None:
+    """Replace annotations only if the observed Cluster version is still current."""
+    await cluster.patch(
+        [
+            {"op": "test", "path": "/metadata/resourceVersion", "value": cluster.metadata["resourceVersion"]},
+            {"op": "add", "path": "/metadata/annotations", "value": annotations},
+        ],
+    )
 
 
 async def hibernate(api: "DynamicClient", organization_id: UUID) -> bool:
@@ -72,17 +83,7 @@ async def hibernate(api: "DynamicClient", organization_id: UUID) -> bool:
     if annotations.get(HIBERNATION_ANNOTATION) == "on":
         return annotations.get(HIBERNATION_OWNER) == "managed"
 
-    # Optimistic concurrency prevents overwriting an external annotation change.
-    await cluster.patch(
-        [
-            {"op": "test", "path": "/metadata/resourceVersion", "value": cluster.metadata["resourceVersion"]},
-            {
-                "op": "add",
-                "path": "/metadata/annotations",
-                "value": {**annotations, HIBERNATION_ANNOTATION: "on", HIBERNATION_OWNER: "managed"},
-            },
-        ],
-    )
+    await _patch_annotations(cluster, {**annotations, HIBERNATION_ANNOTATION: "on", HIBERNATION_OWNER: "managed"})
     return True
 
 
@@ -103,14 +104,8 @@ async def wake(api: "DynamicClient", organization_id: UUID) -> None:
             raise RuntimeError(msg)
         return
 
-    # Compare resourceVersion before removing only the managed sleep annotations.
     retained = {key: value for key, value in annotations.items() if key not in {HIBERNATION_ANNOTATION, HIBERNATION_OWNER}}
-    await cluster.patch(
-        [
-            {"op": "test", "path": "/metadata/resourceVersion", "value": cluster.metadata["resourceVersion"]},
-            {"op": "add", "path": "/metadata/annotations", "value": retained},
-        ],
-    )
+    await _patch_annotations(cluster, retained)
 
 
 def _allocation(storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> tuple[dict[str, str], dict[str, dict[str, str]]]:
@@ -119,7 +114,14 @@ def _allocation(storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> tupl
     Returns:
         The namespace quota and instance resource requests and limits.
 
+    Raises:
+        ValueError: If any capacity is nonpositive.
+
     """
+    if min(storage_bytes, cpu_millicores, ram_bytes) <= 0:
+        msg = "Database storage, CPU and RAM capacity must be positive"
+        raise ValueError(msg)
+
     # Admit replacement work while keeping the instance's memory request bounded.
     quota = {
         "requests.storage": str(storage_bytes * 2),
@@ -146,13 +148,8 @@ async def apply(
         ValueError: If any capacity is nonpositive or the requested persistent storage would shrink.
 
     """
-    # Render the isolated database boundary before accessing Kubernetes.
     storage_bytes = organization.database_storage_bytes
-    cpu_millicores = organization.database_cpu_millicores
-    ram_bytes = organization.database_ram_bytes
-    if min(storage_bytes, cpu_millicores, ram_bytes) <= 0:
-        msg = "Database storage, CPU and RAM capacity must be positive"
-        raise ValueError(msg)
+    quota, resources = _allocation(storage_bytes, organization.database_cpu_millicores, organization.database_ram_bytes)
     database_namespace = namespace.database(organization.id)
     existing = ClusterResource("database", namespace=database_namespace, api=api)
     try:
@@ -160,7 +157,7 @@ async def apply(
     except NotFoundError:
         pass
     else:
-        if utils.quantity(existing.spec["storage"]["size"]) > storage_bytes:
+        if parse_quantity(existing.spec["storage"]["size"]) > storage_bytes:
             msg = "Database persistent storage cannot be reduced"
             raise ValueError(msg)
 
@@ -168,7 +165,6 @@ async def apply(
         return
 
     # Only a missing cluster permits bootstrap credentials and initial database manifests.
-    quota, resources = _allocation(storage_bytes, cpu_millicores, ram_bytes)
     boundary, limits, policy, cluster_document = templates.readyml_list(
         files("src").joinpath(".static", "kubernetes", "database.yml"),
         namespace=database_namespace,
@@ -206,18 +202,15 @@ async def resize(api: "DynamicClient", organization_id: UUID, *, storage_bytes: 
 
     """
     # Reject unsafe PVC shrink before mutating any quota or database configuration.
-    if min(storage_bytes, cpu_millicores, ram_bytes) <= 0:
-        msg = "Database storage, CPU and RAM capacity must be positive"
-        raise ValueError(msg)
+    capacity, resources = _allocation(storage_bytes, cpu_millicores, ram_bytes)
     database_namespace = namespace.database(organization_id)
     cluster = ClusterResource("database", namespace=database_namespace, api=api)
     await cluster.refresh()
-    if utils.quantity(cluster.spec["storage"]["size"]) > storage_bytes:
+    if parse_quantity(cluster.spec["storage"]["size"]) > storage_bytes:
         msg = "Database persistent storage cannot be reduced"
         raise ValueError(msg)
 
     # Admit replacement Pods and PVC expansion before updating the live CNPG cluster.
-    capacity, resources = _allocation(storage_bytes, cpu_millicores, ram_bytes)
     quota = ResourceQuota("longlink-database", namespace=database_namespace, api=api)
     await quota.patch({"spec": {"hard": capacity}})
     await cluster.patch({"spec": {"storage": {"size": str(storage_bytes)}, "resources": resources}})
@@ -233,7 +226,7 @@ async def provisioned_storage_bytes(api: "DynamicClient", organization_id: UUID)
     # Preserve historic binary allocations exactly when validating decimal-byte requests.
     cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
     await cluster.refresh()
-    return int(utils.quantity(cluster.spec["storage"]["size"]))
+    return int(parse_quantity(cluster.spec["storage"]["size"]))
 
 
 async def wait_ready(api: "DynamicClient", organization_id: UUID) -> None:
@@ -289,7 +282,7 @@ async def wait_ready(api: "DynamicClient", organization_id: UUID) -> None:
                         break
                     actual_resources = postgres_container.get("resources", {})
                     if any(
-                        utils.quantity(actual_resources.get(section, {}).get(resource, "0")) != utils.quantity(capacity)
+                        parse_quantity(actual_resources.get(section, {}).get(resource, "0")) != parse_quantity(capacity)
                         for section, allocations in desired_resources.items()
                         for resource, capacity in allocations.items()
                     ):
@@ -317,7 +310,6 @@ async def connection(
     """
     # Resolve the current primary before opening the private database tunnel.
     service = Service("database-rw", namespace=namespace.database(organization.id), api=api)
-    await service.refresh()
     async with service.portforward(5432) as port:
         # Preserve the cluster DNS hostname for certificate verification even through a local tunnel.
         if ca_certificate is None:
