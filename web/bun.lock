@@ -18,7 +18,7 @@
         "class-variance-authority": "^0.7.1",
         "cn": "^0.5.2",
         "es-module-shims": "^2.8.4",
-        "es-toolkit": "^1.53.2",
+        "es-toolkit": "^1.54.0",
         "ky": "^2.2.0",
         "lucide-react": "^1.73.0",
         "maplibre-gl": "^6",
@@ -721,7 +721,7 @@
 
     "es-module-shims": ["es-module-shims@2.8.4", "", {}, "sha512-ea5srn5L89PWVad6Qle6r2kg+HvvLiL/GHqgNx06eFrkERHkrTFWaqo1w8Sd+XI3Xr0iAG5x3ZQ7mQ/hnQzNpA=="],
 
-    "es-toolkit": ["es-toolkit@1.53.2", "", {}, "sha512-iUqZ+NlwH4jUgRmXZUxFBsV/9762TQEa1O4IXLFBmDEjVHScBytKuseX23I0+v9ShZ5MYxEx6WKNzm6IPnex8g=="],
+    "es-toolkit": ["es-toolkit@1.54.0", "", {}, "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ=="],
 
     "escalade": ["escalade@3.2.0", "", {}, "sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA=="],
 
