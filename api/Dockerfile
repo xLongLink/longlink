@@ -1,4 +1,4 @@
-FROM ghcr.io/voidzero-dev/vite-plus:1.10.0@sha256:957b6ca9cd859e902b1f7ad41fc280dfeb9b7756f7c994fc7e75474cfa7c69bc AS web-builder
+FROM ghcr.io/voidzero-dev/vite-plus:1.11.0@sha256:de9062a69cb8f919a906a0aa0d8644add6f245f492308ac3875c74f7446c979f AS web-builder
 
 WORKDIR /repo/web
 COPY --chown=vp:vp web/package.json web/bun.lock ./
