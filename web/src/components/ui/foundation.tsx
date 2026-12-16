@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Pyramid } from '@/platform/components/pyramid';
 import { industries, sharedUseCases } from '@/lib/industries';
 
 const industryNames = [...new Set(industries.flatMap((industry) => industry.name.split(' & ')))];
@@ -125,19 +126,29 @@ export function Foundation() {
                     Automatic motion pauses while this section has keyboard focus.
                 </p>
                 <MovingRow items={industryNames} label="Industries" />
-                <div className="mx-auto flex max-w-[1000px] flex-col items-center gap-5 px-6 py-10 text-center">
-                    <h2
-                        id="foundation-heading"
-                        className="text-center font-sans text-3xl leading-(--text-3xl--line-height) font-semibold tracking-tight text-balance text-foreground sm:text-5xl"
-                    >
-                        One foundation.
-                        <br />
-                        Every way you work.
-                    </h2>
-                    <p className="max-w-xl text-lg leading-(--text-lg--line-height) font-semibold text-pretty text-muted-foreground">
-                        Start with one process. Build the next. LongLink gives your team a foundation for dedicated
-                        business software, across industries and wherever your work takes you.
-                    </p>
+                <div
+                    id="your-company"
+                    className="mx-auto grid w-full max-w-7xl scroll-mt-16 items-center gap-10 px-6 py-4 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-10"
+                >
+                    <div className="text-center lg:text-left">
+                        <h2
+                            id="foundation-heading"
+                            className="font-handwritten text-5xl leading-none font-bold sm:text-6xl lg:text-[clamp(4rem,6vw,5.25rem)]"
+                        >
+                            Software,
+                            <br />
+                            layer by layer.
+                        </h2>
+                        <p className="mx-auto mt-4 max-w-[36ch] text-lg leading-snug text-balance text-white/70 sm:text-xl lg:mx-0 lg:mt-6 xl:text-2xl">
+                            From general functionality to industry requirements and local regulations. The final layer
+                            is{' '}
+                            <span className="font-handwritten text-[1.3em] leading-none font-bold text-[#ffb020]">
+                                yours
+                            </span>{' '}
+                            to define.
+                        </p>
+                    </div>
+                    <Pyramid />
                 </div>
                 <MovingRow items={useCases} label="Use cases" reverse />
             </div>
