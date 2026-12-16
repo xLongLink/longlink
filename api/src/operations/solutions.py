@@ -20,15 +20,15 @@ from src.database.models.solutions import Revision, Solution
 from src.database.models.organizations import Organization
 
 if TYPE_CHECKING:
-    from kr8s.asyncio import Api
     from sqlalchemy.engine import CursorResult
+    from kubernetes.aio.dynamic import DynamicClient
 
 
 async def _runtime_credentials(
     solution: Solution,
     organization: Organization,
     compute: ComputeRegistry,
-    cluster: "Api",
+    cluster: "DynamicClient",
     database_certificate: str,
 ) -> dict[str, str]:
     """Reuse durable credentials and provision only missing Solution accounts.

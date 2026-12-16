@@ -256,19 +256,24 @@ async def test_delete_namespace_waits_for_termination(monkeypatch: pytest.Monkey
     """Delete an Organization Namespace once and wait until it is absent."""
     # Arrange
     deleted: list[str] = []
-    waits: list[str] = []
+    observations = iter([True, False])
 
     def delete(resource: kubernetes_utils.Namespace) -> None:
         """Record the Namespace receiving the deletion request."""
         deleted.append(resource.name)
 
-    def wait(resource: kubernetes_utils.Namespace, condition: str) -> None:
-        """Record the terminal deletion wait."""
+    def exists(resource: kubernetes_utils.Namespace) -> bool:
+        """Observe termination before the namespace disappears.
+
+        Returns:
+            The next namespace observation.
+
+        """
         assert resource.name == "longlink-compute-00000000000040008000000000000001"
-        waits.append(condition)
+        return next(observations)
 
     monkeypatch.setattr(kubernetes_utils.Namespace, "delete", create_autospec(kubernetes_utils.Namespace.delete, side_effect=delete))
-    monkeypatch.setattr(kubernetes_utils.Namespace, "wait", create_autospec(kubernetes_utils.Namespace.wait, side_effect=wait))
+    monkeypatch.setattr(kubernetes_utils.Namespace, "exists", create_autospec(kubernetes_utils.Namespace.exists, side_effect=exists))
 
     # Act
     client = kubernetes_client()
@@ -276,4 +281,4 @@ async def test_delete_namespace_waits_for_termination(monkeypatch: pytest.Monkey
 
     # Assert
     assert deleted == ["longlink-compute-00000000000040008000000000000001"]
-    assert waits == ["delete"]
+    assert list(observations) == []

@@ -3,10 +3,10 @@ import httpx2
 import asyncio
 from http import HTTPStatus
 from typing import TYPE_CHECKING
-from kr8s.asyncio.objects import ConfigMap, Deployment
+from src.kubernetes.resources import ConfigMap, Deployment
 
 if TYPE_CHECKING:
-    from kr8s.asyncio import Api
+    from kubernetes.aio.dynamic import DynamicClient
 
 
 def _deployment_is_ready(deployment: Deployment) -> bool:
@@ -33,7 +33,7 @@ def _deployment_is_ready(deployment: Deployment) -> bool:
     )
 
 
-async def verify(api: "Api", gateway_url: str, gateway_certificate: str | None = None) -> None:
+async def verify(api: "DynamicClient", gateway_url: str, gateway_certificate: str | None = None) -> None:
     """Inspect package compatibility and readiness without changing infrastructure.
 
     Raises:

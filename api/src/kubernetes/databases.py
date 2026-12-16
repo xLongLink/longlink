@@ -1,8 +1,7 @@
 import json
 import asyncio
-from kr8s import NotFoundError
 from uuid import UUID
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 from src.utils import postgres, templates
 from contextlib import asynccontextmanager
 from sqlalchemy import text
@@ -10,18 +9,19 @@ from src.kubernetes import tls, utils, namespace
 from collections.abc import AsyncGenerator
 from sqlalchemy.engine import URL
 from importlib.resources import files
-from kr8s.asyncio.objects import Pod, Secret, Service, ResourceQuota, new_class, object_from_spec
+from src.kubernetes.resources import Pod, Secret, Namespace, NetworkPolicy, ResourceQuota, ClusterResource
+from src.kubernetes.forwarding import Service
+from kubernetes.aio.dynamic.exceptions import NotFoundError
 from src.database.models.organizations import Organization
 
 if TYPE_CHECKING:
-    from kr8s.asyncio import Api
+    from kubernetes.aio.dynamic import DynamicClient
 
-ClusterResource = new_class("Cluster", "postgresql.cnpg.io/v1", asyncio=True, plural="clusters")
 HIBERNATION_ANNOTATION = "cnpg.io/hibernation"
 HIBERNATION_OWNER = "longlink.io/hibernation"
 
 
-async def hibernated(api: "Api", organization_id: UUID) -> bool:
+async def hibernated(api: "DynamicClient", organization_id: UUID) -> bool:
     """Observe provider sleep intent without waking or adopting manually stopped databases.
 
     Returns:
@@ -34,7 +34,7 @@ async def hibernated(api: "Api", organization_id: UUID) -> bool:
     return cluster.metadata.get("annotations", {}).get(HIBERNATION_ANNOTATION) == "on"
 
 
-async def idle(api: "Api", organization: Organization) -> bool:
+async def idle(api: "DynamicClient", organization: Organization) -> bool:
     """Exclude direct runtime clients and autonomous compute before shutdown.
 
     Returns:
@@ -42,8 +42,7 @@ async def idle(api: "Api", organization: Organization) -> bool:
 
     """
     # A live compute Pod can open SQL after this check, even without an API request.
-    async for candidate in Pod.list(api=api, namespace=namespace.compute(organization.id)):
-        pod = cast("Pod", candidate)
+    async for pod in Pod.list(api=api, namespace=namespace.compute(organization.id)):
         phase = pod.raw.get("status", {}).get("phase")
         if not isinstance(phase, str) or phase not in {"Succeeded", "Failed"}:
             return False
@@ -59,7 +58,7 @@ async def idle(api: "Api", organization: Organization) -> bool:
         return not result.scalar_one()
 
 
-async def hibernate(api: "Api", organization_id: UUID) -> bool:
+async def hibernate(api: "DynamicClient", organization_id: UUID) -> bool:
     """Stop CNPG instances without changing the Cluster spec or retained PVCs.
 
     Returns:
@@ -83,12 +82,11 @@ async def hibernate(api: "Api", organization_id: UUID) -> bool:
                 "value": {**annotations, HIBERNATION_ANNOTATION: "on", HIBERNATION_OWNER: "managed"},
             },
         ],
-        type="json",
     )
     return True
 
 
-async def wake(api: "Api", organization_id: UUID) -> None:
+async def wake(api: "DynamicClient", organization_id: UUID) -> None:
     """Remove only LongLink-owned hibernation, preserving manually stopped clusters.
 
     Raises:
@@ -112,7 +110,6 @@ async def wake(api: "Api", organization_id: UUID) -> None:
             {"op": "test", "path": "/metadata/resourceVersion", "value": cluster.metadata["resourceVersion"]},
             {"op": "add", "path": "/metadata/annotations", "value": retained},
         ],
-        type="json",
     )
 
 
@@ -139,7 +136,7 @@ def _allocation(storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> tupl
 
 
 async def apply(
-    api: "Api",
+    api: "DynamicClient",
     organization: Organization,
     storage_class: str,
 ) -> None:
@@ -172,7 +169,7 @@ async def apply(
 
     # Only a missing cluster permits bootstrap credentials and initial database manifests.
     quota, resources = _allocation(storage_bytes, cpu_millicores, ram_bytes)
-    documents = templates.readyml_list(
+    boundary, limits, policy, cluster_document = templates.readyml_list(
         files("src").joinpath(".static", "kubernetes", "database.yml"),
         namespace=database_namespace,
         compute_namespace=namespace.compute(organization.id),
@@ -183,11 +180,7 @@ async def apply(
     )
 
     # Establish independent database quota and ingress before CNPG creates any Pods.
-    cluster_document = next(document for document in documents if document.get("kind") == "Cluster")
-    for document in documents:
-        if document is cluster_document:
-            continue
-        resource = object_from_spec(document, api=api)
+    for resource in (Namespace(boundary, api=api), ResourceQuota(limits, api=api), NetworkPolicy(policy, api=api)):
         await utils.apply(resource)
 
     # Keep the database superuser credential in its dedicated namespace.
@@ -205,7 +198,7 @@ async def apply(
     await utils.apply(cluster)
 
 
-async def resize(api: "Api", organization_id: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:
+async def resize(api: "DynamicClient", organization_id: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:
     """Reconcile running database resources without shrinking persistent storage.
 
     Raises:
@@ -230,7 +223,7 @@ async def resize(api: "Api", organization_id: UUID, *, storage_bytes: int, cpu_m
     await cluster.patch({"spec": {"storage": {"size": str(storage_bytes)}, "resources": resources}})
 
 
-async def provisioned_storage_bytes(api: "Api", organization_id: UUID) -> int:
+async def provisioned_storage_bytes(api: "DynamicClient", organization_id: UUID) -> int:
     """Read the current persistent allocation before accepting a capacity update.
 
     Returns:
@@ -243,7 +236,7 @@ async def provisioned_storage_bytes(api: "Api", organization_id: UUID) -> int:
     return int(utils.quantity(cluster.spec["storage"]["size"]))
 
 
-async def wait_ready(api: "Api", organization_id: UUID) -> None:
+async def wait_ready(api: "DynamicClient", organization_id: UUID) -> None:
     """Wait for cluster readiness and the expected ready, nonterminating database Pods."""
     # Observe readiness without changing externally managed hibernation.
     database_namespace = namespace.database(organization_id)
@@ -267,13 +260,11 @@ async def wait_ready(api: "Api", organization_id: UUID) -> None:
 
             # Controller conditions must be confirmed by ready instance Pods.
             ready_pods = 0
-            async for candidate in Pod.list(
+            async for pod in Pod.list(
                 api=api,
                 namespace=database_namespace,
-                label_selector={"cnpg.io/cluster": "database", "cnpg.io/podRole": "instance"},
+                label_selector="cnpg.io/cluster=database,cnpg.io/podRole=instance",
             ):
-                pod = cast("Pod", candidate)
-
                 # Require a live, non-terminating instance Pod.
                 pod_status = pod.raw.get("status", {})
                 if (
@@ -312,17 +303,22 @@ async def wait_ready(api: "Api", organization_id: UUID) -> None:
 
 
 @asynccontextmanager
-async def connection(organization: Organization, api: "Api", *, ca_certificate: str | None = None) -> AsyncGenerator[postgres.Postgres]:
+async def connection(
+    organization: Organization,
+    api: "DynamicClient",
+    *,
+    ca_certificate: str | None = None,
+) -> AsyncGenerator[postgres.Postgres]:
     """Own a private PostgreSQL tunnel using the caller's CA snapshot or a fresh cluster lookup.
 
     Yields:
         A PostgreSQL adapter bound to the verified private tunnel for this scope.
 
     """
-    # Refresh the selector before kr8s resolves a ready Pod for the private database tunnel.
+    # Resolve the current primary before opening the private database tunnel.
     service = Service("database-rw", namespace=namespace.database(organization.id), api=api)
     await service.refresh()
-    async with service.portforward(5432, local_port="auto") as port:
+    async with service.portforward(5432) as port:
         # Preserve the cluster DNS hostname for certificate verification even through a local tunnel.
         if ca_certificate is None:
             ca_certificate = await certificate(api, organization.id)
@@ -338,7 +334,7 @@ async def connection(organization: Organization, api: "Api", *, ca_certificate: 
         yield postgres.Postgres(url, certificate=ca_certificate)
 
 
-async def certificate(api: "Api", organization_id: UUID) -> str:
+async def certificate(api: "DynamicClient", organization_id: UUID) -> str:
     """Read the CNPG-generated server CA as PEM text, not a filesystem path.
 
     Returns:

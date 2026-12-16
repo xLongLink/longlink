@@ -32,7 +32,8 @@ dependencies = [
     'sqlalchemy-utils>=0.43.0',
     'sqlmodel>=0.0.45',
     'stripe[async]>=16,<18',
-    'kr8s>=0.20.15',
+    'kubernetes>=37.0.3,<38',
+    'aiohttp>=3.14.5',
     'longlink',
     'uvicorn>=0.52.1',
     'mjml>=0.12.0',
@@ -84,8 +85,6 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # Intentional: pytest rewrites assert statements to show detailed failures.
 "tests/**/test_*.py" = ["assert"]
-# kr8s has no public transport lifecycle API.
-"src/kubernetes/client.py" = ["private-member-access"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 15
@@ -112,7 +111,7 @@ include = ["main.py", "scripts", "src"]
 
 [tool.pytest.ini_options]
 addopts = "-p bootstrap"
-pythonpath = [".", "..", "tests"]
+pythonpath = [".", "..", "tests/support"]
 markers = [
     "integration: marks tests requiring container-backed infrastructure",
 ]

@@ -1,11 +1,13 @@
+import aiohttp
 import asyncio
-from kr8s import ServerError, NotFoundError
 from fastapi import HTTPException
-from kr8s.asyncio import Api
 from src.kubernetes import tls, client, gateway, storageclasses
 from src.models.computes import ComputeRegistryCreate
+from kubernetes.aio.dynamic import DynamicClient
 from src.kubernetes.storage import Storage
 from src.database.models.computes import ComputeRegistry
+from kubernetes.aio.client.exceptions import ApiException
+from kubernetes.aio.config.config_exception import ConfigException
 
 COMPUTE_INFRASTRUCTURE_UNAVAILABLE = "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates"
 
@@ -27,12 +29,12 @@ async def prepare(payload: ComputeRegistryCreate) -> ComputeRegistry:
             await _verify(cluster, candidate)
 
     # Discovery failures and the overall deadline use the same unavailable response.
-    except (NotFoundError, ServerError, TimeoutError, OSError) as exc:
+    except (ApiException, aiohttp.ClientError, TimeoutError, OSError) as exc:
         raise HTTPException(status_code=503, detail=COMPUTE_INFRASTRUCTURE_UNAVAILABLE) from exc
     return candidate
 
 
-async def _discover(payload: ComputeRegistryCreate) -> tuple[Api, ComputeRegistry]:
+async def _discover(payload: ComputeRegistryCreate) -> tuple[DynamicClient, ComputeRegistry]:
     """Resolve cluster-owned credentials and trust material before endpoint verification.
 
     Returns:
@@ -42,7 +44,10 @@ async def _discover(payload: ComputeRegistryCreate) -> tuple[Api, ComputeRegistr
         HTTPException: With status 422 for invalid storage or trust configuration.
 
     """
-    cluster = await client.api(payload.kubeconfig)
+    try:
+        cluster = await client.api(payload.kubeconfig)
+    except (ConfigException, TypeError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail="Invalid Kubernetes configuration") from exc
     cluster_uid = await client.cluster_uid(cluster)
     try:
         database_storage_class = await storageclasses.resolve(cluster)
@@ -63,7 +68,7 @@ async def _discover(payload: ComputeRegistryCreate) -> tuple[Api, ComputeRegistr
     return cluster, candidate
 
 
-async def _verify(cluster: Api, candidate: ComputeRegistry) -> None:
+async def _verify(cluster: DynamicClient, candidate: ComputeRegistry) -> None:
     """Verify both discovered service endpoints without exposing provider failures.
 
     Raises:

@@ -1,13 +1,13 @@
 import ssl
 import base64
 from typing import TYPE_CHECKING
-from kr8s.asyncio.objects import Secret
+from src.kubernetes.resources import Secret
 
 if TYPE_CHECKING:
-    from kr8s.asyncio import Api
+    from kubernetes.aio.dynamic import DynamicClient
 
 
-async def certificate(api: "Api", namespace: str, name: str, *, entry: str = "tls.crt") -> str:
+async def certificate(api: "DynamicClient", namespace: str, name: str, *, entry: str = "tls.crt") -> str:
     """Read one valid TLS certificate from a Kubernetes Secret.
 
     Returns:

@@ -1,40 +1,51 @@
-import kr8s
+import json
 import asyncio
-from typing import cast
+import hashlib
 from contextlib import AsyncExitStack
-from kr8s.asyncio import Api
-from kr8s.asyncio.objects import Namespace
+from kubernetes.aio import client, config
+from src.models.computes import kubeconfig_mapping
+from kubernetes.aio.dynamic import DynamicClient
+from src.kubernetes.resources import Namespace
+from kubernetes.aio.config.config_exception import ConfigException
 
 # Retain each loop's borrowed clients until the Platform lifespan stops their consumers.
-_api_clients: dict[asyncio.AbstractEventLoop, set[Api]] = {}
+_api_clients: dict[asyncio.AbstractEventLoop, dict[bytes, DynamicClient]] = {}
 
 
 async def dispose_clients() -> None:
     """Close the current Platform loop's shared Kubernetes transports at shutdown."""
     # Detach ownership before cleanup so repeated shutdown cannot close the same clients twice.
-    clients = _api_clients.pop(asyncio.get_running_loop(), set())
+    clients = _api_clients.pop(asyncio.get_running_loop(), {})
 
-    # kr8s has no public close method; close its current sessions even if another close fails.
     async with AsyncExitStack() as connections:
-        for api in clients:
-            if api._session is not None:
-                connections.push_async_callback(api._session.aclose)
+        for connection in clients.values():
+            connections.push_async_callback(connection.client.close)
 
 
-async def api(kubeconfig: dict[str, object]) -> Api:
-    """Borrow the loop-local kr8s client owned by the Platform lifespan.
+async def api(kubeconfig: dict[str, object]) -> DynamicClient:
+    """Borrow the loop-local Kubernetes client owned by the Platform lifespan.
 
     Returns:
         The shared Kubernetes client for this event loop and kubeconfig.
 
+    Raises:
+        ConfigException: If the selected cluster omits its server address.
+
     """
-    # kr8s caches clients by configuration and event loop.
-    connection = await kr8s.asyncio.api(kubeconfig=cast("str", kubeconfig), serviceaccount="")
-    _api_clients.setdefault(asyncio.get_running_loop(), set()).add(connection)
-    return connection
+    key = hashlib.sha256(json.dumps(kubeconfig, sort_keys=True).encode()).digest()
+    clients = _api_clients.setdefault(asyncio.get_running_loop(), {})
+    if key not in clients:
+        configuration = client.Configuration(host="")
+        await config.load_kube_config_from_dict(kubeconfig_mapping(kubeconfig), client_configuration=configuration)
+        if not configuration.host:
+            msg = "Kubernetes kubeconfig must specify a server"
+            raise ConfigException(msg)
+        transport = client.ApiClient(configuration)
+        clients[key] = DynamicClient(transport)
+    return clients[key]
 
 
-async def cluster_uid(api: Api) -> str:
+async def cluster_uid(api: DynamicClient) -> str:
     """Return the stable UID of the configured Kubernetes cluster.
 
     Returns:

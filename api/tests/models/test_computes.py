@@ -34,6 +34,27 @@ def test_compute_registry_create_rejects_non_origin_gateway_url(gateway_url: str
         )
 
 
+@pytest.mark.parametrize("field", ["tokenFile", "client-certificate", "client-key", "auth-provider"])
+def test_compute_rejects_worker_local_credentials(field: str) -> None:
+    """Reject credentials that would resolve against the API worker's environment."""
+    # Arrange
+    config = {
+        "clusters": [{"name": "cluster", "cluster": {"server": "https://cluster.example"}}],
+        "contexts": [{"name": "context", "context": {"cluster": "cluster", "user": "worker"}}],
+        "current-context": "context",
+        "users": [{"name": "worker", "user": {field: {"name": "gcp"} if field == "auth-provider" else "/local/credentials"}}],
+    }
+
+    # Act and assert
+    with pytest.raises(ValidationError, match="inline credentials"):
+        ComputeRegistryCreate(
+            name="Compute",
+            gateway_url="gateway.example",
+            storage_endpoint="storage.example",
+            kubeconfig=config,
+        )
+
+
 def test_compute_registry_create_parses_yaml_kubeconfig() -> None:
     """Accept YAML kubeconfigs and persist their JSON-compatible mapping."""
     # Act

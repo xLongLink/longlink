@@ -1,25 +1,24 @@
 import json
-import httpx
+import aiohttp
 import asyncio
-from kr8s import ServerError, NotFoundError, APITimeoutError, ConnectionClosedError
 from uuid import UUID
-from typing import cast
 from src.utils import templates
 from contextlib import aclosing
-from kr8s.asyncio import Api
 from src.kubernetes import utils, namespace
 from collections.abc import AsyncIterator
 from importlib.resources import files
-from kr8s.asyncio.objects import Job, Pod, Secret, APIObject, Namespace, new_class
+from kubernetes.aio.dynamic import DynamicClient
+from src.kubernetes.resources import Job, Pod, Secret, Manifest, Namespace, KnativeServiceResource
 from src.database.models.solutions import Revision
+from kubernetes.aio.client.exceptions import ApiException
+from kubernetes.aio.dynamic.exceptions import NotFoundError
 
 SOLUTION_ID_LABEL = "longlink.io/solution-id"
 SOLUTION_CPU_REQUEST_MILLICORES = 100
 TERMINAL_POD_PHASES = frozenset({"Succeeded", "Failed"})
-KnativeServiceResource = new_class("Service", "serving.knative.dev/v1", asyncio=True, plural="services")
 
 
-async def _active_pod(api: Api, namespace: str, selector: dict[str, str]) -> Pod | None:
+async def _active_pod(api: DynamicClient, namespace: str, selector: str) -> Pod | None:
     """Find a Pod that still blocks cleanup.
 
     Returns:
@@ -27,16 +26,15 @@ async def _active_pod(api: Api, namespace: str, selector: dict[str, str]) -> Pod
 
     """
     # Missing or non-terminal phases still block schema and credential cleanup.
-    async for candidate in Pod.list(api=api, namespace=namespace, label_selector=selector):
-        pod = cast("Pod", candidate)
+    async for pod in Pod.list(api=api, namespace=namespace, label_selector=selector):
         if pod.raw.get("status", {}).get("phase") not in TERMINAL_POD_PHASES:
             return pod
     return None
 
 
-async def _wait_for_migration_pods(api: Api, namespace: str, job_name: str) -> None:
+async def _wait_for_migration_pods(api: DynamicClient, namespace: str, job_name: str) -> None:
     """Recheck all migration Pods after termination or a dropped watch."""
-    while pod := await _active_pod(api, namespace, {"job-name": job_name}):
+    while pod := await _active_pod(api, namespace, f"job-name={job_name}"):
         try:
             async with asyncio.timeout(30), aclosing(pod.watch()) as events:
                 async for event, updated in events:
@@ -46,11 +44,11 @@ async def _wait_for_migration_pods(api: Api, namespace: str, job_name: str) -> N
                     await asyncio.sleep(1)
         except TimeoutError:
             continue
-        except (APITimeoutError, ConnectionClosedError, ServerError, httpx.HTTPError):
+        except (ApiException, aiohttp.ClientError):
             await asyncio.sleep(5)
 
 
-async def _delete_resources(resources: AsyncIterator[APIObject]) -> bool:
+async def _delete_resources(resources: AsyncIterator[Manifest]) -> bool:
     """Delete listed resources that Kubernetes is not already terminating.
 
     Returns:
@@ -88,7 +86,7 @@ async def _wait_for_job_condition(job: Job, wanted: set[str]) -> set[str]:
             raise RuntimeError(msg) from exc
 
         # Transient transport failures retry under the operation timeout.
-        except (APITimeoutError, ConnectionClosedError, ServerError, httpx.HTTPError):
+        except (TimeoutError, ApiException, aiohttp.ClientError):
             await asyncio.sleep(5)
             continue
 
@@ -103,11 +101,10 @@ async def _wait_for_job_condition(job: Job, wanted: set[str]) -> set[str]:
         await asyncio.sleep(5)
 
 
-async def _stop_migrations(api: Api, namespace: str, solution_id: UUID, resume_job: str | None) -> None:
+async def _stop_migrations(api: DynamicClient, namespace: str, solution_id: UUID, resume_job: str | None) -> None:
     """Suspend conflicting migrations and wait until their Pods stop using the schema."""
     # Preserve terminal Jobs for diagnostics and the current Job for interrupted retries.
-    async for candidate in Job.list(api=api, namespace=namespace, label_selector={SOLUTION_ID_LABEL: str(solution_id)}):
-        job = cast("Job", candidate)
+    async for job in Job.list(api=api, namespace=namespace, label_selector=f"{SOLUTION_ID_LABEL}={solution_id}"):
         if job.name == resume_job:
             continue
 
@@ -124,7 +121,7 @@ async def _stop_migrations(api: Api, namespace: str, solution_id: UUID, resume_j
         await _wait_for_migration_pods(api, namespace, job.name)
 
 
-async def _wait_for_rollout(deployed: APIObject) -> None:
+async def _wait_for_rollout(deployed: KnativeServiceResource) -> None:
     """Wait for the current Knative revision, surfacing explicit rollout failures.
 
     Raises:
@@ -142,7 +139,7 @@ async def _wait_for_rollout(deployed: APIObject) -> None:
             raise RuntimeError(msg) from exc
 
         # Transient transport failures retry under the operation timeout.
-        except (APITimeoutError, ConnectionClosedError, ServerError, httpx.HTTPError):
+        except (TimeoutError, ApiException, aiohttp.ClientError):
             await asyncio.sleep(5)
             continue
 
@@ -186,7 +183,7 @@ async def _wait_for_rollout(deployed: APIObject) -> None:
 
 
 async def apply(
-    api: "Api",
+    api: DynamicClient,
     organization_id: UUID,
     revision: Revision,
     secrets: dict[str, str],
@@ -252,31 +249,32 @@ async def apply(
     await _wait_for_rollout(deployed)
 
 
-async def delete(api: "Api", organization_id: UUID, solution_id: UUID) -> None:
+async def delete(api: DynamicClient, organization_id: UUID, solution_id: UUID) -> None:
     """Delete one Solution and wait until its Pods have terminated."""
     # Recheck only Kubernetes state while resources and Pods terminate.
     compute_namespace = namespace.compute(organization_id)
     namespace_resource = Namespace(compute_namespace, api=api)
+    selector = f"{SOLUTION_ID_LABEL}={solution_id}"
     while await namespace_resource.exists():
         remaining = False
 
         # Delete the Service, retained migration Jobs, and revision secrets in order.
         for resources in (
-            KnativeServiceResource.list(api=api, namespace=compute_namespace, field_selector={"metadata.name": f"solution-{solution_id}"}),
-            Job.list(api=api, namespace=compute_namespace, label_selector={SOLUTION_ID_LABEL: str(solution_id)}),
-            Secret.list(api=api, namespace=compute_namespace, label_selector={SOLUTION_ID_LABEL: str(solution_id)}),
+            KnativeServiceResource.list(api=api, namespace=compute_namespace, field_selector=f"metadata.name=solution-{solution_id}"),
+            Job.list(api=api, namespace=compute_namespace, label_selector=selector),
+            Secret.list(api=api, namespace=compute_namespace, label_selector=selector),
         ):
             # Any remaining kind requires another cleanup pass.
-            if await _delete_resources(cast("AsyncIterator[APIObject]", resources)):
+            if await _delete_resources(resources):
                 remaining = True
 
         # Provider cleanup must not race a remaining Pod that can still use runtime credentials.
-        if not remaining and await _active_pod(api, compute_namespace, {SOLUTION_ID_LABEL: str(solution_id)}) is None:
+        if not remaining and await _active_pod(api, compute_namespace, selector) is None:
             return
         await asyncio.sleep(5)
 
 
-async def logs(api: "Api", organization_id: UUID, solution_id: UUID) -> list[str]:
+async def logs(api: DynamicClient, organization_id: UUID, solution_id: UUID) -> list[str]:
     """Return recent logs for one managed Solution Pod.
 
     Returns:
@@ -291,12 +289,12 @@ async def logs(api: "Api", organization_id: UUID, solution_id: UUID) -> list[str
         return await _pod_logs(pod)
 
     # Cluster lookup failures share the same public logs-unavailable contract.
-    except (APITimeoutError, ConnectionClosedError, NotFoundError, ServerError) as exc:
+    except (TimeoutError, ApiException, aiohttp.ClientError) as exc:
         msg = "Solution logs unavailable"
         raise RuntimeError(msg) from exc
 
 
-async def _log_pod(api: "Api", organization_id: UUID, solution_id: UUID) -> Pod:
+async def _log_pod(api: DynamicClient, organization_id: UUID, solution_id: UUID) -> Pod:
     """Select a live application Pod before falling back to migration diagnostics.
 
     Returns:
@@ -308,8 +306,7 @@ async def _log_pod(api: "Api", organization_id: UUID, solution_id: UUID) -> Pod:
     """
     compute_namespace = namespace.compute(organization_id)
     migration_pod: Pod | None = None
-    async for candidate in Pod.list(api=api, namespace=compute_namespace, label_selector={SOLUTION_ID_LABEL: str(solution_id)}):
-        pod = cast("Pod", candidate)
+    async for pod in Pod.list(api=api, namespace=compute_namespace, label_selector=f"{SOLUTION_ID_LABEL}={solution_id}"):
         phase = pod.raw.get("status", {}).get("phase")
         component = pod.metadata.get("labels", {}).get("longlink.io/component")
         if component != "migration" and phase not in TERMINAL_POD_PHASES:
@@ -330,10 +327,10 @@ async def _pod_logs(pod: Pod) -> list[str]:
 
     """
     if pod.metadata.get("labels", {}).get("longlink.io/component") != "migration":
-        return [line async for line in pod.logs(container="solution", tail_lines=200)]
+        return await pod.logs(container="solution", tail_lines=200)
     phase = pod.raw.get("status", {}).get("phase")
     name = pod.metadata["name"]
     if phase == "Failed":
-        output = [line async for line in pod.logs(tail_lines=200)]
+        output = await pod.logs(tail_lines=200)
         return [f"Migration Pod {name} failed:", *output]
     return [f"Migration Pod {name} is {phase or 'unknown'}; Solution Pod unavailable"]

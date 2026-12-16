@@ -15,7 +15,6 @@ from bootstrap import TEST_PASSWORD
 from src.utils import mail, token
 from contextlib import AsyncExitStack, asynccontextmanager
 from sqlalchemy import create_engine
-from kr8s.asyncio import Api
 from src.database import session
 from src.utils.s3 import Credentials
 from unittest.mock import AsyncMock, MagicMock
@@ -23,6 +22,7 @@ from src.kubernetes import storage, organizations
 from src.kubernetes import databases as database_resources
 from collections.abc import Iterable, AsyncIterable, AsyncIterator, AsyncGenerator
 from src.environments import env
+from kubernetes.aio.dynamic import DynamicClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from src.database.models.base import PlatformModel
 from src.database.models.users import User
@@ -151,7 +151,7 @@ def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
     class Service:
         """Provide the external database tunnel without Kubernetes I/O."""
 
-        def __init__(self, name: str, *, namespace: str, api: Api) -> None:
+        def __init__(self, name: str, *, namespace: str, api: DynamicClient) -> None:
             """Accept the database Service lookup."""
 
         async def refresh(self) -> None:
@@ -246,7 +246,7 @@ def async_items[T](items: Iterable[T]) -> AsyncIterable[T]:
     return listing
 
 
-def kubernetes_client() -> Api:
+def kubernetes_client() -> DynamicClient:
     """Return an opaque Kubernetes API boundary.
 
     Returns:
@@ -254,10 +254,10 @@ def kubernetes_client() -> Api:
 
     """
     # Resource fakes consume this boundary without opening a cluster connection.
-    return cast("Api", object())
+    return cast("DynamicClient", object())
 
 
-def cluster_uid(_api: Api) -> str:
+def cluster_uid(_api: DynamicClient) -> str:
     """Return an independent identity for each registered test cluster.
 
     Returns:

@@ -1,6 +1,5 @@
-import httpx
+import aiohttp
 import asyncio
-from kr8s import ServerError, NotFoundError, APITimeoutError, ConnectionClosedError
 from uuid import UUID
 from fastapi import HTTPException
 from src.utils import s3
@@ -11,6 +10,8 @@ from src.models.statuses import Status
 from src.kubernetes.storage import Storage
 from src.models.organizations import DatabaseState, OrganizationUsageUpdate
 from src.database.models.computes import ComputeRegistry
+from kubernetes.aio.client.exceptions import ApiException
+from kubernetes.aio.dynamic.exceptions import NotFoundError
 from src.database.models.organizations import Organization
 
 
@@ -59,11 +60,8 @@ async def database_usage(organization: Organization, compute: ComputeRegistry) -
         OSError,
         RuntimeError,
         SQLAlchemyError,
-        ServerError,
-        NotFoundError,
-        APITimeoutError,
-        ConnectionClosedError,
-        httpx.HTTPError,
+        ApiException,
+        aiohttp.ClientError,
     ) as exc:
         raise HTTPException(status_code=503, detail="Database usage unavailable") from exc
 
@@ -76,6 +74,7 @@ async def provisioned_database_storage(compute: ComputeRegistry, organization_id
 
     Raises:
         HTTPException: With status 503 if infrastructure discovery fails other than for a missing Cluster.
+        NotFoundError: If the database Cluster does not exist.
 
     """
     # Bound provider observation without changing infrastructure.
@@ -83,7 +82,9 @@ async def provisioned_database_storage(compute: ComputeRegistry, organization_id
         async with asyncio.timeout(15):
             cluster = await client.api(compute.kubeconfig)
             return await databases.provisioned_storage_bytes(cluster, organization_id)
-    except (TimeoutError, OSError, ServerError, APITimeoutError, ConnectionClosedError, httpx.HTTPError) as exc:
+    except NotFoundError:
+        raise
+    except (TimeoutError, OSError, ApiException, aiohttp.ClientError) as exc:
         raise HTTPException(status_code=503, detail="Database resources unavailable") from exc
 
 

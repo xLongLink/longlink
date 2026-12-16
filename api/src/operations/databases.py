@@ -6,12 +6,12 @@ from datetime import UTC, datetime, timedelta
 from sqlmodel import col
 from sqlalchemy import text, delete, update
 from dataclasses import dataclass
-from kr8s.asyncio import Api
 from src.kubernetes import databases as database_resources
 from collections.abc import AsyncGenerator
 from src.models.statuses import Status
 from src.database.session import session_scope
 from src.database.services import organizations
+from kubernetes.aio.dynamic import DynamicClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.models.organizations import DatabaseState
 from src.database.models.organizations import Organization, OrganizationActivity
@@ -235,7 +235,7 @@ async def reconciling(organization_id: UUID) -> AsyncGenerator[Lease | None]:
         await asyncio.sleep(0.5)
 
 
-async def resume(lease: Lease, organization: Organization, cluster: Api) -> None:
+async def resume(lease: Lease, organization: Organization, cluster: DynamicClient) -> None:
     """Wake retained resources and publish availability only after a SQL readiness probe."""
     # Persist recoverable intent before provider I/O so interrupted workers can retry.
     async with session_scope() as session:
@@ -260,7 +260,7 @@ async def resume(lease: Lease, organization: Organization, cluster: Api) -> None
         await session.commit()
 
 
-async def prepare(lease: Lease, organization: Organization, cluster: Api, database_storage_class: str) -> None:
+async def prepare(lease: Lease, organization: Organization, cluster: DynamicClient, database_storage_class: str) -> None:
     """Prepare the captured database assignment under the caller's admitted lease."""
     # Resume managed sleep without recreating persistent database resources.
     if organization.database_state in {DatabaseState.sleeping, DatabaseState.waking}:
@@ -295,7 +295,7 @@ async def prepare(lease: Lease, organization: Organization, cluster: Api, databa
 async def _provision(
     lease: Lease,
     organization: Organization,
-    cluster: Api,
+    cluster: DynamicClient,
     database_storage_class: str,
 ) -> AsyncGenerator[None]:
     """Provision and probe tenant SQL while retaining its connection through readiness publication.

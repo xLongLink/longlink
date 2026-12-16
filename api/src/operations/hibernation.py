@@ -18,7 +18,7 @@ from src.database.models.operations import Operation
 from src.database.models.organizations import Organization
 
 if TYPE_CHECKING:
-    from kr8s.asyncio import Api
+    from kubernetes.aio.dynamic import DynamicClient
 
 logger = logging.getLogger(__name__)
 INACTIVITY = timedelta(hours=72)
@@ -143,7 +143,7 @@ async def _sweep(organization_id: UUID) -> None:
         await _sleep(lease, organization, cluster)
 
 
-async def _sleep(lease: databases.Lease, organization: Organization, cluster: "Api") -> None:
+async def _sleep(lease: databases.Lease, organization: Organization, cluster: "DynamicClient") -> None:
     """Recheck shutdown eligibility and fence the recoverable provider sleep write."""
     organization_id = organization.id
     if organization.database_state == DatabaseState.sleeping:
