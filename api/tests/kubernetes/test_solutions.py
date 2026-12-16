@@ -135,7 +135,7 @@ async def test_solution_apply_stops_after_failed_migration_job(monkeypatch: pyte
         applied.append(str(resource.raw.get("kind", "Secret")))
 
     monkeypatch.setattr(solutions.Job, "refresh", create_autospec(solutions.Job.refresh, side_effect=refresh))
-    monkeypatch.setattr(solutions.utils, "apply", AsyncMock(side_effect=apply))
+    monkeypatch.setattr(solutions.Manifest, "apply", create_autospec(solutions.Manifest.apply, side_effect=apply))
 
     # Act and assert
     with pytest.raises(RuntimeError, match=r"Solution migration Job .* failed"):
@@ -246,7 +246,7 @@ async def test_solution_apply_waits_for_deployment_and_route_readiness(
         "refresh",
         create_autospec(solutions.KnativeServiceResource.refresh, side_effect=refresh_service),
     )
-    monkeypatch.setattr(solutions.utils, "apply", AsyncMock(side_effect=apply))
+    monkeypatch.setattr(solutions.Manifest, "apply", create_autospec(solutions.Manifest.apply, side_effect=apply))
 
     # Act
     for revision_id in (UUID(int=1), UUID(int=2)):
@@ -283,7 +283,7 @@ async def test_solution_apply_reports_quota_admission_failure(monkeypatch: pytes
         "refresh",
         create_autospec(solutions.KnativeServiceResource.refresh, side_effect=refresh),
     )
-    monkeypatch.setattr(solutions.utils, "apply", apply)
+    monkeypatch.setattr(solutions.Manifest, "apply", apply)
 
     # Act and assert
     with pytest.raises(RuntimeError, match="capacity exhausted"):
@@ -310,7 +310,7 @@ async def test_solution_apply_reports_disappeared_deployment(monkeypatch: pytest
         "refresh",
         AsyncMock(side_effect=solutions.NotFoundError(solutions.ApiException(status=404))),
     )
-    monkeypatch.setattr(solutions.utils, "apply", apply)
+    monkeypatch.setattr(solutions.Manifest, "apply", apply)
 
     # Act and assert
     with pytest.raises(RuntimeError, match="Knative Solution Service disappeared during rollout"):
@@ -381,7 +381,7 @@ async def test_solution_apply_waits_for_route_after_deployment_readiness(monkeyp
         "refresh",
         create_autospec(solutions.KnativeServiceResource.refresh, side_effect=refresh),
     )
-    monkeypatch.setattr(solutions.utils, "apply", apply)
+    monkeypatch.setattr(solutions.Manifest, "apply", apply)
     monkeypatch.setattr(solutions, "asyncio", Clock)
 
     # Act

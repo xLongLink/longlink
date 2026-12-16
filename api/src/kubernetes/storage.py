@@ -66,8 +66,8 @@ class Storage:
         secret = Secret("longlink-rustfs", namespace="rustfs", api=cluster)
         await secret.refresh()
         data = secret.raw.get("data", {})
+        msg = "rustfs/longlink-rustfs must contain RUSTFS credentials"
         if not isinstance(data, dict):
-            msg = "rustfs/longlink-rustfs must contain RUSTFS credentials"
             raise TypeError(msg)
 
         # Decode the opaque Secret entries validated at the cluster boundary.
@@ -75,12 +75,10 @@ class Storage:
             access_key = base64.b64decode(data["RUSTFS_ACCESS_KEY"], validate=True).decode("utf-8")
             secret_key = base64.b64decode(data["RUSTFS_SECRET_KEY"], validate=True).decode("utf-8")
         except (KeyError, ValueError) as exc:
-            msg = "rustfs/longlink-rustfs must contain RUSTFS credentials"
             raise ValueError(msg) from exc
 
         # Empty decoded credentials are invalid even when the Secret keys exist.
         if not access_key or not secret_key:
-            msg = "rustfs/longlink-rustfs must contain RUSTFS credentials"
             raise ValueError(msg)
         return s3.Credentials(access_key, secret_key)
 

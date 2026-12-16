@@ -5,6 +5,7 @@ from src.kubernetes import utils as kubernetes_utils
 from src.kubernetes import organizations
 from tests.conftest import async_items, kubernetes_client
 from collections.abc import AsyncIterable
+from src.kubernetes.resources import Manifest
 from kubernetes.aio.client.exceptions import ApiException
 from kubernetes.aio.dynamic.exceptions import NotFoundError
 
@@ -22,7 +23,7 @@ async def test_organization_apply_creates_namespace_boundary_resources(monkeypat
     # Arrange
     applied: list[organizations.Namespace | organizations.NetworkPolicy | organizations.ResourceQuota] = []
 
-    monkeypatch.setattr(organizations.utils, "apply", AsyncMock(side_effect=applied.append))
+    monkeypatch.setattr(Manifest, "apply", create_autospec(Manifest.apply, side_effect=applied.append))
 
     def refresh(resource: organizations.ResourceQuota) -> None:
         """Supply the current quota usage reported by Kubernetes."""
@@ -65,7 +66,7 @@ async def test_organization_rejects_remainder_below_live_application_usage(monke
     # Arrange
     applied: list[str] = []
 
-    def apply(manifest: organizations.Namespace) -> None:
+    def apply(manifest: Manifest) -> None:
         """Record boundary mutations."""
         applied.append(manifest.resource.kind)
 
@@ -73,7 +74,7 @@ async def test_organization_rejects_remainder_below_live_application_usage(monke
         """Expose existing app allocations."""
         resource.raw["status"] = {"used": {"limits.cpu": "2", "limits.memory": "500M"}}
 
-    monkeypatch.setattr(organizations.utils, "apply", AsyncMock(side_effect=apply))
+    monkeypatch.setattr(Manifest, "apply", create_autospec(Manifest.apply, side_effect=apply))
     monkeypatch.setattr(organizations.ResourceQuota, "refresh", create_autospec(organizations.ResourceQuota.refresh, side_effect=refresh))
 
     # Act
@@ -89,7 +90,7 @@ async def test_quota_rejects_older_revision_with_unbounded_sidecar(monkeypatch: 
     # Arrange
     applied: list[str] = []
 
-    def apply(manifest: organizations.Namespace) -> None:
+    def apply(manifest: Manifest) -> None:
         """Record Kubernetes changes."""
         applied.append(manifest.resource.kind)
 
@@ -123,7 +124,7 @@ async def test_quota_rejects_older_revision_with_unbounded_sidecar(monkeypatch: 
             ],
         )
 
-    monkeypatch.setattr(organizations.utils, "apply", AsyncMock(side_effect=apply))
+    monkeypatch.setattr(Manifest, "apply", create_autospec(Manifest.apply, side_effect=apply))
     monkeypatch.setattr(organizations.Pod, "list", pods)
 
     # Act
@@ -148,7 +149,7 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(
     # Arrange
     applied: list[str] = []
 
-    def apply(manifest: organizations.Namespace) -> None:
+    def apply(manifest: Manifest) -> None:
         """Record Kubernetes changes."""
         applied.append(manifest.resource.kind)
 
@@ -183,7 +184,7 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(
             for index in range(revisions)
         )
 
-    monkeypatch.setattr(organizations.utils, "apply", AsyncMock(side_effect=apply))
+    monkeypatch.setattr(Manifest, "apply", create_autospec(Manifest.apply, side_effect=apply))
     monkeypatch.setattr(organizations.Pod, "list", pods)
 
     def refresh(resource: organizations.ResourceQuota) -> None:
@@ -236,7 +237,7 @@ async def test_quota_counts_init_peak_and_overhead_only_for_live_pods(
             ],
         )
 
-    def apply(manifest: organizations.Namespace) -> None:
+    def apply(manifest: Manifest) -> None:
         """Record namespace and quota writes."""
         applied.append(manifest.resource.kind)
 
@@ -245,7 +246,7 @@ async def test_quota_counts_init_peak_and_overhead_only_for_live_pods(
         resource.raw["status"] = {"used": {}}
 
     monkeypatch.setattr(organizations.Pod, "list", pods)
-    monkeypatch.setattr(organizations.utils, "apply", AsyncMock(side_effect=apply))
+    monkeypatch.setattr(Manifest, "apply", create_autospec(Manifest.apply, side_effect=apply))
     monkeypatch.setattr(organizations.ResourceQuota, "refresh", create_autospec(organizations.ResourceQuota.refresh, side_effect=refresh))
 
     # Act

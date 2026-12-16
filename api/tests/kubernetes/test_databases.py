@@ -1,11 +1,12 @@
 import pytest
 from uuid import uuid4
 from types import SimpleNamespace
+from typing import Any
 from contextlib import asynccontextmanager
 from unittest.mock import AsyncMock, create_autospec
 from src.kubernetes import databases
 from tests.conftest import async_items, kubernetes_client
-from collections.abc import AsyncIterable, AsyncGenerator
+from collections.abc import Iterator, AsyncIterable, AsyncGenerator
 from kubernetes.aio.dynamic import DynamicClient
 from sqlalchemy.ext.asyncio import AsyncConnection
 from src.kubernetes.resources import Manifest
@@ -92,6 +93,45 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
         sql.execute.assert_not_awaited()
 
 
+async def test_wait_ready_waits_for_resized_postgres_container() -> None:
+    """A ready Pod with the old allocation cannot acknowledge a resize."""
+    # Arrange
+    ready = [{"type": "Ready", "status": "True"}]
+    cluster = {
+        "metadata": {"name": "database"},
+        "spec": {"instances": 1, "resources": {"limits": {"cpu": "1000m"}}},
+        "status": {"readyInstances": 1, "conditions": ready},
+    }
+    observed_cpu = None
+
+    def observations() -> Iterator[dict[str, Any]]:
+        """Simulate a rolling resize.
+
+        Yields:
+            Cluster status and the current instance inventory.
+
+        """
+        nonlocal observed_cpu
+        for cpu in ("500m", "1"):
+            yield cluster
+            observed_cpu = cpu
+            pod = {
+                "metadata": {},
+                "status": {"phase": "Running", "conditions": ready},
+                "spec": {"containers": [{"name": "postgres", "resources": {"limits": {"cpu": cpu}}}]},
+            }
+            yield {"items": [pod]}
+
+    api = create_autospec(DynamicClient, instance=True)
+    api.get = AsyncMock(side_effect=observations())
+
+    # Act
+    await databases.wait_ready(api, uuid4())
+
+    # Assert
+    assert observed_cpu == "1"
+
+
 @pytest.mark.parametrize("managed", [True, False])
 async def test_wake_only_removes_owned_sleep(monkeypatch: pytest.MonkeyPatch, *, managed: bool) -> None:
     """Leave manual hibernation intact and fence managed writes with resourceVersion."""
@@ -167,7 +207,7 @@ async def test_database_provisioning_applies_exact_allocations(monkeypatch: pyte
     # Arrange
     applied: list[Manifest] = []
 
-    monkeypatch.setattr(databases.utils, "apply", AsyncMock(side_effect=applied.append))
+    monkeypatch.setattr(Manifest, "apply", create_autospec(Manifest.apply, side_effect=applied.append))
 
     monkeypatch.setattr(databases.ClusterResource, "refresh", AsyncMock(side_effect=NotFoundError(ApiException(status=404))))
 
@@ -230,7 +270,7 @@ async def test_database_reprovisioning_cannot_bypass_disk_shrink_preflight(monke
         mutations.append(resource.raw)
 
     monkeypatch.setattr(databases.ClusterResource, "refresh", create_autospec(databases.ClusterResource.refresh, side_effect=refresh))
-    monkeypatch.setattr(databases.utils, "apply", AsyncMock(side_effect=apply))
+    monkeypatch.setattr(Manifest, "apply", create_autospec(Manifest.apply, side_effect=apply))
 
     organization = Organization(name="shrink", compute_id=uuid4(), database_storage_bytes=1_000_000_000)
 
