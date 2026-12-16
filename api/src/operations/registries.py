@@ -8,7 +8,6 @@ from src.kubernetes import namespace
 from src.models.types import Image
 from src.models.metadata import InspectedImage
 from src.database.session import session_scope
-from src.kubernetes.utils import apply
 from src.database.services import registries
 from kubernetes.aio.dynamic import DynamicClient
 from src.kubernetes.resources import Secret
@@ -80,7 +79,7 @@ async def synchronize(api: DynamicClient, organization_id: UUID) -> None:
                 },
                 api=api,
             )
-            await apply(secret)
+            await secret.apply()
 
         # Delete only secrets for explicitly removed, unused connections.
         async for secret in Secret.list(api=api, namespace=compute_namespace, label_selector=REGISTRY_LABEL):

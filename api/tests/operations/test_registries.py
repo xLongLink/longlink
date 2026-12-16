@@ -150,7 +150,7 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
         """Record destructive Kubernetes I/O."""
         deleted.append(secret.name)
 
-    monkeypatch.setattr(registries, "apply", AsyncMock(side_effect=apply))
+    monkeypatch.setattr(registries.Secret, "apply", create_autospec(registries.Secret.apply, side_effect=apply))
     monkeypatch.setattr(registries.Secret, "list", listed)
     monkeypatch.setattr(registries.Secret, "delete", create_autospec(registries.Secret.delete, side_effect=delete))
 
@@ -210,7 +210,7 @@ async def test_registry_synchronization_preserves_secrets_when_publication_fails
         """Record destructive Kubernetes I/O without contacting a cluster."""
         deleted.append(secret.name)
 
-    monkeypatch.setattr(registries, "apply", AsyncMock(side_effect=apply))
+    monkeypatch.setattr(registries.Secret, "apply", create_autospec(registries.Secret.apply, side_effect=apply))
     monkeypatch.setattr(registries.Secret, "list", listed)
     monkeypatch.setattr(registries.Secret, "delete", create_autospec(registries.Secret.delete, side_effect=delete))
 

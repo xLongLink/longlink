@@ -2,7 +2,7 @@ from uuid import UUID
 from typing import TYPE_CHECKING
 from decimal import Decimal
 from src.utils import templates
-from src.kubernetes import utils, namespace
+from src.kubernetes import namespace
 from collections.abc import Mapping, Collection
 from importlib.resources import files
 from src.kubernetes.resources import Pod, Namespace, NetworkPolicy, ResourceQuota
@@ -93,7 +93,7 @@ async def apply(api: "DynamicClient", organization_id: UUID, *, cpu_millicores: 
 
     # Apply the Namespace before its policy through the lifecycle owner's connection.
     compute_boundary = Namespace(namespace_manifest, api=api)
-    await utils.apply(compute_boundary)
+    await compute_boundary.apply()
 
     # Lowering admission does not evict running Pods; reject an overcommitted shrink.
     quota = ResourceQuota(quota_manifest, api=api)
@@ -117,6 +117,6 @@ async def apply(api: "DynamicClient", organization_id: UUID, *, cpu_millicores: 
         _validate_quota(desired_capacity, observed.raw.get("status", {}).get("used", {}))
 
     # Namespace quotas include bounded platform headroom in addition to purchased capacity.
-    await utils.apply(quota)
+    await quota.apply()
     boundary_policy = NetworkPolicy(network_policy, api=api)
-    await utils.apply(boundary_policy)
+    await boundary_policy.apply()

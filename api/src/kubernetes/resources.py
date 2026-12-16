@@ -1,7 +1,9 @@
 from typing import Any, Self, ClassVar
+from decimal import Decimal
 from kubernetes.aio import watch, client
 from collections.abc import AsyncIterator, AsyncGenerator
 from kubernetes.aio.dynamic import DynamicClient
+from kubernetes.utils.quantity import parse_quantity
 from kubernetes.aio.dynamic.resource import Resource
 from kubernetes.aio.dynamic.exceptions import NotFoundError
 
@@ -47,9 +49,12 @@ class Manifest:
         """Replace local state with the current API object."""
         self.raw = await self.api.get(self.resource, name=self.name, namespace=self.metadata.get("namespace"), serializer=_manifest)
 
-    async def create(self) -> None:
-        """Submit the desired manifest to its collection."""
-        await self.api.create(self.resource, body=self.raw, serializer=_manifest)
+    async def apply(self) -> None:
+        """Patch the desired manifest, creating it only when missing."""
+        try:
+            await self.patch(self.raw)
+        except NotFoundError:
+            await self.api.create(self.resource, body=self.raw, serializer=_manifest)
 
     async def patch(self, payload: dict[str, Any] | list[dict[str, Any]]) -> None:
         """Merge desired fields or apply a conditional JSON patch."""
@@ -165,6 +170,11 @@ class ClusterResource(Manifest):
 
     resource = Resource(prefix="apis", group="postgresql.cnpg.io", api_version="v1", kind="Cluster", name="clusters", namespaced=True)
 
+    @property
+    def storage_bytes(self) -> Decimal:
+        """Configured persistent storage in bytes, without rounding."""
+        return parse_quantity(self.spec["storage"]["size"])
+
 
 class KnativeServiceResource(Manifest):
     """Knative revision and routing state."""
@@ -176,6 +186,19 @@ class Pod(Manifest):
     """Workload state and diagnostics."""
 
     resource = Resource(prefix="api", api_version="v1", kind="Pod", name="pods", namespaced=True)
+
+    @classmethod
+    async def first_active(cls, *, api: DynamicClient, namespace: str, label_selector: str | None = None) -> Self | None:
+        """Find a Pod that may still use application resources.
+
+        Returns:
+            The first non-terminal Pod, or None if all matching Pods have finished.
+
+        """
+        async for pod in cls.list(api=api, namespace=namespace, label_selector=label_selector):
+            if not pod.terminal:
+                return pod
+        return None
 
     @property
     def terminal(self) -> bool:

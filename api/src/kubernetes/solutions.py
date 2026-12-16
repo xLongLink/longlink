@@ -4,8 +4,8 @@ import asyncio
 from uuid import UUID
 from src.utils import templates
 from contextlib import aclosing
-from src.kubernetes import utils, namespace
-from collections.abc import Collection, AsyncIterator
+from src.kubernetes import namespace
+from collections.abc import Collection
 from importlib.resources import files
 from kubernetes.aio.dynamic import DynamicClient
 from src.kubernetes.resources import Job, Pod, Secret, Manifest, Namespace, KnativeServiceResource
@@ -18,23 +18,9 @@ SOLUTION_CPU_REQUEST_MILLICORES = 100
 TERMINAL_JOB_CONDITIONS = frozenset({"Complete", "Failed"})
 
 
-async def _active_pod(api: DynamicClient, namespace: str, selector: str) -> Pod | None:
-    """Find a Pod that still blocks cleanup.
-
-    Returns:
-        The first non-terminal Pod, or None when cleanup can proceed.
-
-    """
-    # Missing or non-terminal phases still block schema and credential cleanup.
-    async for pod in Pod.list(api=api, namespace=namespace, label_selector=selector):
-        if not pod.terminal:
-            return pod
-    return None
-
-
 async def _wait_for_migration_pods(api: DynamicClient, namespace: str, job_name: str) -> None:
     """Recheck all migration Pods after termination or a dropped watch."""
-    while pod := await _active_pod(api, namespace, f"job-name={job_name}"):
+    while pod := await Pod.first_active(api=api, namespace=namespace, label_selector=f"job-name={job_name}"):
         try:
             async with asyncio.timeout(30), aclosing(pod.watch()) as events:
                 async for event, updated in events:
@@ -46,23 +32,6 @@ async def _wait_for_migration_pods(api: DynamicClient, namespace: str, job_name:
             continue
         except (ApiException, aiohttp.ClientError):
             await asyncio.sleep(5)
-
-
-async def _delete_resources(resources: AsyncIterator[Manifest]) -> bool:
-    """Delete listed resources that Kubernetes is not already terminating.
-
-    Returns:
-        Whether matching resources remain, including those already terminating.
-
-    """
-    remaining = False
-
-    # Deletion is asynchronous; any observed resource requires another poll.
-    async for resource in resources:
-        remaining = True
-        if resource.metadata.get("deletionTimestamp") is None:
-            await resource.delete()
-    return remaining
 
 
 def _true_job_conditions(job: Job) -> set[str]:
@@ -228,12 +197,12 @@ async def apply(
         },
         api=api,
     )
-    await utils.apply(solution_secret)
+    await solution_secret.apply()
 
     # Apply migrations once without restarting a failed migration container.
     if migrate:
         migration_job = Job(migration, api=api)
-        await utils.apply(migration_job)
+        await migration_job.apply()
         conditions = await _wait_for_job_condition(migration_job, TERMINAL_JOB_CONDITIONS)
 
         # Treat the Kubernetes terminal condition as the authoritative Job outcome.
@@ -243,7 +212,7 @@ async def apply(
 
     # Knative owns revision Deployments, Services, routing, and scale-to-zero activation.
     deployed = KnativeServiceResource(service, api=api)
-    await utils.apply(deployed)
+    await deployed.apply()
     await _wait_for_rollout(deployed)
 
 
@@ -262,12 +231,13 @@ async def delete(api: DynamicClient, organization_id: UUID, solution_id: UUID) -
             Job.list(api=api, namespace=compute_namespace, label_selector=selector),
             Secret.list(api=api, namespace=compute_namespace, label_selector=selector),
         ):
-            # Any remaining kind requires another cleanup pass.
-            if await _delete_resources(resources):
+            async for resource in resources:
                 remaining = True
+                if resource.metadata.get("deletionTimestamp") is None:
+                    await resource.delete()
 
         # Provider cleanup must not race a remaining Pod that can still use runtime credentials.
-        if not remaining and await _active_pod(api, compute_namespace, selector) is None:
+        if not remaining and await Pod.first_active(api=api, namespace=compute_namespace, label_selector=selector) is None:
             return
         await asyncio.sleep(5)
 
@@ -284,6 +254,7 @@ async def logs(api: DynamicClient, organization_id: UUID, solution_id: UUID) -> 
     """
     compute_namespace = namespace.compute(organization_id)
     migration_pod: Pod | None = None
+    msg = "Solution logs unavailable"
     try:
         async for pod in Pod.list(api=api, namespace=compute_namespace, label_selector=f"{SOLUTION_ID_LABEL}={solution_id}"):
             if pod.metadata.get("labels", {}).get("longlink.io/component") == "migration":
@@ -294,10 +265,8 @@ async def logs(api: DynamicClient, organization_id: UUID, solution_id: UUID) -> 
         if migration_pod is not None:
             return await _migration_logs(migration_pod)
     except (TimeoutError, ApiException, aiohttp.ClientError) as exc:
-        msg = "Solution logs unavailable"
         raise RuntimeError(msg) from exc
 
-    msg = "Solution logs unavailable"
     raise RuntimeError(msg)
 
 

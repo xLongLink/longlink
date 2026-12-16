@@ -1,17 +1,8 @@
 import asyncio
 from contextlib import suppress
 from kubernetes.aio.dynamic import DynamicClient
-from src.kubernetes.resources import Manifest, Namespace
+from src.kubernetes.resources import Namespace
 from kubernetes.aio.dynamic.exceptions import NotFoundError
-
-
-async def apply(resource: Manifest) -> None:
-    """Create or patch one Kubernetes resource to its desired manifest."""
-    # Patch the common existing-resource path without a separate presence query.
-    try:
-        await resource.patch(resource.raw)
-    except NotFoundError:
-        await resource.create()
 
 
 async def delete_namespace(api: DynamicClient, name: str) -> None:

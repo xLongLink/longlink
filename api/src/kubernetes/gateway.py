@@ -3,6 +3,7 @@ import httpx2
 import asyncio
 from http import HTTPStatus
 from typing import TYPE_CHECKING
+from contextlib import suppress
 from src.kubernetes.resources import ConfigMap, Deployment
 
 if TYPE_CHECKING:
@@ -72,16 +73,8 @@ async def verify(api: "DynamicClient", gateway_url: str, gateway_certificate: st
     http_client = httpx2.AsyncClient(verify=context, trust_env=False, timeout=10, follow_redirects=False)
     async with http_client:
         while True:
-            # Probe routing only after the deployment checks succeed.
-            try:
+            with suppress(httpx2.TransportError):
                 response = await http_client.get(f"{gateway_url.rstrip('/')}/ready", headers={"Host": "internalkourier"})
-
-            # Transient connection failures remain retryable during readiness polling.
-            except httpx2.TransportError:
-                await asyncio.sleep(5)
-                continue
-
-            # Only a successful gateway probe completes readiness.
-            if response.status_code == HTTPStatus.OK:
-                return
+                if response.status_code == HTTPStatus.OK:
+                    return
             await asyncio.sleep(5)
