@@ -159,7 +159,7 @@ it('keeps the app tile loading shape through account, membership, tags, and apps
     }
 });
 
-it.each(['/', '/login', '/auth/register', '/docs', '/explore', '/company/public-solution'])(
+it.each(['/', '/login', '/auth/register', '/docs', '/solutions', '/company/public-solution'])(
     'does not impose a protected application shell on public hydration at %s',
     (path) => {
         // Arrange

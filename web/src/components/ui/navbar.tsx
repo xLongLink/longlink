@@ -9,9 +9,8 @@ import { Button, buttonVariants } from '@/components/shadcn/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/shadcn/sheet';
 
 const publicLinks = [
-    { href: '/explore/', label: 'Explore' },
     { href: '/solutions/', label: 'Solutions' },
-    { href: '/explore/companies/', label: 'Companies' },
+    // Restore /explore/companies/ in the navbar, footer, and sitemap when the directory launches.
     { href: '/docs/', label: 'Documentation' },
     { href: '/pricing/', label: 'Pricing' }
 ];

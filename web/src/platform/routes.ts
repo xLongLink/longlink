@@ -14,9 +14,7 @@ export default [
     {
         file: './layouts/explore.tsx',
         children: [
-            { path: 'explore', file: './routes/explore.tsx', id: 'explore' },
             { path: 'solutions', file: './routes/explore-solutions.tsx', id: 'solutions' },
-            { path: 'explore/catalog', file: './routes/explore.tsx', id: 'explore-catalog' },
             { path: 'explore/companies', file: './routes/explore-companies.tsx', id: 'explore-companies' }
         ]
     },

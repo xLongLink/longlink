@@ -4,10 +4,9 @@ import { Page } from '@/components/ui/page';
 
 export default function Explore() {
     const { pathname } = useLocation();
-    const path = pathname.replace(/\/+$/, '');
-    const title = path === '/solutions' ? 'Solutions' : path === '/explore/companies' ? 'Companies' : 'Explore';
+    const title = pathname.startsWith('/solutions') ? 'Solutions' : 'Companies';
     return (
-        <Page title={`${title} | LongLink`} description="Explore LongLink solutions, catalog, and companies.">
+        <Page title={`${title} | LongLink`} description={`Browse ${title.toLowerCase()} on LongLink.`}>
             <Publication navbarMaxWidth="100%" />
         </Page>
     );

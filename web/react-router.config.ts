@@ -22,9 +22,7 @@ const publicPagePaths = [
     '/',
     '/login',
     '/pricing',
-    '/explore',
     '/solutions',
-    '/explore/catalog',
     ...legalPaths,
     ...brandingPaths,
     ...documentationPaths
@@ -177,8 +175,7 @@ export default {
 
             await writeFile(path.join(clientDirectory, 'spa.json'), JSON.stringify(spaPaths));
 
-            // Include the public company directory alongside prerendered pages.
-            const urls = [...publicPagePaths, '/explore/companies']
+            const urls = publicPagePaths
                 .flatMap((pagePath) =>
                     pagePath === '/login'
                         ? []
