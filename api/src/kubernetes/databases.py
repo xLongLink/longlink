@@ -235,10 +235,7 @@ def _instance_ready(pod: Pod, desired_resources: dict[str, dict[str, str]]) -> b
         Whether the Pod is live, ready and running with the requested resources.
 
     """
-    status = pod.raw.get("status", {})
-    if pod.metadata.get("deletionTimestamp") is not None or status.get("phase") != "Running":
-        return False
-    if not any(condition.get("type") == "Ready" and condition.get("status") == "True" for condition in status.get("conditions", [])):
+    if pod.phase != "Running" or not pod.ready:
         return False
     if not desired_resources:
         return True
@@ -271,7 +268,7 @@ async def wait_ready(api: "DynamicClient", organization_id: UUID) -> None:
                 cluster.metadata.get("deletionTimestamp") is None
                 and status.get("readyInstances") == cluster.spec["instances"]
                 and any(condition.get("type") == "Ready" and condition.get("status") == "True" for condition in conditions)
-                and not any(condition.get("type") == "cnpg.io/hibernation" for condition in conditions)
+                and not any(condition.get("type") == HIBERNATION_ANNOTATION for condition in conditions)
             ):
                 await asyncio.sleep(1)
                 continue

@@ -1,8 +1,7 @@
 import pytest
 from uuid import UUID
 from unittest.mock import AsyncMock, MagicMock, create_autospec
-from src.kubernetes import utils as kubernetes_utils
-from src.kubernetes import organizations
+from src.kubernetes import namespace, organizations
 from tests.conftest import async_items, kubernetes_client
 from collections.abc import AsyncIterable
 from src.kubernetes.resources import Manifest
@@ -271,7 +270,7 @@ async def test_delete_namespace_waits_for_termination() -> None:
     ]
 
     # Act
-    await kubernetes_utils.delete_namespace(client, name)
+    await namespace.delete(client, name)
 
     # Assert
     client.delete.assert_awaited_once()

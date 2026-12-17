@@ -29,7 +29,8 @@ async def test_private_tunnel_routes_to_ready_pod_and_closes_active_peers() -> N
 
         """
         assert request.query["labelSelector"] == "role=primary"
-        return web.json_response({"items": [{"metadata": {"name": "pending"}}, pod]})
+        terminating = {**pod, "metadata": {"name": "old-primary", "deletionTimestamp": "2026-01-01T00:00:00Z"}}
+        return web.json_response({"items": [{"metadata": {"name": "pending"}}, terminating, pod]})
 
     async def forward(request: web.Request) -> web.WebSocketResponse:
         """Echo one framed message and observe tunnel shutdown.

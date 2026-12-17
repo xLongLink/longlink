@@ -419,7 +419,7 @@ async def test_mysql_organization_deletion_removes_registry_backed_revisions(
     namespace_cleanup = AsyncMock()
     storage_cleanup = AsyncMock()
     monkeypatch.setattr(src.operations.organizations.client, "api", AsyncMock(return_value=kubernetes_client()))
-    monkeypatch.setattr(src.operations.organizations.utils, "delete_namespace", namespace_cleanup)
+    monkeypatch.setattr(src.operations.organizations.namespace, "delete", namespace_cleanup)
     monkeypatch.setattr(src.operations.organizations.Storage, "delete", storage_cleanup)
 
     # Act through the real deletion lease, cleanup workflow, and final transaction.

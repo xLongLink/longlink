@@ -24,7 +24,7 @@ def storage_class_listing(monkeypatch: pytest.MonkeyPatch, classes: list[Storage
     [
         pytest.param([StorageClass("local-path")], "local-path", id="sole-class"),
         # An explicit default wins when several storage classes exist.
-        pytest.param([StorageClass("retain"), StorageClass("delete", default=True)], "delete", id="default-class"),
+        pytest.param([StorageClass("retain"), StorageClass("delete", default=True), StorageClass("other")], "delete", id="default-class"),
     ],
 )
 # Invalid listings must not silently select an arbitrary storage class.
