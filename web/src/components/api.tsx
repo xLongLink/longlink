@@ -1,10 +1,10 @@
 import { useLocation } from 'react-router';
 import { PageError } from '@/components/ui/utils';
-import { Toaster } from '@/components/shadcn/sonner';
+import { Toaster } from '@xlonglink/core/ui/sonner';
 import { createQueryRuntime } from '@/lib/react-query';
 import { ViewLoading } from '@/components/layouts/loading';
 import { ApiErrorContext, useApiError } from '@/lib/errors';
-import { Button } from '@/components/longlink/action/button';
+import { Button } from '@xlonglink/core/views/action/button';
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 import { createNotifications, NotificationContext } from '@/lib/notifications';
 import { QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Button } from '@/components/shadcn/button';
-import { Stack } from '@/components/longlink/layout/stack';
+import { Button } from '@xlonglink/core/ui/button';
+import { Stack } from '@xlonglink/core/layout/stack';
 
 export function SettingsLayout({ navigation, children }: { navigation: ReactNode; children: ReactNode }) {
     return (

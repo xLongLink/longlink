@@ -4,7 +4,7 @@ import { useFilters } from './use-filters';
 import { useApi } from '@/lib/hooks/use-api';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { ComputeRegistration } from './dialogs/compute-registration';
-import { Text, Stack, Button, Dialog, useConfirm } from '@/components/longlink';
+import { Text, Stack, Button, Dialog, useConfirm } from '@xlonglink/core/views';
 import { zPageComputeRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 
 export default function Compute() {

@@ -25,7 +25,7 @@ import {
     TableCell,
     useConfirm,
     type DropdownItem
-} from '@/components/longlink';
+} from '@xlonglink/core/views';
 
 type Solution = ReturnType<typeof useOrganizationSolutions>[0][number];
 

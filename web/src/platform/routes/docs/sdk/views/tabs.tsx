@@ -1,6 +1,6 @@
 import ViewLayout from './view-layout';
 import ExampleUrlState from './url-state';
-import { Tabs } from '@/components/longlink';
+import { Tabs } from '@xlonglink/core/views';
 
 /** Documents native tab composition and selection. */
 export default function TabsPage() {

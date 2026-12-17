@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import ViewLayout from './view-layout';
-import { Button, Dropdown } from '@/components/longlink';
+import { Button, Dropdown } from '@xlonglink/core/views';
 
 export default function DropdownPage() {
     return (

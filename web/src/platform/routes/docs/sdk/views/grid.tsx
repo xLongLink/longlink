@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Box, Text, Grid, GridItem } from '@/components/longlink';
+import { Box, Text, Grid, GridItem } from '@xlonglink/core/views';
 
 /** Documents Grid in LongLink Views. */
 export default function GridPage() {

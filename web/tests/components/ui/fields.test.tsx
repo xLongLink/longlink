@@ -5,7 +5,7 @@ import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { Controller, useForm } from 'react-hook-form';
 import { SliderExample } from '@/platform/routes/docs/sdk/views/slider';
-import { Input, Select, Slider, Switch, Checkbox, Combobox, Textarea, RadioGroup } from '@/components/longlink';
+import { Input, Select, Slider, Switch, Checkbox, Combobox, Textarea, RadioGroup } from '@xlonglink/core/views';
 
 it('focuses the invalid text field and preserves its descriptions after correction', async () => {
     function EmailForm() {

@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Empty, Button } from '@/components/longlink';
+import { Empty, Button } from '@xlonglink/core/views';
 
 /** Documents Empty in LongLink Views. */
 export default function EmptyPage() {

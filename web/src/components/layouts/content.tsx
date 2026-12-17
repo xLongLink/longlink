@@ -1,5 +1,5 @@
-import { cn } from 'cn';
 import type { ReactNode } from 'react';
+import { cn } from '@xlonglink/core/utils';
 
 /** Pins the card surface to the viewport while its content scrolls with the document. */
 export default function Content({

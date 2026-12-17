@@ -1,5 +1,5 @@
 import { DevelopmentProfile } from '@/solution/profile';
-import { Link } from '@/components/longlink/action/link';
+import { Link } from '@xlonglink/core/views/action/link';
 import { SolutionPage } from '@/views/host/solution-page';
 import { PathBreadcrumb } from '@/components/ui/breadcrumbs';
 

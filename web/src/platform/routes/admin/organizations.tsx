@@ -4,7 +4,7 @@ import { useFilters } from './use-filters';
 import { useMetadata } from './use-metadata';
 import { useApi } from '@/lib/hooks/use-api';
 import { zPageOrganizationIdentity } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Link, Text, Stack, Badge, Button, Dialog, Avatar, useConfirm } from '@/components/longlink';
+import { Link, Text, Stack, Badge, Button, Dialog, Avatar, useConfirm } from '@xlonglink/core/views';
 
 export default function Organizations() {
     const confirm = useConfirm();

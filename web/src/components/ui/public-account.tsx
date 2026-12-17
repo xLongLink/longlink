@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ProfileMenu } from '@/platform/profile';
 import { useCurrentUser } from '@/platform/hooks/use-user';
-import { SidebarMenuButton } from '@/components/shadcn/sidebar';
+import { SidebarMenuButton } from '@xlonglink/core/ui/sidebar';
 
 /** Keeps public pages usable without requiring an account. */
 export function PublicAccount() {

@@ -1,6 +1,6 @@
 import { useAction } from '@/platform/hooks/use-action';
-import { Button } from '@/components/longlink/action/button';
-import { Dialog } from '@/components/longlink/layout/dialog';
+import { Button } from '@xlonglink/core/views/action/button';
+import { Dialog } from '@xlonglink/core/views/layout/dialog';
 import {
     AlertDialog,
     AlertDialogContent,
@@ -8,7 +8,7 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogTitle
-} from '@/components/shadcn/alert-dialog';
+} from '@xlonglink/core/ui/alert-dialog';
 
 export function MembershipConfirmation({
     title,

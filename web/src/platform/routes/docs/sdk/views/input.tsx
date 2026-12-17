@@ -1,4 +1,4 @@
-import { Input } from '@/components/longlink';
+import { Input } from '@xlonglink/core/views';
 import FormDocumentation from './form-documentation';
 
 /** Shows a native text input with control-owned labeling and feedback. */

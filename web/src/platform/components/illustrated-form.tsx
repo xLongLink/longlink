@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { FormProvider, type FieldValues, type UseFormReturn } from 'react-hook-form';
-import { Form, Link, Text, Stack, Button, Dialog, Heading } from '@/components/longlink';
+import { Form, Link, Text, Stack, Button, Dialog, Heading } from '@xlonglink/core/views';
 
 type IllustratedFormProps<T extends FieldValues, U> = {
     form: UseFormReturn<T, unknown, U>;

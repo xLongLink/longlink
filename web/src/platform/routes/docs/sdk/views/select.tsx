@@ -1,4 +1,4 @@
-import { Select } from '@/components/longlink';
+import { Select } from '@xlonglink/core/views';
 import FormDocumentation from './form-documentation';
 
 /** Shows labeled options rather than public popup composition. */

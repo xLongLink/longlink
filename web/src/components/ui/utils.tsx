@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Spinner } from '@/components/shadcn/spinner';
-import { Empty } from '@/components/longlink/display/empty';
+import { Spinner } from '@xlonglink/core/ui/spinner';
+import { Empty } from '@xlonglink/core/views/display/empty';
 
 /** Renders a full-page loading indicator. */
 export function PageLoading({ label }: { label: string }) {

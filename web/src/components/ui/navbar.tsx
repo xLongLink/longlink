@@ -1,12 +1,12 @@
-import { cn } from 'cn';
 import type { ReactNode } from 'react';
+import { cn } from '@xlonglink/core/utils';
 import { useEffect, useState } from 'react';
 import { ExternalLink, Menu } from 'lucide-react';
 import { Link as RouterLink } from 'react-router';
 import { Wordmark } from '@/components/ui/wordmark';
-import { useMediaQuery } from '@/lib/hooks/use-media-query';
-import { Button, buttonVariants } from '@/components/shadcn/button';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/shadcn/sheet';
+import { Button, buttonVariants } from '@xlonglink/core/ui/button';
+import { useMediaQuery } from '@xlonglink/core/ui/use-media-query';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@xlonglink/core/ui/sheet';
 
 const publicLinks = [
     { href: '/solutions/', label: 'Solutions' },

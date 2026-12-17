@@ -8,7 +8,7 @@ import {
     BreadcrumbList,
     BreadcrumbPage,
     BreadcrumbSeparator
-} from '@/components/shadcn/breadcrumb';
+} from '@xlonglink/core/ui/breadcrumb';
 
 export type BreadcrumbItem = { label: ReactNode; href?: string };
 

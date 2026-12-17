@@ -20,7 +20,7 @@ import {
     TableCell,
     useConfirm,
     type DropdownItem
-} from '@/components/longlink';
+} from '@xlonglink/core/views';
 
 type Tag = z.output<typeof zOrganizationTagResponse>;
 type TagAction = { kind: 'create' } | { kind: 'edit'; tag: Tag };

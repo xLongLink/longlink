@@ -2,13 +2,13 @@
 import { act, useState } from 'react';
 import { withMounted } from '../../render';
 import { it, expect, vi } from 'vite-plus/test';
+import { Box } from '@xlonglink/core/layout/box';
 import userEvent from '@testing-library/user-event';
-import { Box } from '@/components/longlink/layout/box';
-import { BarChart } from '@/components/longlink/charts/bar';
-import { PieChart } from '@/components/longlink/charts/pie';
-import { Sankey } from '@/components/longlink/charts/sankey';
-import { AreaChart } from '@/components/longlink/charts/area';
-import { RadialBarChart } from '@/components/longlink/charts/radial-bar';
+import { BarChart } from '@xlonglink/core/views/charts/bar';
+import { PieChart } from '@xlonglink/core/views/charts/pie';
+import { Sankey } from '@xlonglink/core/views/charts/sankey';
+import { AreaChart } from '@xlonglink/core/views/charts/area';
+import { RadialBarChart } from '@xlonglink/core/views/charts/radial-bar';
 
 /** Supplies browser layout measurements while retaining the real responsive chart lifecycle. */
 function measureCharts(element: HTMLDivElement | null): void {

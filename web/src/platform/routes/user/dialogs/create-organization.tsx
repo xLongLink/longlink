@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
-import { Input } from '@/components/longlink';
+import { Input } from '@xlonglink/core/views';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';

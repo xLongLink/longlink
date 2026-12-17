@@ -2,8 +2,8 @@ import { it, expect, vi } from 'vite-plus/test';
 // @vitest-environment happy-dom
 import { act, createRef, useState } from 'react';
 import { renderStatic, withMounted } from '../../render';
-import { RequestContext } from '@/lib/view-capabilities';
-import { Image } from '@/components/longlink/display/image';
+import { Image } from '@xlonglink/core/views/display/image';
+import { RequestContext } from '@xlonglink/core/views/lib/view-capabilities';
 
 it('rejects alternate network sources supplied by untyped Views', () => {
     // Arrange

@@ -1,6 +1,6 @@
-import { cn } from 'cn';
+import { cn } from '@xlonglink/core/utils';
 import type { ComponentProps } from 'react';
-import { Stack } from '@/components/longlink/layout/stack';
+import { Stack } from '@xlonglink/core/layout/stack';
 
 type PageContainerProps = Pick<ComponentProps<typeof Stack>, 'children' | 'gap'> & { wide?: boolean; fill?: boolean };
 

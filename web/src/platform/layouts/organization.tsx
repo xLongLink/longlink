@@ -4,10 +4,10 @@ import { Settings } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
-import { Button } from '@/components/shadcn/button';
+import { Button } from '@xlonglink/core/ui/button';
 import { apiQueryOptions } from '@/lib/react-query';
 import Platform from '@/components/layouts/platform';
-import { Spinner } from '@/components/shadcn/spinner';
+import { Spinner } from '@xlonglink/core/ui/spinner';
 import { useIsFetching, useQuery } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
 import { organizationSettings } from '@/platform/organization-settings';
@@ -27,7 +27,7 @@ import {
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger
-} from '@/components/shadcn/dropdown-menu';
+} from '@xlonglink/core/ui/dropdown-menu';
 
 export type OrganizationContext = z.output<typeof zUserOrganizationMembership> & {
     tags: z.output<typeof zOrganizationTagResponse>[];

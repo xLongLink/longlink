@@ -3,10 +3,10 @@ import { ChevronsUpDown } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Link as RouterLink } from 'react-router';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Skeleton } from '@/components/shadcn/skeleton';
-import { Button } from '@/components/longlink/action/button';
-import { Avatar } from '@/components/longlink/display/avatar';
-import { SidebarMenuButton } from '@/components/shadcn/sidebar';
+import { Skeleton } from '@xlonglink/core/ui/skeleton';
+import { Button } from '@xlonglink/core/views/action/button';
+import { Avatar } from '@xlonglink/core/views/display/avatar';
+import { SidebarMenuButton } from '@xlonglink/core/ui/sidebar';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import {
     DropdownMenu,
@@ -15,7 +15,7 @@ import {
     DropdownMenuItem,
     DropdownMenuLabel,
     DropdownMenuTrigger
-} from '@/components/shadcn/dropdown-menu';
+} from '@xlonglink/core/ui/dropdown-menu';
 
 export type OrganizationIdentity = { id: string; name?: string };
 

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import ViewLayout, { ViewCode } from './view-layout';
-import { RequestContext } from '@/lib/view-capabilities';
-import { Box, Button, Form, Select, Stack, Text, useForm } from '@/components/longlink';
+import { RequestContext } from '@xlonglink/core/views/lib/view-capabilities';
+import { Box, Button, Form, Select, Stack, Text, useForm } from '@xlonglink/core/views';
 
 const statusOptions = [
     { value: 'open', label: 'Open' },

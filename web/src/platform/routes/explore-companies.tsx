@@ -1,10 +1,10 @@
 import { api } from '@/lib/api';
 import { useEffect, useRef } from 'react';
-import { Input } from '@/components/shadcn/input';
-import { Button } from '@/components/shadcn/button';
+import { Input } from '@xlonglink/core/ui/input';
+import { Button } from '@xlonglink/core/ui/button';
 import type { ClientLoaderFunctionArgs } from 'react-router';
-import { Avatar } from '@/components/longlink/display/avatar';
-import { Pagination } from '@/components/longlink/action/pagination';
+import { Avatar } from '@xlonglink/core/views/display/avatar';
+import { Pagination } from '@xlonglink/core/views/action/pagination';
 import { zCompanyPage } from '@/lib/generated/platform-api-v1/zod.gen';
 import { Form, Link, useLoaderData, useLocation, useNavigation, useSearchParams, useSubmit } from 'react-router';
 

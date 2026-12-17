@@ -3,19 +3,19 @@ import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
 import Platform from '@/components/layouts/platform';
+import { Stack } from '@xlonglink/core/layout/stack';
 import * as permissions from '@/platform/permissions';
-import { Text } from '@/components/longlink/display/text';
 import { SolutionPage } from '@/views/host/solution-page';
-import { Stack } from '@/components/longlink/layout/stack';
+import { Text } from '@xlonglink/core/views/display/text';
 import { useParams, useOutletContext } from 'react-router';
 import NotFoundLayout from '@/components/layouts/not-found';
-import { Empty } from '@/components/longlink/display/empty';
-import { Heading } from '@/components/longlink/display/heading';
+import { Empty } from '@xlonglink/core/views/display/empty';
+import { Heading } from '@xlonglink/core/views/display/heading';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
-import { CodeBlock, CodeBlockContent, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
+import { CodeBlock, CodeBlockContent, CodeBlockCopyButton } from '@xlonglink/core/reui/code-block/code-block';
 
 /** Renders one proxy-backed organization solution after membership resolves. */
 export default function OrganizationSolution() {

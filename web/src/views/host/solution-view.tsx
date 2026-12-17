@@ -1,14 +1,14 @@
 import * as host from '@/views/host';
-import { requestUrl } from '@/lib/url';
 import { useParams } from 'react-router';
 import { JsxView } from '@/views/host/jsx-view';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useEffectEvent } from 'react';
 import { sha256Hex } from '@/views/host/integrity';
 import type { ViewRuntime } from '@/views/manifest';
-import { Spinner } from '@/components/shadcn/spinner';
+import { Spinner } from '@xlonglink/core/ui/spinner';
 import { viewSourceOptions } from '@/views/host/queries';
-import { Button } from '@/components/longlink/action/button';
+import { requestUrl } from '@xlonglink/core/views/lib/url';
+import { Button } from '@xlonglink/core/views/action/button';
 import { PageError, PageLoading } from '@/components/ui/utils';
 
 /** Loads one routed View using its Solution's verified runtime. */

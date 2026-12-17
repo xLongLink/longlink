@@ -2,7 +2,7 @@
 import { withMounted } from '../../render';
 import { it, expect, vi } from 'vite-plus/test';
 import { act, useLayoutEffect, useState } from 'react';
-import { useObjectUrl } from '@/components/longlink/hooks/use-object-url';
+import { useObjectUrl } from '@xlonglink/core/views/hooks/use-object-url';
 
 it('does not expose a revoked URL when the same Blob returns after removal', async () => {
     // Arrange

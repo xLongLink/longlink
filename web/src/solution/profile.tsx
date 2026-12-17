@@ -1,8 +1,8 @@
 import { useLayoutEffect } from 'react';
 import type { DevelopmentUser } from '@/views/manifest';
-import { Text } from '@/components/longlink/display/text';
-import { Avatar } from '@/components/longlink/display/avatar';
-import { SidebarMenuButton } from '@/components/shadcn/sidebar';
+import { Text } from '@xlonglink/core/views/display/text';
+import { Avatar } from '@xlonglink/core/views/display/avatar';
+import { SidebarMenuButton } from '@xlonglink/core/ui/sidebar';
 import { BookOpen, ChevronsUpDown, ExternalLink } from 'lucide-react';
 import { getDevelopmentUser, setDevelopmentUser } from '@/solution/development';
 import {
@@ -13,7 +13,7 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger
-} from '@/components/shadcn/dropdown-menu';
+} from '@xlonglink/core/ui/dropdown-menu';
 
 /** Switches local request identity without exposing production account controls. */
 export function DevelopmentProfile({ users }: { users: readonly DevelopmentUser[] }) {

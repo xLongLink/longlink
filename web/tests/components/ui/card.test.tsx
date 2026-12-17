@@ -4,8 +4,8 @@ import { compileView } from '@/views/compiler';
 import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { withMounted, renderStatic } from '../../render';
-import { Card } from '@/components/longlink/layout/card';
-import { LinkNavigationContext } from '@/lib/view-capabilities';
+import { Card } from '@xlonglink/core/views/layout/card';
+import { LinkNavigationContext } from '@xlonglink/core/views/lib/view-capabilities';
 
 it('keeps header and footer actions independent of surface activation', async () => {
     const action = vi.fn();

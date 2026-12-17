@@ -4,19 +4,19 @@ import Connections from './connections';
 import { useLocation } from 'react-router';
 import AppearanceSettings from './appearance';
 import { ApiBoundary } from '@/components/api';
-import { Input } from '@/components/shadcn/input';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
+import { Input } from '@xlonglink/core/ui/input';
+import { Stack } from '@xlonglink/core/layout/stack';
+import { Separator } from '@xlonglink/core/ui/separator';
+import { Text } from '@xlonglink/core/views/display/text';
 import { Plug, UserRound, Building2 } from 'lucide-react';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Avatar } from '@/components/longlink/display/avatar';
-import { Field, FieldLabel } from '@/components/shadcn/field';
+import { Field, FieldLabel } from '@xlonglink/core/ui/field';
+import { Avatar } from '@xlonglink/core/views/display/avatar';
 import OrganizationManagement from './organization-management';
-import { Heading } from '@/components/longlink/display/heading';
+import { Heading } from '@xlonglink/core/views/display/heading';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
 import { useUpdateUser, useAuthenticatedUser } from '@/platform/hooks/use-user';
-import { ConfirmationProvider } from '@/components/longlink/action/confirmation';
+import { ConfirmationProvider } from '@xlonglink/core/views/action/confirmation';
 
 /** Renders account metadata and resets drafts when the authenticated identity changes. */
 export default function Settings() {

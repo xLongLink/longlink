@@ -4,17 +4,17 @@ import { useState } from 'react';
 import { useApiError } from '@/lib/errors';
 import { ApiBoundary } from '@/components/api';
 import { apiQueryOptions } from '@/lib/react-query';
+import { Stack } from '@xlonglink/core/layout/stack';
 import { Ban, Eye, Pencil, Shield } from 'lucide-react';
-import { Text } from '@/components/longlink/display/text';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Empty } from '@/components/longlink/display/empty';
-import { Button } from '@/components/longlink/action/button';
-import { Dialog } from '@/components/longlink/layout/dialog';
-import { Avatar } from '@/components/longlink/display/avatar';
+import { Text } from '@xlonglink/core/views/display/text';
+import { Empty } from '@xlonglink/core/views/display/empty';
+import { Button } from '@xlonglink/core/views/action/button';
+import { Dialog } from '@xlonglink/core/views/layout/dialog';
+import { Avatar } from '@xlonglink/core/views/display/avatar';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useMutation, useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn/select';
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/longlink/display/table';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@xlonglink/core/ui/select';
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@xlonglink/core/views/display/table';
 
 export function SolutionPermissionsDialog({
     solutionId,

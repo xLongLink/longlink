@@ -1,4 +1,4 @@
-import { Switch } from '@/components/longlink';
+import { Switch } from '@xlonglink/core/views';
 import FormDocumentation from './form-documentation';
 
 /** Shows a labeled boolean preference. */

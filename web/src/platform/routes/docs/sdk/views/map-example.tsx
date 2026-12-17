@@ -1,5 +1,5 @@
-import type { MapMarker, MapRoute, MapArc } from '@/components/longlink';
-import { Box, ArcMap, RouteMap, StreetMap, MarkerMap, ClusterMap } from '@/components/longlink';
+import type { MapMarker, MapRoute, MapArc } from '@xlonglink/core/views';
+import { Box, ArcMap, RouteMap, StreetMap, MarkerMap, ClusterMap } from '@xlonglink/core/views';
 
 export type MapName = 'StreetMap' | 'MarkerMap' | 'RouteMap' | 'ClusterMap' | 'ArcMap';
 

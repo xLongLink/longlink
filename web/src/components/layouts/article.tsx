@@ -1,11 +1,11 @@
 import { Page } from '@/components/ui/page';
-import { Scrollspy } from '@/components/reui/scrollspy';
-import { Separator } from '@/components/shadcn/separator';
-import { Button } from '@/components/longlink/action/button';
+import { Separator } from '@xlonglink/core/ui/separator';
+import { Scrollspy } from '@xlonglink/core/reui/scrollspy';
 import { PathBreadcrumb } from '@/components/ui/breadcrumbs';
+import { Button } from '@xlonglink/core/views/action/button';
 import { useEffect, useEffectEvent, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
-import { Timestamp } from '@/components/longlink/display/timestamp';
+import { Timestamp } from '@xlonglink/core/views/display/timestamp';
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router';
 
 /** Labels for public article route segments shared with visible breadcrumbs. */

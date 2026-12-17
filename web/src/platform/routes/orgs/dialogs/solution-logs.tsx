@@ -2,11 +2,11 @@ import { z } from 'zod';
 import { RefreshCw } from 'lucide-react';
 import { ApiBoundary } from '@/components/api';
 import { apiQueryOptions } from '@/lib/react-query';
+import { Stack } from '@xlonglink/core/layout/stack';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Button } from '@/components/longlink/action/button';
-import { Dialog } from '@/components/longlink/layout/dialog';
-import { CodeBlock, CodeBlockContent, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
+import { Button } from '@xlonglink/core/views/action/button';
+import { Dialog } from '@xlonglink/core/views/layout/dialog';
+import { CodeBlock, CodeBlockContent, CodeBlockCopyButton } from '@xlonglink/core/reui/code-block/code-block';
 
 export function SolutionLogsDialog({ solutionId, onClose }: { solutionId: string; onClose: () => void }) {
     return (

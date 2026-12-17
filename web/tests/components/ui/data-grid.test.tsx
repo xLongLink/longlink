@@ -4,8 +4,8 @@ import { withMounted } from '../../render';
 import { it, expect } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { filterFn_includesString } from '@tanstack/react-table';
-import { useTable } from '@/components/longlink/hooks/use-table';
-import type { ColumnDef, RowSelectionState } from '@/components/longlink/hooks/use-table';
+import { useTable } from '@xlonglink/core/views/hooks/use-table';
+import type { ColumnDef, RowSelectionState } from '@xlonglink/core/views/hooks/use-table';
 import {
     DataGrid,
     DataGridTable,
@@ -15,7 +15,7 @@ import {
     DataGridTableRowSelectAll,
     dataGridFeatures,
     type DataGridFeatures
-} from '@/components/longlink';
+} from '@xlonglink/core/views';
 
 type Shipment = { id: string; name: string; price: number };
 

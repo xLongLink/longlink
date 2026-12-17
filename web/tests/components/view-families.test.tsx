@@ -1,6 +1,6 @@
 import { withMounted } from '../render';
 import { expect, it, vi } from 'vite-plus/test';
-import type { MapRef } from '@/components/mapcn/map';
+import type { MapRef } from '@xlonglink/core/mapcn/map';
 // @vitest-environment happy-dom
 import { act, createContext, createRef, useContext, useImperativeHandle, type ReactNode } from 'react';
 
@@ -27,7 +27,7 @@ it('loads chart and composed map families independently without hiding siblings 
         await charts.promise;
         return await original();
     });
-    vi.doMock('@/components/mapcn/map', async () => {
+    vi.doMock('@xlonglink/core/mapcn/map', async () => {
         loaded.maps = true;
         await maps.promise;
         return {
@@ -114,7 +114,7 @@ it('keeps a failed optional chart dependency local to its region', async () => {
     } finally {
         error.mockRestore();
         vi.doUnmock('recharts');
-        vi.doUnmock('@/components/mapcn/map');
+        vi.doUnmock('@xlonglink/core/mapcn/map');
     }
 });
 

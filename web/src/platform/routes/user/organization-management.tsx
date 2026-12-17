@@ -1,21 +1,21 @@
 import { api } from '@/lib/api';
 import { ExternalLink, Plus } from 'lucide-react';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Link } from '@/components/longlink/action/link';
+import { Stack } from '@xlonglink/core/layout/stack';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Badge } from '@/components/longlink/display/badge';
-import { Empty } from '@/components/longlink/display/empty';
-import { Button } from '@/components/longlink/action/button';
-import { Avatar } from '@/components/longlink/display/avatar';
-import { Heading } from '@/components/longlink/display/heading';
+import { Separator } from '@xlonglink/core/ui/separator';
+import { Link } from '@xlonglink/core/views/action/link';
+import { Text } from '@xlonglink/core/views/display/text';
+import { Badge } from '@xlonglink/core/views/display/badge';
+import { Empty } from '@xlonglink/core/views/display/empty';
+import { Button } from '@xlonglink/core/views/action/button';
+import { Avatar } from '@xlonglink/core/views/display/avatar';
+import { Heading } from '@xlonglink/core/views/display/heading';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/longlink/display/table';
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@xlonglink/core/views/display/table';
 
 const membershipsQuery = apiQueryOptions('/api/v1/me/organizations', schemas.zUserOrganizationMembership.array());
 

@@ -78,73 +78,8 @@ export default defineConfig(({ mode }) => {
             jsPlugins: ['eslint-plugin-perfectionist'],
             plugins: ['oxc', 'typescript', 'unicorn', 'react'],
             overrides: [
-                // Keep registry code upstream-compatible without applying LongLink's authoring conventions.
-                {
-                    files: ['src/components/reui/**/*', 'src/components/mapcn/**/*'],
-                    rules: {
-                        'react/exhaustive-deps': 'warn',
-                        'typescript/no-base-to-string': 'off',
-                        'react/rules-of-hooks': 'error',
-                        'react/refs': 'off',
-                        'react/immutability': 'off',
-                        'react/set-state-in-effect': 'off'
-                    }
-                },
-                {
-                    files: ['src/components/shadcn/**/*', 'src/components/reui/**/*', 'src/components/mapcn/**/*'],
-                    rules: {
-                        'no-restricted-imports': [
-                            'error',
-                            {
-                                patterns: [
-                                    {
-                                        group: [
-                                            '@/lib/view-capabilities',
-                                            '**/lib/view-capabilities',
-                                            '@/platform/**',
-                                            '@/solution/**',
-                                            '@/components/longlink/**',
-                                            '@/views/**',
-                                            '@/components/ui/*',
-                                            '../ui/*',
-                                            '../../ui/*'
-                                        ],
-                                        message:
-                                            'Library components must not depend on View runtime contexts or application UI components.'
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                },
-                {
-                    files: ['src/components/longlink/**/*'],
-                    rules: {
-                        'no-restricted-imports': [
-                            'error',
-                            { patterns: ['@/platform/**', '@/solution/**', '@/views/**', '@/components/ui/**'] }
-                        ]
-                    }
-                },
-                {
-                    files: ['src/lib/view-capabilities.ts'],
-                    rules: {
-                        'no-restricted-imports': [
-                            'error',
-                            {
-                                patterns: [
-                                    {
-                                        group: ['@/components/ui/*', '**/components/ui/*', '../ui/*'],
-                                        message: 'View runtime contexts must not depend on application UI components.'
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                },
                 {
                     files: ['**/*'],
-                    excludeFiles: ['src/components/reui/**/*', 'src/components/mapcn/**/*'],
                     rules: {
                         'oxc/no-accumulating-spread': 'error',
                         'perfectionist/sort-imports': [
@@ -186,6 +121,9 @@ export default defineConfig(({ mode }) => {
         },
 
         resolve: { tsconfigPaths: true },
+        // Core's map and PDF workers need Vite's ?raw transform.
+        optimizeDeps: { exclude: ['@xlonglink/core'] },
+        ssr: { noExternal: ['@xlonglink/core'] },
 
         server: {
             host: devServerHost,

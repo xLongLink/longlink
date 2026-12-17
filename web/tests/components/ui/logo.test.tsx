@@ -3,9 +3,9 @@
 import { withMounted } from '../../render';
 import { it, expect, vi } from 'vite-plus/test';
 import { act, useEffect, useState } from 'react';
-import { RequestContext } from '@/lib/view-capabilities';
-import { Logo } from '@/components/longlink/display/logo';
+import { Logo } from '@xlonglink/core/views/display/logo';
 import { useQueryClient, type QueryClient } from '@tanstack/react-query';
+import { RequestContext } from '@xlonglink/core/views/lib/view-capabilities';
 
 it.each(['load', 'error'])('decodes a new Blob at the same URL after the previous image emits %s', async (event) => {
     // Arrange

@@ -4,9 +4,9 @@ import { withMounted } from '../../render';
 import { act, type ContextType } from 'react';
 import { it, expect, vi } from 'vite-plus/test';
 import { requestSchema } from '@/views/protocol';
-import { RequestContext } from '@/lib/view-capabilities';
-import { useForm } from '@/components/longlink/hooks/use-form';
-import type { FormOptions } from '@/components/longlink/hooks/use-form';
+import { useForm } from '@xlonglink/core/views/hooks/use-form';
+import type { FormOptions } from '@xlonglink/core/views/hooks/use-form';
+import { RequestContext } from '@xlonglink/core/views/lib/view-capabilities';
 
 it('preserves multipart values and filenames when object submissions reach the host', async () => {
     // Arrange

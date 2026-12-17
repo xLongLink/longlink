@@ -6,7 +6,7 @@ import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { DevelopmentProfile } from '@/solution/profile';
 import type { DevelopmentUser } from '@/views/manifest';
-import { SidebarProvider } from '@/components/shadcn/sidebar';
+import { SidebarProvider } from '@xlonglink/core/ui/sidebar';
 import { developmentCookie, getDevelopmentUser, setDevelopmentUser } from '@/solution/development';
 
 const users: DevelopmentUser[] = [

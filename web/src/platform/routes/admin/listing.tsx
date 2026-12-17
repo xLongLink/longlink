@@ -16,7 +16,7 @@ import {
     DataGridScrollArea,
     type ColumnDef,
     type DataGridFeatures
-} from '@/components/longlink';
+} from '@xlonglink/core/views';
 
 type ListingProps<Row extends { id: string }> = {
     title: string;

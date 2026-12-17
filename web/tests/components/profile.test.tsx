@@ -7,7 +7,7 @@ import { it, expect, vi } from 'vite-plus/test';
 import { ProfileMenu } from '@/platform/profile';
 import userEvent from '@testing-library/user-event';
 import { ErrorBoundary } from 'react-error-boundary';
-import { SidebarProvider } from '@/components/shadcn/sidebar';
+import { SidebarProvider } from '@xlonglink/core/ui/sidebar';
 import { user, TestAccountProvider } from '../platform/render';
 
 /** Observes real Router navigation without replacing its link behavior. */

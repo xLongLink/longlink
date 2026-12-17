@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { resolveRequestUrl } from '@/lib/url';
+import { resolveRequestUrl } from '@xlonglink/core/views/lib/url';
 
 /** Returns whether a manifest route is a normalized supported React Router path. */
 function isRoute(route: string): boolean {

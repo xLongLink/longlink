@@ -15,7 +15,7 @@ import {
     TableBody,
     TableCell,
     Timestamp
-} from '@/components/longlink';
+} from '@xlonglink/core/views';
 
 /** Keeps private invoice reads scoped to the active owner-only settings section. */
 export default function Invoices({ base, canManage }: { base: string; canManage: boolean }) {

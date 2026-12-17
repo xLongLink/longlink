@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Stack, Avatar, AvatarGroup } from '@/components/longlink';
+import { Stack, Avatar, AvatarGroup } from '@xlonglink/core/views';
 
 /** Documents the LongLink Avatar in Views. */
 export default function AvatarPage() {

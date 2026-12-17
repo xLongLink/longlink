@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import ViewLayout from './view-layout';
-import { Link, Stack, Dialog } from '@/components/longlink';
+import { Link, Stack, Dialog } from '@xlonglink/core/views';
 
 /** Documents Link in LongLink Views. */
 export default function LinkPage() {

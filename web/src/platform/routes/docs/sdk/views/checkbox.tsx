@@ -1,4 +1,4 @@
-import { Checkbox } from '@/components/longlink';
+import { Checkbox } from '@xlonglink/core/views';
 import FormDocumentation from './form-documentation';
 
 /** Shows a checkbox whose visible label activates the control. */

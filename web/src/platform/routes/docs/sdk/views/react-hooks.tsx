@@ -1,5 +1,5 @@
 import ViewLayout, { ViewCode } from './view-layout';
-import { InlineCode } from '@/components/shadcn/inline-code';
+import { InlineCode } from '@xlonglink/core/ui/inline-code';
 
 const examples = {
     useState: {

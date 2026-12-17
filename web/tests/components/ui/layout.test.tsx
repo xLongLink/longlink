@@ -4,7 +4,7 @@ import { withMounted } from '../../render';
 import { it, expect } from 'vite-plus/test';
 import Content from '@/components/layouts/content';
 import userEvent from '@testing-library/user-event';
-import { Stack, StackItem } from '@/components/longlink/layout/stack';
+import { Stack, StackItem } from '@xlonglink/core/layout/stack';
 
 it('retains an unsaved content draft when its toolbar is removed and restored', async () => {
     const user = userEvent.setup();

@@ -5,12 +5,12 @@ import { CircleX } from 'lucide-react';
 import { compileView } from './compiler';
 import { PendingRequests } from './pending';
 import { createRoot } from 'react-dom/client';
-import { ReportedError } from '@/lib/reported';
+import { Spinner } from '@xlonglink/core/ui/spinner';
 import { ErrorBoundary } from 'react-error-boundary';
-import { Spinner } from '@/components/shadcn/spinner';
+import { ReportedError } from '@xlonglink/core/views/lib/reported';
 import { appearanceSchema, type Appearance } from '@/lib/appearance';
-import { ConfirmationProvider } from '@/components/longlink/action/confirmation';
-import { Alert, AlertTitle, AlertDescription, AlertAction } from '@/components/reui/alert';
+import { ConfirmationProvider } from '@xlonglink/core/views/action/confirmation';
+import { Alert, AlertTitle, AlertDescription, AlertAction } from '@xlonglink/core/reui/alert';
 import { QueryClient, QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
 import {
     RequestContext,
@@ -18,7 +18,7 @@ import {
     MenuNavigationContext,
     UrlStateContext,
     DialogActivityContext
-} from '@/lib/view-capabilities';
+} from '@xlonglink/core/views/lib/view-capabilities';
 import {
     requestPayloadSchema,
     parametersSchema,

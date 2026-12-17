@@ -1,5 +1,5 @@
-import { load } from '@/lib/icons';
 import { it, expect } from 'vite-plus/test';
+import { load } from '@xlonglink/core/views/lib/icons';
 
 it('loads installed glyphs and rejects inherited catalog names', async () => {
     // Act

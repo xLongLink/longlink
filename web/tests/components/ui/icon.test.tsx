@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import * as icons from '@/lib/icons';
 import { withMounted } from '../../render';
-import { Icon } from '@/components/longlink/display/icon';
+import * as icons from '@xlonglink/core/views/lib/icons';
+import { Icon } from '@xlonglink/core/views/display/icon';
 import { it, expect, vi, afterEach } from 'vite-plus/test';
 
 afterEach(() => {

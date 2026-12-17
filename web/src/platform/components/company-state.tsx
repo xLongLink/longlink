@@ -1,5 +1,5 @@
 import { ApiError } from '@/lib/api';
-import { Button } from '@/components/shadcn/button';
+import { Button } from '@xlonglink/core/ui/button';
 import NotFoundLayout from '@/components/layouts/not-found';
 import { isRouteErrorResponse, Link, useLocation, useRevalidator, useRouteError } from 'react-router';
 

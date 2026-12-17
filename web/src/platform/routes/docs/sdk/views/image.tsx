@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Box, Image } from '@/components/longlink';
+import { Box, Image } from '@xlonglink/core/views';
 import photo from '../../../../../../../sdk/longlink/.static/new/src/assets/skyline.jpg?inline';
 
 /** Documents scoped images and optional framing in LongLink Views. */

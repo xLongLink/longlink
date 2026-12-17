@@ -6,7 +6,7 @@ import { withMounted } from '../render';
 import { useLocation } from 'react-router';
 import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
-import { SidebarProvider } from '@/components/shadcn/sidebar';
+import { SidebarProvider } from '@xlonglink/core/ui/sidebar';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 
 /** Observes actual Router navigation. */
