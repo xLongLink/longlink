@@ -1,5 +1,5 @@
 from uuid import UUID
-from typing import Literal
+from typing import TYPE_CHECKING, Literal, cast
 from fastapi import HTTPException
 from datetime import UTC, datetime
 from sqlmodel import col
@@ -20,6 +20,21 @@ from src.database.models.solutions import Revision, Solution
 from src.database.models.association import UserOrganization
 from src.database.models.permissions import PermissionCatalog, SolutionMemberAccess
 from src.database.models.organizations import Organization
+
+if TYPE_CHECKING:
+    from sqlalchemy.engine import CursorResult
+
+
+async def update_active(session: AsyncSession, solution_id: UUID, **values: object) -> bool:
+    """Apply a deployment change only while the Solution is active.
+
+    Returns:
+        Whether the Solution still existed and had not been marked for deletion.
+
+    """
+    statement = update(Solution).where(col(Solution.id) == solution_id, col(Solution.deleted_at).is_(None)).values(**values)
+    result = cast("CursorResult[tuple[object, ...]]", await session.execute(statement))
+    return result.rowcount == 1
 
 
 async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[Solution], int]:
