@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock
 from aiohttp.test_utils import TestServer
 from kubernetes.aio.client import ApiClient, Configuration
 from kubernetes.aio.dynamic import DynamicClient
-from src.kubernetes.forwarding import Service
+from src.kubernetes.forwarding import portforward
 
 
 async def test_private_tunnel_routes_to_ready_pod_and_closes_active_peers() -> None:
@@ -63,10 +63,8 @@ async def test_private_tunnel_routes_to_ready_pod_and_closes_active_peers() -> N
     async with asyncio.timeout(5), TestServer(app) as server:
         configuration = Configuration(host=str(server.make_url("")).rstrip("/"), api_key={"BearerToken": f"Bearer {token}"})
         async with ApiClient(configuration) as api:
-            service = Service("database-rw", namespace="tenant", api=DynamicClient(api))
-
             # Act
-            async with service.portforward(5432) as port:
+            async with portforward(DynamicClient(api), "tenant", "database-rw", 5432) as port:
                 reader, writer = await asyncio.open_connection("127.0.0.1", port)
                 writer.write(b"\xffquery")
                 reply = await reader.readexactly(len(b"\xffreply"))

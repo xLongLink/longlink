@@ -1,17 +1,16 @@
 import json
 import asyncio
 from uuid import UUID
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 from src.utils import postgres, templates
 from contextlib import asynccontextmanager
 from sqlalchemy import text
-from src.kubernetes import tls, namespace
+from src.kubernetes import tls, pods, namespace, resources
 from collections.abc import AsyncGenerator
 from sqlalchemy.engine import URL
 from importlib.resources import files
-from src.kubernetes.resources import Pod, Secret, Namespace, NetworkPolicy, ResourceQuota, ClusterResource
 from kubernetes.utils.quantity import parse_quantity
-from src.kubernetes.forwarding import Service
+from src.kubernetes.forwarding import portforward
 from kubernetes.aio.dynamic.exceptions import NotFoundError
 from src.database.models.organizations import Organization
 
@@ -22,16 +21,14 @@ HIBERNATION_ANNOTATION = "cnpg.io/hibernation"
 HIBERNATION_OWNER = "longlink.io/hibernation"
 
 
-async def _load_cluster(api: "DynamicClient", organization_id: UUID) -> ClusterResource:
+async def _load_cluster(api: "DynamicClient", organization_id: UUID) -> dict[str, Any]:
     """Read the current CNPG database state.
 
     Returns:
         The refreshed Cluster in the Organization's database namespace.
 
     """
-    cluster = ClusterResource("database", namespace=namespace.database(organization_id), api=api)
-    await cluster.refresh()
-    return cluster
+    return await api.get(resources.CLUSTERS, name="database", namespace=namespace.database(organization_id), serializer=resources.raw)
 
 
 async def hibernated(api: "DynamicClient", organization_id: UUID) -> bool:
@@ -43,7 +40,7 @@ async def hibernated(api: "DynamicClient", organization_id: UUID) -> bool:
     """
     # A persisted sleeping state can precede the annotation write when its worker crashes.
     cluster = await _load_cluster(api, organization_id)
-    return cluster.metadata.get("annotations", {}).get(HIBERNATION_ANNOTATION) == "on"
+    return cluster["metadata"].get("annotations", {}).get(HIBERNATION_ANNOTATION) == "on"
 
 
 async def idle(api: "DynamicClient", organization: Organization) -> bool:
@@ -54,7 +51,7 @@ async def idle(api: "DynamicClient", organization: Organization) -> bool:
 
     """
     # A live compute Pod can open SQL after this check, even without an API request.
-    if await Pod.first_active(api=api, namespace=namespace.compute(organization.id)) is not None:
+    if next(await pods.active(api, namespace.compute(organization.id)), None) is not None:
         return False
 
     # Include idle connections: they can resume work without a new activity admission.
@@ -68,13 +65,18 @@ async def idle(api: "DynamicClient", organization: Organization) -> bool:
         return not result.scalar_one()
 
 
-async def _patch_annotations(cluster: ClusterResource, annotations: dict[str, str]) -> None:
+async def _patch_annotations(api: "DynamicClient", metadata: dict[str, Any], annotations: dict[str, str]) -> None:
     """Replace annotations only if the observed Cluster version is still current."""
-    await cluster.patch(
-        [
-            {"op": "test", "path": "/metadata/resourceVersion", "value": cluster.metadata["resourceVersion"]},
+    await api.patch(
+        resources.CLUSTERS,
+        name=metadata["name"],
+        namespace=metadata["namespace"],
+        body=[
+            {"op": "test", "path": "/metadata/resourceVersion", "value": metadata["resourceVersion"]},
             {"op": "add", "path": "/metadata/annotations", "value": annotations},
         ],
+        content_type="application/json-patch+json",
+        serializer=resources.raw,
     )
 
 
@@ -87,11 +89,11 @@ async def hibernate(api: "DynamicClient", organization_id: UUID) -> bool:
     """
     # Do not adopt an operator's manually hibernated database.
     cluster = await _load_cluster(api, organization_id)
-    annotations = cluster.metadata.get("annotations", {})
+    annotations = cluster["metadata"].get("annotations", {})
     if annotations.get(HIBERNATION_ANNOTATION) == "on":
         return annotations.get(HIBERNATION_OWNER) == "managed"
 
-    await _patch_annotations(cluster, {**annotations, HIBERNATION_ANNOTATION: "on", HIBERNATION_OWNER: "managed"})
+    await _patch_annotations(api, cluster["metadata"], {**annotations, HIBERNATION_ANNOTATION: "on", HIBERNATION_OWNER: "managed"})
     return True
 
 
@@ -104,7 +106,7 @@ async def wake(api: "DynamicClient", organization_id: UUID) -> None:
     """
     # Refresh ownership on every retry rather than trusting a persisted availability state.
     cluster = await _load_cluster(api, organization_id)
-    annotations = cluster.metadata.get("annotations", {})
+    annotations = cluster["metadata"].get("annotations", {})
     if annotations.get(HIBERNATION_OWNER) != "managed":
         if annotations.get(HIBERNATION_ANNOTATION) == "on":
             msg = "Database is manually hibernated"
@@ -112,7 +114,7 @@ async def wake(api: "DynamicClient", organization_id: UUID) -> None:
         return
 
     retained = {key: value for key, value in annotations.items() if key not in {HIBERNATION_ANNOTATION, HIBERNATION_OWNER}}
-    await _patch_annotations(cluster, retained)
+    await _patch_annotations(api, cluster["metadata"], retained)
 
 
 def _allocation(storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> tuple[dict[str, str], dict[str, dict[str, str]]]:
@@ -144,14 +146,14 @@ def _allocation(storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> tupl
     return quota, resources
 
 
-def _validate_storage(cluster: ClusterResource, storage_bytes: int) -> None:
+def _validate_storage(cluster: dict[str, Any], storage_bytes: int) -> None:
     """Reject a reduction before mutating the database or its quota.
 
     Raises:
         ValueError: If the requested size is below the current allocation.
 
     """
-    if cluster.storage_bytes > storage_bytes:
+    if parse_quantity(cluster["spec"]["storage"]["size"]) > storage_bytes:
         msg = "Database persistent storage cannot be reduced"
         raise ValueError(msg)
 
@@ -163,7 +165,7 @@ async def apply(
 ) -> None:
     """Create the database boundary and submit the PostgreSQL cluster."""
     storage_bytes = organization.database_storage_bytes
-    quota, resources = _allocation(storage_bytes, organization.database_cpu_millicores, organization.database_ram_bytes)
+    quota, instance = _allocation(storage_bytes, organization.database_cpu_millicores, organization.database_ram_bytes)
     try:
         existing = await _load_cluster(api, organization.id)
     except NotFoundError:
@@ -182,38 +184,52 @@ async def apply(
         storage_class=json.dumps(storage_class),
         storage_bytes=storage_bytes,
         quota=json.dumps({"pods": "3", "persistentvolumeclaims": "2", **quota}),
-        resources=json.dumps(resources),
+        resources=json.dumps(instance),
     )
 
     # Establish independent database quota and ingress before CNPG creates any Pods.
-    for resource in (Namespace(boundary, api=api), ResourceQuota(limits, api=api), NetworkPolicy(policy, api=api)):
-        await resource.apply()
+    await resources.apply(api, resources.NAMESPACES, boundary)
+    await resources.apply(api, resources.QUOTAS, limits)
+    await resources.apply(api, resources.POLICIES, policy)
 
     # Keep the database superuser credential in its dedicated namespace.
-    secret = Secret(
+    await resources.apply(
+        api,
+        resources.SECRETS,
         {
             "metadata": {"name": "database-superuser", "namespace": database_namespace},
             "type": "kubernetes.io/basic-auth",
             "stringData": {"username": "postgres", "password": organization.database_password},
         },
-        api=api,
     )
-    await secret.apply()
-    cluster = ClusterResource(cluster_document, api=api)
-    await cluster.apply()
+    await resources.apply(api, resources.CLUSTERS, cluster_document)
 
 
 async def resize(api: "DynamicClient", organization_id: UUID, *, storage_bytes: int, cpu_millicores: int, ram_bytes: int) -> None:
     """Reconcile running database resources without shrinking persistent storage."""
     # Reject unsafe PVC shrink before mutating any quota or database configuration.
-    capacity, resources = _allocation(storage_bytes, cpu_millicores, ram_bytes)
+    capacity, instance = _allocation(storage_bytes, cpu_millicores, ram_bytes)
     cluster = await _load_cluster(api, organization_id)
     _validate_storage(cluster, storage_bytes)
 
     # Admit replacement Pods and PVC expansion before updating the live CNPG cluster.
-    quota = ResourceQuota("longlink-database", namespace=namespace.database(organization_id), api=api)
-    await quota.patch({"spec": {"hard": capacity}})
-    await cluster.patch({"spec": {"storage": {"size": str(storage_bytes)}, "resources": resources}})
+    database_namespace = namespace.database(organization_id)
+    await api.patch(
+        resources.QUOTAS,
+        name="longlink-database",
+        namespace=database_namespace,
+        body={"spec": {"hard": capacity}},
+        content_type=resources.MERGE_PATCH,
+        serializer=resources.raw,
+    )
+    await api.patch(
+        resources.CLUSTERS,
+        name="database",
+        namespace=database_namespace,
+        body={"spec": {"storage": {"size": str(storage_bytes)}, "resources": instance}},
+        content_type=resources.MERGE_PATCH,
+        serializer=resources.raw,
+    )
 
 
 async def provisioned_storage_bytes(api: "DynamicClient", organization_id: UUID) -> int:
@@ -225,22 +241,22 @@ async def provisioned_storage_bytes(api: "DynamicClient", organization_id: UUID)
     """
     # Preserve historic binary allocations exactly when validating decimal-byte requests.
     cluster = await _load_cluster(api, organization_id)
-    return int(cluster.storage_bytes)
+    return int(parse_quantity(cluster["spec"]["storage"]["size"]))
 
 
-def _instance_ready(pod: Pod, desired_resources: dict[str, dict[str, str]]) -> bool:
+def _instance_ready(pod: dict[str, Any], desired_resources: dict[str, dict[str, str]]) -> bool:
     """Check a PostgreSQL instance against the current allocation.
 
     Returns:
         Whether the Pod is live, ready and running with the requested resources.
 
     """
-    if pod.phase != "Running" or not pod.ready:
+    if pod.get("status", {}).get("phase") != "Running" or not pods.ready(pod):
         return False
     if not desired_resources:
         return True
 
-    postgres_container = next((container for container in pod.spec.get("containers", []) if container.get("name") == "postgres"), None)
+    postgres_container = next((container for container in pod["spec"].get("containers", []) if container.get("name") == "postgres"), None)
     if postgres_container is None:
         return False
     actual_resources = postgres_container.get("resources", {})
@@ -255,39 +271,34 @@ async def wait_ready(api: "DynamicClient", organization_id: UUID) -> None:
     """Wait for cluster readiness and the expected ready, nonterminating database Pods."""
     # Observe readiness without changing externally managed hibernation.
     database_namespace = namespace.database(organization_id)
-    cluster = ClusterResource("database", namespace=database_namespace, api=api)
     async with asyncio.timeout(2 * 60):
         # Hibernation annotations alone do not prove that PostgreSQL is accepting traffic.
         while True:
-            await cluster.refresh()
-            status = cluster.raw.get("status", {})
+            cluster = await _load_cluster(api, organization_id)
+            status = cluster.get("status", {})
+            spec = cluster["spec"]
             conditions = status.get("conditions", [])
 
             # False hibernation conditions still mean shutdown; after removal, verify live Pod state too.
             if not (
-                cluster.metadata.get("deletionTimestamp") is None
-                and status.get("readyInstances") == cluster.spec["instances"]
-                and any(condition.get("type") == "Ready" and condition.get("status") == "True" for condition in conditions)
+                cluster["metadata"].get("deletionTimestamp") is None
+                and status.get("readyInstances") == spec["instances"]
+                and "Ready" in resources.true_conditions(status)
                 and not any(condition.get("type") == HIBERNATION_ANNOTATION for condition in conditions)
             ):
                 await asyncio.sleep(1)
                 continue
 
             # Controller conditions must be confirmed by ready instance Pods.
-            desired_resources = cluster.spec.get("resources", {})
-            ready_pods = 0
-            async for pod in Pod.list(
-                api=api,
+            result = await api.get(
+                resources.PODS,
                 namespace=database_namespace,
                 label_selector="cnpg.io/cluster=database,cnpg.io/podRole=instance",
-            ):
-                if not _instance_ready(pod, desired_resources):
-                    break
-                ready_pods += 1
-            else:
-                # Every configured PostgreSQL instance must be ready.
-                if ready_pods == cluster.spec["instances"]:
-                    return
+                serializer=resources.raw,
+            )
+            instances = result["items"]
+            if len(instances) == spec["instances"] and all(_instance_ready(pod, spec.get("resources", {})) for pod in instances):
+                return
             await asyncio.sleep(1)
 
 
@@ -305,8 +316,7 @@ async def connection(
 
     """
     # Resolve the current primary before opening the private database tunnel.
-    service = Service("database-rw", namespace=namespace.database(organization.id), api=api)
-    async with service.portforward(5432) as port:
+    async with portforward(api, namespace.database(organization.id), "database-rw", 5432) as port:
         # Preserve the cluster DNS hostname for certificate verification even through a local tunnel.
         if ca_certificate is None:
             ca_certificate = await certificate(api, organization.id)

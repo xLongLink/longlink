@@ -1,10 +1,10 @@
 import pytest
 from http import HTTPStatus
 from aiohttp import web
+from src.kubernetes import resources
 from aiohttp.test_utils import TestServer
 from kubernetes.aio.client import ApiClient, Configuration
 from kubernetes.aio.dynamic import DynamicClient
-from src.kubernetes.resources import ClusterResource
 from kubernetes.aio.client.exceptions import ApiException
 
 
@@ -31,14 +31,14 @@ async def test_apply_creates_only_missing_resources(status: int) -> None:
     async with TestServer(app) as server:
         configuration = Configuration(host=str(server.make_url("")).rstrip("/"))
         async with ApiClient(configuration) as api:
-            cluster = ClusterResource(manifest, api=DynamicClient(api))
+            cluster = DynamicClient(api)
 
             # Act
             if status == HTTPStatus.FORBIDDEN:
                 with pytest.raises(ApiException):
-                    await cluster.apply()
+                    await resources.apply(cluster, resources.CLUSTERS, manifest)
             else:
-                await cluster.apply()
+                await resources.apply(cluster, resources.CLUSTERS, manifest)
 
     # Assert
     expected = [("PATCH", f"{collection}/database", "application/merge-patch+json", manifest)]

@@ -2,11 +2,11 @@ import asyncio
 from typing import cast
 from aiohttp import WSMsgType, ClientError, ClientWebSocketResponse
 from contextlib import suppress, asynccontextmanager
+from src.kubernetes import pods, resources
 from collections.abc import AsyncGenerator
 from kubernetes.aio.client import CoreV1Api
 from kubernetes.aio.stream import WsApiClient
-from src.kubernetes.resources import Pod, Manifest
-from kubernetes.aio.dynamic.resource import Resource
+from kubernetes.aio.dynamic import DynamicClient
 
 
 async def _upload(reader: asyncio.StreamReader, socket: ClientWebSocketResponse) -> None:
@@ -52,79 +52,72 @@ async def _bridge(reader: asyncio.StreamReader, writer: asyncio.StreamWriter, so
         await asyncio.gather(*transfers, return_exceptions=True)
 
 
-class Service(Manifest):
-    """Forward private service traffic to a ready backing Pod."""
+async def _target(api: DynamicClient, namespace: str, service: str, port: int) -> tuple[str, int]:
+    """Resolve the Service selector and target port.
 
-    resource = Resource(prefix="api", api_version="v1", kind="Service", name="services", namespaced=True)
+    Returns:
+        A ready Pod name and its container port.
 
-    async def _target(self, port: int) -> tuple[str, int]:
-        """Resolve the Service selector and target port.
+    Raises:
+        ConnectionError: If the Service has no matching ready endpoint.
 
-        Returns:
-            A ready Pod name and its container port.
+    """
+    document = await api.get(resources.SERVICES, name=service, namespace=namespace, serializer=resources.raw)
+    spec = document["spec"]
+    selector = spec.get("selector")
+    target = next((entry.get("targetPort", port) for entry in spec["ports"] if entry["port"] == port), None)
+    if selector and target is not None:
+        labels = ",".join(f"{key}={value}" for key, value in selector.items())
+        result = await api.get(resources.PODS, namespace=namespace, label_selector=labels, serializer=resources.raw)
+        for pod in result["items"]:
+            if not pods.ready(pod):
+                continue
+            if isinstance(target, int):
+                return pod["metadata"]["name"], target
+            for container in pod["spec"]["containers"]:
+                for entry in container.get("ports", []):
+                    if entry.get("name") == target:
+                        return pod["metadata"]["name"], entry["containerPort"]
+    msg = "Kubernetes Service has no ready forwarding endpoint"
+    raise ConnectionError(msg)
 
-        Raises:
-            ConnectionError: If the Service has no matching ready endpoint.
 
-        """
-        selector = self.spec.get("selector")
-        target = next((entry.get("targetPort", port) for entry in self.spec["ports"] if entry["port"] == port), None)
-        if selector and target is not None:
-            labels = ",".join(f"{key}={value}" for key, value in selector.items())
-            async for pod in Pod.list(api=self.api, namespace=self.metadata["namespace"], label_selector=labels):
-                if not pod.ready:
-                    continue
-                if isinstance(target, int):
-                    return pod.name, target
-                for container in pod.spec["containers"]:
-                    for entry in container.get("ports", []):
-                        if entry.get("name") == target:
-                            return pod.name, entry["containerPort"]
-        msg = "Kubernetes Service has no ready forwarding endpoint"
-        raise ConnectionError(msg)
+@asynccontextmanager
+async def portforward(api: DynamicClient, namespace: str, service: str, port: int) -> AsyncGenerator[int]:
+    """Own a loopback listener and one Kubernetes WebSocket per local connection.
 
-    @asynccontextmanager
-    async def portforward(self, port: int) -> AsyncGenerator[int]:
-        """Own a loopback listener and one Kubernetes WebSocket per local connection.
+    Yields:
+        The ephemeral local port.
 
-        Yields:
-            The ephemeral local port.
+    """
+    pod, target = await _target(api, namespace, service, port)
+    connections: set[asyncio.Task[None]] = set()
 
-        """
-        await self.refresh()
-        pod, target = await self._target(port)
-        connections: set[asyncio.Task[None]] = set()
+    async def relay(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        try:
+            stream = await core.connect_get_namespaced_pod_portforward_without_preload_content(pod, namespace, ports=str(target))
+            async with stream as socket:
+                await _bridge(reader, writer, cast("ClientWebSocketResponse", socket), target)
+        except (ClientError, OSError):
+            return
+        finally:
+            writer.close()
+            with suppress(OSError):
+                await writer.wait_closed()
 
-        async def relay(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+    def accept(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        task = asyncio.create_task(relay(reader, writer))
+        connections.add(task)
+        task.add_done_callback(connections.discard)
+
+    async with WsApiClient(api.configuration) as transport:
+        core = CoreV1Api(transport)
+        server = await asyncio.start_server(accept, "127.0.0.1", 0)
+        async with server:
             try:
-                stream = await core.connect_get_namespaced_pod_portforward_without_preload_content(
-                    pod,
-                    self.metadata["namespace"],
-                    ports=str(target),
-                )
-                async with stream as socket:
-                    await _bridge(reader, writer, cast("ClientWebSocketResponse", socket), target)
-            except (ClientError, OSError):
-                # A failed remote connection must close only its local peer.
-                return
+                yield server.sockets[0].getsockname()[1]
             finally:
-                writer.close()
-                with suppress(OSError):
-                    await writer.wait_closed()
-
-        def accept(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
-            task = asyncio.create_task(relay(reader, writer))
-            connections.add(task)
-            task.add_done_callback(connections.discard)
-
-        async with WsApiClient(self.api.configuration) as transport:
-            core = CoreV1Api(transport)
-            server = await asyncio.start_server(accept, "127.0.0.1", 0)
-            async with server:
-                try:
-                    yield server.sockets[0].getsockname()[1]
-                finally:
-                    server.close()
-                    for task in connections:
-                        task.cancel()
-                    await asyncio.gather(*connections, return_exceptions=True)
+                server.close()
+                for task in connections:
+                    task.cancel()
+                await asyncio.gather(*connections, return_exceptions=True)

@@ -2,15 +2,15 @@ import ssl
 import httpx2
 import asyncio
 from http import HTTPStatus
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 from contextlib import suppress
-from src.kubernetes.resources import ConfigMap, Deployment
+from src.kubernetes import resources
 
 if TYPE_CHECKING:
     from kubernetes.aio.dynamic import DynamicClient
 
 
-def _deployment_is_ready(deployment: Deployment) -> bool:
+def _deployment_is_ready(deployment: dict[str, Any]) -> bool:
     """Return whether every replica belongs to the observed Deployment generation.
 
     Returns:
@@ -18,9 +18,9 @@ def _deployment_is_ready(deployment: Deployment) -> bool:
 
     """
     # Require the controller to observe this generation and make every desired replica available.
-    generation = deployment.metadata.get("generation")
-    replicas = deployment.spec.get("replicas", 1)
-    status = deployment.raw.get("status")
+    generation = deployment["metadata"].get("generation")
+    replicas = deployment["spec"].get("replicas", 1)
+    status = deployment.get("status")
     return (
         isinstance(generation, int)
         and isinstance(replicas, int)
@@ -45,9 +45,8 @@ async def verify(api: "DynamicClient", gateway_url: str, gateway_certificate: st
     context = ssl.create_default_context(cadata=gateway_certificate)
 
     # The deployment owner applies the release contract only after shared infrastructure.
-    release = ConfigMap("compute-release", namespace="longlink-system", api=api)
-    await release.refresh()
-    data = release.raw.get("data", {})
+    release = await api.get(resources.CONFIG_MAPS, name="compute-release", namespace="longlink-system", serializer=resources.raw)
+    data = release.get("data", {})
     if data.get("contract") != "1":
         msg = "Compute package is incompatible; deploy a supported Compute package"
         raise ValueError(msg)
@@ -60,11 +59,8 @@ async def verify(api: "DynamicClient", gateway_url: str, gateway_certificate: st
         ("kourier-system", "3scale-kourier-gateway"),
         ("cnpg-system", "cnpg-controller-manager"),
     ):
-        deployment = Deployment(name, namespace=namespace, api=api)
-
-        # Wait for each gateway deployment's observed rollout.
         while True:
-            await deployment.refresh()
+            deployment = await api.get(resources.DEPLOYMENTS, name=name, namespace=namespace, serializer=resources.raw)
             if _deployment_is_ready(deployment):
                 break
             await asyncio.sleep(5)

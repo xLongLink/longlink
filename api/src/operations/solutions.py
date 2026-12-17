@@ -14,7 +14,7 @@ from src.models.statuses import Status
 from src.database.session import session_scope
 from src.database.services import organizations
 from src.kubernetes.storage import Storage
-from src.models.organizations import MAX_SOLUTION_CPU_MILLICORES
+from src.models.organizations import solution_cpu_millicores
 from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
 from src.database.models.organizations import Organization
@@ -140,7 +140,7 @@ async def deploy(revision_id: UUID) -> None:
         organization.id,
         revision,
         runtime_environment,
-        cpu_millicores=min(MAX_SOLUTION_CPU_MILLICORES, organization.compute_cpu_millicores),
+        cpu_millicores=solution_cpu_millicores(organization.compute_cpu_millicores),
     )
 
     # Publish the applied release only after workload readiness.

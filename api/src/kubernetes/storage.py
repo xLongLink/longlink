@@ -4,9 +4,9 @@ from uuid import UUID
 from typing import TYPE_CHECKING
 from src.utils import s3, rustfs
 from contextlib import asynccontextmanager
+from src.kubernetes import resources
 from collections.abc import Sequence, AsyncGenerator
-from src.kubernetes.resources import Secret
-from src.kubernetes.forwarding import Service
+from src.kubernetes.forwarding import portforward
 
 if TYPE_CHECKING:
     from kubernetes.aio.dynamic import DynamicClient
@@ -32,9 +32,8 @@ class Storage:
             The loopback endpoint and its HTTP client.
 
         """
-        service = Service("rustfs-svc", namespace="rustfs", api=self._cluster)
         async with (
-            service.portforward(9000) as port,
+            portforward(self._cluster, "rustfs", "rustfs-svc", 9000) as port,
             httpx2.AsyncClient(trust_env=False, timeout=request_timeout, follow_redirects=False) as client,
         ):
             yield f"http://127.0.0.1:{port}", client
@@ -63,9 +62,8 @@ class Storage:
 
         """
         # The chart creates and owns this Secret; the administrator only supplies cluster access.
-        secret = Secret("longlink-rustfs", namespace="rustfs", api=cluster)
-        await secret.refresh()
-        data = secret.raw.get("data", {})
+        secret = await cluster.get(resources.SECRETS, name="longlink-rustfs", namespace="rustfs", serializer=resources.raw)
+        data = secret.get("data", {})
         msg = "rustfs/longlink-rustfs must contain RUSTFS credentials"
         if not isinstance(data, dict):
             raise TypeError(msg)

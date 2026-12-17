@@ -1,22 +1,19 @@
 import asyncio
 from uuid import UUID
+from contextlib import suppress
+from src.kubernetes import resources
 from kubernetes.aio.dynamic import DynamicClient
-from src.kubernetes.resources import Namespace
 from kubernetes.aio.dynamic.exceptions import NotFoundError
 
 
 async def delete(api: DynamicClient, name: str) -> None:
     """Delete one Namespace and wait until Kubernetes reports its absence."""
-    resource = Namespace(name, api=api)
-    try:
-        await resource.delete()
-    except NotFoundError:
-        return
-    async with asyncio.timeout(600):
-        while True:
-            if not await resource.exists():
-                return
-            await asyncio.sleep(1)
+    with suppress(NotFoundError):
+        await api.delete(resources.NAMESPACES, name=name, serializer=resources.raw)
+        async with asyncio.timeout(600):
+            while True:
+                await api.get(resources.NAMESPACES, name=name, serializer=resources.raw)
+                await asyncio.sleep(1)
 
 
 def compute(organization_id: UUID) -> str:

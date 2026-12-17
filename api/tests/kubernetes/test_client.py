@@ -3,7 +3,6 @@ import aiohttp
 import asyncio
 import secrets
 from uuid import uuid4
-from typing import cast
 from contextlib import asynccontextmanager
 from unittest.mock import Mock, AsyncMock
 from src.kubernetes import client as kubernetes_client
@@ -64,26 +63,16 @@ def test_kubernetes_api_borrows_lazy_loop_local_factory_client(monkeypatch: pyte
 
 
 @pytest.mark.parametrize("metadata", [None, {"uid": ""}, {"uid": 123}])
-async def test_cluster_uid_rejects_unavailable_namespace_identity(monkeypatch: pytest.MonkeyPatch, metadata: object) -> None:
+async def test_cluster_uid_rejects_unavailable_namespace_identity(metadata: object) -> None:
     """Reject a cluster whose system Namespace has no usable stable UID."""
-
     # Arrange
-    class SystemNamespace:
-        """Provide a namespace with the configured API metadata."""
-
-        def __init__(self, name: str, **_kwargs: object) -> None:
-            """Validate that the cluster identity comes from kube-system."""
-            assert name == "kube-system"
-            self.raw = {"metadata": metadata}
-
-        async def refresh(self) -> None:
-            """Return the configured namespace metadata."""
-
-    monkeypatch.setattr(kubernetes_client, "Namespace", SystemNamespace)
+    api = AsyncMock(spec=DynamicClient)
+    api.get.return_value = {"metadata": metadata}
 
     # Act and assert
     with pytest.raises(RuntimeError, match="Kubernetes cluster identity is unavailable"):
-        await kubernetes_client.cluster_uid(cast("DynamicClient", object()))
+        await kubernetes_client.cluster_uid(api)
+    assert api.get.await_args.kwargs["name"] == "kube-system"
 
 
 async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -98,27 +87,20 @@ async def test_kubernetes_clients_leave_shared_http_session_to_lifespan(monkeypa
         "users": [{"name": "test", "user": {"token": secrets.token_urlsafe(32)}}],
     }
 
-    class Service:
-        """Provide a tunnel while borrowing the shared Kubernetes API."""
+    @asynccontextmanager
+    async def portforward(*_args: object) -> AsyncGenerator[int]:
+        """Record tunnel cleanup before lifespan transport disposal.
 
-        def __init__(self, name: str, *, namespace: str, api: DynamicClient) -> None:
-            """Accept the database Service lookup."""
+        Yields:
+            The local PostgreSQL port while recording tunnel entry and exit.
 
-        @staticmethod
-        @asynccontextmanager
-        async def portforward(_port: int, **_kwargs: object) -> AsyncGenerator[int]:
-            """Record tunnel cleanup before lifespan transport disposal.
+        """
+        try:
+            yield 15432
+        finally:
+            closed.append("tunnel")
 
-            Yields:
-                The local PostgreSQL port while recording tunnel entry and exit.
-
-            """
-            try:
-                yield 15432
-            finally:
-                closed.append("tunnel")
-
-    monkeypatch.setattr(databases, "Service", Service)
+    monkeypatch.setattr(databases, "portforward", portforward)
     kubernetes = await kubernetes_client.api(config)
     monkeypatch.setattr(kubernetes.client, "close", AsyncMock(side_effect=lambda: closed.append("http")))
 

@@ -1,7 +1,7 @@
 import ssl
 import base64
 from typing import TYPE_CHECKING
-from src.kubernetes.resources import Secret
+from src.kubernetes import resources
 
 if TYPE_CHECKING:
     from kubernetes.aio.dynamic import DynamicClient
@@ -19,9 +19,8 @@ async def certificate(api: "DynamicClient", namespace: str, name: str, *, entry:
 
     """
     # Decode the Kubernetes TLS Secret into the PEM trust data used by Platform clients.
-    secret = Secret(name, namespace=namespace, api=api)
-    await secret.refresh()
-    data = secret.raw.get("data", {})
+    secret = await api.get(resources.SECRETS, name=name, namespace=namespace, serializer=resources.raw)
+    data = secret.get("data", {})
     encoded_certificate = data.get(entry) if isinstance(data, dict) else None
     if encoded_certificate is None:
         msg = f"{namespace}/{name} must contain a TLS certificate"
