@@ -1,6 +1,5 @@
-import ViewLayout from './view-layout';
+import ViewLayout, { ViewCode } from './view-layout';
 import { InlineCode } from '@/components/shadcn/inline-code';
-import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
 
 const examples = {
     useState: {
@@ -62,7 +61,6 @@ export default function ReactHooksPage() {
     return (
         <ViewLayout
             name="ReactHooks"
-            toc={Object.keys(examples).map((name) => ({ id: name.toLowerCase(), label: name, level: 2 }))}
             properties={[
                 { name: 'useState.initial', type: 'T | (() => T)' },
                 { name: 'useState.return', type: '[T, (value: T | ((previous: T) => T)) => void]' },
@@ -77,13 +75,11 @@ export default function ReactHooksPage() {
         >
             {Object.entries(examples).map(([name, { signature, code }]) => (
                 <section key={name} className="flex min-w-0 flex-col gap-3">
-                    <h2 className="font-semibold tracking-tight text-3xl" id={name.toLowerCase()}>
+                    <h3 className="font-semibold tracking-tight text-3xl" id={name.toLowerCase()}>
                         {name}
-                    </h2>
+                    </h3>
                     <InlineCode className="self-start">{signature}</InlineCode>
-                    <CodeBlock language="jsx" code={code}>
-                        <CodeBlockCopyButton />
-                    </CodeBlock>
+                    <ViewCode code={code} />
                 </section>
             ))}
         </ViewLayout>

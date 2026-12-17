@@ -22,10 +22,10 @@ export default function MapPage() {
 }
 
 /** Shows the world without layers or controls obscuring the base map. */
-export function WorldMapExample({ height = 320, isCompact = false }: { height?: number; isCompact?: boolean }) {
+function WorldMapExample() {
     return (
-        <Box width="100%" height={height}>
-            <ViewMap center={[0, 20]} zoom={0} projection={{ type: 'globe' }} interactive={!isCompact} />
+        <Box width="100%" height={320}>
+            <ViewMap center={[0, 20]} zoom={0} projection={{ type: 'globe' }} />
         </Box>
     );
 }

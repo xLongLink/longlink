@@ -1,5 +1,4 @@
-import ViewLayout from './view-layout';
-import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
+import ViewLayout, { ViewCode } from './view-layout';
 
 /** Documents schema validation and native form submission. */
 export default function UseFormPage() {
@@ -29,8 +28,7 @@ export default function UseFormPage() {
                 { name: 'watch', type: 'UseFormWatch<Input>' }
             ]}
         >
-            <CodeBlock
-                language="jsx"
+            <ViewCode
                 code={`const schema = z.object({ name: z.string().trim().min(1, 'Enter a name') });
 
 export default function ItemForm() {
@@ -49,9 +47,7 @@ export default function ItemForm() {
     </Form>
   );
 }`}
-            >
-                <CodeBlockCopyButton />
-            </CodeBlock>
+            />
             <p>
                 Use form.setValue('name', 'Chair') for a single edit or form.setValues(
                 {'{ name: "Chair", quantity: 2 }'}) to update several fields without replacing the rest of the draft.
@@ -66,8 +62,7 @@ export default function ItemForm() {
                 populate field errors. Submission failures reject unless onError handles them; omit onError when a
                 confirmation must stay open on failure.
             </p>
-            <CodeBlock
-                language="jsx"
+            <ViewCode
                 code={`export default function RetryItem({ params }) {
   const form = useForm(\`/api/items/\${params.item}/retry\`);
 
@@ -82,11 +77,8 @@ export default function ItemForm() {
     </Stack>
   );
 }`}
-            >
-                <CodeBlockCopyButton />
-            </CodeBlock>
-            <CodeBlock
-                language="jsx"
+            />
+            <ViewCode
                 code={`export default function PublishItem({ file }) {
   const form = useForm('/api/items');
 
@@ -107,9 +99,7 @@ export default function ItemForm() {
     </Button>
   );
 }`}
-            >
-                <CodeBlockCopyButton />
-            </CodeBlock>
+            />
             <p>
                 Values are encoded as multipart FormData: strings are preserved, numbers and booleans become strings,
                 and File and Blob values remain binary. Arrays produce repeated entries under the same field name; null

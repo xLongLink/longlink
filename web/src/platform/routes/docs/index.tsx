@@ -1,66 +1,32 @@
-import { Link } from 'react-router';
-import { Code2, ServerCog } from 'lucide-react';
-import { Grid } from '@/components/longlink/layout/grid';
-import { Stack } from '@/components/longlink/layout/stack';
-import { DocumentationArticle } from '@/platform/layouts/documentation-article';
+import type { ElementType } from 'react';
+import { useOutletContext } from 'react-router';
+import type { Guide } from '@/lib/documentation';
 
-const cardClassName =
-    'flex min-h-60 flex-col -me-px -mb-px rounded-none border border-border bg-transparent p-[calc(calc(var(--spacing)*6)-1px)] text-inherit no-underline hover:border-ring hover:bg-muted active:bg-accent focus-visible:relative focus-visible:z-1 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2';
-
-const article = {
-    title: 'Documentation | LongLink',
-    description:
-        'Learn how to build Python Solutions with the LongLink SDK and use the Platform to manage organizations, access, infrastructure, and deployment.',
-    toc: [
-        { id: 'documentation', label: 'Documentation', level: 1 },
-        { id: 'start-here', label: 'Start here', level: 2 }
-    ],
-    lastUpdated: '2026-10-05',
-    editUrl: 'https://github.com/xLongLink/longlink/edit/main/web/src/platform/routes/docs/index.tsx'
+const previousAnchors: Record<string, string> = {
+    'previews-and-downloads': 'file-responses',
+    'environment-variables': 'environment',
+    'connect-to-the-platform': 'connect',
+    'gemini-cli': 'gemini',
+    'kimi-code': 'kimi',
+    'grok-build': 'grok',
+    'github-copilot': 'copilot',
+    'microsoft-365-copilot': 'm365',
+    'claude-directory-submission': 'claude-review'
 };
 
-/** Introduces the documentation and links to the main guides and references. */
-export default function DocsIndex() {
+function Heading({ id, children }: React.ComponentProps<'h2'>) {
+    const previous = id && previousAnchors[id];
+    return <h2 id={id}>{previous ? <span id={previous}>{children}</span> : children}</h2>;
+}
+
+export default function Article() {
+    const {
+        guide: { default: Content, id },
+        elements
+    } = useOutletContext<{ guide: Guide; elements: Record<string, ElementType> }>();
     return (
-        <DocumentationArticle article={article}>
-            <Stack gap={6}>
-                <h1 className="font-semibold tracking-tight text-4xl" id="documentation">
-                    Documentation
-                </h1>
-                <p>
-                    Learn how to build, run, and manage solutions with LongLink. Start with the basics, create your
-                    first Solution, or explore the platform in more detail.
-                </p>
-                <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="start-here">
-                        Start here
-                    </h2>
-                    <Grid columns={2} gap={0}>
-                        <Link className={cardClassName} to="/docs/sdk/" aria-label="Build a Solution">
-                            <Stack className="flex-1" gap={6} justify="between">
-                                <Code2 aria-hidden="true" className="text-muted-foreground" size={24} />
-                                <Stack gap={3}>
-                                    <span className="font-bold">Build a Solution</span>
-                                    <p className="text-muted-foreground text-pretty">
-                                        Create a Solution and see how the pieces fit together.
-                                    </p>
-                                </Stack>
-                            </Stack>
-                        </Link>
-                        <Link className={cardClassName} to="/docs/api/" aria-label="Explore the Platform">
-                            <Stack className="flex-1" gap={6} justify="between">
-                                <ServerCog aria-hidden="true" className="text-muted-foreground" size={24} />
-                                <Stack gap={3}>
-                                    <span className="font-bold">Explore the Platform</span>
-                                    <p className="text-muted-foreground text-pretty">
-                                        Learn how LongLink runs and manages your Solutions.
-                                    </p>
-                                </Stack>
-                            </Stack>
-                        </Link>
-                    </Grid>
-                </Stack>
-            </Stack>
-        </DocumentationArticle>
+        <div id={id}>
+            <Content components={{ ...elements, h2: Heading }} />
+        </div>
     );
 }

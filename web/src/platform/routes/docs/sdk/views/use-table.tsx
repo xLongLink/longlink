@@ -1,5 +1,4 @@
-import ViewLayout from './view-layout';
-import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
+import ViewLayout, { ViewCode } from './view-layout';
 
 /** Documents the View-aware TanStack table binding. */
 export default function UseTablePage() {
@@ -12,8 +11,7 @@ export default function UseTablePage() {
                 { name: 'return', type: 'ReactTable<TFeatures, TData, TSelected>' }
             ]}
         >
-            <CodeBlock
-                language="jsx"
+            <ViewCode
                 code={`const columns = [
   { accessorKey: 'name', header: 'Item' },
   { accessorKey: 'status', header: 'Status' }
@@ -29,9 +27,7 @@ export default function ItemsGrid() {
 
   return <DataGrid table={table} />;
 }`}
-            >
-                <CodeBlockCopyButton />
-            </CodeBlock>
+            />
         </ViewLayout>
     );
 }

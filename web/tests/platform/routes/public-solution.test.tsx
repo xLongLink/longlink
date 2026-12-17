@@ -61,7 +61,7 @@ it('recovers a failed public metadata read through the root boundary without req
                     expect(output.textContent).toContain('Public orders');
                     expect(output.querySelector('a[href="/login/"]')?.textContent).toContain('Sign In');
                     expect(output.textContent).toContain('The solution did not expose any views to render.');
-                    expect(output.querySelector('a[href="/explore"]')?.textContent).toContain('Solutions');
+                    expect(output.querySelector('a[href="/solutions/"]')?.textContent).toContain('Solutions');
                     expect(
                         output.querySelector(`a[href="/00000000-0000-4000-8000-000000000004/${solutionId}"]`)
                     ).not.toBeNull();

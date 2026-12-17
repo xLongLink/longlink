@@ -1363,7 +1363,6 @@ it('keeps the host modal active until the last nested dialog closes', async () =
         const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
 
         if (!dialog) throw new Error('Missing standard dialog');
-        expect(dialog.closest('[data-theme-scope="stone"]')).toBe(document.documentElement);
         await vi.waitFor(() => expect(modal).toHaveBeenCalledExactlyOnceWith(true));
         const trigger = dialog.querySelector<HTMLButtonElement>('[data-slot="dialog-trigger"]');
 

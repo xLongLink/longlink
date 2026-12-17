@@ -23,16 +23,7 @@ const series: charts.ChartSeries<(typeof data)[number]>[] = [
     { key: 'responses', label: 'Responses' }
 ];
 
-/** Uses the public chart API for both documentation and catalog previews. */
-export function ChartExample({
-    name,
-    height = 280,
-    isCompact
-}: {
-    name: ChartName;
-    height?: number;
-    isCompact?: boolean;
-}) {
+export function ChartExample({ name }: { name: ChartName }) {
     let plot;
 
     if (name === 'Sankey') {
@@ -43,7 +34,7 @@ export function ChartExample({
                     { source: 0, target: 1, value: 60 },
                     { source: 0, target: 2, value: 40 }
                 ]}
-                tooltip={!isCompact}
+                tooltip
                 aria-label="Revenue allocation"
             />
         );
@@ -54,7 +45,7 @@ export function ChartExample({
                 nameKey="month"
                 valueKey="requests"
                 legend={false}
-                tooltip={!isCompact}
+                tooltip
                 aria-label="Monthly requests"
             />
         );
@@ -66,7 +57,7 @@ export function ChartExample({
                 valueKey="requests"
                 max={300}
                 legend={false}
-                tooltip={!isCompact}
+                tooltip
                 aria-label="Requests against a target of 300"
             />
         );
@@ -75,10 +66,10 @@ export function ChartExample({
             <charts.RadarChart
                 data={data}
                 categoryKey="month"
-                axes={!isCompact}
+                axes
                 series={series}
                 legend={false}
-                tooltip={!isCompact}
+                tooltip
                 aria-label="Monthly requests and responses"
             />
         );
@@ -88,22 +79,22 @@ export function ChartExample({
             <Chart
                 data={data}
                 xKey="month"
-                axes={!isCompact}
+                axes
                 series={series}
                 legend={false}
-                tooltip={!isCompact}
+                tooltip
                 aria-label="Monthly requests and responses"
             />
         );
     }
 
     const chart = (
-        <Box width="100%" maxWidth="100%" height={height}>
+        <Box width="100%" maxWidth="100%" height={280}>
             {plot}
         </Box>
     );
 
-    if (isCompact || name === 'Sankey') return chart;
+    if (name === 'Sankey') return chart;
 
     return (
         <Box width="100%">

@@ -10,6 +10,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 
 const publicLinks = [
     { href: '/explore/', label: 'Explore' },
+    { href: '/solutions/', label: 'Solutions' },
+    { href: '/explore/companies/', label: 'Companies' },
     { href: '/docs/', label: 'Documentation' },
     { href: '/pricing/', label: 'Pricing' }
 ];
@@ -18,15 +20,19 @@ const publicLinks = [
 export function Navbar({
     maxWidth,
     navigation,
+    controls,
+    bordered = true,
     fixed = false
 }: {
     maxWidth?: number | string;
     navigation?: ReactNode;
+    controls?: ReactNode;
+    bordered?: boolean;
     fixed?: boolean;
 }) {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
-    const isDesktop = useMediaQuery('(min-width: 640px)');
+    const isDesktop = useMediaQuery('(min-width: 896px)');
 
     // Close the mobile drawer when switching to desktop navigation.
     useEffect(() => {
@@ -47,7 +53,8 @@ export function Navbar({
     return (
         <header
             className={cn(
-                'border-b px-6',
+                controls ? 'px-4 sm:px-6' : 'px-6',
+                bordered && 'border-b',
                 fixed
                     ? [
                           'fixed inset-x-0 top-0 z-30',
@@ -67,15 +74,19 @@ export function Navbar({
                         <RouterLink
                             to="/"
                             aria-label="LongLink home"
-                            className="flex min-w-fit flex-1 items-center text-inherit no-underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2"
+                            className={cn(
+                                'flex min-w-fit flex-1 items-center text-inherit no-underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2',
+                                controls && 'w-fit [&_svg]:max-w-[32vw]'
+                            )}
                         >
                             <Wordmark />
                         </RouterLink>
                         <div className="ms-auto flex max-w-full items-center justify-end gap-1">
-                            <div className="hidden items-center gap-6 sm:flex">
+                            {controls}
+                            <div className="hidden items-center gap-6 min-[896px]:flex">
                                 <PublicLinks />
                             </div>
-                            <div className="sm:hidden">
+                            <div className="min-[896px]:hidden">
                                 <SheetTrigger
                                     aria-label="Open navigation"
                                     render={<Button variant="ghost" size="icon" type="button" />}

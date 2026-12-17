@@ -17,13 +17,11 @@ export default function Page() {
             gap={0}
             className={cn(
                 'min-h-screen',
-                isMarketing
-                    ? 'bg-black text-white'
-                    : 'bg-background [--background:light-dark(#fff,var(--card))] [--surface:var(--background)]',
+                isMarketing ? 'bg-black text-white [--primary:var(--foreground)]' : 'bg-background',
                 isPricing && '[--pricing-width:var(--container-xl)] lg:[--pricing-width:var(--container-6xl)]'
             )}
         >
-            <Navbar fixed={isMarketing} maxWidth={maxWidth} />
+            <Navbar fixed={isMarketing} maxWidth={isPricing ? '100%' : undefined} />
             <div className={cn('min-h-0 min-w-0 grow', isPricing && 'px-6')}>
                 <Outlet />
             </div>

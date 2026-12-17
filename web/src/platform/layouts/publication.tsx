@@ -10,10 +10,12 @@ import { ConfirmationProvider } from '@/components/longlink/action/confirmation'
 /** Shares public publication chrome while leaving sidebar content with its caller. */
 export default function Publication({
     navigation,
+    navbarMaxWidth = 1272,
     sideNav,
     className = ''
 }: {
     navigation?: ReactNode;
+    navbarMaxWidth?: number | string;
     sideNav?: ReactElement;
     className?: string;
 }) {
@@ -23,8 +25,8 @@ export default function Publication({
     const mainRef = useRef<HTMLElement>(null);
 
     return (
-        <section className="flex min-h-dvh flex-col bg-background [--background:light-dark(#fff,var(--card))] [--surface:var(--background)]">
-            <Navbar maxWidth={1272} navigation={navigation} />
+        <section className="flex min-h-dvh flex-col bg-background">
+            <Navbar maxWidth={navbarMaxWidth} navigation={navigation} />
             <section
                 className={`relative mx-auto flex min-h-0 w-full max-w-[1320px] flex-1 flex-col overflow-clip bg-background ${className}`}
             >
@@ -43,7 +45,7 @@ export default function Publication({
                         </aside>
                     )}
                     <main
-                        className="min-h-0 min-w-0 flex-1 overflow-clip bg-card pb-[env(safe-area-inset-bottom,0px)] text-card-foreground outline-none"
+                        className={`min-h-0 min-w-0 flex-1 overflow-clip pb-[env(safe-area-inset-bottom,0px)] outline-none ${sideNav ? 'bg-card text-card-foreground' : 'bg-background text-foreground'}`}
                         id={mainId}
                         ref={mainRef}
                         tabIndex={-1}
