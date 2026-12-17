@@ -17,10 +17,10 @@ from contextlib import AsyncExitStack, asynccontextmanager
 from sqlalchemy import create_engine
 from src.database import session
 from src.utils.s3 import Credentials
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock
 from src.kubernetes import storage, organizations
 from src.kubernetes import databases as database_resources
-from collections.abc import Iterable, AsyncIterable, AsyncIterator, AsyncGenerator
+from collections.abc import AsyncIterator, AsyncGenerator
 from src.environments import env
 from kubernetes.aio.dynamic import DynamicClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -148,22 +148,15 @@ async def rendered_chart() -> list[dict]:
 def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
     """Replace only external CNPG and SQL I/O for request and lifecycle tests."""
 
-    class Service:
-        """Provide the external database tunnel without Kubernetes I/O."""
+    @asynccontextmanager
+    async def portforward(*_args: object) -> AsyncGenerator[int]:
+        """Supply a local transport port consumed only by the SQL fake.
 
-        def __init__(self, name: str, *, namespace: str, api: DynamicClient) -> None:
-            """Accept the database Service lookup."""
+        Yields:
+            The fixed local PostgreSQL tunnel port 15432.
 
-        @staticmethod
-        @asynccontextmanager
-        async def portforward(_port: int, **_kwargs: object) -> AsyncGenerator[int]:
-            """Supply a local transport port consumed only by the SQL fake.
-
-            Yields:
-                The fixed local PostgreSQL tunnel port 15432.
-
-            """
-            yield 15432
+        """
+        yield 15432
 
     async def apply(client: object, organization: database_resources.Organization, storage_class: str) -> None:
         """Accept Organization cluster provisioning."""
@@ -178,7 +171,7 @@ def database_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
         """Accept database readiness verification."""
 
     monkeypatch.setattr("src.kubernetes.client.api", AsyncMock(return_value=kubernetes_client()))
-    monkeypatch.setattr(database_resources, "Service", Service)
+    monkeypatch.setattr(database_resources, "portforward", portforward)
     monkeypatch.setattr(database_resources, "apply", apply)
     monkeypatch.setattr(database_resources, "resize", resize)
     monkeypatch.setattr(organizations, "apply", boundary)
@@ -229,18 +222,6 @@ def reject_provider_construction(monkeypatch: pytest.MonkeyPatch, *targets: tupl
 
     for holder, name in targets:
         monkeypatch.setattr(holder, name, unexpected_provider)
-
-
-def async_items[T](items: Iterable[T]) -> AsyncIterable[T]:
-    """Model asynchronous resource listings.
-
-    Returns:
-        An asynchronous listing of the supplied observations.
-
-    """
-    listing = MagicMock()
-    listing.__aiter__.return_value = items
-    return listing
 
 
 def kubernetes_client() -> DynamicClient:

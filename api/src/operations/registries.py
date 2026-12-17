@@ -4,13 +4,12 @@ from http import HTTPStatus
 from uuid import UUID
 from fastapi import HTTPException
 from src.utils import images
-from src.kubernetes import namespace
+from src.kubernetes import namespace, resources
 from src.models.types import Image
 from src.models.metadata import InspectedImage
 from src.database.session import session_scope
 from src.database.services import registries
 from kubernetes.aio.dynamic import DynamicClient
-from src.kubernetes.resources import Secret
 from src.database.models.registries import RegistryConnection
 
 REGISTRY_LABEL = "longlink.io/registry-connection-id"
@@ -71,17 +70,19 @@ async def synchronize(api: DynamicClient, organization_id: UUID) -> None:
             secret_name = f"registry-{connection.id}"
             active.add(secret_name)
             authentication = base64.b64encode(f"{connection.username}:{connection.credential}".encode()).decode()
-            secret = Secret(
+            await resources.apply(
+                api,
+                resources.SECRETS,
                 {
                     "metadata": {"name": secret_name, "namespace": compute_namespace, "labels": {REGISTRY_LABEL: str(connection.id)}},
                     "type": "kubernetes.io/dockerconfigjson",
                     "stringData": {".dockerconfigjson": json.dumps({"auths": {connection.host: {"auth": authentication}}})},
                 },
-                api=api,
             )
-            await secret.apply()
 
         # Delete only secrets for explicitly removed, unused connections.
-        async for secret in Secret.list(api=api, namespace=compute_namespace, label_selector=REGISTRY_LABEL):
-            if secret.name not in active:
-                await secret.delete()
+        listed = await api.get(resources.SECRETS, namespace=compute_namespace, label_selector=REGISTRY_LABEL, serializer=resources.raw)
+        for secret in listed["items"]:
+            name = secret["metadata"]["name"]
+            if name not in active:
+                await api.delete(resources.SECRETS, namespace=compute_namespace, name=name, serializer=resources.raw)

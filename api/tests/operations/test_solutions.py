@@ -150,29 +150,22 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
             """Record schema removal."""
             calls.append(("schema", solution_id))
 
-    class Service:
-        """Provide the RustFS Service boundary and observe tunnel cleanup."""
+    @asynccontextmanager
+    async def portforward(cluster: DynamicClient, namespace: str, name: str, port: int) -> AsyncGenerator[int]:
+        """Release the administration tunnel before object removal.
 
-        def __init__(self, name: str, *, namespace: str, api: DynamicClient) -> None:
-            """Accept the private administration service."""
-            assert name == "rustfs-svc"
-            assert namespace == "rustfs"
-            assert api is not None
+        Yields:
+            The controlled RustFS administration port 19000.
 
-        @staticmethod
-        @asynccontextmanager
-        async def portforward(port: int) -> AsyncGenerator[int, None]:
-            """Release the administration tunnel before object removal.
-
-            Yields:
-                The controlled RustFS administration port 19000.
-
-            """
-            assert port == RUSTFS_ADMIN_PORT
-            try:
-                yield 19000
-            finally:
-                calls.append(("admin_closed", solution.id))
+        """
+        assert name == "rustfs-svc"
+        assert namespace == "rustfs"
+        assert cluster is not None
+        assert port == RUSTFS_ADMIN_PORT
+        try:
+            yield 19000
+        finally:
+            calls.append(("admin_closed", solution.id))
 
     def revoke(solution: UUID) -> None:
         """Record credential revocation at the provider boundary."""
@@ -184,7 +177,7 @@ async def test_solution_delete_removes_provider_state_and_tombstone(
         calls.append(("prefix", prefix))
 
     monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
-    monkeypatch.setattr(storage, "Service", Service)
+    monkeypatch.setattr(storage, "portforward", portforward)
     monkeypatch.setattr(solution_operations.solution_resources, "delete", AsyncMock(side_effect=delete))
     monkeypatch.setattr(solution_operations, "Storage", storage.Storage)
     monkeypatch.setattr(storage.rustfs.RustFS, "revoke", AsyncMock(side_effect=revoke))
@@ -433,23 +426,22 @@ def creation_calls(
             calls.append("schema")
             return "solution"
 
-    class Service(solution_operations.database_resources.Service):
-        """Record the database tunnel scope during deployment."""
+    original = solution_operations.database_resources.portforward
 
-        @asynccontextmanager
-        async def portforward(self, port: int) -> AsyncGenerator[int]:
-            """Release the database tunnel after schema provisioning.
+    @asynccontextmanager
+    async def portforward(cluster: DynamicClient, namespace: str, name: str, port: int) -> AsyncGenerator[int]:
+        """Release the database tunnel after schema provisioning.
 
-            Yields:
-                The configured forwarded database port.
+        Yields:
+            The configured forwarded database port.
 
-            """
-            calls.append("open")
-            try:
-                async with super().portforward(port) as forwarded_port:
-                    yield forwarded_port
-            finally:
-                calls.append("close")
+        """
+        calls.append("open")
+        try:
+            async with original(cluster, namespace, name, port) as forwarded_port:
+                yield forwarded_port
+        finally:
+            calls.append("close")
 
     def apply(
         _client: object,
@@ -464,7 +456,7 @@ def creation_calls(
         calls.append("workload")
 
     monkeypatch.setattr(solution_operations.database_resources.postgres, "Postgres", FakePostgres)
-    monkeypatch.setattr(solution_operations.database_resources, "Service", Service)
+    monkeypatch.setattr(solution_operations.database_resources, "portforward", portforward)
     monkeypatch.setattr(solution_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(solution_operations.solution_resources, "apply", AsyncMock(side_effect=apply))
     monkeypatch.setattr(solution_operations, "Storage", Storage)

@@ -3,9 +3,9 @@ import asyncio
 import hashlib
 from contextlib import AsyncExitStack
 from kubernetes.aio import client, config
+from src.kubernetes import resources
 from src.models.computes import kubeconfig_mapping
 from kubernetes.aio.dynamic import DynamicClient
-from src.kubernetes.resources import Namespace
 from kubernetes.aio.config.config_exception import ConfigException
 
 # Retain each loop's borrowed clients until the Platform lifespan stops their consumers.
@@ -56,9 +56,8 @@ async def cluster_uid(api: DynamicClient) -> str:
 
     """
     # The system Namespace provides an identity independent of kubeconfig aliases.
-    system = Namespace("kube-system", api=api)
-    await system.refresh()
-    metadata = system.raw.get("metadata")
+    system = await api.get(resources.NAMESPACES, name="kube-system", serializer=resources.raw)
+    metadata = system.get("metadata")
     uid = metadata.get("uid") if isinstance(metadata, dict) else None
     if not isinstance(uid, str) or not uid:
         msg = "Kubernetes cluster identity is unavailable"

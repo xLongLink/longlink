@@ -14,6 +14,16 @@ MAX_SOLUTION_CPU_MILLICORES = 500
 MAX_STRIPE_AMOUNT = 99_999_999
 
 
+def solution_cpu_millicores(compute_cpu_millicores: int) -> int:
+    """Cap a Solution's CPU limit at the Organization's available compute.
+
+    Returns:
+        The per-Solution CPU limit in millicores.
+
+    """
+    return min(MAX_SOLUTION_CPU_MILLICORES, compute_cpu_millicores)
+
+
 class DatabaseState(StrEnum):
     """Describe the availability of an Organization's CNPG database."""
 

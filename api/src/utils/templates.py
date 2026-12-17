@@ -1,9 +1,10 @@
 import yaml
 from string import Template
+from typing import Any
 from importlib.resources.abc import Traversable
 
 
-def readyml_list(template_path: Traversable, **context: object) -> list[dict[str, object]]:
+def readyml_list(template_path: Traversable, **context: object) -> list[dict[str, Any]]:
     """Render one YAML template file into a manifest list.
 
     Returns:
@@ -13,7 +14,7 @@ def readyml_list(template_path: Traversable, **context: object) -> list[dict[str
         ValueError: If a rendered document is not a string-keyed mapping or the template contains no nonempty documents.
 
     """
-    docs: list[dict[str, object]] = []
+    docs: list[dict[str, Any]] = []
 
     # Parse each non-empty rendered YAML document separately.
     for document in yaml.safe_load_all(Template(template_path.read_text(encoding="utf-8")).substitute(**context)):

@@ -2,27 +2,41 @@ import json
 import aiohttp
 import asyncio
 from uuid import UUID
+from typing import Any
 from src.utils import templates
-from src.kubernetes import namespace
+from kubernetes.aio import watch, client
+from src.kubernetes import pods, namespace, resources
 from collections.abc import Collection
 from importlib.resources import files
 from kubernetes.aio.dynamic import DynamicClient
-from src.kubernetes.resources import Job, Pod, Secret, Manifest, Namespace, KnativeServiceResource
 from src.database.models.solutions import Revision
+from kubernetes.aio.dynamic.resource import Resource
 from kubernetes.aio.client.exceptions import ApiException
 from kubernetes.aio.dynamic.exceptions import NotFoundError
 
 SOLUTION_ID_LABEL = "longlink.io/solution-id"
 SOLUTION_CPU_REQUEST_MILLICORES = 100
 TERMINAL_JOB_CONDITIONS = frozenset({"Complete", "Failed"})
+WATCH_SECONDS = 30
 
 
 async def _wait_for_migration_pods(api: DynamicClient, namespace: str, job_name: str) -> None:
     """Recheck all migration Pods after termination or a dropped watch."""
-    while pod := await Pod.first_active(api=api, namespace=namespace, label_selector=f"job-name={job_name}"):
+    core = client.CoreV1Api(api.client)
+    while pod := next(await pods.active(api, namespace, f"job-name={job_name}"), None):
+        metadata = pod["metadata"]
         try:
-            async with asyncio.timeout(30):
-                if not await pod.wait_terminated():
+            async with asyncio.timeout(WATCH_SECONDS), watch.Watch() as events:
+                async for event in events.stream(
+                    core.list_namespaced_pod,
+                    namespace=namespace,
+                    field_selector=f"metadata.name={metadata['name']}",
+                    resource_version=metadata["resourceVersion"],
+                    timeout_seconds=WATCH_SECONDS,
+                ):
+                    if event["type"] == "DELETED" or event["raw_object"].get("status", {}).get("phase") in pods.TERMINAL_PHASES:
+                        break
+                else:
                     await asyncio.sleep(1)
         except TimeoutError:
             continue
@@ -30,8 +44,11 @@ async def _wait_for_migration_pods(api: DynamicClient, namespace: str, job_name:
             await asyncio.sleep(5)
 
 
-async def _refresh(resource: Manifest, missing: str) -> None:
+async def _poll(api: DynamicClient, resource: Resource, namespace: str, name: str, missing: str) -> dict[str, Any]:
     """Retry transient refresh failures under the operation timeout.
+
+    Returns:
+        The latest controller observation.
 
     Raises:
         RuntimeError: If the resource disappears while polling.
@@ -39,26 +56,24 @@ async def _refresh(resource: Manifest, missing: str) -> None:
     """
     while True:
         try:
-            await resource.refresh()
+            return await api.get(resource, name=name, namespace=namespace, serializer=resources.raw)
         except NotFoundError as exc:
             raise RuntimeError(missing) from exc
         except (TimeoutError, ApiException, aiohttp.ClientError):
             await asyncio.sleep(5)
-        else:
-            return
 
 
-async def _wait_for_job_condition(job: Job, wanted: Collection[str]) -> set[str]:
+async def _wait_for_job_condition(api: DynamicClient, namespace: str, name: str, wanted: Collection[str]) -> set[str]:
     """Poll one Job until Kubernetes reports a wanted condition as true.
 
     Returns:
         The Job's true condition types once a wanted condition appears.
 
     """
-    missing = f"Migration Job '{job.name}' disappeared while waiting"
+    missing = f"Migration Job '{name}' disappeared while waiting"
     while True:
-        await _refresh(job, missing)
-        conditions = job.true_conditions
+        job = await _poll(api, resources.JOBS, namespace, name, missing)
+        conditions = resources.true_conditions(job.get("status", {}))
         if not conditions.isdisjoint(wanted):
             return conditions
         await asyncio.sleep(5)
@@ -67,21 +82,26 @@ async def _wait_for_job_condition(job: Job, wanted: Collection[str]) -> set[str]
 async def _stop_migrations(api: DynamicClient, namespace: str, solution_id: UUID, resume_job: str | None) -> None:
     """Suspend conflicting migrations and wait until their Pods stop using the schema."""
     # Preserve terminal Jobs for diagnostics and the current Job for interrupted retries.
-    async for job in Job.list(api=api, namespace=namespace, label_selector=f"{SOLUTION_ID_LABEL}={solution_id}"):
-        if job.name == resume_job:
-            continue
-
-        # Completed Jobs cannot still mutate the database.
-        if job.true_conditions & TERMINAL_JOB_CONDITIONS:
+    jobs = await api.get(resources.JOBS, namespace=namespace, label_selector=f"{SOLUTION_ID_LABEL}={solution_id}", serializer=resources.raw)
+    for job in jobs["items"]:
+        name = job["metadata"]["name"]
+        if name == resume_job or resources.true_conditions(job.get("status", {})) & TERMINAL_JOB_CONDITIONS:
             continue
 
         # Controller acknowledgement precedes checking for remaining migration Pods.
-        await job.patch({"spec": {"suspend": True}})
-        await _wait_for_job_condition(job, {"Suspended"})
-        await _wait_for_migration_pods(api, namespace, job.name)
+        await api.patch(
+            resources.JOBS,
+            name=name,
+            namespace=namespace,
+            body={"spec": {"suspend": True}},
+            content_type=resources.MERGE_PATCH,
+            serializer=resources.raw,
+        )
+        await _wait_for_job_condition(api, namespace, name, {"Suspended"})
+        await _wait_for_migration_pods(api, namespace, name)
 
 
-async def _wait_for_rollout(deployed: KnativeServiceResource) -> None:
+async def _wait_for_rollout(api: DynamicClient, namespace: str, name: str) -> None:
     """Wait for the current Knative revision, surfacing explicit rollout failures.
 
     Raises:
@@ -90,11 +110,11 @@ async def _wait_for_rollout(deployed: KnativeServiceResource) -> None:
     """
     # Poll status without repeatedly applying the same Solution revision.
     while True:
-        await _refresh(deployed, "Knative Solution Service disappeared during rollout")
+        deployed = await _poll(api, resources.KNATIVE_SERVICES, namespace, name, "Knative Solution Service disappeared during rollout")
 
         # Ignore stale failures while the controller observes a replacement or fallback revision.
-        status = deployed.raw.get("status")
-        generation = deployed.metadata.get("generation")
+        status = deployed.get("status")
+        generation = deployed["metadata"].get("generation")
         if not isinstance(status, dict) or status.get("observedGeneration") not in {None, generation}:
             await asyncio.sleep(5)
             continue
@@ -123,7 +143,7 @@ async def _wait_for_rollout(deployed: KnativeServiceResource) -> None:
             status.get("observedGeneration") == generation
             and desired_revision is not None
             and status.get("latestReadyRevisionName") == desired_revision
-            and any(condition.get("type") == "Ready" and condition.get("status") == "True" for condition in conditions)
+            and "Ready" in resources.true_conditions(status)
         ):
             return
 
@@ -173,20 +193,19 @@ async def apply(
     await _stop_migrations(api, compute_namespace, solution_id, resume_job=migration_id if migrate else None)
 
     # Keep each revision's environment isolated from the currently running Pods.
-    solution_secret = Secret(
+    await resources.apply(
+        api,
+        resources.SECRETS,
         {
             "metadata": {"name": secret_id, "namespace": compute_namespace, "labels": {SOLUTION_ID_LABEL: str(solution_id)}},
             "stringData": secrets,
         },
-        api=api,
     )
-    await solution_secret.apply()
 
     # Apply migrations once without restarting a failed migration container.
     if migrate:
-        migration_job = Job(migration, api=api)
-        await migration_job.apply()
-        conditions = await _wait_for_job_condition(migration_job, TERMINAL_JOB_CONDITIONS)
+        await resources.apply(api, resources.JOBS, migration)
+        conditions = await _wait_for_job_condition(api, compute_namespace, migration_id, TERMINAL_JOB_CONDITIONS)
 
         # Treat the Kubernetes terminal condition as the authoritative Job outcome.
         if "Failed" in conditions:
@@ -194,33 +213,37 @@ async def apply(
             raise RuntimeError(msg)
 
     # Knative owns revision Deployments, Services, routing, and scale-to-zero activation.
-    deployed = KnativeServiceResource(service, api=api)
-    await deployed.apply()
-    await _wait_for_rollout(deployed)
+    await resources.apply(api, resources.KNATIVE_SERVICES, service)
+    await _wait_for_rollout(api, compute_namespace, service["metadata"]["name"])
 
 
 async def delete(api: DynamicClient, organization_id: UUID, solution_id: UUID) -> None:
     """Delete one Solution and wait until its Pods have terminated."""
     # Recheck only Kubernetes state while resources and Pods terminate.
     compute_namespace = namespace.compute(organization_id)
-    namespace_resource = Namespace(compute_namespace, api=api)
     selector = f"{SOLUTION_ID_LABEL}={solution_id}"
-    while await namespace_resource.exists():
+    while True:
+        try:
+            await api.get(resources.NAMESPACES, name=compute_namespace, serializer=resources.raw)
+        except NotFoundError:
+            return
         remaining = False
 
         # Delete the Service, retained migration Jobs, and revision secrets in order.
-        for resources in (
-            KnativeServiceResource.list(api=api, namespace=compute_namespace, field_selector=f"metadata.name=solution-{solution_id}"),
-            Job.list(api=api, namespace=compute_namespace, label_selector=selector),
-            Secret.list(api=api, namespace=compute_namespace, label_selector=selector),
+        for resource, filters in (
+            (resources.KNATIVE_SERVICES, {"field_selector": f"metadata.name=solution-{solution_id}"}),
+            (resources.JOBS, {"label_selector": selector}),
+            (resources.SECRETS, {"label_selector": selector}),
         ):
-            async for resource in resources:
+            result = await api.get(resource, namespace=compute_namespace, serializer=resources.raw, **filters)
+            for item in result["items"]:
                 remaining = True
-                if resource.metadata.get("deletionTimestamp") is None:
-                    await resource.delete()
+                metadata = item["metadata"]
+                if metadata.get("deletionTimestamp") is None:
+                    await api.delete(resource, name=metadata["name"], namespace=compute_namespace, serializer=resources.raw)
 
         # Provider cleanup must not race a remaining Pod that can still use runtime credentials.
-        if not remaining and await Pod.first_active(api=api, namespace=compute_namespace, label_selector=selector) is None:
+        if not remaining and next(await pods.active(api, compute_namespace, selector), None) is None:
             return
         await asyncio.sleep(5)
 
@@ -236,20 +259,38 @@ async def logs(api: DynamicClient, organization_id: UUID, solution_id: UUID) -> 
 
     """
     compute_namespace = namespace.compute(organization_id)
-    migration_pod: Pod | None = None
     msg = "Solution logs unavailable"
     try:
-        async for pod in Pod.list(api=api, namespace=compute_namespace, label_selector=f"{SOLUTION_ID_LABEL}={solution_id}"):
-            if pod.metadata.get("labels", {}).get("longlink.io/component") == "migration":
-                migration_pod = pod
-            elif not pod.terminal:
-                return await pod.logs(container="solution")
-
-        if migration_pod is not None and migration_pod.phase == "Failed":
-            return [f"Migration Pod {migration_pod.name} failed:", *await migration_pod.logs()]
+        result = await api.get(
+            resources.PODS,
+            namespace=compute_namespace,
+            label_selector=f"{SOLUTION_ID_LABEL}={solution_id}",
+            serializer=resources.raw,
+        )
     except (TimeoutError, ApiException, aiohttp.ClientError) as exc:
         raise RuntimeError(msg) from exc
 
-    if migration_pod is None:
-        raise RuntimeError(msg)
-    return [f"Migration Pod {migration_pod.name} is {migration_pod.phase or 'unknown'}; Solution Pod unavailable"]
+    migration = None
+    container = "solution"
+    for pod in result["items"]:
+        if pod["metadata"].get("labels", {}).get("longlink.io/component") == "migration":
+            migration = pod
+        elif pod.get("status", {}).get("phase") not in pods.TERMINAL_PHASES:
+            name = pod["metadata"]["name"]
+            break
+    else:
+        if migration is None:
+            raise RuntimeError(msg)
+        name = migration["metadata"]["name"]
+        phase = migration.get("status", {}).get("phase")
+        if phase != "Failed":
+            return [f"Migration Pod {name} is {phase or 'unknown'}; Solution Pod unavailable"]
+        container = None
+
+    core = client.CoreV1Api(api.client)
+    try:
+        output = await core.read_namespaced_pod_log(name, compute_namespace, container=container, tail_lines=200)
+    except (TimeoutError, ApiException, aiohttp.ClientError) as exc:
+        raise RuntimeError(msg) from exc
+    lines = output.splitlines()
+    return lines if container else [f"Migration Pod {name} failed:", *lines]

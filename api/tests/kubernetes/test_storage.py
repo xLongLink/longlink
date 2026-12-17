@@ -7,7 +7,7 @@ from typing import Self
 from datetime import timedelta
 from contextlib import asynccontextmanager
 from http.client import HTTPS_PORT
-from unittest.mock import create_autospec
+from unittest.mock import AsyncMock
 from src.kubernetes import storage
 from tests.conftest import RUSTFS_ADMIN_PORT, kubernetes_client
 from collections.abc import AsyncGenerator
@@ -19,22 +19,17 @@ NGINX_UNPRIVILEGED_UID = 101
 
 @pytest.mark.parametrize(("data", "error"), [(None, TypeError), ({}, ValueError)])
 async def test_controller_credentials_rejects_malformed_secret(
-    monkeypatch: pytest.MonkeyPatch,
     data: object,
     error: type[Exception],
 ) -> None:
     """Reject malformed chart credentials before storage administration."""
-
     # Arrange
-    def refresh(secret: storage.Secret) -> None:
-        """Supply the observed Secret without contacting Kubernetes."""
-        secret.raw["data"] = data
-
-    monkeypatch.setattr(storage.Secret, "refresh", create_autospec(storage.Secret.refresh, side_effect=refresh))
+    api = AsyncMock(spec=DynamicClient)
+    api.get.return_value = {"data": data}
 
     # Act / Assert
     with pytest.raises(error, match="must contain RUSTFS credentials"):
-        await storage.Storage.controller_credentials(kubernetes_client())
+        await storage.Storage.controller_credentials(api)
 
 
 @pytest.fixture
@@ -80,30 +75,25 @@ def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> DynamicClient:
             clients.append(self)
             return await super().__aenter__()
 
-    class Service:
-        def __init__(self, name: str, *, namespace: str, api: DynamicClient) -> None:
-            """Require the private RustFS service rather than its public proxy."""
-            assert name == "rustfs-svc"
-            assert namespace == "rustfs"
-            self.api = api
+    @asynccontextmanager
+    async def portforward(cluster: DynamicClient, namespace: str, name: str, port: int) -> AsyncGenerator[int]:
+        """Require automatic local allocation and HTTP cleanup before release.
 
-        @asynccontextmanager
-        async def portforward(self, port: int) -> AsyncGenerator[int, None]:
-            """Require automatic local allocation and HTTP cleanup before release.
+        Yields:
+            The controlled local RustFS administration port 19000.
 
-            Yields:
-                The controlled local RustFS administration port 19000.
+        """
+        assert name == "rustfs-svc"
+        assert namespace == "rustfs"
+        assert cluster is api
+        assert port == RUSTFS_ADMIN_PORT
+        try:
+            yield 19000
+        finally:
+            assert clients
+            assert all(client.is_closed for client in clients)
 
-            """
-            assert self.api is api
-            assert port == RUSTFS_ADMIN_PORT
-            try:
-                yield 19000
-            finally:
-                assert clients
-                assert all(client.is_closed for client in clients)
-
-    monkeypatch.setattr(storage, "Service", Service)
+    monkeypatch.setattr(storage, "portforward", portforward)
     monkeypatch.setattr(storage.httpx2, "AsyncClient", Client)
     return api
 

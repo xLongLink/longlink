@@ -5,15 +5,14 @@ from uuid import UUID
 from fastapi import HTTPException
 from factories import create_organization
 from src.utils import images
-from unittest.mock import AsyncMock, create_autospec
+from unittest.mock import AsyncMock
 from sqlalchemy.orm import object_session
 from src.operations import registries
-from tests.conftest import async_items, kubernetes_client
-from collections.abc import AsyncIterable
 from src.models.types import Image
 from src.models.metadata import LongLinkMetadata
 from longlink.permissions import Catalog
 from src.database.session import session_scope
+from kubernetes.aio.dynamic import DynamicClient
 from src.database.models.users import User
 from src.database.models.registries import RegistryConnection
 
@@ -111,7 +110,6 @@ async def test_private_image_fallback_stops_on_invalid_metadata(
 
 
 async def test_registry_synchronization_updates_active_secret_and_removes_stale_credentials(
-    monkeypatch: pytest.MonkeyPatch,
     users: tuple[User, User, User],
 ) -> None:
     """Publish current credentials under stable names and prune only removed connections."""
@@ -124,42 +122,19 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
     async with session_scope() as session:
         session.add_all([connection, foreign_connection])
         await session.commit()
-    api = kubernetes_client()
+    api = AsyncMock(spec=DynamicClient)
     active_name = f"registry-{connection.id}"
 
-    # Record Secret reconciliation without connecting to a cluster.
-    applied: list[dict] = []
-    deleted: list[str] = []
-
-    def apply(secret: registries.Secret) -> None:
-        """Capture the Kubernetes write without changing credential generation."""
-        applied.append(secret.raw)
-
-    def listed(**kwargs: object) -> AsyncIterable[registries.Secret]:
-        """Return only credentials managed by this Organization's synchronization.
-
-        Returns:
-            The retained and stale managed registry Secrets for synchronization.
-
-        """
-        assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
-        assert kwargs["label_selector"] == registries.REGISTRY_LABEL
-        return async_items([registries.Secret(active_name, api=api), registries.Secret("registry-removed", api=api)])
-
-    def delete(secret: registries.Secret) -> None:
-        """Record destructive Kubernetes I/O."""
-        deleted.append(secret.name)
-
-    monkeypatch.setattr(registries.Secret, "apply", create_autospec(registries.Secret.apply, side_effect=apply))
-    monkeypatch.setattr(registries.Secret, "list", listed)
-    monkeypatch.setattr(registries.Secret, "delete", create_autospec(registries.Secret.delete, side_effect=delete))
+    api.get.return_value = {"items": [{"metadata": {"name": name}} for name in (active_name, "registry-removed")]}
 
     # Act
     await registries.synchronize(api, organization.id)
 
     # Assert
-    assert len(applied) == 1
-    secret = applied[0]
+    assert api.get.await_args.kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
+    assert api.get.await_args.kwargs["label_selector"] == registries.REGISTRY_LABEL
+    assert len(api.patch.await_args_list) == 1
+    secret = api.patch.await_args.kwargs["body"]
     assert secret["metadata"] == {
         "name": active_name,
         "namespace": f"longlink-compute-{organization.id.hex}",
@@ -172,11 +147,10 @@ async def test_registry_synchronization_updates_active_secret_and_removes_stale_
     }
 
     # Stale registry Secrets are removed after current credentials are applied.
-    assert deleted == ["registry-removed"]
+    assert [call.kwargs["name"] for call in api.delete.await_args_list] == ["registry-removed"]
 
 
 async def test_registry_synchronization_preserves_secrets_when_publication_fails(
-    monkeypatch: pytest.MonkeyPatch,
     users: tuple[User, User, User],
 ) -> None:
     """Propagate failed credential publication without pruning existing Secrets."""
@@ -186,33 +160,10 @@ async def test_registry_synchronization_preserves_secrets_when_publication_fails
     async with session_scope() as session:
         session.add(connection)
         await session.commit()
-    api = kubernetes_client()
+    api = AsyncMock(spec=DynamicClient)
     failure = RuntimeError("Secret publication failed")
-    deleted: list[str] = []
-
-    def apply(secret: registries.Secret) -> None:
-        """Fail only the publication of the real active credential Secret."""
-        assert secret.name == f"registry-{connection.id}"
-        raise failure
-
-    def listed(**kwargs: object) -> AsyncIterable[registries.Secret]:
-        """Expose a stale Secret that must survive a failed publication.
-
-        Returns:
-            The stale managed registry Secret.
-
-        """
-        assert kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
-        assert kwargs["label_selector"] == registries.REGISTRY_LABEL
-        return async_items([registries.Secret("registry-removed", api=api)])
-
-    def delete(secret: registries.Secret) -> None:
-        """Record destructive Kubernetes I/O without contacting a cluster."""
-        deleted.append(secret.name)
-
-    monkeypatch.setattr(registries.Secret, "apply", create_autospec(registries.Secret.apply, side_effect=apply))
-    monkeypatch.setattr(registries.Secret, "list", listed)
-    monkeypatch.setattr(registries.Secret, "delete", create_autospec(registries.Secret.delete, side_effect=delete))
+    api.patch.side_effect = failure
+    api.get.return_value = {"items": [{"metadata": {"name": "registry-removed"}}]}
 
     # Act
     with pytest.raises(RuntimeError, match="Secret publication failed") as error:
@@ -220,4 +171,4 @@ async def test_registry_synchronization_preserves_secrets_when_publication_fails
 
     # Assert
     assert error.value is failure
-    assert deleted == []
+    api.delete.assert_not_awaited()
