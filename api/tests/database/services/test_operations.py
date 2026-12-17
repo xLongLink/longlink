@@ -252,7 +252,7 @@ async def test_operations_service_failed_creation_updates_targets_and_resolves_r
     assert solution_row is not None
     assert solution_row.status == Status.failed
     expected_ids = sorted([organization_operation.id, solution_operation.id])
-    assert sorted(item["id"] for item in items) == expected_ids
+    assert sorted((item["id"] for item in items), key=str) == expected_ids
     assert total == len(expected_ids)
 
     organization_item = next(item for item in items if item["kind"] == OperationKind.organization_create)

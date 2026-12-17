@@ -67,7 +67,7 @@ async def test_organization_rejects_remainder_below_live_application_usage(monke
 
     def apply(manifest: Manifest) -> None:
         """Record boundary mutations."""
-        applied.append(manifest.resource.kind)
+        applied.append(str(manifest.resource.kind))
 
     def refresh(resource: organizations.ResourceQuota) -> None:
         """Expose existing app allocations."""
@@ -91,7 +91,7 @@ async def test_quota_rejects_older_revision_with_unbounded_sidecar(monkeypatch: 
 
     def apply(manifest: Manifest) -> None:
         """Record Kubernetes changes."""
-        applied.append(manifest.resource.kind)
+        applied.append(str(manifest.resource.kind))
 
     def pods(**_kwargs: object) -> AsyncIterable[organizations.Pod]:
         """Expose an existing Pod whose injected sidecar lacks limits.
@@ -150,7 +150,7 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(
 
     def apply(manifest: Manifest) -> None:
         """Record Kubernetes changes."""
-        applied.append(manifest.resource.kind)
+        applied.append(str(manifest.resource.kind))
 
     def pods(**_kwargs: object) -> AsyncIterable[organizations.Pod]:
         """Expose bounded old and new Knative revision Pods.
@@ -238,7 +238,7 @@ async def test_quota_counts_init_peak_and_overhead_only_for_live_pods(
 
     def apply(manifest: Manifest) -> None:
         """Record namespace and quota writes."""
-        applied.append(manifest.resource.kind)
+        applied.append(str(manifest.resource.kind))
 
     def refresh(resource: organizations.ResourceQuota) -> None:
         """Report no additional quota-controller admissions."""

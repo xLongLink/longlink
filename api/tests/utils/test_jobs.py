@@ -188,7 +188,7 @@ async def test_execute_dispatches_claimed_work(monkeypatch: pytest.MonkeyPatch, 
 async def test_execute_fails_unsupported_operation_kind(operation: Operation) -> None:
     """Release unsupported queued work as a terminal failure instead of abandoning its lease."""
     # Arrange
-    operation.kind = "unsupported"  # type: ignore[assignment]
+    operation = operation.model_copy(update={"kind": "unsupported"})
 
     # Act
     await operation_worker.execute(operation)

@@ -45,7 +45,7 @@ async def test_solution_tools_rejects_duplicate_upstream_names(monkeypatch: pyte
     """Reject the entire catalog when an upstream repeats an authorized tool name."""
     # Arrange
     solution_id = UUID(int=1)
-    tool = Tool(name="shared", inputSchema={"type": "object"}, _meta={"longlink": {"method": "GET", "path": "/api/identity"}})
+    tool = Tool(name="shared", input_schema={"type": "object"}, _meta={"longlink": {"method": "GET", "path": "/api/identity"}})
     client = connector.Client("https://solution.invalid/mcp")
     monkeypatch.setattr(client, "list_tools", AsyncMock(return_value=[tool, tool]))
 

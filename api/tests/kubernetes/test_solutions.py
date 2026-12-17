@@ -550,7 +550,7 @@ async def test_solution_delete_removes_resources_before_waiting_for_pods(monkeyp
 
     def delete(manifest: solutions.Manifest) -> None:
         """Record the resource cleanup request."""
-        deleted.append(manifest.resource.kind)
+        deleted.append(str(manifest.resource.kind))
 
     def list_pods(*, api: solutions.DynamicClient, **_kwargs: object) -> AsyncIterable[solutions.Pod]:
         """Yield a running Pod followed by a terminal Pod.
@@ -637,7 +637,7 @@ async def test_solution_delete_does_not_repeat_deletions_for_terminating_resourc
 
     def delete(manifest: solutions.Manifest) -> None:
         """Record an invalid duplicate deletion request."""
-        deleted.append(manifest.resource.kind)
+        deleted.append(str(manifest.resource.kind))
 
     class Clock:
         """Replace only the deletion module's clock without mutating asyncio."""

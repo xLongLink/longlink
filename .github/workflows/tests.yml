@@ -92,13 +92,21 @@ jobs:
               working-directory: api
               run: uv sync --locked --extra dev
 
-            - name: Test dependency updater
+            - name: Check API formatting
               working-directory: api
-              run: uv run --locked pytest ../.github/scripts
+              run: uv run --locked ruff format --check .
 
             - name: Lint API
               working-directory: api
               run: uv run --locked ruff check .
+
+            - name: Run type checks
+              working-directory: api
+              run: uv run --locked --extra dev ty check
+
+            - name: Test dependency updater
+              working-directory: api
+              run: uv run --locked pytest ../.github/scripts
 
             - name: Set up Helm
               uses: azure/setup-helm@v5.1.0
@@ -119,10 +127,6 @@ jobs:
             - name: Run tests
               working-directory: api
               run: uv run --locked pytest tests --cov=main --cov=src --cov-report=term-missing
-
-            - name: Run type checks
-              working-directory: api
-              run: uv run --locked --extra dev ty check
 
     sdk-assets:
         runs-on: ubuntu-24.04
@@ -185,6 +189,11 @@ jobs:
                   name: sdk-assets
                   path: sdk/longlink/.static
 
+            - name: Check SDK formatting
+              if: matrix.python-version == '3.14.6'
+              working-directory: sdk
+              run: uv run --locked ruff format --check .
+
             - name: Lint SDK
               if: matrix.python-version == '3.14.6'
               working-directory: sdk
@@ -194,6 +203,10 @@ jobs:
               if: matrix.python-version == '3.14.6'
               working-directory: sdk/longlink/.static/new
               run: uv run --project ../../.. --locked ruff check .
+
+            - name: Run type checks
+              working-directory: sdk
+              run: uv run --locked --group dev ty check
 
             - name: Run tests
               working-directory: sdk
@@ -205,10 +218,6 @@ jobs:
               env:
                   LONGLINK_DOCKER_TESTS: '1'
               run: uv run --locked pytest tests/cli/test_build.py::test_generated_context_copy_preserves_literal_workspace_paths
-
-            - name: Run type checks
-              working-directory: sdk
-              run: uv run --locked --group dev ty check
 
             - name: Build SDK distribution
               if: matrix.python-version == '3.14.6'

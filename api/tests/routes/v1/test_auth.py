@@ -4,6 +4,7 @@ import httpx2
 import pytest
 import asyncio
 import hashlib
+import src.routes.v1.auth
 from src import auth
 from http import HTTPStatus
 from main import app
@@ -13,7 +14,6 @@ from sqlmodel import col, select
 from factories import create_organization
 from src.utils import oauth, token
 from sqlalchemy import or_
-from src.routes import v1
 from urllib.parse import parse_qs, urlparse
 from unittest.mock import AsyncMock
 from tests.conftest import TEST_PASSWORD, create_client
@@ -1112,7 +1112,7 @@ async def test_password_reset_rejects_overlapping_consumption(
     credential = token.create_password_reset_token(user)
     passwords = ("first-replacement-password", "second-replacement-password")
     validated = asyncio.Barrier(2)
-    resolve_user = v1.auth.password_reset_user
+    resolve_user = src.routes.v1.auth.password_reset_user
 
     async def synchronize_validation(session: AsyncSession, credential: str) -> User:
         """Let both real validations finish before either request replaces the password.
@@ -1132,7 +1132,7 @@ async def test_password_reset_rejects_overlapping_consumption(
 
         # Act: Synchronize admission without replacing hashing, SQL, or transaction behavior.
         with monkeypatch.context() as patch:
-            patch.setattr(v1.auth, "password_reset_user", synchronize_validation)
+            patch.setattr(src.routes.v1.auth, "password_reset_user", synchronize_validation)
             async with asyncio.timeout(10), asyncio.TaskGroup() as requests:
                 first = requests.create_task(client.post("/api/v1/auth/reset-password", json={"password": passwords[0]}))
                 second = requests.create_task(other_client.post("/api/v1/auth/reset-password", json={"password": passwords[1]}))
@@ -1354,7 +1354,7 @@ async def test_oauth_rejects_collation_equivalent_mailbox(
     def collated_lookup(_session: AsyncSession, email: str) -> User:
         return User(email=email.replace("e", "é", 1), password=users[1].password)
 
-    monkeypatch.setattr(v1.auth.users, "by_email", AsyncMock(side_effect=collated_lookup))
+    monkeypatch.setattr(src.routes.v1.auth.users, "by_email", AsyncMock(side_effect=collated_lookup))
     credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier")
     client.cookies.set("longlink_oauth", credential, domain="testserver.local", path="/api/v1/auth/oauth")
 
