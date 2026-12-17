@@ -14,12 +14,13 @@ async def server_metadata() -> dict[str, str | list[str]]:
         OAuth discovery metadata with authorization, token, registration, and revocation endpoints.
 
     """
+    resource = mcp.resource()
     return {
         "issuer": env.PUBLIC_URL,
-        "authorization_endpoint": f"{env.PUBLIC_URL}/api/v1/mcp/authorize",
-        "token_endpoint": f"{env.PUBLIC_URL}/api/v1/mcp/token",
-        "registration_endpoint": f"{env.PUBLIC_URL}/api/v1/mcp/register",
-        "revocation_endpoint": f"{env.PUBLIC_URL}/api/v1/mcp/revoke",
+        "authorization_endpoint": f"{resource}/authorize",
+        "token_endpoint": f"{resource}/token",
+        "registration_endpoint": f"{resource}/register",
+        "revocation_endpoint": f"{resource}/revoke",
         "scopes_supported": ["mcp"],
         "grant_types_supported": ["authorization_code"],
         # Public clients use authorization codes with PKCE, never client secrets.

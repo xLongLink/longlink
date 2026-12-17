@@ -67,7 +67,7 @@ async def fetch(session: AsyncSession, pagination: Pagination, query: str | None
         )
 
     # Count before applying deterministic pagination.
-    count_result = await session.execute(select(func.count()).select_from(statement.subquery()))
+    count_result = await session.execute(statement.with_only_columns(func.count(), maintain_column_froms=True))
     result = await session.scalars(
         statement.order_by(func.lower(col(CompanyDB.name)), col(CompanyDB.id)).offset(pagination.offset).limit(pagination.page_size),
     )

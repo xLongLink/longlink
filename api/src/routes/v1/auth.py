@@ -287,7 +287,7 @@ async def reset_password(
 async def request_registration(session: auth.Session, email: Annotated[Email, Body(embed=True)], background_tasks: BackgroundTasks) -> None:
     """Send a stateless registration link when the email has no account."""
     # Keep the response non-enumerating while avoiding registration mail for existing accounts.
-    if await users.by_email(session, email) is not None:
+    if await users.email_taken(session, email):
         return
 
     # Email proof contains no password or pending user identifier.

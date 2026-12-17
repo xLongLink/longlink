@@ -17,6 +17,7 @@ from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.models.organizations import solution_limit
 from src.database.models.solutions import Revision, Solution
+from src.database.models.operations import Operation
 from src.database.models.association import UserOrganization
 from src.database.models.permissions import PermissionCatalog, SolutionMemberAccess
 from src.database.models.organizations import Organization
@@ -254,7 +255,8 @@ async def deploy(
 
     # Publish and enqueue the immutable snapshot in the caller's transaction.
     solution.desired_revision_id = revision.id
-    await operations.enqueue(session, kind=OperationKind.solution_deploy, target_id=revision.id)
+    operation = Operation(kind=OperationKind.solution_deploy, target_id=revision.id)
+    session.add(operation)
 
 
 async def delete(session: AsyncSession, solution_id: UUID, user_id: UUID) -> None:
