@@ -1,8 +1,7 @@
 import { z } from 'zod';
-import ViewLayout from './view-layout';
+import ViewLayout, { ViewCode } from './view-layout';
 import { RequestContext } from '@/lib/view-capabilities';
 import { Box, Button, Form, Select, Stack, Text, useForm } from '@/components/longlink';
-import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
 
 const statusOptions = [
     { value: 'open', label: 'Open' },
@@ -85,8 +84,7 @@ export default function OrderStatus() {
                 Named controls bind automatically. Use Field for custom controls. Forward its ref, blur handler and
                 accessibility attributes to the focusable element, then call onChange with the next value.
             </p>
-            <CodeBlock
-                language="jsx"
+            <ViewCode
                 code={`export default function Quantity() {
   const form = useForm('/api/orders', { defaultValues: { quantity: 1 } });
 
@@ -105,9 +103,7 @@ export default function OrderStatus() {
     </Form>
   );
 }`}
-            >
-                <CodeBlockCopyButton />
-            </CodeBlock>
+            />
         </ViewLayout>
     );
 }

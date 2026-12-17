@@ -1,5 +1,4 @@
-import ViewLayout from './view-layout';
-import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
+import ViewLayout, { ViewCode } from './view-layout';
 
 /** Documents scoped Solution queries and explicit refresh. */
 export default function UseApiPage() {
@@ -12,8 +11,7 @@ export default function UseApiPage() {
                 { name: 'invalidate', type: '() => Promise<void>' }
             ]}
         >
-            <CodeBlock
-                language="jsx"
+            <ViewCode
                 code={`export default function Items() {
   const [items, invalidate] = useApi('/api/items?status=open');
 
@@ -24,9 +22,7 @@ export default function UseApiPage() {
     </Stack>
   );
 }`}
-            >
-                <CodeBlockCopyButton />
-            </CodeBlock>
+            />
         </ViewLayout>
     );
 }

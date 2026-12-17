@@ -32,7 +32,7 @@ export function Navbar({
 }) {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
-    const isDesktop = useMediaQuery(controls ? '(min-width: 1120px)' : '(min-width: 896px)');
+    const isDesktop = useMediaQuery('(min-width: 896px)');
 
     // Close the mobile drawer when switching to desktop navigation.
     useEffect(() => {
@@ -54,7 +54,7 @@ export function Navbar({
         <header
             className={cn(
                 controls ? 'px-4 sm:px-6' : 'px-6',
-                bordered && !controls && 'border-b',
+                bordered && 'border-b',
                 fixed
                     ? [
                           'fixed inset-x-0 top-0 z-30',
@@ -62,18 +62,13 @@ export function Navbar({
                               ? 'border-border bg-background/50 backdrop-blur-sm'
                               : 'border-transparent bg-transparent'
                       ]
-                    : !controls && 'border-border bg-background'
+                    : 'border-border bg-background'
             )}
         >
             <div className="mx-auto w-full" style={{ maxWidth: maxWidth ?? (fixed && !scrolled ? '100%' : 1000) }}>
                 <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
                     <nav
-                        className={cn(
-                            controls
-                                ? 'grid h-(--header-height) grid-cols-[minmax(min-content,1fr)_auto_minmax(min-content,1fr)] items-center gap-2 sm:px-2'
-                                : 'flex w-full flex-wrap items-center py-3',
-                            !controls && !(fixed && maxWidth) && 'px-2'
-                        )}
+                        className={cn('flex w-full flex-wrap items-center py-3', !(fixed && maxWidth) && 'px-2')}
                         aria-label="Main navigation"
                     >
                         <RouterLink
@@ -86,17 +81,12 @@ export function Navbar({
                         >
                             <Wordmark />
                         </RouterLink>
-                        {controls}
                         <div className="ms-auto flex max-w-full items-center justify-end gap-1">
-                            <div
-                                className={cn(
-                                    'hidden items-center gap-6',
-                                    controls ? 'min-[1120px]:flex' : 'min-[896px]:flex'
-                                )}
-                            >
+                            {controls}
+                            <div className="hidden items-center gap-6 min-[896px]:flex">
                                 <PublicLinks />
                             </div>
-                            <div className={controls ? 'min-[1120px]:hidden' : 'min-[896px]:hidden'}>
+                            <div className="min-[896px]:hidden">
                                 <SheetTrigger
                                     aria-label="Open navigation"
                                     render={<Button variant="ghost" size="icon" type="button" />}

@@ -1,11 +1,11 @@
 import { Page } from '@/components/ui/page';
 import { guides } from '@/lib/documentation';
 import { Navbar } from '@/components/ui/navbar';
-import type { ComponentPropsWithoutRef } from 'react';
+import { DocsLayout, Documentation } from '@xlonglink/core/docs';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { Link, Outlet, useLocation, Navigate } from 'react-router';
 import { documentationPages, viewPaths } from '@/platform/publications';
-import { DocsLayout, Documentation, type DocumentationProps } from '@xlonglink/core/docs';
-import './documentation.css';
+import '@xlonglink/core/docs/styles.css';
 
 // # Pages
 const pages = documentationPages.map(({ url, title, section, icon, components }) => {
@@ -21,9 +21,9 @@ const pages = documentationPages.map(({ url, title, section, icon, components })
         description,
         source: guide?.source ?? 'sdk/views.tsx',
         frontmatter: { title, icon, updated },
-        text: '',
-        default: ({ components: elements }) => <Outlet context={guide ? { guide, elements } : components} />
-    } satisfies DocumentationProps['pages'][number] & { title: string; description: string };
+        guide,
+        components
+    };
 });
 
 // # Navigation
@@ -32,15 +32,11 @@ function DocsLink({ href, ...props }: ComponentPropsWithoutRef<'a'>) {
     return <Link to={href} {...props} />;
 }
 
-function renderHeader() {
-    return (
-        <div data-docs-unstyled="" className="sticky top-0 z-30 bg-background">
-            <Navbar maxWidth="100%" bordered={false} />
-        </div>
-    );
+function renderHeader(controls: ReactNode) {
+    return <Navbar maxWidth="100%" bordered={false} controls={controls} />;
 }
 
-const layout = { pages, link: DocsLink, renderHeader };
+const layout = { pages, link: DocsLink, renderHeader, search: false };
 
 export default function DocumentationLayout() {
     const { pathname, hash, search } = useLocation();
@@ -58,7 +54,9 @@ export default function DocumentationLayout() {
                 editPage={(source) =>
                     `https://github.com/xLongLink/longlink/edit/main/web/src/platform/routes/docs/${source}`
                 }
-            />
+            >
+                {(elements) => <Outlet context={page.guide ? { guide: page.guide, elements } : page.components} />}
+            </Documentation>
         </Page>
     ) : (
         <DocsLayout {...layout}>

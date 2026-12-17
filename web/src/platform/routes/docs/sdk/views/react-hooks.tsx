@@ -1,6 +1,5 @@
-import ViewLayout from './view-layout';
+import ViewLayout, { ViewCode } from './view-layout';
 import { InlineCode } from '@/components/shadcn/inline-code';
-import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
 
 const examples = {
     useState: {
@@ -80,9 +79,7 @@ export default function ReactHooksPage() {
                         {name}
                     </h3>
                     <InlineCode className="self-start">{signature}</InlineCode>
-                    <CodeBlock language="jsx" code={code}>
-                        <CodeBlockCopyButton />
-                    </CodeBlock>
+                    <ViewCode code={code} />
                 </section>
             ))}
         </ViewLayout>

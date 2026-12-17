@@ -1,5 +1,4 @@
-import ViewLayout from './view-layout';
-import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
+import ViewLayout, { ViewCode } from './view-layout';
 
 /** Documents confirmation actions and retry behavior. */
 export default function UseConfirmPage() {
@@ -16,8 +15,7 @@ export default function UseConfirmPage() {
                 { name: 'ConfirmationOptions.onAction', type: '() => void | Promise<void>' }
             ]}
         >
-            <CodeBlock
-                language="jsx"
+            <ViewCode
                 code={`export default function DeleteItem({ params }) {
   const confirm = useConfirm();
   const [deleted, setDeleted] = useState(false);
@@ -42,9 +40,7 @@ export default function UseConfirmPage() {
     </Button>
   );
 }`}
-            >
-                <CodeBlockCopyButton />
-            </CodeBlock>
+            />
         </ViewLayout>
     );
 }

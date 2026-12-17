@@ -13,6 +13,19 @@ type ViewProperty = { name: string; type: string; default?: unknown };
 
 type ViewExample = { title: string; code: string; preview: ReactNode };
 
+export function ViewCode({ code, language = 'jsx' }: { code: string; language?: 'jsx' | 'bash' }) {
+    return (
+        <CodeBlock
+            code={code}
+            language={language}
+            wrap={language === 'bash'}
+            className="sketch-frame border-transparent bg-muted"
+        >
+            <CodeBlockCopyButton />
+        </CodeBlock>
+    );
+}
+
 /** Collapses MapLibre's attribution once, after the preview's compact control becomes available. */
 function collapseMapAttribution(preview: HTMLDivElement | null) {
     if (!preview) return;
@@ -154,13 +167,10 @@ export default function ViewLayout({
                 </a>
             </h2>
             <Stack gap={5} data-docs-unstyled="" className="text-base text-foreground">
-                <CodeBlock
+                <ViewCode
                     code={`longlink docs component ${component.category === 'Hooks' ? 'Hooks' : name}`}
                     language="bash"
-                    wrap
-                >
-                    <CodeBlockCopyButton />
-                </CodeBlock>
+                />
                 <Tabs key={name} defaultValue="example" className="gap-5">
                     <TabsList variant="line">
                         <TabsTrigger value="example">Example</TabsTrigger>
