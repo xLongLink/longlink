@@ -2,7 +2,7 @@ import path from 'node:path';
 import { siteUrl } from './src/site';
 import type { Config } from '@react-router/dev/config';
 import { publish, publishSolution } from './scripts/publish';
-import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 
 const requestedMode = import.meta.env.MODE;
 
@@ -144,20 +144,8 @@ export default {
                 recursive: true
             });
 
-            // Solutions retain the shared wordmark without publishing Platform images or the public agent guide.
             await rm(path.join(clientDirectory, 'images'), { force: true, recursive: true });
             await rm(path.join(clientDirectory, 'llms.txt'), { force: true });
-
-            // Include both theme variants used by the shared navigation header.
-            await mkdir(path.join(clientDirectory, 'images'), { recursive: true });
-
-            for (const mode of ['light', 'dark']) {
-                const filename = `longlink-wordmark-${mode}.png`;
-                await cp(
-                    path.join(import.meta.dirname, 'public', 'images', filename),
-                    path.join(clientDirectory, 'images', filename)
-                );
-            }
         } else {
             // Publish valid SPA paths from React Router so the server can reject unknown URLs.
             const routes = Object.values(reactRouterConfig.routes);

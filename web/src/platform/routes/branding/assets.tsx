@@ -1,5 +1,5 @@
-import { Fragment } from 'react';
-import { Wordmark } from '@/components/ui/wordmark';
+import { useRef, useState } from 'react';
+import { Logo, Wordmark } from '@xlonglink/core/react';
 import { PublicArticle } from '@/components/layouts/article';
 import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
 
@@ -11,10 +11,108 @@ const article = {
         { id: 'wordmark', label: 'Wordmark', level: 2 },
         { id: 'images', label: 'Images', level: 2 }
     ],
-    lastUpdated: '2026-10-07',
+    lastUpdated: '2026-12-17',
     editUrl: 'https://github.com/xLongLink/longlink/edit/main/web/src/platform/routes/branding/assets.tsx',
     title: 'Brand assets | LongLink Branding'
 };
+
+/** Rasterize the vector directly at the requested resolution. */
+async function rasterize(svg: Blob, width: number, height: number) {
+    const image = new Image();
+    const url = URL.createObjectURL(svg);
+    try {
+        image.src = url;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Canvas unavailable');
+        context.drawImage(image, 0, 0);
+        return await new Promise<Blob>((resolve, reject) => {
+            canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG encoding failed'))), 'image/png');
+        });
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
+
+/** Export the same artwork shown in the preview, without its page styles. */
+function BrandAsset({ asset, mode }: { asset: 'logo' | 'wordmark'; mode: 'light' | 'dark' }) {
+    const preview = useRef<HTMLDivElement>(null);
+    const logo = asset === 'logo';
+    const [width, setWidth] = useState(logo ? 1024 : 1939);
+    const [failed, setFailed] = useState(false);
+    const name = `longlink-${asset}-${mode}`;
+
+    async function download(format: 'svg' | 'png') {
+        const source = preview.current?.querySelector('svg');
+        if (!source) return;
+        setFailed(false);
+        try {
+            const svg = source.cloneNode(true) as SVGSVGElement;
+            const box = source.viewBox.baseVal;
+            const size = format === 'png' ? width : box.width;
+            const height = Math.round((size * box.height) / box.width);
+            svg.removeAttribute('class');
+            svg.setAttribute('width', String(size));
+            svg.setAttribute('height', String(height));
+            const vector = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' });
+            const file = format === 'png' ? await rasterize(vector, size, height) : vector;
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(file);
+            link.download = format === 'png' ? `${name}-${size}x${height}.png` : `${name}.svg`;
+            link.click();
+            window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        } catch {
+            setFailed(true);
+        }
+    }
+
+    return (
+        <figure className="m-0 flex w-full max-w-80 min-w-0 flex-col gap-2">
+            <div
+                ref={preview}
+                className={`brand-assets-preview flex w-full items-center justify-center bg-card ${logo ? '' : 'p-8'}`}
+                data-theme-scope="stone"
+                data-theme={mode}
+            >
+                {logo ? (
+                    <Logo className="h-auto w-full" fill={mode === 'light' ? '#111' : '#fff'} />
+                ) : (
+                    <Wordmark className="h-6 w-auto" fill={mode === 'light' ? '#000' : '#fff'} />
+                )}
+            </div>
+            <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground [&_button]:cursor-pointer [&_button:hover]:underline">
+                <span className="mr-auto">{mode === 'light' ? 'Light mode' : 'Dark mode'}</span>
+                <button type="button" onClick={() => download('svg')} aria-label={`Download ${mode} ${asset} SVG`}>
+                    SVG
+                </button>
+                {logo && (
+                    <a href={`/${name}.ico`} download={`${name}.ico`} aria-label={`Download ${mode} logo ICO`}>
+                        ICO
+                    </a>
+                )}
+                <select
+                    className="rounded border bg-background px-1 py-0.5 text-foreground"
+                    aria-label={`${mode} ${asset} PNG width`}
+                    value={width}
+                    onChange={(event) => setWidth(Number(event.target.value))}
+                >
+                    {(logo ? [64, 128, 256, 512, 1024, 2048, 4096] : [256, 512, 1024, 1939, 2048, 4096]).map((size) => (
+                        <option key={size} value={size}>
+                            {size} px
+                        </option>
+                    ))}
+                </select>
+                <button type="button" onClick={() => download('png')} aria-label={`Download ${mode} ${asset} PNG`}>
+                    PNG
+                </button>
+                {failed && <span role="alert">Download failed. Try again.</span>}
+            </figcaption>
+        </figure>
+    );
+}
 
 /** Presents the LongLink logo and downloadable brand assets. */
 export default function Assets() {
@@ -36,37 +134,7 @@ export default function Assets() {
                 </h2>
                 <div className="flex flex-wrap gap-4">
                     {(['light', 'dark'] as const).map((mode) => (
-                        <figure
-                            className="m-0 flex w-full max-w-80 min-w-0 flex-col gap-2 [&_a]:text-inherit [&_a]:no-underline [&_a]:hover:underline [&_a:active]:bg-accent [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-ring [&_a:focus-visible]:outline-solid [&_a:focus-visible]:outline-offset-2"
-                            key={mode}
-                        >
-                            <div
-                                className="brand-assets-preview box-border w-full rounded-none bg-card text-foreground"
-                                data-theme-scope="stone"
-                                data-theme={mode}
-                            >
-                                <img
-                                    className="block aspect-square w-full shrink-0 object-contain"
-                                    src={`/longlink-logo-${mode}.png`}
-                                    alt={`${mode === 'light' ? 'Dark' : 'White'} LongLink logo with a transparent background`}
-                                />
-                            </div>
-                            <figcaption className="font-sans text-sm leading-(--text-sm--line-height) font-normal wrap-break-word text-muted-foreground opacity-90">
-                                {mode === 'light' ? 'Light mode' : 'Dark mode'}
-                                {(['svg', 'png', 'ico'] as const).map((format) => (
-                                    <Fragment key={format}>
-                                        {' · '}
-                                        <a
-                                            download={`longlink-logo-${mode}.${format}`}
-                                            href={`/longlink-logo-${mode}.${format}`}
-                                            title={`Download ${mode}-mode logo (${format.toUpperCase()})`}
-                                        >
-                                            {format.toUpperCase()}
-                                        </a>
-                                    </Fragment>
-                                ))}
-                            </figcaption>
-                        </figure>
+                        <BrandAsset key={mode} asset="logo" mode={mode} />
                     ))}
                 </div>
             </section>
@@ -79,28 +147,7 @@ export default function Assets() {
                 </h2>
                 <div className="flex flex-wrap gap-4">
                     {(['light', 'dark'] as const).map((mode) => (
-                        <figure
-                            className="m-0 flex w-full max-w-80 min-w-0 flex-col gap-2 [&_a]:text-inherit [&_a]:no-underline [&_a]:hover:underline [&_a:active]:bg-accent [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-ring [&_a:focus-visible]:outline-solid [&_a:focus-visible]:outline-offset-2"
-                            key={mode}
-                        >
-                            <div
-                                className="brand-assets-preview box-border flex w-full flex-col items-center rounded-none bg-card p-8 text-foreground"
-                                data-theme-scope="stone"
-                                data-theme={mode}
-                            >
-                                <Wordmark mode={mode} />
-                            </div>
-                            <figcaption className="font-sans text-sm leading-(--text-sm--line-height) font-normal wrap-break-word text-muted-foreground opacity-90">
-                                {mode === 'light' ? 'Light mode' : 'Dark mode'} ·{' '}
-                                <a
-                                    download={`longlink-wordmark-${mode}.png`}
-                                    href={`/images/longlink-wordmark-${mode}.png`}
-                                    title={`Download ${mode}-mode LongLink wordmark (PNG)`}
-                                >
-                                    PNG
-                                </a>
-                            </figcaption>
-                        </figure>
+                        <BrandAsset key={mode} asset="wordmark" mode={mode} />
                     ))}
                 </div>
             </section>

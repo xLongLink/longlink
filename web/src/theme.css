@@ -1,7 +1,6 @@
 @layer theme, base, application-theme, components, utilities;
 
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@xlonglink/core/brand/styles.css';
 @import 'tailwindcss';
 @import 'shadcn/tailwind.css';
 
@@ -68,8 +67,9 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
-    --font-sans: 'Geist Variable', sans-serif;
-    --font-mono: 'Geist Mono Variable', monospace;
+    --font-sans: var(--longlink-sans);
+    --font-mono: var(--longlink-mono);
+    --font-handwritten: var(--longlink-handwriting);
 }
 
 @layer application-theme {

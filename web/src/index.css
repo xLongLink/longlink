@@ -1,9 +1,4 @@
 @import './theme.css';
-@import '@fontsource-variable/caveat';
-
-@utility font-handwritten {
-    font-family: 'Caveat Variable', cursive;
-}
 
 @layer components {
     .shell-content {
