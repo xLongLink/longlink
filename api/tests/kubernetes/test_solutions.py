@@ -433,7 +433,7 @@ async def test_solution_delete_removes_resources_before_waiting_for_pods(monkeyp
     # Arrange
     solution_id = UUID("00000000-0000-4000-8000-000000000001")
     sleeps: list[float] = []
-    pod_phases = iter(["Running", "Failed"])
+    active_pods = iter([[{"status": {"phase": "Running"}}], []])
 
     def get(resource: Resource, **kwargs: object) -> dict:
         """Expose matching resources until deleted.
@@ -451,7 +451,7 @@ async def test_solution_delete_removes_resources_before_waiting_for_pods(monkeyp
         else:
             assert kwargs["label_selector"] == f"longlink.io/solution-id={solution_id}"
         if resource.kind == "Pod":
-            return {"items": [{"status": {"phase": next(pod_phases)}}]}
+            return {"items": next(active_pods)}
         deleted = [call.args[0] for call in api.delete.await_args_list]
         return {"items": [] if resource in deleted else [{"metadata": {"name": "retained"}}]}
 

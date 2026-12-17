@@ -51,7 +51,7 @@ async def idle(api: "DynamicClient", organization: Organization) -> bool:
 
     """
     # A live compute Pod can open SQL after this check, even without an API request.
-    if next(await pods.active(api, namespace.compute(organization.id)), None) is not None:
+    if await pods.active(api, namespace.compute(organization.id)):
         return False
 
     # Include idle connections: they can resume work without a new activity admission.

@@ -135,12 +135,8 @@ async def test_quota_counts_overlapping_revisions_and_queue_proxies(
     )
 
 
-@pytest.mark.parametrize("phase", ["Running", "Succeeded", "Failed"])
 @pytest.mark.parametrize("extra", ["init", "overhead"])
-async def test_quota_counts_init_peak_and_overhead_only_for_live_pods(
-    phase: str,
-    extra: str,
-) -> None:
+async def test_quota_counts_init_peak_and_overhead_for_live_pods(extra: str) -> None:
     """Reject live Pods whose init peak or overhead exceeds the requested namespace quota."""
     # Arrange
     api = AsyncMock(spec=DynamicClient)
@@ -151,22 +147,14 @@ async def test_quota_counts_init_peak_and_overhead_only_for_live_pods(
     else:
         spec["overhead"] = {"cpu": "10"}
 
-    api.get.side_effect = [
-        {"items": [{"metadata": {"name": "solution"}, "spec": spec, "status": {"phase": phase}}]},
-        {"status": {"used": {}}},
-    ]
+    api.get.return_value = {"items": [{"spec": spec, "status": {"phase": "Running"}}]}
 
     # Act
-    if phase == "Running":
-        with pytest.raises(ValueError, match="below admitted"):
-            await organizations.apply(api, UUID(int=1), cpu_millicores=1000, ram_bytes=1024**3)
-    else:
+    with pytest.raises(ValueError, match="below admitted"):
         await organizations.apply(api, UUID(int=1), cpu_millicores=1000, ram_bytes=1024**3)
 
     # Assert
-    assert [call.args[0].kind for call in api.patch.await_args_list] == (
-        ["Namespace"] if phase == "Running" else ["Namespace", "ResourceQuota", "NetworkPolicy"]
-    )
+    assert [call.args[0].kind for call in api.patch.await_args_list] == ["Namespace"]
 
 
 async def test_delete_namespace_waits_for_termination() -> None:
