@@ -5,7 +5,7 @@ from sqlmodel import col
 from src.utils import stripe
 from sqlalchemy import or_, select, update
 from sqlalchemy import delete as sql_delete
-from src.kubernetes import utils, client, namespace, organizations
+from src.kubernetes import client, namespace, organizations
 from src.kubernetes import databases as database_resources
 from src.operations import invoices, databases, registries
 from src.models.statuses import Status
@@ -168,10 +168,10 @@ async def delete(organization_id: UUID) -> None:
         cluster = await client.api(compute.kubeconfig)
 
         # Namespace deletion cascades every Solution Kubernetes resource and waits for all Pods to terminate.
-        await utils.delete_namespace(cluster, namespace.compute(organization.id))
+        await namespace.delete(cluster, namespace.compute(organization.id))
 
         # Delete the dedicated CNPG boundary only after compute Pods have terminated.
-        await utils.delete_namespace(cluster, namespace.database(organization.id))
+        await namespace.delete(cluster, namespace.database(organization.id))
         storage = Storage(compute, cluster)
         await storage.delete(organization.id, solution_ids)
 

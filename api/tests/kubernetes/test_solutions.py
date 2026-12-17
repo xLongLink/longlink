@@ -7,8 +7,9 @@ from src.utils import templates
 from unittest.mock import AsyncMock, MagicMock, create_autospec
 from src.kubernetes import solutions
 from tests.conftest import async_items, kubernetes_client
-from collections.abc import AsyncIterable, AsyncIterator
+from collections.abc import AsyncIterable
 from importlib.resources import files
+from kubernetes.aio.watch import Watch
 from kubernetes.aio.client import CoreV1Api
 from src.database.models.solutions import Revision
 
@@ -68,6 +69,7 @@ def test_solution_template_constrains_workloads() -> None:
         solution_id="solution",
         image='"ghcr.io/longlink/dashboard:latest"',
         cpu_millicores=250,
+        cpu_request_millicores=solutions.SOLUTION_CPU_REQUEST_MILLICORES,
         namespace="acme",
         migration_id="solution-migration",
         secret_id=f"revision-{uuid4().hex}",
@@ -159,22 +161,24 @@ def interrupted_pods(monkeypatch: pytest.MonkeyPatch, listed_pods: list[solution
         The live Pods still blocking deployment.
 
     """
-    listed_pods.append(solutions.Pod({"status": {"phase": "Running"}}, api=kubernetes_client()))
-    events = aiter(async_items(["MODIFIED", "DELETED"]))
+    metadata = {"name": "interrupted-pod", "namespace": COMPUTE_NAMESPACE, "resourceVersion": "1"}
+    pod = solutions.Pod({"metadata": metadata, "status": {"phase": "Running"}}, api=MagicMock())
+    listed_pods.append(pod)
+    events = iter(["MODIFIED", "DELETED"])
 
-    async def watch(pod: solutions.Pod) -> AsyncIterator[tuple[str, solutions.Pod]]:
+    def stream(*_args: object, **_kwargs: object) -> AsyncIterable[dict[str, object]]:
         """Report one event per connection.
 
-        Yields:
+        Returns:
             The last observed Pod state before the watch closes.
 
         """
-        event = await anext(events)
+        event = next(events)
         if event == "DELETED":
             listed_pods.remove(pod)
-        yield event, pod
+        return async_items([{"type": event, "raw_object": pod.raw}])
 
-    monkeypatch.setattr(solutions.Pod, "watch", watch)
+    monkeypatch.setattr(Watch, "stream", stream)
     monkeypatch.setattr(solutions, "asyncio", SimpleNamespace(timeout=asyncio.timeout, sleep=AsyncMock()))
     return listed_pods
 

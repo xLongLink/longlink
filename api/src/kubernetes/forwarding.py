@@ -72,8 +72,7 @@ class Service(Manifest):
         if selector and target is not None:
             labels = ",".join(f"{key}={value}" for key, value in selector.items())
             async for pod in Pod.list(api=self.api, namespace=self.metadata["namespace"], label_selector=labels):
-                conditions = pod.raw.get("status", {}).get("conditions", [])
-                if pod.metadata.get("deletionTimestamp") or not any(c["type"] == "Ready" and c["status"] == "True" for c in conditions):
+                if not pod.ready:
                     continue
                 if isinstance(target, int):
                     return pod.name, target

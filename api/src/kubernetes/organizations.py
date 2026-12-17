@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 from decimal import Decimal
 from src.utils import templates
 from src.kubernetes import namespace
-from collections.abc import Mapping, Collection
+from collections.abc import Mapping
 from importlib.resources import files
 from src.kubernetes.resources import Pod, Namespace, NetworkPolicy, ResourceQuota
 from src.models.organizations import MAX_SOLUTIONS, MAX_SOLUTION_CPU_MILLICORES
@@ -14,22 +14,18 @@ if TYPE_CHECKING:
     from kubernetes.aio.dynamic import DynamicClient
 
 
-def pod_capacity(pod: Pod, resources: Collection[str]) -> dict[str, Decimal]:
+def _add_pod_capacity(pod: Pod, allocated: dict[str, Decimal]) -> None:
     """Account for regular containers, init-container peaks, and Pod overhead.
-
-    Returns:
-        Resource usage in base units, excluding completed Pods.
 
     Raises:
         ValueError: If a regular container omits a required resource bound.
 
     """
-    allocated = dict.fromkeys(resources, Decimal(0))
     if pod.terminal:
-        return allocated
-    for resource in resources:
+        return
+    for resource in allocated:
         if resource == "pods":
-            allocated[resource] = Decimal(1)
+            allocated[resource] += 1
             continue
         section, name = resource.split(".")
         regular = Decimal(0)
@@ -46,8 +42,7 @@ def pod_capacity(pod: Pod, resources: Collection[str]) -> dict[str, Decimal]:
             ),
             default=Decimal(0),
         )
-        allocated[resource] = max(regular, initial) + parse_quantity(pod.spec.get("overhead", {}).get(name, "0"))
-    return allocated
+        allocated[resource] += max(regular, initial) + parse_quantity(pod.spec.get("overhead", {}).get(name, "0"))
 
 
 def _validate_quota(limits: Mapping[str, str], usage: Mapping[str, str | Decimal]) -> None:
@@ -102,9 +97,7 @@ async def apply(api: "DynamicClient", organization_id: UUID, *, cpu_millicores: 
 
     # Old revisions and injected sidecars must be bounded even before a quota exists.
     async for candidate in Pod.list(api=api, namespace=compute_namespace):
-        usage = pod_capacity(candidate, desired_capacity.keys())
-        for resource, capacity in usage.items():
-            allocated[resource] += capacity
+        _add_pod_capacity(candidate, allocated)
     _validate_quota(desired_capacity, allocated)
 
     # The controller's accounting also includes admission that raced the live-Pod listing.

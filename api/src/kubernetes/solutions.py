@@ -3,7 +3,6 @@ import aiohttp
 import asyncio
 from uuid import UUID
 from src.utils import templates
-from contextlib import aclosing
 from src.kubernetes import namespace
 from collections.abc import Collection
 from importlib.resources import files
@@ -22,30 +21,13 @@ async def _wait_for_migration_pods(api: DynamicClient, namespace: str, job_name:
     """Recheck all migration Pods after termination or a dropped watch."""
     while pod := await Pod.first_active(api=api, namespace=namespace, label_selector=f"job-name={job_name}"):
         try:
-            async with asyncio.timeout(30), aclosing(pod.watch()) as events:
-                async for event, updated in events:
-                    if event == "DELETED" or updated.terminal:
-                        break
-                else:
+            async with asyncio.timeout(30):
+                if not await pod.wait_terminated():
                     await asyncio.sleep(1)
         except TimeoutError:
             continue
         except (ApiException, aiohttp.ClientError):
             await asyncio.sleep(5)
-
-
-def _true_job_conditions(job: Job) -> set[str]:
-    """Return the condition types explicitly acknowledged by the Job controller.
-
-    Returns:
-        The names of conditions with status True.
-
-    """
-    return {
-        condition["type"]
-        for condition in job.raw.get("status", {}).get("conditions", [])
-        if condition.get("status") == "True" and isinstance(condition.get("type"), str)
-    }
 
 
 async def _refresh(resource: Manifest, missing: str) -> None:
@@ -76,7 +58,7 @@ async def _wait_for_job_condition(job: Job, wanted: Collection[str]) -> set[str]
     missing = f"Migration Job '{job.name}' disappeared while waiting"
     while True:
         await _refresh(job, missing)
-        conditions = _true_job_conditions(job)
+        conditions = job.true_conditions
         if not conditions.isdisjoint(wanted):
             return conditions
         await asyncio.sleep(5)
@@ -90,7 +72,7 @@ async def _stop_migrations(api: DynamicClient, namespace: str, solution_id: UUID
             continue
 
         # Completed Jobs cannot still mutate the database.
-        if _true_job_conditions(job) & TERMINAL_JOB_CONDITIONS:
+        if job.true_conditions & TERMINAL_JOB_CONDITIONS:
             continue
 
         # Controller acknowledgement precedes checking for remaining migration Pods.
@@ -179,6 +161,7 @@ async def apply(
         solution_id=str(solution_id),
         image=json.dumps(revision.image),
         cpu_millicores=cpu_millicores,
+        cpu_request_millicores=SOLUTION_CPU_REQUEST_MILLICORES,
         namespace=compute_namespace,
         migration_id=migration_id,
         # Each release owns its migration and runtime credential references.
@@ -262,23 +245,11 @@ async def logs(api: DynamicClient, organization_id: UUID, solution_id: UUID) -> 
             elif not pod.terminal:
                 return await pod.logs(container="solution")
 
-        if migration_pod is not None:
-            return await _migration_logs(migration_pod)
+        if migration_pod is not None and migration_pod.phase == "Failed":
+            return [f"Migration Pod {migration_pod.name} failed:", *await migration_pod.logs()]
     except (TimeoutError, ApiException, aiohttp.ClientError) as exc:
         raise RuntimeError(msg) from exc
 
-    raise RuntimeError(msg)
-
-
-async def _migration_logs(pod: Pod) -> list[str]:
-    """Explain the migration outcome when no application Pod is available.
-
-    Returns:
-        The migration status or the failed migration's recent output.
-
-    """
-    phase = pod.raw.get("status", {}).get("phase")
-    if phase == "Failed":
-        output = await pod.logs()
-        return [f"Migration Pod {pod.name} failed:", *output]
-    return [f"Migration Pod {pod.name} is {phase or 'unknown'}; Solution Pod unavailable"]
+    if migration_pod is None:
+        raise RuntimeError(msg)
+    return [f"Migration Pod {migration_pod.name} is {migration_pod.phase or 'unknown'}; Solution Pod unavailable"]

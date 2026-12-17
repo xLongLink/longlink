@@ -1,7 +1,7 @@
 from typing import Any, Self, ClassVar
 from decimal import Decimal
 from kubernetes.aio import watch, client
-from collections.abc import AsyncIterator, AsyncGenerator
+from collections.abc import AsyncIterator
 from kubernetes.aio.dynamic import DynamicClient
 from kubernetes.utils.quantity import parse_quantity
 from kubernetes.aio.dynamic.resource import Resource
@@ -158,6 +158,15 @@ class Job(Manifest):
 
     resource = Resource(prefix="apis", group="batch", api_version="v1", kind="Job", name="jobs", namespaced=True)
 
+    @property
+    def true_conditions(self) -> set[str]:
+        """Condition types explicitly acknowledged by the Job controller."""
+        return {
+            condition["type"]
+            for condition in self.raw.get("status", {}).get("conditions", [])
+            if condition.get("status") == "True" and isinstance(condition.get("type"), str)
+        }
+
 
 class StorageClassResource(Manifest):
     """Cluster-wide storage provisioner."""
@@ -201,21 +210,33 @@ class Pod(Manifest):
         return None
 
     @property
+    def ready(self) -> bool:
+        """Whether the Pod is ready and not terminating."""
+        if self.metadata.get("deletionTimestamp") is not None:
+            return False
+        conditions = self.raw.get("status", {}).get("conditions", [])
+        return any(condition.get("type") == "Ready" and condition.get("status") == "True" for condition in conditions)
+
+    @property
+    def phase(self) -> str | None:
+        """Current lifecycle phase, if reported by Kubernetes."""
+        phase = self.raw.get("status", {}).get("phase")
+        return phase if isinstance(phase, str) else None
+
+    @property
     def terminal(self) -> bool:
         """Whether Kubernetes has confirmed that the Pod finished."""
-        phase = self.raw.get("status", {}).get("phase")
-        return isinstance(phase, str) and phase in {"Succeeded", "Failed"}
+        return self.phase in {"Succeeded", "Failed"}
 
-    async def watch(self) -> AsyncGenerator[tuple[str, Self]]:
-        """Follow this Pod from its last observed resource version.
+    async def wait_terminated(self) -> bool:
+        """Watch this Pod from its last observed resource version.
 
-        Yields:
-            Event type and updated Pod.
+        Returns:
+            True on deletion or a terminal phase, False if the watch ended first.
 
         """
         core = client.CoreV1Api(self.api.client)
-        events = watch.Watch()
-        try:
+        async with watch.Watch() as events:
             async for event in events.stream(
                 core.list_namespaced_pod,
                 namespace=self.metadata["namespace"],
@@ -223,9 +244,12 @@ class Pod(Manifest):
                 resource_version=self.metadata["resourceVersion"],
                 timeout_seconds=30,
             ):
-                yield event["type"], self.__class__(event["raw_object"], api=self.api)
-        finally:
-            await events.close()
+                if event["type"] == "DELETED":
+                    return True
+                updated = Pod(event["raw_object"], api=self.api)
+                if updated.terminal:
+                    return True
+        return False
 
     async def logs(self, *, container: str | None = None) -> list[str]:
         """Read recent Pod output.

@@ -19,8 +19,9 @@ async def resolve(cluster: "DynamicClient") -> str:
 
     """
     # A single class needs no administrator choice; multiple classes require the Kubernetes default marker.
-    names: list[str] = []
-    defaults: list[str] = []
+    count = 0
+    defaults = 0
+    candidate = ""
     async for storage_class in StorageClassResource.list(api=cluster):
         name = storage_class.metadata.get("name")
         annotations = storage_class.metadata.get("annotations", {})
@@ -28,20 +29,21 @@ async def resolve(cluster: "DynamicClient") -> str:
             msg = "StorageClass must have a name"
             raise ValueError(msg)
 
-        names.append(name)
+        count += 1
         if isinstance(annotations, dict) and annotations.get(DEFAULT_CLASS_ANNOTATION) == "true":
-            defaults.append(name)
+            defaults += 1
+            candidate = name
+        elif count == 1:
+            candidate = name
 
-    if not names:
+    if not count:
         msg = "Compute cluster has no storage classes"
         raise ValueError(msg)
-    if len(names) == 1:
-        return names[0]
+    if count == 1 or defaults == 1:
+        return candidate
 
     # Ambiguous storage listings require one explicitly declared default.
-    if len(defaults) == 1:
-        return defaults[0]
-    if len(defaults) > 1:
+    if defaults > 1:
         msg = "Compute cluster has multiple default storage classes"
         raise ValueError(msg)
     msg = "Compute cluster has multiple storage classes without a default"

@@ -525,7 +525,7 @@ async def test_delete_stops_when_namespace_deletion_fails(users: tuple[User, Use
         raise RuntimeError(msg)
 
     monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
-    monkeypatch.setattr(organization_operations.utils, "delete_namespace", AsyncMock(side_effect=delete))
+    monkeypatch.setattr(organization_operations.namespace, "delete", AsyncMock(side_effect=delete))
     reject_provider_construction(monkeypatch, (organization_operations, "Storage"))
 
     # Namespace failure must prevent destructive provider cleanup.
@@ -606,7 +606,7 @@ async def test_delete_tears_down_organization_boundaries_in_order(
 
     monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
     monkeypatch.setattr(organization_operations, "Storage", Storage)
-    monkeypatch.setattr(organization_operations.utils, "delete_namespace", AsyncMock(side_effect=delete))
+    monkeypatch.setattr(organization_operations.namespace, "delete", AsyncMock(side_effect=delete))
 
     # Complete cleanup and inspect irreversible resource deletion order.
     assert await organization_operations.delete(solution.organization_id) is None
@@ -683,7 +683,7 @@ async def test_delete_retains_tombstones_and_releases_lease_after_storage_failur
         raise OSError(msg)
 
     monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
-    monkeypatch.setattr(organization_operations.utils, "delete_namespace", AsyncMock(side_effect=delete_namespace))
+    monkeypatch.setattr(organization_operations.namespace, "delete", AsyncMock(side_effect=delete_namespace))
     monkeypatch.setattr(
         organization_operations.Storage,
         "delete",
@@ -795,7 +795,7 @@ async def test_delete_expires_only_open_checkouts_across_pages_before_namespaces
 
     monkeypatch.setattr(stripe.HTTPXClient, "request_async", AsyncMock(side_effect=request))
     monkeypatch.setattr(organization_operations.client, "api", AsyncMock(return_value=kubernetes_client()))
-    monkeypatch.setattr(organization_operations.utils, "delete_namespace", AsyncMock(side_effect=delete_namespace))
+    monkeypatch.setattr(organization_operations.namespace, "delete", AsyncMock(side_effect=delete_namespace))
     monkeypatch.setattr(
         organization_operations.Storage,
         "delete",
