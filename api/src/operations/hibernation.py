@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 from fastapi import HTTPException
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col
-from sqlalchemy import or_, select
+from sqlalchemy import or_, and_, select
 from src.kubernetes import client
 from src.kubernetes import databases as database_resources
 from src.operations import databases
@@ -37,7 +37,7 @@ async def wake(organization_id: UUID) -> None:
         if lease is None:
             raise HTTPException(status_code=404, detail="Organization not found")
         async with session_scope() as session:
-            target = await organizations.infrastructure(session, organization_id)
+            target = await organizations.database_infrastructure(session, organization_id)
         if target is None:
             raise HTTPException(status_code=404, detail="Organization not found")
         organization, compute = target
@@ -132,7 +132,7 @@ async def _sweep(organization_id: UUID) -> None:
     # Keep transition ownership through the provider mutation.
     async with lease.maintain():
         async with asyncio.timeout(30), session_scope() as session:
-            target = await organizations.infrastructure(session, organization_id)
+            target = await organizations.database_infrastructure(session, organization_id)
         if target is None:
             return
         organization, compute = target
@@ -205,7 +205,10 @@ async def _reconcile() -> None:
                 col(Organization.deleted_at).is_(None),
                 col(Organization.status) == Status.running,
                 or_(
-                    col(Organization.last_active_at) <= datetime.now(UTC) - INACTIVITY,
+                    and_(
+                        col(Organization.stripe_payment_method_id).is_(None),
+                        col(Organization.last_active_at) <= datetime.now(UTC) - INACTIVITY,
+                    ),
                     col(Organization.database_state).in_((DatabaseState.sleeping, DatabaseState.waking)),
                 ),
             ),

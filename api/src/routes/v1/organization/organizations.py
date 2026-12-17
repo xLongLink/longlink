@@ -118,9 +118,15 @@ async def get_organization_database_usage(session: auth.Session, membership: aut
     Returns:
         Database usage under space_used and the Organization's database capacity under quota_bytes.
 
+    Raises:
+        HTTPException: With status 404 if the Organization no longer has an active assignment.
+
     """
     # Read only the authorized Organization's database assignment before external I/O.
-    organization, compute = await organizations.database_infrastructure(session, membership.organization_id)
+    target = await organizations.database_infrastructure(session, membership.organization_id)
+    if target is None:
+        raise HTTPException(status_code=404, detail="Organization not found")
+    organization, compute = target
     await session.commit()
 
     # Measure outside the read transaction without provisioning.

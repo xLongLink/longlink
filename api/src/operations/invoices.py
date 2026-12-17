@@ -9,6 +9,7 @@ from sqlmodel import col
 from src.utils import dates
 from sqlalchemy import select, update
 from src.models import pricing
+from dataclasses import dataclass
 from src.environments import env
 from src.utils.stripe import client
 from src.database.session import session_scope
@@ -69,7 +70,22 @@ async def snapshot(organization_id: UUID, period_end: datetime) -> None:
         await session.commit()
 
 
-def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]], int]:
+@dataclass(frozen=True)
+class Charge:
+    """One invoice line priced in CHF centimes."""
+
+    resource: str
+    description: str
+    unit_price: Decimal
+    quantity: int = 1
+
+    @property
+    def gross(self) -> int:
+        """The rounded line amount before discounts."""
+        return int((self.quantity * self.unit_price).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+
+
+def charges(invoice: Invoice) -> tuple[list[Charge], int]:
     """Calculate frozen resource charges and the historical free-tier discount.
 
     Returns:
@@ -86,15 +102,15 @@ def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]],
             ("database", "Database (MiB)", invoice.database_bytes, pricing.FREE_DATABASE_BYTES, pricing.DATABASE_MIB_MONTHLY_PRICE),
             ("storage", "File storage (MiB)", invoice.storage_bytes, pricing.FREE_STORAGE_BYTES, pricing.STORAGE_MIB_MONTHLY_PRICE),
         )
-        items: list[tuple[str, str, int, Decimal, int]] = []
+        items = []
         for resource, description, used, included, unit_price in resources:
             quantity = storage_quantity(used) if resource != "users" else used
             excess = max(0, used - included)
             billable = storage_quantity(excess) if resource != "users" else excess
-            gross = int((quantity * unit_price).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+            charge = Charge(resource, description, unit_price, quantity)
             net = int((billable * unit_price).quantize(Decimal(1), rounding=ROUND_HALF_UP))
-            discount += gross - net
-            items.append((resource, description, quantity, unit_price, gross))
+            discount += charge.gross - net
+            items.append(charge)
         return items, discount
 
     if invoice.pricing_version not in {pricing.DECIMAL_ALLOCATION_PRICING_VERSION, pricing.BINARY_ALLOCATION_PRICING_VERSION}:
@@ -108,29 +124,23 @@ def charges(invoice: Invoice) -> tuple[list[tuple[str, str, int, Decimal, int]],
         byte_unit=byte_unit,
     )
     return [
-        (
+        Charge(
             "cpu",
             f"CPU: {Decimal(invoice.cpu_millicores) / 1000:f} vCPU x CHF {pricing.CPU_MONTHLY_PRICE / 100:f}/vCPU",
-            1,
             cpu_amount,
-            int(cpu_amount),
         ),
-        (
+        Charge(
             "ram",
             (f"RAM: {Decimal(invoice.ram_bytes) / byte_unit:f} {unit_name} x CHF {pricing.RAM_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"),
-            1,
             ram_amount,
-            int(ram_amount),
         ),
-        (
+        Charge(
             "storage",
             (
                 f"Storage: {Decimal(invoice.storage_bytes) / byte_unit:f} {unit_name} "
                 f"x CHF {pricing.STORAGE_GIB_MONTHLY_PRICE / 100:f}/{unit_name}"
             ),
-            1,
             storage_amount,
-            int(storage_amount),
         ),
     ], discount
 
@@ -153,7 +163,8 @@ async def _recover_invoice(connection: stripe.StripeClient, invoice: Invoice) ->
 
         # Recover an already-created invoice after a local commit interruption.
         async for candidate in existing.auto_paging_iter():
-            if (candidate.to_dict().get("metadata") or {}).get("longlink_invoice_id") == str(invoice.id):
+            metadata = getattr(candidate, "metadata", None)
+            if getattr(metadata, "longlink_invoice_id", None) == str(invoice.id):
                 # Multiple remote matches require manual review, not another charge.
                 if remote is not None:
                     raise HTTPException(status_code=409, detail="Duplicate Stripe invoices require administrator review")
@@ -191,6 +202,7 @@ async def _reconcile_discount(connection: stripe.StripeClient, invoice: Invoice,
         stripe.InvalidRequestError: If a provider request fails beyond a missing coupon.
 
     """
+    params: stripe.params.InvoiceUpdateParams = {"discounts": ""}
     if discount > 0:
         coupon_id = f"free_{invoice.id.hex}"
 
@@ -217,26 +229,13 @@ async def _reconcile_discount(connection: stripe.StripeClient, invoice: Invoice,
             )
 
         # Recovered discounts must match the expected free-tier credit.
-        if (
-            coupon.amount_off != discount
-            or coupon.currency != "chf"
-            or (coupon.to_dict().get("metadata") or {}).get("longlink_invoice_id") != str(invoice.id)
-        ):
+        metadata = getattr(coupon, "metadata", None)
+        if coupon.amount_off != discount or coupon.currency != "chf" or getattr(metadata, "longlink_invoice_id", None) != str(invoice.id):
             raise HTTPException(status_code=409, detail="Stripe invoice discount does not match measured usage")
 
-        # Apply only the verified invoice-specific allowance coupon.
-        await connection.v1.invoices.update_async(
-            remote.id,
-            {"discounts": [{"coupon": coupon.id}]},
-            options={"idempotency_key": f"invoice:{invoice.id}:discount"},
-        )
-    else:
-        # Remove a recovered discount when no free-tier credit applies.
-        await connection.v1.invoices.update_async(
-            remote.id,
-            {"discounts": ""},
-            options={"idempotency_key": f"invoice:{invoice.id}:discount"},
-        )
+        params["discounts"] = [{"coupon": coupon.id}]
+
+    await connection.v1.invoices.update_async(remote.id, params, options={"idempotency_key": f"invoice:{invoice.id}:discount"})
 
 
 async def _reconcile_draft(connection: stripe.StripeClient, invoice: Invoice, remote: stripe.Invoice) -> None:
@@ -247,47 +246,46 @@ async def _reconcile_draft(connection: stripe.StripeClient, invoice: Invoice, re
 
     """
     items = await connection.v1.invoice_items.list_async({"invoice": remote.id, "limit": 100})
-    existing_items = [item async for item in items.auto_paging_iter()]
     resource_charges, discount = charges(invoice)
-
-    # Issue and recover concrete resource charges identically for every pricing version.
-    for resource, description, quantity, unit_price, gross in resource_charges:
-        # Recover each resource line independently to avoid duplicate charges.
-        matched = [item for item in existing_items if (item.to_dict().get("metadata") or {}).get("resource") == resource]
-
-        # Recovered items must match the expected price and quantity exactly.
-        if matched:
-            # Refuse ambiguous or modified invoice items instead of charging again.
-            if (
-                len(matched) != 1
-                or matched[0].amount != gross
-                or matched[0].quantity != quantity
-                # Resource matches must still belong to this exact measured invoice.
-                or (matched[0].to_dict().get("metadata") or {}).get("longlink_invoice_id") != str(invoice.id)
-            ):
-                raise HTTPException(status_code=409, detail="Stripe invoice items require administrator review")
+    expected = {charge.resource: charge for charge in resource_charges}
+    recovered: set[str] = set()
+    async for item in items.auto_paging_iter():
+        metadata = getattr(item, "metadata", None)
+        charge = expected.get(getattr(metadata, "resource", None))
+        if charge is None:
             continue
+        if (
+            charge.resource in recovered
+            or item.amount != charge.gross
+            or item.quantity != charge.quantity
+            or getattr(metadata, "longlink_invoice_id", None) != str(invoice.id)
+        ):
+            raise HTTPException(status_code=409, detail="Stripe invoice items require administrator review")
+        recovered.add(charge.resource)
 
+    for charge in resource_charges:
+        if charge.resource in recovered:
+            continue
         # Each line belongs to this invoice, never to a customer's unrelated pending invoice items.
         await connection.v1.invoice_items.create_async(
             {
                 "customer": invoice.customer_id,
                 "invoice": remote.id,
                 "currency": "chf",
-                "quantity": quantity,
-                "unit_amount_decimal": unit_price,
-                "description": description,
-                "metadata": {"longlink_invoice_id": str(invoice.id), "resource": resource},
+                "quantity": charge.quantity,
+                "unit_amount_decimal": charge.unit_price,
+                "description": charge.description,
+                "metadata": {"longlink_invoice_id": str(invoice.id), "resource": charge.resource},
             },
             # Retried issuance must not duplicate a resource's line item.
-            options={"idempotency_key": f"invoice:{invoice.id}:{resource}"},
+            options={"idempotency_key": f"invoice:{invoice.id}:{charge.resource}"},
         )
 
     await _reconcile_discount(connection, invoice, remote, discount)
 
     # Reject unexpected edits that change the calculated invoice total.
     remote = await connection.v1.invoices.retrieve_async(remote.id)
-    total = sum(charge[4] for charge in resource_charges) - discount
+    total = sum(charge.gross for charge in resource_charges) - discount
     if remote.total != total:
         raise HTTPException(status_code=409, detail="Stripe invoice total does not match measured usage")
     await connection.v1.invoices.finalize_invoice_async(
