@@ -663,14 +663,14 @@ async def create(session: AsyncSession, name: str, user: User) -> Organization:
     if locked_user_id is None:
         raise HTTPException(status_code=403, detail="Access required")
 
-    organization_limit_result = await session.execute(
+    limit_reached = await session.scalar(
         select(1)
         .where(col(Organization.created_id) == user.id, col(Organization.deleted_at).is_(None))
         # A third active Organization exceeds the beta allowance.
         .offset(2)
         .limit(1),
     )
-    if organization_limit_result.scalar_one_or_none() is not None:
+    if limit_reached is not None:
         raise HTTPException(
             status_code=409,
             detail="Organization limit reached during the beta. Contact LongLink to request additional organizations.",
@@ -735,13 +735,7 @@ async def soft_delete(session: AsyncSession, organization_id: UUID, user: User) 
 
     # Revalidate active owners while the Organization is locked for deletion and retries.
     if not user.administrator:
-        membership = await session.get(UserOrganization, (user.id, organization_id), with_for_update=True)
-        if membership is None:
-            raise HTTPException(status_code=403, detail="Access required")
-
-        # Lifecycle deletion is reserved for Organization owners.
-        if not roles.atleast(membership.role, OrganizationRoles.owner):
-            raise HTTPException(status_code=403, detail="Permission required")
+        await locked_membership(session, user.id, organization_id, OrganizationRoles.owner)
 
     # Record nested tombstones once; repeated requests only ensure cleanup remains queued.
     if organization.deleted_at is None:

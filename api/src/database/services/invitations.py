@@ -94,13 +94,29 @@ async def accept(session: AsyncSession, user: User, invitation_id: UUID) -> None
         raise HTTPException(status_code=404, detail="Invitation not found")
 
     # Keep an existing member's role when consuming another invitation.
-    membership = await session.get(UserOrganization, (user.id, organization.id))
-    if membership is None:
+    member_id = await session.scalar(
+        select(col(UserOrganization.user_id)).where(
+            col(UserOrganization.user_id) == user.id,
+            col(UserOrganization.organization_id) == organization.id,
+        ),
+    )
+    if member_id is None:
         membership = UserOrganization(user_id=user.id, organization_id=organization.id, role=invitation.role)
         session.add(membership)
 
     # Consume the grant together with the admission.
     await session.delete(invitation)
+
+
+def _require_invitation_role(caller: OrganizationRoles, role: OrganizationRoles) -> None:
+    """Restrict invitation management to the caller's role or below.
+
+    Raises:
+        HTTPException: With status 403 if the invitation exceeds the caller's authority.
+
+    """
+    if not roles.atleast(caller, role):
+        raise HTTPException(status_code=403, detail="Invitation role permissions required")
 
 
 async def create(session: AsyncSession, organization_id: UUID, payload: OrganizationInvitationCreate, user_id: UUID) -> None:
@@ -112,8 +128,7 @@ async def create(session: AsyncSession, organization_id: UUID, payload: Organiza
     """
     # Lock the Organization before revalidating the caller's active invitation permission.
     _, membership = await organizations.lock_active_access(session, user_id, organization_id, OrganizationRoles.maintain)
-    if not roles.atleast(membership.role, payload.role):
-        raise HTTPException(status_code=403, detail="Invitation role permissions required")
+    _require_invitation_role(membership.role, payload.role)
 
     # Reject emails that already belong to the locked Organization.
     if (
@@ -142,8 +157,7 @@ async def create(session: AsyncSession, organization_id: UUID, payload: Organiza
         return
 
     # Replacing a grant requires the same authority as revoking its existing role.
-    if not roles.atleast(membership.role, invitation.role):
-        raise HTTPException(status_code=403, detail="Invitation role permissions required")
+    _require_invitation_role(membership.role, invitation.role)
 
     invitation.role = payload.role
     invitation.created_at = datetime.now(UTC)
@@ -163,8 +177,7 @@ async def revoke(session: AsyncSession, organization_id: UUID, invitation_id: UU
     invitation = await session.get(OrganizationInvitation, invitation_id, with_for_update=True)
     if invitation is None or invitation.organization_id != organization_id:
         raise HTTPException(status_code=404, detail="Invitation not found")
-    if not roles.atleast(membership.role, invitation.role):
-        raise HTTPException(status_code=403, detail="Invitation role permissions required")
+    _require_invitation_role(membership.role, invitation.role)
 
     await session.delete(invitation)
 

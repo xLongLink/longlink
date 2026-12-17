@@ -2,7 +2,7 @@ from uuid import UUID
 from typing import Literal
 from fastapi import HTTPException
 from sqlmodel import col
-from sqlalchemy import delete, select
+from sqlalchemy import func, delete, select
 from sqlalchemy.exc import IntegrityError
 from collections.abc import Sequence
 from src.models.tags import TagKind, OrganizationTagWrite
@@ -55,7 +55,8 @@ async def save(
             raise HTTPException(status_code=404, detail="Tag not found")
 
     # Reject case-insensitive duplicates, including Unicode names.
-    if any(item.id != tag_id and item.name.casefold() == payload.name.casefold() for item in existing):
+    folded_name = payload.name.casefold()
+    if any(item.id != tag_id and item.name.casefold() == folded_name for item in existing):
         raise HTTPException(status_code=409, detail="Tag already exists")
 
     # Preserve assignments while creating or updating the locked Organization's tag.
@@ -141,8 +142,8 @@ async def assign(session: AsyncSession, organization_id: UUID, user_id: UUID, so
     # Validate every identity before removing any previous assignment.
     unique_ids = set(tag_ids)
     if unique_ids:
-        result = await session.scalars(
-            select(col(OrganizationTag.id)).where(
+        matching_count = await session.scalar(
+            select(func.count()).where(
                 col(OrganizationTag.organization_id) == organization_id,
                 col(OrganizationTag.kind) == TagKind.tag,
                 col(OrganizationTag.id).in_(unique_ids),
@@ -150,7 +151,7 @@ async def assign(session: AsyncSession, organization_id: UUID, user_id: UUID, so
         )
 
         # Every requested identifier must resolve within this Organization.
-        if set(result) != unique_ids:
+        if matching_count != len(unique_ids):
             raise HTTPException(status_code=404, detail="Tag not found")
 
     # Replace the set atomically in the caller's transaction.

@@ -46,6 +46,17 @@ async def fetch(session: AsyncSession, pagination: Pagination, search: str = "")
     return result.all(), count_result.scalar_one()
 
 
+async def email_taken(session: AsyncSession, email: Email) -> bool:
+    """Check whether an email is already reserved.
+
+    Returns:
+        True for both active and soft-deleted accounts.
+
+    """
+    user_id = await session.scalar(select(col(User.id)).where(col(User.email) == email))
+    return user_id is not None
+
+
 async def by_email(session: AsyncSession, email: Email) -> User | None:
     """Return one user by email, including soft-deleted accounts.
 
@@ -154,13 +165,14 @@ async def ensure_administrator(session: AsyncSession) -> None:
 
     """
     # Keep provider identities and memberships attached to their original accounts.
-    administrator = await session.scalar(select(User).where(col(User.administrator).is_(True)).with_for_update())
-    if administrator is not None and administrator.email != env.ADMIN_EMAIL:
-        administrator.administrator = False
-        administrator.password = await passwords.hash_password(secrets.token_urlsafe(48))
-
     statement = select(User).where(col(User.email) == env.ADMIN_EMAIL).with_for_update()
-    user = await session.scalar(statement)
+    user = await session.scalar(select(User).where(col(User.administrator).is_(True)).with_for_update())
+    if user is None or user.email != env.ADMIN_EMAIL:
+        if user is not None:
+            user.administrator = False
+            user.password = await passwords.hash_password(secrets.token_urlsafe(48))
+        user = await session.scalar(statement)
+
     if user is None:
         hashed_password = await passwords.hash_password(env.ADMIN_PASSWORD)
         user = User(name="Administrator", email=env.ADMIN_EMAIL, password=hashed_password, administrator=True)
@@ -169,9 +181,6 @@ async def ensure_administrator(session: AsyncSession) -> None:
         try:
             async with session.begin_nested():
                 session.add(user)
-                await session.flush()
-
-        # A concurrent registration can create the administrator first.
         except IntegrityError:
             user = await session.scalar(statement)
 
@@ -189,6 +198,5 @@ async def ensure_administrator(session: AsyncSession) -> None:
     if not await passwords.verify_password(env.ADMIN_PASSWORD, user.password):
         user.password = await passwords.hash_password(env.ADMIN_PASSWORD)
     user.name = "Administrator"
-    user.email = env.ADMIN_EMAIL
     user.administrator = True
     user.deleted_at = None

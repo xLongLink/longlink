@@ -161,9 +161,13 @@ async def validate_selection(session: AsyncSession, user_id: UUID, organization_
         HTTPException: With status 403 if the selection is duplicated, crosses tenants, or lacks access.
 
     """
+    requested = set(solution_ids)
+    if not requested or len(requested) != len(solution_ids):
+        raise HTTPException(status_code=403, detail="Solution access required")
+
     available = await choices(session, user_id)
     permitted = {choice.id for choice in available if choice.organization_id == organization_id}
-    if not solution_ids or len(set(solution_ids)) != len(solution_ids) or not set(solution_ids).issubset(permitted):
+    if not requested.issubset(permitted):
         raise HTTPException(status_code=403, detail="Solution access required")
 
 
