@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from factories import create_compute, claim_operation, create_solution, queue_operation, create_organization
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import AsyncMock
+from src.operations import solutions
 from src.operations import organizations as organization_operations
 from tests.conftest import DatabasePostgres, StorageKubernetes, kubernetes_client, reject_provider_construction
 from collections.abc import Sequence
@@ -642,6 +643,25 @@ async def deleted_organization(users: tuple[User, User, User]) -> tuple[Organiza
         await session.commit()
     assert tombstone.deleted_at is not None
     return tombstone, solution
+
+
+async def test_solution_cleanup_defers_to_deleted_organization(
+    deleted_organization: tuple[Organization, Solution],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Leave the Solution tombstone and provider resources for Organization cleanup."""
+    # Arrange
+    organization, solution = deleted_organization
+    reject_provider_construction(monkeypatch, (solutions.client, "api"))
+
+    # Act
+    await solutions.delete(solution.id)
+
+    # Assert
+    async with session_scope() as session:
+        retained = await session.get(Solution, solution.id)
+        assert retained is not None
+        assert retained.deleted_at == organization.deleted_at
 
 
 async def test_delete_retains_tombstones_and_releases_lease_after_storage_failure_then_retries(

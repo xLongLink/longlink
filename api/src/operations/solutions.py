@@ -1,6 +1,6 @@
 import secrets
 from uuid import UUID
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 from datetime import UTC, datetime
 from sqlmodel import col
 from src.utils import s3
@@ -12,7 +12,7 @@ from src.kubernetes import solutions as solution_resources
 from src.operations import registries, hibernation
 from src.models.statuses import Status
 from src.database.session import session_scope
-from src.database.services import organizations
+from src.database.services import solutions, organizations
 from src.kubernetes.storage import Storage
 from src.models.organizations import solution_cpu_millicores
 from src.database.models.computes import ComputeRegistry
@@ -20,60 +20,47 @@ from src.database.models.solutions import Revision, Solution
 from src.database.models.organizations import Organization
 
 if TYPE_CHECKING:
-    from sqlalchemy.engine import CursorResult
     from kubernetes.aio.dynamic import DynamicClient
 
 
-async def _runtime_credentials(
+async def _provision_credentials(
     solution: Solution,
     organization: Organization,
     compute: ComputeRegistry,
     cluster: "DynamicClient",
     database_certificate: str,
 ) -> dict[str, str]:
-    """Reuse durable credentials and provision only missing Solution accounts.
+    """Provision the Solution's storage account and database schema.
 
     Returns:
-        The captured Solution secrets with any newly provisioned credentials.
+        Credentials for the two provider accounts.
 
     """
-    runtime_secrets = dict(solution.secrets)
-    if "LONGLINK_DATABASE_PASSWORD" not in runtime_secrets:
-        database_password = secrets.token_urlsafe(24)
-        storage = Storage(compute, cluster)
-        credentials = await storage.service_account(organization.id, solution.id)
-        async with database_resources.connection(organization, cluster, ca_certificate=database_certificate) as database:
-            database_username = await database.solution_schema(organization.id, solution.id, database_password)
-        runtime_secrets.update(
-            {
-                "LONGLINK_DATABASE_PASSWORD": database_password,
-                "LONGLINK_DATABASE_USERNAME": database_username,
-                "LONGLINK_STORAGE_PASSWORD": credentials.secret_key,
-                "LONGLINK_STORAGE_USERNAME": credentials.access_key,
-            },
-        )
-    if "LONGLINK_IDENTITY_SECRET" not in runtime_secrets:
-        runtime_secrets["LONGLINK_IDENTITY_SECRET"] = secrets.token_urlsafe(32)
-    return runtime_secrets
+    database_password = secrets.token_urlsafe(24)
+    storage = Storage(compute, cluster)
+    credentials = await storage.service_account(organization.id, solution.id)
+    async with database_resources.connection(organization, cluster, ca_certificate=database_certificate) as database:
+        database_username = await database.solution_schema(organization.id, solution.id, database_password)
+    return {
+        "LONGLINK_DATABASE_PASSWORD": database_password,
+        "LONGLINK_DATABASE_USERNAME": database_username,
+        "LONGLINK_STORAGE_PASSWORD": credentials.secret_key,
+        "LONGLINK_STORAGE_USERNAME": credentials.access_key,
+    }
 
 
 async def deploy(revision_id: UUID) -> None:
     """Deploy the desired Solution revision."""
     # Resolve the exact lifecycle target and its immutable infrastructure assignments.
     async with session_scope() as session:
-        revision = await session.get(Revision, revision_id)
-        if revision is None:
-            return
-        solution_id = revision.solution_id
-
-        # Deleted or unavailable parents cannot accept a deployment.
-        target = await organizations.solution_infrastructure(session, solution_id)
+        target = await organizations.deployment_target(session, revision_id)
         if target is None:
             return
-        solution, organization, compute = target
-        if revision.id != solution.effective_revision_id or solution.deleted_at is not None:
+        revision, solution, organization, compute = target
+        if revision.id != solution.effective_revision_id:
             return
-        await session.execute(update(Solution).where(col(Solution.id) == solution_id).values(status=Status.creating))
+        if not await solutions.update_active(session, solution.id, status=Status.creating):
+            return
         await session.commit()
 
     # Wake retained PostgreSQL before schema provisioning or workload startup.
@@ -100,41 +87,27 @@ async def deploy(revision_id: UUID) -> None:
         "LONGLINK_DATABASE_CERTIFICATE": database_certificate,
         "LONGLINK_STORAGE_CERTIFICATE": compute.storage_certificate or None,
     }
-    # Reuse generated credentials; new RustFS accounts remain scoped to this Solution.
-    runtime_secrets = await _runtime_credentials(solution, organization, compute, cluster, database_certificate)
-    for name in infrastructure_environment:
-        runtime_secrets.pop(name, None)
-
-    # Resolve current infrastructure settings without persisting a second configuration owner.
-    runtime_environment = {
-        **revision.envs,
-        **runtime_secrets,
-        **{name: value for name, value in infrastructure_environment.items() if value is not None},
-    }
+    runtime_secrets = {name: value for name, value in solution.secrets.items() if name not in infrastructure_environment}
+    if "LONGLINK_DATABASE_PASSWORD" not in runtime_secrets:
+        runtime_secrets.update(await _provision_credentials(solution, organization, compute, cluster, database_certificate))
+    if "LONGLINK_IDENTITY_SECRET" not in runtime_secrets:
+        runtime_secrets["LONGLINK_IDENTITY_SECRET"] = secrets.token_urlsafe(32)
 
     # Persist generated credentials when the runtime contract changed.
     if runtime_secrets != solution.secrets:
-        # Persist credentials only while the Solution remains active.
         async with session_scope() as session:
-            result = cast(
-                "CursorResult[tuple[object, ...]]",
-                await session.execute(
-                    update(Solution)
-                    .where(col(Solution.id) == solution.id, col(Solution.deleted_at).is_(None))
-                    # Store generated credentials only on a still-active Solution.
-                    .values(secrets=runtime_secrets),
-                ),
-            )
-
-            # Stop if deletion won the race with credential persistence.
-            if result.rowcount != 1:
+            if not await solutions.update_active(session, solution.id, secrets=runtime_secrets):
                 return
-
             await session.commit()
 
     # Apply the captured desired release so reconciliation repairs workload drift.
     if revision.registry_connection_id is not None:
         await registries.synchronize(cluster, organization.id)
+    runtime_environment = {
+        **revision.envs,
+        **runtime_secrets,
+        **{name: value for name, value in infrastructure_environment.items() if value is not None},
+    }
     await solution_resources.apply(
         cluster,
         organization.id,
@@ -145,15 +118,7 @@ async def deploy(revision_id: UUID) -> None:
 
     # Publish the applied release only after workload readiness.
     async with session_scope() as session:
-        result = cast(
-            "CursorResult[tuple[object, ...]]",
-            await session.execute(
-                update(Solution)
-                .where(col(Solution.id) == solution.id, col(Solution.deleted_at).is_(None))
-                .values(status=Status.running, deployed_revision_id=revision.id),
-            ),
-        )
-        if result.rowcount != 1:
+        if not await solutions.update_active(session, solution.id, status=Status.running, deployed_revision_id=revision.id):
             return
         if revision.deployed_at is None:
             await session.execute(update(Revision).where(col(Revision.id) == revision.id).values(deployed_at=datetime.now(UTC)))
@@ -168,10 +133,6 @@ async def delete(solution_id: UUID) -> None:
         if target is None:
             return
         organization, compute = target
-
-        # Organization cleanup owns resources once its parent is tombstoned.
-        if organization.deleted_at is not None:
-            return
 
     # Wake retained PostgreSQL before removing the workload or its schema.
     await hibernation.ensure_ready(organization.id)

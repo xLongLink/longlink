@@ -298,40 +298,39 @@ async def solution_cleanup_infrastructure(session: AsyncSession, solution_id: UU
         The Organization and compute registry, or None if the cleanup target is absent.
 
     """
-    # Include tombstones while leaving secrets and revision snapshots outside the cleanup projection.
+    # A deleted Organization owns cleanup of all its Solutions.
     statement = (
         _infrastructure_query()
         .join_from(Organization, Solution, col(Solution.organization_id) == col(Organization.id))
-        .where(col(Solution.id) == solution_id)
+        .where(col(Solution.id) == solution_id, col(Organization.deleted_at).is_(None))
     )
     result = await session.execute(statement)
     return result.one_or_none()
 
 
-async def solution_infrastructure(session: AsyncSession, solution_id: UUID) -> tuple[Solution, Organization, ComputeRegistry] | None:
-    """Return one Solution and its assigned infrastructure.
+async def deployment_target(session: AsyncSession, revision_id: UUID) -> tuple[Revision, Solution, Organization, ComputeRegistry] | None:
+    """Load the requested revision and its Solution's deployment state together.
 
     Returns:
-        The Solution, Organization, and compute registry, or None if no assignment matches.
+        The revision and its active infrastructure assignment, if present.
 
     """
-    # Load infrastructure and the failure state needed to select the effective release, not its environments.
     statement = (
         _infrastructure_query()
-        .with_only_columns(Solution, Organization, ComputeRegistry)
+        .with_only_columns(Revision, Solution, Organization, ComputeRegistry)
         .join_from(Organization, Solution, col(Solution.organization_id) == col(Organization.id))
+        .join_from(Solution, Revision, col(Revision.solution_id) == col(Solution.id))
         .options(
             load_only(
                 attr(Solution.id),
                 attr(Solution.desired_revision_id),
                 attr(Solution.deployed_revision_id),
                 attr(Solution.secrets),
-                # Deployment needs lifecycle state alongside the captured revision pointers.
                 attr(Solution.deleted_at),
             ),
-            selectinload(attr(Solution.desired_revision)).load_only(attr(Revision.failed), raiseload=True),
+            joinedload(attr(Solution.desired_revision)).load_only(attr(Revision.failed), raiseload=True),
         )
-        .where(col(Solution.id) == solution_id)
+        .where(col(Revision.id) == revision_id, col(Solution.deleted_at).is_(None), col(Organization.deleted_at).is_(None))
     )
     result = await session.execute(statement)
     return result.one_or_none()
