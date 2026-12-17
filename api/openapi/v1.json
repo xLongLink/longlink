@@ -4162,7 +4162,7 @@
     "/api/v1/organizations/{organization_id}/database": {
       "get": {
         "summary": "Get Organization Database Usage",
-        "description": "Return PostgreSQL schema and index bytes, excluding WAL, backups, and replicas, against provisioned capacity.\n\nReturns:\n    Database usage under space_used and the Organization's database capacity under quota_bytes.",
+        "description": "Return PostgreSQL schema and index bytes, excluding WAL, backups, and replicas, against provisioned capacity.\n\nReturns:\n    Database usage under space_used and the Organization's database capacity under quota_bytes.\n\nRaises:\n    HTTPException: With status 404 if the Organization no longer has an active assignment.",
         "operationId": "get_organization_database_usage_api_v1_organizations__organization_id__database_get",
         "parameters": [
           {

@@ -221,14 +221,11 @@ async def storage_infrastructure(session: AsyncSession, organization_id: UUID) -
     return compute
 
 
-async def database_infrastructure(session: AsyncSession, organization_id: UUID) -> tuple[Organization, ComputeRegistry]:
+async def database_infrastructure(session: AsyncSession, organization_id: UUID) -> tuple[Organization, ComputeRegistry] | None:
     """Return only the credentials and capacity needed to inspect one Organization database.
 
     Returns:
-        The Organization's database inspection state and assigned compute registry.
-
-    Raises:
-        HTTPException: With status 404 if no active Organization infrastructure matches.
+        The database state and compute registry, or None if no active assignment matches.
 
     """
     # Keep storage and gateway secrets outside the database usage read.
@@ -247,10 +244,7 @@ async def database_infrastructure(session: AsyncSession, organization_id: UUID) 
         .join(ComputeRegistry, col(ComputeRegistry.id) == col(Organization.compute_id))
         .where(col(Organization.id) == organization_id, col(Organization.deleted_at).is_(None)),
     )
-    target = result.one_or_none()
-    if target is None:
-        raise HTTPException(status_code=404, detail="Organization not found")
-    return target
+    return result.one_or_none()
 
 
 def _infrastructure_query() -> Select[Organization, ComputeRegistry]:
