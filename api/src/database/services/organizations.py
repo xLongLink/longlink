@@ -1,18 +1,17 @@
 import src.operations.usage
 from uuid import UUID
-from typing import cast
+from typing import TYPE_CHECKING, cast
 from fastapi import HTTPException
 from datetime import UTC, datetime
 from sqlmodel import col
 from src.utils import roles
-from sqlalchemy import Select, case, func, delete, select
+from sqlalchemy import Select, func, delete, select
 from sqlalchemy import update as sql_update
 from sqlalchemy.orm import InstrumentedAttribute, defer, load_only, joinedload, selectinload, contains_eager
 from collections.abc import Sequence
 from src.models.tags import TagIcon, TagKind
 from src.environments import env
 from src.models.roles import OrganizationRoles
-from sqlalchemy.engine import RowMapping, CursorResult
 from src.database.types import attr
 from src.models.statuses import Status
 from src.database.services import operations
@@ -20,7 +19,7 @@ from src.models.operations import OperationKind
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.tags import OrganizationTag
-from src.models.organizations import MAX_SOLUTIONS, FREE_MAX_SOLUTIONS, OrganizationUsageUpdate
+from src.models.organizations import OrganizationUsage, OrganizationUsageUpdate, solution_limit
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
@@ -28,6 +27,9 @@ from src.database.models.operations import Operation
 from src.database.models.association import UserOrganization
 from src.database.models.permissions import PermissionCatalog, SolutionMemberAccess
 from src.database.models.organizations import Organization
+
+if TYPE_CHECKING:
+    from sqlalchemy.engine import CursorResult
 
 
 def _membership_query(user_id: UUID) -> Select[UserOrganization]:
@@ -54,40 +56,15 @@ def _membership_query(user_id: UUID) -> Select[UserOrganization]:
     )
 
 
-async def require_membership(session: AsyncSession, user_id: UUID, organization_id: UUID) -> UserOrganization:
-    """Require active Organization membership without taking command locks.
+async def membership(session: AsyncSession, user_id: UUID, organization_id: UUID) -> UserOrganization | None:
+    """Look up active Organization membership without taking command locks.
 
     Returns:
-        The user's active membership.
-
-    Raises:
-        HTTPException: With status 403 if the user lacks active Organization access.
+        The user's membership and active Organization, or None if absent.
 
     """
-    # Require membership in an active Organization.
     statement = _membership_query(user_id).where(col(UserOrganization.organization_id) == organization_id)
-    access = await session.scalar(statement)
-    if access is None:
-        raise HTTPException(status_code=403, detail="Access required")
-    return access
-
-
-async def membership_by_id(session: AsyncSession, user_id: UUID, organization_id: UUID) -> UserOrganization:
-    """Return one user's active membership for an active Organization UUID.
-
-    Returns:
-        The matching membership and its response-ready Organization.
-
-    Raises:
-        HTTPException: With status 404 if no active membership matches the Organization.
-
-    """
-    # Load only the requested Organization membership and its response-ready Organization.
-    statement = _membership_query(user_id).where(col(Organization.id) == organization_id)
-    membership = await session.scalar(statement)
-    if membership is None:
-        raise HTTPException(status_code=404, detail="Organization not found")
-    return membership
+    return await session.scalar(statement)
 
 
 async def memberships(session: AsyncSession, user_id: UUID) -> Sequence[UserOrganization]:
@@ -493,11 +470,11 @@ async def lock_active_access(
     return organization, membership
 
 
-async def usage(session: AsyncSession, organization_id: UUID) -> RowMapping:
+async def usage(session: AsyncSession, organization_id: UUID) -> OrganizationUsage:
     """Read active Solutions and capacity in one snapshot.
 
     Returns:
-        The Organization's allocation, active Solution count, and billing state mapping.
+        The Organization's allocation, active Solution count, and billing state.
 
     """
     # Scope active Solutions to this Organization.
@@ -512,7 +489,6 @@ async def usage(session: AsyncSession, organization_id: UUID) -> RowMapping:
     capacity = await session.execute(
         select(
             solutions.label("solutions"),
-            case((col(Organization.stripe_payment_method_id).is_not(None), MAX_SOLUTIONS), else_=FREE_MAX_SOLUTIONS).label("max_solutions"),
             col(Organization.compute_ram_bytes),
             col(Organization.storage_bytes),
             col(Organization.compute_cpu_millicores),
@@ -524,7 +500,12 @@ async def usage(session: AsyncSession, organization_id: UUID) -> RowMapping:
             col(Organization.database_state),
         ).where(col(Organization.id) == organization_id),
     )
-    return capacity.mappings().one()
+    snapshot = capacity.mappings().one()
+    return OrganizationUsage(
+        **snapshot,
+        max_solutions=solution_limit(has_payment_method=snapshot["has_payment_method"]),
+        stripe_enabled=env.stripe_enabled,
+    )
 
 
 async def update_usage(session: AsyncSession, organization_id: UUID, user_id: UUID, payload: OrganizationUsageUpdate) -> None:
