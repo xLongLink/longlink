@@ -12,14 +12,7 @@ export function FiltersExample() {
 
 export default function FiltersPage() {
     return (
-        <ViewLayout
-            name="Filters"
-            example={{
-                title: 'Filter by city',
-                preview: <FiltersExample />,
-                code: `export default function Example() {\n  return <Filters id="inventory" fields={[{ id: 'city', label: 'City' }]} />;\n}`
-            }}
-        >
+        <ViewLayout name="Filters" example={{ title: 'Filter by city', preview: <FiltersExample /> }}>
             <p>
                 In JSX Views, an explicit <code>id</code> saves the full query tree under that query-string key,
                 including operators and nested AND/OR groups. Empty queries remove the parameter. Without an ID,

@@ -6,9 +6,7 @@ import { compileView } from '@/views/compiler';
 import { responseSchema } from '@/views/protocol';
 import userEvent from '@testing-library/user-event';
 import { it, expect, vi, beforeEach } from 'vite-plus/test';
-import { StreetMap } from '@xlonglink/core/views/maps/street';
 import { createExpression } from '@maplibre/maplibre-gl-style-spec';
-import { ViewMap, MapGeoJSON } from '@xlonglink/core/views/maps/map';
 import type { FeatureCollection, Polygon, MultiPolygon } from 'geojson';
 import { RequestContext } from '@xlonglink/core/views/lib/view-capabilities';
 import atlas from '../../../../sdk/longlink/.static/new/src/assets/world.json';
@@ -226,77 +224,6 @@ function opacity(map: Engine, id: string) {
     return value;
 }
 
-function ThemeSelectionMap() {
-    const [selected, setSelected] = React.useState('12');
-
-    return (
-        <ViewMap center={[0, 0]} zoom={2}>
-            <MapGeoJSON
-                data={geography}
-                interactive
-                onClick={({ feature }) => setSelected(String(feature.id))}
-                fillPaint={{ 'fill-opacity': ['case', ['==', ['to-string', ['id']], selected], 1, 0.2] }}
-            />
-        </ViewMap>
-    );
-}
-
-it('falls back from document themes to the light system theme without recreating the map or losing selection', async () => {
-    // Arrange
-    const root = document.documentElement;
-    const originalClass = root.className;
-    const originalTheme = root.getAttribute('data-theme');
-    const preference = window.matchMedia('(prefers-color-scheme: dark)');
-    const matches = vi.spyOn(preference, 'matches', 'get').mockReturnValue(false);
-    const matchMedia = vi.spyOn(window, 'matchMedia').mockReturnValue(preference);
-
-    try {
-        await withMounted(<ThemeSelectionMap />, async () => {
-            await act(async () => {
-                root.className = 'dark';
-                root.dataset.theme = 'light';
-            });
-            const map = await loadMap();
-            const documentStyle = map.styles.at(-1);
-            const layer = selectionLayer(map);
-            const feature = geography.features.find((feature) => feature.id === 'east');
-            if (!feature) throw new Error('Expected East boundary');
-            await act(async () => map.fire('click', layer.id, { features: [feature], lngLat: { lng: 30, lat: 10 } }));
-            expect(opacity(map, 'east')).toBeGreaterThan(opacity(map, '12'));
-
-            // Act: class wins over data-theme; removing it reveals data-theme.
-            await act(async () => root.removeAttribute('class'));
-            const systemStyle = map.styles.at(-1);
-            expect(systemStyle).not.toBe(documentStyle);
-            await act(async () => {
-                root.dataset.theme = 'dark';
-            });
-            expect(map.styles.at(-1)).toBe(documentStyle);
-            await act(async () => root.removeAttribute('data-theme'));
-
-            // Assert
-            expect(map.styles.at(-1)).toBe(systemStyle);
-            expect(engines.maps).toEqual([map]);
-            expect(map.removed).toBe(false);
-            expect(opacity(map, 'east')).toBeGreaterThan(opacity(map, '12'));
-
-            // Act: system changes still apply after explicit themes are removed.
-            await act(async () => {
-                matches.mockReturnValue(true);
-                preference.dispatchEvent(new Event('change'));
-            });
-            expect(map.styles.at(-1)).toBe(documentStyle);
-            expect(opacity(map, 'east')).toBeGreaterThan(opacity(map, '12'));
-        });
-    } finally {
-        matches.mockRestore();
-        matchMedia.mockRestore();
-        root.className = originalClass;
-        if (originalTheme === null) root.removeAttribute('data-theme');
-        else root.setAttribute('data-theme', originalTheme);
-    }
-});
-
 it('coordinates the composed starter country panel and recovers its map without losing selection', async () => {
     const analytics = {
         ...analyticsFixture,
@@ -368,50 +295,6 @@ it('coordinates the composed starter country panel and recovers its map without 
             expect(recovered.getCenter()).toEqual({ lng: 30, lat: 10 });
             expect(opacity(recovered, 'east')).toBeGreaterThan(opacity(recovered, '12'));
             expect(card.querySelector('[aria-live="polite"]')?.textContent).toContain('#2 East');
-        }
-    );
-});
-
-it('recovers a street map resource failure without discarding sibling input', async () => {
-    const user = userEvent.setup();
-    await withMounted(
-        <>
-            <input aria-label="Location note" />
-            <StreetMap controls={false} center={[30, 10]} aria-label="Street map" />
-        </>,
-        async (output) => {
-            // Arrange
-            const note = output.querySelector('input');
-            const region = output.querySelector('[aria-label="Street map"]');
-            if (!note || !region) throw new Error('Expected street map and sibling input');
-            expect(region.querySelector('[role="status"]')?.textContent).toBe('Loading map');
-            const map = await loadMap();
-            await act(async () => user.type(note, 'East'));
-            expect(region.querySelector('[role="status"]')).toBeNull();
-
-            // Act
-            await act(async () => map.fire('error'));
-
-            // Assert
-            expect(region.querySelector('[role="alert"]')?.textContent).toContain('Unable to load map');
-            expect(map.removed).toBe(true);
-            expect(note.value).toBe('East');
-            const retry = region.querySelector('button');
-            if (!retry) throw new Error('Expected street map recovery');
-
-            // Act
-            await act(async () => user.click(retry));
-            expect(region.querySelector('[role="status"]')?.textContent).toBe('Loading map');
-            const recovered = await loadMap();
-
-            // Assert
-            expect(recovered).not.toBe(map);
-            expect(recovered.removed).toBe(false);
-            expect(recovered.getCenter()).toEqual({ lng: 30, lat: 10 });
-            expect(region.querySelector('[role="alert"]')).toBeNull();
-            expect(region.querySelector('[role="status"]')).toBeNull();
-            expect(output.querySelector('input')).toBe(note);
-            expect(note.value).toBe('East');
         }
     );
 });

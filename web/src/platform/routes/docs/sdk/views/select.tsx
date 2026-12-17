@@ -19,24 +19,5 @@ export function SelectExample() {
 
 /** Documents options-based selection with native form values. */
 export default function SelectPage() {
-    return (
-        <FormDocumentation
-            name="Select"
-            preview={<SelectExample />}
-            code={`function Example() {
-  return (
-    <Select
-      name="status"
-      label="Status"
-      description="Choose the current order status."
-      defaultValue="open"
-      options={[
-        { value: "open", label: "Open" },
-        { value: "closed", label: "Closed" },
-      ]}
-    />
-  );
-}`}
-        />
-    );
+    return <FormDocumentation name="Select" preview={<SelectExample />} />;
 }

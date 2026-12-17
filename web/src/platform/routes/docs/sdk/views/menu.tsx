@@ -6,45 +6,7 @@ import { MenuNavigationContext } from '@xlonglink/core/views/lib/view-capabiliti
 /** Documents section navigation and selected content. */
 export default function MenuPage() {
     // Render navigation guidance with separate component property tables.
-    return (
-        <ViewLayout
-            name="Menu"
-            example={{
-                title: 'Menu',
-                preview: <MenuExample />,
-                code: `function Example() {
-  return (
-    <Stack padding={4}>
-      <Menu sections={[{
-        title: 'Settings',
-        entries: [
-          { kind: 'item', label: 'Profile', icon: 'user-round', content: <Text>Profile settings</Text> },
-          {
-            kind: 'subsection',
-            label: 'Workflow',
-            icon: 'wrench',
-            items: [
-              { label: 'Automation', icon: 'refresh-cw', content: <Text>Automation settings</Text> },
-              { label: 'Schedule', icon: 'calendar', content: <Text>Schedule settings</Text> }
-            ]
-          },
-          {
-            kind: 'subsection',
-            label: 'Workspace',
-            icon: 'building-complex',
-            items: [
-              { label: 'Members', icon: 'users', content: <Text>Workspace members</Text> },
-              { label: 'Data', icon: 'database', content: <Text>Workspace data</Text> }
-            ]
-          }
-        ]
-      }]} />
-    </Stack>
-  );
-}`
-            }}
-        />
-    );
+    return <ViewLayout name="Menu" example={{ title: 'Menu', preview: <MenuExample /> }} />;
 }
 
 /** Demonstrates the page's settings menu with switchable content. */

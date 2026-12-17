@@ -6,21 +6,7 @@ import { Tabs } from '@xlonglink/core/views';
 export default function TabsPage() {
     // Describe the installed components without imposing selection policies.
     return (
-        <ViewLayout
-            name="Tabs"
-            example={{
-                title: 'Tabs',
-                preview: <TabsExample />,
-                code: `function Example() {
-  return (
-    <Tabs id="section" defaultValue="overview" items={[
-      { value: 'overview', label: 'Overview', content: <Text>Overview content</Text> },
-      { value: 'activity', label: 'Activity', content: <Text>Activity content</Text> }
-    ]} />
-  );
-}`
-            }}
-        >
+        <ViewLayout name="Tabs" example={{ title: 'Tabs', preview: <TabsExample /> }}>
             <p>
                 In JSX Views, <code>id="section"</code> saves selection as <code>?section=activity</code>. Use a unique{' '}
                 <code>id</code> for each control. IDs accept letters, digits, underscores, and hyphens (up to 64

@@ -3,26 +3,7 @@ import { Box, Progress } from '@xlonglink/core/views';
 
 /** Documents Progress in LongLink Views. */
 export default function ProgressPage() {
-    return (
-        <ViewLayout
-            name="Progress"
-            example={{
-                title: 'Progress',
-                preview: <ProgressExample />,
-                code: `function Example() {
-  return (
-    <Box width="100%" maxWidth="24rem">
-      <Progress
-        value={60}
-        label="Uploading files"
-        valueText={<span><strong>60</strong> / 100 files</span>}
-      />
-    </Box>
-  );
-}`
-            }}
-        />
-    );
+    return <ViewLayout name="Progress" example={{ title: 'Progress', preview: <ProgressExample /> }} />;
 }
 
 /** Renders labeled progress for the documentation catalog. */

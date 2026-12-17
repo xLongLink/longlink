@@ -4,22 +4,7 @@ import { Text } from '@xlonglink/core/views';
 /** Documents Text in LongLink Views. */
 export default function TextPage() {
     // Render this component's authored examples in the shared documentation layout.
-    return (
-        <ViewLayout
-            name="Text"
-            example={{
-                title: 'Text',
-                preview: <TextExample />,
-                code: `function Example() {
-  return (
-    <Text as="p" size="sm" tone="muted">
-      Normal <b>bold</b> and <i>italic</i>
-    </Text>
-  );
-}`
-            }}
-        />
-    );
+    return <ViewLayout name="Text" example={{ title: 'Text', preview: <TextExample /> }} />;
 }
 
 /** Renders the page's text example for documentation and the catalog. */

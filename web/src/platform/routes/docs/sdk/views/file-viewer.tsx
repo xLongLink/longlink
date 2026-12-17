@@ -5,24 +5,7 @@ import { RequestContext } from '@xlonglink/core/views/lib/view-capabilities';
 /** Documents inline file previews through the scoped Solution API. */
 export default function FileViewerPage() {
     // Render file preview guidance and an authored example.
-    return (
-        <ViewLayout
-            name="FileViewer"
-            example={{
-                title: 'FileViewer',
-                preview: <FileViewerExample />,
-                code: `function Example() {
-  return (
-    <Dialog title="Report" size="full" trigger={<Button>Open report</Button>}>
-      <Box width="100%" height="100%">
-        <FileViewer src="/api/reports/latest" title="report.pdf" fit="page" />
-      </Box>
-    </Dialog>
-  );
-}`
-            }}
-        />
-    );
+    return <ViewLayout name="FileViewer" example={{ title: 'FileViewer', preview: <FileViewerExample /> }} />;
 }
 
 /** Supplies a public sample PDF without making requests to a Solution API. */

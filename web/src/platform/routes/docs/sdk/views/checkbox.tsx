@@ -15,20 +15,5 @@ export function CheckboxExample() {
 
 /** Documents checked state and native checkbox submission. */
 export default function CheckboxPage() {
-    return (
-        <FormDocumentation
-            name="Checkbox"
-            preview={<CheckboxExample />}
-            code={`function Example() {
-  return (
-    <Checkbox
-      name="approved"
-      label="Approved"
-      description="Mark this order as ready for fulfillment."
-      defaultChecked
-    />
-  );
-}`}
-        />
-    );
+    return <FormDocumentation name="Checkbox" preview={<CheckboxExample />} />;
 }

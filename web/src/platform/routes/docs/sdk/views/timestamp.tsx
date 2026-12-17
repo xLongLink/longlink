@@ -4,18 +4,7 @@ import { Timestamp } from '@xlonglink/core/views';
 /** Documents Timestamp in LongLink Views. */
 export default function TimestampPage() {
     // Render this component's authored examples in the shared documentation layout.
-    return (
-        <ViewLayout
-            name="Timestamp"
-            example={{
-                title: 'Timestamp',
-                preview: <TimestampExample />,
-                code: `function Example() {
-  return <Timestamp value="2026-10-02T12:00:00Z" format="date_time" />;
-}`
-            }}
-        />
-    );
+    return <ViewLayout name="Timestamp" example={{ title: 'Timestamp', preview: <TimestampExample /> }} />;
 }
 
 /** Renders the page's timestamp example for documentation and the catalog. */

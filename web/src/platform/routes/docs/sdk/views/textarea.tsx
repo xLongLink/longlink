@@ -16,21 +16,5 @@ export function TextareaExample() {
 
 /** Documents the owned textarea without changing native DOM events. */
 export default function TextareaPage() {
-    return (
-        <FormDocumentation
-            name="Textarea"
-            preview={<TextareaExample />}
-            code={`function Example() {
-  return (
-    <Textarea
-      name="notes"
-      label="Notes"
-      description="Instructions for fulfilling this order."
-      rows={4}
-      placeholder="Add order notes"
-    />
-  );
-}`}
-        />
-    );
+    return <FormDocumentation name="Textarea" preview={<TextareaExample />} />;
 }

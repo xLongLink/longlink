@@ -1196,7 +1196,7 @@
             "category": "Action",
             "introduction": "Button with Base UI behavior and component-owned styling.",
             "keywords": ["action", "approve", "reject", "save", "submit"],
-            "guidance": "Manage asynchronous pending state and error feedback in the View. Compose with Link through render and nativeButton={false} for scoped navigation.",
+            "guidance": "Return a Promise from onClick to show a spinner, keep keyboard focus, and prevent repeat clicks until it settles. Handle error feedback in the View. Compose with Link through render and nativeButton={false} for scoped navigation.",
             "properties": [
                 {
                     "name": "nativeButton",
@@ -1248,8 +1248,8 @@
                 },
                 {
                     "name": "onClick",
-                    "type": "(event: React.MouseEvent<HTMLButtonElement>) => void",
-                    "description": "Native button event handler."
+                    "type": "(event: React.MouseEvent<HTMLButtonElement>) => void | Promise<unknown>",
+                    "description": "Return the action's Promise to enable automatic loading."
                 }
             ],
             "source": "custom",

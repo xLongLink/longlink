@@ -4,25 +4,7 @@ import { Stack, Badge } from '@xlonglink/core/views';
 /** Documents Badge in LongLink Views. */
 export default function BadgePage() {
     // Render this component's authored examples in the shared documentation layout.
-    return (
-        <ViewLayout
-            name="Badge"
-            example={{
-                title: 'Badge variants',
-                preview: <BadgeExample />,
-                code: `function Example() {
-  return (
-    <Stack direction="horizontal" wrap="wrap" align="center" justify="center" gap={2}>
-      <Badge variant="primary">primary</Badge>
-      <Badge variant="secondary">secondary</Badge>
-      <Badge variant="destructive">destructive</Badge>
-      <Badge variant="outline">outline</Badge>
-    </Stack>
-  );
-}`
-            }}
-        />
-    );
+    return <ViewLayout name="Badge" example={{ title: 'Badge variants', preview: <BadgeExample /> }} />;
 }
 
 /** Renders the page's badge example for documentation and the catalog. */
