@@ -5,33 +5,7 @@ import { Link, Stack, Dialog } from '@xlonglink/core/views';
 /** Documents Link in LongLink Views. */
 export default function LinkPage() {
     // Render this component's authored examples in the shared documentation layout.
-    return (
-        <ViewLayout
-            name="Link"
-            example={{
-                title: 'Link',
-                preview: <LinkExample />,
-                code: `function Example() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <Stack>
-      <Link href="/orders">Orders</Link>
-      <Link href="/api/documents/sample" download="sample-document.txt">
-        sample-document.txt
-      </Link>
-      <Link onClick={() => setIsOpen(true)} aria-haspopup="dialog">Preview document</Link>
-      {isOpen && (
-        <Dialog title="sample-document.txt" open onOpenChange={setIsOpen}>
-          <FileViewer src="/api/documents/sample" title="sample-document.txt" />
-        </Dialog>
-      )}
-    </Stack>
-  );
-}`
-            }}
-        />
-    );
+    return <ViewLayout name="Link" example={{ title: 'Link', preview: <LinkExample /> }} />;
 }
 
 /** Demonstrates navigation and a link-styled dialog action. */

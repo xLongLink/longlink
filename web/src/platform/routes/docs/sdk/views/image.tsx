@@ -14,14 +14,7 @@ export default function ImagePage() {
                     <Box width="80%">
                         <Image src={photo} alt="Skyline office towers" ratio={16 / 9} />
                     </Box>
-                ),
-                code: `function Example() {
-  return (
-    <Box width="80%">
-      <Image src="/assets/skyline.jpg" alt="Skyline office towers" ratio={16 / 9} />
-    </Box>
-  );
-}`
+                )
             }}
         />
     );

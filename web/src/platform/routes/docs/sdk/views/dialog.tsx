@@ -37,23 +37,7 @@ export default function DialogPage() {
                         <DialogExample size="md" />
                         <DialogExample size="full" />
                     </Stack>
-                ),
-                code: `function Example() {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <Dialog
-      open={open}
-      onOpenChange={setOpen}
-      title="Order details"
-      description="Review this order before continuing."
-      trigger={<Button variant="outline">Open dialog</Button>}
-      footer={<Button type="button" variant="outline" onClick={() => setOpen(false)}>Done</Button>}
-    >
-      <Input name="reference" label="Reference" defaultValue="PO-871" />
-    </Dialog>
-  );
-}`
+                )
             }}
         />
     );

@@ -3,35 +3,7 @@ import { Box, Grid, Text } from '@xlonglink/core/views';
 
 /** Documents Box sizing and semantic backgrounds in LongLink Views. */
 export default function BoxPage() {
-    return (
-        <ViewLayout
-            name="Box"
-            example={{
-                title: 'Box styles',
-                preview: <BoxExample />,
-                code: `function Example() {
-  return (
-    <Box width={320} maxWidth="100%">
-      <Grid columns={2} gap={3}>
-        <Box height={96} center background="none">
-          <Text>none</Text>
-        </Box>
-        <Box height={96} center background="primary">
-          <Text>primary</Text>
-        </Box>
-        <Box height={96} center background="secondary">
-          <Text>secondary</Text>
-        </Box>
-        <Box height={96} center background="outline">
-          <Text>outline</Text>
-        </Box>
-      </Grid>
-    </Box>
-  );
-}`
-            }}
-        />
-    );
+    return <ViewLayout name="Box" example={{ title: 'Box styles', preview: <BoxExample /> }} />;
 }
 
 /** Shows each semantic background with its inherited foreground color. */

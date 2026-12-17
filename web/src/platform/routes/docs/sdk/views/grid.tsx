@@ -4,34 +4,7 @@ import { Box, Text, Grid, GridItem } from '@xlonglink/core/views';
 /** Documents Grid in LongLink Views. */
 export default function GridPage() {
     // Render this component's authored examples in the shared documentation layout.
-    return (
-        <ViewLayout
-            name="Grid"
-            example={{
-                title: 'Grid',
-                preview: <GridExample />,
-                code: `function Example() {
-  return (
-    <Box width={320} maxWidth="100%">
-      <Grid columns={2} gap={3}>
-        <Box background="outline" padding={3} center>
-          <Text>First column</Text>
-        </Box>
-        <Box background="outline" padding={3} center>
-          <Text>Second column</Text>
-        </Box>
-        <GridItem columns="full">
-          <Box background="outline" padding={3} center>
-            <Text>Full-width content</Text>
-          </Box>
-        </GridItem>
-      </Grid>
-    </Box>
-  );
-}`
-            }}
-        />
-    );
+    return <ViewLayout name="Grid" example={{ title: 'Grid', preview: <GridExample /> }} />;
 }
 
 /** Renders the page's grid example for documentation and the catalog. */

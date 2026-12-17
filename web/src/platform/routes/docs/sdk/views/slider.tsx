@@ -18,23 +18,5 @@ export function SliderExample() {
 
 /** Documents scalar and range values without exposing thumb composition. */
 export default function SliderPage() {
-    return (
-        <FormDocumentation
-            name="Slider"
-            preview={<SliderExample />}
-            code={`function Example() {
-  return (
-    <Slider
-      name="progress"
-      label="Progress"
-      description="Percentage complete."
-      defaultValue={60}
-      min={0}
-      max={100}
-      step={1}
-    />
-  );
-}`}
-        />
-    );
+    return <FormDocumentation name="Slider" preview={<SliderExample />} />;
 }

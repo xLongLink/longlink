@@ -5,25 +5,7 @@ import { Pagination } from '@xlonglink/core/views';
 /** Documents controlled pagination in LongLink Views. */
 export default function PaginationPage() {
     return (
-        <ViewLayout
-            name="Pagination"
-            example={{
-                title: 'Controlled pagination',
-                preview: <PaginationExample />,
-                code: `function Example() {
-  const [page, setPage] = useState(1);
-
-  return (
-    <Pagination
-      page={page}
-      pageSize={10}
-      totalItems={100}
-      onPageChange={setPage}
-    />
-  );
-}`
-            }}
-        />
+        <ViewLayout name="Pagination" example={{ title: 'Controlled pagination', preview: <PaginationExample /> }} />
     );
 }
 

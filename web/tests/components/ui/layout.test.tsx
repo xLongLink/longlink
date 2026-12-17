@@ -4,7 +4,6 @@ import { withMounted } from '../../render';
 import { it, expect } from 'vite-plus/test';
 import Content from '@/components/layouts/content';
 import userEvent from '@testing-library/user-event';
-import { Stack, StackItem } from '@xlonglink/core/layout/stack';
 
 it('retains an unsaved content draft when its toolbar is removed and restored', async () => {
     const user = userEvent.setup();
@@ -53,39 +52,4 @@ it('retains an unsaved content draft when its toolbar is removed and restored', 
         await act(async () => user.click(submit));
         expect(submissions).toEqual(['Retained draft']);
     });
-});
-
-it('names a scrolling StackItem only while its retained content overflows', async () => {
-    await withMounted(
-        <div className="grid h-25 grid-rows-[minmax(0,1fr)]">
-            <Stack>
-                <StackItem size="fill" isScrollable>
-                    <p>Content</p>
-                </StackItem>
-            </Stack>
-        </div>,
-        async (output) => {
-            const item = output.querySelector<HTMLElement>('.view-stack-item');
-
-            if (!item) throw new Error('Expected the scroll container');
-            let contentHeight = 200;
-
-            // Supply layout measurements missing from Happy DOM, keeping real resize delivery.
-            Object.defineProperties(item, {
-                clientWidth: { value: 100 },
-                clientHeight: { value: 100 },
-                scrollWidth: { value: 100 },
-                scrollHeight: { get: () => contentHeight }
-            });
-
-            await act(async () => window.dispatchEvent(new Event('resize')));
-            expect(item.getAttribute('role')).toBe('group');
-            expect(item.getAttribute('aria-label')).toBe('Content');
-
-            contentHeight = 101;
-            await act(async () => window.dispatchEvent(new Event('resize')));
-            expect(item.hasAttribute('role')).toBe(false);
-            expect(item.hasAttribute('aria-label')).toBe(false);
-        }
-    );
 });

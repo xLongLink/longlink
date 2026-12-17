@@ -2,6 +2,7 @@ import { Card } from '@xlonglink/core/ui/card';
 import { useState, type ReactNode } from 'react';
 import { Switch } from '@xlonglink/core/ui/switch';
 import { Stack } from '@xlonglink/core/layout/stack';
+import examples from '@xlonglink/core/docs/examples.json';
 import { CodeBlock } from '@xlonglink/core/ui/code-block';
 import { InlineCode } from '@xlonglink/core/ui/inline-code';
 import { componentDocumentation } from '@/platform/publications';
@@ -12,7 +13,12 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@
 
 type ViewProperty = { name: string; type: string; default?: unknown };
 
-type ViewExample = { title: string; code: string; preview: ReactNode };
+type ViewExample = { title: string; preview: ReactNode };
+
+type ViewLayoutProps = { properties?: ViewProperty[]; relatedComponents?: readonly string[]; children?: ReactNode } & (
+    | { name: keyof typeof examples; example: ViewExample }
+    | { name: string; example?: never }
+);
 
 export function ViewCode({ code, language = 'jsx' }: { code: string; language?: 'jsx' | 'bash' }) {
     return <CodeBlock code={code} language={language} wrap={language === 'bash'} highlight={highlightCode} />;
@@ -41,7 +47,7 @@ function collapseMapAttribution(preview: HTMLDivElement | null) {
 }
 
 /** Keeps an example's showcase mounted while switching between preview and code. */
-function ExampleWindow({ example, isMap }: { example: ViewExample; isMap: boolean }) {
+function ExampleWindow({ example, code, isMap }: { example: ViewExample; code: string; isMap: boolean }) {
     const [showCode, setShowCode] = useState(false);
     const [visible, setVisible] = useState(!isMap);
 
@@ -93,7 +99,7 @@ function ExampleWindow({ example, isMap }: { example: ViewExample; isMap: boolea
                     </Stack>
                     {showCode && (
                         <CodeBlock
-                            code={example.code}
+                            code={code}
                             language="jsx"
                             framed={false}
                             lineNumbers
@@ -109,19 +115,7 @@ function ExampleWindow({ example, isMap }: { example: ViewExample; isMap: boolea
 }
 
 /** Provides an example and property references for an independently authored View page. */
-export default function ViewLayout({
-    name,
-    properties,
-    relatedComponents,
-    example,
-    children
-}: {
-    name: string;
-    properties?: ViewProperty[];
-    relatedComponents?: readonly string[];
-    example?: ViewExample;
-    children?: ReactNode;
-}) {
+export default function ViewLayout({ name, properties, relatedComponents, example, children }: ViewLayoutProps) {
     // Resolve navigation metadata for this explicit page.
     const component = componentDocumentation.find((entry) => entry.name === name);
 
@@ -169,7 +163,13 @@ export default function ViewLayout({
                         <TabsTrigger value="properties">Properties</TabsTrigger>
                     </TabsList>
                     <TabsContent value="example" className="flex min-w-0 flex-col gap-5">
-                        {example && <ExampleWindow example={example} isMap={component.category === 'Maps'} />}
+                        {example && (
+                            <ExampleWindow
+                                example={example}
+                                code={examples[name]}
+                                isMap={component.category === 'Maps'}
+                            />
+                        )}
                         {!example && !children && <p>No standalone example is available for this component.</p>}
                         {children}
                     </TabsContent>

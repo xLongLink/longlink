@@ -6,12 +6,10 @@ import { FieldGroup } from '@xlonglink/core/ui/field';
 /** Keeps form previews editable and documents the same API published to Solution authors. */
 export default function FormDocumentation({
     name,
-    preview,
-    code
+    preview
 }: {
     name: 'Input' | 'Textarea' | 'Checkbox' | 'Switch' | 'Select' | 'Combobox' | 'RadioGroup' | 'Slider';
     preview: ReactNode;
-    code: string;
 }) {
     return (
         <ViewLayout
@@ -24,8 +22,7 @@ export default function FormDocumentation({
                             <FieldGroup>{preview}</FieldGroup>
                         </form>
                     </Box>
-                ),
-                code
+                )
             }}
         />
     );

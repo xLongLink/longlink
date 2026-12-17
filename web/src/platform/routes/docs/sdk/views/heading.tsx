@@ -4,27 +4,7 @@ import { Stack, Heading } from '@xlonglink/core/views';
 /** Documents Heading in LongLink Views. */
 export default function HeadingPage() {
     // Render this component's authored examples in the shared documentation layout.
-    return (
-        <ViewLayout
-            name="Heading"
-            example={{
-                title: 'Heading',
-                preview: <HeadingExample />,
-                code: `function Example() {
-  return (
-    <Stack gap={2} align="center">
-      <Heading level={1}>Heading 1</Heading>
-      <Heading level={2}>Heading 2</Heading>
-      <Heading level={3}>Heading 3</Heading>
-      <Heading level={4}>Heading 4</Heading>
-      <Heading level={5}>Heading 5</Heading>
-      <Heading level={6}>Heading 6</Heading>
-    </Stack>
-  );
-}`
-            }}
-        />
-    );
+    return <ViewLayout name="Heading" example={{ title: 'Heading', preview: <HeadingExample /> }} />;
 }
 
 /** Renders the page's heading example for documentation and the catalog. */

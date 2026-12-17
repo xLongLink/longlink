@@ -14,7 +14,7 @@ it('switches to the shared reference without losing published props or companion
         <ViewLayout
             name="Button"
             relatedComponents={['ButtonGroup']}
-            example={{ title: 'Plain card', code: '<Card />', preview: <p>Order details</p> }}
+            example={{ title: 'Plain card', preview: <p>Order details</p> }}
         />,
         async (output) => {
             const [exampleTab, propertiesTab] = output.querySelectorAll<HTMLButtonElement>('[role="tab"]');
@@ -81,7 +81,6 @@ it('collapses the map preview attribution when it becomes available and leaves i
             name="StreetMap"
             example={{
                 title: 'Street map',
-                code: '<StreetMap />',
                 preview: <details className="maplibregl-ctrl-attrib maplibregl-attrib-empty" />
             }}
         />,
@@ -111,12 +110,11 @@ it('collapses the map preview attribution when it becomes available and leaves i
 
 it('keeps an edited form preview local through code toggles and submission', async () => {
     const user = userEvent.setup();
-    const code = 'const retainedPreviewExample = true;';
     const request = vi.fn().mockResolvedValue({});
 
     await withMounted(
         <RequestContext value={request}>
-            <FormDocumentation name="Input" code={code} preview={<input aria-label="Preview draft" />} />
+            <FormDocumentation name="Input" preview={<input aria-label="Preview draft" />} />
         </RequestContext>,
         async (output) => {
             const input = output.querySelector<HTMLInputElement>('input[aria-label="Preview draft"]');
@@ -126,9 +124,9 @@ it('keeps an edited form preview local through code toggles and submission', asy
             if (!input || !toggle || !form) throw new Error('Expected preview form and code switch');
             await act(async () => user.type(input, 'Keep this draft'));
             await act(async () => user.click(toggle));
-            expect(output.textContent).toContain(code);
+            expect(output.textContent).toContain('<Input ');
             await act(async () => user.keyboard(' '));
-            expect(output.textContent).not.toContain(code);
+            expect(output.textContent).not.toContain('<Input ');
             expect(output.querySelector('input[aria-label="Preview draft"]')).toBe(input);
 
             const submission = new Event('submit', { bubbles: true, cancelable: true });
