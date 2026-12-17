@@ -1,5 +1,5 @@
 import { useApiError } from '@/lib/errors';
-import { useConfirmAction } from '@/lib/hooks/use-confirm-action';
+import { useConfirmAction } from '@xlonglink/core/views/lib/hooks/use-confirm-action';
 
 export function useAction() {
     const reportError = useApiError();

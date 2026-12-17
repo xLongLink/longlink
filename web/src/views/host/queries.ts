@@ -1,6 +1,6 @@
 import * as host from '@/views/host';
-import { resolveRequestUrl } from '@/lib/url';
 import { queryOptions } from '@tanstack/react-query';
+import { resolveRequestUrl } from '@xlonglink/core/views/lib/url';
 
 export function viewSourceOptions(viewsUrl: string, requestBaseUrl: string, path: string) {
     return queryOptions({

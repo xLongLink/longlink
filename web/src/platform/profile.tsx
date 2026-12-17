@@ -5,9 +5,9 @@ import { adminNavigation } from '@/platform/admin';
 import { isNetworkError, isTimeoutError } from 'ky';
 import { clearAppearanceCache } from '@/lib/appearance';
 import { useErrorBoundary } from 'react-error-boundary';
-import { Text } from '@/components/longlink/display/text';
-import { Avatar } from '@/components/longlink/display/avatar';
-import { SidebarMenuButton } from '@/components/shadcn/sidebar';
+import { Text } from '@xlonglink/core/views/display/text';
+import { Avatar } from '@xlonglink/core/views/display/avatar';
+import { SidebarMenuButton } from '@xlonglink/core/ui/sidebar';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
 import { BookOpen, Building2, ChevronsUpDown, ExternalLink, LogOut, Settings2 } from 'lucide-react';
 import {
@@ -18,7 +18,7 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger
-} from '@/components/shadcn/dropdown-menu';
+} from '@xlonglink/core/ui/dropdown-menu';
 
 /** Renders a user profile menu with authentication and navigation actions. */
 export function ProfileMenu() {

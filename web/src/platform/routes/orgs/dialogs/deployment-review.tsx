@@ -6,7 +6,7 @@ import { useSubmit } from '@/lib/hooks/use-submit';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import { useForm, useWatch, type ResolverResult } from 'react-hook-form';
-import { Icon, Text, Input, Stack, Button, Checkbox, Controller } from '@/components/longlink';
+import { Icon, Text, Input, Stack, Button, Checkbox, Controller } from '@xlonglink/core/views';
 
 type DeploymentReviewProps = { item: { id: string; name: string }; onSaved: () => Promise<void>; onClose: () => void };
 

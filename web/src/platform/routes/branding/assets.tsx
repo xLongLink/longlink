@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Logo, Wordmark } from '@xlonglink/core/react';
+import { CodeBlock } from '@xlonglink/core/ui/code-block';
 import { PublicArticle } from '@/components/layouts/article';
-import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
 
 const article = {
     description: 'LongLink logos, wordmarks, and illustrated brand assets.',
@@ -162,10 +162,7 @@ export default function Assets() {
   Minimalist monochrome technical sketch matching the reference. Thin white pencil/chalk lines, slightly rough and grainy, with imperfect hand-drawn contours, sparse construction lines, and very light hatching. Simple geometric forms, strong silhouettes, lots of negative space. Fully transparent background. No color, text, gradients, shadows, photorealism, or dense detail.
 </style>`}
                     wrap
-                    language="plaintext"
-                >
-                    <CodeBlockCopyButton />
-                </CodeBlock>
+                />
             </section>
         </PublicArticle>
     );

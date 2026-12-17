@@ -1,7 +1,7 @@
 import ViewLayout from './view-layout';
 import type { ReactNode } from 'react';
-import { Box } from '@/components/longlink';
-import { FieldGroup } from '@/components/shadcn/field';
+import { Box } from '@xlonglink/core/views';
+import { FieldGroup } from '@xlonglink/core/ui/field';
 
 /** Keeps form previews editable and documents the same API published to Solution authors. */
 export default function FormDocumentation({

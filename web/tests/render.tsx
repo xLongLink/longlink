@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AppearanceProvider } from '@/components/appearance';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ConfirmationProvider } from '@/components/longlink/action/confirmation';
+import { ConfirmationProvider } from '@xlonglink/core/views/action/confirmation';
 
 /** Renders a component through real theme, routing, and query providers without browser automation. */
 export function renderStatic(

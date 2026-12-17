@@ -1,4 +1,4 @@
-import { RadioGroup } from '@/components/longlink';
+import { RadioGroup } from '@xlonglink/core/views';
 import FormDocumentation from './form-documentation';
 
 /** Shows independently labeled radio options inside a named group. */

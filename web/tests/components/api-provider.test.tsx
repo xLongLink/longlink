@@ -11,7 +11,7 @@ import { ApiProvider } from '@/components/api';
 import { it, vi, expect } from 'vite-plus/test';
 import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
-import { Dialog } from '@/components/longlink/layout/dialog';
+import { Dialog } from '@xlonglink/core/views/layout/dialog';
 import { act, StrictMode, useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 

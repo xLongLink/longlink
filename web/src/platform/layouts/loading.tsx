@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router';
-import { Skeleton } from '@/components/shadcn/skeleton';
+import { Skeleton } from '@xlonglink/core/ui/skeleton';
 import { AppLoading, ViewLoading } from '@/components/layouts/loading';
-import { SidebarMenuButton, SidebarMenuItem } from '@/components/shadcn/sidebar';
+import { SidebarMenuButton, SidebarMenuItem } from '@xlonglink/core/ui/sidebar';
 
 export function OrganizationHeaderLoading() {
     return (

@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { Button } from '@/components/shadcn/button';
+import { Button } from '@xlonglink/core/ui/button';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Skeleton } from '@/components/shadcn/skeleton';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Badge } from '@/components/longlink/display/badge';
-import { Empty } from '@/components/longlink/display/empty';
-import { Avatar } from '@/components/longlink/display/avatar';
-import { Pagination } from '@/components/longlink/action/pagination';
+import { Stack } from '@xlonglink/core/layout/stack';
+import { Skeleton } from '@xlonglink/core/ui/skeleton';
+import { Badge } from '@xlonglink/core/views/display/badge';
+import { Empty } from '@xlonglink/core/views/display/empty';
+import { Avatar } from '@xlonglink/core/views/display/avatar';
+import { Pagination } from '@xlonglink/core/views/action/pagination';
 import { zPagePublicSolution } from '@/lib/generated/platform-api-v1/zod.gen';
 
 const pageSize = 25;

@@ -2,10 +2,10 @@ import { withMounted } from '../../render';
 import { compileView } from '@/views/compiler';
 import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
-import { Menu } from '@/components/longlink/layout/menu';
-import { MenuNavigationContext } from '@/lib/view-capabilities';
+import { Menu } from '@xlonglink/core/views/layout/menu';
 // @vitest-environment happy-dom
 import { act, useEffect, useState, type FormEvent } from 'react';
+import { MenuNavigationContext } from '@xlonglink/core/views/lib/view-capabilities';
 import settingsSource from '../../../../sdk/longlink/.static/new/src/views/settings.jsx?raw';
 
 it('retains settings drafts across menu navigation and shares currency with approvals', async () => {

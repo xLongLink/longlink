@@ -1,12 +1,12 @@
+import { Stack } from '@xlonglink/core/layout/stack';
 import * as permissions from '@/platform/permissions';
-import { Link } from '@/components/longlink/action/link';
 import { useSelection } from '@/lib/hooks/use-selection';
+import { Link } from '@xlonglink/core/views/action/link';
 import { Boxes, ExternalLink, Plus } from 'lucide-react';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Badge } from '@/components/longlink/display/badge';
-import { Empty } from '@/components/longlink/display/empty';
-import { Button } from '@/components/longlink/action/button';
-import { Heading } from '@/components/longlink/display/heading';
+import { Badge } from '@xlonglink/core/views/display/badge';
+import { Empty } from '@xlonglink/core/views/display/empty';
+import { Button } from '@xlonglink/core/views/action/button';
+import { Heading } from '@xlonglink/core/views/display/heading';
 import { Link as RouterLink, useOutletContext } from 'react-router';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';

@@ -3,7 +3,7 @@ import { act, useState } from 'react';
 import { withMounted } from '../../render';
 import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
-import { ChartContainer, ChartLegendContent, ChartTooltipContent } from '@/components/shadcn/chart';
+import { ChartContainer, ChartLegendContent, ChartTooltipContent } from '@xlonglink/core/ui/chart';
 
 it('updates tooltip and legend entries with duplicate display names without duplicate keys', async () => {
     // Arrange

@@ -3,8 +3,8 @@ import { act } from 'react';
 import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { renderStatic, withMounted } from '../../render';
-import { formatRelativeTimestamp } from '@/lib/timestamp';
-import { Timestamp } from '@/components/longlink/display/timestamp';
+import { Timestamp } from '@xlonglink/core/views/display/timestamp';
+import { formatRelativeTimestamp } from '@xlonglink/core/views/lib/timestamp';
 
 it.each([
     ['date', 'Feb 19, 2026'],

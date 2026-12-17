@@ -1,9 +1,9 @@
 import Content from '@/components/layouts/content';
 import { SkipLink } from '@/components/ui/skip-link';
 import { Logo, Wordmark } from '@xlonglink/core/react';
-import { Separator } from '@/components/shadcn/separator';
+import { Separator } from '@xlonglink/core/ui/separator';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
-import { TooltipProvider } from '@/components/shadcn/tooltip';
+import { TooltipProvider } from '@xlonglink/core/ui/tooltip';
 import { Link as RouterLink, useLocation } from 'react-router';
 import { useId, useRef, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import {
@@ -19,7 +19,7 @@ import {
     SidebarSeparator,
     SidebarTrigger,
     useSidebar
-} from '@/components/shadcn/sidebar';
+} from '@xlonglink/core/ui/sidebar';
 
 type NavigationTab = { href: string; icon?: ReactElement; label: string; prefetch?: () => void };
 

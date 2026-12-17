@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, FormProvider } from 'react-hook-form';
 import { useVerification } from '@/lib/hooks/use-verification';
 import { AuthLayout, PasswordConfirmation } from './auth-layout';
-import { Form, Link, Input, Stack, Button, Separator } from '@/components/longlink';
+import { Form, Link, Input, Stack, Button, Separator } from '@xlonglink/core/views';
 
 const PASSWORD_RESET_TOKEN_KEY = 'longlink.password-reset.token';
 

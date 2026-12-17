@@ -3,10 +3,10 @@ import { act, useState } from 'react';
 import { withMounted } from '../../render';
 import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
-import { Input } from '@/components/longlink/form/input';
-import { Button } from '@/components/longlink/action/button';
-import { Dialog } from '@/components/longlink/layout/dialog';
-import { DialogActivityContext } from '@/lib/view-capabilities';
+import { Input } from '@xlonglink/core/views/form/input';
+import { Button } from '@xlonglink/core/views/action/button';
+import { Dialog } from '@xlonglink/core/views/layout/dialog';
+import { DialogActivityContext } from '@xlonglink/core/views/lib/view-capabilities';
 
 it('closes without submitting and submits from the owned footer', async () => {
     const saved: FormData[] = [];

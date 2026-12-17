@@ -7,8 +7,8 @@
     "tailwind": { "config": "", "css": "src/index.css", "baseColor": "stone", "cssVariables": true, "prefix": "" },
     "aliases": {
         "components": "@/components",
-        "ui": "@/components/shadcn",
-        "utils": "@/lib/utils",
+        "ui": "@xlonglink/core/ui",
+        "utils": "@xlonglink/core/utils",
         "lib": "@/lib",
         "hooks": "@/lib/hooks"
     },

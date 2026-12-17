@@ -1,29 +1,21 @@
-import { Card } from '@/components/shadcn/card';
+import { Card } from '@xlonglink/core/ui/card';
 import { useState, type ReactNode } from 'react';
-import { Switch } from '@/components/shadcn/switch';
-import { Stack } from '@/components/longlink/layout/stack';
-import { InlineCode } from '@/components/shadcn/inline-code';
+import { Switch } from '@xlonglink/core/ui/switch';
+import { Stack } from '@xlonglink/core/layout/stack';
+import { CodeBlock } from '@xlonglink/core/ui/code-block';
+import { InlineCode } from '@xlonglink/core/ui/inline-code';
 import { componentDocumentation } from '@/platform/publications';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/shadcn/tabs';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@xlonglink/core/ui/tabs';
+import { highlightCode } from '@xlonglink/core/reui/code-block/code-block-highlight';
 import viewCatalog from '../../../../../../../sdk/longlink/.static/jsx/components.json';
-import { CodeBlock, CodeBlockCopyButton } from '@/components/reui/code-block/code-block';
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/longlink/display/table';
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@xlonglink/core/views/display/table';
 
 type ViewProperty = { name: string; type: string; default?: unknown };
 
 type ViewExample = { title: string; code: string; preview: ReactNode };
 
 export function ViewCode({ code, language = 'jsx' }: { code: string; language?: 'jsx' | 'bash' }) {
-    return (
-        <CodeBlock
-            code={code}
-            language={language}
-            wrap={language === 'bash'}
-            className="sketch-frame border-transparent bg-muted"
-        >
-            <CodeBlockCopyButton />
-        </CodeBlock>
-    );
+    return <CodeBlock code={code} language={language} wrap={language === 'bash'} highlight={highlightCode} />;
 }
 
 /** Collapses MapLibre's attribution once, after the preview's compact control becomes available. */
@@ -103,12 +95,12 @@ function ExampleWindow({ example, isMap }: { example: ViewExample; isMap: boolea
                         <CodeBlock
                             code={example.code}
                             language="jsx"
-                            variant="ghost"
-                            showLineNumbers
-                            className="h-full min-h-0 [&_[data-slot=code-block-viewport]]:h-full"
-                        >
-                            <CodeBlockCopyButton />
-                        </CodeBlock>
+                            framed={false}
+                            lineNumbers
+                            highlight={highlightCode}
+                            frameClassName="h-full min-h-0 bg-transparent"
+                            className="h-full"
+                        />
                     )}
                 </div>
             </div>

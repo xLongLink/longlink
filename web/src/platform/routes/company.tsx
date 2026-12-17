@@ -1,10 +1,10 @@
 import { siteUrl } from '@/site';
 import { api, ApiError } from '@/lib/api';
 import { Page } from '@/components/ui/page';
-import { buttonVariants } from '@/components/shadcn/button';
-import { Avatar } from '@/components/longlink/display/avatar';
+import { buttonVariants } from '@xlonglink/core/ui/button';
+import { Avatar } from '@xlonglink/core/views/display/avatar';
 import { zCompanyProfile } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@xlonglink/core/ui/tabs';
 import { Link, replace, useLoaderData, type ClientLoaderFunctionArgs } from 'react-router';
 import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Building2, MapPin, Scale } from 'lucide-react';
 

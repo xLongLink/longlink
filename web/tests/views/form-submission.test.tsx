@@ -3,13 +3,13 @@ import { act, Suspense } from 'react';
 import { withMounted } from '../render';
 import type { ContextType } from 'react';
 import { ApiErrorContext } from '@/lib/errors';
-import { ReportedError } from '@/lib/reported';
 import { compileView } from '@/views/compiler';
 import { it, expect, vi } from 'vite-plus/test';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import userEvent from '@testing-library/user-event';
-import { RequestContext } from '@/lib/view-capabilities';
-import { Controller, Form, useForm } from '@/components/longlink';
+import { Controller, Form, useForm } from '@xlonglink/core/views';
+import { ReportedError } from '@xlonglink/core/views/lib/reported';
+import { RequestContext } from '@xlonglink/core/views/lib/view-capabilities';
 
 const AttachmentForm = compileView(`
 const schema = z.object({

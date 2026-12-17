@@ -1,4 +1,4 @@
-import { Slider } from '@/components/longlink';
+import { Slider } from '@xlonglink/core/views';
 import FormDocumentation from './form-documentation';
 
 /** Shows a scalar slider with one native form value and associated feedback. */

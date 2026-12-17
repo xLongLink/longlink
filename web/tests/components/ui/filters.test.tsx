@@ -3,10 +3,10 @@ import { act, useState } from 'react';
 import { withMounted } from '../../render';
 import { expect, it, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
-import { UrlStateContext } from '@/lib/view-capabilities';
-import { Filters } from '@/components/longlink/display/filters';
-import { parseFilterQuery, serializeFilterQuery } from '@/lib/filter-url';
-import type { FilterQuery } from '@/components/reui/filters/filters-types';
+import { Filters } from '@xlonglink/core/views/display/filters';
+import type { FilterQuery } from '@xlonglink/core/reui/filters/filters-types';
+import { UrlStateContext } from '@xlonglink/core/views/lib/view-capabilities';
+import { parseFilterQuery, serializeFilterQuery } from '@xlonglink/core/views/lib/filter-url';
 
 it('adds the searched nested field rather than a field with the same id in another branch', async () => {
     // Arrange

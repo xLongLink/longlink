@@ -3,7 +3,7 @@ import { act, useState } from 'react';
 import { withMounted } from '../../render';
 import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
-import { Button, Dropdown } from '@/components/longlink';
+import { Button, Dropdown } from '@xlonglink/core/views';
 
 it('activates a grouped action by keyboard and restores focus without submitting the form', async () => {
     // Arrange

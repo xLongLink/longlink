@@ -1,8 +1,8 @@
 import type { Options } from 'ky';
-import { requestUrl } from '@/lib/url';
 import { api, ApiError } from '@/lib/api';
-import { previewKind } from '@/lib/files';
 import { REQUEST_TIMEOUT } from './pending';
+import { requestUrl } from '@xlonglink/core/views/lib/url';
+import { previewKind } from '@xlonglink/core/views/lib/files';
 import { responseSchema, type ViewData, type RequestCommand, type DownloadCommand } from './protocol';
 
 export const STARTUP_FAILURES = {

@@ -9,20 +9,20 @@ import InvitationsSection from './invitations';
 import PaymentMethods from './payment-methods';
 import { ApiBoundary } from '@/components/api';
 import SolutionSettings from './solution-settings';
-import { Button } from '@/components/shadcn/button';
+import { Button } from '@xlonglink/core/ui/button';
+import { Stack } from '@xlonglink/core/layout/stack';
 import * as permissions from '@/platform/permissions';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
+import { Separator } from '@xlonglink/core/ui/separator';
+import { Text } from '@xlonglink/core/views/display/text';
 import { useLocation, useOutletContext } from 'react-router';
-import { Avatar } from '@/components/longlink/display/avatar';
-import { Heading } from '@/components/longlink/display/heading';
-import { useConfirm } from '@/components/longlink/hooks/use-confirm';
+import { Avatar } from '@xlonglink/core/views/display/avatar';
+import { Heading } from '@xlonglink/core/views/display/heading';
+import { useConfirm } from '@xlonglink/core/views/hooks/use-confirm';
 import { organizationSettings } from '@/platform/organization-settings';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
-import { ConfirmationProvider } from '@/components/longlink/action/confirmation';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/shadcn/collapsible';
+import { ConfirmationProvider } from '@xlonglink/core/views/action/confirmation';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@xlonglink/core/ui/collapsible';
 
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {

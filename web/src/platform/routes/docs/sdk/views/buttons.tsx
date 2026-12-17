@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Icon, Stack, Button, ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from '@/components/longlink';
+import { Icon, Stack, Button, ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from '@xlonglink/core/views';
 
 /** Documents buttons and grouped button actions in LongLink Views. */
 export default function ButtonsPage() {
@@ -12,10 +12,12 @@ export default function ButtonsPage() {
                 title: 'Button',
                 preview: <ButtonExample />,
                 code: `function Example() {
+  const save = () => new Promise(resolve => setTimeout(resolve, 1000));
+
   return (
     <Stack gap={4}>
       <Stack direction="horizontal" gap={2} align="center" wrap="wrap">
-        <Button variant="primary">Primary</Button>
+        <Button onClick={save}>Save</Button>
         <Button variant="outline">Outline</Button>
         <Button variant="secondary">Secondary</Button>
         <Button variant="ghost">Ghost</Button>
@@ -71,7 +73,7 @@ function ButtonExample() {
     return (
         <Stack gap={4}>
             <Stack direction="horizontal" gap={2} align="center" wrap="wrap">
-                <Button variant="primary">Primary</Button>
+                <Button onClick={() => new Promise((resolve) => setTimeout(resolve, 1000))}>Save</Button>
                 <Button variant="outline">Outline</Button>
                 <Button variant="secondary">Secondary</Button>
                 <Button variant="ghost">Ghost</Button>

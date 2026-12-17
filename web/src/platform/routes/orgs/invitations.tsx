@@ -17,7 +17,7 @@ import {
     Separator,
     TableBody,
     TableCell
-} from '@/components/longlink';
+} from '@xlonglink/core/views';
 
 /** Owns invitation drafts and actions only while their section is active. */
 export default function InvitationsSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {

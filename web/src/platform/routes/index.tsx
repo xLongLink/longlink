@@ -1,10 +1,10 @@
 import { Page } from '@/components/ui/page';
 import { ArrowRight, Mail } from 'lucide-react';
 import { City } from '@/platform/components/city';
+import { Grid } from '@xlonglink/core/layout/grid';
+import { Stack } from '@xlonglink/core/layout/stack';
 import { Foundation } from '@/components/ui/foundation';
-import { Link } from '@/components/longlink/action/link';
-import { Grid } from '@/components/longlink/layout/grid';
-import { Stack } from '@/components/longlink/layout/stack';
+import { Link } from '@xlonglink/core/views/action/link';
 import { HowItWorks } from '@/platform/components/how-it-works';
 import { TechnologySketches } from '@/platform/components/technology-sketches';
 

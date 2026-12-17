@@ -3,7 +3,7 @@ import { Link as RouterLink } from 'react-router';
 import { Wordmark } from '@/components/ui/wordmark';
 import { GitHubIcon } from '@/components/svg/github';
 import { LinkedInIcon } from '@/components/svg/linkedin';
-import { Separator } from '@/components/shadcn/separator';
+import { Separator } from '@xlonglink/core/ui/separator';
 
 /** Renders the public footer at the page's content width. */
 export function Footer({ maxWidth = 1000 }: { maxWidth?: number | string }) {

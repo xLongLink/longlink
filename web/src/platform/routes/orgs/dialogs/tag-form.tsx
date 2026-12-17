@@ -6,7 +6,7 @@ import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Icon, Input, Stack, Combobox, Controller } from '@/components/longlink';
+import { Icon, Input, Stack, Combobox, Controller } from '@xlonglink/core/views';
 
 const tagSchema = schemas.zOrganizationTagWrite.extend({
     name: z.string().trim().pipe(schemas.zOrganizationTagWrite.shape.name)

@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Currency } from '@/components/longlink';
+import { Currency } from '@xlonglink/core/views';
 
 /** Documents locale-aware currency formatting. */
 export default function CurrencyPage() {

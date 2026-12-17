@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 import { useLocation } from 'react-router';
-import { ReportedError } from '@/lib/reported';
 import { it, expect, vi } from 'vite-plus/test';
 import { act, createRef, useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { renderStatic, withMounted } from '../../render';
-import { Link } from '@/components/longlink/action/link';
-import { LinkNavigationContext } from '@/lib/view-capabilities';
+import { Link } from '@xlonglink/core/views/action/link';
+import { Button } from '@xlonglink/core/views/action/button';
+import { ReportedError } from '@xlonglink/core/views/lib/reported';
+import { LinkNavigationContext } from '@xlonglink/core/views/lib/view-capabilities';
 
 it('delegates ordinary solution navigation while preserving canceled, modified and middle clicks', async () => {
     const navigate = vi.fn();
@@ -253,52 +254,55 @@ it.each([false, true])(
     }
 );
 
-it('runs keyboard actions without submitting the form and preserves focus while blocking duplicate work', async () => {
-    let release = () => {};
+it.each([Link, Button])(
+    '%s preserves keyboard focus and blocks duplicate actions without submitting the form',
+    async (Action) => {
+        let release = () => {};
 
-    const pending = new Promise<void>((resolve) => {
-        release = resolve;
-    });
+        const pending = new Promise<void>((resolve) => {
+            release = resolve;
+        });
 
-    const action = vi.fn(() => pending);
-    const submit = vi.fn((event: React.FormEvent) => event.preventDefault());
-    const user = userEvent.setup();
+        const action = vi.fn(() => pending);
+        const submit = vi.fn((event: React.FormEvent) => event.preventDefault());
+        const user = userEvent.setup();
 
-    try {
-        await withMounted(
-            <form onSubmit={submit}>
-                <Link onClick={action}>Save</Link>
-            </form>,
-            async (output) => {
-                const control = output.querySelector('button');
+        try {
+            await withMounted(
+                <form onSubmit={submit}>
+                    <Action onClick={action}>Save</Action>
+                </form>,
+                async (output) => {
+                    const control = output.querySelector('button');
 
-                if (!control) throw new Error('Expected action button');
+                    if (!control) throw new Error('Expected action button');
 
-                await act(async () => user.tab());
-                await act(async () => user.keyboard('{Enter}'));
-                expect(action).toHaveBeenCalledTimes(1);
-                expect(control.getAttribute('aria-busy')).toBe('true');
-                expect(document.activeElement).toBe(control);
-                await act(async () => user.keyboard('{Enter} '));
-                await act(async () => control.click());
-                expect(action).toHaveBeenCalledTimes(1);
-                expect(submit).not.toHaveBeenCalled();
+                    await act(async () => user.tab());
+                    await act(async () => user.keyboard('{Enter}'));
+                    expect(action).toHaveBeenCalledTimes(1);
+                    expect(control.getAttribute('aria-busy')).toBe('true');
+                    expect(document.activeElement).toBe(control);
+                    await act(async () => user.keyboard('{Enter} '));
+                    await act(async () => control.click());
+                    expect(action).toHaveBeenCalledTimes(1);
+                    expect(submit).not.toHaveBeenCalled();
 
-                await act(async () => {
-                    release();
-                    await pending;
-                });
-                expect(control.hasAttribute('aria-busy')).toBe(false);
-                expect(document.activeElement).toBe(control);
-                await act(async () => user.keyboard(' '));
-                expect(action).toHaveBeenCalledTimes(2);
-                expect(submit).not.toHaveBeenCalled();
-            }
-        );
-    } finally {
-        release();
+                    await act(async () => {
+                        release();
+                        await pending;
+                    });
+                    expect(control.hasAttribute('aria-busy')).toBe(false);
+                    expect(document.activeElement).toBe(control);
+                    await act(async () => user.keyboard(' '));
+                    expect(action).toHaveBeenCalledTimes(2);
+                    expect(submit).not.toHaveBeenCalled();
+                }
+            );
+        } finally {
+            release();
+        }
     }
-});
+);
 
 it('blocks disabled navigation and its callback until enabled', async () => {
     const navigate = vi.fn();

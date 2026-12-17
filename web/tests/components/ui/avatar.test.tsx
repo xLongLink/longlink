@@ -3,7 +3,7 @@ import { withMounted } from '../../render';
 import * as dicebear from '@dicebear/core';
 import { act, useRef, useState } from 'react';
 import { it, expect, vi } from 'vite-plus/test';
-import { Avatar } from '@/components/longlink/display/avatar';
+import { Avatar } from '@xlonglink/core/views/display/avatar';
 
 it('keeps fallback artwork stable by name while switching between Glyphs and Waves', async () => {
     // Arrange

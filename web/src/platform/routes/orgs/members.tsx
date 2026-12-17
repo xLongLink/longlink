@@ -22,7 +22,7 @@ import {
     Separator,
     TableBody,
     TableCell
-} from '@/components/longlink';
+} from '@xlonglink/core/views';
 
 /** Owns role-change and seat-removal confirmations only while the members section is active. */
 export default function MembersSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {

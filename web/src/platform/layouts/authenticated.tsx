@@ -4,8 +4,8 @@ import Brand from '@/platform/layouts/brand';
 import { Navigate, Outlet } from 'react-router';
 import { PageError } from '@/components/ui/utils';
 import { useCurrentUser } from '@/platform/hooks/use-user';
-import { Button } from '@/components/longlink/action/button';
 import { PlatformLoading } from '@/platform/layouts/loading';
+import { Button } from '@xlonglink/core/views/action/button';
 
 /** Guards all nested Platform routes behind the shared authentication UI. */
 export default function AuthenticatedLayout() {

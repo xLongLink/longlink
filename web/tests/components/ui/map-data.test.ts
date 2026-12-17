@@ -1,6 +1,6 @@
 import { expect, it } from 'vite-plus/test';
-import { coordinateError, routeError } from '@/components/longlink/maps/data';
-import type { MapCoordinate, MapRoute } from '@/components/longlink/maps/types';
+import { coordinateError, routeError } from '@xlonglink/core/views/maps/data';
+import type { MapCoordinate, MapRoute } from '@xlonglink/core/views/maps/types';
 
 it.each<MapCoordinate>([
     [-180.001, 0],

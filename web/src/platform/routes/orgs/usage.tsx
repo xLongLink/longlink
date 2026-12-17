@@ -8,9 +8,9 @@ import { ApiBoundary } from '@/components/api';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { Card, CardHeader, CardContent } from '@/components/shadcn/card';
+import { Card, CardHeader, CardContent } from '@xlonglink/core/ui/card';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Link, Text, Input, Stack, Button, Heading, Progress, Separator, Controller } from '@/components/longlink';
+import { Link, Text, Input, Stack, Button, Heading, Progress, Separator, Controller } from '@xlonglink/core/views';
 
 const resources = [
     { key: 'cpu', label: 'CPU', unit: 'vCPU', step: 0.25, scale: 1000 },

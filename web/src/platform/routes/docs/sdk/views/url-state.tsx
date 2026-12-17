@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { UrlStateContext } from '@/lib/view-capabilities';
+import { UrlStateContext } from '@xlonglink/core/views/lib/view-capabilities';
 
 const subscribe = () => () => {};
 

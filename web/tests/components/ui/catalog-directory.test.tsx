@@ -7,7 +7,7 @@ import { compileView } from '@/views/compiler';
 import { expect, it, vi } from 'vite-plus/test';
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
-import { RequestContext } from '@/lib/view-capabilities';
+import { RequestContext } from '@xlonglink/core/views/lib/view-capabilities';
 import source from '../../../../sdk/longlink/.static/new/src/views/list.jsx?raw';
 import modelSource from '../../../../sdk/longlink/.static/new/src/views/models.jsx?raw';
 import geographyFixture from '../../../../sdk/longlink/.static/new/src/assets/world.json';

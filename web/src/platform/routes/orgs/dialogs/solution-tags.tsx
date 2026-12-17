@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import { api } from '@/lib/api';
-import { Combobox } from '@/components/longlink';
+import { Combobox } from '@xlonglink/core/views';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';

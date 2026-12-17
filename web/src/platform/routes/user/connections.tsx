@@ -1,15 +1,15 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks/use-api';
-import { Button } from '@/components/shadcn/button';
+import { Button } from '@xlonglink/core/ui/button';
+import { Stack } from '@xlonglink/core/layout/stack';
 import { useNotification } from '@/lib/notifications';
 import { useAction } from '@/platform/hooks/use-action';
-import { Text } from '@/components/longlink/display/text';
-import { Separator } from '@/components/shadcn/separator';
-import { Stack } from '@/components/longlink/layout/stack';
-import { Heading } from '@/components/longlink/display/heading';
+import { Separator } from '@xlonglink/core/ui/separator';
+import { Text } from '@xlonglink/core/views/display/text';
+import { Heading } from '@xlonglink/core/views/display/heading';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useConfirm } from '@/components/longlink/hooks/use-confirm';
+import { useConfirm } from '@xlonglink/core/views/hooks/use-confirm';
 
 /** Manages account-level MCP connections without exposing bearer credentials. */
 export default function Connections() {

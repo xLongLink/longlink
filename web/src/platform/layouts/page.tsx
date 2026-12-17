@@ -1,9 +1,9 @@
-import { cn } from 'cn';
+import { cn } from '@xlonglink/core/utils';
 import { Footer } from '@/components/ui/footer';
 import { Navbar } from '@/components/ui/navbar';
 import { marketingPath } from '@/lib/appearance';
 import { Outlet, useLocation } from 'react-router';
-import { Stack } from '@/components/longlink/layout/stack';
+import { Stack } from '@xlonglink/core/layout/stack';
 
 /** Renders public page chrome around page-specific content. */
 export default function Page() {

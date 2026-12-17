@@ -1,25 +1,9 @@
 import { ApiError } from '@/lib/api';
-import { createContext, useContext } from 'react';
 import { isNetworkError, isTimeoutError } from 'ky';
-import { isCancelledError } from '@tanstack/react-query';
+import { isCanceledRequest } from '@xlonglink/core/views/lib/errors';
+export { isCanceledRequest, ApiErrorContext, useApiError } from '@xlonglink/core/views/lib/errors';
 
 type ErrorReporter = (cause: unknown) => void;
-
-export const ApiErrorContext = createContext<ErrorReporter | null>(null);
-
-/** Returns the root-owned reporter for requests outside TanStack Query. */
-export function useApiError(): ErrorReporter {
-    const reportError = useContext(ApiErrorContext);
-
-    if (reportError === null) throw new Error('API error reporting requires Root');
-
-    return reportError;
-}
-
-/** Ignores canceled work without hiding timeouts or other transport failures. */
-export function isCanceledRequest(cause: unknown): boolean {
-    return isCancelledError(cause) || (cause instanceof Error && cause.name === 'AbortError');
-}
 
 /** Creates isolated notification deduplication for one application root. */
 export function createErrorReporter(notify: (message: string) => void): ErrorReporter {

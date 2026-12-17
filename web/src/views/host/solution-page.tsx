@@ -5,17 +5,17 @@ import { startCase } from 'es-toolkit/compat';
 import { PageError } from '@/components/ui/utils';
 import { manifestSchema } from '@/views/manifest';
 import Platform from '@/components/layouts/platform';
+import { Spinner } from '@xlonglink/core/ui/spinner';
 import type { IconName } from 'lucide-react/dynamic';
-import { Spinner } from '@/components/shadcn/spinner';
 import type { DevelopmentUser } from '@/views/manifest';
 import { viewSourceOptions } from '@/views/host/queries';
-import { Icon } from '@/components/longlink/display/icon';
 import { SolutionView } from '@/views/host/solution-view';
-import { Button } from '@/components/longlink/action/button';
+import { Icon } from '@xlonglink/core/views/display/icon';
+import { Button } from '@xlonglink/core/views/action/button';
 import { matchRoutes, Navigate, useParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
-import { RELATIVE_URL_ORIGIN, resolveNavigationUrl } from '@/lib/url';
+import { RELATIVE_URL_ORIGIN, resolveNavigationUrl } from '@xlonglink/core/views/lib/url';
 
 const EMPTY_VIEWS = [] as const;
 

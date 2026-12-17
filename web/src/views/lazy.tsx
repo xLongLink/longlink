@@ -1,7 +1,7 @@
+import { Spinner } from '@xlonglink/core/ui/spinner';
 import { ErrorBoundary } from 'react-error-boundary';
-import { Spinner } from '@/components/shadcn/spinner';
 import { lazy, Suspense, type ReactNode } from 'react';
-import { Button } from '@/components/longlink/action/button';
+import { Button } from '@xlonglink/core/views/action/button';
 import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 
 class FamilyLoadError extends Error {}

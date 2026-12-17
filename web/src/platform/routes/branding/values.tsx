@@ -1,5 +1,5 @@
-import { Link } from '@/components/longlink/action/link';
-import { Stack } from '@/components/longlink/layout/stack';
+import { Stack } from '@xlonglink/core/layout/stack';
+import { Link } from '@xlonglink/core/views/action/link';
 import { PublicArticle } from '@/components/layouts/article';
 
 const article = {
