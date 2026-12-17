@@ -15,7 +15,7 @@ from src.database.services import operations, registries, organizations
 from src.models.operations import OperationKind
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.models.organizations import MAX_SOLUTIONS, FREE_MAX_SOLUTIONS
+from src.models.organizations import solution_limit
 from src.database.models.solutions import Revision, Solution
 from src.database.models.association import UserOrganization
 from src.database.models.permissions import PermissionCatalog, SolutionMemberAccess
@@ -111,7 +111,7 @@ async def create(
     await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
 
     # Serialize solution creation through the locked Organization to enforce its limit.
-    max_solutions = MAX_SOLUTIONS if organization.stripe_payment_method_id is not None else FREE_MAX_SOLUTIONS
+    max_solutions = solution_limit(has_payment_method=organization.stripe_payment_method_id is not None)
     limit_solution_id = await session.scalar(
         select(col(Solution.id))
         .where(col(Solution.organization_id) == organization_id, col(Solution.deleted_at).is_(None))

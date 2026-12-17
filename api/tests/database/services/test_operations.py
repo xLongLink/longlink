@@ -130,12 +130,15 @@ async def test_operations_service_expired_leases_cannot_finish() -> None:
     claimed = await claim_operation()
     assert claimed is not None
 
-    # Expire the worker lease before it can persist an outcome.
+    # Keep the worker's token identical to the expired lease in the database.
+    claimed.lease_expires_at = datetime.now(UTC).replace(microsecond=0) - timedelta(seconds=1)
     async with session_scope() as session:
         row = await session.get(Operation, operation.id)
         assert row is not None
-        row.lease_expires_at = datetime.now(UTC) - timedelta(seconds=1)
+        row.lease_expires_at = claimed.lease_expires_at
         await session.commit()
+    async with session_scope() as session:
+        assert not await operations.release(session, claimed)
     expired_completion = await complete_operation(claimed)
     expired_failure = await fail_operation(claimed)
     row = next(item for item in await fetch_operations() if item.id == operation.id)

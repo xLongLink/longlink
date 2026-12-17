@@ -2,7 +2,7 @@ from uuid import UUID
 from typing import TYPE_CHECKING, cast
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col
-from sqlalchemy import Update, or_, case, func, select, update
+from sqlalchemy import or_, case, func, select, update
 from sqlalchemy.orm import defer, load_only, selectinload
 from collections.abc import Sequence
 from src.database.types import attr
@@ -166,14 +166,14 @@ async def claim(session: AsyncSession) -> Operation | None:
     return operation
 
 
-def _leased_operation_update(operation: Operation, now: datetime) -> Update:
-    """Return the guarded update used only while the current worker owns a lease.
+async def _release_lease(session: AsyncSession, operation: Operation, now: datetime, **changes: datetime | str) -> bool:
+    """Clear the worker's lease atomically with any terminal outcome.
 
     Returns:
-        An update restricted to the unfinished operation and its current unexpired lease.
+        Whether the worker still owned the unfinished operation.
 
     """
-    return (
+    statement = (
         update(Operation)
         .where(
             col(Operation.id) == operation.id,
@@ -181,8 +181,11 @@ def _leased_operation_update(operation: Operation, now: datetime) -> Update:
             col(Operation.lease_expires_at) > now,
             col(Operation.finished_at).is_(None),
         )
+        .values(lease_expires_at=None, **changes)
         .execution_options(synchronize_session=False)
     )
+    result = cast("CursorResult[tuple[object, ...]]", await session.execute(statement))
+    return result.rowcount == 1
 
 
 async def complete(session: AsyncSession, operation: Operation) -> bool:
@@ -194,11 +197,7 @@ async def complete(session: AsyncSession, operation: Operation) -> bool:
     """
     # Complete only the currently leased operation.
     now = datetime.now(UTC)
-    result = cast(
-        "CursorResult[tuple[object, ...]]",
-        await session.execute(_leased_operation_update(operation, now).values(finished_at=now, lease_expires_at=None)),
-    )
-    if result.rowcount != 1:
+    if not await _release_lease(session, operation, now, finished_at=now):
         return False
 
     # A request can reuse this lease after its handler already skipped an outdated target.
@@ -241,13 +240,7 @@ async def release(session: AsyncSession, operation: Operation) -> bool:
         Whether the caller's leased operation was released.
 
     """
-    # Release only work still owned by this worker.
-    now = datetime.now(UTC)
-    result = cast(
-        "CursorResult[tuple[object, ...]]",
-        await session.execute(_leased_operation_update(operation, now).values(lease_expires_at=None)),
-    )
-    return result.rowcount == 1
+    return await _release_lease(session, operation, datetime.now(UTC))
 
 
 async def has_pending_allocation(session: AsyncSession, organization_id: UUID) -> bool:
@@ -277,21 +270,10 @@ async def fail(session: AsyncSession, operation: Operation, reason: str) -> bool
         Whether the failure transition was accepted under the caller's lease.
 
     """
-    # Mark only an unfinished Operation that remains leased terminal.
-    now = datetime.now(UTC)
-    result = cast(
-        "CursorResult[tuple[object, ...]]",
-        await session.execute(
-            _leased_operation_update(operation, now).values(
-                failed=(reason.strip() or "Operation failed")[:500],
-                finished_at=now,
-                lease_expires_at=None,
-            ),
-        ),
-    )
-
     # Publish failure only when this worker completed the pending operation.
-    if result.rowcount != 1:
+    now = datetime.now(UTC)
+    failure = (reason.strip() or "Operation failed")[:500]
+    if not await _release_lease(session, operation, now, finished_at=now, failed=failure):
         return False
 
     # Expose failed creation on its target without changing deletion lifecycle state.

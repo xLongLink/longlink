@@ -14,6 +14,16 @@ MAX_SOLUTION_CPU_MILLICORES = 500
 MAX_STRIPE_AMOUNT = 99_999_999
 
 
+def solution_limit(*, has_payment_method: bool) -> int:
+    """Determine the Organization's Solution allowance.
+
+    Returns:
+        The paid or free Solution limit.
+
+    """
+    return MAX_SOLUTIONS if has_payment_method else FREE_MAX_SOLUTIONS
+
+
 def solution_cpu_millicores(compute_cpu_millicores: int) -> int:
     """Cap a Solution's CPU limit at the Organization's available compute.
 

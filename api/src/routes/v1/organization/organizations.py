@@ -5,7 +5,6 @@ from fastapi import APIRouter, HTTPException
 from src.utils import mail, roles
 from src.operations import usage
 from collections.abc import Sequence
-from src.environments import env
 from src.models.roles import OrganizationRoles
 from src.models.resources import OrganizationSolutionSummary
 from src.database.services import invitations, organizations
@@ -61,24 +60,23 @@ async def get_organization_solutions(session: auth.Session, membership: auth.Org
     return await organizations.solutions(session, membership.organization_id)
 
 
-@router.get("/usage", response_model=OrganizationUsage)
-async def get_organization_usage(session: auth.Session, membership: auth.OrganizationMember) -> dict[str, int | bool | str | None]:
+@router.get("/usage")
+async def get_organization_usage(session: auth.Session, membership: auth.OrganizationMember) -> OrganizationUsage:
     """Show current Solutions, capacity, and the same monthly rates used for invoicing.
 
     Returns:
         The usage and billing snapshot including whether Stripe is enabled.
 
     """
-    usage = await organizations.usage(session, membership.organization_id)
-    return {**usage, "stripe_enabled": env.stripe_enabled}
+    return await organizations.usage(session, membership.organization_id)
 
 
-@router.patch("/usage", response_model=OrganizationUsage)
+@router.patch("/usage")
 async def update_organization_usage(
     session: auth.Session,
     payload: OrganizationUsageUpdate,
     membership: auth.OrganizationOwner,
-) -> dict[str, int | bool | str | None]:
+) -> OrganizationUsage:
     """Change purchased capacity and reconcile the Organization's resource limits.
 
     Returns:
@@ -88,8 +86,7 @@ async def update_organization_usage(
     # Revalidate ownership under the Organization lock before changing billable capacity.
     await organizations.update_usage(session, membership.organization_id, membership.user_id, payload)
     await session.commit()
-    usage = await organizations.usage(session, membership.organization_id)
-    return {**usage, "stripe_enabled": env.stripe_enabled}
+    return await organizations.usage(session, membership.organization_id)
 
 
 @router.get("/storage", response_model=OrganizationByteUsage)

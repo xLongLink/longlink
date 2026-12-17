@@ -99,9 +99,15 @@ async def authmember(organization_id: UUID, user: CurrentUser, session: Session)
     Returns:
         The user's active Organization membership.
 
+    Raises:
+        HTTPException: With status 403 if the user lacks active Organization access.
+
     """
     # Resolve Organization access once for the request's membership dependencies.
-    return await organizations.require_membership(session, user.id, organization_id)
+    membership = await organizations.membership(session, user.id, organization_id)
+    if membership is None:
+        raise HTTPException(status_code=403, detail="Access required")
+    return membership
 
 
 OrganizationMember = Annotated[UserOrganization, Depends(authmember)]

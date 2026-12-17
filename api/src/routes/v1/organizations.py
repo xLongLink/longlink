@@ -1,6 +1,6 @@
 from src import auth
 from uuid import UUID
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from src.operations import hibernation
 from src.models.users import UserOrganizationMembership
 from src.models.resources import OrganizationIdentity
@@ -19,9 +19,14 @@ async def get_organization(session: auth.Session, user: auth.CurrentUser, organi
     Returns:
         The authorized membership and its response-ready Organization.
 
+    Raises:
+        HTTPException: With status 404 if no active membership matches the Organization.
+
     """
     # Resolve the route UUID within the authenticated user's active memberships.
-    membership = await organizations.membership_by_id(session, user.id, organization_id)
+    membership = await organizations.membership(session, user.id, organization_id)
+    if membership is None:
+        raise HTTPException(status_code=404, detail="Organization not found")
     await session.commit()
 
     # Release membership locks before waking the authorized Organization.
