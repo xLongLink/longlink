@@ -22,7 +22,7 @@ export function renderStatic(
         const markup = renderToStaticMarkup(
             <MemoryRouter initialEntries={[path]}>
                 <AppearanceProvider preference={{ theme: 'dark' }}>
-                    <div data-theme-scope="stone" data-theme="dark">
+                    <div data-theme="dark">
                         <QueryClientProvider client={client}>
                             <ConfirmationProvider>{children}</ConfirmationProvider>
                         </QueryClientProvider>
@@ -58,7 +58,7 @@ export async function withMounted(
             root.render(
                 <MemoryRouter initialEntries={[path]}>
                     <AppearanceProvider preference={{ theme: 'dark' }}>
-                        <div data-theme-scope="stone" data-theme="dark">
+                        <div data-theme="dark">
                             <QueryClientProvider client={client}>
                                 <ConfirmationProvider>{children}</ConfirmationProvider>
                             </QueryClientProvider>

@@ -74,7 +74,6 @@ function BrandAsset({ asset, mode }: { asset: 'logo' | 'wordmark'; mode: 'light'
             <div
                 ref={preview}
                 className={`brand-assets-preview flex w-full items-center justify-center bg-card ${logo ? '' : 'p-8'}`}
-                data-theme-scope="stone"
                 data-theme={mode}
             >
                 {logo ? (

@@ -35,36 +35,6 @@ function moveNavigationFocus(event: KeyboardEvent<HTMLElement>) {
     controls[next]?.focus();
 }
 
-/** Renders route navigation rather than tabs with nonexistent tab panels. */
-export function PublicationSectionLinks({
-    groups,
-    activePath,
-    label = 'Documentation sections'
-}: {
-    groups: readonly { path: string; label: string }[];
-    activePath: string;
-    label?: string;
-}) {
-    return (
-        <nav
-            aria-label={label}
-            className="flex min-w-0 max-w-full gap-0.5 overflow-x-auto"
-            onKeyDown={moveNavigationFocus}
-        >
-            {groups.map((group) => (
-                <Link
-                    key={group.path}
-                    className="relative flex min-h-8 flex-none items-center rounded-lg px-3 text-sm leading-(--text-sm--line-height) font-normal whitespace-nowrap text-muted-foreground no-underline hover:bg-muted aria-[current]:font-semibold aria-[current]:text-foreground aria-[current]:after:absolute aria-[current]:after:inset-x-3 aria-[current]:after:bottom-0 aria-[current]:after:h-0.5 aria-[current]:after:rounded-full aria-[current]:after:bg-primary aria-[current]:after:content-[''] focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:-outline-offset-2"
-                    to={`${group.path}/`}
-                    aria-current={activePath === group.path ? 'page' : undefined}
-                >
-                    {group.label}
-                </Link>
-            ))}
-        </nav>
-    );
-}
-
 /** Shares the publication sidebar's density and keyboard navigation across legal and docs. */
 export function PublicationNavigation({
     label,

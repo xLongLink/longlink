@@ -373,8 +373,6 @@ export function initialize(data: unknown, port: MessagePort): void {
 
     /** Updates document appearance without reconciling or remounting the authored View. */
     function renderAppearance(appearance: Appearance) {
-        document.documentElement.dataset.themeScope = 'stone';
-
         // An absent override lets color-scheme and dark utilities follow the live system preference.
         if (appearance.theme === 'system') delete document.documentElement.dataset.theme;
         else document.documentElement.dataset.theme = appearance.theme;

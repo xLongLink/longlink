@@ -55,7 +55,6 @@ export function Layout({ children }: { children: ReactNode }) {
                     ? '[scrollbar-gutter:auto]'
                     : undefined
             }
-            data-theme-scope="stone"
             data-theme={marketingPath.test(pathname) ? 'dark' : undefined}
             suppressHydrationWarning
         >

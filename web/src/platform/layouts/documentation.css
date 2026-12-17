@@ -1,0 +1,21 @@
+@import '@xlonglink/core/docs/styles.css';
+
+@layer utilities {
+    .documentation {
+        --header-height: 56px;
+    }
+
+    .documentation article [data-slot='code-block'][data-variant='default'] {
+        border-color: transparent;
+        background-color: var(--muted);
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            pointer-events: none;
+            background: var(--frame);
+            mask: var(--longlink-sketch-border) center / 100% 100% no-repeat;
+        }
+    }
+}

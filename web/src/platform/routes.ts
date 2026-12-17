@@ -1,5 +1,5 @@
 import type { RouteConfig } from '@react-router/dev/routes';
-import { brandingPages, documentationPages, legalPages } from './publications';
+import { brandingPages, documentationPages, legalPages, componentDocumentation } from './publications';
 
 export default [
     {
@@ -14,7 +14,8 @@ export default [
     {
         file: './layouts/explore.tsx',
         children: [
-            { path: 'explore', file: './routes/explore-solutions.tsx', id: 'explore' },
+            { path: 'explore', file: './routes/explore.tsx', id: 'explore' },
+            { path: 'solutions', file: './routes/explore-solutions.tsx', id: 'solutions' },
             { path: 'explore/catalog', file: './routes/explore.tsx', id: 'explore-catalog' },
             { path: 'explore/companies', file: './routes/explore-companies.tsx', id: 'explore-companies' }
         ]
@@ -24,10 +25,15 @@ export default [
     {
         file: './layouts/documentation.tsx',
         children: [
-            ...documentationPages.map(({ path, file, index }) => ({
-                path: path.slice(1),
-                file,
-                ...(index ? { index } : {})
+            ...documentationPages.map(({ url, components }) => ({
+                path: url.slice(1),
+                id: url.slice(1),
+                file: components.length ? './routes/docs/sdk/views.tsx' : './routes/docs/index.tsx'
+            })),
+            ...componentDocumentation.map(({ slug }) => ({
+                path: `docs/sdk/views/${slug}`,
+                id: `view-${slug}`,
+                file: './routes/docs/redirect.tsx'
             })),
             { path: 'docs/*', file: '../components/layouts/not-found.tsx', id: 'docs-not-found' }
         ]

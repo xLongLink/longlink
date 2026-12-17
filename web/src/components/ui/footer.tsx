@@ -55,6 +55,8 @@ export function Footer({ maxWidth = 1000 }: { maxWidth?: number | string }) {
                     >
                         <RouterLink to="/docs/">Documentation</RouterLink>
                         <RouterLink to="/explore/">Explore</RouterLink>
+                        <RouterLink to="/solutions/">Solutions</RouterLink>
+                        <RouterLink to="/explore/companies/">Companies</RouterLink>
                         <RouterLink to="/pricing/">Pricing</RouterLink>
                         <RouterLink to="/login/">Sign In</RouterLink>
                     </nav>

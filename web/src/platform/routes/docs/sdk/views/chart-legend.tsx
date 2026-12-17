@@ -2,15 +2,8 @@ import ViewLayout from './view-layout';
 import { ChartLegend } from '@/components/longlink';
 
 /** Shows standalone legends for series and segment charts without chart context. */
-export function ChartLegendExample({ isCompact = false }: { isCompact?: boolean }) {
-    return isCompact ? (
-        <ChartLegend
-            series={[
-                { key: 'requests', label: 'Requests' },
-                { key: 'responses', label: 'Responses' }
-            ]}
-        />
-    ) : (
+function ChartLegendExample() {
+    return (
         <ChartLegend
             data={[
                 { status: 'Queued', count: 18 },

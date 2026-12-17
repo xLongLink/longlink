@@ -32,26 +32,17 @@ const clusterLocations: MapMarker[] = locations.flatMap((location) =>
     }))
 );
 
-/** Shares real map examples between component pages and compact catalog previews. */
-export function MapExample({
-    name,
-    height = 320,
-    isCompact = false
-}: {
-    name: MapName;
-    height?: number;
-    isCompact?: boolean;
-}) {
+export function MapExample({ name }: { name: MapName }) {
     const options = {
         center: [8.23, 46.8],
-        zoom: isCompact ? 4.8 : 5.8,
-        controls: !isCompact,
-        interactive: !isCompact,
+        zoom: 5.8,
+        controls: true,
+        interactive: true,
         'aria-label': name.replace(/([a-z])([A-Z])/g, '$1 $2')
     } satisfies Parameters<typeof StreetMap>[0];
 
     return (
-        <Box width="100%" height={height}>
+        <Box width="100%" height={320}>
             {name === 'StreetMap' && <StreetMap {...options} />}
             {name === 'MarkerMap' && <MarkerMap {...options} data={locations} />}
             {name === 'RouteMap' && <RouteMap {...options} data={routes} />}
