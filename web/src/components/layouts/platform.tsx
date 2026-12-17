@@ -1,5 +1,6 @@
 import Content from '@/components/layouts/content';
 import { SkipLink } from '@/components/ui/skip-link';
+import { Logo, Wordmark } from '@xlonglink/core/react';
 import { Separator } from '@/components/shadcn/separator';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { TooltipProvider } from '@/components/shadcn/tooltip';
@@ -109,20 +110,11 @@ function PlatformLayout({
                                     size="lg"
                                     render={<RouterLink to={homeHref} aria-label="LongLink home" />}
                                 >
-                                    {(['light', 'dark'] as const).map((mode) => (
-                                        <img
-                                            key={mode}
-                                            alt="LongLink"
-                                            className={`${isCollapsed ? 'size-8 object-contain' : 'h-auto w-full'} ${mode === 'light' ? 'block dark:hidden' : 'hidden dark:block'}`}
-                                            height={isCollapsed ? 32 : 291}
-                                            src={
-                                                isCollapsed
-                                                    ? `/longlink-logo-${mode}.png`
-                                                    : `/images/longlink-wordmark-${mode}.png`
-                                            }
-                                            width={isCollapsed ? 32 : 1939}
-                                        />
-                                    ))}
+                                    {isCollapsed ? (
+                                        <Logo aria-hidden className="size-8! fill-[#111] dark:fill-white" />
+                                    ) : (
+                                        <Wordmark aria-hidden className="h-auto! w-full! fill-black dark:fill-white" />
+                                    )}
                                 </SidebarMenuButton>
                             )}
                         </SidebarMenuItem>
