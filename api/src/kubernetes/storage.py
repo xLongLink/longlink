@@ -132,10 +132,9 @@ class Storage:
         if quota_bytes <= 0:
             msg = "File storage capacity must be positive"
             raise ValueError(msg)
-        await self._storage.create_bucket(name)
 
         # Existing objects must fit the new file share before admitting a smaller quota.
-        if await self._storage.usage(name) > quota_bytes:
+        if await self._storage.prepare_bucket(name) > quota_bytes:
             msg = "File storage capacity cannot shrink below current object usage"
             raise ValueError(msg)
 

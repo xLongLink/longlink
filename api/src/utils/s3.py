@@ -76,18 +76,17 @@ class S3:
             The sum of current object sizes in bytes.
 
         """
-        # Sum current objects across every listing page.
-        total = 0
         async with self.client() as client:
-            async for page in client.get_paginator("list_objects_v2").paginate(Bucket=bucket):
-                total += sum(item.get("Size", 0) for item in page.get("Contents", []))
-        return total
+            return await _usage(client, bucket)
 
-    async def create_bucket(self, bucket: str) -> None:
-        """Create a deterministic Organization bucket and block public access.
+    async def prepare_bucket(self, bucket: str) -> int:
+        """Create or reconcile a private Organization bucket before quota admission.
+
+        Returns:
+            Current object usage in bytes.
 
         Raises:
-            ClientError: If bucket creation fails for a reason other than an already owned bucket.
+            ClientError: If creation, protection, or usage measurement fails.
 
         """
         # A reconciler retry owns the same bucket name and must not treat that as a failure.
@@ -110,6 +109,7 @@ class S3:
                     "RestrictPublicBuckets": True,
                 },
             )
+            return await _usage(client, bucket)
 
     async def delete_prefix(self, bucket: str, prefix: str) -> None:
         """Remove uploads and all object versions after runtime credentials are revoked.
@@ -145,6 +145,19 @@ class S3:
             except ClientError as exc:
                 if exc.response.get("Error", {}).get("Code") != "NoSuchBucket":
                     raise
+
+
+async def _usage(client: "S3Client", bucket: str) -> int:
+    """Measure current objects across every listing page.
+
+    Returns:
+        Total object size in bytes.
+
+    """
+    total = 0
+    async for page in client.get_paginator("list_objects_v2").paginate(Bucket=bucket):
+        total += sum(item.get("Size", 0) for item in page.get("Contents", []))
+    return total
 
 
 async def _delete_prefix(client: "S3Client", bucket: str, prefix: str) -> None:

@@ -20,8 +20,6 @@ from src.database.models.organizations import Organization
         ("Running", False, False, False),
         ("Pending", False, False, False),
         ("Running", True, False, False),
-        ("Succeeded", False, True, False),
-        ("Failed", False, False, True),
         (None, False, True, False),
         (None, False, False, True),
     ],
@@ -74,8 +72,9 @@ async def test_idle_requires_no_live_compute_or_postgres_clients(
 
     # Assert
     assert api.get.await_args.kwargs["namespace"] == f"longlink-compute-{organization.id.hex}"
+    assert api.get.await_args.kwargs["field_selector"] == "status.phase!=Succeeded,status.phase!=Failed"
     assert result is expected
-    assert opened is (phase in {None, "Succeeded", "Failed"})
+    assert opened is (phase is None)
     if not opened:
         sql.execute.assert_not_awaited()
 

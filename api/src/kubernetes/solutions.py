@@ -23,8 +23,8 @@ WATCH_SECONDS = 30
 async def _wait_for_migration_pods(api: DynamicClient, namespace: str, job_name: str) -> None:
     """Recheck all migration Pods after termination or a dropped watch."""
     core = client.CoreV1Api(api.client)
-    while pod := next(await pods.active(api, namespace, f"job-name={job_name}"), None):
-        metadata = pod["metadata"]
+    while active := await pods.active(api, namespace, f"job-name={job_name}"):
+        metadata = active[0]["metadata"]
         try:
             async with asyncio.timeout(WATCH_SECONDS), watch.Watch() as events:
                 async for event in events.stream(
@@ -243,7 +243,7 @@ async def delete(api: DynamicClient, organization_id: UUID, solution_id: UUID) -
                     await api.delete(resource, name=metadata["name"], namespace=compute_namespace, serializer=resources.raw)
 
         # Provider cleanup must not race a remaining Pod that can still use runtime credentials.
-        if not remaining and next(await pods.active(api, compute_namespace, selector), None) is None:
+        if not remaining and not await pods.active(api, compute_namespace, selector):
             return
         await asyncio.sleep(5)
 

@@ -53,7 +53,7 @@ async def s3(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[tuple[S3, AioStub
 
 
 @pytest.mark.parametrize("creation_error_code", [None, "BucketAlreadyOwnedByYou"], ids=["new-bucket", "owned-bucket"])
-async def test_create_bucket_protects_new_and_existing_buckets(s3: tuple[S3, AioStubber], creation_error_code: str | None) -> None:
+async def test_prepare_bucket_protects_new_and_existing_buckets(s3: tuple[S3, AioStubber], creation_error_code: str | None) -> None:
     """Protect new and existing buckets with the same public-access configuration."""
     # Arrange
     storage, stubber = s3
@@ -76,8 +76,14 @@ async def test_create_bucket_protects_new_and_existing_buckets(s3: tuple[S3, Aio
         },
     )
 
+    contents = [{"Size": 42}] if creation_error_code else []
+    stubber.add_response("list_objects_v2", {"Contents": contents}, {"Bucket": "org-bucket"})
+
     # Act
-    await storage.create_bucket("org-bucket")
+    usage = await storage.prepare_bucket("org-bucket")
+
+    # Assert
+    assert usage == (42 if creation_error_code else 0)
 
 
 async def test_create_bucket_propagates_public_access_block_errors(s3: tuple[S3, AioStubber]) -> None:
@@ -101,7 +107,7 @@ async def test_create_bucket_propagates_public_access_block_errors(s3: tuple[S3,
 
     # Act
     with pytest.raises(ClientError) as error:
-        await storage.create_bucket("org-bucket")
+        await storage.prepare_bucket("org-bucket")
 
     # Assert
     assert error.value.operation_name == "PutPublicAccessBlock"
@@ -116,7 +122,7 @@ async def test_create_bucket_propagates_unexpected_creation_errors(s3: tuple[S3,
 
     # Act
     with pytest.raises(ClientError) as error:
-        await storage.create_bucket("org-bucket")
+        await storage.prepare_bucket("org-bucket")
 
     # Assert
     assert error.value.response.get("Error", {}).get("Code") == "AccessDenied"

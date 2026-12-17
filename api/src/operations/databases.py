@@ -272,47 +272,37 @@ async def prepare(lease: Lease, organization: Organization, cluster: DynamicClie
         await lease.check()
         await database_resources.wait_ready(cluster, organization.id)
         return
-    organization_id = organization.id
 
     # Keep provisioning failure separate from later capacity or storage failures.
     try:
-        async with _provision(lease, organization, cluster, database_storage_class), session_scope() as session:
-            current = await lease.lock_active(session)
-            current.database_state = DatabaseState.available
-            await session.commit()
+        await _provision(lease, organization, cluster, database_storage_class)
 
     # Interrupted provisioning is retried without changing a replacement worker's state.
     except BaseException:
         async with session_scope() as session:
-            current = await organizations.lock_row(session, organization_id)
+            current = await organizations.lock_row(session, organization.id)
             if current is not None and await lease.owned(session):
                 current.database_state = DatabaseState.failed
             await session.commit()
         raise
 
 
-@contextlib.asynccontextmanager
-async def _provision(
-    lease: Lease,
-    organization: Organization,
-    cluster: DynamicClient,
-    database_storage_class: str,
-) -> AsyncGenerator[None]:
-    """Provision and probe tenant SQL while retaining its connection through readiness publication.
-
-    Yields:
-        Control to the lease-fenced readiness publication after a successful SQL probe.
-
-    """
+async def _provision(lease: Lease, organization: Organization, cluster: DynamicClient, database_storage_class: str) -> None:
+    """Provision tenant SQL and publish readiness while the database tunnel is open."""
     await lease.check()
-    if organization.status != Status.running:
+    initialize = organization.status != Status.running
+    if initialize:
         await database_resources.apply(cluster, organization, database_storage_class)
     await database_resources.wait_ready(cluster, organization.id)
     async with database_resources.connection(organization, cluster) as database:
-        if organization.status != Status.running:
+        if initialize:
             await lease.check()
             await database.prepare_organization_database(organization.id)
         await lease.check()
         async with asyncio.timeout(10), database.connection(organization.id.hex) as sql:
             await sql.execute(text("SELECT 1"))
-        yield
+
+        async with session_scope() as session:
+            current = await lease.lock_active(session)
+            current.database_state = DatabaseState.available
+            await session.commit()
