@@ -2369,7 +2369,7 @@
     "/api/v1/organizations/{organization_id}": {
       "get": {
         "summary": "Get Organization",
-        "description": "Return the current user's membership for one Organization UUID.\n\nReturns:\n    The authorized membership and its response-ready Organization.",
+        "description": "Return the current user's membership for one Organization UUID.\n\nReturns:\n    The authorized membership and its response-ready Organization.\n\nRaises:\n    HTTPException: With status 404 if no active membership matches the Organization.",
         "operationId": "get_organization_api_v1_organizations__organization_id__get",
         "parameters": [
           {
