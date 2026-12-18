@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { Input } from '@xlonglink/core/ui/input';
 import { Button } from '@xlonglink/core/ui/button';
 import type { ClientLoaderFunctionArgs } from 'react-router';
+import { Hatch, Sketch, Stroke } from '@xlonglink/core/react';
 import { Avatar } from '@xlonglink/core/views/display/avatar';
 import { Pagination } from '@xlonglink/core/views/action/pagination';
 import { zCompanyPage } from '@/lib/generated/platform-api-v1/zod.gen';
@@ -59,15 +60,15 @@ export default function ExploreCompanies() {
 
     return (
         <section
-            className="mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-8 p-6"
+            className="mx-auto grid w-full min-w-0 max-w-5xl grid-cols-1 items-center gap-5 px-4 py-6 sm:grid-cols-2 sm:px-6 sm:py-10"
             aria-label="Companies"
             aria-busy={navigation.state !== 'idle'}
         >
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Companies</h1>
+            <h1 className="text-3xl font-semibold tracking-tight">Companies</h1>
             <Form
                 method="get"
                 role="search"
-                className="flex gap-3"
+                className="flex gap-2"
                 onSubmit={() => {
                     clearTimeout(searchTimer.current);
                     submittedQuery.current = searchInput.current?.value.trim() ?? '';
@@ -100,14 +101,14 @@ export default function ExploreCompanies() {
                 />
                 <Button type="submit">Search</Button>
             </Form>
-            <div>
+            <div className="col-span-full">
                 {data.items.length ? (
                     <table className="w-full table-fixed border-y border-border text-left text-sm">
                         <tbody className="divide-y divide-border">
                             {data.items.map((company) => (
-                                <tr key={company.id} className="hover:bg-muted/50">
-                                    <td className="px-2 py-2">
-                                        <div className="flex min-w-0 items-center gap-2">
+                                <tr key={company.id} className="hover:bg-muted/50 focus-within:bg-muted/50">
+                                    <td className="px-3 py-3">
+                                        <div className="flex min-w-0 items-center gap-3">
                                             <Avatar
                                                 src={company.logo}
                                                 name={company.name}
@@ -119,12 +120,12 @@ export default function ExploreCompanies() {
                                             <div className="min-w-0">
                                                 <Link
                                                     to={`/ch/${encodeURIComponent(company.slug)}`}
-                                                    className="block truncate hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                                    className="block truncate font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                                                 >
                                                     {company.name}
                                                 </Link>
                                                 {(company.canton || company.sector || company.website) && (
-                                                    <div className="mt-0.5 flex min-w-0 items-center gap-1 text-muted-foreground">
+                                                    <div className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
                                                         {company.canton && <span>{company.canton}</span>}
                                                         {company.canton && company.sector && <span aria-hidden>·</span>}
                                                         {company.sector && (
@@ -153,16 +154,30 @@ export default function ExploreCompanies() {
                         </tbody>
                     </table>
                 ) : (
-                    <p className="py-6">No companies found.</p>
+                    <div className="flex flex-col items-center gap-4 border-t py-16">
+                        <Sketch aria-hidden="true" viewBox="0 0 180 120" className="w-40">
+                            <Hatch d="M26 96V47L49 37V96Z M78 96V22L96 32V96Z" />
+                            <Stroke d="M15 96H106M49 96V22H78M57 36H68M57 49H68M57 62H68M57 75H68M96 51H118V65" />
+                            <Stroke d="M142 72A21 21 0 1 1 100 72A21 21 0 1 1 142 72M109 70Q111 60 121 59" />
+                            <Stroke color="amber" d="M136 88L155 107L160 102L141 83" />
+                        </Sketch>
+                        <p role="status" className="text-sm text-muted-foreground">
+                            No companies found.
+                        </p>
+                    </div>
                 )}
             </div>
             {data.total > data.page_size && (
-                <Pagination
-                    page={data.page}
-                    pageSize={data.page_size}
-                    totalItems={data.total}
-                    onPageChange={(page) => setSearchParams({ ...(data.q ? { q: data.q } : {}), page: String(page) })}
-                />
+                <div className="col-span-full">
+                    <Pagination
+                        page={data.page}
+                        pageSize={data.page_size}
+                        totalItems={data.total}
+                        onPageChange={(page) =>
+                            setSearchParams({ ...(data.q ? { q: data.q } : {}), page: String(page) })
+                        }
+                    />
+                </div>
             )}
         </section>
     );

@@ -14,9 +14,16 @@ export function AuthLayout({
     return (
         <div className="grid min-h-(--surface-content-height) w-full place-items-center">
             <div className="w-full max-w-96 min-w-0 wrap-anywhere">
-                <Stack gap={description ? 4 : 2} paddingInline={4} paddingBlock={8}>
-                    <Stack gap={1}>
-                        <Heading level={1} size={description ? 1 : 3} align="center">
+                <Stack gap={5} paddingInline={4} paddingBlock={8}>
+                    <Stack gap={2}>
+                        <img
+                            src="/images/lock.png"
+                            alt=""
+                            width={1327}
+                            height={1186}
+                            className="mx-auto mb-2 w-20 invert dark:invert-0"
+                        />
+                        <Heading level={1} size={3} align="center">
                             {title}
                         </Heading>
                         {description && (

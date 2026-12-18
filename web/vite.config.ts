@@ -122,7 +122,10 @@ export default defineConfig(({ mode }) => {
 
         resolve: { tsconfigPaths: true },
         // Core's map and PDF workers need Vite's ?raw transform.
-        optimizeDeps: { exclude: ['@xlonglink/core'] },
+        optimizeDeps: {
+            exclude: ['@xlonglink/core'],
+            include: ['use-sync-external-store/shim', 'use-sync-external-store/shim/with-selector']
+        },
         ssr: { noExternal: ['@xlonglink/core'] },
 
         server: {

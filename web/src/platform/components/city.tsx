@@ -1,6 +1,7 @@
 import rough from 'roughjs';
 import { useEffect, useRef } from 'react';
 import type { Drawable } from 'roughjs/bin/core';
+import { ChalkFilter } from '@xlonglink/core/react';
 
 const blocks = [
     [-1, -3, 'offices'],
@@ -243,16 +244,7 @@ export function City() {
         <>
             <svg aria-hidden="true" className="absolute size-0">
                 <defs>
-                    <filter id="city-pencil">
-                        <feTurbulence baseFrequency=".11" numOctaves="2" result="noise" />
-                        <feDisplacementMap
-                            in="SourceGraphic"
-                            in2="noise"
-                            scale="3.6"
-                            xChannelSelector="R"
-                            yChannelSelector="G"
-                        />
-                    </filter>
+                    <ChalkFilter id="city-pencil" type="turbulence" baseFrequency={0.11} numOctaves={2} scale={3.6} />
                 </defs>
             </svg>
             <canvas

@@ -75,10 +75,12 @@ export function Listing<Row extends { id: string }>({
     });
 
     return (
-        <Stack gap={2}>
+        <Stack gap={4}>
             <title>{`${title} | LongLink`}</title>
             <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
-                <Heading level={1}>{title}</Heading>
+                <Heading level={1} size={2}>
+                    {title}
+                </Heading>
                 {action}
             </Stack>
             <DataGrid
