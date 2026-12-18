@@ -1,3 +1,5 @@
+import { ChalkFilter } from '@xlonglink/core/react';
+
 const technologies = [
     {
         name: 'Python',
@@ -89,16 +91,7 @@ export function TechnologySketches() {
                         <rect width="7" height="60" fill="#96191b" />
                         <path d="M1 0Q0 32 2 60M5 0L4 41 5 60" stroke="#ff4141" strokeWidth="2.4" />
                     </pattern>
-                    <filter id="icon-pencil">
-                        <feTurbulence baseFrequency=".09" numOctaves="2" result="grain" />
-                        <feDisplacementMap
-                            in="SourceGraphic"
-                            in2="grain"
-                            scale="2.4"
-                            xChannelSelector="R"
-                            yChannelSelector="G"
-                        />
-                    </filter>
+                    <ChalkFilter id="icon-pencil" type="turbulence" baseFrequency={0.09} numOctaves={2} scale={2.4} />
                 </defs>
                 <g filter="url(#icon-pencil)" strokeLinecap="round" strokeLinejoin="round">
                     <path

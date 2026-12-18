@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ChalkFilter, GraphitePattern } from '@xlonglink/core/react';
 
 type SketchCard = { title: string; description: ReactNode; drawing: ReactNode; accent: string; labels?: string[] };
 
@@ -7,31 +8,8 @@ export function SketchCards({ cards }: { cards: SketchCard[] }) {
         <>
             <svg aria-hidden="true" className="absolute size-0">
                 <defs>
-                    <pattern
-                        id="graphite"
-                        width="12"
-                        height="64"
-                        patternUnits="userSpaceOnUse"
-                        patternTransform="rotate(36)"
-                    >
-                        <rect width="12" height="64" fill="#202021" />
-                        <path
-                            d="M1 0Q3 26 1 64M6 0L5 41 6 64M10 12V54"
-                            stroke="#f5efdd"
-                            strokeOpacity=".4"
-                            strokeWidth="1.5"
-                        />
-                    </pattern>
-                    <filter id="chalk">
-                        <feTurbulence baseFrequency=".12" numOctaves="3" result="grain" />
-                        <feDisplacementMap
-                            in="SourceGraphic"
-                            in2="grain"
-                            scale="3.5"
-                            xChannelSelector="R"
-                            yChannelSelector="G"
-                        />
-                    </filter>
+                    <GraphitePattern id="graphite" />
+                    <ChalkFilter id="chalk" type="turbulence" baseFrequency={0.12} scale={3.5} />
                 </defs>
             </svg>
             <div className="mx-auto grid w-full max-w-xl auto-rows-fr gap-5 lg:max-w-none lg:grid-cols-6">

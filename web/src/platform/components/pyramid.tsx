@@ -1,3 +1,5 @@
+import { ChalkFilter, HatchPattern } from '@xlonglink/core/react';
+
 const layers = [
     { name: 'General purpose', top: 141, bottom: 196, y: 312, label: -158 },
     { name: 'Your industry', top: 92, bottom: 141, y: 218, label: 146 },
@@ -21,30 +23,8 @@ export function Pyramid() {
                     <stop stopColor="#ffaf20" stopOpacity=".25" />
                     <stop offset="1" stopColor="#ffaf20" stopOpacity="0" />
                 </radialGradient>
-                <pattern
-                    id="pyramid-hatch"
-                    width="10"
-                    height="84"
-                    patternUnits="userSpaceOnUse"
-                    patternTransform="rotate(35)"
-                >
-                    <path
-                        d="M2 0Q0 44 2 84M6 0L7 28 6 84M9 15L9 65"
-                        stroke="#f5efdd"
-                        strokeWidth="1.35"
-                        opacity=".32"
-                    />
-                </pattern>
-                <filter id="pyramid-pencil">
-                    <feTurbulence baseFrequency=".09" numOctaves="3" result="grain" />
-                    <feDisplacementMap
-                        in="SourceGraphic"
-                        in2="grain"
-                        scale="5"
-                        xChannelSelector="R"
-                        yChannelSelector="G"
-                    />
-                </filter>
+                <HatchPattern id="pyramid-hatch" />
+                <ChalkFilter id="pyramid-pencil" type="turbulence" baseFrequency={0.09} scale={5} />
             </defs>
             <circle cx="220" cy="77" r="116" fill="url(#pyramid-glow)" />
             {layers.map(({ name, top, bottom, y, label }, index) => {

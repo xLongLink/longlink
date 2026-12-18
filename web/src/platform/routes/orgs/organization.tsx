@@ -35,7 +35,7 @@ export default function Organization() {
         <>
             <title>Organization Solutions | LongLink</title>
             <Stack
-                gap={9}
+                gap={6}
                 justify={onboarding ? 'center' : undefined}
                 className={onboarding ? 'min-h-(--page-content-height)' : undefined}
             >
@@ -57,8 +57,20 @@ export default function Organization() {
                     </Empty>
                 ) : onboarding ? (
                     <Empty
-                        icon="boxes"
-                        title={<h1>Your Solutions</h1>}
+                        title={
+                            <>
+                                <img
+                                    src="/images/solution.png"
+                                    alt=""
+                                    width={272}
+                                    height={279}
+                                    className="mx-auto mb-5 w-28 invert dark:invert-0"
+                                />
+                                <Heading level={1} size={4}>
+                                    Your Solutions
+                                </Heading>
+                            </>
+                        }
                         description={
                             canMaintain
                                 ? 'Create your first solution to get started.'
@@ -78,7 +90,10 @@ export default function Organization() {
                     </Empty>
                 ) : (
                     <div className="flex flex-col gap-6">
-                        <ul aria-label="Solutions" className="flex flex-wrap items-start gap-x-10.5 gap-y-7">
+                        <ul
+                            aria-label="Solutions"
+                            className="grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] justify-items-center gap-6"
+                        >
                             {visibleSolutions.map((solution) => (
                                 <li key={solution.id} className="w-24">
                                     <RouterLink

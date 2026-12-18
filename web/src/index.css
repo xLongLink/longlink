@@ -1,6 +1,29 @@
 @import './theme.css';
 
 @layer components {
+    .documentation .reader article {
+        & > h1,
+        & :is(h2, h3):not([data-docs-unstyled] *) {
+            @apply font-handwritten font-bold tracking-normal;
+        }
+
+        & > h1 {
+            @apply text-5xl sm:text-6xl;
+        }
+
+        & > h1::after {
+            @apply mt-3 h-1 w-24 -rotate-2 rounded-[50%] bg-(--longlink-platform);
+        }
+
+        & h2:not([data-docs-unstyled] *) {
+            @apply mt-12 text-3xl sm:text-4xl;
+        }
+
+        & h3:not([data-docs-unstyled] *) {
+            @apply mt-8 text-2xl sm:text-3xl;
+        }
+    }
+
     .shell-content {
         --shell-height: 100dvh;
         --surface-content-height: calc(var(--shell-height) - var(--platform-toolbar-height, 0px) - var(--spacing) * 4);

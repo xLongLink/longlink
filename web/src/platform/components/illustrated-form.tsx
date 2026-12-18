@@ -70,7 +70,7 @@ export function IllustratedForm<T extends FieldValues, U>({
                         </fieldset>
                     </Form>
                 </FormProvider>
-                <div className="flex h-full items-center justify-center bg-black/10 p-6 dark:bg-black/20">
+                <div className="hidden h-full items-center justify-center border-l bg-muted/30 p-8 sm:flex">
                     <img
                         {...image}
                         alt=""

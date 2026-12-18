@@ -58,7 +58,7 @@ export default function Company() {
             description={company.description || `Company and contact details for ${company.name}.`}
         >
             <link rel="canonical" href={new URL(`/ch/${encodeURIComponent(company.slug)}`, siteUrl).href} />
-            <main className="mx-auto flex w-full max-w-[1032px] flex-col gap-6 px-6 py-8 sm:py-12">
+            <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
                 <div className="flex items-center justify-between gap-4">
                     <Link
                         to="/explore/companies/"
@@ -85,7 +85,7 @@ export default function Company() {
                         name={company.name}
                         shape="rounded"
                         size="lg"
-                        className="size-18 bg-white data-[size=lg]:size-18 [&_img]:object-contain"
+                        className="bg-white data-[size=lg]:size-12 sm:data-[size=lg]:size-16 [&_img]:object-contain"
                         aria-hidden
                     />
                     <div className="min-w-0">
@@ -136,7 +136,7 @@ export default function Company() {
                         </TabsList>
                         <TabsContent value="description">
                             {company.description && (
-                                <p className="leading-6 whitespace-pre-line [overflow-wrap:anywhere]">
+                                <p className="text-sm leading-6 whitespace-pre-line [overflow-wrap:anywhere]">
                                     {company.description}
                                 </p>
                             )}
@@ -152,7 +152,7 @@ export default function Company() {
                                             key={`${location.kind}-${location.address}-${location.email}-${location.phone}`}
                                             className="hover:bg-muted/50"
                                         >
-                                            <td className="px-2 py-2">
+                                            <td className="px-3 py-3">
                                                 <div className="flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]">
                                                     <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                                                         <MapPin size={16} aria-hidden />
