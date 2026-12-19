@@ -1,0 +1,31 @@
+{
+    "name": "@xlonglink/sdk",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": "./src/index.ts",
+    "scripts": {
+        "predev": "test -f dist/web/views/runtime.json || bun run frontend",
+        "dev": "LONGLINK_ENV=development bun --watch template/main.ts",
+        "migrate": "LONGLINK_ENV=development bun template/main.ts migrate",
+        "generate": "drizzle-kit generate",
+        "typecheck": "tsc --noEmit",
+        "integration": "bun run frontend && TEST_POSTGRES=1 bun test tests",
+        "frontend": "bun scripts/frontend.ts",
+        "build": "bun build template/main.ts --compile --external 'drizzle-orm/pglite*' --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/solution",
+        "image": "bun scripts/image.ts"
+    },
+    "dependencies": {
+        "@sinclair/typebox": "^0.34.52",
+        "drizzle-orm": "^0.45.4",
+        "elysia": "^1.4.33",
+        "jose": "^6.3.1",
+        "postgres": "^4.3.0"
+    },
+    "devDependencies": {
+        "@electric-sql/pglite": "^0.6.3",
+        "@types/bun": "^1.5.0",
+        "drizzle-kit": "^0.31.11",
+        "typescript": "^7.1.2"
+    }
+}
