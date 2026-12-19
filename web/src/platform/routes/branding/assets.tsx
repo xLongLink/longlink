@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
+import { Snippet } from '@/components/ui/snippet';
 import { Logo, Wordmark } from '@xlonglink/core/react';
-import { CodeBlock } from '@xlonglink/core/ui/code-block';
 import { PublicArticle } from '@/components/layouts/article';
 
 const article = {
@@ -157,7 +157,7 @@ export default function Assets() {
                 >
                     Images
                 </h2>
-                <CodeBlock
+                <Snippet
                     code={`<style>
   Minimalist monochrome technical sketch matching the reference. Thin white pencil/chalk lines, slightly rough and grainy, with imperfect hand-drawn contours, sparse construction lines, and very light hatching. Simple geometric forms, strong silhouettes, lots of negative space. Fully transparent background. No color, text, gradients, shadows, photorealism, or dense detail.
 </style>`}

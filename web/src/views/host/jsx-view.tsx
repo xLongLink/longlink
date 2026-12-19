@@ -7,8 +7,8 @@ import { useLocation, useNavigate } from 'react-router';
 import { useScrollLock } from '@base-ui/utils/useScrollLock';
 import { PageError, PageLoading } from '@/components/ui/utils';
 import { AppearanceContext } from '@/lib/hooks/use-appearance';
+import { requestUrl, resolveScopedNavigationUrl } from '@xlonglink/core/runtime';
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { requestUrl, resolveScopedNavigationUrl } from '@xlonglink/core/views/lib/url';
 import { commandSchema, moduleMessageSchema, MENU_HASH_MAX_LENGTH } from '@/views/protocol';
 
 const BOOTSTRAP_TIMEOUT_MS = 10_000;

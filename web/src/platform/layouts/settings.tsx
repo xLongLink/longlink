@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Button } from '@xlonglink/core/ui/button';
-import { Stack } from '@xlonglink/core/layout/stack';
 
 export function SettingsLayout({ navigation, children }: { navigation: ReactNode; children: ReactNode }) {
     return (
@@ -9,9 +7,7 @@ export function SettingsLayout({ navigation, children }: { navigation: ReactNode
             <nav aria-label="Settings sections" className="flex min-w-0 flex-col gap-0.5 pe-4">
                 {navigation}
             </nav>
-            <Stack gap={3} className="min-w-0">
-                {children}
-            </Stack>
+            <div className="flex flex-col gap-3 min-w-0">{children}</div>
         </div>
     );
 }
@@ -20,15 +16,12 @@ export function SettingsLink({ id, active, children }: { id: string; active: str
     const location = useLocation();
 
     return (
-        <Button
-            nativeButton={false}
-            render={<Link to={`${location.pathname}${location.search}#${id}`} />}
-            variant={active === id ? 'secondary' : 'ghost'}
-            size="sm"
-            className="w-full justify-start"
+        <Link
+            to={`${location.pathname}${location.search}#${id}`}
+            className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-accent aria-current:bg-secondary"
             aria-current={active === id ? 'location' : undefined}
         >
             {children}
-        </Button>
+        </Link>
     );
 }

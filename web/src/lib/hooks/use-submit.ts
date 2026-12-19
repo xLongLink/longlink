@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { ApiErrorContext } from '@/lib/errors';
-import { ReportedError } from '@xlonglink/core/views/lib/reported';
-import { useSingleFlight } from '@xlonglink/core/views/lib/hooks/use-single-flight';
+import { ReportedError } from '@xlonglink/core/runtime';
+import { useSingleFlight } from '@/lib/hooks/use-single-flight';
 
 /** Protects a callback from duplicate activation until its work and error handling finish. */
 export function useSubmit<T>(

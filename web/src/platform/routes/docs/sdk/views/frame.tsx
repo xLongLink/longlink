@@ -15,7 +15,7 @@ import {
     Input,
     dataGridFeatures,
     type DataGridFeatures
-} from '@xlonglink/core/views';
+} from '@xlonglink/core';
 
 const files = [
     { name: 'purchase-order-871.pdf', type: 'PDF' },

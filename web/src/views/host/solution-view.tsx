@@ -2,13 +2,12 @@ import * as host from '@/views/host';
 import { useParams } from 'react-router';
 import { JsxView } from '@/views/host/jsx-view';
 import { useQuery } from '@tanstack/react-query';
+import { Button, Spinner } from '@xlonglink/core';
 import { useEffect, useEffectEvent } from 'react';
 import { sha256Hex } from '@/views/host/integrity';
 import type { ViewRuntime } from '@/views/manifest';
-import { Spinner } from '@xlonglink/core/ui/spinner';
+import { requestUrl } from '@xlonglink/core/runtime';
 import { viewSourceOptions } from '@/views/host/queries';
-import { requestUrl } from '@xlonglink/core/views/lib/url';
-import { Button } from '@xlonglink/core/views/action/button';
 import { PageError, PageLoading } from '@/components/ui/utils';
 
 /** Loads one routed View using its Solution's verified runtime. */
@@ -124,7 +123,7 @@ export function SolutionView({
 
     return (
         <div className="flex min-h-(--page-content-height) w-full min-w-0 items-center justify-center">
-            <Spinner className="motion-reduce:animate-none" />
+            <Spinner />
         </div>
     );
 }

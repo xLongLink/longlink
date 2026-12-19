@@ -4,7 +4,7 @@ import { useFilters } from './use-filters';
 import { useMetadata } from './use-metadata';
 import { useApi } from '@/lib/hooks/use-api';
 import { zPageSolutionResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Link, Text, Stack, Badge, Button, Dialog, Avatar, Timestamp, useConfirm } from '@xlonglink/core/views';
+import { Link, Text, Stack, Badge, Button, Dialog, Avatar, Timestamp, useConfirm } from '@xlonglink/core';
 
 export default function Solutions() {
     const confirm = useConfirm();

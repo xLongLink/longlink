@@ -1,7 +1,7 @@
+import { Button } from '@xlonglink/core/ui/button';
 import { Spinner } from '@xlonglink/core/ui/spinner';
 import { ErrorBoundary } from 'react-error-boundary';
 import { lazy, Suspense, type ReactNode } from 'react';
-import { Button } from '@xlonglink/core/views/action/button';
 import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 
 class FamilyLoadError extends Error {}
@@ -80,7 +80,7 @@ function Family({ children, name }: { children: ReactNode; name: 'chart' | 'map'
             <Suspense
                 fallback={
                     <div className="grid min-h-16 place-items-center" role="status">
-                        <Spinner aria-label={`Loading ${name}`} className="motion-reduce:animate-none" />
+                        <Spinner label={`Loading ${name}`} />
                     </div>
                 }
             >

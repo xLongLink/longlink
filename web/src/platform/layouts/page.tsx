@@ -1,9 +1,8 @@
-import { cn } from '@xlonglink/core/utils';
+import { cn } from '@/lib/classes';
 import { Footer } from '@/components/ui/footer';
 import { Navbar } from '@/components/ui/navbar';
 import { marketingPath } from '@/lib/appearance';
 import { Outlet, useLocation } from 'react-router';
-import { Stack } from '@xlonglink/core/layout/stack';
 
 /** Renders public page chrome around page-specific content. */
 export default function Page() {
@@ -13,10 +12,9 @@ export default function Page() {
     const maxWidth = isPricing ? 'var(--pricing-width)' : undefined;
 
     return (
-        <Stack
-            gap={0}
+        <div
             className={cn(
-                'min-h-screen',
+                'flex min-h-screen flex-col',
                 isMarketing ? 'bg-black text-white [--primary:var(--foreground)]' : 'bg-background',
                 isPricing && '[--pricing-width:var(--container-xl)] lg:[--pricing-width:var(--container-6xl)]'
             )}
@@ -26,6 +24,6 @@ export default function Page() {
                 <Outlet />
             </div>
             <Footer maxWidth={maxWidth} />
-        </Stack>
+        </div>
     );
 }

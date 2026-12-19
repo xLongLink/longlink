@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { DataGrid } from '@xlonglink/core/views';
+import { DataGrid } from '@xlonglink/core';
 
 const files = Array.from({ length: 32 }, (_, index) => ({
     id: index + 1,

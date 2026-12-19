@@ -1,5 +1,4 @@
-import { Stack } from '@xlonglink/core/layout/stack';
-import { Link } from '@xlonglink/core/views/action/link';
+import { Link, Stack } from '@xlonglink/core';
 import { PublicArticle } from '@/components/layouts/article';
 
 const article = {

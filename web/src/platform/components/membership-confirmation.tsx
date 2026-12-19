@@ -1,14 +1,6 @@
+import { Button, Dialog } from '@xlonglink/core';
 import { useAction } from '@/platform/hooks/use-action';
-import { Button } from '@xlonglink/core/views/action/button';
-import { Dialog } from '@xlonglink/core/views/layout/dialog';
-import {
-    AlertDialog,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle
-} from '@xlonglink/core/ui/alert-dialog';
+import { AlertDialog } from '@base-ui/react/alert-dialog';
 
 export function MembershipConfirmation({
     title,
@@ -49,20 +41,24 @@ export function MembershipConfirmation({
 
     if (destructive) {
         return (
-            <AlertDialog
+            <AlertDialog.Root
                 open
                 onOpenChange={(nextOpen) => {
                     if (!nextOpen && !pending && !inFlight.current) onClose();
                 }}
             >
-                <AlertDialogContent>
-                    <AlertDialogHeader>
-                        <AlertDialogTitle>{title}</AlertDialogTitle>
-                        <AlertDialogDescription>{description}</AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>{footer}</AlertDialogFooter>
-                </AlertDialogContent>
-            </AlertDialog>
+                <AlertDialog.Portal>
+                    <AlertDialog.Backdrop className="fixed inset-0 z-50 bg-black/20" />
+                    <AlertDialog.Popup className="fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-md -translate-1/2 gap-4 rounded-xl border bg-background p-6 shadow-lg">
+                        <AlertDialog.Title className="font-semibold">{title}</AlertDialog.Title>
+                        <AlertDialog.Description className="text-sm text-muted-foreground">
+                            {description}
+                        </AlertDialog.Description>
+
+                        <div className="flex flex-wrap justify-end gap-2">{footer}</div>
+                    </AlertDialog.Popup>
+                </AlertDialog.Portal>
+            </AlertDialog.Root>
         );
     }
 

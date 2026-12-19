@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Text } from '@xlonglink/core/views';
+import { Text } from '@xlonglink/core';
 
 /** Documents Text in LongLink Views. */
 export default function TextPage() {

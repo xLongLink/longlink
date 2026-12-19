@@ -1,6 +1,5 @@
+import { Link, Stack } from '@xlonglink/core';
 import { legalPaths } from '@/platform/publications';
-import { Stack } from '@xlonglink/core/layout/stack';
-import { Link } from '@xlonglink/core/views/action/link';
 import { PublicArticle } from '@/components/layouts/article';
 
 const article = {
@@ -34,7 +33,7 @@ export default function Terms() {
     // Keep the terms of service within the shared public shell and legal reading order.
     return (
         <PublicArticle article={article} paths={legalPaths}>
-            <Stack className="[&_:is(h1,h2,h3,h4,h5,h6)]:tracking-wide" gap={5}>
+            <div className="flex flex-col gap-5 [&_:is(h1,h2,h3,h4,h5,h6)]:tracking-wide">
                 <h1 className="font-semibold tracking-tight text-4xl" id="terms-of-service">
                     Terms of Service
                 </h1>
@@ -402,7 +401,7 @@ export default function Terms() {
                     </p>
                     <p>LongLink SAGL, UID CHE-150.642.313.</p>
                 </Stack>
-            </Stack>
+            </div>
         </PublicArticle>
     );
 }

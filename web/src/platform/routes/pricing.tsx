@@ -1,8 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Page } from '@/components/ui/page';
 import { capacityRates } from '@/lib/pricing';
-import { Stack } from '@xlonglink/core/layout/stack';
-import { Link } from '@xlonglink/core/views/action/link';
+import { Link, Stack } from '@xlonglink/core';
 import { SketchCards } from '@/platform/components/sketch-cards';
 
 const resources = [
@@ -63,7 +62,7 @@ const resources = [
 export default function Pricing() {
     return (
         <Page description="Monthly CPU, RAM, and storage capacity pricing for LongLink." title="Pricing | LongLink">
-            <Stack as="main" className="mx-auto w-full max-w-(--pricing-width) pt-24 pb-16 sm:pt-32 sm:pb-24" gap={10}>
+            <main className="flex flex-col gap-10 mx-auto w-full max-w-(--pricing-width) pt-24 pb-16 sm:pt-32 sm:pb-24">
                 <Stack gap={2} align="center">
                     <h1 className="font-handwritten text-6xl leading-none font-bold sm:text-7xl">Pricing</h1>
                     <p className="text-muted-foreground">Billed per organization</p>
@@ -102,7 +101,7 @@ export default function Pricing() {
                         </Link>
                     </div>
                 </section>
-            </Stack>
+            </main>
         </Page>
     );
 }

@@ -9,20 +9,13 @@ import InvitationsSection from './invitations';
 import PaymentMethods from './payment-methods';
 import { ApiBoundary } from '@/components/api';
 import SolutionSettings from './solution-settings';
-import { Button } from '@xlonglink/core/ui/button';
-import { Stack } from '@xlonglink/core/layout/stack';
 import * as permissions from '@/platform/permissions';
-import { Separator } from '@xlonglink/core/ui/separator';
-import { Text } from '@xlonglink/core/views/display/text';
+import { Collapsible } from '@base-ui/react/collapsible';
 import { useLocation, useOutletContext } from 'react-router';
-import { Avatar } from '@xlonglink/core/views/display/avatar';
-import { Heading } from '@xlonglink/core/views/display/heading';
-import { useConfirm } from '@xlonglink/core/views/hooks/use-confirm';
 import { organizationSettings } from '@/platform/organization-settings';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
-import { ConfirmationProvider } from '@xlonglink/core/views/action/confirmation';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@xlonglink/core/ui/collapsible';
+import { Text, Stack, Avatar, Heading, useConfirm, Button, ConfirmationProvider, Separator } from '@xlonglink/core';
 
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {
@@ -108,30 +101,22 @@ export default function OrganizationSettings() {
                 navigation={
                     <>
                         {groups.map((group) => (
-                            <Collapsible key={group.label} defaultOpen>
-                                <CollapsibleTrigger
-                                    render={
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            className="w-full justify-start aria-expanded:bg-transparent"
-                                        />
-                                    }
-                                >
+                            <Collapsible.Root key={group.label} defaultOpen>
+                                <Collapsible.Trigger className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-accent [&_svg]:size-4">
                                     <group.icon aria-hidden="true" />
                                     {group.label}
                                     <ChevronDown className="ms-auto in-data-open:rotate-180" aria-hidden="true" />
-                                </CollapsibleTrigger>
-                                <CollapsibleContent>
-                                    <Stack gap={0.5} className="ps-6">
+                                </Collapsible.Trigger>
+                                <Collapsible.Panel>
+                                    <div className="flex flex-col gap-0.5 ps-6">
                                         {group.sections.map((item) => (
                                             <SettingsLink active={section.id} id={item.id} key={item.id}>
                                                 {item.label}
                                             </SettingsLink>
                                         ))}
-                                    </Stack>
-                                </CollapsibleContent>
-                            </Collapsible>
+                                    </div>
+                                </Collapsible.Panel>
+                            </Collapsible.Root>
                         ))}
                         <SettingsLink active={section.id} id={solutions.id}>
                             <solutions.icon className="size-4" aria-hidden="true" />
@@ -166,29 +151,21 @@ function GeneralSection({
 
     return (
         <Stack gap={4}>
-            <Stack gap={0} justify="end" className="min-h-8">
+            <div className="flex flex-col justify-end min-h-8">
                 <Heading level={2} trim>
                     General
                 </Heading>
-            </Stack>
+            </div>
             <Separator />
             <TabsSection base={base} tags={tags} canMaintain={canMaintain} />
             {canDelete && (
                 <Stack gap={3}>
-                    <Stack gap={0} className="text-red-600 dark:text-red-400">
+                    <div className="flex flex-col text-red-600 dark:text-red-400">
                         <Heading level={3} size={4}>
                             Danger zone
                         </Heading>
-                    </Stack>
-                    <Stack
-                        direction="horizontal"
-                        justify="between"
-                        align="center"
-                        wrap="wrap"
-                        gap={4}
-                        padding={4}
-                        className="rounded-lg border border-red-600 dark:border-red-400"
-                    >
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between p-4 gap-4 rounded-lg border border-red-600 dark:border-red-400">
                         <Stack gap={0}>
                             <Text weight="bold">Delete this organization</Text>
                             <Text tone="muted">Once deleted, it will be gone forever. Please be certain.</Text>
@@ -210,7 +187,7 @@ function GeneralSection({
                         >
                             Delete
                         </Button>
-                    </Stack>
+                    </div>
                 </Stack>
             )}
         </Stack>

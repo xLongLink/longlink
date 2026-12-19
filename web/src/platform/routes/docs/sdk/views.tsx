@@ -1,7 +1,7 @@
 import { useOutletContext } from 'react-router';
 import { lazy, type ComponentType } from 'react';
+import { ConfirmationProvider } from '@xlonglink/core';
 import { componentDocumentation } from '@/platform/publications';
-import { ConfirmationProvider } from '@xlonglink/core/views/action/confirmation';
 
 const modules = import.meta.glob<{ default: ComponentType }>('./views/*.tsx');
 const examples = Object.fromEntries(

@@ -6,8 +6,7 @@ import { compileView } from '@/views/compiler';
 import { it, expect, vi } from 'vite-plus/test';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import userEvent from '@testing-library/user-event';
-import { ReportedError } from '@xlonglink/core/views/lib/reported';
-import { RequestContext } from '@xlonglink/core/views/lib/view-capabilities';
+import { ReportedError, RequestContext } from '@xlonglink/core/runtime';
 
 const AttachmentForm = compileView(`
 const schema = z.object({

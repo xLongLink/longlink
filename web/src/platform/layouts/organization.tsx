@@ -1,17 +1,18 @@
 import type { z } from 'zod';
 import * as tabs from '@/platform/tabs';
 import { Settings } from 'lucide-react';
+import { Menu } from '@base-ui/react/menu';
 import type { ComponentProps } from 'react';
 import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
-import { Button } from '@xlonglink/core/ui/button';
+import { Button, Spinner } from '@xlonglink/core';
 import { apiQueryOptions } from '@/lib/react-query';
 import Platform from '@/components/layouts/platform';
-import { Spinner } from '@xlonglink/core/ui/spinner';
 import { useIsFetching, useQuery } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
 import { organizationSettings } from '@/platform/organization-settings';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
+import { AccountMenuContent, AccountMenuItem } from '@/components/ui/account-menu';
 import { Link, Outlet, useLocation, useOutletContext, useParams } from 'react-router';
 import { OrganizationSwitcher, type OrganizationIdentity } from '@/components/ui/organization-switcher';
 import { zOrganizationTagResponse, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
@@ -20,14 +21,6 @@ import {
     OrganizationLoading,
     OrganizationNavigationLoading
 } from '@/platform/layouts/loading';
-import {
-    DropdownMenu,
-    DropdownMenuGroup,
-    DropdownMenuLabel,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger
-} from '@xlonglink/core/ui/dropdown-menu';
 
 export type OrganizationContext = z.output<typeof zUserOrganizationMembership> & {
     tags: z.output<typeof zOrganizationTagResponse>[];
@@ -72,34 +65,29 @@ export function OrganizationFrame({
             tabs={tabs}
             toolbarAction={
                 <div className="flex items-center gap-3">
-                    {fetching > 0 && (
-                        <Spinner aria-label="Refreshing organization" className="size-4 motion-reduce:animate-none" />
-                    )}
-                    <DropdownMenu>
-                        <DropdownMenuTrigger
-                            render={<Button variant="outline" size="icon" className="text-foreground" />}
-                            aria-label="Settings"
-                        >
+                    {fetching > 0 && <Spinner label="Refreshing organization" />}
+                    <Menu.Root>
+                        <Menu.Trigger render={<Button variant="outline" size="icon" />} aria-label="Settings">
                             <Settings aria-hidden="true" />
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent className="min-w-56" align="end" sideOffset={4} aria-label="Settings">
-                            <DropdownMenuGroup>
-                                <DropdownMenuLabel className="px-2 py-1.5">Settings</DropdownMenuLabel>
-                            </DropdownMenuGroup>
-                            <DropdownMenuGroup>
+                        </Menu.Trigger>
+                        <AccountMenuContent align="end" sideOffset={4} aria-label="Settings">
+                            <Menu.Group>
+                                <Menu.GroupLabel className="px-2 py-1.5">Settings</Menu.GroupLabel>
+                            </Menu.Group>
+                            <Menu.Group>
                                 {Object.values(organizationSettings).map((item) => (
-                                    <DropdownMenuItem
+                                    <AccountMenuItem
                                         key={item.id}
                                         className="gap-2 px-2 py-2"
                                         render={<Link to={`/orgs/${organization.id}/settings#${item.id}`} />}
                                     >
                                         <item.icon aria-hidden="true" className="text-muted-foreground" size={16} />
                                         {item.label}
-                                    </DropdownMenuItem>
+                                    </AccountMenuItem>
                                 ))}
-                            </DropdownMenuGroup>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
+                            </Menu.Group>
+                        </AccountMenuContent>
+                    </Menu.Root>
                 </div>
             }
         >

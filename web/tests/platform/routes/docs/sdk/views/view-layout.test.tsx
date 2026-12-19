@@ -3,8 +3,8 @@ import { act } from 'react';
 import { it, expect, vi } from 'vite-plus/test';
 import { withMounted } from '../../../../../render';
 import userEvent from '@testing-library/user-event';
+import { RequestContext } from '@xlonglink/core/runtime';
 import ViewLayout from '@/platform/routes/docs/sdk/views/view-layout';
-import { RequestContext } from '@xlonglink/core/views/lib/view-capabilities';
 import FormDocumentation from '@/platform/routes/docs/sdk/views/form-documentation';
 
 it('switches to the shared reference without losing published props or companion tables', async () => {

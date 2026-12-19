@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Stack, FileType } from '@xlonglink/core/views';
+import { Stack, FileType } from '@xlonglink/core';
 
 /** Documents FileType in LongLink Views. */
 export default function FileTypePage() {

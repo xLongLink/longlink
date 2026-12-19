@@ -6,18 +6,7 @@ import { useSelection } from '@/lib/hooks/use-selection';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import { InviteMember } from '@/platform/routes/orgs/dialogs/invite-member';
-import {
-    Text,
-    Empty,
-    Stack,
-    Table,
-    Button,
-    Heading,
-    TableRow,
-    Separator,
-    TableBody,
-    TableCell
-} from '@xlonglink/core/views';
+import { Text, Empty, Stack, Table, Button, Heading, TableRow, Separator, TableBody, TableCell } from '@xlonglink/core';
 
 /** Owns invitation drafts and actions only while their section is active. */
 export default function InvitationsSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {

@@ -4,7 +4,7 @@ import { withMounted } from '../../render';
 import { it, expect } from 'vite-plus/test';
 import { compileView } from '@/views/compiler';
 import userEvent from '@testing-library/user-event';
-import { MenuNavigationContext } from '@xlonglink/core/views/lib/view-capabilities';
+import { MenuNavigationContext } from '@xlonglink/core/runtime';
 import settingsSource from '../../../../sdk/longlink/.static/new/src/views/settings.jsx?raw';
 
 it('retains settings drafts across menu navigation and shares currency with approvals', async () => {

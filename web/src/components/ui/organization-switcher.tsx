@@ -1,21 +1,12 @@
 import { useState } from 'react';
+import { Menu } from '@base-ui/react/menu';
 import { ChevronsUpDown } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Link as RouterLink } from 'react-router';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Skeleton } from '@xlonglink/core/ui/skeleton';
-import { Button } from '@xlonglink/core/views/action/button';
-import { Avatar } from '@xlonglink/core/views/display/avatar';
-import { SidebarMenuButton } from '@xlonglink/core/ui/sidebar';
+import { Button, Avatar, Skeleton, SidebarMenuButton } from '@xlonglink/core';
+import { AccountMenuContent, AccountMenuItem } from '@/components/ui/account-menu';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuGroup,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuTrigger
-} from '@xlonglink/core/ui/dropdown-menu';
 
 export type OrganizationIdentity = { id: string; name?: string };
 
@@ -40,12 +31,16 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
     const name = resolvedName ?? 'Organization';
 
     return (
-        <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-            <DropdownMenuTrigger type="button" render={<SidebarMenuButton size="lg" />} aria-label={name}>
+        <Menu.Root open={isOpen} onOpenChange={setIsOpen}>
+            <Menu.Trigger type="button" render={<SidebarMenuButton size="lg" />} aria-label={name}>
                 <Avatar shape="rounded" name={name} />
                 <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
                     <span className="truncate text-sm leading-4">
-                        {resolvedName ?? <Skeleton className="h-4 w-24 motion-reduce:animate-none" />}
+                        {resolvedName ?? (
+                            <span className="block h-4 w-24">
+                                <Skeleton shape="block" />
+                            </span>
+                        )}
                     </span>
                     <span className="truncate text-xs leading-4 text-muted-foreground">Organization</span>
                 </span>
@@ -54,16 +49,18 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
                     className="text-muted-foreground group-data-[collapsible=icon]:hidden"
                     size={16}
                 />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
+            </Menu.Trigger>
+            <AccountMenuContent
                 side="top"
                 align="start"
                 sideOffset={4}
-                className="min-w-56"
+
                 aria-label="Switch organization"
             >
-                <DropdownMenuGroup aria-label="Organizations">
-                    <DropdownMenuLabel>Organizations</DropdownMenuLabel>
+                <Menu.Group aria-label="Organizations">
+                    <Menu.GroupLabel className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
+                        Organizations
+                    </Menu.GroupLabel>
                     {error ? (
                         <>
                             <p className="text-xs text-muted-foreground" role="alert">
@@ -82,19 +79,19 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
                     ) : (
                         <>
                             {memberships.map(({ organization: item }) => (
-                                <DropdownMenuItem
+                                <AccountMenuItem
                                     render={<RouterLink to={`/orgs/${item.id}`} />}
                                     aria-current={item.id === organization.id ? 'page' : undefined}
                                     key={item.id}
                                 >
                                     <Avatar shape="rounded" size="sm" name={item.name} />
                                     <span className="truncate">{item.name}</span>
-                                </DropdownMenuItem>
+                                </AccountMenuItem>
                             ))}
                         </>
                     )}
-                </DropdownMenuGroup>
-            </DropdownMenuContent>
-        </DropdownMenu>
+                </Menu.Group>
+            </AccountMenuContent>
+        </Menu.Root>
     );
 }

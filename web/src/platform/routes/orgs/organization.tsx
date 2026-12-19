@@ -1,13 +1,9 @@
-import { Stack } from '@xlonglink/core/layout/stack';
+import { cn } from '@/lib/classes';
 import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { Link } from '@xlonglink/core/views/action/link';
 import { Boxes, ExternalLink, Plus } from 'lucide-react';
-import { Badge } from '@xlonglink/core/views/display/badge';
-import { Empty } from '@xlonglink/core/views/display/empty';
-import { Button } from '@xlonglink/core/views/action/button';
-import { Heading } from '@xlonglink/core/views/display/heading';
 import { Link as RouterLink, useOutletContext } from 'react-router';
+import { Link, Badge, Empty, Button, Heading } from '@xlonglink/core';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
@@ -34,11 +30,7 @@ export default function Organization() {
     return (
         <>
             <title>Organization Solutions | LongLink</title>
-            <Stack
-                gap={9}
-                justify={onboarding ? 'center' : undefined}
-                className={onboarding ? 'min-h-(--page-content-height)' : undefined}
-            >
+            <div className={cn('flex flex-col gap-9', onboarding && 'min-h-(--page-content-height) justify-center')}>
                 {solutions.length > 0 ? (
                     <Heading level={1} size={2}>
                         {categoryName}
@@ -117,7 +109,7 @@ export default function Organization() {
                         </ul>
                     </div>
                 )}
-            </Stack>
+            </div>
             {creation && (
                 <CreateSolution
                     organizationId={organization.id}

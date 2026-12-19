@@ -1,6 +1,6 @@
 import { withMounted } from '../render';
 import { expect, it, vi } from 'vite-plus/test';
-import type { MapRef } from '@xlonglink/core/mapcn/map';
+import type { Map as MapRef } from 'maplibre-gl';
 // @vitest-environment happy-dom
 import { act, createContext, createRef, useContext, useImperativeHandle, type ReactNode } from 'react';
 
@@ -27,7 +27,7 @@ it('loads chart and composed map families independently without hiding siblings 
         await charts.promise;
         return await original();
     });
-    vi.doMock('@xlonglink/core/mapcn/map', async () => {
+    vi.doMock('@xlonglink/core/ui/map', async () => {
         loaded.maps = true;
         await maps.promise;
         return {
@@ -35,7 +35,6 @@ it('loads chart and composed map families independently without hiding siblings 
                 useImperativeHandle(mapRef, () => map);
                 return <MapContext value={true}>{children}</MapContext>;
             },
-            useMap: () => ({ map: null, isLoaded: useContext(MapContext) }),
             MapControls: () => <span>{useContext(MapContext) ? 'Map controls' : 'Missing context'}</span>,
             MapGeoJSON: () => <span>{useContext(MapContext) ? 'Map geography' : 'Missing context'}</span>
         };
@@ -114,7 +113,7 @@ it('keeps a failed optional chart dependency local to its region', async () => {
     } finally {
         error.mockRestore();
         vi.doUnmock('recharts');
-        vi.doUnmock('@xlonglink/core/mapcn/map');
+        vi.doUnmock('@xlonglink/core/ui/map');
     }
 });
 

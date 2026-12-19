@@ -1,24 +1,15 @@
 import { useRef, useState } from 'react';
 import { api, ApiError } from '@/lib/api';
+import { Menu } from '@base-ui/react/menu';
 import { Link as RouterLink } from 'react-router';
 import { adminNavigation } from '@/platform/admin';
 import { isNetworkError, isTimeoutError } from 'ky';
 import { clearAppearanceCache } from '@/lib/appearance';
 import { useErrorBoundary } from 'react-error-boundary';
-import { Text } from '@xlonglink/core/views/display/text';
-import { Avatar } from '@xlonglink/core/views/display/avatar';
-import { SidebarMenuButton } from '@xlonglink/core/ui/sidebar';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
+import { Text, Avatar, SidebarMenuButton } from '@xlonglink/core';
+import { AccountMenuContent, AccountMenuItem } from '@/components/ui/account-menu';
 import { BookOpen, Building2, ChevronsUpDown, ExternalLink, LogOut, Settings2 } from 'lucide-react';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuGroup,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger
-} from '@xlonglink/core/ui/dropdown-menu';
 
 /** Renders a user profile menu with authentication and navigation actions. */
 export function ProfileMenu() {
@@ -74,8 +65,8 @@ export function ProfileMenu() {
     );
 
     return (
-        <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-            <DropdownMenuTrigger type="button" aria-label={user.name} render={<SidebarMenuButton size="lg" />}>
+        <Menu.Root open={isOpen} onOpenChange={setIsOpen}>
+            <Menu.Trigger type="button" aria-label={user.name} render={<SidebarMenuButton size="lg" />}>
                 {avatar}
                 <span className="flex min-w-0 flex-1 flex-col text-start leading-tight group-data-[collapsible=icon]:hidden">
                     <Text maxLines={1} size="sm" weight="medium">
@@ -90,53 +81,57 @@ export function ProfileMenu() {
                     className="text-muted-foreground group-data-[collapsible=icon]:hidden"
                     size={16}
                 />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="min-w-56" side="top" align="start" sideOffset={4} aria-label={user.name}>
-                <DropdownMenuGroup>
-                    <DropdownMenuLabel className="flex min-w-0 items-center gap-2">{identity}</DropdownMenuLabel>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup aria-label="Account">
-                    <DropdownMenuLabel>Account</DropdownMenuLabel>
-                    <DropdownMenuItem render={<RouterLink to="/user/organizations" />}>
+            </Menu.Trigger>
+            <AccountMenuContent side="top" align="start" sideOffset={4} aria-label={user.name}>
+                <Menu.Group>
+                    <Menu.GroupLabel className="flex min-w-0 items-center gap-2 p-2">{identity}</Menu.GroupLabel>
+                </Menu.Group>
+                <Menu.Separator className="-mx-1 my-1 h-px bg-border" />
+                <Menu.Group aria-label="Account">
+                    <Menu.GroupLabel className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
+                        Account
+                    </Menu.GroupLabel>
+                    <AccountMenuItem render={<RouterLink to="/user/organizations" />}>
                         <Building2 aria-hidden="true" className="text-muted-foreground" size={16} />
                         Organizations
-                    </DropdownMenuItem>
-                    <DropdownMenuItem render={<RouterLink to="/user/settings" />}>
+                    </AccountMenuItem>
+                    <AccountMenuItem render={<RouterLink to="/user/settings" />}>
                         <Settings2 aria-hidden="true" className="text-muted-foreground" size={16} />
                         Settings
-                    </DropdownMenuItem>
-                    <DropdownMenuItem render={<a href="/docs/" target="_blank" rel="noopener noreferrer" />}>
+                    </AccountMenuItem>
+                    <AccountMenuItem render={<a href="/docs/" target="_blank" rel="noopener noreferrer" />}>
                         <BookOpen aria-hidden="true" className="text-muted-foreground" size={16} />
                         Documentation
                         <ExternalLink aria-hidden="true" className="ms-auto size-3 text-muted-foreground" />
-                    </DropdownMenuItem>
-                </DropdownMenuGroup>
+                    </AccountMenuItem>
+                </Menu.Group>
                 {user.administrator ? (
                     <>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuGroup aria-label="Administration">
-                            <DropdownMenuLabel>Administration</DropdownMenuLabel>
+                        <Menu.Separator className="-mx-1 my-1 h-px bg-border" />
+                        <Menu.Group aria-label="Administration">
+                            <Menu.GroupLabel className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
+                                Administration
+                            </Menu.GroupLabel>
                             {adminNavigation.map(({ href, icon: Icon, label }) => (
-                                <DropdownMenuItem key={href} render={<RouterLink to={href} />}>
+                                <AccountMenuItem key={href} render={<RouterLink to={href} />}>
                                     <Icon aria-hidden="true" className="text-muted-foreground" size={16} />
                                     {label}
-                                </DropdownMenuItem>
+                                </AccountMenuItem>
                             ))}
-                        </DropdownMenuGroup>
+                        </Menu.Group>
                     </>
                 ) : null}
-                <DropdownMenuSeparator />
+                <Menu.Separator className="-mx-1 my-1 h-px bg-border" />
                 {error && (
                     <Text as="p" role="alert" size="sm" tone="destructive">
                         {error}
                     </Text>
                 )}
-                <DropdownMenuItem disabled={pending} aria-busy={pending || undefined} onClick={() => void signOut()}>
+                <AccountMenuItem disabled={pending} aria-busy={pending || undefined} onClick={() => void signOut()}>
                     <LogOut aria-hidden="true" />
                     {pending ? 'Signing out…' : error ? 'Retry sign out' : 'Sign out'}
-                </DropdownMenuItem>
-            </DropdownMenuContent>
-        </DropdownMenu>
+                </AccountMenuItem>
+            </AccountMenuContent>
+        </Menu.Root>
     );
 }

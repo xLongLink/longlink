@@ -15,7 +15,7 @@ import {
     Separator,
     TableBody,
     TableCell
-} from '@xlonglink/core/views';
+} from '@xlonglink/core';
 
 /** Owns card registration and saved-card reads only while Payment Methods is active. */
 export default function PaymentMethods({ base, canManage }: { base: string; canManage: boolean }) {

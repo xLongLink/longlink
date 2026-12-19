@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { flushSync } from 'react-dom';
 import { withMounted } from '../render';
 import { Toaster, toast } from 'sonner';
+import { Dialog } from '@xlonglink/core';
 import { api, ApiError } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
 import { createRoot } from 'react-dom/client';
@@ -11,7 +12,6 @@ import { ApiProvider } from '@/components/api';
 import { it, vi, expect } from 'vite-plus/test';
 import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
-import { Dialog } from '@xlonglink/core/views/layout/dialog';
 import { act, StrictMode, useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 

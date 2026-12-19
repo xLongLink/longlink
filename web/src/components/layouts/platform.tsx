@@ -1,12 +1,12 @@
 import Content from '@/components/layouts/content';
 import { SkipLink } from '@/components/ui/skip-link';
 import { Logo, Wordmark } from '@xlonglink/core/react';
-import { Separator } from '@xlonglink/core/ui/separator';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
-import { TooltipProvider } from '@xlonglink/core/ui/tooltip';
 import { Link as RouterLink, useLocation } from 'react-router';
-import { useId, useRef, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import { useId, useRef, type ReactElement, type ReactNode } from 'react';
 import {
+    Separator,
+    TooltipProvider,
     Sidebar,
     SidebarContent,
     SidebarFooter,
@@ -19,7 +19,7 @@ import {
     SidebarSeparator,
     SidebarTrigger,
     useSidebar
-} from '@xlonglink/core/ui/sidebar';
+} from '@xlonglink/core';
 
 type NavigationTab = { href: string; icon?: ReactElement; label: string; prefetch?: () => void };
 
@@ -60,10 +60,7 @@ function findActiveTab(tabs: readonly NavigationTab[], pathname: string): Naviga
 export default function Platform(props: PlatformProps) {
     return (
         <TooltipProvider>
-            <SidebarProvider
-                className="relative min-h-dvh bg-background"
-                style={{ '--sidebar-width': '14.375rem' } as CSSProperties}
-            >
+            <SidebarProvider>
                 <PlatformLayout {...props} />
             </SidebarProvider>
         </TooltipProvider>
@@ -98,11 +95,8 @@ function PlatformLayout({
                 destinationId={mainId}
                 mainRef={mainRef}
             />
-            <Sidebar
-                collapsible="icon"
-                className="top-0 h-dvh group-data-[side=left]:border-r-0 group-data-[side=right]:border-l-0"
-            >
-                <SidebarHeader className="px-2 pt-2.5 pb-2">
+            <Sidebar collapsible="icon">
+                <SidebarHeader>
                     <SidebarMenu>
                         <SidebarMenuItem>
                             {sidebarHeader ?? (
@@ -129,9 +123,8 @@ function PlatformLayout({
                                 {tabs.map((tab) => (
                                     <SidebarMenuItem key={tab.href}>
                                         <SidebarMenuButton
-                                            className="h-7 rounded-lg"
                                             isActive={selectedTab?.href === tab.href}
-                                            tooltip={{ children: tab.label, className: '[&[hidden]]:hidden' }}
+                                            tooltip={tab.label}
                                             aria-label={tab.label}
                                             aria-current={selectedTab?.href === tab.href ? 'page' : undefined}
                                             onFocus={tab.prefetch}
@@ -167,7 +160,7 @@ function PlatformLayout({
                     </SidebarGroup>
                 </SidebarContent>
                 <SidebarSeparator />
-                <SidebarFooter className="px-2 py-3">
+                <SidebarFooter>
                     <SidebarMenu>
                         <SidebarMenuItem>{action}</SidebarMenuItem>
                     </SidebarMenu>
@@ -189,7 +182,9 @@ function PlatformLayout({
                                 aria-expanded={expanded}
                                 aria-label={expanded ? 'Collapse sidebar' : 'Expand sidebar'}
                             />
-                            <Separator className="h-5 data-[orientation=vertical]:self-center" orientation="vertical" />
+                            <div className="flex h-5">
+                                <Separator orientation="vertical" />
+                            </div>
                             {breadcrumb ?? <Breadcrumbs items={[{ label: selectedTab?.label }]} />}
                             {toolbarAction && <div className="ms-auto shrink-0">{toolbarAction}</div>}
                         </section>

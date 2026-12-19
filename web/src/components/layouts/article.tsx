@@ -1,12 +1,9 @@
 import { Page } from '@/components/ui/page';
-import { Separator } from '@xlonglink/core/ui/separator';
-import { Scrollspy } from '@xlonglink/core/reui/scrollspy';
+import { useLocation, useNavigate } from 'react-router';
 import { PathBreadcrumb } from '@/components/ui/breadcrumbs';
-import { Button } from '@xlonglink/core/views/action/button';
 import { useEffect, useEffectEvent, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
-import { Timestamp } from '@xlonglink/core/views/display/timestamp';
-import { Link as RouterLink, useLocation, useNavigate } from 'react-router';
+import { Timestamp, Button, Link, Scrollspy, Separator } from '@xlonglink/core';
 
 /** Labels for public article route segments shared with visible breadcrumbs. */
 const articleRouteLabels = {
@@ -183,28 +180,28 @@ export function ArticleFooter({
         <footer className="flex flex-col gap-3 pt-8 pb-30">
             {isCollectionPage ? (
                 <nav aria-label="Article page navigation" className="flex w-full items-center justify-between gap-3">
-                    <Button
-                        type={previousPage === undefined ? 'button' : undefined}
-                        variant="secondary"
-                        disabled={previousPage === undefined}
-                        render={previousPage === undefined ? undefined : <RouterLink to={`${previousPage}/`} />}
-                        nativeButton={previousPage === undefined}
-                        aria-keyshortcuts="ArrowLeft"
-                    >
-                        <ArrowLeft aria-hidden size={16} />
-                        Previous
-                    </Button>
-                    <Button
-                        type={nextPage === undefined ? 'button' : undefined}
-                        variant="secondary"
-                        disabled={nextPage === undefined}
-                        render={nextPage === undefined ? undefined : <RouterLink to={`${nextPage}/`} />}
-                        nativeButton={nextPage === undefined}
-                        aria-keyshortcuts="ArrowRight"
-                    >
-                        Next
-                        <ArrowRight aria-hidden size={16} />
-                    </Button>
+                    {previousPage === undefined ? (
+                        <Button disabled variant="secondary" aria-keyshortcuts="ArrowLeft">
+                            <ArrowLeft aria-hidden size={16} />
+                            Previous
+                        </Button>
+                    ) : (
+                        <Link variant="secondary" href={`${previousPage}/`} aria-keyshortcuts="ArrowLeft">
+                            <ArrowLeft aria-hidden size={16} />
+                            Previous
+                        </Link>
+                    )}
+                    {nextPage === undefined ? (
+                        <Button disabled variant="secondary" aria-keyshortcuts="ArrowRight">
+                            Next
+                            <ArrowRight aria-hidden size={16} />
+                        </Button>
+                    ) : (
+                        <Link variant="secondary" href={`${nextPage}/`} aria-keyshortcuts="ArrowRight">
+                            Next
+                            <ArrowRight aria-hidden size={16} />
+                        </Link>
+                    )}
                 </nav>
             ) : null}
             <Separator />
