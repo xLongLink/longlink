@@ -101,13 +101,13 @@ it('starts the emitted runtime, renders a host response, and releases pending wo
     };
 
     try {
-        await promisify(execFile)('bun', ['run', 'build:views', '--outDir', directory, '--logLevel', 'silent'], {
+        await promisify(execFile)('bun', ['run', 'build:views', directory], {
             cwd: path.resolve(import.meta.dirname, '../..'),
             env: { ...process.env, NODE_ENV: 'production' }
         });
         window.__VIEW_SESSION__ = 'packaged-runtime-session';
         const runtime = (await import(
-            /* @vite-ignore */ pathToFileURL(path.join(directory, 'entry.js')).href
+            pathToFileURL(path.join(directory, 'entry.js')).href
         )) as typeof import('@/views/runtime');
 
         // Act
@@ -460,7 +460,7 @@ async function initializeRuntime(source: string, hash = '') {
     const channel = new MessageChannel();
     const runtimeUrl = pathToFileURL(path.resolve(import.meta.dirname, '../../src/views/runtime.tsx'));
     runtimeUrl.searchParams.set('fixture', String(++runtimeSequence));
-    const { initialize } = (await import(/* @vite-ignore */ runtimeUrl.href)) as typeof import('@/views/runtime');
+    const { initialize } = (await import(runtimeUrl.href)) as typeof import('@/views/runtime');
     initialize(
         {
             source,

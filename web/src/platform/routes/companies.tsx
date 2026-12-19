@@ -1,5 +1,5 @@
-import { replace, type ClientLoaderFunctionArgs } from 'react-router';
+import { replace, type LoaderFunctionArgs } from 'react-router';
 
-export function clientLoader({ request }: ClientLoaderFunctionArgs) {
+export function loader({ request }: LoaderFunctionArgs) {
     throw replace(`/explore/companies/${new URL(request.url).search}`);
 }

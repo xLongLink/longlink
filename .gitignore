@@ -68,7 +68,6 @@ TEMP
 /sdk/python/dev/
 /web/logs/
 /web/coverage/
-/web/.react-router/
 /web/src/lib/generated/*.d.ts
 /web/src/lib/generated/*.js
 /web/node_modules/

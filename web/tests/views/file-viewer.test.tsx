@@ -1,3 +1,4 @@
+import { jest } from 'bun:test';
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
 import { withMounted } from '../render';
@@ -9,13 +10,13 @@ import { RequestContext } from '@/views/capabilities';
 import { useQueryClient } from '@tanstack/react-query';
 import type { PDFDocumentProxy, PDFDocumentLoadingTask, PDFPageProxy } from 'pdfjs-dist';
 
-vi.mock('pdfjs-dist', () => ({
+jest.mock('pdfjs-dist', () => ({
     getDocument: vi.fn(() => {
         throw new Error('Invalid PDF');
     }),
     PDFWorker: { create: vi.fn() }
 }));
-vi.mock('pdfjs-dist/build/pdf.worker.min.mjs?raw', () => ({ default: '' }));
+jest.mock('pdfjs-dist/build/pdf.worker.min.mjs?raw', () => ({ default: '' }));
 
 function RefreshableFile() {
     const client = useQueryClient();

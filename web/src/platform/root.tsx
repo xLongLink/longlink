@@ -1,13 +1,11 @@
-import type { ReactNode } from 'react';
+import { marketingPath } from '@/lib/appearance';
 import Content from '@/components/layouts/content';
+import { Outlet, useLocation } from 'react-router';
 import { PageLoading } from '@/components/ui/utils';
 import { AccountProvider } from '@/platform/account';
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { AppearanceProvider } from '@/components/appearance';
 import { PlatformLoading } from '@/platform/layouts/loading';
-import { appearanceBootstrap, marketingPath } from '@/lib/appearance';
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router';
-import '@/index.css';
 
 /** Shows the themed loading state while the initial route modules load. */
 export function HydrateFallback() {
@@ -38,47 +36,5 @@ export default function PlatformRoot() {
                 </ApiBoundary>
             </AccountProvider>
         </ApiProvider>
-    );
-}
-
-/** Adds website analytics only to production Platform documents. */
-export function Layout({ children }: { children: ReactNode }) {
-    const { pathname } = useLocation();
-
-    return (
-        <html
-            lang="en"
-            className={
-                /^\/(login|mcp\/authorize|auth\/(register|verify-email|forgot-password|reset-password))\/?$/.test(
-                    pathname
-                )
-                    ? '[scrollbar-gutter:auto]'
-                    : undefined
-            }
-            data-theme={marketingPath.test(pathname) ? 'dark' : undefined}
-            suppressHydrationWarning
-        >
-            <head>
-                <meta charSet="utf-8" />
-                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-                <script data-platform>{appearanceBootstrap}</script>
-                <Meta />
-                <Links />
-                <link rel="icon" href="/favicon.ico" />
-                <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
-                {import.meta.env.PROD && (
-                    <script
-                        defer
-                        src="https://cloud.umami.is/script.js"
-                        data-website-id="eff115b8-10d7-4507-abf5-6b3de55eab3f"
-                    />
-                )}
-            </head>
-            <body>
-                {children}
-                <ScrollRestoration />
-                <Scripts />
-            </body>
-        </html>
     );
 }

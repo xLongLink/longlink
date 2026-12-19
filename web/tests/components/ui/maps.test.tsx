@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
 import * as React from 'react';
+import { jest } from 'bun:test';
 import { withMounted } from '../../render';
 import { compileView } from '@/views/compiler';
 import { responseSchema } from '@/views/protocol';
@@ -32,7 +33,7 @@ type Engine = {
 const engines = vi.hoisted(() => ({ maps: [] as Engine[], failNext: false }));
 
 // Replace only the WebGL engine; mapcn's layer lifecycle and the application selection remain real.
-vi.mock('maplibre-gl', () => ({
+jest.mock('maplibre-gl', () => ({
     getWorkerUrl: () => 'bundled-worker',
     Map: class implements Engine {
         painter = {};

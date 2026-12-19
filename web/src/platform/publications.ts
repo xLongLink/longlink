@@ -33,11 +33,11 @@ export type PublicationPage = { path: string; label: string; icon: LucideIcon; c
 
 // Keep branding navigation and publication paths in their established reading order.
 export const brandingPages = [
-    { path: '/branding/assets', file: './routes/branding/assets.tsx', label: 'Brand assets', icon: Image },
-    { path: '/branding/values', file: './routes/branding/values.tsx', label: 'Values', icon: Gem },
+    { path: '/branding/assets', load: () => import('./routes/branding/assets'), label: 'Brand assets', icon: Image },
+    { path: '/branding/values', load: () => import('./routes/branding/values'), label: 'Values', icon: Gem },
     {
         path: '/branding/comunication',
-        file: './routes/branding/communication.tsx',
+        load: () => import('./routes/branding/communication'),
         label: 'Communication',
         icon: MessageSquare
     }
@@ -47,9 +47,9 @@ export const brandingPaths = brandingPages.map((page) => page.path);
 
 // Keep legal navigation and publication paths in their established reading order.
 export const legalPages = [
-    { path: '/terms', file: './routes/legal/terms.tsx', label: 'Terms', icon: FileText },
-    { path: '/impressum', file: './routes/legal/impressum.tsx', label: 'Impressum', icon: Building2 },
-    { path: '/privacy', file: './routes/legal/privacy.tsx', label: 'Privacy', icon: ShieldCheck }
+    { path: '/terms', load: () => import('./routes/legal/terms'), label: 'Terms', icon: FileText },
+    { path: '/impressum', load: () => import('./routes/legal/impressum'), label: 'Impressum', icon: Building2 },
+    { path: '/privacy', load: () => import('./routes/legal/privacy'), label: 'Privacy', icon: ShieldCheck }
 ];
 
 export const legalPaths = legalPages.map((page) => page.path);

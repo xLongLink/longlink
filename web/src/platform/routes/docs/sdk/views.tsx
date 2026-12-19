@@ -1,6 +1,6 @@
 import { useOutletContext } from 'react-router';
-import { lazy, type ComponentType } from 'react';
 import { ConfirmationProvider } from '@xlonglink/core';
+import { lazy, Suspense, type ComponentType } from 'react';
 import { componentDocumentation } from '@/platform/publications';
 
 const modules = import.meta.glob<{ default: ComponentType }>('./views/*.tsx');
@@ -19,12 +19,14 @@ export default function ViewCategory() {
                     </a>
                 ))}
             </aside>
-            <ConfirmationProvider>
-                {components.map(({ slug }) => {
-                    const Example = examples[slug];
-                    return <Example key={slug} />;
-                })}
-            </ConfirmationProvider>
+            <Suspense>
+                <ConfirmationProvider>
+                    {components.map(({ slug }) => {
+                        const Example = examples[slug];
+                        return <Example key={slug} />;
+                    })}
+                </ConfirmationProvider>
+            </Suspense>
         </>
     );
 }

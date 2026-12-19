@@ -1,6 +1,6 @@
 import { api } from '@/lib/api';
 import { useEffect, useRef } from 'react';
-import type { ClientLoaderFunctionArgs } from 'react-router';
+import type { LoaderFunctionArgs } from 'react-router';
 import { zCompanyPage } from '@/lib/generated/platform-api-v1/zod.gen';
 import { Field, Avatar, Pagination, Input, Button } from '@xlonglink/core';
 import { Form, Link, useLoaderData, useLocation, useNavigation, useSearchParams, useSubmit } from 'react-router';
@@ -11,7 +11,7 @@ export {
 } from '@/platform/components/company-state';
 
 /** Loads public search results with navigation cancellation. */
-export async function clientLoader({ request }: ClientLoaderFunctionArgs) {
+export async function loader({ request }: LoaderFunctionArgs) {
     const search = new URL(request.url).searchParams;
     const q = (search.get('q') ?? '').trim();
     const requestedPage = Number(search.get('page') ?? 1);
@@ -25,7 +25,7 @@ export async function clientLoader({ request }: ClientLoaderFunctionArgs) {
 
 /** Lists companies with URL-backed search and pagination. */
 export default function ExploreCompanies() {
-    const data = useLoaderData<typeof clientLoader>();
+    const data = useLoaderData<typeof loader>();
     const location = useLocation();
     const navigation = useNavigation();
     const submit = useSubmit();
@@ -84,14 +84,12 @@ export default function ExploreCompanies() {
                                 const form = searchInput.current?.form;
                                 if (!form) return;
 
-                                searchTimer.current = setTimeout(async () => {
+                                searchTimer.current = setTimeout(() => {
                                     submittedQuery.current = searchInput.current?.value.trim() ?? '';
-                                    try {
-                                        await submit(form, { replace: true });
-                                    } catch (error) {
+                                    submit(form, { replace: true }).catch((error: unknown) => {
                                         if (error instanceof Error && error.name === 'AbortError') return;
                                         console.error('Company search failed', error);
-                                    }
+                                    });
                                 }, 250);
                             }}
                         />

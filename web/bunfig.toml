@@ -1,5 +1,5 @@
 [fmt]
-ignorePatterns = [".react-router/", "build/", "scripts/", "src/lib/generated/"]
+ignorePatterns = ["build/", "src/lib/generated/"]
 objectWrap = "collapse"
 printWidth = 120
 singleQuote = true
@@ -8,7 +8,7 @@ tabWidth = 4
 trailingComma = "none"
 
 [lint]
-ignorePatterns = [".react-router/", "build/", "scripts/", "src/lib/generated/"]
+ignorePatterns = ["build/", "src/lib/generated/"]
 plugins = ["eslint-plugin-perfectionist"]
 typeCheck = true
 
@@ -18,7 +18,6 @@ correctness = "error"
 [lint.rules]
 "import/*" = "off"
 "jsx-a11y/*" = "off"
-"vitest/*" = "off"
 "oxc/no-accumulating-spread" = "error"
 "perfectionist/sort-imports" = [
     "error",
@@ -46,3 +45,9 @@ files = ["tests/**/*.tsx"]
 
 [lint.overrides.rules]
 "react/globals" = "off"
+
+[serve.static]
+plugins = ["./scripts/mdx.ts", "./scripts/assets.ts", "bun-plugin-tailwind"]
+
+[test]
+preload = ["./scripts/preload.ts"]

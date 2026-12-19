@@ -22,12 +22,12 @@ it('loads chart and composed map families independently without hiding siblings 
     const ref = createRef<MapRef>();
     const map = { id: 'map' };
 
-    vi.doMock('recharts', async (original) => {
+    await vi.doMock('@xlonglink/core/ui/chart-legend', async (original) => {
         loaded.charts = true;
         await charts.promise;
         return await original();
     });
-    vi.doMock('@xlonglink/core/ui/map', async () => {
+    await vi.doMock('@xlonglink/core/ui/map', async () => {
         loaded.maps = true;
         await maps.promise;
         return {
@@ -84,7 +84,7 @@ it('keeps a failed optional chart dependency local to its region', async () => {
     // Arrange
     vi.resetModules();
     const charts = deferred();
-    vi.doMock('recharts', async () => {
+    await vi.doMock('@xlonglink/core/ui/chart-legend', async () => {
         await charts.promise;
         throw new Error('Chart chunk unavailable');
     });
@@ -112,7 +112,7 @@ it('keeps a failed optional chart dependency local to its region', async () => {
         );
     } finally {
         error.mockRestore();
-        vi.doUnmock('recharts');
+        vi.doUnmock('@xlonglink/core/ui/chart-legend');
         vi.doUnmock('@xlonglink/core/ui/map');
     }
 });

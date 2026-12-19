@@ -1,6 +1,7 @@
 @layer theme, base, components, utilities;
 
 @import '@xlonglink/core/brand/styles.css';
+@import 'maplibre-gl/dist/maplibre-gl.css' layer(base);
 @import 'tailwindcss';
 @import '@xlonglink/core/ui/tailwind.css';
 

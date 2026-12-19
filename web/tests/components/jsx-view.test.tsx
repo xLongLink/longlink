@@ -218,6 +218,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     expect(fetched.filter((path) => path === '/proxy/views/entry.js')).toHaveLength(2);
                     expect(fetched.filter((path) => path === '/proxy/views/stale.js')).toHaveLength(2);
 
+                    load.mockRestore();
                     const commands: unknown = ports[0];
                     if (!(commands instanceof workers.MessagePort)) throw new Error('Expected command transport');
                     const activation = Object.getOwnPropertyDescriptor(navigator, 'userActivation');

@@ -90,21 +90,13 @@ updates:
           react-router:
               patterns:
                   - 'react-router'
-                  - '@react-router/dev'
               update-types:
                   - 'minor'
                   - 'patch'
           tailwind:
               patterns:
                   - 'tailwindcss'
-                  - '@tailwindcss/vite'
-              update-types:
-                  - 'minor'
-                  - 'patch'
-          vite:
-              patterns:
-                  - 'vite'
-                  - 'vitest'
+                  - '@tailwindcss/cli'
               update-types:
                   - 'minor'
                   - 'patch'

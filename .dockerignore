@@ -45,7 +45,6 @@ web/tests
 **/.coverage
 **/.coverage.*
 **/.pytest_cache
-**/.react-router
 **/.ruff_cache
 **/htmlcov
 **/coverage

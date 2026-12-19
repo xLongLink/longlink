@@ -121,7 +121,7 @@ jobs:
 
             - name: Build API web bundle
               working-directory: web
-              run: bun --bun react-router build --mode api --logLevel warn
+              run: bun run build:api
 
             - name: Run tests
               working-directory: api
@@ -145,7 +145,7 @@ jobs:
 
             - name: Build SDK web bundle
               working-directory: web
-              run: bun run build:sdk:bundle --logLevel warn
+              run: bun run build:sdk:bundle
 
             - name: Upload SDK browser assets
               uses: actions/upload-artifact@v7.0.2

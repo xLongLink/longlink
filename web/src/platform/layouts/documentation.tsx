@@ -5,7 +5,6 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { Link, Outlet, useLocation, Navigate } from 'react-router';
 import { documentationPages, viewPaths } from '@/platform/publications';
 import { CodeBlock, DocsLayout, DocsTable } from '@xlonglink/core/docs';
-import '@xlonglink/core/docs/styles.css';
 
 // # Pages
 const pages = documentationPages.map(({ url, title, section, components }) => {
