@@ -1,6 +1,7 @@
+import { FileViewer } from '@/views';
 import ViewLayout from './view-layout';
-import { RequestContext } from '@xlonglink/core/runtime';
-import { Box, Button, Dialog, FileViewer } from '@xlonglink/core';
+import { RequestContext } from '@/views/capabilities';
+import { Box, Button, Dialog } from '@xlonglink/core';
 
 /** Documents inline file previews through the scoped Solution API. */
 export default function FileViewerPage() {

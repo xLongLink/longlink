@@ -1,7 +1,8 @@
+import { Menu } from '@/views';
 import ViewLayout from './view-layout';
-import { Menu, Stack } from '@xlonglink/core';
+import { Stack } from '@xlonglink/core';
 import { useLocation, useNavigate } from 'react-router';
-import { MenuNavigationContext } from '@xlonglink/core/runtime';
+import { MenuNavigationContext } from '@/views/capabilities';
 
 /** Documents section navigation and selected content. */
 export default function MenuPage() {

@@ -1,7 +1,8 @@
 import { siteUrl } from '@/site';
 import { api, ApiError } from '@/lib/api';
 import { Page } from '@/components/ui/page';
-import { Avatar, Tabs, Link as RegistryLink } from '@xlonglink/core';
+import { Avatar, Tabs } from '@xlonglink/core';
+import { Link as RegistryLink } from '@/components/ui/link';
 import { zCompanyProfile } from '@/lib/generated/platform-api-v1/zod.gen';
 import { Link, replace, useLoaderData, type ClientLoaderFunctionArgs } from 'react-router';
 import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Building2, MapPin, Scale } from 'lucide-react';

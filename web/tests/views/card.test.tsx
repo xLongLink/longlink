@@ -1,0 +1,133 @@
+// @vitest-environment happy-dom
+import { act } from 'react';
+import { Card } from '@/views';
+import { withMounted } from '../render';
+import { it, expect, vi } from 'vite-plus/test';
+import userEvent from '@testing-library/user-event';
+import { LinkNavigationContext } from '@/views/capabilities';
+
+it('keeps disabled primary controls focusable without live destinations or activation', async () => {
+    const action = vi.fn();
+    const changed = vi.fn();
+    const nested = vi.fn();
+    const navigate = vi.fn();
+    await withMounted(
+        <LinkNavigationContext value={{ baseUrl: 'https://example.com/app/', navigate, download: vi.fn() }}>
+            <Card label="Action" disabled onClick={action}>
+                <p>Action</p>
+                <button onClick={nested}>Nested</button>
+            </Card>
+            <Card label="Selection" disabled selected={false} onSelectedChange={changed}>
+                <p>Selection</p>
+            </Card>
+            <Card label="Link" disabled href="/orders">
+                <p>Link</p>
+            </Card>
+        </LinkNavigationContext>,
+        async (output) => {
+            const user = userEvent.setup();
+            const controls = output.querySelectorAll<HTMLElement>('[data-slot="card-control"]');
+            expect(controls).toHaveLength(3);
+            const texts = output.querySelectorAll('p');
+            expect(texts).toHaveLength(3);
+            const nestedButton = output.querySelector<HTMLButtonElement>('button:not([data-slot="card-control"])');
+            const link = output.querySelector('a');
+
+            if (!nestedButton || !link) throw new Error('Expected nested button and disabled link');
+
+            for (const control of controls) {
+                control.focus();
+                expect(document.activeElement).toBe(control);
+                await act(async () => {
+                    await user.keyboard('{Enter} ');
+                    control.click();
+                });
+            }
+
+            await act(async () => {
+                for (const text of texts) text.click();
+                nestedButton.click();
+            });
+            expect(link.hasAttribute('href')).toBe(false);
+            expect(action).not.toHaveBeenCalled();
+            expect(changed).not.toHaveBeenCalled();
+            expect(navigate).not.toHaveBeenCalled();
+            expect(nested).toHaveBeenCalledOnce();
+        }
+    );
+});
+
+it('routes plain surface clicks through the validated primary link without stealing nested links', async () => {
+    const navigate = vi.fn();
+    const nested = vi.fn((event: React.MouseEvent) => event.preventDefault());
+    await withMounted(
+        <LinkNavigationContext value={{ baseUrl: 'https://example.com/app/', navigate, download: vi.fn() }}>
+            <Card href="/orders">
+                <p>Order</p>
+                <a href="/other" onClick={nested}>
+                    Other
+                </a>
+            </Card>
+        </LinkNavigationContext>,
+        async (output) => {
+            await act(async () => {
+                output.querySelector<HTMLAnchorElement>('a:not([data-slot="card-control"])')?.click();
+            });
+            expect(nested).toHaveBeenCalledOnce();
+            expect(navigate).not.toHaveBeenCalled();
+            await act(async () => {
+                output.querySelector('p')?.click();
+            });
+            expect(navigate).toHaveBeenCalledExactlyOnceWith('/orders');
+            expect(output.querySelector('a')?.href).toBe('https://example.com/app/orders');
+        }
+    );
+});
+
+it('forwards modifier and middle gestures using the resolved destination and rejects unsafe URLs', async () => {
+    const navigate = vi.fn();
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+
+    try {
+        await withMounted(
+            <LinkNavigationContext value={{ baseUrl: 'https://example.com/app/', navigate, download: vi.fn() }}>
+                <Card href="/orders">
+                    <p>Order</p>
+                </Card>
+                <Card href="javascript:alert(1)">
+                    <p>Unsafe</p>
+                </Card>
+            </LinkNavigationContext>,
+            async (output) => {
+                const [card, unsafeCard] = output.querySelectorAll<HTMLElement>('[data-slot="card"]');
+
+                if (!card || !unsafeCard) throw new Error('Expected safe and unsafe link cards');
+                const anchor = card.querySelector('a');
+                const unsafeAnchor = unsafeCard.querySelector('a');
+
+                if (!anchor || !unsafeAnchor) throw new Error('Expected primary links');
+                const gestures: boolean[] = [];
+                anchor.addEventListener('click', (event) => {
+                    gestures.push(event.ctrlKey);
+                    event.preventDefault();
+                });
+                await act(async () => {
+                    card.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true }));
+                    card.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, button: 1 }));
+                    unsafeCard.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+                    unsafeCard.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, button: 1 }));
+                });
+                expect(gestures).toEqual([true]);
+                expect(open).toHaveBeenCalledExactlyOnceWith(
+                    'https://example.com/app/orders',
+                    '_blank',
+                    'noopener,noreferrer'
+                );
+                expect(navigate).not.toHaveBeenCalled();
+                expect(unsafeAnchor.hasAttribute('href')).toBe(false);
+            }
+        );
+    } finally {
+        open.mockRestore();
+    }
+});

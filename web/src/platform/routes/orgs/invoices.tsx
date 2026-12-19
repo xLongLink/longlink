@@ -1,8 +1,8 @@
+import { Link } from '@/components/ui/link';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import {
-    Link,
     Text,
     Badge,
     Empty,

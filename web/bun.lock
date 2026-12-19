@@ -11,7 +11,7 @@
         "@tanstack/react-query": "^5.108.7",
         "@tanstack/react-table": "9.3.1",
         "@tanstack/react-virtual": "^3.14.26",
-        "@xlonglink/core": "0.9.0",
+        "@xlonglink/core": "0.9.1",
         "clsx": "^2.1.1",
         "es-module-shims": "^2.8.4",
         "es-toolkit": "^1.54.0",
@@ -673,7 +673,7 @@
 
     "@voidzero-dev/vite-plus-win32-x64-msvc": ["@voidzero-dev/vite-plus-win32-x64-msvc@1.10.0", "", { "os": "win32", "cpu": "x64" }, "sha512-6iZacbB2uuznh/3L2yLaJJALyr0NmOiESAiTChxhkLWyBpE2Y/8uZlHrdgvkfEm1i17aWEPMMtxiiDEU5yohmw=="],
 
-    "@xlonglink/core": ["@xlonglink/core@0.9.0", "", { "dependencies": { "@base-ui/react": "^1.9.0", "@base-ui/utils": "0.5.0", "@dicebear/core": "^11.2.0", "@dicebear/styles": "^11.2.0", "@fontsource-variable/caveat": "^5.3.1", "@fontsource-variable/geist": "^5.3.1", "@fontsource-variable/geist-mono": "^5.3.1", "@types/geojson": "^7946.0.16", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "lucide-react": "^1.73.0", "mermaid": "^11.17.2", "roughjs": "^4.6.6", "tailwind-merge": "^3.7.3" }, "peerDependencies": { "@hookform/resolvers": "^7.0.15", "@tanstack/react-query": "^5.108.7", "@tanstack/react-table": "9.3.1", "@tanstack/react-virtual": "^3.14.26", "fumadocs-mdx": "^16.1.4", "maplibre-gl": "^6", "pdfjs-dist": "^6.5.438", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0", "react-error-boundary": "^6.1.7", "react-hook-form": "^7.93.0", "react-router": "8.5.4", "recharts": "^3.11.0", "shiki": "^4.6.1", "sonner": "^2.0.8", "vite": "^8.4.4", "zod": "^4.6.7" }, "optionalPeers": ["@hookform/resolvers", "@tanstack/react-query", "@tanstack/react-table", "@tanstack/react-virtual", "fumadocs-mdx", "maplibre-gl", "pdfjs-dist", "react", "react-dom", "react-error-boundary", "react-hook-form", "react-router", "recharts", "shiki", "sonner", "vite", "zod"] }, "sha512-loDeKc/lG0oxjRJWqrXT3ZDNQTtTQdWQhowiLjbLNBJdNBD1DD35UxJ8JJrLlVpNGaPok5HVHJSHPIRxKlVaDA=="],
+    "@xlonglink/core": ["@xlonglink/core@0.9.1", "", { "dependencies": { "@base-ui/react": "^1.9.0", "@base-ui/utils": "0.5.0", "@dicebear/core": "^11.2.0", "@dicebear/styles": "^11.2.0", "@fontsource-variable/caveat": "^5.3.1", "@fontsource-variable/geist": "^5.3.1", "@fontsource-variable/geist-mono": "^5.3.1", "@types/geojson": "^7946.0.16", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "lucide-react": "^1.73.0", "mermaid": "^11.17.2", "roughjs": "^4.6.6", "tailwind-merge": "^3.7.3" }, "peerDependencies": { "@tanstack/react-table": "9.3.1", "@tanstack/react-virtual": "^3.14.26", "maplibre-gl": "^6", "pdfjs-dist": "^6.5.438", "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0", "react-error-boundary": "^6.1.7", "react-hook-form": "^7.93.0", "recharts": "^3.11.0", "shiki": "^4.6.1", "sonner": "^2.0.8", "zod": "^4.6.7" }, "optionalPeers": ["@tanstack/react-table", "@tanstack/react-virtual", "maplibre-gl", "pdfjs-dist", "react", "react-dom", "react-error-boundary", "react-hook-form", "recharts", "shiki", "sonner", "zod"] }, "sha512-0P+2hyZ9MUyvrAO29RWjf/WmFH4EgCxEqCAIZwBBxBovxgGYxn/humhTqNhLoH9U17CBgeNf9zmHA9mBD8CLxA=="],
 
     "@yuku-toolchain/darwin-arm64": ["@yuku-toolchain/darwin-arm64@0.30.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-Z5HPRP/iE8PX60dhwCchXBrlX8uHEVKQoBGt9kpJhy0e0iuA00B4vvMabbiL3/DH17wVJoasEFnXGdH30T0/Qw=="],
 

@@ -1,4 +1,5 @@
 import { api } from '@/lib/api';
+import { Link } from '@/components/ui/link';
 import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { SolutionVisibility } from './solution-visibility';
@@ -11,7 +12,6 @@ import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solu
 import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
 import {
     Icon,
-    Link,
     Text,
     Empty,
     Stack,

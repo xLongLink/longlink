@@ -1,5 +1,5 @@
+import { Tabs } from '@/views';
 import ViewLayout from './view-layout';
-import { Tabs } from '@xlonglink/core';
 import ExampleUrlState from './url-state';
 
 /** Documents native tab composition and selection. */

@@ -3,7 +3,7 @@ import { act } from 'react';
 import { it, expect, vi } from 'vite-plus/test';
 import { withMounted } from '../../../../../render';
 import userEvent from '@testing-library/user-event';
-import { RequestContext } from '@xlonglink/core/runtime';
+import { RequestContext } from '@/views/capabilities';
 import ViewLayout from '@/platform/routes/docs/sdk/views/view-layout';
 import FormDocumentation from '@/platform/routes/docs/sdk/views/form-documentation';
 

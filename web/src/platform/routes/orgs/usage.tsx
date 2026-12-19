@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { useState } from 'react';
 import { api, ApiError } from '@/lib/api';
 import { useForm } from 'react-hook-form';
+import { Link } from '@/components/ui/link';
 import { ExternalLink } from 'lucide-react';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
@@ -9,7 +10,7 @@ import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Card, Link, Text, Input, Stack, Button, Heading, Progress, Separator, Controller } from '@xlonglink/core';
+import { Card, Text, Input, Stack, Button, Heading, Progress, Separator, Controller } from '@xlonglink/core';
 
 const resources = [
     { key: 'cpu', label: 'CPU', unit: 'vCPU', step: 0.25, scale: 1000 },

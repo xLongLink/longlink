@@ -66,6 +66,9 @@ TYPESCRIPT:
 - AVOID single-use helpers, unnecessary abstractions, duplicated state, dead code, or complex solutions.
 
 UI/COMPONENTS:
+- DO import reusable UI and styling from the public `@xlonglink/core` API.
+- DO keep routing, data fetching, submission, and error reporting in LongLink.
+- DON'T move application providers, SDK bindings, or sandbox policies into Core.
 - Use tailwindcss for styling.
 - USE react-error-boundary for errors.
 - DO NOT modify ReUI, ShadcnUI, or MapCN components for simplification (`web/src/components/reui`, `web/src/components/shadcn`, `web/src/components/mapcn`).
@@ -73,7 +76,10 @@ UI/COMPONENTS:
 - MapCN reference: https://www.mapcn.dev/llms.txt
 - ShadcnUI reference: https://ui.shadcn.com/llms.txt.
 
-VIEWS 
+VIEWS
+- DO maintain the explicit Solution JSX exports in `web/src/views/index.ts`.
+- DO adapt Core components in `web/src/views` when they need host behavior.
+- DO verify generated SDK declarations and existing JSX when changing Core versions.
 > Views components follows prop-driven component philosophy: configure layout, alignment, spacing, and styling through component props rather than utility classes or custom CSS. Exposed components do not accept `className` or `style`; preserve their default styling.
 - One file, one view
 - LongLink exposes shared UI components for `.jsx` Views to use directly.

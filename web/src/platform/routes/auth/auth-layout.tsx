@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Icon, Link, Text, Stack, Heading } from '@xlonglink/core';
+import { Link } from '@/components/ui/link';
+import { Icon, Text, Stack, Heading } from '@xlonglink/core';
 
 /** Renders the shared standalone account page frame. */
 export function AuthLayout({

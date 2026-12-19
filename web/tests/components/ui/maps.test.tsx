@@ -5,7 +5,7 @@ import { withMounted } from '../../render';
 import { compileView } from '@/views/compiler';
 import { responseSchema } from '@/views/protocol';
 import userEvent from '@testing-library/user-event';
-import { RequestContext } from '@xlonglink/core/runtime';
+import { RequestContext } from '@/views/capabilities';
 import { it, expect, vi, beforeEach } from 'vite-plus/test';
 import { createExpression } from '@maplibre/maplibre-gl-style-spec';
 import type { FeatureCollection, Polygon, MultiPolygon } from 'geojson';
