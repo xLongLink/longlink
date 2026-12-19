@@ -100,7 +100,7 @@ export function SolutionPage({
         ? (tabs.find((tab) => tab.route === activeView.route)?.label ?? viewLabel(activeView.path))
         : undefined;
 
-    const isNotFound = manifest !== undefined && routePath.length > 0 && match == null;
+    const isNotFound = manifest !== undefined && routePath.length > 0 && match === undefined;
     const title = isNotFound ? 'Page Not Found' : activeViewTitle;
     const brandedTitle = fallbackTitle !== undefined || title ? `${title ?? fallbackTitle} | LongLink` : 'LongLink';
 
@@ -127,14 +127,14 @@ export function SolutionPage({
                 </Button>
             </PageError>
         );
-    } else if (activeView && match && manifest) {
+    } else if (match && manifest) {
         content = (
             <SolutionView
-                path={activeView.path}
+                path={match.route.view.path}
                 viewsUrl={viewsUrl}
                 navigationBaseUrl={navigationBaseUrl}
                 params={Object.fromEntries(
-                    Object.entries(match.params).filter((entry): entry is [string, string] => entry[1] != null)
+                    Object.entries(match.params).filter((entry): entry is [string, string] => entry[1] !== undefined)
                 )}
                 runtime={manifest.runtime}
                 requestBaseUrl={requestBaseUrl}

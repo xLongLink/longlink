@@ -25,7 +25,8 @@ it('loads chart and composed map families independently without hiding siblings 
     await vi.doMock('@xlonglink/core/ui/chart-legend', async (original) => {
         loaded.charts = true;
         await charts.promise;
-        return await original();
+        const module: unknown = await original();
+        return module;
     });
     await vi.doMock('@xlonglink/core/ui/map', async () => {
         loaded.maps = true;
@@ -33,7 +34,7 @@ it('loads chart and composed map families independently without hiding siblings 
         return {
             Map: ({ children, ref: mapRef }: { children: ReactNode; ref: React.Ref<unknown> }) => {
                 useImperativeHandle(mapRef, () => map);
-                return <MapContext value={true}>{children}</MapContext>;
+                return <MapContext value>{children}</MapContext>;
             },
             MapControls: () => <span>{useContext(MapContext) ? 'Map controls' : 'Missing context'}</span>,
             MapGeoJSON: () => <span>{useContext(MapContext) ? 'Map geography' : 'Missing context'}</span>

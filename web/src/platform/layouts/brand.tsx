@@ -4,7 +4,7 @@ import { ExternalLink } from 'lucide-react';
 import Platform from '@/components/layouts/platform';
 
 /** Renders the brand-only shell around routed or supplied Platform content. */
-export default function Brand({ children = <Outlet /> }: { children?: ReactNode }) {
+export default function Brand({ children }: { children?: ReactNode }) {
     return (
         <Platform
             action={
@@ -20,7 +20,7 @@ export default function Brand({ children = <Outlet /> }: { children?: ReactNode 
             }
         >
             <meta name="robots" content="noindex, nofollow" />
-            {children}
+            {children === undefined ? <Outlet /> : children}
         </Platform>
     );
 }

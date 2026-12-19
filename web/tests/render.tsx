@@ -13,7 +13,7 @@ export function hasViewport(
 ): value is Window & { happyDOM: Pick<DetachedWindowAPI, 'setViewport' | 'settings'> } {
     return (
         'happyDOM' in value &&
-        !!value.happyDOM &&
+        value.happyDOM !== null &&
         typeof value.happyDOM === 'object' &&
         'setViewport' in value.happyDOM &&
         typeof value.happyDOM.setViewport === 'function' &&

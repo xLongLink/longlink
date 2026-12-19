@@ -59,14 +59,14 @@ export function Breadcrumbs({ items }: { items: readonly BreadcrumbItem[] }) {
                                     <span className="block max-w-full truncate">{label}</span>
                                 </BreadcrumbPage>
                             );
-                        } else if (href !== undefined) {
+                        } else if (href === undefined) {
+                            entry = <span className="min-w-0 truncate">{label}</span>;
+                        } else {
                             entry = (
                                 <BreadcrumbLink render={<RouterLink to={href} />}>
                                     <span className="block max-w-full truncate">{label}</span>
                                 </BreadcrumbLink>
                             );
-                        } else {
-                            entry = <span className="min-w-0 truncate">{label}</span>;
                         }
 
                         return (

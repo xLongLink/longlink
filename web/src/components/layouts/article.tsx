@@ -40,7 +40,7 @@ export function PublicArticle({
                     <div className="mx-auto flex min-w-0 max-w-[720px] flex-1 flex-col">
                         <PathBreadcrumb labels={articleRouteLabels} root={{ label: 'Home', href: '/' }} />
                     </div>
-                    {article.toc.length ? (
+                    {article.toc.length > 0 ? (
                         <div aria-hidden="true" className="hidden w-56 flex-none min-[64rem]:flex" />
                     ) : null}
                 </div>
@@ -80,7 +80,7 @@ export function ArticleBody({
                             <ArticleFooter lastUpdated={article.lastUpdated} editUrl={article.editUrl} paths={paths} />
                         </article>
                     </div>
-                    {article.toc.length ? (
+                    {article.toc.length > 0 ? (
                         <aside
                             className="sticky top-20 box-border hidden w-56 flex-none flex-col gap-3 self-start p-5 min-[64rem]:flex"
                             aria-label="On this page"
@@ -118,11 +118,13 @@ export function ArticleBody({
     );
 }
 
+const emptyPaths: readonly string[] = [];
+
 /** Renders article metadata and navigation through the collection selected by its caller. */
 export function ArticleFooter({
     lastUpdated,
     editUrl,
-    paths = []
+    paths = emptyPaths
 }: {
     lastUpdated: string;
     editUrl?: string;
@@ -133,9 +135,9 @@ export function ArticleFooter({
     const navigate = useNavigate();
     const pagePath = pathname.replace(/\/+$/, '') || '/';
     const currentPage = paths.indexOf(pagePath);
-    const isCollectionPage = currentPage >= 0;
-    const previousPage = paths[currentPage - 1];
-    const nextPage = paths[currentPage + 1];
+    const isCollectionPage = currentPage !== -1;
+    const previousPage = currentPage > 0 ? paths[currentPage - 1] : undefined;
+    const nextPage = isCollectionPage ? paths.at(currentPage + 1) : undefined;
 
     // Keep unmodified arrow shortcuts available outside native text-entry controls.
     const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {

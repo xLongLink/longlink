@@ -68,6 +68,7 @@ export function SolutionView({
 
     useEffect(() => {
         recoverRuntime();
+        // oxlint-disable-next-line react-hooks/exhaustive-effect-dependencies -- Retry failed assets on navigation, never on the failure itself.
     }, [routePath]);
 
     useEffect(() => {

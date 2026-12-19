@@ -61,17 +61,16 @@ export async function declarations() {
         }
         return !(
             ts.isInterfaceDeclaration(node) &&
-            !node.members.length &&
+            node.members.length === 0 &&
             dom.has(node.name.text) &&
             fallbacks.has(node.name.text)
         );
     });
-    const native =
-        statements
-            .map((node) => node.getFullText(nativeFile))
-            .join('')
-            .replace(/[ \t]+$/gm, '')
-            .trim() + '\n';
+    const native = statements
+        .map((node) => node.getFullText(nativeFile))
+        .join('')
+        .replace(/[ \t]+$/gm, '')
+        .trim();
     const globals = await readFile(path.join(import.meta.dirname, 'frontend.globals.d.ts'), 'utf8');
     const aliases = exports
         .map(({ name }) => name)
@@ -83,5 +82,5 @@ export async function declarations() {
         .map((name) => JSON.stringify(name))
         .join(' | ');
     const globalDeclarations = `${globals.trimEnd().replace(/^declare /gm, '')}\n\ntype IconName = ${icons};\n\n${aliases}`;
-    return `import * as NativeFrontend from './frontend';\n\n${native}\ndeclare global {\n${globalDeclarations.replace(/^(.+)$/gm, '    $1')}\n}\n`;
+    return `import * as NativeFrontend from './frontend';\n\n${native}\n\ndeclare global {\n${globalDeclarations.replace(/^(.+)$/gm, '    $1')}\n}\n`;
 }

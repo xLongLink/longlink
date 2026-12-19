@@ -13,7 +13,7 @@ import { Text, Stack, Empty, Heading } from '@xlonglink/core';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
-import { type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import type { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 
 /** Renders one proxy-backed organization solution after membership resolves. */
 export default function OrganizationSolution() {
@@ -102,7 +102,7 @@ function DeploymentLogs({ solutionId }: { solutionId: string }) {
     return (
         <Stack gap={2}>
             <Heading level={1}>Solution deployment has failed</Heading>
-            {logs.length ? (
+            {logs.length > 0 ? (
                 <div className="max-h-[60vh] overflow-auto" role="region" aria-label="Deployment logs" tabIndex={0}>
                     <Snippet code={logs.join('\n')} showLineNumbers />
                 </div>

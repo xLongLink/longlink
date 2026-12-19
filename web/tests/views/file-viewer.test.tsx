@@ -270,12 +270,12 @@ it('ignores a pending response after replacing the file and releases the display
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
 
     function Example() {
-        const [src, setSource] = useState('/api/first');
+        const [src, setSrc] = useState('/api/first');
 
         return (
             <>
                 <FileViewer src={src} title="Image" />
-                <button type="button" onClick={() => setSource('/api/replacement')}>
+                <button type="button" onClick={() => setSrc('/api/replacement')}>
                     Replace
                 </button>
             </>

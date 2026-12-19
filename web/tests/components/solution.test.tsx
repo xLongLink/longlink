@@ -1080,7 +1080,7 @@ describe('SolutionPage', () => {
                 const bounds = vi
                     .spyOn(parent, 'getBoundingClientRect')
                     .mockReturnValue(new DOMRect(280, -160, 1040, 1600));
-                const layout = vi.fn();
+                const layout = vi.fn<(message: unknown) => void>();
                 port.onmessage = (event) => layout(event.data);
                 const frameDocument = frame.contentDocument;
                 const frameWindow = frame.contentWindow;

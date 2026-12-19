@@ -48,10 +48,10 @@ export function SolutionTags({
                 <Combobox
                     multiple
                     options={options}
-                    placeholder={selected.length ? undefined : 'Select tags'}
+                    placeholder={selected.length === 0 ? 'Select tags' : undefined}
                     readOnly={form.formState.isSubmitting}
                     emptyText={
-                        options.length
+                        options.length > 0
                             ? 'No results found'
                             : 'Create tabs in organization settings under General first.'
                     }

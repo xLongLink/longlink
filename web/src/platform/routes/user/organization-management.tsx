@@ -68,15 +68,15 @@ export default function OrganizationManagement({ presentation }: { presentation:
                 <Separator />
             </Stack>
         );
-    } else if (!onboarding) {
+    } else if (onboarding) {
+        heading = null;
+    } else {
         heading = (
             <div className="flex flex-wrap items-center justify-between min-h-12">
                 <Heading level={1}>Organizations</Heading>
                 <Button onClick={() => setSelected({ type: 'create' })}>Create Organization</Button>
             </div>
         );
-    } else {
-        heading = null;
     }
 
     return (
@@ -110,7 +110,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
                             <TableHeader>
                                 <TableRow>
                                     <TableHead>Name</TableHead>
-                                    {invitations.length > 0 && <TableHead align="end"></TableHead>}
+                                    {invitations.length > 0 && <TableHead align="end" />}
                                 </TableRow>
                             </TableHeader>
                         )}

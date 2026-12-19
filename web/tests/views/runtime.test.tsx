@@ -13,7 +13,10 @@ let runtimeSequence = 0;
 
 function isRuntime(runtime: unknown): runtime is typeof import('@/views/runtime') {
     return (
-        !!runtime && typeof runtime === 'object' && 'initialize' in runtime && typeof runtime.initialize === 'function'
+        runtime !== null &&
+        typeof runtime === 'object' &&
+        'initialize' in runtime &&
+        typeof runtime.initialize === 'function'
     );
 }
 
@@ -307,8 +310,12 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
     let writes = 0;
     let images = 0;
     let reads = 0;
-    let urls = 0;
-    const create = vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:photo-${++urls}`);
+    const urls: string[] = [];
+    const create = vi.spyOn(URL, 'createObjectURL').mockImplementation(() => {
+        const url = `blob:photo-${urls.length + 1}`;
+        urls.push(url);
+        return url;
+    });
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
     const runtime = await initializeRuntime(`export default function View() {
         const [data] = useApi('/api/photo');
@@ -375,10 +382,8 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
         expect(revoke.mock.calls.map(([url]) => url)).toEqual(expect.arrayContaining(before));
         expect(runtime.mount.querySelector('[aria-label="Attachment"] img')?.getAttribute('src')).not.toBe(before[2]);
         window.dispatchEvent(new Event('pagehide'));
-        expect(revoke).toHaveBeenCalledTimes(create.mock.results.length);
-        expect(new Set(revoke.mock.calls.map(([url]) => url))).toEqual(
-            new Set(create.mock.results.map(({ value }) => value))
-        );
+        expect(revoke).toHaveBeenCalledTimes(urls.length);
+        expect(new Set(revoke.mock.calls.map(([url]) => url))).toEqual(new Set(urls));
     } finally {
         runtime.close();
         create.mockRestore();
@@ -487,7 +492,7 @@ async function initializeRuntime(source: string, hash = '') {
         mount,
         channel,
         send(data: unknown) {
-            channel.port1.onmessage?.call(channel.port1, new MessageEvent('message', { data }));
+            channel.port1.onmessage?.(new MessageEvent('message', { data }));
         },
         close() {
             window.dispatchEvent(new Event('pagehide'));
@@ -598,7 +603,7 @@ it('bounds request failures and retries the failed query instead of leaving its 
         return <p>{data.message}</p>;
     }`);
 
-    const failure = '<script>untrusted diagnostic</script>' + 'x'.repeat(1500);
+    const failure = `<script>untrusted diagnostic</script>${'x'.repeat(1500)}`;
     const requests: number[] = [];
 
     runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
@@ -960,8 +965,8 @@ it('updates host subscriptions only when the first or last control for a URL key
     const send = vi.spyOn(runtime.channel.port1, 'postMessage');
     const subscriptions = () =>
         send.mock.calls
-            .map(([message]) => message)
-            .filter((message: { type: string }) => message.type === 'url-subscribe');
+            .map(([message]) => commandSchema.parse(message))
+            .filter((message) => message.type === 'url-subscribe');
 
     try {
         await vi.waitFor(() => expect(runtime.mount.querySelectorAll('[role="tablist"]')).toHaveLength(2));
@@ -1006,7 +1011,7 @@ it('restores controlled tabs only when their ready URL key changes, including ID
     const commands: unknown[] = [];
     runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => commands.push(commandSchema.parse(event.data));
     const send = vi.spyOn(runtime.channel.port1, 'postMessage');
-    const changes = () => JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '[]');
+    const changes = (): unknown => JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '[]');
 
     try {
         await vi.waitFor(() => expect(commands).toContainEqual({ type: 'url-subscribe', keys: ['section'] }));
@@ -1033,9 +1038,7 @@ it('restores controlled tabs only when their ready URL key changes, including ID
         await act(async () => {
             runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: 'inventory=changed' });
         });
-        expect(send.mock.calls.map(([message]) => message).filter((message) => message.type === 'url-select')).toEqual(
-            []
-        );
+        expect(send.mock.calls.some(([message]) => commandSchema.parse(message).type === 'url-select')).toBe(false);
         expect(changes()).toEqual(['overview']);
 
         // Act
@@ -1424,7 +1427,7 @@ it('preserves background geometry during fullscreen promotion and restores norma
 });
 
 it('keeps evaluation diagnostics bounded and inert in the same Solution View region', async () => {
-    const failure = '<img src=x onerror=alert(1)>' + 'y'.repeat(1500);
+    const failure = `<img src=x onerror=alert(1)>${'y'.repeat(1500)}`;
     const runtime = await initializeRuntime(`throw new Error(${JSON.stringify(failure)});`);
 
     try {
