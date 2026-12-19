@@ -48,7 +48,8 @@ export async function publish(source: string, destination: string): Promise<void
                 } catch (rollbackError) {
                     throw new AggregateError(
                         [error, rollbackError],
-                        `Asset publication and rollback failed; previous build retained at ${previous}`
+                        `Asset publication and rollback failed; previous build retained at ${previous}`,
+                        { cause: rollbackError }
                     );
                 }
                 retainBackup = false;

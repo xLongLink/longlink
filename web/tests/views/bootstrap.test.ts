@@ -1,29 +1,15 @@
 import path from 'node:path';
-import { build } from 'vite';
 import { runInNewContext } from 'node:vm';
 import { it, expect, vi, beforeAll } from 'vitest';
 
 let bootstrap: string;
 
 beforeAll(async () => {
-    const built = await build({
-        configFile: false,
-        publicDir: false,
-        logLevel: 'silent',
-        build: {
-            write: false,
-            lib: {
-                entry: path.resolve(import.meta.dirname, '../../src/views/bootstrap.ts'),
-                formats: ['iife'],
-                name: 'ViewBootstrap'
-            }
-        }
+    const built = await Bun.build({
+        entrypoints: [path.resolve(import.meta.dirname, '../../src/views/bootstrap.ts')],
+        format: 'iife'
     });
-    const result = Array.isArray(built) ? built[0] : built;
-    if (!result || !('output' in result)) throw new Error('Missing bootstrap output');
-    const chunk = result.output.find((output) => output.type === 'chunk');
-    if (!chunk) throw new Error('Missing bootstrap script');
-    bootstrap = chunk.code;
+    bootstrap = await built.outputs[0].text();
 }, 30_000);
 
 it.each([

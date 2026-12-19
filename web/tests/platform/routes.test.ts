@@ -1,9 +1,9 @@
 import { it, expect } from 'vitest';
 import routes from '@/platform/routes';
 import { matchRoutes } from 'react-router';
+import { loader } from '@/platform/routes/companies';
+import type { LoaderFunctionArgs } from 'react-router';
 import { brandingPaths } from '@/platform/publications';
-import { clientLoader } from '@/platform/routes/companies';
-import type { ClientLoaderFunctionArgs } from 'react-router';
 
 it('keeps the legacy Communication URL routable and published', () => {
     // Arrange
@@ -25,7 +25,7 @@ it('keeps unknown documentation URLs inside the documentation layout', () => {
     const matches = matchRoutes(routes, path);
 
     // Assert
-    expect(matches?.at(-2)?.route).toMatchObject({ file: './layouts/documentation.tsx' });
+    expect(matches?.at(-2)?.route).toMatchObject({ id: 'documentation' });
     expect(matches?.at(-1)?.route).toMatchObject({ id: 'docs-not-found' });
 });
 
@@ -36,7 +36,7 @@ it.each(['/explore/solutions', '/explore/solutions/old', '/explore/solutions/old
         const route = matchRoutes(routes, path)?.at(-1)?.route;
 
         // Assert
-        expect(route).toMatchObject({ file: '../components/layouts/not-found.tsx', id: 'retired-solutions' });
+        expect(route).toMatchObject({ handle: 'not-found', id: 'retired-solutions' });
     }
 );
 
@@ -49,20 +49,20 @@ it.each(['', '/orders/123'])('resolves UUID public solution routes with suffix %
     const match = matchRoutes(routes, `/${organization}/${solution}${suffix}`)?.at(-1);
 
     // Assert
-    expect(match?.route).toMatchObject({ file: './routes/public-solution.tsx' });
+    expect(match?.route).toMatchObject({ id: 'public-solution' });
     expect(match?.params).toMatchObject({ organization, solution });
 });
 
 it.each([
-    { path: '/ch', file: './routes/companies.tsx', params: {} },
-    { path: '/ch/example-company', file: './routes/company.tsx', params: { slug: 'example-company' } },
-    { path: '/explore/companies', file: './routes/explore-companies.tsx', params: {} }
-])('resolves $path to its company entry point', ({ path, file, params }) => {
+    { path: '/ch', id: 'companies', params: {} },
+    { path: '/ch/example-company', id: 'company', params: { slug: 'example-company' } },
+    { path: '/explore/companies', id: 'explore-companies', params: {} }
+])('resolves $path to its company entry point', ({ path, id, params }) => {
     // Act
     const match = matchRoutes(routes, path)?.at(-1);
 
     // Assert
-    expect(match?.route).toMatchObject({ file });
+    expect(match?.route).toMatchObject({ id });
     expect(match?.params).toEqual(params);
 });
 
@@ -73,7 +73,7 @@ it('preserves directory filters when redirecting the legacy company entry point'
     // Act
     let redirect: unknown;
     try {
-        clientLoader({ request } as ClientLoaderFunctionArgs);
+        loader({ request } as LoaderFunctionArgs);
     } catch (error) {
         redirect = error;
     }

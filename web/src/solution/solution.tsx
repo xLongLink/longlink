@@ -3,9 +3,6 @@ import { DevelopmentProfile } from '@/solution/profile';
 import { SolutionPage } from '@/views/host/solution-page';
 import { PathBreadcrumb } from '@/components/ui/breadcrumbs';
 
-/** Replaces the root SPA fallback metadata after the Solution route hydrates. */
-export const meta = () => [];
-
 /** Renders an SDK solution from its local view manifest. */
 export default function Solution() {
     return (

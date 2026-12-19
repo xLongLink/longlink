@@ -75,9 +75,7 @@ build:
 
 # Build required bundles and run all test suites.
 test:
-	cd web && bun run build:views
-	cd web && bun --bun react-router build --mode api --logLevel warn
-	cd web && bun --bun react-router build --mode sdk --logLevel warn
+	cd web && bun run build
 	cd web && bun run typecheck:views
 	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
 	cd sdk/python && uv run --locked --group dev pytest --cov --cov-report=term-missing
@@ -115,7 +113,7 @@ up:
 # Build and push the local sample, preserving an existing development project.
 # Keep sample preparation explicit in image and sdk so each workflow remains standalone.
 image:
-	cd web && bun run build:sdk:bundle --logLevel warn
+	cd web && bun run build:sdk:bundle
 	@if [ ! -d sdk/python/dev ]; then \
 		cd sdk/python && uv run --locked longlink init --folder dev --name sample && \
 		printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> dev/pyproject.toml; \
@@ -187,16 +185,16 @@ tunnel:
 	cloudflared tunnel --url http://127.0.0.1:8000 --no-autoupdate
 
 
-# Run the Vite web app with fresh dependency and route caches.
+# Run the web development server.
 web:
 	cd web && bun install --frozen-lockfile
-	rm -rf -- web/.react-router web/node_modules/.vite-temp
-	cd web && bun run dev --force
+	cd web && bun run dev
 
 
 # Recreate and run the local sample Solution from the current scaffold.
 sdk:
-	cd web && bun run build:sdk:bundle --logLevel warn
+	cd web && bun install --frozen-lockfile
+	cd web && bun run build:sdk:bundle
 	# Remove only the generated sample, including its database, storage, and local edits.
 	rm -rf -- sdk/python/dev
 	cd sdk/python && uv run --locked longlink init --folder dev --name sample

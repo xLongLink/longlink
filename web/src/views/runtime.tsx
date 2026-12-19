@@ -29,7 +29,6 @@ import {
     urlSelectionSchema,
     runtimeMessageSchema
 } from './protocol';
-import '../theme.css';
 
 declare global {
     interface Window {

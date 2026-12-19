@@ -5,22 +5,21 @@
     "license": "Apache-2.0",
     "type": "module",
     "scripts": {
-        "build:views": "bun --bun vite build --configLoader native --config vite.views.config.ts",
-        "build": "bun run build:views && bun --bun tsc -b && bun --bun react-router build --mode api --logLevel warn && bun --bun react-router build --mode sdk --logLevel warn",
+        "build:views": "bun scripts/views.ts",
+        "build": "bun run build:api && bun run build:sdk:bundle",
         "check": "bun lint && bun fmt --check",
-        "typecheck": "bun --bun tsc -b && bun run typecheck:views",
+        "typecheck": "bun --bun tsc && bun run typecheck:views",
         "typecheck:views": "bun --bun tsc -p tests/views/fixtures/tsconfig.json",
-        "build:api": "bun --bun tsc -b && bun --bun react-router build --mode api",
-        "build:sdk": "bun run build:views && bun --bun tsc -b && bun --bun react-router build --mode sdk",
-        "build:sdk:bundle": "bun run build:views && bun --bun react-router build --mode sdk",
+        "build:api": "bun --bun tsc && bun scripts/build.tsx api",
+        "build:sdk": "bun --bun tsc && bun run build:sdk:bundle",
+        "build:sdk:bundle": "bun run build:views && bun scripts/build.tsx sdk",
         "export:platform-api": "uv --directory ../api run --env-file .env.sample python -m scripts.openapi",
         "format": "bun lint --fix && bun fmt",
         "generate:platform-api": "bun run export:platform-api && bun --bun openapi-ts --file openapi-ts.config.ts",
         "check:platform-api": "bun run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
-        "dev": "bun --bun react-router dev --mode api",
-        "dev:sdk": "bun run build:views && bun --bun react-router dev --mode sdk",
-        "routes": "bun --bun react-router routes",
-        "test": "bun --bun vitest run"
+        "dev": "bun scripts/dev.ts api",
+        "dev:sdk": "bun scripts/dev.ts sdk",
+        "test": "bun test --parallel=4"
     },
     "dependencies": {
         "@base-ui/react": "^1.9.0",
@@ -52,15 +51,16 @@
     },
     "devDependencies": {
         "@hey-api/openapi-ts": "0.99.0",
-        "@mdx-js/rollup": "^3.1.1",
-        "@react-router/dev": "8.5.4",
+        "@mdx-js/mdx": "3.1.1",
         "@shikijs/rehype": "4.6.1",
-        "@tailwindcss/vite": "^4.3.5",
+        "@tailwindcss/cli": "4.3.5",
         "@testing-library/user-event": "14.6.14",
+        "@types/bun": "1.5.0",
         "@types/geojson": "^7946.0.16",
         "@types/node": "^26.6.11",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
+        "bun-plugin-tailwind": "0.1.2",
         "dts-bundle-generator": "^10.0.0",
         "eslint-plugin-perfectionist": "^5.13.0",
         "happy-dom": "^21.0.4",
@@ -69,9 +69,7 @@
         "remark-gfm": "^4.0.1",
         "remark-mdx-frontmatter": "^6.0.0",
         "tailwindcss": "^4.3.5",
-        "typescript": "5.9.3",
-        "vite": "^8.4.4",
-        "vitest": "^5.1.2"
+        "typescript": "5.9.3"
     },
     "patchedDependencies": {
         "dts-bundle-generator@10.0.0": "patches/dts-bundle-generator@10.0.0.patch"

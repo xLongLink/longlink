@@ -6,7 +6,10 @@ import { isCancelledError } from '@tanstack/react-query';
 export const ApiErrorContext = createContext<ErrorReporter | null>(null);
 
 export function isCanceledRequest(cause: unknown) {
-    return isCancelledError(cause) || (cause instanceof Error && cause.name === 'AbortError');
+    return (
+        isCancelledError(cause) ||
+        ((cause instanceof Error || cause instanceof DOMException) && cause.name === 'AbortError')
+    );
 }
 
 export function useApiError() {

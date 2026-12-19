@@ -4,7 +4,7 @@ import { Page } from '@/components/ui/page';
 import { Avatar, Tabs } from '@xlonglink/core';
 import { Link as RegistryLink } from '@/components/ui/link';
 import { zCompanyProfile } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Link, replace, useLoaderData, type ClientLoaderFunctionArgs } from 'react-router';
+import { Link, replace, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Building2, MapPin, Scale } from 'lucide-react';
 
 export {
@@ -13,7 +13,7 @@ export {
 } from '@/platform/components/company-state';
 
 /** Resolves company slugs and replaces UID aliases with their canonical URL. */
-export async function clientLoader({ params, request }: ClientLoaderFunctionArgs) {
+export async function loader({ params, request }: LoaderFunctionArgs) {
     const slug = params.slug ?? '';
     let payload: unknown;
     try {
@@ -36,7 +36,7 @@ export async function clientLoader({ params, request }: ClientLoaderFunctionArgs
 
 /** Presents company details without account or claiming workflows. */
 export default function Company() {
-    const { company } = useLoaderData<typeof clientLoader>();
+    const { company } = useLoaderData<typeof loader>();
     const metadata = [
         {
             label: 'UID',

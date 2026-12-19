@@ -12,16 +12,11 @@ for (const entry of [
     "src",
     "scripts",
     "public",
-    "react-router.config.ts",
-    "vite.config.ts",
-    "vite.views.config.ts",
-    "tsconfig.app.json",
     "tsconfig.json",
-    "tsconfig.node.json",
 ]) {
     await cp(`../../web/${entry}`, `${web}/${entry}`, { recursive: true });
 }
 await $`bun install --frozen-lockfile`.cwd(web);
-await $`bun run build:sdk:bundle --logLevel warn`.cwd(web);
+await $`bun run build:sdk:bundle`.cwd(web);
 await rm("dist/web", { recursive: true, force: true });
 await cp(`${assets}/web`, "dist/web", { recursive: true });
