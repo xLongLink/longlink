@@ -1,0 +1,6 @@
+**
+!dist/solution
+!dist/web/**
+!template/src/views/**/*.jsx
+!template/migrations/**/*.sql
+!template/migrations/meta/_journal.json
