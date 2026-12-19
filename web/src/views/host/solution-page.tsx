@@ -5,17 +5,15 @@ import { startCase } from 'es-toolkit/compat';
 import { PageError } from '@/components/ui/utils';
 import { manifestSchema } from '@/views/manifest';
 import Platform from '@/components/layouts/platform';
-import { Spinner } from '@xlonglink/core/ui/spinner';
 import type { IconName } from 'lucide-react/dynamic';
 import type { DevelopmentUser } from '@/views/manifest';
+import { Icon, Button, Spinner } from '@xlonglink/core';
 import { viewSourceOptions } from '@/views/host/queries';
 import { SolutionView } from '@/views/host/solution-view';
-import { Icon } from '@xlonglink/core/views/display/icon';
-import { Button } from '@xlonglink/core/views/action/button';
+import { resolveNavigationUrl } from '@xlonglink/core/runtime';
 import { matchRoutes, Navigate, useParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
-import { RELATIVE_URL_ORIGIN, resolveNavigationUrl } from '@xlonglink/core/views/lib/url';
 
 const EMPTY_VIEWS = [] as const;
 
@@ -69,7 +67,7 @@ export function SolutionPage({
         `/${routePath}`
     )?.[0];
 
-    const viewsLocation = new URL(viewsUrl, RELATIVE_URL_ORIGIN);
+    const viewsLocation = new URL(viewsUrl, 'https://solution.invalid');
     const requestBaseLocation = new URL('.', viewsLocation);
     const requestBaseUrl = viewsUrl.startsWith('/') ? requestBaseLocation.pathname : requestBaseLocation.toString();
 
@@ -143,7 +141,7 @@ export function SolutionPage({
     } else {
         content = (
             <div className="flex min-h-(--page-content-height) w-full min-w-0 items-center justify-center">
-                <Spinner className="motion-reduce:animate-none" />
+                <Spinner />
             </div>
         );
     }

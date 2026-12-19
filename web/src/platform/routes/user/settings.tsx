@@ -4,19 +4,12 @@ import Connections from './connections';
 import { useLocation } from 'react-router';
 import AppearanceSettings from './appearance';
 import { ApiBoundary } from '@/components/api';
-import { Input } from '@xlonglink/core/ui/input';
-import { Stack } from '@xlonglink/core/layout/stack';
-import { Separator } from '@xlonglink/core/ui/separator';
-import { Text } from '@xlonglink/core/views/display/text';
 import { Plug, UserRound, Building2 } from 'lucide-react';
-import { Field, FieldLabel } from '@xlonglink/core/ui/field';
-import { Avatar } from '@xlonglink/core/views/display/avatar';
 import OrganizationManagement from './organization-management';
-import { Heading } from '@xlonglink/core/views/display/heading';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
 import { useUpdateUser, useAuthenticatedUser } from '@/platform/hooks/use-user';
-import { ConfirmationProvider } from '@xlonglink/core/views/action/confirmation';
+import { Text, Stack, Avatar, Heading, Input, ConfirmationProvider, Separator } from '@xlonglink/core';
 
 /** Renders account metadata and resets drafts when the authenticated identity changes. */
 export default function Settings() {
@@ -96,24 +89,22 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
                 ) : (
                     <Stack gap={8}>
                         <Stack gap={4}>
-                            <Stack gap={0} justify="end" className="min-h-8">
+                            <div className="flex flex-col justify-end min-h-8">
                                 <Heading level={2} trim>
                                     Account
                                 </Heading>
-                            </Stack>
+                            </div>
                             <Separator />
-                            <Field className="min-w-0">
-                                <FieldLabel htmlFor="account-name">Username</FieldLabel>
-                                <Input
-                                    id="account-name"
-                                    value={name}
-                                    required
-                                    aria-required
-                                    readOnly={userUpdate.isPending}
-                                    onChange={(event) => setName(event.target.value)}
-                                    onBlur={saveAccount}
-                                />
-                            </Field>
+                            <Input
+                                label="Username"
+                                id="account-name"
+                                value={name}
+                                required
+                                aria-required
+                                readOnly={userUpdate.isPending}
+                                onChange={(event) => setName(event.target.value)}
+                                onBlur={saveAccount}
+                            />
                         </Stack>
                         <AppearanceSettings />
                     </Stack>

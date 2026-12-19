@@ -8,9 +8,8 @@ import { ApiBoundary } from '@/components/api';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { Card, CardHeader, CardContent } from '@xlonglink/core/ui/card';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Link, Text, Input, Stack, Button, Heading, Progress, Separator, Controller } from '@xlonglink/core/views';
+import { Card, Link, Text, Input, Stack, Button, Heading, Progress, Separator, Controller } from '@xlonglink/core';
 
 const resources = [
     { key: 'cpu', label: 'CPU', unit: 'vCPU', step: 0.25, scale: 1000 },
@@ -19,17 +18,12 @@ const resources = [
 ] as const;
 
 const sections = {
-    compute: {
-        title: 'Compute',
-        fields: { cpu: 'compute_cpu_millicores', ram: 'compute_ram_bytes' },
-        color: 'bg-blue-500/10'
-    },
+    compute: { title: 'Compute', fields: { cpu: 'compute_cpu_millicores', ram: 'compute_ram_bytes' } },
     database: {
         title: 'Database',
-        fields: { cpu: 'database_cpu_millicores', ram: 'database_ram_bytes', storage: 'database_storage_bytes' },
-        color: 'bg-violet-500/10'
+        fields: { cpu: 'database_cpu_millicores', ram: 'database_ram_bytes', storage: 'database_storage_bytes' }
     },
-    storage: { title: 'Storage', fields: { storage: 'storage_bytes' }, color: 'bg-emerald-500/10' }
+    storage: { title: 'Storage', fields: { storage: 'storage_bytes' } }
 } as const;
 
 type ResourceKey = (typeof resources)[number]['key'];
@@ -59,16 +53,13 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
             <Separator />
             <Stack gap={4}>
                 {(['compute', 'database', 'storage'] as const).map((section) => {
-                    const { title, color } = sections[section];
+                    const { title } = sections[section];
                     const cardFields: Partial<Record<ResourceKey, CapacityField>> = sections[section].fields;
                     return (
-                        <Card key={section} className="pt-0">
-                            <CardHeader
-                                className={`flex flex-col items-stretch gap-2 border-b py-2 [.border-b]:pb-2 sm:flex-row sm:items-center sm:justify-between ${color}`}
-                            >
-                                <Heading level={3} size={4}>
-                                    {title}
-                                </Heading>
+                        <Card
+                            key={section}
+                            title={title}
+                            action={
                                 <Stack direction="horizontal" wrap="wrap" justify="end" gap={2}>
                                     {section === 'compute' && (
                                         <Link variant="outline" size="sm" href="/pricing/" target="_blank">
@@ -93,8 +84,9 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                                         </Button>
                                     )}
                                 </Stack>
-                            </CardHeader>
-                            <CardContent className="flex flex-col gap-4">
+                            }
+                        >
+                            <Stack gap={4}>
                                 {section === 'compute' && (
                                     <Progress
                                         value={usage.solutions}
@@ -163,7 +155,7 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                                         <StorageUsage base={base} section={section} />
                                     </ApiBoundary>
                                 ) : null}
-                            </CardContent>
+                            </Stack>
                         </Card>
                     );
                 })}

@@ -1,18 +1,23 @@
 import type { ReactNode } from 'react';
 import Platform from '@/components/layouts/platform';
-import { Skeleton } from '@xlonglink/core/ui/skeleton';
-import { SidebarMenuButton } from '@xlonglink/core/ui/sidebar';
+import { Skeleton, SidebarMenuButton } from '@xlonglink/core';
 import { PageContainer } from '@/components/layouts/page-container';
 
 export function ViewLoading({ label = 'Loading page' }: { label?: string }) {
     return (
         <div role="status" aria-label={label} className="flex min-w-0 flex-col gap-8 p-4">
             <div aria-hidden="true" className="flex flex-col gap-6">
-                <Skeleton className="h-8 w-40 motion-reduce:animate-none" />
-                <Skeleton className="h-9 w-full max-w-sm motion-reduce:animate-none" />
+                <span className="block h-8 w-40">
+                    <Skeleton shape="block" />
+                </span>
+                <span className="block h-9 w-full max-w-sm">
+                    <Skeleton shape="block" />
+                </span>
                 <div className="flex flex-col gap-4">
                     {['first', 'second', 'third'].map((row) => (
-                        <Skeleton key={row} className="h-10 w-full motion-reduce:animate-none" />
+                        <span key={row} className="block h-10 w-full">
+                            <Skeleton shape="block" />
+                        </span>
                     ))}
                 </div>
             </div>
@@ -36,19 +41,29 @@ export function AppLoading({
             sidebarHeader={sidebarHeader}
             action={
                 <SidebarMenuButton size="lg" render={<div aria-hidden="true" />}>
-                    <Skeleton className="size-8 shrink-0 rounded-full motion-reduce:animate-none" />
+                    <Skeleton shape="avatar" />
                     <span className="flex min-w-0 flex-1 flex-col gap-1 group-data-[collapsible=icon]:hidden">
-                        <Skeleton className="h-4 w-24 max-w-full motion-reduce:animate-none" />
-                        <Skeleton className="h-3 w-32 max-w-full motion-reduce:animate-none" />
+                        <span className="block h-4 w-24 max-w-full">
+                            <Skeleton shape="block" />
+                        </span>
+                        <span className="block h-3 w-32 max-w-full">
+                            <Skeleton shape="block" />
+                        </span>
                     </span>
                 </SidebarMenuButton>
             }
-            breadcrumb={<Skeleton aria-hidden="true" className="h-4 w-32 motion-reduce:animate-none" />}
+            breadcrumb={
+                <span aria-hidden="true" className="block h-4 w-32">
+                    <Skeleton shape="block" />
+                </span>
+            }
             navigationFallback={
                 navigationFallback ?? (
                     <li aria-hidden="true" className="flex flex-col gap-3 p-2">
                         {['first', 'second', 'third'].map((item) => (
-                            <Skeleton key={item} className="h-5 w-full motion-reduce:animate-none" />
+                            <span key={item} className="block h-5 w-full">
+                                <Skeleton shape="block" />
+                            </span>
                         ))}
                     </li>
                 )

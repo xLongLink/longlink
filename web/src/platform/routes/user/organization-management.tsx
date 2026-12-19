@@ -1,21 +1,29 @@
 import { api } from '@/lib/api';
+import { cn } from '@/lib/classes';
 import { ExternalLink, Plus } from 'lucide-react';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Stack } from '@xlonglink/core/layout/stack';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { Separator } from '@xlonglink/core/ui/separator';
-import { Link } from '@xlonglink/core/views/action/link';
-import { Text } from '@xlonglink/core/views/display/text';
-import { Badge } from '@xlonglink/core/views/display/badge';
-import { Empty } from '@xlonglink/core/views/display/empty';
-import { Button } from '@xlonglink/core/views/action/button';
-import { Avatar } from '@xlonglink/core/views/display/avatar';
-import { Heading } from '@xlonglink/core/views/display/heading';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@xlonglink/core/views/display/table';
+import {
+    Link,
+    Text,
+    Stack,
+    Badge,
+    Empty,
+    Button,
+    Avatar,
+    Heading,
+    Separator,
+    Table,
+    TableHeader,
+    TableBody,
+    TableRow,
+    TableHead,
+    TableCell
+} from '@xlonglink/core';
 
 const membershipsQuery = apiQueryOptions('/api/v1/me/organizations', schemas.zUserOrganizationMembership.array());
 
@@ -47,42 +55,30 @@ export default function OrganizationManagement({ presentation }: { presentation:
     // Keep overview onboarding and settings presentation around the same membership workflow.
     return (
         <>
-            <Stack
-                gap={presentation === 'settings' ? 0 : 4}
-                justify={onboarding ? 'center' : undefined}
-                className={onboarding ? 'min-h-(--page-content-height)' : undefined}
+            <div
+                className={cn(
+                    'flex flex-col',
+                    onboarding && 'min-h-(--page-content-height) justify-center',
+                    presentation !== 'settings' && 'gap-4'
+                )}
             >
                 {presentation === 'settings' ? (
                     <Stack gap={4}>
-                        <Stack
-                            gap={0}
-                            direction="horizontal"
-                            justify="between"
-                            align="end"
-                            wrap="wrap"
-                            className="min-h-8"
-                        >
+                        <div className="flex flex-wrap items-end justify-between min-h-8">
                             <Heading level={2} trim>
                                 Organizations
                             </Heading>
                             <Button size="sm" onClick={() => setSelected({ type: 'create' })}>
                                 Create Organization
                             </Button>
-                        </Stack>
+                        </div>
                         <Separator />
                     </Stack>
                 ) : !onboarding ? (
-                    <Stack
-                        gap={0}
-                        direction="horizontal"
-                        justify="between"
-                        align="center"
-                        wrap="wrap"
-                        className="min-h-12"
-                    >
+                    <div className="flex flex-wrap items-center justify-between min-h-12">
                         <Heading level={1}>Organizations</Heading>
                         <Button onClick={() => setSelected({ type: 'create' })}>Create Organization</Button>
-                    </Stack>
+                    </div>
                 ) : null}
                 {onboarding ? (
                     <Empty
@@ -184,7 +180,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
                         </TableBody>
                     </Table>
                 )}
-            </Stack>
+            </div>
             {selected?.type === 'create' && <CreateOrganization onClose={closeSelected} />}
             {selected && selected.type !== 'create' && (
                 <MembershipConfirmation

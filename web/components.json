@@ -8,7 +8,7 @@
     "aliases": {
         "components": "@/components",
         "ui": "@xlonglink/core/ui",
-        "utils": "@xlonglink/core/utils",
+        "utils": "@/lib/classes",
         "lib": "@/lib",
         "hooks": "@/lib/hooks"
     },

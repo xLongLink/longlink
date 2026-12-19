@@ -1,8 +1,8 @@
-export { AreaChart } from '@xlonglink/core/views/charts/area';
-export { BarChart } from '@xlonglink/core/views/charts/bar';
-export { LineChart } from '@xlonglink/core/views/charts/line';
-export { PieChart } from '@xlonglink/core/views/charts/pie';
-export { RadarChart } from '@xlonglink/core/views/charts/radar';
-export { RadialBarChart } from '@xlonglink/core/views/charts/radial-bar';
-export { Sankey } from '@xlonglink/core/views/charts/sankey';
-export { ChartLegend } from '@xlonglink/core/views/charts/legend';
+export { AreaChart } from '@xlonglink/core/ui/area-chart';
+export { BarChart } from '@xlonglink/core/ui/bar-chart';
+export { LineChart } from '@xlonglink/core/ui/line-chart';
+export { PieChart } from '@xlonglink/core/ui/pie-chart';
+export { RadarChart } from '@xlonglink/core/ui/radar-chart';
+export { RadialBarChart } from '@xlonglink/core/ui/radial-bar-chart';
+export { Sankey } from '@xlonglink/core/ui/sankey';
+export { ChartLegend } from '@xlonglink/core/ui/chart-legend';

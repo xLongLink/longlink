@@ -14,7 +14,7 @@ import {
     TableBody,
     TableCell,
     useConfirm
-} from '@xlonglink/core/views';
+} from '@xlonglink/core';
 
 /** Lists organization-owned registry connections without loading credentials. */
 export default function Registries({ base, canMaintain }: { base: string; canMaintain: boolean }) {

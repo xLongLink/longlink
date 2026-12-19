@@ -78,7 +78,7 @@ export default function ReactHooksPage() {
                     <h3 className="font-semibold tracking-tight text-3xl" id={name.toLowerCase()}>
                         {name}
                     </h3>
-                    <InlineCode className="self-start">{signature}</InlineCode>
+                    <InlineCode>{signature}</InlineCode>
                     <ViewCode code={code} />
                 </section>
             ))}

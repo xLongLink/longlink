@@ -5,20 +5,18 @@ import { CircleX } from 'lucide-react';
 import { compileView } from './compiler';
 import { PendingRequests } from './pending';
 import { createRoot } from 'react-dom/client';
-import { Spinner } from '@xlonglink/core/ui/spinner';
 import { ErrorBoundary } from 'react-error-boundary';
-import { ReportedError } from '@xlonglink/core/views/lib/reported';
+import { Spinner, ConfirmationProvider } from '@xlonglink/core';
 import { appearanceSchema, type Appearance } from '@/lib/appearance';
-import { ConfirmationProvider } from '@xlonglink/core/views/action/confirmation';
-import { Alert, AlertTitle, AlertDescription, AlertAction } from '@xlonglink/core/reui/alert';
 import { QueryClient, QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
 import {
+    ReportedError,
     RequestContext,
     LinkNavigationContext,
     MenuNavigationContext,
     UrlStateContext,
     DialogActivityContext
-} from '@xlonglink/core/views/lib/view-capabilities';
+} from '@xlonglink/core/runtime';
 import {
     requestPayloadSchema,
     parametersSchema,
@@ -45,22 +43,18 @@ let initialized = false;
 /** Presents bounded diagnostics without interpreting authored error text as markup. */
 function ViewFailure({ title, message, retry }: { title: string; message: string; retry?: () => void }) {
     return (
-        <Alert role="status" variant="destructive">
-            <CircleX aria-hidden="true" />
-            <AlertTitle className="line-clamp-none wrap-anywhere">
-                <h2>{title}</h2>
-            </AlertTitle>
-            <AlertDescription className="min-w-0 wrap-anywhere">
+        <div role="status" className="flex items-start gap-3 rounded-lg border p-4 text-destructive">
+            <CircleX className="size-5 shrink-0" aria-hidden="true" />
+            <div className="min-w-0 grow wrap-anywhere">
+                <h2 className="font-medium">{title}</h2>
                 <p>{message.slice(0, 1024)}</p>
-            </AlertDescription>
+            </div>
             {retry && (
-                <AlertAction>
-                    <components.Button type="button" variant="outline" onClick={retry}>
-                        Retry
-                    </components.Button>
-                </AlertAction>
+                <components.Button type="button" variant="outline" onClick={retry}>
+                    Retry
+                </components.Button>
             )}
-        </Alert>
+        </div>
     );
 }
 
@@ -334,7 +328,7 @@ export function initialize(data: unknown, port: MessagePort): void {
                             <React.Suspense
                                 fallback={
                                     <div className="grid min-h-dvh w-full place-items-center">
-                                        <Spinner aria-label="Loading View" className="motion-reduce:animate-none" />
+                                        <Spinner label="Loading View" />
                                     </div>
                                 }
                             >

@@ -3,8 +3,8 @@ import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Link, Input, Stack, Button } from '@xlonglink/core';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { Link, Input, Stack, Button } from '@xlonglink/core/views';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 

@@ -1,10 +1,7 @@
 import { api } from '@/lib/api';
 import { useEffect, useRef } from 'react';
-import { Input } from '@xlonglink/core/ui/input';
-import { Button } from '@xlonglink/core/ui/button';
 import type { ClientLoaderFunctionArgs } from 'react-router';
-import { Avatar } from '@xlonglink/core/views/display/avatar';
-import { Pagination } from '@xlonglink/core/views/action/pagination';
+import { Avatar, Pagination, Input, Button } from '@xlonglink/core';
 import { zCompanyPage } from '@/lib/generated/platform-api-v1/zod.gen';
 import { Form, Link, useLoaderData, useLocation, useNavigation, useSearchParams, useSubmit } from 'react-router';
 
@@ -73,31 +70,32 @@ export default function ExploreCompanies() {
                     submittedQuery.current = searchInput.current?.value.trim() ?? '';
                 }}
             >
-                <Input
-                    ref={searchInput}
-                    type="search"
-                    name="q"
-                    maxLength={200}
-                    aria-label="Search companies"
-                    placeholder="Search companies"
-                    defaultValue={data.q}
-                    className="min-w-0 flex-1"
-                    onChange={(event) => {
-                        clearTimeout(searchTimer.current);
-                        const form = event.currentTarget.form;
-                        if (!form) return;
+                <div className="min-w-0 flex-1">
+                    <Input
+                        ref={searchInput}
+                        type="search"
+                        name="q"
+                        maxLength={200}
+                        aria-label="Search companies"
+                        placeholder="Search companies"
+                        defaultValue={data.q}
+                        onChange={(event) => {
+                            clearTimeout(searchTimer.current);
+                            const form = event.currentTarget.form;
+                            if (!form) return;
 
-                        searchTimer.current = setTimeout(async () => {
-                            submittedQuery.current = searchInput.current?.value.trim() ?? '';
-                            try {
-                                await submit(form, { replace: true });
-                            } catch (error) {
-                                if (error instanceof Error && error.name === 'AbortError') return;
-                                console.error('Company search failed', error);
-                            }
-                        }, 250);
-                    }}
-                />
+                            searchTimer.current = setTimeout(async () => {
+                                submittedQuery.current = searchInput.current?.value.trim() ?? '';
+                                try {
+                                    await submit(form, { replace: true });
+                                } catch (error) {
+                                    if (error instanceof Error && error.name === 'AbortError') return;
+                                    console.error('Company search failed', error);
+                                }
+                            }, 250);
+                        }}
+                    />
+                </div>
                 <Button type="submit">Search</Button>
             </Form>
             <div>
@@ -113,7 +111,7 @@ export default function ExploreCompanies() {
                                                 name={company.name}
                                                 shape="rounded"
                                                 size="lg"
-                                                className="bg-white [&_img]:object-contain"
+
                                                 aria-hidden
                                             />
                                             <div className="min-w-0">

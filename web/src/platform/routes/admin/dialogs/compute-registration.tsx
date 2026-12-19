@@ -4,8 +4,8 @@ import { useSubmit } from '@/lib/hooks/use-submit';
 import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Text, Input, Button, Textarea } from '@xlonglink/core';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { Text, Input, Button, Textarea } from '@xlonglink/core/views';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 
 const registrationSchema = schemas.zComputeRegistryCreate.extend({

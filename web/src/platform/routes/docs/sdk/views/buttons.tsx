@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Icon, Stack, Button, ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from '@xlonglink/core/views';
+import { Icon, Stack, Button, ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from '@xlonglink/core';
 
 /** Documents buttons and grouped button actions in LongLink Views. */
 export default function ButtonsPage() {

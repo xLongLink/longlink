@@ -1,4 +1,4 @@
-import { Textarea } from '@xlonglink/core/views';
+import { Textarea } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
 
 /** Shows an uncontrolled textarea with an associated label. */

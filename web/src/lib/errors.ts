@@ -1,7 +1,19 @@
+import { useContext } from 'react';
 import { ApiError } from '@/lib/api';
 import { isNetworkError, isTimeoutError } from 'ky';
-import { isCanceledRequest } from '@xlonglink/core/views/lib/errors';
-export { isCanceledRequest, ApiErrorContext, useApiError } from '@xlonglink/core/views/lib/errors';
+import { isCancelledError } from '@tanstack/react-query';
+import { ApiErrorContext } from '@xlonglink/core/runtime';
+export { ApiErrorContext };
+
+export function isCanceledRequest(cause: unknown) {
+    return isCancelledError(cause) || (cause instanceof Error && cause.name === 'AbortError');
+}
+
+export function useApiError() {
+    const reportError = useContext(ApiErrorContext);
+    if (!reportError) throw new Error('API error reporting requires Root');
+    return reportError;
+}
 
 type ErrorReporter = (cause: unknown) => void;
 

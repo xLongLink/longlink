@@ -1,15 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { Button } from '@xlonglink/core/ui/button';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Stack } from '@xlonglink/core/layout/stack';
-import { Skeleton } from '@xlonglink/core/ui/skeleton';
-import { Badge } from '@xlonglink/core/views/display/badge';
-import { Empty } from '@xlonglink/core/views/display/empty';
-import { Avatar } from '@xlonglink/core/views/display/avatar';
-import { Pagination } from '@xlonglink/core/views/action/pagination';
 import { zPagePublicSolution } from '@/lib/generated/platform-api-v1/zod.gen';
+import { Stack, Badge, Empty, Avatar, Pagination, Button, Skeleton } from '@xlonglink/core';
 
 const pageSize = 25;
 
@@ -39,40 +33,47 @@ export default function ExploreSolutions() {
     const total = data?.total ?? 0;
 
     return (
-        <Stack
-            as="section"
-            gap={4}
-            padding={6}
-            className="mx-auto w-full min-w-0 max-w-[800px]"
+        <section
             aria-label="Public solutions"
             aria-busy={isPending}
+            className="flex flex-col p-6 gap-4 mx-auto w-full min-w-0 max-w-[800px]"
         >
             {isPending ? (
-                <Stack gap={4} className="min-w-0" role="status" aria-label="Loading solutions">
+                <div role="status" aria-label="Loading solutions" className="flex flex-col gap-4 min-w-0">
                     {[0, 1, 2].map((index) => (
-                        <Stack
+                        <div
                             key={index}
-                            gap={4}
-                            padding={6}
-                            className="min-w-0 overflow-clip border border-border bg-card"
+                            className="flex flex-col p-6 gap-4 min-w-0 overflow-clip border border-border bg-card"
                         >
-                            <Stack direction="horizontal" align="start" justify="between" gap={4} className="min-w-0">
-                                <Stack gap={2} className="w-2/3 min-w-0">
-                                    <Skeleton className="h-7 w-full" />
+                            <div className="flex items-start justify-between gap-4 min-w-0">
+                                <div className="flex flex-col gap-2 w-2/3 min-w-0">
+                                    <span className="block h-7 w-full">
+                                        <Skeleton shape="block" />
+                                    </span>
                                     <Stack direction="horizontal" align="center" gap={2}>
-                                        <Skeleton className="size-6 shrink-0 rounded-lg" />
-                                        <Skeleton className="h-5 w-1/2" />
+                                        <span className="block size-6 shrink-0 rounded-lg">
+                                            <Skeleton shape="block" />
+                                        </span>
+                                        <span className="block h-5 w-1/2">
+                                            <Skeleton shape="block" />
+                                        </span>
                                     </Stack>
-                                </Stack>
-                                <Skeleton className="h-4 w-12" />
-                            </Stack>
+                                </div>
+                                <span className="block h-4 w-12">
+                                    <Skeleton shape="block" />
+                                </span>
+                            </div>
                             <Stack gap={2}>
-                                <Skeleton className="h-5 w-full" />
-                                <Skeleton className="h-5 w-3/4" />
+                                <span className="block h-5 w-full">
+                                    <Skeleton shape="block" />
+                                </span>
+                                <span className="block h-5 w-3/4">
+                                    <Skeleton shape="block" />
+                                </span>
                             </Stack>
-                        </Stack>
+                        </div>
                     ))}
-                </Stack>
+                </div>
             ) : isError ? (
                 <div className="min-w-0 overflow-clip border border-border bg-transparent p-4" role="status">
                     <Empty title="Unable to load solutions">
@@ -116,23 +117,12 @@ export default function ExploreSolutions() {
                                     >
                                         {banner && <SolutionBanner key={banner} src={banner} />}
                                         <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-6">
-                                            <Stack
-                                                direction="horizontal"
-                                                align="start"
-                                                justify="between"
-                                                gap={4}
-                                                className="min-w-0"
-                                            >
-                                                <Stack gap={1} className="min-w-0 flex-1">
+                                            <div className="flex items-start justify-between gap-4 min-w-0">
+                                                <div className="flex flex-col gap-1 min-w-0 flex-1">
                                                     <h2 className="text-xl leading-snug font-semibold tracking-tight [overflow-wrap:anywhere] group-hover:underline group-focus-visible:underline">
                                                         {solution.name}
                                                     </h2>
-                                                    <Stack
-                                                        direction="horizontal"
-                                                        align="center"
-                                                        gap={2}
-                                                        className="min-w-0"
-                                                    >
+                                                    <div className="flex items-center gap-2 min-w-0">
                                                         <Avatar
                                                             shape="rounded"
                                                             size="sm"
@@ -142,19 +132,16 @@ export default function ExploreSolutions() {
                                                         <p className="min-w-0 text-sm leading-normal text-muted-foreground [overflow-wrap:anywhere]">
                                                             {solution.organization.name}
                                                         </p>
-                                                    </Stack>
-                                                </Stack>
+                                                    </div>
+                                                </div>
                                                 {solution.deployed_version && (
-                                                    <Badge
-                                                        variant="outline"
-                                                        render={<span className="h-auto max-w-1/3 min-h-5" />}
-                                                    >
+                                                    <Badge variant="outline">
                                                         <span className="min-w-0 text-muted-foreground tabular-nums whitespace-normal [overflow-wrap:anywhere]">
                                                             v{solution.deployed_version.replace(/^v/, '')}
                                                         </span>
                                                     </Badge>
                                                 )}
-                                            </Stack>
+                                            </div>
                                             {solution.description && (
                                                 <p className="text-sm leading-relaxed text-foreground/80 [overflow-wrap:anywhere]">
                                                     {solution.description}
@@ -171,6 +158,6 @@ export default function ExploreSolutions() {
                     )}
                 </>
             )}
-        </Stack>
+        </section>
     );
 }

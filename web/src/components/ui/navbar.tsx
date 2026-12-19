@@ -1,12 +1,12 @@
+import { cn } from '@/lib/classes';
 import type { ReactNode } from 'react';
-import { cn } from '@xlonglink/core/utils';
 import { useEffect, useState } from 'react';
-import { ExternalLink, Menu } from 'lucide-react';
+import { Dialog } from '@base-ui/react/dialog';
+import { Button, Link } from '@xlonglink/core';
 import { Link as RouterLink } from 'react-router';
 import { Wordmark } from '@/components/ui/wordmark';
-import { Button, buttonVariants } from '@xlonglink/core/ui/button';
-import { useMediaQuery } from '@xlonglink/core/ui/use-media-query';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@xlonglink/core/ui/sheet';
+import { ExternalLink, Menu, X } from 'lucide-react';
+import { useMediaQuery } from '@/lib/hooks/use-media-query';
 
 const publicLinks = [
     { href: '/solutions/', label: 'Solutions' },
@@ -65,47 +65,58 @@ export function Navbar({
             )}
         >
             <div className="mx-auto w-full" style={{ maxWidth: maxWidth ?? (fixed && !scrolled ? '100%' : 1000) }}>
-                <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-                    <nav
-                        className={cn('flex w-full flex-wrap items-center py-3', !(fixed && maxWidth) && 'px-2')}
-                        aria-label="Main navigation"
+                <nav
+                    className={cn('flex w-full flex-wrap items-center py-3', !(fixed && maxWidth) && 'px-2')}
+                    aria-label="Main navigation"
+                >
+                    <RouterLink
+                        to="/"
+                        aria-label="LongLink home"
+                        className={cn(
+                            'flex min-w-fit flex-1 items-center text-inherit no-underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2',
+                            controls && 'w-fit [&_svg]:max-w-[32vw]'
+                        )}
                     >
-                        <RouterLink
-                            to="/"
-                            aria-label="LongLink home"
-                            className={cn(
-                                'flex min-w-fit flex-1 items-center text-inherit no-underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2',
-                                controls && 'w-fit [&_svg]:max-w-[32vw]'
-                            )}
-                        >
-                            <Wordmark />
-                        </RouterLink>
-                        <div className="ms-auto flex max-w-full items-center justify-end gap-1">
-                            {controls}
-                            <div className="hidden items-center gap-6 min-[896px]:flex">
-                                <PublicLinks />
-                            </div>
-                            <div className="min-[896px]:hidden">
-                                <SheetTrigger
+                        <Wordmark />
+                    </RouterLink>
+                    <div className="ms-auto flex max-w-full items-center justify-end gap-1">
+                        {controls}
+                        <div className="hidden items-center gap-6 min-[896px]:flex">
+                            <PublicLinks />
+                        </div>
+                        <div className="min-[896px]:hidden">
+                            <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
+                                <Dialog.Trigger
+                                    render={<Button variant="ghost" size="icon" />}
                                     aria-label="Open navigation"
-                                    render={<Button variant="ghost" size="icon" type="button" />}
                                 >
                                     <Menu aria-hidden="true" size={20} />
-                                </SheetTrigger>
-                            </div>
+                                </Dialog.Trigger>
+                                <Dialog.Portal>
+                                    <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/20" />
+                                    <Dialog.Popup
+                                        finalFocus={!isDesktop}
+                                        className="fixed inset-y-0 right-0 z-50 w-80 max-w-full overflow-auto overscroll-contain border-l bg-background p-4 shadow-lg"
+                                    >
+                                        <div className="mb-4 flex items-center justify-between">
+                                            <Dialog.Title className="font-semibold">Navigation</Dialog.Title>
+                                            <Dialog.Close
+                                                aria-label="Close navigation"
+                                                render={<Button variant="ghost" size="icon" />}
+                                            >
+                                                <X aria-hidden="true" />
+                                            </Dialog.Close>
+                                        </div>
+                                        <nav aria-label="Public pages" className="flex flex-col gap-4">
+                                            <PublicLinks mobile onNavigate={() => setMenuOpen(false)} />
+                                        </nav>
+                                    </Dialog.Popup>
+                                </Dialog.Portal>
+                            </Dialog.Root>
                         </div>
-                    </nav>
-                    <SheetContent className="min-h-0" finalFocus={!isDesktop}>
-                        <SheetHeader className="shrink-0 pr-12">
-                            <SheetTitle>Navigation</SheetTitle>
-                        </SheetHeader>
-                        <div className="min-h-0 flex-1 overflow-auto overscroll-contain p-4">
-                            <nav aria-label="Public pages" className="flex flex-col gap-4">
-                                <PublicLinks mobile onNavigate={() => setMenuOpen(false)} />
-                            </nav>
-                        </div>
-                    </SheetContent>
-                </Sheet>
+                    </div>
+                </nav>
+
                 {navigation}
             </div>
         </header>
@@ -138,13 +149,9 @@ function PublicLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavig
                 <ExternalLink aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <RouterLink
-                className={buttonVariants({ size: mobile ? 'default' : 'sm' })}
-                to="/login/"
-                onClick={onNavigate}
-            >
+            <Link variant="primary" size={mobile ? 'default' : 'sm'} href="/login/" onClick={onNavigate}>
                 Sign In
-            </RouterLink>
+            </Link>
         </>
     );
 }

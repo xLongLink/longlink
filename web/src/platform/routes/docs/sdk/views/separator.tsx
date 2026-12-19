@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Box, Separator, Stack, Text } from '@xlonglink/core/views';
+import { Box, Separator, Stack, Text } from '@xlonglink/core';
 
 export function SeparatorExample() {
     return (

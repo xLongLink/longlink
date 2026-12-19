@@ -48,25 +48,29 @@ export function PathBreadcrumb({ labels, root }: { labels?: Record<string, strin
 /** Renders native ancestor links and marks only the final item as the current page. */
 export function Breadcrumbs({ items }: { items: readonly BreadcrumbItem[] }) {
     return (
-        <Breadcrumb aria-label="Breadcrumb" className="min-w-0 overflow-hidden">
-            <BreadcrumbList>
-                {items.map(({ label, href }, index) => (
-                    <Fragment key={href ?? index}>
-                        {index > 0 && <BreadcrumbSeparator />}
-                        <BreadcrumbEntry className="min-w-0 max-w-full">
-                            {index === items.length - 1 ? (
-                                <BreadcrumbPage className="min-w-0 truncate">{label}</BreadcrumbPage>
-                            ) : href !== undefined ? (
-                                <BreadcrumbLink render={<RouterLink to={href} />} className="min-w-0 truncate">
-                                    {label}
-                                </BreadcrumbLink>
-                            ) : (
-                                <span className="min-w-0 truncate">{label}</span>
-                            )}
-                        </BreadcrumbEntry>
-                    </Fragment>
-                ))}
-            </BreadcrumbList>
-        </Breadcrumb>
+        <div className="min-w-0 overflow-hidden">
+            <Breadcrumb aria-label="Breadcrumb">
+                <BreadcrumbList>
+                    {items.map(({ label, href }, index) => (
+                        <Fragment key={href ?? index}>
+                            {index > 0 && <BreadcrumbSeparator />}
+                            <BreadcrumbEntry>
+                                {index === items.length - 1 ? (
+                                    <BreadcrumbPage>
+                                        <span className="block max-w-full truncate">{label}</span>
+                                    </BreadcrumbPage>
+                                ) : href !== undefined ? (
+                                    <BreadcrumbLink render={<RouterLink to={href} />}>
+                                        <span className="block max-w-full truncate">{label}</span>
+                                    </BreadcrumbLink>
+                                ) : (
+                                    <span className="min-w-0 truncate">{label}</span>
+                                )}
+                            </BreadcrumbEntry>
+                        </Fragment>
+                    ))}
+                </BreadcrumbList>
+            </Breadcrumb>
+        </div>
     );
 }

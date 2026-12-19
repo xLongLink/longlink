@@ -14,7 +14,7 @@ import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm, useWatch, FormProvider } from 'react-hook-form';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Form, Icon, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/views';
+import { Form, Icon, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
 
 const loginSchema = z.object({ email: emailSchema, password: passwordSchema });
 

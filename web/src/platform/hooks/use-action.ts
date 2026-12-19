@@ -1,16 +1,21 @@
 import { useApiError } from '@/lib/errors';
-import { useConfirmAction } from '@xlonglink/core/views/lib/hooks/use-confirm-action';
+import { useRef, useTransition } from 'react';
 
 export function useAction() {
     const reportError = useApiError();
-    const { isPending, inFlight, run } = useConfirmAction();
+    const inFlight = useRef(false);
+    const [isPending, startTransition] = useTransition();
 
     function runAction(action: () => void | Promise<void>) {
-        run(async () => {
+        if (inFlight.current) return;
+        inFlight.current = true;
+        startTransition(async () => {
             try {
                 await action();
             } catch (cause) {
                 reportError(cause);
+            } finally {
+                inFlight.current = false;
             }
         });
     }

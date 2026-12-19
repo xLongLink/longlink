@@ -1,10 +1,8 @@
 import { Page } from '@/components/ui/page';
 import { ArrowRight, Mail } from 'lucide-react';
 import { City } from '@/platform/components/city';
-import { Grid } from '@xlonglink/core/layout/grid';
-import { Stack } from '@xlonglink/core/layout/stack';
+import { Grid, Link, Stack } from '@xlonglink/core';
 import { Foundation } from '@/components/ui/foundation';
-import { Link } from '@xlonglink/core/views/action/link';
 import { HowItWorks } from '@/platform/components/how-it-works';
 import { TechnologySketches } from '@/platform/components/technology-sketches';
 
@@ -18,7 +16,7 @@ export default function Home() {
             <Stack as="main" gap={0}>
                 <section className="relative flex min-h-svh items-end overflow-hidden bg-black p-6 pt-20 sm:p-10 sm:pt-24">
                     <City />
-                    <Stack className="relative max-w-3xl text-left" gap={6} align="start">
+                    <div className="flex flex-col items-start gap-6 relative max-w-3xl text-left">
                         <h1 className="font-handwritten text-start text-[clamp(2.5rem,12vw,4.5rem)] leading-none font-bold text-white lg:text-[clamp(4.5rem,6vw,6.5rem)]">
                             <span className="text-[#ffb020]">Your</span> business.
                             <br />
@@ -30,17 +28,13 @@ export default function Home() {
                                 Star LongLink on GitHub.
                             </Link>
                         </p>
-                    </Stack>
+                    </div>
                 </section>
                 <Foundation />
                 <HowItWorks />
                 <section className="pt-16 pb-8 sm:py-24">
                     <div className="px-6 py-3">
-                        <Stack
-                            className="relative mx-auto w-full max-w-[1000px] py-32 text-center sm:py-40"
-                            gap={6}
-                            align="center"
-                        >
+                        <div className="flex flex-col items-center gap-6 relative mx-auto w-full max-w-[1000px] py-32 text-center sm:py-40">
                             <TechnologySketches />
                             <Stack gap={2} align="center">
                                 <h2 className="font-handwritten text-4xl leading-none font-bold text-balance sm:text-5xl">
@@ -58,7 +52,7 @@ export default function Home() {
                                     <ArrowRight aria-hidden="true" size={16} />
                                 </Link>
                             </Grid>
-                        </Stack>
+                        </div>
                     </div>
                 </section>
             </Stack>

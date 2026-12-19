@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Stack } from '@xlonglink/core/layout/stack';
+import { Stack } from '@xlonglink/core';
 import type { PublicationPage } from '@/platform/publications';
 import { useId, type KeyboardEvent, type ReactNode } from 'react';
 

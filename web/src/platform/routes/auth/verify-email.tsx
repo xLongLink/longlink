@@ -11,7 +11,7 @@ import { useForm, FormProvider } from 'react-hook-form';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useVerification } from '@/lib/hooks/use-verification';
 import { zEmailPayload } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Form, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/views';
+import { Form, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
 
 const REGISTRATION_TOKEN_KEY = 'longlink.registration.token';
 

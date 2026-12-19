@@ -2,10 +2,10 @@ import { Footer } from '@/components/ui/footer';
 import { Navbar } from '@/components/ui/navbar';
 import { Outlet, useLocation } from 'react-router';
 import { SkipLink } from '@/components/ui/skip-link';
-import { useMediaQuery } from '@xlonglink/core/ui/use-media-query';
+import { ConfirmationProvider } from '@xlonglink/core';
+import { useMediaQuery } from '@/lib/hooks/use-media-query';
 import { useId, useRef, type ReactElement, type ReactNode } from 'react';
 import { MobilePublicationNavigation } from './mobile-publication-navigation';
-import { ConfirmationProvider } from '@xlonglink/core/views/action/confirmation';
 
 /** Shares public publication chrome while leaving sidebar content with its caller. */
 export default function Publication({

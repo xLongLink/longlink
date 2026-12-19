@@ -1,12 +1,10 @@
 import { z } from 'zod';
 import { RefreshCw } from 'lucide-react';
 import { ApiBoundary } from '@/components/api';
+import { Snippet } from '@/components/ui/snippet';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Stack } from '@xlonglink/core/layout/stack';
+import { Stack, Button, Dialog } from '@xlonglink/core';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Button } from '@xlonglink/core/views/action/button';
-import { Dialog } from '@xlonglink/core/views/layout/dialog';
-import { CodeBlock, CodeBlockContent, CodeBlockCopyButton } from '@xlonglink/core/reui/code-block/code-block';
 
 export function SolutionLogsDialog({ solutionId, onClose }: { solutionId: string; onClose: () => void }) {
     return (
@@ -33,19 +31,11 @@ function SolutionLogs({ solutionId, onClose }: { solutionId: string; onClose: ()
     } = useSuspenseQuery(apiQueryOptions(`/api/v1/solutions/${solutionId}/logs`, z.array(z.string())));
 
     return (
-        <Stack gap={3} className="h-full">
+        <div className="flex flex-col gap-3 h-full">
             <div className="min-h-0 min-w-0 grow">
-                <CodeBlock code={logs.join('\n')} showLineNumbers wrap className="h-full">
-                    <CodeBlockCopyButton />
-                    <div
-                        className="min-h-0 flex-1 overflow-auto"
-                        role="region"
-                        aria-label="Deployment logs"
-                        tabIndex={0}
-                    >
-                        <CodeBlockContent />
-                    </div>
-                </CodeBlock>
+                <div className="max-h-[60vh] overflow-auto" role="region" aria-label="Deployment logs" tabIndex={0}>
+                    <Snippet code={logs.join('\n')} showLineNumbers wrap />
+                </div>
             </div>
             <Stack direction="horizontal" gap={2} justify="between" wrap="wrap">
                 <Button variant="ghost" onClick={onClose}>
@@ -67,6 +57,6 @@ function SolutionLogs({ solutionId, onClose }: { solutionId: string; onClose: ()
                     {isFetching ? 'Loading' : ''}
                 </span>
             </Stack>
-        </Stack>
+        </div>
     );
 }

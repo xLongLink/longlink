@@ -1,7 +1,6 @@
+import { Box } from '@xlonglink/core';
 import ViewLayout from './view-layout';
 import type { ReactNode } from 'react';
-import { Box } from '@xlonglink/core/views';
-import { FieldGroup } from '@xlonglink/core/ui/field';
 
 /** Keeps form previews editable and documents the same API published to Solution authors. */
 export default function FormDocumentation({
@@ -18,9 +17,7 @@ export default function FormDocumentation({
                 title: name,
                 preview: (
                     <Box width="80%">
-                        <form onSubmit={(event) => event.preventDefault()}>
-                            <FieldGroup>{preview}</FieldGroup>
-                        </form>
+                        <form onSubmit={(event) => event.preventDefault()}>{preview}</form>
                     </Box>
                 )
             }}

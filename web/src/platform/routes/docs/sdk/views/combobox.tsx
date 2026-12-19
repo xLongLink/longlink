@@ -1,4 +1,4 @@
-import { Combobox } from '@xlonglink/core/views';
+import { Combobox } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
 
 /** Shows searchable labels with stable submitted values. */

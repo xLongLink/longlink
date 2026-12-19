@@ -1,5 +1,5 @@
-import { Box } from '@xlonglink/core/views';
-import * as charts from '@xlonglink/core/views';
+import { Box } from '@xlonglink/core';
+import * as charts from '@xlonglink/core';
 
 export type ChartName =
     | 'AreaChart'

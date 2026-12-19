@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
+import { Input, Select } from '@xlonglink/core';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import * as permissions from '@/platform/permissions';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Input, Select } from '@xlonglink/core/views';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import { zOrganizationInvitationCreate } from '@/lib/generated/platform-api-v1/zod.gen';
 

@@ -4,17 +4,23 @@ import { useState } from 'react';
 import { useApiError } from '@/lib/errors';
 import { ApiBoundary } from '@/components/api';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Stack } from '@xlonglink/core/layout/stack';
-import { Ban, Eye, Pencil, Shield } from 'lucide-react';
-import { Text } from '@xlonglink/core/views/display/text';
-import { Empty } from '@xlonglink/core/views/display/empty';
-import { Button } from '@xlonglink/core/views/action/button';
-import { Dialog } from '@xlonglink/core/views/layout/dialog';
-import { Avatar } from '@xlonglink/core/views/display/avatar';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useMutation, useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@xlonglink/core/ui/select';
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@xlonglink/core/views/display/table';
+import {
+    Text,
+    Stack,
+    Empty,
+    Button,
+    Dialog,
+    Avatar,
+    Select,
+    Table,
+    TableHeader,
+    TableBody,
+    TableRow,
+    TableHead,
+    TableCell
+} from '@xlonglink/core';
 
 export function SolutionPermissionsDialog({
     solutionId,
@@ -154,7 +160,8 @@ function MemberPermissions({
                                 <Select
                                     disabled={save.isPending}
                                     value={roles[user.id] ?? assignments[index].data.role ?? ''}
-                                    items={[
+                                    aria-label={`Role for ${user.name}`}
+                                    options={[
                                         { value: '', label: 'No access' },
                                         ...settings.roles.map((value) => ({ value, label: value }))
                                     ]}
@@ -171,29 +178,7 @@ function MemberPermissions({
                                             return updated;
                                         })
                                     }
-                                >
-                                    <SelectTrigger aria-label={`Role for ${user.name}`} className="w-full">
-                                        <SelectValue />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="">
-                                            <Ban aria-hidden="true" />
-                                            No access
-                                        </SelectItem>
-                                        {settings.roles.map((role) => (
-                                            <SelectItem key={role} value={role}>
-                                                {role === 'read' ? (
-                                                    <Eye aria-hidden="true" />
-                                                ) : role === 'write' ? (
-                                                    <Pencil aria-hidden="true" />
-                                                ) : (
-                                                    <Shield aria-hidden="true" />
-                                                )}
-                                                {role}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
+                                />
                             </TableCell>
                         </TableRow>
                     ))}

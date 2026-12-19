@@ -1,21 +1,19 @@
 import { z } from 'zod';
+import { cn } from '@/lib/classes';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
+import { Snippet } from '@/components/ui/snippet';
 import Platform from '@/components/layouts/platform';
-import { Stack } from '@xlonglink/core/layout/stack';
 import * as permissions from '@/platform/permissions';
 import { SolutionPage } from '@/views/host/solution-page';
-import { Text } from '@xlonglink/core/views/display/text';
 import { useParams, useOutletContext } from 'react-router';
 import NotFoundLayout from '@/components/layouts/not-found';
-import { Empty } from '@xlonglink/core/views/display/empty';
-import { Heading } from '@xlonglink/core/views/display/heading';
+import { Text, Stack, Empty, Heading } from '@xlonglink/core';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
-import { CodeBlock, CodeBlockContent, CodeBlockCopyButton } from '@xlonglink/core/reui/code-block/code-block';
 
 /** Renders one proxy-backed organization solution after membership resolves. */
 export default function OrganizationSolution() {
@@ -60,15 +58,13 @@ export default function OrganizationSolution() {
         return (
             <Platform action={action} breadcrumb={breadcrumb}>
                 <title>{`${solutionAccess.name} | LongLink`}</title>
-                <Stack
-                    direction="horizontal"
-                    gap={0}
-                    justify="center"
-                    align={solutionAccess.status === 'failed' ? 'stretch' : 'center'}
-                    padding={6}
-                    className="min-h-[calc(100vh-14rem)] w-full"
+                <div
+                    className={cn(
+                        'flex justify-center p-6 min-h-[calc(100vh-14rem)] w-full',
+                        solutionAccess.status !== 'failed' && 'items-center'
+                    )}
                 >
-                    <Stack gap={6} className="w-full max-w-[1200px]">
+                    <div className="flex flex-col gap-6 w-full max-w-[1200px]">
                         {solutionAccess.status === 'failed' && canMaintain ? (
                             <ApiBoundary
                                 fallback={<Text tone="muted">Loading pod logs…</Text>}
@@ -79,8 +75,8 @@ export default function OrganizationSolution() {
                         ) : (
                             notice
                         )}
-                    </Stack>
-                </Stack>
+                    </div>
+                </div>
             </Platform>
         );
     }
@@ -105,12 +101,9 @@ function DeploymentLogs({ solutionId }: { solutionId: string }) {
         <Stack gap={2}>
             <Heading level={1}>Solution deployment has failed</Heading>
             {logs.length ? (
-                <CodeBlock code={logs.join('\n')} showLineNumbers>
-                    <CodeBlockCopyButton />
-                    <div className="max-h-[60vh] overflow-auto" role="region" aria-label="Deployment logs" tabIndex={0}>
-                        <CodeBlockContent />
-                    </div>
-                </CodeBlock>
+                <div className="max-h-[60vh] overflow-auto" role="region" aria-label="Deployment logs" tabIndex={0}>
+                    <Snippet code={logs.join('\n')} showLineNumbers />
+                </div>
             ) : (
                 <Text tone="muted">No pod logs are available for this deployment.</Text>
             )}

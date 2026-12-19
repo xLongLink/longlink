@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Box, Grid, Text } from '@xlonglink/core/views';
+import { Box, Grid, Text } from '@xlonglink/core';
 
 /** Documents Box sizing and semantic backgrounds in LongLink Views. */
 export default function BoxPage() {
