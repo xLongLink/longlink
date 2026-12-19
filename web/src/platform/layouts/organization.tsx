@@ -15,7 +15,7 @@ import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb'
 import { AccountMenuContent, AccountMenuItem } from '@/components/ui/account-menu';
 import { Link, Outlet, useLocation, useOutletContext, useParams } from 'react-router';
 import { OrganizationSwitcher, type OrganizationIdentity } from '@/components/ui/organization-switcher';
-import { zOrganizationTagResponse, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import { zOrganizationTagResponse, type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import {
     OrganizationHeaderLoading,
     OrganizationLoading,

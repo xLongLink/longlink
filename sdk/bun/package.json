@@ -5,6 +5,8 @@
     "type": "module",
     "exports": "./src/index.ts",
     "scripts": {
+        "check": "bun lint --quiet && bun fmt --check",
+        "format": "bun lint --quiet --fix && bun fmt",
         "predev": "test -f dist/web/views/runtime.json || bun run frontend",
         "dev": "LONGLINK_ENV=development bun --watch template/main.ts",
         "migrate": "LONGLINK_ENV=development bun template/main.ts migrate",
@@ -27,5 +29,6 @@
         "@types/bun": "^1.5.0",
         "drizzle-kit": "^0.31.11",
         "typescript": "^7.1.2"
-    }
+    },
+    "packageManager": "bun@1.5.0"
 }

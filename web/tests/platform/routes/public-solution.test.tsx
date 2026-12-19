@@ -87,7 +87,6 @@ it.each(['missing', 'wrong organization', 'invalid UUID'])(
             const path = new URL(request.url).pathname;
             requests.push(path);
 
-            if (path === '/api/v1/me') return Response.json({ detail: 'Not authenticated' }, { status: 401 });
             if (path === `/api/v1/public/solutions/${solutionId}`) {
                 if (failure === 'missing') return Response.json({ detail: 'Not found' }, { status: 404 });
 
@@ -109,9 +108,7 @@ it.each(['missing', 'wrong organization', 'invalid UUID'])(
             // Act
             await withMounted(
                 <Routes>
-                    <Route element={<PlatformRoot />}>
-                        <Route path="/:organization/:solution/*" element={<Page />} />
-                    </Route>
+                    <Route path="/:organization/:solution/*" element={<Page />} />
                 </Routes>,
                 async (output) => {
                     // Assert

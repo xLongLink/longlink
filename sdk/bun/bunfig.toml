@@ -1,2 +1,83 @@
 [fmt]
+ignorePatterns = [".build/", "dist/", "template/migrations/"]
+arrowParens = "always"
+objectWrap = "collapse"
+printWidth = 120
+semi = true
+singleQuote = true
+sortPackageJson = false
 tabWidth = 4
+trailingComma = "none"
+
+[lint]
+ignorePatterns = [".build/", "dist/", "template/migrations/"]
+typeAware = true
+typeCheck = true
+
+[lint.categories]
+correctness = "error"
+suspicious = "error"
+perf = "warn"
+style = "warn"
+pedantic = "warn"
+restriction = "warn"
+nursery = "off"
+
+[lint.rules]
+"no-else-return" = "error"
+"no-useless-catch" = "error"
+"no-useless-return" = "error"
+"prefer-const" = "error"
+"typescript/consistent-type-imports" = ["error", { disallowTypeAnnotations = false, fixStyle = "inline-type-imports" }]
+"typescript/prefer-for-of" = "error"
+"unicorn/prefer-node-protocol" = "error"
+
+# Keep declarations separate, preserve object order and let the formatter own layout.
+"one-var" = "off"
+"sort-keys" = "off"
+"sort-imports" = "off"
+"curly" = "off"
+"func-style" = "off"
+"no-ternary" = "off"
+"no-undefined" = "off"
+"no-underscore-dangle" = "off"
+"unicorn/no-null" = "off"
+"unicorn/consistent-function-scoping" = "off"
+
+# Allow async entry points, sequential work and standard TypeScript expressions.
+"n/no-top-level-await" = "off"
+"n/no-process-env" = "off"
+"no-await-in-loop" = "off"
+"oxc/no-async-await" = "off"
+"oxc/no-optional-chaining" = "off"
+"oxc/no-rest-spread-properties" = "off"
+"promise/always-return" = "off"
+"promise/no-promise-in-callback" = "off"
+"typescript/explicit-function-return-type" = "off"
+"typescript/explicit-module-boundary-types" = "off"
+"typescript/no-magic-numbers" = "off"
+"typescript/prefer-readonly-parameter-types" = "off"
+"typescript/no-confusing-void-expression" = "off"
+"typescript/consistent-return" = "off"
+"typescript/no-shadow" = "warn"
+"typescript/no-unsafe-type-assertion" = "warn"
+"typescript/no-use-before-define" = ["warn", { functions = false, typedefs = false, ignoreTypeReferences = true }]
+
+# Allow TypeBox schemas and SDK modules with named exports.
+"new-cap" = ["error", { capIsNewExceptionPattern = "^(t|Value)\\." }]
+"import/no-named-export" = "off"
+"import/no-default-export" = "off"
+"import/prefer-default-export" = "off"
+"import/no-nodejs-modules" = "off"
+"import/no-relative-parent-imports" = "off"
+"import/group-exports" = "off"
+"import/exports-last" = "off"
+"import/consistent-type-specifier-style" = "off"
+"no-nested-ternary" = "error"
+"oxc/no-accumulating-spread" = "error"
+"typescript/no-explicit-any" = "error"
+"typescript/no-floating-promises" = "error"
+"typescript/no-misused-promises" = "error"
+"typescript/no-non-null-assertion" = "error"
+"typescript/no-unnecessary-type-assertion" = "error"
+"typescript/no-unsafe-assignment" = "error"

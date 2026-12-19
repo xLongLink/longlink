@@ -76,7 +76,7 @@ export async function declarations() {
     const aliases = exports
         .map(({ name }) => name)
         .filter((name) => !['Image', 'Text', 'Map', 'FrontendElement'].includes(name))
-        .sort()
+        .toSorted()
         .map((name) => `export import ${name} = NativeFrontend.${name};`)
         .join('\n');
     const icons = Object.keys(iconImports)

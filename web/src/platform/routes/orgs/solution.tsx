@@ -12,8 +12,8 @@ import NotFoundLayout from '@/components/layouts/not-found';
 import { Text, Stack, Empty, Heading } from '@xlonglink/core';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
-import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
+import { type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 
 /** Renders one proxy-backed organization solution after membership resolves. */
 export default function OrganizationSolution() {
