@@ -35,7 +35,7 @@ apt:
 install:
 	@umask 077; cp --update=none api/.env.sample api/.env
 	cd api && uv sync --locked --extra dev
-	cd sdk && uv sync --locked --group dev
+	cd sdk/python && uv sync --locked --group dev
 	cd web && vp install --frozen-lockfile
 
 
@@ -53,8 +53,8 @@ main:
 check:
 	cd api && uv run --locked ruff check .
 	cd api && uv run --locked --extra dev ty check
-	cd sdk && uv run --locked ruff check .
-	cd sdk && uv run --locked --group dev ty check
+	cd sdk/python && uv run --locked ruff check .
+	cd sdk/python && uv run --locked --group dev ty check
 	cd web && vp run check
 	cd web && vp run check:platform-api
 	cd web && vp run typecheck
@@ -63,7 +63,7 @@ check:
 # Format Python imports, web code, repository documentation, and plain YAML.
 format:
 	cd api && uv run --locked ruff check --select I --fix .
-	cd sdk && uv run --locked ruff check --select I --fix .
+	cd sdk/python && uv run --locked ruff check --select I --fix .
 	cd web && vp check --fix --no-fmt
 	cd web && vp fmt --write . $$(git -C .. ls-files '*.md' '*.yml' '*.yaml' ':!k8s/chart/templates/**' ':!k8s/chart/charts/**/templates/**' | sed "s#^#$$(cd .. && pwd)/#")
 
@@ -80,7 +80,7 @@ test:
 	cd web && vp exec react-router build --mode sdk --logLevel warn
 	cd web && vp run typecheck:views
 	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
-	cd sdk && uv run --locked --group dev pytest --cov --cov-report=term-missing
+	cd sdk/python && uv run --locked --group dev pytest --cov --cov-report=term-missing
 	cd web && vp test run
 
 
@@ -116,11 +116,11 @@ up:
 # Keep sample preparation explicit in image and sdk so each workflow remains standalone.
 image:
 	cd web && vp run build:sdk:bundle --logLevel warn
-	@if [ ! -d sdk/dev ]; then \
-		cd sdk && uv run --locked longlink init --folder dev --name sample && \
+	@if [ ! -d sdk/python/dev ]; then \
+		cd sdk/python && uv run --locked longlink init --folder dev --name sample && \
 		printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> dev/pyproject.toml; \
 	fi
-	cd sdk && uv run --locked python ../dev/scripts/image.py
+	cd sdk/python && uv run --locked python ../../dev/scripts/image.py
 
 
 # Stop local services and remove generated cluster, API, and sample Solution state.
@@ -130,7 +130,7 @@ down:
 	docker compose -f dev/compose.yml down --remove-orphans
 	rm -f api/dev.db dev/kubeconfig.yaml
 	# Remove the local sample, including any edits; make seed or make sdk recreates it.
-	rm -rf sdk/dev
+	rm -rf sdk/python/dev
 	# Reap volumes orphaned by removed containers and superseded image layers.
 	@docker volume ls -qf dangling=true | xargs -r docker volume rm
 	docker image prune -f
@@ -198,16 +198,16 @@ web:
 sdk:
 	cd web && vp run build:sdk:bundle --logLevel warn
 	# Remove only the generated sample, including its database, storage, and local edits.
-	rm -rf -- sdk/dev
-	cd sdk && uv run --locked longlink init --folder dev --name sample
-	printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> sdk/dev/pyproject.toml
-	cd sdk/dev && uv run longlink dev
+	rm -rf -- sdk/python/dev
+	cd sdk/python && uv run --locked longlink init --folder dev --name sample
+	printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> sdk/python/dev/pyproject.toml
+	cd sdk/python/dev && uv run longlink dev
 
 
 # Recreate the local sample files, deployed Solution, database, and attachments after the Platform API starts.
 seed:
 	# Remove the generated sample, including any local edits, before rebuilding it.
-	rm -rf sdk/dev
+	rm -rf sdk/python/dev
 	$(MAKE) image
 	@umask 077; cp --update=none api/.env.sample api/.env
 	cd api && uv run --locked python ../dev/scripts/seed.py

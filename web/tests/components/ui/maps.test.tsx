@@ -9,9 +9,9 @@ import { RequestContext } from '@xlonglink/core/runtime';
 import { it, expect, vi, beforeEach } from 'vite-plus/test';
 import { createExpression } from '@maplibre/maplibre-gl-style-spec';
 import type { FeatureCollection, Polygon, MultiPolygon } from 'geojson';
-import atlas from '../../../../sdk/longlink/.static/new/src/assets/world.json';
-import modelSource from '../../../../sdk/longlink/.static/new/src/views/models.jsx?raw';
-import analyticsFixture from '../../../../sdk/longlink/.static/new/src/assets/analytics.json';
+import atlas from '../../../../sdk/python/longlink/.static/new/src/assets/world.json';
+import modelSource from '../../../../sdk/python/longlink/.static/new/src/views/models.jsx?raw';
+import analyticsFixture from '../../../../sdk/python/longlink/.static/new/src/assets/analytics.json';
 
 type Layer = { id: string; type: string; source: string; paint: Record<string, unknown> };
 type Source = {

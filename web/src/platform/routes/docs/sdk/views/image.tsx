@@ -1,6 +1,6 @@
 import ViewLayout from './view-layout';
 import { Box, Image } from '@xlonglink/core';
-import photo from '../../../../../../../sdk/longlink/.static/new/src/assets/skyline.jpg?inline';
+import photo from '../../../../../../../sdk/python/longlink/.static/new/src/assets/skyline.jpg?inline';
 
 /** Documents scoped images and optional framing in LongLink Views. */
 export default function ImagePage() {

@@ -46,7 +46,7 @@ LongLink is currently in beta and under active development. APIs may change befo
 ## Build a Solution
 
 - [SDK quick start](https://www.longlink.dev/docs/sdk/): Create an application and run it locally; start here for a first implementation.
-- [SDK README and documentation CLI](https://raw.githubusercontent.com/xLongLink/longlink/main/sdk/README.md): Check SDK requirements and discover the documentation command designed for agents.
+- [SDK README and documentation CLI](https://raw.githubusercontent.com/xLongLink/longlink/main/sdk/python/README.md): Check SDK requirements and discover the documentation command designed for agents.
 - [Routes](https://www.longlink.dev/docs/sdk/routes/): Implement FastAPI endpoints and use Context for the current user, database, and storage.
 - [Database](https://www.longlink.dev/docs/sdk/database/): Define SQLModel records, work with stored data, and manage schema migrations.
 - [Storage](https://www.longlink.dev/docs/sdk/storage/): Add file handling through the storage interface used across environments.

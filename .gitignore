@@ -63,9 +63,9 @@ TEMP
 
 # Project-specific nested ignore rules consolidated at root
 /api/src/.static/web/
-/sdk/longlink/.static/web/
-/sdk/longlink/.static/jsx/frontend.d.ts
-/sdk/dev/
+/sdk/python/longlink/.static/web/
+/sdk/python/longlink/.static/jsx/frontend.d.ts
+/sdk/python/dev/
 /web/logs/
 /web/coverage/
 /web/.react-router/
