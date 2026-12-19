@@ -2,10 +2,10 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
 import { user } from '../../render';
+import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import Page from '@/platform/routes/auth/mcp';
 import { ApiErrorContext } from '@/lib/errors';
-import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { AccountProvider } from '@/platform/account';
 

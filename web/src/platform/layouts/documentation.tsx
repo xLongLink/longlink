@@ -10,18 +10,12 @@ import '@xlonglink/core/docs/styles.css';
 // # Pages
 const pages = documentationPages.map(({ url, title, section, components }) => {
     const guide = guides[url];
-    const { description, updated } = guide?.frontmatter ?? {
-        description: `${title} examples and properties for LongLink Views.`,
-        updated: '2026-10-02'
-    };
     return {
         url,
-        section,
         title: guide ? `${title} | LongLink ${section} Documentation` : `${title} | LongLink Views`,
-        description,
+        description: guide?.frontmatter.description ?? `${title} examples and properties for LongLink Views.`,
         source: guide?.source ?? 'sdk/views.tsx',
         heading: title,
-        updated,
         guide,
         components
     };
@@ -54,7 +48,7 @@ export default function DocumentationLayout() {
                 link={Link}
                 renderHeader={renderHeader}
                 currentPath={path}
-                updated={page.updated}
+                updated={page.guide?.frontmatter.updated}
                 edit={`https://github.com/xLongLink/longlink/edit/main/web/src/platform/routes/docs/${page.source}`}
             >
                 <h1>{page.heading}</h1>

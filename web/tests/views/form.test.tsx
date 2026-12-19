@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { act } from 'react';
 import { withMounted } from '../render';
-import { it, expect, vi } from 'vite-plus/test';
+import { it, expect, vi } from 'vitest';
 import { useForm, type FormOptions } from '@/views';
 import { RequestContext } from '@/views/capabilities';
 

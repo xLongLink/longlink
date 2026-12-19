@@ -1,26 +1,5 @@
 {
-    "[javascript]": {
-        "editor.defaultFormatter": "oxc.oxc-vscode",
-        "editor.formatOnSave": true
-    },
-    "[javascriptreact]": {
-        "editor.defaultFormatter": "oxc.oxc-vscode",
-        "editor.formatOnSave": true
-    },
-    "[typescript]": {
-        "editor.defaultFormatter": "oxc.oxc-vscode",
-        "editor.formatOnSave": true
-    },
-    "[typescriptreact]": {
-        "editor.defaultFormatter": "oxc.oxc-vscode",
-        "editor.formatOnSave": true
-    },
-    "editor.codeActionsOnSave": {
-        "source.fixAll.oxc": "explicit"
-    },
-    "editor.formatOnSaveMode": "file",
-    "npm.scriptRunner": "vp",
-    "oxc.fmt.configPath": "./web/vite.config.ts",
+    "npm.scriptRunner": "bun",
     "python.defaultInterpreterPath": "${workspaceFolder}/api/.venv/bin/python",
     "python.analysis.typeCheckingMode": "basic",
     "python.analysis.extraPaths": ["${workspaceFolder}/api", "${workspaceFolder}/sdk/python"]

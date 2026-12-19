@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { build } from 'vite';
 import { runInNewContext } from 'node:vm';
-import { it, expect, vi, beforeAll } from 'vite-plus/test';
+import { it, expect, vi, beforeAll } from 'vitest';
 
 let bootstrap: string;
 

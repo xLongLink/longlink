@@ -2,11 +2,11 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { ApiError } from '@/lib/api';
 import { act, useEffect } from 'react';
+import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
 import { useNavigate } from 'react-router';
 import { Route, Routes } from 'react-router';
 import { ApiErrorContext } from '@/lib/errors';
-import { it, expect, vi } from 'vite-plus/test';
 import { QueryClient } from '@tanstack/react-query';
 import Organization from '@/platform/layouts/organization';
 import { membership, TestAccountProvider } from '../render';

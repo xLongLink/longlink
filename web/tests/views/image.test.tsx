@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { Image } from '@/views';
-import { it, expect, vi } from 'vite-plus/test';
+import { it, expect, vi } from 'vitest';
 import { act, createRef, useState } from 'react';
 import { renderStatic, withMounted } from '../render';
 import { RequestContext } from '@/views/capabilities';

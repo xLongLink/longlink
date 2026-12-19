@@ -1,7 +1,7 @@
+import { it, expect } from 'vitest';
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
 import { withMounted } from '../../render';
-import { it, expect } from 'vite-plus/test';
 import { compileView } from '@/views/compiler';
 import userEvent from '@testing-library/user-event';
 import { MenuNavigationContext } from '@/views/capabilities';

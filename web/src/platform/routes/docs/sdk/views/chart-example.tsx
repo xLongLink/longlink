@@ -2,13 +2,7 @@ import { Box } from '@xlonglink/core';
 import * as charts from '@xlonglink/core';
 
 export type ChartName =
-    | 'AreaChart'
-    | 'BarChart'
-    | 'LineChart'
-    | 'PieChart'
-    | 'RadarChart'
-    | 'RadialBarChart'
-    | 'Sankey';
+    'AreaChart' | 'BarChart' | 'LineChart' | 'PieChart' | 'RadarChart' | 'RadialBarChart' | 'Sankey';
 
 const data = [
     { month: 'Jan', requests: 120, responses: 90 },

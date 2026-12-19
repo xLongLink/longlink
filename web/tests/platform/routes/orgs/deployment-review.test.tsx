@@ -2,9 +2,9 @@
 import { z } from 'zod';
 import { act, useState } from 'react';
 import { withMounted } from '../../../render';
+import { describe, expect, it, vi } from 'vitest';
 import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vite-plus/test';
 import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
 

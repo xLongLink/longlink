@@ -5,23 +5,24 @@
     "license": "Apache-2.0",
     "type": "module",
     "scripts": {
-        "build:views": "vp build --config vite.views.config.ts",
-        "build": "vp run build:views && tsc -b && react-router build --mode api --logLevel warn && react-router build --mode sdk --logLevel warn",
-        "check": "vp check",
-        "lint": "vp lint",
-        "typecheck": "tsc -b && vp run typecheck:views",
-        "typecheck:views": "tsc -p tests/views/fixtures/tsconfig.json",
-        "build:api": "tsc -b && react-router build --mode api",
-        "build:sdk": "vp run build:views && tsc -b && react-router build --mode sdk",
-        "build:sdk:bundle": "vp run build:views && react-router build --mode sdk",
+        "build:views": "bun --bun vite build --configLoader native --config vite.views.config.ts",
+        "build": "bun run build:views && bun --bun tsc -b && bun --bun react-router build --mode api --logLevel warn && bun --bun react-router build --mode sdk --logLevel warn",
+        "check": "bun run lint",
+        "lint": "bun lint --no-script && bun fmt --check",
+        "typecheck": "bun --bun tsc -b && bun run typecheck:views",
+        "typecheck:views": "bun --bun tsc -p tests/views/fixtures/tsconfig.json",
+        "build:api": "bun --bun tsc -b && bun --bun react-router build --mode api",
+        "build:sdk": "bun run build:views && bun --bun tsc -b && bun --bun react-router build --mode sdk",
+        "build:sdk:bundle": "bun run build:views && bun --bun react-router build --mode sdk",
         "export:platform-api": "uv --directory ../api run --env-file .env.sample python -m scripts.openapi",
-        "format": "vp fmt --write && vp lint --fix-suggestions",
-        "generate:platform-api": "vp run export:platform-api && openapi-ts --file openapi-ts.config.ts",
-        "check:platform-api": "vp run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
-        "dev": "react-router dev --mode api",
-        "dev:sdk": "vp run build:views && react-router dev --mode sdk",
-        "routes": "react-router routes",
-        "ui": "shadcn"
+        "format": "bun lint --no-script --fix && bun fmt",
+        "generate:platform-api": "bun run export:platform-api && bun --bun openapi-ts --file openapi-ts.config.ts",
+        "check:platform-api": "bun run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
+        "dev": "bun --bun react-router dev --mode api",
+        "dev:sdk": "bun run build:views && bun --bun react-router dev --mode sdk",
+        "routes": "bun --bun react-router routes",
+        "ui": "bun --bun shadcn",
+        "test": "bun --bun vitest run"
     },
     "dependencies": {
         "@base-ui/react": "^1.9.0",
@@ -72,25 +73,11 @@
         "shadcn": "4.24.1",
         "tailwindcss": "^4.3.5",
         "typescript": "5.9.3",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
-        "vite-plus": "1.10.0"
-    },
-    "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000"
-    },
-    "devEngines": {
-        "packageManager": {
-            "name": "bun",
-            "version": "1.3.14",
-            "onFail": "download"
-        },
-        "runtime": {
-            "name": "node",
-            "version": "26.12.0",
-            "onFail": "download"
-        }
+        "vite": "^8.4.4",
+        "vitest": "^5.1.2"
     },
     "patchedDependencies": {
         "dts-bundle-generator@10.0.0": "patches/dts-bundle-generator@10.0.0.patch"
-    }
+    },
+    "packageManager": "bun@1.5.0"
 }

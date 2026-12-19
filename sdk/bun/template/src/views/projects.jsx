@@ -1,4 +1,4 @@
-/* global Button, DataGrid, Form, Heading, Input, Stack, useApi, useConfirm, useForm, useState, z */
+/* global Button, DataGrid, Field, Form, Heading, Input, Stack, useApi, useConfirm, useForm, useState, z */
 
 const schema = z.object({ name: z.string().trim().min(1).max(120) });
 
@@ -15,9 +15,11 @@ function ProjectForm({ project, onClose }) {
 
     return (
         <Form form={form}>
-            <Input name="name" label="Project name" />
+            <Field name="name" label="Project name">
+                <Input />
+            </Field>
             {form.formState.errors.root && (
-                <Text role="alert">{form.formState.errors.root.message}</Text>
+                <p role="alert">{form.formState.errors.root.message}</p>
             )}
             <Stack direction="horizontal" gap={2}>
                 <Button type="submit">
@@ -60,6 +62,7 @@ function Actions({ project, onEdit }) {
 }
 
 export default function Projects() {
+    /** @type {ReturnType<typeof useApi<{ id: number, name: string }[]>>} */
     const [projects] = useApi("/api/projects");
     const [editing, setEditing] = useState(null);
 

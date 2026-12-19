@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { it, expect } from 'vite-plus/test';
+import { it, expect } from 'vitest';
 import Page from '@/platform/routes/orgs/solution';
 import { renderPlatform, membership } from '../../render';
 import { zOrganizationSolutionSummary } from '@/lib/generated/platform-api-v1/zod.gen';

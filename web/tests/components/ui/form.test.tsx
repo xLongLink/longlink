@@ -1,9 +1,9 @@
 import { useForm } from '@/views';
 // @vitest-environment happy-dom
 import * as host from '@/views/host';
+import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
 import { act, type ContextType } from 'react';
-import { it, expect, vi } from 'vite-plus/test';
 import { requestSchema } from '@/views/protocol';
 import { RequestContext } from '@/views/capabilities';
 

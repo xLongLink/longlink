@@ -2,10 +2,10 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
 import { Link } from 'react-router';
+import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import Page from '@/platform/routes/auth/reset-password';
 

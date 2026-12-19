@@ -2,7 +2,7 @@
 import { Tabs } from '@/views';
 import { act, useState } from 'react';
 import { withMounted } from '../render';
-import { it, expect, vi } from 'vite-plus/test';
+import { it, expect, vi } from 'vitest';
 import { UrlStateContext } from '@/views/capabilities';
 
 it('restores controlled tabs from navigation without echoing local selections or resetting a new key', async () => {

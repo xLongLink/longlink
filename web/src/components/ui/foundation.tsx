@@ -87,12 +87,10 @@ export function Foundation() {
         };
 
         const schedule = () => {
-            // oxlint-disable-next-line react/immutability -- Effect-local cleanup; oxc-project/oxc#28401.
             if (visible && !frame) frame = window.requestAnimationFrame(update);
         };
 
         const observer = new IntersectionObserver(([entry]) => {
-            // oxlint-disable-next-line react/immutability -- Effect-local visibility; oxc-project/oxc#28401.
             visible = entry.isIntersecting;
             section.dataset.paused = String(!visible);
             schedule();

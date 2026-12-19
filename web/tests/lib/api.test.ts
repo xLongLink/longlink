@@ -1,5 +1,5 @@
 import { ApiError, api } from '@/lib/api';
-import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 afterEach(() => {
     // Arrange isolation for the global transport boundary.

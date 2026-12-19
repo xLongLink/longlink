@@ -1,4 +1,4 @@
-import { it, expect, vi } from 'vite-plus/test';
+import { it, expect, vi } from 'vitest';
 import { PendingRequests } from '@/views/pending';
 
 it('releases failed transfers and expired requests without allowing late replies', async () => {

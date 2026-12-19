@@ -21,8 +21,7 @@ type ViewProperty = { name: string; type: string; default?: unknown };
 type ViewExample = { title: string; preview: ReactNode };
 
 type ViewLayoutProps = { properties?: ViewProperty[]; relatedComponents?: readonly string[]; children?: ReactNode } & (
-    | { name: keyof typeof examples; example: ViewExample }
-    | { name: string; example?: never }
+    { name: keyof typeof examples; example: ViewExample } | { name: string; example?: never }
 );
 
 export function ViewCode({ code, language = 'jsx' }: { code: string; language?: 'jsx' | 'bash' }) {
@@ -75,7 +74,7 @@ function ExampleWindow({ example, code, isMap }: { example: ViewExample; code: s
 
     // Bound both modes to the same window with a persistent header and scrollable body.
     return (
-        <div className="h-[480px] overflow-hidden rounded-xl border bg-card">
+        <div className="sketch-frame h-[480px] bg-card">
             <div ref={loadMap} className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden">
                 <div className="shrink-0 border-b border-border bg-card p-2">
                     <Stack direction="horizontal" justify="end" align="center" gap={3} paddingInline={2}>

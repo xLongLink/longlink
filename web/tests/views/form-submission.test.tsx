@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import { act, Suspense } from 'react';
 import { withMounted } from '../render';
+import { it, expect, vi } from 'vitest';
 import { ApiErrorContext } from '@/lib/errors';
 import { ReportedError } from '@/lib/reported';
 import { compileView } from '@/views/compiler';
-import { it, expect, vi } from 'vite-plus/test';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/views/capabilities';

@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { Logo } from '@/views';
 import { withMounted } from '../render';
-import { it, expect, vi } from 'vite-plus/test';
+import { it, expect, vi } from 'vitest';
 import { act, useEffect, useState } from 'react';
 import { RequestContext } from '@/views/capabilities';
 import { useQueryClient, type QueryClient } from '@tanstack/react-query';
