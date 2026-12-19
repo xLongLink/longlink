@@ -2,8 +2,15 @@
 
 @import '@xlonglink/core/brand/styles.css';
 @import 'tailwindcss';
-@import 'shadcn/tailwind.css';
 @import '@xlonglink/core/ui/tailwind.css';
+
+@utility no-scrollbar {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
 
 @layer base {
     html {
