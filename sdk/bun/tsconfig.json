@@ -7,5 +7,5 @@
         "skipLibCheck": true,
         "types": ["bun"]
     },
-    "include": ["src", "template", "tests", "scripts", "drizzle.config.ts"]
+    "include": ["src", "template", "tests", "scripts"]
 }
