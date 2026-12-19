@@ -1,9 +1,10 @@
 import { cn } from '@/lib/classes';
+import { Link } from '@/components/ui/link';
 import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { Boxes, ExternalLink, Plus } from 'lucide-react';
+import { Badge, Empty, Button, Heading } from '@xlonglink/core';
 import { Link as RouterLink, useOutletContext } from 'react-router';
-import { Link, Badge, Empty, Button, Heading } from '@xlonglink/core';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';

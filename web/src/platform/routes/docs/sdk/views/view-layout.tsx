@@ -1,11 +1,11 @@
+import { Tabs } from '@/views';
+import examples from './examples';
 import { useState, type ReactNode } from 'react';
 import { Snippet } from '@/components/ui/snippet';
-import examples from '@xlonglink/core/docs/examples.json';
 import { componentDocumentation } from '@/platform/publications';
 import viewCatalog from '../../../../../../../sdk/python/longlink/.static/jsx/components.json';
 import {
     Stack,
-    Tabs,
     Switch,
     InlineCode,
     Table,

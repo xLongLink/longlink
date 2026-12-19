@@ -7,7 +7,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { useScrollLock } from '@base-ui/utils/useScrollLock';
 import { PageError, PageLoading } from '@/components/ui/utils';
 import { AppearanceContext } from '@/lib/hooks/use-appearance';
-import { requestUrl, resolveScopedNavigationUrl } from '@xlonglink/core/runtime';
+import { requestUrl, resolveScopedNavigationUrl } from '@/views/url';
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { commandSchema, moduleMessageSchema, MENU_HASH_MAX_LENGTH } from '@/views/protocol';
 

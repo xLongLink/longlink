@@ -1,9 +1,10 @@
+import { Link } from '@/components/ui/link';
 import { Page } from '@/components/ui/page';
 import { useLocation, useNavigate } from 'react-router';
 import { PathBreadcrumb } from '@/components/ui/breadcrumbs';
 import { useEffect, useEffectEvent, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
-import { Timestamp, Button, Link, Scrollspy, Separator } from '@xlonglink/core';
+import { Timestamp, Button, Scrollspy, Separator } from '@xlonglink/core';
 
 /** Labels for public article route segments shared with visible breadcrumbs. */
 const articleRouteLabels = {

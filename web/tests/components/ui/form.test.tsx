@@ -1,11 +1,11 @@
+import { useForm } from '@/views';
 // @vitest-environment happy-dom
 import * as host from '@/views/host';
-import { useForm } from '@xlonglink/core';
 import { withMounted } from '../../render';
 import { act, type ContextType } from 'react';
 import { it, expect, vi } from 'vite-plus/test';
 import { requestSchema } from '@/views/protocol';
-import { RequestContext } from '@xlonglink/core/runtime';
+import { RequestContext } from '@/views/capabilities';
 
 it('preserves multipart values and filenames when object submissions reach the host', async () => {
     // Arrange

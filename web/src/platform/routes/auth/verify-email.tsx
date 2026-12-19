@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
 import { AuthLayout } from './auth-layout';
 import { useNavigate } from 'react-router';
+import { Link } from '@/components/ui/link';
 import { passwordSchema } from './validation';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -11,7 +12,7 @@ import { useForm, FormProvider } from 'react-hook-form';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useVerification } from '@/lib/hooks/use-verification';
 import { zEmailPayload } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Form, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
+import { Form, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
 
 const REGISTRATION_TOKEN_KEY = 'longlink.registration.token';
 

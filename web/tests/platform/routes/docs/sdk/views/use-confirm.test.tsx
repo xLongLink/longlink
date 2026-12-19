@@ -4,7 +4,7 @@ import { compileView } from '@/views/compiler';
 import { it, expect, vi } from 'vite-plus/test';
 import { withMounted } from '../../../../../render';
 import userEvent from '@testing-library/user-event';
-import { RequestContext } from '@xlonglink/core/runtime';
+import { RequestContext } from '@/views/capabilities';
 import UseConfirmPage from '@/platform/routes/docs/sdk/views/use-confirm';
 
 it('runs the documented deletion and replaces the action with a return link after success', async () => {

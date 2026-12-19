@@ -1,4 +1,4 @@
-import { Link } from '@xlonglink/core';
+import { Link } from '@/components/ui/link';
 import { DevelopmentProfile } from '@/solution/profile';
 import { SolutionPage } from '@/views/host/solution-page';
 import { PathBreadcrumb } from '@/components/ui/breadcrumbs';

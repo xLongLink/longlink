@@ -1,5 +1,6 @@
 import { api } from '@/lib/api';
 import { cn } from '@/lib/classes';
+import { Link } from '@/components/ui/link';
 import { ExternalLink, Plus } from 'lucide-react';
 import { apiQueryOptions } from '@/lib/react-query';
 import { useSelection } from '@/lib/hooks/use-selection';
@@ -8,7 +9,6 @@ import { useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
 import {
-    Link,
     Text,
     Stack,
     Badge,

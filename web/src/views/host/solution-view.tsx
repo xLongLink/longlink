@@ -1,4 +1,5 @@
 import * as host from '@/views/host';
+import { requestUrl } from '@/views/url';
 import { useParams } from 'react-router';
 import { JsxView } from '@/views/host/jsx-view';
 import { useQuery } from '@tanstack/react-query';
@@ -6,7 +7,6 @@ import { Button, Spinner } from '@xlonglink/core';
 import { useEffect, useEffectEvent } from 'react';
 import { sha256Hex } from '@/views/host/integrity';
 import type { ViewRuntime } from '@/views/manifest';
-import { requestUrl } from '@xlonglink/core/runtime';
 import { viewSourceOptions } from '@/views/host/queries';
 import { PageError, PageLoading } from '@/components/ui/utils';
 

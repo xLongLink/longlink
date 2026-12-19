@@ -1,6 +1,6 @@
+import { Filters } from '@/views';
 import ViewLayout from './view-layout';
 import ExampleUrlState from './url-state';
-import { Filters } from '@xlonglink/core';
 
 export function FiltersExample() {
     return (

@@ -1,0 +1,99 @@
+import * as core from '@xlonglink/core';
+import { ReportedError } from '@/lib/reported';
+import * as platform from '@/components/ui/link';
+import { isCanceledRequest } from '@/lib/errors';
+import { resolveExternalUrl, resolveScopedNavigationUrl } from './url';
+import { useContext, type ComponentProps, type MouseEvent } from 'react';
+import { DialogActivityContext, LinkNavigationContext } from './capabilities';
+
+function handleFailure(error: unknown) {
+    if (error instanceof ReportedError || isCanceledRequest(error)) return;
+    throw error;
+}
+
+function run(action: () => unknown) {
+    try {
+        const result = action();
+        if (result instanceof Promise) return result.catch(handleFailure);
+        return result;
+    } catch (error) {
+        handleFailure(error);
+    }
+}
+
+export function Button({ onClick, ...props }: ComponentProps<typeof core.Button>) {
+    return <core.Button {...props} onClick={(event) => run(() => onClick?.(event))} />;
+}
+
+export function Dialog(props: Omit<ComponentProps<typeof core.Dialog>, 'onVisibilityChange'>) {
+    const activity = useContext(DialogActivityContext);
+    return <core.Dialog {...props} onVisibilityChange={activity ?? undefined} />;
+}
+
+function destination(
+    navigation: NonNullable<React.ContextType<typeof LinkNavigationContext>>,
+    href: string,
+    target?: string,
+    download?: string | boolean
+) {
+    const internal = resolveScopedNavigationUrl(navigation.baseUrl, href);
+    const contact = URL.canParse(href) && ['mailto:', 'tel:'].includes(new URL(href).protocol);
+    const attachment = download !== undefined && download !== false;
+    const url =
+        internal ||
+        (attachment ? '' : contact ? new URL(href).href : (resolveExternalUrl(document.baseURI, href) ?? ''));
+    return {
+        href: url,
+        target: !internal && !contact ? '_blank' : target,
+        activate(event: MouseEvent<HTMLAnchorElement>) {
+            if (event.defaultPrevented || !internal) return;
+            if (attachment) {
+                event.preventDefault();
+                return run(() => navigation.download(href, typeof download === 'string' ? download : 'attachment'));
+            }
+            if (
+                (!target || target === '_self') &&
+                event.button === 0 &&
+                !event.altKey &&
+                !event.ctrlKey &&
+                !event.metaKey &&
+                !event.shiftKey
+            ) {
+                event.preventDefault();
+                navigation.navigate(href);
+            }
+        }
+    };
+}
+
+export function Link(props: ComponentProps<typeof core.Link>) {
+    const navigation = useContext(LinkNavigationContext);
+    if (props.href === undefined) return <core.Link {...props} onClick={(event) => run(() => props.onClick(event))} />;
+    if (!navigation) return <platform.Link {...props} />;
+    const link = destination(navigation, props.href, props.target, props.download);
+    return (
+        <core.Link
+            {...props}
+            href={link.href}
+            target={link.target}
+            rel={`${props.rel ?? ''} noopener noreferrer`.trim()}
+            onAuxClick={(event) => {
+                if (props.download !== undefined && props.download !== false) event.preventDefault();
+                props.onAuxClick?.(event);
+            }}
+            onClick={(event) => {
+                props.onClick?.(event);
+                if (!props.isExternalLink || props.download) return link.activate(event);
+            }}
+        />
+    );
+}
+
+type CardProps<T = ComponentProps<typeof core.Card>> = T extends unknown ? Omit<T, 'onNavigate'> : never;
+
+export function Card(props: CardProps) {
+    const navigation = useContext(LinkNavigationContext);
+    if (!navigation || props.href === undefined) return <core.Card {...props} />;
+    const link = destination(navigation, props.href, props.target);
+    return <core.Card {...props} href={link.href} target={link.target} onNavigate={link.activate} />;
+}

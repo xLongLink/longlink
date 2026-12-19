@@ -1,9 +1,9 @@
-import { useContext } from 'react';
 import { ApiError } from '@/lib/api';
+import { createContext, useContext } from 'react';
 import { isNetworkError, isTimeoutError } from 'ky';
 import { isCancelledError } from '@tanstack/react-query';
-import { ApiErrorContext } from '@xlonglink/core/runtime';
-export { ApiErrorContext };
+
+export const ApiErrorContext = createContext<ErrorReporter | null>(null);
 
 export function isCanceledRequest(cause: unknown) {
     return isCancelledError(cause) || (cause instanceof Error && cause.name === 'AbortError');

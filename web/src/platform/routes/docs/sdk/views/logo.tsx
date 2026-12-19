@@ -1,7 +1,8 @@
+import { Logo } from '@/views';
 import ViewLayout from './view-layout';
 import darkLogo from '../../../../../../public/longlink-logo-dark.svg?raw';
 import lightLogo from '../../../../../../public/longlink-logo-light.svg?raw';
-import { Box, Logo, Stack, Text, Table, TableBody, TableRow, TableCell } from '@xlonglink/core';
+import { Box, Stack, Text, Table, TableBody, TableRow, TableCell } from '@xlonglink/core';
 
 const longlinkLogo = `data:image/svg+xml,${encodeURIComponent(lightLogo)}`;
 const longlinkDarkLogo = `data:image/svg+xml,${encodeURIComponent(darkLogo)}`;

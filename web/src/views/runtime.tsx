@@ -5,18 +5,18 @@ import { CircleX } from 'lucide-react';
 import { compileView } from './compiler';
 import { PendingRequests } from './pending';
 import { createRoot } from 'react-dom/client';
+import { ReportedError } from '@/lib/reported';
 import { ErrorBoundary } from 'react-error-boundary';
 import { Spinner, ConfirmationProvider } from '@xlonglink/core';
 import { appearanceSchema, type Appearance } from '@/lib/appearance';
 import { QueryClient, QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
 import {
-    ReportedError,
     RequestContext,
+    UrlStateContext,
     LinkNavigationContext,
     MenuNavigationContext,
-    UrlStateContext,
     DialogActivityContext
-} from '@xlonglink/core/runtime';
+} from './capabilities';
 import {
     requestPayloadSchema,
     parametersSchema,
@@ -339,7 +339,10 @@ export function initialize(data: unknown, port: MessagePort): void {
                                         <MenuNavigationProvider>
                                             <DialogActivityContext value={modalActivity}>
                                                 <RequestContext value={request}>
-                                                    <ConfirmationProvider>
+                                                    <ConfirmationProvider
+                                                        onVisibilityChange={modalActivity}
+                                                        onActionError={(error) => error instanceof ReportedError}
+                                                    >
                                                         <View params={params} />
                                                     </ConfirmationProvider>
                                                 </RequestContext>

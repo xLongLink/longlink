@@ -1,7 +1,8 @@
+import { Stack } from '@xlonglink/core';
 import { ArrowRight } from 'lucide-react';
+import { Link } from '@/components/ui/link';
 import { Page } from '@/components/ui/page';
 import { capacityRates } from '@/lib/pricing';
-import { Link, Stack } from '@xlonglink/core';
 import { SketchCards } from '@/platform/components/sketch-cards';
 
 const resources = [
