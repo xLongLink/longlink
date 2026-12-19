@@ -20,7 +20,7 @@ export function Link(props: LinkProps) {
 
 function RouterLink(props: Extract<LinkProps, { href: string }>) {
     const href = useHref(props.href);
-    const navigate = useLinkClickHandler<HTMLAnchorElement>(props.href, { target: props.target });
+    const navigate = useLinkClickHandler(props.href, { target: props.target });
     return (
         <core.Link
             {...props}

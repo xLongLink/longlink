@@ -36,6 +36,7 @@ install:
 	@umask 077; cp --update=none api/.env.sample api/.env
 	cd api && uv sync --locked --extra dev
 	cd sdk/python && uv sync --locked --group dev
+	cd sdk/bun && bun install --frozen-lockfile
 	cd web && bun install --frozen-lockfile
 
 
@@ -55,6 +56,8 @@ check:
 	cd api && uv run --locked --extra dev ty check
 	cd sdk/python && uv run --locked ruff check .
 	cd sdk/python && uv run --locked --group dev ty check
+	cd sdk/bun && bun run check
+	cd sdk/bun && bun run typecheck
 	cd web && bun run check
 	cd web && bun run check:platform-api
 	cd web && bun run typecheck
@@ -64,6 +67,7 @@ check:
 format:
 	cd api && uv run --locked ruff check --select I --fix .
 	cd sdk/python && uv run --locked ruff check --select I --fix .
+	cd sdk/bun && bun run format
 	cd web && bun run format
 	cd web && bun fmt $$(git -C .. ls-files '*.md' '*.mdx' '*.yml' '*.yaml' ':!web/**' ':!k8s/chart/templates/**' ':!k8s/chart/charts/**/templates/**' | sed 's#^#../#')
 

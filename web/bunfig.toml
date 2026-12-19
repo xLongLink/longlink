@@ -1,7 +1,9 @@
 [fmt]
 ignorePatterns = ["build/", "src/lib/generated/"]
+arrowParens = "always"
 objectWrap = "collapse"
 printWidth = 120
+semi = true
 singleQuote = true
 sortPackageJson = false
 tabWidth = 4
@@ -10,12 +12,69 @@ trailingComma = "none"
 [lint]
 ignorePatterns = ["build/", "src/lib/generated/"]
 plugins = ["eslint-plugin-perfectionist"]
+typeAware = true
 typeCheck = true
 
 [lint.categories]
 correctness = "error"
+suspicious = "error"
+perf = "warn"
+style = "warn"
+pedantic = "warn"
+restriction = "warn"
+nursery = "off"
 
 [lint.rules]
+"no-else-return" = "error"
+"no-useless-catch" = "error"
+"no-useless-return" = "error"
+"prefer-const" = "error"
+"typescript/consistent-type-imports" = ["error", { disallowTypeAnnotations = false, fixStyle = "inline-type-imports" }]
+"typescript/prefer-for-of" = "error"
+"unicorn/prefer-node-protocol" = "error"
+
+# Keep declarations separate, preserve object order and let the formatter own layout.
+"one-var" = "off"
+"sort-keys" = "off"
+"sort-imports" = "off"
+"curly" = "off"
+"func-style" = "off"
+"no-ternary" = "off"
+"no-undefined" = "off"
+"no-underscore-dangle" = "off"
+"unicorn/no-null" = "off"
+"unicorn/consistent-function-scoping" = "off"
+
+# Allow async entry points, sequential work and standard TypeScript expressions.
+"n/no-top-level-await" = "off"
+"n/no-process-env" = "off"
+"no-await-in-loop" = "off"
+"oxc/no-async-await" = "off"
+"oxc/no-optional-chaining" = "off"
+"oxc/no-rest-spread-properties" = "off"
+"promise/always-return" = "off"
+"promise/no-promise-in-callback" = "off"
+"typescript/explicit-function-return-type" = "off"
+"typescript/explicit-module-boundary-types" = "off"
+"typescript/no-magic-numbers" = "off"
+"typescript/prefer-readonly-parameter-types" = "off"
+"typescript/no-confusing-void-expression" = "off"
+"typescript/consistent-return" = "off"
+"typescript/no-shadow" = "warn"
+"typescript/no-unsafe-type-assertion" = "warn"
+"typescript/no-use-before-define" = ["warn", { functions = false, typedefs = false, ignoreTypeReferences = true }]
+
+# JSX render props, effect cleanup and browser event handlers.
+"react/no-unstable-nested-components" = ["error", { allowAsProps = true }]
+"react/jsx-filename-extension" = ["error", { extensions = [".jsx", ".tsx"] }]
+"react/jsx-no-literals" = "off"
+"react/jsx-max-depth" = "off"
+"react/no-multi-comp" = "off"
+"react-perf/*" = "off"
+"react-hooks/exhaustive-effect-dependencies" = "warn"
+"unicorn/prefer-add-event-listener" = "warn"
+"unicorn/require-post-message-target-origin" = "warn"
+"typescript/no-unnecessary-type-parameters" = "warn"
 "import/*" = "off"
 "jsx-a11y/*" = "off"
 "oxc/no-accumulating-spread" = "error"
@@ -25,7 +84,7 @@ correctness = "error"
 ]
 "react/no-children-prop" = "off"
 "react/no-did-update-set-state" = "off"
-"react/exhaustive-deps" = "warn"
+"react/exhaustive-deps" = "error"
 "react/only-export-components" = "off"
 "react/rules-of-hooks" = "error"
 "react/no-array-index-key" = "error"
@@ -39,6 +98,25 @@ correctness = "error"
 "typescript/no-unnecessary-type-assertion" = "error"
 "typescript/no-unsafe-assignment" = "error"
 "typescript/unbound-method" = "off"
+
+[[lint.overrides]]
+files = ["scripts/**/*.ts", "scripts/**/*.tsx", "src/**/*.ts"]
+
+[lint.overrides.rules]
+"no-nested-ternary" = "error"
+
+[[lint.overrides]]
+files = ["src/platform/routes/companies.tsx", "src/platform/routes/company.tsx"]
+
+[lint.overrides.rules]
+# React Router handles thrown redirect responses.
+"typescript/only-throw-error" = "off"
+
+[[lint.overrides]]
+files = ["tests/**/*.ts", "tests/**/*.tsx", "src/platform/routes/docs/sdk/views/form.tsx"]
+
+[lint.overrides.rules]
+"typescript/require-await" = "off"
 
 [[lint.overrides]]
 files = ["tests/**/*.tsx"]

@@ -4,7 +4,7 @@ import { industries, sharedUseCases } from '@/lib/industries';
 
 const industryNames = [...new Set(industries.flatMap((industry) => industry.name.split(' & ')))];
 
-const useCases = [...industries.flatMap((industry) => industry.useCases), ...sharedUseCases];
+const allUseCases = [...industries.flatMap((industry) => industry.useCases), ...sharedUseCases];
 
 const copies = [0, 1, 2];
 
@@ -148,7 +148,7 @@ export function Foundation() {
                     </div>
                     <Pyramid />
                 </div>
-                <MovingRow items={useCases} label="Use cases" reverse />
+                <MovingRow items={allUseCases} label="Use cases" reverse />
             </div>
         </section>
     );

@@ -20,6 +20,14 @@ export function useApiError() {
 
 type ErrorReporter = (cause: unknown) => void;
 
+// Only backend-authored messages are suitable for direct display.
+function errorMessage(cause: unknown) {
+    if (cause instanceof ApiError) return cause.message;
+    if (isTimeoutError(cause)) return 'The request timed out. Please try again.';
+    if (isNetworkError(cause)) return 'Unable to reach the server. Please try again.';
+    return 'The request could not be completed. Please try again.';
+}
+
 /** Creates isolated notification deduplication for one application root. */
 export function createErrorReporter(notify: (message: string) => void): ErrorReporter {
     const reported = new WeakSet<object>();
@@ -36,16 +44,7 @@ export function createErrorReporter(notify: (message: string) => void): ErrorRep
             reported.add(cause);
         }
 
-        // Only backend-authored messages are suitable for direct display.
-        const message =
-            cause instanceof ApiError
-                ? cause.message
-                : isTimeoutError(cause)
-                  ? 'The request timed out. Please try again.'
-                  : isNetworkError(cause)
-                    ? 'Unable to reach the server. Please try again.'
-                    : 'The request could not be completed. Please try again.';
-
+        const message = errorMessage(cause);
         const now = Date.now();
 
         if (message === lastMessage && now - lastReportedAt < 5000) return;

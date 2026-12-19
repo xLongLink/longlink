@@ -6,7 +6,7 @@ import AppearanceSettings from './appearance';
 import { ApiBoundary } from '@/components/api';
 import { Plug, UserRound, Building2 } from 'lucide-react';
 import OrganizationManagement from './organization-management';
-import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import type * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
 import { useUpdateUser, useAuthenticatedUser } from '@/platform/hooks/use-user';
 import { Field, Text, Stack, Avatar, Heading, Input, ConfirmationProvider, Separator } from '@xlonglink/core';

@@ -51,6 +51,8 @@ PYTHON:
 TYPESCRIPT:
 - AVOID renaming imports.
 - PREFER explicit async/await.
+- PREFER early returns over nested conditions.
+- PREFER namespaced imports for standard libraries.
 - DO declare route response schemas.
 - DO keep each page simple and standalone.
 - AVOID tight coupling or mixed responsibilities.
@@ -58,7 +60,10 @@ TYPESCRIPT:
 - DO clean up timers, listeners, subscriptions, and observers.
 - When prop types are shared or complex, DO keep named prop types.
 - DO inline simple, single-use prop types and `className` expressions.
-- DO run formatting, linting, type checking, and relevant existing tests.
+- DO run `bun run check`, `bun run typecheck`, and relevant tests in each affected TypeScript package.
+- DO use `bun run format` for enforced fixes and `bun lint` to review advisory rules.
+- DO keep formatting and stable Bun lint categories aligned in `web` and `sdk/bun`.
+- DO scope lint exceptions to the framework or file type that requires them.
 - Unless extraction improves reuse, readability, or separation of concerns, PREFER inline logic.
 - DO keep each lookup and its immediate existence check together, with the block comment before the lookup.
 - AVOID unnecessary cards, duplicated derived state, and effects that do not synchronize with external systems.

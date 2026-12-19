@@ -25,7 +25,7 @@ export function compileView(source: string): ViewComponent {
     );
     const component: unknown = evaluate(module, module.exports, ...Object.values(bindings));
 
-    if (!(component instanceof Function)) throw new Error('A View must export a component as default');
+    if (typeof component !== 'function') throw new Error('A View must export a component as default');
 
     // SAFETY: Callable exports pass admission above; the error boundary handles invalid React rendering.
     return component as ViewComponent;
