@@ -15,7 +15,7 @@ import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm, useWatch, FormProvider } from 'react-hook-form';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Form, Icon, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
+import { Field, Form, Icon, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
 
 const loginSchema = z.object({ email: emailSchema, password: passwordSchema });
 
@@ -91,7 +91,9 @@ export default function Login() {
                     <FormProvider {...form}>
                         <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
                             <Stack gap={2}>
-                                <Input name="email" autoComplete="username" label="Email" type="email" />
+                                <Field name="email" label="Email">
+                                    <Input autoComplete="username" type="email" />
+                                </Field>
                                 <Stack gap={1}>
                                     <Stack direction="horizontal" gap={0} align="center" justify="between">
                                         <label htmlFor="login-password">
@@ -102,14 +104,13 @@ export default function Login() {
                                         <Link href="/auth/forgot-password">Forgot password?</Link>
                                     </Stack>
                                     <Stack direction="horizontal" gap={1} align="start">
-                                        <Input
-                                            id="login-password"
-                                            name="password"
-                                            autoComplete="current-password"
-                                            aria-required="true"
-                                            required
-                                            type={isPasswordVisible ? 'text' : 'password'}
-                                        />
+                                        <Field id="login-password" name="password" required>
+                                            <Input
+                                                autoComplete="current-password"
+                                                aria-required="true"
+                                                type={isPasswordVisible ? 'text' : 'password'}
+                                            />
+                                        </Field>
                                         <Button
                                             variant="ghost"
                                             size="icon"

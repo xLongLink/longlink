@@ -75,7 +75,7 @@ export function FrameExample() {
                             aria-label="Search files"
                             placeholder="Search files"
                             value={search}
-                            onChange={(event) => changeSearch(event.currentTarget.value)}
+                            onChange={changeSearch}
                         />
                     }
                     footer={<DataGridPagination sizes={[5, 10]} />}

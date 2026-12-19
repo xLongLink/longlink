@@ -1141,10 +1141,8 @@ it('submits options-based Select and Combobox controls exported to authored JSX 
     // Missing public exports or accidental adapter semantics must not break authored native form controls.
     const runtime = await initializeRuntime(`export default function View() {
         return <form>
-            <Select name="status" aria-label="Status" defaultValue="open"
-                options={[{ value: 'open', label: 'Open' }, { value: 'closed', label: 'Closed' }]} />
-            <Combobox name="assignee" aria-label="Assignee" defaultValue="Ada"
-                options={[{ value: 'Ada', label: 'Ada' }, { value: 'Grace', label: 'Grace' }]} />
+            <Field name="status"><Select aria-label="Status" defaultValue="open" options={[{ value: 'open', label: 'Open' }, { value: 'closed', label: 'Closed' }]} /></Field>
+            <Field name="assignee"><Combobox aria-label="Assignee" defaultValue="Ada" options={[{ value: 'Ada', label: 'Ada' }, { value: 'Grace', label: 'Grace' }]} /></Field>
         </form>;
     }`);
 
@@ -1191,15 +1189,14 @@ it('submits options-based Select and Combobox controls exported to authored JSX 
 });
 
 it('edits and resets native form fields through the authored View boundary', async () => {
-    // Native exports must preserve DOM events rather than substituting adapter string callbacks.
     const runtime = await initializeRuntime(`export default function View() {
         const [draft, setDraft] = useState('Initial');
-        return <Box width={draft === 'Initial' ? 320 : 480} background="outline" onResetCapture={() => setDraft('Initial')}>
+        const [checked, setChecked] = useState(true);
+        return <Box width={draft === 'Initial' ? 320 : 480} background="outline" onResetCapture={() => { setDraft('Initial'); setChecked(true); }}>
         <form>
-            <Input id="draft" name="draft" label="Draft" value={draft}
-                onChange={event => setDraft(event.currentTarget.value)} />
-            <Textarea name="notes" aria-label="Notes" defaultValue="Original notes" />
-            <Checkbox name="approved" label="Approved" defaultChecked />
+            <Field id="draft" name="draft" label="Draft"><Input value={draft} onChange={setDraft} /></Field>
+            <Field name="notes"><Textarea aria-label="Notes" defaultValue="Original notes" /></Field>
+            <Field name="approved" label="Approved"><Checkbox value={checked} onChange={setChecked} /></Field>
             <output>{draft}</output>
             <button type="reset">Reset</button>
         </form>

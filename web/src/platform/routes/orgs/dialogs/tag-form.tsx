@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
 import * as tabs from '@/platform/tabs';
-import { useForm } from 'react-hook-form';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm, Controller } from 'react-hook-form';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { Field, Icon, Input, Stack, Combobox } from '@xlonglink/core';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Icon, Input, Stack, Combobox, Controller } from '@xlonglink/core';
 
 const tagSchema = schemas.zOrganizationTagWrite.extend({
     name: z.string().trim().pipe(schemas.zOrganizationTagWrite.shape.name)
@@ -51,24 +51,25 @@ export function TagForm({
             onClose={onClose}
             action={tag ? 'Save' : 'Create tab'}
         >
-            <Input name="name" id="tag-name" label="Name" aria-invalid={false} />
+            <Field name="name" id="tag-name" label="Name">
+                <Input aria-invalid={false} />
+            </Field>
             <Controller
                 name="icon"
                 control={form.control}
                 render={({ field, fieldState }) => (
                     <Stack direction="horizontal" align="end" gap={2}>
-                        <Combobox
-                            id="tag-icon"
-                            label="Icon"
-                            options={icons}
-                            value={field.value}
-                            ref={field.ref}
-                            onBlur={field.onBlur}
-                            onValueChange={(value) => field.onChange(value ?? 'tag')}
-                            disabled={form.formState.isSubmitting}
-                            error={fieldState.error?.message}
-                            emptyText="No results found"
-                        />
+                        <Field id="tag-icon" label="Icon" error={fieldState.error?.message}>
+                            <Combobox
+                                options={icons}
+                                value={field.value}
+                                ref={field.ref}
+                                onBlur={field.onBlur}
+                                onChange={(value) => field.onChange(value ?? 'tag')}
+                                disabled={form.formState.isSubmitting}
+                                emptyText="No results found"
+                            />
+                        </Field>
                         <Icon icon={field.value} />
                     </Stack>
                 )}

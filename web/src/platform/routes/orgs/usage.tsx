@@ -1,16 +1,16 @@
 import { z } from 'zod';
 import { useState } from 'react';
 import { api, ApiError } from '@/lib/api';
-import { useForm } from 'react-hook-form';
 import { Link } from '@/components/ui/link';
 import { ExternalLink } from 'lucide-react';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm, Controller } from 'react-hook-form';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Card, Text, Input, Stack, Button, Heading, Progress, Separator, Controller } from '@xlonglink/core';
+import { Field, Card, Text, Input, Stack, Button, Heading, Progress, Separator } from '@xlonglink/core';
 
 const resources = [
     { key: 'cpu', label: 'CPU', unit: 'vCPU', step: 0.25, scale: 1000 },
@@ -272,25 +272,28 @@ function CapacityEditor({
                     name={key}
                     control={form.control}
                     render={({ field, fieldState }) => (
-                        <Input
-                            {...field}
+                        <Field
                             id={`capacity-${section}_${key}`}
                             label={`${label} (${unit})`}
                             description={`Minimum ${minimum} ${unit}`}
                             error={fieldState.error?.message}
-                            type="number"
-                            min={minimum}
-                            step={step}
-                            value={Number.isFinite(field.value) ? field.value : ''}
-                            onChange={(event) => field.onChange(event.target.valueAsNumber)}
-                            onBlur={(event) => {
-                                field.onBlur();
-                                const value = event.target.valueAsNumber;
-                                if (!Number.isFinite(value)) return;
-                                const next = Math.max(minimum, Math.ceil(value / step) * step);
-                                form.setValue(key, next, { shouldValidate: true, shouldDirty: true });
-                            }}
-                        />
+                        >
+                            <Input
+                                ref={field.ref}
+                                type="number"
+                                min={minimum}
+                                step={step}
+                                value={Number.isFinite(field.value) ? field.value : ''}
+                                onChange={(value) => field.onChange(value === '' ? Number.NaN : Number(value))}
+                                onBlur={(event) => {
+                                    field.onBlur();
+                                    const value = event.target.valueAsNumber;
+                                    if (!Number.isFinite(value)) return;
+                                    const next = Math.max(minimum, Math.ceil(value / step) * step);
+                                    form.setValue(key, next, { shouldValidate: true, shouldDirty: true });
+                                }}
+                            />
+                        </Field>
                     )}
                 />
             ))}

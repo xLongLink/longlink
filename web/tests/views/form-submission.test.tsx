@@ -25,8 +25,8 @@ function Draft({ onSuccess }) {
     });
     return (
         <Form form={form}>
-            <Input name="title" label="Title" />
-            <Input name="attachment" type="file" label="Attachment" />
+            <Field name="title" label="Title"><Input /></Field>
+            <Field name="attachment" label="Attachment"><Input type="file" /></Field>
             <Button type="submit">Create item</Button>
             {form.formState.errors.root?.message && <Text role="alert">{form.formState.errors.root.message}</Text>}
         </Form>
@@ -153,9 +153,9 @@ it('shares draft updates, validation and reset between custom and named controls
                 }
             });
             return <Form form={form}>
-                <Input name="title" label="Title" />
-                <Checkbox name="active" label="Active" />
-                <Select name="status" label="Status" options={[{ value: 'draft', label: 'Draft' }, { value: 'ready', label: 'Ready' }]} />
+                <Field name="title" label="Title"><Input /></Field>
+                <Field name="active" label="Active"><Checkbox /></Field>
+                <Field name="status" label="Status"><Select options={[{ value: 'draft', label: 'Draft' }, { value: 'ready', label: 'Ready' }]} /></Field>
                 <Field name="point" label="Point">
                     {({ value, onChange, ...control }) =>
                         <button type="button" {...control} onClick={() => onChange({ x: value.x + 1 })}>{value.x}</button>}

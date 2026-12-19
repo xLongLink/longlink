@@ -491,27 +491,13 @@
         {
             "name": "Input",
             "category": "Form",
-            "introduction": "A props-based input with native DOM events and internally associated labels and validation feedback.",
-            "guidance": "Use label, description, and error instead of Field composition. Box owns width; Stack and Grid arrange controls. Validation and submission remain caller-owned; runtime failures belong to the error boundary. Use native date, time, and file input types. File inputs remain uncontrolled and files must be validated on the server.",
+            "introduction": "Edits text, numeric strings, dates, or files.",
+            "guidance": "Use Field for labels and validation feedback. File inputs remain uncontrolled. Validate uploaded files on the server.",
             "properties": [
                 {
-                    "name": "label",
-                    "type": "string",
-                    "description": "Optional visible label, automatically associated with the input."
+                    "name": "type",
+                    "type": "'text' | 'password' | 'email' | 'url' | 'tel' | 'search' | 'number' | 'date' | 'datetime-local' | 'time' | 'month' | 'week' | 'color' | 'hidden' | 'file'"
                 },
-                {
-                    "name": "description",
-                    "type": "string",
-                    "description": "Supporting text associated through aria-describedby."
-                },
-                {
-                    "name": "error",
-                    "type": "string",
-                    "description": "Caller-owned validation message; marks the input invalid."
-                },
-                { "name": "name", "type": "string" },
-                { "name": "type", "type": "HTMLInputTypeAttribute" },
-                { "name": "required", "type": "boolean" },
                 { "name": "disabled", "type": "boolean" },
                 { "name": "readOnly", "type": "boolean" },
                 { "name": "maxLength", "type": "number" },
@@ -520,8 +506,8 @@
                 { "name": "step", "type": "string | number", "description": "Use \"any\" for decimals." },
                 {
                     "name": "onChange",
-                    "type": "ChangeEventHandler<HTMLInputElement>",
-                    "description": "DOM event; read event.currentTarget.value, or event.currentTarget.files for file inputs."
+                    "type": "(value: string | File | File[] | null) => void",
+                    "description": "Receives a string, a file or null, or an array of files for multiple file selection."
                 },
                 {
                     "name": "value",
@@ -537,57 +523,37 @@
                 { "name": "multiple", "type": "boolean", "description": "Allows multiple file selections." }
             ],
             "source": "custom",
-            "justification": "Owns field labeling, validation feedback, and fixed presentation while retaining the installed native input.",
+            "justification": "Supports standalone editing and form binding through Field.",
             "reference": "https://ui.shadcn.com/docs/components/input"
         },
         {
             "name": "Textarea",
             "category": "Form",
-            "introduction": "A props-based textarea with native DOM events and internally associated field feedback.",
+            "introduction": "Edits multiline text.",
             "properties": [
-                { "name": "label", "type": "string" },
-                { "name": "description", "type": "string" },
-                { "name": "error", "type": "string", "description": "Caller-owned validation message." },
-                { "name": "name", "type": "string" },
                 { "name": "rows", "type": "number" },
-                { "name": "required", "type": "boolean" },
                 { "name": "disabled", "type": "boolean" },
                 { "name": "readOnly", "type": "boolean" },
                 { "name": "maxLength", "type": "number" },
-                {
-                    "name": "onChange",
-                    "type": "ChangeEventHandler<HTMLTextAreaElement>",
-                    "description": "DOM event; read event.currentTarget.value."
-                },
+                { "name": "onChange", "type": "(value: string) => void", "description": "Receives the next value." },
                 { "name": "value", "type": "string", "description": "Controlled value." },
                 { "name": "defaultValue", "type": "string", "description": "Initial uncontrolled value." }
             ],
             "source": "custom",
-            "justification": "Owns field presentation while preserving native textarea values, events, refs, and constraints.",
+            "justification": "Supports standalone editing and form binding through Field.",
             "reference": "https://ui.shadcn.com/docs/components/textarea"
         },
         {
             "name": "Checkbox",
             "category": "Form",
-            "introduction": "A checkbox with an optional adjacent label and associated validation feedback.",
+            "introduction": "Toggles a boolean selection.",
             "properties": [
-                { "name": "label", "type": "string" },
-                { "name": "description", "type": "string" },
-                { "name": "error", "type": "string", "description": "Caller-owned validation message." },
-                { "name": "checked", "type": "boolean", "description": "Controlled checked state." },
-                { "name": "defaultChecked", "type": "boolean", "description": "Initial uncontrolled checked state." },
-                { "name": "indeterminate", "type": "boolean", "description": "Mixed state." },
-                {
-                    "name": "onCheckedChange",
-                    "type": "(checked, eventDetails) => void",
-                    "description": "Native Base UI callback."
-                },
-                { "name": "name", "type": "string" },
-                { "name": "required", "type": "boolean" },
+                { "name": "value", "type": "boolean", "description": "Controlled checked state." },
+                { "name": "onChange", "type": "(value: boolean) => void", "description": "Receives the next value." },
                 { "name": "disabled", "type": "boolean" }
             ],
             "source": "custom",
-            "justification": "Owns labeled checkbox presentation without replacing Base UI checked state or native form participation.",
+            "justification": "Supports standalone editing and form binding through Field.",
             "reference": "https://ui.shadcn.com/docs/components/checkbox"
         },
         {
@@ -1523,8 +1489,8 @@
         {
             "name": "Form",
             "category": "Form",
-            "introduction": "Binds named controls to useForm and handles validation, submission, and reset.",
-            "guidance": "Use <Form form={form}><Input name=\"name\" label=\"Name\" /><Button type=\"submit\">Save</Button></Form>. Input, Textarea, Select, Combobox, RadioGroup, Slider, Checkbox and Switch bind by name and display field errors. Set initial values in useForm.defaultValues. Explicit value or checked props leave the control caller-managed. Use Field for custom controls. Submit buttons disable while saving. A reset button restores defaults. Without form, use native form events.",
+            "introduction": "Connects named fields to useForm and handles submission and reset.",
+            "guidance": "Use <Form form={form}><Field name=\"name\" label=\"Name\"><Input /></Field><Button type=\"submit\">Save</Button></Form>. Initialize fields in useForm.defaultValues. A reset button restores defaults. Without form, use native form events.",
             "keywords": ["submit", "validation", "schema"],
             "properties": [
                 { "name": "children", "type": "ReactNode", "description": "Form fields and actions." },
@@ -1550,46 +1516,29 @@
         {
             "name": "Field",
             "category": "Form",
-            "introduction": "Connects a custom control to a named value inside <Form form={form}>.",
+            "introduction": "Labels a control and binds named values inside <Form form={form}>.",
             "guidance": "Use <Field name=\"rating\" label=\"Rating\">{({ value, onChange, ...control }) => <Rating {...control} value={value} onChange={onChange} />}</Field>. Initialize rating in defaultValues. Pass the focus ref, id, blur handler and accessibility attributes to the interactive element. Use serialize in useForm for object values.",
             "properties": [
-                { "name": "name", "type": "string", "required": true, "description": "Form value path." },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "description": "Form value path. Required for a custom render function."
+                },
                 {
                     "name": "children",
-                    "type": "({ value, onChange, onBlur, ref, name, disabled, id, ...aria }) => ReactNode",
+                    "type": "ReactElement | (({ value, onChange, onBlur, ref, name, disabled, required, id, ...aria }) => ReactNode)",
                     "required": true,
-                    "description": "Render the control and call onChange(nextValue) on edits."
+                    "description": "A Core control or a render function for a custom control."
                 },
                 { "name": "label", "type": "string" },
                 { "name": "description", "type": "string" },
                 { "name": "error", "type": "string", "description": "Overrides feedback from the form." },
                 { "name": "disabled", "type": "boolean" },
-                { "name": "id", "type": "string" }
+                { "name": "id", "type": "string" },
+                { "name": "required", "type": "boolean" }
             ],
             "source": "custom",
             "justification": "Shares field labels, accessible feedback and form state with custom controls."
-        },
-        {
-            "name": "Controller",
-            "category": "Form",
-            "introduction": "Connects a controlled input to React Hook Form without a LongLink field adapter.",
-            "guidance": "Use Controller with form.control for advanced manual binding outside Form. Inside <Form form={form}>, prefer named controls or Field.",
-            "properties": [
-                { "name": "name", "type": "FieldPath", "description": "Registered form value path." },
-                { "name": "control", "type": "Control", "description": "The control returned by useForm." },
-                {
-                    "name": "rules",
-                    "type": "validation rules",
-                    "description": "Field validation when not using a schema resolver."
-                },
-                {
-                    "name": "render",
-                    "type": "({ field, fieldState, formState }) => ReactElement",
-                    "description": "Renders the controlled input and its feedback."
-                }
-            ],
-            "source": "react-hook-form",
-            "reference": "https://ui.shadcn.com/docs/forms/react-hook-form"
         },
         {
             "name": "Grid",
@@ -1671,7 +1620,7 @@
             "members": [
                 {
                     "name": "useForm(path, options?)",
-                    "description": "React Hook Form with scoped Solution submission. Options: schema (Zod), defaultValues, method (POST by default; also PUT, PATCH, DELETE), serialize, onSuccess, onError. Use <Form form={form}> with named controls or Field. Access the supplied schema through form.schema. Use form.setValue(name, value) or form.setValues(partial) to update drafts. Pass { shouldDirty: true, shouldValidate: true } to mark and validate edits immediately. Await form.submit(values) or form.submit(formData) for direct actions; form.submit() submits current values. Invalid values reject submission and populate field errors. Submission failures reject unless onError handles them. Read pending state from formState.isSubmitting, field errors from formState.errors, and submission errors from formState.errors.root. By default, numbers and booleans become strings, files remain binary, arrays create repeated multipart entries and nullish values are omitted. For nested objects use serialize(parsedValues) returning FormData. Raw FormData without a schema is sent directly. With a schema, FormData fields become scalars for single entries and arrays for repeated entries; submit an object to preserve single-item arrays. Successful writes refresh cached View data before onSuccess. Drafts remain until reset; validate and authorize again on the server."
+                    "description": "React Hook Form with scoped Solution submission. Options: schema (Zod), defaultValues, method (POST by default; also PUT, PATCH, DELETE), serialize, onSuccess, onError. Use <Form form={form}> with named Field components. Access the supplied schema through form.schema. Use form.setValue(name, value) or form.setValues(partial) to update drafts. Pass { shouldDirty: true, shouldValidate: true } to mark and validate edits immediately. Await form.submit(values) or form.submit(formData) for direct actions; form.submit() submits current values. Invalid values reject submission and populate field errors. Submission failures reject unless onError handles them. Read pending state from formState.isSubmitting, field errors from formState.errors, and submission errors from formState.errors.root. By default, numbers and booleans become strings, files remain binary, arrays create repeated multipart entries and nullish values are omitted. For nested objects use serialize(parsedValues) returning FormData. Raw FormData without a schema is sent directly. With a schema, FormData fields become scalars for single entries and arrays for repeated entries; submit an object to preserve single-item arrays. Successful writes refresh cached View data before onSuccess. Drafts remain until reset; validate and authorize again on the server."
                 },
                 {
                     "name": "useState(initial)",
@@ -1976,21 +1925,12 @@
             "name": "RadioGroup",
             "category": "Form",
             "introduction": "Selects one string value from labeled options with internally owned radio composition.",
-            "guidance": "Supply options instead of RadioGroupItem children. Labels, feedback, and keyboard navigation are internal. Box owns width and callers own validation.",
+            "guidance": "Supply options and use Field for the group label.",
             "properties": [
-                { "name": "label", "type": "string" },
-                { "name": "description", "type": "string" },
-                { "name": "error", "type": "string" },
                 {
                     "name": "options",
                     "type": "readonly FormOption[]",
                     "description": "String value, label, and optional disabled state per option."
-                },
-                { "name": "name", "type": "string", "description": "Form submission name." },
-                {
-                    "name": "required",
-                    "type": "boolean",
-                    "description": "Requires a selection before form submission."
                 },
                 {
                     "name": "disabled",
@@ -1999,11 +1939,7 @@
                 },
                 { "name": "value", "type": "string", "description": "Controlled selected value." },
                 { "name": "defaultValue", "type": "string", "description": "Initial uncontrolled selected value." },
-                {
-                    "name": "onValueChange",
-                    "type": "(value: string, eventDetails) => void",
-                    "description": "Called with the next selected value and Base UI event details."
-                }
+                { "name": "onChange", "type": "(value: string) => void", "description": "Receives the next value." }
             ],
             "source": "custom",
             "justification": "Owns option and field composition while Base UI retains keyboard navigation and form behavior.",
@@ -2013,7 +1949,7 @@
             "name": "Select",
             "category": "Form",
             "introduction": "An options-based select with single or multiple string values.",
-            "guidance": "Supply options and optional label, description, and error. Trigger, popup, and option composition are internal. Use multiple with array values and repeated named form entries. Box owns width. Only the listed Base UI Select.Root form and selection props are inherited, plus trigger focus events and refs; not arbitrary root props. Base UI contracts: https://base-ui.com/react/components/select.",
+            "guidance": "Supply options. Use Field for labels and feedback. Trigger, popup, and option composition are internal. Use multiple with array values and repeated named form entries. Box owns width. Only the listed Base UI Select.Root form and selection props are inherited, plus trigger focus events and refs; not arbitrary root props. Base UI contracts: https://base-ui.com/react/components/select.",
             "properties": [
                 {
                     "name": "id",
@@ -2035,9 +1971,6 @@
                     "type": "ARIA attributes",
                     "description": "Trigger accessibility attributes; field feedback and labels are associated internally."
                 },
-                { "name": "label", "type": "string" },
-                { "name": "description", "type": "string" },
-                { "name": "error", "type": "string" },
                 {
                     "name": "options",
                     "type": "readonly FormOption[]",
@@ -2056,12 +1989,10 @@
                     "description": "Initial uncontrolled selection."
                 },
                 {
-                    "name": "onValueChange",
-                    "type": "(value, details) => void",
-                    "description": "Native selection changes with cancelable event details."
+                    "name": "onChange",
+                    "type": "(value: string | string[] | null) => void",
+                    "description": "Receives the next value."
                 },
-                { "name": "name", "type": "string" },
-                { "name": "required", "type": "boolean" },
                 { "name": "disabled", "type": "boolean" },
                 { "name": "size", "type": "\"default\" | \"sm\"", "default": "default" }
             ],
@@ -2073,11 +2004,8 @@
             "name": "Combobox",
             "category": "Form",
             "introduction": "Searchable string options with internally owned input, popup, and multiple-selection chips.",
-            "guidance": "Supply options and optional label, description, and error. Search matches labels; submitted values remain option values. Use multiple for array values. Loading and data fetching remain caller-owned.",
+            "guidance": "Supply options. Use Field for labels and feedback. Search matches labels; submitted values remain option values. Use multiple for array values. Loading and data fetching remain caller-owned.",
             "properties": [
-                { "name": "label", "type": "string" },
-                { "name": "description", "type": "string" },
-                { "name": "error", "type": "string" },
                 {
                     "name": "options",
                     "type": "readonly FormOption[]",
@@ -2086,9 +2014,7 @@
                 { "name": "placeholder", "type": "string" },
                 { "name": "emptyText", "type": "string", "default": "No results" },
                 { "name": "multiple", "type": "boolean", "default": false },
-                { "name": "name", "type": "string" },
                 { "name": "form", "type": "string" },
-                { "name": "required", "type": "boolean" },
                 { "name": "disabled", "type": "boolean" },
                 { "name": "readOnly", "type": "boolean" },
                 {
@@ -2102,9 +2028,9 @@
                     "description": "Initial uncontrolled selection."
                 },
                 {
-                    "name": "onValueChange",
-                    "type": "(value, details) => void",
-                    "description": "Native selection changes."
+                    "name": "onChange",
+                    "type": "(value: string | string[] | null) => void",
+                    "description": "Receives the next value."
                 },
                 { "name": "inputValue", "type": "string", "description": "Controlled search text." },
                 {
@@ -2122,15 +2048,7 @@
             "category": "Form",
             "introduction": "Edits scalar or range values with internally composed, labeled thumbs.",
             "properties": [
-                { "name": "label", "type": "string" },
-                { "name": "description", "type": "string" },
-                { "name": "error", "type": "string" },
                 { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "horizontal" },
-                {
-                    "name": "name",
-                    "type": "string",
-                    "description": "Includes the themed control's value under this form submission name."
-                },
                 { "name": "form", "type": "string", "description": "ID of the form owning the native slider inputs." },
                 {
                     "name": "disabled",
@@ -2147,9 +2065,9 @@
                 },
                 { "name": "defaultValue", "type": "number | readonly number[]", "description": "Initial value." },
                 {
-                    "name": "onValueChange",
-                    "type": "(value: Value, details: SliderChangeEventDetails) => void",
-                    "description": "Receives the inferred numeric or array value and cancelable native event details."
+                    "name": "onChange",
+                    "type": "(value: number | readonly number[]) => void",
+                    "description": "Receives the next value."
                 },
                 {
                     "name": "onValueCommitted",
@@ -2255,29 +2173,20 @@
         {
             "name": "Switch",
             "category": "Form",
-            "introduction": "A boolean preference with an optional adjacent label and associated validation feedback.",
-            "guidance": "Use checked, defaultChecked, onCheckedChange(checked, eventDetails), size, and disabled. Label and feedback composition are internal.",
+            "introduction": "Toggles a boolean preference.",
+            "guidance": "Use value and onChange for a controlled switch.",
             "properties": [
-                { "name": "label", "type": "string" },
-                { "name": "description", "type": "string" },
-                { "name": "error", "type": "string" },
-                { "name": "checked", "type": "boolean", "description": "Controlled checked state." },
-                { "name": "defaultChecked", "type": "boolean", "description": "Initial uncontrolled checked state." },
-                {
-                    "name": "onCheckedChange",
-                    "type": "(checked, eventDetails) => void",
-                    "description": "Native Base UI callback."
-                },
+                { "name": "value", "type": "boolean", "description": "Controlled checked state." },
+                { "name": "onChange", "type": "(value: boolean) => void", "description": "Receives the next value." },
                 { "name": "size", "type": "\"sm\" | \"md\"", "default": "md" },
                 {
                     "name": "disabled",
                     "type": "boolean",
                     "description": "Disables interaction and excludes the control from submission."
-                },
-                { "name": "name", "type": "string", "description": "Native form field name." }
+                }
             ],
             "source": "custom",
-            "justification": "Owns labeled switch presentation while retaining native checked state and form participation.",
+            "justification": "Supports standalone editing and form binding through Field.",
             "reference": "https://ui.shadcn.com/docs/components/switch"
         },
         {
@@ -2573,10 +2482,10 @@
             "name": "Editing form",
             "description": "Collect intent through named fields and persist changes through a validated Solution route.",
             "keywords": ["edit form", "editing form", "create form", "form", "record editor"],
-            "components": ["Form", "Field", "Input", "Select", "Hooks", "Controller"],
+            "components": ["Form", "Field", "Input", "Select", "Hooks"],
             "steps": [
                 "Call useForm(path, { schema, defaultValues, onSuccess }) and render <Form form={form}>.",
-                "Give each LongLink control a name matching its schema field. Use Field for custom controls.",
+                "Wrap each control in a Field with a name matching its schema field.",
                 "Read pending state from formState.isSubmitting and display formState.errors, including errors.root for submission failures. The Solution route must validate input and enforce authorization."
             ]
         },

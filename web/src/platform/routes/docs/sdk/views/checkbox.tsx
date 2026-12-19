@@ -1,15 +1,14 @@
-import { Checkbox } from '@xlonglink/core';
+import { useState } from 'react';
+import { Field, Checkbox } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
 
 /** Shows a checkbox whose visible label activates the control. */
 export function CheckboxExample() {
+    const [checked, setChecked] = useState(true);
     return (
-        <Checkbox
-            name="approved"
-            label="Approved"
-            description="Mark this order as ready for fulfillment."
-            defaultChecked
-        />
+        <Field name="approved" label="Approved" description="Mark this order as ready for fulfillment.">
+            <Checkbox value={checked} onChange={setChecked} />
+        </Field>
     );
 }
 

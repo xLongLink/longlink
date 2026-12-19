@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import ViewLayout from './view-layout';
-import { Input, Stack, Button, Dialog } from '@xlonglink/core';
+import { Field, Input, Stack, Button, Dialog } from '@xlonglink/core';
 
 /** Shows the same owned dialog API in centered and fullscreen layouts. */
 function DialogExample({ size }: { size: 'md' | 'full' }) {
@@ -20,7 +20,9 @@ function DialogExample({ size }: { size: 'md' | 'full' }) {
                 </Button>
             }
         >
-            <Input name="reference" label="Reference" defaultValue="PO-871" />
+            <Field name="reference" label="Reference">
+                <Input defaultValue="PO-871" />
+            </Field>
         </Dialog>
     );
 }

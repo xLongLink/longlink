@@ -7,7 +7,7 @@ import { useNotification } from '@/lib/notifications';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch, FormProvider } from 'react-hook-form';
 import { emailPayloadSchema, type EmailPayload } from './validation';
-import { Form, Icon, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
+import { Field, Form, Icon, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
 
 /** Starts stateless account registration with an email verification link. */
 export default function Register() {
@@ -37,14 +37,9 @@ export default function Register() {
                 <FormProvider {...form}>
                     <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
                         <Stack gap={3}>
-                            <Input
-                                name="email"
-                                aria-required="true"
-                                autoComplete="email"
-                                required
-                                label="Email"
-                                type="email"
-                            />
+                            <Field name="email" required label="Email">
+                                <Input aria-required="true" autoComplete="email" type="email" />
+                            </Field>
                             <Button type="submit">
                                 <Icon icon="mail" size="sm" />
                                 Send registration link

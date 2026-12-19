@@ -98,7 +98,7 @@ export function Listing<Row extends { id: string }>({
                                 aria-label={searchLabel}
                                 placeholder={placeholder}
                                 value={search}
-                                onChange={(event) => setSearch(event.target.value)}
+                                onChange={setSearch}
                             />
                             {search !== '' && (
                                 <Button

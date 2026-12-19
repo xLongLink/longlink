@@ -17,7 +17,7 @@ export default function OrderStatus() {
     <Box width={320} maxWidth="100%">
       <Form form={form}>
         <Stack gap={3}>
-          <Select name="status" label="Status" options={statusOptions} />
+          <Field name="status" label="Status"><Select options={statusOptions} /></Field>
           <Stack direction="horizontal" gap={2}>
             <Button type="submit">Save</Button>
             <Button type="reset" variant="outline" disabled={!isDirty || isSubmitting}>
@@ -42,26 +42,11 @@ function Example() {
   return (
     <Form form={form}>
       <Stack gap={4}>
-        <Input name="name" label="Name" description="The order name." />
+        <Field name="name" label="Name" description="The order name."><Input /></Field>
         <Button type="submit">Save</Button>
         {form.formState.errors.root?.message && <p role="alert">{form.formState.errors.root.message}</p>}
       </Stack>
     </Form>
-  );
-}`,
-    Controller: `export default function Quantity() {
-  const form = useForm('/api/orders', { defaultValues: { quantity: 1 } });
-
-  return (
-    <Controller
-      name="quantity"
-      control={form.control}
-      render={({ field }) => (
-        <Button ref={field.ref} onBlur={field.onBlur} onClick={() => field.onChange(field.value + 1)}>
-          Add one ({field.value})
-        </Button>
-      )}
-    />
   );
 }`,
     Field: `export default function Quantity() {
