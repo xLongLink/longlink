@@ -5,7 +5,7 @@ COPY --chown=vp:vp web/package.json web/bun.lock ./
 COPY --chown=vp:vp web/patches/ ./patches/
 RUN vp install --frozen-lockfile
 COPY --chown=vp:vp web/ ./
-COPY --chown=vp:vp sdk/ /repo/sdk/
+COPY --chown=vp:vp sdk/python/ /repo/sdk/python/
 ARG VERSION=v0.0.0
 ENV VERSION=${VERSION}
 ARG VITE_SITE_URL=https://www.longlink.dev
@@ -37,12 +37,12 @@ RUN /usr/local/bin/python -m pip uninstall --yes pip \
     && rm -rf /var/lib/apt/lists/*
 
 COPY api/pyproject.toml api/uv.lock /app/
-COPY sdk/pyproject.toml sdk/README.md sdk/LICENSE /sdk/
+COPY sdk/python/pyproject.toml sdk/python/README.md sdk/python/LICENSE /sdk/python/
 RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-editable --no-install-local --no-install-project \
     && groupadd --system --gid 10001 longlink \
     && useradd --system --uid 10001 --gid 10001 --home-dir /tmp --shell /usr/sbin/nologin longlink
-COPY sdk/ /sdk/
+COPY sdk/python/ /sdk/python/
 RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=cache,target=/root/.cache/uv SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK=${VERSION} uv sync --frozen --no-dev --no-editable --no-install-project
 COPY api/ /app/

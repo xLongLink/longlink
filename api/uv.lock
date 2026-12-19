@@ -1421,7 +1421,7 @@ wheels = [
 
 [[package]]
 name = "longlink"
-source = { editable = "../sdk" }
+source = { editable = "../sdk/python" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "alembic" },
@@ -1542,7 +1542,7 @@ requires-dist = [
     { name = "fastmcp", specifier = ">=4.0.11,<5" },
     { name = "httpx2", specifier = ">=2.9.1" },
     { name = "kubernetes", specifier = ">=37.0.3,<38" },
-    { name = "longlink", editable = "../sdk" },
+    { name = "longlink", editable = "../sdk/python" },
     { name = "mjml", specifier = ">=0.12.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.4" },
     { name = "pwdlib", extras = ["argon2"], specifier = ">=0.3.0,<1" },

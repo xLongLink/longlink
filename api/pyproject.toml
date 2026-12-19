@@ -40,7 +40,7 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-longlink = { path = "../sdk", editable = true }
+longlink = { path = "../sdk/python", editable = true }
 
 [project.optional-dependencies]
 dev = [
@@ -104,7 +104,7 @@ length-sort = true
 # END openconfig:ruff
 
 [tool.ty.environment]
-extra-paths = [".", "tests/support", "../sdk"]
+extra-paths = [".", "tests/support", "../sdk/python"]
 
 [tool.ty.src]
 include = ["main.py", "scripts", "src", "tests"]

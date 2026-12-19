@@ -5,8 +5,8 @@ import { it, expect } from 'vite-plus/test';
 import { compileView } from '@/views/compiler';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes, useParams } from 'react-router';
-import itemsSource from '../../../../sdk/longlink/.static/new/src/views/items.jsx?raw';
-import detailSource from '../../../../sdk/longlink/.static/new/src/views/items/[id].jsx?raw';
+import itemsSource from '../../../../sdk/python/longlink/.static/new/src/views/items.jsx?raw';
+import detailSource from '../../../../sdk/python/longlink/.static/new/src/views/items/[id].jsx?raw';
 
 const Items = compileView(itemsSource);
 const Item = compileView(detailSource);

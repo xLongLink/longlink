@@ -1,5 +1,5 @@
 /* oxlint-disable react/jsx-no-undef, typescript/triple-slash-reference -- Views consume the SDK's ambient globals. */
-/// <reference path="../../../../sdk/longlink/.static/jsx/frontend.d.ts" />
+/// <reference path="../../../../sdk/python/longlink/.static/jsx/frontend.d.ts" />
 
 const values = new globalThis.Map<string, number>([['value', 1]]);
 const image: HTMLImageElement = new globalThis.Image(12, 24);

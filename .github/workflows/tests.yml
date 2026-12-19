@@ -154,8 +154,8 @@ jobs:
               with:
                   name: sdk-assets
                   path: |
-                      sdk/longlink/.static/web
-                      sdk/longlink/.static/jsx/frontend.d.ts
+                      sdk/python/longlink/.static/web
+                      sdk/python/longlink/.static/jsx/frontend.d.ts
                   include-hidden-files: true
                   if-no-files-found: error
 
@@ -179,7 +179,7 @@ jobs:
               uses: astral-sh/setup-uv@v10.4.2
               with:
                   enable-cache: true
-                  cache-dependency-glob: sdk/uv.lock
+                  cache-dependency-glob: sdk/python/uv.lock
                   version: '0.13.4'
                   python-version: ${{ matrix.python-version }}
 
@@ -187,46 +187,46 @@ jobs:
               uses: actions/download-artifact@v8.0.2
               with:
                   name: sdk-assets
-                  path: sdk/longlink/.static
+                  path: sdk/python/longlink/.static
 
             - name: Check SDK formatting
               if: matrix.python-version == '3.14.6'
-              working-directory: sdk
+              working-directory: sdk/python
               run: uv run --locked ruff format --check .
 
             - name: Lint SDK
               if: matrix.python-version == '3.14.6'
-              working-directory: sdk
+              working-directory: sdk/python
               run: uv run --locked ruff check .
 
             - name: Lint Solution template
               if: matrix.python-version == '3.14.6'
-              working-directory: sdk/longlink/.static/new
+              working-directory: sdk/python/longlink/.static/new
               run: uv run --project ../../.. --locked ruff check .
 
             - name: Run type checks
-              working-directory: sdk
+              working-directory: sdk/python
               run: uv run --locked --group dev ty check
 
             - name: Run tests
-              working-directory: sdk
+              working-directory: sdk/python
               run: uv run --locked pytest tests --cov --cov-report=term-missing
 
             - name: Test Docker workspace paths
               if: matrix.python-version == '3.14.6'
-              working-directory: sdk
+              working-directory: sdk/python
               env:
                   LONGLINK_DOCKER_TESTS: '1'
               run: uv run --locked pytest tests/cli/test_build.py::test_generated_context_copy_preserves_literal_workspace_paths
 
             - name: Build SDK distribution
               if: matrix.python-version == '3.14.6'
-              working-directory: sdk
+              working-directory: sdk/python
               run: uv build
 
             - name: Smoke test SDK wheel
               if: matrix.python-version == '3.14.6'
-              working-directory: sdk
+              working-directory: sdk/python
               run: |
                   uv run --isolated --no-project --with ./dist/*.whl python -I - <<'PY'
                   from importlib.resources import files
@@ -243,9 +243,9 @@ jobs:
                   set -euo pipefail
                   export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK=0.0.0
 
-                  uv run --locked --project sdk longlink init --folder "$RUNNER_TEMP/sample" --ci github
+                  uv run --locked --project sdk/python longlink init --folder "$RUNNER_TEMP/sample" --ci github
                   mkdir "$RUNNER_TEMP/sample/sdk"
-                  tar --extract --gzip --file sdk/dist/*.tar.gz --directory "$RUNNER_TEMP/sample/sdk" --strip-components=1
+                  tar --extract --gzip --file sdk/python/dist/*.tar.gz --directory "$RUNNER_TEMP/sample/sdk" --strip-components=1
                   printf '\n[tool.uv.sources]\nlonglink = { path = "sdk" }\n' >> "$RUNNER_TEMP/sample/pyproject.toml"
                   uv lock --project "$RUNNER_TEMP/sample"
                   cd "$RUNNER_TEMP/sample"
@@ -333,7 +333,7 @@ jobs:
               uses: actions/download-artifact@v8.0.2
               with:
                   name: sdk-assets
-                  path: sdk/longlink/.static
+                  path: sdk/python/longlink/.static
 
             - name: Check web formatting
               working-directory: web

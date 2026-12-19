@@ -30,7 +30,7 @@ const publicPagePaths = [
 
 const outputDirectory = path.resolve(
     import.meta.dirname,
-    isSolution ? '../sdk/longlink/.static/web' : '../api/src/.static/web'
+    isSolution ? '../sdk/python/longlink/.static/web' : '../api/src/.static/web'
 );
 
 export default {

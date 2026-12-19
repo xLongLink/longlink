@@ -66,7 +66,7 @@ jobs:
               uses: astral-sh/setup-uv@v10.4.2
               with:
                   enable-cache: true
-                  cache-dependency-glob: sdk/uv.lock
+                  cache-dependency-glob: sdk/python/uv.lock
                   version: '0.13.4'
                   python-version: '3.14.6'
 
@@ -86,11 +86,11 @@ jobs:
                   VERSION: ${{ github.ref_name }}
 
             - name: Build SDK distribution
-              working-directory: sdk
+              working-directory: sdk/python
               run: uv build
 
             - name: Publish to PyPI
-              working-directory: sdk
+              working-directory: sdk/python
               run: uv publish --trusted-publishing automatic
 
     # Publish the matching Compute chart both as an OCI artifact and inside the API image.

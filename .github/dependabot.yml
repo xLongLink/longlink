@@ -3,7 +3,7 @@ updates:
     - package-ecosystem: 'github-actions'
       directories:
           - '/'
-          - '/sdk/longlink/.static/ci/github/.github/workflows'
+          - '/sdk/python/longlink/.static/ci/github/.github/workflows'
       schedule:
           interval: 'weekly'
       cooldown:
@@ -19,7 +19,7 @@ updates:
     - package-ecosystem: 'uv'
       directories:
           - '/api'
-          - '/sdk'
+          - '/sdk/python'
       schedule:
           interval: 'weekly'
       cooldown:
@@ -133,7 +133,7 @@ updates:
     - package-ecosystem: 'docker'
       directories:
           - '/api'
-          - '/sdk/longlink/.static/docker'
+          - '/sdk/python/longlink/.static/docker'
       schedule:
           interval: 'weekly'
       cooldown:

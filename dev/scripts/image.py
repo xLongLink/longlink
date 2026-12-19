@@ -12,7 +12,7 @@ def main() -> None:
     """Build the local sample with a contained SDK dependency without editing it."""
 
     # Stage the sample and SDK without local environments, secrets, or generated state.
-    sdk = Path(__file__).resolve().parents[2] / "sdk"
+    sdk = Path(__file__).resolve().parents[2] / "sdk" / "python"
     uv = shutil.which("uv")
     if uv is None:
         raise RuntimeError("uv is required to build the local sample")

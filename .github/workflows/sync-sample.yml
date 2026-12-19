@@ -42,7 +42,7 @@ jobs:
               uses: astral-sh/setup-uv@v10.4.2
               with:
                   enable-cache: true
-                  cache-dependency-glob: sdk/uv.lock
+                  cache-dependency-glob: sdk/python/uv.lock
                   version: '0.13.4'
                   python-version: '3.14.6'
 
@@ -55,8 +55,8 @@ jobs:
                       exit 1
                   fi
 
-                  uv sync --locked --project sdk
-                  uv run --locked --project sdk longlink init --folder "$RUNNER_TEMP/sample" --ci github
+                  uv sync --locked --project sdk/python
+                  uv run --locked --project sdk/python longlink init --folder "$RUNNER_TEMP/sample" --ci github
                   perl -0pi -e 's/^version = "0\.0\.0"$/version = "$ENV{SAMPLE_VERSION}"/m' "$RUNNER_TEMP/sample/pyproject.toml"
 
                   sdk_version="${SAMPLE_VERSION#v}"
