@@ -8,7 +8,7 @@
         "predev": "test -f dist/web/views/runtime.json || bun run frontend",
         "dev": "LONGLINK_ENV=development bun --watch template/main.ts",
         "migrate": "LONGLINK_ENV=development bun template/main.ts migrate",
-        "generate": "drizzle-kit generate",
+        "generate": "drizzle-kit generate --dialect=postgresql --schema='./template/src/models/*.ts' --out=./template/migrations",
         "typecheck": "tsc --noEmit",
         "integration": "bun run frontend && TEST_POSTGRES=1 bun test tests",
         "frontend": "bun scripts/frontend.ts",
