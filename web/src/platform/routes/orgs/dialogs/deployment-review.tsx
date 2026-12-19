@@ -149,32 +149,37 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                                 <Controller
                                     name={`envs.${environment.name}.value`}
                                     control={form.control}
-                                    render={({ field, fieldState }) => (
-                                        <Field
-                                            id={field.name}
-                                            label={environment.name}
-                                            description={environment.description || undefined}
-                                            error={fieldState.error?.message}
-                                            required={required}
-                                        >
-                                            <Input
-                                                ref={field.ref}
-                                                onChange={field.onChange}
-                                                onBlur={field.onBlur}
-                                                type="password"
-                                                value={field.value ?? ''}
-                                                disabled={isRemoved}
-                                                aria-required={required || undefined}
-                                                placeholder={
-                                                    isRemoved
-                                                        ? 'Will be removed'
-                                                        : configured
-                                                          ? 'Configured: preserve existing value'
-                                                          : environment.description || 'Enter value'
-                                                }
-                                            />
-                                        </Field>
-                                    )}
+                                    render={({ field, fieldState }) => {
+                                        let placeholder;
+                                        if (isRemoved) {
+                                            placeholder = 'Will be removed';
+                                        } else if (configured) {
+                                            placeholder = 'Configured: preserve existing value';
+                                        } else {
+                                            placeholder = environment.description || 'Enter value';
+                                        }
+
+                                        return (
+                                            <Field
+                                                id={field.name}
+                                                label={environment.name}
+                                                description={environment.description || undefined}
+                                                error={fieldState.error?.message}
+                                                required={required}
+                                            >
+                                                <Input
+                                                    ref={field.ref}
+                                                    onChange={field.onChange}
+                                                    onBlur={field.onBlur}
+                                                    type="password"
+                                                    value={field.value ?? ''}
+                                                    disabled={isRemoved}
+                                                    aria-required={required || undefined}
+                                                    placeholder={placeholder}
+                                                />
+                                            </Field>
+                                        );
+                                    }}
                                 />
                                 {configured && !environment.required && (
                                     <Field

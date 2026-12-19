@@ -37,8 +37,8 @@ export function SolutionView({
         retry: false,
         queryFn: async ({ signal }) => {
             // Load the declared runtime only within its Solution proxy.
-            const urls = ['views/runtime.js', 'views/runtime.css'].map((path) => {
-                const url = new URL(requestUrl(requestBaseUrl, path), window.location.origin);
+            const urls = ['views/runtime.js', 'views/runtime.css'].map((asset) => {
+                const url = new URL(requestUrl(requestBaseUrl, asset), window.location.origin);
                 url.searchParams.set('v', runtime.version);
 
                 return url.href;

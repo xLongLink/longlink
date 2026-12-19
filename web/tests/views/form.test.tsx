@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { z } from 'zod';
 import { act } from 'react';
+import { useForm } from '@/views';
 import { withMounted } from '../render';
 import { it, expect, vi } from 'vitest';
-import { useForm, type FormOptions } from '@/views';
 import { RequestContext } from '@/views/capabilities';
 
 it.each([
@@ -104,7 +104,8 @@ it('rejects unsupported runtime write methods before reaching scoped transport',
     let submit: ((data: FormData) => Promise<void>) | undefined;
 
     function Example() {
-        submit = useForm('/api/orders', { method: 'GET' as FormOptions['method'], onError }).submit;
+        // @ts-expect-error Authored JavaScript can supply a disallowed method.
+        submit = useForm('/api/orders', { method: 'GET', onError }).submit;
         return null;
     }
 

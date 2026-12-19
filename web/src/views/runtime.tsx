@@ -69,9 +69,9 @@ const initialization = z
     .strict();
 
 /** Admits source once, then accepts capabilities only over the transferred port. */
-export function initialize(data: unknown, port: MessagePort): void {
+export function initialize(payload: unknown, port: MessagePort): void {
     if (initialized) return;
-    const parsed = initialization.safeParse(data);
+    const parsed = initialization.safeParse(payload);
 
     if (!parsed.success || parsed.data.session !== session) return;
     initialized = true;
@@ -115,8 +115,8 @@ export function initialize(data: unknown, port: MessagePort): void {
         subscriptions.set(key, count + 1);
         if (count === 0) port.postMessage(command.data);
         return () => {
-            const count = subscriptions.get(key) ?? 0;
-            if (count > 1) subscriptions.set(key, count - 1);
+            const remaining = subscriptions.get(key) ?? 0;
+            if (remaining > 1) subscriptions.set(key, remaining - 1);
             else {
                 subscriptions.delete(key);
                 port.postMessage({ type: 'url-subscribe', keys: [...subscriptions.keys()] });

@@ -52,7 +52,9 @@ class VisibilityObserver extends IntersectionObserver {
 /** Advances through the real animation-frame queue. */
 async function nextFrame() {
     await act(async () => {
-        await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+        await new Promise<void>((resolve) => {
+            window.requestAnimationFrame(() => resolve());
+        });
     });
 }
 

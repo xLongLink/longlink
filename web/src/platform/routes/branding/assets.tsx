@@ -50,7 +50,8 @@ function BrandAsset({ asset, mode }: { asset: 'logo' | 'wordmark'; mode: 'light'
         if (!source) return;
         setFailed(false);
         try {
-            const svg = source.cloneNode(true) as SVGSVGElement;
+            const svg = source.cloneNode(true);
+            if (!(svg instanceof Element)) throw new Error('Unable to clone the logo');
             const box = source.viewBox.baseVal;
             const size = format === 'png' ? width : box.width;
             const height = Math.round((size * box.height) / box.width);

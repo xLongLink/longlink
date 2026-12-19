@@ -48,8 +48,8 @@ export async function declarations() {
     const reactDom = program.getSourceFiles().find((file) => file.fileName.endsWith('/@types/react/global.d.ts'));
     if (!reactDom) throw new Error('React DOM fallback declarations could not be resolved.');
     const fallbacks = new Set(reactDom.statements.filter(ts.isInterfaceDeclaration).map((node) => node.name.text));
-    const declarations = ts.createSourceFile('frontend.native.d.ts', bundle, ts.ScriptTarget.Latest, true);
-    const statements = declarations.statements.filter((node) => {
+    const nativeFile = ts.createSourceFile('frontend.native.d.ts', bundle, ts.ScriptTarget.Latest, true);
+    const statements = nativeFile.statements.filter((node) => {
         if (ts.isImportDeclaration(node)) {
             if (
                 ts.isStringLiteral(node.moduleSpecifier) &&
@@ -68,7 +68,7 @@ export async function declarations() {
     });
     const native =
         statements
-            .map((node) => node.getFullText(declarations))
+            .map((node) => node.getFullText(nativeFile))
             .join('')
             .replace(/[ \t]+$/gm, '')
             .trim() + '\n';

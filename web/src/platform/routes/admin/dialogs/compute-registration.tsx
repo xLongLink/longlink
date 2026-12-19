@@ -58,17 +58,17 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
         setFileRead({ kind: 'reading' });
 
         try {
-            const kubeconfig = await selected.text();
+            const contents = await selected.text();
 
             if (attempt !== readAttempt.current) return;
 
-            if (!kubeconfig.trim()) {
+            if (!contents.trim()) {
                 setFileRead({ kind: 'error', message: 'The kubeconfig file is empty.' });
 
                 return;
             }
 
-            form.setValue('kubeconfig', kubeconfig);
+            form.setValue('kubeconfig', contents);
             setFileRead({ kind: 'idle' });
         } catch {
             if (attempt !== readAttempt.current) return;

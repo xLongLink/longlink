@@ -26,6 +26,10 @@ nursery = "off"
 
 [lint.rules]
 "no-else-return" = "error"
+"no-nested-ternary" = "error"
+"no-promise-executor-return" = "error"
+"typescript/no-shadow" = "error"
+"typescript/no-unsafe-type-assertion" = "error"
 "no-useless-catch" = "error"
 "no-useless-return" = "error"
 "prefer-const" = "error"
@@ -60,8 +64,6 @@ nursery = "off"
 "typescript/prefer-readonly-parameter-types" = "off"
 "typescript/no-confusing-void-expression" = "off"
 "typescript/consistent-return" = "off"
-"typescript/no-shadow" = "warn"
-"typescript/no-unsafe-type-assertion" = "warn"
 "typescript/no-use-before-define" = ["warn", { functions = false, typedefs = false, ignoreTypeReferences = true }]
 
 # JSX render props, effect cleanup and browser event handlers.
@@ -98,12 +100,6 @@ nursery = "off"
 "typescript/no-unnecessary-type-assertion" = "error"
 "typescript/no-unsafe-assignment" = "error"
 "typescript/unbound-method" = "off"
-
-[[lint.overrides]]
-files = ["scripts/**/*.ts", "scripts/**/*.tsx", "src/**/*.ts"]
-
-[lint.overrides.rules]
-"no-nested-ternary" = "error"
 
 [[lint.overrides]]
 files = ["src/platform/routes/companies.tsx", "src/platform/routes/company.tsx"]

@@ -11,6 +11,18 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 
 let runtimeSequence = 0;
 
+function isRuntime(runtime: unknown): runtime is typeof import('@/views/runtime') {
+    return (
+        !!runtime && typeof runtime === 'object' && 'initialize' in runtime && typeof runtime.initialize === 'function'
+    );
+}
+
+async function loadRuntime(url: string) {
+    const runtime: unknown = await import(url);
+    if (!isRuntime(runtime)) throw new Error('Missing runtime initializer');
+    return runtime.initialize;
+}
+
 // Finish cold module loading before any test can replace the session.
 beforeAll(async () => {
     const previousSession = window.__VIEW_SESSION__;
@@ -106,12 +118,10 @@ it('starts the emitted runtime, renders a host response, and releases pending wo
             env: { ...process.env, NODE_ENV: 'production' }
         });
         window.__VIEW_SESSION__ = 'packaged-runtime-session';
-        const runtime = (await import(
-            pathToFileURL(path.join(directory, 'entry.js')).href
-        )) as typeof import('@/views/runtime');
+        const initialize = await loadRuntime(pathToFileURL(path.join(directory, 'entry.js')).href);
 
         // Act
-        runtime.initialize(
+        initialize(
             {
                 session: 'packaged-runtime-session',
                 source: `export default function View() {
@@ -460,7 +470,7 @@ async function initializeRuntime(source: string, hash = '') {
     const channel = new MessageChannel();
     const runtimeUrl = pathToFileURL(path.resolve(import.meta.dirname, '../../src/views/runtime.tsx'));
     runtimeUrl.searchParams.set('fixture', String(++runtimeSequence));
-    const { initialize } = (await import(runtimeUrl.href)) as typeof import('@/views/runtime');
+    const initialize = await loadRuntime(runtimeUrl.href);
     initialize(
         {
             source,
@@ -788,7 +798,9 @@ it('restores host menu fragments and selects optimistically without navigating t
         expect(runtime.mount.textContent).toContain('General settings');
         await vi.waitFor(() => expect(commands).toEqual([{ type: 'menu', slug: 'general' }]));
         await userEvent.setup().click(general);
-        await new Promise<void>((resolve) => setImmediate(resolve));
+        await new Promise<void>((resolve) => {
+            setImmediate(resolve);
+        });
         expect(commands).toEqual([{ type: 'menu', slug: 'general' }]);
         expect(window.location.href).toBe(sandboxUrl);
         runtime.send({ type: 'menu', hash: '#approvals' });
@@ -820,7 +832,7 @@ it('restores ID-keyed filters and tabs without losing drafts or controlled owner
                 query={query} onQueryChange={(next, details) => { setQuery(next); setReason(details.reason); }} />
             <output>{JSON.stringify({ query, reason })}</output></>;
     }`);
-    const commands: unknown[] = [];
+    const commands: ReturnType<typeof commandSchema.parse>[] = [];
     runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => commands.push(commandSchema.parse(event.data));
     const nested = {
         id: 'root',
@@ -863,23 +875,19 @@ it('restores ID-keyed filters and tabs without losing drafts or controlled owner
         await vi.waitFor(() => expect(commands).toContainEqual({ type: 'url-select', key: 'section', value: null }));
         runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: '' });
         await vi.waitFor(() => {
-            const state = JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '{}') as {
-                query: { rules: unknown[] };
-            };
-            expect(state.query.rules).toEqual([]);
+            const state: unknown = JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '{}');
+            expect(state).toHaveProperty('query.rules', []);
         });
         runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: restoredSearch });
         await vi.waitFor(() => expect(runtime.mount.querySelector('output')?.textContent).toContain('Rome'));
         runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: 'inventory=%7Binvalid' });
         await vi.waitFor(() => {
-            const state = JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '{}') as {
-                query: { rules: unknown[] };
-            };
-            expect(state.query.rules).toEqual([]);
+            const state: unknown = JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '{}');
+            expect(state).toHaveProperty('query.rules', []);
         });
         expect(runtime.mount.querySelector('input')).toBe(draft);
         expect(draft.value).toBe('Keep this');
-        expect(commands.filter((command) => (command as { type: string }).type === 'url-select')).toHaveLength(1);
+        expect(commands.filter((command) => command.type === 'url-select')).toHaveLength(1);
     } finally {
         runtime.close();
     }

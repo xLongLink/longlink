@@ -51,24 +51,31 @@ export function Breadcrumbs({ items }: { items: readonly BreadcrumbItem[] }) {
         <div className="min-w-0 overflow-hidden">
             <Breadcrumb aria-label="Breadcrumb">
                 <BreadcrumbList>
-                    {items.map(({ label, href }, index) => (
-                        <Fragment key={href ?? index}>
-                            {index > 0 && <BreadcrumbSeparator />}
-                            <BreadcrumbEntry>
-                                {index === items.length - 1 ? (
-                                    <BreadcrumbPage>
-                                        <span className="block max-w-full truncate">{label}</span>
-                                    </BreadcrumbPage>
-                                ) : href !== undefined ? (
-                                    <BreadcrumbLink render={<RouterLink to={href} />}>
-                                        <span className="block max-w-full truncate">{label}</span>
-                                    </BreadcrumbLink>
-                                ) : (
-                                    <span className="min-w-0 truncate">{label}</span>
-                                )}
-                            </BreadcrumbEntry>
-                        </Fragment>
-                    ))}
+                    {items.map(({ label, href }, index) => {
+                        let entry;
+                        if (index === items.length - 1) {
+                            entry = (
+                                <BreadcrumbPage>
+                                    <span className="block max-w-full truncate">{label}</span>
+                                </BreadcrumbPage>
+                            );
+                        } else if (href !== undefined) {
+                            entry = (
+                                <BreadcrumbLink render={<RouterLink to={href} />}>
+                                    <span className="block max-w-full truncate">{label}</span>
+                                </BreadcrumbLink>
+                            );
+                        } else {
+                            entry = <span className="min-w-0 truncate">{label}</span>;
+                        }
+
+                        return (
+                            <Fragment key={href ?? index}>
+                                {index > 0 && <BreadcrumbSeparator />}
+                                <BreadcrumbEntry>{entry}</BreadcrumbEntry>
+                            </Fragment>
+                        );
+                    })}
                 </BreadcrumbList>
             </Breadcrumb>
         </div>

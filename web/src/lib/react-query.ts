@@ -30,7 +30,7 @@ export function createQueryRuntime(
     const failedQueries = new WeakMap<object, string>();
 
     /** Apply session policy consistently to cached and direct requests. */
-    function reportError(cause: unknown, notify = true) {
+    function reportError(cause: unknown, shouldNotify = true) {
         if (isCanceledRequest(cause)) return;
 
         if (platformSession && cause instanceof ApiError && cause.status === 401 && cause.url !== '') {
@@ -48,7 +48,7 @@ export function createQueryRuntime(
             }
         }
 
-        if (notify) notifyError(cause);
+        if (shouldNotify) notifyError(cause);
     }
 
     const queryCache = new QueryCache({

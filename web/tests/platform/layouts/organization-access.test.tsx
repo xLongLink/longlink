@@ -82,7 +82,9 @@ it('keeps the shell and current content during refresh, but clears content when 
     const pending = new Map<string, (response: Response) => void>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation((input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
-        return new Promise<Response>((resolve) => pending.set(new URL(request.url).pathname, resolve));
+        return new Promise<Response>((resolve) => {
+            pending.set(new URL(request.url).pathname, resolve);
+        });
     });
     const tags = [{ id: '00000000-0000-4000-8000-000000000003', name: 'Company', kind: 'all', icon: 'app-window' }];
     const solution = {

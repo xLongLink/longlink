@@ -64,6 +64,8 @@ export function ProfileMenu() {
         </>
     );
 
+    const signOutLabel = error ? 'Retry sign out' : 'Sign out';
+
     return (
         <Menu.Root open={isOpen} onOpenChange={setIsOpen}>
             <Menu.Trigger type="button" aria-label={user.name} render={<SidebarMenuButton size="lg" />}>
@@ -129,7 +131,7 @@ export function ProfileMenu() {
                 )}
                 <AccountMenuItem disabled={pending} aria-busy={pending || undefined} onClick={() => void signOut()}>
                     <LogOut aria-hidden="true" />
-                    {pending ? 'Signing out…' : error ? 'Retry sign out' : 'Sign out'}
+                    {pending ? 'Signing out…' : signOutLabel}
                 </AccountMenuItem>
             </AccountMenuContent>
         </Menu.Root>

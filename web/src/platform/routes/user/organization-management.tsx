@@ -53,6 +53,32 @@ export default function OrganizationManagement({ presentation }: { presentation:
     ];
 
     // Keep overview onboarding and settings presentation around the same membership workflow.
+    let heading;
+    if (presentation === 'settings') {
+        heading = (
+            <Stack gap={4}>
+                <div className="flex flex-wrap items-end justify-between min-h-8">
+                    <Heading level={2} trim>
+                        Organizations
+                    </Heading>
+                    <Button size="sm" onClick={() => setSelected({ type: 'create' })}>
+                        Create Organization
+                    </Button>
+                </div>
+                <Separator />
+            </Stack>
+        );
+    } else if (!onboarding) {
+        heading = (
+            <div className="flex flex-wrap items-center justify-between min-h-12">
+                <Heading level={1}>Organizations</Heading>
+                <Button onClick={() => setSelected({ type: 'create' })}>Create Organization</Button>
+            </div>
+        );
+    } else {
+        heading = null;
+    }
+
     return (
         <>
             <div
@@ -62,24 +88,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
                     presentation !== 'settings' && 'gap-4'
                 )}
             >
-                {presentation === 'settings' ? (
-                    <Stack gap={4}>
-                        <div className="flex flex-wrap items-end justify-between min-h-8">
-                            <Heading level={2} trim>
-                                Organizations
-                            </Heading>
-                            <Button size="sm" onClick={() => setSelected({ type: 'create' })}>
-                                Create Organization
-                            </Button>
-                        </div>
-                        <Separator />
-                    </Stack>
-                ) : !onboarding ? (
-                    <div className="flex flex-wrap items-center justify-between min-h-12">
-                        <Heading level={1}>Organizations</Heading>
-                        <Button onClick={() => setSelected({ type: 'create' })}>Create Organization</Button>
-                    </div>
-                ) : null}
+                {heading}
                 {onboarding ? (
                     <Empty
                         icon="building-2"
@@ -106,70 +115,75 @@ export default function OrganizationManagement({ presentation }: { presentation:
                             </TableHeader>
                         )}
                         <TableBody>
-                            {rows.map((row) => (
-                                <TableRow key={row.kind === 'invitation' ? row.id : row.organization.id}>
-                                    <TableCell>
-                                        <Stack direction="horizontal" gap={3} align="center">
-                                            <Avatar shape="rounded" name={row.organization.name} />
-                                            <Stack align="start" gap={0}>
-                                                {row.kind === 'invitation' ? (
-                                                    <Text>{row.organization.name}</Text>
-                                                ) : presentation === 'settings' ? (
-                                                    <Stack direction="horizontal" gap={1} align="center">
-                                                        <Link href={`/orgs/${row.organization.id}`}>
-                                                            {row.organization.name}
-                                                        </Link>
-                                                        <Badge variant="secondary">{row.role}</Badge>
-                                                    </Stack>
-                                                ) : (
-                                                    <Link href={`/orgs/${row.organization.id}`}>
-                                                        {row.organization.name}
-                                                    </Link>
-                                                )}
-                                                <Text size="xs" tone="muted">
-                                                    {row.kind === 'invitation'
-                                                        ? `Invitation · ${row.role}`
-                                                        : 'Organization'}
-                                                </Text>
-                                            </Stack>
+                            {rows.map((row) => {
+                                let organizationName;
+                                if (row.kind === 'invitation') {
+                                    organizationName = <Text>{row.organization.name}</Text>;
+                                } else if (presentation === 'settings') {
+                                    organizationName = (
+                                        <Stack direction="horizontal" gap={1} align="center">
+                                            <Link href={`/orgs/${row.organization.id}`}>{row.organization.name}</Link>
+                                            <Badge variant="secondary">{row.role}</Badge>
                                         </Stack>
-                                    </TableCell>
-                                    {invitations.length > 0 && (
-                                        <TableCell align="end">
-                                            {row.kind === 'invitation' ? (
-                                                <Stack direction="horizontal" gap={2} justify="end">
-                                                    <Button
-                                                        size="sm"
-                                                        variant="outline"
-                                                        onClick={() =>
-                                                            setSelected({
-                                                                type: 'decline',
-                                                                id: row.id,
-                                                                name: row.organization.name
-                                                            })
-                                                        }
-                                                    >
-                                                        Decline
-                                                    </Button>
-                                                    <Button
-                                                        size="sm"
-                                                        variant="primary"
-                                                        onClick={() =>
-                                                            setSelected({
-                                                                type: 'accept',
-                                                                id: row.id,
-                                                                name: row.organization.name
-                                                            })
-                                                        }
-                                                    >
-                                                        Accept
-                                                    </Button>
+                                    );
+                                } else {
+                                    organizationName = (
+                                        <Link href={`/orgs/${row.organization.id}`}>{row.organization.name}</Link>
+                                    );
+                                }
+
+                                return (
+                                    <TableRow key={row.kind === 'invitation' ? row.id : row.organization.id}>
+                                        <TableCell>
+                                            <Stack direction="horizontal" gap={3} align="center">
+                                                <Avatar shape="rounded" name={row.organization.name} />
+                                                <Stack align="start" gap={0}>
+                                                    {organizationName}
+                                                    <Text size="xs" tone="muted">
+                                                        {row.kind === 'invitation'
+                                                            ? `Invitation · ${row.role}`
+                                                            : 'Organization'}
+                                                    </Text>
                                                 </Stack>
-                                            ) : null}
+                                            </Stack>
                                         </TableCell>
-                                    )}
-                                </TableRow>
-                            ))}
+                                        {invitations.length > 0 && (
+                                            <TableCell align="end">
+                                                {row.kind === 'invitation' ? (
+                                                    <Stack direction="horizontal" gap={2} justify="end">
+                                                        <Button
+                                                            size="sm"
+                                                            variant="outline"
+                                                            onClick={() =>
+                                                                setSelected({
+                                                                    type: 'decline',
+                                                                    id: row.id,
+                                                                    name: row.organization.name
+                                                                })
+                                                            }
+                                                        >
+                                                            Decline
+                                                        </Button>
+                                                        <Button
+                                                            size="sm"
+                                                            variant="primary"
+                                                            onClick={() =>
+                                                                setSelected({
+                                                                    type: 'accept',
+                                                                    id: row.id,
+                                                                    name: row.organization.name
+                                                                })
+                                                            }
+                                                        >
+                                                            Accept
+                                                        </Button>
+                                                    </Stack>
+                                                ) : null}
+                                            </TableCell>
+                                        )}
+                                    </TableRow>
+                                );
+                            })}
                             {rows.length === 0 && (
                                 <TableRow>
                                     <TableCell colSpan={invitations.length > 0 ? 2 : 1} align="center">

@@ -2,10 +2,24 @@ import { act } from 'react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { createRoot } from 'react-dom/client';
+import type { DetachedWindowAPI } from 'happy-dom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AppearanceProvider } from '@/components/appearance';
 import { ConfirmationProvider } from '@xlonglink/core/ui/confirmation';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+export function hasViewport(
+    value: Window
+): value is Window & { happyDOM: Pick<DetachedWindowAPI, 'setViewport' | 'settings'> } {
+    return (
+        'happyDOM' in value &&
+        !!value.happyDOM &&
+        typeof value.happyDOM === 'object' &&
+        'setViewport' in value.happyDOM &&
+        typeof value.happyDOM.setViewport === 'function' &&
+        'settings' in value.happyDOM
+    );
+}
 
 /** Renders a component through real theme, routing, and query providers without browser automation. */
 export function renderStatic(

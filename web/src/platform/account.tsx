@@ -23,7 +23,8 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     const isAnonymous = !user && (user === null || (error instanceof ApiError && error.status === 401));
 
     // Derive previews and saved preferences directly from the authoritative user query.
-    const preference = user ? { theme: user.theme } : isAnonymous ? defaultAppearance : undefined;
+    const fallback = isAnonymous ? defaultAppearance : undefined;
+    const preference = user ? { theme: user.theme } : fallback;
 
     const cachedPreference = preference && JSON.stringify(preference);
 

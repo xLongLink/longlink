@@ -74,7 +74,9 @@ async function restoreHistory({ url, state }: HistorySnapshot) {
     const changed =
         window.location.hash === new URL(url).hash
             ? undefined
-            : new Promise<void>((resolve) => window.addEventListener('hashchange', () => resolve(), { once: true }));
+            : new Promise<void>((resolve) => {
+                  window.addEventListener('hashchange', () => resolve(), { once: true });
+              });
 
     window.history.replaceState(state, '', url);
     await changed;
@@ -109,7 +111,9 @@ it.each(['caf%C3%A9%20section', 'café section'])(
 
             try {
                 await act(async () => {
-                    await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+                    await new Promise<void>((resolve) => {
+                        window.requestAnimationFrame(() => resolve());
+                    });
                 });
                 await vi.waitFor(() =>
                     expect(container.querySelector('[aria-current="location"]')?.getAttribute('href')).toBe(
@@ -208,7 +212,9 @@ it('leaves modified fragment gestures to the browser without taking over scrolli
                 const event = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
                 await act(async () => {
                     link?.dispatchEvent(event);
-                    await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+                    await new Promise<void>((resolve) => {
+                        window.requestAnimationFrame(() => resolve());
+                    });
                 });
 
                 expect(event.defaultPrevented).toBe(false);
@@ -292,14 +298,16 @@ it.each(['hashchange', 'popstate'])(
                     scrollY = position;
                     await act(async () => {
                         window.dispatchEvent(new Event('scroll'));
-                        await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+                        await new Promise<void>((resolve) => {
+                            window.requestAnimationFrame(() => resolve());
+                        });
                     });
                 };
 
                 await act(async () => {
-                    const changed = new Promise<void>((resolve) =>
-                        window.addEventListener('hashchange', () => resolve(), { once: true })
-                    );
+                    const changed = new Promise<void>((resolve) => {
+                        window.addEventListener('hashchange', () => resolve(), { once: true });
+                    });
 
                     output.querySelector<HTMLAnchorElement>('nav[aria-label="On this page"] a[href="#last"]')?.click();
                     await changed;
@@ -314,9 +322,9 @@ it.each(['hashchange', 'popstate'])(
 
                 if (release === 'hashchange') {
                     await act(async () => {
-                        const changed = new Promise<void>((resolve) =>
-                            window.addEventListener('hashchange', () => resolve(), { once: true })
-                        );
+                        const changed = new Promise<void>((resolve) => {
+                            window.addEventListener('hashchange', () => resolve(), { once: true });
+                        });
 
                         window.location.hash = '#first';
                         await changed;
@@ -324,13 +332,13 @@ it.each(['hashchange', 'popstate'])(
                     expect(current()).toBe('#first');
                 } else {
                     await act(async () => {
-                        const traversed = new Promise<void>((resolve) =>
-                            window.addEventListener('popstate', () => resolve(), { once: true })
-                        );
+                        const traversed = new Promise<void>((resolve) => {
+                            window.addEventListener('popstate', () => resolve(), { once: true });
+                        });
 
-                        const changed = new Promise<void>((resolve) =>
-                            window.addEventListener('hashchange', () => resolve(), { once: true })
-                        );
+                        const changed = new Promise<void>((resolve) => {
+                            window.addEventListener('hashchange', () => resolve(), { once: true });
+                        });
 
                         window.history.back();
                         await Promise.all([traversed, changed]);

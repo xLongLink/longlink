@@ -152,8 +152,8 @@ export function ArticleFooter({
         }
 
         // Navigate only when the collection has a page in the requested direction.
-        const destination =
-            event.key === 'ArrowLeft' ? previousPage : event.key === 'ArrowRight' ? nextPage : undefined;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        const destination = event.key === 'ArrowLeft' ? previousPage : nextPage;
 
         if (destination === undefined) {
             return;
