@@ -1,12 +1,12 @@
 .PHONY: install apt check format build test up image down clear api mcp stripe tunnel web sdk seed main
 
 # Keep user-installed development tools available across separate make invocations.
-export PATH := $(HOME)/.vite-plus/bin:$(HOME)/.local/bin:$(PATH)
+export PATH := $(HOME)/.bun/bin:$(HOME)/.local/bin:$(PATH)
 
-# Install host requirements (make, docker, k3d, helm, kubectl, uv, vp) on Ubuntu.
+# Install host requirements (make, docker, k3d, helm, kubectl, uv, Bun) on Ubuntu.
 apt:
 	sudo apt-get update
-	sudo apt-get install -y apt-transport-https ca-certificates curl gnupg
+	sudo apt-get install -y apt-transport-https ca-certificates curl gnupg unzip
 	sudo install -m 0755 -d /etc/apt/keyrings
 	curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo tee /etc/apt/keyrings/docker.asc > /dev/null
 	sudo chmod a+r /etc/apt/keyrings/docker.asc
@@ -25,8 +25,8 @@ apt:
 	sudo apt-get install -y make docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin helm kubectl
 	@if ! command -v k3d >/dev/null 2>&1; then curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash; fi
 	@if ! command -v uv >/dev/null 2>&1; then curl -LsSf https://astral.sh/uv/install.sh | sh; fi
-	@if ! command -v vp >/dev/null 2>&1; then bash -o pipefail -c 'curl -fsSL https://vite.plus | VP_HOME="$$HOME/.vite-plus" VP_NODE_MANAGER=yes bash'; fi
-	@command -v vp >/dev/null || { echo "ERROR: Vite+ was not installed on PATH" >&2; exit 1; }
+	@if ! command -v bun >/dev/null 2>&1; then bash -o pipefail -c 'curl -fsSL https://bun.sh/install | bash -s "bun-v1.5.0"'; fi
+	@bun --version
 	@if ! id -nG | grep -qw docker; then \
 		printf '\nTo use Docker without sudo (grants root-level access), run:\n  sudo usermod -aG docker "$$USER"\nThen log out and back in before running make up.\n'; \
 	fi
@@ -36,7 +36,7 @@ install:
 	@umask 077; cp --update=none api/.env.sample api/.env
 	cd api && uv sync --locked --extra dev
 	cd sdk/python && uv sync --locked --group dev
-	cd web && vp install --frozen-lockfile
+	cd web && bun install --frozen-lockfile
 
 
 # Reset local main to origin and remove branches absent from origin.
@@ -55,33 +55,33 @@ check:
 	cd api && uv run --locked --extra dev ty check
 	cd sdk/python && uv run --locked ruff check .
 	cd sdk/python && uv run --locked --group dev ty check
-	cd web && vp run check
-	cd web && vp run check:platform-api
-	cd web && vp run typecheck
+	cd web && bun run check
+	cd web && bun run check:platform-api
+	cd web && bun run typecheck
 
 
 # Format Python imports, web code, repository documentation, and plain YAML.
 format:
 	cd api && uv run --locked ruff check --select I --fix .
 	cd sdk/python && uv run --locked ruff check --select I --fix .
-	cd web && vp check --fix --no-fmt
-	cd web && vp fmt --write . $$(git -C .. ls-files '*.md' '*.yml' '*.yaml' ':!k8s/chart/templates/**' ':!k8s/chart/charts/**/templates/**' | sed "s#^#$$(cd .. && pwd)/#")
+	cd web && bun run format
+	cd web && bun fmt $$(git -C .. ls-files '*.md' '*.mdx' '*.yml' '*.yaml' ':!web/**' ':!k8s/chart/templates/**' ':!k8s/chart/charts/**/templates/**' | sed 's#^#../#')
 
 
 # Typecheck and build both web bundle modes.
 build:
-	cd web && vp run build
+	cd web && bun run build
 
 
 # Build required bundles and run all test suites.
 test:
-	cd web && vp run build:views
-	cd web && vp exec react-router build --mode api --logLevel warn
-	cd web && vp exec react-router build --mode sdk --logLevel warn
-	cd web && vp run typecheck:views
+	cd web && bun run build:views
+	cd web && bun --bun react-router build --mode api --logLevel warn
+	cd web && bun --bun react-router build --mode sdk --logLevel warn
+	cd web && bun run typecheck:views
 	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
 	cd sdk/python && uv run --locked --group dev pytest --cov --cov-report=term-missing
-	cd web && vp test run
+	cd web && bun run test
 
 
 # Create or reapply local resources in dependency order.
@@ -115,7 +115,7 @@ up:
 # Build and push the local sample, preserving an existing development project.
 # Keep sample preparation explicit in image and sdk so each workflow remains standalone.
 image:
-	cd web && vp run build:sdk:bundle --logLevel warn
+	cd web && bun run build:sdk:bundle --logLevel warn
 	@if [ ! -d sdk/python/dev ]; then \
 		cd sdk/python && uv run --locked longlink init --folder dev --name sample && \
 		printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> dev/pyproject.toml; \
@@ -189,14 +189,14 @@ tunnel:
 
 # Run the Vite web app with fresh dependency and route caches.
 web:
-	cd web && vp install --frozen-lockfile
+	cd web && bun install --frozen-lockfile
 	rm -rf -- web/.react-router web/node_modules/.vite-temp
-	cd web && vp run --no-cache dev --force
+	cd web && bun run dev --force
 
 
 # Recreate and run the local sample Solution from the current scaffold.
 sdk:
-	cd web && vp run build:sdk:bundle --logLevel warn
+	cd web && bun run build:sdk:bundle --logLevel warn
 	# Remove only the generated sample, including its database, storage, and local edits.
 	rm -rf -- sdk/python/dev
 	cd sdk/python && uv run --locked longlink init --folder dev --name sample

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { it, expect } from 'vite-plus/test';
+import { it, expect } from 'vitest';
 import { renderPlatform, membership } from '../render';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 

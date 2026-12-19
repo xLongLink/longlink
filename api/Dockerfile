@@ -1,16 +1,16 @@
-FROM ghcr.io/voidzero-dev/vite-plus:1.11.1@sha256:cea1da65890c421763de4bda5c91ee91ba874c8a31961ca775bf4fae4b3a0199 AS web-builder
+FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS web-builder
 
 WORKDIR /repo/web
-COPY --chown=vp:vp web/package.json web/bun.lock ./
-COPY --chown=vp:vp web/patches/ ./patches/
-RUN vp install --frozen-lockfile
-COPY --chown=vp:vp web/ ./
-COPY --chown=vp:vp sdk/python/ /repo/sdk/python/
+COPY --chown=bun:bun web/package.json web/bun.lock ./
+COPY --chown=bun:bun web/patches/ ./patches/
+RUN bun install --frozen-lockfile
+COPY --chown=bun:bun web/ ./
+COPY --chown=bun:bun sdk/python/ /repo/sdk/python/
 ARG VERSION=v0.0.0
 ENV VERSION=${VERSION}
 ARG VITE_SITE_URL=https://www.longlink.dev
 ENV VITE_SITE_URL=${VITE_SITE_URL}
-RUN vp run build:api
+RUN bun run build:api
 
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 

@@ -1,6 +1,6 @@
+import { it, expect } from 'vitest';
 // @vitest-environment happy-dom
 import { withMounted } from '../../render';
-import { it, expect } from 'vite-plus/test';
 import Layout from '@/platform/layouts/documentation';
 import Redirect from '@/platform/routes/docs/redirect';
 import { Route, Routes, useLocation } from 'react-router';

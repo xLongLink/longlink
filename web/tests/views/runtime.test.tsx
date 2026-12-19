@@ -5,9 +5,9 @@ import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { execFile } from 'node:child_process';
 import { commandSchema } from '@/views/protocol';
+import { it, expect, vi, beforeAll } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
-import { it, expect, vi, beforeAll } from 'vite-plus/test';
 
 let runtimeSequence = 0;
 
@@ -101,11 +101,10 @@ it('starts the emitted runtime, renders a host response, and releases pending wo
     };
 
     try {
-        await promisify(execFile)(
-            path.resolve(import.meta.dirname, '../../node_modules/.bin/vp'),
-            ['build', '--config', 'vite.views.config.ts', '--outDir', directory, '--logLevel', 'silent'],
-            { cwd: path.resolve(import.meta.dirname, '../..'), env: { ...process.env, NODE_ENV: 'production' } }
-        );
+        await promisify(execFile)('bun', ['run', 'build:views', '--outDir', directory, '--logLevel', 'silent'], {
+            cwd: path.resolve(import.meta.dirname, '../..'),
+            env: { ...process.env, NODE_ENV: 'production' }
+        });
         window.__VIEW_SESSION__ = 'packaged-runtime-session';
         const runtime = (await import(
             /* @vite-ignore */ pathToFileURL(path.join(directory, 'entry.js')).href

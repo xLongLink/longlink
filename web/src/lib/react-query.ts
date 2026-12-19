@@ -26,7 +26,6 @@ export function createQueryRuntime(
     platformSession: boolean,
     resetNotifications: () => void
 ) {
-    let client: QueryClient;
     const notifyError = createErrorReporter(notify);
     const failedQueries = new WeakMap<object, string>();
 
@@ -84,7 +83,7 @@ export function createQueryRuntime(
         }
     });
 
-    client = new QueryClient({
+    const client = new QueryClient({
         queryCache,
         defaultOptions: {
             queries: {

@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { act, use } from 'react';
 import { withMounted } from '../render';
+import { it, expect, vi } from 'vitest';
 import { user, membership } from './render';
-import { it, expect, vi } from 'vite-plus/test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Authenticated from '@/platform/layouts/authenticated';
 import Organization from '@/platform/routes/orgs/organization';

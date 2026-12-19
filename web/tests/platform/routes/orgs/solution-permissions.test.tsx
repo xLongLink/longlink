@@ -1,8 +1,8 @@
+import { it, expect, vi } from 'vitest';
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
-import { it, expect, vi } from 'vite-plus/test';
 import { act, useEffect, useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { useQueryClient, type QueryClient } from '@tanstack/react-query';

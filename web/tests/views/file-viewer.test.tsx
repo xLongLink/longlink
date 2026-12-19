@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
 import { withMounted } from '../render';
+import { it, expect, vi } from 'vitest';
 import { Image, FileViewer } from '@/views';
-import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { getDocument, PDFWorker } from 'pdfjs-dist';
 import { RequestContext } from '@/views/capabilities';

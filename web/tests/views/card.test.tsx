@@ -2,7 +2,7 @@
 import { act } from 'react';
 import { Card } from '@/views';
 import { withMounted } from '../render';
-import { it, expect, vi } from 'vite-plus/test';
+import { it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { LinkNavigationContext } from '@/views/capabilities';
 

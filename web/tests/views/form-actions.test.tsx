@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import { withMounted } from '../render';
+import { it, expect, vi } from 'vitest';
 import { act, type ContextType } from 'react';
 import { ApiErrorContext } from '@/lib/errors';
 import { ReportedError } from '@/lib/reported';
 import { Field, Form, useForm } from '@/views';
-import { it, expect, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/views/capabilities';
 

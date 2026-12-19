@@ -101,12 +101,10 @@ updates:
               update-types:
                   - 'minor'
                   - 'patch'
-          vite-plus:
+          vite:
               patterns:
                   - 'vite'
-                  - 'vite-plus'
                   - 'vitest'
-                  - '@voidzero-dev/vite-plus-core'
               update-types:
                   - 'minor'
                   - 'patch'

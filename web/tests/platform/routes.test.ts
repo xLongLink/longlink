@@ -1,6 +1,6 @@
+import { it, expect } from 'vitest';
 import routes from '@/platform/routes';
 import { matchRoutes } from 'react-router';
-import { it, expect } from 'vite-plus/test';
 import { brandingPaths } from '@/platform/publications';
 import { clientLoader } from '@/platform/routes/companies';
 import type { ClientLoaderFunctionArgs } from 'react-router';

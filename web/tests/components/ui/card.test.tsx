@@ -1,5 +1,5 @@
+import { it, expect } from 'vitest';
 import { renderStatic } from '../../render';
-import { it, expect } from 'vite-plus/test';
 // @vitest-environment happy-dom
 import { compileView } from '@/views/compiler';
 

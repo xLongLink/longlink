@@ -70,18 +70,17 @@ jobs:
                   version: '0.13.4'
                   python-version: '3.14.6'
 
-            - name: Setup Vite+
-              uses: voidzero-dev/setup-vp@v1.23.1
+            - uses: oven-sh/setup-bun@v2.2.0
               with:
-                  cache: true
-                  node-version-file: package.json
-                  run-install: |
-                      args: ['--frozen-lockfile']
-                  working-directory: web
+                  bun-version-file: web/package.json
+
+            - name: Install web dependencies
+              working-directory: web
+              run: bun install --frozen-lockfile
 
             - name: Build web assets for SDK
               working-directory: web
-              run: vp run build:sdk:bundle --logLevel warn
+              run: bun run build:sdk:bundle --logLevel warn
               env:
                   VERSION: ${{ github.ref_name }}
 

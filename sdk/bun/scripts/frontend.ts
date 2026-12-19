@@ -22,6 +22,6 @@ for (const entry of [
     await cp(`../../web/${entry}`, `${web}/${entry}`, { recursive: true });
 }
 await $`bun install --frozen-lockfile`.cwd(web);
-await $`vp run build:sdk:bundle --logLevel warn`.cwd(web);
+await $`bun run build:sdk:bundle --logLevel warn`.cwd(web);
 await rm("dist/web", { recursive: true, force: true });
 await cp(`${assets}/web`, "dist/web", { recursive: true });
