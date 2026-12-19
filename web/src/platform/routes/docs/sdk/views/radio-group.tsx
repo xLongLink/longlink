@@ -1,19 +1,18 @@
-import { RadioGroup } from '@xlonglink/core';
+import { Field, RadioGroup } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
 
 /** Shows independently labeled radio options inside a named group. */
 export function RadioGroupExample() {
     return (
-        <RadioGroup
-            name="plan"
-            label="Plan"
-            description="Choose a plan for this workspace."
-            defaultValue="team"
-            options={[
-                { value: 'solo', label: 'Solo' },
-                { value: 'team', label: 'Team' }
-            ]}
-        />
+        <Field name="plan" label="Plan" description="Choose a plan for this workspace.">
+            <RadioGroup
+                defaultValue="team"
+                options={[
+                    { value: 'solo', label: 'Solo' },
+                    { value: 'team', label: 'Team' }
+                ]}
+            />
+        </Field>
     );
 }
 

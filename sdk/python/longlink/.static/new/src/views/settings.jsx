@@ -24,25 +24,22 @@ export default function ProjectSettings() {
                                     <Box maxWidth={640}>
                                         <Stack gap={4}>
                                             <Heading level={2}>General</Heading>
-                                            <Input
-                                                id="company-name"
-                                                label="Company name"
-                                                value={company}
-                                                onChange={(event) => setCompany(event.currentTarget.value)}
-                                            />
-                                            <Select
-                                                id="default-currency"
-                                                label="Default currency"
-                                                options={[
-                                                    { value: 'CHF', label: 'CHF' },
-                                                    { value: 'EUR', label: 'EUR' },
-                                                    { value: 'USD', label: 'USD' }
-                                                ]}
-                                                value={currency}
-                                                onValueChange={(value) => {
-                                                    if (value !== null) setCurrency(value);
-                                                }}
-                                            />
+                                            <Field id="company-name" label="Company name">
+                                                <Input value={company} onChange={setCompany} />
+                                            </Field>
+                                            <Field id="default-currency" label="Default currency">
+                                                <Select
+                                                    options={[
+                                                        { value: 'CHF', label: 'CHF' },
+                                                        { value: 'EUR', label: 'EUR' },
+                                                        { value: 'USD', label: 'USD' }
+                                                    ]}
+                                                    value={currency}
+                                                    onChange={(value) => {
+                                                        if (value !== null) setCurrency(value);
+                                                    }}
+                                                />
+                                            </Field>
                                         </Stack>
                                     </Box>
                                 )
@@ -55,22 +52,19 @@ export default function ProjectSettings() {
                                     <Box maxWidth={640}>
                                         <Stack gap={4}>
                                             <Heading level={2}>Approvals</Heading>
-                                            <Switch
-                                                id="approval-required"
-                                                label="Require project approval"
-                                                checked={approvalRequired}
-                                                onCheckedChange={setApprovalRequired}
-                                            />
-                                            <Input
-                                                id="approval-threshold"
-                                                label={`Approval threshold (${currency})`}
-                                                type="number"
-                                                value={approvalThreshold}
-                                                onChange={(event) => setApprovalThreshold(event.currentTarget.value)}
-                                                min={0}
-                                                step="any"
-                                                disabled={!approvalRequired}
-                                            />
+                                            <Field id="approval-required" label="Require project approval">
+                                                <Switch value={approvalRequired} onChange={setApprovalRequired} />
+                                            </Field>
+                                            <Field id="approval-threshold" label={`Approval threshold (${currency})`}>
+                                                <Input
+                                                    type="number"
+                                                    value={approvalThreshold}
+                                                    onChange={setApprovalThreshold}
+                                                    min={0}
+                                                    step="any"
+                                                    disabled={!approvalRequired}
+                                                />
+                                            </Field>
                                         </Stack>
                                     </Box>
                                 )
@@ -83,18 +77,18 @@ export default function ProjectSettings() {
                                     <Box maxWidth={640}>
                                         <Stack gap={4}>
                                             <Heading level={2}>Notifications</Heading>
-                                            <Switch
-                                                id="pending-notifications"
-                                                label="Project awaiting approval"
-                                                checked={pendingNotifications}
-                                                onCheckedChange={setPendingNotifications}
-                                            />
-                                            <Switch
-                                                id="approved-notifications"
-                                                label="Project approved"
-                                                checked={approvedNotifications}
-                                                onCheckedChange={setApprovedNotifications}
-                                            />
+                                            <Field id="pending-notifications" label="Project awaiting approval">
+                                                <Switch
+                                                    value={pendingNotifications}
+                                                    onChange={setPendingNotifications}
+                                                />
+                                            </Field>
+                                            <Field id="approved-notifications" label="Project approved">
+                                                <Switch
+                                                    value={approvedNotifications}
+                                                    onChange={setApprovedNotifications}
+                                                />
+                                            </Field>
                                         </Stack>
                                     </Box>
                                 )

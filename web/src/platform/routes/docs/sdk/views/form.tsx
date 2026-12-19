@@ -3,7 +3,7 @@ import examples from './examples';
 import { useForm, Form } from '@/views';
 import ViewLayout, { ViewCode } from './view-layout';
 import { RequestContext } from '@/views/capabilities';
-import { Box, Button, Select, Stack, Text } from '@xlonglink/core';
+import { Field, Box, Button, Select, Stack, Text } from '@xlonglink/core';
 
 const statusOptions = [
     { value: 'open', label: 'Open' },
@@ -28,7 +28,9 @@ function OrderStatus() {
         <Box width={320} maxWidth="100%">
             <Form form={form}>
                 <Stack gap={3}>
-                    <Select name="status" label="Status" options={statusOptions} />
+                    <Field name="status" label="Status">
+                        <Select options={statusOptions} />
+                    </Field>
                     <Stack direction="horizontal" gap={2}>
                         <Button type="submit">Save</Button>
                         <Button type="reset" variant="outline" disabled={!isDirty || isSubmitting}>
@@ -45,14 +47,10 @@ function OrderStatus() {
 
 export default function FormPage() {
     return (
-        <ViewLayout
-            name="Form"
-            relatedComponents={['Field', 'Controller']}
-            example={{ title: 'Form', preview: <FormExample /> }}
-        >
+        <ViewLayout name="Form" relatedComponents={['Field']} example={{ title: 'Form', preview: <FormExample /> }}>
             <p>
-                Named controls bind automatically. Use Field for custom controls. Forward its ref, blur handler and
-                accessibility attributes to the focusable element, then call onChange with the next value.
+                Wrap each control in a named Field. For custom controls, forward its ref, blur handler and accessibility
+                attributes to the focusable element, then call onChange with the next value.
             </p>
             <ViewCode code={examples.Field} />
         </ViewLayout>

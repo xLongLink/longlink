@@ -12,7 +12,7 @@ import { useForm, FormProvider } from 'react-hook-form';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useVerification } from '@/lib/hooks/use-verification';
 import { zEmailPayload } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Form, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
+import { Field, Form, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
 
 const REGISTRATION_TOKEN_KEY = 'longlink.registration.token';
 
@@ -119,15 +119,12 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
                 <FormProvider {...form}>
                     <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
                         <Stack gap={2}>
-                            <Input name="name" aria-required="true" autoComplete="name" required label="Name" />
-                            <Input
-                                name="password"
-                                aria-required="true"
-                                autoComplete="new-password"
-                                required
-                                label="Password"
-                                type="password"
-                            />
+                            <Field name="name" required label="Name">
+                                <Input aria-required="true" autoComplete="name" />
+                            </Field>
+                            <Field name="password" required label="Password">
+                                <Input aria-required="true" autoComplete="new-password" type="password" />
+                            </Field>
                             <Button type="submit">Create account</Button>
                         </Stack>
                     </Form>

@@ -79,7 +79,7 @@ function ExampleWindow({ example, code, isMap }: { example: ViewExample; code: s
             <div ref={loadMap} className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden">
                 <div className="shrink-0 border-b border-border bg-card p-2">
                     <Stack direction="horizontal" justify="end" align="center" gap={3} paddingInline={2}>
-                        <Switch size="sm" aria-label="Show code" checked={showCode} onCheckedChange={setShowCode} />
+                        <Switch size="sm" aria-label="Show code" value={showCode} onChange={setShowCode} />
                     </Stack>
                 </div>
                 <div

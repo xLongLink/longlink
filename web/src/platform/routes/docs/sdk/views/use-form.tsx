@@ -39,7 +39,7 @@ export default function ItemForm() {
 
   return (
     <Form form={form}>
-      <Input name="name" label="Item name" />
+      <Field name="name" label="Item name"><Input /></Field>
       {form.formState.errors.root && (
         <Text role="alert">{form.formState.errors.root.message}</Text>
       )}

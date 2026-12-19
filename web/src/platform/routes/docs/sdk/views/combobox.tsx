@@ -1,19 +1,18 @@
-import { Combobox } from '@xlonglink/core';
+import { Field, Combobox } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
 
 /** Shows searchable labels with stable submitted values. */
 export function ComboboxExample() {
     return (
-        <Combobox
-            name="status"
-            label="Status"
-            description="Search for an order status."
-            placeholder="Search statuses"
-            options={[
-                { value: 'open', label: 'Open' },
-                { value: 'closed', label: 'Closed' }
-            ]}
-        />
+        <Field name="status" label="Status" description="Search for an order status.">
+            <Combobox
+                placeholder="Search statuses"
+                options={[
+                    { value: 'open', label: 'Open' },
+                    { value: 'closed', label: 'Closed' }
+                ]}
+            />
+        </Field>
     );
 }
 

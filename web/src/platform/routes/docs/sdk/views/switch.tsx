@@ -1,15 +1,14 @@
-import { Switch } from '@xlonglink/core';
+import { useState } from 'react';
+import { Field, Switch } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
 
 /** Shows a labeled boolean preference. */
 export function SwitchExample() {
+    const [checked, setChecked] = useState(true);
     return (
-        <Switch
-            name="notifications"
-            label="Email notifications"
-            description="Receive an email when an order changes."
-            defaultChecked
-        />
+        <Field name="notifications" label="Email notifications" description="Receive an email when an order changes.">
+            <Switch value={checked} onChange={setChecked} />
+        </Field>
     );
 }
 

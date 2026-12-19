@@ -1,20 +1,15 @@
-import { Textarea } from '@xlonglink/core';
+import { Field, Textarea } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
 
 /** Shows an uncontrolled textarea with an associated label. */
 export function TextareaExample() {
     return (
-        <Textarea
-            name="notes"
-            label="Notes"
-            description="Instructions for fulfilling this order."
-            rows={4}
-            placeholder="Add order notes"
-        />
+        <Field name="notes" label="Notes" description="Instructions for fulfilling this order.">
+            <Textarea rows={4} placeholder="Add order notes" />
+        </Field>
     );
 }
 
-/** Documents the owned textarea without changing native DOM events. */
 export default function TextareaPage() {
     return <FormDocumentation name="Textarea" preview={<TextareaExample />} />;
 }

@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, FormProvider } from 'react-hook-form';
 import { AuthLayout, PasswordConfirmation } from './auth-layout';
 import { emailPayloadSchema, type EmailPayload } from './validation';
-import { Form, Icon, Text, Input, Stack, Button } from '@xlonglink/core';
+import { Field, Form, Icon, Text, Input, Stack, Button } from '@xlonglink/core';
 
 /** Requests a password reset email without disclosing whether an account exists. */
 export default function ForgotPassword() {
@@ -31,14 +31,9 @@ export default function ForgotPassword() {
                     </Text>
                     <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
                         <Stack gap={4}>
-                            <Input
-                                name="email"
-                                aria-required="true"
-                                autoComplete="email"
-                                required
-                                label="Email"
-                                type="email"
-                            />
+                            <Field name="email" required label="Email">
+                                <Input aria-required="true" autoComplete="email" type="email" />
+                            </Field>
                             <Button type="submit">
                                 <Icon icon="mail" size="sm" />
                                 Send reset email

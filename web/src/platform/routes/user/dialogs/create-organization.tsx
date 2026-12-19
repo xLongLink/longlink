@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
-import { Input } from '@xlonglink/core';
 import { useForm } from 'react-hook-form';
+import { Field, Input } from '@xlonglink/core';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
@@ -35,14 +35,9 @@ export default function CreateOrganization({ onClose }: { onClose: () => void })
             onClose={onClose}
             action="Create organization"
         >
-            <Input
-                id="organization-name"
-                name="name"
-                label="Name"
-                placeholder="Example LongLink"
-                required
-                aria-required="true"
-            />
+            <Field id="organization-name" name="name" label="Name" required>
+                <Input placeholder="Example LongLink" aria-required="true" />
+            </Field>
         </IllustratedForm>
     );
 }

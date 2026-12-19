@@ -5,8 +5,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { useForm, useWatch, type ResolverResult } from 'react-hook-form';
-import { Icon, Text, Input, Stack, Button, Checkbox, Controller } from '@xlonglink/core';
+import { Field, Icon, Text, Input, Stack, Button, Checkbox } from '@xlonglink/core';
+import { useForm, useWatch, Controller, type ResolverResult } from 'react-hook-form';
 
 type DeploymentReviewProps = { item: { id: string; name: string }; onSaved: () => Promise<void>; onClose: () => void };
 
@@ -150,34 +150,40 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                                     name={`envs.${environment.name}.value`}
                                     control={form.control}
                                     render={({ field, fieldState }) => (
-                                        <Input
-                                            {...field}
+                                        <Field
                                             id={field.name}
                                             label={environment.name}
                                             description={environment.description || undefined}
                                             error={fieldState.error?.message}
-                                            type="password"
-                                            value={field.value ?? ''}
-                                            disabled={isRemoved}
                                             required={required}
-                                            aria-required={required || undefined}
-                                            placeholder={
-                                                isRemoved
-                                                    ? 'Will be removed'
-                                                    : configured
-                                                      ? 'Configured: preserve existing value'
-                                                      : environment.description || 'Enter value'
-                                            }
-                                        />
+                                        >
+                                            <Input
+                                                ref={field.ref}
+                                                onChange={field.onChange}
+                                                onBlur={field.onBlur}
+                                                type="password"
+                                                value={field.value ?? ''}
+                                                disabled={isRemoved}
+                                                aria-required={required || undefined}
+                                                placeholder={
+                                                    isRemoved
+                                                        ? 'Will be removed'
+                                                        : configured
+                                                          ? 'Configured: preserve existing value'
+                                                          : environment.description || 'Enter value'
+                                                }
+                                            />
+                                        </Field>
                                     )}
                                 />
                                 {configured && !environment.required && (
-                                    <Checkbox
+                                    <Field
                                         name={`envs.${environment.name}.removed`}
                                         id={`remove-${environment.name}`}
                                         label={`Remove ${environment.name}`}
-                                        readOnly={form.formState.isSubmitting}
-                                    />
+                                    >
+                                        <Checkbox readOnly={form.formState.isSubmitting} />
+                                    </Field>
                                 )}
                             </Stack>
                         );

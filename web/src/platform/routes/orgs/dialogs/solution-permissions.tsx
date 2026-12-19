@@ -165,7 +165,7 @@ function MemberPermissions({
                                         { value: '', label: 'No access' },
                                         ...settings.roles.map((value) => ({ value, label: value }))
                                     ]}
-                                    onValueChange={(role) =>
+                                    onChange={(role) =>
                                         setRoles((current) => {
                                             const updated = { ...current };
                                             const value = role ?? '';

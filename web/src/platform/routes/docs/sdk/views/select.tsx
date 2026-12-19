@@ -1,19 +1,18 @@
-import { Select } from '@xlonglink/core';
+import { Field, Select } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
 
 /** Shows labeled options rather than public popup composition. */
 export function SelectExample() {
     return (
-        <Select
-            name="status"
-            label="Status"
-            description="Choose the current order status."
-            defaultValue="open"
-            options={[
-                { value: 'open', label: 'Open' },
-                { value: 'closed', label: 'Closed' }
-            ]}
-        />
+        <Field name="status" label="Status" description="Choose the current order status.">
+            <Select
+                defaultValue="open"
+                options={[
+                    { value: 'open', label: 'Open' },
+                    { value: 'closed', label: 'Closed' }
+                ]}
+            />
+        </Field>
     );
 }
 

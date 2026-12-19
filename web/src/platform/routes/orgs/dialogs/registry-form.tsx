@@ -1,6 +1,6 @@
 import { api } from '@/lib/api';
-import { Input } from '@xlonglink/core';
 import { useForm } from 'react-hook-form';
+import { Field, Input } from '@xlonglink/core';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
@@ -30,15 +30,14 @@ export function RegistryForm({ base, onClose }: { onClose: () => void; base: str
             onClose={onClose}
             action="Save"
         >
-            <Input
+            <Field
                 id="registry-credential"
                 name="credential"
                 label="Personal access token (classic)"
                 description="Requires the read:packages scope."
-                type="password"
-                placeholder="ghp_..."
-                autoComplete="new-password"
-            />
+            >
+                <Input type="password" placeholder="ghp_..." autoComplete="new-password" />
+            </Field>
         </IllustratedForm>
     );
 }

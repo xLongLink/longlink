@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Link } from '@/components/ui/link';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Input, Stack, Button } from '@xlonglink/core';
+import { Field, Input, Stack, Button } from '@xlonglink/core';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
@@ -152,30 +152,30 @@ export default function CreateSolution({
         >
             {stage === 'image' ? (
                 <Stack gap={2} align="start">
-                    <Input
-                        name="image"
-                        label="Image"
-                        id="solution-image"
-                        autoFocus
-                        placeholder="ghcr.io/longlink/dashboard:latest"
-                    />
+                    <Field name="image" label="Image" id="solution-image">
+                        <Input autoFocus placeholder="ghcr.io/longlink/dashboard:latest" />
+                    </Field>
                     <Link disabled={pending} onClick={() => form.setValue('image', 'ghcr.io/xlonglink/sample:latest')}>
                         Use sample image
                     </Link>
                 </Stack>
             ) : (
                 <>
-                    <Input name="name" label="Name" id="solution-name" autoFocus />
-                    <Input name="description" label="Description" id="solution-description" />
+                    <Field name="name" label="Name" id="solution-name">
+                        <Input autoFocus />
+                    </Field>
+                    <Field name="description" label="Description" id="solution-description">
+                        <Input />
+                    </Field>
                     {inspection?.metadata.environments?.map((environment) => (
-                        <Input
+                        <Field
                             key={environment.name}
                             name={`envs.${environment.name}`}
                             id={`solution-env-${environment.name}`}
                             label={environment.name}
-                            type="password"
-                            placeholder={environment.description ?? undefined}
-                        />
+                        >
+                            <Input type="password" placeholder={environment.description ?? undefined} />
+                        </Field>
                     ))}
                 </>
             )}

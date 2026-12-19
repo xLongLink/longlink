@@ -1,6 +1,9 @@
-import type { DocumentModule } from '@xlonglink/core/docs';
+import type { ComponentType, ElementType } from 'react';
 
-type Markdown = { default: DocumentModule['default']; frontmatter: { description: string; updated: string } };
+type Markdown = {
+    default: ComponentType<{ components: Record<string, ElementType> }>;
+    frontmatter: { description: string; updated: string };
+};
 
 const indexIds: Record<string, string> = {
     '/docs': 'introduction',

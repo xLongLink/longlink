@@ -9,7 +9,7 @@ import OrganizationManagement from './organization-management';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
 import { useUpdateUser, useAuthenticatedUser } from '@/platform/hooks/use-user';
-import { Text, Stack, Avatar, Heading, Input, ConfirmationProvider, Separator } from '@xlonglink/core';
+import { Field, Text, Stack, Avatar, Heading, Input, ConfirmationProvider, Separator } from '@xlonglink/core';
 
 /** Renders account metadata and resets drafts when the authenticated identity changes. */
 export default function Settings() {
@@ -95,16 +95,15 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
                                 </Heading>
                             </div>
                             <Separator />
-                            <Input
-                                label="Username"
-                                id="account-name"
-                                value={name}
-                                required
-                                aria-required
-                                readOnly={userUpdate.isPending}
-                                onChange={(event) => setName(event.target.value)}
-                                onBlur={saveAccount}
-                            />
+                            <Field label="Username" id="account-name" required>
+                                <Input
+                                    value={name}
+                                    aria-required
+                                    readOnly={userUpdate.isPending}
+                                    onChange={setName}
+                                    onBlur={saveAccount}
+                                />
+                            </Field>
                         </Stack>
                         <AppearanceSettings />
                     </Stack>

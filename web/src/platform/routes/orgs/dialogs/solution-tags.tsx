@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import { api } from '@/lib/api';
-import { Combobox } from '@xlonglink/core';
+import { Field, Combobox } from '@xlonglink/core';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -44,18 +44,19 @@ export function SolutionTags({
             onClose={onClose}
             action="Save"
         >
-            <Combobox
-                multiple
-                id="solution-tags"
-                name="tag_ids"
-                label="Tags"
-                options={options}
-                placeholder={selected.length ? undefined : 'Select tags'}
-                readOnly={form.formState.isSubmitting}
-                emptyText={
-                    options.length ? 'No results found' : 'Create tabs in organization settings under General first.'
-                }
-            />
+            <Field id="solution-tags" name="tag_ids" label="Tags">
+                <Combobox
+                    multiple
+                    options={options}
+                    placeholder={selected.length ? undefined : 'Select tags'}
+                    readOnly={form.formState.isSubmitting}
+                    emptyText={
+                        options.length
+                            ? 'No results found'
+                            : 'Create tabs in organization settings under General first.'
+                    }
+                />
+            </Field>
         </IllustratedForm>
     );
 }

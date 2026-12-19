@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
-import { Input, Select } from '@xlonglink/core';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import * as permissions from '@/platform/permissions';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Field, Input, Select } from '@xlonglink/core';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import { zOrganizationInvitationCreate } from '@/lib/generated/platform-api-v1/zod.gen';
 
@@ -54,14 +54,15 @@ export function InviteMember({
             onClose={onClose}
             action="Invite"
         >
-            <Input id="invite-email" name="email" label="Email" type="email" placeholder="user@example.com" />
-            <Select
-                id="invite-role"
-                name="role"
-                label="Role"
-                readOnly={form.formState.isSubmitting}
-                options={roleSchema.options.map((value) => ({ value, label: value }))}
-            />
+            <Field id="invite-email" name="email" label="Email">
+                <Input type="email" placeholder="user@example.com" />
+            </Field>
+            <Field id="invite-role" name="role" label="Role">
+                <Select
+                    readOnly={form.formState.isSubmitting}
+                    options={roleSchema.options.map((value) => ({ value, label: value }))}
+                />
+            </Field>
         </IllustratedForm>
     );
 }

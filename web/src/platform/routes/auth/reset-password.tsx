@@ -8,7 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, FormProvider } from 'react-hook-form';
 import { useVerification } from '@/lib/hooks/use-verification';
 import { AuthLayout, PasswordConfirmation } from './auth-layout';
-import { Form, Input, Stack, Button, Separator } from '@xlonglink/core';
+import { Field, Form, Input, Stack, Button, Separator } from '@xlonglink/core';
 
 const PASSWORD_RESET_TOKEN_KEY = 'longlink.password-reset.token';
 
@@ -93,14 +93,9 @@ function ResetPasswordForm() {
             <FormProvider {...form}>
                 <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
                     <Stack gap={4}>
-                        <Input
-                            name="password"
-                            autoComplete="new-password"
-                            aria-required="true"
-                            required
-                            label="New password"
-                            type="password"
-                        />
+                        <Field name="password" required label="New password">
+                            <Input autoComplete="new-password" aria-required="true" type="password" />
+                        </Field>
                         <Button type="submit">Reset password</Button>
                     </Stack>
                 </Form>

@@ -11,6 +11,7 @@ const files = [
     'example.yaml'
 ].map((filename) => ({ filename, type: filename.split('.').at(-1) }));
 
+/** @type {Parameters<typeof Filters>[0]['fields']} */
 const fields = [
     {
         id: 'type',
@@ -103,8 +104,8 @@ export default function List() {
                                     aria-label="Search files"
                                     placeholder="Search files"
                                     value={search}
-                                    onChange={(event) => {
-                                        setSearch(event.target.value);
+                                    onChange={(value) => {
+                                        setSearch(value);
                                         table.setPageIndex(0);
                                     }}
                                 />

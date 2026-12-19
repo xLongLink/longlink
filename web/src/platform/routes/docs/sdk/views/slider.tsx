@@ -1,18 +1,12 @@
-import { Slider } from '@xlonglink/core';
+import { Field, Slider } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
 
 /** Shows a scalar slider with one native form value and associated feedback. */
 export function SliderExample() {
     return (
-        <Slider
-            name="progress"
-            label="Progress"
-            description="Percentage complete."
-            defaultValue={60}
-            min={0}
-            max={100}
-            step={1}
-        />
+        <Field name="progress" label="Progress" description="Percentage complete.">
+            <Slider defaultValue={60} min={0} max={100} step={1} />
+        </Field>
     );
 }
 

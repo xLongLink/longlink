@@ -3,8 +3,8 @@ import { withMounted } from '../render';
 import { act, type ContextType } from 'react';
 import { ApiErrorContext } from '@/lib/errors';
 import { ReportedError } from '@/lib/reported';
+import { Field, Form, useForm } from '@/views';
 import { it, expect, vi } from 'vite-plus/test';
-import { Controller, Form, useForm } from '@/views';
 import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/views/capabilities';
 
@@ -16,12 +16,12 @@ it('submits a controlled field through a public View form', async () => {
     function Example() {
         const form = useForm('/api/tasks', { defaultValues: { title: 'Write release notes' } });
         return (
-            <Form aria-label="Task" noValidate onSubmit={form.onSubmit}>
-                <Controller
-                    control={form.control}
-                    name="title"
-                    render={({ field }) => <input aria-label="Title" {...field} />}
-                />
+            <Form aria-label="Task" noValidate form={form}>
+                <Field<string> name="title" aria-label="Title">
+                    {({ onChange, ...field }) => (
+                        <input {...field} onChange={(event) => onChange(event.currentTarget.value)} />
+                    )}
+                </Field>
                 <button type="submit">Save</button>
             </Form>
         );

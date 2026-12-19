@@ -33,7 +33,6 @@ export {
     Frame,
     useConfirm,
     type ConfirmationOptions,
-    Controller,
     Field,
     Input,
     Textarea,

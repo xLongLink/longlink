@@ -5,8 +5,8 @@ import { useSubmit } from '@/lib/hooks/use-submit';
 import { Navigate, useSearchParams } from 'react-router';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Form, Text, Stack, Button, Select, Checkbox, Separator } from '@xlonglink/core';
 import { zConsent, zAuthorizationRedirect } from '@/lib/generated/platform-api-v1/zod.gen';
+import { Field, Form, Text, Stack, Button, Select, Checkbox, Separator } from '@xlonglink/core';
 
 /** Reuses browser login before granting selected Solutions to an account-level connector. */
 export default function McpAuthorization() {
@@ -97,42 +97,42 @@ export default function McpAuthorization() {
                                     </Stack>
                                 </details>
                             </Stack>
-                            <Select
-                                id="mcp-organization"
-                                label="Organization"
-                                disabled={decision.isPending}
-                                options={[
-                                    { value: '', label: 'Select an organization' },
-                                    ...Array.from(organizations, ([value, label]) => ({ value, label }))
-                                ]}
-                                value={organization}
-                                onValueChange={(value) => {
-                                    setOrganization(value ?? '');
-                                    setSelected([]);
-                                }}
-                            />
+                            <Field id="mcp-organization" label="Organization">
+                                <Select
+                                    disabled={decision.isPending}
+                                    options={[
+                                        { value: '', label: 'Select an organization' },
+                                        ...Array.from(organizations, ([value, label]) => ({ value, label }))
+                                    ]}
+                                    value={organization}
+                                    onChange={(value) => {
+                                        setOrganization(value ?? '');
+                                        setSelected([]);
+                                    }}
+                                />
+                            </Field>
                             {organization ? (
                                 <fieldset className="flex flex-col gap-2">
                                     <legend className="mb-2 text-sm font-medium">Solutions</legend>
                                     {consent.solutions
                                         .filter((solution) => solution.organization_id === organization)
                                         .map((solution) => (
-                                            <Checkbox
-                                                key={solution.id}
-                                                label={solution.name}
-                                                checked={selected.includes(solution.id)}
-                                                disabled={
-                                                    decision.isPending ||
-                                                    (selected.length >= 100 && !selected.includes(solution.id))
-                                                }
-                                                onCheckedChange={(checked) =>
-                                                    setSelected((current) =>
-                                                        checked
-                                                            ? [...current, solution.id]
-                                                            : current.filter((id) => id !== solution.id)
-                                                    )
-                                                }
-                                            />
+                                            <Field key={solution.id} label={solution.name}>
+                                                <Checkbox
+                                                    value={selected.includes(solution.id)}
+                                                    disabled={
+                                                        decision.isPending ||
+                                                        (selected.length >= 100 && !selected.includes(solution.id))
+                                                    }
+                                                    onChange={(checked) =>
+                                                        setSelected((current) =>
+                                                            checked
+                                                                ? [...current, solution.id]
+                                                                : current.filter((id) => id !== solution.id)
+                                                        )
+                                                    }
+                                                />
+                                            </Field>
                                         ))}
                                 </fieldset>
                             ) : null}

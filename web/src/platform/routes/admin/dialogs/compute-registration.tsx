@@ -4,8 +4,8 @@ import { useSubmit } from '@/lib/hooks/use-submit';
 import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Text, Input, Button, Textarea } from '@xlonglink/core';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { Field, Text, Input, Button, Textarea } from '@xlonglink/core';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 
 const registrationSchema = schemas.zComputeRegistryCreate.extend({
@@ -103,30 +103,36 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
                 </Button>
             }
         >
-            <Input name="name" label="Name" />
-            <Input name="gateway_url" label="Gateway URL" />
-            <Input name="storage_endpoint" label="Storage endpoint" />
-            <Input
+            <Field name="name" label="Name">
+                <Input />
+            </Field>
+            <Field name="gateway_url" label="Gateway URL">
+                <Input />
+            </Field>
+            <Field name="storage_endpoint" label="Storage endpoint">
+                <Input />
+            </Field>
+            <Field
                 id="compute-file"
                 label="Kubeconfig file"
-                type="file"
-                accept=".yaml,.yml"
-                disabled={isSubmitting}
                 error={fileRead.kind === 'error' ? fileRead.message : undefined}
-                onChange={async (event) => {
-                    await selectKubeconfig(event.target.files?.[0]);
-                }}
-            />
-            <Textarea
-                name="kubeconfig"
-                label="Kubeconfig"
-                rows={8}
-                placeholder="Paste the Compute kubeconfig"
-                required
-                disabled={reading}
-                aria-busy={reading || undefined}
-                spellCheck={false}
-            />
+            >
+                <Input
+                    type="file"
+                    accept=".yaml,.yml"
+                    disabled={isSubmitting}
+                    onChange={(file) => selectKubeconfig(file ?? undefined)}
+                />
+            </Field>
+            <Field name="kubeconfig" label="Kubeconfig" required>
+                <Textarea
+                    rows={8}
+                    placeholder="Paste the Compute kubeconfig"
+                    disabled={reading}
+                    aria-busy={reading || undefined}
+                    spellCheck={false}
+                />
+            </Field>
             {reading && (
                 <Text role="status" tone="muted">
                     Loading
