@@ -62,7 +62,7 @@
         "@types/react-dom": "^19.3.0",
         "bun-plugin-tailwind": "0.1.2",
         "dts-bundle-generator": "^10.0.0",
-        "eslint-plugin-perfectionist": "^5.13.0",
+        "eslint-plugin-perfectionist": "^5.14.0",
         "happy-dom": "^21.0.4",
         "rehype-slug": "^6.0.0",
         "remark-frontmatter": "^5.0.0",
