@@ -1,15 +1,14 @@
 // @vitest-environment happy-dom
 import { Users } from 'lucide-react';
 import { act, useState } from 'react';
-import type { Window } from 'happy-dom';
-import { withMounted } from '../../render';
 import userEvent from '@testing-library/user-event';
 import Platform from '@/components/layouts/platform';
+import { hasViewport, withMounted } from '../../render';
 import { useLocation, useNavigate } from 'react-router';
 import { it, expect, afterEach, beforeEach } from 'vitest';
 
-// SAFETY: The configured happy-dom environment supplies this viewport API on its window.
-const viewport = (window as typeof window & Pick<Window, 'happyDOM'>).happyDOM;
+if (!hasViewport(window)) throw new Error('Expected happy-dom');
+const viewport = window.happyDOM;
 
 const initialViewport = { width: window.innerWidth, height: window.innerHeight };
 

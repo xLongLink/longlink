@@ -454,7 +454,11 @@ it.each([new ReportedError('Already reported'), new DOMException('Canceled', 'Ab
     }
 );
 
-it.each([true, false, 'invoice.pdf'])('preserves native download semantics outside Views: %s', async (download) => {
+it.each([
+    { download: true, expected: '' },
+    { download: false, expected: null },
+    { download: 'invoice.pdf', expected: 'invoice.pdf' }
+])('preserves native download semantics outside Views: $download', async ({ download, expected }) => {
     // Arrange
     await withMounted(
         <Link href="/invoice.pdf" download={download}>
@@ -478,7 +482,7 @@ it.each([true, false, 'invoice.pdf'])('preserves native download semantics outsi
 
             // Assert
             expect(prevented).toBe(download === false);
-            expect(anchor.getAttribute('download')).toBe(download === false ? null : download === true ? '' : download);
+            expect(anchor.getAttribute('download')).toBe(expected);
             expect(anchor.getAttribute('href')).toBe('/invoice.pdf');
         }
     );

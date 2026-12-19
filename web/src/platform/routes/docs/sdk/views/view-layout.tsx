@@ -122,9 +122,9 @@ export default function ViewLayout({ name, properties, relatedComponents, exampl
 
             const row = { ...property, name: separator < 0 ? property.name : property.name.slice(separator + 1) };
 
-            const properties = groups.get(group);
+            const rows = groups.get(group);
 
-            if (properties) properties.push(row);
+            if (rows) rows.push(row);
             else groups.set(group, [row]);
         }
     }
@@ -169,7 +169,7 @@ export default function ViewLayout({ name, properties, relatedComponents, exampl
                             label: 'Properties',
                             content: (
                                 <div className="flex min-w-0 flex-col gap-5 pt-3">
-                                    {[...groups].map(([group, properties]) => (
+                                    {[...groups].map(([group, rows]) => (
                                         <div key={group} className="flex flex-col gap-3">
                                             {groups.size > 1 && <h3 className="text-sm font-medium">{group}</h3>}
                                             <Table aria-label={`${group} properties`} wrap>
@@ -181,7 +181,7 @@ export default function ViewLayout({ name, properties, relatedComponents, exampl
                                                     </TableRow>
                                                 </TableHeader>
                                                 <TableBody>
-                                                    {properties.map((row) => {
+                                                    {rows.map((row) => {
                                                         const defaultValue = row.default;
 
                                                         return (

@@ -17,5 +17,6 @@ export function useApi<T = unknown>(path: string): readonly [T, () => Promise<vo
         [client, path]
     );
 
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The caller supplies the response type; this API has no runtime schema.
     return [data as T, invalidate];
 }

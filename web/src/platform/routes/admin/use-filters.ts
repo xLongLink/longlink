@@ -7,8 +7,8 @@ export function useFilters() {
     const { search, pageIndex } = useDeferredValue(filters);
     const suffix = `?page=${pageIndex + 1}&page_size=${pageSize}&search=${encodeURIComponent(search.trim())}`;
 
-    const setSearch = (search: string) => {
-        setFilters({ search, pageIndex: 0 });
+    const setSearch = (value: string) => {
+        setFilters({ search: value, pageIndex: 0 });
     };
 
     const setPagination: OnChangeFn<PaginationState> = (updater) => {

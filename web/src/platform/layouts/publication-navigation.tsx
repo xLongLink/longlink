@@ -24,12 +24,14 @@ function moveNavigationFocus(event: KeyboardEvent<HTMLElement>) {
 
     if (index < 0) return;
 
-    const next =
-        event.key === 'Home'
-            ? 0
-            : event.key === 'End'
-              ? controls.length - 1
-              : (index + (direction ?? 0) + controls.length) % controls.length;
+    let next;
+    if (event.key === 'Home') {
+        next = 0;
+    } else if (event.key === 'End') {
+        next = controls.length - 1;
+    } else {
+        next = (index + (direction ?? 0) + controls.length) % controls.length;
+    }
 
     event.preventDefault();
     controls[next]?.focus();
@@ -112,8 +114,10 @@ function PublicationNavigationItem({
     const [pathname, fragment] = page.path.split('#');
     const to = `${pathname}${trailingSlash ? '/' : ''}${fragment ? `#${fragment}` : ''}`;
 
+    const current = fragment ? 'location' : 'page';
+
     return (
-        <Link className={rowClassName} to={to} aria-current={selected ? (fragment ? 'location' : 'page') : undefined}>
+        <Link className={rowClassName} to={to} aria-current={selected ? current : undefined}>
             <page.icon aria-hidden size={16} />
             <span>{page.label}</span>
         </Link>

@@ -332,7 +332,12 @@ it('trims sources, ignores stale scoped responses, and only releases owned URLs'
     // Arrange
     const complete = vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
     const pending = new Map<string, (body: Blob) => void>();
-    const request = vi.fn((path: string) => new Promise<Blob>((resolve) => pending.set(path, resolve)));
+    const request = vi.fn(
+        (path: string) =>
+            new Promise<Blob>((resolve) => {
+                pending.set(path, resolve);
+            })
+    );
     const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:owned-logo');
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
 

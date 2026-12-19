@@ -36,7 +36,7 @@ export function OrganizationFrame({
     organization,
     showSwitcher,
     activeTab,
-    tabs,
+    tabs: navigationTabs,
     children,
     navigationFallback,
     sidebarHeader
@@ -62,7 +62,7 @@ export function OrganizationFrame({
             }
             navigationFallback={navigationFallback}
             activeTab={activeTab}
-            tabs={tabs}
+            tabs={navigationTabs}
             toolbarAction={
                 <div className="flex items-center gap-3">
                     {fetching > 0 && <Spinner label="Refreshing organization" />}
@@ -117,12 +117,14 @@ export default function OrganizationLayout() {
 
     const activeTag = tags?.find((tag) => tag.id === requestedTag) ?? tags?.[0];
 
-    const activeTab =
-        location.pathname.replace(/\/+$/, '') === `${base}/settings`
-            ? `${base}/settings`
-            : activeTag && activeTag.id !== tags?.[0]?.id
-              ? `${base}?tag=${activeTag.id}`
-              : base;
+    let activeTab;
+    if (location.pathname.replace(/\/+$/, '') === `${base}/settings`) {
+        activeTab = `${base}/settings`;
+    } else if (activeTag && activeTag.id !== tags?.[0]?.id) {
+        activeTab = `${base}?tag=${activeTag.id}`;
+    } else {
+        activeTab = base;
+    }
 
     return (
         <OrganizationFrame

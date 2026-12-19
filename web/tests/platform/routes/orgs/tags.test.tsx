@@ -74,7 +74,7 @@ it.each([
                     if (!trigger) throw new Error(`Expected actions for ${name}`);
                     await act(async () => events.click(trigger));
                     const item = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
-                        (item) => item.textContent === label
+                        (candidate) => candidate.textContent === label
                     );
 
                     if (!item) throw new Error(`Expected ${label}`);
@@ -258,7 +258,7 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
                 const dialog = document.querySelector('[role="dialog"]');
 
                 const label = Array.from(dialog?.querySelectorAll('label') ?? []).find(
-                    (label) => label.textContent?.trim() === 'Tags'
+                    (candidate) => candidate.textContent?.trim() === 'Tags'
                 );
 
                 const picker = label?.htmlFor ? document.getElementById(label.htmlFor) : null;
@@ -304,16 +304,16 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
 
                 await act(async () => form.requestSubmit(submit));
                 await vi.waitFor(() => expect(completed).toHaveBeenCalledOnce());
-                expect(writes).toEqual([
-                    {
-                        tag_ids:
-                            edit === 'cleared'
-                                ? []
-                                : edit === 'unknown'
-                                  ? [tags[0].id, '00000000-0000-4000-8000-000000000099', tags[1].id]
-                                  : [tags[0].id]
-                    }
-                ]);
+                let expectedIds: string[];
+                if (edit === 'cleared') {
+                    expectedIds = [];
+                } else if (edit === 'unknown') {
+                    expectedIds = [tags[0].id, '00000000-0000-4000-8000-000000000099', tags[1].id];
+                } else {
+                    expectedIds = [tags[0].id];
+                }
+
+                expect(writes).toEqual([{ tag_ids: expectedIds }]);
             }
         );
     } finally {

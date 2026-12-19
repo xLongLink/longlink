@@ -47,7 +47,9 @@ function settingsFor(role: OrganizationContext['role']) {
 /** Finds the rendered actions for an existing member, never a missing row. */
 function memberActions(output: HTMLElement, email: string) {
     // Find the member before inspecting its actions.
-    const row = Array.from(output.querySelectorAll('tbody tr')).find((row) => row.textContent?.includes(email));
+    const row = Array.from(output.querySelectorAll('tbody tr')).find((candidate) =>
+        candidate.textContent?.includes(email)
+    );
 
     if (!row) throw new Error(`Expected member ${email}`);
 
@@ -155,7 +157,9 @@ it('revokes an open member confirmation when its target becomes an owner', async
                         { user: owner, role: 'owner' }
                     ]
                 );
-                await new Promise((resolve) => window.setTimeout(resolve, 0));
+                await new Promise((resolve) => {
+                    window.setTimeout(resolve, 0);
+                });
             });
 
             // Assert

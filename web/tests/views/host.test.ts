@@ -1,7 +1,6 @@
 import { Window } from 'happy-dom';
 import { ApiError } from '@/lib/api';
 import { createServer } from 'node:http';
-import type { AddressInfo } from 'node:net';
 import { REQUEST_TIMEOUT } from '@/views/pending';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { download, load, request, requestError } from '@/views/host';
@@ -132,8 +131,8 @@ describe('Solution response loading', () => {
         const unexpectedRequests: string[] = [];
         const controller = new AbortController();
 
-        const server = createServer((request, response) => {
-            if (request.url === '/source') {
+        const server = createServer((incoming, response) => {
+            if (incoming.url === '/source') {
                 sourceRequests += 1;
                 response.writeHead(302, { Location: '/destination' });
                 response.end();
@@ -141,22 +140,25 @@ describe('Solution response loading', () => {
                 return;
             }
 
-            if (request.url === '/destination') {
+            if (incoming.url === '/destination') {
                 destinationRequests += 1;
                 response.end('Redirected content');
 
                 return;
             }
 
-            unexpectedRequests.push(`${request.method} ${request.url}`);
+            unexpectedRequests.push(`${incoming.method} ${incoming.url}`);
             response.writeHead(404);
             response.end();
         });
 
-        await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+        await new Promise<void>((resolve) => {
+            server.listen(0, '127.0.0.1', resolve);
+        });
 
         // SAFETY: TCP listen above guarantees an IP address rather than a Unix socket path.
-        const address = server.address() as AddressInfo;
+        const address = server.address();
+        if (!address || typeof address === 'string') throw new Error('Expected a TCP address');
 
         // Act
         const completion = load(`http://127.0.0.1:${address.port}/source`, { signal: controller.signal }).then(
@@ -177,7 +179,9 @@ describe('Solution response loading', () => {
             controller.abort();
             server.closeAllConnections();
             await completion;
-            await new Promise<void>((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
+            await new Promise<void>((resolve, reject) => {
+                server.close((error) => (error ? reject(error) : resolve()));
+            });
         }
     });
 
@@ -218,10 +222,13 @@ describe('Solution response loading', () => {
                 response.write('started');
             });
 
-            await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+            await new Promise<void>((resolve) => {
+                server.listen(0, '127.0.0.1', resolve);
+            });
 
             // SAFETY: TCP listen above guarantees an IP address rather than a Unix socket path.
-            const address = server.address() as AddressInfo;
+            const address = server.address();
+            if (!address || typeof address === 'string') throw new Error('Expected a TCP address');
 
             // Observe settlement without leaving an unhandled rejection on a failed assertion.
             const pending = (async () => {
@@ -260,9 +267,9 @@ describe('Solution response loading', () => {
                 deadline.abort(failure);
                 server.closeAllConnections();
                 await completion;
-                await new Promise<void>((resolve, reject) =>
-                    server.close((error) => (error ? reject(error) : resolve()))
-                );
+                await new Promise<void>((resolve, reject) => {
+                    server.close((error) => (error ? reject(error) : resolve()));
+                });
             }
         }
     );

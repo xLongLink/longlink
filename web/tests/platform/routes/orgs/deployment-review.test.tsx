@@ -49,8 +49,8 @@ describe('DeploymentReview', () => {
         });
         const unsubscribe = observer.subscribe(() => undefined);
         const deploy = vi.fn(() => new Response(null, { status: 204 }));
-        const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
-            const request = input instanceof Request ? input : new Request(input, init);
+        const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (resource, init) => {
+            const request = resource instanceof Request ? resource : new Request(resource, init);
             if (request.method === 'GET' && new URL(request.url).pathname === path) return await refresh;
             if (new URL(request.url).pathname !== `/api/v1/solutions/${solutionId}/update`) {
                 throw new Error(`Unexpected request ${request.method} ${request.url}`);
@@ -339,8 +339,8 @@ describe('DeploymentReview', () => {
         deploy: () => Response = () => new Response(null, { status: 204 })
     ) {
         const submissions: { path: string; body: unknown }[] = [];
-        const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
-            const request = input instanceof Request ? input : new Request(input, init);
+        const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (resource, init) => {
+            const request = resource instanceof Request ? resource : new Request(resource, init);
             const path = new URL(request.url).pathname;
 
             if (path !== `/api/v1/solutions/${solutionId}/update`)
@@ -367,11 +367,11 @@ describe('DeploymentReview', () => {
     }
 
     /** Finds a secret input through its visible label. */
-    function input(label: string): HTMLInputElement {
-        const found = [...document.querySelectorAll('label')].find((item) => item.textContent?.startsWith(label));
+    function input(name: string): HTMLInputElement {
+        const found = [...document.querySelectorAll('label')].find((item) => item.textContent?.startsWith(name));
         const control = found?.htmlFor ? document.getElementById(found.htmlFor) : found?.querySelector('input');
 
-        if (!(control instanceof HTMLInputElement)) throw new Error(`Input not found: ${label}`);
+        if (!(control instanceof HTMLInputElement)) throw new Error(`Input not found: ${name}`);
 
         return control;
     }
@@ -386,10 +386,10 @@ describe('DeploymentReview', () => {
     }
 
     /** Find the named native action without replacing UI components. */
-    function button(label: string) {
-        const found = [...document.querySelectorAll('button')].find((item) => item.textContent === label);
+    function button(text: string) {
+        const found = [...document.querySelectorAll('button')].find((item) => item.textContent === text);
 
-        if (!found) throw new Error(`Button not found: ${label}`);
+        if (!found) throw new Error(`Button not found: ${text}`);
 
         return found;
     }

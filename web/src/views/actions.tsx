@@ -39,9 +39,10 @@ function destination(
     const internal = resolveScopedNavigationUrl(navigation.baseUrl, href);
     const contact = URL.canParse(href) && ['mailto:', 'tel:'].includes(new URL(href).protocol);
     const attachment = download !== undefined && download !== false;
-    const url =
-        internal ||
-        (attachment ? '' : contact ? new URL(href).href : (resolveExternalUrl(document.baseURI, href) ?? ''));
+    let url = internal || '';
+    if (!internal && !attachment) {
+        url = contact ? new URL(href).href : (resolveExternalUrl(document.baseURI, href) ?? '');
+    }
     return {
         href: url,
         target: !internal && !contact ? '_blank' : target,

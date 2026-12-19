@@ -12,10 +12,12 @@ function isJsonValue(value: unknown, depth: number, budget: { remaining: number 
     return Object.values(value).every((item) => isJsonValue(item, depth + 1, budget));
 }
 
-function isFilterNode(value: unknown, depth: number, ids: Set<string>): value is FilterNode {
-    if (depth > 8 || ids.size >= 128 || !value || typeof value !== 'object') return false;
-    const node = value as Record<string, unknown>;
-    if (Object.getPrototypeOf(node) !== Object.prototype) return false;
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype;
+}
+
+function isFilterNode(node: unknown, depth: number, ids: Set<string>): node is FilterNode {
+    if (depth > 8 || ids.size >= 128 || !isRecord(node)) return false;
     const allowed =
         node.type === 'group'
             ? ['id', 'type', 'combinator', 'rules']

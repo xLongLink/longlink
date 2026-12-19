@@ -242,10 +242,10 @@ export function JsxView({
                     return;
                 }
 
-                let source = modules.get(path);
+                let pendingSource = modules.get(path);
 
-                if (!source) {
-                    source = (async () => {
+                if (!pendingSource) {
+                    pendingSource = (async () => {
                         const url = new URL(requestUrl(requestBaseUrl, `views/${path}`), window.location.origin);
                         url.searchParams.set('v', runtime.version);
                         const body = await host.load(url.href, { signal: controller.signal });
@@ -272,10 +272,10 @@ export function JsxView({
                     })().finally(() => {
                         modules.delete(path);
                     });
-                    modules.set(path, source);
+                    modules.set(path, pendingSource);
                 }
 
-                const text = await source;
+                const text = await pendingSource;
 
                 if (!controller.signal.aborted) assets.port1.postMessage({ id, source: text });
             } catch {

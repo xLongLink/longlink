@@ -196,7 +196,9 @@ it('reports failed inspection and allows retrying the same image without losing 
         }
 
         expect(new URL(request.url).searchParams.get('image')).toBe(image);
-        return await new Promise<Response>((resolve) => responses.push(resolve));
+        return await new Promise<Response>((resolve) => {
+            responses.push(resolve);
+        });
     });
 
     try {

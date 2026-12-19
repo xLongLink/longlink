@@ -4,8 +4,8 @@ import { publish, publishSolution } from '../scripts/publish';
 import { it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 await vi.mock('node:fs/promises', async (original) => {
-    const fs = await original<typeof import('node:fs/promises')>();
-    return { ...fs, rename: vi.fn(fs.rename) };
+    const originalFs = await original<typeof import('node:fs/promises')>();
+    return { ...originalFs, rename: vi.fn(originalFs.rename) };
 });
 
 it.each(['success', 'staging', 'promotion'])('publishes matching SDK assets and declarations: %s', async (outcome) => {

@@ -56,6 +56,51 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                 {(['compute', 'database', 'storage'] as const).map((section) => {
                     const { title } = sections[section];
                     const cardFields: Partial<Record<ResourceKey, CapacityField>> = sections[section].fields;
+                    let details;
+                    if (section === 'database' && usage.database_state !== 'available') {
+                        let databaseStatus = 'Database unavailable.';
+                        if (usage.database_state === 'sleeping') databaseStatus = 'Database sleeping.';
+                        if (usage.database_state === 'waking') databaseStatus = 'Database waking…';
+
+                        details = (
+                            <>
+                                <Text as="p" size="sm" role={usage.database_state === 'failed' ? 'alert' : 'status'}>
+                                    {databaseStatus}
+                                </Text>
+                                <Progress
+                                    label="Disk"
+                                    value={0}
+                                    max={usage.database_storage_bytes}
+                                    valueText={`- / ${capacityFormatter.format(usage.database_storage_bytes / 1024 ** 3)} GiB`}
+                                />
+                            </>
+                        );
+                    } else if (section !== 'compute') {
+                        details = (
+                            <ApiBoundary
+                                fallback={
+                                    <Text as="p" size="sm" tone="muted">
+                                        Loading {title.toLowerCase()} usage…
+                                    </Text>
+                                }
+                                fallbackRender={({ resetErrorBoundary }) => (
+                                    <Stack direction="horizontal" gap={3} align="center" wrap="wrap">
+                                        <Text size="sm" tone="muted">
+                                            {title} usage unavailable.
+                                        </Text>
+                                        <Button type="button" variant="outline" size="sm" onClick={resetErrorBoundary}>
+                                            Retry {title.toLowerCase()} usage
+                                        </Button>
+                                    </Stack>
+                                )}
+                            >
+                                <StorageUsage base={base} section={section} />
+                            </ApiBoundary>
+                        );
+                    } else {
+                        details = null;
+                    }
+
                     return (
                         <Card
                             key={section}
@@ -110,52 +155,7 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                                         />
                                     );
                                 })}
-                                {section === 'database' && usage.database_state !== 'available' ? (
-                                    <>
-                                        <Text
-                                            as="p"
-                                            size="sm"
-                                            role={usage.database_state === 'failed' ? 'alert' : 'status'}
-                                        >
-                                            {usage.database_state === 'sleeping'
-                                                ? 'Database sleeping.'
-                                                : usage.database_state === 'waking'
-                                                  ? 'Database waking…'
-                                                  : 'Database unavailable.'}
-                                        </Text>
-                                        <Progress
-                                            label="Disk"
-                                            value={0}
-                                            max={usage.database_storage_bytes}
-                                            valueText={`- / ${capacityFormatter.format(usage.database_storage_bytes / 1024 ** 3)} GiB`}
-                                        />
-                                    </>
-                                ) : section !== 'compute' ? (
-                                    <ApiBoundary
-                                        fallback={
-                                            <Text as="p" size="sm" tone="muted">
-                                                Loading {title.toLowerCase()} usage…
-                                            </Text>
-                                        }
-                                        fallbackRender={({ resetErrorBoundary }) => (
-                                            <Stack direction="horizontal" gap={3} align="center" wrap="wrap">
-                                                <Text size="sm" tone="muted">
-                                                    {title} usage unavailable.
-                                                </Text>
-                                                <Button
-                                                    type="button"
-                                                    variant="outline"
-                                                    size="sm"
-                                                    onClick={resetErrorBoundary}
-                                                >
-                                                    Retry {title.toLowerCase()} usage
-                                                </Button>
-                                            </Stack>
-                                        )}
-                                    >
-                                        <StorageUsage base={base} section={section} />
-                                    </ApiBoundary>
-                                ) : null}
+                                {details}
                             </Stack>
                         </Card>
                     );

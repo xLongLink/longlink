@@ -37,15 +37,17 @@ export default function OrganizationSolution() {
 
     const canMaintain = permissions.canMaintain(membership.role);
 
-    const deploymentNotice =
-        solutionAccess.status === 'creating'
-            ? { description: 'Please try again in a moment.', title: 'Solution is being deployed' }
-            : solutionAccess.status === 'failed'
-              ? {
-                    description: 'Review the failed operation in the Platform administration area.',
-                    title: 'Solution deployment failed'
-                }
-              : null;
+    let deploymentNotice;
+    if (solutionAccess.status === 'creating') {
+        deploymentNotice = { description: 'Please try again in a moment.', title: 'Solution is being deployed' };
+    } else if (solutionAccess.status === 'failed') {
+        deploymentNotice = {
+            description: 'Review the failed operation in the Platform administration area.',
+            title: 'Solution deployment failed'
+        };
+    } else {
+        deploymentNotice = null;
+    }
 
     // Show pod logs for accessible failed deployments and the notice otherwise.
     if (deploymentNotice) {

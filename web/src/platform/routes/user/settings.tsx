@@ -30,12 +30,14 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
     const location = useLocation();
 
     // Unknown fragments select Account without loading other settings.
-    const section =
-        location.hash === '#organizations'
-            ? 'organizations'
-            : location.hash === '#connections'
-              ? 'connections'
-              : 'account';
+    let section;
+    if (location.hash === '#organizations') {
+        section = 'organizations';
+    } else if (location.hash === '#connections') {
+        section = 'connections';
+    } else {
+        section = 'account';
+    }
 
     /** Saves the validated account name and refreshes the profile. */
     function saveAccount() {
@@ -45,6 +47,46 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
     }
 
     // Keep account editing independent of organization loading and failures.
+    let content;
+    if (section === 'organizations') {
+        content = (
+            <ApiBoundary>
+                <OrganizationManagement presentation="settings" />
+            </ApiBoundary>
+        );
+    } else if (section === 'connections') {
+        content = (
+            <ApiBoundary>
+                <ConfirmationProvider>
+                    <Connections />
+                </ConfirmationProvider>
+            </ApiBoundary>
+        );
+    } else {
+        content = (
+            <Stack gap={8}>
+                <Stack gap={4}>
+                    <div className="flex flex-col justify-end min-h-8">
+                        <Heading level={2} trim>
+                            Account
+                        </Heading>
+                    </div>
+                    <Separator />
+                    <Field label="Username" id="account-name" required>
+                        <Input
+                            value={name}
+                            aria-required
+                            readOnly={userUpdate.isPending}
+                            onChange={setName}
+                            onBlur={saveAccount}
+                        />
+                    </Field>
+                </Stack>
+                <AppearanceSettings />
+            </Stack>
+        );
+    }
+
     return (
         <Stack gap={8}>
             <Stack direction="horizontal" align="center" gap={3}>
@@ -76,38 +118,7 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
                     </>
                 }
             >
-                {section === 'organizations' ? (
-                    <ApiBoundary>
-                        <OrganizationManagement presentation="settings" />
-                    </ApiBoundary>
-                ) : section === 'connections' ? (
-                    <ApiBoundary>
-                        <ConfirmationProvider>
-                            <Connections />
-                        </ConfirmationProvider>
-                    </ApiBoundary>
-                ) : (
-                    <Stack gap={8}>
-                        <Stack gap={4}>
-                            <div className="flex flex-col justify-end min-h-8">
-                                <Heading level={2} trim>
-                                    Account
-                                </Heading>
-                            </div>
-                            <Separator />
-                            <Field label="Username" id="account-name" required>
-                                <Input
-                                    value={name}
-                                    aria-required
-                                    readOnly={userUpdate.isPending}
-                                    onChange={setName}
-                                    onBlur={saveAccount}
-                                />
-                            </Field>
-                        </Stack>
-                        <AppearanceSettings />
-                    </Stack>
-                )}
+                {content}
             </SettingsLayout>
         </Stack>
     );

@@ -23,6 +23,7 @@ export function Filters<Value = unknown, Option = unknown>({
     const fallback = useRef(internal);
     const navigation = useUrlSelection(id, (raw, previousId) => {
         if (previousId === undefined && raw === null) return;
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- URL parsing validates the tree and JSON values; Value is caller-defined.
         const restored = (parseFilterQuery(raw) as FilterQuery<Value> | null) ?? fallback.current;
         if (query === undefined) setInternal(restored);
         if (serializeFilterQuery(restored) !== serializeFilterQuery(query ?? internal)) {

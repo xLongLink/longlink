@@ -6,7 +6,6 @@ import { PageError } from '@/components/ui/utils';
 import { manifestSchema } from '@/views/manifest';
 import { resolveNavigationUrl } from '@/views/url';
 import Platform from '@/components/layouts/platform';
-import type { IconName } from 'lucide-react/dynamic';
 import type { DevelopmentUser } from '@/views/manifest';
 import { Icon, Button, Spinner } from '@xlonglink/core';
 import { viewSourceOptions } from '@/views/host/queries';
@@ -14,8 +13,13 @@ import { SolutionView } from '@/views/host/solution-view';
 import { matchRoutes, Navigate, useParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
+import { dynamicIconImports, type IconName } from 'lucide-react/dynamic';
 
 const EMPTY_VIEWS = [] as const;
+
+function isIconName(name: string): name is IconName {
+    return Object.hasOwn(dynamicIconImports, name);
+}
 
 /** Formats a View filename, including dynamic parameter files, as its display title. */
 function viewLabel(path: string): string {
@@ -78,9 +82,14 @@ export function SolutionPage({
             href: resolveNavigationUrl(navigationBaseUrl, tab.route),
             label: tab.label ?? viewLabel(views.find((view) => view.route === tab.route)?.path ?? tab.route),
             // SAFETY: The icon loader checks manifest names against Lucide's catalog and falls back for unknown names.
-            icon: tab.icon ? <Icon icon={tab.icon as IconName} size="sm" /> : <FileText aria-hidden="true" size={16} />,
+            icon:
+                tab.icon && isIconName(tab.icon) ? (
+                    <Icon icon={tab.icon} size="sm" />
+                ) : (
+                    <FileText aria-hidden="true" size={16} />
+                ),
             prefetch: () => {
-                const view = views.find((view) => view.route === tab.route);
+                const view = views.find((candidate) => candidate.route === tab.route);
                 if (!view) return;
                 void client.prefetchQuery(viewSourceOptions(viewsUrl, requestBaseUrl, view.path));
             }

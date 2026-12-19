@@ -24,7 +24,7 @@ it.each([
     const assetPort = {
         postMessage: vi.fn<(message: { id: number; path: string }) => void>(),
         close: vi.fn(),
-        onmessage: null as MessagePort['onmessage']
+        onmessage: null as ((event: MessageEvent) => void) | null
     };
     const operationPort = { postMessage: vi.fn(), close: vi.fn() };
     const sandbox = {
@@ -61,8 +61,7 @@ it.each([
     const command = assetPort.postMessage.mock.calls[0]?.[0];
     if (!command) throw new Error('Missing entry module request');
     const { id } = command;
-    assetPort.onmessage?.call(
-        assetPort as unknown as MessagePort,
+    assetPort.onmessage?.(
         new MessageEvent('message', {
             data: failed ? { id, error: 'Unavailable' } : { id, source: 'export const ready = true;' }
         })
@@ -73,7 +72,9 @@ it.each([
     } else {
         await importShim.mock.results[0]?.value;
     }
-    await new Promise<void>((resolve) => setImmediate(resolve));
+    await new Promise<void>((resolve) => {
+        setImmediate(resolve);
+    });
 
     if (earlyClose) {
         // Assert

@@ -1,19 +1,18 @@
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
-import type { Window } from 'happy-dom';
 import { BookOpen } from 'lucide-react';
-import { withMounted } from '../../render';
 import Legal from '@/platform/layouts/legal';
 import { it, expect, afterEach } from 'vitest';
 import Terms from '@/platform/routes/legal/terms';
 import userEvent from '@testing-library/user-event';
 import Privacy from '@/platform/routes/legal/privacy';
+import { hasViewport, withMounted } from '../../render';
 import Publication from '@/platform/layouts/publication';
 import { Route, Routes, useLocation } from 'react-router';
 import { PublicationNavigation } from '@/platform/layouts/publication-navigation';
 
-// SAFETY: happy-dom supplies its viewport controller on the test window.
-const viewport = (window as typeof window & Pick<Window, 'happyDOM'>).happyDOM;
+if (!hasViewport(window)) throw new Error('Expected happy-dom');
+const viewport = window.happyDOM;
 
 const initialViewport = { width: window.innerWidth, height: window.innerHeight };
 

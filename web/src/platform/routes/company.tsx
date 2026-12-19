@@ -153,70 +153,77 @@ export default function Company() {
                                                 className="w-full table-fixed border-y border-border text-left text-sm"
                                             >
                                                 <tbody className="divide-y divide-border">
-                                                    {locations.map((location) => (
-                                                        <tr
-                                                            key={`${location.kind}-${location.address}-${location.email}-${location.phone}`}
-                                                            className="hover:bg-muted/50"
-                                                        >
-                                                            <td className="px-2 py-2">
-                                                                <div className="flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]">
-                                                                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                                                                        <MapPin size={16} aria-hidden />
-                                                                    </span>
-                                                                    <div className="flex min-w-0 flex-col items-start gap-1">
-                                                                        <h2 className="text-xs text-muted-foreground">
-                                                                            {location.kind === 'operating'
-                                                                                ? 'Operating site'
-                                                                                : location.kind === 'administrative'
-                                                                                  ? 'Administrative office'
-                                                                                  : 'Location'}
-                                                                        </h2>
-                                                                        {location.address && (
+                                                    {locations.map((location) => {
+                                                        let siteLabel;
+                                                        if (location.kind === 'operating') {
+                                                            siteLabel = 'Operating site';
+                                                        } else if (location.kind === 'administrative') {
+                                                            siteLabel = 'Administrative office';
+                                                        } else {
+                                                            siteLabel = 'Location';
+                                                        }
+
+                                                        return (
+                                                            <tr
+                                                                key={`${location.kind}-${location.address}-${location.email}-${location.phone}`}
+                                                                className="hover:bg-muted/50"
+                                                            >
+                                                                <td className="px-2 py-2">
+                                                                    <div className="flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]">
+                                                                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                                                                            <MapPin size={16} aria-hidden />
+                                                                        </span>
+                                                                        <div className="flex min-w-0 flex-col items-start gap-1">
+                                                                            <h2 className="text-xs text-muted-foreground">
+                                                                                {siteLabel}
+                                                                            </h2>
+                                                                            {location.address && (
+                                                                                <a
+                                                                                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.address)}`}
+                                                                                    target="_blank"
+                                                                                    rel="noopener noreferrer"
+                                                                                    className="whitespace-pre-line hover:underline underline-offset-4"
+                                                                                >
+                                                                                    {location.address}
+                                                                                </a>
+                                                                            )}
+                                                                            {location.email && (
+                                                                                <a
+                                                                                    href={`mailto:${encodeURIComponent(location.email)}`}
+                                                                                    className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
+                                                                                >
+                                                                                    {location.email}
+                                                                                </a>
+                                                                            )}
+                                                                            {location.phone && (
+                                                                                <a
+                                                                                    href={`tel:${encodeURIComponent(location.phone)}`}
+                                                                                    className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
+                                                                                >
+                                                                                    {location.phone}
+                                                                                </a>
+                                                                            )}
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                                <td className="w-20 px-2 py-2 align-middle">
+                                                                    <div className="flex flex-col items-end gap-2 text-xs text-muted-foreground">
+                                                                        {location.source_url && (
                                                                             <a
-                                                                                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.address)}`}
+                                                                                href={location.source_url}
                                                                                 target="_blank"
                                                                                 rel="noopener noreferrer"
-                                                                                className="whitespace-pre-line hover:underline underline-offset-4"
+                                                                                className="inline-flex items-center gap-0.5 hover:text-foreground hover:underline underline-offset-4"
                                                                             >
-                                                                                {location.address}
-                                                                            </a>
-                                                                        )}
-                                                                        {location.email && (
-                                                                            <a
-                                                                                href={`mailto:${encodeURIComponent(location.email)}`}
-                                                                                className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
-                                                                            >
-                                                                                {location.email}
-                                                                            </a>
-                                                                        )}
-                                                                        {location.phone && (
-                                                                            <a
-                                                                                href={`tel:${encodeURIComponent(location.phone)}`}
-                                                                                className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
-                                                                            >
-                                                                                {location.phone}
+                                                                                Source
+                                                                                <ArrowUpRight size={12} aria-hidden />
                                                                             </a>
                                                                         )}
                                                                     </div>
-                                                                </div>
-                                                            </td>
-                                                            <td className="w-20 px-2 py-2 align-middle">
-                                                                <div className="flex flex-col items-end gap-2 text-xs text-muted-foreground">
-                                                                    {location.source_url && (
-                                                                        <a
-                                                                            href={location.source_url}
-                                                                            target="_blank"
-                                                                            rel="noopener noreferrer"
-                                                                            className="inline-flex items-center gap-0.5 hover:text-foreground hover:underline underline-offset-4"
-                                                                        >
-                                                                            Source
-                                                                            <ArrowUpRight size={12} aria-hidden />
-                                                                        </a>
-                                                                    )}
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                    ))}
+                                                                </td>
+                                                            </tr>
+                                                        );
+                                                    })}
                                                 </tbody>
                                             </table>
                                         </div>

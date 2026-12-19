@@ -54,7 +54,9 @@ it('keeps the app tile loading shape through account, membership, tags, and apps
     const pending = new Map<string, (response: Response) => void>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation((input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
-        return new Promise<Response>((resolve) => pending.set(new URL(request.url).pathname, resolve));
+        return new Promise<Response>((resolve) => {
+            pending.set(new URL(request.url).pathname, resolve);
+        });
     });
 
     async function respond(path: string, data: unknown) {
