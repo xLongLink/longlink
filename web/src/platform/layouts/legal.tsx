@@ -1,28 +1,24 @@
-import Publication from './publication';
-import { useLocation } from 'react-router';
-import { PublicationNavigation } from './publication-navigation';
-import { legalPages, brandingPages } from '@/platform/publications';
+import { Reader } from './reader';
+import { Page } from '@/components/ui/page';
+import { Outlet, useLocation } from 'react-router';
+import { legalPages } from '@/platform/publications';
 
-const sections = [
-    { title: 'Legal', pages: legalPages },
-    { title: 'Branding', pages: brandingPages, trailingSlash: false }
-];
-
-/** Renders legal and branding pages with the public article layout. */
 export default function Legal() {
     const { pathname } = useLocation();
-    const pagePath = pathname.replace(/\/+$/, '') || '/';
+    const path = pathname.replace(/\/+$/, '').toLowerCase();
+    const page = legalPages.find(({ url }) => url === path);
+    if (!page) return null;
 
     return (
-        <Publication
-            className="[&_.publication-sidebar]:h-fit! [&_.publication-sidebar]:max-h-dvh"
-            sideNav={
-                <PublicationNavigation
-                    label="Legal and branding navigation"
-                    sections={sections}
-                    currentPath={pagePath}
-                />
-            }
-        />
+        <Page title={`${page.title} | LongLink`} description={page.description}>
+            <Reader
+                navigation={legalPages}
+                currentPath={page.url}
+                updated={page.updated}
+                edit={`https://github.com/xLongLink/longlink/edit/main/web/src/platform/routes/legal${page.url}.tsx`}
+            >
+                <Outlet />
+            </Reader>
+        </Page>
     );
 }

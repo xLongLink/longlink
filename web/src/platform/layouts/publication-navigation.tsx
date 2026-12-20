@@ -44,20 +44,15 @@ export function PublicationNavigation({
     currentPath
 }: {
     label: string;
-    sections: readonly { title: string; pages: readonly PublicationPage[]; trailingSlash?: boolean }[];
+    sections: readonly { title: string; pages: readonly PublicationPage[] }[];
     currentPath: string;
 }) {
     return (
         <nav aria-label={label} className="box-border w-full px-6 py-8 lg:w-[260px]" onKeyDown={moveNavigationFocus}>
-            {sections.map(({ title, pages, trailingSlash = true }) => (
+            {sections.map(({ title, pages }) => (
                 <PublicationNavigationSection key={title} title={title}>
                     {pages.map((page) => (
-                        <PublicationNavigationItem
-                            key={page.path}
-                            page={page}
-                            currentPath={currentPath}
-                            trailingSlash={trailingSlash}
-                        />
+                        <PublicationNavigationItem key={page.path} page={page} currentPath={currentPath} />
                     ))}
                 </PublicationNavigationSection>
             ))}
@@ -85,25 +80,12 @@ function PublicationNavigationSection({ title, children }: { title: string; chil
 }
 
 /** Links to an article or fragment within a publication section. */
-function PublicationNavigationItem({
-    page,
-    currentPath,
-    trailingSlash
-}: {
-    page: PublicationPage;
-    currentPath: string;
-    trailingSlash: boolean;
-}) {
+function PublicationNavigationItem({ page, currentPath }: { page: PublicationPage; currentPath: string }) {
     if (page.children && page.children.length > 0) {
         return (
             <PublicationNavigationSection title={page.label}>
                 {page.children.map((child) => (
-                    <PublicationNavigationItem
-                        key={child.path}
-                        page={child}
-                        currentPath={currentPath}
-                        trailingSlash={trailingSlash}
-                    />
+                    <PublicationNavigationItem key={child.path} page={child} currentPath={currentPath} />
                 ))}
             </PublicationNavigationSection>
         );
@@ -112,7 +94,7 @@ function PublicationNavigationItem({
     const selected = currentPath === page.path;
 
     const [pathname, fragment] = page.path.split('#');
-    const to = `${pathname}${trailingSlash ? '/' : ''}${fragment ? `#${fragment}` : ''}`;
+    const to = `${pathname}/${fragment ? `#${fragment}` : ''}`;
 
     const current = fragment ? 'location' : 'page';
 

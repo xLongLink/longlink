@@ -2,7 +2,7 @@ import type { ComponentType } from 'react';
 import { loader } from './routes/companies';
 import PlatformRoot, { HydrateFallback } from './root';
 import { ScrollRestoration, type RouteObject } from 'react-router';
-import { brandingPages, documentationPages, legalPages, componentDocumentation } from './publications';
+import { documentationPages, legalPages, componentDocumentation } from './publications';
 
 function page(load: () => Promise<{ default: ComponentType }>) {
     return async () => {
@@ -48,6 +48,12 @@ export default [
                 id: 'retired-solutions'
             },
             {
+                path: 'branding/*',
+                handle: 'not-found',
+                lazy: page(() => import('../components/layouts/not-found')),
+                id: 'retired-branding'
+            },
+            {
                 id: 'public-solution',
                 path: ':organization/:solution/*',
                 lazy: page(() => import('./routes/public-solution'))
@@ -79,10 +85,7 @@ export default [
             },
             {
                 lazy: page(() => import('./layouts/legal')),
-                children: [...legalPages, ...brandingPages].map(({ path, load }) => ({
-                    path: path.slice(1),
-                    lazy: page(load)
-                }))
+                children: legalPages.map(({ url, load }) => ({ path: url.slice(1), lazy: page(load) }))
             },
             {
                 lazy: page(() => import('./layouts/account')),

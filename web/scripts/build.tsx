@@ -88,8 +88,8 @@ if (sdk) {
 } else {
     Bun.plugin(mdx);
     const { default: routes } = await import('../src/platform/routes');
-    const { legalPaths, brandingPaths, documentationPaths } = await import('../src/platform/publications');
-    const pages = ['/', '/login', '/pricing', '/solutions', ...legalPaths, ...brandingPaths, ...documentationPaths];
+    const { legalPaths, documentationPaths } = await import('../src/platform/publications');
+    const pages = ['/', '/login', '/pricing', '/solutions', ...legalPaths, ...documentationPaths];
     const handler = createStaticHandler(routes);
     for (const page of [...pages, '/404']) {
         const pathname = pagePath(page);
