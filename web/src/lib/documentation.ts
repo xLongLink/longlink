@@ -10,7 +10,11 @@ const indexIds: Partial<Record<string, string>> = {
     '/docs/sdk': 'solution-sdk',
     '/docs/api': 'platform'
 };
-const files = import.meta.glob<Markdown>('../platform/routes/docs/**/*.mdx', { eager: true });
+const files = {
+    ...import.meta.glob<Markdown>('../platform/routes/docs/*.mdx', { eager: true }),
+    ...import.meta.glob<Markdown>('../platform/routes/docs/api/**/*.mdx', { eager: true }),
+    ...import.meta.glob<Markdown>('../platform/routes/docs/sdk/*.mdx', { eager: true })
+};
 export type Guide = Markdown & { source: string; id: string | undefined };
 export const guides: Partial<Record<string, Guide>> = Object.fromEntries(
     Object.entries(files).map(([file, guide]) => {

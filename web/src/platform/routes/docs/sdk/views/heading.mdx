@@ -1,0 +1,38 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Stack, Heading } from '@xlonglink/core/ui';
+
+export function HeadingExample() {
+    return (
+        <Stack gap={2} align="center">
+            <Heading level={1}>Heading 1</Heading>
+            <Heading level={2}>Heading 2</Heading>
+            <Heading level={3}>Heading 3</Heading>
+            <Heading level={4}>Heading 4</Heading>
+            <Heading level={5}>Heading 5</Heading>
+            <Heading level={6}>Heading 6</Heading>
+        </Stack>
+    );
+}
+
+<ViewLayout name="Heading">
+
+<ExampleWindow title="Heading" preview={<HeadingExample />}>
+
+```jsx
+function Example() {
+    return (
+        <Stack gap={2} align="center">
+            <Heading level={1}>Heading 1</Heading>
+            <Heading level={2}>Heading 2</Heading>
+            <Heading level={3}>Heading 3</Heading>
+            <Heading level={4}>Heading 4</Heading>
+            <Heading level={5}>Heading 5</Heading>
+            <Heading level={6}>Heading 6</Heading>
+        </Stack>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

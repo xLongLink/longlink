@@ -1,11 +1,11 @@
 import * as host from '@/views/host';
 import { useParams } from 'react-router';
+import { Button } from '@xlonglink/core/ui';
 import { JsxView } from '@/views/host/jsx-view';
 import { loadKernel } from '@/views/host/assets';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useEffectEvent } from 'react';
 import type { ViewRuntime } from '@/views/manifest';
-import { Button, Spinner } from '@xlonglink/core/ui';
 import { viewSourceOptions } from '@/views/host/queries';
 import { PageError, PageLoading } from '@/components/ui/utils';
 
@@ -95,11 +95,5 @@ export function SolutionView({
             />
         );
 
-    if (source !== undefined) return <PageLoading label="Preparing View" />;
-
-    return (
-        <div className="flex min-h-(--page-content-height) w-full min-w-0 items-center justify-center">
-            <Spinner />
-        </div>
-    );
+    return <PageLoading label={source === undefined ? undefined : 'Preparing View'} />;
 }

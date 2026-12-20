@@ -1,27 +1,25 @@
 import type { ReactNode } from 'react';
 import Platform from '@/components/layouts/platform';
-import { Skeleton, SidebarMenuButton } from '@xlonglink/core/ui';
 import { PageContainer } from '@/components/layouts/page-container';
+import { Box, Stack, Skeleton, SidebarMenuButton } from '@xlonglink/core/ui';
 
 export function ViewLoading({ label = 'Loading page' }: { label?: string }) {
     return (
-        <div role="status" aria-label={label} className="flex min-w-0 flex-col gap-8 p-4">
-            <div aria-hidden="true" className="flex flex-col gap-6">
-                <span className="block h-8 w-40">
-                    <Skeleton shape="block" />
-                </span>
-                <span className="block h-9 w-full max-w-sm">
-                    <Skeleton shape="block" />
-                </span>
-                <div className="flex flex-col gap-4">
-                    {['first', 'second', 'third'].map((row) => (
-                        <span key={row} className="block h-10 w-full">
-                            <Skeleton shape="block" />
-                        </span>
-                    ))}
-                </div>
-            </div>
-        </div>
+        <Stack role="status" aria-label={label} padding={4} gap={6}>
+            <Box height="2rem" width="10rem" maxWidth="100%">
+                <Skeleton shape="block" />
+            </Box>
+            <Box height="2.25rem" maxWidth="24rem">
+                <Skeleton shape="block" />
+            </Box>
+            <Stack gap={4}>
+                {['first', 'second', 'third'].map((row) => (
+                    <Box key={row} height="2.5rem">
+                        <Skeleton shape="block" />
+                    </Box>
+                ))}
+            </Stack>
+        </Stack>
     );
 }
 

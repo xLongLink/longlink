@@ -9,3 +9,8 @@ declare module '*?inline' {
     export default url;
 }
 declare module '*.css';
+
+declare module '*.mdx' {
+    const Page: import('react').ComponentType<{ components?: Record<string, import('react').ElementType> }>;
+    export default Page;
+}

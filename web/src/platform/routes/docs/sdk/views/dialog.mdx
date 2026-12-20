@@ -1,0 +1,70 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { useState } from 'react';
+import { Field, Input, Stack, Button, Dialog } from '@xlonglink/core/ui';
+
+export function DialogExample({ size }) {
+    const [open, setOpen] = useState(false);
+
+    return (
+        <Dialog
+            open={open}
+            onOpenChange={setOpen}
+            title="Order details"
+            description="Review this order before continuing."
+            size={size}
+            trigger={<Button variant="outline">{size === 'full' ? 'Open fullscreen' : 'Open dialog'}</Button>}
+            footer={
+                <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                    Done
+                </Button>
+            }
+        >
+            <Field name="reference" label="Reference">
+                <Input defaultValue="PO-871" />
+            </Field>
+        </Dialog>
+    );
+
+}
+
+export function Preview() {
+    return (
+        <Stack direction="horizontal" wrap="wrap" gap={2}>
+            <DialogExample size="md" />
+            <DialogExample size="full" />
+        </Stack>
+    );
+}
+
+<ViewLayout name="Dialog">
+
+<ExampleWindow title="Dialog" preview={<Preview />}>
+
+```jsx
+function Example() {
+    const [open, setOpen] = useState(false);
+
+    return (
+        <Dialog
+            open={open}
+            onOpenChange={setOpen}
+            title="Order details"
+            description="Review this order before continuing."
+            trigger={<Button variant="outline">Open dialog</Button>}
+            footer={
+                <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                    Done
+                </Button>
+            }
+        >
+            <Field name="reference" label="Reference">
+                <Input defaultValue="PO-871" />
+            </Field>
+        </Dialog>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

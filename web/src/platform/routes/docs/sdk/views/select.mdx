@@ -1,0 +1,41 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Field, Select } from '@xlonglink/core/ui';
+import FormPreview from './form-preview';
+
+export function SelectExample() {
+    return (
+        <Field name="status" label="Status" description="Choose the current order status.">
+            <Select
+                defaultValue="open"
+                options={[
+                    { value: 'open', label: 'Open' },
+                    { value: 'closed', label: 'Closed' }
+                ]}
+            />
+        </Field>
+    );
+}
+
+<ViewLayout name="Select">
+
+<ExampleWindow title="Select" preview={<FormPreview><SelectExample /></FormPreview>}>
+
+```jsx
+function Example() {
+    return (
+        <Field name="status" label="Status" description="Choose the current order status.">
+            <Select
+                defaultValue="open"
+                options={[
+                    { value: 'open', label: 'Open' },
+                    { value: 'closed', label: 'Closed' }
+                ]}
+            />
+        </Field>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

@@ -1,0 +1,41 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Field, RadioGroup } from '@xlonglink/core/ui';
+import FormPreview from './form-preview';
+
+export function RadioGroupExample() {
+    return (
+        <Field name="plan" label="Plan" description="Choose a plan for this workspace.">
+            <RadioGroup
+                defaultValue="team"
+                options={[
+                    { value: 'solo', label: 'Solo' },
+                    { value: 'team', label: 'Team' }
+                ]}
+            />
+        </Field>
+    );
+}
+
+<ViewLayout name="RadioGroup">
+
+<ExampleWindow title="RadioGroup" preview={<FormPreview><RadioGroupExample /></FormPreview>}>
+
+```jsx
+function Example() {
+    return (
+        <Field name="plan" label="Plan" description="Choose a plan for this workspace.">
+            <RadioGroup
+                defaultValue="team"
+                options={[
+                    { value: 'solo', label: 'Solo' },
+                    { value: 'team', label: 'Team' }
+                ]}
+            />
+        </Field>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

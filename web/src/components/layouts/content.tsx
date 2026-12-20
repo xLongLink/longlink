@@ -31,7 +31,11 @@ export default function Content({
                     flushStart && 'pl-0'
                 )}
             >
-                <div className="sticky top-2 z-20 shrink-0 rounded-t-xl bg-card">{toolbar}</div>
+                {toolbar && (
+                    <div className="sticky top-2 z-20 flex h-(--platform-toolbar-height) shrink-0 flex-col justify-center rounded-t-xl bg-card text-muted-foreground">
+                        {toolbar}
+                    </div>
+                )}
                 {children}
             </div>
             <div

@@ -1,0 +1,38 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Stack, FileType } from '@xlonglink/core/ui';
+
+export function FileTypeExample() {
+    return (
+        <Stack direction="horizontal" wrap="wrap" align="center" justify="center" gap={4}>
+            <FileType type="pdf" />
+            <FileType type="docx" variant="solid" />
+            <FileType type="xlsx" variant="light" />
+            <FileType type="zip" variant="mono" />
+            <FileType type="image" />
+            <FileType type="folder" />
+        </Stack>
+    );
+}
+
+<ViewLayout name="FileType">
+
+<ExampleWindow title="File types" preview={<FileTypeExample />}>
+
+```jsx
+function Example() {
+    return (
+        <Stack direction="horizontal" wrap="wrap" align="center" justify="center" gap={4}>
+            <FileType type="pdf" />
+            <FileType type="docx" variant="solid" />
+            <FileType type="xlsx" variant="light" />
+            <FileType type="zip" variant="mono" />
+            <FileType type="image" />
+            <FileType type="folder" />
+        </Stack>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

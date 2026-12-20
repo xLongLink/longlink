@@ -1,0 +1,33 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { useState } from 'react';
+import { Field, Switch } from '@xlonglink/core/ui';
+import FormPreview from './form-preview';
+
+export function SwitchExample() {
+    const [checked, setChecked] = useState(true);
+    return (
+        <Field name="notifications" label="Email notifications" description="Receive an email when an order changes.">
+            <Switch value={checked} onChange={setChecked} />
+        </Field>
+    );
+}
+
+<ViewLayout name="Switch">
+
+<ExampleWindow title="Switch" preview={<FormPreview><SwitchExample /></FormPreview>}>
+
+```jsx
+function Example() {
+    const [checked, setChecked] = useState(true);
+
+    return (
+        <Field name="notifications" label="Email notifications" description="Receive an email when an order changes.">
+            <Switch value={checked} onChange={setChecked} />
+        </Field>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

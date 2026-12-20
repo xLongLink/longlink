@@ -6,6 +6,9 @@ import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { Link as RouterLink, useLocation } from 'react-router';
 import { useId, useRef, type ReactElement, type ReactNode } from 'react';
 import {
+    Box,
+    Item,
+    Stack,
     Separator,
     TooltipProvider,
     Sidebar,
@@ -177,19 +180,21 @@ function PlatformLayout({
                 <Content
                     flushStart={isCollapsed}
                     toolbar={
-                        <section className="flex h-(--platform-toolbar-height) items-center gap-2 px-4 text-muted-foreground">
+                        <Stack as="section" direction="horizontal" align="center" gap={2} paddingInline={4}>
                             <SidebarTrigger
                                 type="button"
                                 aria-controls={navId}
                                 aria-expanded={expanded}
                                 aria-label={expanded ? 'Collapse sidebar' : 'Expand sidebar'}
                             />
-                            <div className="flex h-5">
+                            <Box height="1.25rem" align="stretch">
                                 <Separator orientation="vertical" />
-                            </div>
-                            {breadcrumb ?? <Breadcrumbs items={[{ label: selectedTab?.label }]} />}
-                            {toolbarAction && <div className="ms-auto shrink-0">{toolbarAction}</div>}
-                        </section>
+                            </Box>
+                            <Item size="fill">
+                                {breadcrumb ?? <Breadcrumbs items={[{ label: selectedTab?.label }]} />}
+                            </Item>
+                            {toolbarAction && <Item size="static">{toolbarAction}</Item>}
+                        </Stack>
                     }
                 >
                     {children}

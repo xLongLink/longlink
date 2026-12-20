@@ -2,8 +2,8 @@ import { api } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
 import { useConfirm } from '@xlonglink/core/hooks';
 import { isPublicSolutionQuery } from '@/lib/react-query';
+import { Field, Stack, Switch, Item } from '@xlonglink/core/ui';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Field, Stack, Switch, StackItem } from '@xlonglink/core/ui';
 
 /** Publishes or revokes anonymous read access without optimistic permission changes. */
 export function SolutionVisibility({
@@ -28,7 +28,7 @@ export function SolutionVisibility({
 
     return (
         <Stack direction="horizontal" gap={2} align="center" justify="end">
-            <StackItem size="static">
+            <Item size="static">
                 <Field id={`visibility-${solution.id}`}>
                     <Switch
                         size="sm"
@@ -53,7 +53,7 @@ export function SolutionVisibility({
                         }}
                     />
                 </Field>
-            </StackItem>
+            </Item>
             <label htmlFor={`visibility-${solution.id}`}>{solution.public ? 'Public' : 'Private'}</label>
         </Stack>
     );

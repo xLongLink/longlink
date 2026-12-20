@@ -1,11 +1,13 @@
 import { useOutletContext } from 'react-router';
+import { CodeBlock } from '@xlonglink/core/docs';
 import { ConfirmationProvider } from '@xlonglink/core/ui';
 import { lazy, Suspense, type ComponentType } from 'react';
 import { componentDocumentation } from '@/platform/publications';
 
-const modules = import.meta.glob<{ default: ComponentType }>('./views/*.tsx');
+const elements = { pre: CodeBlock };
+const modules = import.meta.glob<{ default: ComponentType<{ components: typeof elements }> }>('./views/*.mdx');
 const examples = Object.fromEntries(
-    componentDocumentation.map(({ slug }) => [slug, lazy(modules[`./views/${slug}.tsx`])])
+    componentDocumentation.map(({ slug }) => [slug, lazy(modules[`./views/${slug}.mdx`])])
 );
 
 export default function ViewCategory() {
@@ -23,7 +25,7 @@ export default function ViewCategory() {
                 <ConfirmationProvider>
                     {components.map(({ slug }) => {
                         const Example = examples[slug];
-                        return <Example key={slug} />;
+                        return <Example key={slug} components={elements} />;
                     })}
                 </ConfirmationProvider>
             </Suspense>
