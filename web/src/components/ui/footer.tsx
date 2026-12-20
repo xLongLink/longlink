@@ -64,7 +64,7 @@ export function Footer({ maxWidth = 1000 }: { maxWidth?: number | string }) {
 
                 <div className="flex flex-wrap items-center justify-between gap-3 max-sm:flex-col max-sm:justify-center">
                     <p className="m-0 text-sm leading-(--text-sm--line-height) font-normal text-muted-foreground max-sm:order-1">
-                        LongLink LLC - 2026 - {import.meta.env.VERSION ?? 'v0.0.0'}
+                        LongLink LLC - 2026 - {import.meta.env?.VERSION ?? 'v0.0.0'}
                     </p>
                     <nav
                         className="flex flex-wrap items-center justify-center gap-4 text-sm leading-(--text-sm--line-height) font-medium"
