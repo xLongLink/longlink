@@ -2,9 +2,9 @@ import { Link } from '@/components/ui/link';
 import { Page } from '@/components/ui/page';
 import { useLocation, useNavigate } from 'react-router';
 import { PathBreadcrumb } from '@/components/ui/breadcrumbs';
+import { Timestamp, Button, Separator } from '@xlonglink/core/ui';
 import { useEffect, useEffectEvent, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
-import { Timestamp, Button, Scrollspy, Separator } from '@xlonglink/core/ui';
 
 /** Labels for public article route segments shared with visible breadcrumbs. */
 const articleRouteLabels = {
@@ -68,8 +68,6 @@ export function ArticleBody({
     className: string;
     paths?: readonly string[];
 }) {
-    const { hash, pathname } = useLocation();
-
     return (
         <Page description={article.description} title={article.title}>
             <div className="p-6">
@@ -89,26 +87,19 @@ export function ArticleBody({
                                 On this page
                             </h2>
                             <nav aria-label="On this page">
-                                <Scrollspy key={pathname} initialHash={hash} history="push">
-                                    <ul className="m-0 flex list-none flex-col gap-0.5 border-s-2 border-border p-0">
-                                        {article.toc.map((item, index) => (
-                                            <li
-                                                key={item.id}
-                                                className="m-0 p-0 has-[[aria-current=location]]:shadow-[-2px_0_var(--foreground)]"
+                                <ul className="m-0 flex list-none flex-col gap-0.5 border-s-2 border-border p-0">
+                                    {article.toc.map((item) => (
+                                        <li key={item.id} className="m-0 p-0">
+                                            <a
+                                                className="block truncate rounded-lg py-1 ps-3 pe-2 text-sm leading-(--text-sm--line-height) font-normal text-muted-foreground no-underline data-[level=3]:ps-7 data-[level=4]:ps-11 data-[level=5]:ps-12 data-[level=6]:ps-12 hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring focus-visible:outline-offset-2"
+                                                href={`#${encodeURIComponent(item.id)}`}
+                                                data-level={item.level}
                                             >
-                                                <a
-                                                    className="relative block truncate rounded-lg py-1 ps-3 pe-2 text-sm leading-(--text-sm--line-height) font-normal text-muted-foreground no-underline data-[level=3]:ps-7 data-[level=4]:ps-11 data-[level=5]:ps-12 data-[level=6]:ps-12 aria-[current=location]:font-semibold aria-[current=location]:text-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring focus-visible:outline-offset-2"
-                                                    href={`#${encodeURIComponent(item.id)}`}
-                                                    data-level={item.level}
-                                                    data-scrollspy-anchor={item.id}
-                                                    aria-current={index === 0 ? 'location' : undefined}
-                                                >
-                                                    {item.label}
-                                                </a>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </Scrollspy>
+                                                {item.label}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
                             </nav>
                         </aside>
                     ) : null}
