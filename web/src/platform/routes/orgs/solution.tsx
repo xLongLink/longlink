@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { cn } from '@/lib/classes';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
@@ -9,7 +8,7 @@ import * as permissions from '@/platform/permissions';
 import { SolutionPage } from '@/views/host/solution-page';
 import { useParams, useOutletContext } from 'react-router';
 import NotFoundLayout from '@/components/layouts/not-found';
-import { Text, Stack, Empty, Heading } from '@xlonglink/core/ui';
+import { Box, Text, Stack, Empty, Heading } from '@xlonglink/core/ui';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
@@ -60,13 +59,13 @@ export default function OrganizationSolution() {
         return (
             <Platform action={action} breadcrumb={breadcrumb}>
                 <title>{`${solutionAccess.name} | LongLink`}</title>
-                <div
-                    className={cn(
-                        'flex justify-center p-6 min-h-[calc(100vh-14rem)] w-full',
-                        solutionAccess.status !== 'failed' && 'items-center'
-                    )}
+                <Box
+                    justify="center"
+                    align={solutionAccess.status === 'failed' ? 'start' : 'center'}
+                    padding={6}
+                    minHeight="calc(100vh - 14rem)"
                 >
-                    <div className="flex flex-col gap-6 w-full max-w-[1200px]">
+                    <Box width="100%" maxWidth={1200}>
                         {solutionAccess.status === 'failed' && canMaintain ? (
                             <ApiBoundary
                                 fallback={<Text tone="muted">Loading pod logs…</Text>}
@@ -77,8 +76,8 @@ export default function OrganizationSolution() {
                         ) : (
                             notice
                         )}
-                    </div>
-                </div>
+                    </Box>
+                </Box>
             </Platform>
         );
     }
@@ -103,9 +102,9 @@ function DeploymentLogs({ solutionId }: { solutionId: string }) {
         <Stack gap={2}>
             <Heading level={1}>Solution deployment has failed</Heading>
             {logs.length > 0 ? (
-                <div className="max-h-[60vh] overflow-auto" role="region" aria-label="Deployment logs" tabIndex={0}>
+                <Box maxHeight="60vh" overflow="auto" role="region" aria-label="Deployment logs" tabIndex={0}>
                     <Snippet code={logs.join('\n')} showLineNumbers />
-                </div>
+                </Box>
             ) : (
                 <Text tone="muted">No pod logs are available for this deployment.</Text>
             )}

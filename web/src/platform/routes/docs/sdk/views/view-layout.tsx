@@ -1,5 +1,4 @@
 import { Tabs } from '@/views';
-import examples from './examples';
 import { useState, type ReactNode } from 'react';
 import { Snippet } from '@/components/ui/snippet';
 import { componentDocumentation } from '@/platform/publications';
@@ -18,15 +17,12 @@ import {
 
 type ViewProperty = { name: string; type: string; default?: unknown };
 
-type ViewExample = { title: string; preview: ReactNode };
-
-type ViewLayoutProps = { properties?: ViewProperty[]; relatedComponents?: readonly string[]; children?: ReactNode } & (
-    { name: keyof typeof examples; example: ViewExample } | { name: string; example?: never }
-);
-
-export function ViewCode({ code, language = 'jsx' }: { code: string; language?: 'jsx' | 'bash' }) {
-    return <Snippet code={code} language={language} wrap={language === 'bash'} />;
-}
+type ViewLayoutProps = {
+    name: string;
+    properties?: ViewProperty[];
+    relatedComponents?: readonly string[];
+    children: ReactNode;
+};
 
 /** Collapses MapLibre's attribution once, after the preview's compact control becomes available. */
 function collapseMapAttribution(preview: HTMLDivElement | null) {
@@ -51,7 +47,17 @@ function collapseMapAttribution(preview: HTMLDivElement | null) {
 }
 
 /** Keeps an example's showcase mounted while switching between preview and code. */
-function ExampleWindow({ example, code, isMap }: { example: ViewExample; code: string; isMap: boolean }) {
+export function ExampleWindow({
+    title,
+    preview,
+    isMap = false,
+    children
+}: {
+    title: string;
+    preview: ReactNode;
+    isMap?: boolean;
+    children: ReactNode;
+}) {
     const [showCode, setShowCode] = useState(false);
     const [visible, setVisible] = useState(!isMap);
 
@@ -86,12 +92,12 @@ function ExampleWindow({ example, code, isMap }: { example: ViewExample; code: s
                     className="flex min-h-0 min-w-0 flex-1 flex-col overflow-auto p-2"
                 >
                     <div
-                        aria-label={`${example.title} preview`}
+                        aria-label={`${title} preview`}
                         className={showCode ? 'hidden' : 'my-auto flex shrink-0 flex-col items-center'}
                     >
-                        {visible && example.preview}
+                        {visible && preview}
                     </div>
-                    {showCode && <Snippet code={code} language="jsx" showLineNumbers />}
+                    {showCode && children}
                 </div>
             </div>
         </div>
@@ -99,7 +105,7 @@ function ExampleWindow({ example, code, isMap }: { example: ViewExample; code: s
 }
 
 /** Provides an example and property references for an independently authored View page. */
-export default function ViewLayout({ name, properties, relatedComponents, example, children }: ViewLayoutProps) {
+export default function ViewLayout({ name, properties, relatedComponents, children }: ViewLayoutProps) {
     // Resolve navigation metadata for this explicit page.
     const component = componentDocumentation.find((entry) => entry.name === name);
 
@@ -137,9 +143,10 @@ export default function ViewLayout({ name, properties, relatedComponents, exampl
                 </a>
             </h2>
             <div data-docs-unstyled="" className="flex flex-col gap-5 text-base text-foreground">
-                <ViewCode
+                <Snippet
                     code={`longlink docs component ${component.category === 'Hooks' ? 'Hooks' : name}`}
                     language="bash"
+                    wrap
                 />
                 <Tabs
                     key={name}
@@ -148,21 +155,7 @@ export default function ViewLayout({ name, properties, relatedComponents, exampl
                         {
                             value: 'example',
                             label: 'Example',
-                            content: (
-                                <div className="flex min-w-0 flex-col gap-5 pt-3">
-                                    {example && (
-                                        <ExampleWindow
-                                            example={example}
-                                            code={examples[name]}
-                                            isMap={component.category === 'Maps'}
-                                        />
-                                    )}
-                                    {!example && !children && (
-                                        <p>No standalone example is available for this component.</p>
-                                    )}
-                                    {children}
-                                </div>
-                            )
+                            content: <div className="flex min-w-0 flex-col gap-5 pt-3">{children}</div>
                         },
                         {
                             value: 'properties',

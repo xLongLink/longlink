@@ -1,3 +1,5 @@
+import { Box } from '@xlonglink/core/ui/box';
+import { Stack } from '@xlonglink/core/ui/stack';
 import { Button } from '@xlonglink/core/ui/button';
 import { Spinner } from '@xlonglink/core/ui/spinner';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -58,7 +60,7 @@ function Family({ children, name }: { children: ReactNode; name: 'chart' | 'map'
         <ErrorBoundary
             onReset={reset}
             fallbackRender={({ error, resetErrorBoundary }) => (
-                <div role="alert" className="grid justify-items-start gap-2">
+                <Stack role="alert" align="start" gap={2}>
                     <p>Unable to load {name}</p>
                     {error instanceof FamilyLoadError ? (
                         <p>Reload the View to try again.</p>
@@ -67,14 +69,14 @@ function Family({ children, name }: { children: ReactNode; name: 'chart' | 'map'
                             Retry
                         </Button>
                     )}
-                </div>
+                </Stack>
             )}
         >
             <Suspense
                 fallback={
-                    <div className="grid min-h-16 place-items-center" role="status">
+                    <Box minHeight="4rem" center role="status">
                         <Spinner label={`Loading ${name}`} />
-                    </div>
+                    </Box>
                 }
             >
                 {children}

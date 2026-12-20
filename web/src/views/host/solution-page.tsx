@@ -2,14 +2,14 @@ import * as host from '@/views/host';
 import type { ReactNode } from 'react';
 import { FileText } from 'lucide-react';
 import { startCase } from 'es-toolkit/compat';
-import { PageError } from '@/components/ui/utils';
 import { manifestSchema } from '@/views/manifest';
+import { Icon, Button } from '@xlonglink/core/ui';
 import { resolveNavigationUrl } from '@/views/url';
 import Platform from '@/components/layouts/platform';
 import type { DevelopmentUser } from '@/views/manifest';
 import { viewSourceOptions } from '@/views/host/queries';
 import { SolutionView } from '@/views/host/solution-view';
-import { Icon, Button, Spinner } from '@xlonglink/core/ui';
+import { PageError, PageLoading } from '@/components/ui/utils';
 import { matchRoutes, Navigate, useParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
@@ -149,11 +149,7 @@ export function SolutionPage({
             />
         );
     } else {
-        content = (
-            <div className="flex min-h-(--page-content-height) w-full min-w-0 items-center justify-center">
-                <Spinner />
-            </div>
-        );
+        content = <PageLoading />;
     }
 
     return (

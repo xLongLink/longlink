@@ -1,0 +1,45 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { ChartExample } from './chart-example';
+
+<ViewLayout name="LineChart" relatedComponents={['ChartLegend']}>
+
+<ExampleWindow title="LineChart" preview={<ChartExample name="LineChart" />}>
+
+```jsx
+function Example() {
+    const data = [
+        { month: 'Jan', requests: 120, responses: 90 },
+        { month: 'Feb', requests: 180, responses: 140 },
+        { month: 'Mar', requests: 150, responses: 130 },
+        { month: 'Apr', requests: 240, responses: 190 },
+        { month: 'May', requests: 210, responses: 170 }
+    ];
+    /** @type {ChartSeries<(typeof data)[number]>[]} */
+    const series = [
+        { key: 'requests', label: 'Requests' },
+        { key: 'responses', label: 'Responses' }
+    ];
+
+    return (
+        <Box width="100%">
+            <Card footer={<ChartLegend series={series} />}>
+                <Box height={280}>
+                    <LineChart
+                        data={data}
+                        xKey="month"
+                        series={series}
+                        axes
+                        tooltip
+                        aria-label="Monthly requests and responses"
+                        legend={false}
+                    />
+                </Box>
+            </Card>
+        </Box>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

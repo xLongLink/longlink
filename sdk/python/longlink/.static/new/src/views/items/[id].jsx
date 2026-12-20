@@ -32,7 +32,7 @@ const items = [
 ];
 
 /** Shows an item's overview, inventory details, and latest activity. */
-export default function Item({ params }) {
+export default function ItemDetails({ params }) {
     const item = items.find((item) => item.id === params.id);
     if (!item) {
         return (
@@ -65,7 +65,7 @@ export default function Item({ params }) {
                         </Stack>
                     </Stack>
                     <Grid columns={3} gap={8} align="start">
-                        <GridItem columns={2}>
+                        <Item columns={2}>
                             <Tabs
                                 id="section"
                                 variant="line"
@@ -74,7 +74,7 @@ export default function Item({ params }) {
                                     { value: 'activity', label: 'Activity', content: <Text>{item.activity}</Text> }
                                 ]}
                             />
-                        </GridItem>
+                        </Item>
                         <Stack gap={5}>
                             {[
                                 { icon: 'folder', label: 'Category', value: item.category },

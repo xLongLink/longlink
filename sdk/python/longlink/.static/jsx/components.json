@@ -1535,7 +1535,7 @@
             "name": "Grid",
             "category": "Layouts",
             "introduction": "Arranges View content into equal-width columns with configurable responsive layouts.",
-            "guidance": "A numeric columns value keeps one column through 768px. Use an object for explicit responsive counts: base, sm (640px), md (768px), lg (1024px), and xl (1280px); omitted breakpoints inherit the preceding count. Padding uses theme spacing units, like Stack, with inline and block overrides. GridItem spans are limited to the current column count. Accepts native div attributes and events without styling overrides.",
+            "guidance": "A numeric columns value keeps one column through 768px. Use an object for explicit responsive counts: base, sm (640px), md (768px), lg (1024px), and xl (1280px); omitted breakpoints inherit the preceding count. Padding uses theme spacing units, like Stack, with inline and block overrides. Item spans are limited to the current column count. Accepts native div attributes and events without styling overrides.",
             "keywords": ["columns", "layout", "dashboard"],
             "properties": [
                 { "name": "children", "type": "ReactNode", "description": "Grid content." },
@@ -1561,15 +1561,21 @@
                     "default": "stretch"
                 },
                 {
-                    "name": "GridItem.children",
+                    "name": "Item.children",
                     "type": "ReactNode",
                     "description": "Content rendered inside the grid item."
                 },
                 {
-                    "name": "GridItem.columns",
+                    "name": "Item.columns",
                     "type": "number | \"full\"",
                     "description": "Number of columns to occupy, or full to span the entire grid."
-                }
+                },
+                {
+                    "name": "Item.align",
+                    "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+                    "description": "Overrides vertical alignment for this item."
+                },
+                { "name": "Item.isScrollable", "type": "boolean", "default": false }
             ],
             "source": "custom",
             "justification": "Supports LongLink responsive column contracts and coordinates nested layout collapse."
@@ -2157,14 +2163,18 @@
                     "default": "nowrap"
                 },
                 {
-                    "name": "StackItem.children",
+                    "name": "Item.children",
                     "type": "ReactNode",
                     "description": "Content rendered inside the stack item."
                 },
-                { "name": "StackItem.size", "type": "\"fill\" | \"static\"", "default": "static" },
-                { "name": "StackItem.isScrollable", "type": "boolean", "default": false },
                 {
-                    "name": "StackItem.crossAlignSelf",
+                    "name": "Item.size",
+                    "type": "\"fill\" | \"static\"",
+                    "description": "Use fill to grow or static to prevent shrinking. Omit for normal flex sizing."
+                },
+                { "name": "Item.isScrollable", "type": "boolean", "default": false },
+                {
+                    "name": "Item.align",
                     "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
                     "description": "Overrides this item's cross-axis alignment; omitted values inherit the parent alignment."
                 }

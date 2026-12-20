@@ -7,9 +7,9 @@ import { PendingRequests } from './pending';
 import { createRoot } from 'react-dom/client';
 import { ReportedError } from '@/lib/reported';
 import { ErrorBoundary } from 'react-error-boundary';
-import { Spinner, ConfirmationProvider } from '@xlonglink/core/ui';
 import { createMenuNavigation, createUrlState } from './navigation';
 import { appearanceSchema, type Appearance } from '@/lib/appearance';
+import { Box, Spinner, ConfirmationProvider } from '@xlonglink/core/ui';
 import { RequestContext, LinkNavigationContext, DialogActivityContext } from './capabilities';
 import { QueryClient, QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
 import {
@@ -66,9 +66,9 @@ function ViewBoundary({ client, children }: { client: QueryClient; children: Rea
                     >
                         <React.Suspense
                             fallback={
-                                <div className="grid min-h-dvh w-full place-items-center">
+                                <Box minHeight="100dvh" width="100%" center>
                                     <Spinner label="Loading View" />
-                                </div>
+                                </Box>
                             }
                         >
                             {children}

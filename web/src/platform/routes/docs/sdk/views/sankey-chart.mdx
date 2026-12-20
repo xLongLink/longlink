@@ -1,0 +1,26 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { ChartExample } from './chart-example';
+
+<ViewLayout name="Sankey">
+
+<ExampleWindow title="Sankey" preview={<ChartExample name="Sankey" />}>
+
+```jsx
+function Example() {
+    const nodes = [{ name: 'Revenue' }, { name: 'Costs' }, { name: 'Profit' }];
+    const links = [
+        { source: 0, target: 1, value: 60 },
+        { source: 0, target: 2, value: 40 }
+    ];
+
+    return (
+        <Box height={280}>
+            <Sankey nodes={nodes} links={links} tooltip aria-label="Revenue allocation" />
+        </Box>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

@@ -155,7 +155,7 @@ files = ["src/platform/routes/companies.tsx", "src/platform/routes/company.tsx"]
 "typescript/only-throw-error" = "off"
 
 [[lint.overrides]]
-files = ["tests/**/*.ts", "tests/**/*.tsx", "src/platform/routes/docs/sdk/views/form.tsx"]
+files = ["tests/**/*.ts", "tests/**/*.tsx"]
 
 [lint.overrides.rules]
 "typescript/require-await" = "off"

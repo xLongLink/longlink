@@ -1,9 +1,8 @@
 export {
     Box,
     Stack,
-    StackItem,
     Grid,
-    GridItem,
+    Item,
     Heading,
     Text,
     Avatar,

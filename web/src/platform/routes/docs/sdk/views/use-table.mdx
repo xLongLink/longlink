@@ -1,0 +1,23 @@
+import ViewLayout from './view-layout';
+
+<ViewLayout name="useTable" properties={[
+    { name: 'options', type: 'TableOptions<TFeatures, TData>' },
+    { name: 'selector', type: '((state: TableState<TFeatures>) => TSelected) | undefined' },
+    { name: 'return', type: 'ReactTable<TFeatures, TData, TSelected>' }
+]}>
+
+```jsx
+const columns = [
+    { accessorKey: 'name', header: 'Item' },
+    { accessorKey: 'status', header: 'Status' }
+];
+
+export default function ItemsGrid() {
+    const [items] = useApi('/api/items');
+    const table = useTable({ data: items, columns, features: dataGridFeatures });
+
+    return <DataGrid table={table} />;
+}
+```
+
+</ViewLayout>
