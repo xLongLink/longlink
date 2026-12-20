@@ -22,7 +22,7 @@ function moveNavigationFocus(event: KeyboardEvent<HTMLElement>) {
     if (!(target instanceof HTMLElement)) return;
     const index = controls.indexOf(target);
 
-    if (index < 0) return;
+    if (index === -1) return;
 
     let next;
     if (event.key === 'Home') {

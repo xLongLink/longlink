@@ -16,7 +16,7 @@ it.each([false, true])('revokes allocated capabilities for failed transfer=%s', 
     const version = 'a'.repeat(64);
     const NativeMessageChannel = globalThis.MessageChannel;
     const channels: MessageChannel[] = [];
-    const closed: ReturnType<typeof vi.spyOn>[] = [];
+    const closed: { mockRestore: () => void }[] = [];
     const messageChannel = vi.spyOn(globalThis, 'MessageChannel').mockImplementation(
         class extends NativeMessageChannel {
             constructor() {

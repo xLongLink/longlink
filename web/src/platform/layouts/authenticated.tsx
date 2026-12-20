@@ -39,7 +39,9 @@ export default function AuthenticatedLayout() {
                 </PageError>
             </Brand>
         );
-    } else if (!user) {
+    } else if (user) {
+        content = <Outlet />;
+    } else {
         // Keep protected routes focused on authenticated application content.
         content = (
             <>
@@ -47,8 +49,6 @@ export default function AuthenticatedLayout() {
                 <Navigate replace to="/login" />
             </>
         );
-    } else {
-        content = <Outlet />;
     }
 
     return (

@@ -240,20 +240,17 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
 
     try {
         await withMounted(
-            <>
-                <SolutionTags
-                    base={`/api/v1/organizations/${membership.organization.id}`}
-                    tags={tags}
-                    solution={{
-                        id: '00000000-0000-4000-8000-000000000004',
-                        name: 'Purchase approvals',
-                        tag_ids:
-                            edit === 'unknown' ? [tags[0].id, '00000000-0000-4000-8000-000000000099'] : [tags[0].id]
-                    }}
-                    onSaved={async () => {}}
-                    onClose={completed}
-                />
-            </>,
+            <SolutionTags
+                base={`/api/v1/organizations/${membership.organization.id}`}
+                tags={tags}
+                solution={{
+                    id: '00000000-0000-4000-8000-000000000004',
+                    name: 'Purchase approvals',
+                    tag_ids: edit === 'unknown' ? [tags[0].id, '00000000-0000-4000-8000-000000000099'] : [tags[0].id]
+                }}
+                onSaved={async () => {}}
+                onClose={completed}
+            />,
             async () => {
                 const dialog = document.querySelector('[role="dialog"]');
 

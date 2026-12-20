@@ -173,14 +173,15 @@ export function JsxView({
         function ready(event: MessageEvent<unknown>): void {
             if (controller.signal.aborted) return;
 
-            if (event.source !== frame.current?.contentWindow || event.origin !== 'null') return;
+            const target = frame.current?.contentWindow;
+            if (!target || event.source !== target || event.origin !== 'null') return;
 
             if (event.data !== session) return;
             window.removeEventListener('message', ready);
 
             // A failed capability transfer is a startup failure, not a connected runtime.
             try {
-                frame.current?.contentWindow?.postMessage(
+                target.postMessage(
                     {
                         session,
                         source,

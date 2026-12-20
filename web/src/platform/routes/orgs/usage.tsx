@@ -75,7 +75,9 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                                 />
                             </>
                         );
-                    } else if (section !== 'compute') {
+                    } else if (section === 'compute') {
+                        details = null;
+                    } else {
                         details = (
                             <ApiBoundary
                                 fallback={
@@ -97,8 +99,6 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                                 <StorageUsage base={base} section={section} />
                             </ApiBoundary>
                         );
-                    } else {
-                        details = null;
                     }
 
                     return (

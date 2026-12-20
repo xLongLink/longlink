@@ -67,6 +67,8 @@ export default function Platform(props: PlatformProps) {
     );
 }
 
+const emptyTabs: readonly NavigationTab[] = [];
+
 function PlatformLayout({
     action,
     activeTab,
@@ -75,7 +77,7 @@ function PlatformLayout({
     homeHref = '/',
     navigationFallback,
     sidebarHeader,
-    tabs = [],
+    tabs = emptyTabs,
     toolbarAction
 }: PlatformProps) {
     const { pathname } = useLocation();

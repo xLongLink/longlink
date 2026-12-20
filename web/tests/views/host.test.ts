@@ -163,7 +163,7 @@ describe('Solution response loading', () => {
         // Act
         const completion = load(`http://127.0.0.1:${address.port}/source`, { signal: controller.signal }).then(
             () => ({ rejected: false, error: undefined }),
-            (error: Error) => ({ rejected: true, error })
+            (error: unknown) => ({ rejected: true, error })
         );
 
         try {
@@ -199,7 +199,7 @@ describe('Solution response loading', () => {
 
             const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(deadline.signal);
 
-            let consumeBody: ReturnType<typeof vi.spyOn> | undefined;
+            let consumeBody: Response['blob'] | undefined;
             let transportClosed = false;
 
             const fetch = globalThis.fetch;
@@ -243,7 +243,7 @@ describe('Solution response loading', () => {
                 () => {
                     settled = true;
                 },
-                (error: DOMException) => {
+                (error: unknown) => {
                     rejection = error;
                     settled = true;
                 }

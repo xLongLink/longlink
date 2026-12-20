@@ -1,4 +1,4 @@
-import { type z } from 'zod';
+import type { z } from 'zod';
 import { api } from '@/lib/api';
 import { useState } from 'react';
 import { useApiError } from '@/lib/errors';
@@ -101,7 +101,7 @@ function MemberPermissions({
 }) {
     const client = useQueryClient();
     const reportError = useApiError();
-    const [roles, setRoles] = useState<Record<string, string>>({});
+    const [roles, setRoles] = useState<Partial<Record<string, string>>>({});
 
     // Load independent assignments together so every member appears in the table.
     const assignments = useSuspenseQueries({

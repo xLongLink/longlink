@@ -9,7 +9,10 @@ import UseConfirmPage from '@/platform/routes/docs/sdk/views/use-confirm';
 
 it('runs the documented deletion and replaces the action with a return link after success', async () => {
     // Arrange
-    const source: unknown = UseConfirmPage().props.children.props.code;
+    const page: React.ReactElement<{ children: unknown }> = UseConfirmPage();
+    const example = page.props.children;
+    if (!React.isValidElement<{ code: unknown }>(example)) throw new Error('Missing confirmation example');
+    const source = example.props.code;
     if (typeof source !== 'string') throw new Error('Expected the confirmation example source');
     const DeleteItem = compileView(source);
     const request = vi.fn(async () => null);

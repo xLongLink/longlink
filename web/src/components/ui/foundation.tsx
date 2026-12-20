@@ -41,7 +41,7 @@ function MovingRow({ items, label, reverse = false }: { items: readonly string[]
                             key={copy}
                             aria-label={copy === 0 ? label : undefined}
                             aria-hidden={copy !== 0 || undefined}
-                            className={`flex min-w-screen shrink-0 items-center justify-around gap-10 px-5 ${copy !== 0 ? 'motion-reduce:hidden' : ''}`}
+                            className={`flex min-w-screen shrink-0 items-center justify-around gap-10 px-5 ${copy === 0 ? '' : 'motion-reduce:hidden'}`}
                         >
                             {items.map((item) => (
                                 <li key={item} className="shrink-0 text-xl whitespace-nowrap text-white/60 sm:text-3xl">

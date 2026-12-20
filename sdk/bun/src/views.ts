@@ -38,16 +38,12 @@ export async function frontend(directory: string, web: string, tabs?: Tab[]) {
     const views = paths.map((file) => {
         const stem = file.slice(0, -4);
         const segments = stem.split('/').filter((part) => part !== 'index');
-        const route =
-            '/' +
-            segments
-                .map((part) => {
-                    if (/^\[[A-Za-z_]\w*\]$/.test(part)) return `:${part.slice(1, -1)}`;
-                    if (!/^[\w.~-]+$/.test(part) || part === '.' || part === '..')
-                        throw new Error(`Invalid View: ${file}`);
-                    return part;
-                })
-                .join('/');
+        const routeSegments = segments.map((part) => {
+            if (/^\[[A-Za-z_]\w*\]$/.test(part)) return `:${part.slice(1, -1)}`;
+            if (!/^[\w.~-]+$/.test(part) || part === '.' || part === '..') throw new Error(`Invalid View: ${file}`);
+            return part;
+        });
+        const route = `/${routeSegments.join('/')}`;
         const key = route.toLowerCase().replace(/:\w+/g, ':');
         const path = `views/${stem}`;
         if (routes.has(key) || files.has(`/${path}`)) throw new Error(`Duplicate View: ${file}`);
@@ -58,8 +54,10 @@ export async function frontend(directory: string, web: string, tabs?: Tab[]) {
     });
     const navigation =
         tabs?.map(({ path, label, icon }) => {
-            const view = views[paths.indexOf(path)];
-            if (!view || view.route === '/' || view.route.includes(':')) throw new Error(`Invalid tab: ${path}`);
+            const index = paths.indexOf(path);
+            if (index === -1) throw new Error(`Invalid tab: ${path}`);
+            const view = views[index];
+            if (view.route === '/' || view.route.includes(':')) throw new Error(`Invalid tab: ${path}`);
             return { route: view.route, label, icon };
         }) ?? views.filter(({ route }) => /^\/[^/:]+$/.test(route)).map(({ route }) => ({ route }));
     if (new Set(navigation.map((tab) => tab.route)).size !== navigation.length) throw new Error('Duplicate tab');

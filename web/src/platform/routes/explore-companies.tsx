@@ -52,6 +52,7 @@ export default function ExploreCompanies() {
             searchInput.current.value = data.q;
         }
         submittedQuery.current = null;
+        // oxlint-disable-next-line react-hooks/exhaustive-effect-dependencies -- History entries can change while the query stays the same.
     }, [data.q, location.key]);
 
     return (
@@ -98,7 +99,7 @@ export default function ExploreCompanies() {
                 <Button type="submit">Search</Button>
             </Form>
             <div>
-                {data.items.length ? (
+                {data.items.length > 0 ? (
                     <table className="w-full table-fixed border-y border-border text-left text-sm">
                         <tbody className="divide-y divide-border">
                             {data.items.map((company) => (

@@ -43,7 +43,7 @@ export function longlink(config: Settings, database: Database, web: Awaited<Retu
                 catalog ??= permissions(app);
                 const index = catalog.endpoints.findIndex((item) => item.method === method && item.path === route);
                 if (
-                    index < 0 ||
+                    index === -1 ||
                     principal.access.catalog !== catalog.digest ||
                     !principal.access.endpoints.includes(index)
                 ) {
@@ -84,7 +84,7 @@ export function longlink(config: Settings, database: Database, web: Awaited<Retu
                         source ? { headers: { 'content-type': 'text/plain; charset=utf-8' } } : {}
                     );
                 }
-                if (path === '/' && web.manifest.tabs.length) return redirect(web.manifest.tabs[0].route);
+                if (path === '/' && web.manifest.tabs.length > 0) return redirect(web.manifest.tabs[0].route);
                 if (
                     path.startsWith('/api/') ||
                     path.startsWith('/assets/') ||

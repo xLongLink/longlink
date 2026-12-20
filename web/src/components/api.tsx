@@ -50,7 +50,7 @@ export function ApiProvider({ children, platformSession }: { children: ReactNode
 /** Shares loading and recoverable errors, resetting failed reads on retry or navigation. */
 export function ApiBoundary({
     children,
-    fallback = <ViewLoading />,
+    fallback,
     fallbackRender
 }: {
     children: ReactNode;
@@ -78,7 +78,7 @@ export function ApiBoundary({
                         ))
                     }
                 >
-                    <Suspense fallback={fallback}>{children}</Suspense>
+                    <Suspense fallback={fallback === undefined ? <ViewLoading /> : fallback}>{children}</Suspense>
                 </ErrorBoundary>
             )}
         </QueryErrorResetBoundary>

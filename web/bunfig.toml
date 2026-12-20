@@ -25,6 +25,20 @@ restriction = "warn"
 nursery = "off"
 
 [lint.rules]
+"eqeqeq" = "error"
+"no-duplicate-imports" = ["error", { allowSeparateTypeImports = true }]
+"no-implicit-coercion" = "error"
+"no-negated-condition" = "error"
+"no-useless-call" = "error"
+"prefer-template" = "error"
+"typescript/no-import-type-side-effects" = "error"
+"typescript/no-unnecessary-type-conversion" = "error"
+"typescript/no-unsafe-call" = "error"
+"typescript/no-unsafe-member-access" = "error"
+"typescript/no-unsafe-return" = "error"
+"typescript/use-unknown-in-catch-callback-variable" = "error"
+"unicorn/consistent-existence-index-check" = "error"
+"unicorn/explicit-length-check" = "error"
 "no-else-return" = "error"
 "no-nested-ternary" = "error"
 "no-promise-executor-return" = "error"
@@ -46,6 +60,9 @@ nursery = "off"
 "no-ternary" = "off"
 "no-undefined" = "off"
 "no-underscore-dangle" = "off"
+"no-void" = ["warn", { allowAsStatement = true }]
+"no-eq-null" = "off"
+"unicorn/no-negated-condition" = "off"
 "unicorn/no-null" = "off"
 "unicorn/consistent-function-scoping" = "off"
 
@@ -58,6 +75,7 @@ nursery = "off"
 "oxc/no-rest-spread-properties" = "off"
 "promise/always-return" = "off"
 "promise/no-promise-in-callback" = "off"
+"typescript/return-await" = ["error", "error-handling-correctness-only"]
 "typescript/explicit-function-return-type" = "off"
 "typescript/explicit-module-boundary-types" = "off"
 "typescript/no-magic-numbers" = "off"
@@ -73,7 +91,13 @@ nursery = "off"
 "react/jsx-max-depth" = "off"
 "react/no-multi-comp" = "off"
 "react-perf/*" = "off"
-"react-hooks/exhaustive-effect-dependencies" = "warn"
+"react-hooks/exhaustive-effect-dependencies" = "error"
+# Compiler TODOs report unsupported syntax, including try/finally cleanup.
+"react-hooks/todo" = "off"
+"react/jsx-boolean-value" = "error"
+"react/self-closing-comp" = "error"
+"react/no-object-type-as-default-prop" = "error"
+"react/jsx-no-useless-fragment" = "error"
 "unicorn/prefer-add-event-listener" = "warn"
 "unicorn/require-post-message-target-origin" = "warn"
 "typescript/no-unnecessary-type-parameters" = "warn"
@@ -96,10 +120,32 @@ nursery = "off"
 "typescript/no-floating-promises" = "error"
 "typescript/no-misused-promises" = ["error", { checksVoidReturn = { attributes = false } }]
 "typescript/no-non-null-assertion" = "error"
-"typescript/no-redundant-type-constituents" = "off"
+"typescript/no-redundant-type-constituents" = "error"
 "typescript/no-unnecessary-type-assertion" = "error"
 "typescript/no-unsafe-assignment" = "error"
 "typescript/unbound-method" = "off"
+
+[[lint.overrides]]
+files = ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts", "tests/**/*.tsx"]
+
+[lint.overrides.rules]
+# Browser code and DOM tests distinguish window from the host global.
+"unicorn/prefer-global-this" = "off"
+
+[[lint.overrides]]
+files = ["src/**/*.tsx", "tests/**/*.tsx"]
+
+[lint.overrides.rules]
+# Tailwind components accept className and adapters forward typed props.
+"react/forbid-component-props" = "off"
+"react/jsx-props-no-spreading" = "off"
+
+[[lint.overrides]]
+files = ["scripts/frontend.globals.d.ts"]
+
+[lint.overrides.rules]
+# NativeFrontend is supplied when the SDK declarations are bundled.
+"typescript/no-redundant-type-constituents" = "off"
 
 [[lint.overrides]]
 files = ["src/platform/routes/companies.tsx", "src/platform/routes/company.tsx"]

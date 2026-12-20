@@ -74,7 +74,8 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                             ] as const
                     )
             );
-            return Object.keys(errors).length ? { values: {}, errors: { envs: errors } } : { values, errors: {} };
+            if (Object.keys(errors).length > 0) return { values: {}, errors: { envs: errors } };
+            return { values, errors: {} };
         }
     });
     const { trigger } = form;
@@ -121,11 +122,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                 )
             }
         >
-            {!candidate ? (
-                <Text as="p" role="status">
-                    {isPending ? 'Checking for updates…' : 'Could not check for updates.'}
-                </Text>
-            ) : (
+            {candidate ? (
                 <>
                     <Stack direction="horizontal" align="center" gap={3}>
                         <span className="min-w-0 flex-1 break-all text-center font-mono text-sm text-muted-foreground">
@@ -194,6 +191,10 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                         );
                     })}
                 </>
+            ) : (
+                <Text as="p" role="status">
+                    {isPending ? 'Checking for updates…' : 'Could not check for updates.'}
+                </Text>
             )}
         </IllustratedForm>
     );

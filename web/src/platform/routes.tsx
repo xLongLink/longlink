@@ -59,9 +59,10 @@ export default [
                     ...documentationPages.map(({ url, components }) => ({
                         path: url.slice(1),
                         id: url.slice(1),
-                        lazy: components.length
-                            ? page(() => import('./routes/docs/sdk/views'))
-                            : page(() => import('./routes/docs/index'))
+                        lazy:
+                            components.length > 0
+                                ? page(() => import('./routes/docs/sdk/views'))
+                                : page(() => import('./routes/docs/index'))
                     })),
                     ...componentDocumentation.map(({ slug }) => ({
                         path: `docs/sdk/views/${slug}`,

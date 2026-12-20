@@ -330,7 +330,7 @@ it('opens row tags with the existing assignment and saves edits before closing',
         const path = new URL(request.url).pathname;
 
         if (request.method === 'GET' && path === `${base}/solutions`) {
-            if (writes.length) return refresh;
+            if (writes.length > 0) return refresh;
             return Response.json([{ ...solution, tag_ids: tagIds }]);
         }
         if (request.method === 'PATCH' && path === `${base}/solutions/${solution.id}/tags`) {

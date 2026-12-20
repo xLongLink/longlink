@@ -190,7 +190,7 @@ it('recovers a scoped SVG preview after a decode failure and releases owned URLs
         .mockReturnValueOnce('blob:broken-scoped')
         .mockReturnValueOnce('blob:replacement');
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
-    const onError = vi.fn();
+    const onError = vi.fn<(event: React.SyntheticEvent<HTMLImageElement>) => void>();
     const imageRef = createRef<HTMLImageElement>();
 
     function Photo() {
