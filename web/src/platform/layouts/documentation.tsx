@@ -1,10 +1,10 @@
+import { Reader } from './reader';
 import { Page } from '@/components/ui/page';
 import { guides } from '@/lib/documentation';
-import { Navbar } from '@/components/ui/navbar';
-import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import type { ComponentPropsWithoutRef } from 'react';
+import { CodeBlock, DocsTable } from '@xlonglink/core/docs';
 import { Link, Outlet, useLocation, Navigate } from 'react-router';
 import { documentationPages, viewPaths } from '@/platform/publications';
-import { CodeBlock, DocsLayout, DocsTable } from '@xlonglink/core/docs';
 
 // # Pages
 const pages = documentationPages.map(({ url, title, section, components }) => {
@@ -26,10 +26,6 @@ function DocsLink({ href, ...props }: ComponentPropsWithoutRef<'a'>) {
     return <Link to={href} {...props} />;
 }
 
-function renderHeader(controls: ReactNode) {
-    return <Navbar maxWidth="100%" bordered={false} controls={controls} />;
-}
-
 const elements = { a: DocsLink, pre: CodeBlock, table: DocsTable };
 
 export default function DocumentationLayout() {
@@ -42,21 +38,19 @@ export default function DocumentationLayout() {
     const page = pages.find(({ url }) => url === path);
     return page ? (
         <Page title={page.title} description={page.description}>
-            <DocsLayout
+            <Reader
                 navigation={documentationPages}
-                link={Link}
-                renderHeader={renderHeader}
                 currentPath={path}
                 updated={page.guide?.frontmatter.updated}
                 edit={`https://github.com/xLongLink/longlink/edit/main/web/src/platform/routes/docs/${page.source}`}
             >
                 <h1>{page.heading}</h1>
                 <Outlet context={page.guide ? { guide: page.guide, elements } : page.components} />
-            </DocsLayout>
+            </Reader>
         </Page>
     ) : (
-        <DocsLayout renderHeader={renderHeader}>
+        <Reader>
             <Outlet />
-        </DocsLayout>
+        </Reader>
     );
 }

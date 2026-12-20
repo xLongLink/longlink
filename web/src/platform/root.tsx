@@ -1,3 +1,4 @@
+import { Reader } from './layouts/reader';
 import { marketingPath } from '@/lib/appearance';
 import Content from '@/components/layouts/content';
 import { Outlet, useLocation } from 'react-router';
@@ -6,10 +7,16 @@ import { AccountProvider } from '@/platform/account';
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { AppearanceProvider } from '@/components/appearance';
 import { PlatformLoading } from '@/platform/layouts/loading';
+import { documentationPages, legalPages } from './publications';
 
 /** Shows the themed loading state while the initial route modules load. */
 export function HydrateFallback() {
     const { pathname } = useLocation();
+    const path = pathname.replace(/\/+$/, '').toLowerCase();
+    const navigation = path === '/docs' || path.startsWith('/docs/') ? documentationPages : legalPages;
+    if (navigation.some(({ url }) => url === path)) {
+        return <Reader navigation={navigation} currentPath={path} />;
+    }
     if (/^\/(user|admin|orgs)(\/|$)/.test(pathname)) return <PlatformLoading />;
     if (/^\/(login|auth)(\/|$)/.test(pathname) || pathname === '/mcp/authorize')
         return (

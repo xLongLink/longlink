@@ -3,6 +3,7 @@ import { act, useState } from 'react';
 import { BookOpen } from 'lucide-react';
 import Legal from '@/platform/layouts/legal';
 import { it, expect, afterEach } from 'vitest';
+import { HydrateFallback } from '@/platform/root';
 import Terms from '@/platform/routes/legal/terms';
 import userEvent from '@testing-library/user-event';
 import Privacy from '@/platform/routes/legal/privacy';
@@ -89,6 +90,21 @@ it('preserves the routed draft and its focus across the exact desktop breakpoint
             expect(draft.value).toBe('Unsaved article');
         },
         '/docs/first'
+    );
+});
+
+it.each(['/terms', '/docs/sdk'])('keeps the active sidebar link available while %s loads', async (path) => {
+    await withMounted(
+        <HydrateFallback />,
+        async (output) => {
+            const menu = output.querySelector<HTMLButtonElement>('button[aria-label="Documentation navigation"]');
+            await act(async () => menu?.click());
+            expect(menu?.getAttribute('aria-expanded')).toBe('true');
+            const current = output.querySelector('main nav a[aria-current="page"]');
+            expect(current?.getAttribute('href')).toBe(path);
+            expect(output.querySelector('article [role="status"]')).not.toBeNull();
+        },
+        `${path}/`
     );
 });
 
