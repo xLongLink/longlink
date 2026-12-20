@@ -1,5 +1,11 @@
 @import './theme.css';
 
+@layer base {
+    html:has(.public-navbar) {
+        overflow-y: scroll;
+    }
+}
+
 @layer components {
     .shell-content {
         --shell-height: 100dvh;
