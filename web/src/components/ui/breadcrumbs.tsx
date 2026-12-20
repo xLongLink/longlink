@@ -1,3 +1,4 @@
+import { Box } from '@xlonglink/core/ui/box';
 import { startCase } from 'es-toolkit/compat';
 import { Fragment, type ReactNode } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router';
@@ -48,7 +49,7 @@ export function PathBreadcrumb({ labels, root }: { labels?: Record<string, strin
 /** Renders native ancestor links and marks only the final item as the current page. */
 export function Breadcrumbs({ items }: { items: readonly BreadcrumbItem[] }) {
     return (
-        <div className="min-w-0 overflow-hidden">
+        <Box overflow="hidden">
             <Breadcrumb aria-label="Breadcrumb">
                 <BreadcrumbList>
                     {items.map(({ label, href }, index) => {
@@ -78,6 +79,6 @@ export function Breadcrumbs({ items }: { items: readonly BreadcrumbItem[] }) {
                     })}
                 </BreadcrumbList>
             </Breadcrumb>
-        </div>
+        </Box>
     );
 }

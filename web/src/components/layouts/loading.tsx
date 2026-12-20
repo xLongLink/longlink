@@ -51,17 +51,17 @@ export function AppLoading({
                 </SidebarMenuButton>
             }
             breadcrumb={
-                <span aria-hidden="true" className="block h-4 w-32">
+                <Box height="1rem" width="8rem" aria-hidden="true">
                     <Skeleton shape="block" />
-                </span>
+                </Box>
             }
             navigationFallback={
                 navigationFallback ?? (
                     <li aria-hidden="true" className="flex flex-col gap-3 p-2">
                         {['first', 'second', 'third'].map((item) => (
-                            <span key={item} className="block h-5 w-full">
+                            <Box height="1.25rem" width="100%" key={item}>
                                 <Skeleton shape="block" />
-                            </span>
+                            </Box>
                         ))}
                     </li>
                 )

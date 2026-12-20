@@ -1,5 +1,5 @@
-import { Stack } from '@xlonglink/core/ui';
 import { Link } from '@/components/ui/link';
+import { Heading, Stack } from '@xlonglink/core/ui';
 import { legalPaths } from '@/platform/publications';
 import { PublicArticle } from '@/components/layouts/article';
 
@@ -35,14 +35,12 @@ export default function Terms() {
     return (
         <PublicArticle article={article} paths={legalPaths}>
             <div className="flex flex-col gap-5 [&_:is(h1,h2,h3,h4,h5,h6)]:tracking-wide">
-                <h1 className="font-semibold tracking-tight text-4xl" id="terms-of-service">
+                <Heading level={1} id="terms-of-service">
                     Terms of Service
-                </h1>
+                </Heading>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="provider-acceptance-and-eligibility">
-                        1. Provider, acceptance and eligibility
-                    </h2>
+                    <Heading id="provider-acceptance-and-eligibility">1. Provider, acceptance and eligibility</Heading>
                     <p>
                         LongLink is operated by LongLink SAGL ("LongLink", "we", "us" or "our"), UID CHE-150.642.313.
                         Contact: <Link href="mailto:info@longlink.dev">info@longlink.dev</Link>.
@@ -63,9 +61,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="definitions-and-contract-documents">
-                        2. Definitions and contract documents
-                    </h2>
+                    <Heading id="definitions-and-contract-documents">2. Definitions and contract documents</Heading>
                     <p>
                         "Service" means the LongLink hosted platform, its APIs, deployment tooling, and related support,
                         including the SDK and runtime when connected to our platform. "Solution" means a workload
@@ -88,9 +84,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="service-and-beta-status">
-                        3. Service and beta status
-                    </h2>
+                    <Heading id="service-and-beta-status">3. Service and beta status</Heading>
                     <p>
                         The Service is in beta. Features and APIs may change, and defects, interruptions, or data loss
                         may occur. No uptime or service-level commitment applies unless agreed in writing.
@@ -112,9 +106,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="accounts-organizations-and-security">
-                        4. Accounts, organizations and security
-                    </h2>
+                    <Heading id="accounts-organizations-and-security">4. Accounts, organizations and security</Heading>
                     <p>
                         Keep account and organization information accurate. You are responsible for activity by users
                         you authorize and for securing your accounts, Solutions, credentials, and connected
@@ -133,9 +125,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="acceptable-use">
-                        5. Acceptable use
-                    </h2>
+                    <Heading id="acceptable-use">5. Acceptable use</Heading>
                     <p>Use the Service lawfully and within your configured resource limits. You must not:</p>
                     <ul className="m-0 flex list-disc flex-col gap-0.5 ps-8 [&>li]:pe-2 [&>li]:py-2">
                         <li>
@@ -185,9 +175,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="usage-and-payments">
-                        6. Usage and payments
-                    </h2>
+                    <Heading id="usage-and-payments">6. Usage and payments</Heading>
                     <p>
                         Organization capacity is billed at the published monthly rates for CPU, RAM, and storage. The
                         last successfully applied capacity at the end of the current month is charged to your saved
@@ -212,9 +200,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="content-privacy-and-data-processing">
-                        7. Content and privacy
-                    </h2>
+                    <Heading id="content-privacy-and-data-processing">7. Content and privacy</Heading>
                     <p>
                         You retain your rights in Customer Content. You grant us a non-exclusive, worldwide,
                         royalty-free license to host, copy, transmit, and otherwise process it only as needed to
@@ -255,9 +241,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="our-technology-and-feedback">
-                        8. Our technology and feedback
-                    </h2>
+                    <Heading id="our-technology-and-feedback">8. Our technology and feedback</Heading>
                     <p>
                         We and our licensors retain rights in the Service and our branding, subject to applicable
                         open-source licenses. You may use the hosted Service while these Terms apply. Open-source
@@ -271,9 +255,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="warranties">
-                        9. Warranties
-                    </h2>
+                    <Heading id="warranties">9. Warranties</Heading>
                     <p>
                         To the fullest extent permitted by law, the Service is provided "as is" and "as available". We
                         do not guarantee uninterrupted operation, a particular result, or preservation of Customer
@@ -286,9 +268,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="limitation-of-liability">
-                        10. Limitation of liability
-                    </h2>
+                    <Heading id="limitation-of-liability">10. Limitation of liability</Heading>
                     <p>
                         Nothing in these Terms excludes or limits liability for wilful misconduct or gross negligence
                         under Article 100(1) of the Swiss Code of Obligations, fraud, or any liability that cannot
@@ -308,9 +288,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="indemnity-for-business-users">
-                        11. Indemnity for business users
-                    </h2>
+                    <Heading id="indemnity-for-business-users">11. Indemnity for business users</Heading>
                     <p>
                         If you are a business user, you will defend and indemnify LongLink SAGL against third-party
                         claims and reasonable costs arising from your Customer Content, your breach of these Terms, or
@@ -325,9 +303,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="suspension-deletion-and-termination">
-                        12. Suspension and termination
-                    </h2>
+                    <Heading id="suspension-deletion-and-termination">12. Suspension and termination</Heading>
                     <p>
                         You may stop using the Service or request account closure at any time. Export your Customer
                         Content first; deletion may be irreversible. You remain responsible for charges incurred before
@@ -347,9 +323,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="changes-to-these-terms">
-                        13. Changes to these Terms
-                    </h2>
+                    <Heading id="changes-to-these-terms">13. Changes to these Terms</Heading>
                     <p>
                         We may update these Terms as the Service or law changes. We will give at least 30 days' notice
                         of material adverse changes by email or through the Service, except where an urgent legal or
@@ -364,9 +338,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="force-majeure">
-                        14. Force majeure
-                    </h2>
+                    <Heading id="force-majeure">14. Force majeure</Heading>
                     <p>
                         Neither party is liable for delays caused by events beyond its reasonable control, including
                         supplier outages, natural disasters, and government action. This does not excuse payment for
@@ -375,9 +347,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="general-and-governing-law">
-                        15. General and governing law
-                    </h2>
+                    <Heading id="general-and-governing-law">15. General and governing law</Heading>
                     <p>
                         These Terms and any applicable signed agreement are the entire agreement about the Service. If a
                         provision is unenforceable, the rest remains effective. A failure to enforce a right is not a
@@ -392,9 +362,7 @@ export default function Terms() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="contact">
-                        16. Contact
-                    </h2>
+                    <Heading id="contact">16. Contact</Heading>
                     <p>
                         Legal enquiries: <Link href="mailto:info@longlink.dev">info@longlink.dev</Link>. General,
                         technical, account, and billing enquiries:{' '}

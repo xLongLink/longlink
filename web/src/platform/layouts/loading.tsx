@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router';
 import { AppLoading, ViewLoading } from '@/components/layouts/loading';
-import { Skeleton, SidebarMenuButton, SidebarMenuItem } from '@xlonglink/core/ui';
+import { Stack, Box, Skeleton, SidebarMenuButton, SidebarMenuItem } from '@xlonglink/core/ui';
 
 export function OrganizationHeaderLoading() {
     return (
@@ -62,21 +62,21 @@ export function OrganizationLoading({ label = 'Loading organization' }: { label?
     if (!settings && !landing) return <ViewLoading label={label} />;
 
     return (
-        <div role="status" aria-label={label} className="flex min-w-0 flex-col gap-9">
-            <span className="block h-8 w-40">
+        <Stack gap={9} role="status" aria-label={label}>
+            <Box height="2rem" width="10rem">
                 <Skeleton shape="block" />
-            </span>
+            </Box>
             {settings ? (
                 <div aria-hidden="true" className="flex max-w-xl flex-col gap-6">
                     {['name', 'description', 'actions'].map((field) => (
-                        <div key={field} className="flex flex-col gap-2">
-                            <span className="block h-4 w-24">
+                        <Stack gap={2} key={field}>
+                            <Box height="1rem" width="6rem">
                                 <Skeleton shape="block" />
-                            </span>
-                            <span className="block h-9 w-full">
+                            </Box>
+                            <Box height="2.25rem">
                                 <Skeleton shape="block" />
-                            </span>
-                        </div>
+                            </Box>
+                        </Stack>
                     ))}
                 </div>
             ) : (
@@ -86,13 +86,13 @@ export function OrganizationLoading({ label = 'Loading organization' }: { label?
                             <span className="block size-24 rounded-xl">
                                 <Skeleton shape="block" />
                             </span>
-                            <span className="block h-6 w-20">
+                            <Box height="1.5rem" width="5rem">
                                 <Skeleton shape="block" />
-                            </span>
+                            </Box>
                         </div>
                     ))}
                 </div>
             )}
-        </div>
+        </Stack>
     );
 }

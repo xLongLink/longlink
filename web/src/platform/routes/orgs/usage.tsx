@@ -110,7 +110,7 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                                     {section === 'compute' && (
                                         <Link variant="outline" size="sm" href="/pricing/" target="_blank">
                                             See prices
-                                            <ExternalLink className="size-4" aria-hidden="true" />
+                                            <ExternalLink size="1rem" aria-hidden="true" />
                                         </Link>
                                     )}
                                     {canManage && section !== 'database' && !usage.has_payment_method && (

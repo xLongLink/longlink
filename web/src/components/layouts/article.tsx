@@ -2,9 +2,9 @@ import { Link } from '@/components/ui/link';
 import { Page } from '@/components/ui/page';
 import { useLocation, useNavigate } from 'react-router';
 import { PathBreadcrumb } from '@/components/ui/breadcrumbs';
-import { Timestamp, Button, Separator } from '@xlonglink/core/ui';
 import { useEffect, useEffectEvent, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { Box, Timestamp, Button, Separator } from '@xlonglink/core/ui';
 
 /** Labels for public article route segments shared with visible breadcrumbs. */
 const articleRouteLabels = {
@@ -70,7 +70,7 @@ export function ArticleBody({
 }) {
     return (
         <Page description={article.description} title={article.title}>
-            <div className="p-6">
+            <Box padding={6}>
                 <div className="mx-auto flex w-full min-w-0 max-w-[1016px] gap-6">
                     <div className="mx-auto flex min-w-0 max-w-[720px] flex-1 flex-col">
                         <article className={className}>
@@ -104,7 +104,7 @@ export function ArticleBody({
                         </aside>
                     ) : null}
                 </div>
-            </div>
+            </Box>
         </Page>
     );
 }

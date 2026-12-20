@@ -48,7 +48,7 @@ function SolutionLogs({ solutionId, onClose }: { solutionId: string; onClose: ()
                         void refetch({ cancelRefetch: false });
                     }}
                 >
-                    <RefreshCw className="size-4" aria-hidden="true" />
+                    <RefreshCw size="1rem" aria-hidden="true" />
                     Refresh logs
                 </Button>
                 <span role="status" className="sr-only">
