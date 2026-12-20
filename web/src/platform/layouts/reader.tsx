@@ -15,11 +15,7 @@ export function Reader({
     ...props
 }: Pick<DocsLayoutProps, 'navigation' | 'currentPath' | 'updated' | 'edit'> & { children?: React.ReactNode }) {
     return (
-        <DocsLayout
-            {...props}
-            link={Link}
-            renderHeader={(controls) => <Navbar maxWidth="100%" bordered={false} controls={controls} />}
-        >
+        <DocsLayout {...props} link={Link} renderHeader={(controls) => <Navbar bordered={false} controls={controls} />}>
             <Suspense fallback={loading}>{children}</Suspense>
         </DocsLayout>
     );

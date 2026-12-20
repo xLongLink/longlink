@@ -14,7 +14,7 @@ export default function Explore() {
         <Page title={`${title} | LongLink`} description={`Browse ${title.toLowerCase()} on LongLink.`}>
             <div className="flex min-h-dvh flex-col bg-background">
                 <SkipLink destinationId={mainId} mainRef={mainRef} />
-                <Navbar maxWidth="100%" />
+                <Navbar />
                 <main
                     id={mainId}
                     ref={mainRef}

@@ -19,7 +19,7 @@ export default function Page() {
                 isPricing && '[--pricing-width:var(--container-xl)] lg:[--pricing-width:var(--container-6xl)]'
             )}
         >
-            <Navbar fixed={isMarketing} maxWidth={isPricing ? '100%' : undefined} />
+            <Navbar fixed={isMarketing} />
             <div className={cn('min-h-0 min-w-0 grow', isPricing && 'px-6')}>
                 <Outlet />
             </div>
