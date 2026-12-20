@@ -1,5 +1,5 @@
 import { ApiError } from '@/lib/api';
-import { Button } from '@xlonglink/core/ui/button';
+import { Button, Heading } from '@xlonglink/core/ui';
 import NotFoundLayout from '@/components/layouts/not-found';
 import { isRouteErrorResponse, Link, useLocation, useRevalidator, useRouteError } from 'react-router';
 
@@ -29,9 +29,9 @@ export function CompanyErrorBoundary() {
         <Root className="mx-auto flex w-full max-w-5xl flex-col items-start gap-6 px-6 py-12">
             <title>{notFound ? 'Company not found | LongLink' : 'Companies unavailable | LongLink'}</title>
             <meta name="robots" content="noindex" />
-            <h1 className="text-3xl font-semibold tracking-tight">
+            <Heading level={1} size={2}>
                 {notFound ? 'Company not found' : 'Unable to load companies'}
-            </h1>
+            </Heading>
             {notFound ? (
                 <Link to="/explore/companies/" className="underline underline-offset-4">
                     All companies

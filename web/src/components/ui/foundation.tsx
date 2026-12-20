@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Stack } from '@xlonglink/core/ui';
 import { Pyramid } from '@/platform/components/pyramid';
 import { industries, sharedUseCases } from '@/lib/industries';
 
@@ -119,7 +120,7 @@ export function Foundation() {
             data-paused="true"
             tabIndex={0}
         >
-            <div className="flex flex-col gap-10">
+            <Stack gap={10}>
                 <p id="foundation-motion-description" className="sr-only">
                     Automatic motion pauses while this section has keyboard focus.
                 </p>
@@ -149,7 +150,7 @@ export function Foundation() {
                     <Pyramid />
                 </div>
                 <MovingRow items={allUseCases} label="Use cases" reverse />
-            </div>
+            </Stack>
         </section>
     );
 }

@@ -3,8 +3,8 @@ import { Link } from '@/components/ui/link';
 import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { Boxes, ExternalLink, Plus } from 'lucide-react';
-import { Badge, Empty, Button, Heading } from '@xlonglink/core/ui';
 import { Link as RouterLink, useOutletContext } from 'react-router';
+import { Stack, Badge, Empty, Button, Heading } from '@xlonglink/core/ui';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
@@ -57,11 +57,11 @@ export default function Organization() {
             >
                 <Link variant="outline" href="/docs/" target="_blank">
                     Read the docs
-                    <ExternalLink className="size-4" aria-hidden="true" />
+                    <ExternalLink size="1rem" aria-hidden="true" />
                 </Link>
                 {canMaintain && (
                     <Button onClick={openCreate}>
-                        <Plus className="size-4" aria-hidden="true" />
+                        <Plus size="1rem" aria-hidden="true" />
                         Create solution
                     </Button>
                 )}
@@ -69,7 +69,7 @@ export default function Organization() {
         );
     } else {
         content = (
-            <div className="flex flex-col gap-6">
+            <Stack gap={6}>
                 <ul aria-label="Solutions" className="flex flex-wrap items-start gap-x-10.5 gap-y-7">
                     {visibleSolutions.map((solution) => (
                         <li key={solution.id} className="w-24">
@@ -79,7 +79,7 @@ export default function Organization() {
                                 title={solution.description || undefined}
                             >
                                 <span className="flex size-24 items-center justify-center rounded-xl border border-border bg-muted text-foreground transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
-                                    <Boxes className="size-10" strokeWidth={1.5} aria-hidden="true" />
+                                    <Boxes size="2.5rem" strokeWidth={1.5} aria-hidden="true" />
                                 </span>
                                 <span className="w-full text-center text-lg leading-6 wrap-break-word">
                                     {solution.name}
@@ -100,12 +100,12 @@ export default function Organization() {
                                 aria-label="New Solution"
                                 className="flex size-24 cursor-pointer items-center justify-center rounded-xl border border-dashed border-border text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-card"
                             >
-                                <Plus className="size-7" aria-hidden="true" />
+                                <Plus size="1.75rem" aria-hidden="true" />
                             </button>
                         </li>
                     )}
                 </ul>
-            </div>
+            </Stack>
         );
     }
 

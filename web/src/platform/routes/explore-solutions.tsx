@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { apiQueryOptions } from '@/lib/react-query';
 import { zPagePublicSolution } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Stack, Badge, Empty, Avatar, Pagination, Button, Skeleton } from '@xlonglink/core/ui';
+import { Box, Stack, Badge, Empty, Avatar, Pagination, Button, Skeleton } from '@xlonglink/core/ui';
 
 const pageSize = 25;
 
@@ -35,41 +35,41 @@ export default function ExploreSolutions() {
     let results;
     if (isPending) {
         results = (
-            <div role="status" aria-label="Loading solutions" className="flex flex-col gap-4 min-w-0">
+            <Stack gap={4} role="status" aria-label="Loading solutions">
                 {[0, 1, 2].map((index) => (
                     <div
                         key={index}
                         className="flex flex-col p-6 gap-4 min-w-0 overflow-clip border border-border bg-card"
                     >
-                        <div className="flex items-start justify-between gap-4 min-w-0">
+                        <Stack direction="horizontal" align="start" justify="between" gap={4}>
                             <div className="flex flex-col gap-2 w-2/3 min-w-0">
-                                <span className="block h-7 w-full">
+                                <Box height="1.75rem">
                                     <Skeleton shape="block" />
-                                </span>
+                                </Box>
                                 <Stack direction="horizontal" align="center" gap={2}>
                                     <span className="block size-6 shrink-0 rounded-lg">
                                         <Skeleton shape="block" />
                                     </span>
-                                    <span className="block h-5 w-1/2">
+                                    <Box height="1.25rem" width="50%">
                                         <Skeleton shape="block" />
-                                    </span>
+                                    </Box>
                                 </Stack>
                             </div>
-                            <span className="block h-4 w-12">
+                            <Box height="1rem" width="3rem">
                                 <Skeleton shape="block" />
-                            </span>
-                        </div>
+                            </Box>
+                        </Stack>
                         <Stack gap={2}>
-                            <span className="block h-5 w-full">
+                            <Box height="1.25rem" width="100%">
                                 <Skeleton shape="block" />
-                            </span>
-                            <span className="block h-5 w-3/4">
+                            </Box>
+                            <Box height="1.25rem" width="75%">
                                 <Skeleton shape="block" />
-                            </span>
+                            </Box>
                         </Stack>
                     </div>
                 ))}
-            </div>
+            </Stack>
         );
     } else if (isError) {
         results = (
@@ -119,12 +119,12 @@ export default function ExploreSolutions() {
                                 >
                                     {banner && <SolutionBanner key={banner} src={banner} />}
                                     <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-6">
-                                        <div className="flex items-start justify-between gap-4 min-w-0">
+                                        <Stack direction="horizontal" align="start" justify="between" gap={4}>
                                             <div className="flex flex-col gap-1 min-w-0 flex-1">
                                                 <h2 className="text-xl leading-snug font-semibold tracking-tight [overflow-wrap:anywhere] group-hover:underline group-focus-visible:underline">
                                                     {solution.name}
                                                 </h2>
-                                                <div className="flex items-center gap-2 min-w-0">
+                                                <Stack direction="horizontal" align="center" gap={2}>
                                                     <Avatar
                                                         shape="rounded"
                                                         size="sm"
@@ -134,7 +134,7 @@ export default function ExploreSolutions() {
                                                     <p className="min-w-0 text-sm leading-normal text-muted-foreground [overflow-wrap:anywhere]">
                                                         {solution.organization.name}
                                                     </p>
-                                                </div>
+                                                </Stack>
                                             </div>
                                             {solution.deployed_version && (
                                                 <Badge variant="outline">
@@ -143,7 +143,7 @@ export default function ExploreSolutions() {
                                                     </span>
                                                 </Badge>
                                             )}
-                                        </div>
+                                        </Stack>
                                         {solution.description && (
                                             <p className="text-sm leading-relaxed text-foreground/80 [overflow-wrap:anywhere]">
                                                 {solution.description}
@@ -166,7 +166,7 @@ export default function ExploreSolutions() {
         <section
             aria-label="Public solutions"
             aria-busy={isPending}
-            className="flex flex-col p-6 gap-4 mx-auto w-full min-w-0 max-w-[800px]"
+            className="flex flex-col p-6 gap-4 mx-auto w-full min-w-0 max-w-3xl"
         >
             {results}
         </section>

@@ -4,9 +4,9 @@ import { ChevronsUpDown } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Link as RouterLink } from 'react-router';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Button, Avatar, Skeleton, SidebarMenuButton } from '@xlonglink/core/ui';
 import { AccountMenuContent, AccountMenuItem } from '@/components/ui/account-menu';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import { Text, Button, Avatar, Skeleton, SidebarMenuButton } from '@xlonglink/core/ui';
 
 export type OrganizationIdentity = { id: string; name?: string };
 
@@ -34,9 +34,9 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
     if (error) {
         options = (
             <>
-                <p className="text-xs text-muted-foreground" role="alert">
+                <Text as="p" size="xs" tone="muted" role="alert">
                     Unable to load organizations.
-                </p>
+                </Text>
                 <Button type="button" onClick={() => void refetch()} variant="ghost" size="sm">
                     Retry
                 </Button>
@@ -44,12 +44,16 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
         );
     } else if (isPending) {
         options = (
-            <p className="text-xs text-muted-foreground" role="status">
+            <Text as="p" size="xs" tone="muted" role="status">
                 Loading organizations…
-            </p>
+            </Text>
         );
     } else if (memberships.length === 0) {
-        options = <p className="text-xs text-muted-foreground">No organizations available.</p>;
+        options = (
+            <Text as="p" size="xs" tone="muted">
+                No organizations available.
+            </Text>
+        );
     } else {
         options = (
             <>
@@ -60,7 +64,7 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
                         key={item.id}
                     >
                         <Avatar shape="rounded" size="sm" name={item.name} />
-                        <span className="truncate">{item.name}</span>
+                        <Text maxLines={1}>{item.name}</Text>
                     </AccountMenuItem>
                 ))}
             </>
@@ -79,7 +83,9 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
                             </span>
                         )}
                     </span>
-                    <span className="truncate text-xs leading-4 text-muted-foreground">Organization</span>
+                    <Text maxLines={1} size="xs" tone="muted">
+                        Organization
+                    </Text>
                 </span>
                 <ChevronsUpDown
                     aria-hidden="true"

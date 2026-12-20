@@ -2,7 +2,7 @@ import { api } from '@/lib/api';
 import { useEffect, useRef } from 'react';
 import type { LoaderFunctionArgs } from 'react-router';
 import { zCompanyPage } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Avatar, Pagination, Input, Button } from '@xlonglink/core/ui';
+import { Stack, Box, Text, Field, Avatar, Pagination, Input, Button } from '@xlonglink/core/ui';
 import { Form, Link, useLoaderData, useLocation, useNavigation, useSearchParams, useSubmit } from 'react-router';
 
 export {
@@ -105,7 +105,7 @@ export default function ExploreCompanies() {
                             {data.items.map((company) => (
                                 <tr key={company.id} className="hover:bg-muted/50">
                                     <td className="px-2 py-2">
-                                        <div className="flex min-w-0 items-center gap-2">
+                                        <Stack direction="horizontal" align="center" gap={2}>
                                             <Avatar
                                                 src={company.logo}
                                                 name={company.name}
@@ -114,7 +114,7 @@ export default function ExploreCompanies() {
 
                                                 aria-hidden
                                             />
-                                            <div className="min-w-0">
+                                            <Box>
                                                 <Link
                                                     to={`/ch/${encodeURIComponent(company.slug)}`}
                                                     className="block truncate hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -125,9 +125,7 @@ export default function ExploreCompanies() {
                                                     <div className="mt-0.5 flex min-w-0 items-center gap-1 text-muted-foreground">
                                                         {company.canton && <span>{company.canton}</span>}
                                                         {company.canton && company.sector && <span aria-hidden>·</span>}
-                                                        {company.sector && (
-                                                            <span className="truncate">{company.sector}</span>
-                                                        )}
+                                                        {company.sector && <Text maxLines={1}>{company.sector}</Text>}
                                                         {(company.canton || company.sector) && company.website && (
                                                             <span aria-hidden>·</span>
                                                         )}
@@ -143,8 +141,8 @@ export default function ExploreCompanies() {
                                                         )}
                                                     </div>
                                                 )}
-                                            </div>
-                                        </div>
+                                            </Box>
+                                        </Stack>
                                     </td>
                                 </tr>
                             ))}

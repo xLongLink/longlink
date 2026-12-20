@@ -1,8 +1,8 @@
 import { Link } from '@/components/ui/link';
 import { Page } from '@/components/ui/page';
 import { ArrowRight, Mail } from 'lucide-react';
-import { Grid, Stack } from '@xlonglink/core/ui';
 import { City } from '@/platform/components/city';
+import { Box, Grid, Stack } from '@xlonglink/core/ui';
 import { Foundation } from '@/components/ui/foundation';
 import { HowItWorks } from '@/platform/components/how-it-works';
 import { TechnologySketches } from '@/platform/components/technology-sketches';
@@ -34,8 +34,8 @@ export default function Home() {
                 <Foundation />
                 <HowItWorks />
                 <section className="pt-16 pb-8 sm:py-24">
-                    <div className="px-6 py-3">
-                        <div className="flex flex-col items-center gap-6 relative mx-auto w-full max-w-[1000px] py-32 text-center sm:py-40">
+                    <Box paddingInline={6} paddingBlock={3}>
+                        <div className="flex flex-col items-center gap-6 relative mx-auto w-full max-w-5xl py-32 text-center sm:py-40">
                             <TechnologySketches />
                             <Stack gap={2} align="center">
                                 <h2 className="font-handwritten text-4xl leading-none font-bold text-balance sm:text-5xl">
@@ -54,7 +54,7 @@ export default function Home() {
                                 </Link>
                             </Grid>
                         </div>
-                    </div>
+                    </Box>
                 </section>
             </Stack>
         </Page>

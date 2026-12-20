@@ -99,10 +99,10 @@ export default function OrganizationManagement({ presentation }: { presentation:
                     >
                         <Link variant="outline" href="/docs/" target="_blank">
                             Read the docs
-                            <ExternalLink className="size-4" aria-hidden="true" />
+                            <ExternalLink size="1rem" aria-hidden="true" />
                         </Link>
                         <Button onClick={() => setSelected({ type: 'create' })}>
-                            <Plus className="size-4" aria-hidden="true" />
+                            <Plus size="1rem" aria-hidden="true" />
                             Create organization
                         </Button>
                     </Empty>

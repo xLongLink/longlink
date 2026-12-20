@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Stack } from '@xlonglink/core/ui';
 import { Snippet } from '@/components/ui/snippet';
 import { Logo, Wordmark } from '@xlonglink/core/brand';
 import { PublicArticle } from '@/components/layouts/article';
@@ -131,7 +132,7 @@ export default function Assets() {
     // Keep the article shell: 260px navigation, 720px prose, 224px outline, and 320px logo previews.
     return (
         <PublicArticle article={article}>
-            <section className="flex flex-col gap-4">
+            <Stack as="section" gap={4}>
                 <h1
                     className="m-0 font-sans text-4xl leading-(--text-4xl--line-height) font-semibold text-foreground"
                     id="brand-assets"
@@ -144,26 +145,26 @@ export default function Assets() {
                 >
                     Logo
                 </h2>
-                <div className="flex flex-wrap gap-4">
+                <Stack direction="horizontal" wrap="wrap" gap={4}>
                     {(['light', 'dark'] as const).map((mode) => (
                         <BrandAsset key={mode} asset="logo" mode={mode} />
                     ))}
-                </div>
-            </section>
-            <section className="flex flex-col gap-4">
+                </Stack>
+            </Stack>
+            <Stack as="section" gap={4}>
                 <h2
                     className="m-0 font-sans text-3xl leading-(--text-3xl--line-height) font-semibold text-foreground"
                     id="wordmark"
                 >
                     Wordmark
                 </h2>
-                <div className="flex flex-wrap gap-4">
+                <Stack direction="horizontal" wrap="wrap" gap={4}>
                     {(['light', 'dark'] as const).map((mode) => (
                         <BrandAsset key={mode} asset="wordmark" mode={mode} />
                     ))}
-                </div>
-            </section>
-            <section className="flex flex-col gap-4">
+                </Stack>
+            </Stack>
+            <Stack as="section" gap={4}>
                 <h2
                     className="m-0 font-sans text-3xl leading-(--text-3xl--line-height) font-semibold text-foreground"
                     id="images"
@@ -176,7 +177,7 @@ export default function Assets() {
 </style>`}
                     wrap
                 />
-            </section>
+            </Stack>
         </PublicArticle>
     );
 }

@@ -7,7 +7,7 @@ import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
 import { apiQueryOptions } from '@/lib/react-query';
 import Platform from '@/components/layouts/platform';
-import { Button, Spinner } from '@xlonglink/core/ui';
+import { Stack, Button, Spinner } from '@xlonglink/core/ui';
 import { useIsFetching, useQuery } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
 import { organizationSettings } from '@/platform/organization-settings';
@@ -64,7 +64,7 @@ export function OrganizationFrame({
             activeTab={activeTab}
             tabs={navigationTabs}
             toolbarAction={
-                <div className="flex items-center gap-3">
+                <Stack direction="horizontal" align="center">
                     {fetching > 0 && <Spinner label="Refreshing organization" />}
                     <Menu.Root>
                         <Menu.Trigger render={<Button variant="outline" size="icon" />} aria-label="Settings">
@@ -88,7 +88,7 @@ export function OrganizationFrame({
                             </Menu.Group>
                         </AccountMenuContent>
                     </Menu.Root>
-                </div>
+                </Stack>
             }
         >
             <PageContainer gap={8}>{children}</PageContainer>

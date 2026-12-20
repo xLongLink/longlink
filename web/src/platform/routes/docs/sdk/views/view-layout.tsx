@@ -163,7 +163,7 @@ export default function ViewLayout({ name, properties, relatedComponents, childr
                             content: (
                                 <div className="flex min-w-0 flex-col gap-5 pt-3">
                                     {[...groups].map(([group, rows]) => (
-                                        <div key={group} className="flex flex-col gap-3">
+                                        <Stack key={group}>
                                             {groups.size > 1 && <h3 className="text-sm font-medium">{group}</h3>}
                                             <Table aria-label={`${group} properties`} wrap>
                                                 <TableHeader>
@@ -199,7 +199,7 @@ export default function ViewLayout({ name, properties, relatedComponents, childr
                                                     })}
                                                 </TableBody>
                                             </Table>
-                                        </div>
+                                        </Stack>
                                     ))}
                                 </div>
                             )

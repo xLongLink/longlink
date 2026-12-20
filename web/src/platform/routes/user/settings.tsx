@@ -9,7 +9,7 @@ import OrganizationManagement from './organization-management';
 import type * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
 import { useUpdateUser, useAuthenticatedUser } from '@/platform/hooks/use-user';
-import { Field, Text, Stack, Avatar, Heading, Input, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
+import { Box, Field, Text, Stack, Avatar, Heading, Input, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
 
 /** Renders account metadata and resets drafts when the authenticated identity changes. */
 export default function Settings() {
@@ -66,11 +66,11 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
         content = (
             <Stack gap={8}>
                 <Stack gap={4}>
-                    <div className="flex flex-col justify-end min-h-8">
+                    <Box minHeight="2rem" align="end">
                         <Heading level={2} trim>
                             Account
                         </Heading>
-                    </div>
+                    </Box>
                     <Separator />
                     <Field label="Username" id="account-name" required>
                         <Input
@@ -104,15 +104,15 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
                 navigation={
                     <>
                         <SettingsLink active={section} id="account">
-                            <UserRound className="size-4" aria-hidden="true" />
+                            <UserRound size="1rem" aria-hidden="true" />
                             Account
                         </SettingsLink>
                         <SettingsLink active={section} id="organizations">
-                            <Building2 className="size-4" aria-hidden="true" />
+                            <Building2 size="1rem" aria-hidden="true" />
                             Organizations
                         </SettingsLink>
                         <SettingsLink active={section} id="connections">
-                            <Plug className="size-4" aria-hidden="true" />
+                            <Plug size="1rem" aria-hidden="true" />
                             Connected apps
                         </SettingsLink>
                     </>

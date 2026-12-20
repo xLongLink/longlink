@@ -16,7 +16,7 @@ import { useLocation, useOutletContext } from 'react-router';
 import { organizationSettings } from '@/platform/organization-settings';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
-import { Text, Stack, Avatar, Heading, Button, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
+import { Box, Text, Stack, Avatar, Heading, Button, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
 
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {
@@ -120,7 +120,7 @@ export default function OrganizationSettings() {
                             </Collapsible.Root>
                         ))}
                         <SettingsLink active={section.id} id={solutions.id}>
-                            <solutions.icon className="size-4" aria-hidden="true" />
+                            <solutions.icon size="1rem" aria-hidden="true" />
                             {solutions.label}
                         </SettingsLink>
                     </>
@@ -152,11 +152,11 @@ function GeneralSection({
 
     return (
         <Stack gap={4}>
-            <div className="flex flex-col justify-end min-h-8">
+            <Box minHeight="2rem" align="end">
                 <Heading level={2} trim>
                     General
                 </Heading>
-            </div>
+            </Box>
             <Separator />
             <TabsSection base={base} tags={tags} canMaintain={canMaintain} />
             {canDelete && (

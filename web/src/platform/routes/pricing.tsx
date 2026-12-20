@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react';
-import { Stack } from '@xlonglink/core/ui';
 import { Link } from '@/components/ui/link';
 import { Page } from '@/components/ui/page';
 import { capacityRates } from '@/lib/pricing';
+import { Text, Stack } from '@xlonglink/core/ui';
 import { SketchCards } from '@/platform/components/sketch-cards';
 
 const resources = [
@@ -66,7 +66,9 @@ export default function Pricing() {
             <main className="flex flex-col gap-10 mx-auto w-full max-w-(--pricing-width) pt-24 pb-16 sm:pt-32 sm:pb-24">
                 <Stack gap={2} align="center">
                     <h1 className="font-handwritten text-6xl leading-none font-bold sm:text-7xl">Pricing</h1>
-                    <p className="text-muted-foreground">Billed per organization</p>
+                    <Text as="p" tone="muted">
+                        Billed per organization
+                    </Text>
                 </Stack>
                 <SketchCards cards={resources} />
                 <section className="flex flex-col items-center gap-5 text-center sm:py-4 lg:flex-row lg:text-left">

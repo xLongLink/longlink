@@ -1,9 +1,9 @@
 import { siteUrl } from '@/site';
 import { api, ApiError } from '@/lib/api';
 import { Page } from '@/components/ui/page';
-import { Avatar, Tabs } from '@xlonglink/core/ui';
 import { Link as RegistryLink } from '@/components/ui/link';
 import { zCompanyProfile } from '@/lib/generated/platform-api-v1/zod.gen';
+import { Avatar, Box, Grid, Item, Stack, Tabs } from '@xlonglink/core/ui';
 import { Link, replace, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Building2, MapPin, Scale } from 'lucide-react';
 
@@ -57,8 +57,8 @@ export default function Company() {
             description={company.description || `Company and contact details for ${company.name}.`}
         >
             <link rel="canonical" href={new URL(`/ch/${encodeURIComponent(company.slug)}`, siteUrl).href} />
-            <main className="mx-auto flex w-full max-w-[1032px] flex-col gap-6 px-6 py-8 sm:py-12">
-                <div className="flex items-center justify-between gap-4">
+            <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-8 sm:py-12">
+                <Stack direction="horizontal" align="center" justify="between" gap={4}>
                     <Link
                         to="/explore/companies/"
                         className="flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
@@ -77,17 +77,10 @@ export default function Company() {
                             <ArrowUpRight size={14} aria-hidden />
                         </RegistryLink>
                     )}
-                </div>
+                </Stack>
                 <header className="flex items-start gap-4">
-                    <Avatar
-                        src={company.logo}
-                        name={company.name}
-                        shape="rounded"
-                        size="lg"
-
-                        aria-hidden
-                    />
-                    <div className="min-w-0">
+                    <Avatar src={company.logo} name={company.name} shape="rounded" size="lg" aria-hidden />
+                    <Box>
                         <h1 className="text-2xl leading-8 font-semibold break-words tracking-tight sm:text-3xl sm:leading-8">
                             {company.name}
                         </h1>
@@ -121,10 +114,10 @@ export default function Company() {
                                 )}
                             </div>
                         )}
-                    </div>
+                    </Box>
                 </header>
-                <div className="grid items-start gap-8 md:grid-cols-3">
-                    <div className="min-w-0 md:col-span-2">
+                <Grid columns={{ md: 3 }} align="start" gap={8}>
+                    <Item columns={2}>
                         <Tabs
                             key={company.id}
                             variant="line"
@@ -173,7 +166,7 @@ export default function Company() {
                                                                         <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                                                                             <MapPin size={16} aria-hidden />
                                                                         </span>
-                                                                        <div className="flex min-w-0 flex-col items-start gap-1">
+                                                                        <Stack align="start" gap={1}>
                                                                             <h2 className="text-xs text-muted-foreground">
                                                                                 {siteLabel}
                                                                             </h2>
@@ -203,7 +196,7 @@ export default function Company() {
                                                                                     {location.phone}
                                                                                 </a>
                                                                             )}
-                                                                        </div>
+                                                                        </Stack>
                                                                     </div>
                                                                 </td>
                                                                 <td className="w-20 px-2 py-2 align-middle">
@@ -231,15 +224,15 @@ export default function Company() {
                                 }
                             ]}
                         />
-                    </div>
-                    <aside className="flex min-w-0 flex-col gap-3" aria-label="Company information">
+                    </Item>
+                    <Stack as="aside" aria-label="Company information">
                         <dl className="flex flex-col gap-3">
                             {metadata.map((item) => (
-                                <div key={item.label} className="flex items-start gap-3">
+                                <Stack direction="horizontal" align="start" key={item.label}>
                                     <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-muted/40 text-muted-foreground">
                                         <item.icon size={16} aria-hidden />
                                     </span>
-                                    <div className="min-w-0">
+                                    <Box>
                                         <dt className="text-xs text-muted-foreground">{item.label}</dt>
                                         <dd className="mt-0.5 text-sm whitespace-pre-line [overflow-wrap:anywhere]">
                                             {item.href ? (
@@ -256,12 +249,12 @@ export default function Company() {
                                                 item.value
                                             )}
                                         </dd>
-                                    </div>
-                                </div>
+                                    </Box>
+                                </Stack>
                             ))}
                         </dl>
-                    </aside>
-                </div>
+                    </Stack>
+                </Grid>
             </main>
         </Page>
     );
