@@ -106,7 +106,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
             form={form}
             title={`Update ${item.name}`}
             onClose={onClose}
-            image={{ src: '/images/solution.png', width: 272, height: 279 }}
+            illustration="solution"
             onSubmit={form.handleSubmit(submit)}
             action={
                 candidate ? (

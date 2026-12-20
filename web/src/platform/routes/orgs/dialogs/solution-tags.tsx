@@ -39,7 +39,7 @@ export function SolutionTags({
         <IllustratedForm
             form={form}
             title={`Tags for ${solution.name}`}
-            image={{ src: '/images/tabs.png', width: 768, height: 768 }}
+            illustration="tags"
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Save"

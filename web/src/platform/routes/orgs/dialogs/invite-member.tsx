@@ -49,7 +49,7 @@ export function InviteMember({
         <IllustratedForm
             form={form}
             title="Invite user"
-            image={{ src: '/images/organization.png', width: 1254, height: 1254 }}
+            illustration="invite"
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Invite"
