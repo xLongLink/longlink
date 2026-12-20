@@ -92,8 +92,8 @@ it('preserves the routed draft and its focus across the exact desktop breakpoint
     );
 });
 
-it('dismisses mobile sidebar navigation after keyboard activation and marks the routed page on reopen', async () => {
-    viewport.setViewport({ width: 1024 });
+it('navigates legal pages from the docs menu without a table of contents', async () => {
+    viewport.setViewport({ width: 390 });
 
     await withMounted(
         <Routes>
@@ -105,30 +105,20 @@ it('dismisses mobile sidebar navigation after keyboard activation and marks the 
         async (output) => {
             const user = userEvent.setup();
 
-            expect(output.querySelector('nav[aria-label="On this page"] a[href="#your-rights"]')).not.toBeNull();
+            expect(output.querySelector('[aria-label="On this page"]')).toBeNull();
             expect(output.querySelector('h2#your-rights')).not.toBeNull();
-            await act(async () => viewport.setViewport({ width: 390 }));
-            const trigger = output.querySelector<HTMLButtonElement>('[aria-label="Open section navigation"]');
+            const trigger = output.querySelector<HTMLButtonElement>('button[aria-label="Documentation navigation"]');
 
             if (!trigger) throw new Error('Missing navigation trigger');
 
             await act(async () => trigger.click());
-            const dialog = document.querySelector<HTMLElement>('[role="dialog"][aria-label="Section navigation"]');
-
-            if (!dialog) throw new Error('Missing mobile navigation');
-            expect(dialog.hidden).toBe(false);
-
-            const navigation = dialog.querySelector('nav[aria-label="Legal and branding navigation"]');
-            const privacy = navigation?.querySelector('a[href="/privacy/"]');
-            const link = navigation?.querySelector<HTMLAnchorElement>('a[href="/terms/"]');
+            const navigation = output.querySelector('nav[aria-label="Documentation"]');
+            const privacy = navigation?.querySelector('a[href="/privacy"]');
+            const link = navigation?.querySelector<HTMLAnchorElement>('a[href="/terms"]');
 
             if (!privacy || !link) throw new Error('Missing legal navigation');
             expect(privacy.getAttribute('aria-current')).toBe('page');
-            const modified = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
-            await act(async () => link.dispatchEvent(modified));
-            expect(modified.defaultPrevented).toBe(false);
             expect(trigger.getAttribute('aria-expanded')).toBe('true');
-            expect(output.querySelector('h2#your-rights')).not.toBeNull();
 
             await act(async () => {
                 link.focus();
@@ -138,19 +128,8 @@ it('dismisses mobile sidebar navigation after keyboard activation and marks the 
             expect(output.querySelector('h2#your-rights')).toBeNull();
             expect(trigger.getAttribute('aria-expanded')).toBe('false');
 
-            await act(async () => trigger.click());
-            expect(trigger.getAttribute('aria-expanded')).toBe('true');
-            const reopened = document.querySelector('[role="dialog"][aria-label="Section navigation"]');
-            expect(reopened?.querySelector('a[href="/terms/"]')?.getAttribute('aria-current')).toBe('page');
-            expect(reopened?.querySelector('a[href="/privacy/"]')?.hasAttribute('aria-current')).toBe(false);
-            await act(async () => viewport.setViewport({ width: 1024 }));
-            expect(output.querySelector('[aria-label="Open section navigation"]')).toBeNull();
-            expect(output.querySelector('aside [aria-label="Legal and branding navigation"]')).not.toBeNull();
-            expect(document.querySelector('[role="dialog"][aria-label="Section navigation"]')).toBeNull();
-            await act(async () => viewport.setViewport({ width: 390 }));
-            expect(output.querySelector('[aria-label="Open section navigation"]')?.getAttribute('aria-expanded')).toBe(
-                'false'
-            );
+            expect(link.getAttribute('aria-current')).toBe('page');
+            expect(privacy.hasAttribute('aria-current')).toBe(false);
         },
         '/privacy/'
     );

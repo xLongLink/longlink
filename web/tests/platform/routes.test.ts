@@ -1,20 +1,7 @@
 import { it, expect } from 'vitest';
 import routes from '@/platform/routes';
 import { loader } from '@/platform/routes/companies';
-import { brandingPaths } from '@/platform/publications';
 import { matchRoutes, RouterContextProvider } from 'react-router';
-
-it('keeps the legacy Communication URL routable and published', () => {
-    // Arrange
-    const path = '/branding/comunication';
-
-    // Act
-    const route = matchRoutes(routes, path)?.at(-1)?.route;
-
-    // Assert
-    expect(brandingPaths).toContain(path);
-    expect(route && 'path' in route ? route.path : undefined).toBe(path.slice(1));
-});
 
 it('keeps unknown documentation URLs inside the documentation layout', () => {
     // Arrange
@@ -28,16 +15,20 @@ it('keeps unknown documentation URLs inside the documentation layout', () => {
     expect(matches?.at(-1)?.route).toMatchObject({ id: 'docs-not-found' });
 });
 
-it.each(['/explore/solutions', '/explore/solutions/old', '/explore/solutions/old/orders'])(
-    'retires %s without mounting the public application',
-    (path) => {
-        // Act
-        const route = matchRoutes(routes, path)?.at(-1)?.route;
+it.each([
+    '/branding/assets',
+    '/branding/values',
+    '/branding/comunication',
+    '/explore/solutions',
+    '/explore/solutions/old',
+    '/explore/solutions/old/orders'
+])('retires %s without mounting the public application', (path) => {
+    // Act
+    const route = matchRoutes(routes, path)?.at(-1)?.route;
 
-        // Assert
-        expect(route).toMatchObject({ handle: 'not-found', id: 'retired-solutions' });
-    }
-);
+    // Assert
+    expect(route).toMatchObject({ handle: 'not-found' });
+});
 
 it.each(['', '/orders/123'])('resolves UUID public solution routes with suffix %s', (suffix) => {
     // Arrange

@@ -8,15 +8,12 @@ import {
     FlaskConical,
     Folder,
     Gauge,
-    Gem,
     Hammer,
-    Image,
     Info,
     Layers,
     LayoutGrid,
     ListChecks,
     Map,
-    MessageSquare,
     Monitor,
     MousePointerClick,
     Package,
@@ -31,28 +28,38 @@ import {
 
 export type PublicationPage = { path: string; label: string; icon: LucideIcon; children?: readonly PublicationPage[] };
 
-// Keep branding navigation and publication paths in their established reading order.
-export const brandingPages = [
-    { path: '/branding/assets', load: () => import('./routes/branding/assets'), label: 'Brand assets', icon: Image },
-    { path: '/branding/values', load: () => import('./routes/branding/values'), label: 'Values', icon: Gem },
+// Keep legal navigation and publication paths in their established reading order.
+export const legalPages = [
     {
-        path: '/branding/comunication',
-        load: () => import('./routes/branding/communication'),
-        label: 'Communication',
-        icon: MessageSquare
+        url: '/terms',
+        load: () => import('./routes/legal/terms'),
+        section: 'Legal',
+        title: 'Terms of Service',
+        icon: FileText,
+        description: 'Read the LongLink terms of service.',
+        updated: '2026-09-23'
+    },
+    {
+        url: '/impressum',
+        load: () => import('./routes/legal/impressum'),
+        section: 'Legal',
+        title: 'Impressum',
+        icon: Building2,
+        description: 'Read the LongLink legal notice and company information.',
+        updated: '2026-07-06'
+    },
+    {
+        url: '/privacy',
+        load: () => import('./routes/legal/privacy'),
+        section: 'Legal',
+        title: 'Privacy Policy',
+        icon: ShieldCheck,
+        description: 'Read the LongLink privacy policy.',
+        updated: '2026-09-23'
     }
 ];
 
-export const brandingPaths = brandingPages.map((page) => page.path);
-
-// Keep legal navigation and publication paths in their established reading order.
-export const legalPages = [
-    { path: '/terms', load: () => import('./routes/legal/terms'), label: 'Terms', icon: FileText },
-    { path: '/impressum', load: () => import('./routes/legal/impressum'), label: 'Impressum', icon: Building2 },
-    { path: '/privacy', load: () => import('./routes/legal/privacy'), label: 'Privacy', icon: ShieldCheck }
-];
-
-export const legalPaths = legalPages.map((page) => page.path);
+export const legalPaths = legalPages.map((page) => page.url);
 
 // # Views
 export const viewPaths = {
