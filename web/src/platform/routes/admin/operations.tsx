@@ -3,7 +3,7 @@ import { useFilters } from './use-filters';
 import { useMetadata } from './use-metadata';
 import { useApi } from '@/lib/hooks/use-api';
 import { zPageOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Icon, Text, Stack, Badge, Dialog, Avatar, Timestamp } from '@xlonglink/core';
+import { Icon, Text, Stack, Badge, Dialog, Avatar, Timestamp } from '@xlonglink/core/ui';
 
 const kinds = {
     'solution.deploy': 'Solution deployment',

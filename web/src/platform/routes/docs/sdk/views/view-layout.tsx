@@ -14,7 +14,7 @@ import {
     TableRow,
     TableHead,
     TableCell
-} from '@xlonglink/core';
+} from '@xlonglink/core/ui';
 
 type ViewProperty = { name: string; type: string; default?: unknown };
 

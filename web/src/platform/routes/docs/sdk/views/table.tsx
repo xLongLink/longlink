@@ -12,7 +12,7 @@ import {
     TableHead,
     TableCell,
     TableCaption
-} from '@xlonglink/core';
+} from '@xlonglink/core/ui';
 
 /** Documents Table in LongLink Views. */
 export default function TablePage() {

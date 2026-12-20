@@ -1,6 +1,7 @@
 import Content from '@/components/layouts/content';
+import { useSidebar } from '@xlonglink/core/hooks';
 import { SkipLink } from '@/components/ui/skip-link';
-import { Logo, Wordmark } from '@xlonglink/core/react';
+import { Logo, Wordmark } from '@xlonglink/core/brand';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { Link as RouterLink, useLocation } from 'react-router';
 import { useId, useRef, type ReactElement, type ReactNode } from 'react';
@@ -17,9 +18,8 @@ import {
     SidebarMenuItem,
     SidebarProvider,
     SidebarSeparator,
-    SidebarTrigger,
-    useSidebar
-} from '@xlonglink/core';
+    SidebarTrigger
+} from '@xlonglink/core/ui';
 
 type NavigationTab = { href: string; icon?: ReactElement; label: string; prefetch?: () => void };
 

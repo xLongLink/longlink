@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Field, Switch } from '@xlonglink/core';
+import { Field, Switch } from '@xlonglink/core/ui';
 import FormDocumentation from './form-documentation';
 
 /** Shows a labeled boolean preference. */

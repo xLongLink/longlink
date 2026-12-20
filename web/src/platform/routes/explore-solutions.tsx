@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { apiQueryOptions } from '@/lib/react-query';
 import { zPagePublicSolution } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Stack, Badge, Empty, Avatar, Pagination, Button, Skeleton } from '@xlonglink/core';
+import { Stack, Badge, Empty, Avatar, Pagination, Button, Skeleton } from '@xlonglink/core/ui';
 
 const pageSize = 25;
 

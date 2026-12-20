@@ -9,7 +9,7 @@ import OrganizationManagement from './organization-management';
 import type * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
 import { useUpdateUser, useAuthenticatedUser } from '@/platform/hooks/use-user';
-import { Field, Text, Stack, Avatar, Heading, Input, ConfirmationProvider, Separator } from '@xlonglink/core';
+import { Field, Text, Stack, Avatar, Heading, Input, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
 
 /** Renders account metadata and resets drafts when the authenticated identity changes. */
 export default function Settings() {

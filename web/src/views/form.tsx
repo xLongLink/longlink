@@ -1,4 +1,4 @@
-import * as core from '@xlonglink/core';
+import * as core from '@xlonglink/core/ui';
 import type { ComponentProps } from 'react';
 import type { useForm } from './hooks/use-form';
 import type { FieldValues } from 'react-hook-form';

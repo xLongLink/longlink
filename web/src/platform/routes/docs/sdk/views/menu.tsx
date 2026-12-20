@@ -1,6 +1,6 @@
 import { Menu } from '@/views';
 import ViewLayout from './view-layout';
-import { Stack } from '@xlonglink/core';
+import { Stack } from '@xlonglink/core/ui';
 import { useLocation, useNavigate } from 'react-router';
 import { MenuNavigationContext } from '@/views/capabilities';
 

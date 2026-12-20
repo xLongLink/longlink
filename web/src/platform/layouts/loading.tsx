@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router';
 import { AppLoading, ViewLoading } from '@/components/layouts/loading';
-import { Skeleton, SidebarMenuButton, SidebarMenuItem } from '@xlonglink/core';
+import { Skeleton, SidebarMenuButton, SidebarMenuItem } from '@xlonglink/core/ui';
 
 export function OrganizationHeaderLoading() {
     return (

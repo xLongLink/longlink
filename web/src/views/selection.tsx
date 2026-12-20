@@ -1,9 +1,9 @@
-import * as core from '@xlonglink/core';
+import * as core from '@xlonglink/core/ui';
 import { MenuNavigationContext } from './capabilities';
 import { useUrlSelection } from './hooks/use-url-state';
 import { useCallback, useContext, type ComponentProps } from 'react';
 
-export function Menu(props: Pick<ComponentProps<typeof core.Menu>, 'sections' | 'gap'>) {
+export function Menu(props: Pick<ComponentProps<typeof core.Menu>, 'sections' | 'gap' | 'aria-label'>) {
     const navigation = useContext(MenuNavigationContext);
     return <core.Menu {...props} value={navigation?.hash.slice(1)} onValueChange={navigation?.select} />;
 }

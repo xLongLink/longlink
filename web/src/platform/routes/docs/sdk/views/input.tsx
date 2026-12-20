@@ -1,4 +1,4 @@
-import { Field, Input } from '@xlonglink/core';
+import { Field, Input } from '@xlonglink/core/ui';
 import FormDocumentation from './form-documentation';
 
 /** Shows a native text input with a field label and description. */

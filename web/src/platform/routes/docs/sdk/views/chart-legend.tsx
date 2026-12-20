@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { ChartLegend } from '@xlonglink/core';
+import { ChartLegend } from '@xlonglink/core/ui';
 
 /** Shows standalone legends for series and segment charts without chart context. */
 function ChartLegendExample() {

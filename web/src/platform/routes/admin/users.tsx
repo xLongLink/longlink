@@ -1,7 +1,7 @@
 import { Listing } from './listing';
 import { useFilters } from './use-filters';
 import { useApi } from '@/lib/hooks/use-api';
-import { Text, Stack, Avatar, Timestamp } from '@xlonglink/core';
+import { Text, Stack, Avatar, Timestamp } from '@xlonglink/core/ui';
 import { zPageAdminUserSummary } from '@/lib/generated/platform-api-v1/zod.gen';
 
 export default function Users() {

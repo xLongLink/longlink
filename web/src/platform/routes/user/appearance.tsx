@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { useUpdateUser } from '@/platform/hooks/use-user';
-import { Card, Text, Stack, Heading } from '@xlonglink/core';
 import { AppearanceContext } from '@/lib/hooks/use-appearance';
+import { Card, Text, Stack, Heading } from '@xlonglink/core/ui';
 
 /** Previews and saves personal appearance without changing any Solution configuration. */
 export default function AppearanceSettings() {

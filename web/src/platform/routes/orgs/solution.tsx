@@ -9,7 +9,7 @@ import * as permissions from '@/platform/permissions';
 import { SolutionPage } from '@/views/host/solution-page';
 import { useParams, useOutletContext } from 'react-router';
 import NotFoundLayout from '@/components/layouts/not-found';
-import { Text, Stack, Empty, Heading } from '@xlonglink/core';
+import { Text, Stack, Empty, Heading } from '@xlonglink/core/ui';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';

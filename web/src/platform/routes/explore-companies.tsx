@@ -2,7 +2,7 @@ import { api } from '@/lib/api';
 import { useEffect, useRef } from 'react';
 import type { LoaderFunctionArgs } from 'react-router';
 import { zCompanyPage } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Avatar, Pagination, Input, Button } from '@xlonglink/core';
+import { Field, Avatar, Pagination, Input, Button } from '@xlonglink/core/ui';
 import { Form, Link, useLoaderData, useLocation, useNavigation, useSearchParams, useSubmit } from 'react-router';
 
 export {

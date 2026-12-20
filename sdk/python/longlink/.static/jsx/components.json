@@ -1059,11 +1059,6 @@
                     "type": "\"primary\" | \"secondary\" | \"destructive\" | \"outline\"",
                     "description": "Badge color variant.",
                     "default": "primary"
-                },
-                {
-                    "name": "render",
-                    "type": "ReactElement | ((props) => ReactElement)",
-                    "description": "Replaces the default span. Native span attributes, events, and refs are supported; component styling is fixed."
                 }
             ],
             "source": "custom",
@@ -1200,11 +1195,6 @@
                     "description": "HTML value attribute for form submission."
                 },
                 { "name": "form", "type": "string", "description": "Associates the button with a form element by ID." },
-                {
-                    "name": "render",
-                    "type": "ReactElement | ((props, state) => ReactElement)",
-                    "description": "Native element composition. DOM attributes, refs, and event handlers are supported; component styling is fixed."
-                },
                 { "name": "disabled", "type": "boolean", "description": "Disables the button." },
                 {
                     "name": "focusableWhenDisabled",
@@ -1481,7 +1471,8 @@
                     "type": "string",
                     "description": "Scoped Solution operation path returning the file to preview."
                 },
-                { "name": "title", "type": "string", "description": "Accessible name for the embedded file." }
+                { "name": "title", "type": "string", "description": "Accessible name for the embedded file." },
+                { "name": "fit", "type": "\"width\" | \"page\"", "description": "Fit PDF content to the available width or show the entire page." }
             ],
             "source": "custom",
             "justification": "Loads scoped attachment bytes and renders supported media inline without exposing host credentials or weakening the Solution sandbox."
@@ -1544,7 +1535,7 @@
             "name": "Grid",
             "category": "Layouts",
             "introduction": "Arranges View content into equal-width columns with configurable responsive layouts.",
-            "guidance": "A numeric columns value keeps one column through 768px. Use an object for explicit responsive counts: base, sm (640px), md (768px), lg (1024px), and xl (1280px); omitted breakpoints inherit the preceding count. Padding uses theme spacing units, like Stack, with inline and block overrides. GridItem spans apply above 768px and remain full-width at 768px or less. Accepts native div attributes and events without styling overrides.",
+            "guidance": "A numeric columns value keeps one column through 768px. Use an object for explicit responsive counts: base, sm (640px), md (768px), lg (1024px), and xl (1280px); omitted breakpoints inherit the preceding count. Padding uses theme spacing units, like Stack, with inline and block overrides. GridItem spans are limited to the current column count. Accepts native div attributes and events without styling overrides.",
             "keywords": ["columns", "layout", "dashboard"],
             "properties": [
                 { "name": "children", "type": "ReactNode", "description": "Grid content." },
@@ -1791,6 +1782,12 @@
             "keywords": ["navigation", "sidebar", "sections"],
             "properties": [
                 {
+                    "name": "aria-label",
+                    "type": "string",
+                    "description": "Accessible name for the navigation.",
+                    "default": "Navigation"
+                },
+                {
                     "name": "sections",
                     "type": "readonly MenuSection[]",
                     "description": "Sections containing navigation entries and their content."
@@ -1827,9 +1824,14 @@
                     "description": "Optional Lucide icon name displayed beside the label."
                 },
                 {
+                    "name": "item.id",
+                    "type": "string",
+                    "description": "Stable, unique URL fragment. Use lowercase letters and digits separated by single hyphens, up to 256 characters."
+                },
+                {
                     "name": "item.label",
                     "type": "string",
-                    "description": "Navigation label; its lowercase, hyphenated form identifies the item's URL fragment."
+                    "description": "Navigation label. When id is omitted, Menu derives a unique fragment from the label."
                 },
                 {
                     "name": "subsection.items",

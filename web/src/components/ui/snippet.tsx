@@ -1,5 +1,5 @@
 import { Clipboard, Check, X } from 'lucide-react';
-import { Button, CodeBlock } from '@xlonglink/core';
+import { Button, CodeBlock } from '@xlonglink/core/ui';
 import { useEffect, useState, type ComponentProps } from 'react';
 
 const icons = { Copy: Clipboard, Copied: Check, 'Copy failed': X };

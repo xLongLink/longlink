@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, FormProvider } from 'react-hook-form';
 import { AuthLayout, PasswordConfirmation } from './auth-layout';
 import { emailPayloadSchema, type EmailPayload } from './validation';
-import { Field, Form, Icon, Text, Input, Stack, Button } from '@xlonglink/core';
+import { Field, Form, Icon, Text, Input, Stack, Button } from '@xlonglink/core/ui';
 
 /** Requests a password reset email without disclosing whether an account exists. */
 export default function ForgotPassword() {

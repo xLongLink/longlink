@@ -3,8 +3,8 @@ import { RefreshCw } from 'lucide-react';
 import { ApiBoundary } from '@/components/api';
 import { Snippet } from '@/components/ui/snippet';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Stack, Button, Dialog } from '@xlonglink/core';
 import { useSuspenseQuery } from '@tanstack/react-query';
+import { Stack, Button, Dialog } from '@xlonglink/core/ui';
 
 export function SolutionLogsDialog({ solutionId, onClose }: { solutionId: string; onClose: () => void }) {
     return (

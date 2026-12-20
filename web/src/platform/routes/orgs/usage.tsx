@@ -10,7 +10,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, Controller } from 'react-hook-form';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Field, Card, Text, Input, Stack, Button, Heading, Progress, Separator } from '@xlonglink/core';
+import { Field, Card, Text, Input, Stack, Button, Heading, Progress, Separator } from '@xlonglink/core/ui';
 
 const resources = [
     { key: 'cpu', label: 'CPU', unit: 'vCPU', step: 0.25, scale: 1000 },

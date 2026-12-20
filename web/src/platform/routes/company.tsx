@@ -1,7 +1,7 @@
 import { siteUrl } from '@/site';
 import { api, ApiError } from '@/lib/api';
 import { Page } from '@/components/ui/page';
-import { Avatar, Tabs } from '@xlonglink/core';
+import { Avatar, Tabs } from '@xlonglink/core/ui';
 import { Link as RegistryLink } from '@/components/ui/link';
 import { zCompanyProfile } from '@/lib/generated/platform-api-v1/zod.gen';
 import { Link, replace, useLoaderData, type LoaderFunctionArgs } from 'react-router';

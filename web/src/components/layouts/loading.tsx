@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Platform from '@/components/layouts/platform';
-import { Skeleton, SidebarMenuButton } from '@xlonglink/core';
+import { Skeleton, SidebarMenuButton } from '@xlonglink/core/ui';
 import { PageContainer } from '@/components/layouts/page-container';
 
 export function ViewLoading({ label = 'Loading page' }: { label?: string }) {

@@ -1,6 +1,6 @@
 import { ApiError } from '@/lib/api';
 import type { ReactNode } from 'react';
-import { Button } from '@xlonglink/core';
+import { Button } from '@xlonglink/core/ui';
 import Brand from '@/platform/layouts/brand';
 import { Navigate, Outlet } from 'react-router';
 import { PageError } from '@/components/ui/utils';

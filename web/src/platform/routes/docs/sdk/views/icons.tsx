@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Box, Grid, Icon, Stack } from '@xlonglink/core';
+import { Box, Grid, Icon, Stack } from '@xlonglink/core/ui';
 
 /** Documents Icon in LongLink Views. */
 export default function IconsPage() {

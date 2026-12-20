@@ -1,4 +1,4 @@
-import type { FilterQuery, FilterNode } from '@xlonglink/core';
+import type { FilterQuery, FilterNode } from '@xlonglink/core/ui';
 
 function isJsonValue(value: unknown, depth: number, budget: { remaining: number }): boolean {
     if (depth > 16 || --budget.remaining < 0) return false;

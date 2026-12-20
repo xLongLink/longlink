@@ -7,7 +7,7 @@ import { PendingRequests } from './pending';
 import { createRoot } from 'react-dom/client';
 import { ReportedError } from '@/lib/reported';
 import { ErrorBoundary } from 'react-error-boundary';
-import { Spinner, ConfirmationProvider } from '@xlonglink/core';
+import { Spinner, ConfirmationProvider } from '@xlonglink/core/ui';
 import { createMenuNavigation, createUrlState } from './navigation';
 import { appearanceSchema, type Appearance } from '@/lib/appearance';
 import { RequestContext, LinkNavigationContext, DialogActivityContext } from './capabilities';

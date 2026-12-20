@@ -1,8 +1,7 @@
 import ViewLayout from './view-layout';
 import { useMemo, useState } from 'react';
+import { useTable, type ColumnDef, dataGridFeatures, type DataGridFeatures } from '@xlonglink/core/hooks';
 import {
-    useTable,
-    type ColumnDef,
     Box,
     Button,
     DataGrid,
@@ -12,10 +11,8 @@ import {
     DataGridTable,
     Empty,
     Frame,
-    Input,
-    dataGridFeatures,
-    type DataGridFeatures
-} from '@xlonglink/core';
+    Input
+} from '@xlonglink/core/ui';
 
 const files = [
     { name: 'purchase-order-871.pdf', type: 'PDF' },

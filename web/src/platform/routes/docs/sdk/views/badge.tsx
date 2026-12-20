@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Stack, Badge } from '@xlonglink/core';
+import { Stack, Badge } from '@xlonglink/core/ui';
 
 /** Documents Badge in LongLink Views. */
 export default function BadgePage() {

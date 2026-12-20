@@ -1,4 +1,4 @@
-import { Field, Slider } from '@xlonglink/core';
+import { Field, Slider } from '@xlonglink/core/ui';
 import FormDocumentation from './form-documentation';
 
 /** Shows a scalar slider with one native form value and associated feedback. */

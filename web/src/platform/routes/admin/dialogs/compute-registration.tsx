@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Text, Input, Button, Textarea } from '@xlonglink/core';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
+import { Field, Text, Input, Button, Textarea } from '@xlonglink/core/ui';
 
 const registrationSchema = schemas.zComputeRegistryCreate.extend({
     name: z.string().trim().pipe(schemas.zComputeRegistryCreate.shape.name),

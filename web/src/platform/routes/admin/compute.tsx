@@ -2,9 +2,10 @@ import { api } from '@/lib/api';
 import { Listing } from './listing';
 import { useFilters } from './use-filters';
 import { useApi } from '@/lib/hooks/use-api';
+import { useConfirm } from '@xlonglink/core/hooks';
 import { useSelection } from '@/lib/hooks/use-selection';
+import { Text, Stack, Button, Dialog } from '@xlonglink/core/ui';
 import { ComputeRegistration } from './dialogs/compute-registration';
-import { Text, Stack, Button, Dialog, useConfirm } from '@xlonglink/core';
 import { zPageComputeRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 
 export default function Compute() {

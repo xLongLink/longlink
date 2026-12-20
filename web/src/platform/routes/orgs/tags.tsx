@@ -1,6 +1,7 @@
 import type { z } from 'zod';
 import { api } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
+import { useConfirm } from '@xlonglink/core/hooks';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -18,9 +19,8 @@ import {
     Separator,
     TableBody,
     TableCell,
-    useConfirm,
     type DropdownItem
-} from '@xlonglink/core';
+} from '@xlonglink/core/ui';
 
 type Tag = z.output<typeof zOrganizationTagResponse>;
 type TagAction = { kind: 'create' } | { kind: 'edit'; tag: Tag };

@@ -1,4 +1,4 @@
-import { Button, Dialog } from '@xlonglink/core';
+import { Button, Dialog } from '@xlonglink/core/ui';
 import { useAction } from '@/platform/hooks/use-action';
 import { AlertDialog } from '@base-ui/react/alert-dialog';
 

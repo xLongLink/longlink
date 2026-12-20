@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Snippet } from '@/components/ui/snippet';
-import { Logo, Wordmark } from '@xlonglink/core/react';
+import { Logo, Wordmark } from '@xlonglink/core/brand';
 import { PublicArticle } from '@/components/layouts/article';
 
 const article = {

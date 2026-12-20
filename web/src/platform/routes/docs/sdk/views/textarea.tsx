@@ -1,5 +1,5 @@
-import { Field, Textarea } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
+import { Field, Textarea } from '@xlonglink/core/ui';
 
 /** Shows an uncontrolled textarea with an associated label. */
 export function TextareaExample() {

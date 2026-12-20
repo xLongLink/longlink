@@ -1,6 +1,6 @@
-import { Box } from '@xlonglink/core';
 import ViewLayout from './view-layout';
 import type { ReactNode } from 'react';
+import { Box } from '@xlonglink/core/ui';
 
 /** Keeps form previews editable and documents the same API published to Solution authors. */
 export default function FormDocumentation({
