@@ -73,17 +73,17 @@ export default function ExploreSolutions() {
         );
     } else if (isError) {
         results = (
-            <div className="min-w-0 overflow-clip border border-border bg-transparent p-4" role="status">
+            <Box overflow="clip" background="outline" padding={4} role="status">
                 <Empty title="Unable to load solutions">
                     <Button type="button" size="sm" variant="outline" onClick={() => void refetch()}>
                         Retry
                     </Button>
                 </Empty>
-            </div>
+            </Box>
         );
     } else if (solutions.length === 0) {
         results = (
-            <div className="min-w-0 overflow-clip border border-border bg-transparent p-4" role="status">
+            <Box overflow="clip" background="outline" padding={4} role="status">
                 <Empty title="No public solutions">
                     <Button
                         type="button"
@@ -102,12 +102,12 @@ export default function ExploreSolutions() {
                         {page > 1 ? 'First page' : 'Refresh'}
                     </Button>
                 </Empty>
-            </div>
+            </Box>
         );
     } else {
         results = (
             <>
-                <ul className="flex min-w-0 flex-col gap-4">
+                <Stack as="ul" gap={4}>
                     {solutions.map((solution) => {
                         const { banner } = solution;
 
@@ -154,7 +154,7 @@ export default function ExploreSolutions() {
                             </li>
                         );
                     })}
-                </ul>
+                </Stack>
                 {total > pageSize && (
                     <Pagination page={page} pageSize={pageSize} totalItems={total} onPageChange={setPage} />
                 )}
@@ -163,12 +163,8 @@ export default function ExploreSolutions() {
     }
 
     return (
-        <section
-            aria-label="Public solutions"
-            aria-busy={isPending}
-            className="flex flex-col p-6 gap-4 mx-auto w-full min-w-0 max-w-3xl"
-        >
+        <Stack as="section" container="3xl" gap={4} aria-label="Public solutions" aria-busy={isPending}>
             {results}
-        </section>
+        </Stack>
     );
 }

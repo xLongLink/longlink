@@ -54,6 +54,14 @@ const valid = (
             }}
         />
         <FileViewer src="/api/file" title="File" />
+        <Stack as="main" container="5xl">
+            <Stack direction="horizontal" adaptive>
+                <Heading level={1}>Overview</Heading>
+            </Stack>
+            <Grid columns={3}>
+                <Box overflow="clip" />
+            </Grid>
+        </Stack>
         <Timestamp value="2026-01-01" />
         <Icon icon="credit-card" size="lg" tile="soft" tone="primary" />
         <Icon icon="credit-card" size="lg" tile="solid" tone="secondary" />
@@ -64,6 +72,9 @@ const valid = (
         <Icon icon="trash" tone="destructive" />
     </>
 );
+
+// @ts-expect-error Container widths use the Core presets.
+const invalidContainer = <Stack container="1000px" />;
 
 // @ts-expect-error Icon tones use the supported color palette.
 const iconTone = <Icon icon="info" tone="brand" />;
@@ -128,6 +139,7 @@ export {
     chartKey,
     chartSeries,
     valid,
+    invalidContainer,
     iconTone,
     iconVariant,
     tableStyle,

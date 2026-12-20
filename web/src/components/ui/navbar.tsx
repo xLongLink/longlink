@@ -1,10 +1,10 @@
 import { cn } from '@/lib/classes';
 import type { ReactNode } from 'react';
 import { Link } from '@/components/ui/link';
-import { Button } from '@xlonglink/core/ui';
 import { useEffect, useState } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { Link as RouterLink } from 'react-router';
+import { Button, Stack } from '@xlonglink/core/ui';
 import { Wordmark } from '@/components/ui/wordmark';
 import { ExternalLink, Menu, X } from 'lucide-react';
 import { useMediaQuery } from '@/lib/hooks/use-media-query';
@@ -108,9 +108,9 @@ export function Navbar({
                                                 <X aria-hidden="true" />
                                             </Dialog.Close>
                                         </div>
-                                        <nav aria-label="Public pages" className="flex flex-col gap-4">
+                                        <Stack as="nav" aria-label="Public pages" gap={4}>
                                             <PublicLinks mobile onNavigate={() => setMenuOpen(false)} />
-                                        </nav>
+                                        </Stack>
                                     </Dialog.Popup>
                                 </Dialog.Portal>
                             </Dialog.Root>
