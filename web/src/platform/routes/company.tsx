@@ -57,7 +57,7 @@ export default function Company() {
             description={company.description || `Company and contact details for ${company.name}.`}
         >
             <link rel="canonical" href={new URL(`/ch/${encodeURIComponent(company.slug)}`, siteUrl).href} />
-            <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-8 sm:py-12">
+            <Stack as="main" container="5xl" gap={6}>
                 <Stack direction="horizontal" align="center" justify="between" gap={4}>
                     <Link
                         to="/explore/companies/"
@@ -78,7 +78,7 @@ export default function Company() {
                         </RegistryLink>
                     )}
                 </Stack>
-                <header className="flex items-start gap-4">
+                <Stack as="header" direction="horizontal" align="start" gap={4}>
                     <Avatar src={company.logo} name={company.name} shape="rounded" size="lg" aria-hidden />
                     <Box>
                         <h1 className="text-2xl leading-8 font-semibold break-words tracking-tight sm:text-3xl sm:leading-8">
@@ -115,7 +115,7 @@ export default function Company() {
                             </div>
                         )}
                     </Box>
-                </header>
+                </Stack>
                 <Grid columns={{ md: 3 }} align="start" gap={8}>
                     <Item columns={2}>
                         <Tabs
@@ -226,7 +226,7 @@ export default function Company() {
                         />
                     </Item>
                     <Stack as="aside" aria-label="Company information">
-                        <dl className="flex flex-col gap-3">
+                        <Stack as="dl">
                             {metadata.map((item) => (
                                 <Stack direction="horizontal" align="start" key={item.label}>
                                     <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-muted/40 text-muted-foreground">
@@ -252,10 +252,10 @@ export default function Company() {
                                     </Box>
                                 </Stack>
                             ))}
-                        </dl>
+                        </Stack>
                     </Stack>
                 </Grid>
-            </main>
+            </Stack>
         </Page>
     );
 }

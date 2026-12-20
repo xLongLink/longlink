@@ -3,8 +3,8 @@ import { Box, Text, Stack, Item } from '@xlonglink/core/ui';
 
 export function StackExample() {
     return (
-        <Box width={320} maxWidth="100%">
-            <Stack direction="horizontal" align="center" gap={3}>
+        <Stack container="3xl">
+            <Stack direction="horizontal" adaptive>
                 <Box background="outline">
                     <Stack padding={3}>
                         <Text>Label</Text>
@@ -18,7 +18,7 @@ export function StackExample() {
                     </Box>
                 </Item>
             </Stack>
-        </Box>
+        </Stack>
     );
 }
 
@@ -29,8 +29,8 @@ export function StackExample() {
 ```jsx
 function Example() {
     return (
-        <Box width={320} maxWidth="100%">
-            <Stack direction="horizontal" align="center" gap={3}>
+        <Stack container="3xl">
+            <Stack direction="horizontal" adaptive>
                 <Box background="outline">
                     <Stack padding={3}>
                         <Text>Label</Text>
@@ -44,7 +44,7 @@ function Example() {
                     </Box>
                 </Item>
             </Stack>
-        </Box>
+        </Stack>
     );
 }
 ```
