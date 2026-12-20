@@ -1,11 +1,10 @@
+import ts from 'typescript';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
+import { generateDtsBundle } from 'dts-bundle-generator';
+import iconImports from 'lucide-react/dynamicIconImports.mjs';
+
 export async function declarations() {
-    const [{ default: ts }, { generateDtsBundle }, { default: iconImports }] = await Promise.all([
-        import('typescript'),
-        import('dts-bundle-generator'),
-        import('lucide-react/dynamicIconImports.mjs')
-    ]);
     const entry = path.join(import.meta.dirname, 'frontend.ts');
     const configPath = path.join(import.meta.dirname, '../tsconfig.json');
     const config = ts.readConfigFile(configPath, ts.sys.readFile);

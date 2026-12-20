@@ -12,7 +12,7 @@
         "typecheck:views": "bun --bun tsc -p tests/views/fixtures/tsconfig.json",
         "build:api": "bun --bun tsc && bun scripts/build.tsx api",
         "build:sdk": "bun --bun tsc && bun run build:sdk:bundle",
-        "build:sdk:bundle": "bun run build:views && bun scripts/build.tsx sdk",
+        "build:sdk:bundle": "bun scripts/build.tsx sdk",
         "export:platform-api": "uv --directory ../api run --env-file .env.sample python -m scripts.openapi",
         "format": "bun lint --quiet --fix && bun fmt",
         "generate:platform-api": "bun run export:platform-api && bun --bun openapi-ts --file openapi-ts.config.ts",

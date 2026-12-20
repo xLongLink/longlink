@@ -67,7 +67,11 @@ async function document(file: string, pathname = '', children?: React.ReactNode)
             </body>
         </html>
     );
-    await Bun.write(`${directory}/${file}`, await Bun.readableStreamToText(prelude));
+    await Bun.write(`${directory}/${file}`, new Response(prelude));
+}
+
+function pagePath(page: string) {
+    return page === '/' ? '/' : `${page}/`;
 }
 
 function pageFile(page: string) {
@@ -79,7 +83,7 @@ function pageFile(page: string) {
 await document('index.html');
 if (sdk) {
     const { declarations } = await import('./declarations');
-    await cp('build/views', `${directory}/views`, { recursive: true });
+    await Bun.$`bun run build:views ${directory}/views`;
     await publishSolution(directory, '../sdk/python/longlink/.static', await declarations());
 } else {
     Bun.plugin(mdx);
@@ -88,7 +92,7 @@ if (sdk) {
     const pages = ['/', '/login', '/pricing', '/solutions', ...legalPaths, ...brandingPaths, ...documentationPaths];
     const handler = createStaticHandler(routes);
     for (const page of [...pages, '/404']) {
-        const pathname = page === '/' ? '/' : `${page}/`;
+        const pathname = pagePath(page);
         const context = await handler.query(new Request(new URL(pathname, siteUrl)));
         if (context instanceof Response || context.errors) throw new Error(`Cannot render ${page}`, { cause: context });
         const router = createStaticRouter(handler.dataRoutes, context);
@@ -110,7 +114,7 @@ if (sdk) {
     await Bun.write(`${directory}/spa.json`, JSON.stringify(routes.flatMap(spa)));
     const urls = pages
         .filter((page) => page !== '/login')
-        .map((page) => `    <url><loc>${new URL(page === '/' ? '/' : `${page}/`, siteUrl).href}</loc></url>`)
+        .map((page) => `    <url><loc>${new URL(pagePath(page), siteUrl).href}</loc></url>`)
         .join('\n');
     await Bun.write(
         `${directory}/sitemap-pages.xml`,
