@@ -62,6 +62,7 @@ export const legalPages = [
 export const legalPaths = legalPages.map((page) => page.url);
 
 // # Views
+export const viewsUrl = '/docs/sdk/views';
 export const viewPaths = {
     Hooks: '/docs/sdk/views/hooks',
     Layouts: '/docs/sdk/views/layouts',
@@ -157,6 +158,7 @@ const documentationSections = [
             { url: '/docs/sdk/routes', title: 'Routes', icon: Route },
             { url: '/docs/sdk/storage', title: 'Storage', icon: Folder },
             { url: '/docs/sdk/database', title: 'Database', icon: Database },
+            { url: viewsUrl, title: 'Views', icon: PanelsTopLeft },
             { url: '/docs/sdk/testing', title: 'Testing', icon: FlaskConical },
             { url: '/docs/sdk/building', title: 'Building', icon: Hammer }
         ]
@@ -164,7 +166,6 @@ const documentationSections = [
     {
         section: 'Views',
         pages: [
-            { url: '/docs/sdk/views', title: 'Introduction', icon: PanelsTopLeft },
             { url: viewPaths.Hooks, title: 'Hooks', icon: Webhook },
             { url: viewPaths.Layouts, title: 'Layout', icon: LayoutGrid },
             { url: viewPaths.Action, title: 'Action', icon: MousePointerClick },
@@ -196,3 +197,9 @@ export const documentationPages = documentationSections.flatMap(({ section, page
 );
 
 export const documentationPaths = documentationPages.map(({ url }) => url);
+export const documentationNavigation = documentationPages.filter(({ section }) => section !== 'Views');
+export const viewCategories = documentationPages.filter(({ section }) => section === 'Views');
+
+export function documentationNavPath(path: string) {
+    return path.startsWith(`${viewsUrl}/`) ? viewsUrl : path;
+}
