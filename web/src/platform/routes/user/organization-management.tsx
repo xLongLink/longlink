@@ -23,7 +23,7 @@ import {
     TableRow,
     TableHead,
     TableCell
-} from '@xlonglink/core';
+} from '@xlonglink/core/ui';
 
 const membershipsQuery = apiQueryOptions('/api/v1/me/organizations', schemas.zUserOrganizationMembership.array());
 

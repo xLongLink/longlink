@@ -3,7 +3,7 @@ import examples from './examples';
 import { useForm, Form } from '@/views';
 import ViewLayout, { ViewCode } from './view-layout';
 import { RequestContext } from '@/views/capabilities';
-import { Field, Box, Button, Select, Stack, Text } from '@xlonglink/core';
+import { Field, Box, Button, Select, Stack, Text } from '@xlonglink/core/ui';
 
 const statusOptions = [
     { value: 'open', label: 'Open' },

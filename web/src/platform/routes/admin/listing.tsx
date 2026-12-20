@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from 'react';
 import type { useFilters } from './use-filters';
+import { useTable, dataGridFeatures, type ColumnDef, type DataGridFeatures } from '@xlonglink/core/hooks';
 import {
     Icon,
     Text,
@@ -9,14 +10,10 @@ import {
     Button,
     Heading,
     DataGrid,
-    useTable,
     DataGridTable,
-    dataGridFeatures,
     DataGridPagination,
-    DataGridScrollArea,
-    type ColumnDef,
-    type DataGridFeatures
-} from '@xlonglink/core';
+    DataGridScrollArea
+} from '@xlonglink/core/ui';
 
 type ListingProps<Row extends { id: string }> = {
     title: string;

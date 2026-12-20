@@ -6,7 +6,7 @@ import { Navigate, useSearchParams } from 'react-router';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { zConsent, zAuthorizationRedirect } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Form, Text, Stack, Button, Select, Checkbox, Separator } from '@xlonglink/core';
+import { Field, Form, Text, Stack, Button, Select, Checkbox, Separator } from '@xlonglink/core/ui';
 
 /** Reuses browser login before granting selected Solutions to an account-level connector. */
 export default function McpAuthorization() {

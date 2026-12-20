@@ -1,7 +1,7 @@
 import { cn } from '@/lib/classes';
 import type { ReactNode } from 'react';
-import { Button } from '@xlonglink/core';
 import { Link } from '@/components/ui/link';
+import { Button } from '@xlonglink/core/ui';
 import { useEffect, useState } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { Link as RouterLink } from 'react-router';

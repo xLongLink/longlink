@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Field, Checkbox } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
+import { Field, Checkbox } from '@xlonglink/core/ui';
 
 /** Shows a checkbox whose visible label activates the control. */
 export function CheckboxExample() {

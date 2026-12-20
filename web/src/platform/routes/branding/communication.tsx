@@ -1,4 +1,4 @@
-import { Stack } from '@xlonglink/core';
+import { Stack } from '@xlonglink/core/ui';
 import { Link } from '@/components/ui/link';
 import { PublicArticle } from '@/components/layouts/article';
 

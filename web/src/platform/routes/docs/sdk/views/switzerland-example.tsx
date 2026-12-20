@@ -1,5 +1,5 @@
 import { switzerland, switzerlandAttribution } from './switzerland';
-import { Box, Map as ViewMap, MapGeoJSON, MapControls } from '@xlonglink/core';
+import { Box, Map as ViewMap, MapGeoJSON, MapControls } from '@xlonglink/core/ui';
 
 /** Shows detailed Swiss canton boundaries without street tiles. */
 export function SwitzerlandExample({ showControls }: { showControls: boolean }) {

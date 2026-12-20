@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Empty, Spinner } from '@xlonglink/core';
+import { Empty, Spinner } from '@xlonglink/core/ui';
 
 /** Renders a full-page loading indicator. */
 export function PageLoading({ label }: { label: string }) {

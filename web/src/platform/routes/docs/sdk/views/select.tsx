@@ -1,4 +1,4 @@
-import { Field, Select } from '@xlonglink/core';
+import { Field, Select } from '@xlonglink/core/ui';
 import FormDocumentation from './form-documentation';
 
 /** Shows labeled options rather than public popup composition. */

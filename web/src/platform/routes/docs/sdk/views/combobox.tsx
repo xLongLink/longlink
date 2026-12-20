@@ -1,5 +1,5 @@
-import { Field, Combobox } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
+import { Field, Combobox } from '@xlonglink/core/ui';
 
 /** Shows searchable labels with stable submitted values. */
 export function ComboboxExample() {

@@ -1,4 +1,4 @@
-import examples from '@xlonglink/core/docs/examples.json';
+import examples from './examples.json';
 
 export default {
     ...examples,

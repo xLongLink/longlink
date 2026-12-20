@@ -11,7 +11,7 @@ export default function TabsPage() {
                 In JSX Views, <code>id="section"</code> saves selection as <code>?section=activity</code>. Use a unique{' '}
                 <code>id</code> for each control. IDs accept letters, digits, underscores, and hyphens (up to 64
                 characters). Default selections omit the parameter. Without an ID, selection stays local or controlled.
-                Item values must be nonempty and at most 256 characters. Shared URLs and browser history restore enabled
+                URL-backed values can contain up to 8192 characters. Shared URLs and browser history restore enabled
                 tabs; missing or invalid values use <code>defaultValue</code>, then the first enabled item. Controlled
                 tabs keep <code>value</code> ownership and receive URL selections through <code>onValueChange</code>.
             </p>

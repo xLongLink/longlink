@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Map as ViewMap, Box } from '@xlonglink/core';
+import { Map as ViewMap, Box } from '@xlonglink/core/ui';
 
 /** Documents the shared map container with a world overview. */
 export default function MapPage() {

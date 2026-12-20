@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import ViewLayout from './view-layout';
-import { Pagination } from '@xlonglink/core';
+import { Pagination } from '@xlonglink/core/ui';
 
 /** Documents controlled pagination in LongLink Views. */
 export default function PaginationPage() {

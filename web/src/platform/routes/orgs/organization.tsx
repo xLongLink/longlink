@@ -3,7 +3,7 @@ import { Link } from '@/components/ui/link';
 import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { Boxes, ExternalLink, Plus } from 'lucide-react';
-import { Badge, Empty, Button, Heading } from '@xlonglink/core';
+import { Badge, Empty, Button, Heading } from '@xlonglink/core/ui';
 import { Link as RouterLink, useOutletContext } from 'react-router';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';

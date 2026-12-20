@@ -7,7 +7,7 @@ import { useNotification } from '@/lib/notifications';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch, FormProvider } from 'react-hook-form';
 import { emailPayloadSchema, type EmailPayload } from './validation';
-import { Field, Form, Icon, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
+import { Field, Form, Icon, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
 
 /** Starts stateless account registration with an email verification link. */
 export default function Register() {

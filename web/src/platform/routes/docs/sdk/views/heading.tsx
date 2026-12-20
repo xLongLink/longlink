@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Stack, Heading } from '@xlonglink/core';
+import { Stack, Heading } from '@xlonglink/core/ui';
 
 /** Documents Heading in LongLink Views. */
 export default function HeadingPage() {

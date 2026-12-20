@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Box, Progress } from '@xlonglink/core';
+import { Box, Progress } from '@xlonglink/core/ui';
 
 /** Documents Progress in LongLink Views. */
 export default function ProgressPage() {

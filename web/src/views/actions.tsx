@@ -1,4 +1,4 @@
-import * as core from '@xlonglink/core';
+import * as core from '@xlonglink/core/ui';
 import { ReportedError } from '@/lib/reported';
 import * as platform from '@/components/ui/link';
 import { isCanceledRequest } from '@/lib/errors';

@@ -1,5 +1,5 @@
-import { Box } from '@xlonglink/core';
-import * as charts from '@xlonglink/core';
+import { Box } from '@xlonglink/core/ui';
+import * as charts from '@xlonglink/core/ui';
 
 export type ChartName =
     'AreaChart' | 'BarChart' | 'LineChart' | 'PieChart' | 'RadarChart' | 'RadialBarChart' | 'Sankey';

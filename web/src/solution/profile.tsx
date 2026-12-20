@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { Menu } from '@base-ui/react/menu';
 import type { DevelopmentUser } from '@/views/manifest';
-import { Text, Avatar, SidebarMenuButton } from '@xlonglink/core';
+import { Text, Avatar, SidebarMenuButton } from '@xlonglink/core/ui';
 import { BookOpen, ChevronsUpDown, ExternalLink } from 'lucide-react';
 import { getDevelopmentUser, setDevelopmentUser } from '@/solution/development';
 import { AccountMenuContent, AccountMenuItem } from '@/components/ui/account-menu';

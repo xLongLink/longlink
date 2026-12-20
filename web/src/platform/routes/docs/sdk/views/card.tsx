@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import ViewLayout from './view-layout';
-import { Box, Card, Button, AreaChart } from '@xlonglink/core';
+import { Box, Card, Button, AreaChart } from '@xlonglink/core/ui';
 
 const requests = [
     { month: 'Jan', requests: 1842 },

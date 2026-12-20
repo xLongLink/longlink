@@ -1,6 +1,6 @@
 import { Toaster } from 'sonner';
-import { Button } from '@xlonglink/core';
 import { useLocation } from 'react-router';
+import { Button } from '@xlonglink/core/ui';
 import { PageError } from '@/components/ui/utils';
 import { createQueryRuntime } from '@/lib/react-query';
 import { ViewLoading } from '@/components/layouts/loading';

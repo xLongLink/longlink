@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import ViewLayout from './view-layout';
-import { Button, Dropdown } from '@xlonglink/core';
+import { Button, Dropdown } from '@xlonglink/core/ui';
 
 export default function DropdownPage() {
     return <ViewLayout name="Dropdown" example={{ title: 'Display options', preview: <DropdownExample /> }} />;

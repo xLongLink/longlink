@@ -1,8 +1,9 @@
 import { api } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
+import { useConfirm } from '@xlonglink/core/hooks';
 import { isPublicSolutionQuery } from '@/lib/react-query';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Field, Stack, Switch, StackItem, useConfirm } from '@xlonglink/core';
+import { Field, Stack, Switch, StackItem } from '@xlonglink/core/ui';
 
 /** Publishes or revokes anonymous read access without optimistic permission changes. */
 export function SolutionVisibility({

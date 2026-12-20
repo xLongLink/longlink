@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import ViewLayout from './view-layout';
-import { Field, Input, Stack, Button, Dialog } from '@xlonglink/core';
+import { Field, Input, Stack, Button, Dialog } from '@xlonglink/core/ui';
 
 /** Shows the same owned dialog API in centered and fullscreen layouts. */
 function DialogExample({ size }: { size: 'md' | 'full' }) {

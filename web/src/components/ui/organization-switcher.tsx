@@ -4,7 +4,7 @@ import { ChevronsUpDown } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Link as RouterLink } from 'react-router';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Button, Avatar, Skeleton, SidebarMenuButton } from '@xlonglink/core';
+import { Button, Avatar, Skeleton, SidebarMenuButton } from '@xlonglink/core/ui';
 import { AccountMenuContent, AccountMenuItem } from '@/components/ui/account-menu';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 

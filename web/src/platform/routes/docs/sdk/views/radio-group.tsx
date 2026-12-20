@@ -1,5 +1,5 @@
-import { Field, RadioGroup } from '@xlonglink/core';
 import FormDocumentation from './form-documentation';
+import { Field, RadioGroup } from '@xlonglink/core/ui';
 
 /** Shows independently labeled radio options inside a named group. */
 export function RadioGroupExample() {

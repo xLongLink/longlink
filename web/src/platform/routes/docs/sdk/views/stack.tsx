@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Box, Text, Stack, StackItem } from '@xlonglink/core';
+import { Box, Text, Stack, StackItem } from '@xlonglink/core/ui';
 
 /** Documents Stack in LongLink Views. */
 export default function StackPage() {

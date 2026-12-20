@@ -1,5 +1,5 @@
 import ViewLayout from './view-layout';
-import { Timestamp } from '@xlonglink/core';
+import { Timestamp } from '@xlonglink/core/ui';
 
 /** Documents Timestamp in LongLink Views. */
 export default function TimestampPage() {

@@ -1,5 +1,5 @@
 import { useOutletContext } from 'react-router';
-import { ConfirmationProvider } from '@xlonglink/core';
+import { ConfirmationProvider } from '@xlonglink/core/ui';
 import { lazy, Suspense, type ComponentType } from 'react';
 import { componentDocumentation } from '@/platform/publications';
 

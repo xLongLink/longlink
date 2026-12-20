@@ -9,13 +9,14 @@ import InvitationsSection from './invitations';
 import PaymentMethods from './payment-methods';
 import { ApiBoundary } from '@/components/api';
 import SolutionSettings from './solution-settings';
+import { useConfirm } from '@xlonglink/core/hooks';
 import * as permissions from '@/platform/permissions';
 import { Collapsible } from '@base-ui/react/collapsible';
 import { useLocation, useOutletContext } from 'react-router';
 import { organizationSettings } from '@/platform/organization-settings';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
-import { Text, Stack, Avatar, Heading, useConfirm, Button, ConfirmationProvider, Separator } from '@xlonglink/core';
+import { Text, Stack, Avatar, Heading, Button, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
 
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {

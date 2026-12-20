@@ -1,5 +1,6 @@
 import { api } from '@/lib/api';
 import { Link } from '@/components/ui/link';
+import { useConfirm } from '@xlonglink/core/hooks';
 import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { SolutionVisibility } from './solution-visibility';
@@ -23,9 +24,8 @@ import {
     Separator,
     TableBody,
     TableCell,
-    useConfirm,
     type DropdownItem
-} from '@xlonglink/core';
+} from '@xlonglink/core/ui';
 
 type Solution = ReturnType<typeof useOrganizationSolutions>[0][number];
 

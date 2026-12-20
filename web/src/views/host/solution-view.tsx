@@ -3,9 +3,9 @@ import { useParams } from 'react-router';
 import { JsxView } from '@/views/host/jsx-view';
 import { loadKernel } from '@/views/host/assets';
 import { useQuery } from '@tanstack/react-query';
-import { Button, Spinner } from '@xlonglink/core';
 import { useEffect, useEffectEvent } from 'react';
 import type { ViewRuntime } from '@/views/manifest';
+import { Button, Spinner } from '@xlonglink/core/ui';
 import { viewSourceOptions } from '@/views/host/queries';
 import { PageError, PageLoading } from '@/components/ui/utils';
 

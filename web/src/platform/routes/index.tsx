@@ -1,7 +1,7 @@
 import { Link } from '@/components/ui/link';
 import { Page } from '@/components/ui/page';
-import { Grid, Stack } from '@xlonglink/core';
 import { ArrowRight, Mail } from 'lucide-react';
+import { Grid, Stack } from '@xlonglink/core/ui';
 import { City } from '@/platform/components/city';
 import { Foundation } from '@/components/ui/foundation';
 import { HowItWorks } from '@/platform/components/how-it-works';

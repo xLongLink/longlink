@@ -20,7 +20,7 @@ import {
     TableRow,
     TableHead,
     TableCell
-} from '@xlonglink/core';
+} from '@xlonglink/core/ui';
 
 export function SolutionPermissionsDialog({
     solutionId,
