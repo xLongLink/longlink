@@ -56,17 +56,20 @@ const claims = t.Union([
     t.Object({ sub: t.Literal('anonymous'), profile: t.Null(), access }),
     t.Object({ sub: t.String({ format: 'uuid' }), profile, access })
 ]);
-const read = new Set(['GET', 'HEAD', 'OPTIONS']);
+export function isReadMethod(method: string) {
+    return method === 'GET' || method === 'HEAD' || method === 'OPTIONS';
+}
 
 /** Match the Platform's sorted endpoint indices and serialized field order. */
 export function permissions(app: AnyElysia) {
     const endpoints = app.routes
         .filter(({ path }) => path.startsWith('/api/'))
         .map(({ path, method }) => {
-            if (!read.has(method) && !['POST', 'PATCH', 'PUT', 'DELETE'].includes(method)) {
+            const read = isReadMethod(method);
+            if (!read && !['POST', 'PATCH', 'PUT', 'DELETE'].includes(method)) {
                 throw new Error(`Unsupported method: ${method}`);
             }
-            return { path, roles: read.has(method) ? ['read', 'write'] : ['write'], method };
+            return { path, roles: read ? ['read', 'write'] : ['write'], method };
         });
     const key = (endpoint: (typeof endpoints)[number]) => `${endpoint.method} ${endpoint.path}`;
     endpoints.sort((left, right) => {
@@ -86,6 +89,17 @@ export function permissions(app: AnyElysia) {
     if (Buffer.byteLength(catalog) > 262144) throw new Error('Endpoint catalog too large');
     const digest = new Bun.CryptoHasher('sha256').update(catalog).digest('hex');
     return { catalog, digest, endpoints };
+}
+
+/** Build the catalog on first use, after the Solution registers its routes. */
+export function createAccessCheck(app: AnyElysia) {
+    let catalog: ReturnType<typeof permissions> | undefined;
+    return (grants: typeof access.static, method: string, route: string) => {
+        catalog ??= permissions(app);
+        if (grants.catalog !== catalog.digest) return false;
+        const index = catalog.endpoints.findIndex((item) => item.method === method && item.path === route);
+        return index !== -1 && grants.endpoints.includes(index);
+    };
 }
 
 /** Verify the signed principal before exposing any profile or grants. */

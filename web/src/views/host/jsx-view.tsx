@@ -1,18 +1,23 @@
 import * as host from '@/views/host';
 import { useApiError } from '@/lib/errors';
+import { useModalFrame } from './use-modal-frame';
 import type { Appearance } from '@/lib/appearance';
-import { sha256Hex } from '@/views/host/integrity';
 import type { ViewRuntime } from '@/views/manifest';
 import { useLocation, useNavigate } from 'react-router';
-import { useScrollLock } from '@base-ui/utils/useScrollLock';
+import { resolveScopedNavigationUrl } from '@/views/url';
 import { PageError, PageLoading } from '@/components/ui/utils';
 import { AppearanceContext } from '@/lib/hooks/use-appearance';
-import { requestUrl, resolveScopedNavigationUrl } from '@/views/url';
-import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { commandSchema, moduleMessageSchema, MENU_HASH_MAX_LENGTH } from '@/views/protocol';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { createModuleLoader, type ViewKernel } from '@/views/host/assets';
+import {
+    type RequestCommand,
+    type DownloadCommand,
+    commandSchema,
+    moduleMessageSchema,
+    MENU_HASH_MAX_LENGTH
+} from '@/views/protocol';
 
 const BOOTSTRAP_TIMEOUT_MS = 10_000;
-const MODULE_CACHE_CHARACTERS = 8 * 1024 * 1024;
 
 /** Exposes only keys explicitly declared by this sandbox. */
 function urlState(search: string, keys: readonly string[]) {
@@ -39,15 +44,11 @@ export function JsxView({
     requestBaseUrl: string;
     navigationBaseUrl: string;
     runtime: ViewRuntime;
-    kernel: { script: string; styles: string; modules: Map<string, string> };
+    kernel: ViewKernel;
 }) {
-    const frame = useRef<HTMLIFrameElement>(null);
-
     const { theme } = useContext(AppearanceContext);
-
     const currentAppearance = useRef<Appearance>({ theme });
-
-    const appearancePort = useRef<MessagePort | null>(null);
+    const viewPort = useRef<MessagePort | null>(null);
     const urlKeys = useRef<readonly string[]>([]);
     const navigate = useNavigate();
     const location = useLocation();
@@ -56,61 +57,7 @@ export function JsxView({
     const [height, setHeight] = useState(1);
     const [modalOpen, setModalOpen] = useState(false);
 
-    // Share scroll-lock ownership with native Base UI overlays covering the Platform.
-    useScrollLock(modalOpen);
-
-    // Promote the existing frame without reparenting it, which would reload its document and lose View state.
-    useLayoutEffect(() => {
-        const element = frame.current;
-
-        if (!modalOpen || !element) return;
-        const container = element.parentElement;
-        if (!container) return;
-
-        const updateLayout = () => {
-            const { x, y, width } = container.getBoundingClientRect();
-            appearancePort.current?.postMessage({ type: 'modal-layout', bounds: { x, y, width } });
-        };
-
-        updateLayout();
-        window.addEventListener('resize', updateLayout);
-        element.showPopover();
-        const siblings = new Map<HTMLElement, boolean>();
-
-        // Preserve host pull-to-refresh suppression while the sandbox owns the viewport.
-        const overscroll = new Map<HTMLElement, string>();
-
-        for (const root of [document.documentElement, document.body]) {
-            overscroll.set(root, root.style.overscrollBehaviorY);
-            root.style.overscrollBehaviorY = 'none';
-        }
-
-        // Keep host controls out of keyboard and assistive-technology navigation during the fullscreen modal.
-        for (
-            let ancestor: HTMLElement = element;
-            ancestor.parentElement && ancestor !== document.body;
-            ancestor = ancestor.parentElement
-        ) {
-            for (const sibling of ancestor.parentElement.children) {
-                if (sibling instanceof HTMLElement && sibling !== ancestor) {
-                    siblings.set(sibling, sibling.inert);
-                    sibling.inert = true;
-                }
-            }
-        }
-
-        return () => {
-            window.removeEventListener('resize', updateLayout);
-            appearancePort.current?.postMessage({ type: 'modal-layout', bounds: null });
-            if (element.matches(':popover-open')) element.hidePopover();
-
-            for (const [sibling, inert] of siblings) sibling.inert = inert;
-
-            for (const [root, value] of overscroll) {
-                if (root.style.overscrollBehaviorY === 'none') root.style.overscrollBehaviorY = value;
-            }
-        };
-    }, [modalOpen]);
+    const frame = useModalFrame(modalOpen, viewPort);
 
     const [bootstrapState, setBootstrapState] = useState<
         | { status: 'preparing' }
@@ -122,17 +69,17 @@ export function JsxView({
 
     useEffect(() => {
         currentLocation.current = location;
-        appearancePort.current?.postMessage({
+        viewPort.current?.postMessage({
             type: 'menu',
             hash: location.hash.length <= MENU_HASH_MAX_LENGTH ? location.hash : ''
         });
-        appearancePort.current?.postMessage(urlState(location.search, urlKeys.current));
+        viewPort.current?.postMessage(urlState(location.search, urlKeys.current));
     }, [location]);
 
     // Update the mounted View without replacing its document or losing authored state.
     useEffect(() => {
         currentAppearance.current = { theme };
-        appearancePort.current?.postMessage({ type: 'appearance', appearance: currentAppearance.current });
+        viewPort.current?.postMessage({ type: 'appearance', appearance: currentAppearance.current });
     }, [theme]);
 
     useEffect(() => {
@@ -152,7 +99,7 @@ export function JsxView({
             clearTimeout(handshakeTimer);
             window.removeEventListener('message', ready);
 
-            if (appearancePort.current === channel.port1) appearancePort.current = null;
+            if (viewPort.current === channel.port1) viewPort.current = null;
             channel.port1.close();
             channel.port2.close();
             assets.port1.close();
@@ -196,7 +143,7 @@ export function JsxView({
                     '*',
                     [channel.port2, assets.port2]
                 );
-                appearancePort.current = channel.port1;
+                viewPort.current = channel.port1;
 
                 clearTimeout(handshakeTimer);
             } catch (error) {
@@ -207,145 +154,25 @@ export function JsxView({
         // Authenticate the bootstrap by its WindowProxy and fresh session before transferring a private port.
         window.addEventListener('message', ready);
 
-        // Serve only manifest-listed JavaScript from this Solution, never host imports or caller-selected URLs.
-        const manifest = runtime.modules;
-        const modules = new Map<string, Promise<string>>();
-
+        const loadModule = createModuleLoader(requestBaseUrl, runtime, kernel.modules, controller.signal);
         assets.port1.onmessage = async (event: MessageEvent<unknown>) => {
             if (controller.signal.aborted) return;
             const parsed = moduleMessageSchema.safeParse(event.data);
-
-            if (!parsed.success) {
-                fail('assets');
-
-                return;
-            }
-
-            if ('type' in parsed.data) {
+            if (!parsed.success || 'type' in parsed.data) {
                 fail('assets');
                 return;
             }
 
             const { id, path } = parsed.data;
-
             try {
-                if (!Object.hasOwn(manifest, path)) {
-                    throw new Error('Module is not part of the Solution runtime');
-                }
-
-                const expectedVersion = manifest[path];
-                const cached = kernel.modules.get(path);
-
-                if (cached !== undefined) {
-                    kernel.modules.delete(path);
-                    kernel.modules.set(path, cached);
-                    assets.port1.postMessage({ id, source: cached });
-                    return;
-                }
-
-                let pendingSource = modules.get(path);
-
-                if (!pendingSource) {
-                    pendingSource = (async () => {
-                        const url = new URL(requestUrl(requestBaseUrl, `views/${path}`), window.location.origin);
-                        url.searchParams.set('v', runtime.version);
-                        const body = await host.load(url.href, { signal: controller.signal });
-                        const bytes = await body.arrayBuffer();
-                        const version = await sha256Hex(bytes);
-
-                        if (version !== expectedVersion) throw new Error('Solution module integrity mismatch');
-
-                        const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-                        controller.signal.throwIfAborted();
-
-                        if (text.length <= MODULE_CACHE_CHARACTERS) {
-                            kernel.modules.set(path, text);
-                            let characters = 0;
-                            for (const value of kernel.modules.values()) characters += value.length;
-                            for (const [key, value] of kernel.modules) {
-                                if (characters <= MODULE_CACHE_CHARACTERS && kernel.modules.size <= 128) break;
-                                kernel.modules.delete(key);
-                                characters -= value.length;
-                            }
-                        }
-
-                        return text;
-                    })().finally(() => {
-                        modules.delete(path);
-                    });
-                    modules.set(path, pendingSource);
-                }
-
-                const text = await pendingSource;
-
+                const text = await loadModule(path);
                 if (!controller.signal.aborted) assets.port1.postMessage({ id, source: text });
             } catch {
                 if (!controller.signal.aborted) assets.port1.postMessage({ id, error: 'Solution module unavailable' });
             }
         };
 
-        channel.port1.onmessage = async (event: MessageEvent<unknown>) => {
-            const parsed = commandSchema.safeParse(event.data);
-
-            if (!parsed.success || controller.signal.aborted) return;
-            const command = parsed.data;
-
-            if (command.type === 'menu') {
-                const current = currentLocation.current;
-                const hash = `#${command.slug}`;
-                if (current.hash === hash) return;
-                currentLocation.current = { ...current, hash };
-                await navigate(`${current.pathname}${current.search}${hash}`, { preventScrollReset: true });
-                return;
-            }
-
-            if (command.type === 'url-subscribe') {
-                urlKeys.current = [...new Set(command.keys)];
-                channel.port1.postMessage(urlState(currentLocation.current.search, urlKeys.current));
-                return;
-            }
-
-            if (command.type === 'url-select') {
-                if (!urlKeys.current.includes(command.key)) return;
-                const current = currentLocation.current;
-                const url = new URL(`${current.pathname}${current.search}${current.hash}`, window.location.origin);
-                if (url.searchParams.get(command.key) === command.value) return;
-                if (command.value === null) url.searchParams.delete(command.key);
-                else url.searchParams.set(command.key, command.value);
-                currentLocation.current = { ...current, search: url.search };
-                await navigate(`${url.pathname}${url.search}${url.hash}`, { preventScrollReset: true });
-                return;
-            }
-
-            // Size the isolated document without creating a second page scrollport.
-            if (command.type === 'resize') {
-                setHeight(command.height);
-
-                return;
-            }
-
-            // Keep modal content sandboxed; only the host can promote its frame over Platform navigation.
-            if (command.type === 'modal') {
-                setModalOpen(command.open);
-
-                return;
-            }
-
-            if (command.type === 'navigate') {
-                try {
-                    // Keep relative navigation scoped to the current Solution.
-                    const destination = resolveScopedNavigationUrl(navigationBaseUrl, command.path);
-
-                    if (!destination) return;
-
-                    await navigate(destination);
-                } catch {
-                    // Invalid navigation does not acquire any host capability.
-                }
-
-                return;
-            }
-
+        async function execute(command: RequestCommand | DownloadCommand) {
             if (pending.has(command.id)) return;
 
             pending.add(command.id);
@@ -367,6 +194,73 @@ export function JsxView({
                 channel.port1.postMessage({ id: command.id, ok: false, error: failure.message });
             } finally {
                 pending.delete(command.id);
+            }
+        }
+
+        async function selectMenu(slug: string) {
+            const current = currentLocation.current;
+            const hash = `#${slug}`;
+            if (current.hash === hash) return;
+            currentLocation.current = { ...current, hash };
+            await navigate(`${current.pathname}${current.search}${hash}`, { preventScrollReset: true });
+        }
+
+        async function selectUrlKey(key: string, value: string | null) {
+            if (!urlKeys.current.includes(key)) return;
+            const current = currentLocation.current;
+            const url = new URL(`${current.pathname}${current.search}${current.hash}`, window.location.origin);
+            if (url.searchParams.get(key) === value) return;
+            if (value === null) url.searchParams.delete(key);
+            else url.searchParams.set(key, value);
+            currentLocation.current = { ...current, search: url.search };
+            await navigate(`${url.pathname}${url.search}${url.hash}`, { preventScrollReset: true });
+        }
+
+        async function navigateWithinSolution(path: string) {
+            try {
+                const destination = resolveScopedNavigationUrl(navigationBaseUrl, path);
+                if (destination) await navigate(destination);
+            } catch {
+                // Invalid navigation does not acquire any host capability.
+            }
+        }
+
+        channel.port1.onmessage = async (event: MessageEvent<unknown>) => {
+            if (controller.signal.aborted) return;
+            const parsed = commandSchema.safeParse(event.data);
+            if (!parsed.success) return;
+            const command = parsed.data;
+
+            switch (command.type) {
+                case 'menu': {
+                    await selectMenu(command.slug);
+                    return;
+                }
+                case 'url-subscribe': {
+                    urlKeys.current = [...new Set(command.keys)];
+                    channel.port1.postMessage(urlState(currentLocation.current.search, urlKeys.current));
+                    return;
+                }
+                case 'url-select': {
+                    await selectUrlKey(command.key, command.value);
+                    return;
+                }
+                case 'resize': {
+                    setHeight(command.height);
+                    return;
+                }
+                case 'modal': {
+                    setModalOpen(command.open);
+                    return;
+                }
+                case 'navigate': {
+                    await navigateWithinSolution(command.path);
+                    return;
+                }
+                case 'download':
+                case 'request': {
+                    await execute(command);
+                }
             }
         };
 
@@ -401,7 +295,7 @@ export function JsxView({
 
         // Replacing or unmounting a View revokes its channel and cancels every outstanding operation.
         return dispose;
-    }, [source, parameters, requestBaseUrl, navigationBaseUrl, navigate, reportError, kernel, runtime]);
+    }, [source, parameters, requestBaseUrl, navigationBaseUrl, navigate, reportError, kernel, runtime, frame]);
 
     if (bootstrapState.status === 'failed')
         return <PageError title="Unable to load this View" description={host.STARTUP_FAILURES[bootstrapState.stage]} />;

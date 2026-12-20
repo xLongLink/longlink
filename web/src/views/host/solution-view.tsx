@@ -1,11 +1,10 @@
 import * as host from '@/views/host';
-import { requestUrl } from '@/views/url';
 import { useParams } from 'react-router';
 import { JsxView } from '@/views/host/jsx-view';
+import { loadKernel } from '@/views/host/assets';
 import { useQuery } from '@tanstack/react-query';
 import { Button, Spinner } from '@xlonglink/core';
 import { useEffect, useEffectEvent } from 'react';
-import { sha256Hex } from '@/views/host/integrity';
 import type { ViewRuntime } from '@/views/manifest';
 import { viewSourceOptions } from '@/views/host/queries';
 import { PageError, PageLoading } from '@/components/ui/utils';
@@ -35,31 +34,7 @@ export function SolutionView({
         queryKey: ['view-runtime', requestBaseUrl, runtime],
         staleTime: Infinity,
         retry: false,
-        queryFn: async ({ signal }) => {
-            // Load the declared runtime only within its Solution proxy.
-            const urls = ['views/runtime.js', 'views/runtime.css'].map((asset) => {
-                const url = new URL(requestUrl(requestBaseUrl, asset), window.location.origin);
-                url.searchParams.set('v', runtime.version);
-
-                return url.href;
-            });
-
-            const [script, styles] = await Promise.all(
-                urls.map(async (url) => {
-                    const body = await host.load(url, { signal });
-
-                    return body.text();
-                })
-            );
-
-            // Reject stale or mixed runtime assets instead of silently rendering with the wrong components.
-            const content = `${script}\n${styles}\n${JSON.stringify(runtime.modules)}`;
-            const version = await sha256Hex(new TextEncoder().encode(content));
-
-            if (version !== runtime.version) throw new Error('The Solution View runtime does not match its manifest');
-
-            return { script, styles, modules: new Map<string, string>() };
-        }
+        queryFn: async ({ signal }) => await loadKernel(requestBaseUrl, runtime, signal)
     });
 
     const recoverRuntime = useEffectEvent(() => {

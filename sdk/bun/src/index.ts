@@ -1,6 +1,6 @@
 import { Elysia, t } from 'elysia';
 import { sql } from 'drizzle-orm';
-import { developmentIdentity, developmentUsers, identity, permissions } from './identity';
+import { developmentIdentity, developmentUsers, createAccessCheck, identity, isReadMethod } from './identity';
 import { storage } from './storage';
 import type { Database } from './database';
 import type { Settings } from './settings';
@@ -16,18 +16,18 @@ const ok = t.Object({ ok: t.Boolean() });
 
 /** Create an Elysia application with LongLink services and signed endpoint grants. */
 export function longlink(config: Settings, database: Database, web: Awaited<ReturnType<typeof frontend>>) {
-    let catalog: ReturnType<typeof permissions> | undefined;
     const app = new Elysia({ strictPath: true, systemRouter: false });
+    const hasEndpointAccess = createAccessCheck(app);
     return app
         .decorate({ database, storage: storage(config) })
         .derive({ as: 'global' }, async ({ request, route, status, cookie }) => {
-            const method = request.method;
+            const { method } = request;
             if (config.mode !== 'production') {
                 const profile = developmentIdentity(
                     config.mode === 'development' ? cookie['longlink-development-user'].value : undefined
                 );
                 if (!profile) return status(401, { detail: 'Invalid development identity' });
-                if (profile.role === 'read' && !['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+                if (profile.role === 'read' && !isReadMethod(method)) {
                     return status(403, { detail: 'Read-only access' });
                 }
                 return { user: profile.user };
@@ -36,21 +36,14 @@ export function longlink(config: Settings, database: Database, web: Awaited<Retu
             if (method === 'GET' && (route === '/health' || route === '/ready')) return { user: null };
             const principal = await identity(request, config.env.LONGLINK_IDENTITY_SECRET);
             if (!principal) return status(401, { detail: 'Authentication required' });
-            if (!principal.user && !['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+            if (!principal.user && !isReadMethod(method)) {
                 return status(403, { detail: 'Read-only access' });
             }
-            if (method !== 'GET' || !['/*', '/views.json'].includes(route)) {
-                catalog ??= permissions(app);
-                const index = catalog.endpoints.findIndex((item) => item.method === method && item.path === route);
-                if (
-                    index === -1 ||
-                    principal.access.catalog !== catalog.digest ||
-                    !principal.access.endpoints.includes(index)
-                ) {
-                    return status(403, { detail: 'Permission denied' });
-                }
-            }
-            return { user: principal.user };
+            const { user, access } = principal;
+            if (method === 'GET' && (route === '/*' || route === '/views.json')) return { user };
+
+            if (!hasEndpointAccess(access, method, route)) return status(403, { detail: 'Permission denied' });
+            return { user };
         })
         .get('/health', () => ({ ok: true }), { response: ok })
         .get(
