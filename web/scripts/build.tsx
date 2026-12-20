@@ -2,6 +2,7 @@ import mdx from './mdx';
 import path from 'node:path';
 import assetPlugin from './assets';
 import { siteUrl } from '../src/site';
+import { branding } from './branding';
 import { cp, rm } from 'node:fs/promises';
 import tailwind from 'bun-plugin-tailwind';
 import { prerender } from 'react-dom/static';
@@ -16,6 +17,9 @@ const directory = `build/${target}`;
 const assets = sdk ? '/_longlink/assets' : '/assets';
 await rm(directory, { recursive: true, force: true });
 await cp('public', directory, { recursive: true, filter: (file) => !sdk || file !== 'public/llms.txt' });
+for (const [name, file] of Object.entries(branding)) {
+    await Bun.write(`${directory}/${name}`, file);
+}
 const { outputs } = await Bun.build({
     entrypoints: [`src/${sdk ? 'solution' : 'platform'}/main.tsx`],
     outdir: directory + assets,
