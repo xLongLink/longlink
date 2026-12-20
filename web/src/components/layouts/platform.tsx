@@ -110,9 +110,9 @@ function PlatformLayout({
                                     render={<RouterLink to={homeHref} aria-label="LongLink home" />}
                                 >
                                     {isCollapsed ? (
-                                        <Logo aria-hidden className="size-8! fill-[#111] dark:fill-white" />
+                                        <Logo aria-hidden className="size-8!" />
                                     ) : (
-                                        <Wordmark aria-hidden className="h-auto! w-full! fill-black dark:fill-white" />
+                                        <Wordmark aria-hidden className="h-auto! w-full!" />
                                     )}
                                 </SidebarMenuButton>
                             )}
