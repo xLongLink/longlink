@@ -30,7 +30,7 @@ export default function Privacy() {
     // Keep the privacy policy within the shared public shell and legal reading order.
     return (
         <PublicArticle article={article} paths={legalPaths}>
-            <div className="flex flex-col gap-5 [&_:is(h1,h2,h3,h4,h5,h6)]:tracking-wide">
+            <Stack gap={5}>
                 <Heading level={1} id="privacy-policy">
                     Privacy Policy
                 </Heading>
@@ -358,7 +358,7 @@ export default function Privacy() {
                         support: <Link href="mailto:info@longlink.dev">info@longlink.dev</Link>.
                     </p>
                 </Stack>
-            </div>
+            </Stack>
         </PublicArticle>
     );
 }

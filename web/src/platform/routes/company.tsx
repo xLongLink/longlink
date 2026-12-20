@@ -1,11 +1,25 @@
 import { siteUrl } from '@/site';
 import { api, ApiError } from '@/lib/api';
+import { Link } from '@/components/ui/link';
 import { Page } from '@/components/ui/page';
-import { Link as RegistryLink } from '@/components/ui/link';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { zCompanyProfile } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Avatar, Box, Grid, Item, Stack, Tabs } from '@xlonglink/core/ui';
-import { Link, replace, useLoaderData, type LoaderFunctionArgs } from 'react-router';
-import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Building2, MapPin, Scale } from 'lucide-react';
+import { replace, useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import {
+    Avatar,
+    Box,
+    Grid,
+    Heading,
+    Icon,
+    Item,
+    Stack,
+    Table,
+    TableBody,
+    TableRow,
+    TableCell,
+    Tabs,
+    Text
+} from '@xlonglink/core/ui';
 
 export {
     CompanyErrorBoundary as ErrorBoundary,
@@ -37,18 +51,20 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
 /** Presents company details without account or claiming workflows. */
 export default function Company() {
     const { company } = useLoaderData<typeof loader>();
-    const metadata = [
-        {
-            label: 'UID',
-            value: company.uid,
-            icon: Building2,
-            href: `https://www.uid.admin.ch/Detail.aspx?uid_id=${company.uid}&lang=en`
-        },
-        { label: 'Sector', value: company.sector, icon: BriefcaseBusiness },
-        { label: 'Legal form', value: company.legal_form, icon: Scale },
-        { label: 'Canton', value: company.canton, icon: MapPin },
-        { label: 'Address', value: company.address, icon: MapPin }
-    ].filter((item) => item.value);
+    const metadata = (
+        [
+            {
+                label: 'UID',
+                value: company.uid,
+                icon: 'building-2',
+                href: `https://www.uid.admin.ch/Detail.aspx?uid_id=${company.uid}&lang=en`
+            },
+            { label: 'Sector', value: company.sector, icon: 'briefcase-business' },
+            { label: 'Legal form', value: company.legal_form, icon: 'scale' },
+            { label: 'Canton', value: company.canton, icon: 'map-pin' },
+            { label: 'Address', value: company.address, icon: 'map-pin' }
+        ] as const
+    ).filter((item) => item.value);
     const locations = company.locations ?? [];
 
     return (
@@ -59,33 +75,25 @@ export default function Company() {
             <link rel="canonical" href={new URL(`/ch/${encodeURIComponent(company.slug)}`, siteUrl).href} />
             <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-8 sm:py-12">
                 <Stack direction="horizontal" align="center" justify="between" gap={4}>
-                    <Link
-                        to="/explore/companies/"
-                        className="flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-                    >
+                    <Link href="/explore/companies/">
                         <ArrowLeft size={16} aria-hidden />
                         Companies
                     </Link>
                     {company.registry_url && (
-                        <RegistryLink
-                            href={company.registry_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            variant="outline"
-                        >
+                        <Link href={company.registry_url} target="_blank" rel="noopener noreferrer" variant="outline">
                             Registry
                             <ArrowUpRight size={14} aria-hidden />
-                        </RegistryLink>
+                        </Link>
                     )}
                 </Stack>
                 <header className="flex items-start gap-4">
                     <Avatar src={company.logo} name={company.name} shape="rounded" size="lg" aria-hidden />
-                    <Box>
-                        <h1 className="text-2xl leading-8 font-semibold break-words tracking-tight sm:text-3xl sm:leading-8">
+                    <Stack gap={2}>
+                        <Heading level={1} size={2}>
                             {company.name}
-                        </h1>
+                        </Heading>
                         {(company.website || company.email || company.phone) && (
-                            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm break-all text-muted-foreground">
+                            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm break-all text-muted-foreground">
                                 {company.website && (
                                     <a
                                         href={company.website}
@@ -114,7 +122,7 @@ export default function Company() {
                                 )}
                             </div>
                         )}
-                    </Box>
+                    </Stack>
                 </header>
                 <Grid columns={{ md: 3 }} align="start" gap={8}>
                     <Item columns={2}>
@@ -127,25 +135,22 @@ export default function Company() {
                                     value: 'description',
                                     label: 'Description',
                                     content: (
-                                        <div className="flex min-w-0 flex-col gap-5 pt-3">
+                                        <Stack paddingBlock={3}>
                                             {company.description && (
                                                 <p className="leading-6 whitespace-pre-line [overflow-wrap:anywhere]">
                                                     {company.description}
                                                 </p>
                                             )}
-                                        </div>
+                                        </Stack>
                                     )
                                 },
                                 {
                                     value: 'sites',
                                     label: 'Sites',
                                     content: (
-                                        <div className="flex min-w-0 flex-col gap-5 pt-3">
-                                            <table
-                                                aria-label="Company sites"
-                                                className="w-full table-fixed border-y border-border text-left text-sm"
-                                            >
-                                                <tbody className="divide-y divide-border">
+                                        <Stack paddingBlock={3}>
+                                            <Table aria-label="Company sites" wrap>
+                                                <TableBody>
                                                     {locations.map((location) => {
                                                         let siteLabel;
                                                         if (location.kind === 'operating') {
@@ -157,18 +162,17 @@ export default function Company() {
                                                         }
 
                                                         return (
-                                                            <tr
+                                                            <TableRow
                                                                 key={`${location.kind}-${location.address}-${location.email}-${location.phone}`}
-                                                                className="hover:bg-muted/50"
                                                             >
-                                                                <td className="px-2 py-2">
+                                                                <TableCell>
                                                                     <div className="flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]">
-                                                                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                                                                            <MapPin size={16} aria-hidden />
-                                                                        </span>
+                                                                        <Icon icon="map-pin" tile="soft" tone="muted" />
                                                                         <Stack align="start" gap={1}>
-                                                                            <h2 className="text-xs text-muted-foreground">
-                                                                                {siteLabel}
+                                                                            <h2>
+                                                                                <Text size="xs" tone="muted">
+                                                                                    {siteLabel}
+                                                                                </Text>
                                                                             </h2>
                                                                             {location.address && (
                                                                                 <a
@@ -198,28 +202,20 @@ export default function Company() {
                                                                             )}
                                                                         </Stack>
                                                                     </div>
-                                                                </td>
-                                                                <td className="w-20 px-2 py-2 align-middle">
-                                                                    <div className="flex flex-col items-end gap-2 text-xs text-muted-foreground">
-                                                                        {location.source_url && (
-                                                                            <a
-                                                                                href={location.source_url}
-                                                                                target="_blank"
-                                                                                rel="noopener noreferrer"
-                                                                                className="inline-flex items-center gap-0.5 hover:text-foreground hover:underline underline-offset-4"
-                                                                            >
-                                                                                Source
-                                                                                <ArrowUpRight size={12} aria-hidden />
-                                                                            </a>
-                                                                        )}
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
+                                                                </TableCell>
+                                                                <TableCell align="end">
+                                                                    {location.source_url && (
+                                                                        <Link href={location.source_url} isExternalLink>
+                                                                            Source
+                                                                        </Link>
+                                                                    )}
+                                                                </TableCell>
+                                                            </TableRow>
                                                         );
                                                     })}
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                                </TableBody>
+                                            </Table>
+                                        </Stack>
                                     )
                                 }
                             ]}
@@ -229,22 +225,18 @@ export default function Company() {
                         <dl className="flex flex-col gap-3">
                             {metadata.map((item) => (
                                 <Stack direction="horizontal" align="start" key={item.label}>
-                                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-muted/40 text-muted-foreground">
-                                        <item.icon size={16} aria-hidden />
-                                    </span>
+                                    <Icon icon={item.icon} size="sm" tile="soft" tone="muted" />
                                     <Box>
-                                        <dt className="text-xs text-muted-foreground">{item.label}</dt>
+                                        <dt>
+                                            <Text size="xs" tone="muted">
+                                                {item.label}
+                                            </Text>
+                                        </dt>
                                         <dd className="mt-0.5 text-sm whitespace-pre-line [overflow-wrap:anywhere]">
-                                            {item.href ? (
-                                                <a
-                                                    href={item.href}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="inline-flex items-center gap-1 hover:underline underline-offset-4"
-                                                >
+                                            {'href' in item ? (
+                                                <Link href={item.href} isExternalLink>
                                                     {item.value}
-                                                    <ArrowUpRight size={14} aria-hidden />
-                                                </a>
+                                                </Link>
                                             ) : (
                                                 item.value
                                             )}

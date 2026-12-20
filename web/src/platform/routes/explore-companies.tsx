@@ -100,56 +100,53 @@ export default function ExploreCompanies() {
             </Form>
             <div>
                 {data.items.length > 0 ? (
-                    <table className="w-full table-fixed border-y border-border text-left text-sm">
-                        <tbody className="divide-y divide-border">
-                            {data.items.map((company) => (
-                                <tr key={company.id} className="hover:bg-muted/50">
-                                    <td className="px-2 py-2">
-                                        <Stack direction="horizontal" align="center" gap={2}>
-                                            <Avatar
-                                                src={company.logo}
-                                                name={company.name}
-                                                shape="rounded"
-                                                size="lg"
-
-                                                aria-hidden
-                                            />
-                                            <Box>
-                                                <Link
-                                                    to={`/ch/${encodeURIComponent(company.slug)}`}
-                                                    className="block truncate hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                                                >
-                                                    {company.name}
-                                                </Link>
-                                                {(company.canton || company.sector || company.website) && (
-                                                    <div className="mt-0.5 flex min-w-0 items-center gap-1 text-muted-foreground">
-                                                        {company.canton && <span>{company.canton}</span>}
-                                                        {company.canton && company.sector && <span aria-hidden>·</span>}
-                                                        {company.sector && <Text maxLines={1}>{company.sector}</Text>}
-                                                        {(company.canton || company.sector) && company.website && (
-                                                            <span aria-hidden>·</span>
-                                                        )}
-                                                        {company.website && (
-                                                            <a
-                                                                href={company.website}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                className="truncate hover:underline"
-                                                            >
-                                                                {new URL(company.website).hostname}
-                                                            </a>
-                                                        )}
-                                                    </div>
+                    <ul aria-label="Companies" className="divide-y border-y text-sm">
+                        {data.items.map((company) => (
+                            <li key={company.id} className="hover:bg-muted/50">
+                                <Stack direction="horizontal" align="center" gap={2} padding={2}>
+                                    <Avatar
+                                        src={company.logo}
+                                        name={company.name}
+                                        shape="rounded"
+                                        size="lg"
+                                        aria-hidden
+                                    />
+                                    <Box>
+                                        <Link
+                                            to={`/ch/${encodeURIComponent(company.slug)}`}
+                                            className="block truncate hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                        >
+                                            {company.name}
+                                        </Link>
+                                        {(company.canton || company.sector || company.website) && (
+                                            <div className="mt-0.5 flex min-w-0 items-center gap-1 text-muted-foreground">
+                                                {company.canton && <span>{company.canton}</span>}
+                                                {company.canton && company.sector && <span aria-hidden>·</span>}
+                                                {company.sector && <Text maxLines={1}>{company.sector}</Text>}
+                                                {(company.canton || company.sector) && company.website && (
+                                                    <span aria-hidden>·</span>
                                                 )}
-                                            </Box>
-                                        </Stack>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                                                {company.website && (
+                                                    <a
+                                                        href={company.website}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="truncate hover:underline"
+                                                    >
+                                                        {new URL(company.website).hostname}
+                                                    </a>
+                                                )}
+                                            </div>
+                                        )}
+                                    </Box>
+                                </Stack>
+                            </li>
+                        ))}
+                    </ul>
                 ) : (
-                    <p className="py-6">No companies found.</p>
+                    <Box paddingBlock={6}>
+                        <Text as="p">No companies found.</Text>
+                    </Box>
                 )}
             </div>
             {data.total > data.page_size && (

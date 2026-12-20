@@ -12,8 +12,8 @@ import { useIsFetching, useQuery } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
 import { organizationSettings } from '@/platform/organization-settings';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
-import { AccountMenuContent, AccountMenuItem } from '@/components/ui/account-menu';
 import { Link, Outlet, useLocation, useOutletContext, useParams } from 'react-router';
+import { AccountMenuContent, AccountMenuGroup, AccountMenuItem } from '@/components/ui/account-menu';
 import { OrganizationSwitcher, type OrganizationIdentity } from '@/components/ui/organization-switcher';
 import { zOrganizationTagResponse, type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import {
@@ -71,21 +71,17 @@ export function OrganizationFrame({
                             <Settings aria-hidden="true" />
                         </Menu.Trigger>
                         <AccountMenuContent align="end" sideOffset={4} aria-label="Settings">
-                            <Menu.Group>
-                                <Menu.GroupLabel className="px-2 py-1.5">Settings</Menu.GroupLabel>
-                            </Menu.Group>
-                            <Menu.Group>
+                            <AccountMenuGroup title="Settings">
                                 {Object.values(organizationSettings).map((item) => (
                                     <AccountMenuItem
                                         key={item.id}
-                                        className="gap-2 px-2 py-2"
                                         render={<Link to={`/orgs/${organization.id}/settings#${item.id}`} />}
                                     >
-                                        <item.icon aria-hidden="true" className="text-muted-foreground" size={16} />
+                                        <item.icon aria-hidden size={16} />
                                         {item.label}
                                     </AccountMenuItem>
                                 ))}
-                            </Menu.Group>
+                            </AccountMenuGroup>
                         </AccountMenuContent>
                     </Menu.Root>
                 </Stack>

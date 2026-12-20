@@ -34,7 +34,7 @@ export default function Terms() {
     // Keep the terms of service within the shared public shell and legal reading order.
     return (
         <PublicArticle article={article} paths={legalPaths}>
-            <div className="flex flex-col gap-5 [&_:is(h1,h2,h3,h4,h5,h6)]:tracking-wide">
+            <Stack gap={5}>
                 <Heading level={1} id="terms-of-service">
                     Terms of Service
                 </Heading>
@@ -370,7 +370,7 @@ export default function Terms() {
                     </p>
                     <p>LongLink SAGL, UID CHE-150.642.313.</p>
                 </Stack>
-            </div>
+            </Stack>
         </PublicArticle>
     );
 }

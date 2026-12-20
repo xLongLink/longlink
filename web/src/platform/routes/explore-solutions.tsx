@@ -3,7 +3,20 @@ import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { apiQueryOptions } from '@/lib/react-query';
 import { zPagePublicSolution } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Box, Stack, Badge, Empty, Avatar, Pagination, Button, Skeleton } from '@xlonglink/core/ui';
+import {
+    Box,
+    Card,
+    Heading,
+    Item,
+    Stack,
+    Text,
+    Badge,
+    Empty,
+    Avatar,
+    Pagination,
+    Button,
+    Skeleton
+} from '@xlonglink/core/ui';
 
 const pageSize = 25;
 
@@ -37,37 +50,38 @@ export default function ExploreSolutions() {
         results = (
             <Stack gap={4} role="status" aria-label="Loading solutions">
                 {[0, 1, 2].map((index) => (
-                    <div
-                        key={index}
-                        className="flex flex-col p-6 gap-4 min-w-0 overflow-clip border border-border bg-card"
-                    >
-                        <Stack direction="horizontal" align="start" justify="between" gap={4}>
-                            <div className="flex flex-col gap-2 w-2/3 min-w-0">
-                                <Box height="1.75rem">
+                    <Card key={index}>
+                        <Stack gap={4}>
+                            <Stack direction="horizontal" align="start" justify="between" gap={4}>
+                                <Box width="66.67%">
+                                    <Stack gap={2}>
+                                        <Box height="1.75rem">
+                                            <Skeleton shape="block" />
+                                        </Box>
+                                        <Stack direction="horizontal" align="center" gap={2}>
+                                            <Box width="1.5rem" height="1.5rem">
+                                                <Skeleton shape="block" />
+                                            </Box>
+                                            <Box height="1.25rem" width="50%">
+                                                <Skeleton shape="block" />
+                                            </Box>
+                                        </Stack>
+                                    </Stack>
+                                </Box>
+                                <Box width="3rem">
+                                    <Skeleton />
+                                </Box>
+                            </Stack>
+                            <Stack gap={2}>
+                                <Box height="1.25rem" width="100%">
                                     <Skeleton shape="block" />
                                 </Box>
-                                <Stack direction="horizontal" align="center" gap={2}>
-                                    <span className="block size-6 shrink-0 rounded-lg">
-                                        <Skeleton shape="block" />
-                                    </span>
-                                    <Box height="1.25rem" width="50%">
-                                        <Skeleton shape="block" />
-                                    </Box>
-                                </Stack>
-                            </div>
-                            <Box height="1rem" width="3rem">
-                                <Skeleton shape="block" />
-                            </Box>
+                                <Box height="1.25rem" width="75%">
+                                    <Skeleton shape="block" />
+                                </Box>
+                            </Stack>
                         </Stack>
-                        <Stack gap={2}>
-                            <Box height="1.25rem" width="100%">
-                                <Skeleton shape="block" />
-                            </Box>
-                            <Box height="1.25rem" width="75%">
-                                <Skeleton shape="block" />
-                            </Box>
-                        </Stack>
-                    </div>
+                    </Card>
                 ))}
             </Stack>
         );
@@ -112,44 +126,48 @@ export default function ExploreSolutions() {
                         const { banner } = solution;
 
                         return (
-                            <li key={solution.id} className="min-w-0">
+                            <li key={solution.id}>
                                 <Link
                                     to={`/${solution.organization.id}/${solution.id}`}
-                                    className="group flex min-w-0 flex-col overflow-hidden border border-border bg-card text-foreground hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                    className="block rounded-xl wrap-anywhere hover:ring-1 hover:ring-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                                 >
-                                    {banner && <SolutionBanner key={banner} src={banner} />}
-                                    <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-6">
-                                        <Stack direction="horizontal" align="start" justify="between" gap={4}>
-                                            <div className="flex flex-col gap-1 min-w-0 flex-1">
-                                                <h2 className="text-xl leading-snug font-semibold tracking-tight [overflow-wrap:anywhere] group-hover:underline group-focus-visible:underline">
-                                                    {solution.name}
-                                                </h2>
-                                                <Stack direction="horizontal" align="center" gap={2}>
-                                                    <Avatar
-                                                        shape="rounded"
-                                                        size="sm"
-                                                        name={solution.organization.name}
-                                                        aria-hidden
-                                                    />
-                                                    <p className="min-w-0 text-sm leading-normal text-muted-foreground [overflow-wrap:anywhere]">
-                                                        {solution.organization.name}
-                                                    </p>
-                                                </Stack>
-                                            </div>
-                                            {solution.deployed_version && (
-                                                <Badge variant="outline">
-                                                    <span className="min-w-0 text-muted-foreground tabular-nums whitespace-normal [overflow-wrap:anywhere]">
-                                                        v{solution.deployed_version.replace(/^v/, '')}
-                                                    </span>
-                                                </Badge>
+                                    <Card padding="none">
+                                        {banner && <SolutionBanner key={banner} src={banner} />}
+                                        <Stack gap={4} padding={4}>
+                                            <Stack direction="horizontal" align="start" justify="between" gap={4}>
+                                                <Item size="fill">
+                                                    <Stack gap={1}>
+                                                        <Heading level={2} size={4}>
+                                                            {solution.name}
+                                                        </Heading>
+                                                        <Stack direction="horizontal" align="center" gap={2}>
+                                                            <Avatar
+                                                                shape="rounded"
+                                                                size="sm"
+                                                                name={solution.organization.name}
+                                                                aria-hidden
+                                                            />
+                                                            <Text as="p" size="sm" tone="muted">
+                                                                {solution.organization.name}
+                                                            </Text>
+                                                        </Stack>
+                                                    </Stack>
+                                                </Item>
+                                                {solution.deployed_version && (
+                                                    <Badge variant="outline">
+                                                        <span className="min-w-0 text-muted-foreground tabular-nums whitespace-normal [overflow-wrap:anywhere]">
+                                                            v{solution.deployed_version.replace(/^v/, '')}
+                                                        </span>
+                                                    </Badge>
+                                                )}
+                                            </Stack>
+                                            {solution.description && (
+                                                <Text as="p" size="sm">
+                                                    {solution.description}
+                                                </Text>
                                             )}
                                         </Stack>
-                                        {solution.description && (
-                                            <p className="text-sm leading-relaxed text-foreground/80 [overflow-wrap:anywhere]">
-                                                {solution.description}
-                                            </p>
-                                        )}
-                                    </div>
+                                    </Card>
                                 </Link>
                             </li>
                         );

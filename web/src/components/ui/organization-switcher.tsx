@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import { Menu } from '@base-ui/react/menu';
-import { ChevronsUpDown } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Link as RouterLink } from 'react-router';
 import { apiQueryOptions } from '@/lib/react-query';
-import { AccountMenuContent, AccountMenuItem } from '@/components/ui/account-menu';
+import { Text, Button, Avatar, Skeleton } from '@xlonglink/core/ui';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Text, Button, Avatar, Skeleton, SidebarMenuButton } from '@xlonglink/core/ui';
+import {
+    AccountMenuContent,
+    AccountMenuGroup,
+    AccountMenuItem,
+    AccountMenuTrigger
+} from '@/components/ui/account-menu';
 
 export type OrganizationIdentity = { id: string; name?: string };
 
@@ -73,39 +77,20 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
 
     return (
         <Menu.Root open={isOpen} onOpenChange={setIsOpen}>
-            <Menu.Trigger type="button" render={<SidebarMenuButton size="lg" />} aria-label={name}>
-                <Avatar shape="rounded" name={name} />
-                <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-                    <span className="truncate text-sm leading-4">
-                        {resolvedName ?? (
-                            <span className="block h-4 w-24">
-                                <Skeleton shape="block" />
-                            </span>
-                        )}
-                    </span>
-                    <Text maxLines={1} size="xs" tone="muted">
-                        Organization
+            <AccountMenuTrigger name={name} avatar={<Avatar shape="rounded" name={name} />}>
+                {resolvedName ? (
+                    <Text maxLines={1} size="sm">
+                        {resolvedName}
                     </Text>
-                </span>
-                <ChevronsUpDown
-                    aria-hidden="true"
-                    className="text-muted-foreground group-data-[collapsible=icon]:hidden"
-                    size={16}
-                />
-            </Menu.Trigger>
-            <AccountMenuContent
-                side="top"
-                align="start"
-                sideOffset={4}
-
-                aria-label="Switch organization"
-            >
-                <Menu.Group aria-label="Organizations">
-                    <Menu.GroupLabel className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
-                        Organizations
-                    </Menu.GroupLabel>
-                    {options}
-                </Menu.Group>
+                ) : (
+                    <Skeleton />
+                )}
+                <Text maxLines={1} size="xs" tone="muted">
+                    Organization
+                </Text>
+            </AccountMenuTrigger>
+            <AccountMenuContent side="top" align="start" aria-label="Switch organization">
+                <AccountMenuGroup title="Organizations">{options}</AccountMenuGroup>
             </AccountMenuContent>
         </Menu.Root>
     );
