@@ -49,10 +49,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
     const settings = presentation === 'settings';
 
     // List pending invitations above memberships in the same organization table.
-    const rows = [
-        ...invitations.map((invitation) => ({ ...invitation, kind: 'invitation' as const })),
-        ...memberships.map((membership) => ({ ...membership, kind: 'membership' as const }))
-    ];
+    const rows: Array<(typeof invitations)[number] | (typeof memberships)[number]> = [...invitations, ...memberships];
 
     return (
         <>
@@ -96,8 +93,9 @@ export default function OrganizationManagement({ presentation }: { presentation:
                         )}
                         <TableBody>
                             {rows.map((row) => {
+                                const isInvitation = 'id' in row;
                                 let organizationName;
-                                if (row.kind === 'invitation') {
+                                if (isInvitation) {
                                     organizationName = <Text>{row.organization.name}</Text>;
                                 } else if (settings) {
                                     organizationName = (
@@ -113,23 +111,21 @@ export default function OrganizationManagement({ presentation }: { presentation:
                                 }
 
                                 return (
-                                    <TableRow key={row.kind === 'invitation' ? row.id : row.organization.id}>
+                                    <TableRow key={isInvitation ? row.id : row.organization.id}>
                                         <TableCell>
                                             <Stack direction="horizontal" gap={3} align="center">
                                                 <Avatar shape="rounded" name={row.organization.name} />
                                                 <Stack align="start" gap={0}>
                                                     {organizationName}
                                                     <Text size="xs" tone="muted">
-                                                        {row.kind === 'invitation'
-                                                            ? `Invitation · ${row.role}`
-                                                            : 'Organization'}
+                                                        {isInvitation ? `Invitation · ${row.role}` : 'Organization'}
                                                     </Text>
                                                 </Stack>
                                             </Stack>
                                         </TableCell>
                                         {invitations.length > 0 && (
                                             <TableCell align="end">
-                                                {row.kind === 'invitation' ? (
+                                                {isInvitation ? (
                                                     <Stack direction="horizontal" gap={2} justify="end">
                                                         <Button
                                                             size="sm"
@@ -175,7 +171,9 @@ export default function OrganizationManagement({ presentation }: { presentation:
                     </Table>
                 </Stack>
             )}
-            {selected?.type === 'create' && <CreateOrganization onClose={closeSelected} />}
+            {selected?.type === 'create' && (
+                <CreateOrganization onSaved={invalidateMemberships} onClose={closeSelected} />
+            )}
             {selected && selected.type !== 'create' && (
                 <MembershipConfirmation
                     destructive={selected.type === 'decline'}

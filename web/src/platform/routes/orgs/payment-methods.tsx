@@ -21,6 +21,7 @@ import {
 /** Owns card registration and saved-card reads only while Payment Methods is active. */
 export default function PaymentMethods({ base, canManage }: { base: string; canManage: boolean }) {
     const [usage] = useApi(`${base}/usage`, schemas.zOrganizationUsage);
+    const canRegister = usage.stripe_enabled && canManage;
 
     const { isPending: pending, run } = useAction();
 
@@ -41,7 +42,7 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
                 Card registration is not enabled on this deployment.
             </Text>
         );
-    } else if (canManage) {
+    } else if (canRegister) {
         payment = (
             <ApiBoundary fallback={<Text tone="muted">Loading registered cards…</Text>}>
                 <RegisteredCards base={base} />
@@ -60,7 +61,7 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
             <Stack gap={4}>
                 <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
                     <Heading level={2}>Payment Methods</Heading>
-                    {usage.stripe_enabled && canManage && (
+                    {canRegister && (
                         <Button size="sm" disabled={pending} aria-busy={pending || undefined} onClick={registerCard}>
                             Add card
                         </Button>

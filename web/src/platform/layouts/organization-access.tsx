@@ -32,7 +32,6 @@ export default function OrganizationAccess() {
                 ) : (
                     <OrganizationFrame
                         organization={{ id: organization }}
-                        showSwitcher
                         sidebarHeader={<OrganizationHeaderLoading />}
                         navigationFallback={<OrganizationNavigationLoading />}
                     >
@@ -57,27 +56,24 @@ export default function OrganizationAccess() {
                 return solutionRoute ? (
                     content
                 ) : (
-                    <OrganizationFrame organization={{ id: organization }} showSwitcher={false}>
-                        {content}
-                    </OrganizationFrame>
+                    <OrganizationFrame organization={{ id: organization }}>{content}</OrganizationFrame>
                 );
             }}
         >
-            <OrganizationMembership organization={organization} />
+            <OrganizationMembership organization={organization} solutionRoute={solutionRoute} />
         </ApiBoundary>
     );
 }
 
 /** Supplies the resolved membership to the active route branch. */
-function OrganizationMembership({ organization }: { organization: string }) {
-    const { solution } = useParams();
+function OrganizationMembership({ organization, solutionRoute }: { organization: string; solutionRoute: boolean }) {
     const { data: membership } = useQuery({
         ...apiQueryOptions(`/api/v1/organizations/${encodeURIComponent(organization)}`, zUserOrganizationMembership),
         staleTime: 1000,
         throwOnError: (_error, query) => query.state.data === undefined
     });
 
-    if (solution !== undefined && !membership) return <AppLoading label="Loading solution" />;
+    if (solutionRoute && !membership) return <AppLoading label="Loading solution" />;
 
     return <Outlet context={membership} />;
 }
