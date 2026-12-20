@@ -160,14 +160,14 @@ it('closes the mobile drawer at the desktop breakpoint and keeps it closed on re
 
         // Act
         await act(async () => {
-            window.innerWidth = 895;
+            window.innerWidth = 1023;
             window.dispatchEvent(new Event('resize'));
         });
         expect(open.getAttribute('aria-expanded')).toBe('true');
         const restoreFocus = vi.spyOn(open, 'focus');
 
         await act(async () => {
-            window.innerWidth = 896;
+            window.innerWidth = 1024;
             window.dispatchEvent(new Event('resize'));
         });
 

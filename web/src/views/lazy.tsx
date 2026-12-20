@@ -1,3 +1,5 @@
+import { Box } from '@xlonglink/core/ui/box';
+import { Stack } from '@xlonglink/core/ui/stack';
 import { Button } from '@xlonglink/core/ui/button';
 import { Spinner } from '@xlonglink/core/ui/spinner';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -22,29 +24,22 @@ async function loadMaps() {
     }
 }
 
-// React.lazy erases generic row inference; the imported components retain their original props.
-const LazyAreaChart = lazy(async () => ({
-    default: (await loadCharts()).AreaChart
-})) as unknown as typeof import('./charts').AreaChart;
-const LazyBarChart = lazy(async () => ({
-    default: (await loadCharts()).BarChart
-})) as unknown as typeof import('./charts').BarChart;
-const LazyLineChart = lazy(async () => ({
-    default: (await loadCharts()).LineChart
-})) as unknown as typeof import('./charts').LineChart;
-const LazyPieChart = lazy(async () => ({
-    default: (await loadCharts()).PieChart
-})) as unknown as typeof import('./charts').PieChart;
-const LazyRadarChart = lazy(async () => ({
-    default: (await loadCharts()).RadarChart
-})) as unknown as typeof import('./charts').RadarChart;
-const LazyRadialBarChart = lazy(async () => ({
-    default: (await loadCharts()).RadialBarChart
-})) as unknown as typeof import('./charts').RadialBarChart;
-const LazySankey = lazy(async () => ({ default: (await loadCharts()).Sankey })) as typeof import('./charts').Sankey;
-const LazyChartLegend = lazy(async () => ({
-    default: (await loadCharts()).ChartLegend
-})) as typeof import('./charts').ChartLegend;
+type Charts = typeof import('./charts');
+
+function lazyChart<K extends keyof Charts>(name: K) {
+    const chart = lazy(async () => ({ default: (await loadCharts())[name] }));
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- React.lazy erases generic row inference for the selected export.
+    return chart as unknown as Charts[K];
+}
+
+const LazyAreaChart = lazyChart('AreaChart');
+const LazyBarChart = lazyChart('BarChart');
+const LazyLineChart = lazyChart('LineChart');
+const LazyPieChart = lazyChart('PieChart');
+const LazyRadarChart = lazyChart('RadarChart');
+const LazyRadialBarChart = lazyChart('RadialBarChart');
+const LazySankey = lazyChart('Sankey');
+const LazyChartLegend = lazyChart('ChartLegend');
 const LazyMap = lazy(async () => ({ default: (await loadMaps()).Map }));
 export const MapGeoJSON: typeof import('./maps').MapGeoJSON = lazy(async () => ({
     default: (await loadMaps()).MapGeoJSON
@@ -65,7 +60,7 @@ function Family({ children, name }: { children: ReactNode; name: 'chart' | 'map'
         <ErrorBoundary
             onReset={reset}
             fallbackRender={({ error, resetErrorBoundary }) => (
-                <div role="alert" className="grid justify-items-start gap-2">
+                <Stack role="alert" align="start" gap={2}>
                     <p>Unable to load {name}</p>
                     {error instanceof FamilyLoadError ? (
                         <p>Reload the View to try again.</p>
@@ -74,14 +69,14 @@ function Family({ children, name }: { children: ReactNode; name: 'chart' | 'map'
                             Retry
                         </Button>
                     )}
-                </div>
+                </Stack>
             )}
         >
             <Suspense
                 fallback={
-                    <div className="grid min-h-16 place-items-center" role="status">
+                    <Box minHeight="4rem" center role="status">
                         <Spinner label={`Loading ${name}`} />
-                    </div>
+                    </Box>
                 }
             >
                 {children}

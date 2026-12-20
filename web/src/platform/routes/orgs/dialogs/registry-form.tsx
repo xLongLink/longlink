@@ -1,6 +1,6 @@
 import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
-import { Field, Input } from '@xlonglink/core';
+import { Field, Input } from '@xlonglink/core/ui';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
@@ -25,7 +25,7 @@ export function RegistryForm({ base, onClose }: { onClose: () => void; base: str
             form={form}
             title="Connect a registry"
             heading="GitHub Container Registry (ghcr.io)"
-            image={{ src: '/images/lock.png', width: 1327, height: 1186 }}
+            illustration="registry"
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Save"

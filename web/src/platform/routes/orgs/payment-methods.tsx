@@ -15,7 +15,7 @@ import {
     Separator,
     TableBody,
     TableCell
-} from '@xlonglink/core';
+} from '@xlonglink/core/ui';
 
 /** Owns card registration and saved-card reads only while Payment Methods is active. */
 export default function PaymentMethods({ base, canManage }: { base: string; canManage: boolean }) {
@@ -31,6 +31,27 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
             // Redirect only after validating the API's hosted URL.
             window.location.assign(response.url);
         });
+    }
+
+    let payment;
+    if (!usage.stripe_enabled) {
+        payment = (
+            <Text as="p" tone="muted">
+                Card registration is not enabled on this deployment.
+            </Text>
+        );
+    } else if (canManage) {
+        payment = (
+            <ApiBoundary fallback={<Text tone="muted">Loading registered cards…</Text>}>
+                <RegisteredCards base={base} />
+            </ApiBoundary>
+        );
+    } else {
+        payment = (
+            <Text as="p" tone="muted">
+                An organization owner can view and register cards.
+            </Text>
+        );
     }
 
     return (
@@ -49,19 +70,7 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
                 </Stack>
                 <Separator />
             </Stack>
-            {!usage.stripe_enabled ? (
-                <Text as="p" tone="muted">
-                    Card registration is not enabled on this deployment.
-                </Text>
-            ) : canManage ? (
-                <ApiBoundary fallback={<Text tone="muted">Loading registered cards…</Text>}>
-                    <RegisteredCards base={base} />
-                </ApiBoundary>
-            ) : (
-                <Text as="p" tone="muted">
-                    An organization owner can view and register cards.
-                </Text>
-            )}
+            {payment}
         </Stack>
     );
 }

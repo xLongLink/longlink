@@ -2,20 +2,24 @@ import * as host from '@/views/host';
 import type { ReactNode } from 'react';
 import { FileText } from 'lucide-react';
 import { startCase } from 'es-toolkit/compat';
-import { PageError } from '@/components/ui/utils';
 import { manifestSchema } from '@/views/manifest';
+import { Icon, Button } from '@xlonglink/core/ui';
 import { resolveNavigationUrl } from '@/views/url';
 import Platform from '@/components/layouts/platform';
-import type { IconName } from 'lucide-react/dynamic';
 import type { DevelopmentUser } from '@/views/manifest';
-import { Icon, Button, Spinner } from '@xlonglink/core';
 import { viewSourceOptions } from '@/views/host/queries';
 import { SolutionView } from '@/views/host/solution-view';
+import { PageError, PageLoading } from '@/components/ui/utils';
 import { matchRoutes, Navigate, useParams } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
+import { dynamicIconImports, type IconName } from 'lucide-react/dynamic';
 
 const EMPTY_VIEWS = [] as const;
+
+function isIconName(name: string): name is IconName {
+    return Object.hasOwn(dynamicIconImports, name);
+}
 
 /** Formats a View filename, including dynamic parameter files, as its display title. */
 function viewLabel(path: string): string {
@@ -78,9 +82,14 @@ export function SolutionPage({
             href: resolveNavigationUrl(navigationBaseUrl, tab.route),
             label: tab.label ?? viewLabel(views.find((view) => view.route === tab.route)?.path ?? tab.route),
             // SAFETY: The icon loader checks manifest names against Lucide's catalog and falls back for unknown names.
-            icon: tab.icon ? <Icon icon={tab.icon as IconName} size="sm" /> : <FileText aria-hidden="true" size={16} />,
+            icon:
+                tab.icon && isIconName(tab.icon) ? (
+                    <Icon icon={tab.icon} size="sm" />
+                ) : (
+                    <FileText aria-hidden="true" size={16} />
+                ),
             prefetch: () => {
-                const view = views.find((view) => view.route === tab.route);
+                const view = views.find((candidate) => candidate.route === tab.route);
                 if (!view) return;
                 void client.prefetchQuery(viewSourceOptions(viewsUrl, requestBaseUrl, view.path));
             }
@@ -91,9 +100,10 @@ export function SolutionPage({
         ? (tabs.find((tab) => tab.route === activeView.route)?.label ?? viewLabel(activeView.path))
         : undefined;
 
-    const isNotFound = manifest !== undefined && routePath.length > 0 && match == null;
-    const title = isNotFound ? 'Page Not Found' : activeViewTitle;
-    const brandedTitle = fallbackTitle !== undefined || title ? `${title ?? fallbackTitle} | LongLink` : 'LongLink';
+    const isNotFound = manifest !== undefined && routePath.length > 0 && match === undefined;
+    const title = isNotFound ? 'Page Not Found' : (activeViewTitle ?? fallbackTitle);
+    const brandedTitle = title === undefined || title === '' ? 'LongLink' : `${title} | LongLink`;
+    const developmentUsers = manifest?.development_users ?? [];
 
     // Keep wordmark navigation on the solution's first page.
     const homeHref = tabs[0]?.href ?? navigationBaseUrl;
@@ -118,14 +128,14 @@ export function SolutionPage({
                 </Button>
             </PageError>
         );
-    } else if (activeView && match && manifest) {
+    } else if (match && manifest) {
         content = (
             <SolutionView
-                path={activeView.path}
+                path={match.route.view.path}
                 viewsUrl={viewsUrl}
                 navigationBaseUrl={navigationBaseUrl}
                 params={Object.fromEntries(
-                    Object.entries(match.params).filter((entry): entry is [string, string] => entry[1] != null)
+                    Object.entries(match.params).filter((entry): entry is [string, string] => entry[1] !== undefined)
                 )}
                 runtime={manifest.runtime}
                 requestBaseUrl={requestBaseUrl}
@@ -139,20 +149,12 @@ export function SolutionPage({
             />
         );
     } else {
-        content = (
-            <div className="flex min-h-(--page-content-height) w-full min-w-0 items-center justify-center">
-                <Spinner />
-            </div>
-        );
+        content = <PageLoading />;
     }
 
     return (
         <Platform
-            action={
-                manifest?.development_users?.length && developmentAction
-                    ? developmentAction(manifest.development_users)
-                    : action
-            }
+            action={developmentUsers.length > 0 && developmentAction ? developmentAction(developmentUsers) : action}
             breadcrumb={breadcrumb}
             homeHref={homeHref}
             sidebarHeader={sidebarHeader}

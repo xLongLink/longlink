@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from '@/components/ui/link';
-import { Icon, Text, Stack, Heading } from '@xlonglink/core';
+import { Box, Icon, Text, Stack, Heading } from '@xlonglink/core/ui';
 
 /** Renders the shared standalone account page frame. */
 export function AuthLayout({
@@ -13,7 +13,7 @@ export function AuthLayout({
     title?: string;
 }) {
     return (
-        <div className="grid min-h-(--surface-content-height) w-full place-items-center">
+        <Box minHeight="var(--surface-content-height)" center>
             <div className="w-full max-w-96 min-w-0 wrap-anywhere">
                 <Stack gap={description ? 4 : 2} paddingInline={4} paddingBlock={8}>
                     <Stack gap={1}>
@@ -29,7 +29,7 @@ export function AuthLayout({
                     {children}
                 </Stack>
             </div>
-        </div>
+        </Box>
     );
 }
 

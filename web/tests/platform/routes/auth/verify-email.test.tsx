@@ -83,7 +83,9 @@ it('allows account credential entry only after the email proof exchange succeeds
 
                 for (const name of ['name', 'password']) {
                     const input = output.querySelector<HTMLInputElement>(`input[name="${name}"]`);
-                    const label = [...output.querySelectorAll('label')].find((label) => label.htmlFor === input?.id);
+                    const label = [...output.querySelectorAll('label')].find(
+                        (candidate) => candidate.htmlFor === input?.id
+                    );
 
                     if (!input || !label) throw new Error(`Expected the ${name} field and label`);
                     expect(label.classList.contains('sr-only')).toBe(false);

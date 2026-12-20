@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { cn } from '@/lib/classes';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
@@ -9,11 +8,11 @@ import * as permissions from '@/platform/permissions';
 import { SolutionPage } from '@/views/host/solution-page';
 import { useParams, useOutletContext } from 'react-router';
 import NotFoundLayout from '@/components/layouts/not-found';
-import { Text, Stack, Empty, Heading } from '@xlonglink/core';
+import { Box, Text, Stack, Empty, Heading } from '@xlonglink/core/ui';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
-import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
+import type { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 
 /** Renders one proxy-backed organization solution after membership resolves. */
 export default function OrganizationSolution() {
@@ -37,15 +36,17 @@ export default function OrganizationSolution() {
 
     const canMaintain = permissions.canMaintain(membership.role);
 
-    const deploymentNotice =
-        solutionAccess.status === 'creating'
-            ? { description: 'Please try again in a moment.', title: 'Solution is being deployed' }
-            : solutionAccess.status === 'failed'
-              ? {
-                    description: 'Review the failed operation in the Platform administration area.',
-                    title: 'Solution deployment failed'
-                }
-              : null;
+    let deploymentNotice;
+    if (solutionAccess.status === 'creating') {
+        deploymentNotice = { description: 'Please try again in a moment.', title: 'Solution is being deployed' };
+    } else if (solutionAccess.status === 'failed') {
+        deploymentNotice = {
+            description: 'Review the failed operation in the Platform administration area.',
+            title: 'Solution deployment failed'
+        };
+    } else {
+        deploymentNotice = null;
+    }
 
     // Show pod logs for accessible failed deployments and the notice otherwise.
     if (deploymentNotice) {
@@ -58,13 +59,13 @@ export default function OrganizationSolution() {
         return (
             <Platform action={action} breadcrumb={breadcrumb}>
                 <title>{`${solutionAccess.name} | LongLink`}</title>
-                <div
-                    className={cn(
-                        'flex justify-center p-6 min-h-[calc(100vh-14rem)] w-full',
-                        solutionAccess.status !== 'failed' && 'items-center'
-                    )}
+                <Box
+                    justify="center"
+                    align={solutionAccess.status === 'failed' ? 'start' : 'center'}
+                    padding={6}
+                    minHeight="calc(100vh - 14rem)"
                 >
-                    <div className="flex flex-col gap-6 w-full max-w-[1200px]">
+                    <Box width="100%" maxWidth={1200}>
                         {solutionAccess.status === 'failed' && canMaintain ? (
                             <ApiBoundary
                                 fallback={<Text tone="muted">Loading pod logs…</Text>}
@@ -75,8 +76,8 @@ export default function OrganizationSolution() {
                         ) : (
                             notice
                         )}
-                    </div>
-                </div>
+                    </Box>
+                </Box>
             </Platform>
         );
     }
@@ -100,10 +101,10 @@ function DeploymentLogs({ solutionId }: { solutionId: string }) {
     return (
         <Stack gap={2}>
             <Heading level={1}>Solution deployment has failed</Heading>
-            {logs.length ? (
-                <div className="max-h-[60vh] overflow-auto" role="region" aria-label="Deployment logs" tabIndex={0}>
+            {logs.length > 0 ? (
+                <Box maxHeight="60vh" overflow="auto" role="region" aria-label="Deployment logs" tabIndex={0}>
                     <Snippet code={logs.join('\n')} showLineNumbers />
-                </div>
+                </Box>
             ) : (
                 <Text tone="muted">No pod logs are available for this deployment.</Text>
             )}

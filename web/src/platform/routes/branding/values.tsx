@@ -1,5 +1,5 @@
-import { Stack } from '@xlonglink/core';
 import { Link } from '@/components/ui/link';
+import { Heading, Stack } from '@xlonglink/core/ui';
 import { PublicArticle } from '@/components/layouts/article';
 
 const article = {
@@ -16,9 +16,9 @@ export default function Values() {
     return (
         <PublicArticle article={article}>
             <Stack gap={4}>
-                <h1 className="font-semibold tracking-tight text-4xl" id="values">
+                <Heading level={1} id="values">
                     Values
-                </h1>
+                </Heading>
                 <blockquote className="m-0 border-s-2 border-orange-600 ps-4 wrap-break-word text-orange-600 dark:border-orange-400 dark:text-orange-400">
                     <Stack gap={0}>
                         <span>Beta notice: This page is being built.</span>

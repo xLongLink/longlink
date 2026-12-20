@@ -8,9 +8,10 @@ export function Link(props: LinkProps) {
     const router = useInRouterContext();
     if (
         !router ||
-        !props.href ||
+        props.href === undefined ||
+        props.href === '' ||
         (props.download !== undefined && props.download !== false) ||
-        props.isExternalLink ||
+        props.isExternalLink === true ||
         /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(props.href.trim())
     ) {
         return <core.Link {...props} />;
@@ -20,7 +21,7 @@ export function Link(props: LinkProps) {
 
 function RouterLink(props: Extract<LinkProps, { href: string }>) {
     const href = useHref(props.href);
-    const navigate = useLinkClickHandler<HTMLAnchorElement>(props.href, { target: props.target });
+    const navigate = useLinkClickHandler(props.href, { target: props.target });
     return (
         <core.Link
             {...props}

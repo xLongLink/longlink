@@ -4,18 +4,18 @@ import { act, useState } from 'react';
 import { withMounted } from '../render';
 import { it, expect, vi } from 'vitest';
 import { Image, FileViewer } from '@/views';
+import type { PDFDocumentProxy } from 'pdfjs-dist';
 import userEvent from '@testing-library/user-event';
-import { getDocument, PDFWorker } from 'pdfjs-dist';
 import { RequestContext } from '@/views/capabilities';
 import { useQueryClient } from '@tanstack/react-query';
-import type { PDFDocumentProxy, PDFDocumentLoadingTask, PDFPageProxy } from 'pdfjs-dist';
 
-jest.mock('pdfjs-dist', () => ({
-    getDocument: vi.fn(() => {
-        throw new Error('Invalid PDF');
-    }),
-    PDFWorker: { create: vi.fn() }
-}));
+type TestDocument = Pick<PDFDocumentProxy, 'numPages'>;
+type Destroyable = { destroy: () => void };
+const getDocument = vi.fn<() => Destroyable & { promise: Promise<TestDocument> }>(() => {
+    throw new Error('Invalid PDF');
+});
+const createWorker = vi.fn<() => Destroyable>();
+jest.mock('pdfjs-dist', () => ({ getDocument, PDFWorker: { create: createWorker } }));
 jest.mock('pdfjs-dist/build/pdf.worker.min.mjs?raw', () => ({ default: '' }));
 
 function RefreshableFile() {
@@ -50,13 +50,14 @@ it.each([undefined, 'page'] as const)(
     'fits PDF pages with fit=%s after resize and orientation changes',
     async (fit) => {
         // Arrange
-        const observers: Array<{ callback: ResizeObserverCallback; disconnect: ReturnType<typeof vi.fn> }> = [];
+        type ResizeCallback = (entries: { contentRect: { width: number; height: number } }[]) => void;
+        const observers: Array<{ callback: ResizeCallback; disconnect: ReturnType<typeof vi.fn> }> = [];
         vi.stubGlobal(
             'ResizeObserver',
             class {
                 disconnect = vi.fn();
                 observe = vi.fn();
-                constructor(callback: ResizeObserverCallback) {
+                constructor(callback: ResizeCallback) {
                     observers.push({ callback, disconnect: this.disconnect });
                 }
             }
@@ -69,34 +70,24 @@ it.each([undefined, 'page'] as const)(
             }
         );
         const renders: Array<{ width: number; height: number }> = [];
-        const getPage = vi.fn(
-            async (page: number) =>
-                ({
-                    getViewport: ({ scale }: { scale: number }) => ({
-                        width: (page === 1 ? 600 : 800) * scale,
-                        height: (page === 1 ? 800 : 600) * scale
-                    }),
-                    render: ({ viewport }: { viewport: { width: number; height: number } }) => {
-                        renders.push(viewport);
-                        return { promise: Promise.resolve(), cancel: vi.fn() };
-                    },
-                    getTextContent: async () => ({ items: [{ str: `Page ${page}` }] })
-                }) as unknown as PDFPageProxy
-        );
-        vi.mocked(PDFWorker.create).mockReturnValueOnce({ destroy: vi.fn() } as unknown as ReturnType<
-            typeof PDFWorker.create
-        >);
-        vi.mocked(getDocument).mockReturnValueOnce({
-            promise: Promise.resolve({ numPages: 2, getPage } as unknown as PDFDocumentProxy),
-            destroy: vi.fn()
-        } as unknown as PDFDocumentLoadingTask);
+        const getPage = vi.fn(async (page: number) => ({
+            getViewport: ({ scale }: { scale: number }) => ({
+                width: (page === 1 ? 600 : 800) * scale,
+                height: (page === 1 ? 800 : 600) * scale
+            }),
+            render: ({ viewport }: { viewport: { width: number; height: number } }) => {
+                renders.push(viewport);
+                return { promise: Promise.resolve(), cancel: vi.fn() };
+            },
+            getTextContent: async () => ({ items: [{ str: `Page ${page}` }] })
+        }));
+        createWorker.mockReturnValueOnce({ destroy: vi.fn() });
+        getDocument.mockReturnValueOnce({ promise: Promise.resolve({ numPages: 2, getPage }), destroy: vi.fn() });
 
         async function resize(width: number, height: number) {
             const observer = observers.at(-1);
             if (!observer) throw new Error('Missing PDF page observer');
-            await act(async () =>
-                observer.callback([{ contentRect: { width, height } } as ResizeObserverEntry], {} as ResizeObserver)
-            );
+            await act(async () => observer.callback([{ contentRect: { width, height } }]));
         }
 
         try {
@@ -161,8 +152,8 @@ it.each([undefined, 'page'] as const)(
             expect(observers.at(-1)?.disconnect).toHaveBeenCalledTimes(1);
         } finally {
             vi.unstubAllGlobals();
-            vi.mocked(getDocument).mockClear();
-            vi.mocked(PDFWorker.create).mockReset();
+            getDocument.mockClear();
+            createWorker.mockReset();
         }
     }
 );
@@ -279,12 +270,12 @@ it('ignores a pending response after replacing the file and releases the display
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
 
     function Example() {
-        const [src, setSource] = useState('/api/first');
+        const [src, setSrc] = useState('/api/first');
 
         return (
             <>
                 <FileViewer src={src} title="Image" />
-                <button type="button" onClick={() => setSource('/api/replacement')}>
+                <button type="button" onClick={() => setSrc('/api/replacement')}>
                     Replace
                 </button>
             </>
@@ -507,10 +498,10 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
     const first = new Blob(['first'], { type: 'application/pdf' });
     const second = new Blob(['second'], { type: 'application/pdf' });
     const third = new Blob(['third'], { type: 'application/pdf' });
-    const pending = deferred<PDFDocumentProxy>();
-    const latest = deferred<PDFDocumentProxy>();
-    const document = { numPages: 3 } as PDFDocumentProxy;
-    const replacement = { numPages: 1 } as PDFDocumentProxy;
+    const pending = deferred<TestDocument>();
+    const latest = deferred<TestDocument>();
+    const document = { numPages: 3 };
+    const replacement = { numPages: 1 };
     const destroy = [vi.fn(), vi.fn(), vi.fn()];
     const workers = [vi.fn(), vi.fn(), vi.fn()];
     const ports: Array<EventTarget & { terminate: ReturnType<typeof vi.fn> }> = [];
@@ -524,17 +515,14 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
             }
         }
     );
-    vi.mocked(PDFWorker.create)
-        .mockReturnValueOnce({ destroy: workers[0] } as unknown as ReturnType<typeof PDFWorker.create>)
-        .mockReturnValueOnce({ destroy: workers[1] } as unknown as ReturnType<typeof PDFWorker.create>)
-        .mockReturnValueOnce({ destroy: workers[2] } as unknown as ReturnType<typeof PDFWorker.create>);
-    vi.mocked(getDocument)
-        .mockReturnValueOnce({
-            promise: Promise.resolve(document),
-            destroy: destroy[0]
-        } as unknown as PDFDocumentLoadingTask)
-        .mockReturnValueOnce({ promise: pending.promise, destroy: destroy[1] } as unknown as PDFDocumentLoadingTask)
-        .mockReturnValueOnce({ promise: latest.promise, destroy: destroy[2] } as unknown as PDFDocumentLoadingTask);
+    createWorker
+        .mockReturnValueOnce({ destroy: workers[0] })
+        .mockReturnValueOnce({ destroy: workers[1] })
+        .mockReturnValueOnce({ destroy: workers[2] });
+    getDocument
+        .mockReturnValueOnce({ promise: Promise.resolve(document), destroy: destroy[0] })
+        .mockReturnValueOnce({ promise: pending.promise, destroy: destroy[1] })
+        .mockReturnValueOnce({ promise: latest.promise, destroy: destroy[2] });
     const request = vi
         .fn()
         .mockResolvedValueOnce(first)
@@ -615,7 +603,7 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
         expect(ports[2].terminate).toHaveBeenCalledTimes(1);
     } finally {
         vi.unstubAllGlobals();
-        vi.mocked(getDocument).mockClear();
-        vi.mocked(PDFWorker.create).mockReset();
+        getDocument.mockClear();
+        createWorker.mockReset();
     }
 });

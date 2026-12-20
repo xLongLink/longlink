@@ -21,4 +21,4 @@ function siteOrigin(value = 'https://www.longlink.dev'): string {
     return url.origin;
 }
 
-export const siteUrl = siteOrigin(import.meta.env.VITE_SITE_URL);
+export const siteUrl = siteOrigin(import.meta.env?.VITE_SITE_URL);

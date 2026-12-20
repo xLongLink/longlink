@@ -1,0 +1,52 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Box, Text, Grid, Item } from '@xlonglink/core/ui';
+
+export function GridExample() {
+    return (
+        <Box width="100%">
+            <Grid columns={2} gap={3}>
+                <Box background="outline" padding={3} center>
+                    <Text>First column</Text>
+                </Box>
+                <Box background="outline" padding={3} center>
+                    <Text>Second column</Text>
+                </Box>
+                <Item columns="full">
+                    <Box background="outline" padding={3} center>
+                        <Text>Full-width content</Text>
+                    </Box>
+                </Item>
+            </Grid>
+        </Box>
+    );
+}
+
+<ViewLayout name="Grid">
+
+<ExampleWindow title="Grid" preview={<GridExample />}>
+
+```jsx
+function Example() {
+    return (
+        <Box width="100%">
+            <Grid columns={2} gap={3}>
+                <Box background="outline" padding={3} center>
+                    <Text>First column</Text>
+                </Box>
+                <Box background="outline" padding={3} center>
+                    <Text>Second column</Text>
+                </Box>
+                <Item columns="full">
+                    <Box background="outline" padding={3} center>
+                        <Text>Full-width content</Text>
+                    </Box>
+                </Item>
+            </Grid>
+        </Box>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

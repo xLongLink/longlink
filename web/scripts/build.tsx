@@ -1,6 +1,8 @@
 import mdx from './mdx';
+import path from 'node:path';
 import assetPlugin from './assets';
 import { siteUrl } from '../src/site';
+import { branding } from './branding';
 import { cp, rm } from 'node:fs/promises';
 import tailwind from 'bun-plugin-tailwind';
 import { prerender } from 'react-dom/static';
@@ -14,10 +16,10 @@ const sdk = target === 'sdk';
 const directory = `build/${target}`;
 const assets = sdk ? '/_longlink/assets' : '/assets';
 await rm(directory, { recursive: true, force: true });
-await cp('public', directory, {
-    recursive: true,
-    filter: (file) => !sdk || !['public/images', 'public/llms.txt'].includes(file)
-});
+await cp('public', directory, { recursive: true, filter: (file) => !sdk || file !== 'public/llms.txt' });
+for (const [name, file] of Object.entries(branding)) {
+    await Bun.write(`${directory}/${name}`, file);
+}
 const { outputs } = await Bun.build({
     entrypoints: [`src/${sdk ? 'solution' : 'platform'}/main.tsx`],
     outdir: directory + assets,
@@ -34,7 +36,7 @@ const { outputs } = await Bun.build({
 });
 const script = outputs.find((file) => file.kind === 'entry-point' && file.path.endsWith('.js'));
 if (!script) throw new Error('Missing browser entry');
-const entry = `${assets}/${script.path.split('/').pop()}`;
+const entry = `${assets}/${path.basename(script.path)}`;
 const styles = outputs.filter((file) => file.path.endsWith('.css'));
 
 async function document(file: string, pathname = '', children?: React.ReactNode) {
@@ -48,8 +50,8 @@ async function document(file: string, pathname = '', children?: React.ReactNode)
                 {!children && <title>LongLink</title>}
                 <link rel="icon" href="/favicon.ico" />
                 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
-                {styles.map(({ path }) => (
-                    <link key={path} rel="stylesheet" href={`${assets}/${path.split('/').pop()}`} />
+                {styles.map((style) => (
+                    <link key={style.path} rel="stylesheet" href={`${assets}/${path.basename(style.path)}`} />
                 ))}
                 {!sdk && (
                     <script
@@ -65,13 +67,23 @@ async function document(file: string, pathname = '', children?: React.ReactNode)
             </body>
         </html>
     );
-    await Bun.write(`${directory}/${file}`, await Bun.readableStreamToText(prelude));
+    await Bun.write(`${directory}/${file}`, new Response(prelude));
+}
+
+function pagePath(page: string) {
+    return page === '/' ? '/' : `${page}/`;
+}
+
+function pageFile(page: string) {
+    if (page === '/') return '__root.html';
+    if (page === '/404') return '404.html';
+    return `${page.slice(1)}/index.html`;
 }
 
 await document('index.html');
 if (sdk) {
     const { declarations } = await import('./declarations');
-    await cp('build/views', `${directory}/views`, { recursive: true });
+    await Bun.$`bun run build:views ${directory}/views`;
     await publishSolution(directory, '../sdk/python/longlink/.static', await declarations());
 } else {
     Bun.plugin(mdx);
@@ -80,26 +92,29 @@ if (sdk) {
     const pages = ['/', '/login', '/pricing', '/solutions', ...legalPaths, ...brandingPaths, ...documentationPaths];
     const handler = createStaticHandler(routes);
     for (const page of [...pages, '/404']) {
-        const pathname = page === '/' ? '/' : `${page}/`;
+        const pathname = pagePath(page);
         const context = await handler.query(new Request(new URL(pathname, siteUrl)));
         if (context instanceof Response || context.errors) throw new Error(`Cannot render ${page}`, { cause: context });
         const router = createStaticRouter(handler.dataRoutes, context);
-        const file = page === '/' ? '__root.html' : page === '/404' ? '404.html' : `${page.slice(1)}/index.html`;
-        await document(file, pathname, <StaticRouterProvider router={router} context={context} hydrate={false} />);
+        await document(
+            pageFile(page),
+            pathname,
+            <StaticRouterProvider router={router} context={context} hydrate={false} />
+        );
     }
     function spa(route: RouteObject): string[] {
         if (route.children) return route.children.flatMap(spa);
         if (!route.path || route.handle === 'not-found') return [];
-        const path = `/${route.path}`;
-        if (pages.includes(path)) return [];
-        return (path.endsWith('/*') ? [path.slice(0, -2), path] : [path]).map((url) =>
+        const pattern = `/${route.path}`;
+        if (pages.includes(pattern)) return [];
+        return (pattern.endsWith('/*') ? [pattern.slice(0, -2), pattern] : [pattern]).map((url) =>
             url.replace(/:([^/]+)/g, '{$1}').replace(/\*/g, '{path:path}')
         );
     }
     await Bun.write(`${directory}/spa.json`, JSON.stringify(routes.flatMap(spa)));
     const urls = pages
         .filter((page) => page !== '/login')
-        .map((page) => `    <url><loc>${new URL(page === '/' ? '/' : `${page}/`, siteUrl).href}</loc></url>`)
+        .map((page) => `    <url><loc>${new URL(pagePath(page), siteUrl).href}</loc></url>`)
         .join('\n');
     await Bun.write(
         `${directory}/sitemap-pages.xml`,

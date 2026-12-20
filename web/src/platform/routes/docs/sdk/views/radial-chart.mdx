@@ -1,0 +1,40 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { ChartExample } from './chart-example';
+
+<ViewLayout name="RadialBarChart" relatedComponents={['ChartLegend']}>
+
+<ExampleWindow title="RadialBarChart" preview={<ChartExample name="RadialBarChart" />}>
+
+```jsx
+function Example() {
+    const data = [
+        { month: 'Jan', requests: 120, responses: 90 },
+        { month: 'Feb', requests: 180, responses: 140 },
+        { month: 'Mar', requests: 150, responses: 130 },
+        { month: 'Apr', requests: 240, responses: 190 },
+        { month: 'May', requests: 210, responses: 170 }
+    ];
+
+    return (
+        <Box width="100%">
+            <Card footer={<ChartLegend data={data} nameKey="month" />}>
+                <Box height={280}>
+                    <RadialBarChart
+                        data={data}
+                        nameKey="month"
+                        valueKey="requests"
+                        max={300}
+                        tooltip
+                        aria-label="Monthly requests"
+                        legend={false}
+                    />
+                </Box>
+            </Card>
+        </Box>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

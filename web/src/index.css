@@ -10,7 +10,7 @@
         --platform-toolbar-height: calc(var(--spacing) * 14);
     }
 
-    .platform-page-container {
+    [data-page-container] {
         --page-content-height: calc(var(--surface-content-height) - var(--spacing) * 4);
     }
 }

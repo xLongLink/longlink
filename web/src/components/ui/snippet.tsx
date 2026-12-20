@@ -1,10 +1,12 @@
 import { Clipboard, Check, X } from 'lucide-react';
-import { Button, CodeBlock } from '@xlonglink/core';
+import { Button, CodeBlock } from '@xlonglink/core/ui';
 import { useEffect, useState, type ComponentProps } from 'react';
 
+const icons = { Copy: Clipboard, Copied: Check, 'Copy failed': X };
+
 export function Snippet(props: ComponentProps<typeof CodeBlock>) {
-    const [status, setStatus] = useState('Copy');
-    const Icon = status === 'Copied' ? Check : status === 'Copy failed' ? X : Clipboard;
+    const [status, setStatus] = useState<keyof typeof icons>('Copy');
+    const Icon = icons[status];
 
     useEffect(() => {
         if (status === 'Copy') return;

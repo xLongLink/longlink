@@ -22,7 +22,7 @@ const pages = documentationPages.map(({ url, title, section, components }) => {
 
 // # Navigation
 function DocsLink({ href, ...props }: ComponentPropsWithoutRef<'a'>) {
-    if (!href?.startsWith('/docs')) return <a href={href} {...props} />;
+    if (href?.startsWith('/docs') !== true) return <a href={href} {...props} />;
     return <Link to={href} {...props} />;
 }
 

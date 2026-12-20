@@ -1,0 +1,116 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Menu } from '@/views';
+import { Stack } from '@xlonglink/core/ui';
+import { useLocation, useNavigate } from 'react-router';
+import { MenuNavigationContext } from '@/views/capabilities';
+
+export function MenuExample() {
+    const location = useLocation();
+    const navigate = useNavigate();
+
+    return (
+        <MenuNavigationContext
+            value={{
+                hash: location.hash,
+                select: (id) => {
+                    void navigate({ pathname: location.pathname, search: location.search, hash: `#${id}` });
+                }
+            }}
+        >
+            <Stack gap={0} padding={4}>
+                <Menu
+                    sections={[
+                        {
+                            title: 'Settings',
+                            entries: [
+                                {
+                                    kind: 'item',
+                                    label: 'Profile',
+                                    icon: 'user-round',
+                                    content: <span>Profile settings</span>
+                                },
+                                {
+                                    kind: 'subsection',
+                                    label: 'Workflow',
+                                    icon: 'wrench',
+                                    items: [
+                                        {
+                                            label: 'Automation',
+                                            icon: 'refresh-cw',
+                                            content: <span>Automation settings</span>
+                                        },
+                                        { label: 'Schedule', icon: 'calendar', content: <span>Schedule settings</span> }
+                                    ]
+                                },
+                                {
+                                    kind: 'subsection',
+                                    label: 'Workspace',
+                                    icon: 'building-complex',
+                                    items: [
+                                        { label: 'Members', icon: 'users', content: <span>Workspace members</span> },
+                                        { label: 'Data', icon: 'database', content: <span>Workspace data</span> }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]}
+                />
+            </Stack>
+        </MenuNavigationContext>
+    );
+
+}
+
+<ViewLayout name="Menu">
+
+<ExampleWindow title="Menu" preview={<MenuExample />}>
+
+```jsx
+function Example() {
+    return (
+        <Stack padding={4}>
+            <Menu
+                sections={[
+                    {
+                        title: 'Settings',
+                        entries: [
+                            {
+                                kind: 'item',
+                                label: 'Profile',
+                                icon: 'user-round',
+                                content: <Text>Profile settings</Text>
+                            },
+                            {
+                                kind: 'subsection',
+                                label: 'Workflow',
+                                icon: 'wrench',
+                                items: [
+                                    {
+                                        label: 'Automation',
+                                        icon: 'refresh-cw',
+                                        content: <Text>Automation settings</Text>
+                                    },
+                                    { label: 'Schedule', icon: 'calendar', content: <Text>Schedule settings</Text> }
+                                ]
+                            },
+                            {
+                                kind: 'subsection',
+                                label: 'Workspace',
+                                icon: 'building-complex',
+                                items: [
+                                    { label: 'Members', icon: 'users', content: <Text>Workspace members</Text> },
+                                    { label: 'Data', icon: 'database', content: <Text>Workspace data</Text> }
+                                ]
+                            }
+                        ]
+                    }
+                ]}
+            />
+        </Stack>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

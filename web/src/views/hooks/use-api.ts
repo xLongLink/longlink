@@ -10,12 +10,13 @@ export function useApi<T = unknown>(path: string): readonly [T, () => Promise<vo
     if (!request) throw new Error('useApi requires the Solution runtime');
 
     // Keep query parameters in cache identity, including pagination and filters.
-    const { data } = useSuspenseQuery({ queryKey: ['api', path], queryFn: () => request(path) });
+    const { data } = useSuspenseQuery({ queryKey: ['api', path], queryFn: async () => await request(path) });
 
     const invalidate = useCallback(
-        () => client.invalidateQueries({ queryKey: ['api', path], exact: true }),
+        async () => await client.invalidateQueries({ queryKey: ['api', path], exact: true }),
         [client, path]
     );
 
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The caller supplies the response type; this API has no runtime schema.
     return [data as T, invalidate];
 }

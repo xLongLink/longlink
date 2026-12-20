@@ -1,11 +1,10 @@
 import * as host from '@/views/host';
-import { requestUrl } from '@/views/url';
 import { useParams } from 'react-router';
+import { Button } from '@xlonglink/core/ui';
 import { JsxView } from '@/views/host/jsx-view';
+import { loadKernel } from '@/views/host/assets';
 import { useQuery } from '@tanstack/react-query';
-import { Button, Spinner } from '@xlonglink/core';
 import { useEffect, useEffectEvent } from 'react';
-import { sha256Hex } from '@/views/host/integrity';
 import type { ViewRuntime } from '@/views/manifest';
 import { viewSourceOptions } from '@/views/host/queries';
 import { PageError, PageLoading } from '@/components/ui/utils';
@@ -35,31 +34,7 @@ export function SolutionView({
         queryKey: ['view-runtime', requestBaseUrl, runtime],
         staleTime: Infinity,
         retry: false,
-        queryFn: async ({ signal }) => {
-            // Load the declared runtime only within its Solution proxy.
-            const urls = ['views/runtime.js', 'views/runtime.css'].map((path) => {
-                const url = new URL(requestUrl(requestBaseUrl, path), window.location.origin);
-                url.searchParams.set('v', runtime.version);
-
-                return url.href;
-            });
-
-            const [script, styles] = await Promise.all(
-                urls.map(async (url) => {
-                    const body = await host.load(url, { signal });
-
-                    return body.text();
-                })
-            );
-
-            // Reject stale or mixed runtime assets instead of silently rendering with the wrong components.
-            const content = `${script}\n${styles}\n${JSON.stringify(runtime.modules)}`;
-            const version = await sha256Hex(new TextEncoder().encode(content));
-
-            if (version !== runtime.version) throw new Error('The Solution View runtime does not match its manifest');
-
-            return { script, styles, modules: new Map<string, string>() };
-        }
+        queryFn: async ({ signal }) => await loadKernel(requestBaseUrl, runtime, signal)
     });
 
     const recoverRuntime = useEffectEvent(() => {
@@ -68,11 +43,12 @@ export function SolutionView({
 
     useEffect(() => {
         recoverRuntime();
+        // oxlint-disable-next-line react-hooks/exhaustive-effect-dependencies -- Retry failed assets on navigation, never on the failure itself.
     }, [routePath]);
 
     useEffect(() => {
         // Report only the failure stage and error type, never source or response data.
-        if (import.meta.env.DEV && runtimeError) console.error('View startup failed: assets', runtimeError.name);
+        if (import.meta.env?.DEV && runtimeError) console.error('View startup failed: assets', runtimeError.name);
     }, [runtimeError]);
 
     const {
@@ -119,11 +95,5 @@ export function SolutionView({
             />
         );
 
-    if (source !== undefined) return <PageLoading label="Preparing View" />;
-
-    return (
-        <div className="flex min-h-(--page-content-height) w-full min-w-0 items-center justify-center">
-            <Spinner />
-        </div>
-    );
+    return <PageLoading label={source === undefined ? undefined : 'Preparing View'} />;
 }

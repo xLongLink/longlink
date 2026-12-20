@@ -1,4 +1,4 @@
-import * as core from '@xlonglink/core';
+import * as core from '@xlonglink/core/ui';
 import { ReportedError } from '@/lib/reported';
 import * as platform from '@/components/ui/link';
 import { isCanceledRequest } from '@/lib/errors';
@@ -39,11 +39,13 @@ function destination(
     const internal = resolveScopedNavigationUrl(navigation.baseUrl, href);
     const contact = URL.canParse(href) && ['mailto:', 'tel:'].includes(new URL(href).protocol);
     const attachment = download !== undefined && download !== false;
-    const url =
-        internal ||
-        (attachment ? '' : contact ? new URL(href).href : (resolveExternalUrl(document.baseURI, href) ?? ''));
+    let url = internal || '';
+    if (!internal && !attachment) {
+        url = contact ? new URL(href).href : (resolveExternalUrl(document.baseURI, href) ?? '');
+    }
     return {
         href: url,
+        attachment,
         target: !internal && !contact ? '_blank' : target,
         activate(event: MouseEvent<HTMLAnchorElement>) {
             if (event.defaultPrevented || !internal) return;
@@ -52,7 +54,7 @@ function destination(
                 return run(() => navigation.download(href, typeof download === 'string' ? download : 'attachment'));
             }
             if (
-                (!target || target === '_self') &&
+                (target === undefined || target === '' || target === '_self') &&
                 event.button === 0 &&
                 !event.altKey &&
                 !event.ctrlKey &&
@@ -78,12 +80,12 @@ export function Link(props: ComponentProps<typeof core.Link>) {
             target={link.target}
             rel={`${props.rel ?? ''} noopener noreferrer`.trim()}
             onAuxClick={(event) => {
-                if (props.download !== undefined && props.download !== false) event.preventDefault();
+                if (link.attachment) event.preventDefault();
                 props.onAuxClick?.(event);
             }}
             onClick={(event) => {
                 props.onClick?.(event);
-                if (!props.isExternalLink || props.download) return link.activate(event);
+                if (props.isExternalLink !== true || link.attachment) return link.activate(event);
             }}
         />
     );

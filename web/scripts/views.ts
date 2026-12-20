@@ -25,7 +25,7 @@ const [runtime, bootstrap, shim, styles] = await Promise.all([
 ]);
 const script = `${await bootstrap.outputs[0].text()}\n${shim}`;
 const modules: Record<string, string> = {};
-for (const output of runtime.outputs.sort((a, b) => a.path.localeCompare(b.path))) {
+for (const output of runtime.outputs.toSorted((a, b) => a.path.localeCompare(b.path))) {
     if (!output.path.endsWith('.js')) throw new Error(`Unexpected runtime asset: ${output.path}`);
     modules[output.path.slice(2)] = hash(await output.text());
 }

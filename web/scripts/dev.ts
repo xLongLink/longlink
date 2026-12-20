@@ -1,7 +1,12 @@
+import { branding } from './branding';
+
 const sdk = Bun.argv[2] === 'sdk';
 const files: Record<string, Response | typeof proxy> = {};
 for (const path of new Bun.Glob('**/*').scanSync('public')) {
     files[`/${path}`] = new Response(Bun.file(`public/${path}`));
+}
+for (const [name, file] of Object.entries(branding)) {
+    files[`/${name}`] = new Response(file);
 }
 
 function proxy(request: Request) {

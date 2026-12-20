@@ -14,7 +14,7 @@ export function apiQueryOptions<Schema extends StandardSchemaV1>(path: string, s
     // Keep cache identity and fetch policy identical for hooks and batched queries.
     return queryOptions({
         queryKey: ['api', path] as const,
-        queryFn: ({ signal }) => api(path, { signal }).json(schema),
+        queryFn: async ({ signal }) => await api(path, { signal }).json(schema),
         retry: false,
         staleTime: 0
     });
@@ -30,7 +30,7 @@ export function createQueryRuntime(
     const failedQueries = new WeakMap<object, string>();
 
     /** Apply session policy consistently to cached and direct requests. */
-    function reportError(cause: unknown, notify = true) {
+    function reportError(cause: unknown, shouldNotify = true) {
         if (isCanceledRequest(cause)) return;
 
         if (platformSession && cause instanceof ApiError && cause.status === 401 && cause.url !== '') {
@@ -48,7 +48,7 @@ export function createQueryRuntime(
             }
         }
 
-        if (notify) notifyError(cause);
+        if (shouldNotify) notifyError(cause);
     }
 
     const queryCache = new QueryCache({

@@ -49,7 +49,7 @@ export function useUpdateUser() {
                 return await api.patch(currentUserPath, { json: update }).json(zCurrentUser);
             } catch (error) {
                 // A newer account response must not be replaced by this attempt's rollback.
-                if (preview && queryClient.getQueryData(currentUserKey) === preview) {
+                if (preview !== undefined && queryClient.getQueryData(currentUserKey) === preview) {
                     queryClient.setQueryData(currentUserKey, previous);
                 }
 

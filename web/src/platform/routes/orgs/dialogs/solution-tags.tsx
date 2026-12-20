@@ -1,8 +1,8 @@
 import type { z } from 'zod';
 import { api } from '@/lib/api';
-import { Field, Combobox } from '@xlonglink/core';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { useForm, useWatch } from 'react-hook-form';
+import { Field, Combobox } from '@xlonglink/core/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
@@ -39,7 +39,7 @@ export function SolutionTags({
         <IllustratedForm
             form={form}
             title={`Tags for ${solution.name}`}
-            image={{ src: '/images/tabs.png', width: 768, height: 768 }}
+            illustration="tags"
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Save"
@@ -48,10 +48,10 @@ export function SolutionTags({
                 <Combobox
                     multiple
                     options={options}
-                    placeholder={selected.length ? undefined : 'Select tags'}
+                    placeholder={selected.length === 0 ? 'Select tags' : undefined}
                     readOnly={form.formState.isSubmitting}
                     emptyText={
-                        options.length
+                        options.length > 0
                             ? 'No results found'
                             : 'Create tabs in organization settings under General first.'
                     }

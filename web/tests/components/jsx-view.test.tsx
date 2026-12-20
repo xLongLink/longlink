@@ -16,7 +16,7 @@ it.each([false, true])('revokes allocated capabilities for failed transfer=%s', 
     const version = 'a'.repeat(64);
     const NativeMessageChannel = globalThis.MessageChannel;
     const channels: MessageChannel[] = [];
-    const closed: ReturnType<typeof vi.spyOn>[] = [];
+    const closed: { mockRestore: () => void }[] = [];
     const messageChannel = vi.spyOn(globalThis, 'MessageChannel').mockImplementation(
         class extends NativeMessageChannel {
             constructor() {
@@ -241,7 +241,9 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     try {
                         // A following request acknowledges that the preceding navigation commands were processed.
                         const currentUrl = mounted.querySelector('output')?.textContent;
-                        const activeReply = new Promise<unknown>((resolve) => commands.once('message', resolve));
+                        const activeReply = new Promise<unknown>((resolve) => {
+                            commands.once('message', resolve);
+                        });
                         await act(async () => {
                             for (const path of [
                                 'https://docs.example/help',
@@ -260,7 +262,9 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                         expect(open).not.toHaveBeenCalled();
                         expect(mounted.querySelector('output')?.textContent).toBe(currentUrl);
 
-                        const failureReply = new Promise<unknown>((resolve) => commands.once('message', resolve));
+                        const failureReply = new Promise<unknown>((resolve) => {
+                            commands.once('message', resolve);
+                        });
                         await act(async () => {
                             commands.postMessage({ type: 'request', id: 12, path: 'unavailable', method: 'GET' });
                             await expect(failureReply).resolves.toEqual({
@@ -569,7 +573,9 @@ it('returns binary file replies without opening a host preview', async () => {
                     const commands = ports[0];
 
                     // Act
-                    const pdfReply = new Promise<void>((resolve) => commands.once('message', () => resolve()));
+                    const pdfReply = new Promise<void>((resolve) => {
+                        commands.once('message', () => resolve());
+                    });
 
                     await act(async () => {
                         commands.postMessage({ id: 0, type: 'request', path: 'report', method: 'GET', binary: true });
@@ -588,7 +594,9 @@ it('returns binary file replies without opening a host preview', async () => {
                     );
                     expect(document.querySelector('[role="dialog"]')).toBeNull();
 
-                    const textReply = new Promise<void>((resolve) => commands.once('message', () => resolve()));
+                    const textReply = new Promise<void>((resolve) => {
+                        commands.once('message', () => resolve());
+                    });
 
                     await act(async () => {
                         commands.postMessage({ id: 1, type: 'request', path: 'source', method: 'GET', binary: true });

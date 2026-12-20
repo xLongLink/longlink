@@ -43,7 +43,7 @@ it('opens an item from the shipped list, switches detail sections, and returns t
                 ['Overview', 'A dimmable desk lamp with an adjustable arm for focused work.']
             ]) {
                 const tab = [...output.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(
-                    (tab) => tab.textContent === section
+                    (candidate) => candidate.textContent === section
                 );
                 if (!tab) throw new Error(`Expected the ${section} tab`);
 

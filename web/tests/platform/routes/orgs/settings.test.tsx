@@ -85,7 +85,9 @@ async function withOrganizationSettings(
 
 /** Chooses a member action through its row menu rather than invoking callbacks directly. */
 async function chooseMemberAction(output: HTMLElement, name: string, label: string) {
-    const row = Array.from(output.querySelectorAll('tbody tr')).find((row) => row.textContent?.includes(name));
+    const row = Array.from(output.querySelectorAll('tbody tr')).find((candidate) =>
+        candidate.textContent?.includes(name)
+    );
     const menu = row?.querySelector<HTMLButtonElement>('button[aria-haspopup="menu"]');
 
     if (!menu) throw new Error(`Expected actions for ${name}`);

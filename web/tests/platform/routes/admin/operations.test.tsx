@@ -111,7 +111,9 @@ it('opens failed operation metadata with its failure reason and creation and com
             </ApiProvider>,
             async (output) => {
                 await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain('Orders'));
-                const row = [...output.querySelectorAll('tbody tr')].find((row) => row.textContent?.includes('Orders'));
+                const row = [...output.querySelectorAll('tbody tr')].find((candidate) =>
+                    candidate.textContent?.includes('Orders')
+                );
                 const metadata = row?.querySelector('button[aria-label="Metadata"]');
 
                 if (!metadata) throw new Error('Expected metadata action');

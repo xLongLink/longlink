@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks/use-api';
+import { useConfirm } from '@xlonglink/core/hooks';
 import { useNotification } from '@/lib/notifications';
 import { useAction } from '@/platform/hooks/use-action';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { Text, Stack, Heading, useConfirm, Button, Separator } from '@xlonglink/core';
+import { Text, Stack, Heading, Button, Separator } from '@xlonglink/core/ui';
 
 /** Manages account-level MCP connections without exposing bearer credentials. */
 export default function Connections() {

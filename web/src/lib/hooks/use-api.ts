@@ -27,7 +27,7 @@ export function useApi<Schema extends StandardSchemaV1>(
     });
 
     const invalidate = useCallback(
-        () => client.invalidateQueries({ queryKey: ['api', path], exact: true }),
+        async () => await client.invalidateQueries({ queryKey: ['api', path], exact: true }),
         [client, path]
     );
 

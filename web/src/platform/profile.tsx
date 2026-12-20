@@ -7,7 +7,7 @@ import { isNetworkError, isTimeoutError } from 'ky';
 import { clearAppearanceCache } from '@/lib/appearance';
 import { useErrorBoundary } from 'react-error-boundary';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
-import { Text, Avatar, SidebarMenuButton } from '@xlonglink/core';
+import { Text, Avatar, SidebarMenuButton } from '@xlonglink/core/ui';
 import { AccountMenuContent, AccountMenuItem } from '@/components/ui/account-menu';
 import { BookOpen, Building2, ChevronsUpDown, ExternalLink, LogOut, Settings2 } from 'lucide-react';
 
@@ -63,6 +63,8 @@ export function ProfileMenu() {
             </span>
         </>
     );
+
+    const signOutLabel = error ? 'Retry sign out' : 'Sign out';
 
     return (
         <Menu.Root open={isOpen} onOpenChange={setIsOpen}>
@@ -129,7 +131,7 @@ export function ProfileMenu() {
                 )}
                 <AccountMenuItem disabled={pending} aria-busy={pending || undefined} onClick={() => void signOut()}>
                     <LogOut aria-hidden="true" />
-                    {pending ? 'Signing out…' : error ? 'Retry sign out' : 'Sign out'}
+                    {pending ? 'Signing out…' : signOutLabel}
                 </AccountMenuItem>
             </AccountMenuContent>
         </Menu.Root>

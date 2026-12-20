@@ -5,8 +5,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Field, Icon, Text, Input, Stack, Button, Checkbox } from '@xlonglink/core';
 import { useForm, useWatch, Controller, type ResolverResult } from 'react-hook-form';
+import { Field, Icon, Text, Input, Stack, Button, Checkbox } from '@xlonglink/core/ui';
 
 type DeploymentReviewProps = { item: { id: string; name: string }; onSaved: () => Promise<void>; onClose: () => void };
 
@@ -40,7 +40,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
         refetch
     } = useQuery({
         queryKey: ['api', path, formId],
-        queryFn: ({ signal }) => api(path, { signal }).json(schemas.zSolutionUpdateCheck),
+        queryFn: async ({ signal }) => await api(path, { signal }).json(schemas.zSolutionUpdateCheck),
         gcTime: 0,
         staleTime: Infinity,
         retry: false,
@@ -56,7 +56,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
         if (!environment.required) return false;
         if (draft?.removed === true) return true;
         if (draft?.value !== undefined) return !draft.value.trim();
-        return !candidate?.configured_envs.includes(environment.name);
+        return candidate?.configured_envs.includes(environment.name) !== true;
     }
 
     const form = useForm<DeploymentDraft>({
@@ -74,7 +74,8 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                             ] as const
                     )
             );
-            return Object.keys(errors).length ? { values: {}, errors: { envs: errors } } : { values, errors: {} };
+            if (Object.keys(errors).length > 0) return { values: {}, errors: { envs: errors } };
+            return { values, errors: {} };
         }
     });
     const { trigger } = form;
@@ -105,7 +106,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
             form={form}
             title={`Update ${item.name}`}
             onClose={onClose}
-            image={{ src: '/images/solution.png', width: 272, height: 279 }}
+            illustration="solution"
             onSubmit={form.handleSubmit(submit)}
             action={
                 candidate ? (
@@ -121,11 +122,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                 )
             }
         >
-            {!candidate ? (
-                <Text as="p" role="status">
-                    {isPending ? 'Checking for updates…' : 'Could not check for updates.'}
-                </Text>
-            ) : (
+            {candidate ? (
                 <>
                     <Stack direction="horizontal" align="center" gap={3}>
                         <span className="min-w-0 flex-1 break-all text-center font-mono text-sm text-muted-foreground">
@@ -149,32 +146,37 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                                 <Controller
                                     name={`envs.${environment.name}.value`}
                                     control={form.control}
-                                    render={({ field, fieldState }) => (
-                                        <Field
-                                            id={field.name}
-                                            label={environment.name}
-                                            description={environment.description || undefined}
-                                            error={fieldState.error?.message}
-                                            required={required}
-                                        >
-                                            <Input
-                                                ref={field.ref}
-                                                onChange={field.onChange}
-                                                onBlur={field.onBlur}
-                                                type="password"
-                                                value={field.value ?? ''}
-                                                disabled={isRemoved}
-                                                aria-required={required || undefined}
-                                                placeholder={
-                                                    isRemoved
-                                                        ? 'Will be removed'
-                                                        : configured
-                                                          ? 'Configured: preserve existing value'
-                                                          : environment.description || 'Enter value'
-                                                }
-                                            />
-                                        </Field>
-                                    )}
+                                    render={({ field, fieldState }) => {
+                                        let placeholder;
+                                        if (isRemoved) {
+                                            placeholder = 'Will be removed';
+                                        } else if (configured) {
+                                            placeholder = 'Configured: preserve existing value';
+                                        } else {
+                                            placeholder = environment.description || 'Enter value';
+                                        }
+
+                                        return (
+                                            <Field
+                                                id={field.name}
+                                                label={environment.name}
+                                                description={environment.description || undefined}
+                                                error={fieldState.error?.message}
+                                                required={required}
+                                            >
+                                                <Input
+                                                    ref={field.ref}
+                                                    onChange={field.onChange}
+                                                    onBlur={field.onBlur}
+                                                    type="password"
+                                                    value={field.value ?? ''}
+                                                    disabled={isRemoved}
+                                                    aria-required={required || undefined}
+                                                    placeholder={placeholder}
+                                                />
+                                            </Field>
+                                        );
+                                    }}
                                 />
                                 {configured && !environment.required && (
                                     <Field
@@ -189,6 +191,10 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                         );
                     })}
                 </>
+            ) : (
+                <Text as="p" role="status">
+                    {isPending ? 'Checking for updates…' : 'Could not check for updates.'}
+                </Text>
             )}
         </IllustratedForm>
     );

@@ -1,3 +1,4 @@
+import { z } from 'zod';
 // @vitest-environment happy-dom
 import { act } from 'react';
 import * as React from 'react';
@@ -8,8 +9,8 @@ import { responseSchema } from '@/views/protocol';
 import userEvent from '@testing-library/user-event';
 import { it, expect, vi, beforeEach } from 'vitest';
 import { RequestContext } from '@/views/capabilities';
+import type { FeatureCollection, Polygon } from 'geojson';
 import { createExpression } from '@maplibre/maplibre-gl-style-spec';
-import type { FeatureCollection, Polygon, MultiPolygon } from 'geojson';
 import atlas from '../../../../sdk/python/longlink/.static/new/src/assets/world.json';
 import modelSource from '../../../../sdk/python/longlink/.static/new/src/views/models.jsx?raw';
 import analyticsFixture from '../../../../sdk/python/longlink/.static/new/src/assets/analytics.json';
@@ -200,7 +201,7 @@ const geography: Source['data'] = {
 /** Completes the engine load while retaining the real mapcn effects. */
 async function loadMap() {
     await vi.waitFor(() => expect(engines.maps.some((map) => !map.removed)).toBe(true));
-    const map = engines.maps.find((map) => !map.removed);
+    const map = engines.maps.find((candidate) => !candidate.removed);
     if (!map) throw new Error('Expected live map');
     await act(async () => {
         map.fire('load');
@@ -211,7 +212,7 @@ async function loadMap() {
 
 /** Finds the actual interactive layer installed by mapcn. */
 function selectionLayer(map: Engine) {
-    const layer = [...map.layers.values()].find((layer) => map.listeners.has(`click:${layer.id}`));
+    const layer = [...map.layers.values()].find((candidate) => map.listeners.has(`click:${candidate.id}`));
     if (!layer) throw new Error('Expected interactive country layer');
     return layer;
 }
@@ -248,7 +249,7 @@ it('coordinates the composed starter country panel and recovers its map without 
         async (output) => {
             await vi.waitFor(() => expect(output.textContent).toContain('Top countries this month'));
             const card = [...output.querySelectorAll('[data-slot="card"]')].find(
-                (card) => card.querySelector('h2')?.textContent === 'Top countries this month'
+                (candidate) => candidate.querySelector('h2')?.textContent === 'Top countries this month'
             );
             const east = [...(card?.querySelectorAll<HTMLButtonElement>('button[aria-pressed]') ?? [])].find((button) =>
                 button.textContent?.includes('East')
@@ -270,7 +271,7 @@ it('coordinates the composed starter country panel and recovers its map without 
             });
             expect(card.querySelector('[aria-live="polite"]')?.textContent).toContain('#1 West');
             const layer = selectionLayer(map);
-            const feature = map.sources.get(layer.source)?.data.features.find((feature) => feature.id === 'east');
+            const feature = map.sources.get(layer.source)?.data.features.find((candidate) => candidate.id === 'east');
             if (!feature) throw new Error('Expected the selectable East boundary');
             await act(async () => map.fire('click', layer.id, { features: [feature], lngLat: { lng: 30, lat: 10 } }));
             expect(card.querySelector('[aria-live="polite"]')?.textContent).toContain('#2 East');
@@ -301,13 +302,16 @@ it('coordinates the composed starter country panel and recovers its map without 
 });
 
 it('keeps bundled country boundaries from stretching across the map at the date line', () => {
-    const boundaries = atlas as FeatureCollection<Polygon | MultiPolygon>;
-    expect(boundaries.features.length).toBeGreaterThan(0);
+    const polygonCoordinates = z.array(z.array(z.array(z.number())));
+    const geometrySchema = z.discriminatedUnion('type', [
+        z.object({ type: z.literal('Polygon'), coordinates: polygonCoordinates }),
+        z.object({ type: z.literal('MultiPolygon'), coordinates: polygonCoordinates.array() })
+    ]);
+    expect(atlas.features.length).toBeGreaterThan(0);
 
     // Planar renderers require date-line splits; only a pole connector can span the world.
-    for (const feature of boundaries.features) {
-        const geometry = feature.geometry;
-        if (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon') throw new Error('Expected polygons');
+    for (const feature of atlas.features) {
+        const geometry = geometrySchema.parse(feature.geometry);
         const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
         for (const polygon of polygons) {
             for (const ring of polygon) {
@@ -317,9 +321,7 @@ it('keeps bundled country boundaries from stretching across the map at the date 
                     const previous = ring[index - 1];
                     const current = ring[index];
                     if (previous[1] === -90 && current[1] === -90) continue;
-                    expect(Math.abs(current[0] - previous[0]), String(feature.properties?.name)).toBeLessThanOrEqual(
-                        180
-                    );
+                    expect(Math.abs(current[0] - previous[0]), feature.properties.name).toBeLessThanOrEqual(180);
                 }
             }
         }

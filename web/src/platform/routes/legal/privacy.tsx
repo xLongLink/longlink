@@ -1,5 +1,5 @@
-import { Stack } from '@xlonglink/core';
 import { Link } from '@/components/ui/link';
+import { Heading, Stack } from '@xlonglink/core/ui';
 import { legalPaths } from '@/platform/publications';
 import { PublicArticle } from '@/components/layouts/article';
 
@@ -31,14 +31,12 @@ export default function Privacy() {
     return (
         <PublicArticle article={article} paths={legalPaths}>
             <div className="flex flex-col gap-5 [&_:is(h1,h2,h3,h4,h5,h6)]:tracking-wide">
-                <h1 className="font-semibold tracking-tight text-4xl" id="privacy-policy">
+                <Heading level={1} id="privacy-policy">
                     Privacy Policy
-                </h1>
+                </Heading>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="scope-and-controller">
-                        1. Scope and controller
-                    </h2>
+                    <Heading id="scope-and-controller">1. Scope and controller</Heading>
                     <p>
                         This Policy explains how LongLink handles personal data when you visit our website, use our
                         hosted platform, connect infrastructure, or contact us. The hosted platform is for users aged 18
@@ -57,9 +55,7 @@ export default function Privacy() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="our-roles">
-                        2. Our roles
-                    </h2>
+                    <Heading id="our-roles">2. Our roles</Heading>
                     <p>
                         We are the controller for account, organization, authentication, support, security, and other
                         operational data needed to run our Service. This Policy primarily describes those activities.
@@ -77,9 +73,7 @@ export default function Privacy() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="personal-data-we-process">
-                        3. Personal data we process
-                    </h2>
+                    <Heading id="personal-data-we-process">3. Personal data we process</Heading>
                     <p>
                         Depending on how you use the Service, we may process the following categories of personal data:
                     </p>
@@ -152,9 +146,7 @@ export default function Privacy() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="why-we-process-personal-data">
-                        4. Why we process personal data
-                    </h2>
+                    <Heading id="why-we-process-personal-data">4. Why we process personal data</Heading>
                     <p>
                         We process data to create accounts, manage organizations and access, operate Solutions and
                         connected infrastructure, deliver account and service messages, protect the Service, diagnose
@@ -176,9 +168,9 @@ export default function Privacy() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="service-providers-and-other-recipients">
+                    <Heading id="service-providers-and-other-recipients">
                         5. Service providers and other recipients
-                    </h2>
+                    </Heading>
                     <p>We disclose only the data reasonably needed for the recipient's role:</p>
                     <ul className="m-0 flex list-disc flex-col gap-0.5 ps-8 [&>li]:pe-2 [&>li]:py-2">
                         <li>
@@ -225,9 +217,7 @@ export default function Privacy() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="international-transfers">
-                        6. International transfers
-                    </h2>
+                    <Heading id="international-transfers">6. International transfers</Heading>
                     <p>
                         Personal data may be processed where we, our providers, or your connected infrastructure
                         operate, including Switzerland, the European Economic Area, the United States, and other
@@ -241,9 +231,7 @@ export default function Privacy() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="cookies-and-similar-storage">
-                        7. Cookies and similar storage
-                    </h2>
+                    <Heading id="cookies-and-similar-storage">7. Cookies and similar storage</Heading>
                     <p>
                         We use HTTP-only cookies for signed sign-in sessions, email registration, password resets, and
                         OAuth sign-in. These are necessary for account access and security. A separate payment provider
@@ -261,9 +249,7 @@ export default function Privacy() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="retention">
-                        8. Retention
-                    </h2>
+                    <Heading id="retention">8. Retention</Heading>
                     <p>
                         We keep data for as long as needed to provide the Service or meet legal and security
                         obligations:
@@ -320,9 +306,7 @@ export default function Privacy() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="security-and-data-incidents">
-                        9. Security and data incidents
-                    </h2>
+                    <Heading id="security-and-data-incidents">9. Security and data incidents</Heading>
                     <p>
                         We use safeguards appropriate to the risk, including access controls, password hashing, signed
                         session cookies, transport encryption, resource isolation, secret management, and logging. No
@@ -338,9 +322,7 @@ export default function Privacy() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="your-rights">
-                        10. Your rights
-                    </h2>
+                    <Heading id="your-rights">10. Your rights</Heading>
                     <p>
                         Depending on applicable law, you may request access, correction, deletion, restriction,
                         objection, or transfer of your personal data. You may request account closure and withdraw
@@ -358,9 +340,7 @@ export default function Privacy() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="changes-to-this-policy">
-                        11. Changes to this Policy
-                    </h2>
+                    <Heading id="changes-to-this-policy">11. Changes to this Policy</Heading>
                     <p>
                         We may update this Policy as the Service, providers, deployment model, or legal requirements
                         change. We will post the revised Policy with a new update date. If a change materially affects
@@ -370,9 +350,7 @@ export default function Privacy() {
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="contact">
-                        12. Contact
-                    </h2>
+                    <Heading id="contact">12. Contact</Heading>
                     <p>LongLink SAGL, UID CHE-150.642.313.</p>
                     <p>
                         Privacy enquiries and data-rights requests:{' '}

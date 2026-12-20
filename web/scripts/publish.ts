@@ -42,17 +42,16 @@ export async function publish(source: string, destination: string): Promise<void
             await rename(next, destination);
         } catch (error) {
             if (replaced) {
-                retainBackup = true;
                 try {
                     await rename(previous, destination);
                 } catch (rollbackError) {
+                    retainBackup = true;
                     throw new AggregateError(
                         [error, rollbackError],
                         `Asset publication and rollback failed; previous build retained at ${previous}`,
                         { cause: rollbackError }
                     );
                 }
-                retainBackup = false;
             }
             throw error;
         }

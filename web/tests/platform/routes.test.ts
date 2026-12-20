@@ -1,9 +1,8 @@
 import { it, expect } from 'vitest';
 import routes from '@/platform/routes';
-import { matchRoutes } from 'react-router';
 import { loader } from '@/platform/routes/companies';
-import type { LoaderFunctionArgs } from 'react-router';
 import { brandingPaths } from '@/platform/publications';
+import { matchRoutes, RouterContextProvider } from 'react-router';
 
 it('keeps the legacy Communication URL routable and published', () => {
     // Arrange
@@ -73,12 +72,18 @@ it('preserves directory filters when redirecting the legacy company entry point'
     // Act
     let redirect: unknown;
     try {
-        loader({ request } as LoaderFunctionArgs);
+        loader({
+            request,
+            url: new URL(request.url),
+            pattern: '/ch',
+            params: {},
+            context: new RouterContextProvider()
+        });
     } catch (error) {
         redirect = error;
     }
 
     // Assert
-    expect(redirect).toBeInstanceOf(Response);
-    expect((redirect as Response).headers.get('Location')).toBe('/explore/companies/?search=ACME%20Ink&page=2');
+    if (!(redirect instanceof Response)) throw new Error('Expected a redirect response');
+    expect(redirect.headers.get('Location')).toBe('/explore/companies/?search=ACME%20Ink&page=2');
 });

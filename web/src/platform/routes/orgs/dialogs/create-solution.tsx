@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Link } from '@/components/ui/link';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Field, Input, Stack, Button } from '@xlonglink/core';
+import { Field, Input, Stack, Button } from '@xlonglink/core/ui';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
@@ -74,17 +74,17 @@ export default function CreateSolution({
                 return;
             }
 
+            if (!(await form.trigger('image', { shouldFocus: true }))) return;
+            const image = form.getValues('image').trim();
+
+            if (inspection?.source === image) {
+                setStage('configure');
+                return;
+            }
+
+            const controller = new AbortController();
+            request.current = controller;
             try {
-                if (!(await form.trigger('image', { shouldFocus: true }))) return;
-                const image = form.getValues('image').trim();
-
-                if (inspection?.source === image) {
-                    setStage('configure');
-                    return;
-                }
-
-                const controller = new AbortController();
-                request.current = controller;
                 const metadata = await api(`/api/v1/organizations/${organizationId}/image`, {
                     searchParams: { image },
                     signal: controller.signal
@@ -99,7 +99,7 @@ export default function CreateSolution({
                 setInspection({ source: image, metadata });
                 setStage('configure');
             } catch (error) {
-                if (!request.current?.signal.aborted) throw error;
+                if (!controller.signal.aborted) throw error;
             }
         },
         () =>
@@ -118,11 +118,7 @@ export default function CreateSolution({
             heading={stage === 'image' ? 'Create solution' : 'Configure solution'}
             onClose={onClose}
             pending={pending}
-            image={{
-                src: stage === 'image' ? '/images/solution.png' : '/images/nametag.png',
-                width: stage === 'image' ? 272 : 1448,
-                height: stage === 'image' ? 279 : 1086
-            }}
+            illustration={stage === 'image' ? 'solution' : 'settings'}
             onSubmit={(event) => {
                 event.preventDefault();
                 startSubmission(async () => {

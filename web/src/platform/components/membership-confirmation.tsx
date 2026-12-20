@@ -1,6 +1,6 @@
-import { Button, Dialog } from '@xlonglink/core';
 import { useAction } from '@/platform/hooks/use-action';
 import { AlertDialog } from '@base-ui/react/alert-dialog';
+import { Stack, Button, Dialog } from '@xlonglink/core/ui';
 
 export function MembershipConfirmation({
     title,
@@ -55,7 +55,9 @@ export function MembershipConfirmation({
                             {description}
                         </AlertDialog.Description>
 
-                        <div className="flex flex-wrap justify-end gap-2">{footer}</div>
+                        <Stack direction="horizontal" wrap="wrap" justify="end" gap={2}>
+                            {footer}
+                        </Stack>
                     </AlertDialog.Popup>
                 </AlertDialog.Portal>
             </AlertDialog.Root>

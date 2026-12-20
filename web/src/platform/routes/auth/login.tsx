@@ -15,7 +15,7 @@ import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm, useWatch, FormProvider } from 'react-hook-form';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Form, Icon, Text, Input, Stack, Button, Separator } from '@xlonglink/core';
+import { Field, Form, Icon, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
 
 const loginSchema = z.object({ email: emailSchema, password: passwordSchema });
 
@@ -36,18 +36,21 @@ export default function Login() {
     const requestedReturn = searchParams.get('return_to');
 
     // Continue only to the first-party MCP approval route, never a client-supplied external URL.
-    const destination = requestedReturn?.startsWith('/mcp/authorize?') ? requestedReturn : '/user/organizations';
+    const destination =
+        requestedReturn?.startsWith('/mcp/authorize?') === true ? requestedReturn : '/user/organizations';
     const { data: user, refetch } = useCurrentUser();
 
     const { data: oauthAvailability } = useQuery({
         queryKey: ['public-api', '/api/v1/auth/oauth'],
-        queryFn: ({ signal }) => api('/api/v1/auth/oauth', { signal }).json(zOAuthAvailability),
+        queryFn: async ({ signal }) => await api('/api/v1/auth/oauth', { signal }).json(zOAuthAvailability),
         enabled: !user,
         staleTime: Infinity
     });
 
     // Resolve enabled providers once for both section visibility and button rendering.
-    const availableOAuthProviders = oauthProviders.filter((provider) => oauthAvailability?.[provider.availability]);
+    const availableOAuthProviders = oauthProviders.filter(
+        (provider) => oauthAvailability?.[provider.availability] === true
+    );
 
     const form = useForm<LoginValues>({
         defaultValues: { email: searchParams.get('email') ?? '', password: '' },

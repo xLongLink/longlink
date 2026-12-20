@@ -1,3 +1,4 @@
+import { Box } from '@xlonglink/core/ui/box';
 import { startCase } from 'es-toolkit/compat';
 import { Fragment, type ReactNode } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router';
@@ -48,29 +49,36 @@ export function PathBreadcrumb({ labels, root }: { labels?: Record<string, strin
 /** Renders native ancestor links and marks only the final item as the current page. */
 export function Breadcrumbs({ items }: { items: readonly BreadcrumbItem[] }) {
     return (
-        <div className="min-w-0 overflow-hidden">
+        <Box overflow="hidden">
             <Breadcrumb aria-label="Breadcrumb">
                 <BreadcrumbList>
-                    {items.map(({ label, href }, index) => (
-                        <Fragment key={href ?? index}>
-                            {index > 0 && <BreadcrumbSeparator />}
-                            <BreadcrumbEntry>
-                                {index === items.length - 1 ? (
-                                    <BreadcrumbPage>
-                                        <span className="block max-w-full truncate">{label}</span>
-                                    </BreadcrumbPage>
-                                ) : href !== undefined ? (
-                                    <BreadcrumbLink render={<RouterLink to={href} />}>
-                                        <span className="block max-w-full truncate">{label}</span>
-                                    </BreadcrumbLink>
-                                ) : (
-                                    <span className="min-w-0 truncate">{label}</span>
-                                )}
-                            </BreadcrumbEntry>
-                        </Fragment>
-                    ))}
+                    {items.map(({ label, href }, index) => {
+                        let entry;
+                        if (index === items.length - 1) {
+                            entry = (
+                                <BreadcrumbPage>
+                                    <span className="block max-w-full truncate">{label}</span>
+                                </BreadcrumbPage>
+                            );
+                        } else if (href === undefined) {
+                            entry = <span className="min-w-0 truncate">{label}</span>;
+                        } else {
+                            entry = (
+                                <BreadcrumbLink render={<RouterLink to={href} />}>
+                                    <span className="block max-w-full truncate">{label}</span>
+                                </BreadcrumbLink>
+                            );
+                        }
+
+                        return (
+                            <Fragment key={href ?? index}>
+                                {index > 0 && <BreadcrumbSeparator />}
+                                <BreadcrumbEntry>{entry}</BreadcrumbEntry>
+                            </Fragment>
+                        );
+                    })}
                 </BreadcrumbList>
             </Breadcrumb>
-        </div>
+        </Box>
     );
 }

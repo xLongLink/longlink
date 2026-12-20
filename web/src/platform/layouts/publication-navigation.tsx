@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Stack } from '@xlonglink/core';
+import { Stack } from '@xlonglink/core/ui';
 import type { PublicationPage } from '@/platform/publications';
 import { useId, type KeyboardEvent, type ReactNode } from 'react';
 
@@ -11,7 +11,7 @@ function moveNavigationFocus(event: KeyboardEvent<HTMLElement>) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const direction = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
 
-    if (!direction && event.key !== 'Home' && event.key !== 'End') return;
+    if (direction === undefined && event.key !== 'Home' && event.key !== 'End') return;
 
     const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href], button')).filter(
         (control) => !control.closest('[hidden], [inert]')
@@ -22,14 +22,16 @@ function moveNavigationFocus(event: KeyboardEvent<HTMLElement>) {
     if (!(target instanceof HTMLElement)) return;
     const index = controls.indexOf(target);
 
-    if (index < 0) return;
+    if (index === -1) return;
 
-    const next =
-        event.key === 'Home'
-            ? 0
-            : event.key === 'End'
-              ? controls.length - 1
-              : (index + (direction ?? 0) + controls.length) % controls.length;
+    let next;
+    if (event.key === 'Home') {
+        next = 0;
+    } else if (event.key === 'End') {
+        next = controls.length - 1;
+    } else {
+        next = (index + (direction ?? 0) + controls.length) % controls.length;
+    }
 
     event.preventDefault();
     controls[next]?.focus();
@@ -92,7 +94,7 @@ function PublicationNavigationItem({
     currentPath: string;
     trailingSlash: boolean;
 }) {
-    if (page.children?.length) {
+    if (page.children && page.children.length > 0) {
         return (
             <PublicationNavigationSection title={page.label}>
                 {page.children.map((child) => (
@@ -112,8 +114,10 @@ function PublicationNavigationItem({
     const [pathname, fragment] = page.path.split('#');
     const to = `${pathname}${trailingSlash ? '/' : ''}${fragment ? `#${fragment}` : ''}`;
 
+    const current = fragment ? 'location' : 'page';
+
     return (
-        <Link className={rowClassName} to={to} aria-current={selected ? (fragment ? 'location' : 'page') : undefined}>
+        <Link className={rowClassName} to={to} aria-current={selected ? current : undefined}>
             <page.icon aria-hidden size={16} />
             <span>{page.label}</span>
         </Link>

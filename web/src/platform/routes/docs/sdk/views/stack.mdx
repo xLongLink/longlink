@@ -1,0 +1,54 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Box, Text, Stack, Item } from '@xlonglink/core/ui';
+
+export function StackExample() {
+    return (
+        <Stack container="3xl">
+            <Stack direction="horizontal" adaptive>
+                <Box background="outline">
+                    <Stack padding={3}>
+                        <Text>Label</Text>
+                    </Stack>
+                </Box>
+                <Item size="fill">
+                    <Box background="outline">
+                        <Stack padding={3}>
+                            <Text>Flexible content</Text>
+                        </Stack>
+                    </Box>
+                </Item>
+            </Stack>
+        </Stack>
+    );
+}
+
+<ViewLayout name="Stack">
+
+<ExampleWindow title="Stack" preview={<StackExample />}>
+
+```jsx
+function Example() {
+    return (
+        <Stack container="3xl">
+            <Stack direction="horizontal" adaptive>
+                <Box background="outline">
+                    <Stack padding={3}>
+                        <Text>Label</Text>
+                    </Stack>
+                </Box>
+                <Item size="fill">
+                    <Box background="outline">
+                        <Stack padding={3}>
+                            <Text>Flexible content</Text>
+                        </Stack>
+                    </Box>
+                </Item>
+            </Stack>
+        </Stack>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

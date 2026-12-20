@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
+import { Stack } from '@xlonglink/core/ui';
 import { Pyramid } from '@/platform/components/pyramid';
 import { industries, sharedUseCases } from '@/lib/industries';
 
 const industryNames = [...new Set(industries.flatMap((industry) => industry.name.split(' & ')))];
 
-const useCases = [...industries.flatMap((industry) => industry.useCases), ...sharedUseCases];
+const allUseCases = [...industries.flatMap((industry) => industry.useCases), ...sharedUseCases];
 
 const copies = [0, 1, 2];
 
@@ -41,7 +42,7 @@ function MovingRow({ items, label, reverse = false }: { items: readonly string[]
                             key={copy}
                             aria-label={copy === 0 ? label : undefined}
                             aria-hidden={copy !== 0 || undefined}
-                            className={`flex min-w-screen shrink-0 items-center justify-around gap-10 px-5 ${copy !== 0 ? 'motion-reduce:hidden' : ''}`}
+                            className={`flex min-w-screen shrink-0 items-center justify-around gap-10 px-5 ${copy === 0 ? '' : 'motion-reduce:hidden'}`}
                         >
                             {items.map((item) => (
                                 <li key={item} className="shrink-0 text-xl whitespace-nowrap text-white/60 sm:text-3xl">
@@ -119,7 +120,7 @@ export function Foundation() {
             data-paused="true"
             tabIndex={0}
         >
-            <div className="flex flex-col gap-10">
+            <Stack gap={10}>
                 <p id="foundation-motion-description" className="sr-only">
                     Automatic motion pauses while this section has keyboard focus.
                 </p>
@@ -148,8 +149,8 @@ export function Foundation() {
                     </div>
                     <Pyramid />
                 </div>
-                <MovingRow items={useCases} label="Use cases" reverse />
-            </div>
+                <MovingRow items={allUseCases} label="Use cases" reverse />
+            </Stack>
         </section>
     );
 }

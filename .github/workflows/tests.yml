@@ -331,7 +331,15 @@ jobs:
                   name: sdk-assets
                   path: sdk/python/longlink/.static
 
-            - name: Check web formatting
+            - name: Check Bun SDK
+              working-directory: sdk/bun
+              run: |
+                  bun install --frozen-lockfile
+                  bun run check
+                  bun run typecheck
+                  bun test tests
+
+            - name: Check web lint and formatting
               working-directory: web
               run: bun run check
 

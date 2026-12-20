@@ -1,0 +1,39 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Field, Input } from '@xlonglink/core/ui';
+import FormPreview from './form-preview';
+
+export function InputExample() {
+    return (
+        <Field name="name" label="Name" description="The order name." required>
+            <Input defaultValue="New order" />
+        </Field>
+    );
+}
+
+<ViewLayout name="Input">
+
+<ExampleWindow title="Input" preview={<FormPreview><InputExample /></FormPreview>}>
+
+```jsx
+const schema = z.object({ name: z.string().trim().min(1, 'Enter an order name.') });
+
+function Example() {
+    const form = useForm('/api/orders', { schema, defaultValues: { name: 'New order' } });
+
+    return (
+        <Form form={form}>
+            <Stack gap={4}>
+                <Field name="name" label="Name" description="The order name.">
+                    <Input />
+                </Field>
+                <Button type="submit">Save</Button>
+                {form.formState.errors.root?.message && <p role="alert">{form.formState.errors.root.message}</p>}
+            </Stack>
+        </Form>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

@@ -4,10 +4,9 @@ import { ApiError } from '@/lib/api';
 import { act, useEffect } from 'react';
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
-import { useNavigate } from 'react-router';
-import { Route, Routes } from 'react-router';
 import { ApiErrorContext } from '@/lib/errors';
 import { QueryClient } from '@tanstack/react-query';
+import { Route, Routes, useNavigate } from 'react-router';
 import Organization from '@/platform/layouts/organization';
 import { membership, TestAccountProvider } from '../render';
 import Layout from '@/platform/layouts/organization-access';
@@ -82,7 +81,9 @@ it('keeps the shell and current content during refresh, but clears content when 
     const pending = new Map<string, (response: Response) => void>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation((input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
-        return new Promise<Response>((resolve) => pending.set(new URL(request.url).pathname, resolve));
+        return new Promise<Response>((resolve) => {
+            pending.set(new URL(request.url).pathname, resolve);
+        });
     });
     const tags = [{ id: '00000000-0000-4000-8000-000000000003', name: 'Company', kind: 'all', icon: 'app-window' }];
     const solution = {

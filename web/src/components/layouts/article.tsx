@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { PathBreadcrumb } from '@/components/ui/breadcrumbs';
 import { useEffect, useEffectEvent, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
-import { Timestamp, Button, Scrollspy, Separator } from '@xlonglink/core';
+import { Box, Timestamp, Button, Separator } from '@xlonglink/core/ui';
 
 /** Labels for public article route segments shared with visible breadcrumbs. */
 const articleRouteLabels = {
@@ -40,7 +40,7 @@ export function PublicArticle({
                     <div className="mx-auto flex min-w-0 max-w-[720px] flex-1 flex-col">
                         <PathBreadcrumb labels={articleRouteLabels} root={{ label: 'Home', href: '/' }} />
                     </div>
-                    {article.toc.length ? (
+                    {article.toc.length > 0 ? (
                         <div aria-hidden="true" className="hidden w-56 flex-none min-[64rem]:flex" />
                     ) : null}
                 </div>
@@ -68,11 +68,9 @@ export function ArticleBody({
     className: string;
     paths?: readonly string[];
 }) {
-    const { hash, pathname } = useLocation();
-
     return (
         <Page description={article.description} title={article.title}>
-            <div className="p-6">
+            <Box padding={6}>
                 <div className="mx-auto flex w-full min-w-0 max-w-[1016px] gap-6">
                     <div className="mx-auto flex min-w-0 max-w-[720px] flex-1 flex-col">
                         <article className={className}>
@@ -80,7 +78,7 @@ export function ArticleBody({
                             <ArticleFooter lastUpdated={article.lastUpdated} editUrl={article.editUrl} paths={paths} />
                         </article>
                     </div>
-                    {article.toc.length ? (
+                    {article.toc.length > 0 ? (
                         <aside
                             className="sticky top-20 box-border hidden w-56 flex-none flex-col gap-3 self-start p-5 min-[64rem]:flex"
                             aria-label="On this page"
@@ -89,40 +87,35 @@ export function ArticleBody({
                                 On this page
                             </h2>
                             <nav aria-label="On this page">
-                                <Scrollspy key={pathname} initialHash={hash} history="push">
-                                    <ul className="m-0 flex list-none flex-col gap-0.5 border-s-2 border-border p-0">
-                                        {article.toc.map((item, index) => (
-                                            <li
-                                                key={item.id}
-                                                className="m-0 p-0 has-[[aria-current=location]]:shadow-[-2px_0_var(--foreground)]"
+                                <ul className="m-0 flex list-none flex-col gap-0.5 border-s-2 border-border p-0">
+                                    {article.toc.map((item) => (
+                                        <li key={item.id} className="m-0 p-0">
+                                            <a
+                                                className="block truncate rounded-lg py-1 ps-3 pe-2 text-sm leading-(--text-sm--line-height) font-normal text-muted-foreground no-underline data-[level=3]:ps-7 data-[level=4]:ps-11 data-[level=5]:ps-12 data-[level=6]:ps-12 hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring focus-visible:outline-offset-2"
+                                                href={`#${encodeURIComponent(item.id)}`}
+                                                data-level={item.level}
                                             >
-                                                <a
-                                                    className="relative block truncate rounded-lg py-1 ps-3 pe-2 text-sm leading-(--text-sm--line-height) font-normal text-muted-foreground no-underline data-[level=3]:ps-7 data-[level=4]:ps-11 data-[level=5]:ps-12 data-[level=6]:ps-12 aria-[current=location]:font-semibold aria-[current=location]:text-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring focus-visible:outline-offset-2"
-                                                    href={`#${encodeURIComponent(item.id)}`}
-                                                    data-level={item.level}
-                                                    data-scrollspy-anchor={item.id}
-                                                    aria-current={index === 0 ? 'location' : undefined}
-                                                >
-                                                    {item.label}
-                                                </a>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </Scrollspy>
+                                                {item.label}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
                             </nav>
                         </aside>
                     ) : null}
                 </div>
-            </div>
+            </Box>
         </Page>
     );
 }
+
+const emptyPaths: readonly string[] = [];
 
 /** Renders article metadata and navigation through the collection selected by its caller. */
 export function ArticleFooter({
     lastUpdated,
     editUrl,
-    paths = []
+    paths = emptyPaths
 }: {
     lastUpdated: string;
     editUrl?: string;
@@ -133,9 +126,9 @@ export function ArticleFooter({
     const navigate = useNavigate();
     const pagePath = pathname.replace(/\/+$/, '') || '/';
     const currentPage = paths.indexOf(pagePath);
-    const isCollectionPage = currentPage >= 0;
-    const previousPage = paths[currentPage - 1];
-    const nextPage = paths[currentPage + 1];
+    const isCollectionPage = currentPage !== -1;
+    const previousPage = currentPage > 0 ? paths[currentPage - 1] : undefined;
+    const nextPage = isCollectionPage ? paths.at(currentPage + 1) : undefined;
 
     // Keep unmodified arrow shortcuts available outside native text-entry controls.
     const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
@@ -152,8 +145,8 @@ export function ArticleFooter({
         }
 
         // Navigate only when the collection has a page in the requested direction.
-        const destination =
-            event.key === 'ArrowLeft' ? previousPage : event.key === 'ArrowRight' ? nextPage : undefined;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        const destination = event.key === 'ArrowLeft' ? previousPage : nextPage;
 
         if (destination === undefined) {
             return;

@@ -23,10 +23,11 @@ export function compileView(source: string): ViewComponent {
         ...Object.keys(bindings),
         `${code}\nreturn module.exports.default;`
     );
+    // oxlint-disable-next-line typescript/no-unsafe-call -- The Function constructor exposes no signature for the generated sandbox module.
     const component: unknown = evaluate(module, module.exports, ...Object.values(bindings));
 
-    if (!(component instanceof Function)) throw new Error('A View must export a component as default');
+    if (typeof component !== 'function') throw new Error('A View must export a component as default');
 
-    // SAFETY: Callable exports pass admission above; the error boundary handles invalid React rendering.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Only callability can be checked before React renders the sandbox export.
     return component as ViewComponent;
 }

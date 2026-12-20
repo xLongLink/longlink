@@ -1,10 +1,14 @@
 import Content from '@/components/layouts/content';
+import { useSidebar } from '@xlonglink/core/hooks';
 import { SkipLink } from '@/components/ui/skip-link';
-import { Logo, Wordmark } from '@xlonglink/core/react';
+import { Logo, Wordmark } from '@xlonglink/core/brand';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { Link as RouterLink, useLocation } from 'react-router';
 import { useId, useRef, type ReactElement, type ReactNode } from 'react';
 import {
+    Box,
+    Item,
+    Stack,
     Separator,
     TooltipProvider,
     Sidebar,
@@ -17,9 +21,8 @@ import {
     SidebarMenuItem,
     SidebarProvider,
     SidebarSeparator,
-    SidebarTrigger,
-    useSidebar
-} from '@xlonglink/core';
+    SidebarTrigger
+} from '@xlonglink/core/ui';
 
 type NavigationTab = { href: string; icon?: ReactElement; label: string; prefetch?: () => void };
 
@@ -67,6 +70,8 @@ export default function Platform(props: PlatformProps) {
     );
 }
 
+const emptyTabs: readonly NavigationTab[] = [];
+
 function PlatformLayout({
     action,
     activeTab,
@@ -75,7 +80,7 @@ function PlatformLayout({
     homeHref = '/',
     navigationFallback,
     sidebarHeader,
-    tabs = [],
+    tabs = emptyTabs,
     toolbarAction
 }: PlatformProps) {
     const { pathname } = useLocation();
@@ -175,19 +180,21 @@ function PlatformLayout({
                 <Content
                     flushStart={isCollapsed}
                     toolbar={
-                        <section className="flex h-(--platform-toolbar-height) items-center gap-2 px-4 text-muted-foreground">
+                        <Stack as="section" direction="horizontal" align="center" gap={2} paddingInline={4}>
                             <SidebarTrigger
                                 type="button"
                                 aria-controls={navId}
                                 aria-expanded={expanded}
                                 aria-label={expanded ? 'Collapse sidebar' : 'Expand sidebar'}
                             />
-                            <div className="flex h-5">
+                            <Box height="1.25rem" align="stretch">
                                 <Separator orientation="vertical" />
-                            </div>
-                            {breadcrumb ?? <Breadcrumbs items={[{ label: selectedTab?.label }]} />}
-                            {toolbarAction && <div className="ms-auto shrink-0">{toolbarAction}</div>}
-                        </section>
+                            </Box>
+                            <Item size="fill">
+                                {breadcrumb ?? <Breadcrumbs items={[{ label: selectedTab?.label }]} />}
+                            </Item>
+                            {toolbarAction && <Item size="static">{toolbarAction}</Item>}
+                        </Stack>
                     }
                 >
                     {children}

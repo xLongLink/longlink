@@ -3,8 +3,8 @@ import { RefreshCw } from 'lucide-react';
 import { ApiBoundary } from '@/components/api';
 import { Snippet } from '@/components/ui/snippet';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Stack, Button, Dialog } from '@xlonglink/core';
 import { useSuspenseQuery } from '@tanstack/react-query';
+import { Box, Stack, Button, Dialog } from '@xlonglink/core/ui';
 
 export function SolutionLogsDialog({ solutionId, onClose }: { solutionId: string; onClose: () => void }) {
     return (
@@ -31,12 +31,10 @@ function SolutionLogs({ solutionId, onClose }: { solutionId: string; onClose: ()
     } = useSuspenseQuery(apiQueryOptions(`/api/v1/solutions/${solutionId}/logs`, z.array(z.string())));
 
     return (
-        <div className="flex flex-col gap-3 h-full">
-            <div className="min-h-0 min-w-0 grow">
-                <div className="max-h-[60vh] overflow-auto" role="region" aria-label="Deployment logs" tabIndex={0}>
-                    <Snippet code={logs.join('\n')} showLineNumbers wrap />
-                </div>
-            </div>
+        <Stack>
+            <Box maxHeight="60vh" overflow="auto" role="region" aria-label="Deployment logs" tabIndex={0}>
+                <Snippet code={logs.join('\n')} showLineNumbers wrap />
+            </Box>
             <Stack direction="horizontal" gap={2} justify="between" wrap="wrap">
                 <Button variant="ghost" onClick={onClose}>
                     Close
@@ -50,13 +48,13 @@ function SolutionLogs({ solutionId, onClose }: { solutionId: string; onClose: ()
                         void refetch({ cancelRefetch: false });
                     }}
                 >
-                    <RefreshCw className="size-4" aria-hidden="true" />
+                    <RefreshCw size="1rem" aria-hidden="true" />
                     Refresh logs
                 </Button>
                 <span role="status" className="sr-only">
                     {isFetching ? 'Loading' : ''}
                 </span>
             </Stack>
-        </div>
+        </Stack>
     );
 }

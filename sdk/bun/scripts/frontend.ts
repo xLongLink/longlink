@@ -1,22 +1,14 @@
-import { $ } from "bun";
-import { cp, mkdir, rm } from "node:fs/promises";
+import { $ } from 'bun';
+import { cp, mkdir, rm } from 'node:fs/promises';
 
-const web = ".build/web";
-const assets = ".build/sdk/python/longlink/.static";
+const web = '.build/web';
+const assets = '.build/sdk/python/longlink/.static';
 await mkdir(assets, { recursive: true });
 await rm(web, { recursive: true, force: true });
-for (const entry of [
-    "package.json",
-    "bun.lock",
-    "patches",
-    "src",
-    "scripts",
-    "public",
-    "tsconfig.json",
-]) {
+for (const entry of ['package.json', 'bun.lock', 'patches', 'src', 'scripts', 'public', 'tsconfig.json']) {
     await cp(`../../web/${entry}`, `${web}/${entry}`, { recursive: true });
 }
 await $`bun install --frozen-lockfile`.cwd(web);
 await $`bun run build:sdk:bundle`.cwd(web);
-await rm("dist/web", { recursive: true, force: true });
-await cp(`${assets}/web`, "dist/web", { recursive: true });
+await rm('dist/web', { recursive: true, force: true });
+await cp(`${assets}/web`, 'dist/web', { recursive: true });

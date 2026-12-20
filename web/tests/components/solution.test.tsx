@@ -90,13 +90,10 @@ describe('SolutionPage', () => {
         // Arrange
         const manifest = pendingResponse();
         let removed = false;
-        stubFetch((url) =>
-            url.endsWith('/views.json')
-                ? removed
-                    ? manifestResponse([])
-                    : manifest.promise
-                : sourceResponse('export default function Home() { return null; }')
-        );
+        stubFetch((url) => {
+            if (!url.endsWith('/views.json')) return sourceResponse('export default function Home() { return null; }');
+            return removed ? manifestResponse([]) : manifest.promise;
+        });
         const output = await renderPage('/home');
         expect(document.querySelector('title')?.textContent).toBe('LongLink');
 
@@ -152,11 +149,20 @@ describe('SolutionPage', () => {
         stubFetch((url) => {
             if (!url.endsWith('/views.json')) return sourceResponse('export default function Home() { return null; }');
 
+            let developmentUsers;
+            if (users === 'available') {
+                developmentUsers = [user];
+            } else if (users === 'empty') {
+                developmentUsers = [];
+            } else {
+                developmentUsers = undefined;
+            }
+
             return Response.json({
                 views: [{ path: 'home.jsx', route: '/home' }],
                 runtime: { version: createHash('sha256').update('\n\n{}').digest('hex'), modules: {} },
                 tabs: [{ route: '/home' }],
-                development_users: users === 'available' ? [user] : users === 'empty' ? [] : undefined
+                development_users: developmentUsers
             });
         });
 
@@ -1074,7 +1080,7 @@ describe('SolutionPage', () => {
                 const bounds = vi
                     .spyOn(parent, 'getBoundingClientRect')
                     .mockReturnValue(new DOMRect(280, -160, 1040, 1600));
-                const layout = vi.fn();
+                const layout = vi.fn<(message: unknown) => void>();
                 port.onmessage = (event) => layout(event.data);
                 const frameDocument = frame.contentDocument;
                 const frameWindow = frame.contentWindow;
@@ -1207,7 +1213,9 @@ describe('SolutionPage', () => {
                     dialogMounted = false;
                 }
 
-                await new Promise((resolve) => setTimeout(resolve, 20));
+                await new Promise((resolve) => {
+                    setTimeout(resolve, 20);
+                });
                 expect(body.style.overflowY).toBe('hidden');
                 expect(html.style.scrollbarGutter).toBe('stable both-edges');
 

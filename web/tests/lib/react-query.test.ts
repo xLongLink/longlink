@@ -64,7 +64,7 @@ it('automatically cancels and removes prior-account API queries when a new ident
                     return response;
                 }
             })
-            .catch((error: Error) => error);
+            .catch((error: unknown) => error);
         expect(pendingSignal?.aborted).toBe(false);
         expect(runtime.client.getQueryState(pendingKey)?.fetchStatus).toBe('fetching');
 

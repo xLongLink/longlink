@@ -1,0 +1,26 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { useState } from 'react';
+import { Pagination } from '@xlonglink/core/ui';
+
+export function PaginationExample() {
+    const [page, setPage] = useState(1);
+
+    return <Pagination page={page} pageSize={10} totalItems={100} onPageChange={setPage} />;
+
+}
+
+<ViewLayout name="Pagination">
+
+<ExampleWindow title="Controlled pagination" preview={<PaginationExample />}>
+
+```jsx
+function Example() {
+    const [page, setPage] = useState(1);
+
+    return <Pagination page={page} pageSize={10} totalItems={100} onPageChange={setPage} />;
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

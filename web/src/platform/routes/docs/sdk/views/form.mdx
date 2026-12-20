@@ -1,0 +1,112 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { z } from 'zod';
+import { useForm, Form } from '@/views';
+import { RequestContext } from '@/views/capabilities';
+import { Field, Box, Button, Select, Stack, Text } from '@xlonglink/core/ui';
+
+export const statusOptions = [
+    { value: 'open', label: 'Open' },
+    { value: 'closed', label: 'Closed' }
+];
+
+export const schema = z.object({ status: z.enum(['open', 'closed']) });
+
+export function FormExample() {
+    return (
+        <RequestContext value={async () => null}>
+            <OrderStatus />
+        </RequestContext>
+    );
+}
+
+export function OrderStatus() {
+    const form = useForm('/api/orders', { schema, defaultValues: { status: 'open' } });
+    const { errors, isDirty, isSubmitting, isSubmitSuccessful } = form.formState;
+
+    return (
+        <Box width={320} maxWidth="100%">
+            <Form form={form}>
+                <Stack gap={3}>
+                    <Field name="status" label="Status">
+                        <Select options={statusOptions} />
+                    </Field>
+                    <Stack direction="horizontal" gap={2}>
+                        <Button type="submit">Save</Button>
+                        <Button type="reset" variant="outline" disabled={!isDirty || isSubmitting}>
+                            Reset
+                        </Button>
+                    </Stack>
+                    {errors.root?.message && <Text role="alert">{errors.root.message}</Text>}
+                    {isSubmitSuccessful && <Text role="status">Status saved.</Text>}
+                </Stack>
+            </Form>
+        </Box>
+    );
+
+}
+
+<ViewLayout name="Form" relatedComponents={['Field']}>
+
+<ExampleWindow title="Form" preview={<FormExample />}>
+
+```jsx
+const statusOptions = [
+    { value: 'open', label: 'Open' },
+    { value: 'closed', label: 'Closed' }
+];
+
+const schema = z.object({ status: z.enum(['open', 'closed']) });
+
+export default function OrderStatus() {
+    const form = useForm('/api/orders', { schema, defaultValues: { status: 'open' } });
+    const { errors, isDirty, isSubmitting, isSubmitSuccessful } = form.formState;
+
+    return (
+        <Box width={320} maxWidth="100%">
+            <Form form={form}>
+                <Stack gap={3}>
+                    <Field name="status" label="Status">
+                        <Select options={statusOptions} />
+                    </Field>
+                    <Stack direction="horizontal" gap={2}>
+                        <Button type="submit">Save</Button>
+                        <Button type="reset" variant="outline" disabled={!isDirty || isSubmitting}>
+                            Reset
+                        </Button>
+                    </Stack>
+                    {errors.root?.message && <Text role="alert">{errors.root.message}</Text>}
+                    {isSubmitSuccessful && <Text role="status">Status saved.</Text>}
+                </Stack>
+            </Form>
+        </Box>
+    );
+}
+```
+
+</ExampleWindow>
+
+Wrap each control in a named Field. For custom controls, forward its ref, blur handler and accessibility
+attributes to the focusable element, then call onChange with the next value.
+
+```jsx
+export default function Quantity() {
+    const form = useForm('/api/orders', { defaultValues: { quantity: 1 } });
+
+    return (
+        <Form form={form}>
+            <Stack gap={3}>
+                <Field name="quantity" label="Quantity">
+                    {({ value, onChange, ...control }) => (
+                        <Button {...control} type="button" onClick={() => onChange(value + 1)}>
+                            Add one ({value})
+                        </Button>
+                    )}
+                </Field>
+                <Button type="submit">Save</Button>
+            </Stack>
+        </Form>
+    );
+}
+```
+
+</ViewLayout>

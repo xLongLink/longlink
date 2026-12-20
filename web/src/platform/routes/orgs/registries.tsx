@@ -1,20 +1,10 @@
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks/use-api';
+import { useConfirm } from '@xlonglink/core/hooks';
 import { useSelection } from '@/lib/hooks/use-selection';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { RegistryForm } from '@/platform/routes/orgs/dialogs/registry-form';
-import {
-    Empty,
-    Stack,
-    Table,
-    Button,
-    Heading,
-    TableRow,
-    Separator,
-    TableBody,
-    TableCell,
-    useConfirm
-} from '@xlonglink/core';
+import { Empty, Stack, Table, Button, Heading, TableRow, Separator, TableBody, TableCell } from '@xlonglink/core/ui';
 
 /** Lists organization-owned registry connections without loading credentials. */
 export default function Registries({ base, canMaintain }: { base: string; canMaintain: boolean }) {

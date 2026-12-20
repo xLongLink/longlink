@@ -3,8 +3,8 @@ import { Filters } from '@/views';
 import { act, useState } from 'react';
 import { withMounted } from '../render';
 import { expect, it, vi } from 'vitest';
-import type { FilterQuery } from '@xlonglink/core';
 import userEvent from '@testing-library/user-event';
+import type { FilterQuery } from '@xlonglink/core/ui';
 import { UrlStateContext } from '@/views/capabilities';
 import { parseFilterQuery, serializeFilterQuery } from '@/views/filter-url';
 

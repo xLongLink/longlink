@@ -5,12 +5,15 @@ import { compileView } from '@/views/compiler';
 import { withMounted } from '../../../../../render';
 import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/views/capabilities';
-import UseConfirmPage from '@/platform/routes/docs/sdk/views/use-confirm';
+import UseConfirmPage from '@/platform/routes/docs/sdk/views/use-confirm.mdx';
 
 it('runs the documented deletion and replaces the action with a return link after success', async () => {
     // Arrange
-    const source: unknown = UseConfirmPage().props.children.props.code;
-    if (typeof source !== 'string') throw new Error('Expected the confirmation example source');
+    let source = '';
+    await withMounted(<UseConfirmPage />, async (output) => {
+        source = output.querySelector('pre code.language-jsx')?.textContent ?? '';
+    });
+    if (!source) throw new Error('Missing confirmation example');
     const DeleteItem = compileView(source);
     const request = vi.fn(async () => null);
     const user = userEvent.setup();

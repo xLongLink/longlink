@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Stack } from '@xlonglink/core/ui';
 import { Link, useLocation } from 'react-router';
 
 export function SettingsLayout({ navigation, children }: { navigation: ReactNode; children: ReactNode }) {
@@ -7,7 +8,7 @@ export function SettingsLayout({ navigation, children }: { navigation: ReactNode
             <nav aria-label="Settings sections" className="flex min-w-0 flex-col gap-0.5 pe-4">
                 {navigation}
             </nav>
-            <div className="flex flex-col gap-3 min-w-0">{children}</div>
+            <Stack>{children}</Stack>
         </div>
     );
 }

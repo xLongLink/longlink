@@ -1,4 +1,4 @@
-import { Wordmark as BrandWordmark } from '@xlonglink/core/react';
+import { Wordmark as BrandWordmark } from '@xlonglink/core/brand';
 
 /** Match the navigation typography in both themes. */
 export function Wordmark() {

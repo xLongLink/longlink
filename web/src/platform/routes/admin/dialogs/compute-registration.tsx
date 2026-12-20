@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Text, Input, Button, Textarea } from '@xlonglink/core';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
+import { Field, Text, Input, Button, Textarea } from '@xlonglink/core/ui';
 
 const registrationSchema = schemas.zComputeRegistryCreate.extend({
     name: z.string().trim().pipe(schemas.zComputeRegistryCreate.shape.name),
@@ -58,17 +58,17 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
         setFileRead({ kind: 'reading' });
 
         try {
-            const kubeconfig = await selected.text();
+            const contents = await selected.text();
 
             if (attempt !== readAttempt.current) return;
 
-            if (!kubeconfig.trim()) {
+            if (!contents.trim()) {
                 setFileRead({ kind: 'error', message: 'The kubeconfig file is empty.' });
 
                 return;
             }
 
-            form.setValue('kubeconfig', kubeconfig);
+            form.setValue('kubeconfig', contents);
             setFileRead({ kind: 'idle' });
         } catch {
             if (attempt !== readAttempt.current) return;
@@ -94,7 +94,7 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
         <IllustratedForm
             form={form}
             title="Register Compute"
-            image={{ src: '/images/capacity-dialog.png', width: 768, height: 768 }}
+            illustration="compute"
             onSubmit={form.handleSubmit(submit)}
             onClose={close}
             action={
@@ -121,7 +121,9 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
                     type="file"
                     accept=".yaml,.yml"
                     disabled={isSubmitting}
-                    onChange={(file) => selectKubeconfig(file ?? undefined)}
+                    onChange={(file) => {
+                        void selectKubeconfig(file ?? undefined);
+                    }}
                 />
             </Field>
             <Field name="kubeconfig" label="Kubeconfig" required>

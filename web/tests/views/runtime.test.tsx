@@ -11,6 +11,21 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 
 let runtimeSequence = 0;
 
+function isRuntime(runtime: unknown): runtime is typeof import('@/views/runtime') {
+    return (
+        runtime !== null &&
+        typeof runtime === 'object' &&
+        'initialize' in runtime &&
+        typeof runtime.initialize === 'function'
+    );
+}
+
+async function loadRuntime(url: string) {
+    const runtime: unknown = await import(url);
+    if (!isRuntime(runtime)) throw new Error('Missing runtime initializer');
+    return runtime.initialize;
+}
+
 // Finish cold module loading before any test can replace the session.
 beforeAll(async () => {
     const previousSession = window.__VIEW_SESSION__;
@@ -106,12 +121,10 @@ it('starts the emitted runtime, renders a host response, and releases pending wo
             env: { ...process.env, NODE_ENV: 'production' }
         });
         window.__VIEW_SESSION__ = 'packaged-runtime-session';
-        const runtime = (await import(
-            pathToFileURL(path.join(directory, 'entry.js')).href
-        )) as typeof import('@/views/runtime');
+        const initialize = await loadRuntime(pathToFileURL(path.join(directory, 'entry.js')).href);
 
         // Act
-        runtime.initialize(
+        initialize(
             {
                 session: 'packaged-runtime-session',
                 source: `export default function View() {
@@ -297,8 +310,12 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
     let writes = 0;
     let images = 0;
     let reads = 0;
-    let urls = 0;
-    const create = vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:photo-${++urls}`);
+    const urls: string[] = [];
+    const create = vi.spyOn(URL, 'createObjectURL').mockImplementation(() => {
+        const url = `blob:photo-${urls.length + 1}`;
+        urls.push(url);
+        return url;
+    });
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
     const runtime = await initializeRuntime(`export default function View() {
         const [data] = useApi('/api/photo');
@@ -322,7 +339,7 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
                 version++;
                 runtime.send({ id: command.id, ok: true, data: null });
             }
-        } else if (command.binary) {
+        } else if (command.binary === true) {
             images++;
             runtime.send({ id: command.id, ok: true, data: new Blob([String(version)], { type: 'image/png' }) });
         } else {
@@ -365,10 +382,8 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
         expect(revoke.mock.calls.map(([url]) => url)).toEqual(expect.arrayContaining(before));
         expect(runtime.mount.querySelector('[aria-label="Attachment"] img')?.getAttribute('src')).not.toBe(before[2]);
         window.dispatchEvent(new Event('pagehide'));
-        expect(revoke).toHaveBeenCalledTimes(create.mock.results.length);
-        expect(new Set(revoke.mock.calls.map(([url]) => url))).toEqual(
-            new Set(create.mock.results.map(({ value }) => value))
-        );
+        expect(revoke).toHaveBeenCalledTimes(urls.length);
+        expect(new Set(revoke.mock.calls.map(([url]) => url))).toEqual(new Set(urls));
     } finally {
         runtime.close();
         create.mockRestore();
@@ -460,7 +475,7 @@ async function initializeRuntime(source: string, hash = '') {
     const channel = new MessageChannel();
     const runtimeUrl = pathToFileURL(path.resolve(import.meta.dirname, '../../src/views/runtime.tsx'));
     runtimeUrl.searchParams.set('fixture', String(++runtimeSequence));
-    const { initialize } = (await import(runtimeUrl.href)) as typeof import('@/views/runtime');
+    const initialize = await loadRuntime(runtimeUrl.href);
     initialize(
         {
             source,
@@ -477,7 +492,7 @@ async function initializeRuntime(source: string, hash = '') {
         mount,
         channel,
         send(data: unknown) {
-            channel.port1.onmessage?.call(channel.port1, new MessageEvent('message', { data }));
+            channel.port1.onmessage?.(new MessageEvent('message', { data }));
         },
         close() {
             window.dispatchEvent(new Event('pagehide'));
@@ -588,7 +603,7 @@ it('bounds request failures and retries the failed query instead of leaving its 
         return <p>{data.message}</p>;
     }`);
 
-    const failure = '<script>untrusted diagnostic</script>' + 'x'.repeat(1500);
+    const failure = `<script>untrusted diagnostic</script>${'x'.repeat(1500)}`;
     const requests: number[] = [];
 
     runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
@@ -788,7 +803,9 @@ it('restores host menu fragments and selects optimistically without navigating t
         expect(runtime.mount.textContent).toContain('General settings');
         await vi.waitFor(() => expect(commands).toEqual([{ type: 'menu', slug: 'general' }]));
         await userEvent.setup().click(general);
-        await new Promise<void>((resolve) => setImmediate(resolve));
+        await new Promise<void>((resolve) => {
+            setImmediate(resolve);
+        });
         expect(commands).toEqual([{ type: 'menu', slug: 'general' }]);
         expect(window.location.href).toBe(sandboxUrl);
         runtime.send({ type: 'menu', hash: '#approvals' });
@@ -820,7 +837,7 @@ it('restores ID-keyed filters and tabs without losing drafts or controlled owner
                 query={query} onQueryChange={(next, details) => { setQuery(next); setReason(details.reason); }} />
             <output>{JSON.stringify({ query, reason })}</output></>;
     }`);
-    const commands: unknown[] = [];
+    const commands: ReturnType<typeof commandSchema.parse>[] = [];
     runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => commands.push(commandSchema.parse(event.data));
     const nested = {
         id: 'root',
@@ -863,23 +880,19 @@ it('restores ID-keyed filters and tabs without losing drafts or controlled owner
         await vi.waitFor(() => expect(commands).toContainEqual({ type: 'url-select', key: 'section', value: null }));
         runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: '' });
         await vi.waitFor(() => {
-            const state = JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '{}') as {
-                query: { rules: unknown[] };
-            };
-            expect(state.query.rules).toEqual([]);
+            const state: unknown = JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '{}');
+            expect(state).toHaveProperty('query.rules', []);
         });
         runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: restoredSearch });
         await vi.waitFor(() => expect(runtime.mount.querySelector('output')?.textContent).toContain('Rome'));
         runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: 'inventory=%7Binvalid' });
         await vi.waitFor(() => {
-            const state = JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '{}') as {
-                query: { rules: unknown[] };
-            };
-            expect(state.query.rules).toEqual([]);
+            const state: unknown = JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '{}');
+            expect(state).toHaveProperty('query.rules', []);
         });
         expect(runtime.mount.querySelector('input')).toBe(draft);
         expect(draft.value).toBe('Keep this');
-        expect(commands.filter((command) => (command as { type: string }).type === 'url-select')).toHaveLength(1);
+        expect(commands.filter((command) => command.type === 'url-select')).toHaveLength(1);
     } finally {
         runtime.close();
     }
@@ -952,8 +965,8 @@ it('updates host subscriptions only when the first or last control for a URL key
     const send = vi.spyOn(runtime.channel.port1, 'postMessage');
     const subscriptions = () =>
         send.mock.calls
-            .map(([message]) => message)
-            .filter((message: { type: string }) => message.type === 'url-subscribe');
+            .map(([message]) => commandSchema.parse(message))
+            .filter((message) => message.type === 'url-subscribe');
 
     try {
         await vi.waitFor(() => expect(runtime.mount.querySelectorAll('[role="tablist"]')).toHaveLength(2));
@@ -998,7 +1011,7 @@ it('restores controlled tabs only when their ready URL key changes, including ID
     const commands: unknown[] = [];
     runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => commands.push(commandSchema.parse(event.data));
     const send = vi.spyOn(runtime.channel.port1, 'postMessage');
-    const changes = () => JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '[]');
+    const changes = (): unknown => JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '[]');
 
     try {
         await vi.waitFor(() => expect(commands).toContainEqual({ type: 'url-subscribe', keys: ['section'] }));
@@ -1025,9 +1038,7 @@ it('restores controlled tabs only when their ready URL key changes, including ID
         await act(async () => {
             runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: 'inventory=changed' });
         });
-        expect(send.mock.calls.map(([message]) => message).filter((message) => message.type === 'url-select')).toEqual(
-            []
-        );
+        expect(send.mock.calls.some(([message]) => commandSchema.parse(message).type === 'url-select')).toBe(false);
         expect(changes()).toEqual(['overview']);
 
         // Act
@@ -1416,7 +1427,7 @@ it('preserves background geometry during fullscreen promotion and restores norma
 });
 
 it('keeps evaluation diagnostics bounded and inert in the same Solution View region', async () => {
-    const failure = '<img src=x onerror=alert(1)>' + 'y'.repeat(1500);
+    const failure = `<img src=x onerror=alert(1)>${'y'.repeat(1500)}`;
     const runtime = await initializeRuntime(`throw new Error(${JSON.stringify(failure)});`);
 
     try {

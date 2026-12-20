@@ -80,7 +80,7 @@ export default function Models() {
                         })}
                     </Grid>
                     <Grid columns={3} gap={2}>
-                        <GridItem columns={2}>
+                        <Item columns={2}>
                             <Card padding="none">
                                 <div className="@container/country relative isolate">
                                     <div className="flex flex-col gap-4 p-4">
@@ -235,7 +235,7 @@ export default function Models() {
                                     </div>
                                 </div>
                             </Card>
-                        </GridItem>
+                        </Item>
                         <Card
                             title="Provider share"
                             action={<Badge variant="secondary">{providerCount} providers</Badge>}

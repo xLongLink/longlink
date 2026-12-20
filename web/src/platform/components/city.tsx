@@ -212,7 +212,8 @@ function drawCity(ctx: CanvasRenderingContext2D) {
             if (kind === 'factory') place(i, -114, tree);
             if (kind !== 'houses' && kind !== 'park') place(119, i, tree, 0.78);
         }
-        for (const lot of lots.sort((a, b) => a.y - b.y)) at(lot.x, lot.y, lot.draw, lot.scale);
+        lots.sort((a, b) => a.y - b.y);
+        for (const lot of lots) at(lot.x, lot.y, lot.draw, lot.scale);
     }
 
     for (const [col, row] of blocks) {

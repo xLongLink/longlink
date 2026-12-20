@@ -1,20 +1,20 @@
-import * as core from '@xlonglink/core';
+import * as core from '@xlonglink/core/ui';
 import { MenuNavigationContext } from './capabilities';
 import { useUrlSelection } from './hooks/use-url-state';
 import { useCallback, useContext, type ComponentProps } from 'react';
 
-export function Menu(props: Pick<ComponentProps<typeof core.Menu>, 'sections' | 'gap'>) {
+export function Menu(props: Pick<ComponentProps<typeof core.Menu>, 'sections' | 'gap' | 'aria-label'>) {
     const navigation = useContext(MenuNavigationContext);
     return <core.Menu {...props} value={navigation?.hash.slice(1)} onValueChange={navigation?.select} />;
 }
 
 export function Tabs({ id, items, value, defaultValue, onValueChange, ...props }: ComponentProps<typeof core.Tabs>) {
     const fallback =
-        items.find((item) => item.value === defaultValue && !item.disabled)?.value ??
-        items.find((item) => !item.disabled)?.value;
+        items.find((item) => item.value === defaultValue && item.disabled !== true)?.value ??
+        items.find((item) => item.disabled !== true)?.value;
     const resolve = useCallback(
         (selection: string | null | undefined) =>
-            items.find((item) => item.value === selection && !item.disabled)?.value ?? fallback,
+            items.find((item) => item.value === selection && item.disabled !== true)?.value ?? fallback,
         [items, fallback]
     );
     const restore = useCallback(

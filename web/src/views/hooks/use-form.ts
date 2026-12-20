@@ -19,7 +19,7 @@ export type FormOptions<T extends forms.FieldValues = forms.FieldValues, U exten
 };
 
 function formValues(data: FormData): forms.FieldValues {
-    const values = Object.create(null) as Record<string, unknown>;
+    const values: Record<string, unknown> = { __proto__: null };
     for (const [key, entry] of data) {
         const previous = values[key];
         if (previous === undefined) values[key] = entry;
@@ -31,7 +31,7 @@ function formValues(data: FormData): forms.FieldValues {
 
 function encodeValues(values: unknown): [string, string | Blob][] {
     if (values instanceof FormData) return [...values.entries()];
-    if (!values || typeof values !== 'object' || Array.isArray(values)) {
+    if (values === null || typeof values !== 'object' || Array.isArray(values)) {
         throw new Error('Form values must be an object');
     }
     const data: [string, string | Blob][] = [];
@@ -69,19 +69,20 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
         try {
             if (!schema) {
                 const input = supplied.current instanceof FormData ? values : (supplied.current ?? values);
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Without a schema the resolver passes T through unchanged (U defaults to T).
                 return { values: input as unknown as U, errors: {} };
             }
-            const input =
-                supplied.current instanceof FormData
-                    ? (formValues(supplied.current) as T)
-                    : (supplied.current ?? values);
+            let input = supplied.current ?? values;
+            if (input instanceof FormData) {
+                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The Zod resolver validates raw fields before returning U.
+                input = formValues(input) as T;
+            }
             return await zodResolver(schema)(input, context, resolverOptions);
         } catch (cause) {
             const error = await fail(cause);
-            return {
-                values: {},
-                errors: { root: { type: 'submission', message: error.message } } as forms.FieldErrors<T>
-            };
+            const errors: forms.FieldErrors<T> = {};
+            forms.set(errors, 'root', { type: 'submission', message: error.message });
+            return { values: {}, errors };
         }
     };
     const form = forms.useForm<T, unknown, U>({ defaultValues: options?.defaultValues, resolver });

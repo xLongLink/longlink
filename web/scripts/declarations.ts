@@ -1,11 +1,10 @@
+import ts from 'typescript';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
+import { generateDtsBundle } from 'dts-bundle-generator';
+import iconImports from 'lucide-react/dynamicIconImports.mjs';
+
 export async function declarations() {
-    const [{ default: ts }, { generateDtsBundle }, { default: iconImports }] = await Promise.all([
-        import('typescript'),
-        import('dts-bundle-generator'),
-        import('lucide-react/dynamicIconImports.mjs')
-    ]);
     const entry = path.join(import.meta.dirname, 'frontend.ts');
     const configPath = path.join(import.meta.dirname, '../tsconfig.json');
     const config = ts.readConfigFile(configPath, ts.sys.readFile);
@@ -48,8 +47,8 @@ export async function declarations() {
     const reactDom = program.getSourceFiles().find((file) => file.fileName.endsWith('/@types/react/global.d.ts'));
     if (!reactDom) throw new Error('React DOM fallback declarations could not be resolved.');
     const fallbacks = new Set(reactDom.statements.filter(ts.isInterfaceDeclaration).map((node) => node.name.text));
-    const declarations = ts.createSourceFile('frontend.native.d.ts', bundle, ts.ScriptTarget.Latest, true);
-    const statements = declarations.statements.filter((node) => {
+    const nativeFile = ts.createSourceFile('frontend.native.d.ts', bundle, ts.ScriptTarget.Latest, true);
+    const statements = nativeFile.statements.filter((node) => {
         if (ts.isImportDeclaration(node)) {
             if (
                 ts.isStringLiteral(node.moduleSpecifier) &&
@@ -61,27 +60,26 @@ export async function declarations() {
         }
         return !(
             ts.isInterfaceDeclaration(node) &&
-            !node.members.length &&
+            node.members.length === 0 &&
             dom.has(node.name.text) &&
             fallbacks.has(node.name.text)
         );
     });
-    const native =
-        statements
-            .map((node) => node.getFullText(declarations))
-            .join('')
-            .replace(/[ \t]+$/gm, '')
-            .trim() + '\n';
+    const native = statements
+        .map((node) => node.getFullText(nativeFile))
+        .join('')
+        .replace(/[ \t]+$/gm, '')
+        .trim();
     const globals = await readFile(path.join(import.meta.dirname, 'frontend.globals.d.ts'), 'utf8');
     const aliases = exports
         .map(({ name }) => name)
         .filter((name) => !['Image', 'Text', 'Map', 'FrontendElement'].includes(name))
-        .sort()
+        .toSorted()
         .map((name) => `export import ${name} = NativeFrontend.${name};`)
         .join('\n');
     const icons = Object.keys(iconImports)
         .map((name) => JSON.stringify(name))
         .join(' | ');
     const globalDeclarations = `${globals.trimEnd().replace(/^declare /gm, '')}\n\ntype IconName = ${icons};\n\n${aliases}`;
-    return `import * as NativeFrontend from './frontend';\n\n${native}\ndeclare global {\n${globalDeclarations.replace(/^(.+)$/gm, '    $1')}\n}\n`;
+    return `import * as NativeFrontend from './frontend';\n\n${native}\n\ndeclare global {\n${globalDeclarations.replace(/^(.+)$/gm, '    $1')}\n}\n`;
 }

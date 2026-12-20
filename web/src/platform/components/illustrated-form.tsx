@@ -1,13 +1,14 @@
 import { Link } from '@/components/ui/link';
 import type { ComponentProps, ReactNode } from 'react';
-import { Form, Text, Stack, Button, Dialog, Heading } from '@xlonglink/core';
+import { FormIllustration, type Illustration } from './form-illustration';
+import { Form, Text, Stack, Button, Dialog, Heading } from '@xlonglink/core/ui';
 import { FormProvider, type FieldValues, type UseFormReturn } from 'react-hook-form';
 
 type IllustratedFormProps<T extends FieldValues, U> = {
     form: UseFormReturn<T, unknown, U>;
     title: string;
     heading?: string;
-    image: { src: string; width: number; height: number };
+    illustration: Illustration;
     pending?: boolean;
     dismissible?: boolean;
     onSubmit: NonNullable<ComponentProps<'form'>['onSubmit']>;
@@ -20,7 +21,7 @@ export function IllustratedForm<T extends FieldValues, U>({
     form,
     title,
     heading = title,
-    image,
+    illustration,
     pending = form.formState.isSubmitting,
     dismissible,
     onSubmit,
@@ -71,13 +72,8 @@ export function IllustratedForm<T extends FieldValues, U>({
                         </fieldset>
                     </Form>
                 </FormProvider>
-                <div className="flex h-full items-center justify-center bg-black/10 p-6 dark:bg-black/20">
-                    <img
-                        {...image}
-                        alt=""
-                        decoding="async"
-                        className="w-full max-w-72 object-contain invert dark:invert-0"
-                    />
+                <div className="flex h-full items-center justify-center bg-radial-[at_50%_25%] from-[#1c1c1d] to-[#0e0e0f] p-6">
+                    <FormIllustration name={illustration} />
                 </div>
             </div>
         </Dialog>

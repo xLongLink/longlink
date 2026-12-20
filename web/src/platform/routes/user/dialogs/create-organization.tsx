@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
-import { Field, Input } from '@xlonglink/core';
+import { Field, Input } from '@xlonglink/core/ui';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
@@ -30,7 +30,7 @@ export default function CreateOrganization({ onClose }: { onClose: () => void })
         <IllustratedForm
             form={form}
             title="New organization"
-            image={{ src: '/images/new-organization.png', width: 768, height: 768 }}
+            illustration="organization"
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Create organization"

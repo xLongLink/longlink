@@ -1,10 +1,10 @@
 import { cn } from '@/lib/classes';
 import type { ReactNode } from 'react';
-import { Button } from '@xlonglink/core';
 import { Link } from '@/components/ui/link';
 import { useEffect, useState } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { Link as RouterLink } from 'react-router';
+import { Button, Stack } from '@xlonglink/core/ui';
 import { Wordmark } from '@/components/ui/wordmark';
 import { ExternalLink, Menu, X } from 'lucide-react';
 import { useMediaQuery } from '@/lib/hooks/use-media-query';
@@ -32,7 +32,7 @@ export function Navbar({
 }) {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
-    const isDesktop = useMediaQuery('(min-width: 896px)');
+    const isDesktop = useMediaQuery('(min-width: 64rem)');
 
     // Close the mobile drawer when switching to desktop navigation.
     useEffect(() => {
@@ -65,7 +65,7 @@ export function Navbar({
                     : 'border-border bg-background'
             )}
         >
-            <div className="mx-auto w-full" style={{ maxWidth: maxWidth ?? (fixed && !scrolled ? '100%' : 1000) }}>
+            <div className={cn('mx-auto w-full', (!fixed || scrolled) && 'max-w-5xl')} style={{ maxWidth }}>
                 <nav
                     className={cn('flex w-full flex-wrap items-center py-3', !(fixed && maxWidth) && 'px-2')}
                     aria-label="Main navigation"
@@ -82,10 +82,10 @@ export function Navbar({
                     </RouterLink>
                     <div className="ms-auto flex max-w-full items-center justify-end gap-1">
                         {controls}
-                        <div className="hidden items-center gap-6 min-[896px]:flex">
+                        <div className="hidden items-center gap-6 lg:flex">
                             <PublicLinks />
                         </div>
-                        <div className="min-[896px]:hidden">
+                        <div className="lg:hidden">
                             <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
                                 <Dialog.Trigger
                                     render={<Button variant="ghost" size="icon" />}
@@ -108,9 +108,9 @@ export function Navbar({
                                                 <X aria-hidden="true" />
                                             </Dialog.Close>
                                         </div>
-                                        <nav aria-label="Public pages" className="flex flex-col gap-4">
+                                        <Stack as="nav" aria-label="Public pages" gap={4}>
                                             <PublicLinks mobile onNavigate={() => setMenuOpen(false)} />
-                                        </nav>
+                                        </Stack>
                                     </Dialog.Popup>
                                 </Dialog.Portal>
                             </Dialog.Root>

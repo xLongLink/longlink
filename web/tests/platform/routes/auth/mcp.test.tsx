@@ -221,7 +221,9 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
 
         if (request.method === 'POST' && pathname === '/api/v1/mcp/consent') {
             decisions.push(request);
-            return await new Promise<Response>((resolve) => responses.push(resolve));
+            return await new Promise<Response>((resolve) => {
+                responses.push(resolve);
+            });
         }
 
         throw new Error(`Unexpected request: ${request.method} ${request.url}`);

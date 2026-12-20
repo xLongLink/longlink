@@ -1,5 +1,5 @@
-import { Stack } from '@xlonglink/core';
 import { Link } from '@/components/ui/link';
+import { Heading, Stack } from '@xlonglink/core/ui';
 import { legalPaths } from '@/platform/publications';
 import { PublicArticle } from '@/components/layouts/article';
 
@@ -21,23 +21,19 @@ export default function Impressum() {
     return (
         <PublicArticle article={article} paths={legalPaths}>
             <div className="flex flex-col gap-5 [&_:is(h1,h2,h3,h4,h5,h6)]:tracking-wide">
-                <h1 className="font-semibold tracking-tight text-4xl" id="impressum">
+                <Heading level={1} id="impressum">
                     Impressum
-                </h1>
+                </Heading>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="company">
-                        Company
-                    </h2>
+                    <Heading id="company">Company</Heading>
                     <p>LongLink SAGL</p>
                     <p>Company registration number (UID): CHE-150.642.313</p>
                     <p>Legal form: Limited liability company (Sagl)</p>
                 </Stack>
 
                 <Stack as="section" gap={3}>
-                    <h2 className="font-semibold tracking-tight text-3xl" id="contact">
-                        Contact
-                    </h2>
+                    <Heading id="contact">Contact</Heading>
                     <p>
                         Email: <Link href="mailto:info@longlink.dev">info@longlink.dev</Link>
                     </p>

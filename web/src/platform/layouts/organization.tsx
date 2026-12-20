@@ -5,9 +5,9 @@ import { Menu } from '@base-ui/react/menu';
 import type { ComponentProps } from 'react';
 import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
-import { Button, Spinner } from '@xlonglink/core';
 import { apiQueryOptions } from '@/lib/react-query';
 import Platform from '@/components/layouts/platform';
+import { Stack, Button, Spinner } from '@xlonglink/core/ui';
 import { useIsFetching, useQuery } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
 import { organizationSettings } from '@/platform/organization-settings';
@@ -15,7 +15,7 @@ import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb'
 import { AccountMenuContent, AccountMenuItem } from '@/components/ui/account-menu';
 import { Link, Outlet, useLocation, useOutletContext, useParams } from 'react-router';
 import { OrganizationSwitcher, type OrganizationIdentity } from '@/components/ui/organization-switcher';
-import { zOrganizationTagResponse, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import { zOrganizationTagResponse, type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import {
     OrganizationHeaderLoading,
     OrganizationLoading,
@@ -36,7 +36,7 @@ export function OrganizationFrame({
     organization,
     showSwitcher,
     activeTab,
-    tabs,
+    tabs: navigationTabs,
     children,
     navigationFallback,
     sidebarHeader
@@ -62,9 +62,9 @@ export function OrganizationFrame({
             }
             navigationFallback={navigationFallback}
             activeTab={activeTab}
-            tabs={tabs}
+            tabs={navigationTabs}
             toolbarAction={
-                <div className="flex items-center gap-3">
+                <Stack direction="horizontal" align="center">
                     {fetching > 0 && <Spinner label="Refreshing organization" />}
                     <Menu.Root>
                         <Menu.Trigger render={<Button variant="outline" size="icon" />} aria-label="Settings">
@@ -88,7 +88,7 @@ export function OrganizationFrame({
                             </Menu.Group>
                         </AccountMenuContent>
                     </Menu.Root>
-                </div>
+                </Stack>
             }
         >
             <PageContainer gap={8}>{children}</PageContainer>
@@ -117,12 +117,14 @@ export default function OrganizationLayout() {
 
     const activeTag = tags?.find((tag) => tag.id === requestedTag) ?? tags?.[0];
 
-    const activeTab =
-        location.pathname.replace(/\/+$/, '') === `${base}/settings`
-            ? `${base}/settings`
-            : activeTag && activeTag.id !== tags?.[0]?.id
-              ? `${base}?tag=${activeTag.id}`
-              : base;
+    let activeTab;
+    if (location.pathname.replace(/\/+$/, '') === `${base}/settings`) {
+        activeTab = `${base}/settings`;
+    } else if (activeTag && activeTag.id !== tags?.[0]?.id) {
+        activeTab = `${base}?tag=${activeTag.id}`;
+    } else {
+        activeTab = base;
+    }
 
     return (
         <OrganizationFrame

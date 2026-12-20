@@ -1,0 +1,61 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { DataGrid } from '@xlonglink/core/ui';
+
+export const files = Array.from({ length: 32 }, (_, index) => ({
+    id: index + 1,
+    name: `Document ${index + 1}`,
+    type: index % 2 === 0 ? 'PDF' : 'CSV'
+}));
+
+export function DataGridExample() {
+    return (
+        <DataGrid
+            data={files}
+            columns={[{ key: 'name', label: 'File' }, { key: 'type' }]}
+            searchable
+            sortable
+            selectable
+            pageSize={5}
+        />
+    );
+}
+
+<ViewLayout name="DataGrid">
+
+<ExampleWindow title="Search, sort, and select files" preview={<DataGridExample />}>
+
+```jsx
+const files = Array.from({ length: 32 }, (_, index) => ({
+    id: index + 1,
+    name: `Document ${index + 1}`,
+    type: index % 2 === 0 ? 'PDF' : 'CSV'
+}));
+
+export default function Files() {
+    return (
+        <DataGrid
+            data={files}
+            columns={[{ key: 'name', label: 'File' }, { key: 'type' }]}
+            searchable
+            sortable
+            selectable
+            pageSize={5}
+        />
+    );
+}
+```
+
+</ExampleWindow>
+
+`<DataGrid data={rows} />` uses the first row’s keys and shows 10 rows per page. Supply
+columns to choose their order and labels. Use `accessor(row)` to compute a value for sorting
+and search, and `render(value, row)` to change its presentation.
+
+Selection uses a unique string or numeric `id` by default. Set `rowKey` to use
+another field. Use `selectable="single"` for one row. `onSelectionChange`
+receives selected rows across pages.
+
+For server pagination or custom state, pass `table` from `useTable` instead of
+`data`. Supply children to replace the default table and pagination.
+
+</ViewLayout>
