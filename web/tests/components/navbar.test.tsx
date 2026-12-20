@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
 import { withMounted } from '../render';
+import Page from '@/platform/layouts/page';
 import { Navbar } from '@/components/ui/navbar';
+import Explore from '@/platform/layouts/explore';
 import userEvent from '@testing-library/user-event';
 import NotFound from '@/components/layouts/not-found';
-import Publication from '@/platform/layouts/publication';
 import { Route, Routes, useNavigate } from 'react-router';
 import { it, expect, vi, beforeEach, afterEach } from 'vitest';
 
@@ -39,13 +40,31 @@ afterEach(() => {
     window.scrollTo(initialScroll);
 });
 
-it('navigates away from a missing publication and keeps the drawer closed on router back', async () => {
+it('moves focus to the directory content without cancelling native fragment navigation', async () => {
+    await withMounted(
+        <Explore />,
+        async (output) => {
+            const main = output.querySelector('main');
+            const skip = output.querySelector<HTMLAnchorElement>(`a[href="#${main?.id}"]`);
+            if (!main || !skip) throw new Error('Missing skip link destination');
+
+            const activation = new MouseEvent('click', { bubbles: true, cancelable: true });
+            await act(async () => skip.dispatchEvent(activation));
+
+            expect(document.activeElement).toBe(main);
+            expect(activation.defaultPrevented).toBe(false);
+        },
+        '/solutions/'
+    );
+});
+
+it('navigates away from a missing page and keeps the drawer closed on router back', async () => {
     // Arrange
     await withMounted(
         <>
             <Back />
             <Routes>
-                <Route element={<Publication />}>
+                <Route element={<Page />}>
                     <Route path="/docs/" element={<h1>Documentation</h1>} />
                     <Route path="/docs/*" element={<NotFound />} />
                 </Route>

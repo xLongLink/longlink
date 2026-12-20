@@ -1,7 +1,8 @@
 import { ApiError } from '@/lib/api';
+import { Link } from '@/components/ui/link';
 import NotFoundLayout from '@/components/layouts/not-found';
 import { Button, Heading, Stack } from '@xlonglink/core/ui';
-import { isRouteErrorResponse, Link, useLocation, useRevalidator, useRouteError } from 'react-router';
+import { isRouteErrorResponse, useLocation, useRevalidator, useRouteError } from 'react-router';
 
 /** Keeps company route loading within the public site layout. */
 export function CompanyLoading() {
@@ -33,9 +34,7 @@ export function CompanyErrorBoundary() {
                 {notFound ? 'Company not found' : 'Unable to load companies'}
             </Heading>
             {notFound ? (
-                <Link to="/explore/companies/" className="underline underline-offset-4">
-                    All companies
-                </Link>
+                <Link href="/explore/companies/">All companies</Link>
             ) : (
                 <Button
                     variant="outline"

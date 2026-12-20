@@ -95,11 +95,7 @@ function PlatformLayout({
 
     return (
         <>
-            <SkipLink
-                className="absolute -m-px size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)] focus:fixed focus:top-2 focus:start-2 focus:z-[9999] focus:m-0 focus:h-auto focus:w-auto focus:overflow-visible focus:bg-card focus:px-4 focus:py-2 focus:text-foreground focus:[clip-path:none] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring focus-visible:outline-offset-2"
-                destinationId={mainId}
-                mainRef={mainRef}
-            />
+            <SkipLink destinationId={mainId} mainRef={mainRef} />
             <Sidebar collapsible="icon">
                 <SidebarHeader>
                     <SidebarMenu>

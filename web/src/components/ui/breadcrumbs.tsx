@@ -1,5 +1,6 @@
 import { Box } from '@xlonglink/core/ui/box';
 import { startCase } from 'es-toolkit/compat';
+import { Text } from '@xlonglink/core/ui/text';
 import { Fragment, type ReactNode } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router';
 import {
@@ -53,21 +54,11 @@ export function Breadcrumbs({ items }: { items: readonly BreadcrumbItem[] }) {
             <Breadcrumb aria-label="Breadcrumb">
                 <BreadcrumbList>
                     {items.map(({ label, href }, index) => {
-                        let entry;
+                        let entry = <Text maxLines={1}>{label}</Text>;
                         if (index === items.length - 1) {
-                            entry = (
-                                <BreadcrumbPage>
-                                    <span className="block max-w-full truncate">{label}</span>
-                                </BreadcrumbPage>
-                            );
-                        } else if (href === undefined) {
-                            entry = <span className="min-w-0 truncate">{label}</span>;
-                        } else {
-                            entry = (
-                                <BreadcrumbLink render={<RouterLink to={href} />}>
-                                    <span className="block max-w-full truncate">{label}</span>
-                                </BreadcrumbLink>
-                            );
+                            entry = <BreadcrumbPage>{entry}</BreadcrumbPage>;
+                        } else if (href !== undefined) {
+                            entry = <BreadcrumbLink render={<RouterLink to={href} />}>{entry}</BreadcrumbLink>;
                         }
 
                         return (

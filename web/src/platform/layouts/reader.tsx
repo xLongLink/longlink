@@ -1,13 +1,13 @@
 import { Suspense } from 'react';
 import { Link } from 'react-router';
-import { Spinner } from '@xlonglink/core/ui';
 import { Navbar } from '@/components/ui/navbar';
+import { Box, Spinner } from '@xlonglink/core/ui';
 import { DocsLayout, type DocsLayoutProps } from '@xlonglink/core/docs';
 
 const loading = (
-    <div className="flex min-h-[calc(100dvh-var(--header-height))] justify-center pt-8">
-        <Spinner label="Loading" />
-    </div>
+    <Box minHeight="calc(100dvh - var(--header-height))" justify="center" paddingBlock={8}>
+        <Spinner />
+    </Box>
 );
 
 export function Reader({
@@ -15,12 +15,7 @@ export function Reader({
     ...props
 }: Pick<DocsLayoutProps, 'navigation' | 'currentPath' | 'updated' | 'edit'> & { children?: React.ReactNode }) {
     return (
-        <DocsLayout
-            {...props}
-            link={Link}
-            renderHeader={(controls) => <Navbar bordered={false} controls={controls} />}
-            className="[&_.reader>nav]:py-4 [&_.reader>nav_a]:px-3 [&_.reader>nav_a]:min-h-9 [&_.reader>nav_a:hover]:bg-muted [&_.reader>nav_a:hover]:text-foreground [&_.reader>nav_a[aria-current]]:bg-primary/10 [&_.reader>nav_a[aria-current]]:text-primary"
-        >
+        <DocsLayout {...props} link={Link} renderHeader={(controls) => <Navbar bordered={false} controls={controls} />}>
             <Suspense fallback={loading}>{children}</Suspense>
         </DocsLayout>
     );

@@ -1,6 +1,14 @@
 import type { ReactNode } from 'react';
 import { Box, Empty, Spinner } from '@xlonglink/core/ui';
 
+export function LoadingStatus({ pending }: { pending: boolean }) {
+    return (
+        <span role="status" className="sr-only">
+            {pending ? 'Loading' : ''}
+        </span>
+    );
+}
+
 /** Renders a full-page loading indicator. */
 export function PageLoading({ label }: { label?: string }) {
     return (

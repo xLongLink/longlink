@@ -18,12 +18,10 @@ const publicLinks = [
 
 /** Renders the shared public navigation. */
 export function Navbar({
-    navigation,
     controls,
     bordered = true,
     fixed = false
 }: {
-    navigation?: ReactNode;
     controls?: ReactNode;
     bordered?: boolean;
     fixed?: boolean;
@@ -101,7 +99,6 @@ export function Navbar({
                     </div>
                 </div>
             </nav>
-            {navigation}
         </header>
     );
 }

@@ -22,11 +22,8 @@ import {
     Route,
     Server,
     ShieldCheck,
-    Webhook,
-    type LucideIcon
+    Webhook
 } from 'lucide-react';
-
-export type PublicationPage = { path: string; label: string; icon: LucideIcon; children?: readonly PublicationPage[] };
 
 // Keep legal navigation and publication paths in their established reading order.
 export const legalPages = [

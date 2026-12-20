@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import * as React from 'react';
 import * as components from './index';
-import { CircleX } from 'lucide-react';
 import { compileView } from './compiler';
 import { PendingRequests } from './pending';
 import { createRoot } from 'react-dom/client';
@@ -9,7 +8,7 @@ import { ReportedError } from '@/lib/reported';
 import { ErrorBoundary } from 'react-error-boundary';
 import { createMenuNavigation, createUrlState } from './navigation';
 import { appearanceSchema, type Appearance } from '@/lib/appearance';
-import { Box, Spinner, ConfirmationProvider } from '@xlonglink/core/ui';
+import { Box, Empty, Spinner, ConfirmationProvider } from '@xlonglink/core/ui';
 import { RequestContext, LinkNavigationContext, DialogActivityContext } from './capabilities';
 import { QueryClient, QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
 import {
@@ -34,18 +33,19 @@ let initialized = false;
 /** Presents bounded diagnostics without interpreting authored error text as markup. */
 function ViewFailure({ title, message, retry }: { title: string; message: string; retry?: () => void }) {
     return (
-        <div role="status" className="flex items-start gap-3 rounded-lg border p-4 text-destructive">
-            <CircleX className="size-5 shrink-0" aria-hidden="true" />
-            <div className="min-w-0 grow wrap-anywhere">
-                <h2 className="font-medium">{title}</h2>
-                <p>{message.slice(0, 1024)}</p>
-            </div>
-            {retry && (
-                <components.Button type="button" variant="outline" onClick={retry}>
-                    Retry
-                </components.Button>
-            )}
-        </div>
+        <Box role="status">
+            <Empty
+                icon="circle-x"
+                title={<h2>{title}</h2>}
+                description={<p style={{ overflowWrap: 'anywhere' }}>{message.slice(0, 1024)}</p>}
+            >
+                {retry && (
+                    <components.Button type="button" variant="outline" onClick={retry}>
+                        Retry
+                    </components.Button>
+                )}
+            </Empty>
+        </Box>
     );
 }
 
@@ -280,9 +280,5 @@ export function initialize(payload: unknown, port: MessagePort): void {
 
     // Start from the handshake, then receive live preferences over the private port.
     renderAppearance(parsed.data.appearance);
-    root.render(
-        <section className="min-h-full min-w-0 p-0" aria-label="Solution View">
-            {content}
-        </section>
-    );
+    root.render(<section aria-label="Solution View">{content}</section>);
 }
