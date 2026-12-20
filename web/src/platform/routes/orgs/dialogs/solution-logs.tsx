@@ -3,6 +3,7 @@ import { RefreshCw } from 'lucide-react';
 import { ApiBoundary } from '@/components/api';
 import { Snippet } from '@/components/ui/snippet';
 import { apiQueryOptions } from '@/lib/react-query';
+import { LoadingStatus } from '@/components/ui/utils';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Box, Stack, Button, Dialog } from '@xlonglink/core/ui';
 
@@ -51,9 +52,7 @@ function SolutionLogs({ solutionId, onClose }: { solutionId: string; onClose: ()
                     <RefreshCw size="1rem" aria-hidden="true" />
                     Refresh logs
                 </Button>
-                <span role="status" className="sr-only">
-                    {isFetching ? 'Loading' : ''}
-                </span>
+                <LoadingStatus pending={isFetching} />
             </Stack>
         </Stack>
     );

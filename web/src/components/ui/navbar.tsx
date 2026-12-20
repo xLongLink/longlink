@@ -19,13 +19,11 @@ const publicLinks = [
 /** Renders public navigation at the page's content width. */
 export function Navbar({
     maxWidth,
-    navigation,
     controls,
     bordered = true,
     fixed = false
 }: {
     maxWidth?: number | string;
-    navigation?: ReactNode;
     controls?: ReactNode;
     bordered?: boolean;
     fixed?: boolean;
@@ -117,8 +115,6 @@ export function Navbar({
                         </div>
                     </div>
                 </nav>
-
-                {navigation}
             </div>
         </header>
     );

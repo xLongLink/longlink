@@ -1,3 +1,4 @@
+import { LoadingStatus } from '@/components/ui/utils';
 import { useAction } from '@/platform/hooks/use-action';
 import { AlertDialog } from '@base-ui/react/alert-dialog';
 import { Stack, Button, Dialog } from '@xlonglink/core/ui';
@@ -33,9 +34,7 @@ export function MembershipConfirmation({
             >
                 {actionLabel}
             </Button>
-            <span role="status" className="sr-only">
-                {pending ? 'Loading' : ''}
-            </span>
+            <LoadingStatus pending={pending} />
         </>
     );
 

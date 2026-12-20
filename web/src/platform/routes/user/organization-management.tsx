@@ -1,7 +1,6 @@
 import { api } from '@/lib/api';
-import { cn } from '@/lib/classes';
+import { Plus } from 'lucide-react';
 import { Link } from '@/components/ui/link';
-import { ExternalLink, Plus } from 'lucide-react';
 import { apiQueryOptions } from '@/lib/react-query';
 import { useSelection } from '@/lib/hooks/use-selection';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
@@ -9,6 +8,7 @@ import { useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
 import {
+    Box,
     Text,
     Stack,
     Badge,
@@ -46,7 +46,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
         await client.invalidateQueries({ queryKey: membershipsQuery.queryKey, exact: true });
     }
 
-    const onboarding = presentation === 'overview' && memberships.length === 0 && invitations.length === 0;
+    const settings = presentation === 'settings';
 
     // List pending invitations above memberships in the same organization table.
     const rows = [
@@ -54,61 +54,39 @@ export default function OrganizationManagement({ presentation }: { presentation:
         ...memberships.map((membership) => ({ ...membership, kind: 'membership' as const }))
     ];
 
-    // Keep overview onboarding and settings presentation around the same membership workflow.
-    let heading;
-    if (presentation === 'settings') {
-        heading = (
-            <Stack gap={4}>
-                <div className="flex flex-wrap items-end justify-between min-h-8">
-                    <Heading level={2} trim>
-                        Organizations
-                    </Heading>
-                    <Button size="sm" onClick={() => setSelected({ type: 'create' })}>
-                        Create Organization
-                    </Button>
-                </div>
-                <Separator />
-            </Stack>
-        );
-    } else if (onboarding) {
-        heading = null;
-    } else {
-        heading = (
-            <div className="flex flex-wrap items-center justify-between min-h-12">
-                <Heading level={1}>Organizations</Heading>
-                <Button onClick={() => setSelected({ type: 'create' })}>Create Organization</Button>
-            </div>
-        );
-    }
-
     return (
         <>
-            <div
-                className={cn(
-                    'flex flex-col',
-                    onboarding && 'min-h-(--page-content-height) justify-center',
-                    presentation !== 'settings' && 'gap-4'
-                )}
-            >
-                {heading}
-                {onboarding ? (
+            {!settings && rows.length === 0 ? (
+                <Box minHeight="var(--page-content-height)" center>
                     <Empty
                         icon="building-2"
                         title={<h1>Your Organizations</h1>}
                         description="Create an organization or accept an invitation to join one."
                     >
-                        <Link variant="outline" href="/docs/" target="_blank">
+                        <Link variant="outline" href="/docs/" isExternalLink>
                             Read the docs
-                            <ExternalLink size="1rem" aria-hidden="true" />
                         </Link>
                         <Button onClick={() => setSelected({ type: 'create' })}>
                             <Plus size="1rem" aria-hidden="true" />
                             Create organization
                         </Button>
                     </Empty>
-                ) : (
+                </Box>
+            ) : (
+                <Stack gap={settings ? 0 : 4}>
+                    <Stack gap={4}>
+                        <Stack direction="horizontal" wrap="wrap" align={settings ? 'end' : 'center'} justify="between">
+                            <Heading level={settings ? 2 : 1} trim={settings}>
+                                Organizations
+                            </Heading>
+                            <Button size={settings ? 'sm' : 'default'} onClick={() => setSelected({ type: 'create' })}>
+                                Create Organization
+                            </Button>
+                        </Stack>
+                        {settings && <Separator />}
+                    </Stack>
                     <Table wrap>
-                        {presentation === 'overview' && (
+                        {!settings && (
                             <TableHeader>
                                 <TableRow>
                                     <TableHead>Name</TableHead>
@@ -121,7 +99,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
                                 let organizationName;
                                 if (row.kind === 'invitation') {
                                     organizationName = <Text>{row.organization.name}</Text>;
-                                } else if (presentation === 'settings') {
+                                } else if (settings) {
                                     organizationName = (
                                         <Stack direction="horizontal" gap={1} align="center">
                                             <Link href={`/orgs/${row.organization.id}`}>{row.organization.name}</Link>
@@ -195,8 +173,8 @@ export default function OrganizationManagement({ presentation }: { presentation:
                             )}
                         </TableBody>
                     </Table>
-                )}
-            </div>
+                </Stack>
+            )}
             {selected?.type === 'create' && <CreateOrganization onClose={closeSelected} />}
             {selected && selected.type !== 'create' && (
                 <MembershipConfirmation

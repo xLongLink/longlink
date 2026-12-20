@@ -1,6 +1,7 @@
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
+import { LoadingStatus } from '@/components/ui/utils';
 import { useAction } from '@/platform/hooks/use-action';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import {
@@ -64,9 +65,7 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
                             Add card
                         </Button>
                     )}
-                    <span role="status" className="sr-only">
-                        {pending ? 'Loading' : ''}
-                    </span>
+                    <LoadingStatus pending={pending} />
                 </Stack>
                 <Separator />
             </Stack>
