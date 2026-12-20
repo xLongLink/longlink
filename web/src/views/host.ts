@@ -1,9 +1,10 @@
-import type { Options } from 'ky';
+import { ApiError } from '@/lib/api';
+import { load } from './host/transport';
 import { requestUrl } from '@/views/url';
-import { api, ApiError } from '@/lib/api';
-import { REQUEST_TIMEOUT } from './pending';
 import { previewKind } from '@xlonglink/core/ui/file-viewer';
 import { responseSchema, type ViewData, type RequestCommand, type DownloadCommand } from './protocol';
+
+export { load };
 
 export const STARTUP_FAILURES = {
     assets: 'The View runtime assets could not be loaded or did not match the manifest.',
@@ -11,20 +12,6 @@ export const STARTUP_FAILURES = {
     transfer: 'The isolated View could not receive its startup capabilities.',
     readiness: 'The isolated View did not become ready within 10 seconds.'
 } as const;
-
-/** Loads a response without redirects within the request lifetime. */
-export async function load(
-    url: string,
-    options: Pick<Options, 'headers' | 'method' | 'body' | 'cache'> & { signal: AbortSignal }
-): Promise<Response> {
-    // Bound the complete response lifetime, including a server that stalls after sending headers.
-    return await api(url, {
-        ...options,
-        signal: AbortSignal.any([options.signal, AbortSignal.timeout(REQUEST_TIMEOUT)]),
-        redirect: 'error',
-        timeout: false
-    });
-}
 
 /** Executes one validated request using only host-owned credentials and fixed options. */
 export async function request(base: string, command: RequestCommand, signal: AbortSignal): Promise<ViewData> {
@@ -98,7 +85,9 @@ export function requestError(cause: unknown): ApiError {
     // Explain supported transport failures without echoing arbitrary network diagnostics.
     if (cause instanceof SyntaxError) return new ApiError('The Solution returned an invalid JSON response.', 0);
 
-    if (cause instanceof Error && cause.name === 'TimeoutError') return new ApiError('Solution request timed out.', 0);
+    if ((cause instanceof Error || cause instanceof DOMException) && cause.name === 'TimeoutError') {
+        return new ApiError('Solution request timed out.', 0);
+    }
 
     return new ApiError('Solution request failed. Please try again.', 0);
 }
