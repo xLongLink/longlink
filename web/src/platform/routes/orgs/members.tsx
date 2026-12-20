@@ -40,7 +40,7 @@ export default function MembersSection({ base, role }: { base: string; role: Org
     const [members, invalidateMembers] = useApi(`${base}/members`, schemas.zOrganizationMemberAccessResponse.array());
 
     // An open confirmation must respect refreshed caller and target roles as well as its original menu.
-    const selectedMember = members.find((row) => row.user.id === member?.id);
+    const selectedMember = member ? members.find((row) => row.user.id === member.id) : undefined;
 
     const canManageSelectedMember =
         selectedMember !== undefined && permissions.canManageMember(role, selectedMember.role);

@@ -5,10 +5,13 @@ import { useQuery } from '@tanstack/react-query';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
+import type { Solution } from '@/platform/hooks/use-organization-solutions';
 import { useForm, useWatch, Controller, type ResolverResult } from 'react-hook-form';
 import { Field, Icon, Text, Input, Stack, Button, Checkbox } from '@xlonglink/core/ui';
 
-type DeploymentReviewProps = { item: { id: string; name: string }; onSaved: () => Promise<void>; onClose: () => void };
+export type DeploymentSolution = Pick<Solution, 'id' | 'name'>;
+
+type DeploymentReviewProps = { item: DeploymentSolution; onSaved: () => Promise<void>; onClose: () => void };
 
 type DeploymentDraft = { envs: Record<string, { value?: string; removed?: boolean }> };
 

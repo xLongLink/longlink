@@ -1,17 +1,18 @@
 // @vitest-environment happy-dom
-import { z } from 'zod';
 import { act } from 'react';
 import { it, expect, vi } from 'vitest';
+import { membership } from '../../render';
 import { withMounted } from '../../../render';
-import { apiQueryOptions } from '@/lib/react-query';
+import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
-import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
+import OrganizationManagement from '@/platform/routes/user/organization-management';
 
 it('validates and retries organization creation without losing the name', async () => {
     // Arrange
     const writes: unknown[] = [];
-    const complete = vi.fn(async () => {});
+    const complete = vi.fn<() => void>();
+    const refresh = vi.fn(() => Promise.resolve());
     const user = userEvent.setup();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -25,7 +26,7 @@ it('validates and retries organization creation without losing the name', async 
     });
 
     try {
-        await withMounted(<CreateOrganization onClose={complete} />, async () => {
+        await withMounted(<CreateOrganization onSaved={refresh} onClose={complete} />, async () => {
             const dialog = document.querySelector('[role="dialog"]');
 
             const input = dialog?.querySelector<HTMLInputElement>('input[name="name"]');
@@ -44,6 +45,7 @@ it('validates and retries organization creation without losing the name', async 
             await vi.waitFor(() => expect(dialog?.textContent).toContain('Could not create the organization.'));
             expect(input.value).toBe('  Operations  ');
             expect(writes).toEqual([{ name: 'Operations' }]);
+            expect(refresh).not.toHaveBeenCalled();
             expect(complete).not.toHaveBeenCalled();
 
             // The retained draft can be retried without reopening the dialog.
@@ -67,14 +69,9 @@ it('keeps submission pending until the request and memberships refresh finish', 
         finishRefresh = resolve;
     });
     const path = '/api/v1/me/organizations';
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0, refetchOnMount: false } } });
     client.setQueryData(['api', path], []);
-    const observer = new QueryObserver(client, {
-        ...apiQueryOptions(path, z.array(z.unknown())),
-        refetchOnMount: false
-    });
-    const unsubscribe = observer.subscribe(() => undefined);
-    const close = vi.fn();
+    client.setQueryData(['api', '/api/v1/me/invitations'], []);
     const user = userEvent.setup();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -85,8 +82,13 @@ it('keeps submission pending until the request and memberships refresh finish', 
 
     try {
         await withMounted(
-            <CreateOrganization onClose={close} />,
-            async () => {
+            <OrganizationManagement presentation="settings" />,
+            async (output) => {
+                const create = [...output.querySelectorAll('button')].find(
+                    (button) => button.textContent === 'Create Organization'
+                );
+                if (!create) throw new Error('Expected the creation action');
+                await act(async () => user.click(create));
                 const dialog = document.querySelector('[role="dialog"]');
                 const input = dialog?.querySelector<HTMLInputElement>('input[name="name"]');
                 const submit = dialog?.querySelector<HTMLButtonElement>('form button[type="submit"]');
@@ -94,32 +96,33 @@ it('keeps submission pending until the request and memberships refresh finish', 
                 if (!input || !submit || !fieldset) throw new Error('Expected the organization form');
 
                 // Act
-                await act(async () => user.type(input, 'Operations'));
+                await act(async () => user.type(input, membership.organization.name));
                 await act(async () => user.click(submit));
 
                 // Assert
                 expect(transport).toHaveBeenCalledOnce();
-                expect(close).not.toHaveBeenCalled();
+                expect(dialog?.isConnected).toBe(true);
                 expect(fieldset.disabled).toBe(true);
 
                 // Act
                 await act(async () => finishRequest(new Response(null, { status: 204 })));
-                await vi.waitFor(() => expect(observer.getCurrentResult().isFetching).toBe(true));
+                await vi.waitFor(() => expect(client.isFetching({ queryKey: ['api', path] })).toBe(1));
                 await act(async () => user.click(submit));
 
                 // Assert
                 expect(fieldset.disabled).toBe(true);
-                expect(input.value).toBe('Operations');
+                expect(input.value).toBe(membership.organization.name);
                 expect(transport).toHaveBeenCalledTimes(2);
-                expect(close).not.toHaveBeenCalled();
+                expect(dialog?.isConnected).toBe(true);
 
                 // Act
-                await act(async () => finishRefresh(Response.json([{ id: 'created' }])));
+                await act(async () => finishRefresh(Response.json([membership])));
 
                 // Assert
-                await vi.waitFor(() => expect(fieldset.disabled).toBe(false));
-                expect(close).toHaveBeenCalledOnce();
-                expect(client.getQueryData(['api', path])).toEqual([{ id: 'created' }]);
+                await vi.waitFor(() => {
+                    expect(document.querySelector('[role="dialog"]')).toBeNull();
+                    expect(output.querySelector('table')?.textContent).toContain(membership.organization.name);
+                });
             },
             '/',
             client
@@ -127,7 +130,6 @@ it('keeps submission pending until the request and memberships refresh finish', 
     } finally {
         finishRequest(new Response(null, { status: 204 }));
         finishRefresh(Response.json([]));
-        unsubscribe();
         transport.mockRestore();
     }
 });

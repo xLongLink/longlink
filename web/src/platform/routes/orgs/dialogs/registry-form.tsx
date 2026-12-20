@@ -3,18 +3,24 @@ import { useForm } from 'react-hook-form';
 import { Field, Input } from '@xlonglink/core/ui';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useQueryClient } from '@tanstack/react-query';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import { zRegistryCreateWritable } from '@/lib/generated/platform-api-v1/zod.gen';
 
-export function RegistryForm({ base, onClose }: { onClose: () => void; base: string }) {
-    const client = useQueryClient();
+export function RegistryForm({
+    base,
+    onSaved,
+    onClose
+}: {
+    base: string;
+    onSaved: () => Promise<void>;
+    onClose: () => void;
+}) {
     const form = useForm({ resolver: zodResolver(zRegistryCreateWritable), defaultValues: { credential: '' } });
 
     const submit = useSubmit(
         async (data: { credential: string }) => {
             await api.post(`${base}/registries`, { json: data });
-            await client.invalidateQueries({ queryKey: ['api', `${base}/registries`], exact: true });
+            await onSaved();
             onClose();
         },
         () => form.setError('root', { message: 'Could not save the registry. Please try again.' })

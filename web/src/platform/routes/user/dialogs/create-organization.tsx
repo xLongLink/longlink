@@ -4,7 +4,6 @@ import { useForm } from 'react-hook-form';
 import { Field, Input } from '@xlonglink/core/ui';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useQueryClient } from '@tanstack/react-query';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import { zOrganizationCreate } from '@/lib/generated/platform-api-v1/zod.gen';
 
@@ -12,13 +11,18 @@ const organizationSchema = zOrganizationCreate.extend({
     name: z.string().trim().min(1, 'Please complete this field.').pipe(zOrganizationCreate.shape.name)
 });
 
-export default function CreateOrganization({ onClose }: { onClose: () => void }) {
-    const client = useQueryClient();
+export default function CreateOrganization({
+    onSaved,
+    onClose
+}: {
+    onSaved: () => Promise<void>;
+    onClose: () => void;
+}) {
     const form = useForm({ resolver: zodResolver(organizationSchema), defaultValues: { name: '' } });
 
     async function createOrganization(data: z.output<typeof organizationSchema>) {
         await api.post('/api/v1/organizations', { json: data });
-        await client.invalidateQueries({ queryKey: ['api', '/api/v1/me/organizations'], exact: true });
+        await onSaved();
         onClose();
     }
 
