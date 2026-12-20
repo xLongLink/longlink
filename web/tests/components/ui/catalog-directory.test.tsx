@@ -145,10 +145,15 @@ it('switches the shipped usage period with keyboard controls and clears stale re
     const Models = compileView(modelSource);
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
 
-    const bounds = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (
         this: HTMLElement
     ) {
-        return this.classList.contains('recharts-responsive-container') ? new DOMRect(0, 0, 1040, 320) : new DOMRect();
+        return this.classList.contains('recharts-responsive-container') ? 1040 : 0;
+    });
+    const height = vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (
+        this: HTMLElement
+    ) {
+        return this.classList.contains('recharts-responsive-container') ? 320 : 0;
     });
 
     try {
@@ -210,6 +215,7 @@ it('switches the shipped usage period with keyboard controls and clears stale re
             client
         );
     } finally {
-        bounds.mockRestore();
+        width.mockRestore();
+        height.mockRestore();
     }
 });
