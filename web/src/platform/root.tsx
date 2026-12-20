@@ -7,13 +7,13 @@ import { AccountProvider } from '@/platform/account';
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { AppearanceProvider } from '@/components/appearance';
 import { PlatformLoading } from '@/platform/layouts/loading';
-import { documentationPages, legalPages } from './publications';
+import { documentationNavigation, documentationNavPath, legalPages } from './publications';
 
 /** Shows the themed loading state while the initial route modules load. */
 export function HydrateFallback() {
     const { pathname } = useLocation();
-    const path = pathname.replace(/\/+$/, '').toLowerCase();
-    const navigation = path === '/docs' || path.startsWith('/docs/') ? documentationPages : legalPages;
+    const path = documentationNavPath(pathname.replace(/\/+$/, '').toLowerCase());
+    const navigation = path === '/docs' || path.startsWith('/docs/') ? documentationNavigation : legalPages;
     if (navigation.some(({ url }) => url === path)) {
         return <Reader navigation={navigation} currentPath={path} />;
     }

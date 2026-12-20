@@ -34,8 +34,9 @@ it.each([
         </Routes>,
         async (output) => {
             expect(output.querySelector('output')?.textContent).toBe(to);
-            expect(output.querySelector('[aria-label="Views"] [aria-current]')?.textContent).toBe(category);
-            expect(output.querySelector('[aria-label="Solutions"]')).not.toBeNull();
+            expect(output.querySelector('h1')?.textContent).toBe(category);
+            expect(output.querySelector('[aria-label="Views"]')).toBeNull();
+            expect(output.querySelector('[aria-label="Solutions"] [aria-current]')?.textContent).toBe('Views');
             expect(output.querySelector('[aria-label="Platform"]')).not.toBeNull();
         },
         from
