@@ -31,7 +31,7 @@ function formValues(data: FormData): forms.FieldValues {
 
 function encodeValues(values: unknown): [string, string | Blob][] {
     if (values instanceof FormData) return [...values.entries()];
-    if (!values || typeof values !== 'object' || Array.isArray(values)) {
+    if (values === null || typeof values !== 'object' || Array.isArray(values)) {
         throw new Error('Form values must be an object');
     }
     const data: [string, string | Blob][] = [];

@@ -74,17 +74,17 @@ export default function CreateSolution({
                 return;
             }
 
+            if (!(await form.trigger('image', { shouldFocus: true }))) return;
+            const image = form.getValues('image').trim();
+
+            if (inspection?.source === image) {
+                setStage('configure');
+                return;
+            }
+
+            const controller = new AbortController();
+            request.current = controller;
             try {
-                if (!(await form.trigger('image', { shouldFocus: true }))) return;
-                const image = form.getValues('image').trim();
-
-                if (inspection?.source === image) {
-                    setStage('configure');
-                    return;
-                }
-
-                const controller = new AbortController();
-                request.current = controller;
                 const metadata = await api(`/api/v1/organizations/${organizationId}/image`, {
                     searchParams: { image },
                     signal: controller.signal
@@ -99,7 +99,7 @@ export default function CreateSolution({
                 setInspection({ source: image, metadata });
                 setStage('configure');
             } catch (error) {
-                if (!request.current?.signal.aborted) throw error;
+                if (!controller.signal.aborted) throw error;
             }
         },
         () =>

@@ -39,14 +39,15 @@ export async function request(base: string, command: RequestCommand, signal: Abo
     }
 
     // Revalidate binary previews when files change without changing their URLs.
+    const binary = command.binary ?? false;
     const response = await load(url, {
         method: command.method,
         body: form,
-        cache: command.binary ? 'no-cache' : undefined,
+        cache: binary ? 'no-cache' : undefined,
         signal
     });
 
-    if (command.binary) {
+    if (binary) {
         const body = await response.blob();
         const media = body.type.split(';', 1)[0].trim().toLowerCase();
         const type = media === 'image/svg+xml' || previewKind(media) !== undefined ? media : 'application/octet-stream';

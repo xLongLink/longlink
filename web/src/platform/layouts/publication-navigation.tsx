@@ -11,7 +11,7 @@ function moveNavigationFocus(event: KeyboardEvent<HTMLElement>) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const direction = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
 
-    if (!direction && event.key !== 'Home' && event.key !== 'End') return;
+    if (direction === undefined && event.key !== 'Home' && event.key !== 'End') return;
 
     const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href], button')).filter(
         (control) => !control.closest('[hidden], [inert]')
@@ -94,7 +94,7 @@ function PublicationNavigationItem({
     currentPath: string;
     trailingSlash: boolean;
 }) {
-    if (page.children?.length) {
+    if (page.children && page.children.length > 0) {
         return (
             <PublicationNavigationSection title={page.label}>
                 {page.children.map((child) => (

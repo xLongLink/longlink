@@ -77,7 +77,7 @@ export function longlink(config: Settings, database: Database, web: Awaited<Retu
             '/*',
             ({ path, redirect, status }) => {
                 const file = web.files.get(path.replace(/%5B/gi, '[').replace(/%5D/gi, ']'));
-                if (file) {
+                if (file !== undefined) {
                     const source = file.endsWith('.jsx');
                     return new Response(
                         Bun.file(file),
@@ -94,7 +94,7 @@ export function longlink(config: Settings, database: Database, web: Awaited<Retu
                     return status(404, { detail: 'Not found' });
                 }
                 const index = web.files.get('/index.html');
-                if (!index) throw new Error('Missing frontend asset: /index.html');
+                if (index === undefined) throw new Error('Missing frontend asset: /index.html');
                 return new Response(Bun.file(index));
             },
             { response: { 200: t.Any(), 404: t.Object({ detail: t.String() }) } }

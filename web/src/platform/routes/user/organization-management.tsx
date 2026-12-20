@@ -42,7 +42,9 @@ export default function OrganizationManagement({ presentation }: { presentation:
         queries: [membershipsQuery, invitationsQuery]
     });
 
-    const invalidateMemberships = () => client.invalidateQueries({ queryKey: membershipsQuery.queryKey, exact: true });
+    async function invalidateMemberships() {
+        await client.invalidateQueries({ queryKey: membershipsQuery.queryKey, exact: true });
+    }
 
     const onboarding = presentation === 'overview' && memberships.length === 0 && invitations.length === 0;
 

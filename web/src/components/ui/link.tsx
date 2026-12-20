@@ -8,9 +8,10 @@ export function Link(props: LinkProps) {
     const router = useInRouterContext();
     if (
         !router ||
-        !props.href ||
+        props.href === undefined ||
+        props.href === '' ||
         (props.download !== undefined && props.download !== false) ||
-        props.isExternalLink ||
+        props.isExternalLink === true ||
         /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(props.href.trim())
     ) {
         return <core.Link {...props} />;

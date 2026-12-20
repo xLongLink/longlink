@@ -5,7 +5,7 @@ import { zOrganizationSolutionSummary } from '@/lib/generated/platform-api-v1/zo
 export function useOrganizationSolutions(organizationId: string) {
     return useApi(`/api/v1/organizations/${organizationId}/solutions`, zOrganizationSolutionSummary.array(), {
         refetchInterval: (query) =>
-            query.state.data?.some((solution) => solution.status === 'creating' || solution.deployment_pending)
+            query.state.data?.some((solution) => solution.status === 'creating' || solution.deployment_pending) === true
                 ? 5000
                 : false
     });

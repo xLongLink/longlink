@@ -338,9 +338,13 @@ it.each([false, true])('recovers from an already-reported action failure (async:
     });
 });
 
-it.each(['invoice.pdf', true] as const)(
-    'downloads scoped attachments with pending protection (filename: %s)',
-    async (filename) => {
+it.each([
+    ['invoice.pdf', false],
+    [true, false],
+    ['', true]
+] as const)(
+    'downloads scoped attachments with pending protection (filename: %s, external: %s)',
+    async (filename, isExternalLink) => {
         // Arrange
         let release = () => {};
         const pending = new Promise<void>((resolve) => {
@@ -352,7 +356,7 @@ it.each(['invoice.pdf', true] as const)(
         try {
             await withMounted(
                 <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download }}>
-                    <Link href="/invoice.pdf" download={filename}>
+                    <Link href="/invoice.pdf" download={filename} isExternalLink={isExternalLink}>
                         Invoice
                     </Link>
                 </LinkNavigationContext>,

@@ -27,13 +27,13 @@ export function projectRoutes(database: Database) {
     router.put(
         '/:id',
         async ({ body, params, status }) => {
-            const [project] = await database
+            const updated = await database
                 .update(projects)
                 .set({ name: body.name.trim() })
                 .where(eq(projects.id, params.id))
                 .returning();
-            if (!project) return status(404, { detail: 'Project not found' });
-            return project;
+            if (updated.length === 0) return status(404, { detail: 'Project not found' });
+            return updated[0];
         },
         { params: ProjectId, body: ProjectInput, response: { 200: Project, 404: Missing } }
     );
@@ -41,9 +41,9 @@ export function projectRoutes(database: Database) {
     router.delete(
         '/:id',
         async ({ params, status }) => {
-            const [project] = await database.delete(projects).where(eq(projects.id, params.id)).returning();
-            if (!project) return status(404, { detail: 'Project not found' });
-            return project;
+            const deleted = await database.delete(projects).where(eq(projects.id, params.id)).returning();
+            if (deleted.length === 0) return status(404, { detail: 'Project not found' });
+            return deleted[0];
         },
         { params: ProjectId, response: { 200: Project, 404: Missing } }
     );

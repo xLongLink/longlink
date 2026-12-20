@@ -91,7 +91,7 @@ export function permissions(app: AnyElysia) {
 /** Verify the signed principal before exposing any profile or grants. */
 export async function identity(request: Request, secret: string) {
     const token = request.headers.get('x-longlink-identity');
-    if (!token) return null;
+    if (token === null || token === '') return null;
     try {
         const { payload } = await jwtVerify(token, new TextEncoder().encode(secret), {
             algorithms: ['HS256'],

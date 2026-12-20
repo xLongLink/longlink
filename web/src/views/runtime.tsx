@@ -139,7 +139,9 @@ export function initialize(payload: unknown, port: MessagePort): void {
         const currentHash = React.useSyncExternalStore(
             (notify) => {
                 menuListeners.add(notify);
-                return () => menuListeners.delete(notify);
+                return () => {
+                    menuListeners.delete(notify);
+                };
             },
             () => hash
         );
@@ -168,7 +170,9 @@ export function initialize(payload: unknown, port: MessagePort): void {
         const currentUrl = React.useSyncExternalStore(
             (notify) => {
                 urlListeners.add(notify);
-                return () => urlListeners.delete(notify);
+                return () => {
+                    urlListeners.delete(notify);
+                };
             },
             () => urlSnapshot
         );

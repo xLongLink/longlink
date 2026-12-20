@@ -121,7 +121,9 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
                     type="file"
                     accept=".yaml,.yml"
                     disabled={isSubmitting}
-                    onChange={(file) => selectKubeconfig(file ?? undefined)}
+                    onChange={(file) => {
+                        void selectKubeconfig(file ?? undefined);
+                    }}
                 />
             </Field>
             <Field name="kubeconfig" label="Kubeconfig" required>

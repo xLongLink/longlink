@@ -2,11 +2,12 @@ import * as core from '@xlonglink/core';
 import type { ComponentProps } from 'react';
 import { useBinaryQuery } from './hooks/use-binary-query';
 
-function useImageSource(src?: string) {
-    const local = src?.startsWith('data:image/') || src?.startsWith('blob:');
-    const { data, isError } = useBinaryQuery(local ? undefined : src);
+function useImageSource(source?: string | null) {
+    const src = source ?? '';
+    const local = src.startsWith('data:image/') || src.startsWith('blob:');
+    const { data, isError } = useBinaryQuery(local || src === '' ? undefined : src);
     if (local) return src;
-    if (!src || isError) return null;
+    if (src === '' || isError) return null;
     if (data) return data.type.startsWith('image/') ? data : null;
 }
 
@@ -19,7 +20,7 @@ export function Logo({
     src,
     ...props
 }: Omit<ComponentProps<typeof core.Logo>, 'src' | 'loading'> & { src?: string | null }) {
-    const source = useImageSource(src?.trim() || undefined);
+    const source = useImageSource(src?.trim());
     return <core.Logo {...props} loading={source === undefined} src={source} />;
 }
 

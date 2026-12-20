@@ -22,7 +22,9 @@ export default function Organization() {
     const visibleSolutions =
         activeTag?.kind === 'all'
             ? solutions
-            : solutions.filter((solution) => activeTag && solution.tag_ids?.includes(activeTag.id));
+            : solutions.filter(
+                  (solution) => activeTag !== undefined && solution.tag_ids?.includes(activeTag.id) === true
+              );
 
     function openCreate() {
         setCreation((current) => current ?? { kind: 'create' });

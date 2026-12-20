@@ -339,7 +339,7 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
                 version++;
                 runtime.send({ id: command.id, ok: true, data: null });
             }
-        } else if (command.binary) {
+        } else if (command.binary === true) {
             images++;
             runtime.send({ id: command.id, ok: true, data: new Blob([String(version)], { type: 'image/png' }) });
         } else {
