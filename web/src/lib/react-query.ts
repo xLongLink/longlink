@@ -14,7 +14,7 @@ export function apiQueryOptions<Schema extends StandardSchemaV1>(path: string, s
     // Keep cache identity and fetch policy identical for hooks and batched queries.
     return queryOptions({
         queryKey: ['api', path] as const,
-        queryFn: ({ signal }) => api(path, { signal }).json(schema),
+        queryFn: async ({ signal }) => await api(path, { signal }).json(schema),
         retry: false,
         staleTime: 0
     });

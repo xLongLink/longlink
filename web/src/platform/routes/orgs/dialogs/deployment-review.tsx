@@ -40,7 +40,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
         refetch
     } = useQuery({
         queryKey: ['api', path, formId],
-        queryFn: ({ signal }) => api(path, { signal }).json(schemas.zSolutionUpdateCheck),
+        queryFn: async ({ signal }) => await api(path, { signal }).json(schemas.zSolutionUpdateCheck),
         gcTime: 0,
         staleTime: Infinity,
         retry: false,
@@ -56,7 +56,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
         if (!environment.required) return false;
         if (draft?.removed === true) return true;
         if (draft?.value !== undefined) return !draft.value.trim();
-        return !candidate?.configured_envs.includes(environment.name);
+        return candidate?.configured_envs.includes(environment.name) !== true;
     }
 
     const form = useForm<DeploymentDraft>({

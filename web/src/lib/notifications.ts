@@ -24,14 +24,14 @@ export function createNotifications(toasterId: string) {
         notifications.clear();
     };
 
+    function forget({ id }: { id: string | number }) {
+        notifications.delete(id);
+    }
+
     const publish = (kind: 'error' | 'message', message: string) => {
         if (!active) return;
 
-        const options: ExternalToast = {
-            toasterId,
-            onDismiss: ({ id }) => notifications.delete(id),
-            onAutoClose: ({ id }) => notifications.delete(id)
-        };
+        const options: ExternalToast = { toasterId, onDismiss: forget, onAutoClose: forget };
 
         const id = kind === 'error' ? toast.error(message, options) : toast(message, options);
         notifications.add(id);

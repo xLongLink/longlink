@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 type PageContainerProps = { children: ReactNode; gap?: number; wide?: boolean; fill?: boolean };
 
 /** Centers Platform content without inheriting padding from its surrounding layout. */
-export function PageContainer({ wide, fill, children, gap = 0 }: PageContainerProps) {
+export function PageContainer({ wide = false, fill = false, children, gap = 0 }: PageContainerProps) {
     return (
         <div
             className={cn(

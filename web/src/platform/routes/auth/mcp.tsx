@@ -22,7 +22,7 @@ export default function McpAuthorization() {
         error
     } = useQuery({
         queryKey: ['api', '/api/v1/mcp/consent', query, user?.id],
-        queryFn: ({ signal }) => api(`/api/v1/mcp/consent?${query}`, { signal }).json(zConsent),
+        queryFn: async ({ signal }) => await api(`/api/v1/mcp/consent?${query}`, { signal }).json(zConsent),
         enabled: Boolean(user),
         retry: false
     });

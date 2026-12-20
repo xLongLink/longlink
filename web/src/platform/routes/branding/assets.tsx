@@ -85,7 +85,13 @@ function BrandAsset({ asset, mode }: { asset: 'logo' | 'wordmark'; mode: 'light'
             </div>
             <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground [&_button]:cursor-pointer [&_button:hover]:underline">
                 <span className="mr-auto">{mode === 'light' ? 'Light mode' : 'Dark mode'}</span>
-                <button type="button" onClick={() => download('svg')} aria-label={`Download ${mode} ${asset} SVG`}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        void download('svg');
+                    }}
+                    aria-label={`Download ${mode} ${asset} SVG`}
+                >
                     SVG
                 </button>
                 {logo && (
@@ -105,7 +111,13 @@ function BrandAsset({ asset, mode }: { asset: 'logo' | 'wordmark'; mode: 'light'
                         </option>
                     ))}
                 </select>
-                <button type="button" onClick={() => download('png')} aria-label={`Download ${mode} ${asset} PNG`}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        void download('png');
+                    }}
+                    aria-label={`Download ${mode} ${asset} PNG`}
+                >
                     PNG
                 </button>
                 {failed && <span role="alert">Download failed. Try again.</span>}

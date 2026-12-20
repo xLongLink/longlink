@@ -10,11 +10,11 @@ export function Menu(props: Pick<ComponentProps<typeof core.Menu>, 'sections' | 
 
 export function Tabs({ id, items, value, defaultValue, onValueChange, ...props }: ComponentProps<typeof core.Tabs>) {
     const fallback =
-        items.find((item) => item.value === defaultValue && !item.disabled)?.value ??
-        items.find((item) => !item.disabled)?.value;
+        items.find((item) => item.value === defaultValue && item.disabled !== true)?.value ??
+        items.find((item) => item.disabled !== true)?.value;
     const resolve = useCallback(
         (selection: string | null | undefined) =>
-            items.find((item) => item.value === selection && !item.disabled)?.value ?? fallback,
+            items.find((item) => item.value === selection && item.disabled !== true)?.value ?? fallback,
         [items, fallback]
     );
     const restore = useCallback(

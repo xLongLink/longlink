@@ -108,7 +108,7 @@ it('releases owned SVG previews on source changes and ignores late responses', a
     }
 });
 
-it.each(['rejected', 'non-image', 'missing'] as const)(
+it.each(['rejected', 'non-image', 'missing', 'empty'] as const)(
     'keeps a %s scoped preview unavailable without exposing its source',
     async (result) => {
         // A URL-looking path still belongs to the host capability, not the browser network.
@@ -123,14 +123,16 @@ it.each(['rejected', 'non-image', 'missing'] as const)(
 
         await withMounted(
             <RequestContext value={result === 'missing' ? null : request}>
-                <Image src="https://untrusted.example/photo.png" alt="Photo" />
+                <Image src={result === 'empty' ? '' : 'https://untrusted.example/photo.png'} alt="Photo" />
             </RequestContext>,
             async (output) => {
                 await vi.waitFor(async () => {
                     await act(async () => {});
                     expect(output.textContent).toContain('Photo unavailable');
                 });
-                expect(requests).toEqual(result === 'missing' ? [] : ['https://untrusted.example/photo.png']);
+                expect(requests).toEqual(
+                    result === 'missing' || result === 'empty' ? [] : ['https://untrusted.example/photo.png']
+                );
                 expect(output.querySelector('img')).toBeNull();
                 expect(output.querySelector('script')).toBeNull();
                 expect(output.textContent).not.toContain('private attachment');

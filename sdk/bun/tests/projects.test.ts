@@ -71,9 +71,14 @@ test.skipIf(Bun.env.TEST_POSTGRES !== '1')(
                 expect((await request('PUT', item, 'Repairs')).status).toBe(200);
                 await migrate(database, { migrationsFolder });
                 expect(await (await request('GET', path)).json()).toEqual([{ id: created.id, name: 'Repairs' }]);
-                expect((await request('DELETE', item)).status).toBe(200);
-                expect((await request('DELETE', item)).status).toBe(404);
-                expect(await (await request('GET', path)).json()).toEqual([]);
+                const deleted = await request('DELETE', item);
+                expect(deleted.status).toBe(200);
+                const missingUpdate = await request('PUT', item, 'Repairs');
+                expect(missingUpdate.status).toBe(404);
+                const missingDelete = await request('DELETE', item);
+                expect(missingDelete.status).toBe(404);
+                const remaining = await request('GET', path);
+                expect(await remaining.json()).toEqual([]);
             } finally {
                 await app.stop();
                 await database.$client.end();

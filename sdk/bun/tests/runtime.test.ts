@@ -76,7 +76,7 @@ async function signed(path: string, catalog: string, endpoints: number[], guest 
 
 test('only liveness succeeds without authentication when the database is unavailable', async () => {
     const app = await application();
-    const get = (path: string) => app.handle(new Request(`http://localhost${path}`));
+    const get = async (path: string) => await app.handle(new Request(`http://localhost${path}`));
 
     expect(await (await get('/health')).json()).toEqual({ ok: true });
     expect((await get('/ready')).status).toBe(503);

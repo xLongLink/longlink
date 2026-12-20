@@ -101,8 +101,9 @@ export function SolutionPage({
         : undefined;
 
     const isNotFound = manifest !== undefined && routePath.length > 0 && match === undefined;
-    const title = isNotFound ? 'Page Not Found' : activeViewTitle;
-    const brandedTitle = fallbackTitle !== undefined || title ? `${title ?? fallbackTitle} | LongLink` : 'LongLink';
+    const title = isNotFound ? 'Page Not Found' : (activeViewTitle ?? fallbackTitle);
+    const brandedTitle = title === undefined || title === '' ? 'LongLink' : `${title} | LongLink`;
+    const developmentUsers = manifest?.development_users ?? [];
 
     // Keep wordmark navigation on the solution's first page.
     const homeHref = tabs[0]?.href ?? navigationBaseUrl;
@@ -157,11 +158,7 @@ export function SolutionPage({
 
     return (
         <Platform
-            action={
-                manifest?.development_users?.length && developmentAction
-                    ? developmentAction(manifest.development_users)
-                    : action
-            }
+            action={developmentUsers.length > 0 && developmentAction ? developmentAction(developmentUsers) : action}
             breadcrumb={breadcrumb}
             homeHref={homeHref}
             sidebarHeader={sidebarHeader}

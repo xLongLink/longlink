@@ -31,8 +31,8 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
     const [action, setAction, closeAction] = useSelection<TagAction>();
     const reportError = useApiError();
 
-    function refreshTags() {
-        return client.invalidateQueries({ queryKey: ['api', `${base}/tags`], exact: true });
+    async function refreshTags() {
+        await client.invalidateQueries({ queryKey: ['api', `${base}/tags`], exact: true });
     }
 
     const move = useMutation({
