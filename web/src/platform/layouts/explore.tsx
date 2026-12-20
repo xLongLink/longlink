@@ -7,7 +7,7 @@ export default function Explore() {
     const title = pathname.startsWith('/solutions') ? 'Solutions' : 'Companies';
     return (
         <Page title={`${title} | LongLink`} description={`Browse ${title.toLowerCase()} on LongLink.`}>
-            <Publication navbarMaxWidth="100%" />
+            <Publication />
         </Page>
     );
 }

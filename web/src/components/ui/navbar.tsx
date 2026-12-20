@@ -16,15 +16,13 @@ const publicLinks = [
     { href: '/pricing/', label: 'Pricing' }
 ];
 
-/** Renders public navigation at the page's content width. */
+/** Renders the shared public navigation. */
 export function Navbar({
-    maxWidth,
     navigation,
     controls,
     bordered = true,
     fixed = false
 }: {
-    maxWidth?: number | string;
     navigation?: ReactNode;
     controls?: ReactNode;
     bordered?: boolean;
@@ -40,7 +38,6 @@ export function Navbar({
         if (isDesktop) setMenuOpen(false);
     }, [isDesktop]);
 
-    // Expand the landing navigation only while the page is at the top.
     useEffect(() => {
         if (!fixed) return;
         const onScroll = () => setScrolled(window.scrollY > 0);
@@ -53,73 +50,58 @@ export function Navbar({
     return (
         <header
             className={cn(
-                controls ? 'px-4 sm:px-6' : 'px-6',
-                bordered && 'border-b',
-                fixed
-                    ? [
-                          'fixed inset-x-0 top-0 z-30',
-                          scrolled
-                              ? 'border-border bg-background/50 backdrop-blur-sm'
-                              : 'border-transparent bg-transparent'
-                      ]
-                    : 'border-border bg-background'
+                'public-navbar px-4 text-foreground [--primary:var(--foreground)] [--primary-foreground:var(--background)] sm:px-8',
+                bordered && (!fixed || scrolled) && 'inset-shadow-[0_-1px_var(--border)]',
+                fixed && 'fixed inset-x-0 top-0 z-30',
+                fixed ? scrolled && 'bg-background/50 backdrop-blur-sm' : 'bg-background'
             )}
         >
-            <div className={cn('mx-auto w-full', (!fixed || scrolled) && 'max-w-5xl')} style={{ maxWidth }}>
-                <nav
-                    className={cn('flex w-full flex-wrap items-center py-3', !(fixed && maxWidth) && 'px-2')}
-                    aria-label="Main navigation"
+            <nav className="flex w-full items-center py-3" aria-label="Main navigation">
+                <RouterLink
+                    to="/"
+                    aria-label="LongLink home"
+                    className="flex w-fit items-center text-inherit no-underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2 [&_svg]:max-w-[44vw]"
                 >
-                    <RouterLink
-                        to="/"
-                        aria-label="LongLink home"
-                        className={cn(
-                            'flex min-w-fit flex-1 items-center text-inherit no-underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2',
-                            controls && 'w-fit [&_svg]:max-w-[32vw]'
-                        )}
-                    >
-                        <Wordmark />
-                    </RouterLink>
-                    <div className="ms-auto flex max-w-full items-center justify-end gap-1">
-                        {controls}
-                        <div className="hidden items-center gap-6 lg:flex">
-                            <PublicLinks />
-                        </div>
-                        <div className="lg:hidden">
-                            <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
-                                <Dialog.Trigger
-                                    render={<Button variant="ghost" size="icon" />}
-                                    aria-label="Open navigation"
-                                >
-                                    <Menu aria-hidden="true" size={20} />
-                                </Dialog.Trigger>
-                                <Dialog.Portal>
-                                    <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/20" />
-                                    <Dialog.Popup
-                                        finalFocus={!isDesktop}
-                                        className="fixed inset-y-0 right-0 z-50 w-80 max-w-full overflow-auto overscroll-contain border-l bg-background p-4 shadow-lg"
-                                    >
-                                        <div className="mb-4 flex items-center justify-between">
-                                            <Dialog.Title className="font-semibold">Navigation</Dialog.Title>
-                                            <Dialog.Close
-                                                aria-label="Close navigation"
-                                                render={<Button variant="ghost" size="icon" />}
-                                            >
-                                                <X aria-hidden="true" />
-                                            </Dialog.Close>
-                                        </div>
-                                        <Stack as="nav" aria-label="Public pages" gap={4}>
-                                            <PublicLinks mobile onNavigate={() => setMenuOpen(false)} />
-                                        </Stack>
-                                    </Dialog.Popup>
-                                </Dialog.Portal>
-                            </Dialog.Root>
-                        </div>
+                    <Wordmark />
+                </RouterLink>
+                <div className="ms-auto flex max-w-full items-center justify-end gap-1">
+                    {controls}
+                    <div className="hidden items-center gap-6 lg:flex">
+                        <PublicLinks />
                     </div>
-                </nav>
-
-                {navigation}
-            </div>
+                    <div className="lg:hidden">
+                        <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
+                            <Dialog.Trigger
+                                render={<Button variant="ghost" size="icon" />}
+                                aria-label="Open navigation"
+                            >
+                                <Menu aria-hidden="true" size={20} />
+                            </Dialog.Trigger>
+                            <Dialog.Portal>
+                                <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/20" />
+                                <Dialog.Popup
+                                    finalFocus={!isDesktop}
+                                    className="fixed inset-y-0 right-0 z-50 w-80 max-w-full overflow-auto overscroll-contain border-l bg-background p-4 shadow-lg"
+                                >
+                                    <div className="mb-4 flex items-center justify-between">
+                                        <Dialog.Title className="font-semibold">Navigation</Dialog.Title>
+                                        <Dialog.Close
+                                            aria-label="Close navigation"
+                                            render={<Button variant="ghost" size="icon" />}
+                                        >
+                                            <X aria-hidden="true" />
+                                        </Dialog.Close>
+                                    </div>
+                                    <Stack as="nav" aria-label="Public pages" gap={4}>
+                                        <PublicLinks mobile onNavigate={() => setMenuOpen(false)} />
+                                    </Stack>
+                                </Dialog.Popup>
+                            </Dialog.Portal>
+                        </Dialog.Root>
+                    </div>
+                </div>
+            </nav>
+            {navigation}
         </header>
     );
 }

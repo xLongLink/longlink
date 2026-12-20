@@ -18,7 +18,7 @@ export function Reader({
         <DocsLayout
             {...props}
             link={Link}
-            renderHeader={(controls) => <Navbar maxWidth="100%" bordered={false} controls={controls} />}
+            renderHeader={(controls) => <Navbar bordered={false} controls={controls} />}
             className="[&_.reader>nav]:py-4 [&_.reader>nav_a]:px-3 [&_.reader>nav_a]:min-h-9 [&_.reader>nav_a:hover]:bg-muted [&_.reader>nav_a:hover]:text-foreground [&_.reader>nav_a[aria-current]]:bg-primary/10 [&_.reader>nav_a[aria-current]]:text-primary"
         >
             <Suspense fallback={loading}>{children}</Suspense>
