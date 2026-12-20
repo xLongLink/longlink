@@ -1,7 +1,39 @@
 import type { ReactNode } from 'react';
+import { useSidebar } from '@xlonglink/core/hooks';
 import Platform from '@/components/layouts/platform';
 import { PageContainer } from '@/components/layouts/page-container';
-import { Box, Stack, Skeleton, SidebarMenuButton } from '@xlonglink/core/ui';
+import { Box, Stack, Skeleton, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton } from '@xlonglink/core/ui';
+
+export function SidebarIdentityLoading({ organization = false }: { organization?: boolean }) {
+    const { isMobile, state } = useSidebar();
+
+    return (
+        <SidebarMenuButton
+            size="lg"
+            render={organization ? <div role="status" aria-label="Loading organization" /> : <div aria-hidden="true" />}
+        >
+            {organization ? (
+                <Box width="2rem" height="2rem">
+                    <Skeleton shape="block" />
+                </Box>
+            ) : (
+                <Skeleton shape="avatar" />
+            )}
+            {(isMobile || state === 'expanded') && (
+                <Box width={organization ? '6rem' : '8rem'}>
+                    <Stack gap={1}>
+                        <Box maxWidth="6rem">
+                            <Skeleton />
+                        </Box>
+                        <Box height="0.75rem" maxWidth={organization ? '5rem' : undefined}>
+                            <Skeleton shape="block" />
+                        </Box>
+                    </Stack>
+                </Box>
+            )}
+        </SidebarMenuButton>
+    );
+}
 
 export function ViewLoading({ label = 'Loading page' }: { label?: string }) {
     return (
@@ -37,34 +69,19 @@ export function AppLoading({
     return (
         <Platform
             sidebarHeader={sidebarHeader}
-            action={
-                <SidebarMenuButton size="lg" render={<div aria-hidden="true" />}>
-                    <Skeleton shape="avatar" />
-                    <span className="flex min-w-0 flex-1 flex-col gap-1 group-data-[collapsible=icon]:hidden">
-                        <span className="block h-4 w-24 max-w-full">
-                            <Skeleton shape="block" />
-                        </span>
-                        <span className="block h-3 w-32 max-w-full">
-                            <Skeleton shape="block" />
-                        </span>
-                    </span>
-                </SidebarMenuButton>
-            }
+            action={<SidebarIdentityLoading />}
             breadcrumb={
                 <Box height="1rem" width="8rem" aria-hidden="true">
                     <Skeleton shape="block" />
                 </Box>
             }
             navigationFallback={
-                navigationFallback ?? (
-                    <li aria-hidden="true" className="flex flex-col gap-3 p-2">
-                        {['first', 'second', 'third'].map((item) => (
-                            <Box height="1.25rem" width="100%" key={item}>
-                                <Skeleton shape="block" />
-                            </Box>
-                        ))}
-                    </li>
-                )
+                navigationFallback ??
+                ['first', 'second', 'third'].map((item) => (
+                    <SidebarMenuItem key={item} aria-hidden="true">
+                        <SidebarMenuSkeleton />
+                    </SidebarMenuItem>
+                ))
             }
         >
             <PageContainer>{children ?? <ViewLoading label={label} />}</PageContainer>

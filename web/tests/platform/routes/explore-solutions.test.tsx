@@ -8,6 +8,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import ExploreSolutions from '@/platform/routes/explore-solutions';
 
 const banner = 'https://example.com/banner.png';
+const bannerSelector = `a img[src="${banner}"]`;
 const initialSolutions = [
     {
         id: '00000000-0000-4000-8000-000000000001',
@@ -70,16 +71,16 @@ it('isolates failures for cards sharing a banner URL and keeps the failed card n
             <Route path="/:organization/:solution" element={<p>Solution opened</p>} />
         </Routes>,
         async (output) => {
-            await vi.waitFor(() => expect(output.querySelectorAll('li a > img')).toHaveLength(2));
-            const images = output.querySelectorAll('li a > img');
+            await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
+            const images = output.querySelectorAll(bannerSelector);
 
             // Act
             await act(async () => images[0].dispatchEvent(new Event('error')));
 
             // Assert
             const cards = output.querySelectorAll('li');
-            expect(cards[0].querySelector('a > img')).toBeNull();
-            expect(cards[1].querySelector('a > img')).toBe(images[1]);
+            expect(cards[0].querySelector(bannerSelector)).toBeNull();
+            expect(cards[1].querySelector(bannerSelector)).toBe(images[1]);
             expect(cards[0].textContent).toContain('Manage orders');
             const link = cards[0].querySelector('a');
             if (!link) throw new Error('Expected the failed banner card to remain navigable');
@@ -93,8 +94,8 @@ it('isolates failures for cards sharing a banner URL and keeps the failed card n
 it('retries a replaced banner, including a previously failed URL', async () => {
     // Arrange
     await withMounted(<ExplorePage />, async (output) => {
-        await vi.waitFor(() => expect(output.querySelectorAll('li a > img')).toHaveLength(2));
-        const failedImage = output.querySelector('li a > img');
+        await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
+        const failedImage = output.querySelector(bannerSelector);
         if (!failedImage) throw new Error('Expected a banner');
         await act(async () => failedImage.dispatchEvent(new Event('error')));
         const reload = output.querySelector('button');
@@ -108,25 +109,23 @@ it('retries a replaced banner, including a previously failed URL', async () => {
         await act(async () => reload.click());
 
         // Assert
-        await vi.waitFor(() =>
-            expect(output.querySelector('li a > img')?.getAttribute('src')).toBe('https://example.com/replacement.png')
-        );
-        const replacement = output.querySelector('li a > img');
+        const replacementSelector = 'li:first-child a img[src="https://example.com/replacement.png"]';
+        await vi.waitFor(() => expect(output.querySelector(replacementSelector)).not.toBeNull());
+        const replacement = output.querySelector(replacementSelector);
         if (!replacement) throw new Error('Expected a replacement banner');
         await act(async () => replacement.dispatchEvent(new Event('error')));
         solutions = initialSolutions;
         await act(async () => reload.click());
-        await vi.waitFor(() => expect(output.querySelectorAll('li a > img')).toHaveLength(2));
-        expect(output.querySelector('li a > img')?.getAttribute('src')).toBe(banner);
-        expect(output.querySelector('li a > img')).not.toBe(failedImage);
+        await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
+        expect(output.querySelector(bannerSelector)).not.toBe(failedImage);
     });
 });
 
 it('retries the same banner after its card is removed and remounted', async () => {
     // Arrange
     await withMounted(<ExplorePage />, async (output) => {
-        await vi.waitFor(() => expect(output.querySelectorAll('li a > img')).toHaveLength(2));
-        const failedImage = output.querySelector('li a > img');
+        await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
+        const failedImage = output.querySelector(bannerSelector);
         if (!failedImage) throw new Error('Expected a banner');
         await act(async () => failedImage.dispatchEvent(new Event('error')));
         const reload = output.querySelector('button');
@@ -140,8 +139,7 @@ it('retries the same banner after its card is removed and remounted', async () =
         await act(async () => reload.click());
 
         // Assert
-        await vi.waitFor(() => expect(output.querySelectorAll('li a > img')).toHaveLength(2));
-        expect(output.querySelector('li a > img')?.getAttribute('src')).toBe(banner);
-        expect(output.querySelector('li a > img')).not.toBe(failedImage);
+        await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
+        expect(output.querySelector(bannerSelector)).not.toBe(failedImage);
     });
 });

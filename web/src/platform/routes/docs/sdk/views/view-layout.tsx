@@ -4,7 +4,10 @@ import { Snippet } from '@/components/ui/snippet';
 import { componentDocumentation } from '@/platform/publications';
 import viewCatalog from '../../../../../../../sdk/python/longlink/.static/jsx/components.json';
 import {
+    Box,
+    Frame,
     Stack,
+    Text,
     Switch,
     InlineCode,
     Table,
@@ -80,26 +83,20 @@ export function ExampleWindow({
 
     // Bound both modes to the same window with a persistent header and scrollable body.
     return (
-        <div className="sketch-frame h-[480px] bg-card">
-            <div ref={loadMap} className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden">
-                <div className="shrink-0 border-b border-border bg-card p-2">
-                    <Stack direction="horizontal" justify="end" align="center" gap={3} paddingInline={2}>
-                        <Switch size="sm" aria-label="Show code" value={showCode} onChange={setShowCode} />
-                    </Stack>
+        <div ref={loadMap}>
+            <Frame
+                padding="none"
+                action={<Switch size="sm" aria-label="Show code" value={showCode} onChange={setShowCode} />}
+            >
+                <div ref={isMap ? collapseMapAttribution : undefined}>
+                    <Box height="27rem" overflow="auto" padding={2}>
+                        <Box hidden={showCode} minHeight="100%" center aria-label={`${title} preview`}>
+                            {visible && preview}
+                        </Box>
+                        {showCode && children}
+                    </Box>
                 </div>
-                <div
-                    ref={isMap ? collapseMapAttribution : undefined}
-                    className="flex min-h-0 min-w-0 flex-1 flex-col overflow-auto p-2"
-                >
-                    <div
-                        aria-label={`${title} preview`}
-                        className={showCode ? 'hidden' : 'my-auto flex shrink-0 flex-col items-center'}
-                    >
-                        {visible && preview}
-                    </div>
-                    {showCode && children}
-                </div>
-            </div>
+            </Frame>
         </div>
     );
 }
@@ -136,77 +133,89 @@ export default function ViewLayout({ name, properties, relatedComponents, childr
     }
 
     return (
-        <section className="min-w-0">
+        <Stack as="section" gap={0}>
             <h2 id={component.slug}>
                 <a href={`#${component.slug}`} className="text-inherit no-underline">
                     {component.label}
                 </a>
             </h2>
-            <div data-docs-unstyled="" className="flex flex-col gap-5 text-base text-foreground">
-                <Snippet
-                    code={`longlink docs component ${component.category === 'Hooks' ? 'Hooks' : name}`}
-                    language="bash"
-                    wrap
-                />
-                <Tabs
-                    key={name}
-                    variant="line"
-                    items={[
-                        {
-                            value: 'example',
-                            label: 'Example',
-                            content: <div className="flex min-w-0 flex-col gap-5 pt-3">{children}</div>
-                        },
-                        {
-                            value: 'properties',
-                            label: 'Properties',
-                            content: (
-                                <div className="flex min-w-0 flex-col gap-5 pt-3">
-                                    {[...groups].map(([group, rows]) => (
-                                        <Stack key={group}>
-                                            {groups.size > 1 && <h3 className="text-sm font-medium">{group}</h3>}
-                                            <Table aria-label={`${group} properties`} wrap>
-                                                <TableHeader>
-                                                    <TableRow>
-                                                        <TableHead scope="col">Prop</TableHead>
-                                                        <TableHead scope="col">Type</TableHead>
-                                                        <TableHead scope="col">Default</TableHead>
-                                                    </TableRow>
-                                                </TableHeader>
-                                                <TableBody>
-                                                    {rows.map((row) => {
-                                                        const defaultValue = row.default;
+            <div className="docs-view">
+                <Stack gap={5}>
+                    <Snippet
+                        code={`longlink docs component ${component.category === 'Hooks' ? 'Hooks' : name}`}
+                        language="bash"
+                        wrap
+                    />
+                    <Tabs
+                        key={name}
+                        variant="line"
+                        items={[
+                            {
+                                value: 'example',
+                                label: 'Example',
+                                content: (
+                                    <Stack gap={5} paddingBlock={3}>
+                                        {children}
+                                    </Stack>
+                                )
+                            },
+                            {
+                                value: 'properties',
+                                label: 'Properties',
+                                content: (
+                                    <Stack gap={5} paddingBlock={3}>
+                                        {[...groups].map(([group, rows]) => (
+                                            <Stack key={group}>
+                                                {groups.size > 1 && (
+                                                    <h3>
+                                                        <Text size="sm" weight="medium">
+                                                            {group}
+                                                        </Text>
+                                                    </h3>
+                                                )}
+                                                <Table aria-label={`${group} properties`} wrap>
+                                                    <TableHeader>
+                                                        <TableRow>
+                                                            <TableHead scope="col">Prop</TableHead>
+                                                            <TableHead scope="col">Type</TableHead>
+                                                            <TableHead scope="col">Default</TableHead>
+                                                        </TableRow>
+                                                    </TableHeader>
+                                                    <TableBody>
+                                                        {rows.map((row) => {
+                                                            const defaultValue = row.default;
 
-                                                        return (
-                                                            <TableRow key={row.name}>
-                                                                <TableCell>
-                                                                    <InlineCode>{row.name}</InlineCode>
-                                                                </TableCell>
-                                                                <TableCell>
-                                                                    <InlineCode>{row.type}</InlineCode>
-                                                                </TableCell>
-                                                                <TableCell>
-                                                                    {defaultValue === undefined ? (
-                                                                        '-'
-                                                                    ) : (
-                                                                        <InlineCode>
-                                                                            {JSON.stringify(defaultValue)}
-                                                                        </InlineCode>
-                                                                    )}
-                                                                </TableCell>
-                                                            </TableRow>
-                                                        );
-                                                    })}
-                                                </TableBody>
-                                            </Table>
-                                        </Stack>
-                                    ))}
-                                </div>
-                            )
-                        }
-                    ]}
-                />
+                                                            return (
+                                                                <TableRow key={row.name}>
+                                                                    <TableCell>
+                                                                        <InlineCode>{row.name}</InlineCode>
+                                                                    </TableCell>
+                                                                    <TableCell>
+                                                                        <InlineCode>{row.type}</InlineCode>
+                                                                    </TableCell>
+                                                                    <TableCell>
+                                                                        {defaultValue === undefined ? (
+                                                                            '-'
+                                                                        ) : (
+                                                                            <InlineCode>
+                                                                                {JSON.stringify(defaultValue)}
+                                                                            </InlineCode>
+                                                                        )}
+                                                                    </TableCell>
+                                                                </TableRow>
+                                                            );
+                                                        })}
+                                                    </TableBody>
+                                                </Table>
+                                            </Stack>
+                                        ))}
+                                    </Stack>
+                                )
+                            }
+                        ]}
+                    />
+                </Stack>
             </div>
-        </section>
+        </Stack>
     );
 }

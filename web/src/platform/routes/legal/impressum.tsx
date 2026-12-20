@@ -20,7 +20,7 @@ export default function Impressum() {
     // Keep the legal notice within the shared public shell and legal reading order.
     return (
         <PublicArticle article={article} paths={legalPaths}>
-            <div className="flex flex-col gap-5 [&_:is(h1,h2,h3,h4,h5,h6)]:tracking-wide">
+            <Stack gap={5}>
                 <Heading level={1} id="impressum">
                     Impressum
                 </Heading>
@@ -38,7 +38,7 @@ export default function Impressum() {
                         Email: <Link href="mailto:info@longlink.dev">info@longlink.dev</Link>
                     </p>
                 </Stack>
-            </div>
+            </Stack>
         </PublicArticle>
     );
 }
