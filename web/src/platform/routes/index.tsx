@@ -43,7 +43,7 @@ export default function Home() {
                                 </h2>
                                 <p className="text-muted-foreground text-balance">Using open-source technologies</p>
                             </Stack>
-                            <Grid columns={2} gap={3}>
+                            <Grid columns={{ md: 2 }} gap={3}>
                                 <Link variant="outline" fullWidth href="mailto:info@longlink.dev">
                                     Contact Us
                                     <Mail aria-hidden="true" size={16} />

@@ -2,7 +2,7 @@ import { api } from '@/lib/api';
 import { useEffect, useRef } from 'react';
 import type { LoaderFunctionArgs } from 'react-router';
 import { zCompanyPage } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Stack, Box, Text, Field, Avatar, Pagination, Input, Button } from '@xlonglink/core/ui';
+import { Stack, Box, Text, Field, Avatar, Pagination, Input, Button, Heading, Item } from '@xlonglink/core/ui';
 import { Form, Link, useLoaderData, useLocation, useNavigation, useSearchParams, useSubmit } from 'react-router';
 
 export {
@@ -56,100 +56,94 @@ export default function ExploreCompanies() {
     }, [data.q, location.key]);
 
     return (
-        <section
-            className="mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-8 p-6"
-            aria-label="Companies"
-            aria-busy={navigation.state !== 'idle'}
-        >
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Companies</h1>
+        <Stack as="section" container="5xl" gap={8} aria-label="Companies" aria-busy={navigation.state !== 'idle'}>
+            <Heading level={1}>Companies</Heading>
             <Form
                 method="get"
                 role="search"
-                className="flex gap-3"
                 onSubmit={() => {
                     clearTimeout(searchTimer.current);
                     submittedQuery.current = searchInput.current?.value.trim() ?? '';
                 }}
             >
-                <div className="min-w-0 flex-1">
-                    <Field name="q">
-                        <Input
-                            ref={searchInput}
-                            type="search"
-                            maxLength={200}
-                            aria-label="Search companies"
-                            placeholder="Search companies"
-                            defaultValue={data.q}
-                            onChange={() => {
-                                clearTimeout(searchTimer.current);
-                                const form = searchInput.current?.form;
-                                if (!form) return;
+                <Stack direction="horizontal" adaptive>
+                    <Item size="fill">
+                        <Field name="q">
+                            <Input
+                                ref={searchInput}
+                                type="search"
+                                maxLength={200}
+                                aria-label="Search companies"
+                                placeholder="Search companies"
+                                defaultValue={data.q}
+                                onChange={() => {
+                                    clearTimeout(searchTimer.current);
+                                    const form = searchInput.current?.form;
+                                    if (!form) return;
 
-                                searchTimer.current = setTimeout(() => {
-                                    submittedQuery.current = searchInput.current?.value.trim() ?? '';
-                                    submit(form, { replace: true }).catch((error: unknown) => {
-                                        if (error instanceof Error && error.name === 'AbortError') return;
-                                        console.error('Company search failed', error);
-                                    });
-                                }, 250);
-                            }}
-                        />
-                    </Field>
-                </div>
-                <Button type="submit">Search</Button>
+                                    searchTimer.current = setTimeout(() => {
+                                        submittedQuery.current = searchInput.current?.value.trim() ?? '';
+                                        submit(form, { replace: true }).catch((error: unknown) => {
+                                            if (error instanceof Error && error.name === 'AbortError') return;
+                                            console.error('Company search failed', error);
+                                        });
+                                    }, 250);
+                                }}
+                            />
+                        </Field>
+                    </Item>
+                    <Button type="submit">Search</Button>
+                </Stack>
             </Form>
             <div>
                 {data.items.length > 0 ? (
-                    <table className="w-full table-fixed border-y border-border text-left text-sm">
-                        <tbody className="divide-y divide-border">
-                            {data.items.map((company) => (
-                                <tr key={company.id} className="hover:bg-muted/50">
-                                    <td className="px-2 py-2">
-                                        <Stack direction="horizontal" align="center" gap={2}>
-                                            <Avatar
-                                                src={company.logo}
-                                                name={company.name}
-                                                shape="rounded"
-                                                size="lg"
-
-                                                aria-hidden
-                                            />
-                                            <Box>
-                                                <Link
-                                                    to={`/ch/${encodeURIComponent(company.slug)}`}
-                                                    className="block truncate hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                                                >
-                                                    {company.name}
-                                                </Link>
-                                                {(company.canton || company.sector || company.website) && (
-                                                    <div className="mt-0.5 flex min-w-0 items-center gap-1 text-muted-foreground">
-                                                        {company.canton && <span>{company.canton}</span>}
-                                                        {company.canton && company.sector && <span aria-hidden>·</span>}
-                                                        {company.sector && <Text maxLines={1}>{company.sector}</Text>}
-                                                        {(company.canton || company.sector) && company.website && (
-                                                            <span aria-hidden>·</span>
-                                                        )}
-                                                        {company.website && (
-                                                            <a
-                                                                href={company.website}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                className="truncate hover:underline"
-                                                            >
-                                                                {new URL(company.website).hostname}
-                                                            </a>
-                                                        )}
-                                                    </div>
+                    <ul aria-label="Companies" className="divide-y border-y text-sm">
+                        {data.items.map((company) => (
+                            <li key={company.id} className="hover:bg-muted/50">
+                                <Stack direction="horizontal" align="center" gap={2} padding={2}>
+                                    <Avatar
+                                        src={company.logo}
+                                        name={company.name}
+                                        shape="rounded"
+                                        size="lg"
+                                        aria-hidden
+                                    />
+                                    <Box>
+                                        <Link
+                                            to={`/ch/${encodeURIComponent(company.slug)}`}
+                                            className="block truncate hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                        >
+                                            {company.name}
+                                        </Link>
+                                        {(company.canton || company.sector || company.website) && (
+                                            <div className="mt-0.5 flex min-w-0 items-center gap-1 text-muted-foreground">
+                                                {company.canton && <span>{company.canton}</span>}
+                                                {company.canton && company.sector && <span aria-hidden>·</span>}
+                                                {company.sector && <Text maxLines={1}>{company.sector}</Text>}
+                                                {(company.canton || company.sector) && company.website && (
+                                                    <span aria-hidden>·</span>
                                                 )}
-                                            </Box>
-                                        </Stack>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                                                {company.website && (
+                                                    <a
+                                                        href={company.website}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="truncate hover:underline"
+                                                    >
+                                                        {new URL(company.website).hostname}
+                                                    </a>
+                                                )}
+                                            </div>
+                                        )}
+                                    </Box>
+                                </Stack>
+                            </li>
+                        ))}
+                    </ul>
                 ) : (
-                    <p className="py-6">No companies found.</p>
+                    <Box paddingBlock={6}>
+                        <Text as="p">No companies found.</Text>
+                    </Box>
                 )}
             </div>
             {data.total > data.page_size && (
@@ -160,6 +154,6 @@ export default function ExploreCompanies() {
                     onPageChange={(page) => setSearchParams({ ...(data.q ? { q: data.q } : {}), page: String(page) })}
                 />
             )}
-        </section>
+        </Stack>
     );
 }
