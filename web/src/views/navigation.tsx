@@ -7,13 +7,13 @@ function createStore<T>(initial: T) {
     const listeners = new Set<() => void>();
     return {
         getSnapshot: () => snapshot,
-        subscribe(notify: () => void) {
+        subscribe: (notify: () => void) => {
             listeners.add(notify);
             return () => {
                 listeners.delete(notify);
             };
         },
-        update(next: T) {
+        update: (next: T) => {
             if (Object.is(snapshot, next)) return;
             snapshot = next;
             for (const notify of listeners) notify();

@@ -28,9 +28,18 @@ const pages = documentationPages.map(({ url, title, section, components }) => {
 });
 
 // # Navigation
-function DocsLink({ href, ...props }: ComponentPropsWithoutRef<'a'>) {
-    if (href?.startsWith('/docs') !== true) return <a href={href} {...props} />;
-    return <Link to={href} {...props} />;
+function DocsLink({ href, children, ...props }: ComponentPropsWithoutRef<'a'>) {
+    if (href?.startsWith('/docs') !== true)
+        return (
+            <a href={href} {...props}>
+                {children}
+            </a>
+        );
+    return (
+        <Link to={href} {...props}>
+            {children}
+        </Link>
+    );
 }
 
 const elements = { a: DocsLink, pre: CodeBlock, table: DocsTable };
