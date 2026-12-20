@@ -88,12 +88,12 @@ export default function Company() {
                 </Stack>
                 <header className="flex items-start gap-4">
                     <Avatar src={company.logo} name={company.name} shape="rounded" size="lg" aria-hidden />
-                    <Stack gap={2}>
+                    <Box>
                         <Heading level={1} size={2}>
                             {company.name}
                         </Heading>
                         {(company.website || company.email || company.phone) && (
-                            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm break-all text-muted-foreground">
+                            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm break-all text-muted-foreground">
                                 {company.website && (
                                     <a
                                         href={company.website}
@@ -122,7 +122,7 @@ export default function Company() {
                                 )}
                             </div>
                         )}
-                    </Stack>
+                    </Box>
                 </header>
                 <Grid columns={{ md: 3 }} align="start" gap={8}>
                     <Item columns={2}>
