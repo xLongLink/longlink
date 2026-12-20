@@ -15,10 +15,7 @@ const sdk = target === 'sdk';
 const directory = `build/${target}`;
 const assets = sdk ? '/_longlink/assets' : '/assets';
 await rm(directory, { recursive: true, force: true });
-await cp('public', directory, {
-    recursive: true,
-    filter: (file) => !sdk || !['public/images', 'public/llms.txt'].includes(file)
-});
+await cp('public', directory, { recursive: true, filter: (file) => !sdk || file !== 'public/llms.txt' });
 const { outputs } = await Bun.build({
     entrypoints: [`src/${sdk ? 'solution' : 'platform'}/main.tsx`],
     outdir: directory + assets,

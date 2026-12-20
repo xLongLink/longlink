@@ -118,11 +118,7 @@ export default function CreateSolution({
             heading={stage === 'image' ? 'Create solution' : 'Configure solution'}
             onClose={onClose}
             pending={pending}
-            image={{
-                src: stage === 'image' ? '/images/solution.png' : '/images/nametag.png',
-                width: stage === 'image' ? 272 : 1448,
-                height: stage === 'image' ? 279 : 1086
-            }}
+            illustration={stage === 'image' ? 'solution' : 'settings'}
             onSubmit={(event) => {
                 event.preventDefault();
                 startSubmission(async () => {

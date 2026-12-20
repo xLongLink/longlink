@@ -94,7 +94,7 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
         <IllustratedForm
             form={form}
             title="Register Compute"
-            image={{ src: '/images/capacity-dialog.png', width: 768, height: 768 }}
+            illustration="compute"
             onSubmit={form.handleSubmit(submit)}
             onClose={close}
             action={

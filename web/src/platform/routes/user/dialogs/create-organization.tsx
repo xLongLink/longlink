@@ -30,7 +30,7 @@ export default function CreateOrganization({ onClose }: { onClose: () => void })
         <IllustratedForm
             form={form}
             title="New organization"
-            image={{ src: '/images/new-organization.png', width: 768, height: 768 }}
+            illustration="organization"
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Create organization"

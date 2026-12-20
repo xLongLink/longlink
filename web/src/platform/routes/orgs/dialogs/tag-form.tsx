@@ -46,7 +46,7 @@ export function TagForm({
         <IllustratedForm
             form={form}
             title={tag ? 'Edit tab' : 'New tab'}
-            image={{ src: '/images/tabs.png', width: 768, height: 768 }}
+            illustration="tags"
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action={tag ? 'Save' : 'Create tab'}

@@ -261,7 +261,7 @@ function CapacityEditor({
             form={form}
             dismissible={!form.formState.isSubmitting}
             title={`Edit ${sections[section].title.toLowerCase()} capacity`}
-            image={{ src: '/images/capacity.png', width: 1254, height: 1254 }}
+            illustration="capacity"
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Save capacity"
