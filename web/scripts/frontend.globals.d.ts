@@ -13,7 +13,7 @@ type Spacing = 0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10;
 type ViewMouseEvent = Omit<MouseEvent, 'currentTarget'> & { currentTarget: HTMLElement; nativeEvent: MouseEvent };
 
 /** @category Runtime */
-declare namespace React {
+namespace React {
     namespace JSX {
         type Element = NativeFrontend.FrontendElement;
         type ElementType = NativeFrontend.FrontendElementType | typeof Text | typeof Image | typeof Map;
