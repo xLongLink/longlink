@@ -63,7 +63,7 @@ function nativeDeclarations(bundle: string, program: ts.Program) {
     const dom = new Set(
         program
             .getSourceFiles()
-            .filter((file) => file.hasNoDefaultLib && file.fileName.endsWith('/lib.dom.d.ts'))
+            .filter((file) => program.isSourceFileDefaultLibrary(file) && file.fileName.endsWith('/lib.dom.d.ts'))
             .flatMap((file) => file.statements.filter(ts.isInterfaceDeclaration).map((node) => node.name.text))
     );
     const reactDom = program.getSourceFiles().find((file) => file.fileName.endsWith('/@types/react/global.d.ts'));
