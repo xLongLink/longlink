@@ -18,6 +18,7 @@ typeCheck = true
 all = "error"
 
 [lint.rules]
+"import/extensions" = ["error", "never", { json = "always" }]
 "no-duplicate-imports" = ["error", { allowSeparateTypeImports = true }]
 "typescript/consistent-type-imports" = ["error", { disallowTypeAnnotations = false, fixStyle = "inline-type-imports" }]
 
