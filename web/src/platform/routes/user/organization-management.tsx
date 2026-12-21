@@ -8,7 +8,6 @@ import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
 import {
-    Box,
     Link,
     Text,
     Stack,
@@ -193,7 +192,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
     return (
         <>
             {!settings && rows.length === 0 ? (
-                <Box minHeight="var(--page-content-height)" align="center" justify="center">
+                <Stack fill align="center" justify="center">
                     <Empty
                         icon="building-2"
                         title={<h1>Your Organizations</h1>}
@@ -207,7 +206,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
                             Create organization
                         </Button>
                     </Empty>
-                </Box>
+                </Stack>
             ) : (
                 <OrganizationList
                     settings={settings}

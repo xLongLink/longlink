@@ -25,7 +25,7 @@ export function HydrateFallback() {
             </Dashboard>
         );
     // The document's startup theme styles the fallback before providers mount.
-    return <PageLoading label="Loading" />;
+    return <PageLoading fullscreen label="Loading" />;
 }
 
 /** Provides the Platform runtime and native fonts. */

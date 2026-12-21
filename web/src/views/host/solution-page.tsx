@@ -207,7 +207,7 @@ export function SolutionPage({
             tabs={tabs}
         >
             <title>{pageTitle(route, tabs, fallbackTitle)}</title>
-            <PageContainer fill wide={match?.route.view.width === 'wide'}>
+            <PageContainer wide={match?.route.view.width === 'wide'}>
                 <ViewContent route={route} />
             </PageContainer>
         </Platform>

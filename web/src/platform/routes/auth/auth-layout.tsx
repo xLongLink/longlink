@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, Icon, Link, Text, Stack, Heading } from '@xlonglink/core/ui';
+import { Icon, Link, Text, Stack, Heading } from '@xlonglink/core/ui';
 
 /** Renders the shared standalone account page frame. */
 export function AuthLayout({
@@ -12,25 +12,21 @@ export function AuthLayout({
     title?: string | null;
 }) {
     return (
-        <Box minHeight="var(--surface-content-height)" align="center" justify="center">
-            <Box width="100%" maxWidth="24rem">
-                <Stack gap={description ? 4 : 2} paddingInline={4} paddingBlock={8}>
-                    {title !== null && (
-                        <Stack gap={1}>
-                            <Heading level={1} size={description ? 1 : 3} align="center">
-                                {title}
-                            </Heading>
-                            {description && (
-                                <Text as="p" size="sm" weight="normal" tone="muted" align="center">
-                                    {description}
-                                </Text>
-                            )}
-                        </Stack>
+        <Stack fill container="sm" justify="center" gap={description ? 4 : 2} paddingInline={4} paddingBlock={8}>
+            {title !== null && (
+                <Stack gap={1}>
+                    <Heading level={1} size={description ? 1 : 3} align="center">
+                        {title}
+                    </Heading>
+                    {description && (
+                        <Text as="p" size="sm" weight="normal" tone="muted" align="center">
+                            {description}
+                        </Text>
                     )}
-                    {children}
                 </Stack>
-            </Box>
-        </Box>
+            )}
+            {children}
+        </Stack>
     );
 }
 
