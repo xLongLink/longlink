@@ -2,8 +2,8 @@ import { it, expect } from 'vitest';
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
 import { withMounted } from '../../render';
-import Content from '@/components/layouts/content';
 import userEvent from '@testing-library/user-event';
+import { Dashboard } from '@xlonglink/core/layouts';
 
 it('retains an unsaved content draft when its toolbar is removed and restored', async () => {
     const user = userEvent.setup();
@@ -17,7 +17,7 @@ it('retains an unsaved content draft when its toolbar is removed and restored', 
                 <button type="button" onClick={() => setToolbar((value) => !value)}>
                     Toggle toolbar
                 </button>
-                <Content toolbar={toolbar ? <button type="button">Toolbar action</button> : undefined}>
+                <Dashboard actions={toolbar ? <button type="button">Toolbar action</button> : undefined}>
                     <form
                         onSubmit={(event) => {
                             event.preventDefault();
@@ -29,7 +29,7 @@ it('retains an unsaved content draft when its toolbar is removed and restored', 
                         <input aria-label="Draft" name="draft" />
                         <button type="submit">Save draft</button>
                     </form>
-                </Content>
+                </Dashboard>
             </>
         );
     }
