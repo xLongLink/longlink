@@ -6,17 +6,15 @@ import { Field, Stack, Switch, Item } from '@xlonglink/core/ui';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 /** Publishes or revokes anonymous read access without optimistic permission changes. */
-export function SolutionVisibility({
-    solution,
-    invalidate
-}: {
+interface VisibilityProps {
     solution: { id: string; name: string; public: boolean };
     invalidate: () => Promise<void>;
-}) {
-    const confirm = useConfirm();
+}
+
+function useVisibility({ solution, invalidate }: VisibilityProps) {
     const client = useQueryClient();
     const reportError = useApiError();
-    const mutation = useMutation({
+    return useMutation({
         mutationFn: async (isPublic: boolean) => {
             await api.patch(`/api/v1/solutions/${solution.id}/visibility`, { json: { public: isPublic } });
         },
@@ -25,7 +23,12 @@ export function SolutionVisibility({
         },
         onError: reportError
     });
+}
 
+export function SolutionVisibility(props: VisibilityProps) {
+    const { solution } = props;
+    const confirm = useConfirm();
+    const mutation = useVisibility(props);
     return (
         <Stack direction="horizontal" gap={2} align="center" justify="end">
             <Item size="static">
