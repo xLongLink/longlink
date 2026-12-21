@@ -68,6 +68,30 @@ function ExplorePage() {
     );
 }
 
+async function failFirstBanner(output: HTMLElement) {
+    await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
+    const images = output.querySelectorAll(bannerSelector);
+
+    // Act
+    await act(async () => images[0].dispatchEvent(new Event('error')));
+    return images;
+}
+
+async function failedBanner(output: HTMLElement) {
+    const [failedImage] = await failFirstBanner(output);
+    const reload = output.querySelector('button');
+    if (!reload) throw new Error('Expected a reload action');
+    return { failedImage, reload };
+}
+
+async function failReplacement(output: HTMLElement) {
+    const replacementSelector = 'li:first-child a img[src="https://example.com/replacement.png"]';
+    await vi.waitFor(() => expect(output.querySelector(replacementSelector)).not.toBeNull());
+    const replacement = output.querySelector(replacementSelector);
+    if (!replacement) throw new Error('Expected a replacement banner');
+    await act(async () => replacement.dispatchEvent(new Event('error')));
+}
+
 it('isolates failures for cards sharing a banner URL and keeps the failed card navigable', async () => {
     // Arrange
     await withMounted(
@@ -76,11 +100,7 @@ it('isolates failures for cards sharing a banner URL and keeps the failed card n
             <Route path="/:organization/:solution" element={<p>Solution opened</p>} />
         </Routes>,
         async (output) => {
-            await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
-            const images = output.querySelectorAll(bannerSelector);
-
-            // Act
-            await act(async () => images[0].dispatchEvent(new Event('error')));
+            const images = await failFirstBanner(output);
 
             // Assert
             const cards = output.querySelectorAll('li');
@@ -99,12 +119,7 @@ it('isolates failures for cards sharing a banner URL and keeps the failed card n
 it('retries a replaced banner, including a previously failed URL', async () => {
     // Arrange
     await withMounted(<ExplorePage />, async (output) => {
-        await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
-        const failedImage = output.querySelector(bannerSelector);
-        if (!failedImage) throw new Error('Expected a banner');
-        await act(async () => failedImage.dispatchEvent(new Event('error')));
-        const reload = output.querySelector('button');
-        if (!reload) throw new Error('Expected a reload action');
+        const { failedImage, reload } = await failedBanner(output);
 
         // Act
         solutions = initialSolutions.map((solution) => ({
@@ -114,11 +129,8 @@ it('retries a replaced banner, including a previously failed URL', async () => {
         await act(async () => reload.click());
 
         // Assert
-        const replacementSelector = 'li:first-child a img[src="https://example.com/replacement.png"]';
-        await vi.waitFor(() => expect(output.querySelector(replacementSelector)).not.toBeNull());
-        const replacement = output.querySelector(replacementSelector);
-        if (!replacement) throw new Error('Expected a replacement banner');
-        await act(async () => replacement.dispatchEvent(new Event('error')));
+        await failReplacement(output);
+
         solutions = initialSolutions;
         await act(async () => reload.click());
         await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
@@ -129,12 +141,7 @@ it('retries a replaced banner, including a previously failed URL', async () => {
 it('retries the same banner after its card is removed and remounted', async () => {
     // Arrange
     await withMounted(<ExplorePage />, async (output) => {
-        await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
-        const failedImage = output.querySelector(bannerSelector);
-        if (!failedImage) throw new Error('Expected a banner');
-        await act(async () => failedImage.dispatchEvent(new Event('error')));
-        const reload = output.querySelector('button');
-        if (!reload) throw new Error('Expected a reload action');
+        const { failedImage, reload } = await failedBanner(output);
 
         // Act
         solutions = initialSolutions.slice(1);
