@@ -70,7 +70,7 @@ it('reserves organization deletion for owners and asks them to confirm the organ
 
             expect(document.querySelector('[role="alertdialog"]')?.textContent).toContain(membership.organization.name);
         },
-        `${path}#general`
+        { path: `${path}#general` }
     );
 });
 
