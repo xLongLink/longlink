@@ -3,6 +3,7 @@ import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { environmentInput } from './environment-input';
 import { Field, Input, Stack, Button } from '@xlonglink/core/ui';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useEffect, useRef, useState, useTransition } from 'react';
@@ -184,7 +185,7 @@ function CreationFields({ draft, pending }: { draft: Draft; pending: boolean }) 
                     id={`solution-env-${environment.name}`}
                     label={environment.name}
                 >
-                    <Input type="password" placeholder={environment.description ?? undefined} />
+                    <Input {...environmentInput} placeholder={environment.description ?? undefined} />
                 </Field>
             ))}
         </>

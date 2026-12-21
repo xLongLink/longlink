@@ -118,7 +118,9 @@ function controls({ dialog }: Inspection) {
     const back = [...(dialog?.querySelectorAll('button') ?? [])].find((button) => button.textContent === 'Back');
 
     if (!name || !description || !secret || !create || !back) throw new Error('Expected configuration controls');
-    expect(secret.type).toBe('password');
+    expect(secret.type).toBe('text');
+    expect(secret.autocomplete).toBe('off');
+    expect(secret.dataset.masked).toBe('true');
     return { name, description, secret, create, back };
 }
 

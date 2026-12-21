@@ -3,6 +3,7 @@ import { api } from '@/lib/api';
 import { useEffect, useId } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useSubmit } from '@/lib/hooks/use-submit';
+import { environmentInput } from './environment-input';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import type { Solution } from '@/platform/hooks/use-organization-solutions';
@@ -160,7 +161,7 @@ function EnvironmentField({ environment, configured, state }: EnvironmentFieldPr
                                 ref={field.ref}
                                 onChange={(event) => field.onChange(event)}
                                 onBlur={() => field.onBlur()}
-                                type="password"
+                                {...environmentInput}
                                 value={field.value ?? ''}
                                 disabled={isRemoved}
                                 aria-required={required || undefined}

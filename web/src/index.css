@@ -102,3 +102,9 @@
         animation-range: entry 0% cover 30%;
     }
 }
+
+@layer components {
+    input[data-masked='true'] {
+        -webkit-text-security: disc;
+    }
+}

@@ -42,8 +42,11 @@ function expectReview(submissions: unknown[]) {
     // Assert
     expect(document.body.textContent).toContain('sha256:aaaaaaaaaaaa');
     expect(document.body.textContent).toContain('sha256:bbbbbbbbbbbb');
-    expect(input('REQUIRED_SECRET').value).toBe('');
-    expect(input('REQUIRED_SECRET').type).toBe('password');
+    const secret = input('REQUIRED_SECRET');
+    expect(secret.value).toBe('');
+    expect(secret.type).toBe('text');
+    expect(secret.autocomplete).toBe('off');
+    expect(secret.dataset.masked).toBe('true');
     expect(input('OPTIONAL_SECRET').value).toBe('');
     expect(button('Update solution').disabled).toBe(true);
     expect(submissions).toEqual([]);
