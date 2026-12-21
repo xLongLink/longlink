@@ -63,7 +63,7 @@ it('preserves a replacement credential draft when an earlier registry save compl
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
-        const pathname = new URL(request.url).pathname;
+        const { pathname } = new URL(request.url);
 
         if (request.method === 'POST' && pathname === path) {
             credentials.push(await request.json());
@@ -93,7 +93,7 @@ it('preserves a replacement credential draft when an earlier registry save compl
             async (output) => {
                 const events = userEvent.setup();
 
-                const open = Array.from(output.querySelectorAll('button')).find(
+                const open = [...output.querySelectorAll('button')].find(
                     (button) => button.textContent === 'Add registry'
                 );
 
@@ -119,9 +119,9 @@ it('preserves a replacement credential draft when an earlier registry save compl
                         expect(credentials).toEqual([{ provider: 'ghcr', credential: 'ghp_credential_A' }])
                     );
                     expect(document.querySelector('[role="dialog"] form')?.getAttribute('aria-busy')).toBe('true');
-                    const cancel = Array.from(
-                        document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')
-                    ).find((button) => button.textContent === 'Cancel');
+                    const cancel = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
+                        (button) => button.textContent === 'Cancel'
+                    );
                     if (!cancel) throw new Error('Expected the registry cancel action');
                     expect(cancel.disabled).toBe(true);
                     await act(async () => cancel.click());
@@ -163,7 +163,7 @@ it('preserves a replacement credential draft when an earlier registry save compl
                     );
                     expect(replacement?.querySelector('fieldset')?.disabled).toBe(false);
                     expect(credentials).toEqual([{ provider: 'ghcr', credential: 'ghp_credential_A' }]);
-                    const cancelReplacement = Array.from(replacement?.querySelectorAll('button') ?? []).find(
+                    const cancelReplacement = [...(replacement?.querySelectorAll('button') ?? [])].find(
                         (button) => button.textContent === 'Cancel'
                     );
                     if (!cancelReplacement) throw new Error('Expected the replacement cancel action');

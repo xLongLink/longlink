@@ -8,11 +8,7 @@ import { QueryObserver, isCancelledError } from '@tanstack/react-query';
 
 it('automatically cancels and removes prior-account API queries when a new identity is published', async () => {
     // Arrange
-    const runtime = createQueryRuntime(
-        () => undefined,
-        true,
-        () => undefined
-    );
+    const runtime = createQueryRuntime(vi.fn<() => void>(), true, vi.fn<() => void>());
     const identityKey = ['api', '/api/v1/me'];
     const privateKey = ['api', '/api/v1/organizations'];
     const pendingKey = ['api', 'solution-view', '/api/v1/solutions/private-id/proxy/views.json', 'index.jsx'];
@@ -37,7 +33,7 @@ it('automatically cancels and removes prior-account API queries when a new ident
                 }
             })
     );
-    const unsubscribePublic = publicObservers.map((observer) => observer.subscribe(() => undefined));
+    const unsubscribePublic = publicObservers.map((observer) => observer.subscribe(vi.fn<() => void>()));
     let pendingSignal: AbortSignal | undefined;
 
     const { promise: response, resolve: release } = Promise.withResolvers<string[]>();
@@ -101,7 +97,7 @@ it('revalidates resource 401s without losing a valid session, but clears private
             messages.push(message);
         },
         true,
-        () => undefined
+        vi.fn<() => void>()
     );
     const identityOptions = apiQueryOptions('/api/v1/me', z.object({ id: z.string() }).nullable());
     const privateKey = ['api', '/api/v1/organizations'];
@@ -117,7 +113,7 @@ it('revalidates resource 401s without losing a valid session, but clears private
             return publicResponse;
         }
     });
-    const unsubscribePublic = publicObserver.subscribe(() => undefined);
+    const unsubscribePublic = publicObserver.subscribe(vi.fn<() => void>());
 
     const transport = vi
         .spyOn(globalThis, 'fetch')
@@ -132,7 +128,7 @@ it('revalidates resource 401s without losing a valid session, but clears private
     let unsubscribe: (() => void) | undefined;
 
     try {
-        unsubscribe = observer.subscribe(() => undefined);
+        unsubscribe = observer.subscribe(vi.fn<() => void>());
         await vi.waitFor(() => expect(observer.getCurrentResult().data).toBeNull());
         expect(publicSignal?.aborted).toBe(false);
         expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
@@ -196,7 +192,7 @@ it('reports a polling incident once until success resets it, even beyond generic
             messages.push(message);
         },
         false,
-        () => undefined
+        vi.fn<() => void>()
     );
     const clock = vi.spyOn(Date, 'now').mockReturnValue(10_000);
     const firstFailure = new ApiError('Deployment unavailable', 503);

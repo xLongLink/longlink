@@ -83,7 +83,7 @@ it('serializes independent account controls and publishes canonical responses be
 
     try {
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <AccountControls />
             </ApiErrorContext>,
             async (output) => {
@@ -179,7 +179,7 @@ it.each([
 
     try {
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <AccountControls />
             </ApiErrorContext>,
             async (output) => {

@@ -129,7 +129,7 @@ it('opens failed operation metadata with its failure reason and creation and com
                     '2026-10-16T12:01:00.000Z'
                 ]);
                 expect(row?.querySelector('time')?.getAttribute('datetime')).toBe('2026-10-16T12:01:00.000Z');
-                const request = transport.mock.calls[0][0];
+                const [[request]] = transport.mock.calls;
                 const url = new URL(request instanceof Request ? request.url : String(request), location.origin);
                 expect(url.searchParams.get('page')).toBe('1');
                 expect(url.searchParams.get('page_size')).toBe('25');

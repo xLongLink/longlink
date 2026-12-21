@@ -6,7 +6,7 @@ const ring = z
     .array(coordinate)
     .min(4)
     .refine((points) => {
-        const first = points[0];
+        const [first] = points;
         const last = points.at(-1);
         return first?.[0] === last?.[0] && first?.[1] === last?.[1];
     });

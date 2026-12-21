@@ -88,7 +88,7 @@ describe('Solution response loading', () => {
             async () => new Response(svg, { headers: { 'Content-Type': 'image/svg+xml' } })
         );
         const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:download');
-        const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+        const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
         const click = vi.spyOn(window.HTMLAnchorElement.prototype, 'click').mockImplementation(function (
             this: HTMLAnchorElement
         ) {

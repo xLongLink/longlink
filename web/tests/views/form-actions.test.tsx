@@ -71,7 +71,7 @@ it.each([
         let submit: ((data: FormData) => Promise<void>) | undefined;
 
         function Example() {
-            submit = useForm('/api/tasks', { onError }).submit;
+            ({ submit } = useForm('/api/tasks', { onError }));
             return null;
         }
 

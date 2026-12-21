@@ -73,7 +73,7 @@ it.each(['overview', 'settings'])(
                 </ApiProvider>,
                 async (output) => {
                     await vi.waitFor(() => expect(output.textContent).toContain('New Solution'));
-                    const open = Array.from(output.querySelectorAll('button')).find(
+                    const open = [...output.querySelectorAll('button')].find(
                         (button) => button.textContent === 'New Solution'
                     );
                     if (!open) throw new Error('Missing creation action');
@@ -148,7 +148,7 @@ it.each([
                 // Assert
                 await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain('1.2.0'));
                 expect(requests).toBe(2);
-                await act(async () => vi.advanceTimersByTimeAsync(15000));
+                await act(async () => vi.advanceTimersByTimeAsync(15_000));
                 expect(requests).toBe(2);
                 expect(output.querySelector('tbody tr')?.textContent).toContain('1.2.0');
             }
@@ -198,7 +198,7 @@ it('joins repeated log refreshes, retains logs after failure, and recovers befor
                         'Deployment started'
                     )
                 );
-                const button = Array.from(document.querySelectorAll('button')).find(
+                const button = [...document.querySelectorAll('button')].find(
                     (element) => element.textContent === 'Refresh logs'
                 );
 
@@ -233,14 +233,14 @@ it('joins repeated log refreshes, retains logs after failure, and recovers befor
                 );
                 expect(requests).toBe(3);
 
-                const close = Array.from(document.querySelectorAll('button')).find(
+                const close = [...document.querySelectorAll('button')].find(
                     (element) => element.textContent === 'Close'
                 );
 
                 if (!close) throw new Error('Missing logs close');
                 await act(async () => events.click(close));
                 await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
-                const reopen = Array.from(document.querySelectorAll('button')).find(
+                const reopen = [...document.querySelectorAll('button')].find(
                     (element) => element.textContent === 'Open logs'
                 );
 
@@ -346,7 +346,7 @@ it('opens row tags with the existing assignment and saves edits before closing',
 
                 // Act
                 await act(async () => events.click(trigger));
-                const tags = Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
+                const tags = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
                     (item) => item.textContent?.trim() === 'Tags'
                 );
                 if (!tags) throw new Error('Missing Tags action');
@@ -358,7 +358,7 @@ it('opens row tags with the existing assignment and saves edits before closing',
                 expect(dialog?.querySelector('[data-slot="combobox-chip"]')?.textContent).toContain(tagId);
 
                 const clear = dialog?.querySelector<HTMLButtonElement>('button[data-slot="combobox-chip-remove"]');
-                const save = Array.from(dialog?.querySelectorAll('button') ?? []).find(
+                const save = [...(dialog?.querySelectorAll('button') ?? [])].find(
                     (button) => button.textContent === 'Save'
                 );
                 if (!clear || !save) throw new Error('Missing tag editing controls');
@@ -415,7 +415,7 @@ it('blocks duplicate account MCP copies, reports failure, and permits a successf
             async (output) => {
                 await vi.waitFor(() => expect(output.textContent).toContain('Copy MCP server URL'));
 
-                const copy = Array.from(document.querySelectorAll('button')).find(
+                const copy = [...document.querySelectorAll('button')].find(
                     (button) => button.textContent === 'Copy MCP server URL'
                 );
 

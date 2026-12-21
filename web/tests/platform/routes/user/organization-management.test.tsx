@@ -38,7 +38,7 @@ it('starts invitations before memberships resolve and waits for both responses',
 
     try {
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <ApiBoundary>
                     <Management presentation="settings" />
                 </ApiBoundary>
@@ -126,17 +126,17 @@ it.each([
                         expect(output.querySelector('table')?.textContent).toContain('Invited team')
                     );
 
-                    const actionButton = Array.from(output.querySelectorAll('button')).find(
+                    const actionButton = [...output.querySelectorAll('button')].find(
                         (button) => button.textContent === action
                     );
 
                     await act(async () => actionButton?.click());
 
-                    const confirm = Array.from(
-                        document.querySelectorAll<HTMLButtonElement>(
+                    const confirm = [
+                        ...document.querySelectorAll<HTMLButtonElement>(
                             '[role="dialog"] button, [role="alertdialog"] button'
                         )
-                    ).find((button) => button.textContent === action);
+                    ].find((button) => button.textContent === action);
 
                     await act(async () => confirm?.click());
 
@@ -196,15 +196,17 @@ it.each([
             async (output) => {
                 // Act
                 await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('Invited team'));
-                const actionButton = Array.from(output.querySelectorAll('button')).find(
+                const actionButton = [...output.querySelectorAll('button')].find(
                     (button) => button.textContent === action
                 );
                 if (!actionButton) throw new Error('Expected the invitation action');
                 await act(async () => actionButton.click());
 
-                const confirm = Array.from(
-                    document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button, [role="alertdialog"] button')
-                ).find((button) => button.textContent === action);
+                const confirm = [
+                    ...document.querySelectorAll<HTMLButtonElement>(
+                        '[role="dialog"] button, [role="alertdialog"] button'
+                    )
+                ].find((button) => button.textContent === action);
                 if (!confirm) throw new Error('Expected the confirmation action');
                 await act(async () => confirm.click());
 
@@ -217,9 +219,9 @@ it.each([
 
                 if (action === 'Decline') {
                     // Act
-                    const cancel = Array.from(
-                        document.querySelectorAll<HTMLButtonElement>('[role="alertdialog"] button')
-                    ).find((button) => button.textContent === 'Cancel');
+                    const cancel = [
+                        ...document.querySelectorAll<HTMLButtonElement>('[role="alertdialog"] button')
+                    ].find((button) => button.textContent === 'Cancel');
                     if (!cancel) throw new Error('Expected the cancellation action');
                     await act(async () => user.click(cancel));
                     await act(async () => user.keyboard('{Escape}'));
@@ -269,14 +271,14 @@ it.each(['Cancel', 'Escape'])('discards a creation draft on %s and opens a fresh
 
     try {
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <ApiBoundary>
                     <Management presentation="settings" />
                 </ApiBoundary>
             </ApiErrorContext>,
             async (output) => {
                 await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('Acme'));
-                const create = Array.from(output.querySelectorAll('button')).find(
+                const create = [...output.querySelectorAll('button')].find(
                     (button) => button.textContent === 'Create Organization'
                 );
                 if (!create) throw new Error('Expected the creation action');
@@ -289,9 +291,9 @@ it.each(['Cancel', 'Escape'])('discards a creation draft on %s and opens a fresh
                 if (dismissal === 'Escape') {
                     await act(async () => user.keyboard('{Escape}'));
                 } else {
-                    const cancel = Array.from(
-                        document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')
-                    ).find((link) => link.textContent === 'Cancel');
+                    const cancel = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
+                        (link) => link.textContent === 'Cancel'
+                    );
                     if (!cancel) throw new Error('Expected the cancellation action');
                     await act(async () => user.click(cancel));
                 }

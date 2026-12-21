@@ -48,9 +48,7 @@ function settingsFor(role: OrganizationContext['role']) {
 /** Finds the rendered actions for an existing member, never a missing row. */
 function memberActions(output: HTMLElement, email: string) {
     // Find the member before inspecting its actions.
-    const row = Array.from(output.querySelectorAll('tbody tr')).find((candidate) =>
-        candidate.textContent?.includes(email)
-    );
+    const row = [...output.querySelectorAll('tbody tr')].find((candidate) => candidate.textContent?.includes(email));
 
     if (!row) throw new Error(`Expected member ${email}`);
 
@@ -141,7 +139,7 @@ it('revokes an open member confirmation when its target becomes an owner', async
             // Act
             await act(async () => actions.dispatchEvent(new MouseEvent('click', { bubbles: true })));
 
-            const remove = Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
+            const remove = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
                 (item) => item.textContent === 'Remove member'
             );
 
@@ -184,7 +182,7 @@ it.each([
         settingsFor(role),
         async (output) => {
             // Act
-            const invite = Array.from(output.querySelectorAll('button')).find(
+            const invite = [...output.querySelectorAll('button')].find(
                 (button) => button.textContent === 'Invite' && !button.closest('[role="dialog"]')
             );
 
@@ -220,7 +218,7 @@ it.each(['read', 'write'] as const)('does not offer invitations to %s callers', 
     // Assert
     expect(output.querySelector('h2')?.textContent).toBe('Invitations');
     expect(
-        Array.from(output.querySelectorAll('button')).find(
+        [...output.querySelectorAll('button')].find(
             (button) => button.textContent === 'Invite' && !button.closest('[role="dialog"]')
         )
     ).toBeUndefined();

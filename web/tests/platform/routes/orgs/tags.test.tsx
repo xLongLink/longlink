@@ -156,7 +156,7 @@ it.each(['create', 'edit'] as const)(
                     base={`/api/v1/organizations/${membership.organization.id}`}
                     tag={tag}
                     onSuccess={completed}
-                    onClose={() => undefined}
+                    onClose={vi.fn<() => void>()}
                 />,
                 async () => {
                     const dialog = document.querySelector('[role="dialog"]');
@@ -251,7 +251,7 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
             async () => {
                 const dialog = document.querySelector('[role="dialog"]');
 
-                const label = Array.from(dialog?.querySelectorAll('label') ?? []).find(
+                const label = [...(dialog?.querySelectorAll('label') ?? [])].find(
                     (candidate) => candidate.textContent?.trim() === 'Tags'
                 );
 
@@ -269,7 +269,7 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
                 // Edit through the real picker so the controlled selection reaches the write.
                 if (edit === 'unknown') {
                     await act(async () => user.click(picker));
-                    const options = Array.from(document.querySelectorAll<HTMLElement>('[role="option"]'));
+                    const options = [...document.querySelectorAll<HTMLElement>('[role="option"]')];
                     const operations = options.find((option) => option.textContent?.includes('Operations'));
 
                     if (!operations) throw new Error('Expected the Operations option');

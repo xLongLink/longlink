@@ -67,7 +67,7 @@ it.each([
             data: failed ? { id, error: 'Unavailable' } : { id, source: 'export const ready = true;' }
         })
     );
-    if (earlyClose) listeners.get('pagehide')?.(undefined);
+    if (earlyClose) listeners.get('pagehide')?.(new Event('pagehide'));
     if (failed) {
         await expect(importShim.mock.results[0]?.value).rejects.toThrow('Solution module could not be loaded');
     } else {
@@ -86,7 +86,7 @@ it.each([
     if (failed) {
         expect(initialize).not.toHaveBeenCalled();
         expect(assetPort.postMessage).toHaveBeenCalledWith({ type: 'failed' });
-        listeners.get('pagehide')?.(undefined);
+        listeners.get('pagehide')?.(new Event('pagehide'));
         return;
     }
     await vi.waitFor(() => expect(initialize).toHaveBeenCalled());
@@ -100,7 +100,7 @@ it.each([
     const source = sandbox.esmsInitOptions?.source;
     if (!source) throw new Error('Missing module source hook');
     const pending = source('https://solution.invalid/views/charts.js');
-    listeners.get('pagehide')?.(undefined);
+    listeners.get('pagehide')?.(new Event('pagehide'));
 
     // Assert
     await expect(pending).rejects.toThrow('View closed');

@@ -252,16 +252,14 @@ it.each(['read', null])('discards a reverted role draft when the saved role is %
                     )
                 );
                 const trigger = dialog.querySelector<HTMLButtonElement>('[aria-label="Role for Alex"]');
-                const save = Array.from(dialog.querySelectorAll('button')).find(
-                    (button) => button.textContent === 'Save'
-                );
+                const save = [...dialog.querySelectorAll('button')].find((button) => button.textContent === 'Save');
                 if (!trigger || !save) throw new Error('Expected permissions controls');
 
                 // Act
                 for (const role of ['write', savedRole ?? 'No access']) {
                     await act(async () => user.click(trigger));
                     const list = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
-                    const option = Array.from(list?.querySelectorAll<HTMLElement>('[role="option"]') ?? []).find(
+                    const option = [...(list?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])].find(
                         (item) => item.textContent === role
                     );
                     if (!option) throw new Error(`Expected role option ${role}`);
@@ -338,9 +336,7 @@ it('retains an explicit no-access draft after save failure and retries against t
                 );
                 const trigger = dialog.querySelector<HTMLButtonElement>('button[aria-haspopup="listbox"]');
 
-                const save = Array.from(dialog.querySelectorAll('button')).find(
-                    (button) => button.textContent === 'Save'
-                );
+                const save = [...dialog.querySelectorAll('button')].find((button) => button.textContent === 'Save');
 
                 if (!trigger || !save) throw new Error('Expected permissions controls');
 
@@ -349,7 +345,7 @@ it('retains an explicit no-access draft after save failure and retries against t
                 expect(save.disabled || save.getAttribute('aria-disabled') === 'true').toBe(true);
                 await act(async () => user.click(trigger));
 
-                const noAccess = Array.from(document.querySelectorAll<HTMLElement>('[role="option"]')).find(
+                const noAccess = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(
                     (option) => option.textContent === 'No access'
                 );
 
@@ -461,16 +457,14 @@ it('retries only the outstanding member draft after a partially successful save'
                     await act(async () => user.click(trigger));
 
                     const list = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
-                    const option = Array.from(list?.querySelectorAll<HTMLElement>('[role="option"]') ?? []).find(
+                    const option = [...(list?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])].find(
                         (item) => item.textContent === role
                     );
                     if (!option) throw new Error(`Expected role option ${role}`);
                     await act(async () => user.click(option));
                 }
 
-                const save = Array.from(dialog.querySelectorAll('button')).find(
-                    (button) => button.textContent === 'Save'
-                );
+                const save = [...dialog.querySelectorAll('button')].find((button) => button.textContent === 'Save');
                 if (!save) throw new Error('Expected save control');
                 await act(async () => user.click(save));
 

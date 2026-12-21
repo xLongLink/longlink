@@ -199,7 +199,7 @@ export function JsxView({
         }
 
         async function selectMenu(slug: string) {
-            const current = currentLocation.current;
+            const { current } = currentLocation;
             const hash = `#${slug}`;
             if (current.hash === hash) return;
             currentLocation.current = { ...current, hash };
@@ -208,7 +208,7 @@ export function JsxView({
 
         async function selectUrlKey(key: string, value: string | null) {
             if (!urlKeys.current.includes(key)) return;
-            const current = currentLocation.current;
+            const { current } = currentLocation;
             const url = new URL(`${current.pathname}${current.search}${current.hash}`, window.location.origin);
             if (url.searchParams.get(key) === value) return;
             if (value === null) url.searchParams.delete(key);

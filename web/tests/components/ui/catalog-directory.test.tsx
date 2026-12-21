@@ -137,9 +137,9 @@ it('switches the shipped usage period with keyboard controls and clears stale re
 
     const data = Array.from({ length: 30 }, (_, index) => ({
         date: `2026-10-${String(index + 1).padStart(2, '0')}`,
-        claude: (index + 1) * 100000,
-        gpt: (index + 1) * 80000,
-        gemini: (index + 1) * 60000
+        claude: (index + 1) * 100_000,
+        gpt: (index + 1) * 80_000,
+        gemini: (index + 1) * 60_000
     }));
     const analytics = { ...analyticsFixture, usage: data };
     const Models = compileView(modelSource);

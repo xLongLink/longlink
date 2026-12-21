@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { renderStatic } from '../render';
 import { ApiBoundary } from '@/components/api';
@@ -45,7 +46,7 @@ export function renderPlatform(
     context: typeof membership | OrganizationContext = membership
 ) {
     return renderStatic(
-        <ApiErrorContext value={() => undefined}>
+        <ApiErrorContext value={vi.fn<() => void>()}>
             <TestAccountProvider>
                 <Routes>
                     <Route element={<Outlet context={context} />}>

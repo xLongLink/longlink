@@ -24,7 +24,7 @@ it('gates creation on inspection and validation, retaining configuration through
         ...apiQueryOptions(path, z.array(z.unknown())),
         refetchOnMount: false
     });
-    const unsubscribe = observer.subscribe(() => undefined);
+    const unsubscribe = observer.subscribe(vi.fn<() => void>());
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
 
     const { promise: inspectionResponse, resolve: resolveInspection } = Promise.withResolvers<Response>();
@@ -70,7 +70,7 @@ it('gates creation on inspection and validation, retaining configuration through
                     'input[placeholder="ghcr.io/longlink/dashboard:latest"]'
                 );
 
-                const inspect = Array.from(dialog?.querySelectorAll('button') ?? []).find(
+                const inspect = [...(dialog?.querySelectorAll('button') ?? [])].find(
                     (button) => button.textContent === 'Inspect'
                 );
 
@@ -153,7 +153,7 @@ it('gates creation on inspection and validation, retaining configuration through
                 expect(submissions).toEqual([
                     { image, name: 'Sample', description: 'Approvals dashboard', envs: { API_KEY: 'fixture-api-key' } }
                 ]);
-                const form = retry.form;
+                const { form } = retry;
                 if (!form) throw new Error('Expected the creation form');
                 await act(async () => {
                     form.requestSubmit(retry);

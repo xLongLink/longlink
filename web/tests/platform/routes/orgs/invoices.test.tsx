@@ -34,7 +34,7 @@ async function withInvoices(
     const base = '/api/v1/organizations/acme';
     const output = document.createElement('section');
     document.body.append(output);
-    const root = createRoot(output, { onCaughtError: () => undefined });
+    const root = createRoot(output, { onCaughtError: vi.fn<() => void>() });
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
     const errors: unknown[] = [];
 

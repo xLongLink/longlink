@@ -56,7 +56,7 @@ it('releases owned SVG previews on source changes and ignores late responses', a
     };
 
     const create = vi.spyOn(URL, 'createObjectURL').mockReturnValueOnce('blob:first').mockReturnValueOnce('blob:last');
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
 
     function Photo() {
         const [src, setSrc] = useState('/first');
@@ -144,7 +144,7 @@ it.each(['rejected', 'non-image', 'missing', 'empty'] as const)(
 
 it('recovers from an inline decode failure on source change without revoking caller URLs', async () => {
     // A failed image must not leave the next source stuck in its placeholder state.
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
     const onError = vi.fn<(event: React.SyntheticEvent<HTMLImageElement>) => void>();
     const request = vi.fn(async () => new Blob());
 
@@ -192,7 +192,7 @@ it('recovers a scoped SVG preview after a decode failure and releases owned URLs
         .spyOn(URL, 'createObjectURL')
         .mockReturnValueOnce('blob:broken-scoped')
         .mockReturnValueOnce('blob:replacement');
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
     const onError = vi.fn<(event: React.SyntheticEvent<HTMLImageElement>) => void>();
     const imageRef = createRef<HTMLImageElement>();
 

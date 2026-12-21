@@ -19,7 +19,7 @@ function Location() {
 
 /** Finds the actionable profile control, including controls rendered in a portal. */
 function button(label: string) {
-    const control = Array.from(document.querySelectorAll<HTMLElement>('button, [role="menuitem"]')).find(
+    const control = [...document.querySelectorAll<HTMLElement>('button, [role="menuitem"]')].find(
         (element) => element.getAttribute('aria-label') === label || element.textContent === label
     );
 
@@ -80,7 +80,7 @@ it.each([false, true])(
 it('closes logout urgently, retains the session preference on denial, and retries without duplicate writes', async () => {
     // Replace only the HTTP transport and terminal document navigation; authentication/logout code stays real.
     const events = userEvent.setup();
-    let respond: (response: Response) => void = () => undefined;
+    let respond: (response: Response) => void = vi.fn<() => void>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
         const { promise, resolve } = Promise.withResolvers<Response>();

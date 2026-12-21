@@ -47,9 +47,7 @@ it('recovers a failed public metadata read through the root boundary without req
             </Routes>,
             async (output) => {
                 await vi.waitFor(() => expect(output.textContent).toContain('Unable to load this page.'));
-                const retry = Array.from(output.querySelectorAll('button')).find(
-                    (button) => button.textContent === 'Retry'
-                );
+                const retry = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Retry');
                 if (!retry) throw new Error('Expected a retry action');
 
                 // Act

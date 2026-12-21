@@ -110,7 +110,7 @@ it('keeps the shell and current content during refresh, but clears content when 
     try {
         // Act
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <TestAccountProvider>
                     <Navigation />
                     <Routes>
@@ -158,7 +158,7 @@ it('keeps the shell and current content during refresh, but clears content when 
                 await respond(`${base}/solutions`, [{ ...solution, name: 'Updated orders' }]);
                 await vi.waitFor(() => expect(output.textContent).toContain('Updated orders'));
                 await act(async () =>
-                    Array.from(output.querySelectorAll('button'))
+                    [...output.querySelectorAll('button')]
                         .find((button) => button.textContent === 'Switch test organization')
                         ?.click()
                 );

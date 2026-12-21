@@ -31,7 +31,7 @@ export default function ExploreCompanies() {
     const submit = useSubmit();
     const [, setSearchParams] = useSearchParams();
     const searchInput = useRef<HTMLInputElement>(null);
-    const searchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const searchTimer = useRef(0);
     const submittedQuery = useRef<string | null>(null);
 
     async function search(form: HTMLFormElement) {
@@ -91,7 +91,7 @@ export default function ExploreCompanies() {
                                     const form = searchInput.current?.form;
                                     if (!form) return;
 
-                                    searchTimer.current = setTimeout(() => {
+                                    searchTimer.current = window.setTimeout(() => {
                                         void search(form);
                                     }, 250);
                                 }}

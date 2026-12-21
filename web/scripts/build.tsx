@@ -10,10 +10,9 @@ import { publish, publishSolution } from './publish';
 import { appearanceBootstrap, marketingPath } from '../src/lib/appearance';
 import { createStaticHandler, createStaticRouter, StaticRouterProvider, type RouteObject } from 'react-router';
 
-const target = Bun.argv[2];
+const [target, destination = 'all'] = Bun.argv.slice(2);
 if (target !== 'api' && target !== 'sdk') throw new Error('Expected api or sdk');
 const sdk = target === 'sdk';
-const destination = Bun.argv[3] ?? 'all';
 if (!['all', 'shared', 'bun'].includes(destination)) throw new Error('Expected all, shared or bun');
 const output = `build/${target}`;
 const directory = sdk ? `${output}/web` : output;

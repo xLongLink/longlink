@@ -61,7 +61,7 @@ it.each([
                 consentRequests.push(request.url);
 
                 return Response.json({
-                    expires_in: 2592000,
+                    expires_in: 2_592_000,
                     client_name: 'Review client',
                     solutions: [],
                     redirect_uri: 'https://client.example/callback'
@@ -319,7 +319,7 @@ it('retains the complete MCP approval query when the persistent identity is alre
 
     try {
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <LocationProbe />
                 <AccountProvider>
                     <ApiBoundary>
@@ -449,7 +449,7 @@ it('keeps the email through the registration handoff, retries a rejected request
 it('uses document navigation for enabled OAuth providers without submitting password drafts', async () => {
     // Keep the real provider query and identity observer; replace only external document navigation and HTTP.
     const errors: unknown[] = [];
-    const assign = vi.spyOn(window.location, 'assign').mockImplementation(() => undefined);
+    const assign = vi.spyOn(window.location, 'assign').mockReturnValue();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);

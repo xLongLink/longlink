@@ -29,7 +29,7 @@ it.each([false, true])('revokes allocated capabilities for failed transfer=%s', 
 
     try {
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <JsxView
                     source=""
                     params={{}}
@@ -168,11 +168,12 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     });
                     const calls: readonly (readonly unknown[])[] = transfer.mock.calls;
                     const ports = calls[0]?.[2];
-                    if (!Array.isArray(ports) || !(ports[1] instanceof workers.MessagePort)) {
+                    const transferred: unknown[] = Array.isArray(ports) ? ports : [];
+                    const [commands, assets] = transferred;
+                    if (!(assets instanceof workers.MessagePort)) {
                         throw new Error('Expected isolated module transport');
                     }
 
-                    const assets = ports[1];
                     expect(frame.sandbox.toString()).not.toContain('allow-same-origin');
                     expect(frame.srcdoc).toContain(
                         'connect-src data: https://basemaps.cartocdn.com https://tiles.basemaps.cartocdn.com;'
@@ -217,7 +218,6 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     expect(fetched.filter((path) => path === '/proxy/views/stale.js')).toHaveLength(2);
 
                     load.mockRestore();
-                    const commands: unknown = ports[0];
                     if (!(commands instanceof workers.MessagePort)) throw new Error('Expected command transport');
                     const activation = Object.getOwnPropertyDescriptor(navigator, 'userActivation');
                     Object.defineProperty(navigator, 'userActivation', {
@@ -301,7 +301,7 @@ it('navigates within the Solution', async () => {
     }
 
     await withMounted(
-        <ApiErrorContext value={() => undefined}>
+        <ApiErrorContext value={vi.fn<() => void>()}>
             <JsxView
                 source=""
                 params={{}}
@@ -376,7 +376,7 @@ it('updates menu fragments and query keys independently and restores history ove
     }
 
     await withMounted(
-        <ApiErrorContext value={() => undefined}>
+        <ApiErrorContext value={vi.fn<() => void>()}>
             <JsxView
                 source=""
                 params={{}}
@@ -563,10 +563,10 @@ it('returns binary file replies without opening a host preview', async () => {
                     const calls: readonly (readonly unknown[])[] = transfer.mock.calls;
                     const ports = calls[0]?.[2];
 
-                    if (!Array.isArray(ports) || !(ports[0] instanceof workers.MessagePort)) {
+                    const commands: unknown = Array.isArray(ports) ? ports[0] : null;
+                    if (!(commands instanceof workers.MessagePort)) {
                         throw new Error('Expected isolated preview transport');
                     }
-                    const commands = ports[0];
 
                     // Act
                     const pdfReply = Promise.withResolvers<unknown>();

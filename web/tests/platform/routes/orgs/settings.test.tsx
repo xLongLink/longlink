@@ -89,9 +89,7 @@ async function withOrganizationSettings(
 
 /** Chooses a member action through its row menu rather than invoking callbacks directly. */
 async function chooseMemberAction(output: HTMLElement, name: string, label: string) {
-    const row = Array.from(output.querySelectorAll('tbody tr')).find((candidate) =>
-        candidate.textContent?.includes(name)
-    );
+    const row = [...output.querySelectorAll('tbody tr')].find((candidate) => candidate.textContent?.includes(name));
     const menu = row?.querySelector<HTMLButtonElement>('button[aria-haspopup="menu"]');
 
     if (!menu) throw new Error(`Expected actions for ${name}`);
@@ -102,7 +100,7 @@ async function chooseMemberAction(output: HTMLElement, name: string, label: stri
 
     if (!popup) throw new Error(`Expected the open menu for ${name}`);
 
-    const action = Array.from(popup.querySelectorAll<HTMLElement>('[role="menuitem"]')).find((item) =>
+    const action = [...popup.querySelectorAll<HTMLElement>('[role="menuitem"]')].find((item) =>
         item.textContent?.includes(label)
     );
 
@@ -154,7 +152,7 @@ it('refreshes current membership and account permissions after self-demotion', a
             // Act
             await chooseMemberAction(output, user.name, 'Set as Read');
 
-            const confirm = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')).find(
+            const confirm = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
                 (button) => button.textContent === 'Confirm'
             );
 
@@ -207,7 +205,7 @@ it('keeps a replacement member confirmation open when an older action completes'
             // Act
             await chooseMemberAction(output, 'Mina', 'Set as Write');
 
-            const confirm = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')).find(
+            const confirm = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
                 (button) => button.textContent === 'Confirm'
             );
 
@@ -216,7 +214,7 @@ it('keeps a replacement member confirmation open when an older action completes'
             await act(async () => confirm.click());
             await vi.waitFor(() => expect(requests).toContain(`PATCH ${base}/members/${members[1].user.id}`));
 
-            const cancel = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')).find(
+            const cancel = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
                 (button) => button.textContent === 'Cancel'
             );
 
@@ -233,7 +231,7 @@ it('keeps a replacement member confirmation open when an older action completes'
             await vi.waitFor(() => expect(requests).toContain(`GET ${base}/members`));
             await vi.waitFor(() =>
                 expect(
-                    Array.from(output.querySelectorAll('tbody tr')).find((row) => row.textContent?.includes('Mina'))
+                    [...output.querySelectorAll('tbody tr')].find((row) => row.textContent?.includes('Mina'))
                         ?.textContent
                 ).toContain('write')
             );
@@ -259,7 +257,7 @@ it('opens organization settings sections from the toolbar menu on the first sele
 
         await act(async () => trigger.click());
 
-        const organization = Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
+        const organization = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
             (item) => item.textContent === 'Organization'
         );
 
@@ -271,7 +269,7 @@ it('opens organization settings sections from the toolbar menu on the first sele
 
         await act(async () => trigger.click());
 
-        const people = Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
+        const people = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
             (item) => item.textContent === 'People'
         );
 
@@ -299,7 +297,7 @@ it('falls back to General and loads the destination only after keyboard navigati
             members,
             async (output) => {
                 const events = userEvent.setup();
-                const disclosure = Array.from(output.querySelectorAll<HTMLButtonElement>('nav button')).find(
+                const disclosure = [...output.querySelectorAll<HTMLButtonElement>('nav button')].find(
                     (button) => button.textContent === 'Organization'
                 );
                 const selected = output.querySelector('a[href$="#general"][aria-current="location"]');
@@ -374,9 +372,9 @@ it.each(['admin', 'owner'] as const)('leaves revoked organization access after s
             // Act
             await chooseMemberAction(output, user.name, 'Remove member');
 
-            const confirm = Array.from(
-                document.querySelectorAll<HTMLButtonElement>('[role="alertdialog"] button')
-            ).find((button) => button.textContent === 'Remove member');
+            const confirm = [...document.querySelectorAll<HTMLButtonElement>('[role="alertdialog"] button')].find(
+                (button) => button.textContent === 'Remove member'
+            );
 
             if (!confirm) throw new Error('Expected the self-removal confirmation');
 
@@ -447,7 +445,7 @@ it('attempts revocation offline and serializes rapid revocations until refresh c
             async (output, client) => {
                 await act(async () => client.setQueryData(['api', `${base}/invitations`], invitations));
                 await vi.waitFor(() => expect(output.querySelectorAll('tbody button')).toHaveLength(2));
-                const buttons = Array.from(output.querySelectorAll<HTMLButtonElement>('tbody button'));
+                const buttons = [...output.querySelectorAll<HTMLButtonElement>('tbody button')];
 
                 // Activate different rows before React can disable either control.
                 // Act
@@ -541,9 +539,7 @@ it('retains a failed invitation draft, refreshes saved invitations, and retries 
             members,
             async (output) => {
                 const events = userEvent.setup();
-                const open = Array.from(output.querySelectorAll('button')).find(
-                    (button) => button.textContent === 'Invite'
-                );
+                const open = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Invite');
 
                 if (!open) throw new Error('Expected the invitation action');
 
@@ -635,9 +631,7 @@ it('does not dismiss a reopened invitation dialog when an earlier submission com
             async (output) => {
                 const events = userEvent.setup();
 
-                const open = Array.from(output.querySelectorAll('button')).find(
-                    (button) => button.textContent === 'Invite'
-                );
+                const open = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Invite');
 
                 if (!open) throw new Error('Expected the invitation action');
 

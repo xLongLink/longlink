@@ -27,14 +27,14 @@ window.esmsInitOptions = {
 /** Receives authenticated Solution modules without fetching executable code from external origins. */
 function startModules(event: MessageEvent<unknown>): void {
     if (event.source !== window.parent || event.ports.length !== 2) return;
-    const data = event.data;
+    const { data } = event;
 
     if (typeof data !== 'object' || data === null || !('session' in data) || data.session !== window.__VIEW_SESSION__) {
         return;
     }
 
     window.removeEventListener('message', startModules);
-    const port = event.ports[1];
+    const [, port] = event.ports;
     assetPort = port;
 
     // Keep module responses on their own channel, separate from application requests.

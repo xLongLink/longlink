@@ -196,11 +196,11 @@ describe('SolutionPage', () => {
             expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/settings');
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
-        const links = Array.from(
-            output.querySelectorAll<HTMLAnchorElement>(
+        const links = [
+            ...output.querySelectorAll<HTMLAnchorElement>(
                 '[aria-label="Section navigation"] a:not([aria-label="LongLink home"])'
             )
-        );
+        ];
         expect(links.map((link) => [link.getAttribute('href'), link.textContent])).toEqual([
             ['/settings', 'Preferences'],
             ['/orders', 'Purchase Orders']
@@ -349,10 +349,9 @@ describe('SolutionPage', () => {
                 new MessageEvent('message', { source: frame.contentWindow, origin: 'null', data: session })
             );
             const args: readonly unknown[] = transfer.mock.calls[0] ?? [];
-            const ports = args[2];
-            if (!Array.isArray(ports) || !(ports[1] instanceof MessagePort))
-                throw new Error('Missing asset capability');
-            const assets = ports[1];
+            const ports = args.at(2);
+            const assets: unknown = Array.isArray(ports) ? ports[1] : null;
+            if (!(assets instanceof MessagePort)) throw new Error('Missing asset capability');
             const closed = vi.fn<() => void>();
             assets.on('close', closed);
 
@@ -945,7 +944,7 @@ describe('SolutionPage', () => {
         const control =
             recovery === 'navigation'
                 ? output.querySelector<HTMLAnchorElement>('a[href="/settings"]')
-                : Array.from(output.querySelectorAll('button')).find((button) => button.textContent === 'Retry');
+                : [...output.querySelectorAll('button')].find((button) => button.textContent === 'Retry');
 
         if (!control) throw new Error('Missing recovery control');
 
@@ -988,7 +987,7 @@ describe('SolutionPage', () => {
         expect(output.querySelector('iframe')).toBeNull();
         const failedRuntimeRequests = runtimeResponse.mock.calls.length;
         const failedSourceRequests = sourceResponseForAttempt.mock.calls.length;
-        const retry = Array.from(output.querySelectorAll('button')).find((button) => button.textContent === 'Retry');
+        const retry = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Retry');
 
         if (!retry) throw new Error('Missing source retry');
 
@@ -1048,7 +1047,7 @@ describe('SolutionPage', () => {
                     : sourceResponse('export default function Home() { return null; }')
             );
             const html = document.documentElement;
-            const body = document.body;
+            const { body } = document;
             const originalHtml = html.style.cssText;
             const originalBody = body.style.cssText;
             const originalScrollTop = html.scrollTop;
@@ -1095,7 +1094,7 @@ describe('SolutionPage', () => {
                 const initialInert = sibling.inert;
 
                 // Happy DOM lacks native top-layer promotion; keep the real mounted frame and document.
-                Object.assign(frame, { showPopover: () => undefined, hidePopover: () => undefined });
+                Object.assign(frame, { showPopover: vi.fn<() => void>(), hidePopover: vi.fn<() => void>() });
                 await act(async () => port.postMessage({ type: 'modal', open: true }));
                 await vi.waitFor(() => expect(body.style.overflowY).toBe('hidden'));
                 expect(frame.getAttribute('popover')).toBe('manual');
@@ -1174,7 +1173,7 @@ describe('SolutionPage', () => {
                     : sourceResponse('export default function Home() { return null; }')
             );
             const html = document.documentElement;
-            const body = document.body;
+            const { body } = document;
             const originalHtml = html.getAttribute('style');
             const originalBody = body.getAttribute('style');
             const dialogContainer = document.createElement('section');
@@ -1193,7 +1192,7 @@ describe('SolutionPage', () => {
                 if (!frame) throw new Error('Missing isolated frame');
 
                 // Happy DOM does not implement top-layer promotion.
-                Object.assign(frame, { showPopover: () => undefined, hidePopover: () => undefined });
+                Object.assign(frame, { showPopover: vi.fn<() => void>(), hidePopover: vi.fn<() => void>() });
                 await act(async () => port.postMessage({ type: 'modal', open: true }));
                 await vi.waitFor(() => expect(body.style.overflowY).toBe('hidden'));
                 await act(async () =>
@@ -1271,7 +1270,7 @@ describe('SolutionPage', () => {
         );
         // Inspect the transfer-list overload using Node's actual port, not the DOM constructor.
         const args: readonly unknown[] = transfer.mock.calls[0] ?? [];
-        const ports = args[2];
+        const ports = args.at(2);
 
         if (!Array.isArray(ports) || !(ports[portIndex] instanceof MessagePort))
             throw new Error('Missing transferred capability port');
@@ -1343,9 +1342,9 @@ function stubFetch(
     vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
         // Normalize standard fetch inputs without depending on Ky's argument representation.
         const request = input instanceof Request ? input : new Request(input, init);
-        const url = request.url;
+        const { url } = request;
 
-        const pathname = new URL(url).pathname;
+        const { pathname } = new URL(url);
 
         if (pathname.endsWith('/views/runtime.js') || pathname.endsWith('/views/runtime.css'))
             return runtimeResponse(url, request);

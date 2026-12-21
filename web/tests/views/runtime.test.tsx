@@ -247,7 +247,7 @@ it('rejects an unfinished authored submission with View closed on pagehide befor
         expect(close).toHaveBeenCalled();
         await vi.waitFor(
             () => expect(settled).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ detail: 'View closed' })),
-            { timeout: 2_000 }
+            { timeout: 2000 }
         );
     } finally {
         runtime.close();
@@ -345,7 +345,7 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
     };
 
     try {
-        await vi.waitFor(() => expect(runtime.mount.querySelectorAll('img')).toHaveLength(3));
+        await vi.waitFor(() => expect(runtime.mount.querySelectorAll('img[src^="blob:"]')).toHaveLength(3));
         expect(images).toBe(1);
         expect(reads).toBe(1);
         const before = [...runtime.mount.querySelectorAll('img')].map((image) => image.getAttribute('src'));
@@ -512,7 +512,7 @@ it('ignores malformed runtime messages without consuming a pending request', asy
     let id: number | undefined;
     runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
         const command = commandSchema.parse(event.data);
-        if (command.type === 'request') id = command.id;
+        if (command.type === 'request') ({ id } = command);
     };
 
     try {
@@ -1164,9 +1164,7 @@ it('submits options-based Select and Combobox controls exported to authored JSX 
             expect(document.querySelector('[role="option"][data-slot="select-item"]')).not.toBeNull()
         );
 
-        const closed = Array.from(document.querySelectorAll('[role="option"]')).find(
-            (item) => item.textContent === 'Closed'
-        );
+        const closed = [...document.querySelectorAll('[role="option"]')].find((item) => item.textContent === 'Closed');
 
         if (!closed) throw new Error('Expected composed Select option');
         await user.click(closed);
@@ -1212,9 +1210,7 @@ it('edits and resets native form fields through the authored View boundary', asy
         const form = runtime.mount.querySelector('form');
         const input = runtime.mount.querySelector<HTMLInputElement>('#draft');
         const notes = runtime.mount.querySelector('textarea');
-        const approval = Array.from(runtime.mount.querySelectorAll('label')).find(
-            (label) => label.textContent === 'Approved'
-        );
+        const approval = [...runtime.mount.querySelectorAll('label')].find((label) => label.textContent === 'Approved');
         const reset = runtime.mount.querySelector('button[type="reset"]');
 
         if (!form || !input || !notes || !approval || !reset) throw new Error('Expected the authored form controls');
@@ -1272,7 +1268,7 @@ it('keeps navigation and attachment downloads on distinct scoped capabilities in
         );
         const orders = runtime.mount.querySelector<HTMLAnchorElement>('a[aria-label="Orders"]');
 
-        const report = Array.from(runtime.mount.querySelectorAll('a')).find(
+        const report = [...runtime.mount.querySelectorAll('a')].find(
             (anchor) => anchor.textContent === 'Download report'
         );
 
@@ -1287,7 +1283,7 @@ it('keeps navigation and attachment downloads on distinct scoped capabilities in
         await user.click(report);
         await vi.waitFor(() => expect(downloads).toHaveBeenCalledExactlyOnceWith('/api/report', 'reports_report.pdf'));
         expect(navigation).toHaveBeenCalledTimes(1);
-        const items = Array.from(runtime.mount.querySelectorAll('a')).find((anchor) => anchor.textContent === 'Items');
+        const items = [...runtime.mount.querySelectorAll('a')].find((anchor) => anchor.textContent === 'Items');
         if (!items) throw new Error('Expected the authored navigation link');
         await user.click(items);
         await vi.waitFor(() => expect(navigation).toHaveBeenLastCalledWith('/items'));
