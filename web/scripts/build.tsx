@@ -47,7 +47,7 @@ async function document(file: string, pathname = '', children?: React.ReactNode)
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <script data-platform={!sdk || undefined}>{appearanceBootstrap}</script>
                 {sdk && <meta name="robots" content="noindex, nofollow" />}
-                {!children && <title>LongLink</title>}
+                {children === undefined && <title>LongLink</title>}
                 <link rel="icon" href="/favicon.ico" />
                 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
                 {styles.map((style) => (
@@ -104,7 +104,7 @@ if (sdk) {
     }
     function spa(route: RouteObject): string[] {
         if (route.children) return route.children.flatMap(spa);
-        if (!route.path || route.handle === 'not-found') return [];
+        if (route.path === undefined || route.path === '' || route.handle === 'not-found') return [];
         const pattern = `/${route.path}`;
         if (pages.includes(pattern)) return [];
         return (pattern.endsWith('/*') ? [pattern.slice(0, -2), pattern] : [pattern]).map((url) =>

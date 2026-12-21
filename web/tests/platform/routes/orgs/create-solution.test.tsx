@@ -223,7 +223,7 @@ it('reports failed inspection and allows retrying the same image without losing 
                     inspect.click();
                 });
                 await vi.waitFor(() => expect(responses).toHaveLength(1));
-                const fail = responses[0];
+                const fail = responses.at(0);
 
                 if (!fail) throw new Error('Expected pending inspection');
 
@@ -242,7 +242,7 @@ it('reports failed inspection and allows retrying the same image without losing 
                 await vi.waitFor(() => expect(responses).toHaveLength(2));
                 expect(dialog.textContent).not.toContain('Could not inspect the image.');
                 expect(inspect.disabled).toBe(true);
-                const succeed = responses[1];
+                const succeed = responses.at(1);
 
                 if (!succeed) throw new Error('Expected inspection retry');
 

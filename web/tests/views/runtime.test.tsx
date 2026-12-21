@@ -670,7 +670,7 @@ it('loads tab data locally without hiding the View shell and reuses it on return
         const navigation = runtime.mount.querySelector('[role="tablist"]');
         if (!navigation) throw new Error('Expected order tab navigation');
         const tabs = runtime.mount.querySelectorAll<HTMLButtonElement>('[role="tab"]');
-        if (!tabs[0] || !tabs[1]) throw new Error('Expected order tabs');
+        if (tabs.length < 2) throw new Error('Expected order tabs');
         const user = userEvent.setup();
 
         // Act
@@ -737,7 +737,7 @@ it('restores independent tab groups and follows history without losing authored 
         );
         const groups = runtime.mount.querySelectorAll('[data-slot="tabs"]');
         const input = runtime.mount.querySelector('input');
-        const history = groups[0]?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[1];
+        const history = [...groups[0].querySelectorAll<HTMLButtonElement>('[role="tab"]')].at(1);
         if (!input || !history) throw new Error('Expected authored tabs and draft');
         expect(groups[0]?.textContent).toContain('Overview panel');
         expect(groups[1]?.textContent).toContain('History panel');
@@ -1087,7 +1087,7 @@ it('keeps a draft in a retained authored tab while selecting another panel', asy
         const tabs = runtime.mount.querySelectorAll<HTMLButtonElement>('[role="tab"]');
         const user = userEvent.setup();
 
-        if (!input || !tabs[0] || !tabs[1]) throw new Error('Expected order tabs');
+        if (!input || tabs.length < 2) throw new Error('Expected order tabs');
         await user.type(input, ' order');
 
         await user.click(tabs[1]);
@@ -1331,7 +1331,7 @@ it('provides authored confirmations without an element or wrapper and balances h
         // Act
         await user.click(opener);
         await vi.waitFor(() => expect(modal.mock.calls).toEqual([[true]]));
-        const submit = document.querySelectorAll<HTMLButtonElement>('[role="alertdialog"] button')[1];
+        const submit = [...document.querySelectorAll<HTMLButtonElement>('[role="alertdialog"] button')].at(1);
         if (!submit) throw new Error('Missing confirmation action');
         await user.click(submit);
 

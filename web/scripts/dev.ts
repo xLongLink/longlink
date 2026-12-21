@@ -21,8 +21,8 @@ if (sdk) {
 }
 
 const server = Bun.serve({
-    hostname: process.env.VITE_DEV_HOST || 'localhost',
-    port: Number(process.env.VITE_DEV_PORT || 5173),
+    hostname: (process.env.VITE_DEV_HOST ?? '') || 'localhost',
+    port: Number((process.env.VITE_DEV_PORT ?? '') || 5173),
     idleTimeout: 150,
     development: true,
     routes: {

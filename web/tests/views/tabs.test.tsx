@@ -16,7 +16,7 @@ it('restores controlled tabs from navigation without echoing local selections or
                     search,
                     keys: ['orders', 'returns'],
                     subscribe: () => () => {},
-                    select: (key, value) => setSearch(value ? `?${key}=${value}` : '')
+                    select: (key, value) => setSearch(value !== null && value !== '' ? `?${key}=${value}` : '')
                 }}
             >
                 <Tabs

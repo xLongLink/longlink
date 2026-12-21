@@ -102,7 +102,7 @@ export function AccountMenuItem({
             className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&>svg]:text-muted-foreground"
         >
             {children}
-            {external && <ExternalLink aria-hidden size={12} className="ms-auto" />}
+            {external === true && <ExternalLink aria-hidden size={12} className="ms-auto" />}
         </Menu.Item>
     );
 }

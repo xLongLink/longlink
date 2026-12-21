@@ -18,7 +18,7 @@ export async function declarations() {
     const libraries = new Set<string>();
     for (const file of program.getSourceFiles()) {
         const name = file.fileName.split('/node_modules/').at(-1);
-        if (!name || name === file.fileName) continue;
+        if (name === undefined || name === '' || name === file.fileName) continue;
         const pkg = name
             .split('/')
             .slice(0, name.startsWith('@') ? 2 : 1)

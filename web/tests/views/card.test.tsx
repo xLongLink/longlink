@@ -99,9 +99,9 @@ it('forwards modifier and middle gestures using the resolved destination and rej
                 </Card>
             </LinkNavigationContext>,
             async (output) => {
-                const [card, unsafeCard] = output.querySelectorAll<HTMLElement>('[data-slot="card"]');
-
-                if (!card || !unsafeCard) throw new Error('Expected safe and unsafe link cards');
+                const elements = output.querySelectorAll<HTMLElement>('[data-slot="card"]');
+                if (elements.length < 2) throw new Error('Expected safe and unsafe link cards');
+                const [card, unsafeCard] = elements;
                 const anchor = card.querySelector('a');
                 const unsafeAnchor = unsafeCard.querySelector('a');
 

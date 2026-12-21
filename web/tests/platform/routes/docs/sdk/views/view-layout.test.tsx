@@ -15,9 +15,9 @@ it('switches to the shared reference without losing published props or companion
             <p>Order details</p>
         </ViewLayout>,
         async (output) => {
-            const [exampleTab, propertiesTab] = output.querySelectorAll<HTMLButtonElement>('[role="tab"]');
-
-            if (!exampleTab || !propertiesTab) throw new Error('Expected example and properties tabs');
+            const elements = output.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+            if (elements.length < 2) throw new Error('Expected example and properties tabs');
+            const [exampleTab, propertiesTab] = elements;
             expect(output.querySelector('[role="tabpanel"]')?.textContent).toContain('Order details');
             expect(output.querySelector('table')).toBeNull();
             await act(async () => user.click(propertiesTab));

@@ -71,7 +71,7 @@ export default function Organization() {
                         <RouterLink
                             to={`/orgs/${organization.id}/solutions/${solution.id}`}
                             className="group flex flex-col items-center gap-2 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-card"
-                            title={solution.description || undefined}
+                            title={(solution.description ?? '') || undefined}
                         >
                             <span className="flex size-24 items-center justify-center rounded-xl border border-border bg-muted text-foreground transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
                                 <Boxes size="2.5rem" strokeWidth={1.5} aria-hidden="true" />

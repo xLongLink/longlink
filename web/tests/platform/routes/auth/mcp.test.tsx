@@ -169,13 +169,13 @@ it.each([
                         expect(requests.map((request) => `${request.method} ${new URL(request.url).pathname}`)).toEqual(
                             ['GET /api/v1/me', 'GET /api/v1/mcp/consent', 'POST /api/v1/mcp/consent']
                         );
-                        const consentRequest = requests[1];
+                        const consentRequest = requests.at(1);
 
                         if (!consentRequest) throw new Error('Expected the consent request');
 
                         expect(Object.fromEntries(new URL(consentRequest.url).searchParams)).toEqual(authorization);
 
-                        const decisionRequest = requests[2];
+                        const decisionRequest = requests.at(2);
 
                         if (!decisionRequest) throw new Error('Expected the decision request');
 
@@ -266,7 +266,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 expect(navigation).not.toHaveBeenCalled();
 
                 // An invalid response must not navigate or expose validation details inline.
-                const fail = responses[0];
+                const fail = responses.at(0);
 
                 if (!fail) throw new Error('Expected the pending decision');
 
@@ -292,7 +292,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 });
                 expect(output.querySelector('[role="alert"]')).toBeNull();
 
-                const succeed = responses[1];
+                const succeed = responses.at(1);
 
                 if (!succeed) throw new Error('Expected the retry decision');
 

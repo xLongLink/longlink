@@ -5,7 +5,7 @@ import { Box, Icon, Text, Stack, Heading } from '@xlonglink/core/ui';
 /** Renders the shared standalone account page frame. */
 export function AuthLayout({
     children,
-    description,
+    description = '',
     title = 'Welcome to LongLink'
 }: {
     children: ReactNode;

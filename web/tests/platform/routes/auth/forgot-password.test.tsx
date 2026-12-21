@@ -46,7 +46,7 @@ it.each([204, 503])('only confirms a reset email after a successful response, st
                 const observer = new MutationObserver(() => {
                     const text = output.querySelector('.native-auth-banner [role="status"]')?.textContent;
 
-                    if (text && announcements.at(-1) !== text) announcements.push(text);
+                    if (text !== undefined && text !== '' && announcements.at(-1) !== text) announcements.push(text);
                 });
 
                 observer.observe(output, { childList: true, subtree: true, characterData: true });

@@ -114,8 +114,9 @@ function MemberPermissions({
         networkMode: 'always',
         mutationFn: async () => {
             for (const { user } of members) {
-                if (!(user.id in roles)) continue;
-                const role = roles[user.id] || null;
+                const selected = roles[user.id];
+                if (selected === undefined) continue;
+                const role = selected === '' ? null : selected;
                 const path = `${base}/members/${user.id}/access`;
                 await api.put(path, { json: schemas.zAccessUpdate.parse({ role, revision_id: settings.revision_id }) });
                 client.setQueryData<z.output<typeof schemas.zMemberAccess>>(['api', path], (current) =>

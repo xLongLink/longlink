@@ -60,7 +60,7 @@ export default function SolutionSettings({ membership }: { membership: Organizat
             });
         }
         items.push({ label: 'Tags', icon: 'tags', onClick: () => setSelected({ kind: 'tags', solution }) });
-        if (solution.desired_revision_id && !isDeploying(solution)) {
+        if (Boolean(solution.desired_revision_id) && !isDeploying(solution)) {
             items.push({
                 label: 'Update',
                 icon: 'refresh-cw',
@@ -112,14 +112,14 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                                 <TableCell>
                                     <Stack gap={0} align="start">
                                         <Link href={`/orgs/${organization.id}/solutions/${row.id}`}>{row.name}</Link>
-                                        {row.description && (
+                                        {Boolean(row.description) && (
                                             <Text size="xs" tone="muted">
                                                 {row.description}
                                             </Text>
                                         )}
                                     </Stack>
                                 </TableCell>
-                                <TableCell align="end">{row.deployed_version || '—'}</TableCell>
+                                <TableCell align="end">{(row.deployed_version ?? '') || '—'}</TableCell>
                                 <TableCell align="end">
                                     {canMaintain ? (
                                         <SolutionVisibility solution={row} invalidate={invalidateSolutions} />

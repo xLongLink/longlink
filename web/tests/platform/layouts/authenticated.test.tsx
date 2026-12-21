@@ -88,9 +88,8 @@ it.each([401, 503])(
 
             if (recovery) return await recovery;
 
-            return failure
-                ? Response.json({ detail: 'Identity unavailable' }, { status: failure })
-                : Response.json(user);
+            if (failure === undefined) return Response.json(user);
+            return Response.json({ detail: 'Identity unavailable' }, { status: failure });
         });
 
         try {

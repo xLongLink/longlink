@@ -51,6 +51,10 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
 /** Presents company details without account or claiming workflows. */
 export default function Company() {
     const { company } = useLoaderData<typeof loader>();
+    const website = company.website ?? '';
+    const email = company.email ?? '';
+    const phone = company.phone ?? '';
+    const description = company.description ?? '';
     const metadata = (
         [
             {
@@ -64,13 +68,13 @@ export default function Company() {
             { label: 'Canton', value: company.canton, icon: 'map-pin' },
             { label: 'Address', value: company.address, icon: 'map-pin' }
         ] as const
-    ).filter((item) => item.value);
+    ).filter((item) => Boolean(item.value));
     const locations = company.locations ?? [];
 
     return (
         <Page
             title={`${company.name} | LongLink`}
-            description={company.description || `Company and contact details for ${company.name}.`}
+            description={description || `Company and contact details for ${company.name}.`}
         >
             <link rel="canonical" href={new URL(`/ch/${encodeURIComponent(company.slug)}`, siteUrl).href} />
             <Stack as="main" container="5xl" gap={6}>
@@ -79,7 +83,7 @@ export default function Company() {
                         <ArrowLeft size={16} aria-hidden />
                         Companies
                     </Link>
-                    {company.registry_url && (
+                    {typeof company.registry_url === 'string' && company.registry_url !== '' && (
                         <Link href={company.registry_url} target="_blank" rel="noopener noreferrer" variant="outline">
                             Registry
                             <ArrowUpRight size={14} aria-hidden />
@@ -92,32 +96,32 @@ export default function Company() {
                         <Heading level={1} size={2}>
                             {company.name}
                         </Heading>
-                        {(company.website || company.email || company.phone) && (
+                        {(website || email || phone) && (
                             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm break-all text-muted-foreground">
-                                {company.website && (
+                                {website && (
                                     <a
-                                        href={company.website}
+                                        href={website}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="hover:text-foreground hover:underline underline-offset-4"
                                     >
-                                        {new URL(company.website).hostname}
+                                        {new URL(website).hostname}
                                     </a>
                                 )}
-                                {company.email && (
+                                {email && (
                                     <a
-                                        href={`mailto:${encodeURIComponent(company.email)}`}
+                                        href={`mailto:${encodeURIComponent(email)}`}
                                         className="hover:text-foreground hover:underline underline-offset-4"
                                     >
-                                        {company.email}
+                                        {email}
                                     </a>
                                 )}
-                                {company.phone && (
+                                {phone && (
                                     <a
-                                        href={`tel:${encodeURIComponent(company.phone)}`}
+                                        href={`tel:${encodeURIComponent(phone)}`}
                                         className="hover:text-foreground hover:underline underline-offset-4"
                                     >
-                                        {company.phone}
+                                        {phone}
                                     </a>
                                 )}
                             </div>
@@ -136,9 +140,9 @@ export default function Company() {
                                     label: 'Description',
                                     content: (
                                         <Stack paddingBlock={3}>
-                                            {company.description && (
+                                            {description && (
                                                 <p className="leading-6 whitespace-pre-line [overflow-wrap:anywhere]">
-                                                    {company.description}
+                                                    {description}
                                                 </p>
                                             )}
                                         </Stack>
@@ -152,6 +156,10 @@ export default function Company() {
                                             <Table aria-label="Company sites" wrap>
                                                 <TableBody>
                                                     {locations.map((location) => {
+                                                        const address = location.address ?? '';
+                                                        const siteEmail = location.email ?? '';
+                                                        const sitePhone = location.phone ?? '';
+                                                        const source = location.source_url ?? '';
                                                         let siteLabel;
                                                         if (location.kind === 'operating') {
                                                             siteLabel = 'Operating site';
@@ -174,38 +182,38 @@ export default function Company() {
                                                                                     {siteLabel}
                                                                                 </Text>
                                                                             </h2>
-                                                                            {location.address && (
+                                                                            {address && (
                                                                                 <a
-                                                                                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.address)}`}
+                                                                                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
                                                                                     target="_blank"
                                                                                     rel="noopener noreferrer"
                                                                                     className="whitespace-pre-line hover:underline underline-offset-4"
                                                                                 >
-                                                                                    {location.address}
+                                                                                    {address}
                                                                                 </a>
                                                                             )}
-                                                                            {location.email && (
+                                                                            {siteEmail && (
                                                                                 <a
-                                                                                    href={`mailto:${encodeURIComponent(location.email)}`}
+                                                                                    href={`mailto:${encodeURIComponent(siteEmail)}`}
                                                                                     className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
                                                                                 >
-                                                                                    {location.email}
+                                                                                    {siteEmail}
                                                                                 </a>
                                                                             )}
-                                                                            {location.phone && (
+                                                                            {sitePhone && (
                                                                                 <a
-                                                                                    href={`tel:${encodeURIComponent(location.phone)}`}
+                                                                                    href={`tel:${encodeURIComponent(sitePhone)}`}
                                                                                     className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
                                                                                 >
-                                                                                    {location.phone}
+                                                                                    {sitePhone}
                                                                                 </a>
                                                                             )}
                                                                         </Stack>
                                                                     </div>
                                                                 </TableCell>
                                                                 <TableCell align="end">
-                                                                    {location.source_url && (
-                                                                        <Link href={location.source_url} isExternalLink>
+                                                                    {source && (
+                                                                        <Link href={source} isExternalLink>
                                                                             Source
                                                                         </Link>
                                                                     )}

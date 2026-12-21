@@ -54,7 +54,7 @@ function InvoiceTable({ base }: { base: string }) {
                     return (
                         <TableRow key={row.id}>
                             <TableCell>
-                                {row.hosted_invoice_url ? (
+                                {row.hosted_invoice_url !== null && row.hosted_invoice_url !== '' ? (
                                     <Link href={row.hosted_invoice_url} isExternalLink>
                                         {row.number ?? row.id}
                                     </Link>

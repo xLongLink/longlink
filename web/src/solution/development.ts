@@ -8,7 +8,7 @@ export function getDevelopmentUser(users: readonly DevelopmentUser[]): Developme
     const value = cookie?.slice(developmentCookie.length + 1);
     let userId: unknown;
 
-    if (value) {
+    if (value !== undefined && value !== '') {
         try {
             const profile: unknown = JSON.parse(decodeURIComponent(value));
 

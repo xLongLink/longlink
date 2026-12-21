@@ -112,7 +112,8 @@ export function JsxView({
             dispose();
 
             // Keep technical diagnostics local to development without exposing exception messages or payloads.
-            if (import.meta.env?.DEV) console.error('View startup failed:', stage, errorType);
+            const development = Boolean(import.meta.env?.DEV);
+            if (development) console.error('View startup failed:', stage, errorType);
             setBootstrapState({ status: 'failed', stage });
         }
 

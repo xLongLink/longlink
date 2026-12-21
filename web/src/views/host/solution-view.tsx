@@ -48,7 +48,8 @@ export function SolutionView({
 
     useEffect(() => {
         // Report only the failure stage and error type, never source or response data.
-        if (import.meta.env?.DEV && runtimeError) console.error('View startup failed: assets', runtimeError.name);
+        if (Boolean(import.meta.env?.DEV) && runtimeError)
+            console.error('View startup failed: assets', runtimeError.name);
     }, [runtimeError]);
 
     const {

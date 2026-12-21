@@ -83,7 +83,7 @@ export function SolutionPage({
             label: tab.label ?? viewLabel(views.find((view) => view.route === tab.route)?.path ?? tab.route),
             // SAFETY: The icon loader checks manifest names against Lucide's catalog and falls back for unknown names.
             icon:
-                tab.icon && isIconName(tab.icon) ? (
+                tab.icon !== undefined && isIconName(tab.icon) ? (
                     <Icon icon={tab.icon} size="sm" />
                 ) : (
                     <FileText aria-hidden="true" size={16} />
