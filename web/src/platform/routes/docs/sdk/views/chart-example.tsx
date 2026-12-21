@@ -17,11 +17,9 @@ const series: charts.ChartSeries<(typeof data)[number]>[] = [
     { key: 'responses', label: 'Responses' }
 ];
 
-export function ChartExample({ name }: { name: ChartName }) {
-    let plot;
-
+function renderPlot(name: ChartName) {
     if (name === 'Sankey') {
-        plot = (
+        return (
             <charts.Sankey
                 nodes={[{ name: 'Revenue' }, { name: 'Costs' }, { name: 'Profit' }]}
                 links={[
@@ -32,8 +30,9 @@ export function ChartExample({ name }: { name: ChartName }) {
                 aria-label="Revenue allocation"
             />
         );
-    } else if (name === 'PieChart') {
-        plot = (
+    }
+    if (name === 'PieChart') {
+        return (
             <charts.PieChart
                 data={data}
                 nameKey="month"
@@ -43,8 +42,9 @@ export function ChartExample({ name }: { name: ChartName }) {
                 aria-label="Monthly requests"
             />
         );
-    } else if (name === 'RadialBarChart') {
-        plot = (
+    }
+    if (name === 'RadialBarChart') {
+        return (
             <charts.RadialBarChart
                 data={data}
                 nameKey="month"
@@ -55,8 +55,12 @@ export function ChartExample({ name }: { name: ChartName }) {
                 aria-label="Requests against a target of 300"
             />
         );
-    } else if (name === 'RadarChart') {
-        plot = (
+    }
+    return renderSeries(name);
+}
+function renderSeries(name: Exclude<ChartName, 'PieChart' | 'RadialBarChart' | 'Sankey'>) {
+    if (name === 'RadarChart') {
+        return (
             <charts.RadarChart
                 data={data}
                 categoryKey="month"
@@ -67,20 +71,23 @@ export function ChartExample({ name }: { name: ChartName }) {
                 aria-label="Monthly requests and responses"
             />
         );
-    } else {
-        const Chart = charts[name];
-        plot = (
-            <Chart
-                data={data}
-                xKey="month"
-                axes
-                series={series}
-                legend={false}
-                tooltip
-                aria-label="Monthly requests and responses"
-            />
-        );
     }
+    const Chart = charts[name];
+    return (
+        <Chart
+            data={data}
+            xKey="month"
+            axes
+            series={series}
+            legend={false}
+            tooltip
+            aria-label="Monthly requests and responses"
+        />
+    );
+}
+
+export function ChartExample({ name }: { name: ChartName }) {
+    const plot = renderPlot(name);
 
     const chart = (
         <Box width="100%" maxWidth="100%" height={280}>

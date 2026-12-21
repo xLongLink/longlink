@@ -3,8 +3,8 @@
 import { z } from 'zod';
 import { ApiError } from '@/lib/api';
 import { it, expect, vi } from 'vitest';
+import { QueryObserver, CancelledError } from '@tanstack/react-query';
 import { apiQueryOptions, createQueryRuntime } from '@/lib/react-query';
-import { QueryObserver, isCancelledError } from '@tanstack/react-query';
 
 it('automatically cancels and removes prior-account API queries when a new identity is published', async () => {
     // Arrange
@@ -34,28 +34,28 @@ it('automatically cancels and removes prior-account API queries when a new ident
             })
     );
     const unsubscribePublic = publicObservers.map((observer) => observer.subscribe(vi.fn<() => void>()));
-    let pendingSignal: AbortSignal | undefined;
+    const observed: { pendingSignal?: AbortSignal } = {};
 
     const { promise: response, resolve: release } = Promise.withResolvers<string[]>();
 
-    let pending: Promise<[PromiseSettledResult<string[]>]> | undefined;
+    let pending: Promise<[PromiseSettledResult<string[]>]> | null = null;
 
     try {
         runtime.client.setQueryData(identityKey, { id: 'account-a' });
         runtime.client.setQueryData(privateKey, ['private-a']);
         runtime.client.setQueryData(runtimeKey, 'runtime');
         pending = Promise.allSettled([
-            runtime.client.fetchQuery({
+            runtime.client.query({
                 queryKey: pendingKey,
                 retry: false,
                 queryFn: async ({ signal }) => {
-                    pendingSignal = signal;
+                    observed.pendingSignal = signal;
 
                     return response;
                 }
             })
         ]);
-        expect(pendingSignal?.aborted).toBe(false);
+        expect(observed.pendingSignal?.aborted).toBe(false);
         expect(runtime.client.getQueryState(pendingKey)?.fetchStatus).toBe('fetching');
 
         // Act
@@ -63,12 +63,12 @@ it('automatically cancels and removes prior-account API queries when a new ident
 
         // Assert
         await vi.waitFor(() => {
-            expect(pendingSignal?.aborted).toBe(true);
+            expect(observed.pendingSignal?.aborted).toBe(true);
             expect(runtime.client.getQueryState(privateKey)).toBeUndefined();
             expect(runtime.client.getQueryState(pendingKey)).toBeUndefined();
         });
         const [result] = await pending;
-        expect(result.status === 'rejected' && isCancelledError(result.reason)).toBe(true);
+        expect(result.status === 'rejected' && result.reason instanceof CancelledError).toBe(true);
         expect(runtime.client.getQueryData(identityKey)).toEqual({ id: 'account-b' });
         expect(runtime.client.getQueryData(runtimeKey)).toBe('runtime');
         expect(publicSignals.every((signal) => !signal.aborted)).toBe(true);
@@ -80,8 +80,8 @@ it('automatically cancels and removes prior-account API queries when a new ident
             )
         );
     } finally {
-        unsubscribePublic.forEach((unsubscribe) => unsubscribe());
-        publicObservers.forEach((observer) => observer.destroy());
+        for (const unsubscribe of unsubscribePublic) unsubscribe();
+        for (const observer of publicObservers) observer.destroy();
         releasePublic(['public-data']);
         runtime.client.clear();
         release(['late-private-a']);
@@ -102,13 +102,13 @@ it('revalidates resource 401s without losing a valid session, but clears private
     const identityOptions = apiQueryOptions('/api/v1/me', z.object({ id: z.string() }).nullable());
     const privateKey = ['api', '/api/v1/organizations'];
     const publicKey = apiQueryOptions('/api/v1/public/solutions', z.string().array()).queryKey;
-    let publicSignal: AbortSignal | undefined;
+    const observed: { publicSignal?: AbortSignal } = {};
     const { promise: publicResponse, resolve: releasePublic } = Promise.withResolvers<string[]>();
     const publicObserver = new QueryObserver(runtime.client, {
         queryKey: publicKey,
         retry: false,
         queryFn: async ({ signal }) => {
-            publicSignal = signal;
+            observed.publicSignal = signal;
 
             return publicResponse;
         }
@@ -125,19 +125,20 @@ it('revalidates resource 401s without losing a valid session, but clears private
         .mockResolvedValueOnce(Response.json({ detail: 'Session expired' }, { status: 401 }));
 
     const observer = new QueryObserver(runtime.client, identityOptions);
-    let unsubscribe: (() => void) | undefined;
+    let unsubscribe: (() => void) | null = null;
 
     try {
         unsubscribe = observer.subscribe(vi.fn<() => void>());
         await vi.waitFor(() => expect(observer.getCurrentResult().data).toBeNull());
-        expect(publicSignal?.aborted).toBe(false);
+        expect(observed.publicSignal?.aborted).toBe(false);
         expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
         await observer.refetch();
         await vi.waitFor(() => expect(observer.getCurrentResult().isSuccess).toBe(true));
         runtime.client.setQueryData(privateKey, ['private-a']);
 
         // Act
-        const resource = runtime.client.fetchQuery(apiQueryOptions('/api/v1/protected', z.object({ id: z.string() })));
+        const protectedOptions = apiQueryOptions('/api/v1/protected', z.object({ id: z.string() }));
+        const resource = runtime.client.query(protectedOptions);
 
         // Assert
         await expect(resource).rejects.toBeInstanceOf(ApiError);
@@ -169,7 +170,7 @@ it('revalidates resource 401s without losing a valid session, but clears private
         });
         expect(transport).toHaveBeenCalledTimes(5);
         expect(messages).toEqual(['Resource credentials expired']);
-        expect(publicSignal?.aborted).toBe(false);
+        expect(observed.publicSignal?.aborted).toBe(false);
         expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
         releasePublic(['public-data']);
         await vi.waitFor(() => expect(publicObserver.getCurrentResult().data).toEqual(['public-data']));
@@ -211,19 +212,19 @@ it('reports a polling incident once until success resets it, even beyond generic
 
     try {
         // Act / Assert
-        await expect(runtime.client.fetchQuery(options)).rejects.toBe(firstFailure);
+        await expect(runtime.client.query(options)).rejects.toBe(firstFailure);
         expect(messages).toEqual(['Deployment unavailable']);
 
         clock.mockReturnValue(16_000);
-        await expect(runtime.client.fetchQuery(options)).rejects.toBe(repeatedFailure);
+        await expect(runtime.client.query(options)).rejects.toBe(repeatedFailure);
         expect(messages).toEqual(['Deployment unavailable']);
 
         clock.mockReturnValue(22_000);
-        await expect(runtime.client.fetchQuery(options)).resolves.toBe('ready');
+        await expect(runtime.client.query(options)).resolves.toBe('ready');
         expect(messages).toEqual(['Deployment unavailable']);
 
         clock.mockReturnValue(28_000);
-        await expect(runtime.client.fetchQuery(options)).rejects.toBe(recurringFailure);
+        await expect(runtime.client.query(options)).rejects.toBe(recurringFailure);
         expect(messages).toEqual(['Deployment unavailable', 'Deployment unavailable']);
     } finally {
         runtime.client.clear();

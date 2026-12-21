@@ -95,7 +95,7 @@ it('allows account credential entry only after the email proof exchange succeeds
                 }
                 expect(requests).toHaveLength(1);
             },
-            '/auth/verify-email#token=registration-proof'
+            { path: '/auth/verify-email#token=registration-proof' }
         );
     } finally {
         resolveVerification(Response.json({ email: 'new@example.com' }));
@@ -113,7 +113,7 @@ it.each([200, 400])('retains pending proof when canceled verification later retu
     const path = '/auth/verify-email?keep=1#section';
     const url = new URL(path, originalUrl).href;
     sessionStorage.setItem(storageKey, 'pending-proof');
-    let verificationRequest: Request | undefined;
+    const observed: { verificationRequest?: Request } = {};
 
     const { promise: verificationResponse, resolve: resolveVerification } = Promise.withResolvers<Response>();
 
@@ -124,7 +124,7 @@ it.each([200, 400])('retains pending proof when canceled verification later retu
             return Response.json({ detail: 'Not authenticated' }, { status: 401 });
         }
 
-        verificationRequest = request;
+        observed.verificationRequest = request;
 
         return verificationResponse;
     });
@@ -140,8 +140,8 @@ it.each([200, 400])('retains pending proof when canceled verification later retu
                 </AccountProvider>
             </ApiErrorContext>,
             async (output) => {
-                await vi.waitFor(() => expect(verificationRequest).toBeDefined());
-                const request = verificationRequest;
+                await vi.waitFor(() => expect(observed.verificationRequest).toBeDefined());
+                const request = observed.verificationRequest;
                 if (!request) throw new Error('Expected a verification request');
                 expect(request.method).toBe('POST');
                 expect(new URL(request.url).pathname).toBe('/api/v1/auth/verify');
@@ -150,11 +150,11 @@ it.each([200, 400])('retains pending proof when canceled verification later retu
                 expect(sessionStorage.getItem(storageKey)).toBe('pending-proof');
                 expect(output.querySelector('input[name="password"]')).toBeNull();
             },
-            path
+            { path }
         );
 
         // Neither late acceptance nor rejection can discard the canceled attempt's retry credential.
-        expect(verificationRequest?.signal.aborted).toBe(true);
+        expect(observed.verificationRequest?.signal.aborted).toBe(true);
         await act(async () =>
             resolveVerification(
                 status === 200
@@ -232,7 +232,7 @@ it.each(['transport failure', 'invalid response'])('retains email proof for retr
                 expect(sessionStorage.getItem(storageKey)).toBeNull();
                 expect(errors).toHaveLength(1);
             },
-            '/auth/verify-email'
+            { path: '/auth/verify-email' }
         );
     } finally {
         transport.mockRestore();
@@ -361,7 +361,7 @@ it.each([400, 409])('admits replacement proof after completion status %s', async
                 ]);
                 expect(identityRequests).toBeGreaterThan(initialIdentityRequests);
             },
-            '/auth/verify-email'
+            { path: '/auth/verify-email' }
         );
     } finally {
         transport.mockRestore();
@@ -425,7 +425,7 @@ it('withholds account credentials and offers a new link when email proof is reje
                 expect(await requests[0]?.clone().json()).toEqual({ token: 'rejected-registration-proof' });
                 expect(errors).toEqual([]);
             },
-            '/auth/verify-email#token=rejected-registration-proof'
+            { path: '/auth/verify-email#token=rejected-registration-proof' }
         );
     } finally {
         transport.mockRestore();
@@ -494,7 +494,7 @@ it('discards exchanged proof and recovers setup on remount before completing reg
                 expect(credentials).toEqual([]);
                 expect(admissionRequests).toEqual(['/api/v1/auth/verify']);
             },
-            '/auth/verify-email#token=registration-proof'
+            { path: '/auth/verify-email#token=registration-proof' }
         );
 
         // Recover without the fragment or a stored bearer, using only server-owned setup.
@@ -534,7 +534,7 @@ it('discards exchanged proof and recovers setup on remount before completing reg
                 expect(output.textContent).not.toContain('Unable to load');
                 expect(admissionRequests).toEqual(['/api/v1/auth/verify', '/api/v1/auth/register/setup']);
             },
-            '/auth/verify-email'
+            { path: '/auth/verify-email' }
         );
     } finally {
         transport.mockRestore();

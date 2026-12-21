@@ -88,11 +88,11 @@ it('rejects unsafe or oversized URL queries without changing valid nested semant
     expect(parseFilterQuery('{"type":"group","id":"root","combinator":"xor","rules":[]}')).toBeNull();
     expect(parseFilterQuery(JSON.stringify({ ...query, rules: [rule, rule] }))).toBeNull();
     expect(parseFilterQuery('['.repeat(20_000))).toBeNull();
-    for (const value of [new Date(), new Map(), NaN, Infinity, noop, 'x'.repeat(8192)]) {
+    for (const value of [new Date(), new Map(), Number.NaN, Infinity, noop, 'x'.repeat(8192)]) {
         expect(serializeFilterQuery({ ...query, rules: [{ ...rule, value }] })).toBeNull();
     }
     let nested = query;
-    for (let depth = 0; depth < 10; depth++)
+    for (let depth = 0; depth < 10; depth += 1)
         nested = { id: `group${depth}`, type: 'group', combinator: 'and', rules: [nested] };
     expect(parseFilterQuery(JSON.stringify(nested))).toBeNull();
 });

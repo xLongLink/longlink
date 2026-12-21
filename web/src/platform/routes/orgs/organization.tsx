@@ -22,49 +22,53 @@ export default function Organization() {
         setCreation((current) => current ?? Symbol('create-solution'));
     }
 
-    let content;
-    if (!activeTag) {
-        content = (
-            <Empty
-                title={onboarding ? <h1>No tabs configured</h1> : 'No tabs configured'}
-                description={
-                    canMaintain
-                        ? 'Add tabs in organization settings under General.'
-                        : 'Ask an organization maintainer to add a tab.'
-                }
-            >
-                {canMaintain && !onboarding && <Button onClick={openCreate}>New Solution</Button>}
-            </Empty>
-        );
-    } else if (onboarding) {
-        content = (
-            <Empty
-                icon="boxes"
-                title={<h1>Your Solutions</h1>}
-                description={
-                    canMaintain
-                        ? 'Create your first solution to get started.'
-                        : 'No solutions have been created in this organization yet.'
-                }
-            >
-                <Link variant="outline" href="/docs/" isExternalLink>
-                    Read the docs
-                </Link>
-                {canMaintain && (
-                    <Button onClick={openCreate}>
-                        <Plus size="1rem" aria-hidden="true" />
-                        Create solution
-                    </Button>
-                )}
-            </Empty>
-        );
-    } else {
+    function renderContent() {
+        if (!activeTag) {
+            return (
+                <Empty
+                    title={onboarding ? <h1>No tabs configured</h1> : 'No tabs configured'}
+                    description={
+                        canMaintain
+                            ? 'Add tabs in organization settings under General.'
+                            : 'Ask an organization maintainer to add a tab.'
+                    }
+                >
+                    {canMaintain && !onboarding && <Button onClick={openCreate}>New Solution</Button>}
+                </Empty>
+            );
+        }
+        if (onboarding) {
+            return (
+                <Empty
+                    icon="boxes"
+                    title={<h1>Your Solutions</h1>}
+                    description={
+                        canMaintain
+                            ? 'Create your first solution to get started.'
+                            : 'No solutions have been created in this organization yet.'
+                    }
+                >
+                    <Link variant="outline" href="/docs/" isExternalLink>
+                        Read the docs
+                    </Link>
+                    {canMaintain && (
+                        <Button onClick={openCreate}>
+                            <Plus size="1rem" aria-hidden="true" />
+                            Create solution
+                        </Button>
+                    )}
+                </Empty>
+            );
+        }
+        return renderSolutions(activeTag);
+    }
+    function renderSolutions(tag: NonNullable<typeof activeTag>) {
         const visibleSolutions =
-            activeTag.kind === 'all'
+            tag.kind === 'all'
                 ? solutions
-                : solutions.filter((solution) => solution.tag_ids?.includes(activeTag.id) === true);
+                : solutions.filter((solution) => solution.tag_ids?.includes(tag.id) === true);
 
-        content = (
+        return (
             <ul aria-label="Solutions" className="flex flex-wrap items-start gap-x-10.5 gap-y-7">
                 {visibleSolutions.map((solution) => (
                     <li key={solution.id} className="w-24">
@@ -102,6 +106,8 @@ export default function Organization() {
             </ul>
         );
     }
+
+    const content = renderContent();
 
     return (
         <>

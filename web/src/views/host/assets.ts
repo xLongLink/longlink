@@ -11,16 +11,22 @@ async function sha256Hex(bytes: BufferSource): Promise<string> {
     return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-async function loadAsset(base: string, path: string, version: string, signal: AbortSignal) {
+interface AssetSource {
+    base: string;
+    runtime: ViewRuntime;
+    signal: AbortSignal;
+}
+
+async function loadAsset({ base, runtime, signal }: AssetSource, path: string) {
     const url = new URL(requestUrl(base, `views/${path}`), window.location.origin);
-    url.searchParams.set('v', version);
+    url.searchParams.set('v', runtime.version);
     return await host.load(url.href, { signal });
 }
 
 export async function loadKernel(base: string, runtime: ViewRuntime, signal: AbortSignal) {
     const [script, styles] = await Promise.all(
         ['runtime.js', 'runtime.css'].map(async (path) => {
-            const response = await loadAsset(base, path, runtime.version, signal);
+            const response = await loadAsset({ base, runtime, signal }, path);
             return await response.text();
         })
     );
@@ -45,33 +51,34 @@ function cacheModule(cache: Map<string, string>, path: string, source: string) {
 }
 
 /** Only verified source is shared across sandboxes. Pending loads belong to one frame. */
-export function createModuleLoader(
-    base: string,
-    runtime: ViewRuntime,
-    cache: Map<string, string>,
-    signal: AbortSignal
-) {
+export function createModuleLoader(source: AssetSource, cache: Map<string, string>) {
+    const { runtime, signal } = source;
     const pending = new Map<string, Promise<string>>();
 
     async function fetchModule(path: string, expected: string) {
-        const response = await loadAsset(base, path, runtime.version, signal);
+        const response = await loadAsset(source, path);
         const bytes = await response.arrayBuffer();
         const version = await sha256Hex(bytes);
         if (version !== expected) throw new Error('Solution module integrity mismatch');
         signal.throwIfAborted();
-        const source = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-        cacheModule(cache, path, source);
-        return source;
+        const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+        cacheModule(cache, path, text);
+        return text;
     }
 
-    return async function loadModule(path: string) {
-        if (!Object.hasOwn(runtime.modules, path)) throw new Error('Module is not part of the Solution runtime');
+    function cachedModule(path: string) {
         const cached = cache.get(path);
         if (cached !== undefined) {
             cache.delete(path);
             cache.set(path, cached);
-            return cached;
         }
+        return cached;
+    }
+
+    return async function loadModule(path: string) {
+        if (!Object.hasOwn(runtime.modules, path)) throw new Error('Module is not part of the Solution runtime');
+        const cached = cachedModule(path);
+        if (cached !== undefined) return cached;
 
         const active = pending.get(path);
         if (active) return await active;

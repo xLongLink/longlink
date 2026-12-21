@@ -8,9 +8,9 @@ await vi.mock('node:fs/promises', async (original) => {
     return { ...originalFs, rename: vi.fn(originalFs.rename) };
 });
 
-let directory: string;
-let source: string;
-let destination: string;
+let directory = '';
+let source = '';
+let destination = '';
 
 it.each(['success', 'staging', 'promotion'])('publishes matching SDK assets and declarations: %s', async (outcome) => {
     // Arrange
@@ -116,10 +116,11 @@ it.each(['staging', 'promotion', 'rollback'])('preserves the previous build afte
             // Assert
             if (stage === 'rollback') {
                 await expect(result).rejects.toThrow('Asset publication and rollback failed');
-                const [backup] = await fs.readdir(path.dirname(destination));
-                expect(
-                    await fs.readFile(path.join(path.dirname(destination), backup, 'previous', 'index.html'), 'utf8')
-                ).toBe('Working build');
+                const parent = path.dirname(destination);
+                const [backup] = await fs.readdir(parent);
+                expect(await fs.readFile(path.join(parent, backup, 'previous', 'index.html'), 'utf8')).toBe(
+                    'Working build'
+                );
             } else {
                 await expect(result).rejects.toBe(failure);
                 expect(await fs.readFile(path.join(destination, 'index.html'), 'utf8')).toBe('Working build');

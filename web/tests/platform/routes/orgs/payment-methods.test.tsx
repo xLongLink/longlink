@@ -2,13 +2,11 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
 import { noop } from 'es-toolkit';
-import { flushSync } from 'react-dom';
 import { it, expect, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
-import { withMounted } from '../../../render';
-import { createRoot } from 'react-dom/client';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
+import { mountRoot, withMounted } from '../../../render';
 import { AppearanceProvider } from '@/components/appearance';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import PaymentMethods from '@/platform/routes/orgs/payment-methods';
@@ -45,37 +43,34 @@ it('loads cards only with management access and hides them even when a refresh f
             });
         }
         if (request.method === 'GET' && path === `${base}/cards`) {
-            cardReads++;
+            cardReads += 1;
             return cardReads === 1 ? Response.json([card]) : refresh;
         }
         throw new Error(`Unexpected request: ${request.method} ${path}`);
     });
-    const output = document.createElement('section');
-    document.body.append(output);
-    const root = createRoot(output);
+    const root = mountRoot();
+    const { output } = root;
 
     /** Changes access without replacing the section's query cache or component lifetime. */
-    function render(canManage: boolean) {
-        flushSync(() => {
-            root.render(
-                <MemoryRouter>
-                    <AppearanceProvider preference={{ theme: 'dark' }}>
-                        <QueryClientProvider client={client}>
-                            <ApiErrorContext value={reportError}>
-                                <ApiBoundary>
-                                    <PaymentMethods base={base} canManage={canManage} />
-                                </ApiBoundary>
-                            </ApiErrorContext>
-                        </QueryClientProvider>
-                    </AppearanceProvider>
-                </MemoryRouter>
-            );
-        });
+    async function render(canManage: boolean) {
+        await root.render(
+            <MemoryRouter>
+                <AppearanceProvider preference={{ theme: 'dark' }}>
+                    <QueryClientProvider client={client}>
+                        <ApiErrorContext value={reportError}>
+                            <ApiBoundary>
+                                <PaymentMethods base={base} canManage={canManage} />
+                            </ApiBoundary>
+                        </ApiErrorContext>
+                    </QueryClientProvider>
+                </AppearanceProvider>
+            </MemoryRouter>
+        );
     }
 
     try {
         // Act
-        render(false);
+        await render(false);
 
         // Assert
         await vi.waitFor(() =>
@@ -86,7 +81,7 @@ it('loads cards only with management access and hides them even when a refresh f
         expect(output.querySelector('table')).toBeNull();
 
         // Act
-        render(true);
+        await render(true);
 
         // Assert
         await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('4242'));
@@ -97,7 +92,7 @@ it('loads cards only with management access and hides them even when a refresh f
         // Act
         const refreshing = client.invalidateQueries({ queryKey: ['api', `${base}/cards`], exact: true });
         await vi.waitFor(() => expect(cardReads).toBe(2));
-        render(false);
+        await render(false);
 
         // Assert
         expect(output.querySelector('table')).toBeNull();
@@ -120,8 +115,7 @@ it('loads cards only with management access and hides them even when a refresh f
         expect(reportError).not.toHaveBeenCalled();
     } finally {
         finishRefresh(Response.json([]));
-        root.unmount();
-        output.remove();
+        await root.unmount();
         client.clear();
         transport.mockRestore();
     }
@@ -208,8 +202,7 @@ it('attempts checkout offline, guards rapid activation, and permits retry after 
                 expect(requests).toHaveLength(2);
                 expect(reportError).toHaveBeenCalledOnce();
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         onlineManager.setOnline(wasOnline);

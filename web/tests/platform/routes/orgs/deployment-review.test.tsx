@@ -42,10 +42,8 @@ describe('DeploymentReview', () => {
         const { promise: refresh, resolve } = Promise.withResolvers<Response>();
         const finishRefresh = () => resolve(Response.json([{ id: solutionId }]));
         client.setQueryData(['api', path], []);
-        const observer = new QueryObserver(client, {
-            ...apiQueryOptions(path, z.array(z.unknown())),
-            refetchOnMount: false
-        });
+        const options = apiQueryOptions(path, z.array(z.unknown()));
+        const observer = new QueryObserver(client, { ...options, refetchOnMount: false });
         const unsubscribe = observer.subscribe(vi.fn<() => void>());
         const deploy = vi.fn(() => new Response(null, { status: 204 }));
         const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (resource, init) => {
@@ -90,8 +88,7 @@ describe('DeploymentReview', () => {
                     await vi.waitFor(() => expect(onClose).toHaveBeenCalledOnce());
                     expect(client.getQueryData(['api', path])).toEqual([{ id: solutionId }]);
                 },
-                '/',
-                client
+                { client }
             );
         } finally {
             finishRefresh();
@@ -156,7 +153,7 @@ describe('DeploymentReview', () => {
                     expect(onClose).toHaveBeenCalledTimes(1);
                 });
             },
-            onClose
+            { onClose }
         );
     });
 
@@ -297,8 +294,7 @@ describe('DeploymentReview', () => {
                 ]);
                 expect(inspect).toHaveBeenCalledOnce();
             },
-            onClose,
-            deploy
+            { onClose, deploy }
         );
     });
 
@@ -345,8 +341,10 @@ describe('DeploymentReview', () => {
     async function withReview(
         inspect: () => Response,
         check: (submissions: { path: string; body: unknown }[]) => Promise<void>,
-        onClose: () => void = noop,
-        deploy: () => Response = () => new Response(null, { status: 204 })
+        {
+            onClose = noop,
+            deploy = () => new Response(null, { status: 204 })
+        }: { onClose?: () => void; deploy?: () => Response } = {}
     ) {
         const submissions: { path: string; body: unknown }[] = [];
         const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (resource, init) => {

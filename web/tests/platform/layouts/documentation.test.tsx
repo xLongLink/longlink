@@ -39,6 +39,6 @@ it.each([
             expect(output.querySelector('[aria-label="Solutions"] [aria-current]')?.textContent).toBe('Views');
             expect(output.querySelector('[aria-label="Platform"]')).not.toBeNull();
         },
-        from
+        { path: from }
     );
 });

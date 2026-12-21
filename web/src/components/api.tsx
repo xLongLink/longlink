@@ -7,40 +7,44 @@ import { ViewLoading } from '@/components/layouts/loading';
 import { ApiErrorContext, useApiError } from '@/lib/errors';
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 import { createNotifications, NotificationContext } from '@/lib/notifications';
-import { QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
-import { Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useId, useRef, useMemo, type ReactNode } from 'react';
+import { type QueryClient, QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
+
+function createRuntime(toasterId: string, platformSession: boolean) {
+    const notifications = createNotifications(toasterId);
+    const query = createQueryRuntime(notifications.notify, platformSession, notifications.dismiss);
+    return { ...query, notifications };
+}
 
 /** Connects cache and direct-request failures to the notification layer. */
 export function ApiProvider({ children, platformSession }: { children: ReactNode; platformSession: boolean }) {
     const toasterId = useId();
-    const mounted = useRef(false);
+    const active = useRef<QueryClient | null>(null);
 
     // Keep notifications and deduplication local to this document's API runtime.
-    const [runtime] = useState(() => {
-        const notifications = createNotifications(toasterId);
-        const query = createQueryRuntime(notifications.notify, platformSession, notifications.dismiss);
-
-        return { ...query, notifications };
-    });
+    const { client, notifications, reportError } = useMemo(
+        () => createRuntime(toasterId, platformSession),
+        [toasterId, platformSession]
+    );
 
     // Late direct requests must not publish after this provider unmounts.
     useEffect(() => {
-        mounted.current = true;
-        runtime.notifications.activate();
+        active.current = client;
+        notifications.activate();
 
         return () => {
-            mounted.current = false;
-            runtime.notifications.dispose();
+            active.current = null;
+            notifications.dispose();
             queueMicrotask(() => {
-                if (!mounted.current) runtime.client.clear();
+                if (active.current !== client) client.clear();
             });
         };
-    }, [runtime]);
+    }, [client, notifications]);
 
     return (
-        <ApiErrorContext value={runtime.reportError}>
-            <NotificationContext value={runtime.notifications.showMessage}>
-                <QueryClientProvider client={runtime.client}>{children}</QueryClientProvider>
+        <ApiErrorContext value={reportError}>
+            <NotificationContext value={notifications.showMessage}>
+                <QueryClientProvider client={client}>{children}</QueryClientProvider>
             </NotificationContext>
             <Toaster id={toasterId} closeButton />
         </ApiErrorContext>

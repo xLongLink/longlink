@@ -3,7 +3,7 @@ import { runInNewContext } from 'node:vm';
 import * as timers from 'node:timers/promises';
 import { it, expect, vi, beforeAll } from 'vitest';
 
-let bootstrap: string;
+let bootstrap = '';
 
 beforeAll(async () => {
     const built = await Bun.build({

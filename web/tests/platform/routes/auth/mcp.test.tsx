@@ -33,7 +33,7 @@ async function selectSolution(output: HTMLElement) {
 
 it('withholds approval actions until the server has validated the consent request', async () => {
     // Arrange
-    let resolveConsent: ((response: Response) => void) | undefined;
+    let resolveConsent: ((response: Response) => void) | null = null;
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         const { pathname } = new URL(request.url);
@@ -56,7 +56,7 @@ it('withholds approval actions until the server has validated the consent reques
             </AccountProvider>,
             async (output) => {
                 await act(async () => {
-                    await vi.waitFor(() => expect(resolveConsent).toBeDefined());
+                    await vi.waitFor(() => expect(resolveConsent).not.toBeNull());
                 });
                 expect(output.querySelector('[name="decision"]')).toBeNull();
 
@@ -84,7 +84,7 @@ it('withholds approval actions until the server has validated the consent reques
                     expect(output.querySelector('button[name="decision"][value="deny"]')?.textContent).toBe('Deny');
                 });
             },
-            '/mcp/authorize'
+            { path: '/mcp/authorize' }
         );
     } finally {
         transport.mockRestore();
@@ -187,7 +187,7 @@ it.each([
                             solution_ids: approve ? [solution.id] : []
                         });
                     },
-                    `/mcp/authorize?${new URLSearchParams(authorization)}`
+                    { path: `/mcp/authorize?${new URLSearchParams(authorization)}` }
                 );
             } finally {
                 navigation.mockRestore();
@@ -200,7 +200,7 @@ it.each([
 
 it('prevents duplicate decisions while pending and permits retry after a reported, invalid redirect response', async () => {
     // Arrange
-    const decisions: Array<{ request: Request; respond: (response: Response) => void }> = [];
+    const decisions: { request: Request; respond: (response: Response) => void }[] = [];
     const reportError = vi.fn<(error: unknown) => void>();
     const url = 'https://client.example/callback?error=access_denied';
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
@@ -299,7 +299,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 expect(decisions).toHaveLength(2);
                 expect(reportError).toHaveBeenCalledOnce();
             },
-            '/mcp/authorize'
+            { path: '/mcp/authorize' }
         );
     } finally {
         navigation.mockRestore();

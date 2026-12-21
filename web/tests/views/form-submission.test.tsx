@@ -223,7 +223,7 @@ it('shares callback submissions until asynchronous error handling finishes and a
         startedHandling();
         await handling;
     });
-    let submit: ((value: string) => Promise<void>) | undefined;
+    let submit: ((value: string) => Promise<void>) | null = null;
 
     function Example() {
         submit = useSubmit(action, onError);

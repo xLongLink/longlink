@@ -1,15 +1,13 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { z } from 'zod';
-import { flushSync } from 'react-dom';
-import { withMounted } from '../render';
 import { Toaster, toast } from 'sonner';
 import { it, vi, expect } from 'vitest';
 import { api, ApiError } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
 import { Dialog } from '@xlonglink/core/ui';
-import { createRoot } from 'react-dom/client';
 import { ApiProvider } from '@/components/api';
+import { mountRoot, withMounted } from '../render';
 import { apiQueryOptions } from '@/lib/react-query';
 import userEvent from '@testing-library/user-event';
 import { act, StrictMode, useEffect, useState } from 'react';
@@ -81,9 +79,7 @@ it('keeps pending feedback and its dismissal when document appearance and direct
 
 it('keeps initial direct-error feedback through the document StrictMode effect replay', async () => {
     const failure = new ApiError('Initial write rejected', 403);
-    const output = document.createElement('section');
-    document.body.append(output);
-    const root = createRoot(output);
+    const root = mountRoot();
 
     /** Reports a workflow failure discovered by an initial mounted effect. */
     function InitialFailure() {
@@ -97,22 +93,19 @@ it('keeps initial direct-error feedback through the document StrictMode effect r
     }
 
     try {
-        flushSync(() =>
-            root.render(
-                <StrictMode>
-                    <ApiProvider platformSession>
-                        <InitialFailure />
-                    </ApiProvider>
-                </StrictMode>
-            )
+        await root.render(
+            <StrictMode>
+                <ApiProvider platformSession>
+                    <InitialFailure />
+                </ApiProvider>
+            </StrictMode>
         );
         await vi.waitFor(() => {
             expect(document.querySelectorAll('[data-sonner-toast]')).toHaveLength(1);
             expect(document.querySelector('[data-sonner-toast]')?.textContent).toContain('Initial write rejected');
         });
     } finally {
-        root.unmount();
-        output.remove();
+        await root.unmount();
     }
 
     await vi.waitFor(() => expect(toast.getToasts()).toHaveLength(0));
@@ -120,41 +113,38 @@ it('keeps initial direct-error feedback through the document StrictMode effect r
 
 it('retains its query runtime through StrictMode replay and clears it after unmount', async () => {
     // Arrange
-    const output = document.createElement('section');
-    document.body.append(output);
-    const root = createRoot(output);
+    const root = mountRoot();
     const signals: AbortSignal[] = [];
     let effects = 0;
-    let client: ReturnType<typeof useQueryClient> | undefined;
+    const observed: { client?: ReturnType<typeof useQueryClient> } = {};
     const { promise: response, resolve: finish } = Promise.withResolvers<null>();
 
     function PendingQuery() {
         const queryClient = useQueryClient();
         useEffect(() => {
-            effects++;
-            client = queryClient;
+            effects += 1;
+            observed.client = queryClient;
             queryClient.setQueryData(['api', 'retained'], 'Cached document');
-            void queryClient.prefetchQuery({
+            const pending = queryClient.query({
                 queryKey: ['api', 'pending'],
                 queryFn: async (context) => {
                     signals.push(context.signal);
                     return response;
                 }
             });
+            void Promise.allSettled([pending]);
         }, [queryClient]);
         return null;
     }
 
     try {
         // Act
-        flushSync(() =>
-            root.render(
-                <StrictMode>
-                    <ApiProvider platformSession={false}>
-                        <PendingQuery />
-                    </ApiProvider>
-                </StrictMode>
-            )
+        await root.render(
+            <StrictMode>
+                <ApiProvider platformSession={false}>
+                    <PendingQuery />
+                </ApiProvider>
+            </StrictMode>
         );
         await Promise.resolve();
 
@@ -162,19 +152,18 @@ it('retains its query runtime through StrictMode replay and clears it after unmo
         expect(effects).toBe(2);
         expect(signals).toHaveLength(1);
         expect(signals[0].aborted).toBe(false);
-        expect(client?.getQueryData(['api', 'retained'])).toBe('Cached document');
+        expect(observed.client?.getQueryData(['api', 'retained'])).toBe('Cached document');
 
         // Act
-        flushSync(() => root.render(null));
+        await root.render(null);
         await Promise.resolve();
 
         // Assert
         expect(signals[0].aborted).toBe(true);
-        expect(client?.getQueryCache().getAll()).toEqual([]);
+        expect(observed.client?.getQueryCache().getAll()).toEqual([]);
     } finally {
-        root.unmount();
+        await root.unmount();
         finish(null);
-        output.remove();
     }
 });
 
@@ -296,9 +285,8 @@ it('reports one failed GET shared by observers, supports dismissal, and recovers
         .mockResolvedValueOnce(Response.json({ detail: 'Orders unavailable' }, { status: 503 }))
         .mockResolvedValueOnce(Response.json({ name: 'Recovered orders' }));
 
-    const output = document.createElement('section');
-    document.body.append(output);
-    const root = createRoot(output);
+    const root = mountRoot();
+    const { output } = root;
 
     /** Reads the same resource from independent observers. */
     function Orders() {
@@ -307,7 +295,12 @@ it('reports one failed GET shared by observers, supports dismissal, and recovers
         return (
             <>
                 <p>{orders.data?.name ?? (orders.error ? 'Read failed' : 'Loading')}</p>
-                <button type="button" onClick={() => void orders.refetch()}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        void orders.refetch();
+                    }}
+                >
                     Reload orders
                 </button>
             </>
@@ -316,13 +309,11 @@ it('reports one failed GET shared by observers, supports dismissal, and recovers
 
     try {
         // Act
-        flushSync(() =>
-            root.render(
-                <ApiProvider platformSession>
-                    <Orders />
-                    <Orders />
-                </ApiProvider>
-            )
+        await root.render(
+            <ApiProvider platformSession>
+                <Orders />
+                <Orders />
+            </ApiProvider>
         );
 
         // Assert
@@ -339,13 +330,13 @@ it('reports one failed GET shared by observers, supports dismissal, and recovers
         expect(document.querySelector('[aria-live="polite"]')?.textContent).toContain('Orders unavailable');
 
         // Act
-        document.querySelector<HTMLButtonElement>('[aria-label="Close toast"]')?.click();
+        await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="Close toast"]')?.click());
 
         // Assert
         await vi.waitFor(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
 
         // Act
-        output.querySelector<HTMLButtonElement>('button')?.click();
+        await act(async () => output.querySelector<HTMLButtonElement>('button')?.click());
 
         // Assert
         await vi.waitFor(() => {
@@ -357,8 +348,7 @@ it('reports one failed GET shared by observers, supports dismissal, and recovers
         expect(transport).toHaveBeenCalledTimes(2);
         expect(document.querySelector('[data-sonner-toast]')).toBeNull();
     } finally {
-        root.unmount();
-        output.remove();
+        await root.unmount();
         transport.mockRestore();
     }
 });
@@ -369,9 +359,8 @@ it('reports direct API failures without a legacy toast provider and clears prior
         .spyOn(globalThis, 'fetch')
         .mockResolvedValue(Response.json({ detail: 'Change rejected' }, { status: 403 }));
 
-    const output = document.createElement('section');
-    document.body.append(output);
-    const root = createRoot(output);
+    const root = mountRoot();
+    const { output } = root;
 
     /** Exercises the reporter used by imperative API workflows. */
     function ChangeOrder() {
@@ -403,14 +392,12 @@ it('reports direct API failures without a legacy toast provider and clears prior
 
     try {
         // Act
-        flushSync(() =>
-            root.render(
-                <ApiProvider platformSession>
-                    <ChangeOrder />
-                </ApiProvider>
-            )
+        await root.render(
+            <ApiProvider platformSession>
+                <ChangeOrder />
+            </ApiProvider>
         );
-        output.querySelector<HTMLButtonElement>('button')?.click();
+        await act(async () => output.querySelector<HTMLButtonElement>('button')?.click());
 
         // Assert
         await vi.waitFor(() =>
@@ -419,13 +406,12 @@ it('reports direct API failures without a legacy toast provider and clears prior
         expect(transport).toHaveBeenCalledTimes(1);
 
         // Act
-        output.querySelectorAll('button')[1]?.click();
+        await act(async () => output.querySelectorAll('button')[1]?.click());
 
         // Assert
         await vi.waitFor(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
     } finally {
-        root.unmount();
-        output.remove();
+        await root.unmount();
         transport.mockRestore();
     }
 });
@@ -440,11 +426,10 @@ it('dismisses only its own notifications and prevents late direct failures from 
         .mockResolvedValueOnce(Response.json({ detail: 'Old account failure' }, { status: 403 }))
         .mockReturnValueOnce(response);
 
-    const output = document.createElement('section');
-    document.body.append(output);
-    const root = createRoot(output);
-    let request: Promise<void> | undefined;
-    let unrelatedId: string | number | undefined;
+    const root = mountRoot();
+    const { output } = root;
+    const observed: { request?: Promise<void> } = {};
+    let unrelatedId: string | number | null = null;
 
     /** Starts a direct request which can outlive its provider. */
     function DirectRequest() {
@@ -454,7 +439,7 @@ it('dismisses only its own notifications and prevents late direct failures from 
             <button
                 type="button"
                 onClick={() => {
-                    request = post('/api/v1/orders', reportError);
+                    observed.request = post('/api/v1/orders', reportError);
                 }}
             >
                 Change order
@@ -464,18 +449,16 @@ it('dismisses only its own notifications and prevents late direct failures from 
 
     try {
         // Act
-        flushSync(() =>
-            root.render(
-                <>
-                    <Toaster id="other-owner" />
-                    <ApiProvider platformSession>
-                        <DirectRequest />
-                    </ApiProvider>
-                </>
-            )
+        await root.render(
+            <>
+                <Toaster id="other-owner" />
+                <ApiProvider platformSession>
+                    <DirectRequest />
+                </ApiProvider>
+            </>
         );
         unrelatedId = toast('Unrelated notice', { toasterId: 'other-owner', duration: Infinity });
-        output.querySelector<HTMLButtonElement>('button')?.click();
+        await act(async () => output.querySelector<HTMLButtonElement>('button')?.click());
 
         // Assert
         await vi.waitFor(() => {
@@ -484,21 +467,19 @@ it('dismisses only its own notifications and prevents late direct failures from 
         });
 
         // Act
-        output.querySelector<HTMLButtonElement>('button')?.click();
+        await act(async () => output.querySelector<HTMLButtonElement>('button')?.click());
         await vi.waitFor(() => expect(transport).toHaveBeenCalledTimes(2));
-        flushSync(() => root.render(<Toaster id="other-owner" />));
-        flushSync(() =>
-            root.render(
-                <>
-                    <Toaster id="other-owner" />
-                    <ApiProvider platformSession>
-                        <p>Next account</p>
-                    </ApiProvider>
-                </>
-            )
+        await root.render(<Toaster id="other-owner" />);
+        await root.render(
+            <>
+                <Toaster id="other-owner" />
+                <ApiProvider platformSession>
+                    <p>Next account</p>
+                </ApiProvider>
+            </>
         );
         finishRequest(Response.json({ detail: 'Late old-account failure' }, { status: 403 }));
-        await request;
+        await observed.request;
 
         // Assert
         await vi.waitFor(() => {
@@ -509,12 +490,11 @@ it('dismisses only its own notifications and prevents late direct failures from 
             expect(toast.getToasts().map((notification) => notification.id)).toEqual([unrelatedId]);
         });
     } finally {
-        root.unmount();
+        await root.unmount();
 
-        if (unrelatedId !== undefined) toast.dismiss(unrelatedId);
+        if (unrelatedId !== null) toast.dismiss(unrelatedId);
         finishRequest(Response.json({}));
-        await request;
-        output.remove();
+        await observed.request;
         transport.mockRestore();
     }
 });

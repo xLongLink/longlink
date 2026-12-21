@@ -59,58 +59,7 @@ function MovingRow({ items, label, reverse = false }: { items: readonly string[]
 
 /** Connects industries and use cases around one extensible Platform foundation. */
 export function Foundation() {
-    const sectionRef = useRef<HTMLElement>(null);
-
-    // Add scroll movement only while the section is visible and motion is enabled.
-    useEffect(() => {
-        const section = sectionRef.current;
-
-        if (!section) return;
-
-        let visible = false;
-        let frame = 0;
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-        const update = () => {
-            frame = 0;
-
-            if (!visible) return;
-
-            const bounds = section.getBoundingClientRect();
-
-            const progress = Math.min(
-                1,
-                Math.max(0, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height))
-            );
-
-            const offset = reducedMotion.matches ? 0 : (0.5 - progress) * window.innerWidth * 0.35;
-            section.style.setProperty('--foundation-scroll', `${offset}px`);
-        };
-
-        const schedule = () => {
-            if (visible && !frame) frame = window.requestAnimationFrame(update);
-        };
-
-        const observer = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            section.dataset.paused = String(!visible);
-            schedule();
-        });
-
-        observer.observe(section);
-        window.addEventListener('scroll', schedule, { passive: true });
-        window.addEventListener('resize', schedule);
-        reducedMotion.addEventListener('change', schedule);
-
-        return () => {
-            observer.disconnect();
-            window.cancelAnimationFrame(frame);
-            window.removeEventListener('scroll', schedule);
-            window.removeEventListener('resize', schedule);
-            reducedMotion.removeEventListener('change', schedule);
-        };
-    }, []);
-
+    const sectionRef = useFoundationMotion();
     return (
         <section
             ref={sectionRef}
@@ -149,4 +98,74 @@ export function Foundation() {
             </Stack>
         </section>
     );
+}
+
+function useFoundationMotion() {
+    const sectionRef = useRef<HTMLElement>(null);
+
+    // Add scroll movement only while the section is visible and motion is enabled.
+    useEffect(() => {
+        const section = sectionRef.current;
+
+        if (!section) return;
+
+        let visible = false;
+        let frame = 0;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        const update = () => {
+            frame = 0;
+
+            if (!visible) return;
+
+            const bounds = section.getBoundingClientRect();
+
+            const progress = Math.min(
+                1,
+                Math.max(0, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height))
+            );
+
+            const offset = reducedMotion.matches ? 0 : (0.5 - progress) * window.innerWidth * 0.35;
+            section.style.setProperty('--foundation-scroll', `${offset}px`);
+        };
+
+        const schedule = () => {
+            if (visible && !frame) frame = window.requestAnimationFrame(update);
+        };
+
+        const observer = observeVisibility(section, (inView) => {
+            visible = inView;
+            schedule();
+        });
+
+        const unsubscribe = observeMotion(reducedMotion, schedule);
+        return () => {
+            observer.disconnect();
+            window.cancelAnimationFrame(frame);
+            unsubscribe();
+        };
+    }, []);
+
+    return sectionRef;
+}
+
+function observeVisibility(section: HTMLElement, onChange: (visible: boolean) => void) {
+    const observer = new IntersectionObserver(([entry]) => {
+        section.dataset.paused = String(!entry.isIntersecting);
+        onChange(entry.isIntersecting);
+    });
+    observer.observe(section);
+    return observer;
+}
+
+function observeMotion(reducedMotion: MediaQueryList, schedule: () => void) {
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    reducedMotion.addEventListener('change', schedule);
+
+    return () => {
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
+        reducedMotion.removeEventListener('change', schedule);
+    };
 }

@@ -1,16 +1,20 @@
+import Cookies from 'js-cookie';
 import type { DevelopmentUser } from '@/views/manifest';
 
 export const developmentCookie = 'longlink-development-user';
+const profiles = Cookies.withConverter({
+    read: decodeURIComponent,
+    write: (value: string) => encodeURIComponent(value)
+});
 
 /** Resolves the saved user ID to the current manifest identity, preferring write access by default. */
 export function getDevelopmentUser(users: readonly DevelopmentUser[]): DevelopmentUser | undefined {
-    const cookie = document.cookie.split('; ').find((value) => value.startsWith(`${developmentCookie}=`));
-    const value = cookie?.slice(developmentCookie.length + 1);
-    let userId: unknown;
+    const value = profiles.get(developmentCookie);
+    let userId: unknown = null;
 
     if (value !== undefined && value !== '') {
         try {
-            const profile: unknown = JSON.parse(decodeURIComponent(value));
+            const profile: unknown = JSON.parse(value);
 
             if (typeof profile === 'object' && profile !== null && 'user' in profile) {
                 const { user } = profile;
@@ -31,5 +35,5 @@ export function getDevelopmentUser(users: readonly DevelopmentUser[]): Developme
 
 /** Sends the manifest-defined identity only to the local Solution server. */
 export function setDevelopmentUser(profile: DevelopmentUser): void {
-    document.cookie = `${developmentCookie}=${encodeURIComponent(JSON.stringify(profile))}; Path=/; SameSite=Strict`;
+    profiles.set(developmentCookie, JSON.stringify(profile), { path: '/', sameSite: 'strict' });
 }

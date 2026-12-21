@@ -67,8 +67,8 @@ function ResetPasswordForm() {
         async (payload: ResetPasswordValues) => {
             try {
                 await api('/api/v1/auth/reset-password', { json: payload, method: 'POST' });
-            } catch (cause: unknown) {
-                if (!isBadTokenError(cause)) throw cause;
+            } catch (error: unknown) {
+                if (!isBadTokenError(error)) throw error;
                 form.setError('root.credential', { type: 'expired' });
             }
         },
@@ -76,7 +76,9 @@ function ResetPasswordForm() {
     );
 
     let description = 'Choose a new password for your LongLink account.';
-    let body: ReactNode;
+    let body: ReactNode = (
+        <PasswordConfirmation>Your password has been reset. You can now sign in.</PasswordConfirmation>
+    );
 
     // Invalid and expired credentials require a replacement email.
     if (form.formState.errors.root?.credential) {
@@ -86,9 +88,7 @@ function ResetPasswordForm() {
                 Request another reset link
             </Link>
         );
-    } else if (form.formState.isSubmitSuccessful) {
-        body = <PasswordConfirmation>Your password has been reset. You can now sign in.</PasswordConfirmation>;
-    } else {
+    } else if (!form.formState.isSubmitSuccessful) {
         body = (
             <FormProvider {...form}>
                 <Form

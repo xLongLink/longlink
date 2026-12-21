@@ -60,29 +60,35 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                     const { title } = sections[section];
                     const editable = canEdit(section);
                     const cardFields: Partial<Record<ResourceKey, CapacityField>> = sections[section].fields;
-                    let details;
-                    if (section === 'database' && usage.database_state !== 'available') {
-                        let databaseStatus = 'Database unavailable.';
-                        if (usage.database_state === 'sleeping') databaseStatus = 'Database sleeping.';
-                        if (usage.database_state === 'waking') databaseStatus = 'Database waking…';
+                    function renderDetails() {
+                        if (section === 'database' && usage.database_state !== 'available') {
+                            let databaseStatus = 'Database unavailable.';
+                            if (usage.database_state === 'sleeping') databaseStatus = 'Database sleeping.';
+                            if (usage.database_state === 'waking') databaseStatus = 'Database waking…';
 
-                        details = (
-                            <>
-                                <Text as="p" size="sm" role={usage.database_state === 'failed' ? 'alert' : 'status'}>
-                                    {databaseStatus}
-                                </Text>
-                                <Progress
-                                    label="Disk"
-                                    value={0}
-                                    max={usage.database_storage_bytes}
-                                    valueText={`- / ${capacityFormatter.format(usage.database_storage_bytes / 1024 ** 3)} GiB`}
-                                />
-                            </>
-                        );
-                    } else if (section === 'compute') {
-                        details = null;
-                    } else {
-                        details = (
+                            return (
+                                <>
+                                    <Text
+                                        as="p"
+                                        size="sm"
+                                        role={usage.database_state === 'failed' ? 'alert' : 'status'}
+                                    >
+                                        {databaseStatus}
+                                    </Text>
+                                    <Progress
+                                        label="Disk"
+                                        value={0}
+                                        max={usage.database_storage_bytes}
+                                        valueText={`- / ${capacityFormatter.format(usage.database_storage_bytes / 1024 ** 3)} GiB`}
+                                    />
+                                </>
+                            );
+                        }
+                        if (section === 'compute') {
+                            return null;
+                        }
+
+                        return (
                             <ApiBoundary
                                 fallback={
                                     <Text as="p" size="sm" tone="muted">
@@ -159,7 +165,7 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                                         />
                                     );
                                 })}
-                                {details}
+                                {renderDetails()}
                             </Stack>
                         </Card>
                     );

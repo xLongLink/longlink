@@ -73,6 +73,6 @@ it('opens an item from the shipped list, switches detail sections, and returns t
             expect(output.querySelector('h1')?.textContent).toBe('Items');
             expect(output.querySelector('a[href="/items/desk-lamp"]')?.textContent).toBe('Desk lamp');
         },
-        '/items'
+        { path: '/items' }
     );
 });

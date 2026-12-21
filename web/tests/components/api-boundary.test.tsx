@@ -115,7 +115,7 @@ it('resets the failed read when navigating to another page', async () => {
                 ).toEqual(['http://localhost/api/orders/failed', 'http://localhost/api/orders/healthy']);
                 expect(errors).toHaveLength(1);
             },
-            '/failed'
+            { path: '/failed' }
         );
     } finally {
         caughtError.mockRestore();

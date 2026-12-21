@@ -2,6 +2,7 @@ import * as host from '@/views/host';
 import { useParams } from 'react-router';
 import { Button } from '@xlonglink/core/ui';
 import { JsxView } from '@/views/host/jsx-view';
+import { reportStartupFailure } from './sandbox';
 import { loadKernel } from '@/views/host/assets';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useEffectEvent } from 'react';
@@ -9,23 +10,7 @@ import type { ViewRuntime } from '@/views/manifest';
 import { viewSourceOptions } from '@/views/host/queries';
 import { PageError, PageLoading } from '@/components/ui/utils';
 
-/** Loads one routed View using its Solution's verified runtime. */
-export function SolutionView({
-    path,
-    viewsUrl,
-    runtime,
-    requestBaseUrl,
-    params,
-    navigationBaseUrl
-}: {
-    path: string;
-    viewsUrl: string;
-    runtime: ViewRuntime;
-    requestBaseUrl: string;
-    params: Record<string, string>;
-    navigationBaseUrl: string;
-}) {
-    const { '*': routePath = '' } = useParams();
+function useViewKernel(requestBaseUrl: string, runtime: ViewRuntime, routePath: string) {
     const {
         data: kernel,
         error: runtimeError,
@@ -48,10 +33,37 @@ export function SolutionView({
 
     useEffect(() => {
         // Report only the failure stage and error type, never source or response data.
-        if (Boolean(import.meta.env?.DEV) && runtimeError)
-            console.error('View startup failed: assets', runtimeError.name);
+        if (runtimeError) reportStartupFailure('assets', runtimeError.name);
     }, [runtimeError]);
 
+    return { kernel, runtimeError, refetchRuntime };
+}
+
+function ViewFailure({ title, description, retry }: { title: string; description: string; retry: () => void }) {
+    return (
+        <PageError title={title} description={description}>
+            <Button type="button" variant="outline" onClick={retry}>
+                Retry
+            </Button>
+        </PageError>
+    );
+}
+
+interface SolutionViewProps {
+    path: string;
+    viewsUrl: string;
+    runtime: ViewRuntime;
+    requestBaseUrl: string;
+    params: Record<string, string>;
+    navigationBaseUrl: string;
+}
+
+/** Loads one routed View using its Solution's verified runtime. */
+export function SolutionView(props: SolutionViewProps) {
+    const { path, viewsUrl, runtime, requestBaseUrl, params, navigationBaseUrl } = props;
+    const { '*': routePath = '' } = useParams();
+
+    const { kernel, runtimeError, refetchRuntime } = useViewKernel(requestBaseUrl, runtime, routePath);
     const {
         data: source,
         error: sourceError,
@@ -60,27 +72,24 @@ export function SolutionView({
 
     if (source === undefined && sourceError)
         return (
-            <PageError description="The view could not be loaded." title="Unable to load this view">
-                <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                        void refetchSource();
-                        if (runtimeError) void refetchRuntime();
-                    }}
-                >
-                    Retry
-                </Button>
-            </PageError>
+            <ViewFailure
+                description="The view could not be loaded."
+                title="Unable to load this view"
+                retry={() => {
+                    void refetchSource();
+                    if (runtimeError) void refetchRuntime();
+                }}
+            />
         );
-
     if (source !== undefined && runtimeError)
         return (
-            <PageError title="Unable to load this View" description={host.STARTUP_FAILURES.assets}>
-                <Button type="button" variant="outline" onClick={() => void refetchRuntime()}>
-                    Retry
-                </Button>
-            </PageError>
+            <ViewFailure
+                title="Unable to load this View"
+                description={host.STARTUP_FAILURES.assets}
+                retry={() => {
+                    void refetchRuntime();
+                }}
+            />
         );
 
     if (source !== undefined && kernel)

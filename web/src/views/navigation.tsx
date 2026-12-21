@@ -47,16 +47,8 @@ interface UrlSnapshot {
     keys: readonly string[];
 }
 
-export function createUrlState(port: MessagePort) {
-    const store = createStore<UrlSnapshot>({ search: '', keys: [] });
+function urlSubscriptions(port: MessagePort) {
     const subscriptions = new Map<string, number>();
-
-    function update({ search, keys }: UrlSnapshot) {
-        const current = store.getSnapshot();
-        const sameKeys = keys.length === current.keys.length && keys.every((key, index) => key === current.keys[index]);
-        if (search === current.search && sameKeys) return;
-        store.update({ search, keys });
-    }
 
     function subscribe(key: string) {
         const count = subscriptions.get(key) ?? 0;
@@ -79,6 +71,20 @@ export function createUrlState(port: MessagePort) {
             subscriptions.delete(key);
             port.postMessage({ type: 'url-subscribe', keys: [...subscriptions.keys()] });
         };
+    }
+
+    return { subscriptions, subscribe };
+}
+
+export function createUrlState(port: MessagePort) {
+    const store = createStore<UrlSnapshot>({ search: '', keys: [] });
+    const { subscriptions, subscribe } = urlSubscriptions(port);
+
+    function update({ search, keys }: UrlSnapshot) {
+        const current = store.getSnapshot();
+        const sameKeys = keys.length === current.keys.length && keys.every((key, index) => key === current.keys[index]);
+        if (search === current.search && sameKeys) return;
+        store.update({ search, keys });
     }
 
     function select(key: string, value: string | null) {

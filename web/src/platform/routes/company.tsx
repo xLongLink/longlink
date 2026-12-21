@@ -29,23 +29,23 @@ export {
 /** Resolves company slugs and replaces UID aliases with their canonical URL. */
 export async function loader({ params, request }: LoaderFunctionArgs) {
     const slug = params.slug ?? '';
-    let payload: unknown;
+    const company = await loadCompany(slug, request.signal);
+    if (params.slug !== company.slug) throw replace(`/ch/${encodeURIComponent(company.slug)}`);
+
+    return { company };
+}
+
+async function loadCompany(slug: string, signal: AbortSignal) {
     try {
-        payload = await api
-            .get(`/api/v1/companies/${encodeURIComponent(slug)}`, { signal: request.signal })
-            .json<unknown>();
+        const payload = await api.get(`/api/v1/companies/${encodeURIComponent(slug)}`, { signal }).json<unknown>();
+        return zCompanyProfile.parse(payload);
     } catch (error) {
         if (error instanceof ApiError && error.status === 409 && slug.length <= 255) {
-            const uid = slug.toUpperCase().replace(/[-.]/gu, '');
+            const uid = slug.toUpperCase().replaceAll(/[-.]/gu, '');
             if (/^CHE[0-9]{9}$/u.test(uid)) throw replace(`/explore/companies/?q=${encodeURIComponent(uid)}`);
         }
         throw error;
     }
-    const company = zCompanyProfile.parse(payload);
-
-    if (params.slug !== company.slug) throw replace(`/ch/${encodeURIComponent(company.slug)}`);
-
-    return { company };
 }
 
 /** Presents company details without account or claiming workflows. */
@@ -160,13 +160,11 @@ export default function Company() {
                                                         const siteEmail = location.email ?? '';
                                                         const sitePhone = location.phone ?? '';
                                                         const source = location.source_url ?? '';
-                                                        let siteLabel;
+                                                        let siteLabel = 'Location';
                                                         if (location.kind === 'operating') {
                                                             siteLabel = 'Operating site';
                                                         } else if (location.kind === 'administrative') {
                                                             siteLabel = 'Administrative office';
-                                                        } else {
-                                                            siteLabel = 'Location';
                                                         }
 
                                                         return (

@@ -12,20 +12,17 @@ const ring = z
     });
 const polygon = z.array(ring).min(1);
 
-const geographySchema = z.object({
-    type: z.literal('FeatureCollection'),
-    features: z.array(
-        z.object({
-            type: z.literal('Feature'),
-            id: z.union([z.string(), z.number()]).optional(),
-            properties: z.record(z.string(), z.json()).nullable(),
-            geometry: z.discriminatedUnion('type', [
-                z.object({ type: z.literal('Polygon'), coordinates: polygon }),
-                z.object({ type: z.literal('MultiPolygon'), coordinates: z.array(polygon).min(1) })
-            ])
-        })
-    )
+const geometry = z.discriminatedUnion('type', [
+    z.object({ type: z.literal('Polygon'), coordinates: polygon }),
+    z.object({ type: z.literal('MultiPolygon'), coordinates: z.array(polygon).min(1) })
+]);
+const feature = z.object({
+    type: z.literal('Feature'),
+    id: z.union([z.string(), z.number()]).optional(),
+    properties: z.record(z.string(), z.json()).nullable(),
+    geometry
 });
+const geographySchema = z.object({ type: z.literal('FeatureCollection'), features: z.array(feature) });
 
 export const switzerland = geographySchema.parse(cantons);
 export const switzerlandAttribution = cantons.attribution;

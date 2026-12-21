@@ -34,10 +34,24 @@ it('ignores late successes and failures from canceled verification attempts', as
             'div',
             null,
             createElement('output', null, verification?.status === 'verified' ? verification.data : 'Pending'),
-            createElement('button', { type: 'button', onClick: () => void startVerification('proof') }, 'Retry'),
             createElement(
                 'button',
-                { type: 'button', onClick: () => void navigate('/verify#token=replacement') },
+                {
+                    type: 'button',
+                    onClick: () => {
+                        void startVerification('proof');
+                    }
+                },
+                'Retry'
+            ),
+            createElement(
+                'button',
+                {
+                    type: 'button',
+                    onClick: () => {
+                        void navigate('/verify#token=replacement');
+                    }
+                },
                 'Change token'
             )
         );
@@ -50,19 +64,9 @@ it('ignores late successes and failures from canceled verification attempts', as
         const root = createRoot(container);
 
         try {
-            await act(async () =>
-                root.render(
-                    createElement(
-                        StrictMode,
-                        null,
-                        createElement(
-                            MemoryRouter,
-                            null,
-                            createElement(ErrorBoundary, { fallback: 'Failure' }, createElement(Probe))
-                        )
-                    )
-                )
-            );
+            const probe = createElement(ErrorBoundary, { fallback: 'Failure' }, createElement(Probe));
+            const router = createElement(MemoryRouter, null, probe);
+            await act(async () => root.render(createElement(StrictMode, null, router)));
 
             // Assert
             expect(attempts[0]?.request.signal.aborted).toBe(true);
@@ -167,7 +171,7 @@ it('captures fragment proof and preserves history state before layout observers 
                 expect(verify.mock.calls[0]?.[0].token).toBe('url-proof');
                 expect(sessionStorage.getItem('verification.token')).toBeNull();
             },
-            '/verify?keep=1#token=url-proof'
+            { path: '/verify?keep=1#token=url-proof' }
         );
     } finally {
         window.history.replaceState(originalState, '', originalUrl);
@@ -242,7 +246,7 @@ it.each(['getItem', 'setItem'] as const)(
                     if (method === 'getItem') expect(verify).not.toHaveBeenCalled();
                     else expect(verify.mock.calls[0]?.[0].signal.aborted).toBe(true);
                 },
-                method === 'setItem' ? '/verify#token=proof' : '/verify'
+                { path: method === 'setItem' ? '/verify#token=proof' : '/verify' }
             );
         } finally {
             storage.mockRestore();

@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { scriptUrl } from '../urls';
 import { it, expect, vi } from 'vitest';
 import { useLocation } from 'react-router';
 import { ReportedError } from '@/lib/reported';
@@ -69,7 +70,7 @@ it('delegates ordinary solution navigation while preserving canceled, modified a
     );
 });
 
-it.each(['javascript:alert(1)', 'https://user:password@example.com/private', '../users'])(
+it.each([scriptUrl, 'https://user:password@example.com/private', '../users'])(
     'withholds unsafe destination %s without delegating it to the host',
     async (href) => {
         const navigate = vi.fn<(path: string) => void>();
@@ -182,7 +183,7 @@ it('leaves downloads, mail targets and new tabs to the browser inside the Platfo
             expect(pricing.rel.split(' ')).toEqual(expect.arrayContaining(['author', 'noopener', 'noreferrer']));
 
             for (const link of [email, report, pricing]) {
-                let preventedByApp: boolean | undefined;
+                let preventedByApp: boolean | null = null;
                 const preventNavigation = (event: MouseEvent) => {
                     preventedByApp = event.defaultPrevented;
                     event.preventDefault();
@@ -206,7 +207,7 @@ it('allows canceling scoped downloads while preserving refs and handlers', async
     const navigate = vi.fn<(path: string) => void>();
     const download = vi.fn();
     const ref = createRef<HTMLAnchorElement>();
-    let activated: HTMLElement | undefined;
+    let activated: HTMLElement | null = null;
 
     await withMounted(
         <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download }}>
@@ -433,7 +434,7 @@ it.each([
     'https://example.com/invoice.pdf',
     '//example.com/invoice.pdf',
     '../invoice.pdf',
-    'javascript:alert(1)',
+    scriptUrl,
     'mailto:info@longlink.dev',
     'tel:+41441234567'
 ])('blocks native fallback for unsupported scoped downloads: %s', async (href) => {

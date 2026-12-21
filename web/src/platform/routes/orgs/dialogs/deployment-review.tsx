@@ -33,7 +33,7 @@ function environmentEdits(envs: DeploymentDraft['envs']): Record<string, string 
 /** Abbreviates digest references for release comparison while preserving tag-only images. */
 function imageDigest(image: string) {
     // Keep the first twelve digest characters without changing authoritative image values.
-    return image.match(/@(?<digest>sha256:[a-f0-9]{12})[a-f0-9]*$/u)?.groups?.digest ?? image;
+    return /@(?<digest>sha256:[a-f0-9]{12})[a-f0-9]*$/u.exec(image)?.groups?.digest ?? image;
 }
 
 /** Owns fresh inspection, the deployment draft, and submission for one review attempt. */
@@ -128,7 +128,12 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                     </Button>
                 ) : (
                     !isPending && (
-                        <Button type="button" onClick={() => void refetch()}>
+                        <Button
+                            type="button"
+                            onClick={() => {
+                                void refetch();
+                            }}
+                        >
                             Retry
                         </Button>
                     )
@@ -165,13 +170,11 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                                     name={`envs.${environment.name}.value`}
                                     control={form.control}
                                     render={({ field, fieldState }) => {
-                                        let placeholder;
+                                        let placeholder = description || 'Enter value';
                                         if (isRemoved) {
                                             placeholder = 'Will be removed';
                                         } else if (configured) {
                                             placeholder = 'Configured: preserve existing value';
-                                        } else {
-                                            placeholder = description || 'Enter value';
                                         }
 
                                         return (

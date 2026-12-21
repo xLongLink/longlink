@@ -124,7 +124,7 @@ it.each([204, 400])('admits a replacement reset link after submission status %s'
                     { password: 'Replacement-password-456' }
                 ]);
             },
-            '/auth/reset-password'
+            { path: '/auth/reset-password' }
         );
     } finally {
         transport.mockRestore();
@@ -183,7 +183,7 @@ it('allows password editing only after the reset token exchange succeeds', async
                 expect(requests).toHaveLength(1);
                 expect(errors).toEqual([]);
             },
-            '/auth/reset-password#token=reset-proof'
+            { path: '/auth/reset-password#token=reset-proof' }
         );
     } finally {
         resolveVerification(new Response(null, { status: 204 }));

@@ -37,7 +37,7 @@ it.each(['overview', 'settings'])(
             const path = new URL(request.url).pathname;
 
             if (request.method === 'GET' && path === `${base}/solutions`) {
-                requests++;
+                requests += 1;
                 return requests === 1 ? Response.json([solution]) : refresh;
             }
             if (request.method === 'GET' && path === `${base}/image`) {
@@ -127,7 +127,7 @@ it.each([
         ) {
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }
-        requests++;
+        requests += 1;
         return Response.json([requests === 1 ? { ...solution, ...pending, deployed_version: null } : solution]);
     });
 
@@ -170,7 +170,7 @@ it('joins repeated log refreshes, retains logs after failure, and recovers befor
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }
 
-        requests++;
+        requests += 1;
         if (requests === 1) return Response.json(['Deployment started']);
         if (requests === 2) return refresh;
         return Response.json(['Deployment recovered']);
