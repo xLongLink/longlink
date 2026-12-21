@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
-import { AuthLayout } from './auth-layout';
 import { useApiError } from '@/lib/errors';
 import { Link } from '@/components/ui/link';
 import { useEffect, useState } from 'react';
@@ -8,6 +7,7 @@ import { useSubmit } from '@/lib/hooks/use-submit';
 import { GitHubIcon } from '@/components/svg/github';
 import { GoogleIcon } from '@/components/svg/google';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { AuthLayout, authButton } from './auth-layout';
 import { clearSessionQueries } from '@/lib/react-query';
 import { Navigate, useSearchParams } from 'react-router';
 import { emailSchema, passwordSchema } from './validation';
@@ -15,7 +15,7 @@ import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm, useWatch, FormProvider } from 'react-hook-form';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Form, Icon, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
+import { Field, Form, Icon, Item, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
 
 const loginSchema = z.object({ email: emailSchema, password: passwordSchema });
 
@@ -36,7 +36,9 @@ function PasswordField() {
                         Password
                     </Text>
                 </label>
-                <Link href="/auth/forgot-password">Forgot password?</Link>
+                <Link href="/auth/forgot-password" tone="muted">
+                    Forgot password?
+                </Link>
             </Stack>
             <Stack direction="horizontal" gap={1} align="start">
                 <Field id="login-password" name="password" required>
@@ -130,7 +132,7 @@ function PasswordLogin({ form, save }: Pick<LoginState, 'form' | 'save'>) {
                         <Input autoComplete="username" type="email" />
                     </Field>
                     <PasswordField />
-                    <Button type="submit">
+                    <Button {...authButton} type="submit">
                         <Icon icon="log-in" size="sm" />
                         Sign In
                     </Button>
@@ -144,19 +146,27 @@ function ProviderLogin({ providers, destination }: Pick<LoginState, 'providers' 
     if (providers.length === 0) return null;
     return (
         <Stack gap={2}>
-            <Text align="center" size="sm" tone="muted">
-                or
-            </Text>
+            <Stack direction="horizontal" align="center" gap={3}>
+                <Item size="fill">
+                    <Separator aria-hidden />
+                </Item>
+                <Text size="sm" tone="muted">
+                    or
+                </Text>
+                <Item size="fill">
+                    <Separator aria-hidden />
+                </Item>
+            </Stack>
             {providers.map((provider) => (
                 <Button
                     key={provider.availability}
-                    variant="secondary"
+                    {...authButton}
                     type="button"
                     onClick={() =>
                         window.location.assign(`${provider.path}?${new URLSearchParams({ return_to: destination })}`)
                     }
                 >
-                    <provider.icon aria-hidden="true" className="size-4 shrink-0" />
+                    <provider.icon aria-hidden />
                     {provider.label}
                 </Button>
             ))}

@@ -1,7 +1,7 @@
 import { api } from '@/lib/api';
 import { useState } from 'react';
-import { AuthLayout } from './auth-layout';
 import { useSubmit } from '@/lib/hooks/use-submit';
+import { AuthLayout, authButton } from './auth-layout';
 import { Navigate, useSearchParams } from 'react-router';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -143,7 +143,7 @@ function ConsentForm({ consent, state }: ConsentProps) {
             }}
             aria-busy={decision.isPending}
         >
-            <fieldset disabled={decision.isPending} className="contents">
+            <fieldset disabled={decision.isPending} className="contents wrap-anywhere">
                 <Stack gap={4}>
                     <ConnectionDetails consent={consent} />
                     <OrganizationChoice consent={consent} state={state} />
@@ -155,7 +155,7 @@ function ConsentForm({ consent, state }: ConsentProps) {
                     ) : null}
                     <Stack gap={2}>
                         <Button
-                            variant="primary"
+                            {...authButton}
                             type="submit"
                             name="decision"
                             value="allow"
@@ -163,7 +163,7 @@ function ConsentForm({ consent, state }: ConsentProps) {
                         >
                             Allow access
                         </Button>
-                        <Button variant="secondary" type="submit" name="decision" value="deny">
+                        <Button {...authButton} type="submit" name="decision" value="deny">
                             Deny
                         </Button>
                     </Stack>

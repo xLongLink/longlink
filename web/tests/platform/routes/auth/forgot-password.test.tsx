@@ -105,9 +105,7 @@ async function checkConfirmation({ output, email }: Form, status: number, announ
                 'If an account exists for that email, password reset instructions are on the way.'
             ])
         );
-        expect(
-            output.querySelectorAll('.native-auth-banner [role="status"], .native-auth-banner [aria-live]')
-        ).toHaveLength(1);
+        expect(output.querySelectorAll('[role="status"], [aria-live]')).toHaveLength(1);
     } else {
         expect(announcements).toEqual([]);
         expect(output.querySelector('input[name="email"]')).toBe(email);

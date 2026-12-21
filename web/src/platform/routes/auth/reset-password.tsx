@@ -7,8 +7,8 @@ import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, FormProvider } from 'react-hook-form';
 import { useVerification } from '@/lib/hooks/use-verification';
-import { AuthLayout, PasswordConfirmation } from './auth-layout';
-import { Field, Form, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
+import { AuthLayout, authButton, PasswordConfirmation } from './auth-layout';
+import { Field, Form, Text, Input, Stack, Button } from '@xlonglink/core/ui';
 
 const PASSWORD_RESET_TOKEN_KEY = 'longlink.password-reset.token';
 
@@ -29,29 +29,32 @@ export default function ResetPassword() {
             : api('/api/v1/auth/reset-password/setup', { signal }));
     });
 
-    if (verification?.status === 'verified') return <ResetPasswordForm />;
+    let body: ReactNode = (
+        <Button {...authButton} disabled aria-busy="true">
+            Reset password
+        </Button>
+    );
+    if (verification?.status === 'verified') body = <ResetPasswordForm />;
+    else if (verification?.status === 'error') body = <ExpiredResetLink />;
 
     return (
-        <AuthLayout
-            title="Set a new password"
-            description={
-                verification?.status === 'error'
-                    ? 'This password reset link is invalid or expired. Request a new link to continue.'
-                    : 'Choose a new password for your LongLink account.'
-            }
-        >
-            <title>Set a New Password | LongLink</title>
-            <Separator />
-            {verification?.status === 'error' ? (
-                <Link href="/auth/forgot-password" variant="primary">
-                    Request another reset link
-                </Link>
-            ) : (
-                <Button disabled aria-busy="true">
-                    Reset password
-                </Button>
-            )}
+        <AuthLayout title={null}>
+            <title>Reset Password | LongLink</title>
+            {body}
         </AuthLayout>
+    );
+}
+
+function ExpiredResetLink() {
+    return (
+        <Stack gap={4}>
+            <Text as="p" size="sm" tone="muted" align="center">
+                This password reset link is invalid or expired. Request a new link to continue.
+            </Text>
+            <Link href="/auth/forgot-password" {...authButton}>
+                Request another reset link
+            </Link>
+        </Stack>
     );
 }
 
@@ -72,50 +75,35 @@ function usePasswordReset() {
         },
         (cause) => form.setError('root', { message: cause.message })
     );
+
     return { form, save };
 }
 
 function ResetPasswordForm() {
     const { form, save } = usePasswordReset();
-    let description = 'Choose a new password for your LongLink account.';
-    let body: ReactNode = (
-        <PasswordConfirmation>Your password has been reset. You can now sign in.</PasswordConfirmation>
-    );
-
-    // Invalid and expired credentials require a replacement email.
-    if (form.formState.errors.root?.credential) {
-        description = 'This password reset link is invalid or expired. Request a new link to continue.';
-        body = (
-            <Link href="/auth/forgot-password" variant="primary">
-                Request another reset link
-            </Link>
-        );
-    } else if (!form.formState.isSubmitSuccessful) {
-        body = (
-            <FormProvider {...form}>
-                <Form
-                    noValidate
-                    onSubmit={(event) => {
-                        void form.handleSubmit(save)(event);
-                    }}
-                    aria-busy={form.formState.isSubmitting}
-                >
-                    <Stack gap={4}>
-                        <Field name="password" required label="New password">
-                            <Input autoComplete="new-password" aria-required="true" type="password" />
-                        </Field>
-                        <Button type="submit">Reset password</Button>
-                    </Stack>
-                </Form>
-            </FormProvider>
-        );
+    if (form.formState.errors.root?.credential) return <ExpiredResetLink />;
+    if (form.formState.isSubmitSuccessful) {
+        return <PasswordConfirmation>Your password has been reset. You can now sign in.</PasswordConfirmation>;
     }
 
     return (
-        <AuthLayout title="Set a new password" description={description}>
-            <title>Set a New Password | LongLink</title>
-            <Separator />
-            {body}
-        </AuthLayout>
+        <FormProvider {...form}>
+            <Form
+                noValidate
+                onSubmit={(event) => {
+                    void form.handleSubmit(save)(event);
+                }}
+                aria-busy={form.formState.isSubmitting}
+            >
+                <Stack gap={4}>
+                    <Field name="password" required label="New password">
+                        <Input autoComplete="new-password" aria-required="true" type="password" />
+                    </Field>
+                    <Button {...authButton} type="submit">
+                        Reset password
+                    </Button>
+                </Stack>
+            </Form>
+        </FormProvider>
     );
 }

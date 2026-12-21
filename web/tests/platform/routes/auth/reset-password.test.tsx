@@ -86,9 +86,7 @@ async function expectOutcome(
 async function checkAnnouncement(output: HTMLElement, status: number, announcements: string[]) {
     if (status === 204) {
         await vi.waitFor(() => expect(announcements).toEqual(['Your password has been reset. You can now sign in.']));
-        expect(
-            output.querySelectorAll('.native-auth-banner [role="status"], .native-auth-banner [aria-live]')
-        ).toHaveLength(1);
+        expect(output.querySelectorAll('[role="status"], [aria-live]')).toHaveLength(1);
     } else {
         expect(announcements).toEqual([]);
     }
