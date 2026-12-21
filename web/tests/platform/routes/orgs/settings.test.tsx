@@ -4,11 +4,11 @@ import { act } from 'react';
 import type { z } from 'zod';
 import { it, expect, vi } from 'vitest';
 import { useApi } from '@/lib/hooks/use-api';
-import { Route, Routes } from 'react-router';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import userEvent from '@testing-library/user-event';
 import Settings from '@/platform/routes/orgs/settings';
+import { Route, Routes, useLocation } from 'react-router';
 import Organization from '@/platform/layouts/organization';
 import { withMounted, referencedElement } from '../../../render';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
@@ -41,6 +41,11 @@ function AccountRole() {
     return <output aria-label="Account organization role">{organizations[0]?.role}</output>;
 }
 
+function CurrentRoute() {
+    const { pathname, search, hash } = useLocation();
+    return <output aria-label="Current route">{pathname + search + hash}</output>;
+}
+
 /** Mounts the real membership boundary so refreshed permissions reach the settings controls. */
 async function withOrganizationSettings(
     access: UserOrganizationMembership,
@@ -67,6 +72,7 @@ async function withOrganizationSettings(
             }}
         >
             <TestAccountProvider>
+                <CurrentRoute />
                 <ApiBoundary>
                     <AccountRole />
                 </ApiBoundary>
@@ -265,7 +271,9 @@ it('opens organization settings sections from the toolbar menu on the first sele
 
         await act(async () => organization.click());
         expect(output.querySelector('h2')?.textContent).toBe('General');
-        expect(output.querySelector('nav a[aria-current="location"]')?.getAttribute('href')).toContain('#general');
+        expect(
+            output.querySelector('nav[aria-label="Settings sections"] a[aria-current="page"]')?.getAttribute('href')
+        ).toBe('#general');
 
         await act(async () => trigger.click());
 
@@ -277,7 +285,9 @@ it('opens organization settings sections from the toolbar menu on the first sele
 
         await act(async () => people.click());
         expect(output.querySelector('h2')?.textContent).toBe('Members');
-        expect(output.querySelector('nav a[aria-current="location"]')?.getAttribute('href')).toContain('#members');
+        expect(
+            output.querySelector('nav[aria-label="Settings sections"] a[aria-current="page"]')?.getAttribute('href')
+        ).toBe('#members');
     });
 });
 
@@ -300,7 +310,7 @@ it('falls back to General and loads the destination only after keyboard navigati
                 const disclosure = [...output.querySelectorAll<HTMLButtonElement>('nav button')].find(
                     (button) => button.textContent === 'Organization'
                 );
-                const selected = output.querySelector('a[href$="#general"][aria-current="location"]');
+                const selected = output.querySelector('a[href$="#general"][aria-current="page"]');
 
                 if (!disclosure || !selected) throw new Error('Expected the selected General section');
                 expect(output.querySelector('h2')?.textContent).toBe('General');
@@ -321,9 +331,7 @@ it('falls back to General and loads the destination only after keyboard navigati
                 const registries = output.querySelector<HTMLAnchorElement>('nav a[href$="#private-registries"]');
 
                 if (!registries) throw new Error('Expected the private registries link');
-                expect(registries.getAttribute('href')).toBe(
-                    `/orgs/${membership.organization.id}/settings?source=directory#private-registries`
-                );
+                expect(registries.getAttribute('href')).toBe('#private-registries');
                 expect(requests).toEqual([]);
                 await act(async () => {
                     registries.focus();
@@ -331,7 +339,12 @@ it('falls back to General and loads the destination only after keyboard navigati
                 });
                 await vi.waitFor(() => expect(output.querySelector('h2')?.textContent).toBe('Private registries'));
                 expect(requests).toEqual([`${base}/registries`]);
-                expect([...output.querySelectorAll('nav a[aria-current="location"]')]).toEqual([registries]);
+                expect(output.querySelector('output[aria-label="Current route"]')?.textContent).toBe(
+                    `/orgs/${membership.organization.id}/settings?source=directory#private-registries`
+                );
+                expect([
+                    ...output.querySelectorAll('nav[aria-label="Settings sections"] a[aria-current="page"]')
+                ]).toEqual([registries]);
             },
             'unknown',
             '?source=directory'

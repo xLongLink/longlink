@@ -84,7 +84,6 @@
     "src/platform/components/form-illustration.tsx": { "id-length": { "count": 2 } },
     "src/platform/components/how-it-works.tsx": { "id-length": { "count": 1 } },
     "src/platform/components/illustrated-form.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/platform/components/membership-confirmation.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/components/pyramid.tsx": { "id-length": { "count": 5 }, "max-lines-per-function": { "count": 2 } },
     "src/platform/components/sketch-cards.tsx": { "id-length": { "count": 1 } },
     "src/platform/components/sketches.tsx": { "id-length": { "count": 5 } },
@@ -238,10 +237,7 @@
         "max-lines-per-function": { "count": 1 },
         "symbol-description": { "count": 1 }
     },
-    "src/platform/routes/orgs/settings.tsx": {
-        "max-lines-per-function": { "count": 2 },
-        "max-statements": { "count": 1 }
-    },
+    "src/platform/routes/orgs/settings.tsx": { "max-lines-per-function": { "count": 2 } },
     "src/platform/routes/orgs/solution-settings.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/orgs/solution-visibility.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/orgs/solution.tsx": {
@@ -267,11 +263,7 @@
         "max-lines-per-function": { "count": 2 },
         "unicorn/prefer-ternary": { "count": 1 }
     },
-    "src/platform/routes/user/settings.tsx": {
-        "@typescript-eslint/init-declarations": { "count": 2 },
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 1 }
-    },
+    "src/platform/routes/user/settings.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/solution/development.ts": {
         "@typescript-eslint/init-declarations": { "count": 1 },
         "unicorn/no-document-cookie": { "count": 1 }
