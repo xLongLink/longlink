@@ -2,9 +2,12 @@
 set -euo pipefail
 
 archive=$(realpath "$1")
+sdk=$(realpath "$(dirname "$0")/..")
 workspace=$(mktemp -d)
+image=
 cleanup() {
     if [[ -n ${server:-} ]]; then kill -- "-$server" 2>/dev/null || true; fi
+    if [[ -n ${image:-} ]]; then docker image rm "$image" >/dev/null 2>&1 || true; fi
     rm -rf "$workspace"
 }
 trap cleanup EXIT
@@ -25,7 +28,13 @@ bun test
 bun run generate
 bun run migrate
 test -s .github/workflows/solution.yml
-bun run build --compile-only
+if [[ ${TEST_POSTGRES:-0} == 1 ]]; then
+    image="longlink-smoke:$(basename "$workspace")"
+    bun run build --image "$image"
+    (cd "$sdk" && SOLUTION_IMAGE="$image" bun test ./tests/projects.test.ts)
+else
+    bun run build --compile-only
+fi
 dist/solution environments | jq -e 'any(.name == "PROJECT_LIMIT" and .required == false)'
 LONGLINK_ENV=development dist/solution permissions | jq -e '.endpoints | any(.path == "/api/projects")'
 
