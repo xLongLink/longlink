@@ -1,7 +1,6 @@
 {
     "scripts/frontend.ts": { "oxc/no-barrel-file": { "count": 1 } },
     "src/components/layouts/platform.tsx": { "react/jsx-handler-names": { "count": 2 } },
-    "src/lib/hooks/use-single-flight.ts": { "@typescript-eslint/promise-function-async": { "count": 1 } },
     "src/lib/reported.ts": { "unicorn/custom-error-definition": { "count": 1 } },
     "src/platform/account.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 1 } },
     "src/platform/components/city.tsx": {
@@ -99,11 +98,6 @@
     "src/solution/development.ts": { "unicorn/no-document-cookie": { "count": 1 } },
     "src/views/compiler.ts": { "no-new-func": { "count": 1 } },
     "src/views/hooks/use-api.ts": { "@typescript-eslint/no-unnecessary-type-parameters": { "count": 1 } },
-    "src/views/hooks/use-form.ts": {
-        "@typescript-eslint/no-use-before-define": { "count": 1 },
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 3 }
-    },
     "src/views/lazy.tsx": { "unicorn/custom-error-definition": { "count": 1 } },
     "src/views/media.tsx": { "unicorn/prefer-default-parameters": { "count": 1 } },
     "tests/components/api-boundary.test.tsx": {
