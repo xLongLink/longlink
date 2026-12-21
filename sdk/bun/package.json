@@ -30,7 +30,10 @@
         "dist/jsx"
     ],
     "type": "module",
-    "exports": "./src/index.ts",
+    "exports": {
+        ".": "./src/index.ts",
+        "./schema": "./src/schema.ts"
+    },
     "scripts": {
         "check": "bun lint --quiet && bun fmt --check",
         "format": "bun lint --quiet --fix && bun fmt",
