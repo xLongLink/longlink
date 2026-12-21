@@ -80,27 +80,6 @@
     "src/views/compiler.ts": { "no-new-func": { "count": 1 } },
     "src/views/hooks/use-api.ts": { "@typescript-eslint/no-unnecessary-type-parameters": { "count": 1 } },
     "src/views/lazy.tsx": { "unicorn/custom-error-definition": { "count": 1 } },
-    "tests/platform/layouts/admin.test.tsx": { "max-statements": { "count": 1 } },
-    "tests/platform/layouts/authenticated.test.tsx": {
-        "max-lines-per-function": { "count": 3 },
-        "max-statements": { "count": 2 }
-    },
-    "tests/platform/layouts/organization-access.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 5 },
-        "max-statements": { "count": 4 }
-    },
-    "tests/platform/layouts/organization.test.tsx": { "max-lines-per-function": { "count": 1 } },
-    "tests/platform/layouts/reader.test.tsx": { "max-statements": { "count": 1 } },
-    "tests/platform/organization-switcher.test.tsx": {
-        "max-lines-per-function": { "count": 2 },
-        "max-statements": { "count": 2 }
-    },
-    "tests/platform/root.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 2 },
-        "max-statements": { "count": 2 }
-    },
     "tests/platform/routes/admin/operations.test.tsx": {
         "max-lines-per-function": { "count": 3 },
         "max-statements": { "count": 3 }
