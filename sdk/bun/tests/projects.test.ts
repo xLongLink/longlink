@@ -4,7 +4,7 @@ import { Project } from '../template/src/schemas/projects';
 import { expect, test } from 'bun:test';
 import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
-import { connect, frontend, longlink, settings } from '@xlonglink/sdk';
+import { connect, frontend, longlink, settings } from 'longlink';
 import { projects } from '../template/src/models/projects';
 import { projectRoutes } from '../template/src/routes/projects';
 

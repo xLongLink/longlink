@@ -45,13 +45,10 @@
     },
     "src/browser.tsx": { "max-statements": { "count": 1 }, "unicorn/prefer-query-selector": { "count": 1 } },
     "src/components/api.tsx": { "react/hook-use-state": { "count": 1 } },
-    "src/components/layouts/content.tsx": { "@typescript-eslint/strict-boolean-expressions": { "count": 2 } },
     "src/components/layouts/page-container.tsx": { "@typescript-eslint/consistent-type-definitions": { "count": 1 } },
     "src/components/layouts/platform.tsx": {
         "@typescript-eslint/consistent-type-definitions": { "count": 2 },
         "@typescript-eslint/init-declarations": { "count": 1 },
-        "@typescript-eslint/strict-boolean-expressions": { "count": 1 },
-        "max-lines-per-function": { "count": 1 },
         "no-continue": { "count": 1 },
         "react/jsx-handler-names": { "count": 2 },
         "require-unicode-regexp": { "count": 2 }

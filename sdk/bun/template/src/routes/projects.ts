@@ -1,6 +1,6 @@
 import { Elysia, t } from 'elysia';
 import { eq } from 'drizzle-orm';
-import type { Database } from '@xlonglink/sdk';
+import type { Database } from 'longlink';
 import { projects } from '../models/projects';
 import { Project, ProjectId, ProjectInput, Missing } from '../schemas/projects';
 
