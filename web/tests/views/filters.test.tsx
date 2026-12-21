@@ -134,7 +134,7 @@ it('restores the new key when a mounted Filters changes IDs with the same URL va
 
         // Act
         await act(async () => user.click(clear));
-        expect(output.querySelector('[data-slot="filters"]')?.getAttribute('data-empty')).toBe('true');
+        expect(output.querySelector<HTMLElement>('[data-slot="filters"]')?.dataset.empty).toBe('true');
         await act(async () => user.click(switchKey));
 
         // Assert

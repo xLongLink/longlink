@@ -27,7 +27,7 @@ const orderSchema = z.object({ name: z.string() });
 
 it('keeps pending feedback and its dismissal when document appearance and direction change', async () => {
     const html = document.documentElement;
-    const initialTheme = html.getAttribute('data-theme');
+    const initialTheme = html.dataset.theme;
     const initialDirection = html.getAttribute('dir');
 
     function Failure() {
@@ -71,8 +71,8 @@ it('keeps pending feedback and its dismissal when document appearance and direct
             }
         );
     } finally {
-        if (initialTheme === null) html.removeAttribute('data-theme');
-        else html.setAttribute('data-theme', initialTheme);
+        if (initialTheme === undefined) delete html.dataset.theme;
+        else html.dataset.theme = initialTheme;
 
         if (initialDirection === null) html.removeAttribute('dir');
         else html.setAttribute('dir', initialDirection);

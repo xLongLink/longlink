@@ -179,7 +179,7 @@ it.each(['create', 'edit'] as const)(
 
                     await act(async () => events.type(input, '  Finance  '));
                     if (mode === 'create') {
-                        const icon = document.getElementById('tag-icon');
+                        const icon = document.querySelector<HTMLElement>('#tag-icon');
 
                         if (!icon) throw new Error('Expected the tab icon picker');
                         await act(async () => {
@@ -255,7 +255,7 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
                     (candidate) => candidate.textContent?.trim() === 'Tags'
                 );
 
-                const picker = label && label.htmlFor !== '' ? document.getElementById(label.htmlFor) : null;
+                const picker = label?.control;
 
                 if (!dialog || !(picker instanceof HTMLInputElement)) throw new Error('Expected the tag editor');
 

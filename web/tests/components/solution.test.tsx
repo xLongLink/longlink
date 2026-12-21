@@ -133,7 +133,7 @@ describe('SolutionPage', () => {
 
         // Assert
         // Router navigation does not settle inside act, so observe it directly.
-        await vi.waitFor(() => expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/home'));
+        await vi.waitFor(() => expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/home'));
         expect(
             output.querySelector('[aria-label="Section navigation"] a[aria-current="page"]')?.getAttribute('href')
         ).toBe('/home');
@@ -193,7 +193,7 @@ describe('SolutionPage', () => {
         const output = await renderPage('/');
         await vi.waitFor(async () => {
             await act(async () => {});
-            expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/settings');
+            expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings');
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
         const links = [
@@ -208,7 +208,7 @@ describe('SolutionPage', () => {
         await act(async () => links[1].click());
         await vi.waitFor(async () => {
             await act(async () => {});
-            expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/orders');
+            expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/orders');
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
         expect(document.title).toBe('Purchase Orders | LongLink');
@@ -232,7 +232,7 @@ describe('SolutionPage', () => {
             await act(async () => {});
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
-        expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/');
+        expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/');
         expect(
             output.querySelector('[aria-label="Section navigation"] a:not([aria-label="LongLink home"])')
         ).toBeNull();
@@ -663,7 +663,7 @@ describe('SolutionPage', () => {
 
             // Assert
             await vi.waitFor(() => expect(requests).toBe(1));
-            expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/home');
+            expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/home');
             expect(output.querySelector('iframe')).toBe(homeFrame);
 
             // Act
@@ -757,7 +757,7 @@ describe('SolutionPage', () => {
 
         // Assert
         await vi.waitFor(() => {
-            expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/settings');
+            expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings');
             expect(output.querySelector('iframe')).not.toBeNull();
             expect(output.querySelector('iframe')).not.toBe(initialFrame);
         });
@@ -822,7 +822,7 @@ describe('SolutionPage', () => {
                     port.close();
                     await act(async () => link.click());
                     await vi.waitFor(() => {
-                        expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe(path);
+                        expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe(path);
                         expect(output.querySelector('iframe')).not.toBe(previousFrame);
                     });
                     port = await connectView(output, 1);
@@ -903,7 +903,7 @@ describe('SolutionPage', () => {
         // Act
         await act(async () => link.click());
         await vi.waitFor(() =>
-            expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/settings')
+            expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings')
         );
 
         // Assert
@@ -956,7 +956,7 @@ describe('SolutionPage', () => {
         await vi.waitFor(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
         expect(runtimeResponse).toHaveBeenCalledTimes(failedRequests + 2);
         if (recovery === 'navigation')
-            expect(output.querySelector('[data-path]')?.getAttribute('data-path')).toBe('/settings');
+            expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings');
     });
 
     it('retries failed source and runtime together from the source error', async () => {
