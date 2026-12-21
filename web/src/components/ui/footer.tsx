@@ -15,38 +15,7 @@ export function Footer({ maxWidth }: { maxWidth?: number | string }) {
                         <RouterLink className="site-footer-home text-inherit" to="/" aria-label="LongLink home">
                             <Wordmark />
                         </RouterLink>
-                        <ul className="m-0 flex list-none items-center gap-3 p-0">
-                            <li>
-                                <a
-                                    href="https://www.linkedin.com/company/longlink"
-                                    aria-label="LinkedIn"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
-                                    <LinkedInIcon aria-hidden="true" className="size-4" />
-                                </a>
-                            </li>
-                            <li>
-                                <a
-                                    href="https://github.com/xLongLink/longlink"
-                                    aria-label="GitHub"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
-                                    <GitHubIcon aria-hidden="true" className="size-4" />
-                                </a>
-                            </li>
-                            <li>
-                                <a
-                                    href="https://pypi.org/project/longlink/"
-                                    aria-label="PyPI"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
-                                    <Package aria-hidden="true" size={16} />
-                                </a>
-                            </li>
-                        </ul>
+                        <SocialLinks />
                     </div>
 
                     <nav
@@ -78,5 +47,42 @@ export function Footer({ maxWidth }: { maxWidth?: number | string }) {
                 </div>
             </div>
         </footer>
+    );
+}
+
+function SocialLinks() {
+    return (
+        <ul className="m-0 flex list-none items-center gap-3 p-0">
+            <li>
+                <a
+                    href="https://www.linkedin.com/company/longlink"
+                    aria-label="LinkedIn"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                >
+                    <LinkedInIcon aria-hidden="true" className="size-4" />
+                </a>
+            </li>
+            <li>
+                <a
+                    href="https://github.com/xLongLink/longlink"
+                    aria-label="GitHub"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                >
+                    <GitHubIcon aria-hidden="true" className="size-4" />
+                </a>
+            </li>
+            <li>
+                <a
+                    href="https://pypi.org/project/longlink/"
+                    aria-label="PyPI"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                >
+                    <Package aria-hidden="true" size={16} />
+                </a>
+            </li>
+        </ul>
     );
 }
