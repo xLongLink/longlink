@@ -1,0 +1,33 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { useState } from 'react';
+import { Field, Checkbox } from '@xlonglink/core/ui';
+import FormPreview from './form-preview';
+
+export function CheckboxExample() {
+    const [checked, setChecked] = useState(true);
+    return (
+        <Field name="approved" label="Approved" description="Mark this order as ready for fulfillment.">
+            <Checkbox value={checked} onChange={setChecked} />
+        </Field>
+    );
+}
+
+<ViewLayout name="Checkbox">
+
+<ExampleWindow title="Checkbox" preview={<FormPreview><CheckboxExample /></FormPreview>}>
+
+```jsx
+function Example() {
+    const [approved, setApproved] = useState(true);
+
+    return (
+        <Field name="approved" label="Approved" description="Mark this order as ready for fulfillment.">
+            <Checkbox value={approved} onChange={setApproved} />
+        </Field>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

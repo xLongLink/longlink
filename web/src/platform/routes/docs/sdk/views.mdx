@@ -1,0 +1,47 @@
+---
+description: Build interfaces with LongLink Views and components.
+updated: '2026-12-19'
+---
+
+Create a `.jsx` file for each interface. Export a React component as its default export.
+LongLink provides components, hooks, fragments, queries and scoped requests without imports or a `React.` prefix.
+Bun and Python Solutions need no separate frontend build.
+
+`items/[item].jsx`
+
+```jsx
+/** @param {ViewProps} props */
+export default function ItemDetails({ params }) {
+    const [item] = useApi(`/api/items/${params.item}`);
+
+    return <Heading>{item.name}</Heading>;
+}
+```
+
+## Forms
+
+Wrap each control in a `Field`. Its `name` must match a key in `defaultValues`.
+
+```jsx
+export default function ProjectForm() {
+    const form = useForm('/api/projects', { defaultValues: { name: '' } });
+
+    return (
+        <Form form={form}>
+            <Field name="name" label="Project name" required>
+                <Input />
+            </Field>
+            <Button type="submit">Add project</Button>
+        </Form>
+    );
+}
+```
+
+For [standalone controls](/docs/sdk/views/forms), pass `value` and `onChange`. The callback receives the new value directly.
+
+## Navigation and downloads
+
+Use `<Link href="/reports">Reports</Link>` to navigate within the Solution.
+External HTTP(S) links open in a new tab after user activation, without an opener or referrer.
+
+Use `<Link href="/exports/report" download="report.csv">Report</Link>` to download a Solution attachment without opening it in the View.

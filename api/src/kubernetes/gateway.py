@@ -1,32 +1,26 @@
 import ssl
 import httpx2
 import asyncio
-from typing import TYPE_CHECKING
-from urllib.parse import urlsplit
-from src.kubernetes import tls
-from kr8s.asyncio.objects import ConfigMap, Deployment
+from http import HTTPStatus
+from typing import TYPE_CHECKING, Any
+from contextlib import suppress
+from src.kubernetes import resources
 
 if TYPE_CHECKING:
-    from src.kubernetes.client import Kubernetes
+    from kubernetes.aio.dynamic import DynamicClient
 
 
-TLS_SECRET_NAMESPACE = "knative-serving"  # noqa: S105
-TLS_SECRET_NAME = "longlink-gateway-tls"  # noqa: S105
+def _deployment_is_ready(deployment: dict[str, Any]) -> bool:
+    """Return whether every replica belongs to the observed Deployment generation.
 
+    Returns:
+        Whether observed, updated, ready, and available replica counts match the current generation.
 
-async def certificate(client: "Kubernetes") -> str:
-    """Read the chart-managed gateway TLS certificate."""
-
-    return await tls.certificate(client, TLS_SECRET_NAMESPACE, TLS_SECRET_NAME)
-
-
-def _deployment_is_ready(deployment: Deployment) -> bool:
-    """Return whether every replica belongs to the observed Deployment generation."""
-
+    """
     # Require the controller to observe this generation and make every desired replica available.
-    generation = deployment.metadata.get("generation")
-    replicas = deployment.spec.get("replicas", 1)
-    status = deployment.raw.get("status")
+    generation = deployment["metadata"].get("generation")
+    replicas = deployment["spec"].get("replicas", 1)
+    status = deployment.get("status")
     return (
         isinstance(generation, int)
         and isinstance(replicas, int)
@@ -34,68 +28,49 @@ def _deployment_is_ready(deployment: Deployment) -> bool:
         and status.get("observedGeneration") == generation
         and status.get("replicas") == replicas
         and status.get("updatedReplicas") == replicas
+        # Ready and available counts must match the current generation's rollout.
         and status.get("readyReplicas") == replicas
         and status.get("availableReplicas") == replicas
     )
 
 
-async def verify(
-    client: "Kubernetes",
-    gateway_url: str,
-    gateway_certificate: str | None = None,
-    timeout_seconds: float = 300,
-) -> None:
-    """Inspect package compatibility and readiness without changing infrastructure."""
+async def verify(api: "DynamicClient", gateway_url: str, gateway_certificate: str | None = None) -> None:
+    """Inspect package compatibility and readiness without changing infrastructure.
 
-    # Validate trust before opening the operator-configured endpoint.
-    endpoint = urlsplit(gateway_url)
-    if (
-        endpoint.scheme != "https"
-        or not endpoint.hostname
-        or endpoint.username is not None
-        or endpoint.password is not None
-        or endpoint.path not in {"", "/"}
-        or endpoint.query
-        or endpoint.fragment
-    ):
-        raise ValueError("Gateway endpoint must be an HTTPS origin")
+    Raises:
+        ValueError: If the installed Compute package version is incompatible.
+
+    """
+    # Configure trust before opening the operator-configured endpoint.
     context = ssl.create_default_context(cadata=gateway_certificate)
-    api = await client.api()
 
     # The deployment owner applies the release contract only after shared infrastructure.
-    release = ConfigMap("compute-release", namespace="longlink-system", api=api)
-    await release.refresh()
-    data = release.raw.get("data", {})
+    release = await api.get(resources.CONFIG_MAPS, name="compute-release", namespace="longlink-system", serializer=resources.raw)
+    data = release.get("data", {})
     if data.get("contract") != "1":
-        raise ValueError("Compute package is incompatible; deploy a supported Compute package")
-    # Observe current rollouts; registration never repairs or upgrades these controllers.
-    try:
-        async with asyncio.timeout(timeout_seconds):
-            for namespace, name in (
-                ("knative-serving", "controller"),
-                ("knative-serving", "webhook"),
-                ("knative-serving", "net-kourier-controller"),
-                ("kourier-system", "3scale-kourier-gateway"),
-                ("cnpg-system", "cnpg-controller-manager"),
-            ):
-                deployment = Deployment(name, namespace=namespace, api=api)
-                while True:
-                    await deployment.refresh()
-                    if _deployment_is_ready(deployment):
-                        break
-                    await asyncio.sleep(5)
+        msg = "Compute package is incompatible; deploy a supported Compute package"
+        raise ValueError(msg)
 
-            # Preserve TLS SNI while addressing Kourier's internal readiness vhost.
-            http_client = httpx2.AsyncClient(verify=context, trust_env=False, timeout=10, follow_redirects=False)
-            async with http_client:
-                while True:
-                    try:
-                        response = await http_client.get(f"{gateway_url.rstrip('/')}/ready", headers={"Host": "internalkourier"})
-                    except httpx2.TransportError:
-                        await asyncio.sleep(5)
-                        continue
-                    if response.status_code == 200:
-                        return
-                    await asyncio.sleep(5)
-    except TimeoutError:
-        raise RuntimeError("Shared controllers or verified Kourier endpoint did not become ready") from None
+    # Observe current rollouts under the caller's deadline; registration never repairs these controllers.
+    for namespace, name in (
+        ("knative-serving", "controller"),
+        ("knative-serving", "webhook"),
+        ("knative-serving", "net-kourier-controller"),
+        ("kourier-system", "3scale-kourier-gateway"),
+        ("cnpg-system", "cnpg-controller-manager"),
+    ):
+        while True:
+            deployment = await api.get(resources.DEPLOYMENTS, name=name, namespace=namespace, serializer=resources.raw)
+            if _deployment_is_ready(deployment):
+                break
+            await asyncio.sleep(5)
+
+    # Preserve TLS SNI while addressing Kourier's internal readiness vhost.
+    http_client = httpx2.AsyncClient(verify=context, trust_env=False, timeout=10, follow_redirects=False)
+    async with http_client:
+        while True:
+            with suppress(httpx2.TransportError):
+                response = await http_client.get(f"{gateway_url.rstrip('/')}/ready", headers={"Host": "internalkourier"})
+                if response.status_code == HTTPStatus.OK:
+                    return
+            await asyncio.sleep(5)

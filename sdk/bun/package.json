@@ -1,0 +1,67 @@
+{
+    "name": "longlink",
+    "version": "0.0.2",
+    "description": "Bun SDK and CLI for building LongLink Solutions.",
+    "homepage": "https://www.longlink.dev/docs/sdk/",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/xLongLink/longlink.git",
+        "directory": "sdk/bun"
+    },
+    "engines": {
+        "bun": ">=1.5.0"
+    },
+    "license": "UNLICENSED",
+    "bin": {
+        "longlink": "bin/longlink.ts"
+    },
+    "files": [
+        "bin",
+        "ci",
+        "src",
+        "template/AGENTS.md",
+        "template/Dockerfile",
+        "template/*.ts",
+        "template/*.json",
+        "template/src",
+        "template/tests",
+        "template/migrations",
+        "template/.env.example",
+        "template/.dockerignore",
+        "dist/web",
+        "dist/jsx"
+    ],
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts",
+        "./schema": "./src/schema.ts"
+    },
+    "scripts": {
+        "check": "bun lint --quiet && bun fmt --check",
+        "format": "bun lint --quiet --fix && bun fmt",
+        "prepack": "test -s dist/web/views/runtime.json && test -s dist/jsx/frontend.d.ts && test -s dist/jsx/components.json",
+        "predev": "test -f dist/web/views/runtime.json || bun run frontend",
+        "dev": "cd template && bun ../bin/longlink.ts dev",
+        "migrate": "cd template && bun ../bin/longlink.ts migrate",
+        "generate": "cd template && drizzle-kit generate",
+        "typecheck": "tsc --noEmit",
+        "integration": "bun run frontend && TEST_POSTGRES=1 bun test tests",
+        "frontend": "bun run --cwd ../../web build:sdk:bundle bun",
+        "build": "cd template && bun ../bin/longlink.ts build",
+        "image": "bun run frontend && bun run build"
+    },
+    "dependencies": {
+        "@electric-sql/pglite": "^0.6.3",
+        "@sinclair/typebox": "^0.34.52",
+        "drizzle-orm": "^0.45.4",
+        "elysia": "^1.4.33",
+        "jose": "^6.3.1",
+        "postgres": "^4.3.0"
+    },
+    "devDependencies": {
+        "@types/bun": "^1.5.0",
+        "drizzle-kit": "^0.31.11",
+        "typescript": "^7.1.2"
+    },
+    "packageManager": "bun@1.5.0"
+}

@@ -1,0 +1,72 @@
+---
+description: Build LongLink Solutions with Bun or Python.
+updated: '2026-12-21'
+---
+
+Build a Solution with TypeScript, Elysia, and Drizzle on Bun or FastAPI and SQLModel in Python.
+Both SDKs use the same [Views](/docs/sdk/views).
+
+## Create a Solution
+
+::::tabs
+
+:::tab{label="Bun"}
+
+Install [Bun](https://bun.sh/) 1.5 or later. Create a project in a new or empty directory.
+
+```bash
+bunx longlink init my-solution
+cd my-solution
+bun install
+```
+
+Add `--ci github` to `init` to generate a GitHub Actions workflow. Commit `bun.lock` after installing dependencies. See [Building](/docs/sdk/building) for release and deployment commands.
+
+:::
+
+:::tab{label="Python"}
+
+Install Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
+
+**GitHub**
+
+```bash
+uvx --from longlink longlink init --folder . --ci github
+```
+
+**Standalone**
+
+```bash
+uvx --from longlink longlink init --folder .
+```
+
+:::
+
+::::
+
+## Local Development
+
+::::tabs
+
+:::tab{label="Bun"}
+
+```bash
+bun run dev
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) to preview your Solution.
+
+:::
+
+:::tab{label="Python"}
+
+```bash
+uv sync --group dev
+uv run longlink dev
+```
+
+Open [http://127.0.0.1:1707](http://127.0.0.1:1707) to preview your Solution.
+
+:::
+
+::::

@@ -1,12 +1,12 @@
-.PHONY: install apt check format build test up image down api web sdk seed main
+.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web sdk seed main
 
-# Keep the user-installed Vite+ CLI available across separate make invocations.
-export PATH := $(HOME)/.vite-plus/bin:$(PATH)
+# Keep user-installed development tools available across separate make invocations.
+export PATH := $(HOME)/.bun/bin:$(HOME)/.local/bin:$(PATH)
 
-# Install host requirements (make, docker, k3d, helm, kubectl, uv, vp) on Ubuntu.
+# Install host requirements (make, docker, k3d, helm, kubectl, uv, Bun) on Ubuntu.
 apt:
 	sudo apt-get update
-	sudo apt-get install -y apt-transport-https ca-certificates curl gnupg
+	sudo apt-get install -y apt-transport-https ca-certificates curl gnupg unzip
 	sudo install -m 0755 -d /etc/apt/keyrings
 	curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo tee /etc/apt/keyrings/docker.asc > /dev/null
 	sudo chmod a+r /etc/apt/keyrings/docker.asc
@@ -25,8 +25,8 @@ apt:
 	sudo apt-get install -y make docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin helm kubectl
 	@if ! command -v k3d >/dev/null 2>&1; then curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash; fi
 	@if ! command -v uv >/dev/null 2>&1; then curl -LsSf https://astral.sh/uv/install.sh | sh; fi
-	@if ! command -v vp >/dev/null 2>&1; then bash -o pipefail -c 'curl -fsSL https://vite.plus | VP_HOME="$$HOME/.vite-plus" VP_NODE_MANAGER=yes bash'; fi
-	@command -v vp >/dev/null || { echo "ERROR: Vite+ was not installed on PATH" >&2; exit 1; }
+	@if ! command -v bun >/dev/null 2>&1; then bash -o pipefail -c 'curl -fsSL https://bun.sh/install | bash -s "bun-v1.5.0"'; fi
+	@bun --version
 	@if ! id -nG | grep -qw docker; then \
 		printf '\nTo use Docker without sudo (grants root-level access), run:\n  sudo usermod -aG docker "$$USER"\nThen log out and back in before running make up.\n'; \
 	fi
@@ -35,8 +35,9 @@ apt:
 install:
 	@umask 077; cp --update=none api/.env.sample api/.env
 	cd api && uv sync --locked --extra dev
-	cd sdk && uv sync --locked --group dev
-	cd web && vp install --frozen-lockfile
+	cd sdk/python && uv sync --locked --group dev
+	cd sdk/bun && bun install --frozen-lockfile
+	cd web && bun install --frozen-lockfile
 
 
 # Reset local main to origin and remove branches absent from origin.
@@ -53,37 +54,40 @@ main:
 check:
 	cd api && uv run --locked ruff check .
 	cd api && uv run --locked --extra dev ty check
-	cd sdk && uv run --locked ruff check .
-	cd sdk && uv run --locked --group dev ty check
-	cd web && vp run check
-	cd web && vp run check:platform-api
-	cd web && vp run typecheck
+	cd sdk/python && uv run --locked ruff check .
+	cd sdk/python && uv run --locked --group dev ty check
+	cd sdk/bun && bun run check
+	cd sdk/bun && bun run typecheck
+	cd web && bun run check
+	cd web && bun run check:platform-api
+	cd web && bun run typecheck
 
 
 # Format Python imports, web code, repository documentation, and plain YAML.
 format:
 	cd api && uv run --locked ruff check --select I --fix .
-	cd sdk && uv run --locked ruff check --select I --fix .
-	cd web && vp check --fix --no-fmt
-	cd web && vp fmt --write . $$(git -C .. ls-files '*.md' '*.yml' '*.yaml' ':!k8s/chart/templates/**' ':!k8s/chart/charts/**/templates/**' | sed "s#^#$$(cd .. && pwd)/#")
-	cd web && bunx prettier --plugin=@prettier/plugin-xml --xml-whitespace-sensitivity ignore --tab-width 4 --write 'src/platform/views/**/*.xml'
+	cd sdk/python && uv run --locked ruff check --select I --fix .
+	cd sdk/bun && bun run format
+	cd web && bun run format
+	cd web && bun fmt $$(git -C .. ls-files '*.md' '*.mdx' '*.yml' '*.yaml' ':!web/**' ':!k8s/chart/templates/**' ':!k8s/chart/charts/**/templates/**' | sed 's#^#../#')
 
 
 # Typecheck and build both web bundle modes.
 build:
-	cd web && vp run build
+	cd web && bun run build
 
 
 # Build required bundles and run all test suites.
 test:
-	cd web && vp run build:api:bundle --logLevel warn
+	cd web && bun run build
+	cd web && bun run typecheck:views
 	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
-	cd web && vp run build:sdk:bundle --logLevel warn
-	cd sdk && uv run --locked --group dev pytest --cov --cov-report=term-missing
-	cd web && vp run test
+	cd sdk/python && uv run --locked --group dev pytest --cov --cov-report=term-missing
+	cd web && bun run test
 
 
 # Create or reapply local resources in dependency order.
+up: SHELL := /bin/bash
 up:
 	# Fail fast when storage.localhost does not resolve to loopback for the k3d port mapping.
 	@getent ahosts storage.localhost | awk '$$1 !~ /^(127\..*|::1)$$/ {print "storage.localhost must resolve to loopback." > "/dev/stderr"; exit 1} END {if (NR == 0) {print "storage.localhost does not resolve." > "/dev/stderr"; exit 1}}'
@@ -95,27 +99,30 @@ up:
 	@docker exec k3d-compute-server-0 nslookup gcr.io. >/dev/null 2>&1 && docker exec k3d-compute-server-0 nslookup longlink-registry. >/dev/null 2>&1 || { echo 'k3d node DNS cannot resolve public or local image registries. Check host/VPN DNS and the Docker network before deploying.' >&2; exit 1; }
 	@umask 077; k3d kubeconfig get compute > dev/kubeconfig.yaml
 	helm --kubeconfig dev/kubeconfig.yaml upgrade --install longlink-compute k8s/chart --namespace longlink-system --create-namespace --values dev/values.yaml --wait=legacy --timeout 15m
-	
+
 	# Wait for the storage backend to pass its readiness probe before checking through the proxies.
 	kubectl --kubeconfig dev/kubeconfig.yaml wait --for=condition=Ready pod --selector=app.kubernetes.io/name=rustfs --namespace rustfs --timeout=10m
 	kubectl --kubeconfig dev/kubeconfig.yaml rollout status deployment/longlink-storage --namespace rustfs --timeout=5m
-	install -d -m 700 dev/certificates
-	kubectl --kubeconfig dev/kubeconfig.yaml --namespace knative-serving get secret longlink-gateway-tls --output jsonpath='{.data.tls\.crt}' | base64 --decode > dev/certificates/gateway.crt
-	kubectl --kubeconfig dev/kubeconfig.yaml --namespace rustfs get secret longlink-storage-tls --output jsonpath='{.data.tls\.crt}' | base64 --decode > dev/certificates/storage.crt
 
 	# Verify host TLS connectivity through the k3d port mappings.
-	curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 --cacert dev/certificates/gateway.crt --header 'Host: internalkourier' https://127.0.0.1:8443/ready
-	curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 --cacert dev/certificates/storage.crt --output /dev/null https://storage.localhost:9443/health/ready
+	@set -euo pipefail; \
+	certificates=$$(mktemp -d); \
+	trap 'rm -rf -- "$$certificates"' EXIT; \
+	kubectl --kubeconfig dev/kubeconfig.yaml --namespace knative-serving get secret longlink-gateway-tls --output jsonpath='{.data.tls\.crt}' | base64 --decode > "$$certificates/gateway.crt"; \
+	kubectl --kubeconfig dev/kubeconfig.yaml --namespace rustfs get secret longlink-storage-tls --output jsonpath='{.data.tls\.crt}' | base64 --decode > "$$certificates/storage.crt"; \
+	curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 --cacert "$$certificates/gateway.crt" --header 'Host: internalkourier' https://127.0.0.1:8443/ready; \
+	curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 --cacert "$$certificates/storage.crt" --output /dev/null https://storage.localhost:9443/health/ready
 
 
 # Build and push the local sample, preserving an existing development project.
+# Keep sample preparation explicit in image and sdk so each workflow remains standalone.
 image:
-	cd web && vp run build:sdk:bundle --logLevel warn
-	@if [ ! -d sdk/dev ]; then \
-		cd sdk && uv run --locked longlink init --folder dev --name sample && \
+	cd web && bun run build:sdk:bundle
+	@if [ ! -d sdk/python/dev ]; then \
+		cd sdk/python && uv run --locked longlink init --folder dev --name sample && \
 		printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> dev/pyproject.toml; \
 	fi
-	cd sdk/dev && uv run longlink build --registry localhost:15000 --push --tag dev
+	cd sdk/python && uv run --locked python ../../dev/scripts/image.py
 
 
 # Stop local services and remove generated cluster, API, and sample Solution state.
@@ -124,12 +131,20 @@ down:
 	@k3d registry delete longlink-registry >/dev/null 2>&1 || :
 	docker compose -f dev/compose.yml down --remove-orphans
 	rm -f api/dev.db dev/kubeconfig.yaml
-	rm -rf dev/certificates
 	# Remove the local sample, including any edits; make seed or make sdk recreates it.
-	rm -rf sdk/dev
+	rm -rf sdk/python/dev
 	# Reap volumes orphaned by removed containers and superseded image layers.
 	@docker volume ls -qf dangling=true | xargs -r docker volume rm
 	docker image prune -f
+
+
+# Reset local development state without changing tracked files or unrelated Docker resources.
+clear:
+	@if k3d cluster list compute >/dev/null 2>&1; then k3d cluster delete compute; fi
+	@if k3d registry list longlink-registry >/dev/null 2>&1; then k3d registry delete longlink-registry; fi
+	docker compose -f dev/compose.yml down --volumes --remove-orphans
+	# Delete all ignored files, including environments, databases, dependencies, and local secrets.
+	git clean -fdX
 
 
 # Prepare and run the local LongLink Platform API server.
@@ -139,23 +154,62 @@ api:
 	cd api && uv run --locked uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 
 
-# Run the Vite web app.
-web:
-	cd web && vp install --frozen-lockfile
-	cd web && vp run dev --port 5173
+mcp:
+	npx @modelcontextprotocol/inspector
 
 
-# Run the local sample Solution, preserving an existing development project.
-sdk:
-	cd web && vp run build:sdk:bundle --logLevel warn
-	@if [ ! -d sdk/dev ]; then \
-		cd sdk && uv run --locked longlink init --folder dev --name sample && \
-		printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> dev/pyproject.toml; \
+# Install the pinned Stripe CLI locally and forward card-registration webhooks.
+stripe: dev/bin/stripe
+	dev/bin/stripe listen --events checkout.session.completed --forward-to http://localhost:8000/api/v1/stripe/webhook
+
+dev/bin/stripe:
+	@set -eu; \
+	[ "$$(uname -s)-$$(uname -m)" = "Linux-x86_64" ] || { echo "This local Stripe CLI installer requires Linux AMD64." >&2; exit 1; }; \
+	download=$$(mktemp); \
+	trap 'rm -f "$$download"' EXIT; \
+	curl --fail --location --silent --show-error --output "$$download" https://github.com/stripe/stripe-cli/releases/download/v1.54.0/stripe_1.54.0_linux_x86_64.tar.gz; \
+	printf '%s  %s\n' 7e8b0693b56b3690bf0bd5d50f1f8a96bd8b84ad4efd1f08c493220b191e074b "$$download" | sha256sum --check --status; \
+	install -d dev/bin; \
+	tar --extract --gzip --file "$$download" --directory dev/bin stripe; \
+	chmod 0755 dev/bin/stripe
+
+
+# Install cloudflared when missing and expose the running local API through a temporary HTTPS URL.
+tunnel:
+	@set -eu; \
+	if ! command -v cloudflared >/dev/null 2>&1; then \
+		[ "$$(uname -s)-$$(uname -m)" = "Linux-x86_64" ] || { echo "Install cloudflared manually on platforms other than Linux AMD64." >&2; exit 1; }; \
+		download=$$(mktemp); \
+		trap 'rm -f "$$download"' EXIT; \
+		curl --fail --location --silent --show-error --output "$$download" https://github.com/cloudflare/cloudflared/releases/download/2026.10.0/cloudflared-linux-amd64; \
+		printf '%s  %s\n' d33ff2d14475178d2012c2c56beba87389ac5ded27649519f198a7d3134a99db "$$download" | sha256sum --check --status; \
+		install -D -m 0755 "$$download" "$(HOME)/.local/bin/cloudflared"; \
 	fi
-	cd sdk/dev && uv run longlink dev
+	@printf '%s\n' 'Temporary public API tunnel. Press Ctrl+C to stop.' 'For OAuth, set PUBLIC_URL in api/.env to the printed HTTPS URL and restart make api.'
+	cloudflared tunnel --url http://127.0.0.1:8000 --no-autoupdate
 
 
-# Seed the local example Organization and Solution after the Platform API starts.
-seed: image
+# Run the web development server.
+web:
+	cd web && bun install --frozen-lockfile
+	cd web && bun run dev
+
+
+# Recreate and run the local sample Solution from the current scaffold.
+sdk:
+	cd web && bun install --frozen-lockfile
+	cd web && bun run build:sdk:bundle
+	# Remove only the generated sample, including its database, storage, and local edits.
+	rm -rf -- sdk/python/dev
+	cd sdk/python && uv run --locked longlink init --folder dev --name sample
+	printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> sdk/python/dev/pyproject.toml
+	cd sdk/python/dev && uv run longlink dev
+
+
+# Recreate the local sample files, deployed Solution, database, and attachments after the Platform API starts.
+seed:
+	# Remove the generated sample, including any local edits, before rebuilding it.
+	rm -rf sdk/python/dev
+	$(MAKE) image
 	@umask 077; cp --update=none api/.env.sample api/.env
 	cd api && uv run --locked python ../dev/scripts/seed.py

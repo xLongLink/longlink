@@ -9,12 +9,3 @@ class OrganizationRoles(StrEnum):
     maintain = "maintain"
     admin = "admin"
     owner = "owner"
-
-
-SOLUTION_PROXY_METHOD_ROLES = {
-    "DELETE": OrganizationRoles.maintain,
-    "GET": OrganizationRoles.read,
-    "PATCH": OrganizationRoles.write,
-    "POST": OrganizationRoles.write,
-    "PUT": OrganizationRoles.write,
-}

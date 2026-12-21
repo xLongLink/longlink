@@ -10,28 +10,31 @@ from importlib.resources import files
 
 
 def render_mjml_template(template_name: str, **context: object) -> str:
-    """Render one bundled MJML template to HTML."""
+    """Render one bundled MJML template to HTML.
 
+    Returns:
+        The rendered HTML document.
+
+    Raises:
+        ValueError: If MJML rendering reports template errors.
+
+    """
     # Render the MJML source with escaped string context values.
     escaped_context = {name: escape(str(value), quote=True) for name, value in context.items()}
-    template = files("src.utils").joinpath("templates", template_name)
+    template = files("src").joinpath(".static", "email", template_name)
     source = Template(template.read_text(encoding="utf-8")).substitute(**escaped_context)
 
     # Compile the rendered MJML markup to email-safe HTML.
     result = mjml_to_html(source)
     if result.errors:
-        raise ValueError(f"Failed to render MJML template {template_name}: {result.errors}")
+        msg = f"Failed to render MJML template {template_name}: {result.errors}"
+        raise ValueError(msg)
 
     return result.html
 
 
 async def send_mail(recipient: str, subject: str, text: str, html: str) -> None:
     """Deliver one multipart email through the configured SMTP server."""
-
-    # Never silently discard authentication mail when delivery is unavailable.
-    if env.SMTP_HOST is None:
-        raise RuntimeError("SMTP_HOST is not configured")
-
     # Build a multipart email with an HTML body and plain-text fallback.
     message = EmailMessage()
     message["From"] = f"LongLink <{env.SMTP_FROM}>"
@@ -55,7 +58,6 @@ async def send_mail(recipient: str, subject: str, text: str, html: str) -> None:
 
 async def send_password_reset_email(recipient: str, credential: str) -> None:
     """Deliver one password-reset link email."""
-
     # Keep bearer proof in the fragment so it is not sent in the initial HTTP request.
     reset_url = f"{env.PUBLIC_URL}/auth/reset-password#{urlencode({'token': credential})}"
     subject = "Reset your LongLink password"
@@ -66,10 +68,9 @@ async def send_password_reset_email(recipient: str, credential: str) -> None:
 
 async def send_organization_invitation_email(recipient: str, organization_name: str, role: OrganizationRoles) -> None:
     """Deliver one organization invitation email."""
-
-    # Prefill the shared registration flow while retaining the sign-in option for existing accounts.
+    # Prefill sign-in, which offers registration and continues to the pending invitation in the organization list.
     subject = f"Invitation to join {organization_name} on LongLink"
-    invitation_url = f"{env.PUBLIC_URL}/auth/register?{urlencode({'email': recipient})}"
+    invitation_url = f"{env.PUBLIC_URL}/login?{urlencode({'email': recipient})}"
     role_label = role.value
 
     # Keep a plain-text fallback for clients that do not render HTML.
@@ -94,7 +95,6 @@ async def send_organization_invitation_email(recipient: str, organization_name: 
 
 async def send_signup_verification_email(recipient: str, token: str) -> None:
     """Deliver the sign-up verification link email."""
-
     # Render the responsive MJML body while preserving a plain-text fallback for all clients.
     subject = "Welcome to LongLink"
     verification_url = f"{env.PUBLIC_URL}/auth/verify-email#{urlencode({'token': token})}"
@@ -107,9 +107,6 @@ async def send_signup_verification_email(recipient: str, token: str) -> None:
         "LinkedIn: https://www.linkedin.com/company/longlink\n"
         "Contact: info@longlink.dev\n"
     )
-    html = render_mjml_template(
-        "signup_verification.mjml",
-        verification_url=verification_url,
-    )
+    html = render_mjml_template("signup_verification.mjml", verification_url=verification_url)
 
     await send_mail(recipient, subject, text, html)

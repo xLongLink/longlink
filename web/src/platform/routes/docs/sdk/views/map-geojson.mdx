@@ -1,0 +1,39 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { SwitzerlandExample } from './switzerland-example';
+
+<ViewLayout name="MapGeoJSON">
+
+<ExampleWindow title="Swiss cantons" preview={<SwitzerlandExample />} isMap>
+
+```jsx
+const region = {
+    type: 'Feature',
+    properties: { name: 'Service area' },
+    geometry: {
+        type: 'Polygon',
+        coordinates: [
+            [
+                [8.3, 47.2],
+                [8.7, 47.2],
+                [8.7, 47.5],
+                [8.3, 47.5],
+                [8.3, 47.2]
+            ]
+        ]
+    }
+};
+
+function Example() {
+    return (
+        <Box width="100%" height={320}>
+            <Map blank center={[8.5, 47.35]} zoom={8}>
+                <MapGeoJSON data={region} linePaint={{ 'line-width': 1 }} />
+            </Map>
+        </Box>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

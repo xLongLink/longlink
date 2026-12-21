@@ -1,0 +1,93 @@
+---
+description: Build and package a LongLink project for deployment.
+updated: '2026-12-21'
+---
+
+Package your Solution as a container image. Run the Bun example on Linux x64 with Docker.
+
+:::tabs
+
+```bash title="Bun"
+image=ghcr.io/my-team/orders:v1.2.0
+bun run build --image "$image"
+docker login ghcr.io
+bun run push --image "$image" --latest
+```
+
+```bash title="Python"
+longlink build --tag dev
+```
+
+:::
+
+## Metadata
+
+::::tabs
+
+:::tab{label="Bun"}
+
+Set the version in `package.json` or pass `--version 1.2.0` when building. Without `--image`, the local tag is `longlink-solution:local`. Use `bun run build --compile-only` to produce just `dist/solution`.
+
+```json
+{ "name": "orders", "version": "1.2.0" }
+```
+
+| Metadata           | Image label                          |
+| ------------------ | ------------------------------------ |
+| version            | org.opencontainers.image.version     |
+| description        | org.opencontainers.image.description |
+| longlink.banner    | dev.longlink.banner                  |
+| Route permissions  | dev.longlink.permissions             |
+| Environment schema | dev.longlink.environments            |
+
+## Deploy from Bun
+
+Use a Platform account with a password and maintainer access. Pipe the password from your password manager or a protected file outside the project. For a self-hosted Platform, add `--platform https://your-host`.
+
+Create a Solution with an organization UUID and an image the Platform can read:
+
+```bash
+bun run deploy --email "$EMAIL" --organization "$ORG_ID" \
+    --name Orders --image "$image" --dry-run < "$PASSWORD_FILE"
+```
+
+Remove `--dry-run` to queue deployment. Pass `--env API_KEY` to send the value of `API_KEY` from `Bun.env`. Repeat `--env` for each variable to set. Updates preserve other configured values.
+
+Update an existing Solution from its repository's `latest` tag:
+
+```bash
+bun run deploy --email "$EMAIL" --solution "$SOLUTION_ID" < "$PASSWORD_FILE"
+```
+
+The CLI checks required variables and submits the inspected image digest. If the revision or image changes during an update, review the new candidate before retrying. Check deployment status in the Platform.
+
+## GitHub Actions
+
+`bunx longlink init my-solution --ci github` adds tests for pull requests and pushes to `main`. A tag such as `v1.2.0` on the default branch builds and publishes `ghcr.io/owner/repository:v1.2.0` and `latest` using `GITHUB_TOKEN`. Deploy separately with the CLI or Platform.
+
+:::
+
+:::tab{label="Python"}
+
+`pyproject.toml`
+
+```toml
+[project]
+name = "orders"
+version = "1.2.0"
+description = "Order workflow service"
+
+[tool.longlink]
+banner = "https://example.com/banner.webp"
+environments = "src.envs:Env"
+```
+
+| Metadata           | Image label                          |
+| ------------------ | ------------------------------------ |
+| banner (HTTPS URL) | dev.longlink.banner                  |
+| description        | org.opencontainers.image.description |
+| environments       | dev.longlink.environments            |
+
+:::
+
+::::

@@ -1,0 +1,54 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Box, Grid, Text } from '@xlonglink/core/ui';
+
+export function BoxExample() {
+    return (
+        <Box width={320} maxWidth="100%">
+            <Grid columns={2} gap={3}>
+                <Box height={96} align="center" justify="center" background="none">
+                    <Text>none</Text>
+                </Box>
+                <Box height={96} align="center" justify="center" background="primary">
+                    <Text>primary</Text>
+                </Box>
+                <Box height={96} align="center" justify="center" background="secondary">
+                    <Text>secondary</Text>
+                </Box>
+                <Box height={96} align="center" justify="center" background="outline">
+                    <Text>outline</Text>
+                </Box>
+            </Grid>
+        </Box>
+    );
+}
+
+<ViewLayout name="Box">
+
+<ExampleWindow title="Box styles" preview={<BoxExample />}>
+
+```jsx
+function Example() {
+    return (
+        <Box width={320} maxWidth="100%">
+            <Grid columns={2} gap={3}>
+                <Box height={96} align="center" justify="center" background="none">
+                    <Text>none</Text>
+                </Box>
+                <Box height={96} align="center" justify="center" background="primary">
+                    <Text>primary</Text>
+                </Box>
+                <Box height={96} align="center" justify="center" background="secondary">
+                    <Text>secondary</Text>
+                </Box>
+                <Box height={96} align="center" justify="center" background="outline">
+                    <Text>outline</Text>
+                </Box>
+            </Grid>
+        </Box>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

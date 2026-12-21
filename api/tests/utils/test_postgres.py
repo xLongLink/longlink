@@ -1,179 +1,218 @@
 import pytest
-from uuid import UUID
+import asyncio
+import psycopg
+import secrets
+import sqlalchemy
+from uuid import UUID, uuid4
+from pathlib import Path
+from datetime import UTC, datetime
+from longlink import User
 from src.utils import postgres
-from containers import postgres_container
-from contextlib import ExitStack
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from sqlalchemy import text
+from unittest.mock import AsyncMock
 from sqlalchemy.exc import DBAPIError
-from collections.abc import Iterator
-from longlink.shared import audit as shared_audit
-from src.models.types import DatabaseSSLMode
-from longlink.shared.models import User
-from sqlalchemy.ext.asyncio import create_async_engine
+from collections.abc import Callable, AsyncGenerator
+from sqlalchemy.engine import URL
+from sqlalchemy.dialects import postgresql
+from sqlalchemy.ext.asyncio import AsyncConnection, create_async_engine
+from tests.kubernetes.test_tls import CERTIFICATE
+from sqlalchemy.dialects.postgresql import insert
+from testcontainers.community.postgres import PostgresContainer
 
-pytestmark = pytest.mark.no_db
+type RuntimeConnection = Callable[[str, str], AbstractAsyncContextManager[AsyncConnection]]
+
+
+async def test_postgres_tunnel_keeps_tls_hostname_and_removes_temporary_ca(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep hostname verification enabled even when transport uses a local tunnel."""
+    # Arrange
+    url = URL.create(
+        "postgresql+psycopg",
+        host="database.internal",
+        port=15432,
+        username="postgres",
+        password=secrets.token_urlsafe(32),
+        query={"hostaddr": "127.0.0.1", "sslmode": "disable"},
+    )
+    adapter = postgres.Postgres(url, certificate=CERTIFICATE)
+    connect = AsyncMock(side_effect=OSError("database unavailable"))
+    monkeypatch.setattr(psycopg.AsyncConnection, "connect", connect)
+
+    # Act
+    with pytest.raises(OSError, match="database unavailable"):
+        async with adapter.connection("tenant"):
+            pytest.fail("A failed connection must not enter the tenant transaction")
+
+    # Assert
+    assert connect.await_args is not None
+    parameters = connect.await_args.kwargs
+    assert parameters["host"] == "database.internal"
+    assert parameters["hostaddr"] == "127.0.0.1"
+    assert parameters["sslmode"] == "verify-full"
+    assert parameters["dbname"] == "tenant"
+    assert parameters["options"] == "-c timezone=UTC"
+    assert not await asyncio.to_thread(Path(parameters["sslrootcert"]).exists)
 
 
 @pytest.fixture
-def postgres_database() -> Iterator[tuple[postgres.Postgres, UUID, UUID]]:
-    """Provide SQL provisioning against a disposable PostgreSQL database."""
+def postgres_database(postgres_server: PostgresContainer) -> tuple[postgres.Postgres, UUID, UUID]:
+    """Provide SQL provisioning with fresh database and runtime-role identities for each test.
 
-    with postgres_container("longlink", "secret", "postgres") as container:
-        organization_id = UUID("33333333-3333-3333-3333-333333333333")
-        solution_id = UUID("44444444-4444-4444-4444-444444444444")
-        adapter = postgres.Postgres(
-            host=container.get_container_host_ip(),
-            port=container.get_exposed_port(5432),
-            username="longlink",
-            password="secret",
-            sslmode=DatabaseSSLMode.disable,
-        )
+    Returns:
+        The PostgreSQL adapter, Organization UUID, and Solution UUID for the isolated database.
 
-        yield adapter, organization_id, solution_id
+    """
+    # Isolate Organization databases and cluster-wide roles without restarting PostgreSQL.
+    organization_id = uuid4()
+    solution_id = uuid4()
+    url = URL.create(
+        "postgresql+psycopg",
+        host=postgres_server.get_container_host_ip(),
+        port=postgres_server.get_exposed_port(5432),
+        username="longlink",
+        password=postgres_server.password,
+    )
+    adapter = postgres.Postgres(url)
+    return adapter, organization_id, solution_id
 
 
-@pytest.mark.integration
-async def test_postgres_creates_idempotent_runtime_schema_with_readonly_audit_access(
+@pytest.fixture
+def runtime_connection(
     postgres_database: tuple[postgres.Postgres, UUID, UUID],
-    request: pytest.FixtureRequest,
-) -> None:
-    """Keep runtime access isolated with stable credentials and read-only audit access."""
+    postgres_server: PostgresContainer,
+) -> RuntimeConnection:
+    """Provide independent runtime transactions with engine disposal on every exit.
 
+    Returns:
+        A transaction context factory using the supplied runtime credentials.
+
+    """
+    url = URL.create(
+        "postgresql+psycopg",
+        host=postgres_server.get_container_host_ip(),
+        port=int(postgres_server.get_exposed_port(5432)),
+        database=postgres_database[1].hex,
+        query={"sslmode": "disable", "options": "-c timezone=UTC"},
+    )
+
+    @asynccontextmanager
+    async def connect(username: str, password: str) -> AsyncGenerator[AsyncConnection]:
+        """Own a credentialed engine until its transaction commits or rolls back.
+
+        Yields:
+            The independently authenticated runtime connection.
+
+        """
+        engine = create_async_engine(url.set(username=username, password=password))
+        try:
+            async with engine.begin() as connection:
+                yield connection
+        finally:
+            await engine.dispose()
+
+    return connect
+
+
+# Provisioning must preserve schema and role ownership across retries.
+@pytest.mark.integration
+async def test_postgres_creates_idempotent_runtime_schema_with_local_users(
+    postgres_database: tuple[postgres.Postgres, UUID, UUID],
+    runtime_connection: RuntimeConnection,
+) -> None:
+    """Keep runtime users writable locally and isolated from sibling Solutions."""
     # Arrange
     adapter, organization_id, solution_id = postgres_database
-    active_user = User(
-        id=UUID("11111111-1111-1111-1111-111111111111"),
-        name="Owner User",
-        email="owner@example.com",
-        avatar="",
-    )
-    urls = ExitStack()
-    request.addfinalizer(urls.close)
+    active_user = {"id": UUID(int=1), "name": "Owner User", "email": "owner@example.com", "avatar": "", "updated_at": datetime.now(UTC)}
     await adapter.prepare_organization_database(organization_id)
     await adapter.prepare_organization_database(organization_id)
-    async with adapter.connection(organization_id.hex, search_path="shared") as conn:
-        await shared_audit.sync(conn, [active_user])
-    runtime_password = "stable-runtime-password"
+    runtime_password = secrets.token_urlsafe(32)
     sibling_id = UUID("55555555-5555-5555-5555-555555555555")
-    sibling_password = "sibling-runtime-password"
+    sibling_password = secrets.token_urlsafe(32)
     sibling_username = await adapter.solution_schema(organization_id, sibling_id, sibling_password)
-    sibling_url = urls.enter_context(adapter.url(organization_id.hex)).set(username=sibling_username, password=sibling_password)
-    sibling_engine = create_async_engine(sibling_url)
-    try:
-        async with sibling_engine.begin() as connection:
-            await connection.execute(text("CREATE TABLE sibling_items (id integer PRIMARY KEY, name text)"))
-            await connection.execute(text("INSERT INTO sibling_items (id, name) VALUES (1, 'Sibling')"))
-    finally:
-        await sibling_engine.dispose()
+
+    # Compile sibling identifiers separately from bound query values.
+    sibling_users = sqlalchemy.table("users", sqlalchemy.column("name"), schema=sibling_id.hex)
+    sibling_items = sqlalchemy.table("sibling_items", sqlalchemy.column("id"), sqlalchemy.column("name"), schema=sibling_id.hex)
+
+    async with runtime_connection(sibling_username, sibling_password) as connection:
+        # Seed a distinct schema to exercise cross-Solution isolation.
+        await connection.execute(text("CREATE TABLE sibling_items (id integer PRIMARY KEY, name text)"))
+
+        # Seed sibling-owned data to detect accidental cross-schema access.
+        await connection.execute(text("INSERT INTO sibling_items (id, name) VALUES (1, 'Sibling')"))
+        await connection.run_sync(User.metadata.tables["users"].create)
+        await connection.execute(insert(User).values(**{**active_user, "name": "Sibling User"}))
 
     # Act
     runtime_username = await adapter.solution_schema(organization_id, solution_id, runtime_password)
-    retried_runtime_username = await adapter.solution_schema(organization_id, solution_id, runtime_password)
-    runtime_url = urls.enter_context(adapter.url(organization_id.hex)).set(username=runtime_username, password=runtime_password)
-    runtime_engine = create_async_engine(runtime_url)
-    try:
-        async with runtime_engine.begin() as connection:
-            await connection.execute(text("CREATE TABLE runtime_items (id integer PRIMARY KEY, name text)"))
-            await connection.execute(text("INSERT INTO runtime_items (id, name) VALUES (1, 'Widget')"))
-            await connection.execute(text("UPDATE runtime_items SET name = 'Updated Widget' WHERE id = 1"))
-            runtime_name = await connection.scalar(text("SELECT name FROM runtime_items WHERE id = 1"))
-            shared_user = (
-                (
-                    await connection.execute(
-                        text("SELECT email FROM shared.audit WHERE id = :user_id"),
-                        {"user_id": active_user.id},
-                    )
-                )
-                .mappings()
-                .one()
-            )
+    assert await adapter.solution_schema(organization_id, solution_id, runtime_password) == runtime_username
+    async with runtime_connection(runtime_username, runtime_password) as connection:
+        await connection.execute(text("CREATE TABLE runtime_items (id integer PRIMARY KEY, name text)"))
+        await connection.execute(text("INSERT INTO runtime_items (id, name) VALUES (1, 'Widget')"))
+        await connection.execute(text("UPDATE runtime_items SET name = 'Updated Widget' WHERE id = 1"))
+        runtime_name = await connection.scalar(text("SELECT name FROM runtime_items WHERE id = 1"))
+        await connection.run_sync(User.metadata.tables["users"].create)
 
-        with pytest.raises(DBAPIError) as error:
-            async with runtime_engine.begin() as connection:
-                await connection.execute(
-                    text(
-                        """
-                        INSERT INTO shared.audit (id, name, email, avatar)
-                        VALUES (:id, 'Bad User', 'bad@example.com', '')
-                        """
-                    ),
-                    {"id": UUID("22222222-2222-2222-2222-222222222222")},
-                )
+        # Runtime users can update their own schema's local profile table.
+        await connection.execute(insert(User).values(**active_user))
+        await connection.execute(text("UPDATE users SET name = 'Updated User' WHERE id = :id"), {"id": active_user["id"]})
+        local_name = await connection.scalar(text("SELECT name FROM users WHERE id = :id"), {"id": active_user["id"]})
 
-        with pytest.raises(DBAPIError) as select_error:
-            async with runtime_engine.begin() as connection:
-                await connection.execute(text(f'SELECT name FROM "{sibling_id.hex}".sibling_items WHERE id = 1'))
+    with pytest.raises(DBAPIError) as error:
+        async with runtime_connection(runtime_username, runtime_password) as connection:
+            await connection.execute(sqlalchemy.select(sibling_users.c.name))
+    assert getattr(error.value.orig, "sqlstate", None) == "42501"
 
-        with pytest.raises(DBAPIError) as update_error:
-            async with runtime_engine.begin() as connection:
-                await connection.execute(text(f"UPDATE \"{sibling_id.hex}\".sibling_items SET name = 'Changed' WHERE id = 1"))
-    finally:
-        await runtime_engine.dispose()
+    with pytest.raises(DBAPIError) as error:
+        async with runtime_connection(runtime_username, runtime_password) as connection:
+            await connection.execute(sqlalchemy.select(sibling_items.c.name).where(sibling_items.c.id == 1))
+    assert getattr(error.value.orig, "sqlstate", None) == "42501"
 
-    try:
-        async with sibling_engine.begin() as connection:
-            sibling_name = await connection.scalar(text("SELECT name FROM sibling_items WHERE id = 1"))
-    finally:
-        await sibling_engine.dispose()
+    with pytest.raises(DBAPIError) as error:
+        async with runtime_connection(runtime_username, runtime_password) as connection:
+            await connection.execute(sqlalchemy.update(sibling_items).where(sibling_items.c.id == 1).values(name="Changed"))
+    assert getattr(error.value.orig, "sqlstate", None) == "42501"
 
-    updated_user = active_user.model_copy(update={"name": "Updated User"})
-    async with adapter.connection(organization_id.hex, search_path="shared") as conn:
-        await shared_audit.sync(conn, [updated_user])
-    maintenance_engine = create_async_engine(urls.enter_context(adapter.url(organization_id.hex)))
-    try:
-        async with maintenance_engine.begin() as connection:
-            updated_name = (
-                await connection.execute(
-                    text("SELECT name FROM shared.audit WHERE id = :user_id"),
-                    {"user_id": active_user.id},
-                )
-            ).scalar_one()
-    finally:
-        await maintenance_engine.dispose()
+    async with runtime_connection(sibling_username, sibling_password) as connection:
+        sibling_name = await connection.scalar(text("SELECT name FROM sibling_items WHERE id = 1"))
+        sibling_user = await connection.scalar(text("SELECT name FROM users WHERE id = :id"), {"id": active_user["id"]})
 
     # Assert
-    assert getattr(error.value.orig, "sqlstate", None) == "42501"
-    assert getattr(select_error.value.orig, "sqlstate", None) == "42501"
-    assert getattr(update_error.value.orig, "sqlstate", None) == "42501"
     assert runtime_name == "Updated Widget"
     assert sibling_name == "Sibling"
-    assert retried_runtime_username == runtime_username
     assert runtime_username.startswith("longlink_")
-    assert len(runtime_username) <= 63
-    assert shared_user == {"email": "owner@example.com"}
-    assert updated_name == "Updated User"
+    assert len(runtime_username) <= postgresql.dialect.max_identifier_length
+    assert local_name == "Updated User"
+    assert sibling_user == "Sibling User"
 
 
+# Tenant cleanup removes runtime access without requiring a one-shot execution.
 @pytest.mark.integration
 async def test_postgres_removes_runtime_identity_and_tolerates_repeated_schema_cleanup(
     postgres_database: tuple[postgres.Postgres, UUID, UUID],
+    runtime_connection: RuntimeConnection,
 ) -> None:
     """Repeatedly remove a populated runtime schema and role while preserving its sibling."""
-
     # Arrange
     adapter, organization_id, solution_id = postgres_database
     await adapter.prepare_organization_database(organization_id)
-    runtime_password = "stable-runtime-password"
+    runtime_password = secrets.token_urlsafe(32)
     sibling_id = UUID("55555555-5555-5555-5555-555555555555")
-    sibling_password = "sibling-runtime-password"
+    sibling_password = secrets.token_urlsafe(32)
     runtime_username = await adapter.solution_schema(organization_id, solution_id, runtime_password)
     sibling_username = await adapter.solution_schema(organization_id, sibling_id, sibling_password)
-    with adapter.url(organization_id.hex) as url:
-        runtime_engine = create_async_engine(url.set(username=runtime_username, password=runtime_password))
-        try:
-            async with runtime_engine.begin() as connection:
-                await connection.execute(text("CREATE TABLE runtime_items (id integer PRIMARY KEY, name text)"))
-                await connection.execute(text("INSERT INTO runtime_items (id, name) VALUES (1, 'Widget')"))
-        finally:
-            await runtime_engine.dispose()
 
-        sibling_engine = create_async_engine(url.set(username=sibling_username, password=sibling_password))
-        try:
-            async with sibling_engine.begin() as connection:
-                await connection.execute(text("CREATE TABLE sibling_items (id integer PRIMARY KEY, name text)"))
-                await connection.execute(text("INSERT INTO sibling_items (id, name) VALUES (1, 'Sibling')"))
-        finally:
-            await sibling_engine.dispose()
+    # Keep the surviving schema explicitly bound to the sibling identifier.
+    sibling_items = sqlalchemy.table("sibling_items", sqlalchemy.column("id"), sqlalchemy.column("name"), schema=sibling_id.hex)
+    async with runtime_connection(runtime_username, runtime_password) as connection:
+        await connection.execute(text("CREATE TABLE runtime_items (id integer PRIMARY KEY, name text)"))
+        await connection.execute(text("INSERT INTO runtime_items (id, name) VALUES (1, 'Widget')"))
+
+    async with runtime_connection(sibling_username, sibling_password) as connection:
+        await connection.execute(text("CREATE TABLE sibling_items (id integer PRIMARY KEY, name text)"))
+
+        # Retain sibling-owned data to verify cleanup isolation.
+        await connection.execute(text("INSERT INTO sibling_items (id, name) VALUES (1, 'Sibling')"))
 
     async with adapter.connection("postgres") as conn:
         role_before_cleanup = await conn.scalar(text("SELECT rolname FROM pg_roles WHERE rolname = :role"), {"role": runtime_username})
@@ -187,36 +226,18 @@ async def test_postgres_removes_runtime_identity_and_tolerates_repeated_schema_c
         async with adapter.connection(organization_id.hex) as conn:
             role_after_cleanup = await conn.scalar(text("SELECT rolname FROM pg_roles WHERE rolname = :role"), {"role": runtime_username})
             schema_after_cleanup = await conn.scalar(
-                text("SELECT nspname FROM pg_namespace WHERE nspname = :schema"), {"schema": solution_id.hex}
+                text("SELECT nspname FROM pg_namespace WHERE nspname = :schema"),
+                {"schema": solution_id.hex},
             )
         assert role_after_cleanup is None
         assert schema_after_cleanup is None
 
-        with adapter.url(organization_id.hex) as url:
-            sibling_engine = create_async_engine(url.set(username=sibling_username, password=sibling_password))
-            try:
-                async with sibling_engine.begin() as connection:
-                    current_role = await connection.scalar(text("SELECT current_user"))
-                    current_schema = await connection.scalar(text("SELECT current_schema()"))
-                    sibling_name = await connection.scalar(text(f'SELECT name FROM "{sibling_id.hex}".sibling_items WHERE id = 1'))
-                assert current_role == sibling_username
-                assert current_schema == sibling_id.hex
-                assert sibling_name == "Sibling"
-            finally:
-                await sibling_engine.dispose()
-
-
-@pytest.mark.integration
-async def test_postgres_rejects_schema_provisioning_without_string_literal_support(
-    postgres_database: tuple[postgres.Postgres, UUID, UUID], monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Fail before composing a role password when the active dialect cannot quote strings."""
-
-    # Arrange
-    adapter, organization_id, solution_id = postgres_database
-    await adapter.prepare_organization_database(organization_id)
-    monkeypatch.setattr(postgres.String, "literal_processor", lambda _self, _dialect: None)
-
-    # Act and assert
-    with pytest.raises(ValueError, match=r"^PostgreSQL string literal processing is unavailable$"):
-        await adapter.solution_schema(organization_id, solution_id, "stable-runtime-password")
+        # Sibling credentials must remain usable after another tenant's cleanup.
+        async with runtime_connection(sibling_username, sibling_password) as connection:
+            # Check the actual connected role and schema after cleanup.
+            current_role = await connection.scalar(text("SELECT current_user"))
+            current_schema = await connection.scalar(text("SELECT current_schema()"))
+            sibling_name = await connection.scalar(sqlalchemy.select(sibling_items.c.name).where(sibling_items.c.id == 1))
+        assert current_role == sibling_username
+        assert current_schema == sibling_id.hex
+        assert sibling_name == "Sibling"

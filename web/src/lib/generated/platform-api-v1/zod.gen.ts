@@ -3,6 +3,28 @@
 import * as z from 'zod';
 
 /**
+ * AccessToken
+ *
+ * Return a short-lived opaque MCP access credential.
+ */
+export const zAccessToken = z.object({
+    scope: z.literal('mcp').optional().default('mcp'),
+    token_type: z.literal('Bearer').optional().default('Bearer'),
+    expires_in: z.int(),
+    access_token: z.string()
+});
+
+/**
+ * AccessUpdate
+ *
+ * Assign an SDK-defined role or disable Solution access with null.
+ */
+export const zAccessUpdate = z.object({
+    role: z.string().min(1).max(64).nullable(),
+    revision_id: z.uuid()
+});
+
+/**
  * AdminUserSummary
  *
  * Represent a user with its creation time for platform administrators.
@@ -17,6 +39,34 @@ export const zAdminUserSummary = z.object({
 });
 
 /**
+ * Approval
+ *
+ * Bind explicit browser approval to the validated authorization request.
+ */
+export const zApproval = z.object({
+    state: z.string().min(1).max(1024),
+    scope: z.literal('mcp').optional().default('mcp'),
+    resource: z.string().max(2048),
+    client_id: z.uuid(),
+    redirect_uri: z.string().max(2048),
+    response_type: z.literal('code'),
+    code_challenge: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
+    code_challenge_method: z.literal('S256'),
+    approve: z.boolean(),
+    solution_ids: z.array(z.uuid()).max(100).optional(),
+    organization_id: z.uuid().nullish()
+});
+
+/**
+ * AuthorizationRedirect
+ *
+ * Return a validated client redirect after a browser consent decision.
+ */
+export const zAuthorizationRedirect = z.object({
+    url: z.string()
+});
+
+/**
  * Body_request_password_reset_api_v1_auth_forgot_password_post
  */
 export const zBodyRequestPasswordResetApiV1AuthForgotPasswordPost = z.object({
@@ -28,6 +78,95 @@ export const zBodyRequestPasswordResetApiV1AuthForgotPasswordPost = z.object({
  */
 export const zBodyRequestRegistrationApiV1AuthRegisterPost = z.object({
     email: z.email()
+});
+
+/**
+ * Body_revoke_api_v1_mcp_revoke_post
+ */
+export const zBodyRevokeApiV1McpRevokePost = z.object({
+    token: z.string().max(128),
+    client_id: z.uuid()
+});
+
+/**
+ * ClientRegistration
+ *
+ * Negotiate public authorization-code clients with fixed safe callbacks.
+ */
+export const zClientRegistration = z.object({
+    client_name: z.string().min(1).max(128).optional().default('MCP client'),
+    redirect_uris: z.array(z.string()).min(1).max(10),
+    response_types: z.tuple([z.literal('code')]).optional().default(['code']),
+    token_endpoint_auth_method: z.literal('none').optional().default('none'),
+    grant_types: z.array(z.enum(['authorization_code', 'refresh_token'])).min(1).max(2).optional().default(['authorization_code'])
+});
+
+/**
+ * CompanyLocation
+ *
+ * Public contact information for one company location.
+ */
+export const zCompanyLocation = z.object({
+    kind: z.string().max(100),
+    email: z.string().max(320).nullish(),
+    phone: z.string().max(100).nullish(),
+    address: z.string().max(2000).nullish(),
+    map_url: z.string().max(2083).nullish(),
+    source_url: z.string().max(2048).nullish()
+});
+
+/**
+ * CompanyProfile
+ *
+ * Public company profile without collection evidence.
+ */
+export const zCompanyProfile = z.object({
+    id: z.uuid(),
+    uid: z.string().regex(/^CHE\d{9}$/),
+    ehra: z.string().max(20).regex(/^[0-9]+$/).nullish(),
+    logo: z.string().nullish(),
+    name: z.string().min(1).max(255),
+    slug: z.string().min(1).max(255),
+    canton: z.string().max(2).nullish(),
+    sector: z.string().min(1).max(100).nullish(),
+    website: z.string().max(255).nullish(),
+    description: z.string().max(20000).nullish(),
+    email: z.string().max(320).nullish(),
+    phone: z.string().max(100).nullish(),
+    address: z.string().max(2000).nullish(),
+    locations: z.array(zCompanyLocation).optional(),
+    legal_form: z.string().max(255).nullish(),
+    registry_url: z.string().max(255).nullish()
+});
+
+/**
+ * CompanySummary
+ *
+ * Public company directory entry.
+ */
+export const zCompanySummary = z.object({
+    id: z.uuid(),
+    uid: z.string().regex(/^CHE\d{9}$/),
+    ehra: z.string().max(20).regex(/^[0-9]+$/).nullish(),
+    logo: z.string().nullish(),
+    name: z.string().min(1).max(255),
+    slug: z.string().min(1).max(255),
+    canton: z.string().max(2).nullish(),
+    sector: z.string().min(1).max(100).nullish(),
+    website: z.string().max(255).nullish(),
+    description: z.string().max(20000).nullish()
+});
+
+/**
+ * CompanyPage
+ *
+ * Company results with the effective pagination bounds.
+ */
+export const zCompanyPage = z.object({
+    items: z.array(zCompanySummary),
+    total: z.int().gte(0),
+    page: z.int(),
+    page_size: z.int()
 });
 
 /**
@@ -56,12 +195,70 @@ export const zComputeRegistryResponse = z.object({
 });
 
 /**
+ * CurrentUser
+ *
+ * Include personal preferences only in the account's own profile.
+ */
+export const zCurrentUser = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    email: z.email(),
+    avatar: z.string(),
+    administrator: z.boolean(),
+    theme: z.enum([
+        'system',
+        'light',
+        'dark'
+    ])
+});
+
+/**
+ * DatabaseState
+ *
+ * Describe the availability of an Organization's CNPG database.
+ */
+export const zDatabaseState = z.enum([
+    'available',
+    'failed',
+    'sleeping',
+    'waking'
+]);
+
+/**
  * EmailPayload
  *
  * Return one verified email address.
  */
 export const zEmailPayload = z.object({
     email: z.email()
+});
+
+/**
+ * Endpoint
+ *
+ * Describe one registered business operation.
+ */
+export const zEndpoint = z.object({
+    path: z.string().max(512).regex(/^\//),
+    roles: z.array(z.string()).max(64),
+    method: z.enum([
+        'GET',
+        'POST',
+        'PUT',
+        'PATCH',
+        'DELETE',
+        'HEAD',
+        'OPTIONS'
+    ])
+});
+
+/**
+ * Catalog
+ *
+ * Describe the complete, deterministic Solution permission definition.
+ */
+export const zCatalog = z.object({
+    endpoints: z.array(zEndpoint).max(512)
 });
 
 /**
@@ -76,12 +273,12 @@ export const zEnvironmentMetadata = z.object({
 });
 
 /**
- * ErrorResponse
+ * GrantUpdate
  *
- * Describe the public error contract without internal diagnostics.
+ * Narrow an existing grant without silently expanding consent.
  */
-export const zErrorResponse = z.object({
-    detail: z.string()
+export const zGrantUpdate = z.object({
+    solution_ids: z.array(z.uuid()).min(1).max(100)
 });
 
 /**
@@ -91,8 +288,21 @@ export const zErrorResponse = z.object({
  */
 export const zLongLinkMetadata = z.object({
     image: z.string(),
+    banner: z.string().max(2048).nullish(),
+    version: z.string().nullish(),
     description: z.string().nullish(),
+    permissions: zCatalog.nullish(),
     environments: z.array(zEnvironmentMetadata).optional()
+});
+
+/**
+ * MemberAccess
+ *
+ * Return the saved role and its deployed revision.
+ */
+export const zMemberAccess = z.object({
+    role: z.string().nullable(),
+    revision_id: z.uuid()
 });
 
 /**
@@ -103,6 +313,16 @@ export const zLongLinkMetadata = z.object({
 export const zOAuthAvailability = z.object({
     github: z.boolean(),
     google: z.boolean()
+});
+
+/**
+ * OAuthFailure
+ *
+ * Describe OAuth errors without returning submitted credentials.
+ */
+export const zOAuthFailure = z.object({
+    error: z.string(),
+    error_description: z.string()
 });
 
 /**
@@ -146,24 +366,22 @@ export const zOperationResponse = z.object({
 });
 
 /**
+ * OrganizationByteUsage
+ *
+ * Report measured resource bytes against an Organization's configured capacity.
+ */
+export const zOrganizationByteUsage = z.object({
+    space_used: z.int().gte(0),
+    quota_bytes: z.int().gte(0)
+});
+
+/**
  * OrganizationCreate
  *
  * Validate organization creation payloads.
  */
 export const zOrganizationCreate = z.object({
     name: z.string().min(1).max(128)
-});
-
-/**
- * OrganizationQuotasResponse
- *
- * Represent stored per-Organization quotas in administrator responses.
- */
-export const zOrganizationQuotasResponse = z.object({
-    id: z.uuid(),
-    database_size_mib: z.int(),
-    database_instances: z.int(),
-    storage_quota_bytes: z.int()
 });
 
 /**
@@ -211,13 +429,26 @@ export const zOrganizationMemberUpdate = z.object({
 });
 
 /**
- * OrganizationStorageUsageResponse
+ * OrganizationTagMove
  *
- * Report current logical object usage and quota for one Organization bucket.
+ * Move a tab one place within its Organization's saved order.
  */
-export const zOrganizationStorageUsageResponse = z.object({
-    space_used: z.int().gte(0),
-    quota_bytes: z.int().gte(0)
+export const zOrganizationTagMove = z.object({
+    direction: z.enum(['up', 'down'])
+});
+
+/**
+ * OrganizationUsageUpdate
+ *
+ * Validate independently purchased resource pools.
+ */
+export const zOrganizationUsageUpdate = z.object({
+    storage_bytes: z.int().gt(0).lte(9007199254740991),
+    compute_ram_bytes: z.int().gte(268435456).lte(9007199254740991),
+    database_ram_bytes: z.int().gte(268435456).lte(9007199254740991),
+    compute_cpu_millicores: z.int().gte(250).lte(2147483647),
+    database_storage_bytes: z.int().gte(104857600).lte(9007199254740991),
+    database_cpu_millicores: z.int().gte(250).lte(2147483647)
 });
 
 /**
@@ -264,6 +495,79 @@ export const zPasswordResetComplete = z.object({
 });
 
 /**
+ * PaymentCard
+ *
+ * Expose only the saved card details needed to identify it.
+ */
+export const zPaymentCard = z.object({
+    id: z.string(),
+    brand: z.string(),
+    last4: z.string().regex(/^[0-9]{4}$/),
+    exp_year: z.int(),
+    exp_month: z.int().gte(1).lte(12),
+    is_default: z.boolean()
+});
+
+/**
+ * PaymentInvoice
+ *
+ * Expose issued Stripe invoices without customer or payment-method identifiers.
+ */
+export const zPaymentInvoice = z.object({
+    id: z.string(),
+    total: z.int(),
+    number: z.string().nullable(),
+    status: z.string().nullable(),
+    currency: z.string().regex(/^[a-z]{3}$/),
+    created_at: z.iso.datetime(),
+    has_pdf: z.boolean(),
+    hosted_invoice_url: z.url().min(1).max(2083).nullable()
+});
+
+/**
+ * PaymentRedirect
+ *
+ * Return a hosted Stripe card-registration URL.
+ */
+export const zPaymentRedirect = z.object({
+    url: z.url().min(1).max(2083)
+});
+
+/**
+ * PermissionSettings
+ *
+ * Expose discovered defaults without Solution secrets.
+ */
+export const zPermissionSettings = z.object({
+    roles: z.array(z.string()),
+    revision_id: z.uuid().nullable()
+});
+
+/**
+ * PublicOrganization
+ *
+ * Expose only a public Solution's owning Organization identity.
+ */
+export const zPublicOrganization = z.object({
+    id: z.uuid(),
+    name: z.string()
+});
+
+/**
+ * RegisteredClient
+ *
+ * Return public registration metadata, never a confidential client credential.
+ */
+export const zRegisteredClient = z.object({
+    client_name: z.string().min(1).max(128).optional().default('MCP client'),
+    redirect_uris: z.array(z.string()).min(1).max(10),
+    response_types: z.tuple([z.literal('code')]).optional().default(['code']),
+    token_endpoint_auth_method: z.literal('none').optional().default('none'),
+    grant_types: z.tuple([z.literal('authorization_code')]).optional().default(['authorization_code']),
+    client_id: z.uuid()
+});
+
+/**
  * RegistrationComplete
  *
  * Validate profile and password setup after email authentication.
@@ -274,16 +578,89 @@ export const zRegistrationComplete = z.object({
 });
 
 /**
+ * RegistryCreate
+ *
+ * Validate the registry provider and write-only credentials.
+ */
+export const zRegistryCreate = z.object({
+    provider: z.literal('ghcr').optional().default('ghcr')
+});
+
+/**
+ * RegistryResponse
+ *
+ * Expose registry connection identity without encrypted credentials.
+ */
+export const zRegistryResponse = z.object({
+    id: z.uuid(),
+    host: z.string(),
+    provider: z.literal('ghcr'),
+    username: z.string()
+});
+
+/**
+ * ResourceMetadata
+ *
+ * Publish RFC 9728 resource discovery for the platform connector.
+ */
+export const zResourceMetadata = z.object({
+    resource: z.string(),
+    scopes_supported: z.array(z.string()),
+    authorization_servers: z.array(z.string()),
+    bearer_methods_supported: z.array(z.string()).optional().default(['header'])
+});
+
+/**
+ * ServerMetadata
+ *
+ * Publish the supported public-client OAuth authorization flow.
+ */
+export const zServerMetadata = z.object({
+    issuer: z.string(),
+    token_endpoint: z.string(),
+    scopes_supported: z.array(z.string()),
+    revocation_endpoint: z.string(),
+    grant_types_supported: z.array(z.string()),
+    registration_endpoint: z.string(),
+    authorization_endpoint: z.string(),
+    response_types_supported: z.array(z.string()),
+    code_challenge_methods_supported: z.array(z.string()),
+    token_endpoint_auth_methods_supported: z.array(z.string())
+});
+
+/**
+ * SolutionChoice
+ *
+ * Describe a currently accessible Solution without runtime secrets.
+ */
+export const zSolutionChoice = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    organization_id: z.uuid(),
+    organization_name: z.string()
+});
+
+/**
+ * Consent
+ *
+ * Describe the actual client callback and available Solution choices.
+ */
+export const zConsent = z.object({
+    expires_in: z.int(),
+    client_name: z.string(),
+    redirect_uri: z.string(),
+    solutions: z.array(zSolutionChoice)
+});
+
+/**
  * SolutionCreate
  *
  * Validate solution creation metadata and release configuration.
  */
 export const zSolutionCreate = z.object({
     envs: z.record(z.string(), z.string()).optional(),
-    image: z.string(),
     name: z.string().min(1).max(100),
-    min_scale: z.union([z.literal(0), z.literal(1)]).optional().default(0),
-    idle_seconds: z.int().gte(0).lte(3600).optional().default(60),
+    image: z.string(),
     description: z.string().max(255).nullish()
 });
 
@@ -294,9 +671,17 @@ export const zSolutionCreate = z.object({
  */
 export const zSolutionPatch = z.object({
     envs: z.record(z.string(), z.string().nullable()).optional(),
-    min_scale: z.union([z.literal(0), z.literal(1)]).nullish(),
-    idle_seconds: z.int().gte(0).lte(3600).nullish(),
+    expected_image: z.string().nullish(),
     expected_revision_id: z.uuid().nullish()
+});
+
+/**
+ * SolutionTagsWrite
+ *
+ * Replace one Solution's category assignments.
+ */
+export const zSolutionTagsWrite = z.object({
+    tag_ids: z.array(z.uuid()).max(100)
 });
 
 /**
@@ -305,12 +690,20 @@ export const zSolutionPatch = z.object({
  * Expose a candidate and configured names, never environment values.
  */
 export const zSolutionUpdateCheck = z.object({
-    min_scale: z.union([z.literal(0), z.literal(1)]),
-    idle_seconds: z.int(),
     revision_id: z.uuid(),
     current_image: z.string(),
+    current_version: z.string().nullish(),
     configured_envs: z.array(z.string()),
     metadata: zLongLinkMetadata
+});
+
+/**
+ * SolutionVisibility
+ *
+ * Validate a maintainer's publication decision.
+ */
+export const zSolutionVisibility = z.object({
+    public: z.boolean()
 });
 
 /**
@@ -332,7 +725,6 @@ export const zStatus = z.enum([
 export const zOrganizationIdentity = z.object({
     id: z.uuid(),
     name: z.string(),
-    slug: z.string(),
     status: zStatus
 });
 
@@ -344,11 +736,37 @@ export const zOrganizationIdentity = z.object({
 export const zOrganizationSolutionSummary = z.object({
     id: z.uuid(),
     name: z.string(),
-    slug: z.string(),
+    public: z.boolean().optional().default(false),
     description: z.string().nullish(),
+    tag_ids: z.array(z.uuid()).optional(),
     status: zStatus,
     deployment_pending: z.boolean(),
-    desired_revision_id: z.uuid().nullable()
+    desired_revision_id: z.uuid().nullable(),
+    banner: z.string().nullish(),
+    deployed_version: z.string().nullish()
+});
+
+/**
+ * OrganizationUsage
+ *
+ * Describe current Organization usage, limits, and month-end pricing.
+ */
+export const zOrganizationUsage = z.object({
+    cpu_monthly_price: z.int().optional().default(1000),
+    ram_gib_monthly_price: z.int().optional().default(500),
+    storage_gib_monthly_price: z.int().optional().default(1),
+    status: zStatus,
+    solutions: z.int().gte(0),
+    max_solutions: z.int(),
+    stripe_enabled: z.boolean(),
+    has_payment_method: z.boolean(),
+    database_state: zDatabaseState,
+    storage_bytes: z.int(),
+    compute_ram_bytes: z.int(),
+    database_ram_bytes: z.int(),
+    compute_cpu_millicores: z.int(),
+    database_storage_bytes: z.int(),
+    database_cpu_millicores: z.int()
 });
 
 /**
@@ -360,21 +778,48 @@ export const zPageOrganizationIdentity = z.object({
 });
 
 /**
+ * PublicSolution
+ *
+ * Expose public display metadata without deployment configuration or credentials.
+ */
+export const zPublicSolution = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    description: z.string().nullable(),
+    status: zStatus,
+    public: z.boolean(),
+    banner: z.string().nullish(),
+    deployed_version: z.string().nullable(),
+    organization: zPublicOrganization
+});
+
+/**
+ * Page[PublicSolution]
+ */
+export const zPagePublicSolution = z.object({
+    items: z.array(zPublicSolution),
+    total: z.int().gte(0)
+});
+
+/**
  * SolutionResponse
  *
  * Represent one solution in API responses.
  */
 export const zSolutionResponse = z.object({
     id: z.uuid(),
-    organization: zOrganizationIdentity,
     name: z.string(),
-    slug: z.string(),
+    public: z.boolean().optional().default(false),
     description: z.string().nullable(),
-    image_desired: z.string(),
-    desired_revision_id: z.uuid().nullable(),
-    deployed_revision_id: z.uuid().nullable(),
+    tag_ids: z.array(z.uuid()).optional(),
     status: zStatus,
     deployment_pending: z.boolean(),
+    desired_revision_id: z.uuid().nullable(),
+    banner: z.string().nullish(),
+    deployed_version: z.string().nullish(),
+    organization: zOrganizationIdentity,
+    image_desired: z.string(),
+    deployed_revision_id: z.uuid().nullable(),
     created_at: z.iso.datetime()
 });
 
@@ -387,12 +832,89 @@ export const zPageSolutionResponse = z.object({
 });
 
 /**
+ * TagIcon
+ *
+ * Limit tab icons to the supported Lucide choices.
+ */
+export const zTagIcon = z.enum([
+    'tag',
+    'book-open',
+    'users',
+    'folder',
+    'layers',
+    'wrench',
+    'calendar',
+    'building-2',
+    'chart-no-axes-combined',
+    'app-window',
+    'briefcase-business',
+    'clipboard-list'
+]);
+
+/**
+ * OrganizationTagWrite
+ *
+ * Validate an editable shared tab name.
+ */
+export const zOrganizationTagWrite = z.object({
+    icon: zTagIcon,
+    name: z.string().min(1).max(64)
+});
+
+/**
+ * TagKind
+ *
+ * Keep tab filtering independent of its editable name.
+ */
+export const zTagKind = z.enum(['all', 'tag']);
+
+/**
+ * OrganizationTagResponse
+ *
+ * Expose category identity and its display name.
+ */
+export const zOrganizationTagResponse = z.object({
+    id: z.uuid(),
+    icon: zTagIcon,
+    kind: zTagKind,
+    name: z.string()
+});
+
+/**
+ * TokenExchange
+ *
+ * Validate the form fields binding one authorization-code exchange.
+ */
+export const zTokenExchange = z.object({
+    code: z.string().max(128),
+    resource: z.string().max(2048),
+    client_id: z.uuid(),
+    grant_type: z.string().max(64),
+    redirect_uri: z.string().max(2048),
+    code_verifier: z.string().regex(/^[A-Za-z0-9._~-]{43,128}$/)
+});
+
+/**
  * TokenPayload
  *
  * Validate one unchanged authentication token.
  */
 export const zTokenPayload = z.object({
     token: z.string().min(1).max(4096)
+});
+
+/**
+ * TokenSummary
+ *
+ * Expose revocation handles without access credentials or hashes.
+ */
+export const zTokenSummary = z.object({
+    id: z.uuid(),
+    client_id: z.uuid(),
+    client_name: z.string(),
+    expires_at: z.iso.datetime(),
+    solution_ids: z.array(z.uuid()),
+    organization_id: z.uuid()
 });
 
 /**
@@ -418,14 +940,14 @@ export const zOrganizationMemberAccessResponse = z.object({
 });
 
 /**
- * OrganizationDetails
+ * UserOrganizationInvitation
  *
- * Represent an Organization with its member access.
+ * Represent one pending Organization invitation for the current user.
  */
-export const zOrganizationDetails = z.object({
+export const zUserOrganizationInvitation = z.object({
     organization: zOrganizationIdentity,
-    members: z.array(zOrganizationMemberAccessResponse),
-    invitations: z.array(zOrganizationInvitationResponse)
+    role: zOrganizationRoles,
+    id: z.uuid()
 });
 
 /**
@@ -458,314 +980,38 @@ export const zUserSummary = z.object({
  */
 export const zUserUpdate = z.object({
     name: z.string().min(1).max(255).nullish(),
-    avatar: z.string().max(2048).nullish()
+    avatar: z.string().max(2048).nullish(),
+    theme: z.enum([
+        'system',
+        'light',
+        'dark'
+    ]).nullish()
 });
 
 /**
- * Successful Response
+ * ValidationError
  */
-export const zGetOauthAvailabilityApiV1AuthOauthGetResponse = zOAuthAvailability;
-
-export const zPasswordLoginApiV1AuthPasswordLoginPostBody = zPasswordLogin;
-
-/**
- * Successful Response
- */
-export const zPasswordLoginApiV1AuthPasswordLoginPostResponse = z.void();
-
-export const zRequestPasswordResetApiV1AuthForgotPasswordPostBody = zBodyRequestPasswordResetApiV1AuthForgotPasswordPost;
-
-export const zVerifyPasswordResetTokenApiV1AuthResetPasswordVerifyPostBody = zTokenPayload;
-
-/**
- * Successful Response
- */
-export const zVerifyPasswordResetTokenApiV1AuthResetPasswordVerifyPostResponse = z.void();
-
-/**
- * Successful Response
- */
-export const zGetPasswordResetSetupApiV1AuthResetPasswordSetupGetResponse = z.void();
-
-export const zResetPasswordApiV1AuthResetPasswordPostBody = zPasswordResetComplete;
-
-/**
- * Successful Response
- */
-export const zResetPasswordApiV1AuthResetPasswordPostResponse = z.void();
-
-export const zRequestRegistrationApiV1AuthRegisterPostBody = zBodyRequestRegistrationApiV1AuthRegisterPost;
-
-export const zVerifyRegistrationTokenApiV1AuthVerifyPostBody = zTokenPayload;
-
-/**
- * Successful Response
- */
-export const zVerifyRegistrationTokenApiV1AuthVerifyPostResponse = zEmailPayload;
-
-/**
- * Successful Response
- */
-export const zGetRegistrationSetupApiV1AuthRegisterSetupGetResponse = zEmailPayload;
-
-export const zCompleteRegistrationApiV1AuthRegisterCompletePostBody = zRegistrationComplete;
-
-/**
- * Successful Response
- */
-export const zCompleteRegistrationApiV1AuthRegisterCompletePostResponse = zUserSummary;
-
-export const zListSolutionsApiV1SolutionsGetQuery = z.object({
-    page: z.int().gte(1).optional().default(1),
-    page_size: z.int().gte(1).lte(100).optional().default(25)
+export const zValidationError = z.object({
+    loc: z.array(z.union([z.string(), z.int()])),
+    msg: z.string(),
+    type: z.string(),
+    input: z.unknown().optional(),
+    ctx: z.record(z.string(), z.unknown()).optional()
 });
 
 /**
- * Successful Response
+ * HTTPValidationError
  */
-export const zListSolutionsApiV1SolutionsGetResponse = zPageSolutionResponse;
-
-export const zGetOrganizationSolutionsApiV1OrganizationsOrganizationIdSolutionsGetPath = z.object({
-    organization_id: z.uuid()
+export const zHttpValidationError = z.object({
+    detail: z.array(zValidationError).optional()
 });
 
 /**
- * Response Get Organization Solutions Api V1 Organizations  Organization Id  Solutions Get
+ * RegistryCreate
  *
- * Successful Response
+ * Validate the registry provider and write-only credentials.
  */
-export const zGetOrganizationSolutionsApiV1OrganizationsOrganizationIdSolutionsGetResponse = z.array(zOrganizationSolutionSummary);
-
-export const zCreateSolutionApiV1OrganizationsOrganizationIdSolutionsPostBody = zSolutionCreate;
-
-export const zCreateSolutionApiV1OrganizationsOrganizationIdSolutionsPostPath = z.object({
-    organization_id: z.uuid()
+export const zRegistryCreateWritable = z.object({
+    provider: z.literal('ghcr').optional().default('ghcr'),
+    credential: z.string().min(1).max(4096)
 });
-
-/**
- * Successful Response
- */
-export const zCreateSolutionApiV1OrganizationsOrganizationIdSolutionsPostResponse = z.void();
-
-export const zCheckUpdateApiV1SolutionsSolutionIdUpdateGetPath = z.object({
-    solution_id: z.uuid()
-});
-
-/**
- * Successful Response
- */
-export const zCheckUpdateApiV1SolutionsSolutionIdUpdateGetResponse = zSolutionUpdateCheck;
-
-export const zApplyUpdateApiV1SolutionsSolutionIdUpdatePostBody = zSolutionPatch;
-
-export const zApplyUpdateApiV1SolutionsSolutionIdUpdatePostPath = z.object({
-    solution_id: z.uuid()
-});
-
-/**
- * Successful Response
- */
-export const zApplyUpdateApiV1SolutionsSolutionIdUpdatePostResponse = z.void();
-
-export const zGetSolutionLogsApiV1SolutionsSolutionIdLogsGetPath = z.object({
-    solution_id: z.uuid()
-});
-
-/**
- * Response Get Solution Logs Api V1 Solutions  Solution Id  Logs Get
- *
- * Successful Response
- */
-export const zGetSolutionLogsApiV1SolutionsSolutionIdLogsGetResponse = z.array(z.string());
-
-export const zDeleteSolutionApiV1SolutionsSolutionIdDeletePath = z.object({
-    solution_id: z.uuid()
-});
-
-/**
- * Successful Response
- */
-export const zDeleteSolutionApiV1SolutionsSolutionIdDeleteResponse = z.void();
-
-export const zListComputeRegistriesApiV1ComputesGetQuery = z.object({
-    page: z.int().gte(1).optional().default(1),
-    page_size: z.int().gte(1).lte(100).optional().default(25)
-});
-
-/**
- * Successful Response
- */
-export const zListComputeRegistriesApiV1ComputesGetResponse = zPageComputeRegistryResponse;
-
-export const zCreateComputeRegistryApiV1ComputesPostBody = zComputeRegistryCreate;
-
-/**
- * Successful Response
- */
-export const zCreateComputeRegistryApiV1ComputesPostResponse = zComputeRegistryResponse;
-
-export const zDeleteComputeRegistryApiV1ComputesRegistryIdDeletePath = z.object({
-    registry_id: z.uuid()
-});
-
-/**
- * Successful Response
- */
-export const zDeleteComputeRegistryApiV1ComputesRegistryIdDeleteResponse = z.void();
-
-/**
- * Response Healthz Api V1 Healthz Get
- *
- * Successful Response
- */
-export const zHealthzApiV1HealthzGetResponse = z.record(z.string(), z.boolean());
-
-/**
- * Response Readyz Api V1 Readyz Get
- *
- * Successful Response
- */
-export const zReadyzApiV1ReadyzGetResponse = z.record(z.string(), z.boolean());
-
-export const zInspectImageApiV1ImageGetQuery = z.object({
-    image: z.string()
-});
-
-/**
- * Successful Response
- */
-export const zInspectImageApiV1ImageGetResponse = zLongLinkMetadata;
-
-export const zListOperationsApiV1OperationsGetQuery = z.object({
-    page: z.int().gte(1).optional().default(1),
-    page_size: z.int().gte(1).lte(100).optional().default(25)
-});
-
-/**
- * Successful Response
- */
-export const zListOperationsApiV1OperationsGetResponse = zPageOperationResponse;
-
-export const zListOrganizationsApiV1OrganizationsGetQuery = z.object({
-    page: z.int().gte(1).optional().default(1),
-    page_size: z.int().gte(1).lte(100).optional().default(25)
-});
-
-/**
- * Successful Response
- */
-export const zListOrganizationsApiV1OrganizationsGetResponse = zPageOrganizationIdentity;
-
-export const zCreateOrganizationApiV1OrganizationsPostBody = zOrganizationCreate;
-
-/**
- * Successful Response
- */
-export const zCreateOrganizationApiV1OrganizationsPostResponse = zOrganizationIdentity;
-
-export const zGetOrganizationBySlugApiV1OrganizationsSlugOrganizationSlugGetPath = z.object({
-    organization_slug: z.string()
-});
-
-/**
- * Successful Response
- */
-export const zGetOrganizationBySlugApiV1OrganizationsSlugOrganizationSlugGetResponse = zUserOrganizationMembership;
-
-export const zDeleteOrganizationApiV1OrganizationsOrganizationIdDeletePath = z.object({
-    organization_id: z.uuid()
-});
-
-/**
- * Successful Response
- */
-export const zDeleteOrganizationApiV1OrganizationsOrganizationIdDeleteResponse = zOrganizationIdentity;
-
-export const zGetOrganizationApiV1OrganizationsOrganizationIdGetPath = z.object({
-    organization_id: z.uuid()
-});
-
-/**
- * Successful Response
- */
-export const zGetOrganizationApiV1OrganizationsOrganizationIdGetResponse = zOrganizationDetails;
-
-export const zGetOrganizationQuotasApiV1OrganizationsOrganizationIdQuotasGetPath = z.object({
-    organization_id: z.uuid()
-});
-
-/**
- * Successful Response
- */
-export const zGetOrganizationQuotasApiV1OrganizationsOrganizationIdQuotasGetResponse = zOrganizationQuotasResponse;
-
-export const zGetOrganizationStorageUsageApiV1OrganizationsOrganizationIdStorageGetPath = z.object({
-    organization_id: z.uuid()
-});
-
-/**
- * Successful Response
- */
-export const zGetOrganizationStorageUsageApiV1OrganizationsOrganizationIdStorageGetResponse = zOrganizationStorageUsageResponse;
-
-export const zCreateOrganizationInvitationApiV1OrganizationsOrganizationIdInvitationsPostBody = zOrganizationInvitationCreate;
-
-export const zCreateOrganizationInvitationApiV1OrganizationsOrganizationIdInvitationsPostPath = z.object({
-    organization_id: z.uuid()
-});
-
-/**
- * Successful Response
- */
-export const zCreateOrganizationInvitationApiV1OrganizationsOrganizationIdInvitationsPostResponse = z.void();
-
-export const zRevokeOrganizationInvitationApiV1OrganizationsOrganizationIdInvitationsInvitationIdDeletePath = z.object({
-    invitation_id: z.uuid(),
-    organization_id: z.uuid()
-});
-
-/**
- * Successful Response
- */
-export const zRevokeOrganizationInvitationApiV1OrganizationsOrganizationIdInvitationsInvitationIdDeleteResponse = z.void();
-
-export const zUpdateOrganizationMemberApiV1OrganizationsOrganizationIdMembersMemberIdPatchBody = zOrganizationMemberUpdate;
-
-export const zUpdateOrganizationMemberApiV1OrganizationsOrganizationIdMembersMemberIdPatchPath = z.object({
-    member_id: z.uuid(),
-    organization_id: z.uuid()
-});
-
-/**
- * Successful Response
- */
-export const zUpdateOrganizationMemberApiV1OrganizationsOrganizationIdMembersMemberIdPatchResponse = z.void();
-
-/**
- * Successful Response
- */
-export const zGetMeApiV1MeGetResponse = zUserSummary;
-
-export const zPatchMeApiV1MePatchBody = zUserUpdate;
-
-/**
- * Successful Response
- */
-export const zPatchMeApiV1MePatchResponse = zUserSummary;
-
-/**
- * Response Get My Organizations Api V1 Me Organizations Get
- *
- * Successful Response
- */
-export const zGetMyOrganizationsApiV1MeOrganizationsGetResponse = z.array(zUserOrganizationMembership);
-
-export const zListUsersApiV1UsersGetQuery = z.object({
-    page: z.int().gte(1).optional().default(1),
-    page_size: z.int().gte(1).lte(100).optional().default(25)
-});
-
-/**
- * Successful Response
- */
-export const zListUsersApiV1UsersGetResponse = zPageAdminUserSummary;

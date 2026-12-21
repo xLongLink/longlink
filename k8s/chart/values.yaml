@@ -1,15 +1,31 @@
+cloudnative-pg:
+    image:
+        tag: 1.31.0@sha256:6ed63fb1eabc68487e1abdc5ca70973ccb8caced885f887a8953f0260ca9293e
+    fullnameOverride: cnpg-controller-manager
+    namespaceOverride: cnpg-system
+
 gateway:
     service:
         type: LoadBalancer
 
 storage:
+    image:
+        repository: nginx
+        tag: 1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+    resources:
+        requests:
+            cpu: 100m
+            memory: 64Mi
+        limits:
+            cpu: '1'
+            memory: 256Mi
     service:
         type: LoadBalancer
 
 rustfs:
     image:
         repository: rustfs/rustfs
-        tag: 1.0.0-rc.6@sha256:97171b3d72cd47dc81000f92ea84de25608bfc35a94c965501afaeb5d99f6035
+        tag: 1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
     mode: standalone
     storage:
         name: block-storage

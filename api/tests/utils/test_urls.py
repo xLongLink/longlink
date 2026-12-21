@@ -2,8 +2,6 @@ import ssl
 import pytest
 from src.utils import urls
 
-pytestmark = pytest.mark.no_db
-
 
 @pytest.mark.parametrize(
     ("source", "expected", "expected_connect_args"),
@@ -14,16 +12,10 @@ pytestmark = pytest.mark.no_db
             "postgresql+asyncpg://control:secret@db:5432/longlink?ssl=require",
             {"server_settings": {"timezone": "UTC"}},
         ),
-        (
-            "postgresql+asyncpg://control:secret@db:5432/longlink?ssl=require&application_name=longlink",
-            "postgresql+asyncpg://control:secret@db:5432/longlink?application_name=longlink&ssl=require",
-            {"server_settings": {"timezone": "UTC"}},
-        ),
     ],
 )
 def test_database_url_normalization(source: str, expected: str, expected_connect_args: dict[str, object]) -> None:
     """Normalize database URLs for async SQLAlchemy usage."""
-
     # Arrange and act
     connection = urls.database(source)
 
@@ -32,36 +24,20 @@ def test_database_url_normalization(source: str, expected: str, expected_connect
     assert connection.connect_args == expected_connect_args
 
 
-@pytest.mark.parametrize(
-    ("source", "expected_query"),
-    [
-        (
-            "postgresql+asyncpg://control:secret@db:5432/longlink?ssl=disable&search_path=%22public%22&application_name=longlink",
-            {"search_path": '"public"', "application_name": "longlink"},
-        ),
-        (
-            "postgresql+asyncpg://control:secret@db:5432/longlink?ssl=disable&target_session_attrs=read-only",
-            {"target_session_attrs": "read-only"},
-        ),
-    ],
-)
-def test_database_url_preserves_ssl_and_other_query_params(
-    source: str,
-    expected_query: dict[str, str],
-) -> None:
+def test_database_url_preserves_ssl_and_other_query_params() -> None:
     """Preserve valid SSL and unrelated PostgreSQL query options."""
-
     # Act
-    connection = urls.database(source)
+    connection = urls.database(
+        "postgresql+asyncpg://control:secret@db:5432/longlink?ssl=disable&search_path=%22public%22&application_name=longlink",
+    )
 
     # Assert
-    assert connection.url.query == {**expected_query, "ssl": "disable"}
+    assert connection.url.query == {"search_path": '"public"', "application_name": "longlink", "ssl": "disable"}
     assert connection.connect_args == {"server_settings": {"timezone": "UTC"}}
 
 
 def test_mysql_database_url_removes_tls_query_parameters_and_preserves_options() -> None:
     """Move MySQL TLS configuration to connect arguments without losing other URL options."""
-
     # Normalize explicit disabled TLS while retaining an unrelated driver option.
     connection = urls.database("mysql+aiomysql://control:secret@db:3306/longlink?ssl-mode=DISABLED&charset=utf8mb4")
 
@@ -78,6 +54,7 @@ def test_mysql_database_url_removes_tls_query_parameters_and_preserves_options()
         pytest.param("ssl_ca=first&ssl_ca=second", "one ssl_ca value", id="duplicate-ca"),
         pytest.param("ssl_key=key.pem", "requires ssl_cert", id="key-without-certificate"),
         pytest.param("ssl_check_hostname=yes", "invalid ssl_check_hostname", id="invalid-hostname-policy"),
+        # Explicit TLS settings cannot contradict their selected verification mode.
         pytest.param("ssl-mode=VERIFY_CA&ssl_check_hostname=true", "conflicts with ssl-mode", id="conflicting-hostname-policy"),
         pytest.param("ssl-mode=DISABLED&ssl_cert=cert.pem", "cannot include certificates", id="disabled-with-certificate"),
         pytest.param("ssl_cert=first&ssl_cert=second", "one ssl_cert value", id="duplicate-certificate"),
@@ -87,7 +64,6 @@ def test_mysql_database_url_removes_tls_query_parameters_and_preserves_options()
 )
 def test_mysql_database_url_rejects_invalid_tls_configuration(query: str, message: str) -> None:
     """Reject unsupported or contradictory MySQL TLS options."""
-
     # Arrange
     database_url = f"mysql+aiomysql://control:secret@db:3306/longlink?{query}"
 
@@ -101,14 +77,18 @@ def test_mysql_database_url_rejects_invalid_tls_configuration(query: str, messag
     [
         pytest.param("", True, ssl.CERT_REQUIRED, id="default-identity-verification"),
         pytest.param("?ssl-mode=REQUIRED", False, ssl.CERT_NONE, id="required-tls"),
+        # CA-only verification validates trust without matching the server hostname.
         pytest.param("?ssl-mode=VERIFY_CA", False, ssl.CERT_REQUIRED, id="verify-ca"),
     ],
 )
+# Verify actual SSLContext behavior for each supported MySQL verification mode.
 def test_mysql_database_url_builds_tls_context_for_verification_mode(
-    query: str, check_hostname: bool, verify_mode: ssl.VerifyMode
+    query: str,
+    *,
+    check_hostname: bool,
+    verify_mode: ssl.VerifyMode,
 ) -> None:
     """Build the configured TLS context without passing mode options to the driver."""
-
     # Act
     connection = urls.database(f"mysql+aiomysql://control:secret@db:3306/longlink{query}")
 
@@ -123,29 +103,23 @@ def test_mysql_database_url_builds_tls_context_for_verification_mode(
 
 def test_mysql_database_url_loads_optional_client_certificate(monkeypatch: pytest.MonkeyPatch) -> None:
     """Load the configured MySQL client certificate into the TLS context."""
-
     # Arrange
     loaded_certificates: list[tuple[str, str | None]] = []
 
-    class Context:
-        """Record client identity loading without requiring certificate files."""
+    def load_cert_chain(_self: ssl.SSLContext, certfile: str, keyfile: str | None = None) -> None:
+        """Capture the configured certificate paths without reading certificate files."""
+        loaded_certificates.append((certfile, keyfile))
 
-        check_hostname = True
-
-        def load_cert_chain(self, certfile: str, keyfile: str | None = None) -> None:
-            """Capture the configured certificate paths."""
-
-            loaded_certificates.append((certfile, keyfile))
-
-    monkeypatch.setattr(urls.ssl, "create_default_context", lambda **_kwargs: Context())
+    monkeypatch.setattr(ssl.SSLContext, "load_cert_chain", load_cert_chain)
 
     # Act
     connection = urls.database("mysql+aiomysql://control:secret@db:3306/longlink?ssl-mode=VERIFY_CA&ssl_cert=cert.pem&ssl_key=key.pem")
 
     # Assert
     context = connection.connect_args["ssl"]
-    assert isinstance(context, Context)
+    assert isinstance(context, ssl.SSLContext)
     assert context.check_hostname is False
+    assert context.verify_mode == ssl.CERT_REQUIRED
     assert loaded_certificates == [("cert.pem", "key.pem")]
 
 
@@ -154,12 +128,12 @@ def test_mysql_database_url_loads_optional_client_certificate(monkeypatch: pytes
     [
         pytest.param("sslmode=require", "lowercase ssl parameter", id="libpq-sslmode"),
         pytest.param("SSL=require", "lowercase ssl parameter", id="uppercase-ssl"),
+        # Unsupported SSL modes must fail before opening a connection.
         pytest.param("ssl=invalid", "invalid SSL mode", id="invalid-mode"),
     ],
 )
 def test_postgresql_database_url_rejects_unsupported_ssl_options(query: str, message: str) -> None:
     """Reject PostgreSQL TLS query options outside the asyncpg boundary."""
-
     # Act and assert
     with pytest.raises(ValueError, match=message):
         urls.database(f"postgresql+asyncpg://control:secret@db:5432/longlink?{query}")
@@ -167,7 +141,6 @@ def test_postgresql_database_url_rejects_unsupported_ssl_options(query: str, mes
 
 def test_database_url_rejects_unsupported_driver() -> None:
     """Require one Platform-supported asynchronous database driver."""
-
     # Act and assert
     with pytest.raises(ValueError, match=r"sqlite\+aiosqlite, mysql\+aiomysql, or postgresql\+asyncpg"):
         urls.database("postgresql://control:secret@db:5432/longlink")

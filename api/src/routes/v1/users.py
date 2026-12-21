@@ -1,53 +1,77 @@
-from fastapi import Depends, APIRouter
-from src.auth import authuser, authadmin, get_session
-from src.models.users import UserUpdate, UserSummary, AdminUserSummary, UserOrganizationMembership
-from src.database.services import users, organizations
-from src.models.pagination import Page, Pagination
-from sqlalchemy.ext.asyncio import AsyncSession
+from src import auth
+from uuid import UUID
+from fastapi import APIRouter
+from collections.abc import Sequence
+from src.models.users import UserUpdate, CurrentUser, UserOrganizationInvitation, UserOrganizationMembership
+from src.database.services import invitations, organizations
 from src.database.models.users import User
+from src.database.models.association import UserOrganization
+from src.database.models.invitations import OrganizationInvitation
 
 router = APIRouter()
 
 
-@router.get("/me", response_model=UserSummary)
-async def get_me(user: User = Depends(authuser)):
-    """Return the authenticated user's details."""
+@router.get("/me", response_model=CurrentUser)
+async def get_me(user: auth.CurrentUser) -> User:
+    """Return the authenticated user's details.
 
+    Returns:
+        The authenticated active user.
+
+    """
     return user
 
 
 @router.get("/me/organizations", response_model=list[UserOrganizationMembership])
-async def get_my_organizations(user: User = Depends(authuser), session: AsyncSession = Depends(get_session)):
-    """Return the authenticated user's organization memberships."""
+async def get_my_organizations(session: auth.Session, user: auth.CurrentUser) -> Sequence[UserOrganization]:
+    """Return the authenticated user's organization memberships.
 
+    Returns:
+        The user's memberships in active Organizations.
+
+    """
     # Return active membership response data through the Organization persistence service.
     return await organizations.memberships(session, user.id)
 
 
-@router.get("/users", response_model=Page[AdminUserSummary])
-async def list_users(
-    _: User = Depends(authadmin),
-    pagination: Pagination = Depends(),
-    session: AsyncSession = Depends(get_session),
-):
-    """Return all user summaries for administrator views."""
+@router.get("/me/invitations", response_model=list[UserOrganizationInvitation])
+async def get_my_invitations(session: auth.Session, user: auth.CurrentUser) -> Sequence[OrganizationInvitation]:
+    """Return the authenticated user's pending Organization invitations.
 
-    items, total = await users.fetch_page(session, pagination)
-    return {"items": items, "total": total}
+    Returns:
+        Unexpired invitations addressed to the user's email for active Organizations.
+
+    """
+    # Match unexpired invitations to the account's email address.
+    return await invitations.pending(session, user)
 
 
-@router.patch("/me", response_model=UserSummary)
-async def patch_me(payload: UserUpdate, user: User = Depends(authuser), session: AsyncSession = Depends(get_session)):
-    """Update the authenticated user's details."""
-
-    # Commit profile changes and durable projection demand together, without a no-op transaction.
-    if (payload.name is None or payload.name == user.name) and (payload.avatar is None or payload.avatar == user.avatar):
-        return user
-
-    if payload.name is not None:
-        user.name = payload.name
-    if payload.avatar is not None:
-        user.avatar = payload.avatar
-
+@router.post("/me/invitations/{invitation_id}/accept", status_code=204)
+async def accept_my_invitation(session: auth.Session, invitation_id: UUID, user: auth.CurrentUser) -> None:
+    """Join an Organization by accepting one pending invitation."""
+    # Commit the new membership together with the consumed invitation.
+    await invitations.accept(session, user, invitation_id)
     await session.commit()
+
+
+@router.delete("/me/invitations/{invitation_id}", status_code=204)
+async def decline_my_invitation(session: auth.Session, invitation_id: UUID, user: auth.CurrentUser) -> None:
+    """Decline one pending Organization invitation."""
+    # Delete the invitation so it also disappears from the Organization's invitation list.
+    await invitations.decline(session, user, invitation_id)
+    await session.commit()
+
+
+@router.patch("/me", response_model=CurrentUser)
+async def patch_me(session: auth.Session, payload: UserUpdate, user: auth.CurrentUser) -> User:
+    """Update the authenticated user's details.
+
+    Returns:
+        The user with updated profile details.
+
+    """
+    # Persist the authoritative profile; Solutions refresh it on the user's next request.
+    user.sqlmodel_update(payload.model_dump(exclude_none=True))
+    await session.commit()
+
     return user

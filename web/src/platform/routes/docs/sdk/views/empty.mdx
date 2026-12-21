@@ -1,0 +1,38 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Empty, Button } from '@xlonglink/core/ui';
+
+export function EmptyExample() {
+    return (
+        <Empty
+            icon="folder-code"
+            title="No Projects Yet"
+            description="You haven't created any projects yet. Get started by creating your first project."
+        >
+            <Button type="button">Create Project</Button>
+            <Button type="button" variant="outline">
+                Import Project
+            </Button>
+        </Empty>
+    );
+}
+
+<ViewLayout name="Empty">
+
+<ExampleWindow title="Project actions" preview={<EmptyExample />}>
+
+```jsx
+function Example() {
+    return (
+        <Empty icon="folder-code" title="No Projects Yet" description="Create or import your first project.">
+            <Button type="button">Create Project</Button>
+            <Button type="button" variant="outline">
+                Import Project
+            </Button>
+        </Empty>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

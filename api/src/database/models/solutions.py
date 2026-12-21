@@ -1,11 +1,10 @@
 from uuid import UUID, uuid4
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, ClassVar, Optional
 from datetime import datetime
 from sqlmodel import Field, Relationship
-from sqlalchemy import Enum, Column, Integer, CheckConstraint, UniqueConstraint, ForeignKeyConstraint, event, inspect
+from sqlalchemy import Enum, Text, Column, UniqueConstraint, ForeignKeyConstraint, event, inspect
 from sqlalchemy.orm import Mapper
 from src.environments import env
-from src.models.types import MinScale
 from sqlalchemy.engine import Connection
 from src.database.types import EncryptedType
 from src.models.statuses import Status
@@ -13,6 +12,7 @@ from src.database.models.base import AuditTable
 
 # Import relationship targets only during type checking.
 if TYPE_CHECKING:
+    from src.database.models.tags import SolutionTag
     from src.database.models.organizations import Organization
 
 
@@ -24,12 +24,20 @@ class Solution(AuditTable, table=True):
 
     __tablename__: ClassVar[str] = "solutions"
     __table_args__ = (
-        UniqueConstraint("organization_id", "slug"),
+        UniqueConstraint("organization_id", "id", name="uq_solutions_organization_id"),
         ForeignKeyConstraint(
-            ["id", "desired_revision_id"], ["revisions.solution_id", "revisions.id"], name="solution_desired_revision", use_alter=True
+            # A desired revision must belong to this Solution.
+            ["id", "desired_revision_id"],
+            ["revisions.solution_id", "revisions.id"],
+            name="solution_desired_revision",
+            use_alter=True,
         ),
+        # Observed revisions must belong to the same Solution too.
         ForeignKeyConstraint(
-            ["id", "deployed_revision_id"], ["revisions.solution_id", "revisions.id"], name="solution_deployed_revision", use_alter=True
+            ["id", "deployed_revision_id"],
+            ["revisions.solution_id", "revisions.id"],
+            name="solution_deployed_revision",
+            use_alter=True,
         ),
     )
 
@@ -41,7 +49,7 @@ class Solution(AuditTable, table=True):
 
     # Metadata
     name: str = Field(max_length=100)
-    slug: str = Field(max_length=100)
+    public: bool = Field(default=False)
     description: str | None = Field(default=None, max_length=255)
 
     # Desired release
@@ -62,24 +70,45 @@ class Solution(AuditTable, table=True):
 
     # Relationships
     organization: "Organization" = Relationship()
+    tag_assignments: list["SolutionTag"] = Relationship(sa_relationship_kwargs={"lazy": "raise", "passive_deletes": "all"})
     desired_revision: "Revision" = Relationship(
         sa_relationship_kwargs={
             "primaryjoin": "Solution.desired_revision_id == Revision.id",
             "foreign_keys": "Solution.desired_revision_id",
-            "lazy": "selectin",
-        }
+            "lazy": "raise",
+        },
     )
+    deployed_revision: Optional["Revision"] = Relationship(
+        sa_relationship_kwargs={
+            "primaryjoin": "Solution.deployed_revision_id == Revision.id",
+            "foreign_keys": "Solution.deployed_revision_id",
+            "lazy": "raise",
+        },
+    )
+
+    @property
+    def tag_ids(self) -> list[UUID]:
+        """Expose category identities from the loaded assignments."""
+        return [assignment.tag_id for assignment in self.tag_assignments]
+
+    @property
+    def banner(self) -> str | None:
+        """Expose the last successfully deployed image's banner."""
+        return self.deployed_revision.banner if self.deployed_revision is not None else None
+
+    @property
+    def deployed_version(self) -> str | None:
+        """Expose the last successfully deployed image's recorded version."""
+        return self.deployed_revision.version if self.deployed_revision is not None else None
 
     @property
     def image_desired(self) -> str:
         """Expose the desired snapshot image without duplicating persisted state."""
-
         return self.desired_revision.image
 
     @property
     def effective_revision_id(self) -> UUID | None:
         """Select desired state, falling back to the last deployed release after failure."""
-
         if self.desired_revision is None or self.desired_revision.failed:
             return self.deployed_revision_id
         return self.desired_revision_id
@@ -87,7 +116,6 @@ class Solution(AuditTable, table=True):
     @property
     def deployment_pending(self) -> bool:
         """Include queued new revisions before a worker marks the runtime creating."""
-
         return self.desired_revision_id != self.deployed_revision_id and not self.desired_revision.failed
 
 
@@ -95,35 +123,35 @@ class Revision(AuditTable, table=True):
     """Retain an immutable release snapshot and its observed deployment outcome."""
 
     __tablename__: ClassVar[str] = "revisions"
-    __table_args__ = (UniqueConstraint("solution_id", "id"), CheckConstraint("min_scale IN (0, 1)", name="revision_min_scale"))
+    __table_args__ = (UniqueConstraint("solution_id", "id"),)
 
     # Snapshot
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     solution_id: UUID = Field(foreign_key="solutions.id", ondelete="CASCADE")
     image: str = Field(max_length=512)
-    source: str = Field(max_length=512)
-    min_scale: MinScale = Field(default=0, sa_column=Column(Integer, nullable=False, server_default="0"))
-    idle_seconds: int = Field(default=60, ge=0, le=3600, sa_column=Column(Integer, nullable=False, server_default="60"))
+    banner: str | None = Field(default=None, max_length=2048)
+    version: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
+    registry_connection_id: UUID | None = Field(default=None, foreign_key="registry_connections.id")
     envs: dict[str, str] = Field(sa_column=Column(EncryptedType(env.ENCRYPTION_KEY), nullable=False))
+
     # Observed state does not modify the snapshot.
     failed: bool = Field(default=False)
     deployed_at: datetime | None = Field(default=None)
 
-    @property
-    def configured_envs(self) -> list[str]:
-        """Expose configured names without returning their encrypted values."""
-
-        return sorted(self.envs)
-
 
 @event.listens_for(Revision, "before_update")
 def protect_snapshot(_mapper: Mapper[Revision], _connection: Connection, revision: Revision) -> None:
-    """Reject edits to persisted snapshot fields while allowing observed outcomes."""
+    """Reject edits to persisted snapshot fields while allowing observed outcomes.
 
+    Raises:
+        ValueError: If an immutable field of a persisted revision was changed.
+
+    """
     # Release configuration and ownership are append-only.
     state = inspect(revision)
     if any(
         state.attrs[name].history.has_changes()
-        for name in ("id", "solution_id", "source", "image", "envs", "min_scale", "idle_seconds", "created_at", "created_id")
+        for name in ("id", "solution_id", "image", "banner", "version", "envs", "registry_connection_id", "created_at", "created_id")
     ):
-        raise ValueError("Revision snapshots are immutable")
+        msg = "Revision snapshots are immutable"
+        raise ValueError(msg)

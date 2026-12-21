@@ -1,0 +1,32 @@
+{
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "longlink",
+    "version": "1.0.0",
+    "description": "Use tools from your authorized LongLink Solutions.",
+    "author": {
+        "name": "LongLink",
+        "url": "https://www.longlink.dev"
+    },
+    "homepage": "https://www.longlink.dev",
+    "repository": "https://github.com/xLongLink/longlink",
+    "license": "Apache-2.0",
+    "extensions": {
+        "com.openai": {
+            "interface": {
+                "displayName": "LongLink",
+                "shortDescription": "Work with your Solutions",
+                "longDescription": "Connect your LongLink account, choose an organization and Solutions, and use their tools with your current permissions.",
+                "developerName": "LongLink",
+                "category": "Productivity",
+                "logo": "./assets/logo.svg",
+                "logoDark": "./assets/logo-dark.svg",
+                "composerIcon": "./assets/logo.svg",
+                "composerIconDark": "./assets/logo-dark.svg",
+                "websiteURL": "https://www.longlink.dev",
+                "supportURL": "https://github.com/xLongLink/longlink/issues",
+                "privacyPolicyURL": "https://www.longlink.dev/privacy",
+                "termsOfServiceURL": "https://www.longlink.dev/terms"
+            }
+        }
+    }
+}

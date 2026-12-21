@@ -1,45 +1,86 @@
 from uuid import UUID
+from typing import TYPE_CHECKING, Literal, cast
+from fastapi import HTTPException
 from datetime import UTC, datetime
 from sqlmodel import col
-from src.utils import names, roles, images
-from sqlalchemy import func, select, update
-from src.errors import InvalidError, ConflictError, NotFoundError, ForbiddenError
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import defer, raiseload, contains_eager
+from src.utils import roles, images
+from sqlalchemy import or_, func, select, update
+from sqlalchemy.orm import defer, selectinload, contains_eager
 from collections.abc import Mapping, Sequence
 from src.models.roles import OrganizationRoles
-from src.models.types import Image, MinScale
-from src.models.metadata import LongLinkMetadata
-from src.models.solutions import SolutionCreate, validate_idle_seconds, validate_environment_variables
-from src.database.services import operations
+from src.database.types import attr
+from src.models.metadata import InspectedImage
+from src.models.solutions import SolutionCreate, validate_environment_variables
+from src.database.services import operations, registries, organizations
 from src.models.operations import OperationKind
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
+from src.models.organizations import solution_limit
 from src.database.models.solutions import Revision, Solution
+from src.database.models.operations import Operation
 from src.database.models.association import UserOrganization
+from src.database.models.permissions import PermissionCatalog, SolutionMemberAccess
 from src.database.models.organizations import Organization
 
+if TYPE_CHECKING:
+    from sqlalchemy.engine import CursorResult
 
-async def fetch_page(session: AsyncSession, pagination: Pagination) -> tuple[Sequence[Solution], int]:
-    """Return one ordered page of active solutions for administrator views."""
 
-    # Load page response data without loading encrypted solution secrets.
-    statement = (
-        select(Solution)
-        .join(Organization, col(Organization.id) == col(Solution.organization_id))
-        .options(
-            contains_eager(Solution.organization),
-            defer(Solution.secrets),
+async def update_active(session: AsyncSession, solution_id: UUID, **values: object) -> bool:
+    """Apply a deployment change only while the Solution is active.
+
+    Returns:
+        Whether the Solution still existed and had not been marked for deletion.
+
+    """
+    statement = update(Solution).where(col(Solution.id) == solution_id, col(Solution.deleted_at).is_(None)).values(**values)
+    result = cast("CursorResult[tuple[object, ...]]", await session.execute(statement))
+    return result.rowcount == 1
+
+
+async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[Solution], int]:
+    """Return one newest-first page of active solutions for administrator views.
+
+    Returns:
+        The requested Solutions and total matching count.
+
+    """
+    # Match literal Solution details and owning Organization names before pagination.
+    query = (
+        select(Solution).join(Organization, col(Organization.id) == col(Solution.organization_id)).where(col(Solution.deleted_at).is_(None))
+    )
+    if search:
+        query = query.where(
+            or_(
+                col(Solution.name).icontains(search, autoescape=True),
+                col(Solution.description).icontains(search, autoescape=True),
+                # Administrators can also locate Solutions by their owning Organization.
+                col(Organization.name).icontains(search, autoescape=True),
+            ),
         )
-        .where(col(Solution.deleted_at).is_(None))
-        .order_by(col(Organization.name), col(Solution.name), col(Solution.id))
+
+    # Load response image and deployment state without decrypting secrets or revision environments.
+    statement = (
+        query.options(
+            contains_eager(attr(Solution.organization)).load_only(
+                attr(Organization.id),
+                attr(Organization.name),
+                attr(Organization.status),
+            ),
+            defer(attr(Solution.secrets)),
+            selectinload(attr(Solution.desired_revision)).load_only(attr(Revision.image), attr(Revision.failed), raiseload=True),
+            selectinload(attr(Solution.deployed_revision)).load_only(attr(Revision.banner), attr(Revision.version), raiseload=True),
+            selectinload(attr(Solution.tag_assignments)),
+        )
+        # Use the identity as a tie-breaker for stable pagination.
+        .order_by(col(Solution.created_at).desc(), col(Solution.id).desc())
         .offset(pagination.offset)
         .limit(pagination.page_size)
     )
     result = await session.scalars(statement)
 
-    # Count only rows eligible for the administrator listing.
-    count_result = await session.execute(select(func.count()).select_from(Solution).where(col(Solution.deleted_at).is_(None)))
+    # Count matches before pagination using the same visibility and search filters.
+    count_result = await session.execute(query.with_only_columns(func.count(), maintain_column_froms=True))
     return result.all(), count_result.scalar_one()
 
 
@@ -47,111 +88,118 @@ async def create(
     session: AsyncSession,
     organization_id: UUID,
     payload: SolutionCreate,
-    metadata: LongLinkMetadata,
+    inspected: InspectedImage,
     *,
     user_id: UUID,
 ) -> Solution:
-    """Create an Organization-owned LongLink Solution."""
+    """Create an Organization-owned LongLink Solution.
 
-    # Lock the Organization before creating a Solution against its assignment.
-    if session.get_bind().dialect.name == "sqlite":
-        await session.execute(
-            update(Organization).where(col(Organization.id) == organization_id).values(updated_at=col(Organization.updated_at))
-        )
-    organization = await session.scalar(select(Organization).where(col(Organization.id) == organization_id).with_for_update())
+    Returns:
+        The newly persisted Solution.
+
+    Raises:
+        HTTPException: With status 404 for a missing Organization or 409 for unavailable state or exhausted Solution capacity.
+
+    """
+    # Serialize creation against Organization deletion and capacity checks.
+    organization = await organizations.lock_row(session, organization_id)
     if organization is None:
-        raise NotFoundError("Organization not found")
+        raise HTTPException(status_code=404, detail="Organization not found")
     if organization.deleted_at is not None:
-        raise ConflictError("Organization is not available")
+        raise HTTPException(status_code=409, detail="Organization is not available")
 
     # Revalidate the caller after locking the Organization so revoked access cannot use stale request state.
-    membership = await session.get(
-        UserOrganization,
-        (user_id, organization_id),
-        populate_existing=True,
-        with_for_update=True,
-    )
-    if membership is None:
-        raise ForbiddenError("Access required")
-    if not roles.atleast(membership.role, OrganizationRoles.maintain):
-        raise ForbiddenError("Permission required")
+    await organizations.locked_membership(session, user_id, organization_id, OrganizationRoles.maintain)
 
-    # Serialize solution creation through the locked Organization to enforce the beta limit.
-    solution_limit_result = await session.execute(
+    # Serialize solution creation through the locked Organization to enforce its limit.
+    max_solutions = solution_limit(has_payment_method=organization.stripe_payment_method_id is not None)
+    limit_solution_id = await session.scalar(
         select(col(Solution.id))
-        .where(
-            col(Solution.organization_id) == organization_id,
-            col(Solution.deleted_at).is_(None),
+        .where(col(Solution.organization_id) == organization_id, col(Solution.deleted_at).is_(None))
+        .offset(max_solutions - 1)
+        .limit(1),
+    )
+
+    # Reject creation before allocating a Solution or release snapshot.
+    if limit_solution_id is not None:
+        raise HTTPException(status_code=409, detail=f"Organization Solution limit reached ({max_solutions}).")
+
+    # Persist the Solution with its UUID identity independently of its display name.
+    solution = Solution(organization_id=organization_id, name=payload.name, description=payload.description, secrets={})
+    session.add(solution)
+    await session.flush()
+
+    # Default Organization administrators and owners to write access for the new Solution.
+    administrator_ids = await session.scalars(
+        select(col(UserOrganization.user_id)).where(
+            col(UserOrganization.organization_id) == organization_id,
+            col(UserOrganization.role).in_((OrganizationRoles.admin, OrganizationRoles.owner)),
+        ),
+    )
+    for administrator_id in administrator_ids:
+        access = SolutionMemberAccess(
+            role="write",
+            user_id=administrator_id,
+            solution_id=solution.id,
+            organization_id=organization_id,
+            created_id=user_id,
         )
-        .offset(2)
-        .limit(1)
-        .with_for_update()
-    )
-    if solution_limit_result.scalar_one_or_none() is not None:
-        raise ConflictError("Solution limit reached during the beta. Contact LongLink to request additional solutions.")
-
-    # Build the Solution row before checking its Organization-scoped uniqueness.
-    solution = Solution(
-        organization_id=organization_id,
-        name=payload.name,
-        slug=names.slugify(payload.name),
-        description=payload.description,
-        secrets={},
-    )
-
-    # Let the Organization-scoped database constraint arbitrate slug uniqueness.
-    try:
-        async with session.begin_nested():
-            session.add(solution)
-            await session.flush()
-    except IntegrityError as exc:
-        raise ConflictError("Solution slug already exists") from exc
+        session.add(access)
 
     # Creation uses the same immutable release boundary as subsequent updates.
-    await deploy(
-        session,
-        solution,
-        user_id,
-        metadata,
-        payload.envs,
-        source=payload.image,
-        min_scale=payload.min_scale,
-        idle_seconds=payload.idle_seconds,
-    )
+    await deploy(session, solution, user_id, inspected, payload.envs)
 
     return solution
 
 
-async def access(session: AsyncSession, solution_id: UUID, user_id: UUID, *, lock: bool = True) -> Solution:
-    """Lock one active Solution and revalidate maintenance access."""
+async def access(
+    session: AsyncSession,
+    solution_id: UUID,
+    user_id: UUID,
+    *,
+    mode: Literal["inspect", "mutate", "delete"] = "mutate",
+) -> Solution:
+    """Revalidate maintenance access, including tombstones only for deletion retries.
 
+    Returns:
+        The Solution authorized for maintenance.
+
+    Raises:
+        HTTPException: With status 403 for missing access or insufficient maintenance privileges.
+
+    """
     # SQLite needs a write reservation because SELECT FOR UPDATE is a no-op there.
-    if lock and session.get_bind().dialect.name == "sqlite":
+    if mode != "inspect" and session.get_bind().dialect.name == "sqlite":
         await session.execute(update(Solution).where(col(Solution.id) == solution_id).values(updated_at=col(Solution.updated_at)))
 
     # Serialize commands and permission changes before recording a deployment.
     statement = (
         select(Solution, col(UserOrganization.role))
-        .options(defer(Solution.secrets), raiseload(Solution.desired_revision))
+        .options(defer(attr(Solution.secrets)))
         .join(UserOrganization, col(UserOrganization.organization_id) == col(Solution.organization_id))
         .join(Organization, col(Organization.id) == col(Solution.organization_id))
         .where(
             col(Solution.id) == solution_id,
-            col(Solution.deleted_at).is_(None),
             col(Organization.deleted_at).is_(None),
+            # Authorization is scoped to the requesting Organization member.
             col(UserOrganization.user_id) == user_id,
         )
+        # Refresh any identity-map state before a command takes its lock.
         .execution_options(populate_existing=True)
     )
-    if lock:
+    if mode != "delete":
+        statement = statement.where(col(Solution.deleted_at).is_(None))
+    if mode != "inspect":
         statement = statement.with_for_update(of=(Solution, UserOrganization))
     result = await session.execute(statement)
     row = result.one_or_none()
     if row is None:
-        raise ForbiddenError("Access required")
+        raise HTTPException(status_code=403, detail="Access required")
+
+    # Read access does not imply permission to change releases.
     solution, role = row
     if not roles.atleast(role, OrganizationRoles.maintain):
-        raise ForbiddenError("Permission required")
+        raise HTTPException(status_code=403, detail="Permission required")
     return solution
 
 
@@ -159,84 +207,67 @@ async def deploy(
     session: AsyncSession,
     solution: Solution,
     user_id: UUID,
-    metadata: LongLinkMetadata,
-    envs: Mapping[str, str | None],
-    *,
-    source: Image | None = None,
-    min_scale: MinScale | None = None,
-    idle_seconds: int | None = None,
+    inspected: InspectedImage,
+    envs: Mapping[str, str],
 ) -> None:
-    """Append a snapshot and queue its exact deployment target."""
+    """Append a snapshot and queue its exact deployment target.
 
-    # Merge the patch into the serialized desired snapshot, not the last deployed release.
-    current = await session.get(Revision, solution.desired_revision_id) if solution.desired_revision_id is not None else None
-    merged = dict(current.envs) if current is not None else {}
-    for name, value in envs.items():
-        if value is None:
-            merged.pop(name, None)
-        else:
-            merged[name] = value
+    Raises:
+        HTTPException: With status 422 for missing build-time permissions, required environment values, or invalid release data.
+
+    """
+    # Require build-time defaults before accepting an image for deployment.
+    metadata, registry_connection_id = inspected
+    if metadata.permissions is None:
+        raise HTTPException(status_code=422, detail="Rebuild the Solution with build-time permission metadata before deploying")
+
+    # Validate the registry connection under the caller's Organization lock.
+    await registries.resolve(session, solution.organization_id, registry_connection_id, metadata.image)
+
+    # Validate the complete environment, including unchanged variables.
+    environment = dict(envs)
     try:
-        validate_environment_variables(merged)
+        validate_environment_variables(environment)
     except ValueError as exc:
-        raise InvalidError(str(exc)) from exc
-    missing = images.missing_envs(metadata, merged)
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    missing = images.missing_envs(metadata, environment)
+
+    # Required image variables must exist in the complete environment.
     if missing:
-        raise InvalidError(f"Solution environment does not satisfy required image variables: {', '.join(missing)}")
-
-    # Preserve omitted scaling and reject identical snapshots before queuing work.
-    if min_scale is None:
-        min_scale = current.min_scale if current is not None else 0
-    if idle_seconds is None:
-        idle_seconds = current.idle_seconds if current is not None else 60
-    try:
-        validate_idle_seconds(idle_seconds)
-    except ValueError as exc:
-        raise InvalidError(str(exc)) from exc
-    if source is None:
-        source = metadata.image
-    if (
-        current is not None
-        and not current.failed
-        and current.image == metadata.image
-        and current.source == source
-        and current.envs == merged
-        and current.min_scale == min_scale
-        and current.idle_seconds == idle_seconds
-    ):
-        raise ConflictError("Source and configuration are up to date. No revision was created.")
+        raise HTTPException(status_code=422, detail=f"Solution environment does not satisfy required image variables: {', '.join(missing)}")
 
     # Never change Solution-owned runtime credentials when appending a release.
     revision = Revision(
         solution_id=solution.id,
-        image=metadata.image,
-        source=source,
-        min_scale=min_scale,
-        idle_seconds=idle_seconds,
-        envs=merged,
+        image=metadata.image.value,
+        version=metadata.version,
+        banner=metadata.banner,
+        envs=environment,
         created_id=user_id,
+        registry_connection_id=registry_connection_id,
     )
     session.add(revision)
     await session.flush()
+
+    # Retain image-defined defaults with the immutable revision, independently of workload readiness.
+    catalog = PermissionCatalog(revision_id=revision.id, catalog=metadata.permissions.model_dump(mode="json"), created_id=user_id)
+    session.add(catalog)
+
+    # Publish and enqueue the immutable snapshot in the caller's transaction.
     solution.desired_revision_id = revision.id
-    await operations.enqueue(session, kind=OperationKind.solution_deploy, target_id=revision.id)
+    operation = Operation(kind=OperationKind.solution_deploy, target_id=revision.id)
+    session.add(operation)
 
 
 async def delete(session: AsyncSession, solution_id: UUID, user_id: UUID) -> None:
     """Authorize, tombstone, and queue cleanup for one LongLink Solution."""
-
-    # Use the same locked maintenance boundary as deployment commands.
-    solution = await access(session, solution_id, user_id)
+    # Revalidate current maintenance access while allowing unfinished deletion to resume.
+    solution = await access(session, solution_id, user_id, mode="delete")
 
     # Record the tombstone and schedule external cleanup in one transaction.
-    now = datetime.now(UTC)
-    solution.deleted_at = now
-    solution.deleted_id = user_id
-    solution.updated_at = now
-    solution.updated_id = user_id
+    if solution.deleted_at is None:
+        now = datetime.now(UTC)
+        solution.deleted_at = now
+        solution.deleted_id = user_id
 
-    await operations.enqueue(
-        session,
-        kind=OperationKind.solution_delete,
-        target_id=solution.id,
-    )
+    await operations.enqueue(session, kind=OperationKind.solution_delete, target_id=solution.id)

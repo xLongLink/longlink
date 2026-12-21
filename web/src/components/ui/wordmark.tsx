@@ -1,0 +1,10 @@
+import { Wordmark as BrandWordmark } from '@xlonglink/core/brand';
+
+/** Match the navigation typography in both themes. */
+export function Wordmark() {
+    return (
+        <span className="inline-flex align-middle text-2xl leading-none">
+            <BrandWordmark className="h-lh w-auto max-w-none" />
+        </span>
+    );
+}

@@ -1,0 +1,62 @@
+[project]
+name = "__PROJECT_NAME__"
+version = "0.0.0"
+description = "LongLink sample Solution."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic",
+  "fastapi",
+  "longlink",
+  "pydantic",
+  "python-multipart",
+  "sqlalchemy",
+  "sqlmodel",
+]
+
+[tool.longlink]
+banner = "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&h=400&q=85"
+environments = "src.envs:Env"
+
+[dependency-groups]
+dev = [
+  "httpx2",
+  "pytest",
+  "ruff",
+]
+
+# BEGIN openconfig:ruff
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+preview = true
+select = ["ALL"]
+ignore = [
+    # Intentional: no per-file copyright notices or module/package docstrings.
+    "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Intentional: pytest rewrites assert statements to show detailed failures.
+"tests/**/test_*.py" = ["assert"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.pylint]
+max-branches = 18
+max-statements = 75
+max-locals = 20
+max-returns = 8
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.isort]
+no-sections = true
+length-sort = true
+# END openconfig:ruff
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

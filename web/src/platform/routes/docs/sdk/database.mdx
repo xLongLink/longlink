@@ -1,0 +1,137 @@
+---
+description: Use database services in a LongLink project.
+updated: '2026-12-21'
+---
+
+Define tables with Drizzle on Bun or [SQLModel](https://sqlmodel.tiangolo.com/) in Python.
+Bun uses PGlite locally. Python uses SQLite. Both use a dedicated schema when deployed.
+
+## Example
+
+:::tabs
+
+```typescript title="Bun"
+import type { Database } from 'longlink';
+import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
+
+export const projects = pgTable('projects', { id: uuid().defaultRandom().primaryKey(), name: text().notNull() });
+
+async function createProject(database: Database) {
+    await database.insert(projects).values({ name: 'Launch' });
+}
+```
+
+```python title="Python"
+from uuid import UUID, uuid4
+from sqlmodel import Field, SQLModel
+from longlink import Context
+
+
+class Project(SQLModel, table=True):
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    name: str
+
+
+async def create_project(ctx: Context) -> None:
+    ctx.database.add(Project(name="Launch"))
+    await ctx.database.commit()
+```
+
+:::
+
+## Users management
+
+::::tabs
+
+:::tab{label="Bun"}
+
+The starter registers the `users` table in `src/models/index.ts`. LongLink saves the signed user's profile before each authorized API handler. An older profile cannot overwrite a newer one.
+
+Spread `audit` into a Drizzle table to track `createdAt`, `updatedAt`, `createdBy`, and `updatedBy`. The user columns hold UUIDs. They can be null for existing rows or writes outside a user request.
+
+```typescript
+import { audit, users } from 'longlink/schema';
+import { relations } from 'drizzle-orm';
+import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
+
+export const projects = pgTable('projects', {
+    id: uuid().defaultRandom().primaryKey(),
+    name: text().notNull(),
+    ...audit
+});
+
+export const projectRelations = relations(projects, ({ one }) => ({
+    creator: one(users, { fields: [projects.createdBy], references: [users.id] })
+}));
+```
+
+Export tables and relations from `src/models/index.ts` and include them in its `schema` object. Pass `schema` to `longlink({ env, schema })` and to `connect(config, schema)` in tests.
+
+```typescript
+const rows = await database.query.projects.findMany({ with: { creator: { columns: { name: true } } } });
+```
+
+Drizzle sets audit values for inserts and updates. Raw SQL bypasses Drizzle's hooks. Keep audit fields out of request bodies.
+
+:::
+
+:::tab{label="Python"}
+
+Each Solution owns a `users` table with each known user's ID, name, email, avatar, and profile update timestamp. Authenticated requests refresh the requesting user's profile before your route runs. Profiles remain at their last-seen values until the user returns; this table is not an organization membership directory. Use `Audit` for automatic attribution or standard SQLModel fields and relationships for named user roles.
+
+`Audit` adds creation and update timestamps, matching Platform user IDs, and relationships to local users. Use it only for tables that need this history.
+
+Declare `owner_id` with `Field(foreign_key="users.id")` and `owner` with `Relationship`. Set `foreign_keys` to distinguish the owner from audit relationships and `lazy="selectin"` to load the user for async access. Inherit from `SQLModel` instead of `Audit` if you do not need audit history.
+
+```python
+from uuid import UUID, uuid4
+from sqlmodel import Field, Relationship
+from longlink import Audit, Context, User
+
+
+class Project(Audit, table=True):
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    name: str
+    owner_id: UUID = Field(foreign_key="users.id")
+    owner: User = Relationship(
+        sa_relationship_kwargs={"foreign_keys": "[Project.owner_id]", "lazy": "selectin"}
+    )
+
+
+async def create_project(ctx: Context, owner: User) -> Project:
+    """Create a project owned by an existing local user."""
+
+    project = Project(name="Launch", owner_id=owner.id, owner=owner)
+    ctx.database.add(project)
+    await ctx.database.flush()
+    return project
+
+
+# Project structure after flush:
+# id: generated UUID; name: "Launch"
+# owner_id: owner.id; owner: User relationship
+# created_id: request actor's ID; created_by: User relationship when loaded
+```
+
+:::
+
+::::
+
+## Migrations
+
+After you add or change database models, run migrations to keep the schema aligned:
+
+:::tabs
+
+```bash title="Bun"
+bun run generate
+bun run migrate
+```
+
+```bash title="Python"
+uv run longlink migrate
+```
+
+:::
+
+For Bun, review generated SQL before migration. Drizzle Kit can qualify foreign keys with `"public"`. Use `REFERENCES "users"("id")` so PostgreSQL resolves the table in the Solution's schema. After SDK upgrades, run `bun run generate` to include changes to the SDK tables.

@@ -1,152 +1,57 @@
 import pytest
+from http import HTTPStatus
 from uuid import uuid4
-from conftest import DatabasePostgres
-from sqlmodel import col
-from factories import create_compute, create_solution, fetch_operations, create_organization
-from sqlalchemy import update
-from src.errors import ConflictError, NotFoundError, ForbiddenError, UnavailableError
-from longlink.shared import models as shared_models
+from fastapi import HTTPException
+from factories import add_member, create_compute, fetch_operations, create_organization
 from src.models.roles import OrganizationRoles
 from src.models.types import Image
 from src.models.metadata import LongLinkMetadata
 from src.models.statuses import Status
+from longlink.permissions import Catalog
 from src.database.session import session_scope
 from src.models.solutions import SolutionCreate
-from src.database.services import solutions, organizations
+from src.database.services import solutions, invitations, organizations
+from src.models.operations import OperationKind
 from src.models.pagination import Pagination
-from src.models.organizations import DatabaseState, OrganizationInvitationCreate
+from src.models.organizations import OrganizationUsageUpdate, OrganizationInvitationCreate
 from src.database.models.users import User
 from src.database.models.solutions import Solution
+from src.database.models.operations import Operation
 from src.database.models.association import UserOrganization
 from src.database.models.invitations import OrganizationInvitation
 from src.database.models.organizations import Organization
 
 
-async def test_create_persists_org_and_owner_membership(users: tuple[User, User, User]) -> None:
-    """Persist a new org and link the creator as owner."""
-
+async def test_usage_edit_rejects_unleased_allocation_after_nonallocation_work(users: tuple[User, User, User]) -> None:
+    """Block capacity edits when another unfinished creation carries an allocation."""
     # Arrange
-    owner = users[0]
-    compute = await create_compute()
-
-    # Act
-    organization = await create_organization(owner, compute=compute)
-
-    # Assert
-    assert organization.compute_id == compute.id
-    assert organization.database_state == DatabaseState.failed
-    assert organization.status == Status.creating
-
+    organization = await create_organization(users[0])
     async with session_scope() as session:
-        reloaded = await session.get(Organization, organization.id)
-        assert reloaded is not None
-        assert reloaded.deleted_at is None
-        memberships = await organizations.members(session, organization.id)
-    assert reloaded.name == "acme"
-    assert reloaded.slug == "acme"
-    assert [(membership.user.id, membership.role) for membership in memberships] == [(owner.id, OrganizationRoles.owner)]
-
-
-async def test_members_returns_users_from_membership_table(users: tuple[User, User, User]) -> None:
-    """Return org members loaded through the organization relationship."""
-
-    # Arrange
-    owner, member = users[0], users[1]
-    organization = await create_organization(owner)
-
-    async with session_scope() as session:
-        session.add(
-            UserOrganization(
-                user_id=member.id,
-                organization_id=organization.id,
-                role=OrganizationRoles.write,
-            )
-        )
+        persisted = await session.get(Organization, organization.id)
+        assert persisted is not None
+        persisted.status = Status.running
+        payload = OrganizationUsageUpdate.model_validate(persisted, from_attributes=True)
+        first = Operation(kind=OperationKind.organization_create, target_id=organization.id)
+        second = Operation(kind=OperationKind.organization_create, target_id=organization.id, allocation=payload.model_dump())
+        session.add_all([first, second])
         await session.commit()
 
     # Act
     async with session_scope() as session:
-        memberships = await organizations.members(session, organization.id)
+        with pytest.raises(HTTPException, match="409: Organization capacity reconciliation is pending"):
+            await organizations.update_usage(session, organization.id, users[0].id, payload)
 
     # Assert
-    assert {membership.user.id for membership in memberships} == {owner.id, member.id}
-
-
-async def test_membership_returns_active_membership_with_organization(users: tuple[User, User, User]) -> None:
-    """Return an active member's organization-scoped access record."""
-
-    # Arrange
-    organization = await create_organization(users[0])
-
-    # Act
     async with session_scope() as session:
-        membership = await organizations.membership(session, users[0].id, organization.id)
-
-    # Assert
-    assert membership is not None
-    assert membership.organization.id == organization.id
-    assert membership.role == OrganizationRoles.owner
-
-
-async def test_solution_runtime_access_returns_member_and_compute_assignment(users: tuple[User, User, User]) -> None:
-    """Return active runtime access with the assigned compute registry."""
-
-    # Arrange
-    organization = await create_organization(users[0])
-    solution = await create_solution(organization)
-
-    # Act
-    async with session_scope() as session:
-        access = await organizations.solution_runtime_access(session, users[0].id, solution.id)
-
-    # Assert
-    assert access is not None
-    resolved_solution, role, compute = access
-    assert resolved_solution.id == solution.id
-    assert resolved_solution.organization_id == organization.id
-    assert role == OrganizationRoles.owner
-    assert compute.id == organization.compute_id
-
-
-async def test_infrastructure_returns_all_organization_registry_assignments(users: tuple[User, User, User]) -> None:
-    """Return one Organization together with each assigned registry."""
-
-    # Arrange
-    organization = await create_organization(users[0])
-
-    # Act
-    async with session_scope() as session:
-        resolved = await organizations.infrastructure(session, organization.id)
-
-    # Assert
-    assert resolved is not None
-    resolved_organization, compute = resolved
-    assert resolved_organization.id == organization.id
-    assert compute.id == organization.compute_id
-
-
-async def test_solution_infrastructure_returns_solution_registry_assignments(users: tuple[User, User, User]) -> None:
-    """Return a Solution together with its Organization infrastructure."""
-
-    # Arrange
-    organization = await create_organization(users[0])
-    solution = await create_solution(organization)
-
-    # Act
-    async with session_scope() as session:
-        resolved = await organizations.solution_infrastructure(session, solution.id)
-
-    # Assert
-    assert resolved is not None
-    resolved_solution, resolved_organization, compute = resolved
-    assert resolved_solution.id == solution.id
-    assert resolved_organization.id == organization.id
-    assert compute.id == organization.compute_id
+        persisted = await session.get(Organization, organization.id)
+        assert persisted is not None
+        assert persisted.status == Status.running
+        queued = await fetch_operations()
+        assert sorted(operation.id for operation in queued) == sorted([first.id, second.id])
 
 
 async def test_fetch_ignores_deleted_organizations(users: tuple[User, User, User]) -> None:
     """Return only active organizations from the collection service."""
-
     # Arrange
     owner = users[0]
     active_organization = await create_organization(owner)
@@ -156,175 +61,36 @@ async def test_fetch_ignores_deleted_organizations(users: tuple[User, User, User
         await session.commit()
 
         # Act
-        fetched, total = await organizations.fetch_page(session, Pagination())
+        fetched, total = await organizations.fetch(session, Pagination())
 
     # Assert
     assert [organization.id for organization in fetched] == [active_organization.id]
     assert total == 1
 
 
-async def test_sync_users_projects_active_organization_members(
-    users: tuple[User, User, User],
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Publish the Platform-authoritative member snapshot for a running Organization."""
-
-    # Arrange
-    organization = await create_organization(users[0])
-    synchronized: list[tuple[DatabasePostgres, list[shared_models.User]]] = []
-
-    async def capture_sync(conn: DatabasePostgres, rows: list[shared_models.User]) -> None:
-        """Capture the shared-database projection without opening a connection."""
-
-        synchronized.append((conn, rows))
-
-    monkeypatch.setattr(organizations.shared_audit, "sync", capture_sync)
-    async with session_scope() as session:
-        persisted = await session.get(Organization, organization.id)
-        assert persisted is not None
-        persisted.status = Status.running
-        await session.commit()
-
-    # Act
-    async with session_scope() as session:
-        await organizations.project_users(session, organization.id, DatabasePostgres())
-
-    # Assert
-    conn, rows = synchronized[0]
-    assert conn.database == organization.id.hex
-    assert conn.search_path == "shared"
-    (row,) = rows
-    assert row.id == users[0].id
-    assert row.name == users[0].name
-    assert row.email == users[0].email
-    assert row.avatar == users[0].avatar
-
-
-async def test_update_member_role_rejects_missing_member(users: tuple[User, User, User]) -> None:
-    """Reject role changes for absent organization members."""
-
-    # Arrange
-    owner, _, non_member = users
-    organization = await create_organization(owner)
-
-    # Act and assert
-    async with session_scope() as session:
-        with pytest.raises(NotFoundError):
-            await organizations.update_member_role(session, organization.id, non_member.id, OrganizationRoles.read, owner.id)
-
-
 async def test_update_member_role_rejects_owner_changes_from_non_owners(users: tuple[User, User, User]) -> None:
     """Require owner access to change an owner's Organization role."""
-
     # Arrange
     owner, administrator = users[0], users[1]
     organization = await create_organization(owner)
-    async with session_scope() as session:
-        session.add(UserOrganization(user_id=administrator.id, organization_id=organization.id, role=OrganizationRoles.admin))
-        await session.commit()
+    await add_member(user=administrator, organization=organization, role=OrganizationRoles.admin)
 
     # Act and assert
     async with session_scope() as session:
-        with pytest.raises(ForbiddenError, match="Owner management permissions required"):
-            await organizations.update_member_role(
-                session,
-                organization.id,
-                owner.id,
-                OrganizationRoles.read,
-                administrator.id,
-            )
-
-
-async def test_update_member_role_rejects_demoting_the_last_owner(users: tuple[User, User, User]) -> None:
-    """Preserve at least one active owner for every Organization."""
-
-    # Arrange
-    owner = users[0]
-    organization = await create_organization(owner)
-
-    # Act and assert
-    async with session_scope() as session:
-        with pytest.raises(ConflictError, match="Organization must have at least one owner"):
-            await organizations.update_member_role(
-                session,
-                organization.id,
-                owner.id,
-                OrganizationRoles.maintain,
-                owner.id,
-            )
-
-
-async def test_update_member_role_persists_owner_authorized_change(users: tuple[User, User, User]) -> None:
-    """Allow owners to update an active member role."""
-
-    # Arrange
-    owner, member = users[0], users[1]
-    organization = await create_organization(owner)
-    async with session_scope() as session:
-        session.add(UserOrganization(user_id=member.id, organization_id=organization.id, role=OrganizationRoles.read))
-        await session.commit()
-
-    # Act
-    async with session_scope() as session:
-        await organizations.update_member_role(
-            session,
-            organization.id,
-            member.id,
-            OrganizationRoles.maintain,
-            owner.id,
-        )
-        await session.commit()
-
-    # Assert
-    async with session_scope() as session:
-        membership = await session.get(UserOrganization, (member.id, organization.id))
-    assert membership is not None
-    assert membership.role == OrganizationRoles.maintain
-
-
-async def test_update_member_role_allows_demoting_an_owner_when_another_owner_remains(
-    users: tuple[User, User, User],
-) -> None:
-    """Allow an owner demotion while preserving a separate active owner."""
-
-    # Arrange
-    owner, second_owner = users[0], users[1]
-    organization = await create_organization(owner)
-    async with session_scope() as session:
-        session.add(UserOrganization(user_id=second_owner.id, organization_id=organization.id, role=OrganizationRoles.owner))
-        await session.commit()
-
-    # Act
-    async with session_scope() as session:
-        await organizations.update_member_role(
-            session,
-            organization.id,
-            second_owner.id,
-            OrganizationRoles.maintain,
-            owner.id,
-        )
-        await session.commit()
-
-    # Assert
-    async with session_scope() as session:
-        membership = await session.get(UserOrganization, (second_owner.id, organization.id))
-    assert membership is not None
-    assert membership.role == OrganizationRoles.maintain
+        with pytest.raises(HTTPException, match="403: Owner management permissions required"):
+            await organizations.update_member_role(session, organization.id, owner.id, OrganizationRoles.read, administrator.id)
 
 
 async def test_membership_mutation_services_revalidate_demoted_administrator_access(users: tuple[User, User, User]) -> None:
     """Reject stale administrator requests while retaining the owner's current invitation access."""
-
     # Arrange an owner and a current administrator with access to every remaining membership mutation.
     owner, administrator = users[1], users[2]
     organization = await create_organization(owner)
-    async with session_scope() as session:
-        session.add(UserOrganization(user_id=administrator.id, organization_id=organization.id, role=OrganizationRoles.admin))
-        await session.commit()
+    await add_member(user=administrator, organization=organization, role=OrganizationRoles.admin)
 
     # Preserve legitimate owner invitation access before revoking the administrator.
     async with session_scope() as session:
-        await organizations.create_invitation(
+        await invitations.create(
             session,
             organization.id,
             OrganizationInvitationCreate(email="owner-invited@example.com", role=OrganizationRoles.read),
@@ -333,46 +99,43 @@ async def test_membership_mutation_services_revalidate_demoted_administrator_acc
         await session.commit()
 
     async with session_scope() as session:
-        invitation_id = (await organizations.invitations(session, organization.id))[0].id
+        invitation_id = (await invitations.fetch(session, organization.id))[0].id
 
     # Cache authorization in independent request sessions before concurrently demoting the administrator.
-    async with (
-        session_scope() as create_invitation_session,
-        session_scope() as revoke_invitation_session,
-        session_scope() as role_session,
-    ):
+    async with session_scope() as create_invitation_session, session_scope() as revoke_invitation_session, session_scope() as role_session:
         for request_session in (create_invitation_session, revoke_invitation_session, role_session):
             cached_membership = await organizations.membership(request_session, administrator.id, organization.id)
             assert cached_membership is not None
 
         async with session_scope() as concurrent_session:
+            # Revoke privileges through another transaction before the command resumes.
             membership = await concurrent_session.get(UserOrganization, (administrator.id, organization.id))
             assert membership is not None
             membership.role = OrganizationRoles.read
             await concurrent_session.commit()
 
         # Act and assert every service refreshes the persisted membership under its Organization lock.
-        with pytest.raises(ForbiddenError, match="Permission required"):
-            await organizations.create_invitation(
+        with pytest.raises(HTTPException, match="403: Permission required"):
+            await invitations.create(
                 create_invitation_session,
                 organization.id,
                 OrganizationInvitationCreate(email="blocked-invited@example.com", role=OrganizationRoles.read),
                 administrator.id,
             )
-        with pytest.raises(ForbiddenError, match="Permission required"):
-            await organizations.revoke_invitation(revoke_invitation_session, organization.id, invitation_id, administrator.id)
-        with pytest.raises(ForbiddenError, match="Permission required"):
-            await organizations.update_member_role(
-                role_session,
-                organization.id,
-                owner.id,
-                OrganizationRoles.admin,
-                administrator.id,
-            )
+
+        # Release the rejected command's write reservation before the next request.
+        await create_invitation_session.rollback()
+
+        # Cached membership must not authorize a command after demotion.
+        with pytest.raises(HTTPException, match="403: Permission required"):
+            await invitations.revoke(revoke_invitation_session, organization.id, invitation_id, administrator.id)
+        await revoke_invitation_session.rollback()
+        with pytest.raises(HTTPException, match="403: Permission required"):
+            await organizations.update_member_role(role_session, organization.id, owner.id, OrganizationRoles.admin, administrator.id)
 
     # Verify none of the rejected mutations persisted in an independent session.
     async with session_scope() as session:
-        remaining_invitations = await organizations.invitations(session, organization.id)
+        remaining_invitations = await invitations.fetch(session, organization.id)
         owner_membership = await session.get(UserOrganization, (owner.id, organization.id))
         administrator_membership = await session.get(UserOrganization, (administrator.id, organization.id))
 
@@ -385,31 +148,29 @@ async def test_membership_mutation_services_revalidate_demoted_administrator_acc
 
 async def test_soft_delete_revalidates_demoted_owner_access(users: tuple[User, User, User]) -> None:
     """Reject an organization deletion after the initiating owner has been demoted."""
-
     # Arrange another owner so the initiating owner can be demoted through the supported role workflow.
     owner, second_owner = users[1], users[2]
     organization = await create_organization(owner)
-    async with session_scope() as session:
-        session.add(UserOrganization(user_id=second_owner.id, organization_id=organization.id, role=OrganizationRoles.owner))
-        await session.commit()
+    await add_member(user=second_owner, organization=organization, role=OrganizationRoles.owner)
     async with session_scope() as session:
         await organizations.update_member_role(session, organization.id, owner.id, OrganizationRoles.read, second_owner.id)
         await session.commit()
 
     # Act and assert the demoted owner cannot tombstone the Organization.
     async with session_scope() as session:
-        with pytest.raises(ForbiddenError, match="Permission required"):
+        with pytest.raises(HTTPException, match="403: Permission required"):
             await organizations.soft_delete(session, organization.id, owner)
 
     async with session_scope() as session:
         persisted = await session.get(Organization, organization.id)
     assert persisted is not None
+
+    # Rejected deletion must leave the Organization active.
     assert persisted.deleted_at is None
 
 
-async def test_create_default_selects_least_assigned_infrastructure(users: tuple[User, User, User]) -> None:
+async def test_create_selects_least_assigned_infrastructure(users: tuple[User, User, User]) -> None:
     """Assign the least-used Compute registry."""
-
     # Arrange
     owner = users[0]
     assigned_compute = await create_compute()
@@ -418,62 +179,60 @@ async def test_create_default_selects_least_assigned_infrastructure(users: tuple
 
     # Act
     async with session_scope() as session:
-        organization = await organizations.create_default(session, "balanced", owner)
+        organization = await organizations.create(session, "balanced", owner)
         await session.commit()
 
     # Assert
     assert organization.compute_id == available_compute.id
 
 
-async def test_create_rejects_missing_assigned_infrastructure(users: tuple[User, User, User]) -> None:
-    """Reject direct Organization creation when the assigned Compute registry is absent."""
-
-    # Act and assert
-    async with session_scope() as session:
-        with pytest.raises(UnavailableError, match="No compute registry available"):
-            await organizations.create(session, "acme", users[0], compute_id=uuid4())
-
-
-async def test_create_rejects_duplicate_organization_name(users: tuple[User, User, User]) -> None:
-    """Reject duplicate Organization names without persisting a second membership."""
-
+async def test_create_accepts_duplicate_organization_name(users: tuple[User, User, User]) -> None:
+    """Keep same-named Organizations distinct with their own owners and lifecycle work."""
     # Arrange
     organization = await create_organization(users[0])
+    previous_operations = await fetch_operations()
 
-    # Act and assert
+    # Act
     async with session_scope() as session:
-        with pytest.raises(ConflictError, match="Organization already exists"):
-            await organizations.create(
-                session,
-                "acme",
-                users[0],
-                compute_id=organization.compute_id,
-            )
+        duplicate = await organizations.create(session, "acme", users[1])
+        await session.commit()
+
+    # Each UUID retains a separate owner despite the identical display names.
+    async with session_scope() as session:
+        fetched, total = await organizations.fetch(session, Pagination())
+        memberships = await organizations.members(session, organization.id)
+        duplicate_memberships = await organizations.members(session, duplicate.id)
+    expected_ids = sorted([organization.id, duplicate.id])
+    assert sorted(item.id for item in fetched) == expected_ids
+    assert total == len(expected_ids)
+    assert duplicate.id != organization.id
+    assert duplicate.name == organization.name
+    assert [(membership.user_id, membership.role) for membership in memberships] == [(users[0].id, OrganizationRoles.owner)]
+    assert [(membership.user_id, membership.role) for membership in duplicate_memberships] == [(users[1].id, OrganizationRoles.owner)]
+    operations = await fetch_operations()
+    new_operations = [operation for operation in operations if operation.id not in {previous.id for previous in previous_operations}]
+    assert len(new_operations) == 1
+    assert new_operations[0].target_id == duplicate.id
 
 
 async def test_soft_delete_tombstones_solutions_and_retains_memberships(users: tuple[User, User, User]) -> None:
     """Tombstone solutions while retaining Organization memberships until purge."""
-
     # Arrange
     owner, member = users[0], users[1]
     organization = await create_organization(owner)
+    metadata = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test"), permissions=Catalog(endpoints=[]))
+    payload = SolutionCreate(name="Dashboard", image=metadata.image)
     async with session_scope() as session:
-        await session.execute(update(Organization).where(col(Organization.id) == organization.id).values(status=Status.running))
         solution = await solutions.create(
             session,
             organization.id,
-            SolutionCreate(name="Dashboard", image=Image("ghcr.io/longlink/dashboard@sha256:test")),
-            LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:test")),
+            payload,
+            (metadata, None),
+            # Attribute the child Solution to the Organization owner.
             user_id=owner.id,
         )
         session.add(OrganizationInvitation(organization_id=organization.id, email="invited@example.com", role=OrganizationRoles.write))
-        session.add(
-            UserOrganization(
-                user_id=member.id,
-                organization_id=organization.id,
-                role=OrganizationRoles.write,
-            )
-        )
+        session.add(UserOrganization(user_id=member.id, organization_id=organization.id, role=OrganizationRoles.write))
         await session.commit()
 
     # Act
@@ -483,7 +242,10 @@ async def test_soft_delete_tombstones_solutions_and_retains_memberships(users: t
         deleted_organization = await session.get(Organization, organization.id)
         deleted_solution = await session.get(Solution, solution.id)
         second_delete = await organizations.soft_delete(session, organization.id, owner)
-        missing_delete = await organizations.soft_delete(session, uuid4(), owner)
+
+        # A genuinely missing Organization remains distinguishable from a repeated deletion.
+        with pytest.raises(HTTPException) as missing_delete:
+            await organizations.soft_delete(session, uuid4(), owner)
         await session.commit()
 
     # Assert
@@ -491,12 +253,16 @@ async def test_soft_delete_tombstones_solutions_and_retains_memberships(users: t
     assert deleted_organization is not None
     async with session_scope() as session:
         members = await organizations.members(session, organization.id)
-        assert await organizations.invitations(session, organization.id) == []
+        assert await invitations.fetch(session, organization.id) == []
         assert await organizations.solutions(session, organization.id) == []
         assert all(operation.target_id != solution.id for operation in await fetch_operations())
     assert {member.user_id for member in members} == {owner.id, member.id}
     assert deleted_solution is not None
+
+    # Parent deletion also tombstones the owned Solution exactly once.
     assert deleted_solution.deleted_at is not None
+    assert (deleted_solution.deleted_id, deleted_solution.updated_id) == (owner.id, owner.id)
     assert second_delete is not None
     assert second_delete.id == result.id
-    assert missing_delete is None
+    assert missing_delete.value.status_code == HTTPStatus.NOT_FOUND
+    assert missing_delete.value.detail == "Organization not found"

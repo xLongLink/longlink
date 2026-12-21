@@ -3,7 +3,7 @@ kind: Simple
 metadata:
     name: compute
 servers: 1
-image: rancher/k3s:v1.34.3-k3s1@sha256:c63773f3549c09ac5f79f57ae3b057118e7de394b3ae84cd9faf68a1be872ae5
+image: rancher/k3s:v1.37.4-k3s1@sha256:df13d70f3ae9f8b4fc60516ef6c78d6f7da7367e41016611ed9a7f2e9b804f9a
 subnet: 172.30.0.0/24
 kubeAPI:
     hostIP: 127.0.0.1

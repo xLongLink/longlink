@@ -1,0 +1,137 @@
+import { cn } from '@/lib/classes';
+import type { ReactNode } from 'react';
+import { Link } from '@/components/ui/link';
+import { useEffect, useState } from 'react';
+import { Dialog } from '@base-ui/react/dialog';
+import { Link as RouterLink } from 'react-router';
+import { Button, Stack } from '@xlonglink/core/ui';
+import { Wordmark } from '@/components/ui/wordmark';
+import { ExternalLink, Menu, X } from 'lucide-react';
+import { useMediaQuery } from '@/lib/hooks/use-media-query';
+
+const publicLinks = [
+    { href: '/solutions/', label: 'Solutions' },
+    { href: '/explore/', label: 'Explore' },
+    // Restore /explore/companies/ in the navbar, footer, and sitemap when the directory launches.
+    { href: '/docs/', label: 'Documentation' },
+    { href: '/pricing/', label: 'Pricing' }
+];
+
+/** Renders the shared public navigation. */
+export function Navbar({
+    controls,
+    bordered = true,
+    fixed = false
+}: {
+    controls?: ReactNode;
+    bordered?: boolean;
+    fixed?: boolean;
+}) {
+    const [scrolled, setScrolled] = useState(false);
+    useEffect(() => {
+        if (!fixed) return;
+        const onScroll = () => setScrolled(window.scrollY > 0);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        return () => window.removeEventListener('scroll', onScroll);
+    }, [fixed]);
+
+    return (
+        <header
+            className={cn(
+                'public-navbar px-4 text-foreground [--primary:var(--foreground)] [--primary-foreground:var(--background)] sm:px-8',
+                bordered && (!fixed || scrolled) && 'inset-shadow-[0_-1px_var(--border)]',
+                fixed && 'fixed inset-x-0 top-0 z-30',
+                fixed ? scrolled && 'bg-background/50 backdrop-blur-sm' : 'bg-background'
+            )}
+        >
+            <nav className="flex w-full items-center py-3" aria-label="Main navigation">
+                <RouterLink
+                    to="/"
+                    aria-label="LongLink home"
+                    className="flex w-fit items-center text-inherit no-underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2 [&_svg]:max-w-[44vw]"
+                >
+                    <Wordmark />
+                </RouterLink>
+                <div className="ms-auto flex max-w-full items-center justify-end gap-1">
+                    {controls}
+                    <div className="hidden items-center gap-6 lg:flex">
+                        <PublicLinks />
+                    </div>
+                    <div className="lg:hidden">
+                        <MobileMenu />
+                    </div>
+                </div>
+            </nav>
+        </header>
+    );
+}
+
+/** Keeps public destinations and native link gestures identical in both navigation regions. */
+function PublicLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {
+    // Keep shared link states identical while preserving the desktop's muted emphasis.
+    const linkClassName = cn(
+        'inline-flex items-center gap-0.5 font-sans text-sm leading-(--text-sm--line-height) no-underline hover:underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid focus-visible:outline-offset-2 [&>svg]:size-3 [&>svg]:shrink-0',
+        mobile ? 'text-inherit' : 'font-medium text-muted-foreground'
+    );
+
+    return (
+        <>
+            {publicLinks.map((link) => (
+                <RouterLink key={link.href} className={linkClassName} to={link.href} onClick={onNavigate}>
+                    {link.label}
+                </RouterLink>
+            ))}
+            <a
+                className={linkClassName}
+                href="https://github.com/xLongLink/longlink"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onNavigate}
+            >
+                GitHub
+                <ExternalLink aria-hidden="true" />
+            </a>
+            <Link variant="primary" size={mobile ? 'default' : 'sm'} href="/login/" onClick={onNavigate}>
+                Sign In
+            </Link>
+        </>
+    );
+}
+
+function MobileMenu() {
+    const [menuOpen, setMenuOpen] = useState(false);
+    const isDesktop = useMediaQuery('(min-width: 64rem)');
+
+    // Close the mobile drawer when switching to desktop navigation.
+    useEffect(() => {
+        // oxlint-disable-next-line react/set-state-in-effect -- Synchronize drawer dismissal with the viewport.
+        if (isDesktop) setMenuOpen(false);
+    }, [isDesktop]);
+
+    return (
+        <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
+            <Dialog.Trigger render={<Button variant="ghost" size="icon" />} aria-label="Open navigation">
+                <Menu aria-hidden="true" size={20} />
+            </Dialog.Trigger>
+            <Dialog.Portal>
+                <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/20" />
+                <Dialog.Popup
+                    finalFocus={!isDesktop}
+                    className="fixed inset-y-0 right-0 z-50 w-80 max-w-full overflow-auto overscroll-contain border-l bg-background p-4 shadow-lg"
+                >
+                    <div className="mb-4 flex items-center justify-between">
+                        <Dialog.Title className="font-semibold">Navigation</Dialog.Title>
+                        <Dialog.Close aria-label="Close navigation" render={<Button variant="ghost" size="icon" />}>
+                            <X aria-hidden="true" />
+                        </Dialog.Close>
+                    </div>
+                    <Stack as="nav" aria-label="Public pages" gap={4}>
+                        <PublicLinks mobile onNavigate={() => setMenuOpen(false)} />
+                    </Stack>
+                </Dialog.Popup>
+            </Dialog.Portal>
+        </Dialog.Root>
+    );
+}

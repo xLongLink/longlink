@@ -1,0 +1,121 @@
+---
+description: Store and manage files in a LongLink project.
+updated: '2026-12-21'
+---
+
+Use request storage to read and write files asynchronously. Both SDKs use local files in development and S3 when deployed.
+
+## Example
+
+::::tabs
+
+:::tab{label="Bun"}
+
+Use `storage` in a route handler. Import `t` from `elysia` in your route module.
+
+```typescript
+app.post(
+    '/api/reports',
+    async ({ storage }) => {
+        const data = new TextEncoder().encode('hello');
+        await storage.write('reports/example.txt', data);
+        return { ok: true };
+    },
+    { response: t.Object({ ok: t.Boolean() }) }
+);
+```
+
+Use `await storage.read(path)` to read the bytes and `await storage.delete(path)` to delete the file.
+
+:::
+
+:::tab{label="Python"}
+
+```python
+from longlink import Context
+
+async def write_report(ctx: Context) -> None:
+    await ctx.storage.write("reports/example.txt", b"hello")
+```
+
+`write(path, bytes)` creates parent directories automatically. Use `await ctx.storage.exists(path)` to check for a file and `await ctx.storage.remove(path)` to delete it. Removing a missing file is safe. `open(path)` returns a read-only binary file context.
+
+:::
+
+::::
+
+## Previews and downloads
+
+::::tabs
+
+:::tab{label="Bun"}
+
+Bun reads the whole file into memory. Set the PDF content type and handle missing files explicitly.
+
+```typescript
+app.get(
+    '/api/reports/latest',
+    async ({ storage, status }) => {
+        try {
+            const pdf = await storage.read('reports/latest.pdf');
+            return new Response(pdf, { headers: { 'Content-Type': 'application/pdf' } });
+        } catch (error) {
+            if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+                return status(404, 'Report not found');
+            }
+            throw error;
+        }
+    },
+    { response: { 200: t.Any(), 404: t.String() } }
+);
+```
+
+:::
+
+:::tab{label="Python"}
+
+Yield file chunks from a route with `response_class=StreamingResponse`. Set the content type for previews; the frontend decides whether to preview or download the same URL. A request-scoped dependency opens the file before streaming starts and closes it when the response finishes. Missing stored files automatically return HTTP 404 without exposing storage paths.
+
+```python
+from collections.abc import AsyncIterator
+from typing import Annotated
+from fastapi import Depends
+from fastapi.responses import StreamingResponse
+from longlink import APIRouter, Context, storage
+
+router = APIRouter()
+
+
+class PDFStreamingResponse(StreamingResponse):
+    media_type = "application/pdf"
+
+async def report_file(ctx: Context) -> AsyncIterator[storage.File]:
+    """Open the report before sending response headers."""
+
+    # Check the caller's access before opening the report.
+    async with ctx.storage.open("reports/latest.pdf") as stored_file:
+        yield stored_file
+
+
+@router.get("/api/reports/latest", response_class=PDFStreamingResponse)
+async def report(
+    stored_file: Annotated[storage.File, Depends(report_file)],
+) -> AsyncIterator[bytes]:
+    """Stream bounded chunks without blocking the event loop."""
+
+    while chunk := await stored_file.read(1024 * 1024):
+        yield chunk
+```
+
+:::
+
+::::
+
+Use `FileViewer` for inline previews and `Link` to download the same file.
+
+```jsx
+<Box height={384}>
+  <FileViewer src="/api/reports/latest" title="report.pdf" />
+</Box>
+<Link href="/api/reports/latest" download="report.pdf">Download report</Link>
+```

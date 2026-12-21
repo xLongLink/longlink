@@ -3,7 +3,11 @@
 !api/
 !api/**
 !sdk/
-!sdk/**
+!sdk/python/
+!sdk/python/**
+!sdk/shared/
+!sdk/shared/jsx/
+!sdk/shared/jsx/components.json
 !web/
 !web/**
 
@@ -13,7 +17,7 @@
 # Development-only source
 api/Dockerfile
 api/tests
-sdk/tests
+sdk/python/tests
 web/tests
 **/.codex
 **/CONTRIBUTING.md
@@ -44,7 +48,6 @@ web/tests
 **/.coverage
 **/.coverage.*
 **/.pytest_cache
-**/.react-router
 **/.ruff_cache
 **/htmlcov
 **/coverage
@@ -55,9 +58,9 @@ web/tests
 
 # LongLink generated workspaces and bundles
 api/src/.static/web
-sdk/dev
-sdk/longlink/.static/web
+sdk/python/dev
+sdk/python/longlink/.static/web
+sdk/python/longlink/.static/jsx
 web/src/lib/generated/*
-!web/src/lib/generated/stone.css
 !web/src/lib/generated/platform-api-v1/
 !web/src/lib/generated/platform-api-v1/**

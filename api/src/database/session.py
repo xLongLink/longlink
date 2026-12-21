@@ -1,17 +1,11 @@
-import contextlib
 from typing import Protocol
+from functools import cache
 from src.utils import urls
 from sqlalchemy import event
-from sqlalchemy.orm import Session as SyncSession
-from collections.abc import AsyncGenerator
 from src.environments import env
 from longlink.database import audit
-from src.database.models import registry  # noqa: F401
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 from src.database.models.base import AuditTable
-
-Session: async_sessionmaker[AsyncSession] | None = None
-Engine: AsyncEngine | None = None
 
 
 class SQLiteConnection(Protocol):
@@ -28,18 +22,17 @@ def enable_sqlite_foreign_keys(engine: AsyncEngine) -> None:
     @event.listens_for(engine.sync_engine, "connect")
     def configure_connection(connection: SQLiteConnection, _record: object) -> None:
         """Enable foreign keys before SQLite connections serve queries."""
-
         connection.execute("PRAGMA foreign_keys=ON")
 
 
+@cache
 def get_session() -> async_sessionmaker[AsyncSession]:
-    """Return a SQLAlchemy sessionmaker instance."""
-    global Engine, Session
+    """Return a SQLAlchemy sessionmaker instance.
 
-    # Reuse the initialized session factory.
-    if Session is not None:
-        return Session
+    Returns:
+        The process-owned async session factory, initializing its engine if needed.
 
+    """
     connection = urls.database(env.DATABASE_URL)
 
     # Prevent database exceptions and SQL logging from exposing bound configuration values.
@@ -61,35 +54,34 @@ def get_session() -> async_sessionmaker[AsyncSession]:
     if connection.url.drivername.startswith("sqlite+"):
         enable_sqlite_foreign_keys(engine)
 
-    Engine = engine
-    Session = async_sessionmaker(engine, expire_on_commit=False)
-
-    return Session
+    return async_sessionmaker(engine, expire_on_commit=False)
 
 
 async def dispose_engine() -> None:
     """Release the shared Platform database engine during shutdown."""
-    global Engine, Session
+    if not get_session.cache_info().currsize:
+        return
 
     # Detach state before disposal so a later application startup creates a new engine.
-    engine = Engine
-    Engine = None
-    Session = None
+    session_factory = get_session()
+    get_session.cache_clear()
 
-    if engine is not None:
+    # Release the engine owned by the detached session factory.
+    engine = session_factory.kw.get("bind")
+    if isinstance(engine, AsyncEngine):
         await engine.dispose()
 
 
-@contextlib.asynccontextmanager
-async def session_scope() -> AsyncGenerator[AsyncSession, None]:
-    """Yield one SQLAlchemy session from the shared session factory."""
+def session_scope() -> AsyncSession:
+    """Create one SQLAlchemy session from the shared session factory.
 
+    Returns:
+        A session for the caller to manage with `async with`.
+
+    """
     session_factory = get_session()
-
-    # Open one session for the caller's scoped work.
-    async with session_factory() as session:
-        yield session
+    return session_factory()
 
 
 # Register shared audit listeners after the Platform audit models are available.
-audit.install_listener(SyncSession, AuditTable)
+audit.install_listener(AuditTable)

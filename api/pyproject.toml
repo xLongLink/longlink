@@ -12,46 +12,47 @@ license-files = ['LICENSE']
 requires-python = '>=3.12'
 dependencies = [
     'aiobotocore>=2.25.1',
-    'aioboto3>=15.5.0',
     'aiomysql>=0.3.2',
     'aiosmtplib>=5.1.2',
     'aiosqlite>=0.22.1',
     'alembic>=1.19.1',
     'asyncpg>=0.31.0',
+    'authlib>=1.9.1,<2',
     'botocore>=1.40.61',
     'fastapi>=0.141.1',
+    'fastmcp>=4.0.11,<5',
     'httpx2>=2.9.1',
     'pydantic>=2.13.4',
     'pydantic-settings>=2.15.0',
     'pyyaml>=6.0.3',
     'pwdlib[argon2]>=0.3.0,<1',
     'pyjwt>=2.10.1,<3',
-    'python-slugify>=8.0.4',
     'psycopg[binary]>=3.3.4',
     'sqlalchemy>=2.0.51',
-    'sqlalchemy-utils>=0.42.1',
+    'sqlalchemy-utils>=0.43.0',
     'sqlmodel>=0.0.45',
-    'kr8s>=0.20.15',
+    'stripe[async]>=16,<18',
+    'kubernetes>=37.0.3,<38',
+    'aiohttp>=3.14.5',
     'longlink',
     'uvicorn>=0.52.1',
     'mjml>=0.12.0',
 ]
 
 [tool.uv.sources]
-longlink = { path = "../sdk", editable = true }
+longlink = { path = "../sdk/python", editable = true }
 
 [project.optional-dependencies]
 dev = [
-    'jsonschema>=4.26.0',
     'ty>=0.0.69',
     'ruff>=0.16.2',
     'pytest>=9.0.3',
     'pytest-asyncio>=1.4.0',
     'pytest-cov>=7.0.0',
     'docker>=7.2.0',
-    'lxml-stubs>=0.5.1',
     'testcontainers>=4.15.0',
-    'types-aiobotocore-s3==3.9.1',
+    'types-authlib>=1.9.10.20261123',
+    'types-aiobotocore[s3]==3.10.0',
 ]
 
 [tool.setuptools_scm]
@@ -67,43 +68,52 @@ py-modules = ['main']
 include = ['scripts*', 'src*']
 
 [tool.setuptools.package-data]
-"src.kubernetes.templates" = ["solution/*.yml"]
-"src.utils" = ["templates/*.mjml"]
+src = [".static/kubernetes/*.yml", ".static/email/*.mjml"]
 
+# BEGIN openconfig:ruff
 [tool.ruff]
 line-length = 140
-target-version = "py312"
 
 [tool.ruff.lint]
 preview = true
-select = ["F", "UP", "D", "DTZ", "I", "ICN", "PIE", "RET", "ARG", "N", "PERF", "PTH", "A", "S", "ASYNC", "ANN401", "B006", "E302", "E305", "FAST003", "PGH003", "PT", "RUF100", "S324", "S506"]
-ignore = ["D100", "D104", "D202"]
+select = ["ALL"]
+ignore = [
+    # Intentional: no per-file copyright notices or module/package docstrings.
+    "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
+]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["ARG", "N803", "S"]
+# Intentional: pytest rewrites assert statements to show detailed failures.
+"tests/**/test_*.py" = ["assert"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.pylint]
+max-branches = 18
+max-statements = 75
+max-locals = 20
+max-returns = 8
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
 
 [tool.ruff.lint.isort]
 no-sections = true
 length-sort = true
+# END openconfig:ruff
 
 [tool.ty.environment]
-extra-paths = ["../sdk"]
+extra-paths = [".", "tests/support", "../sdk/python"]
 
 [tool.ty.src]
-include = ["main.py", "scripts", "src", "alembic"]
-# Keep SQLModel descriptor diagnostics out of the gate while checking callers.
-exclude = ["src/database/models"]
-
-[tool.ty.rules]
-invalid-argument-type = "ignore"
-no-matching-overload = "ignore"
-unresolved-attribute = "ignore"
+include = ["main.py", "scripts", "src", "tests"]
 
 [tool.pytest.ini_options]
-pythonpath = [".."]
+addopts = "-p bootstrap"
+pythonpath = [".", "..", "tests/support"]
 markers = [
     "integration: marks tests requiring container-backed infrastructure",
-    "no_db: skips the API test database fixture for pure unit tests",
 ]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"

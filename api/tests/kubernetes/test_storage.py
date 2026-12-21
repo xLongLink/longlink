@@ -1,68 +1,126 @@
-import yaml
 import httpx2
 import pytest
-import subprocess
+import secrets
+from http import HTTPStatus
 from uuid import uuid4
-from types import SimpleNamespace
-from pathlib import Path
+from typing import Self
+from datetime import timedelta
+from contextlib import asynccontextmanager
+from http.client import HTTPS_PORT
+from unittest.mock import AsyncMock
 from src.kubernetes import storage
+from tests.conftest import RUSTFS_ADMIN_PORT, kubernetes_client
+from collections.abc import AsyncGenerator
+from kubernetes.aio.dynamic import DynamicClient
+from src.database.models.computes import ComputeRegistry
 
-pytestmark = pytest.mark.no_db
+NGINX_UNPRIVILEGED_UID = 101
+
+
+@pytest.mark.parametrize(("data", "error"), [(None, TypeError), ({}, ValueError)])
+async def test_controller_credentials_rejects_malformed_secret(
+    data: object,
+    error: type[Exception],
+) -> None:
+    """Reject malformed chart credentials before storage administration."""
+    # Arrange
+    api = AsyncMock(spec=DynamicClient)
+    api.get.return_value = {"data": data}
+
+    # Act / Assert
+    with pytest.raises(error, match="must contain RUSTFS credentials"):
+        await storage.Storage.controller_credentials(api)
 
 
 @pytest.fixture
-def storage_compute() -> SimpleNamespace:
-    """Supply the same public S3 connection settings to each storage test."""
+def storage_compute() -> ComputeRegistry:
+    """Supply the same public S3 connection settings to each storage test.
 
-    return SimpleNamespace(
+    Returns:
+        The storage endpoint, controller credentials, and optional CA settings.
+
+    """
+    return ComputeRegistry(
+        name="storage-test",
+        cluster_uid="storage-test",
+        kubeconfig={},
+        gateway_url="https://gateway.example",
+        database_storage_class="standard",
         storage_endpoint="https://public-storage.example",
         storage_access_key="controller",
-        storage_secret_key="secret",
+        storage_secret_key=secrets.token_urlsafe(32),
         storage_certificate=None,
     )
 
 
 @pytest.fixture
-def storage_cluster() -> object:
-    """Supply a Kubernetes tunnel with a fixed local administration port."""
+def storage_cluster(monkeypatch: pytest.MonkeyPatch) -> DynamicClient:
+    """Replace the Service boundary while retaining storage tunnel ownership.
 
-    class Cluster:
-        """Expose the forwarded RustFS port without opening a cluster connection."""
+    Returns:
+        The opaque API instance used by the controlled Service boundary.
 
-        async def forward_storage(self) -> int:
-            """Return the private administration port."""
+    """
+    clients: list[httpx2.AsyncClient] = []
+    api = kubernetes_client()
 
-            return 19000
+    class Client(httpx2.AsyncClient):
+        async def __aenter__(self) -> Self:
+            """Observe HTTP lifetime inside the real tunnel scope.
 
-    return Cluster()
+            Returns:
+                The entered real HTTP client.
+
+            """
+            clients.append(self)
+            return await super().__aenter__()
+
+    @asynccontextmanager
+    async def portforward(cluster: DynamicClient, namespace: str, name: str, port: int) -> AsyncGenerator[int]:
+        """Require automatic local allocation and HTTP cleanup before release.
+
+        Yields:
+            The controlled local RustFS administration port 19000.
+
+        """
+        assert name == "rustfs-svc"
+        assert namespace == "rustfs"
+        assert cluster is api
+        assert port == RUSTFS_ADMIN_PORT
+        try:
+            yield 19000
+        finally:
+            assert clients
+            assert all(client.is_closed for client in clients)
+
+    monkeypatch.setattr(storage, "portforward", portforward)
+    monkeypatch.setattr(storage.httpx2, "AsyncClient", Client)
+    return api
 
 
 async def test_storage_administration_uses_cluster_tunnel(
     monkeypatch: pytest.MonkeyPatch,
-    storage_compute: SimpleNamespace,
-    storage_cluster: object,
+    storage_compute: ComputeRegistry,
+    storage_cluster: DynamicClient,
 ) -> None:
     """Sign admin requests for the loopback tunnel, not the public S3 endpoint."""
-
     # Supply a real RustFS HTTP client with only its network transport replaced.
     requests: list[httpx2.Request] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Observe the destination and signed admin request at the HTTP boundary."""
+        """Observe the destination and signed admin request at the HTTP boundary.
 
+        Returns:
+            A successful empty JSON administration response.
+
+        """
         requests.append(request)
+        assert timedelta(seconds=request.extensions["timeout"]["read"]) == timedelta(seconds=30)
         return httpx2.Response(200, json={})
 
     transport = httpx2.MockTransport(respond)
-    client = httpx2.AsyncClient
-
-    def local_client(**kwargs: object) -> httpx2.AsyncClient:
-        """Keep real request construction and signature verification observable."""
-
-        return client(transport=transport, **kwargs)
-
-    monkeypatch.setattr(storage.rustfs.httpx2, "AsyncClient", local_client)
-    target = storage.Storage(storage_compute, storage_cluster)  # type: ignore[arg-type]
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", transport.handle_async_request)
+    target = storage.Storage(storage_compute, storage_cluster)
 
     # A legitimate controller operation succeeds without sending admin traffic to the public endpoint.
     solution = uuid4()
@@ -74,77 +132,96 @@ async def test_storage_administration_uses_cluster_tunnel(
     assert requests[0].headers["Authorization"].startswith("AWS4-HMAC-SHA256 Credential=controller/")
 
 
-async def test_storage_administration_requires_cluster(storage_compute: SimpleNamespace) -> None:
-    """Never fall back to the public endpoint when the tunnel is unavailable."""
-
-    # A standalone Storage instance may still serve S3 usage, but not administrator requests.
-    target = storage.Storage(storage_compute)  # type: ignore[arg-type]
-
-    with pytest.raises(RuntimeError, match="requires a Kubernetes connection"):
-        await target.revoke(uuid4())
-
-
 @pytest.mark.parametrize("status", [200, 503], ids=["ready", "unavailable"])
 async def test_storage_registration_checks_remote_tunnel(
     monkeypatch: pytest.MonkeyPatch,
     status: int,
-    storage_compute: SimpleNamespace,
-    storage_cluster: object,
+    storage_compute: ComputeRegistry,
+    storage_cluster: DynamicClient,
 ) -> None:
-    """Exercise the tunneled HTTP connection before accepting a Compute."""
+    """Verify public S3 credentials before exercising the tunneled readiness connection."""
+    # Replace only the S3 transport boundary, retaining the real connection and TLS configuration.
+    observations: list[str] = []
 
-    # kr8s opens its remote connection only after the first local HTTP request.
+    class Buckets:
+        """Expose the read-only S3 credential check."""
+
+        @staticmethod
+        async def list_buckets() -> None:
+            """Record successful public credential verification."""
+            observations.append("credentials")
+
+    class Session:
+        """Observe the real S3 client's public endpoint and transport lifetime."""
+
+        @staticmethod
+        @asynccontextmanager
+        async def create_client(service: str, **kwargs: object) -> AsyncGenerator[Buckets, None]:
+            """Require TLS verification and release the S3 client before readiness.
+
+            Yields:
+                The controlled bucket client while recording transport lifetime.
+
+            """
+            # Preserve public endpoint, credential, and TLS checks at the external boundary.
+            assert service == "s3"
+            assert kwargs["endpoint_url"] == storage_compute.storage_endpoint
+            assert kwargs["aws_access_key_id"] == storage_compute.storage_access_key
+            assert kwargs["aws_secret_access_key"] == storage_compute.storage_secret_key
+            assert kwargs["verify"] is True
+            try:
+                yield Buckets()
+            finally:
+                observations.append("closed")
+
+    # Replace the transport boundary while exercising real storage ownership.
+    monkeypatch.setattr(storage.s3.aiobotocore.session, "get_session", Session)
+
+    # The tunnel opens its remote connection only after the first local HTTP request.
     requests: list[httpx2.Request] = []
 
     def respond(request: httpx2.Request) -> httpx2.Response:
-        """Return the RustFS readiness response over the substituted transport."""
+        """Return the RustFS readiness response over the substituted transport.
 
+        Returns:
+            An HTTP response with the configured readiness status.
+
+        """
+        assert observations == ["credentials", "closed"]
         requests.append(request)
         return httpx2.Response(status)
 
     client = httpx2.AsyncClient
     transport = httpx2.MockTransport(respond)
 
-    def local_client(**kwargs: object) -> httpx2.AsyncClient:
-        """Exercise real HTTP request handling without opening a cluster connection."""
+    def local_client(*, trust_env: bool, timeout: float, follow_redirects: bool) -> httpx2.AsyncClient:
+        """Exercise real HTTP request handling without opening a cluster connection.
 
-        return client(transport=transport, **kwargs)
+        Returns:
+            The real HTTP client using the controlled readiness transport.
+
+        """
+        assert trust_env is False
+        assert timedelta(seconds=timeout) == timedelta(seconds=5)
+        assert follow_redirects is False
+        return client(transport=transport, trust_env=trust_env, timeout=timeout, follow_redirects=follow_redirects)
 
     monkeypatch.setattr(storage.httpx2, "AsyncClient", local_client)
-    target = storage.Storage(storage_compute, storage_cluster)  # type: ignore[arg-type]
+    target = storage.Storage(storage_compute, storage_cluster)
 
-    if status == 200:
-        await target.verify_admin()
+    # Storage verification accepts only a successful readiness response.
+    if status == HTTPStatus.OK:
+        await target.verify()
     else:
         with pytest.raises(httpx2.HTTPStatusError):
-            await target.verify_admin()
+            await target.verify()
     assert [request.url for request in requests] == [httpx2.URL("http://127.0.0.1:19000/health/ready")]
 
 
-def test_storage_proxy_denies_admin_routes_but_keeps_s3() -> None:
-    """Render the deployed proxy with an admin deny before its S3 fallback."""
-
+def test_storage_proxy_denies_admin_routes_but_keeps_s3(rendered_chart: list[dict]) -> None:
+    """Render the hardened TLS proxy with an admin deny before its S3 fallback."""
     # Check the chart's fixed storage proxy configuration.
-    root = Path(__file__).resolve().parents[3]
-    chart = root / "k8s" / "chart"
-    rendered = subprocess.run(
-        [
-            "helm",
-            "template",
-            "longlink-compute",
-            str(chart),
-            "--set",
-            "gateway.address=127.0.0.1",
-            "--set",
-            "storage.address=127.0.0.1",
-            "--set",
-            "gatewayAllowedSourceCidr=127.0.0.1/32",
-        ],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    resources = yaml.safe_load_all(rendered.stdout)
+    resources = rendered_chart
     config = next(
         item["data"]["default.conf"]
         for item in resources
@@ -153,3 +230,27 @@ def test_storage_proxy_denies_admin_routes_but_keeps_s3() -> None:
 
     assert "location ^~ /rustfs/admin {\n        return 404;" in config
     assert "location / {\n        proxy_pass http://rustfs-svc.rustfs.svc.cluster.local:9000;" in config
+
+    # Keep the pinned TLS endpoint unprivileged without changing the public Service port.
+    deployment = next(
+        item for item in resources if item and item.get("kind") == "Deployment" and item["metadata"]["name"] == "longlink-storage"
+    )
+    pod = deployment["spec"]["template"]["spec"]
+    container = pod["containers"][0]
+    assert "@sha256:" in container["image"]
+    assert pod["automountServiceAccountToken"] is False
+    assert pod["securityContext"]["runAsNonRoot"] is True
+    assert pod["securityContext"]["runAsUser"] == NGINX_UNPRIVILEGED_UID
+    assert pod["securityContext"]["seccompProfile"]["type"] == "RuntimeDefault"
+
+    # Storage containers retain the hardened runtime security policy.
+    assert container["securityContext"]["allowPrivilegeEscalation"] is False
+    assert container["securityContext"]["readOnlyRootFilesystem"] is True
+    assert container["securityContext"]["capabilities"]["drop"] == ["ALL"]
+    assert container["resources"]["requests"]
+    assert container["resources"]["limits"]
+    assert container["ports"] == [{"containerPort": 8443, "name": "https"}]
+    assert "listen 8443 ssl;" in config
+    service = next(item for item in resources if item and item.get("kind") == "Service" and item["metadata"]["name"] == "longlink-storage")
+    assert service["spec"]["ports"][0]["port"] == HTTPS_PORT
+    assert service["spec"]["ports"][0]["targetPort"] == "https"

@@ -1,0 +1,42 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { ChartLegend } from '@xlonglink/core/ui';
+
+export function ChartLegendExample() {
+    return (
+        <ChartLegend
+            data={[
+                { status: 'Queued', count: 18 },
+                { status: 'Processing', count: 7 },
+                { status: 'Complete', count: 42 }
+            ]}
+            nameKey="status"
+            valueKey="count"
+            orientation="vertical"
+        />
+    );
+}
+
+<ViewLayout name="ChartLegend">
+
+<ExampleWindow title="ChartLegend" preview={<ChartLegendExample />}>
+
+```jsx
+function Example() {
+    return (
+        <ChartLegend
+            data={[
+                { status: 'Queued', count: 18 },
+                { status: 'Processing', count: 7 },
+                { status: 'Complete', count: 42 }
+            ]}
+            nameKey="status"
+            valueKey="count"
+            orientation="vertical"
+        />
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

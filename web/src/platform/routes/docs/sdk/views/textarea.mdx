@@ -1,0 +1,29 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Field, Textarea } from '@xlonglink/core/ui';
+import FormPreview from './form-preview';
+
+export function TextareaExample() {
+    return (
+        <Field name="notes" label="Notes" description="Instructions for fulfilling this order.">
+            <Textarea rows={4} placeholder="Add order notes" />
+        </Field>
+    );
+}
+
+<ViewLayout name="Textarea">
+
+<ExampleWindow title="Textarea" preview={<FormPreview><TextareaExample /></FormPreview>}>
+
+```jsx
+function Example() {
+    return (
+        <Field name="notes" label="Notes" description="Instructions for fulfilling this order.">
+            <Textarea rows={4} placeholder="Add order notes" />
+        </Field>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

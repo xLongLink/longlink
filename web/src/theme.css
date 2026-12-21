@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+
+@import '@xlonglink/core/brand/styles.css';
+@import 'tailwindcss';
+@import '@xlonglink/core/ui/tailwind.css';
+
+@layer base {
+    html {
+        scrollbar-gutter: stable;
+    }
+}

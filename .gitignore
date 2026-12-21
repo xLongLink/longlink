@@ -12,6 +12,7 @@ htmlcov/
 .coverage
 .coverage.*
 .cache
+.storage/
 coverage.xml
 .pytest_cache/
 .ruff_cache/
@@ -62,15 +63,16 @@ TEMP
 
 # Project-specific nested ignore rules consolidated at root
 /api/src/.static/web/
-/sdk/longlink/.static/web/
-/sdk/dev/
+/sdk/python/longlink/.static/web/
+/sdk/python/longlink/.static/jsx/
+/sdk/shared/dist/
+/sdk/python/dev/
 /web/logs/
 /web/coverage/
-/web/.react-router/
 /web/src/lib/generated/*.d.ts
 /web/src/lib/generated/*.js
 /web/node_modules/
 /web/*.local
 /web/.vscode/*
 !/web/.vscode/extensions.json
-/dev/certificates/
+/dev/bin/

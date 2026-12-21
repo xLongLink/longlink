@@ -1,0 +1,147 @@
+[build-system]
+requires = ["setuptools>=84.0.0", "setuptools-scm[toml]>=10.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "longlink"
+dynamic = ["version"]
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "alembic>=1.19.1",
+    "anyio>=4.14.2",
+    "asyncpg>=0.31.0",
+    "certifi>=2026.10.19",
+    "cyclopts>=5.0,<6",
+    "email-validator>=2.3.0",
+    "fastapi>=0.141.1",
+    "fastmcp>=4.0.11,<5",
+    "fsspec>=2026.9.0",
+    "httpx2>=2.9.1",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.15.0",
+    "pyjwt>=2.10.1,<3",
+    "rapidfuzz>=3.14.0,<4",
+    "s3fs>=2026.4.0",
+    "sqlalchemy[asyncio]>=2.0.51",
+    "sqlmodel>=0.0.45",
+    "starlette>=1.3.1",
+    "uvicorn>=0.52.1",
+    "watchfiles>=0.20",
+]
+requires-python = ">=3.12"
+authors = [
+    {name = "LongLink SAGL", email = "info@longlink.dev"}
+]
+description = "Python SDK for building and packaging LongLink Solutions."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE*"]
+keywords = ["longlink", "sdk", "fastapi", "sqlalchemy", "pydantic", "alembic"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "pytest-cov>=7.0.0",
+    "ty>=0.0.69",
+    "types-aiobotocore-s3>=2.25.0",
+    "ruff>=0.16.2",
+]
+
+[project.urls]
+Homepage = "https://www.longlink.dev"
+Documentation = "https://www.longlink.dev/docs/sdk/"
+Repository = "https://github.com/xLongLink/longlink.git"
+"Bug Tracker" = "https://github.com/xLongLink/longlink/issues"
+
+[tool.setuptools_scm]
+git_describe_command = "git describe --dirty --tags --long --match v[0-9]*"
+root = "../.."
+version_scheme = "no-guess-dev"
+local_scheme = "no-local-version"
+
+[project.scripts]
+longlink = "longlink.__main__:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["longlink*"]
+
+[tool.setuptools.package-data]
+longlink = [".static/**"]
+
+[tool.setuptools.exclude-package-data]
+longlink = [
+    ".static/new/.venv",
+    ".static/new/.venv/*",
+    ".static/new/.venv/**",
+    ".static/new/.pytest_cache/**",
+    ".static/new/.coverage",
+    ".static/new/coverage/**",
+    ".static/new/htmlcov/**",
+    ".static/**/__pycache__/**",
+    ".static/**/*.py[cod]",
+    ".static/**/.ruff_cache/**",
+]
+
+# BEGIN openconfig:ruff
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+preview = true
+select = ["ALL"]
+ignore = [
+    # Intentional: no per-file copyright notices or module/package docstrings.
+    "missing-copyright-notice", "undocumented-public-module", "undocumented-public-package",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Intentional: pytest rewrites assert statements to show detailed failures.
+"tests/**/test_*.py" = ["assert"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.pylint]
+max-branches = 18
+max-statements = 75
+max-locals = 20
+max-returns = 8
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.isort]
+no-sections = true
+length-sort = true
+# END openconfig:ruff
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: marks integration tests requiring Docker"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.coverage.run]
+branch = true
+source = ["longlink"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ty.src]
+include = ["longlink", "tests"]
+exclude = ["dev", "longlink/.static"]

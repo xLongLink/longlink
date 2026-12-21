@@ -1,49 +1,59 @@
 import re
 from uuid import UUID
+from typing import Annotated
 from datetime import datetime
-from pydantic import Field, BaseModel, ConfigDict, field_validator
-from src.models.types import Image, MinScale
+from pydantic import Field, BaseModel, AfterValidator
+from src.models.types import ValidatedImage
 from src.models.metadata import LongLinkMetadata
 from src.models.statuses import Status
-from src.models.resources import OrganizationIdentity
+from src.models.resources import OrganizationIdentity, OrganizationSolutionSummary
+
+MAX_ENVIRONMENT_VARIABLES = 100
+MAX_ENVIRONMENT_NAME_LENGTH = 253
+MAX_ENVIRONMENT_VALUE_LENGTH = 32768
+MAX_ENVIRONMENT_BYTES = 512 * 1024
 
 
-def validate_idle_seconds(value: int) -> int:
-    """Allow never-sleep zero or a bounded scale-to-zero timeout."""
+def validate_environment_variables[T: str | None](envs: dict[str, T]) -> dict[str, T]:
+    """Validate solution environment names, ownership, and bounded value sizes.
 
-    if value != 0 and value < 30:
-        raise ValueError("idle_seconds must be 0 or between 30 and 3600")
-    return value
+    Returns:
+        The supplied environment mapping after validation.
 
+    Raises:
+        ValueError: If names are invalid or reserved, or variable count or encoded sizes exceed the configured limits.
 
-def validate_environment_variables(envs: dict[str, str]) -> dict[str, str]:
-    """Validate solution environment names, ownership, and bounded value sizes."""
-
+    """
     # Limit the number of environment values accepted per solution.
-    if len(envs) > 100:
-        raise ValueError("Solution environment contains too many variables")
+    if len(envs) > MAX_ENVIRONMENT_VARIABLES:
+        msg = "Solution environment contains too many variables"
+        raise ValueError(msg)
 
     # Validate each environment name and value independently.
     for name, value in envs.items():
-        # Bound environment variable names to the supported label size.
-        if len(name) > 253:
-            raise ValueError(f"Environment variable '{name}' is too long")
+        if len(name) > MAX_ENVIRONMENT_NAME_LENGTH:
+            msg = f"Environment variable '{name}' is too long"
+            raise ValueError(msg)
 
         # Environment names must be shell-compatible identifiers.
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
-            raise ValueError(f"Environment variable '{name}' is invalid")
+            msg = f"Environment variable '{name}' is invalid"
+            raise ValueError(msg)
 
         # Reserve Platform-managed runtime variables for reconciliation.
         if name.startswith("LONGLINK_"):
-            raise ValueError(f"Environment variable '{name}' is reserved for the LongLink Platform")
+            msg = f"Environment variable '{name}' is reserved for the LongLink Platform"
+            raise ValueError(msg)
 
         # Bound environment values to avoid oversized runtime secrets.
-        if len(value) > 32768:
-            raise ValueError(f"Environment variable '{name}' value is too long")
+        if value is not None and len(value) > MAX_ENVIRONMENT_VALUE_LENGTH:
+            msg = f"Environment variable '{name}' value is too long"
+            raise ValueError(msg)
 
     # Leave room for base64 expansion and Kubernetes Secret metadata.
-    if sum(len(name.encode("utf-8")) + len(value.encode("utf-8")) for name, value in envs.items()) > 512 * 1024:
-        raise ValueError("Solution environment is too large")
+    if sum(len(name.encode("utf-8")) + len((value or "").encode("utf-8")) for name, value in envs.items()) > MAX_ENVIRONMENT_BYTES:
+        msg = "Solution environment is too large"
+        raise ValueError(msg)
 
     return envs
 
@@ -51,87 +61,83 @@ def validate_environment_variables(envs: dict[str, str]) -> dict[str, str]:
 class SolutionCreate(BaseModel):
     """Validate solution creation metadata and release configuration."""
 
-    envs: dict[str, str] = Field(default_factory=dict)
-    image: Image
+    # Release configuration
+    envs: Annotated[dict[str, str], AfterValidator(validate_environment_variables)] = Field(default_factory=dict)
     name: str = Field(min_length=1, max_length=100)
-    min_scale: MinScale = 0
-    idle_seconds: int = Field(default=60, ge=0, le=3600)
+    image: ValidatedImage
     description: str | None = Field(default=None, max_length=255)
-
-    @field_validator("envs")
-    @classmethod
-    def validate_envs(cls, envs: dict[str, str]) -> dict[str, str]:
-        """Validate solution environment names, ownership, and bounded value sizes."""
-
-        return validate_environment_variables(envs)
-
-    @field_validator("idle_seconds")
-    @classmethod
-    def validate_idle_seconds(cls, value: int) -> int:
-        """Allow never-sleep zero or a bounded scale-to-zero timeout."""
-
-        return validate_idle_seconds(value)
 
 
 class SolutionPatch(BaseModel):
     """Preserve omitted values and remove variables explicitly set to null."""
 
-    envs: dict[str, str | None] = Field(default_factory=dict)
-    min_scale: MinScale | None = None
-    idle_seconds: int | None = Field(default=None, ge=0, le=3600)
+    envs: Annotated[dict[str, str | None], AfterValidator(validate_environment_variables)] = Field(default_factory=dict)
+    expected_image: ValidatedImage | None = None
     expected_revision_id: UUID | None = None
-
-    @field_validator("idle_seconds")
-    @classmethod
-    def validate_idle_seconds(cls, value: int | None) -> int | None:
-        """Allow never-sleep zero or a bounded scale-to-zero timeout."""
-
-        return None if value is None else validate_idle_seconds(value)
-
-    @field_validator("envs")
-    @classmethod
-    def validate_patch(cls, envs: dict[str, str | None]) -> dict[str, str | None]:
-        """Validate names and supplied values, including removal names."""
-
-        validate_environment_variables({name: value or "" for name, value in envs.items()})
-        return envs
 
 
 class SolutionUpdateCheck(BaseModel):
     """Expose a candidate and configured names, never environment values."""
 
-    min_scale: MinScale
-    idle_seconds: int
+    # Current release
     revision_id: UUID
     current_image: str = Field(description="Immutable image of the desired revision used for this update check.")
+    current_version: str | None = Field(default=None, description="OCI version label of the desired image, when available.")
     configured_envs: list[str]
+
+    # Candidate
     metadata: LongLinkMetadata
 
 
-class SolutionResponse(BaseModel):
+class SolutionResponse(OrganizationSolutionSummary):
     """Represent one solution in API responses."""
-
-    model_config = ConfigDict(from_attributes=True)
-
-    # Identifier
-    id: UUID
 
     # Relationships
     organization: OrganizationIdentity
 
     # Metadata
-    name: str
-    slug: str
-    description: str | None
+    description: str | None = Field(...)
 
     # Desired release
     image_desired: str
-    desired_revision_id: UUID | None
     deployed_revision_id: UUID | None
-
-    # State
-    status: Status
-    deployment_pending: bool
 
     # Audit
     created_at: datetime
+
+
+class SolutionVisibility(BaseModel):
+    """Validate a maintainer's publication decision."""
+
+    # Visibility
+    public: bool
+
+
+class PublicOrganization(BaseModel):
+    """Expose only a public Solution's owning Organization identity."""
+
+    model_config = {"from_attributes": True}
+
+    # Identity
+    id: UUID
+    name: str
+
+
+class PublicSolution(BaseModel):
+    """Expose public display metadata without deployment configuration or credentials."""
+
+    model_config = {"from_attributes": True}
+
+    # Identity
+    id: UUID
+    name: str
+    description: str | None
+
+    # State
+    status: Status
+    public: bool
+    banner: str | None = None
+    deployed_version: str | None
+
+    # Organization
+    organization: PublicOrganization

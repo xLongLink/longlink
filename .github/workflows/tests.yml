@@ -5,6 +5,13 @@ on:
     merge_group:
     workflow_dispatch:
     workflow_call:
+        inputs:
+            sdk-version:
+                required: true
+                type: string
+
+env:
+    SDK_VERSION: ${{ inputs.sdk-version || '0.0.0' }}
 
 permissions:
     contents: read
@@ -14,6 +21,54 @@ concurrency:
     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+    verify-lockfile:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Install workflow lockfile extension
+              run: gh extension install github/gh-actions-lock --pin v0.4.1
+              env:
+                  GH_TOKEN: ${{ github.token }}
+
+            - name: Verify workflow lockfile
+              run: gh actions-lock --verify
+              env:
+                  GH_TOKEN: ${{ github.token }}
+
+    # Only run Compute checks for Compute changes in pull requests and merge queues.
+    compute-changes:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        outputs:
+            changed: ${{ steps.changes.outputs.compute || 'true' }}
+
+        steps:
+            - name: Checkout repository
+              if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+              uses: actions/checkout@v7.0.1
+              with:
+                  fetch-depth: 0
+
+            - name: Detect Compute changes
+              if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+              id: changes
+              uses: dorny/paths-filter@v4.0.3
+              with:
+                  token: ''
+                  base: ${{ github.event.merge_group.base_sha }}
+                  filters: |
+                      compute:
+                          - 'k8s/**'
+                          - 'dev/cluster.yaml'
+                          - '.github/scripts/**'
+                          - '.github/workflows/chart.yml'
+
     # The API is packaged into a container, so test it on the supported Python runtime.
     api-tests:
         runs-on: ubuntu-24.04
@@ -21,26 +76,46 @@ jobs:
 
         steps:
             - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              uses: actions/checkout@v7.0.1
 
             - name: Setup Python environment
-              uses: ./.github/actions/setup-python
+              uses: astral-sh/setup-uv@v10.4.2
               with:
+                  enable-cache: true
                   cache-dependency-glob: api/uv.lock
+                  version: '0.13.4'
+                  python-version: '3.14.6'
 
-            - name: Setup web environment
-              uses: ./.github/actions/setup-vite
+            - uses: oven-sh/setup-bun@v2.2.0
+              with:
+                  bun-version-file: web/package.json
+
+            - name: Install web dependencies
+              working-directory: web
+              run: bun install --frozen-lockfile
 
             - name: Install dependencies
               working-directory: api
               run: uv sync --locked --extra dev
 
+            - name: Check API formatting
+              working-directory: api
+              run: uv run --locked ruff format --check .
+
             - name: Lint API
               working-directory: api
               run: uv run --locked ruff check .
 
+            - name: Run type checks
+              working-directory: api
+              run: uv run --locked --extra dev ty check
+
+            - name: Test dependency updater
+              working-directory: api
+              run: uv run --locked pytest ../.github/scripts
+
             - name: Set up Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5
+              uses: azure/setup-helm@v5.1.0
               with:
                   version: v4.3.0
 
@@ -49,23 +124,55 @@ jobs:
 
             - name: Check Platform API client generation
               working-directory: web
-              run: vp run check:platform-api
+              run: bun run check:platform-api
 
             - name: Build API web bundle
               working-directory: web
-              run: vp run build:api:bundle --logLevel warn
+              run: bun run build:api
 
             - name: Run tests
               working-directory: api
               run: uv run --locked pytest tests --cov=main --cov=src --cov-report=term-missing
 
-            - name: Run type checks
-              working-directory: api
-              run: uv run --locked --extra dev ty check
+    sdk-assets:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7.0.1
+
+            - uses: oven-sh/setup-bun@v2.2.0
+              with:
+                  bun-version-file: web/package.json
+
+            - name: Install web dependencies
+              working-directory: web
+              run: bun install --frozen-lockfile
+
+            - name: Build SDK web bundle
+              working-directory: web
+              run: |
+                  if [[ "$GITHUB_EVENT_NAME" == push && "$VERSION" != "$GITHUB_REF_NAME" ]]; then
+                      echo 'SDK version does not match the release tag.' >&2
+                      exit 1
+                  fi
+                  bun run build:sdk:bundle shared
+              env:
+                  VERSION: v${{ env.SDK_VERSION }}
+
+            - name: Upload SDK browser assets
+              uses: actions/upload-artifact@v7.0.2
+              with:
+                  name: sdk-assets
+                  path: sdk/shared/dist
+                  include-hidden-files: true
+                  if-no-files-found: error
 
     # The SDK requires Python 3.12 or newer.
     sdk-tests:
         name: SDK tests (Python ${{ matrix.python-version }})
+        needs: sdk-assets
         runs-on: ubuntu-24.04
         timeout-minutes: 30
 
@@ -76,51 +183,99 @@ jobs:
 
         steps:
             - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              uses: actions/checkout@v7.0.1
 
             - name: Setup Python environment
-              uses: ./.github/actions/setup-python
+              uses: astral-sh/setup-uv@v10.4.2
               with:
-                  cache-dependency-glob: sdk/uv.lock
+                  enable-cache: true
+                  cache-dependency-glob: sdk/python/uv.lock
+                  version: '0.13.4'
                   python-version: ${{ matrix.python-version }}
 
-            - name: Setup web environment
-              uses: ./.github/actions/setup-vite
+            - name: Download SDK browser assets
+              uses: actions/download-artifact@v8.0.2
+              with:
+                  name: sdk-assets
+                  path: sdk/python/longlink/.static
 
-            - name: Install dependencies
-              working-directory: sdk
-              run: uv sync --locked --group dev
+            - name: Check SDK formatting
+              if: matrix.python-version == '3.14.6'
+              working-directory: sdk/python
+              run: uv run --locked ruff format --check .
 
             - name: Lint SDK
-              working-directory: sdk
-              run: |
-                  uv run --locked ruff check .
-                  uv run --locked ruff check --config longlink/.static/new/pyproject.toml longlink/.static/new
+              if: matrix.python-version == '3.14.6'
+              working-directory: sdk/python
+              run: uv run --locked ruff check .
 
-            - name: Verify Docker daemon
-              run: docker info
-
-            - name: Build SDK web bundle
-              working-directory: web
-              run: vp run build:sdk:bundle --logLevel warn
-
-            - name: Run tests
-              working-directory: sdk
-              run: uv run --locked pytest tests --cov --cov-report=term-missing
+            - name: Lint Solution template
+              if: matrix.python-version == '3.14.6'
+              working-directory: sdk/python/longlink/.static/new
+              run: uv run --project ../../.. --locked ruff check .
 
             - name: Run type checks
-              working-directory: sdk
+              working-directory: sdk/python
               run: uv run --locked --group dev ty check
+
+            - name: Run tests
+              working-directory: sdk/python
+              run: uv run --locked pytest tests --cov --cov-report=term-missing
+
+            - name: Test Docker workspace paths
+              if: matrix.python-version == '3.14.6'
+              working-directory: sdk/python
+              env:
+                  LONGLINK_DOCKER_TESTS: '1'
+              run: uv run --locked pytest tests/cli/test_build.py::test_generated_context_copy_preserves_literal_workspace_paths
 
             - name: Build SDK distribution
               if: matrix.python-version == '3.14.6'
-              working-directory: sdk
-              run: uv build
+              working-directory: sdk/python
+              env:
+                  SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK: ${{ env.SDK_VERSION }}
+              run: |
+                  set -euo pipefail
+                  uv build
+                  unzip -p dist/*.whl '*/METADATA' | grep -Fx "Version: $SDK_VERSION"
+                  tar -xOf dist/*.tar.gz "longlink-$SDK_VERSION/PKG-INFO" | grep -Fx "Version: $SDK_VERSION"
 
             - name: Smoke test SDK wheel
               if: matrix.python-version == '3.14.6'
-              working-directory: sdk
-              run: uv run --isolated --no-project --with ./dist/*.whl python -c "from importlib.resources import files; assert files('longlink').joinpath('.static/web/index.html').is_file()"
+              working-directory: sdk/python
+              run: |
+                  uv run --isolated --no-project --with ./dist/*.whl python -I - <<'PY'
+                  from importlib.resources import files
+
+                  assets = files("longlink").joinpath(".static")
+                  for path in ("web/index.html", "jsx/frontend.d.ts", "jsx/components.json"):
+                      assert assets.joinpath(path).is_file(), path
+                  assert not assets.joinpath("jsx/frontend.native.d.ts").is_file()
+                  PY
+
+            - name: Build scaffold image with SDK distribution
+              if: matrix.python-version == '3.14.6'
+              run: |
+                  set -euo pipefail
+                  export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK="$SDK_VERSION"
+
+                  uv run --locked --project sdk/python longlink init --folder "$RUNNER_TEMP/sample" --ci github
+                  mkdir "$RUNNER_TEMP/sample/sdk"
+                  tar --extract --gzip --file sdk/python/dist/*.tar.gz --directory "$RUNNER_TEMP/sample/sdk" --strip-components=1
+                  printf '\n[tool.uv.sources]\nlonglink = { path = "sdk" }\n' >> "$RUNNER_TEMP/sample/pyproject.toml"
+                  uv lock --project "$RUNNER_TEMP/sample"
+                  cd "$RUNNER_TEMP/sample"
+                  uv run --locked longlink build --tag ci
+
+            - name: Upload tested Python distributions
+              if: matrix.python-version == '3.14.6' && github.ref_type == 'tag'
+              uses: actions/upload-artifact@v7.0.2
+              with:
+                  name: python-sdk
+                  path: |
+                      sdk/python/dist/*.whl
+                      sdk/python/dist/*.tar.gz
+                  if-no-files-found: error
 
     # Build the production image independently so publishing cannot discover Docker-only failures.
     api-image:
@@ -129,10 +284,10 @@ jobs:
 
         steps:
             - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              uses: actions/checkout@v7.0.1
 
             - name: Set up Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5
+              uses: azure/setup-helm@v5.1.0
               with:
                   version: v4.3.0
 
@@ -140,10 +295,10 @@ jobs:
               run: helm package k8s/chart --version 0.0.0 --destination .
 
             - name: Setup Docker Buildx
-              uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+              uses: docker/setup-buildx-action@v4.4.1
 
             - name: Build API image
-              uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+              uses: docker/build-push-action@v7.4.0
               with:
                   context: .
                   file: api/Dockerfile
@@ -181,46 +336,85 @@ jobs:
 
                   exit 1
 
-    # The web package uses Vite+ and Bun, so run its checks separately.
     web-tests:
+        needs: sdk-assets
         runs-on: ubuntu-24.04
         timeout-minutes: 20
 
         steps:
             - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              uses: actions/checkout@v7.0.1
 
-            - name: Setup web environment
-              uses: ./.github/actions/setup-vite
+            - uses: oven-sh/setup-bun@v2.2.0
+              with:
+                  bun-version-file: web/package.json
 
-            - name: Check web formatting
+            - name: Install web dependencies
               working-directory: web
-              run: vp run check
+              run: bun install --frozen-lockfile
+
+            - name: Download SDK browser assets
+              uses: actions/download-artifact@v8.0.2
+              with:
+                  name: sdk-assets
+                  path: sdk/shared/dist
+
+            - name: Check Bun SDK
+              working-directory: sdk/bun
+              run: |
+                  cp -R ../shared/dist dist
+                  bun install --frozen-lockfile
+                  bun run check
+                  bun run typecheck
+                  bun test tests
+
+            - name: Verify the installable Bun SDK
+              working-directory: sdk/bun
+              run: |
+                  set -euo pipefail
+                  bun pm pkg set version="$SDK_VERSION"
+                  bun pm pack --quiet --filename "$RUNNER_TEMP/longlink.tgz"
+                  tar -xOf "$RUNNER_TEMP/longlink.tgz" package/package.json | jq -e --arg version "$SDK_VERSION" '.name == "longlink" and .version == $version'
+                  bash scripts/smoke.sh "$RUNNER_TEMP/longlink.tgz"
+
+            - name: Upload tested npm package
+              if: github.ref_type == 'tag'
+              uses: actions/upload-artifact@v7.0.2
+              with:
+                  name: bun-sdk
+                  path: ${{ runner.temp }}/longlink.tgz
+                  if-no-files-found: error
+
+            - name: Check web lint and formatting
+              working-directory: web
+              run: bun run check
 
             - name: Run tests
               working-directory: web
-              run: vp test tests
+              run: bun run test
 
             - name: Run type checks
               working-directory: web
-              run: vp run typecheck
+              run: bun run typecheck
 
-    # Verify the complete Compute installation on a fresh local Kubernetes cluster.
+    # Verify Compute installation and removal on a fresh local Kubernetes cluster.
     compute-tests:
+        needs: compute-changes
+        if: needs.compute-changes.outputs.changed == 'true'
         runs-on: ubuntu-24.04
-        timeout-minutes: 35
+        timeout-minutes: 55
 
         steps:
             - name: Checkout repository
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              uses: actions/checkout@v7.0.1
 
             - name: Setup kubectl
-              uses: azure/setup-kubectl@829323503d1be3d00ca8346e5391ca0b07a9ab0d # v5.1.0
+              uses: azure/setup-kubectl@v5.2.0
               with:
-                  version: v1.34.3
+                  version: v1.37.2
 
             - name: Set up Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5
+              uses: azure/setup-helm@v5.1.0
               with:
                   version: v4.3.0
 
@@ -277,11 +471,39 @@ jobs:
                   kubectl wait --namespace default --for=condition=Ready --timeout=5m service.serving.knative.dev/compute-smoke
                   curl --fail --silent --show-error --cacert "$RUNNER_TEMP/gateway.crt" --header 'Host: compute-smoke.default.svc.cluster.local' https://127.0.0.1:8443/
 
+            - name: Uninstall Compute package
+              run: |
+                  set -euo pipefail
+
+                  # Arrange: remove the test workload while its controller can clear finalizers.
+                  kubectl delete --filename k8s/chart/tests/knative-service.yaml --wait=true --timeout=5m
+                  kubectl get namespace rustfs cnpg-system knative-serving kourier-system
+                  kubectl get crd --output name | grep -E '\.(postgresql\.cnpg\.io|serving\.knative\.dev|internal\.knative\.dev)$' > "$RUNNER_TEMP/compute-retained-crds"
+                  test -s "$RUNNER_TEMP/compute-retained-crds"
+
+                  # Act: exercise Helm uninstall before deleting the disposable cluster.
+                  helm uninstall longlink-compute --namespace longlink-system --wait=legacy --timeout 15m --debug
+
+                  # Assert: chart-owned namespaces and release records are gone, but shared CRDs remain.
+                  kubectl wait --for=delete --timeout=5m namespace/rustfs namespace/cnpg-system namespace/knative-serving namespace/kourier-system
+                  release_configmap=$(kubectl get configmap compute-release --namespace longlink-system --ignore-not-found --output name)
+                  test -z "$release_configmap"
+                  releases=$(helm list --namespace longlink-system --filter '^longlink-compute$' --short)
+                  test -z "$releases"
+                  release_secrets=$(kubectl get secret --namespace longlink-system --selector owner=helm,name=longlink-compute --output name)
+                  test -z "$release_secrets"
+                  xargs kubectl get < "$RUNNER_TEMP/compute-retained-crds"
+
             - name: Collect Compute diagnostics
               if: failure()
               run: |
                   kubectl get all --all-namespaces --output wide || true
                   kubectl get events --all-namespaces --sort-by=.lastTimestamp || true
+                  kubectl get namespaces --output yaml || true
+                  kubectl get pvc --all-namespaces --output wide || true
+                  kubectl get pv --output wide || true
+                  kubectl get crd || true
+                  helm list --namespace longlink-system || true
                   kubectl describe deployment --namespace knative-serving controller webhook net-kourier-controller || true
                   kubectl describe deployment --namespace kourier-system 3scale-kourier-gateway || true
                   kubectl describe deployment --namespace cnpg-system cnpg-controller-manager || true

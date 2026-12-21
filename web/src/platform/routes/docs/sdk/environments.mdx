@@ -1,0 +1,40 @@
+---
+description: Configure environments for local development and deployed LongLink services.
+updated: '2026-12-21'
+---
+
+Define required settings and defaults before starting your Solution.
+Bun loads `.env` automatically. Define a TypeBox schema in `src/env.ts` and pass it to `longlink({ env })`.
+The SDK validates `Bun.env` at startup and exposes the typed values as `env` in route handlers.
+Python loads `.env.sample`, `.env`, and process variables with [Pydantic Settings](https://github.com/pydantic/pydantic-settings).
+
+## Example
+
+:::tabs
+
+```typescript title="Bun"
+import { t } from 'elysia';
+
+export const env = t.Object({
+    REQUIRED: t.String({ minLength: 1, description: 'Required value' }),
+    TIMEOUT: t.Integer({ minimum: 1, default: 30, description: 'Timeout in seconds' })
+});
+```
+
+```python title="Python"
+from pydantic import Field
+from longlink import Environments
+
+
+class Env(Environments):
+    REQUIRED: str = Field(description="Required value")
+    OPTIONAL: str = Field(
+        default="optional", description="Optional value"
+    )
+
+
+env = Env()
+print(env.REQUIRED)
+```
+
+:::

@@ -4,8 +4,15 @@ from src.database.types import EncryptedType
 
 
 def rotate(connection: Connection, metadata: MetaData, old_key: str, new_key: str) -> int:
-    """Re-encrypt credentials in the caller's transaction, accepting already-rotated values."""
+    """Re-encrypt credentials in the caller's transaction, accepting already-rotated values.
 
+    Returns:
+        The number of credential values re-encrypted.
+
+    Raises:
+        RuntimeError: If neither key can read a value or a replacement fails verification.
+
+    """
     # Use the existing serialization and encryption format for both keys.
     old_type = EncryptedType(old_key)
     new_type = EncryptedType(new_key)
@@ -36,12 +43,14 @@ def rotate(connection: Connection, metadata: MetaData, old_key: str, new_key: st
                 try:
                     value = old_type.process_result_value(ciphertext, connection.dialect)
                 except ValueError:
-                    raise RuntimeError(f"Cannot decrypt {model.name}.{name} with either encryption key") from None
+                    msg = f"Cannot decrypt {model.name}.{name} with either encryption key"
+                    raise RuntimeError(msg) from None
 
                 # Verify the replacement before storing it through raw reflected columns.
                 replacement = new_type.process_bind_param(value, connection.dialect)
                 if new_type.process_result_value(replacement, connection.dialect) != value:
-                    raise RuntimeError(f"Encryption verification failed for {model.name}.{name}")
+                    msg = f"Encryption verification failed for {model.name}.{name}"
+                    raise RuntimeError(msg)
                 updates[name] = replacement
                 values[name] = value
 
@@ -53,7 +62,8 @@ def rotate(connection: Connection, metadata: MetaData, old_key: str, new_key: st
                 stored = stored_result.mappings().one()
                 for name, value in values.items():
                     if new_type.process_result_value(stored[name], connection.dialect) != value:
-                        raise RuntimeError(f"Stored encryption verification failed for {model.name}.{name}")
+                        msg = f"Stored encryption verification failed for {model.name}.{name}"
+                        raise RuntimeError(msg)
                 rotated += len(updates)
 
     return rotated

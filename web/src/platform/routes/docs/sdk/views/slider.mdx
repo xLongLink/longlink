@@ -1,0 +1,29 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { Field, Slider } from '@xlonglink/core/ui';
+import FormPreview from './form-preview';
+
+export function SliderExample() {
+    return (
+        <Field name="progress" label="Progress" description="Percentage complete.">
+            <Slider defaultValue={60} min={0} max={100} step={1} />
+        </Field>
+    );
+}
+
+<ViewLayout name="Slider">
+
+<ExampleWindow title="Slider" preview={<FormPreview><SliderExample /></FormPreview>}>
+
+```jsx
+function Example() {
+    return (
+        <Field name="progress" label="Progress" description="Percentage complete.">
+            <Slider defaultValue={60} min={0} max={100} step={1} />
+        </Field>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

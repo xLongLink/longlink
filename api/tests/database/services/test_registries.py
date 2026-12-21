@@ -1,77 +1,61 @@
 import pytest
-from uuid import uuid4
-from factories import create_compute
-from src.errors import ConflictError, NotFoundError
-from src.models.computes import ComputeRegistryCreate
+from http import HTTPStatus
+from fastapi import HTTPException
+from factories import create_organization
+from sqlalchemy import text
+from src.models.types import Image
 from src.database.session import session_scope
-from src.database.services import compute
-from src.database.models.computes import ComputeRegistry
+from src.database.services import registries
+from src.database.models.users import User
+from src.database.models.registries import RegistryConnection
 
 
-async def test_delete_rejects_missing_registry() -> None:
-    """Reject deletion when the requested registry does not exist."""
-
-    # Act and assert
-    async with session_scope() as session:
-        with pytest.raises(NotFoundError, match="registry not found"):
-            await compute.delete(session, uuid4())
-
-
-async def test_delete_removes_unused_registry() -> None:
-    """Delete a registry that has no organization assignment."""
-
+async def test_resolve_rejects_existing_connection_from_another_organization(users: tuple[User, User, User]) -> None:
+    """Resolve retained credentials only for their owning Organization."""
     # Arrange
-    compute_registry = await create_compute()
-    registry_id = compute_registry.id
+    organization = await create_organization(users[0])
+    foreign_organization = await create_organization(users[2], name="foreign")
+    connection = RegistryConnection(organization_id=organization.id, username="owner", credential="owner-token")
+    async with session_scope() as session:
+        session.add(connection)
+        await session.commit()
+    image = Image("ghcr.io/acme/private:latest")
 
     # Act
     async with session_scope() as session:
-        await compute.delete(session, registry_id)
-        await session.commit()
+        resolved = await registries.resolve(session, organization.id, connection.id, image)
+        assert resolved is not None
+        assert resolved.id == connection.id
+        assert resolved.organization_id == organization.id
+        assert resolved.credential == "owner-token"
+        with pytest.raises(HTTPException) as error:
+            await registries.resolve(session, foreign_organization.id, connection.id, image)
 
     # Assert
-    async with session_scope() as session:
-        persisted = await session.get(ComputeRegistry, registry_id)
-    assert persisted is None
+    assert error.value.status_code == HTTPStatus.NOT_FOUND
+    assert error.value.detail == "Registry connection not found"
 
 
-async def test_create_rejects_duplicate_compute_clusters() -> None:
-    """Translate duplicate physical clusters into the stable domain conflict."""
-
+async def test_resolve_does_not_decrypt_foreign_credentials(users: tuple[User, User, User]) -> None:
+    """Reject foreign connections without interpreting their encrypted credentials."""
     # Arrange
-    payload = ComputeRegistryCreate(
-        name="Duplicate Compute",
-        kubeconfig={
-            "apiVersion": "v1",
-            "clusters": [{"name": "cluster", "cluster": {"server": "https://kubernetes.example"}}],
-            "contexts": [{"name": "context", "context": {"cluster": "cluster", "user": "user"}}],
-            "current-context": "context",
-            "users": [{"name": "user", "user": {"token": "secret"}}],
-        },
-        gateway_url="https://gateway.example",
-        storage_endpoint="https://storage.example",
-    )
-    registry = ComputeRegistry(
-        **payload.model_dump(),
-        database_storage_class="local-path",
-        cluster_uid="cluster-uid",
-        storage_access_key="controller",
-        storage_secret_key="controller-secret",
-    )
+    organization = await create_organization(users[0])
+    foreign_organization = await create_organization(users[2], name="foreign")
+    connection = RegistryConnection(organization_id=organization.id, username="owner", credential="owner-token")
     async with session_scope() as session:
-        await compute.create(session, registry)
+        session.add(connection)
+        await session.flush()
+        await session.execute(
+            text("UPDATE registry_connections SET credential = :value WHERE id = :id"),
+            {"value": "invalid-ciphertext", "id": connection.id.hex},
+        )
         await session.commit()
+    image = Image("ghcr.io/acme/private:latest")
 
-    # Act and assert
+    # Act
     async with session_scope() as session:
-        with pytest.raises(ConflictError, match=r"^Compute registry already exists$"):
-            await compute.create(
-                session,
-                ComputeRegistry(
-                    **payload.model_copy(update={"name": "Cluster Alias"}).model_dump(),
-                    database_storage_class="local-path",
-                    cluster_uid="cluster-uid",
-                    storage_access_key="controller",
-                    storage_secret_key="controller-secret",
-                ),
-            )
+        with pytest.raises(HTTPException) as error:
+            await registries.resolve(session, foreign_organization.id, connection.id, image)
+
+    # Assert
+    assert error.value.status_code == HTTPStatus.NOT_FOUND

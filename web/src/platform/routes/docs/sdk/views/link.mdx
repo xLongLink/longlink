@@ -1,0 +1,50 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { useState } from 'react';
+import { Link } from '@/components/ui/link';
+import { Button, Stack, Dialog } from '@xlonglink/core/ui';
+
+export function LinkExample() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+        <Stack gap={0}>
+            <Link href="/docs/sdk/views">Docs</Link>
+            <Button variant="link" onClick={() => setIsOpen(true)}>Document details</Button>
+            <Dialog title="Document details" open={isOpen} onOpenChange={setIsOpen}>
+                <span>Document details opened without navigation.</span>
+            </Dialog>
+        </Stack>
+    );
+
+}
+
+<ViewLayout name="Link">
+
+<ExampleWindow title="Link" preview={<LinkExample />}>
+
+```jsx
+function Example() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+        <Stack>
+            <Link href="/orders">Orders</Link>
+            <Link href="/api/documents/sample" download="sample-document.txt">
+                sample-document.txt
+            </Link>
+            <Button variant="link" onClick={() => setIsOpen(true)} aria-haspopup="dialog">
+                Preview document
+            </Button>
+            {isOpen && (
+                <Dialog title="sample-document.txt" open onOpenChange={setIsOpen}>
+                    <FileViewer src="/api/documents/sample" title="sample-document.txt" />
+                </Dialog>
+            )}
+        </Stack>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

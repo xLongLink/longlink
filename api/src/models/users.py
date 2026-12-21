@@ -1,9 +1,12 @@
 from uuid import UUID
+from typing import Literal
 from datetime import datetime
 from pydantic import Field, BaseModel, ConfigDict
+from longlink.types import Email
 from src.models.roles import OrganizationRoles
 from src.models.resources import OrganizationIdentity
-from longlink.shared.models import Email
+
+ThemeMode = Literal["system", "light", "dark"]
 
 
 class UserUpdate(BaseModel):
@@ -12,6 +15,9 @@ class UserUpdate(BaseModel):
     # Metadata
     name: str | None = Field(default=None, min_length=1, max_length=255)
     avatar: str | None = Field(default=None, max_length=2048)
+
+    # Appearance
+    theme: ThemeMode | None = None
 
 
 class UserIdentity(BaseModel):
@@ -40,11 +46,25 @@ class UserOrganizationMembership(BaseModel):
     role: OrganizationRoles
 
 
+class UserOrganizationInvitation(UserOrganizationMembership):
+    """Represent one pending Organization invitation for the current user."""
+
+    # Identifier
+    id: UUID
+
+
 class UserSummary(UserIdentity):
     """Represent a compact user object in nested responses."""
 
     # State
     administrator: bool
+
+
+class CurrentUser(UserSummary):
+    """Include personal preferences only in the account's own profile."""
+
+    # Appearance
+    theme: ThemeMode
 
 
 class AdminUserSummary(UserSummary):

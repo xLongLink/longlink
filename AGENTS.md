@@ -1,96 +1,97 @@
 # LongLink Agent Guide
 
-- The direct web `isbot` dependency is intentional and may remain.
-- Prefer simple, maintainable, conventional solutions over clever hacks.
-- When creating a merge request, always return the local to the previous branch
-- Prefer standard-library or established libraries over handwritten implementations.
+PRINCIPLES:
+- KISS: Choose the simplest correct implementation.
+- SRP / Separation of concerns: Keep responsibilities focused and ownership clear.
+- High cohesion / Low coupling: Keep related behavior together and reduce unnecessary dependencies.
+- YAGNI: Avoid features, abstractions, configuration, and extension points needed only for hypothetical future use.
+- DRY: Avoid duplicated knowledge or business rules. AVOID abstractions that only remove superficial similarity.
+- Keep it Human: A human will review the code, ensure quality and simplicity 
 
-## Terminology
+GENERAL RULES:
+- DO validate inputs at system boundaries.
+- PREFER simple, maintainable, conventional solutions.
+- NEVER create new markdown files unless indicated from the user.
+- NEVER EVER EVER add any new comment in markdown files, only fix existing one.
+- After creating a merge request, DO return the local checkout to its previous branch.
+- When duplication improves clarity, PREFER explicit duplication to helpers or shared code.
+- When they simplify implementation, PREFER the standard/established library over handwritten implementations.
 
-- Platform: Platform for building and operating process-specific business applications, managing organizations, access, infrastructure, and deployment.
-- Solution: Simplest possible representation of a business process expressed as code.
-- Views: XML interface definition rendered by the shared Web runtime.
+TESTING:
+- BE critical, test what matters.
+- DO use Arrange, Act, and Assert sections.
+- DO mock external boundaries, not business logic.
+- DO test observable behavior with clear, deterministic assertions.
+- PREFER real implementations and explicit dependency boundaries to mocks or global runtime-state changes.
 
-## Python Guidelines
+PYTHON:
+- AVOID renaming imports.
+- DO use clear domain names.
+- DO FOLLOW the zen of python.
+- PREFER single-word Python filenames.
+- DO use exceptions for genuine errors.
+- DO validate types at system boundaries.
+- AVOID unnecessary `try`/`except` blocks.
+- PREFER the simplest correct implementation.
+- DO group Pydantic fields into commented sections.
+- AVOID features needed only for hypothetical future use.
+- PREFER idiomatic Python and readability over efficiency.
+- DO use `Protocol` for behavioral interfaces and dependency contracts.
+- PREFER namespaced module APIs to importing many related functions directly.
+- DO represent application state with typed models, enums, or structured objects.
+- DO let FastAPI infer response schemas from return types; declare `response_model` only when it differs.
+- DO order Pydantic fields within each section from the shortest name to the longest name.
+- DO use `collections.abc.Sequence` instead of `list` for read-only query result return types.
+- PREFER explicit duplication to a local helper, When duplication makes lifecycle code clearer.
+- DO construct class instances in separate, multi-line assignments before invoking their methods.
+- DO store asynchronous query results in a named variable before calling `.all()`, `.one_or_none()`.
+- DO target Ruff `ALL` through idiomatic code, without new suppressions or lint-only workarounds.
+- DO preserve intentional Ruff ignores for `CPY001`, `D100`, and `D104`; do not add copyright notices or module/package docstrings to remove them.
+  
+TYPESCRIPT:
+- AVOID renaming imports.
+- PREFER explicit async/await.
+- PREFER early returns over nested conditions.
+- PREFER namespaced imports for standard libraries.
+- DO declare route response schemas.
+- DO keep each page simple and standalone.
+- AVOID tight coupling or mixed responsibilities.
+- DO use concurrency only for independent operations.
+- DO clean up timers, listeners, subscriptions, and observers.
+- When prop types are shared or complex, DO keep named prop types.
+- DO inline simple, single-use prop types and `className` expressions.
+- DO run `bun run check`, `bun run typecheck`, and relevant tests in each affected TypeScript package.
+- DO use `bun run format` for enforced fixes and `bun lint` to review advisory rules.
+- DO keep formatting and stable Bun lint categories aligned in `web` and `sdk/bun`.
+- DO scope lint exceptions to the framework or file type that requires them.
+- Unless extraction improves reuse, readability, or separation of concerns, PREFER inline logic.
+- DO keep each lookup and its immediate existence check together, with the block comment before the lookup.
+- AVOID unnecessary cards, duplicated derived state, and effects that do not synchronize with external systems.
+- DO return raw domain objects or primitive values without reconstructing response models solely for validation.
+- AVOID single-use helpers, unnecessary abstractions, duplicated state, dead code, or complex solutions.
 
-- Avoid renaming imports.
-- Channel YAGNI and KISS principle.
-- Prefer explicit duplication over a local helper when it makes lifecycle code clearer.
-- Keep class constructions in separate, multi-line assignments before invoking their methods.
-- Validate types at the boundary.
-- Keep the code pytonic, prefer readability over efficiency.
-- Use clear domain names, prefer single-word Python filenames.
-- Use `Protocol` for behavioral interfaces and dependency contracts.
-- Use blank lines in functions, sparingly, to indicate logical sections.
-- Method definitions inside a class are surrounded by a single blank line.
-- Represent application state with typed models, enums, or structured objects.
-- Prefer namespaced module APIs, over directly importing many related functions.
-- Use exceptions for genuine error conditions, avoid unnecessary `try`/`except` blocks.
-- Store asynchronous query results in a named variable before calling `.all()`, `.one_or_none()`, or similar result methods.
-- Use `collections.abc.Sequence` for read-only query result return types instead of `list`.
-- Declare `response_model` on FastAPI routes, let FastAPI validating response model.
-- Group Pydantic fields into commented sections from shortest name to longest name within each section.
-- Add a docstring to every Python function.
-- Add a descriptive `# ...` comment before each logic block and leave one blank line before the comment.
-- Test the actual implementation rather than duplicating production logic, and do not add new test cases unless explicitly requested.
-- Avoid mocks and global runtime-state modifications where practical, preferring real implementations and explicit dependency boundaries.
+UI/COMPONENTS:
+- DO import reusable UI and styling from the public `@xlonglink/core` API.
+- DO keep routing, data fetching, submission, and error reporting in LongLink.
+- DON'T move application providers, SDK bindings, or sandbox policies into Core.
+- Use tailwindcss for styling.
+- USE react-error-boundary for errors.
+- DO NOT modify ReUI, ShadcnUI, or MapCN components for simplification (`web/src/components/reui`, `web/src/components/shadcn`, `web/src/components/mapcn`).
+- ReUI reference: https://reui.io/llms.txt.
+- MapCN reference: https://www.mapcn.dev/llms.txt
+- ShadcnUI reference: https://ui.shadcn.com/llms.txt.
 
-## JavaScript / TypeScript Guidelines
+VIEWS
+- DO maintain the explicit Solution JSX exports in `web/src/views/index.ts`.
+- DO adapt Core components in `web/src/views` when they need host behavior.
+- DO verify generated SDK declarations and existing JSX when changing Core versions.
+> Views components follows prop-driven component philosophy: configure layout, alignment, spacing, and styling through component props rather than utility classes or custom CSS. Exposed components do not accept `className` or `style`; preserve their default styling.
+- One file, one view
+- LongLink exposes shared UI components for `.jsx` Views to use directly.
+- Components are expored with parameters so that the views do not have to apply classNames
 
-- Do not use browsers or browser automation to inspect or verify changes; inspect source and run code-level checks only.
-- Validate inputs at system boundaries.
-- Prefer precise types, generics, unknown with narrowing, discriminated unions, and established validation libraries.
-- Structure and simplicity: Keep logic inline unless extraction improves reuse, readability, or separation of concerns.
-- Avoid single-use helpers, unnecessary abstractions, duplicated state, dead code, and clever hacks.
-- Keep changes small and follow existing project conventions.
-- Add JSDoc to JavaScript functions and to TypeScript functions when behavior is not clear from the types.
-- Add a descriptive `// ...` comment before logic blocks, with one blank line before each comment.
-- Keep a lookup and its immediate existence check in the same logic block; place the block comment before the lookup, not between the lookup and the `if` check.
-- Use clear domain terminology, concise filenames, consistent plural model names, and namespaced APIs for related factories or facades.
-- Avoid renaming imports unless it improves clarity.
-- Inline simple single-use prop types and className expressions. Keep named prop types when shared or complex.
-- Extract components only for meaningful UI boundaries.
-- Avoid unnecessary cards, duplicated derived state, and effects that do not synchronize with external systems.
-- Async and state: Prefer explicit async/await, use concurrency only when operations are independent, and clean up timers, listeners, subscriptions, and observers. Avoid global runtime-state changes unless unavoidable.
-- Prefer established libraries for validation, routing, forms, dates, URLs, parsing, and internationalization when they simplify the implementation.
-- Declare route response schemas and return raw domain objects or primitive values without reconstructing response models solely for validation.
-- Do not add tests unless explicitly requested. Test the real implementation, avoid mocks where practical, and never duplicate production logic in tests.
-- Run formatting, linting, type checking, and relevant existing tests, then review the implementation for further simplification.
-- Use only `lucide-react` icons, do not use `Astryx` icons
-- Each page shall be simple and standalone, prefer duplication of code where clarity benefict.
+COMMIT & MERGE
 
-## Astryx Guidelines
-
-CLI: run every command from `web/` as `vp exec astryx <cmd>` (shown below as `astryx ...`).
-
-WORKFLOW — discover, don't guess. Before writing UI:
-
-1. `astryx build "<idea>"` — START HERE: returns a kit (closest [page] + [block]s + [component]s). No args = full playbook.
-2. `astryx template <name> [--skeleton]` — scaffold the [page]/[block]s it named, or study their layout. Templates are reference code.
-3. `astryx component <Name>` — props + examples for every component you use.
-
-RULES:
-
-- No <div> — components do all layout/spacing. Full page → AppShell; sidebar nav → SideNav.
-- Frame first: pick the shell (AppShell / Layout+LayoutPanel) and budget regions in px BEFORE writing content (`astryx docs layout`).
-- Dense data = rows (Table, List/Item) edge-to-edge — never Card-wrapped list items. Card = dashboard widgets, galleries, settings groups only.
-- Status → StatusDot/Token; Badge only for counts and enumerated states, never decoration.
-- Custom styling: component props first; else Tailwind utilities backed by tokens (bg-surface, text-primary, rounded-lg) via tailwind-theme.css. No raw hex/px.
-- Tokens for every value (`astryx docs tokens`). Brand/accent via `astryx theme` — never override --color-* in :root.
-- SELF-CHECK before you finish: re-read the file and replace any style={{…}}, raw <div>/<span> layout, imported .css/@apply, or hardcoded/arbitrary value (e.g. bg-[#fff], p-[13px]) with the component or a token-backed utility. If unsure a component/prop exists, run `astryx component <Name>` / `astryx search "<thing>"`; don't hand-roll CSS.
-
-MORE CLI:
-search "<query>" find any component / hook / doc / template / block
-component --list components by category
-template --list page + block recipes
-docs <topic> color, elevation, icons, illustrations, internationalization, layout, migration, motion, principles, shape, spacing, styling, theme, tokens, typography
-swizzle <Name> eject component source for deep customization
-upgrade --apply run after any @astryxdesign/core bump
-
-## Commit Message Structure
-
-<commit-message>
-	<type>feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert</type>
-	<scope>api|sdk|web (optional)</scope>
-	<description>A short, imperative summary of the change</description>
-</commit-message>
+- USE Conventional Commits for commit messages
+- CHOSE a type from `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+- Optional scopes are `api`, `sdk`, and `web`; omit the scope for cross-area changes.

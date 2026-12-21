@@ -1,127 +1,132 @@
 from uuid import UUID
+from typing import TYPE_CHECKING, cast
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col
-from sqlalchemy import Update, or_, case, func, select, update
-from sqlalchemy.orm import load_only
+from sqlalchemy import or_, case, func, select, update
+from sqlalchemy.orm import defer, load_only, selectinload
 from collections.abc import Sequence
+from src.database.types import attr
 from src.models.statuses import Status
-from src.models.operations import OperationKind, OperationResponse
+from src.models.operations import OperationKind
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.solutions import Revision, Solution
 from src.database.models.operations import Operation
 from src.database.models.organizations import Organization
 
+if TYPE_CHECKING:
+    from sqlalchemy.engine import CursorResult
 
-async def fetch_page(session: AsyncSession, pagination: Pagination) -> tuple[Sequence[OperationResponse], int]:
-    """Return one newest-first page of platform operations."""
+
+async def fetch(session: AsyncSession, pagination: Pagination, search: str = "") -> tuple[Sequence[dict[str, object]], int]:
+    """Return one newest-first page of platform operations.
+
+    Returns:
+        The operation summaries and total matching count.
+
+    """
+    # Resolve names by operation kind while retaining missing and tombstoned targets.
+    resource_name = case(
+        (
+            col(Operation.kind).in_([OperationKind.organization_create, OperationKind.organization_delete]),
+            select(col(Organization.name)).where(col(Organization.id) == col(Operation.target_id)).correlate(Operation).scalar_subquery(),
+        ),
+        (
+            col(Operation.kind) == OperationKind.solution_delete,
+            select(col(Solution.name)).where(col(Solution.id) == col(Operation.target_id)).correlate(Operation).scalar_subquery(),
+        ),
+        (
+            # Deployment targets identify revisions rather than Solutions.
+            col(Operation.kind) == OperationKind.solution_deploy,
+            # Deployment operations reference a revision rather than its parent Solution.
+            select(col(Solution.name))
+            .join(Revision, col(Revision.solution_id) == col(Solution.id))
+            .where(col(Revision.id) == col(Operation.target_id))
+            .correlate(Operation)
+            .scalar_subquery(),
+        ),
+    )
+
+    # Match literal operation kinds and resource names, including retained deleted targets.
+    query = select(Operation, resource_name)
+    if search:
+        query = query.where(or_(col(Operation.kind).icontains(search, autoescape=True), resource_name.icontains(search, autoescape=True)))
 
     # Load only fields needed by the operation response and its derived status.
     statement = (
-        select(Operation)
-        .options(
+        query.options(
             load_only(
-                Operation.id,
-                Operation.kind,
-                Operation.target_id,
-                Operation.failed,
-                Operation.lease_expires_at,
-                Operation.created_at,
-                Operation.finished_at,
-            )
+                attr(Operation.id),
+                attr(Operation.kind),
+                attr(Operation.target_id),
+                attr(Operation.failed),
+                attr(Operation.lease_expires_at),
+                attr(Operation.created_at),
+                # Include completion state without loading unrelated resource credentials.
+                attr(Operation.finished_at),
+            ),
         )
+        # Stable ordering prevents equal timestamps from shifting page boundaries.
         .order_by(col(Operation.created_at).desc(), col(Operation.id).desc())
         .offset(pagination.offset)
         .limit(pagination.page_size)
     )
-    result = await session.scalars(statement)
-    operations = result.all()
+    result = await session.execute(statement)
 
-    # Group targets by their concrete resource table.
-    organization_target_ids = {
-        operation.target_id
-        for operation in operations
-        if operation.kind in {OperationKind.organization_create, OperationKind.organization_delete}
-    }
-    solution_target_ids = {operation.target_id for operation in operations if operation.kind == OperationKind.solution_delete}
-
-    # Load compact resource details for each target type.
-    resource_names: dict[tuple[OperationKind, UUID], str] = {}
-
-    if organization_target_ids:
-        result = await session.execute(
-            select(col(Organization.id), col(Organization.name)).where(col(Organization.id).in_(organization_target_ids))
-        )
-        for resource_id, name in result:
-            resource_names[(OperationKind.organization_create, resource_id)] = name
-            resource_names[(OperationKind.organization_delete, resource_id)] = name
-
-    if solution_target_ids:
-        result = await session.execute(select(col(Solution.id), col(Solution.name)).where(col(Solution.id).in_(solution_target_ids)))
-        for resource_id, name in result:
-            resource_names[(OperationKind.solution_delete, resource_id)] = name
-
-    revision_ids = {operation.target_id for operation in operations if operation.kind == OperationKind.solution_deploy}
-    if revision_ids:
-        result = await session.execute(
-            select(col(Revision.id), col(Solution.name))
-            .join(Solution, col(Solution.id) == col(Revision.solution_id))
-            .where(col(Revision.id).in_(revision_ids))
-        )
-        for revision_id, name in result:
-            resource_names[(OperationKind.solution_deploy, revision_id)] = name
-
-    # Assemble response models with their resolved target resource name.
-    items = [
-        OperationResponse(
-            id=operation.id,
-            kind=operation.kind,
-            target_id=operation.target_id,
-            resource_name=resource_names.get((operation.kind, operation.target_id)),
-            status=operation.status,
-            failed=operation.failed,
-            created_at=operation.created_at,
-            finished_at=operation.finished_at,
-        )
-        for operation in operations
+    # Enrich operation data while leaving response validation to the route.
+    items: list[dict[str, object]] = [
+        {
+            "id": operation.id,
+            "kind": operation.kind,
+            "target_id": operation.target_id,
+            "resource_name": resource_name,
+            "status": operation.status,
+            "failed": operation.failed,
+            "created_at": operation.created_at,
+            # Completion remains absent while work is pending or leased.
+            "finished_at": operation.finished_at,
+        }
+        for operation, resource_name in result
     ]
 
-    # Count all operation history rows.
-    count_result = await session.execute(select(func.count()).select_from(Operation))
+    # Count matches before pagination using the same search filters.
+    count_result = await session.execute(query.with_only_columns(func.count(), maintain_column_froms=True))
     return items, count_result.scalar_one()
 
 
-async def enqueue(
-    session: AsyncSession,
-    *,
-    kind: OperationKind,
-    target_id: UUID,
-) -> Operation:
-    """Coalesce unfinished work when visible, allowing duplicates from concurrent requests."""
+async def enqueue(session: AsyncSession, *, kind: OperationKind, target_id: UUID, allocation: dict[str, int] | None = None) -> Operation:
+    """Queue fresh Organization reconciliation and reuse other visible unfinished work.
 
-    # Reuse unfinished work, including an active or interrupted attempt at this exact target.
-    operation = await session.scalar(
-        select(Operation)
-        .where(
-            col(Operation.kind) == kind,
-            col(Operation.target_id) == target_id,
-            col(Operation.finished_at).is_(None),
+    Returns:
+        The newly queued operation or an existing reusable unfinished operation.
+
+    """
+    # Mutable Organization state needs fresh work even when an earlier reconciliation is active.
+    if kind != OperationKind.organization_create:
+        operation = await session.scalar(
+            select(Operation)
+            .where(col(Operation.kind) == kind, col(Operation.target_id) == target_id, col(Operation.finished_at).is_(None))
+            .order_by(col(Operation.created_at), col(Operation.id))
+            .limit(1),
         )
-        .order_by(col(Operation.created_at), col(Operation.id))
-        .limit(1)
-    )
-    if operation is not None:
-        return operation
+
+        # Reuse unfinished work instead of enqueuing a duplicate command.
+        if operation is not None:
+            return operation
 
     # Duplicate requests may queue repeated reconciliation; handlers must remain idempotent.
-    operation = Operation(kind=kind, target_id=target_id)
+    operation = Operation(kind=kind, target_id=target_id, allocation=allocation)
     session.add(operation)
     return operation
 
 
 async def claim(session: AsyncSession) -> Operation | None:
-    """Claim the next unfinished Operation."""
+    """Claim the next unfinished Operation.
 
+    Returns:
+        The leased operation, or None if no claim is available or a competing worker wins.
+
+    """
     # A single active lease prevents conflicting provider and gateway mutations across Platform replicas.
     now = datetime.now(UTC)
 
@@ -130,28 +135,30 @@ async def claim(session: AsyncSession) -> Operation | None:
         select(Operation)
         .where(col(Operation.finished_at).is_(None))
         .order_by(
-            case(
-                (col(Operation.lease_expires_at) > now, 0),
-                (col(Operation.lease_expires_at).is_not(None), 1),
-                else_=2,
-            ),
+            case((col(Operation.lease_expires_at) > now, 0), (col(Operation.lease_expires_at).is_not(None), 1), else_=2),
             col(Operation.created_at).asc(),
             col(Operation.id).asc(),
         )
-        .limit(1)
+        .limit(1),
     )
-    if operation is None or operation.lease_expires_at is not None and operation.lease_expires_at > now:
+
+    # An active lease belongs to another worker.
+    if operation is None or (operation.lease_expires_at is not None and operation.lease_expires_at > now):
         return None
 
     # Reclaim expired work or acquire unleased work without racing another scheduler.
-    result = await session.execute(
-        update(Operation)
-        .where(
-            col(Operation.id) == operation.id,
-            col(Operation.finished_at).is_(None),
-            or_(col(Operation.lease_expires_at).is_(None), col(Operation.lease_expires_at) <= now),
-        )
-        .values(lease_expires_at=now + timedelta(minutes=30))
+    result = cast(
+        "CursorResult[tuple[object, ...]]",
+        await session.execute(
+            update(Operation)
+            .where(
+                col(Operation.id) == operation.id,
+                col(Operation.finished_at).is_(None),
+                or_(col(Operation.lease_expires_at).is_(None), col(Operation.lease_expires_at) <= now),
+            )
+            # Claim only work whose lease is still available at update time.
+            .values(lease_expires_at=now.replace(microsecond=0) + timedelta(minutes=30)),
+        ),
     )
     if result.rowcount != 1:
         return None
@@ -159,102 +166,147 @@ async def claim(session: AsyncSession) -> Operation | None:
     return operation
 
 
-def _leased_operation_update(operation_id: UUID, now: datetime) -> Update:
-    """Return the guarded update used only while the current worker owns a lease."""
+async def _release_lease(session: AsyncSession, operation: Operation, now: datetime, **changes: datetime | str) -> bool:
+    """Clear the worker's lease atomically with any terminal outcome.
 
-    return (
+    Returns:
+        Whether the worker still owned the unfinished operation.
+
+    """
+    statement = (
         update(Operation)
         .where(
-            col(Operation.id) == operation_id,
+            col(Operation.id) == operation.id,
+            col(Operation.lease_expires_at) == operation.lease_expires_at,
             col(Operation.lease_expires_at) > now,
             col(Operation.finished_at).is_(None),
         )
+        .values(lease_expires_at=None, **changes)
         .execution_options(synchronize_session=False)
     )
+    result = cast("CursorResult[tuple[object, ...]]", await session.execute(statement))
+    return result.rowcount == 1
 
 
-async def complete(session: AsyncSession, operation_id: UUID) -> Operation | None:
-    """Complete one operation while the caller owns its unexpired lease."""
+async def complete(session: AsyncSession, operation: Operation) -> bool:
+    """Complete one operation while the caller owns its unexpired lease.
 
+    Returns:
+        Whether the terminal transition was accepted under the caller's lease.
+
+    """
     # Complete only the currently leased operation.
     now = datetime.now(UTC)
-    result = await session.execute(_leased_operation_update(operation_id, now).values(finished_at=now, lease_expires_at=None))
-    if result.rowcount != 1:
-        return None
-    operation = await session.get_one(Operation, operation_id, populate_existing=True)
+    if not await _release_lease(session, operation, now, finished_at=now):
+        return False
 
     # A request can reuse this lease after its handler already skipped an outdated target.
     # Recheck desired state at completion so that request cannot disappear with the lease.
     if operation.kind != OperationKind.solution_deploy:
-        return operation
+        return True
 
-    revision = await session.get(Revision, operation.target_id)
-    if revision is None:
-        return operation
+    # Resolve revision ownership without decrypting its unused runtime environments.
+    solution_id = await session.scalar(select(col(Revision.solution_id)).where(col(Revision.id) == operation.target_id))
+    if solution_id is None:
+        return True
 
-    solution = await session.get(Solution, revision.solution_id, with_for_update=True)
+    # Refresh the desired relation under the existing lock, including any state cached before a commit.
+    solution = await session.get(
+        Solution,
+        solution_id,
+        options=(
+            defer(attr(Solution.secrets)),
+            selectinload(attr(Solution.desired_revision)).load_only(attr(Revision.failed), raiseload=True),
+        ),
+        populate_existing=True,
+        with_for_update=True,
+    )
+
+    # Removed Solutions no longer need deployment bookkeeping.
     if solution is None or solution.deleted_at is not None:
-        return operation
+        return True
 
     target_id = solution.effective_revision_id
     if target_id is not None and target_id != solution.deployed_revision_id:
         await enqueue(session, kind=OperationKind.solution_deploy, target_id=target_id)
 
-    return operation
+    return True
 
 
-async def release(session: AsyncSession, operation_id: UUID) -> Operation | None:
-    """Release one interrupted Operation for another worker to resume."""
+async def release(session: AsyncSession, operation: Operation) -> bool:
+    """Release one interrupted Operation for another worker to resume.
 
-    # Release only work still owned by this worker.
-    now = datetime.now(UTC)
-    result = await session.execute(_leased_operation_update(operation_id, now).values(lease_expires_at=None))
-    if result.rowcount != 1:
-        return None
-    return await session.get_one(Operation, operation_id, populate_existing=True)
+    Returns:
+        Whether the caller's leased operation was released.
+
+    """
+    return await _release_lease(session, operation, datetime.now(UTC))
 
 
-async def fail(session: AsyncSession, operation_id: UUID, reason: str) -> Operation | None:
-    """Fail one leased Operation."""
+async def has_pending_allocation(session: AsyncSession, organization_id: UUID) -> bool:
+    """Check for unfinished capacity reconciliation, including unleased work.
 
-    # Mark only an unfinished Operation that remains leased terminal.
-    now = datetime.now(UTC)
-    result = await session.execute(
-        _leased_operation_update(operation_id, now).values(
-            failed=(reason.strip() or "Operation failed")[:500],
-            finished_at=now,
-            lease_expires_at=None,
+    Returns:
+        Whether the Organization has a pending allocation operation.
+
+    """
+    pending = await session.scalar(
+        select(col(Operation.id))
+        .where(
+            col(Operation.target_id) == organization_id,
+            col(Operation.kind) == OperationKind.organization_create,
+            col(Operation.finished_at).is_(None),
+            col(Operation.allocation).is_not(None),
         )
+        .limit(1),
     )
-    if result.rowcount != 1:
-        return None
-    operation = await session.get_one(Operation, operation_id, populate_existing=True)
+    return pending is not None
+
+
+async def fail(session: AsyncSession, operation: Operation, reason: str) -> bool:
+    """Fail one leased Operation.
+
+    Returns:
+        Whether the failure transition was accepted under the caller's lease.
+
+    """
+    # Publish failure only when this worker completed the pending operation.
+    now = datetime.now(UTC)
+    failure = (reason.strip() or "Operation failed")[:500]
+    if not await _release_lease(session, operation, now, finished_at=now, failed=failure):
+        return False
 
     # Expose failed creation on its target without changing deletion lifecycle state.
-    if operation.kind == OperationKind.organization_create:
+    if operation.kind == OperationKind.organization_create and not await has_pending_allocation(session, operation.target_id):
         await session.execute(
             update(Organization)
             .where(col(Organization.id) == operation.target_id, col(Organization.status) == Status.creating)
-            .values(status=Status.failed)
+            .values(status=Status.failed),
         )
 
     # Persist recovery alongside failure, including timeout failures from jobs.execute.
     # A failed restoration remains failed and never recursively schedules itself.
     if operation.kind != OperationKind.solution_deploy:
-        return operation
+        return True
 
-    revision = await session.get(Revision, operation.target_id)
+    # Load observed revision state without decrypting runtime environments.
+    revision = await session.get(
+        Revision,
+        operation.target_id,
+        options=(load_only(attr(Revision.id), attr(Revision.solution_id), attr(Revision.deployed_at)),),
+    )
     if revision is None:
-        return operation
+        return True
     if revision.deployed_at is None:
         revision.failed = True
 
-    solution = await session.get(Solution, revision.solution_id, with_for_update=True)
+    # Preserve the Solution lock and audit fields without loading unused runtime secrets.
+    solution = await session.get(Solution, revision.solution_id, options=(defer(attr(Solution.secrets)),), with_for_update=True)
     if solution is None or solution.deleted_at is not None:
-        return operation
+        return True
 
     solution.status = Status.failed
     if revision.deployed_at is None and solution.deployed_revision_id is not None:
         await enqueue(session, kind=OperationKind.solution_deploy, target_id=solution.deployed_revision_id)
 
-    return operation
+    return True

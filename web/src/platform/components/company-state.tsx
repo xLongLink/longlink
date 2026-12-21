@@ -1,0 +1,51 @@
+import { ApiError } from '@/lib/api';
+import { Link } from '@/components/ui/link';
+import NotFoundLayout from '@/components/layouts/not-found';
+import { Button, Heading, Stack } from '@xlonglink/core/ui';
+import { isRouteErrorResponse, useLocation, useRevalidator, useRouteError } from 'react-router';
+
+/** Keeps company route loading within the public site layout. */
+export function CompanyLoading() {
+    const { pathname } = useLocation();
+    const Root = pathname.startsWith('/explore/') ? 'div' : 'main';
+
+    return (
+        <Stack as={Root} container="5xl" role="status">
+            Loading companies…
+        </Stack>
+    );
+}
+
+/** Offers recovery without exposing upstream errors. */
+export function CompanyErrorBoundary() {
+    const error = useRouteError();
+    const revalidator = useRevalidator();
+    const { pathname } = useLocation();
+    const Root = pathname.startsWith('/explore/') ? 'div' : 'main';
+    const notFound = error instanceof ApiError && error.status === 404;
+
+    if (isRouteErrorResponse(error) && error.status === 404) return <NotFoundLayout />;
+
+    return (
+        <Stack as={Root} container="5xl" align="start" gap={6}>
+            <title>{notFound ? 'Company not found | LongLink' : 'Companies unavailable | LongLink'}</title>
+            <meta name="robots" content="noindex" />
+            <Heading level={1} size={2}>
+                {notFound ? 'Company not found' : 'Unable to load companies'}
+            </Heading>
+            {notFound ? (
+                <Link href="/explore/companies/">All companies</Link>
+            ) : (
+                <Button
+                    variant="outline"
+                    disabled={revalidator.state !== 'idle'}
+                    onClick={() => {
+                        void revalidator.revalidate();
+                    }}
+                >
+                    Retry
+                </Button>
+            )}
+        </Stack>
+    );
+}

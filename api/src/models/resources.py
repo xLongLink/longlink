@@ -1,5 +1,5 @@
 from uuid import UUID
-from pydantic import BaseModel, ConfigDict
+from pydantic import Field, BaseModel, ConfigDict
 from src.models.statuses import Status
 
 
@@ -13,7 +13,6 @@ class OrganizationIdentity(BaseModel):
 
     # Metadata
     name: str
-    slug: str
 
     # State
     status: Status
@@ -29,10 +28,20 @@ class OrganizationSolutionSummary(BaseModel):
 
     # Metadata
     name: str
-    slug: str
+    public: bool = False
     description: str | None = None
+
+    # Categories
+    tag_ids: list[UUID] = Field(default_factory=list)
 
     # State
     status: Status
     deployment_pending: bool
     desired_revision_id: UUID | None
+
+    # Deployed release
+    banner: str | None = None
+    deployed_version: str | None = Field(
+        default=None,
+        description="Recorded image version of the last successfully deployed revision, when available.",
+    )

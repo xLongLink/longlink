@@ -1,0 +1,6 @@
+{
+    "name": "longlink",
+    "version": "0.11.3",
+    "description": "Use tools from your authorized LongLink Solutions with your current organization roles and permissions.",
+    "mcpServers": { "longlink": { "httpUrl": "https://www.longlink.dev/api/v1/mcp" } }
+}

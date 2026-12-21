@@ -1,0 +1,10 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "io.github.xLongLink/longlink",
+    "title": "LongLink",
+    "description": "Use tools from your authorized LongLink Solutions with your organization roles and permissions.",
+    "version": "0.11.3",
+    "repository": { "url": "https://github.com/xLongLink/longlink", "source": "github" },
+    "websiteUrl": "https://www.longlink.dev/docs/api/mcp#copilot",
+    "remotes": [{ "type": "streamable-http", "url": "https://www.longlink.dev/api/v1/mcp" }]
+}

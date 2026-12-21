@@ -1,5 +1,16 @@
+from typing import Annotated
 from pydantic import Field, BaseModel
-from longlink.shared.models import Email
+from longlink.types import Email
+
+Password = Annotated[str, Field(min_length=1, max_length=1024)]
+
+
+class OAuthCallback(BaseModel):
+    """Validate the provider's sign-in callback query."""
+
+    code: str | None = Field(default=None, max_length=4096)
+    state: str | None = Field(default=None, max_length=512)
+    error: str | None = Field(default=None, max_length=128)
 
 
 class TokenPayload(BaseModel):
@@ -31,7 +42,7 @@ class PasswordLogin(BaseModel):
     email: Email = Field(max_length=254)
 
     # Authentication
-    password: str = Field(min_length=1, max_length=1024)
+    password: Password
 
 
 class RegistrationComplete(BaseModel):
@@ -41,11 +52,11 @@ class RegistrationComplete(BaseModel):
     name: str = Field(min_length=1, max_length=255)
 
     # Authentication
-    password: str = Field(min_length=1, max_length=1024)
+    password: Password
 
 
 class PasswordResetComplete(BaseModel):
     """Validate a new password supplied with browser-only reset proof."""
 
     # Authentication
-    password: str = Field(min_length=1, max_length=1024)
+    password: Password

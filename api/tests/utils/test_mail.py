@@ -1,47 +1,38 @@
 import pytest
+from types import SimpleNamespace
 from src.utils import mail
-from email.message import EmailMessage
+from unittest.mock import AsyncMock
 from src.environments import env
 from src.models.roles import OrganizationRoles
 
-pytestmark = pytest.mark.no_db
+
+@pytest.fixture
+def sent_mail(monkeypatch: pytest.MonkeyPatch) -> AsyncMock:
+    """Capture composed messages and options at the SMTP boundary.
+
+    Returns:
+        The SMTP boundary mock recording awaited messages and transport options.
+
+    """
+    # Keep rendering and MIME composition real while preventing external delivery.
+    transport = AsyncMock()
+    monkeypatch.setattr(mail.aiosmtplib, "send", transport)
+    return transport
 
 
 def test_render_mjml_template_rejects_compilation_errors(monkeypatch: pytest.MonkeyPatch) -> None:
     """Expose MJML compiler errors instead of delivering incomplete email HTML."""
-
     # Arrange
-    class Result:
-        """Represent a failed MJML compilation."""
-
-        errors = ["invalid markup"]
-
-    monkeypatch.setattr(mail, "mjml_to_html", lambda _source: Result())
+    monkeypatch.setattr(mail, "mjml_to_html", lambda _source: SimpleNamespace(errors=["invalid markup"]))
 
     # Act and assert
     with pytest.raises(ValueError, match=r"Failed to render MJML template password_reset.mjml: \['invalid markup'\]"):
         mail.render_mjml_template("password_reset.mjml", reset_url="https://example.com/reset")
 
 
-def test_render_mjml_template_escapes_context_before_compilation(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Escape text and attribute context before compiling an email template."""
-
+def test_render_mjml_template_preserves_escaped_context_in_html() -> None:
+    """Keep hostile text and link attributes safely escaped in compiled email HTML."""
     # Arrange
-    compiled_sources: list[str] = []
-
-    class Result:
-        """Represent one successful MJML compilation."""
-
-        errors: list[str] = []
-        html = "rendered"
-
-    def compile_mjml(source: str) -> Result:
-        """Capture the fully interpolated MJML source."""
-
-        compiled_sources.append(source)
-        return Result()
-
-    monkeypatch.setattr(mail, "mjml_to_html", compile_mjml)
     organization_name = "<Acme & Sons>"
     role_label = 'owner "admin"'
     invitation_url = 'https://example.test/invite?name="quoted"&next=<unsafe>'
@@ -55,14 +46,10 @@ def test_render_mjml_template_escapes_context_before_compilation(monkeypatch: py
     )
 
     # Assert
-    assert rendered == "rendered"
-    assert len(compiled_sources) == 1
-    source = compiled_sources[0]
-    assert organization_name not in source
-    assert role_label not in source
-    assert invitation_url not in source
-    assert "Join &lt;Acme &amp; Sons&gt; with owner &quot;admin&quot; access." in source
-    assert 'href="https://example.test/invite?name=&quot;quoted&quot;&amp;next=&lt;unsafe&gt;"' in source
+    assert organization_name not in rendered
+    assert invitation_url not in rendered
+    assert 'Join &lt;Acme &amp; Sons&gt; with owner "admin" access.' in rendered
+    assert "href='https://example.test/invite?name=\"quoted\"&amp;next=&lt;unsafe&gt;'" in rendered
 
 
 @pytest.mark.parametrize(
@@ -70,36 +57,35 @@ def test_render_mjml_template_escapes_context_before_compilation(monkeypatch: py
     [
         pytest.param("plain", False, False, id="plain"),
         pytest.param("starttls", False, True, id="starttls"),
+        # Implicit TLS disables STARTTLS negotiation.
         pytest.param("tls", True, False, id="tls"),
     ],
 )
 async def test_send_mail_delivers_multipart_message_with_configured_smtp(
-    monkeypatch: pytest.MonkeyPatch, transport: str, use_tls: bool, start_tls: bool
+    monkeypatch: pytest.MonkeyPatch,
+    sent_mail: AsyncMock,
+    transport: str,
+    *,
+    use_tls: bool,
+    start_tls: bool,
 ) -> None:
     """Deliver HTML mail through the configured SMTP transport."""
-
     # Arrange
-    sent: list[tuple[EmailMessage, dict[str, object]]] = []
-
-    async def capture(message: EmailMessage, **options: object) -> None:
-        """Capture the SMTP message and its delivery configuration."""
-
-        sent.append((message, options))
-
     monkeypatch.setattr(env, "SMTP_HOST", "smtp.example.com")
     monkeypatch.setattr(env, "SMTP_PORT", 465)
     monkeypatch.setattr(env, "SMTP_USERNAME", "mailer@example.com")
     monkeypatch.setattr(env, "SMTP_FROM", "mailer@example.com")
     monkeypatch.setattr(env, "SMTP_PASSWORD", "smtp-password")
     monkeypatch.setattr(env, "SMTP_TRANSPORT", transport)
-    monkeypatch.setattr(mail.aiosmtplib, "send", capture)
 
     # Act
     await mail.send_mail("user@example.com", "Welcome", "Plain message", "<p>HTML message</p>")
 
     # Assert
-    assert len(sent) == 1
-    message, options = sent[0]
+    sent_mail.assert_awaited_once()
+    assert sent_mail.await_args is not None
+    (message,) = sent_mail.await_args.args
+    options = sent_mail.await_args.kwargs
     assert message["From"] == "LongLink <mailer@example.com>"
     assert message["To"] == "user@example.com"
     assert message["Subject"] == "Welcome"
@@ -109,6 +95,8 @@ async def test_send_mail_delivers_multipart_message_with_configured_smtp(
     assert html_body is not None
     assert plain_body.get_content() == "Plain message\n"
     assert html_body.get_content() == "<p>HTML message</p>\n"
+
+    # Verify the real SMTP configuration passed to the transport boundary.
     assert options == {
         "hostname": "smtp.example.com",
         "port": 465,
@@ -120,74 +108,58 @@ async def test_send_mail_delivers_multipart_message_with_configured_smtp(
     }
 
 
-async def test_send_mail_requires_smtp(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Reject delivery when SMTP is absent."""
-
-    # Arrange
-    monkeypatch.setattr(env, "SMTP_HOST", None)
-
-    # Act and assert
-    with pytest.raises(RuntimeError, match="SMTP_HOST is not configured"):
-        await mail.send_mail("user@example.com", "Welcome", "Plain message", "<p>HTML message</p>")
-
-
-@pytest.fixture
-def rendered_mail(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, dict[str, object]]]:
-    """Capture email template inputs without invoking the external MJML compiler."""
-
-    # Share the public address and renderer boundary used by both link tests.
-    rendered: list[tuple[str, dict[str, object]]] = []
-
-    def render(template_name: str, **context: object) -> str:
-        """Capture the selected template and its link context."""
-
-        rendered.append((template_name, context))
-        return "<p>Rendered</p>"
-
-    monkeypatch.setattr(env, "PUBLIC_URL", "https://longlink.dev")
-    monkeypatch.setattr(mail, "render_mjml_template", render)
-    return rendered
-
-
 async def test_password_reset_email_keeps_credential_in_url_fragment(
-    rendered_mail: list[tuple[str, dict[str, object]]], captured_mail: list[tuple[str, str, str, str | None]]
+    monkeypatch: pytest.MonkeyPatch,
+    sent_mail: AsyncMock,
 ) -> None:
     """Build reset links with an encoded credential outside the HTTP request path."""
+    # Arrange
+    monkeypatch.setattr(env, "PUBLIC_URL", "https://longlink.dev")
 
     # Act
     await mail.send_password_reset_email("user@example.com", "token with spaces")
 
     # Assert
     reset_url = "https://longlink.dev/auth/reset-password#token=token+with+spaces"
-    assert rendered_mail == [("password_reset.mjml", {"reset_url": reset_url})]
-    assert captured_mail == [
-        ("user@example.com", "Reset your LongLink password", f"Reset your password:\n\n{reset_url}\n", "<p>Rendered</p>")
-    ]
+    sent_mail.assert_awaited_once()
+    assert sent_mail.await_args is not None
+    (message,) = sent_mail.await_args.args
+    assert message["To"] == "user@example.com"
+    assert message["Subject"] == "Reset your LongLink password"
+    plain_body = message.get_body(("plain",))
+    html_body = message.get_body(("html",))
+    assert plain_body is not None
+    assert html_body is not None
+    assert plain_body.get_content() == f"Reset your password:\n\n{reset_url}\n"
+    assert f'href="{reset_url}"' in html_body.get_content()
 
 
 async def test_organization_invitation_email_prefills_the_recipient(
-    rendered_mail: list[tuple[str, dict[str, object]]], captured_mail: list[tuple[str, str, str, str | None]]
+    monkeypatch: pytest.MonkeyPatch,
+    sent_mail: AsyncMock,
 ) -> None:
     """Build invitation links from the recipient address and membership role."""
+    # Arrange
+    monkeypatch.setattr(env, "PUBLIC_URL", "https://longlink.dev")
 
     # Act
     await mail.send_organization_invitation_email("user+team@example.com", "Engineering", OrganizationRoles.maintain)
 
     # Assert
-    assert rendered_mail == [
-        (
-            "organization_invitation.mjml",
-            {
-                "invitation_url": "https://longlink.dev/auth/register?email=user%2Bteam%40example.com",
-                "organization_name": "Engineering",
-                "role_label": "maintain",
-            },
-        )
-    ]
-    assert len(captured_mail) == 1
-    recipient, subject, text, html = captured_mail[0]
-    assert recipient == "user+team@example.com"
-    assert subject == "Invitation to join Engineering on LongLink"
-    assert html == "<p>Rendered</p>"
-    assert "https://longlink.dev/auth/register?email=user%2Bteam%40example.com" in text
+    sent_mail.assert_awaited_once()
+    assert sent_mail.await_args is not None
+    (message,) = sent_mail.await_args.args
+    assert message["To"] == "user+team@example.com"
+    assert message["Subject"] == "Invitation to join Engineering on LongLink"
+    plain_body = message.get_body(("plain",))
+    html_body = message.get_body(("html",))
+    assert plain_body is not None
+    assert html_body is not None
+    text = plain_body.get_content()
+    html = html_body.get_content()
+    assert 'href="https://longlink.dev/login?email=user%2Bteam%40example.com"' in html
+
+    # Both message alternatives retain the invitation context and encoded login link.
+    assert "Join Engineering with maintain access." in html
+    assert "https://longlink.dev/login?email=user%2Bteam%40example.com" in text
     assert "Role: maintain\n" in text

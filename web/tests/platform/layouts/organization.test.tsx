@@ -1,0 +1,83 @@
+// @vitest-environment happy-dom
+import { act } from 'react';
+import { it, vi, expect } from 'vitest';
+import { withMounted } from '../../render';
+import { ApiBoundary } from '@/components/api';
+import { ApiErrorContext } from '@/lib/errors';
+import { QueryClient } from '@tanstack/react-query';
+import Layout from '@/platform/layouts/organization';
+import { Outlet, Route, Routes } from 'react-router';
+import { membership, TestAccountProvider } from '../render';
+import { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
+
+it('selects the query category and updates it when following organization links', async () => {
+    // Arrange
+    const base = `/orgs/${membership.organization.id}`;
+
+    const tags = zOrganizationTagResponse.array().parse([
+        { id: '00000000-0000-4000-8000-000000000003', name: 'Company', kind: 'all', icon: 'app-window' },
+        { id: '00000000-0000-4000-8000-000000000004', name: 'Finance', kind: 'tag', icon: 'app-window' }
+    ]);
+
+    const categoryHref = `${base}?tag=${tags[1].id}`;
+
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0, refetchOnMount: false } } });
+
+    client.setQueryData(['api', `/api/v1/organizations/${membership.organization.id}/tags`], tags);
+
+    // Act
+    await withMounted(
+        <ApiErrorContext value={vi.fn<() => void>()}>
+            <TestAccountProvider>
+                <Routes>
+                    <Route element={<Outlet context={membership} />}>
+                        <Route
+                            path="/orgs/:organization"
+                            element={
+                                <ApiBoundary>
+                                    <Layout />
+                                </ApiBoundary>
+                            }
+                        />
+                    </Route>
+                </Routes>
+            </TestAccountProvider>
+        </ApiErrorContext>,
+        async (output) => {
+            // Assert
+            expect(
+                Array.from(
+                    output.querySelectorAll('nav[aria-label="Section navigation"] a[aria-current="page"]'),
+                    (link) => link.getAttribute('href')
+                )
+            ).toEqual([categoryHref]);
+
+            // Act
+            await act(async () =>
+                output
+                    .querySelector<HTMLAnchorElement>(`nav[aria-label="Section navigation"] a[href="${base}"]`)
+                    ?.click()
+            );
+
+            // Assert
+            expect(
+                Array.from(
+                    output.querySelectorAll('nav[aria-label="Section navigation"] a[aria-current="page"]'),
+                    (link) => link.getAttribute('href')
+                )
+            ).toEqual([base]);
+
+            // Act
+            await act(async () => output.querySelector<HTMLAnchorElement>(`a[href="${categoryHref}"]`)?.click());
+
+            // Assert
+            expect(
+                Array.from(
+                    output.querySelectorAll('nav[aria-label="Section navigation"] a[aria-current="page"]'),
+                    (link) => link.getAttribute('href')
+                )
+            ).toEqual([categoryHref]);
+        },
+        { path: `${base}?view=grid&tag=${tags[1].id}`, client }
+    );
+});

@@ -1,0 +1,27 @@
+import ViewLayout, { ExampleWindow } from './view-layout';
+import { MapExample } from './map-example';
+
+<ViewLayout name="ClusterMap">
+
+<ExampleWindow title="ClusterMap" preview={<MapExample name="ClusterMap" />} isMap>
+
+```jsx
+function Example() {
+    /** @type {MapMarker[]} */
+    const data = [
+        { id: 'zurich', coordinates: [8.5417, 47.3769], label: 'Zurich', description: 'Main office' },
+        { id: 'bern', coordinates: [7.4474, 46.948], label: 'Bern', description: 'Regional office' },
+        { id: 'lucerne', coordinates: [8.3093, 47.0502], label: 'Lucerne', description: 'Service center' }
+    ];
+
+    return (
+        <Box width="100%" height={320}>
+            <ClusterMap data={data} center={[8.23, 46.8]} zoom={5.8} aria-label="Swiss service network" />
+        </Box>
+    );
+}
+```
+
+</ExampleWindow>
+
+</ViewLayout>

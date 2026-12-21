@@ -1,0 +1,2534 @@
+{
+    "components": [
+        {
+            "name": "DataGrid",
+            "category": "Display",
+            "source": "reui",
+            "reference": "https://reui.io/docs/components/base/data-grid",
+            "introduction": "Use <DataGrid data={rows} /> for local records. It infers columns from the first row, scrolls horizontally, and paginates automatically. For example, <DataGrid data={orders} columns={[{ key: 'customer' }, { key: 'total', align: 'end', render: value => <Currency value={value} currency=\"USD\" /> }]} searchable sortable />. For server-side data or custom composition, use the advanced table API instead.",
+            "guidance": "Pass all local records to data. Use columns to choose visible fields and their order. Use accessor for computed values and render for formatting or actions. Keep numbers numeric for sorting. Set searchable and sortable to enable local controls. Use selectable with a stable rowKey for selection across pages. Use isLoading for skeleton rows and emptyMessage for recovery actions.\n\n<DataGrid data={items} searchable sortable columns={[\n  { key: 'name', label: 'Item' },\n  { key: 'actions', label: '', sortable: false, searchable: false, align: 'end', render: (_, item) => <Button type=\"button\" onClick={() => setEditing(item)}>Edit</Button> }\n]} />\n\nFor server pagination, use useTable({ features: dataGridFeatures, data, columns, getRowId, manualPagination: true, rowCount: total, state: { pagination }, onPaginationChange: setPagination }) with TanStack column definitions. Pass the result to <DataGrid table={table} />. Sort and filter on the server with manualSorting and manualFiltering. Reset pagination on filter changes and clamp invalid pages after total changes. Supply children only for custom layouts, including DataGridTable and DataGridPagination.",
+            "properties": [
+                { "name": "data", "type": "T[]", "description": "All local records. Use either data or table." },
+                {
+                    "name": "columns",
+                    "type": "DataGridColumn<T>[]",
+                    "description": "Ordered columns. Each has a unique key and optional label, accessor(row), render(value, row), sortable, searchable, width in pixels, and align (start, center, end). Search and sort use accessor values, not rendered content."
+                },
+                {
+                    "name": "searchable",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Search local records across searchable columns."
+                },
+                {
+                    "name": "sortable",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enable sorting unless overridden on a column."
+                },
+                { "name": "pageSize", "type": "number", "default": 10, "description": "Initial local page size." },
+                {
+                    "name": "selectable",
+                    "type": "boolean | \"single\" | \"multiple\"",
+                    "default": false,
+                    "description": "Enable selection. True allows multiple rows."
+                },
+                {
+                    "name": "rowKey",
+                    "type": "keyof T",
+                    "default": "id",
+                    "description": "Unique string or numeric field used for selection."
+                },
+                {
+                    "name": "onSelectionChange",
+                    "type": "(rows: T[]) => void",
+                    "description": "Receives selected records across pages in input order."
+                },
+                {
+                    "name": "table",
+                    "type": "ReactTable<DataGridFeatures, T>",
+                    "description": "Advanced mode: pass the useTable controller instead of data. Omit children for automatic scrolling and pagination."
+                },
+                { "name": "emptyMessage", "type": "ReactNode", "description": "Caller-owned empty-state content." },
+                {
+                    "name": "children",
+                    "type": "ReactNode",
+                    "description": "Native grid composition, including scroll area, table, and pagination."
+                },
+                {
+                    "name": "isLoading",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Displays loading rows while the View loads data."
+                },
+                { "name": "loadingMode", "type": "\"skeleton\" | \"spinner\"", "default": "skeleton" },
+                {
+                    "name": "loadingMessage",
+                    "type": "ReactNode",
+                    "description": "Message displayed in spinner loading mode."
+                },
+                {
+                    "name": "onRowClick",
+                    "type": "(row: T) => void",
+                    "description": "Receives the original domain record."
+                },
+                {
+                    "name": "onCellsChange",
+                    "type": "(details: DataGridCellsChangeDetails<T>) => void",
+                    "description": "Receives edit, paste, cut, clear, and fill batches. Apply accepted changes to caller-owned data; without this handler writes are no-ops."
+                },
+                {
+                    "name": "onCellEditRequest",
+                    "type": "(request: DataGridCellEditRequest<T>) => void",
+                    "description": "Opens a caller-owned editor from Enter, F2, or typing."
+                },
+                {
+                    "name": "onCellSelectionChange",
+                    "type": "(snapshot: DataGridCellSelectionSnapshot) => void",
+                    "description": "Receives resolved focus and cell-range changes."
+                },
+                {
+                    "name": "onCellsCopy",
+                    "type": "(details: DataGridCopyDetails) => void",
+                    "description": "Called after copying or cutting to the clipboard."
+                },
+                {
+                    "name": "onRowCreate",
+                    "type": "() => void",
+                    "description": "Presence adds an Add row action; caller owns creation and persistence."
+                },
+                { "name": "rowCreateLabel", "type": "ReactNode", "default": "Add row" },
+                {
+                    "name": "appendRow",
+                    "type": "ReactNode",
+                    "description": "Draft row after data rows. Supply a tr with cells; it is excluded from data and pagination."
+                },
+                {
+                    "name": "getRowStatus",
+                    "type": "(row: T) => DataGridRowStatus | undefined",
+                    "description": "Optional new, dirty, or deleted indication; does not mutate data."
+                },
+                {
+                    "name": "getCellStatus",
+                    "type": "(row: T, columnId: string) => DataGridCellStatus | undefined",
+                    "description": "Optional dirty or invalid cell indication."
+                },
+                { "name": "fetchingMoreMessage", "type": "ReactNode" },
+                { "name": "allRowsLoadedMessage", "type": "ReactNode" },
+                {
+                    "name": "tableLayout.cellSelection",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enables cell focus, ranges, keyboard navigation, and clipboard operations."
+                },
+                { "name": "tableLayout.cellSelectionMode", "type": "\"single\" | \"range\"", "default": "range" },
+                {
+                    "name": "tableLayout.cellFillHandle",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Requires cellSelection; writes through onCellsChange."
+                },
+                { "name": "tableLayout.cellEditMode", "type": "\"dblclick\" | \"click\"", "default": "dblclick" },
+                {
+                    "name": "tableLayout.cellEditEnterAdvance",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enter commits and moves down; Shift+Enter moves up. Tab always commits and moves across."
+                },
+                {
+                    "name": "tableLayout.cellFillHandleVariant",
+                    "type": "\"dot\" | \"ring\" | \"square\"",
+                    "default": "dot"
+                },
+                {
+                    "name": "DataGridColumnMeta.headerTitle",
+                    "type": "string",
+                    "description": "Label for column headers and visibility controls."
+                },
+                {
+                    "name": "DataGridColumnMeta.skeleton",
+                    "type": "ReactNode",
+                    "description": "Column-specific loading placeholder."
+                },
+                { "name": "DataGridColumnMeta.expandedContent", "type": "(row: T) => ReactNode" },
+                { "name": "DataGridColumnMeta.autoSize", "type": "boolean" },
+                {
+                    "name": "DataGridColumnMeta.headerColSpan",
+                    "type": "number",
+                    "description": "Number of adjacent sibling leaf columns covered by this header."
+                },
+                {
+                    "name": "DataGridColumnMeta.fillWidth",
+                    "type": "boolean",
+                    "description": "Under columnsResizable, one column may absorb remaining width; manual resizing is visually inert while free space remains."
+                },
+                {
+                    "name": "DataGridColumnMeta.cellEdit",
+                    "type": "DataGridColumnCellEdit<T>",
+                    "description": "Column write contract on columnDef.meta; its presence marks the column writable. All writes still require onCellsChange."
+                },
+                {
+                    "name": "DataGridColumnCellEdit.editable",
+                    "type": "boolean | ((row: T) => boolean)",
+                    "default": true
+                },
+                {
+                    "name": "DataGridColumnCellEdit.parse",
+                    "type": "(raw: string, row: T) => unknown",
+                    "description": "Return undefined to reject a write. Without parsing, raw strings pass through unchanged."
+                },
+                {
+                    "name": "DataGridColumnCellEdit.format",
+                    "type": "(value: unknown, row: T) => string",
+                    "description": "Clipboard output; defaults to String(value ?? '')."
+                },
+                { "name": "DataGridColumnCellEdit.clearValue", "type": "unknown", "default": null },
+                {
+                    "name": "DataGridColumnCellEdit.control",
+                    "type": "\"text\" | \"textarea\"",
+                    "description": "Opts into the built-in editor; otherwise use onCellEditRequest or a custom cell renderer."
+                },
+                {
+                    "name": "i18n",
+                    "type": "{ labels?: Partial<DataGridI18nLabels> }",
+                    "description": "Overrides built-in labels, including accessible names and pagination text."
+                },
+                {
+                    "name": "tableLayout",
+                    "type": "DataGridProps<F, T>[\"tableLayout\"]",
+                    "description": "Layout flags: dense, cellBorder, rowBorder, rowRounded, stripped, headerBackground, footerBackground, headerBorder, headerSticky, width (auto or fixed). Interaction flags: columnsVisibility, columnsResizable, columnsPinnable, columnsMovable, columnsDraggable, rowsDraggable, rowsPinnable, and cell options. Styling overrides remain internal."
+                },
+                {
+                    "name": "DataGridContainer.children",
+                    "type": "ReactNode",
+                    "description": "Clips table overflow. Scrolling belongs to DataGridScrollArea; Frame can own the surface instead."
+                },
+                {
+                    "name": "DataGridScrollArea.children",
+                    "type": "ReactNode",
+                    "description": "Contains DataGridTable and keeps overflow inside the grid."
+                },
+                {
+                    "name": "DataGridScrollArea.orientation",
+                    "type": "\"horizontal\" | \"vertical\" | \"both\"",
+                    "default": "both"
+                },
+                {
+                    "name": "DataGridTable.footerContent",
+                    "type": "ReactNode",
+                    "description": "Optional table footer rows."
+                },
+                { "name": "DataGridTable.renderHeader", "type": "boolean", "default": true },
+                {
+                    "name": "DataGridColumnHeader.column",
+                    "type": "Column<DataGridFeatures, T, V>",
+                    "description": "Column supplied to a column definition's header callback."
+                },
+                {
+                    "name": "DataGridColumnHeader.title",
+                    "type": "string",
+                    "description": "Defaults to meta.headerTitle, a string column header, or the column ID."
+                },
+                { "name": "DataGridColumnHeader.icon", "type": "ReactNode" },
+                {
+                    "name": "DataGridColumnHeader.filter",
+                    "type": "ReactNode",
+                    "description": "Optional column filter control."
+                },
+                {
+                    "name": "DataGridColumnHeader.visibility",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enables visibility controls when tableLayout.columnsVisibility is enabled."
+                },
+                {
+                    "name": "DataGridTableRowSelect.row",
+                    "type": "Row<DataGridFeatures, T>",
+                    "description": "Row supplied to a selection column's cell callback. Pair with DataGridTableRowSelectAll in its header; that component takes no props."
+                },
+                {
+                    "name": "DataGridPagination.sizes",
+                    "type": "number[]",
+                    "default": [5, 10, 25, 50, 100],
+                    "description": "Available page sizes. Uses the containing grid's table state."
+                },
+                {
+                    "name": "DataGridPagination.moreLimit",
+                    "type": "number",
+                    "default": 5,
+                    "description": "Bound for the truncated page-number window."
+                },
+                {
+                    "name": "DataGridPagination.info",
+                    "type": "string",
+                    "description": "Row count template with {from}, {to}, and {count} placeholders."
+                },
+                {
+                    "name": "DataGridPagination.rowsPerPageLabel",
+                    "type": "string",
+                    "description": "Accessible page-size selector label."
+                },
+                {
+                    "name": "DataGridPagination.previousPageLabel",
+                    "type": "string",
+                    "description": "Accessible previous-page button label."
+                },
+                {
+                    "name": "DataGridPagination.nextPageLabel",
+                    "type": "string",
+                    "description": "Accessible next-page button label."
+                }
+            ]
+        },
+        {
+            "name": "Filters",
+            "category": "Form",
+            "source": "reui",
+            "reference": "https://reui.io/docs/components/base/filters",
+            "introduction": "Native ReUI filter builder with caller-owned query state.",
+            "guidance": "Initialize with createFilterQuery(). Callers own evaluation. In JSX Views, an explicit id persists the full JSON query tree under that URL query key; empty queries remove the parameter. Without id, persistence remains caller-owned. IDs must be unique, 1–64 letters/digits/underscores/hyphens. Shared URLs, reloads, and history restore queries; missing/invalid values use defaultQuery or empty. Initially missing parameters preserve controlled state. Values must be JSON-safe; unsupported values retain live state but remove stale URL state. Limits: 8192 JSON characters, 128 nodes, eight nesting levels. flattenFilterConditions(query) drops group structure; traverse the original query for mixed AND/OR groups. Basic mode displays flat chips and cannot express group structure. Use advanced mode for nested queries. Field IDs must be unique among siblings and full field paths unique.",
+            "properties": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "description": "Opt-in URL query key for the full filter tree, for example inventory."
+                },
+                {
+                    "name": "fields",
+                    "type": "FilterField[]",
+                    "description": "Caller-defined fields, choices, and operators."
+                },
+                { "name": "query", "type": "FilterQuery", "description": "Controlled filter query." },
+                { "name": "defaultQuery", "type": "FilterQuery", "description": "Initial uncontrolled query." },
+                {
+                    "name": "onQueryChange",
+                    "type": "(query: FilterQuery, details: FilterChangeDetails | { reason: 'restore'; rule: null; field: null }) => void",
+                    "description": "Receives UI changes and URL restorations. Controlled callers retain query ownership and should accept restored queries here."
+                },
+                {
+                    "name": "onBeforeQueryChange",
+                    "type": "(query: FilterQuery, details: FilterChangeDetails) => boolean | void",
+                    "description": "Return false to veto a UI change; disabled and read-only controls do not call it."
+                },
+                {
+                    "name": "labels",
+                    "type": "Partial<FilterLabels>",
+                    "description": "Overrides builder and accessible labels."
+                },
+                {
+                    "name": "operatorLabels",
+                    "type": "FilterOperatorLabels",
+                    "description": "Overrides operator wording independently of builder labels."
+                },
+                {
+                    "name": "editors",
+                    "type": "FilterEditorRegistry",
+                    "description": "Extra or replacement value editors selected by field.editor."
+                },
+                { "name": "variant", "type": "\"basic\" | \"advanced\"", "default": "basic" },
+                { "name": "advancedMode", "type": "\"popover\" | \"inline\"", "default": "popover" },
+                { "name": "advancedAlign", "type": "\"start\" | \"center\" | \"end\"", "default": "start" },
+                {
+                    "name": "reorderable",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Allows advanced rows to move by drag or Alt+Arrow."
+                },
+                { "name": "size", "type": "\"sm\" | \"default\"", "default": "default" },
+                { "name": "disabled", "type": "boolean", "default": false },
+                { "name": "readOnly", "type": "boolean", "default": false },
+                {
+                    "name": "onConvertToAdvanced",
+                    "type": "() => void",
+                    "description": "Presence enables the chip conversion action; caller changes variant."
+                },
+                {
+                    "name": "pathCollapse",
+                    "type": "FilterPathCollapse",
+                    "default": "none",
+                    "description": "Shortens nested field paths visually while retaining the full accessible name."
+                },
+                {
+                    "name": "maxPathSegments",
+                    "type": "number",
+                    "default": 3,
+                    "description": "Visible segment limit; ignored when pathCollapse is none."
+                },
+                { "name": "trigger", "type": "ReactNode", "description": "Replaces the Add filter button." },
+                { "name": "showClear", "type": "boolean", "default": false },
+                { "name": "renderValue", "type": "(context: FilterValueDisplayContext) => ReactNode" },
+                { "name": "renderChip", "type": "(rule: FilterRule) => ReactNode" },
+                {
+                    "name": "renderEmpty",
+                    "type": "(context: FilterEmptyStateContext) => ReactNode",
+                    "description": "Advanced empty state; return null to omit it."
+                },
+                { "name": "children", "type": "ReactNode" },
+                {
+                    "name": "FilterField.id / label",
+                    "type": "string",
+                    "description": "Required stable ID and display label. IDs must be unique among siblings."
+                },
+                {
+                    "name": "FilterField.icon / description / keywords / count",
+                    "type": "ReactNode / string / string[] / number",
+                    "description": "Field picker metadata. Count defaults to known children."
+                },
+                {
+                    "name": "FilterField.fields",
+                    "type": "FilterField[]",
+                    "description": "Nested branch fields; full paths must be unique."
+                },
+                {
+                    "name": "FilterField.selectable / disabled",
+                    "type": "boolean",
+                    "description": "selectable makes a branch itself filterable; leaves are always selectable."
+                },
+                {
+                    "name": "FilterField.type",
+                    "type": "\"text\" | \"number\" | \"range\" | \"select\" | \"multiselect\" | \"boolean\""
+                },
+                {
+                    "name": "FilterField.options",
+                    "type": "FilterOption[]",
+                    "description": "Static choices; also seeds the async option cache."
+                },
+                {
+                    "name": "FilterField.loadOptions",
+                    "type": "(query, { signal, cursor }) => FilterOption[] | Promise<FilterOption[] | FilterLoadResult>",
+                    "description": "Load paged choices. Honor cancellation. Results include items, optional nextCursor, and optional hasMore."
+                },
+                {
+                    "name": "FilterField.resolveValues",
+                    "type": "(values: string[]) => FilterOption[] | Promise<FilterOption[]>",
+                    "description": "Resolve restored values not returned by loadOptions."
+                },
+                {
+                    "name": "FilterField.operators",
+                    "type": "FilterOperator[] | ((field) => FilterOperator[])",
+                    "description": "Overrides operators for the field type."
+                },
+                {
+                    "name": "FilterField.defaultOperator",
+                    "type": "string",
+                    "description": "Fallback when changing an existing rule's field; does not preselect an operator on creation."
+                },
+                {
+                    "name": "FilterField.editor",
+                    "type": "FilterEditorRef",
+                    "description": "Overrides the editor selected by type."
+                },
+                {
+                    "name": "FilterField.renderValue / valueText",
+                    "type": "(context: FilterValueDisplayContext) => ReactNode / string",
+                    "description": "Visual value and plain-text accessible value."
+                },
+                {
+                    "name": "FilterField.placeholder",
+                    "type": "string",
+                    "description": "Editor or option search placeholder."
+                },
+                { "name": "FilterField.searchable", "type": "boolean", "default": true },
+                { "name": "FilterField.pinSelected", "type": "boolean", "default": false },
+                {
+                    "name": "FilterField.sortSelected",
+                    "type": "\"none\" | \"label\" | \"snapshot\"",
+                    "default": "none",
+                    "description": "snapshot freezes the selected partition while the menu is open; without pinSelected it preserves declaration order."
+                },
+                {
+                    "name": "FilterField.validate",
+                    "type": "(context: FilterValidateContext) => string | null | undefined | false",
+                    "description": "Return an error message. Runs after built-in checks on committed values; omitted for valueless operators."
+                },
+                {
+                    "name": "FilterField.column / data",
+                    "type": "string / unknown",
+                    "description": "Caller-owned storage column and payload; not interpreted by Filters."
+                },
+                {
+                    "name": "FilterOperator.value / label / arity / inverse / hidden",
+                    "type": "string / string / FilterOperatorArity / string / boolean",
+                    "description": "Operator ID and label are required. Arity defaults to one; inverse defines negation; hidden operators remain valid for restored queries."
+                },
+                {
+                    "name": "FilterOption.value / label",
+                    "type": "string",
+                    "description": "Required stable option value and display label."
+                },
+                {
+                    "name": "FilterOption.icon / description / keywords / disabled / data",
+                    "type": "ReactNode / string / string[] / boolean / unknown"
+                },
+                {
+                    "name": "FilterOption.exclusive",
+                    "type": "boolean",
+                    "description": "Selecting clears other choices and vice versa. The value must be resolvable, not available only in an unfetched page."
+                }
+            ]
+        },
+        {
+            "name": "Frame",
+            "category": "Layouts",
+            "source": "custom",
+            "justification": "Composes ReUI Frame sections behind flat title, description, action, and footer props with owned panel spacing.",
+            "reference": "https://reui.io/docs/components/base/frame",
+            "introduction": "A structured surface with an optional header and footer around one content panel.",
+            "guidance": "Pass title, description, and a right-aligned action directly. The header is omitted when all three are absent; action alone creates a full-width header. Pass footer as JSX and panel content as children. Use padding=\"none\" for edge-to-edge tables.",
+            "properties": [
+                { "name": "title", "type": "ReactNode" },
+                { "name": "description", "type": "ReactNode" },
+                { "name": "action", "type": "ReactNode" },
+                { "name": "children", "type": "ReactNode" },
+                { "name": "footer", "type": "ReactNode" },
+                { "name": "padding", "type": "\"default\" | \"none\"", "default": "default" },
+                { "name": "variant", "type": "\"default\" | \"inverse\" | \"ghost\"", "default": "default" },
+                { "name": "spacing", "type": "\"xs\" | \"sm\" | \"default\" | \"lg\"", "default": "xs" },
+                { "name": "stacked", "type": "boolean", "default": false },
+                { "name": "dense", "type": "boolean", "default": false }
+            ]
+        },
+        {
+            "name": "Input",
+            "category": "Form",
+            "introduction": "Edits text, numeric strings, dates, or files.",
+            "guidance": "Use Field for labels and validation feedback. File inputs remain uncontrolled. Validate uploaded files on the server.",
+            "properties": [
+                {
+                    "name": "type",
+                    "type": "'text' | 'password' | 'email' | 'url' | 'tel' | 'search' | 'number' | 'date' | 'datetime-local' | 'time' | 'month' | 'week' | 'color' | 'hidden' | 'file'"
+                },
+                { "name": "disabled", "type": "boolean" },
+                { "name": "readOnly", "type": "boolean" },
+                { "name": "maxLength", "type": "number" },
+                { "name": "min", "type": "string | number" },
+                { "name": "max", "type": "string | number" },
+                { "name": "step", "type": "string | number", "description": "Use \"any\" for decimals." },
+                {
+                    "name": "onChange",
+                    "type": "(value: string | File | File[] | null) => void",
+                    "description": "Receives a string, a file or null, or an array of files for multiple file selection."
+                },
+                {
+                    "name": "value",
+                    "type": "string | number",
+                    "description": "Controlled value. File inputs remain uncontrolled."
+                },
+                { "name": "defaultValue", "type": "string | number", "description": "Initial uncontrolled value." },
+                {
+                    "name": "accept",
+                    "type": "string",
+                    "description": "File picker hint; validate file types on the server."
+                },
+                { "name": "multiple", "type": "boolean", "description": "Allows multiple file selections." }
+            ],
+            "source": "custom",
+            "justification": "Supports standalone editing and form binding through Field.",
+            "reference": "https://ui.shadcn.com/docs/components/input"
+        },
+        {
+            "name": "Textarea",
+            "category": "Form",
+            "introduction": "Edits multiline text.",
+            "properties": [
+                { "name": "rows", "type": "number" },
+                { "name": "disabled", "type": "boolean" },
+                { "name": "readOnly", "type": "boolean" },
+                { "name": "maxLength", "type": "number" },
+                { "name": "onChange", "type": "(value: string) => void", "description": "Receives the next value." },
+                { "name": "value", "type": "string", "description": "Controlled value." },
+                { "name": "defaultValue", "type": "string", "description": "Initial uncontrolled value." }
+            ],
+            "source": "custom",
+            "justification": "Supports standalone editing and form binding through Field.",
+            "reference": "https://ui.shadcn.com/docs/components/textarea"
+        },
+        {
+            "name": "Checkbox",
+            "category": "Form",
+            "introduction": "Toggles a boolean selection.",
+            "properties": [
+                { "name": "value", "type": "boolean", "description": "Controlled checked state." },
+                { "name": "onChange", "type": "(value: boolean) => void", "description": "Receives the next value." },
+                { "name": "disabled", "type": "boolean" }
+            ],
+            "source": "custom",
+            "justification": "Supports standalone editing and form binding through Field.",
+            "reference": "https://ui.shadcn.com/docs/components/checkbox"
+        },
+        {
+            "name": "Map",
+            "category": "Maps",
+            "source": "custom",
+            "justification": "Preserves native mapcn composition while containing WebGL initialization failures and retry within the map region.",
+            "reference": "https://www.mapcn.dev/docs/basic-map",
+            "introduction": "Native mapcn map container for composable geographic layers.",
+            "guidance": "Place Map inside a Box with an explicit height. Map names the UI component; create JavaScript collections with new globalThis.Map(). Use blank for a transparent basemap with no street tiles, then compose MapGeoJSON inside it. The map follows the UI theme automatically. Coordinates use longitude, latitude. Inherits MapLibre MapOptions except container and style: https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/MapOptions/. Styling props and theme are not exposed. The bundled worker stays local; external map resources remain limited to the approved CARTO origins.",
+            "properties": [
+                { "name": "children", "type": "ReactNode" },
+                { "name": "blank", "type": "boolean", "default": false },
+                {
+                    "name": "attributionControl",
+                    "type": "{ customAttribution?: string | string[], compact?: boolean }",
+                    "description": "Add credits for your own data. Compact credits start closed. Set compact to false to keep them visible."
+                },
+                { "name": "center", "type": "[number, number]" },
+                { "name": "zoom", "type": "number" },
+                { "name": "projection", "type": "{ type: \"mercator\" | \"globe\" }" },
+                {
+                    "name": "viewport",
+                    "type": "Partial<MapViewport>",
+                    "description": "Controlled center [longitude, latitude], zoom, bearing, and pitch. Pair with onViewportChange for controlled camera updates."
+                },
+                {
+                    "name": "onViewportChange",
+                    "type": "(viewport: MapViewport) => void",
+                    "description": "Continuously observes pan, zoom, rotation, and pitch; also usable without viewport."
+                },
+                {
+                    "name": "ref",
+                    "type": "Ref<MapLibreGL.Map>",
+                    "description": "Access to the native MapLibre instance."
+                },
+                { "name": "loading", "type": "boolean", "default": false }
+            ]
+        },
+        {
+            "name": "MapGeoJSON",
+            "category": "Maps",
+            "source": "mapcn",
+            "reference": "https://www.mapcn.dev/docs/geojson",
+            "introduction": "Native mapcn GeoJSON fill and outline layer composed inside Map.",
+            "guidance": "Render MapGeoJSON inside Map. Use Map blank for a boundary-only map. Pass parsed GeoJSON from your Solution to avoid remote source dependencies. Paint options use MapLibre expressions, and interaction callbacks retain the native mapcn event payload.",
+            "properties": [
+                { "name": "data", "type": "GeoJSON FeatureCollection | Feature | Geometry | string", "required": true },
+                { "name": "id", "type": "string" },
+                { "name": "promoteId", "type": "string" },
+                { "name": "fillPaint", "type": "MapLibre fill paint | false" },
+                { "name": "linePaint", "type": "MapLibre line paint | false" },
+                { "name": "fillHoverPaint", "type": "MapLibre fill paint" },
+                { "name": "interactive", "type": "boolean", "default": false },
+                { "name": "onClick", "type": "(event: MapGeoJSONEvent) => void" },
+                { "name": "onHover", "type": "(event: MapGeoJSONEvent | null) => void" },
+                { "name": "beforeId", "type": "string" }
+            ]
+        },
+        {
+            "name": "MapControls",
+            "category": "Maps",
+            "source": "mapcn",
+            "reference": "https://www.mapcn.dev/docs/controls",
+            "introduction": "Mapcn zoom, compass, browser location, and fullscreen controls.",
+            "guidance": "Compose MapControls inside Map. Locate requests browser permission only when clicked and requires a secure context. Location and fullscreen remain subject to browser and iframe permission policies.",
+            "properties": [
+                {
+                    "name": "position",
+                    "type": "\"top-left\" | \"top-right\" | \"bottom-left\" | \"bottom-right\"",
+                    "default": "bottom-right"
+                },
+                { "name": "showZoom", "type": "boolean", "default": true },
+                { "name": "showCompass", "type": "boolean", "default": false },
+                { "name": "showLocate", "type": "boolean", "default": false },
+                { "name": "showFullscreen", "type": "boolean", "default": false },
+                { "name": "onLocate", "type": "(coordinates: { longitude: number; latitude: number }) => void" }
+            ]
+        },
+        {
+            "name": "StreetMap",
+            "category": "Maps",
+            "source": "custom",
+            "justification": "Owns parent-controlled sizing, provider restrictions, accessible naming, and local failure recovery around mapcn.",
+            "reference": "https://www.mapcn.dev/docs/basic-map",
+            "introduction": "One themed street map combining optional locations, routes, clusters, and connections.",
+            "guidance": "Pass locations, routes, clusters, and connections together to render them on a single map. onSelectLocation handles location markers and individual unclustered points. Place in a Box with an explicit height. Coordinates use longitude, latitude. CARTO styles, tiles, sprites, and glyphs use fixed allowlisted endpoints without credentials. The worker is bundled locally. View code cannot provide arbitrary style URLs. Mouse-wheel zoom is enabled on interactive maps.",
+            "properties": [
+                { "name": "locations", "type": "readonly MapMarker[]" },
+                { "name": "routes", "type": "readonly MapRoute[]" },
+                { "name": "clusters", "type": "readonly MapMarker[]" },
+                { "name": "connections", "type": "readonly MapArc[]" },
+                { "name": "onSelectLocation", "type": "(location: MapMarker) => void" },
+                { "name": "center", "type": "[number, number]", "default": [0, 20] },
+                { "name": "zoom", "type": "number", "default": 2 },
+                { "name": "controls", "type": "boolean | MapControlsOptions", "default": true },
+                { "name": "interactive", "type": "boolean", "default": true },
+                { "name": "blank", "type": "boolean", "default": false },
+                { "name": "projection", "type": "\"mercator\" | \"globe\"", "default": "mercator" },
+                { "name": "viewport", "type": "Partial<MapViewport>" },
+                { "name": "onViewportChange", "type": "(viewport: MapViewport) => void" },
+                { "name": "aria-label", "type": "string", "default": "Map" }
+            ]
+        },
+        {
+            "name": "MarkerMap",
+            "category": "Maps",
+            "source": "custom",
+            "justification": "Builds accessible markers and text popups from caller-owned data while keeping mapcn composition inside the component.",
+            "reference": "https://www.mapcn.dev/docs/markers",
+            "introduction": "Named locations with accessible marker buttons and text popups.",
+            "guidance": "Pass data as MapMarker objects. IDs must be unique. Marker coordinates use longitude, latitude. Size with Box. Supports the same map options as StreetMap.",
+            "properties": [
+                {
+                    "name": "data",
+                    "type": "readonly MapMarker[]",
+                    "required": true,
+                    "description": "Locations with id, coordinates, label, and optional description."
+                },
+                { "name": "onSelect", "type": "(marker: MapMarker) => void" },
+                { "name": "center", "type": "[number, number]", "default": [0, 20] },
+                { "name": "zoom", "type": "number", "default": 2 },
+                { "name": "controls", "type": "boolean | MapControlsOptions", "default": true },
+                { "name": "interactive", "type": "boolean", "default": true },
+                { "name": "blank", "type": "boolean", "default": false },
+                { "name": "projection", "type": "\"mercator\" | \"globe\"", "default": "mercator" },
+                { "name": "viewport", "type": "Partial<MapViewport>" },
+                { "name": "onViewportChange", "type": "(viewport: MapViewport) => void" },
+                { "name": "aria-label", "type": "string", "default": "Map" }
+            ]
+        },
+        {
+            "name": "RouteMap",
+            "category": "Maps",
+            "source": "custom",
+            "justification": "Validates and renders route collections through mapcn without requiring View-owned layer composition or external routing.",
+            "reference": "https://www.mapcn.dev/docs/routes",
+            "introduction": "Route lines drawn from supplied longitude and latitude coordinates.",
+            "guidance": "Pass data as MapRoute objects with unique IDs and at least two coordinate pairs. Route geometry comes from your Solution; no routing service is called. Size with Box. Supports the same map options as StreetMap.",
+            "properties": [
+                { "name": "data", "type": "readonly MapRoute[]", "required": true },
+                { "name": "onSelect", "type": "(route: MapRoute) => void" },
+                { "name": "center", "type": "[number, number]", "default": [0, 20] },
+                { "name": "zoom", "type": "number", "default": 2 },
+                { "name": "controls", "type": "boolean | MapControlsOptions", "default": true },
+                { "name": "interactive", "type": "boolean", "default": true },
+                { "name": "blank", "type": "boolean", "default": false },
+                { "name": "projection", "type": "\"mercator\" | \"globe\"", "default": "mercator" },
+                { "name": "viewport", "type": "Partial<MapViewport>" },
+                { "name": "onViewportChange", "type": "(viewport: MapViewport) => void" },
+                { "name": "aria-label", "type": "string", "default": "Map" }
+            ]
+        },
+        {
+            "name": "ClusterMap",
+            "category": "Maps",
+            "source": "custom",
+            "justification": "Converts named locations to clustered GeoJSON and maps selected features back to caller-owned records.",
+            "reference": "https://www.mapcn.dev/docs/clusters",
+            "introduction": "Nearby locations grouped into expandable clusters.",
+            "guidance": "Pass the same MapMarker data used by MarkerMap. Clicking a cluster zooms in; onSelect receives individual locations. Size with Box. Supports the same map options as StreetMap.",
+            "properties": [
+                { "name": "data", "type": "readonly MapMarker[]", "required": true },
+                { "name": "onSelect", "type": "(marker: MapMarker) => void" },
+                { "name": "radius", "type": "number", "default": 50 },
+                { "name": "center", "type": "[number, number]", "default": [0, 20] },
+                { "name": "zoom", "type": "number", "default": 2 },
+                { "name": "controls", "type": "boolean | MapControlsOptions", "default": true },
+                { "name": "interactive", "type": "boolean", "default": true },
+                { "name": "blank", "type": "boolean", "default": false },
+                { "name": "projection", "type": "\"mercator\" | \"globe\"", "default": "mercator" },
+                { "name": "viewport", "type": "Partial<MapViewport>" },
+                { "name": "onViewportChange", "type": "(viewport: MapViewport) => void" },
+                { "name": "aria-label", "type": "string", "default": "Map" }
+            ]
+        },
+        {
+            "name": "ArcMap",
+            "category": "Maps",
+            "source": "custom",
+            "justification": "Validates geographic connection data and owns mapcn arc composition and selection.",
+            "reference": "https://www.mapcn.dev/docs/arcs",
+            "introduction": "Curved connections between geographic origins and destinations.",
+            "guidance": "Pass MapArc data with unique IDs, from, and to coordinates. Size with Box. Supports the same map options as StreetMap.",
+            "properties": [
+                { "name": "data", "type": "readonly MapArc[]", "required": true },
+                { "name": "onSelect", "type": "(arc: MapArc) => void" },
+                { "name": "curvature", "type": "number", "default": 0.2 },
+                { "name": "center", "type": "[number, number]", "default": [0, 20] },
+                { "name": "zoom", "type": "number", "default": 2 },
+                { "name": "controls", "type": "boolean | MapControlsOptions", "default": true },
+                { "name": "interactive", "type": "boolean", "default": true },
+                { "name": "blank", "type": "boolean", "default": false },
+                { "name": "projection", "type": "\"mercator\" | \"globe\"", "default": "mercator" },
+                { "name": "viewport", "type": "Partial<MapViewport>" },
+                { "name": "onViewportChange", "type": "(viewport: MapViewport) => void" },
+                { "name": "aria-label", "type": "string", "default": "Map" }
+            ]
+        },
+        {
+            "name": "ChartLegend",
+            "category": "Charts",
+            "introduction": "Renders a standalone chart legend in a card footer or another layout region.",
+            "guidance": "Set legend={false} on the chart. For area, bar, line, and radar charts, pass the same series in the same order. For pie and radial charts, pass the same data and nameKey in the same order. Colors follow the chart theme; no chart context is needed. Empty legends render nothing.",
+            "properties": [
+                {
+                    "name": "series",
+                    "type": "readonly { key: string; label?: string }[]",
+                    "description": "Series keys and optional labels. Use instead of data and nameKey."
+                },
+                {
+                    "name": "data",
+                    "type": "readonly Row[]",
+                    "description": "Segment rows, in chart order. Requires nameKey; cannot be combined with series."
+                },
+                {
+                    "name": "nameKey",
+                    "type": "keyof Row",
+                    "description": "Text or finite numeric segment label field."
+                },
+                {
+                    "name": "valueKey",
+                    "type": "numeric keyof Row",
+                    "description": "Optional numeric value shown alongside each segment label."
+                },
+                {
+                    "name": "formatValue",
+                    "type": "(value: number) => ReactNode",
+                    "description": "Formats values when valueKey is supplied."
+                },
+                { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "horizontal" }
+            ],
+            "source": "custom",
+            "justification": "Owns a context-independent legend with the same ordered theme colors as LongLink charts.",
+            "reference": "https://ui.shadcn.com/docs/components/chart"
+        },
+        {
+            "name": "AreaChart",
+            "category": "Charts",
+            "introduction": "Plots numeric area series with theme-owned colors and optional chart controls.",
+            "guidance": "Place inside a Box with an explicit height. Supply xKey and series keys from your row data. Null values leave gaps; zero values are preserved. Loading and retry belong to the caller.",
+            "properties": [
+                {
+                    "name": "padding",
+                    "type": "number",
+                    "description": "Plot padding in pixels. Defaults to 0, or 12 when axes are enabled."
+                },
+                { "name": "curve", "type": "\"linear\" | \"monotone\" | \"step\"", "default": "monotone" },
+                { "name": "fill", "type": "\"solid\" | \"gradient\"", "default": "solid" },
+                {
+                    "name": "xTickFormatter",
+                    "type": "(value: string | number) => string",
+                    "description": "Formats category axis labels."
+                },
+                {
+                    "name": "yTickFormatter",
+                    "type": "(value: number) => string",
+                    "description": "Formats value axis labels."
+                },
+                { "name": "data", "type": "readonly Row[]", "description": "Rows in your own shape." },
+                { "name": "xKey", "type": "keyof Row", "description": "Text or numeric category field." },
+                {
+                    "name": "axes",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Shows category and value axes with grid lines."
+                },
+                {
+                    "name": "series",
+                    "type": "readonly ChartSeries<Row>[]",
+                    "description": "Numeric field keys and optional labels. Colors are assigned internally."
+                },
+                { "name": "legend", "type": "boolean", "default": false },
+                { "name": "tooltip", "type": "boolean", "default": false },
+                { "name": "aria-label", "type": "string", "description": "Accessible chart name." }
+            ],
+            "source": "custom",
+            "justification": "Owns chart presentation, data admission, and empty states while Recharts renders the geometry.",
+            "reference": "https://ui.shadcn.com/docs/components/chart"
+        },
+        {
+            "name": "BarChart",
+            "category": "Charts",
+            "introduction": "Compares grouped numeric series with fixed chart presentation.",
+            "guidance": "Place inside a Box with an explicit height. Supply xKey and series keys from your row data. Loading and retry belong to the caller.",
+            "properties": [
+                {
+                    "name": "xTickFormatter",
+                    "type": "(value: string | number) => string",
+                    "description": "Formats category axis labels."
+                },
+                {
+                    "name": "yTickFormatter",
+                    "type": "(value: number) => string",
+                    "description": "Formats value axis labels."
+                },
+                {
+                    "name": "padding",
+                    "type": "number",
+                    "description": "Plot padding in pixels. Defaults to 0, or 12 when axes are enabled."
+                },
+                { "name": "data", "type": "readonly Row[]", "description": "Rows in your own shape." },
+                { "name": "xKey", "type": "keyof Row", "description": "Text or numeric category field." },
+                {
+                    "name": "axes",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Shows category and value axes with grid lines."
+                },
+                {
+                    "name": "series",
+                    "type": "readonly ChartSeries<Row>[]",
+                    "description": "Numeric field keys and optional labels. Colors are assigned internally."
+                },
+                { "name": "legend", "type": "boolean", "default": false },
+                { "name": "tooltip", "type": "boolean", "default": false },
+                { "name": "aria-label", "type": "string", "description": "Accessible chart name." }
+            ],
+            "source": "custom",
+            "justification": "Owns chart presentation, data admission, and empty states while Recharts renders the geometry.",
+            "reference": "https://ui.shadcn.com/docs/components/chart"
+        },
+        {
+            "name": "LineChart",
+            "category": "Charts",
+            "introduction": "Plots numeric line series without joining missing data points.",
+            "guidance": "Place inside a Box with an explicit height. Supply xKey and series keys from your row data. Null values leave gaps; zero values are preserved. Loading and retry belong to the caller.",
+            "properties": [
+                {
+                    "name": "xTickFormatter",
+                    "type": "(value: string | number) => string",
+                    "description": "Formats category axis labels."
+                },
+                {
+                    "name": "yTickFormatter",
+                    "type": "(value: number) => string",
+                    "description": "Formats value axis labels."
+                },
+                {
+                    "name": "padding",
+                    "type": "number",
+                    "description": "Plot padding in pixels. Defaults to 0, or 12 when axes are enabled."
+                },
+                { "name": "curve", "type": "\"linear\" | \"monotone\" | \"step\"", "default": "monotone" },
+                { "name": "data", "type": "readonly Row[]", "description": "Rows in your own shape." },
+                { "name": "xKey", "type": "keyof Row", "description": "Text or numeric category field." },
+                {
+                    "name": "axes",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Shows category and value axes with grid lines."
+                },
+                {
+                    "name": "series",
+                    "type": "readonly ChartSeries<Row>[]",
+                    "description": "Numeric field keys and optional labels. Colors are assigned internally."
+                },
+                { "name": "legend", "type": "boolean", "default": false },
+                { "name": "tooltip", "type": "boolean", "default": false },
+                { "name": "aria-label", "type": "string", "description": "Accessible chart name." }
+            ],
+            "source": "custom",
+            "justification": "Owns chart presentation, data admission, and empty states while Recharts renders the geometry.",
+            "reference": "https://ui.shadcn.com/docs/components/chart"
+        },
+        {
+            "name": "PieChart",
+            "category": "Charts",
+            "introduction": "Shows nonnegative contributions as themed doughnut segments.",
+            "guidance": "Place inside a Box with an explicit height. Supply label and numeric value keys. Empty data or a zero total displays No data; invalid segment values are rejected.",
+            "keywords": ["doughnut", "donut", "pie"],
+            "properties": [
+                {
+                    "name": "center",
+                    "type": "ReactNode",
+                    "description": "Optional content centered inside the doughnut. Hidden when data is empty or invalid."
+                },
+                { "name": "data", "type": "readonly Row[]" },
+                { "name": "nameKey", "type": "keyof Row", "description": "Segment label field." },
+                {
+                    "name": "valueKey",
+                    "type": "numeric keyof Row",
+                    "description": "Finite, nonnegative segment value field."
+                },
+                { "name": "legend", "type": "boolean", "default": false },
+                { "name": "tooltip", "type": "boolean", "default": false },
+                { "name": "aria-label", "type": "string", "description": "Accessible chart name." }
+            ],
+            "source": "custom",
+            "justification": "Owns segment colors, labels, validation, and empty states while Recharts renders the geometry.",
+            "reference": "https://ui.shadcn.com/docs/components/chart"
+        },
+        {
+            "name": "RadarChart",
+            "category": "Charts",
+            "introduction": "Compares numeric series across named categories on polar axes.",
+            "guidance": "Place inside a Box with an explicit height. Supply categoryKey and numeric series keys. Presentation is owned by the component.",
+            "properties": [
+                {
+                    "name": "axes",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Shows polar axes and grid lines."
+                },
+                { "name": "data", "type": "readonly Row[]" },
+                { "name": "categoryKey", "type": "keyof Row", "description": "Category label field." },
+                {
+                    "name": "series",
+                    "type": "readonly ChartSeries<Row>[]",
+                    "description": "Numeric field keys and optional labels."
+                },
+                { "name": "legend", "type": "boolean", "default": false },
+                { "name": "tooltip", "type": "boolean", "default": false },
+                { "name": "aria-label", "type": "string", "description": "Accessible chart name." }
+            ],
+            "source": "custom",
+            "justification": "Owns chart presentation, data admission, and empty states while Recharts renders the geometry.",
+            "reference": "https://ui.shadcn.com/docs/components/chart"
+        },
+        {
+            "name": "RadialBarChart",
+            "category": "Charts",
+            "introduction": "Shows radial values against an explicit zero-to-maximum scale.",
+            "guidance": "Place inside a Box with an explicit height. Set max to the actual scale limit, such as 100 for percentages. Values must be between zero and max; zeros remain valid data.",
+            "properties": [
+                { "name": "data", "type": "readonly Row[]" },
+                { "name": "nameKey", "type": "keyof Row", "description": "Radial bar label field." },
+                { "name": "valueKey", "type": "numeric keyof Row", "description": "Finite, nonnegative value field." },
+                { "name": "max", "type": "number", "description": "Required finite, positive upper scale limit." },
+                { "name": "legend", "type": "boolean", "default": false },
+                { "name": "tooltip", "type": "boolean", "default": false },
+                { "name": "aria-label", "type": "string", "description": "Accessible chart name." }
+            ],
+            "source": "custom",
+            "justification": "Owns the radial scale, colors, data admission, and empty states while Recharts renders the geometry.",
+            "reference": "https://ui.shadcn.com/docs/components/chart"
+        },
+        {
+            "name": "Sankey",
+            "category": "Charts",
+            "introduction": "Shows directed flows between named nodes with fixed node and link presentation.",
+            "guidance": "Place inside a Box with an explicit height. Links reference nodes by zero-based indexes and must form an acyclic graph. Invalid endpoints, cycles, and nonfinite values are rejected before layout.",
+            "keywords": ["flow", "sankey"],
+            "properties": [
+                {
+                    "name": "nodes",
+                    "type": "readonly { name: string }[]",
+                    "description": "Named flow nodes in index order."
+                },
+                {
+                    "name": "links",
+                    "type": "readonly { source: number; target: number; value: number }[]",
+                    "description": "Indexed links with finite, nonnegative values."
+                },
+                { "name": "tooltip", "type": "boolean", "default": false },
+                { "name": "aria-label", "type": "string", "description": "Accessible chart name." }
+            ],
+            "source": "custom",
+            "justification": "Validates flow topology and owns chart presentation while Recharts computes the acyclic layout.",
+            "reference": "https://ui.shadcn.com/docs/components/chart"
+        },
+        {
+            "name": "Avatar",
+            "category": "Display",
+            "introduction": "Uses local Waves fallbacks for rounded avatars and Glyphs for circles and squares.",
+            "guidance": "Compose AvatarGroup with Avatar children to display overlapping avatars.",
+            "properties": [
+                {
+                    "name": "shape",
+                    "type": "\"circle\" | \"square\" | \"rounded\"",
+                    "description": "Avatar shape: circle, rounded, or square.",
+                    "default": "circle"
+                },
+                { "name": "name", "type": "string", "description": "Display name for accessible text." },
+                { "name": "src", "type": "string | null", "description": "Primary image source URL." },
+                { "name": "size", "type": "\"sm\" | \"md\" | \"lg\"", "description": "Avatar size.", "default": "md" },
+                {
+                    "name": "AvatarGroup.children",
+                    "type": "ReactNode",
+                    "description": "Avatars displayed as an overlapping group."
+                }
+            ],
+            "source": "custom",
+            "justification": "Generates deterministic DiceBear artwork and image fallbacks; native Avatar only composes an image and fallback."
+        },
+        {
+            "name": "Badge",
+            "category": "Display",
+            "introduction": "Displays a count or enumerated state.",
+            "keywords": ["status", "count", "state"],
+            "guidance": "Use for counts or enumerated states, not decoration.",
+            "properties": [
+                { "name": "children", "type": "ReactNode", "description": "Badge content, including optional icons." },
+                {
+                    "name": "size",
+                    "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+                    "description": "Badge size.",
+                    "default": "md"
+                },
+                {
+                    "name": "radius",
+                    "type": "\"sm\" | \"full\"",
+                    "description": "Style radius or pill shape.",
+                    "default": "sm"
+                },
+                {
+                    "name": "variant",
+                    "type": "\"primary\" | \"secondary\" | \"destructive\" | \"outline\"",
+                    "description": "Badge color variant.",
+                    "default": "primary"
+                }
+            ],
+            "source": "custom",
+            "justification": "Provides fixed badge styling with primary, secondary, destructive, and outline variants.",
+            "reference": "https://reui.io/docs/components/base/badge"
+        },
+        {
+            "name": "FileType",
+            "category": "Display",
+            "introduction": "Displays a file extension or family with fixed file type artwork.",
+            "keywords": ["file", "extension", "document", "folder"],
+            "properties": [
+                {
+                    "name": "type",
+                    "type": "string",
+                    "description": "Extension such as pdf or .docx, family such as image or folder, or empty. Unknown extensions render as neutral files."
+                },
+                {
+                    "name": "variant",
+                    "type": "\"outline\" | \"solid\" | \"light\" | \"mono\"",
+                    "description": "Icon appearance.",
+                    "default": "outline"
+                },
+                {
+                    "name": "size",
+                    "type": "\"mini\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+                    "description": "Icon size.",
+                    "default": "md"
+                },
+                {
+                    "name": "label",
+                    "type": "ReactNode",
+                    "description": "Replaces the extension label. Use null or an empty string to hide it."
+                },
+                { "name": "glyph", "type": "boolean", "description": "Shows the family glyph instead of the label." },
+                {
+                    "name": "icon",
+                    "type": "ReactNode",
+                    "description": "Custom icon replacing the label and family glyph."
+                }
+            ],
+            "source": "custom",
+            "justification": "Provides fixed file type styling with named size presets and no styling overrides.",
+            "reference": "https://reui.io/components/file-type"
+        },
+        {
+            "name": "Box",
+            "category": "Layouts",
+            "introduction": "Controls container dimensions, semantic backgrounds, and optional content centering.",
+            "guidance": "Use Box around Stack or Grid to control sizing. Set align=\"center\" and justify=\"center\" to center children on both axes. Numeric dimensions are pixels; strings are CSS sizes. Padding uses theme spacing units, like Stack. Inline and block padding override padding, including zero. Omitted backgrounds remain transparent. Native div attributes and events are supported without refs or styling overrides.",
+            "keywords": ["container", "width", "height", "background", "sizing"],
+            "properties": [
+                { "name": "children", "type": "ReactNode" },
+                { "name": "width", "type": "string | number", "description": "Container width." },
+                { "name": "height", "type": "string | number", "description": "Container height." },
+                { "name": "minWidth", "type": "string | number", "description": "Minimum container width." },
+                { "name": "maxWidth", "type": "string | number", "description": "Maximum container width." },
+                { "name": "minHeight", "type": "string | number", "description": "Minimum container height." },
+                { "name": "maxHeight", "type": "string | number", "description": "Maximum container height." },
+                { "name": "padding", "type": "number", "description": "Padding in theme spacing units." },
+                { "name": "paddingInline", "type": "number", "description": "Overrides horizontal padding." },
+                { "name": "paddingBlock", "type": "number", "description": "Overrides vertical padding." },
+                {
+                    "name": "align",
+                    "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+                    "description": "Vertical content alignment; enables a horizontal flex container."
+                },
+                {
+                    "name": "justify",
+                    "type": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
+                    "description": "Horizontal content distribution; enables a horizontal flex container."
+                },
+                {
+                    "name": "overflow",
+                    "type": "\"visible\" | \"hidden\" | \"clip\" | \"auto\" | \"scroll\"",
+                    "description": "Overflow behavior within the configured dimensions."
+                },
+                {
+                    "name": "background",
+                    "type": "\"none\" | \"muted\" | \"primary\" | \"secondary\" | \"outline\"",
+                    "description": "Surface style with matching foreground text. None is transparent and inherits text color; outline adds a theme border.",
+                    "default": "none"
+                }
+            ],
+            "source": "custom",
+            "justification": "Owns container sizing and semantic backgrounds separately from Stack and Grid layout."
+        },
+        {
+            "name": "Button",
+            "category": "Action",
+            "introduction": "Button with Base UI behavior and component-owned styling.",
+            "keywords": ["action", "approve", "reject", "save", "submit"],
+            "guidance": "Return a Promise from onClick to show a spinner, keep keyboard focus, and prevent repeat clicks until it settles. Handle error feedback in the View. Use Link with href for navigation.",
+            "properties": [
+                {
+                    "name": "nativeButton",
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Set false when render produces a non-button element. Native DOM attributes, events, and refs are inherited; className and style are not exposed."
+                },
+                {
+                    "name": "children",
+                    "type": "ReactNode",
+                    "description": "Button content, including text and optional Icon children."
+                },
+                {
+                    "name": "variant",
+                    "type": "\"primary\" | \"outline\" | \"secondary\" | \"ghost\" | \"destructive\" | \"link\"",
+                    "description": "Visual style variant.",
+                    "default": "primary"
+                },
+                {
+                    "name": "size",
+                    "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null",
+                    "description": "Use null to remove the default height and padding for inline actions.",
+                    "default": "default"
+                },
+                {
+                    "name": "type",
+                    "type": "\"button\" | \"submit\" | \"reset\"",
+                    "description": "HTML button type attribute.",
+                    "default": "button"
+                },
+                { "name": "name", "type": "string", "description": "HTML name attribute for form submission." },
+                {
+                    "name": "value",
+                    "type": "string | number | readonly string[]",
+                    "description": "HTML value attribute for form submission."
+                },
+                { "name": "form", "type": "string", "description": "Associates the button with a form element by ID." },
+                { "name": "disabled", "type": "boolean", "description": "Disables the button." },
+                {
+                    "name": "focusableWhenDisabled",
+                    "type": "boolean",
+                    "description": "Allows disabled buttons to remain focusable when explicitly enabled.",
+                    "default": false
+                },
+                {
+                    "name": "onClick",
+                    "type": "(event: React.MouseEvent<HTMLButtonElement>) => void | Promise<unknown>",
+                    "description": "Return the action's Promise to enable automatic loading."
+                }
+            ],
+            "source": "custom",
+            "justification": "Exposes the shared shadcn Button without className overrides while preserving Base UI behavior.",
+            "reference": "https://ui.shadcn.com/docs/components/button"
+        },
+        {
+            "name": "Card",
+            "category": "Layouts",
+            "introduction": "A standalone card with optional header and footer content and accessible surface interactions.",
+            "guidance": "Cards are static by default. Choose one surface interaction: href for navigation, onClick for an action, or selected with onSelectedChange for controlled selection. For example, <Card title=\"Weekly report\" selected={included} onSelectedChange={setIncluded} />. Supply label when the title is not plain text. Header actions and nested controls remain independent. Use Box for sizing.",
+            "properties": [
+                { "name": "title", "type": "ReactNode" },
+                { "name": "description", "type": "ReactNode" },
+                { "name": "action", "type": "ReactNode", "description": "An independent control in the card header." },
+                { "name": "children", "type": "ReactNode" },
+                { "name": "footer", "type": "ReactNode" },
+                { "name": "size", "type": "\"default\" | \"sm\"", "default": "default" },
+                {
+                    "name": "padding",
+                    "type": "\"default\" | \"none\"",
+                    "default": "default",
+                    "description": "Narrow cards reduce horizontal padding. Set none to remove outer vertical and body padding. Header and footer retain their section spacing."
+                },
+                {
+                    "name": "aria-* / data-*",
+                    "type": "Native div props",
+                    "description": "Native DOM attributes, events, and refs are supported without className or style overrides."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "description": "Accessible name of the primary control. Defaults to the text title, otherwise Card."
+                },
+                {
+                    "name": "inert",
+                    "type": "boolean",
+                    "description": "Makes the card and its descendants non-interactive."
+                },
+                {
+                    "name": "onClick",
+                    "type": "(event: ViewMouseEvent) => void",
+                    "description": "Runs when the card surface is activated."
+                },
+                {
+                    "name": "href",
+                    "type": "string",
+                    "description": "Makes the card a link to a Solution path or HTTP(S) URL."
+                },
+                {
+                    "name": "target",
+                    "type": "string",
+                    "description": "Requires href. External URLs open in a new tab in Views.",
+                    "default": "_self"
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "description": "Disables the primary interaction without disabling nested controls.",
+                    "default": false
+                },
+                {
+                    "name": "selected",
+                    "type": "boolean",
+                    "description": "Current selection state. Requires onSelectedChange."
+                },
+                {
+                    "name": "onSelectedChange",
+                    "type": "(selected: boolean) => void",
+                    "description": "Receives the next selection state. Requires selected."
+                }
+            ],
+            "source": "custom",
+            "justification": "Owns card section spacing and accessible action, navigation, and selection behavior with fixed styling.",
+            "reference": "https://ui.shadcn.com/docs/components/card"
+        },
+        {
+            "name": "Currency",
+            "category": "Display",
+            "introduction": "Formats a monetary amount with the viewer's locale using Intl.NumberFormat; neither library supplies this domain formatter.",
+            "guidance": "Accepts native span attributes and event handlers, without children or refs. Component styling is fixed in Views.",
+            "properties": [
+                { "name": "value", "type": "number", "description": "Amount to format in currency units." },
+                { "name": "currency", "type": "string", "description": "ISO 4217 currency code, such as USD or CHF." },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "description": "Locale for formatting; omitted values use the viewer's locale."
+                }
+            ],
+            "source": "custom",
+            "justification": "Formats a monetary amount with the viewer's locale using Intl.NumberFormat; neither library supplies this domain formatter."
+        },
+        {
+            "name": "Dialog",
+            "category": "Layouts",
+            "source": "custom",
+            "reference": "https://ui.shadcn.com/docs/components/base/dialog",
+            "justification": "Owns modal composition, responsive sizing, body scrolling, and dismissal while Base UI retains focus management and isolated View host coordination.",
+            "guidance": "Use <Dialog title=\"Details\" trigger={<Button>View</Button>}>...</Dialog> for a self-contained dialog. Use open and onOpenChange to control visibility from the View. Choose size=\"full\" for document previews. The body scrolls while the header and footer stay in place. Set dismissible={false} during noninterruptible work and close through controlled state. Use useConfirm for destructive confirmations.",
+            "introduction": "A responsive dialog with a required title, scrollable body, and optional footer.",
+            "properties": [
+                {
+                    "name": "role",
+                    "type": "\"dialog\" | \"alertdialog\"",
+                    "default": "dialog",
+                    "description": "Use alertdialog for decisions that require a response. Provide a Cancel action in the footer. Outside clicks leave the alert open."
+                },
+                { "name": "open", "type": "boolean", "description": "Controlled visibility." },
+                {
+                    "name": "defaultOpen",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Initial uncontrolled visibility."
+                },
+                {
+                    "name": "onOpenChange",
+                    "type": "(open, eventDetails) => void",
+                    "description": "Native visibility callback; eventDetails.cancel() cancels the change."
+                },
+                {
+                    "name": "size",
+                    "type": "\"sm\" | \"md\" | \"lg\" | \"full\"",
+                    "default": "md",
+                    "description": "Small and medium fit their content. Large gives forms and tables a fixed workspace. Full fills the viewport with an outer inset."
+                },
+                {
+                    "name": "title",
+                    "type": "string",
+                    "required": true,
+                    "description": "Accessible name, visible in the default header."
+                },
+                {
+                    "name": "layout",
+                    "type": "\"default\" | \"custom\"",
+                    "default": "default",
+                    "description": "Use custom for edge-to-edge content with its own heading. The title and description remain available to assistive technology."
+                },
+                { "name": "description", "type": "string", "description": "Optional accessible supporting text." },
+                {
+                    "name": "trigger",
+                    "type": "ReactElement",
+                    "description": "Optional opening button; its props and event handlers are preserved."
+                },
+                { "name": "children", "type": "ReactNode", "description": "Scrollable body content." },
+                { "name": "footer", "type": "ReactNode", "description": "Optional fixed footer actions." },
+                {
+                    "name": "dismissible",
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enables the close button, Escape, and outside dismissal. Controlled open can still close the dialog."
+                }
+            ]
+        },
+        {
+            "name": "Separator",
+            "category": "Display",
+            "introduction": "Native shadcn separator with Base UI props and default styling.",
+            "properties": [
+                {
+                    "name": "orientation",
+                    "type": "\"horizontal\" | \"vertical\"",
+                    "description": "Orientation of the line.",
+                    "default": "horizontal"
+                },
+                {
+                    "name": "aria-* / data-*",
+                    "type": "native element props",
+                    "description": "Native accessibility and data attributes."
+                }
+            ],
+            "source": "shadcn",
+            "reference": "https://ui.shadcn.com/docs/components/base/separator"
+        },
+        {
+            "name": "Dropdown",
+            "category": "Action",
+            "introduction": "Open a menu of actions and settings from a button.",
+            "guidance": "Start with <Dropdown trigger=\"Actions\" items={[{ label: 'Edit', icon: 'pencil', onClick: edit }, { type: 'separator' }, { label: 'Delete', variant: 'destructive', onClick: remove }]} />. Use a Button element for a custom trigger. Actions close the menu; checkboxes keep it open. LongLink handles positioning, focus, and keyboard navigation.",
+            "properties": [
+                {
+                    "name": "trigger",
+                    "type": "string | ReactElement",
+                    "required": true,
+                    "description": "Button text or a custom button that forwards its ref and event props."
+                },
+                {
+                    "name": "items",
+                    "type": "readonly DropdownItem[]",
+                    "required": true,
+                    "description": "Use a stable id when labels repeat or change. Keep label as plain text for keyboard search when providing custom content."
+                },
+                { "name": "aria-label", "type": "string", "description": "Accessible name for the popup." },
+                { "name": "side", "type": "\"top\" | \"bottom\" | \"left\" | \"right\"", "default": "bottom" },
+                {
+                    "name": "align",
+                    "type": "\"start\" | \"center\" | \"end\"",
+                    "default": "start",
+                    "description": "Horizontal alignment relative to the trigger."
+                },
+                { "name": "open", "type": "boolean", "description": "Controlled visibility." },
+                {
+                    "name": "defaultOpen",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Initial visibility in uncontrolled mode."
+                },
+                {
+                    "name": "onOpenChange",
+                    "type": "(open: boolean) => void",
+                    "description": "Receives the next menu visibility."
+                },
+                {
+                    "name": "DropdownItem.action",
+                    "type": "{ label, onClick, content?, icon?, disabled?, variant?, shortcut?, closeOnClick? }",
+                    "description": "Omit type for actions. Set closeOnClick to false to keep the menu open."
+                },
+                {
+                    "name": "DropdownItem.link",
+                    "type": "{ type: 'link', label, href, content?, icon?, disabled?, isExternalLink? }",
+                    "description": "Navigate within the Solution or open an external URL."
+                },
+                {
+                    "name": "DropdownItem.content",
+                    "type": "{ type: 'content', content }",
+                    "description": "Display noninteractive content."
+                },
+                {
+                    "name": "DropdownItem.separator",
+                    "type": "{ type: 'separator' }",
+                    "description": "Divide adjacent sections."
+                },
+                {
+                    "name": "DropdownItem.group",
+                    "type": "{ type: 'group', label, items }",
+                    "description": "Group related items under a visible heading."
+                },
+                {
+                    "name": "DropdownItem.submenu",
+                    "type": "{ type: 'submenu', label, items, icon?, disabled? }",
+                    "description": "Open nested items in a separate menu."
+                },
+                {
+                    "name": "DropdownItem.checkbox",
+                    "type": "{ type: 'checkbox', label, checked, onCheckedChange, icon?, disabled? }",
+                    "description": "Toggle a boolean setting with onCheckedChange(checked)."
+                },
+                {
+                    "name": "DropdownItem.radio",
+                    "type": "{ type: 'radio', label, value, onValueChange, options }",
+                    "description": "Select one string value. Each option has label, value, and optional icon and disabled. The group label is its accessible name."
+                }
+            ],
+            "source": "shadcn",
+            "justification": "Uses the shared menu primitives for accessible navigation and positioning.",
+            "reference": "https://ui.shadcn.com/docs/components/dropdown-menu"
+        },
+        {
+            "name": "Empty",
+            "category": "Display",
+            "introduction": "Displays an empty state with an optional icon, description, and actions.",
+            "guidance": "Provide a title, optional icon and description, and action elements as children.",
+            "keywords": ["empty list", "no results", "missing data"],
+            "properties": [
+                { "name": "icon", "type": "IconName", "description": "Optional Lucide kebab-case icon name." },
+                { "name": "title", "type": "ReactNode", "description": "Empty-state title." },
+                { "name": "description", "type": "ReactNode", "description": "Optional empty-state description." },
+                { "name": "children", "type": "ReactNode", "description": "Optional actions below the description." }
+            ],
+            "source": "custom",
+            "justification": "Provides a fixed empty-state layout with named icons and action children.",
+            "reference": "https://ui.shadcn.com/docs/components/empty"
+        },
+        {
+            "name": "FileViewer",
+            "category": "Display",
+            "introduction": "Displays images, PDFs, text, audio, and video inside the View, with PDF.js rendering and native media controls.",
+            "properties": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "description": "Scoped Solution operation path returning the file to preview."
+                },
+                { "name": "title", "type": "string", "description": "Accessible name for the embedded file." },
+                { "name": "fit", "type": "\"width\" | \"page\"", "description": "Fit PDF content to the available width or show the entire page." }
+            ],
+            "source": "custom",
+            "justification": "Loads scoped attachment bytes and renders supported media inline without exposing host credentials or weakening the Solution sandbox."
+        },
+        {
+            "name": "Form",
+            "category": "Form",
+            "introduction": "Connects named fields to useForm and handles submission and reset.",
+            "guidance": "Use <Form form={form}><Field name=\"name\" label=\"Name\"><Input /></Field><Button type=\"submit\">Save</Button></Form>. Initialize fields in useForm.defaultValues. A reset button restores defaults. Without form, use native form events.",
+            "keywords": ["submit", "validation", "schema"],
+            "properties": [
+                { "name": "children", "type": "ReactNode", "description": "Form fields and actions." },
+                {
+                    "name": "form",
+                    "type": "ReturnType<typeof useForm>",
+                    "description": "Enables automatic binding and scoped submission instead of onSubmit."
+                },
+                {
+                    "name": "onSubmit",
+                    "type": "FormEventHandler<HTMLFormElement>",
+                    "description": "Handles native submission when no form controller is supplied."
+                },
+                {
+                    "name": "noValidate",
+                    "type": "boolean",
+                    "description": "Skips browser constraint validation. Defaults to true with a schema and false otherwise."
+                }
+            ],
+            "source": "custom",
+            "justification": "Connects native forms and LongLink controls to the scoped form controller."
+        },
+        {
+            "name": "Field",
+            "category": "Form",
+            "introduction": "Labels a control and binds named values inside <Form form={form}>.",
+            "guidance": "Use <Field name=\"rating\" label=\"Rating\">{({ value, onChange, ...control }) => <Rating {...control} value={value} onChange={onChange} />}</Field>. Initialize rating in defaultValues. Pass the focus ref, id, blur handler and accessibility attributes to the interactive element. Use serialize in useForm for object values.",
+            "properties": [
+                {
+                    "name": "name",
+                    "type": "string",
+                    "description": "Form value path. Required for a custom render function."
+                },
+                {
+                    "name": "children",
+                    "type": "ReactElement | (({ value, onChange, onBlur, ref, name, disabled, required, id, ...aria }) => ReactNode)",
+                    "required": true,
+                    "description": "A Core control or a render function for a custom control."
+                },
+                { "name": "label", "type": "string" },
+                { "name": "description", "type": "string" },
+                { "name": "error", "type": "string", "description": "Overrides feedback from the form." },
+                { "name": "disabled", "type": "boolean" },
+                { "name": "id", "type": "string" },
+                { "name": "required", "type": "boolean" }
+            ],
+            "source": "custom",
+            "justification": "Shares field labels, accessible feedback and form state with custom controls."
+        },
+        {
+            "name": "Grid",
+            "category": "Layouts",
+            "introduction": "Arranges View content into equal-width columns with configurable responsive layouts.",
+            "guidance": "Use a number for automatic columns based on available width. Use an object for explicit viewport counts: base, sm (640px), md (768px), lg (1024px), and xl (1280px). Omitted breakpoints inherit the preceding count. Padding uses theme spacing units, like Stack. Item spans are limited to the current column count.",
+            "keywords": ["columns", "layout", "dashboard"],
+            "properties": [
+                { "name": "children", "type": "ReactNode", "description": "Grid content." },
+                {
+                    "name": "columns",
+                    "type": "number | { base?: number; sm?: number; md?: number; lg?: number; xl?: number }",
+                    "description": "Maximum number of equal-width columns, or explicit counts by viewport breakpoint."
+                },
+                { "name": "gap", "type": "number", "description": "Spacing between all items.", "default": 3 },
+                { "name": "padding", "type": "number", "description": "Padding in theme spacing units." },
+                { "name": "paddingInline", "type": "number", "description": "Overrides horizontal padding." },
+                { "name": "paddingBlock", "type": "number", "description": "Overrides vertical padding." },
+                {
+                    "name": "align",
+                    "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+                    "description": "Vertical alignment of items.",
+                    "default": "stretch"
+                },
+                {
+                    "name": "justify",
+                    "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+                    "description": "Horizontal alignment of items.",
+                    "default": "stretch"
+                },
+                {
+                    "name": "Item.children",
+                    "type": "ReactNode",
+                    "description": "Content rendered inside the grid item."
+                },
+                {
+                    "name": "Item.columns",
+                    "type": "number | \"full\"",
+                    "description": "Number of columns to occupy, or full to span the entire grid."
+                },
+                {
+                    "name": "Item.align",
+                    "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+                    "description": "Overrides vertical alignment for this item."
+                },
+                { "name": "Item.isScrollable", "type": "boolean", "default": false }
+            ],
+            "source": "custom",
+            "justification": "Supports LongLink responsive column contracts and coordinates nested layout collapse."
+        },
+        {
+            "name": "Heading",
+            "category": "Display",
+            "introduction": "Displays a semantic HTML heading with standard Tailwind typography.",
+            "guidance": "Use level for the document outline. Levels 1–3 use smaller text in narrow layouts. Set size for a fixed typography level. Set align for text alignment.",
+            "properties": [
+                { "name": "children", "type": "ReactNode", "description": "Heading content." },
+                {
+                    "name": "level",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "description": "Heading level from h1 to h6.",
+                    "default": 2
+                },
+                {
+                    "name": "size",
+                    "type": "1 | 2 | 3 | 4 | 5 | 6",
+                    "description": "Typography level, defaulting to level without changing heading semantics."
+                },
+                { "name": "align", "type": "\"start\" | \"center\" | \"end\"", "description": "Text alignment." },
+                {
+                    "name": "trim",
+                    "type": "boolean",
+                    "description": "Trims extra space above capital letters and below the text baseline."
+                }
+            ],
+            "source": "custom",
+            "justification": "Maps a numeric heading level to matching semantic HTML and typography; no Heading primitive exists in shadcn/ui or ReUI."
+        },
+        {
+            "name": "Hooks",
+            "category": "Runtime",
+            "introduction": "React hooks for local state, synchronization, and loading Solution data.",
+            "keywords": ["state", "loading", "query", "fetch", "data", "effect"],
+            "guidance": "Use controlled state for local interaction. Effects should synchronize with external systems, not duplicate derived state.",
+            "members": [
+                {
+                    "name": "useForm(path, options?)",
+                    "description": "React Hook Form with scoped Solution submission. Options: schema (Zod), defaultValues, method (POST by default; also PUT, PATCH, DELETE), serialize, onSuccess, onError. Use <Form form={form}> with named Field components. Access the supplied schema through form.schema. Use form.setValue(name, value) or form.setValues(partial) to update drafts. Pass { shouldDirty: true, shouldValidate: true } to mark and validate edits immediately. Await form.submit(values) or form.submit(formData) for direct actions; form.submit() submits current values. Invalid values reject submission and populate field errors. Submission failures reject unless onError handles them. Read pending state from formState.isSubmitting, field errors from formState.errors, and submission errors from formState.errors.root. By default, numbers and booleans become strings, files remain binary, arrays create repeated multipart entries and nullish values are omitted. For nested objects use serialize(parsedValues) returning FormData. Raw FormData without a schema is sent directly. With a schema, FormData fields become scalars for single entries and arrays for repeated entries; submit an object to preserve single-item arrays. Successful writes refresh cached View data before onSuccess. Drafts remain until reset; validate and authorize again on the server."
+                },
+                {
+                    "name": "useState(initial)",
+                    "description": "Returns the current state and a setter. Pass a value or an initializer function; updates can use the previous state."
+                },
+                {
+                    "name": "useEffect(effect, dependencies)",
+                    "description": "Synchronizes with external systems after rendering. Return a cleanup function to release timers or subscriptions. Include every reactive value used by the effect in its dependencies."
+                },
+                {
+                    "name": "useMemo(factory, dependencies)",
+                    "description": "Caches a calculated value until its dependencies change. Use it for expensive calculations, not required application state."
+                },
+                {
+                    "name": "useRef(initial)",
+                    "description": "Returns a stable object with a mutable current property. Changing current does not trigger a render."
+                },
+                {
+                    "name": "useApi(path)",
+                    "description": "Returns Solution data and an awaitable invalidator scoped to the full request path. The renderer handles initial loading, errors, and retry."
+                },
+                {
+                    "name": "useConfirm()",
+                    "description": "Returns confirm: (options: ConfirmationOptions) => void. Call const confirm = useConfirm() at the top level, then confirm(options) from an action. The provider is mounted automatically per View or page; do not mount a provider or render an element. ConfirmationOptions requires title, actionLabel, and onAction: () => void | Promise<void>. Optional description, cancelLabel (default Cancel), and actionVariant: default | destructive (default default). Await scoped writes inside onAction; omit useForm onError when failure must keep the dialog open. Each provider owns one active dialog; further confirm calls are ignored while its action is pending. Cancel receives initial focus; focus returns to the trigger on close. Escape cancels and backdrop clicks do not dismiss. Async actions show loading, prevent duplicate submissions, and close only after success. Failure keeps the dialog open for retry; scoped request errors are reported by the host, other errors appear inside the dialog. While pending, Cancel and Escape are ignored."
+                }
+            ],
+            "source": "custom",
+            "justification": "Exposes React hooks and scoped Solution data-loading capabilities to isolated Views."
+        },
+        {
+            "name": "Icon",
+            "category": "Display",
+            "introduction": "Loads and caches Lucide icons by kebab-case name without blocking the View or changing icon dimensions.",
+            "guidance": "For leading table-row icons, prefer size=\"md\" and tile=\"outline\". Icons are optional; other sizes and tiles remain available.\n\n<Stack direction=\"horizontal\" align=\"center\" gap={3}>\n  <Icon icon=\"credit-card\" size=\"md\" tile=\"outline\" />\n  <Stack gap={0}>\n    <Text>Payment title</Text>\n    <Text size=\"sm\" tone=\"muted\">Payment details</Text>\n  </Stack>\n</Stack>",
+            "properties": [
+                { "name": "icon", "type": "IconName", "description": "Lucide kebab-case icon name." },
+                {
+                    "name": "size",
+                    "type": "\"sm\" | \"lg\" | \"md\"",
+                    "description": "Glyph size and optional tile size.",
+                    "default": "md"
+                },
+                {
+                    "name": "tile",
+                    "type": "\"outline\" | \"elevated\" | \"soft\" | \"solid\" | \"frame\"",
+                    "description": "Optional ReUI icon tile. Omit for a plain icon."
+                },
+                {
+                    "name": "tone",
+                    "type": "\"default\" | \"muted\" | \"primary\" | \"secondary\" | \"outline\" | \"warning\" | \"success\" | \"destructive\"",
+                    "description": "Color for the glyph and tile. The tile prop controls visual treatment. Omit to preserve inherited glyph color or the tile's default color."
+                }
+            ],
+            "source": "custom",
+            "justification": "Loads Lucide icons through the isolated runtime's icon capability."
+        },
+        {
+            "name": "Image",
+            "category": "Display",
+            "introduction": "Coordinates failed image states and scoped attachment preview capabilities.",
+            "properties": [
+                {
+                    "name": "src",
+                    "type": "string",
+                    "description": "Scoped Solution image path, or an image data/blob URL."
+                },
+                { "name": "alt", "type": "string", "description": "Accessible description of the photo." },
+                {
+                    "name": "ratio",
+                    "type": "number",
+                    "description": "Optional frame width divided by height; omit to retain intrinsic proportions."
+                }
+            ],
+            "guidance": "Accepts native img attributes, events, and ref except srcSet, srcset, children, dangerouslySetInnerHTML, and styling overrides. Use src for scoped Solution paths or image data/blob URLs; external URLs cannot bypass scoped loading.",
+            "source": "custom",
+            "justification": "Coordinates failed image states and scoped attachment preview capabilities."
+        },
+        {
+            "name": "Logo",
+            "category": "Display",
+            "introduction": "Displays supplier and organization logos in fixed compact or detail frames.",
+            "properties": [
+                {
+                    "name": "src",
+                    "type": "string | null",
+                    "description": "Optional scoped Solution image path, or image data/blob URL. Missing, empty, and failed sources show a missing-image icon."
+                },
+                {
+                    "name": "alt",
+                    "type": "string",
+                    "description": "Required accessible description of the logo; use an empty string for decorative artwork."
+                },
+                {
+                    "name": "variant",
+                    "type": "'table' | 'detail'",
+                    "default": "table",
+                    "description": "Optional fixed size: table is 40×40 for tables; detail is 72×72 for item headers."
+                },
+                {
+                    "name": "padding",
+                    "type": "'none' | 'default'",
+                    "default": "none",
+                    "description": "Preserves intrinsic artwork whitespace without added padding by default. Use default for cramped logos to add padding scaled to the variant. Images remain contained without cropping."
+                }
+            ],
+            "source": "custom",
+            "justification": "Provides consistent logo sizing and missing-image fallbacks through scoped image capabilities."
+        },
+        {
+            "name": "Link",
+            "category": "Action",
+            "source": "custom",
+            "justification": "Coordinates scoped navigation and downloads through native anchors.",
+            "introduction": "Navigate to a destination or download a file.",
+            "guidance": "Use href for navigation within the current Solution. Add download to save a scoped attachment. External HTTP(S) navigation opens in a new tab. Use Button variant=\"link\" for callback-only actions.",
+            "properties": [
+                {
+                    "name": "href",
+                    "type": "string",
+                    "required": true,
+                    "description": "Solution-relative or safe external HTTP(S) navigation destination, or scoped file path."
+                },
+                {
+                    "name": "...props",
+                    "type": "native anchor props",
+                    "description": "Refs point to the anchor. className and style are excluded."
+                },
+                {
+                    "name": "onClick",
+                    "type": "(event: MouseEvent) => void | Promise<void>",
+                    "description": "Call preventDefault to cancel navigation or file handling."
+                },
+                {
+                    "name": "download",
+                    "type": "string | boolean",
+                    "description": "Saves the href attachment within the current Solution through the host using a sanitized filename. Use a filename string or true for the default attachment filename; false keeps navigation behavior. External download URLs are not supported."
+                },
+                { "name": "disabled", "type": "boolean", "description": "Disables navigation or the action." },
+                {
+                    "name": "isExternalLink",
+                    "type": "boolean",
+                    "description": "Opens navigation links in a new tab with an external-link indicator.",
+                    "default": false
+                },
+                {
+                    "name": "variant",
+                    "type": "\"link\" | \"primary\" | \"outline\" | \"secondary\" | \"ghost\" | \"destructive\" | null",
+                    "description": "Link or button presentation.",
+                    "default": "link"
+                },
+                {
+                    "name": "size",
+                    "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null",
+                    "description": "Defaults to null for the link variant and default for other variants."
+                },
+                {
+                    "name": "fullWidth",
+                    "type": "boolean",
+                    "description": "Fills the available width.",
+                    "default": false
+                },
+                { "name": "children", "type": "ReactNode", "description": "Link content" }
+            ]
+        },
+        {
+            "name": "Menu",
+            "category": "Layouts",
+            "introduction": "Groups side navigation and the selected section's content.",
+            "keywords": ["navigation", "sidebar", "sections"],
+            "properties": [
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "description": "Accessible name for the navigation.",
+                    "default": "Navigation"
+                },
+                {
+                    "name": "items",
+                    "required": true,
+                    "type": "readonly MenuItem[]",
+                    "description": "Pass panels directly or organize them with groups and submenus."
+                },
+                {
+                    "name": "gap",
+                    "type": "number",
+                    "description": "Spacing between navigation and content using the shared spacing scale.",
+                    "default": 3
+                },
+                {
+                    "name": "group",
+                    "type": "{ type: 'group', label, items }",
+                    "description": "Display a heading above panels and submenus."
+                },
+                {
+                    "name": "item.content",
+                    "type": "ReactNode",
+                    "description": "Content mounted beside the navigation while this item is selected."
+                },
+                {
+                    "name": "item.icon",
+                    "type": "IconName",
+                    "description": "Optional Lucide icon name displayed beside the label."
+                },
+                {
+                    "name": "item.value",
+                    "required": true,
+                    "type": "string",
+                    "description": "Stable, unique URL fragment. Use lowercase letters and digits separated by single hyphens, up to 256 characters."
+                },
+                {
+                    "name": "item.label",
+                    "type": "string",
+                    "description": "Navigation label."
+                },
+                {
+                    "name": "submenu",
+                    "type": "{ type: 'submenu', label, icon?, defaultOpen?, items }",
+                    "description": "Show a collapsible list of panels. Set defaultOpen to true to start expanded."
+                }
+            ],
+            "source": "custom",
+            "justification": "Coordinates Solution side navigation and mounts the selected item's content."
+        },
+        {
+            "name": "Pagination",
+            "category": "Action",
+            "guidance": "Control the current page with page and onPageChange. Numbered pages, ellipses, and previous/next controls are calculated from totalItems and pageSize.",
+            "introduction": "Navigates pages of table or gallery items without owning their data or selection.",
+            "properties": [
+                { "name": "page", "type": "number", "description": "Current page number, starting at 1." },
+                {
+                    "name": "onPageChange",
+                    "type": "(page: number) => void",
+                    "description": "Receives the selected page number."
+                },
+                {
+                    "name": "totalItems",
+                    "type": "number",
+                    "description": "Total item count used to calculate pages. Empty or non-finite totals render no pagination."
+                },
+                {
+                    "name": "pageSize",
+                    "type": "number",
+                    "description": "Number of items per page. Coerced to a positive integer; non-finite values fall back to 10."
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "description": "Accessible navigation label; defaults to Pagination.",
+                    "default": "Pagination"
+                }
+            ],
+            "source": "custom",
+            "justification": "Calculates bounded page selection from item counts and notifies the data owner without inventing navigation URLs."
+        },
+        {
+            "name": "Progress",
+            "category": "Display",
+            "introduction": "Displays progress with a built-in track, indicator, and fixed styling.",
+            "properties": [
+                {
+                    "name": "label",
+                    "type": "ReactNode",
+                    "description": "Custom text or JSX displayed on the left above the bar."
+                },
+                {
+                    "name": "showValue",
+                    "type": "boolean",
+                    "description": "Shows the formatted current value.",
+                    "default": false
+                },
+                {
+                    "name": "valueText",
+                    "type": "ReactNode",
+                    "description": "Custom text or JSX displayed on the right instead of the percentage."
+                },
+                {
+                    "name": "value",
+                    "type": "number | null",
+                    "description": "Required current value; null makes progress indeterminate."
+                },
+                { "name": "max", "type": "number", "description": "Maximum value.", "default": 100 },
+                { "name": "min", "type": "number", "description": "Minimum value.", "default": 0 },
+                { "name": "locale", "type": "Intl.LocalesArgument", "description": "Locale for number formatting." },
+                {
+                    "name": "getAriaValueText",
+                    "type": "(formattedValue: string, value: number | null) => string",
+                    "description": "Provides an accessible alternative to the numeric value."
+                }
+            ],
+            "source": "custom",
+            "justification": "Provides a props-based progress API with fixed styling while preserving Base UI formatting and accessibility.",
+            "reference": "https://ui.shadcn.com/docs/components/progress"
+        },
+        {
+            "name": "RadioGroup",
+            "category": "Form",
+            "introduction": "Selects one string value from labeled options with internally owned radio composition.",
+            "guidance": "Supply options and use Field for the group label.",
+            "properties": [
+                {
+                    "name": "options",
+                    "type": "readonly FormOption[]",
+                    "description": "String value, label, and optional disabled state per option."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "description": "Disables all options, including keyboard focus and form submission."
+                },
+                { "name": "value", "type": "string", "description": "Controlled selected value." },
+                { "name": "defaultValue", "type": "string", "description": "Initial uncontrolled selected value." },
+                { "name": "onChange", "type": "(value: string) => void", "description": "Receives the next value." }
+            ],
+            "source": "custom",
+            "justification": "Owns option and field composition while Base UI retains keyboard navigation and form behavior.",
+            "reference": "https://ui.shadcn.com/docs/components/base/radio-group"
+        },
+        {
+            "name": "Select",
+            "category": "Form",
+            "introduction": "An options-based select with single or multiple string values.",
+            "guidance": "Supply options. Use Field for labels and feedback. Trigger, popup, and option composition are internal. Use multiple with array values and repeated named form entries. Box owns width. Only the listed Base UI Select.Root form and selection props are inherited, plus trigger focus events and refs; not arbitrary root props. Base UI contracts: https://base-ui.com/react/components/select.",
+            "properties": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "description": "Trigger ID; generated when omitted and associated with the field label."
+                },
+                { "name": "form", "type": "string", "description": "Form owner ID for the hidden input." },
+                { "name": "autoComplete", "type": "string" },
+                { "name": "readOnly", "type": "boolean" },
+                { "name": "inputRef", "type": "Ref<HTMLInputElement>", "description": "Hidden form input reference." },
+                { "name": "ref", "type": "Ref<HTMLButtonElement>", "description": "Visible trigger reference." },
+                {
+                    "name": "onBlur / onFocus",
+                    "type": "FocusEventHandler<HTMLButtonElement>",
+                    "description": "Native trigger focus events."
+                },
+                {
+                    "name": "aria-label / aria-labelledby / aria-describedby / aria-invalid",
+                    "type": "ARIA attributes",
+                    "description": "Trigger accessibility attributes; field feedback and labels are associated internally."
+                },
+                {
+                    "name": "options",
+                    "type": "readonly FormOption[]",
+                    "description": "String value, label, and optional disabled state per option."
+                },
+                { "name": "placeholder", "type": "string" },
+                { "name": "multiple", "type": "boolean", "default": false },
+                {
+                    "name": "value",
+                    "type": "string | readonly string[] | null",
+                    "description": "Controlled selection; multiple controls array selection."
+                },
+                {
+                    "name": "defaultValue",
+                    "type": "string | readonly string[] | null",
+                    "description": "Initial uncontrolled selection."
+                },
+                {
+                    "name": "onChange",
+                    "type": "(value: string | string[] | null) => void",
+                    "description": "Receives the next value."
+                },
+                { "name": "disabled", "type": "boolean" },
+                { "name": "size", "type": "\"default\" | \"sm\"", "default": "default" }
+            ],
+            "source": "custom",
+            "justification": "Owns select composition and field presentation while retaining Base UI selection and form semantics.",
+            "reference": "https://ui.shadcn.com/docs/components/select"
+        },
+        {
+            "name": "Combobox",
+            "category": "Form",
+            "introduction": "Searchable string options with internally owned input, popup, and multiple-selection chips.",
+            "guidance": "Supply options. Use Field for labels and feedback. Search matches labels; submitted values remain option values. Use multiple for array values. Loading and data fetching remain caller-owned.",
+            "properties": [
+                {
+                    "name": "options",
+                    "type": "readonly FormOption[]",
+                    "description": "String value, label, and optional disabled state per option."
+                },
+                { "name": "placeholder", "type": "string" },
+                { "name": "emptyText", "type": "string", "default": "No results" },
+                { "name": "multiple", "type": "boolean", "default": false },
+                { "name": "form", "type": "string" },
+                { "name": "disabled", "type": "boolean" },
+                { "name": "readOnly", "type": "boolean" },
+                {
+                    "name": "value",
+                    "type": "string | readonly string[] | null",
+                    "description": "Controlled selection; multiple controls array selection."
+                },
+                {
+                    "name": "defaultValue",
+                    "type": "string | readonly string[] | null",
+                    "description": "Initial uncontrolled selection."
+                },
+                {
+                    "name": "onChange",
+                    "type": "(value: string | string[] | null) => void",
+                    "description": "Receives the next value."
+                },
+                { "name": "inputValue", "type": "string", "description": "Controlled search text." },
+                {
+                    "name": "onInputValueChange",
+                    "type": "(value: string, eventDetails) => void",
+                    "description": "Receives search text changes."
+                }
+            ],
+            "source": "custom",
+            "justification": "Owns searchable option composition, chips, and field feedback while Base UI manages interaction and native values.",
+            "reference": "https://ui.shadcn.com/docs/components/combobox"
+        },
+        {
+            "name": "Slider",
+            "category": "Form",
+            "introduction": "Edits scalar or range values with internally composed, labeled thumbs.",
+            "properties": [
+                { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "horizontal" },
+                { "name": "form", "type": "string", "description": "ID of the form owning the native slider inputs." },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "description": "Prevents interaction and excludes the field from submission."
+                },
+                { "name": "min", "type": "number", "description": "Minimum value.", "default": 0 },
+                { "name": "max", "type": "number", "description": "Maximum value.", "default": 100 },
+                { "name": "step", "type": "number", "description": "Step increment.", "default": 1 },
+                {
+                    "name": "value",
+                    "type": "number | readonly number[]",
+                    "description": "Controlled value, with one value per thumb for arrays."
+                },
+                { "name": "defaultValue", "type": "number | readonly number[]", "description": "Initial value." },
+                {
+                    "name": "onChange",
+                    "type": "(value: number | readonly number[]) => void",
+                    "description": "Receives the next value."
+                },
+                {
+                    "name": "onValueCommitted",
+                    "type": "(value: Value, details: SliderCommitEventDetails) => void",
+                    "description": "Receives committed changes and noncancelable native event details."
+                },
+                {
+                    "name": "minStepsBetweenValues",
+                    "type": "number",
+                    "description": "Minimum number of steps between thumbs in range mode; prevents thumbs from overlapping.",
+                    "default": 0
+                },
+                {
+                    "name": "largeStep",
+                    "type": "number",
+                    "description": "Increment for Page Up/Down or Shift+Arrow.",
+                    "default": 10
+                },
+                {
+                    "name": "thumbAlignment",
+                    "type": "\"center\" | \"edge\" | \"edge-client-only\"",
+                    "description": "Thumb alignment at the track boundaries.",
+                    "default": "edge"
+                },
+                { "name": "thumbCollisionBehavior", "type": "\"push\" | \"swap\" | \"none\"", "default": "push" },
+                { "name": "format", "type": "Intl.NumberFormatOptions" },
+                { "name": "locale", "type": "Intl.LocalesArgument" }
+            ],
+            "source": "custom",
+            "justification": "Owns thumb composition and accessible field feedback while Base UI manages values, keyboard editing, and form inputs.",
+            "reference": "https://ui.shadcn.com/docs/components/slider"
+        },
+        {
+            "name": "Stack",
+            "category": "Layouts",
+            "introduction": "Arranges View content using Tailwind spacing steps.",
+            "guidance": "Use container for centered pages with automatic padding. Add adaptive to horizontal rows that should stack vertically in narrow spaces. Explicit padding overrides container defaults.",
+            "keywords": ["spacing", "horizontal", "vertical", "layout"],
+            "properties": [
+                { "name": "children", "type": "ReactNode", "description": "Stack content." },
+                {
+                    "name": "as",
+                    "type": "\"div\" | \"main\" | \"section\" | \"aside\" | \"figure\" | \"footer\" | \"header\" | \"nav\" | \"ul\" | \"dl\"",
+                    "description": "Semantic HTML element.",
+                    "default": "div"
+                },
+                {
+                    "name": "container",
+                    "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"full\"",
+                    "description": "Center the stack and set its maximum width and responsive padding."
+                },
+                {
+                    "name": "adaptive",
+                    "type": "boolean",
+                    "description": "Switch horizontal rows to vertical below 28rem of available width.",
+                    "default": false
+                },
+                { "name": "gap", "type": "number", "description": "Spacing between items.", "default": 3 },
+                {
+                    "name": "padding",
+                    "type": "number",
+                    "description": "Inner padding using the spacing scale.",
+                    "default": 0
+                },
+                {
+                    "name": "paddingInline",
+                    "type": "number",
+                    "description": "Horizontal padding, overriding padding on the inline axis."
+                },
+                {
+                    "name": "paddingBlock",
+                    "type": "number",
+                    "description": "Vertical padding, overriding padding on the block axis."
+                },
+                {
+                    "name": "background",
+                    "type": "\"muted\"",
+                    "description": "Optional muted surface background; omitted stacks remain transparent."
+                },
+                {
+                    "name": "direction",
+                    "type": "\"horizontal\" | \"vertical\"",
+                    "description": "Horizontal or vertical layout direction.",
+                    "default": "vertical"
+                },
+                {
+                    "name": "justify",
+                    "type": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
+                    "description": "Main-axis alignment.",
+                    "default": "start"
+                },
+                {
+                    "name": "align",
+                    "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+                    "description": "Cross-axis alignment alias. Mirrors CSS align-items.",
+                    "default": "stretch"
+                },
+                {
+                    "name": "wrap",
+                    "type": "\"nowrap\" | \"wrap\" | \"wrap-reverse\"",
+                    "description": "Flex wrap behavior.",
+                    "default": "nowrap"
+                },
+                {
+                    "name": "Item.children",
+                    "type": "ReactNode",
+                    "description": "Content rendered inside the stack item."
+                },
+                {
+                    "name": "Item.size",
+                    "type": "\"fill\" | \"static\"",
+                    "description": "Use fill to grow or static to prevent shrinking. Omit for normal flex sizing."
+                },
+                { "name": "Item.isScrollable", "type": "boolean", "default": false },
+                {
+                    "name": "Item.align",
+                    "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+                    "description": "Overrides this item's cross-axis alignment; omitted values inherit the parent alignment."
+                }
+            ],
+            "source": "custom",
+            "justification": "Provides a flex layout composition with independently scrollable children; no Stack primitive exists in shadcn/ui or ReUI."
+        },
+        {
+            "name": "Switch",
+            "category": "Form",
+            "introduction": "Toggles a boolean preference.",
+            "guidance": "Use value and onChange for a controlled switch.",
+            "properties": [
+                { "name": "value", "type": "boolean", "description": "Controlled checked state." },
+                { "name": "onChange", "type": "(value: boolean) => void", "description": "Receives the next value." },
+                { "name": "size", "type": "\"sm\" | \"md\"", "default": "md" },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "description": "Disables interaction and excludes the control from submission."
+                }
+            ],
+            "source": "custom",
+            "justification": "Supports standalone editing and form binding through Field.",
+            "reference": "https://ui.shadcn.com/docs/components/switch"
+        },
+        {
+            "name": "Table",
+            "category": "Display",
+            "introduction": "Displays semantic tables with fixed styling, optional text wrapping, and cell alignment.",
+            "guidance": "Compose TableHeader (thead), TableBody (tbody), and TableFooter (tfoot) with TableRow (tr) children. Use TableHead (th) for headers, TableCell (td) for data, and TableCaption (caption) for the table description. Each part accepts its native HTML attributes, events, and ref, excluding styling overrides and dangerouslySetInnerHTML. Set scope on header cells and colSpan or rowSpan for spanning cells. Prefer Stack gap={0} with a primary Text title and Text size=\"sm\" tone=\"muted\" grouping secondary details. Keep further detail in dialogs, not a third line. Avoid filler; numeric values and actions can stay single-line. For trailing action-only columns, retain an empty TableHead scope=\"col\" align=\"end\" and use TableCell align=\"end\". Right-align grouped controls with Stack direction=\"horizontal\" justify=\"end\". Prefer icon-only Edit buttons with an aria-label identifying the action and record; keep text for ambiguous icons. Preserve visible headings and alignment for unrelated data columns; use exposed props, not custom CSS. Use ReUI DataGrid for sorting, selection, and pagination. If rows have leading icons, prefer size=\"md\" and tile=\"outline\". See Icon for an example.\n\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead scope=\"col\">Name</TableHead>\n      <TableHead scope=\"col\" align=\"end\" />\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    {records.map((record) => (\n      <TableRow key={record.id}>\n        <TableCell>{record.name}</TableCell>\n        <TableCell align=\"end\">\n          <Stack direction=\"horizontal\" justify=\"end\">\n            <Button type=\"button\" variant=\"ghost\" size=\"icon-sm\" aria-label={`Edit ${record.name}`} onClick={() => setEditing(record)}>\n              <Icon icon=\"pencil\" size=\"sm\" />\n            </Button>\n          </Stack>\n        </TableCell>\n      </TableRow>\n    ))}\n  </TableBody>\n</Table>",
+            "properties": [
+                {
+                    "name": "children",
+                    "type": "ReactNode",
+                    "description": "Table parts with standard HTML attributes, events, and refs; styling overrides are excluded."
+                },
+                {
+                    "name": "wrap",
+                    "type": "boolean",
+                    "description": "Wraps cell text instead of keeping it on one line.",
+                    "default": false
+                },
+                {
+                    "name": "TableHeader.children",
+                    "type": "ReactNode",
+                    "description": "Header rows rendered inside thead."
+                },
+                {
+                    "name": "TableBody.children",
+                    "type": "ReactNode",
+                    "description": "Data rows rendered inside tbody."
+                },
+                {
+                    "name": "TableFooter.children",
+                    "type": "ReactNode",
+                    "description": "Summary rows rendered inside tfoot."
+                },
+                {
+                    "name": "TableRow.children",
+                    "type": "ReactNode",
+                    "description": "Header or data cells rendered inside tr."
+                },
+                { "name": "TableHead.children", "type": "ReactNode", "description": "Header cell content." },
+                {
+                    "name": "TableHead.scope",
+                    "type": "\"col\" | \"row\" | \"colgroup\" | \"rowgroup\"",
+                    "description": "Identifies the cells described by this header."
+                },
+                {
+                    "name": "TableHead.align",
+                    "type": "\"start\" | \"center\" | \"end\"",
+                    "description": "Header text alignment.",
+                    "default": "start"
+                },
+                { "name": "TableCell.children", "type": "ReactNode", "description": "Data cell content." },
+                {
+                    "name": "TableCell.align",
+                    "type": "\"start\" | \"center\" | \"end\"",
+                    "description": "Cell text alignment.",
+                    "default": "start"
+                },
+                {
+                    "name": "TableHead.colSpan / rowSpan",
+                    "type": "number",
+                    "description": "Native header cell column or row span."
+                },
+                {
+                    "name": "TableCell.colSpan / rowSpan",
+                    "type": "number",
+                    "description": "Native data cell column or row span."
+                },
+                {
+                    "name": "TableCaption.children",
+                    "type": "ReactNode",
+                    "description": "Accessible table description, displayed below the table."
+                }
+            ],
+            "source": "custom",
+            "justification": "Provides fixed table styling with explicit wrapping and logical alignment while preserving native table semantics.",
+            "reference": "https://ui.shadcn.com/docs/components/table"
+        },
+        {
+            "name": "Tabs",
+            "category": "Layouts",
+            "introduction": "Switches between related content panels.",
+            "guidance": "Pass tab records through items. Each item supplies a stable string value, a label, and its panel content. The first enabled item is selected when defaultValue is omitted. In JSX Views, id=\"section\" persists selection as ?section=activity, omitting the default. Use unique IDs with 1–64 letters/digits/underscores/hyphens. Without id, selection stays local or controlled. Shared URLs and browser history restore enabled tabs. Controlled callers retain value ownership and receive URL selections through onValueChange.",
+            "keywords": ["tabs", "panels", "sections"],
+            "properties": [
+                {
+                    "name": "id",
+                    "type": "string",
+                    "description": "URL query key for this tab group, for example section."
+                },
+                {
+                    "name": "items",
+                    "type": "readonly TabItem[]",
+                    "description": "Tab records containing values, labels, and panel content."
+                },
+                {
+                    "name": "defaultValue",
+                    "type": "string",
+                    "description": "Initial uncontrolled selection; defaults to the first enabled item's value."
+                },
+                {
+                    "name": "onValueChange",
+                    "type": "(value: string) => void",
+                    "description": "Receives the selected value without library event details."
+                },
+                { "name": "value", "type": "string", "description": "Controlled selection." },
+                {
+                    "name": "variant",
+                    "type": "\"default\" | \"line\"",
+                    "description": "Tab list appearance.",
+                    "default": "default"
+                },
+                { "name": "items[].disabled", "type": "boolean", "description": "Whether the tab is disabled." },
+                {
+                    "name": "items[].value",
+                    "type": "string",
+                    "description": "Stable selection value associating the tab with its panel."
+                },
+                { "name": "items[].label", "type": "ReactNode", "description": "Visible tab label." },
+                {
+                    "name": "items[].content",
+                    "type": "ReactNode",
+                    "description": "Panel content mounted when selected."
+                },
+                {
+                    "name": "items[].keepMounted",
+                    "type": "boolean",
+                    "description": "Keeps an inactive panel in the DOM.",
+                    "default": false
+                }
+            ],
+            "source": "custom",
+            "justification": "Builds tabs and panels from item records while retaining native selection, keyboard behavior, and fixed styling.",
+            "reference": "https://ui.shadcn.com/docs/components/tabs"
+        },
+        {
+            "name": "Text",
+            "category": "Display",
+            "introduction": "Displays text with configurable typography, semantic tone, alignment, and optional truncation. Use Heading for titles.",
+            "guidance": "Inherits surrounding typography by default. Use tone=\"muted\" for supporting text and tone=\"destructive\" for errors. Native HTML attributes, ARIA and data attributes, and event handlers are forwarded without styling overrides.",
+            "properties": [
+                {
+                    "name": "as",
+                    "type": "\"span\" | \"p\"",
+                    "default": "span",
+                    "description": "Renders inline text or a semantic paragraph."
+                },
+                { "name": "children", "type": "ReactNode", "description": "Text content." },
+                { "name": "font", "type": "\"mono\"", "description": "Uses monospace text and wraps long identifiers." },
+                {
+                    "name": "size",
+                    "type": "\"xs\" | \"sm\" | \"base\" | \"lg\" | \"xl\" | \"2xl\"",
+                    "description": "Typography size; omitted values inherit."
+                },
+                {
+                    "name": "weight",
+                    "type": "\"normal\" | \"medium\" | \"semibold\" | \"bold\"",
+                    "description": "Font weight; omitted values inherit."
+                },
+                {
+                    "name": "tone",
+                    "type": "\"default\" | \"muted\" | \"destructive\"",
+                    "description": "Semantic text color; omitted values inherit."
+                },
+                {
+                    "name": "align",
+                    "type": "\"start\" | \"center\" | \"end\"",
+                    "description": "Text alignment; uses block layout so alignment uses the available width."
+                },
+                {
+                    "name": "tabularNums",
+                    "type": "boolean",
+                    "description": "Uses equal-width numerals for aligned metrics."
+                },
+                {
+                    "name": "maxLines",
+                    "type": "number",
+                    "description": "Maximum visible lines before truncation; 0 disables truncation.",
+                    "default": 0
+                }
+            ],
+            "source": "custom",
+            "justification": "Provides prop-driven typography and line-count-based truncation on inline text or paragraphs; no Text primitive exists in shadcn/ui or ReUI."
+        },
+        {
+            "name": "Timestamp",
+            "category": "Display",
+            "introduction": "Formats a date or timestamp using the standard date formats.",
+            "guidance": "Accepts native span attributes and event handlers, without children or refs. Relative timestamps expose copyable absolute-date details. Component styling is fixed in Views.",
+            "properties": [
+                {
+                    "name": "value",
+                    "type": "string | number",
+                    "description": "The date/time to display. Accepts Unix timestamps (seconds) or ISO 8601 strings."
+                },
+                {
+                    "name": "format",
+                    "type": "\"date\" | \"date_long\" | \"date_weekday\" | \"date_time\" | \"time\" | \"relative\" | \"system_date\" | \"system_date_time\" | \"system_time\"",
+                    "description": "Date, time, relative, or Unix-seconds display format.",
+                    "default": "date_time"
+                },
+                {
+                    "name": "timeZone",
+                    "type": "string",
+                    "description": "IANA time zone for absolute formats, such as UTC. Defaults to the viewer's zone; relative details use their existing zones."
+                }
+            ],
+            "source": "custom",
+            "justification": "Formats timestamps and relative times with viewer-locale details and copy controls."
+        },
+        {
+            "name": "ButtonGroup",
+            "category": "Action",
+            "introduction": "Native shadcn ButtonGroup composition with HTML div attributes.",
+            "guidance": "Compose Button children with explicit size and disabled props. Use aria-label to name the group. ButtonGroupText adds a non-interactive label or value; its render prop can replace the default div. ButtonGroupSeparator divides controls: use its default vertical orientation in horizontal groups, or horizontal in vertical groups. All parts accept native attributes and refs without styling overrides or dangerouslySetInnerHTML.",
+            "properties": [
+                {
+                    "name": "orientation",
+                    "type": "\"horizontal\" | \"vertical\"",
+                    "description": "Connected control layout.",
+                    "default": "horizontal"
+                },
+                { "name": "aria-label", "type": "string", "description": "Accessible group label." },
+                { "name": "children", "type": "ReactNode", "description": "Connected controls and companion parts." },
+                {
+                    "name": "ButtonGroupText.children",
+                    "type": "ReactNode",
+                    "description": "Non-interactive label or value displayed alongside controls."
+                },
+                {
+                    "name": "ButtonGroupText.render",
+                    "type": "ReactElement | ((props, state) => ReactElement)",
+                    "description": "Replaces the default div while preserving the component's props."
+                },
+                {
+                    "name": "ButtonGroupSeparator.orientation",
+                    "type": "\"horizontal\" | \"vertical\"",
+                    "default": "vertical",
+                    "description": "Divider direction, perpendicular to the group layout."
+                }
+            ],
+            "source": "shadcn",
+            "reference": "https://ui.shadcn.com/docs/components/button-group"
+        }
+    ],
+    "groups": {
+        "Runtime": "Local state, Solution data, requests, and scoped navigation.",
+        "Action": "Operations and navigation through buttons, links, and action menus.",
+        "Display": "Records, text, metadata, status, progress, and file previews.",
+        "Form": "Collecting and submitting input through forms and field components.",
+        "Charts": "Visualizing trends, category comparisons, part-to-whole breakdowns, and directed flows.",
+        "Maps": "Street maps, named locations, routes, clusters, geographic regions, and origin-destination connections.",
+        "Layouts": "Arranging content, panels, navigation, dialogs, tabs, and steps."
+    },
+    "patterns": [
+        {
+            "name": "Confirmation",
+            "description": "Ask for Continue or Cancel before a scoped Solution operation, without managing dialog-open state.",
+            "keywords": ["confirmation", "confirm", "continue cancel", "alert dialog"],
+            "components": ["Hooks", "Button"],
+            "steps": [
+                "Call const confirm = useConfirm() at the top level. The View or page mounts its provider automatically; do not mount a provider or render an element.",
+                "Call confirm({ title, actionLabel, cancelLabel, onAction }) from the trigger. Description is optional; use translated labels when needed.",
+                "Call useForm(path, options) at the top level, then await form.submit(values) inside onAction. Use form.submit() for an empty action or pass FormData directly. Successful actions dismiss automatically; failures stay open for retry."
+            ]
+        },
+        {
+            "name": "Data table",
+            "description": "Present searchable records using data-driven rows and explicit query state.",
+            "keywords": [
+                "searchable table",
+                "searchable list",
+                "customer table",
+                "records list",
+                "data table",
+                "records"
+            ],
+            "components": ["DataGrid", "Frame", "Table", "Input", "Hooks", "Empty", "Icon", "Stack", "Text", "Button"],
+            "steps": [
+                "Load records with useApi. Start with <DataGrid data={rows} searchable sortable /> for client-side records. Use the table controller only for advanced behavior.",
+                "Prefer a paginated DataGrid for long or growing datasets; keep Table for small, bounded summaries.",
+                "Memoize derived data and columns, use stable domain row IDs, and apply filtering and sorting before client pagination.",
+                "Use the default pagination and frame unless composing a custom grid. Keep headings and filters outside the Frame.",
+                "Reset pagination when filters change and reset or clamp invalid pages when data changes. Show the filtered count using the built-in accessible pagination controls.",
+                "Prefer two-line items: a Text title and muted subtitle in Stack gap={0}. Group secondary details; keep further detail in dialogs. Avoid filler and preserve links. Numeric values and actions can stay single-line. Keep numeric accessor values numeric, with headers, values, and trailing actions right-aligned.",
+                "When loading all records is unsuitable, fetch one page and use manualPagination with rowCount; filter and sort on the server with manualFiltering and manualSorting.",
+                "Keep action-only headers blank: DataGrid header: () => null and enableSorting: false; TableHead scope=\"col\" align=\"end\" and TableCell align=\"end\". Leave data columns unchanged.",
+                "Right-align actions with Stack direction=\"horizontal\" justify=\"end\". Prefer icon-only Edit buttons labeled with the action and record; keep text for ambiguous icons.",
+                "If rows have leading icons, prefer size=\"md\" and tile=\"outline\". See Icon for an example.",
+                "Use Empty with a title and optional description and actions when there are no matching records."
+            ]
+        },
+        {
+            "name": "Editing form",
+            "description": "Collect intent through named fields and persist changes through a validated Solution route.",
+            "keywords": ["edit form", "editing form", "create form", "form", "record editor"],
+            "components": ["Form", "Field", "Input", "Select", "Hooks"],
+            "steps": [
+                "Call useForm(path, { schema, defaultValues, onSuccess }) and render <Form form={form}>.",
+                "Wrap each control in a Field with a name matching its schema field.",
+                "Read pending state from formState.isSubmitting and display formState.errors, including errors.root for submission failures. The Solution route must validate input and enforce authorization."
+            ]
+        },
+        {
+            "name": "Approval queue",
+            "description": "Show pending work and make the next authorized action clear.",
+            "keywords": ["approval", "approval queue", "approve", "review queue", "pending approvals"],
+            "components": ["Table", "Badge", "Button", "Hooks"],
+            "steps": [
+                "Load pending records with the documented Hooks API and display their states as Table rows with Badge values.",
+                "Add explicit approve/reject actions through Button callbacks and scoped requests.",
+                "Enforce transitions and permissions on the Solution server, then refresh the queue after a successful action."
+            ]
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+    "mcpServers": {
+        "longlink": {
+            "type": "streamable-http",
+            "url": "https://www.longlink.dev/api/v1/mcp",
+            "extensions": {
+                "com.openai": {
+                    "auth": {
+                        "type": "oauth",
+                        "authorizationUrl": "https://www.longlink.dev/api/v1/mcp/authorize",
+                        "tokenUrl": "https://www.longlink.dev/api/v1/mcp/token",
+                        "registrationUrl": "https://www.longlink.dev/api/v1/mcp/register",
+                        "client": {
+                            "mode": "dcr"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

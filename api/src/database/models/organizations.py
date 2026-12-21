@@ -1,9 +1,10 @@
 from uuid import UUID, uuid4
 from typing import ClassVar
 from secrets import token_urlsafe
-from datetime import datetime
+from datetime import UTC, datetime
 from sqlmodel import Field
-from sqlalchemy import Enum, Column, BigInteger
+from sqlalchemy import Enum, Column, BigInteger, func
+from src.models import pricing
 from src.environments import env
 from src.database.types import EncryptedType
 from src.models.statuses import Status
@@ -24,15 +25,25 @@ class Organization(AuditTable, table=True):
 
     # Metadata
     name: str = Field(max_length=128)
-    slug: str = Field(unique=True, max_length=128)
 
     # Infrastructure
     compute_id: UUID = Field(foreign_key="compute_registries.id", index=True)
 
+    # File storage allocation
+    storage_bytes: int = Field(default=pricing.DEFAULT_STORAGE_BYTES, gt=0, sa_type=BigInteger)
+
+    # Solution compute allocation
+    compute_ram_bytes: int = Field(default=pricing.DEFAULT_COMPUTE_RAM_BYTES, gt=0, sa_type=BigInteger)
+    compute_cpu_millicores: int = Field(default=pricing.DEFAULT_COMPUTE_CPU_MILLICORES, gt=0)
+
+    # Database allocation
+    database_ram_bytes: int = Field(default=pricing.DEFAULT_DATABASE_RAM_BYTES, gt=0, sa_type=BigInteger)
+    database_storage_bytes: int = Field(default=pricing.DEFAULT_DATABASE_STORAGE_BYTES, gt=0, sa_type=BigInteger)
+    database_cpu_millicores: int = Field(default=pricing.DEFAULT_DATABASE_CPU_MILLICORES, gt=0)
+
     # Database
+    last_active_at: datetime = Field(default_factory=lambda: datetime.now(UTC), sa_column_kwargs={"server_default": func.now()})
     database_password: str = Field(default_factory=token_urlsafe, sa_column=Column(EncryptedType(env.ENCRYPTION_KEY), nullable=False))
-    database_size_mib: int = Field(default=100, ge=100)
-    database_instances: int = Field(default=1, ge=1)
     database_state: DatabaseState = Field(
         default=DatabaseState.failed,
         sa_column=Column(
@@ -40,8 +51,18 @@ class Organization(AuditTable, table=True):
             nullable=False,
         ),
     )
-    # Storage
-    storage_quota_bytes: int = Field(default=1073741824, ge=1073741824, sa_type=BigInteger)
+
+    # Stripe customer and durable card-registration attempt
+    stripe_customer_id: str | None = Field(default=None, max_length=255, unique=True)
+    stripe_checkout_id: str | None = Field(default=None, max_length=255)
+    stripe_checkout_key: UUID | None = None
+    stripe_payment_method_id: str | None = Field(default=None, max_length=255)
+
+    # Monthly usage snapshot deadline
+    invoice_due_at: datetime | None = Field(default=None, index=True)
+
+    # First successfully provisioned allocation
+    provisioned_at: datetime | None = Field(default=None)
 
     # State
     status: Status = Field(
@@ -54,13 +75,10 @@ class Organization(AuditTable, table=True):
 
 
 class OrganizationActivity(PlatformModel, table=True):
-    """Keep an Organization database awake while a bounded activity lease is live."""
+    """Persist one exclusive database transition lease per Organization."""
 
     __tablename__: ClassVar[str] = "organization_activities"
 
-    # Identifier
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
-
     # Lease
-    organization_id: UUID = Field(foreign_key="organizations.id", ondelete="CASCADE", index=True)
+    organization_id: UUID = Field(primary_key=True, foreign_key="organizations.id", ondelete="CASCADE")
     expires_at: datetime

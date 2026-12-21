@@ -1,128 +1,110 @@
-@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
-
-@import '@fontsource/kalam';
-@import '@fontsource/kalam/700.css';
-@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/preflight.css' layer(base);
-@import '@astryxdesign/core/reset.css';
-@import '@astryxdesign/core/astryx.css';
-@import './lib/generated/stone.css';
-@import '@astryxdesign/core/tailwind-theme.css';
-@import 'tailwindcss/utilities.css' layer(utilities);
+@import './theme.css';
 
 @layer base {
-    body {
-        background-color: var(--color-background-body);
-        color: var(--color-text-primary);
-    }
-    html {
-        scrollbar-gutter: stable;
-    }
-    @media (forced-colors: none) {
-        * {
-            scrollbar-color: var(--color-border-emphasized) transparent;
-        }
-        *::-webkit-scrollbar {
-            width: var(--spacing-6);
-            height: var(--spacing-6);
-        }
-        *::-webkit-scrollbar-button {
-            display: none;
-            width: 0;
-            height: 0;
-        }
-        *::-webkit-scrollbar-track {
-            background-color: transparent;
-        }
-        *::-webkit-scrollbar-corner {
-            background-color: transparent;
-        }
-        *::-webkit-scrollbar-thumb:vertical {
-            background-color: var(--color-border-emphasized);
-            background-clip: padding-box;
-            border-top: var(--spacing-0-5) solid transparent;
-            border-right: var(--spacing-0-5) solid transparent;
-            border-bottom: var(--spacing-0-5) solid transparent;
-            border-left: var(--spacing-2) solid transparent;
-            border-radius: var(--radius-full);
-        }
-        *::-webkit-scrollbar-thumb:horizontal {
-            background-color: var(--color-border-emphasized);
-            background-clip: padding-box;
-            border-top: var(--spacing-2) solid transparent;
-            border-right: var(--spacing-0-5) solid transparent;
-            border-bottom: var(--spacing-0-5) solid transparent;
-            border-left: var(--spacing-0-5) solid transparent;
-            border-radius: var(--radius-full);
-        }
-        *:hover::-webkit-scrollbar-thumb {
-            background-color: var(--color-text-secondary);
-        }
-    }
-    .article-content :is(h2, h3, h4, h5, h6) {
-        margin-block-start: var(--spacing-8);
-    }
-
-    .article-content p {
-        opacity: 0.9;
-    }
-
-    .documentation-content {
-        --text-body-size: var(--font-size-lg);
-    }
-
-    .documentation-content :is(h2, h3, h4, h5, h6) {
-        margin-block-start: calc(var(--spacing-9) * 2);
-    }
-
-    .handwritten-diagram {
-        --font-family-body: Kalam, 'Segoe Print', 'Bradley Hand', cursive;
-        --font-family-heading: Kalam, 'Segoe Print', 'Bradley Hand', cursive;
+    html:has(.public-navbar) {
+        overflow-y: scroll;
     }
 }
 
-.homepage-hero-globe {
-    bottom: clamp(-94rem, -74vw, -58rem);
-    width: max(84rem, 112vw);
-}
-
-@media (max-width: 40rem) {
-    .homepage-hero-globe {
-        bottom: -42rem;
-        width: 68rem;
+@layer components {
+    [data-page-container] {
+        --page-content-height: calc(var(--surface-content-height) - var(--spacing) * 4);
     }
 }
 
-.homepage-hero-globe-surface {
-    fill: color-mix(in oklch, var(--color-background-body) 96%, currentColor 4%);
+@keyframes technology-float {
+    to {
+        transform: translateY(calc(var(--spacing) * -2));
+    }
 }
 
-.homepage-hero-globe-blue-rim {
-    stroke-opacity: 0.24;
-    stroke-width: 36;
+@utility technology-float {
+    animation: technology-float 5.6s ease-in-out infinite alternate;
+
+    &:nth-of-type(even) {
+        animation-direction: alternate-reverse;
+        animation-delay: -2.1s;
+    }
 }
 
-.homepage-hero-globe-cap-shadow {
-    fill: url(#hero-globe-cap-shadow);
+@keyframes foundation-drift {
+    from {
+        transform: translateX(calc(-100% / 6));
+    }
+    to {
+        transform: translateX(-50%);
+    }
 }
 
-.homepage-hero-globe-land {
-    opacity: 0.78;
-    stroke-width: 1.05;
-    vector-effect: non-scaling-stroke;
+@utility foundation-scroll {
+    transform: translateX(var(--foundation-scroll, 0px));
+
+    @media (prefers-reduced-motion: reduce) {
+        transform: none;
+    }
 }
 
-.homepage-hero-globe-horizon {
-    stroke-opacity: 0.62;
-    stroke-width: 1.4;
+@utility foundation-scroll-reverse {
+    transform: translateX(calc(var(--foundation-scroll, 0px) * -1));
+
+    @media (prefers-reduced-motion: reduce) {
+        transform: none;
+    }
 }
 
-.homepage-integration-section::after {
-    position: absolute;
-    inset: auto 0 0;
-    z-index: 0;
-    height: calc(var(--spacing-10) * 5);
-    background: linear-gradient(to bottom, transparent, var(--color-background-body));
-    content: '';
-    pointer-events: none;
+@utility foundation-track {
+    width: max-content;
+    animation: foundation-drift var(--foundation-drift-duration, 168s) linear infinite;
+
+    [data-paused='true'] &,
+    [data-paused]:focus-within & {
+        animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@utility foundation-track-reverse {
+    animation-direction: reverse;
+}
+
+@keyframes float-tip {
+    to {
+        transform: translateY(-7px);
+    }
+}
+
+@utility float-tip {
+    animation: float-tip 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes assemble-layer {
+    from {
+        opacity: 0.55;
+        transform: translateY(-16px);
+    }
+}
+
+@utility assemble-layer {
+    animation: assemble-layer 650ms ease-out backwards;
+}
+
+@keyframes draw-accent {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@utility draw-accent {
+    @supports (animation-timeline: view()) {
+        stroke-dasharray: 1;
+        animation: draw-accent linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
 }
