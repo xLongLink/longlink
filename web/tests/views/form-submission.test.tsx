@@ -97,6 +97,25 @@ async function submitAttachment({ form, title, upload, user }: Item, writes: unk
     expect(form.textContent).toContain('Unavailable');
 }
 
+async function saveOrder({ point, save }: Order, user: ReturnType<typeof userEvent.setup>) {
+    // Act
+    await act(async () => user.click(point));
+    await act(async () => user.click(save));
+}
+
+function failedSubmission() {
+    const { promise: handling, resolve: finishHandling }: PromiseWithResolvers<void> = Promise.withResolvers();
+    const { promise: started, resolve: startedHandling }: PromiseWithResolvers<void> = Promise.withResolvers();
+    const cause = new Error('Unavailable');
+    const action = vi.fn<(value: string) => Promise<void>>().mockRejectedValueOnce(cause).mockResolvedValue();
+    const reportError = vi.fn<(error: unknown) => void>();
+    const onError = vi.fn(async () => {
+        startedHandling();
+        await handling;
+    });
+    return { started, finishHandling, cause, action, reportError, onError };
+}
+
 it('validates a compiled form, retains the file and draft on failure, and closes only after a successful retry', async () => {
     // Arrange
     const user = userEvent.setup();
@@ -220,23 +239,20 @@ it('shares draft updates, validation and reset between custom and named controls
         </RequestContext>,
         async (output) => {
             const controls = orderControls(output);
-            const { point, save } = controls;
             await fillOrder(controls, user);
             // Assert
             expect(request).not.toHaveBeenCalled();
             expectInvalid(controls);
-            // Act
-            await act(async () => user.click(point));
-            await act(async () => user.click(save));
+            await saveOrder(controls, user);
 
             // Assert
             expect(request).toHaveBeenCalledExactlyOnceWith('/api/orders', {
                 method: 'POST',
                 form: [['order', '{"title":"Order","point":{"x":2},"active":true,"status":"ready"}']]
             });
-            expect(save.hasAttribute('disabled')).toBe(true);
+            expect(controls.save.hasAttribute('disabled')).toBe(true);
             await act(async () => complete(null));
-            expect(save.hasAttribute('disabled')).toBe(false);
+            expect(controls.save.hasAttribute('disabled')).toBe(false);
             await resetOrder(controls, user);
         }
     );
@@ -244,15 +260,8 @@ it('shares draft updates, validation and reset between custom and named controls
 
 it('shares callback submissions until asynchronous error handling finishes and admits a retry', async () => {
     // Arrange
-    const { promise: handling, resolve: finishHandling }: PromiseWithResolvers<void> = Promise.withResolvers();
-    const { promise: started, resolve: startedHandling }: PromiseWithResolvers<void> = Promise.withResolvers();
-    const cause = new Error('Unavailable');
-    const action = vi.fn<(value: string) => Promise<void>>().mockRejectedValueOnce(cause).mockResolvedValue();
-    const reportError = vi.fn<(error: unknown) => void>();
-    const onError = vi.fn(async () => {
-        startedHandling();
-        await handling;
-    });
+    const { started, finishHandling, cause, action, reportError, onError } = failedSubmission();
+
     let submit: ((value: string) => Promise<void>) | null = null;
 
     function Example() {

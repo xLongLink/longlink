@@ -16,6 +16,27 @@ const initialViewport = { width: window.innerWidth, height: window.innerHeight }
 
 afterEach(() => viewport.setViewport(initialViewport));
 
+async function openNavigation(output: HTMLElement) {
+    expect(output.querySelector('[aria-label="On this page"]')).toBeNull();
+    expect(output.querySelector('h2#your-rights')).not.toBeNull();
+    const trigger = output.querySelector<HTMLButtonElement>('button[aria-label="Documentation navigation"]');
+
+    if (!trigger) throw new Error('Missing navigation trigger');
+
+    await act(async () => trigger.click());
+    return trigger;
+}
+
+function termsLink(output: HTMLElement) {
+    const navigation = output.querySelector('nav[aria-label="Documentation"]');
+    const privacy = navigation?.querySelector('a[href="/privacy"]');
+    const link = navigation?.querySelector<HTMLAnchorElement>('a[href="/terms"]');
+
+    if (!privacy || !link) throw new Error('Missing legal navigation');
+    expect(privacy.getAttribute('aria-current')).toBe('page');
+    return { link, privacy };
+}
+
 it.each(['/terms', '/docs/sdk'])('keeps the active sidebar link available while %s loads', async (path) => {
     await withMounted(
         <HydrateFallback />,
@@ -44,19 +65,10 @@ it('navigates legal pages from the docs menu without a table of contents', async
         async (output) => {
             const user = userEvent.setup();
 
-            expect(output.querySelector('[aria-label="On this page"]')).toBeNull();
-            expect(output.querySelector('h2#your-rights')).not.toBeNull();
-            const trigger = output.querySelector<HTMLButtonElement>('button[aria-label="Documentation navigation"]');
+            const trigger = await openNavigation(output);
 
-            if (!trigger) throw new Error('Missing navigation trigger');
+            const { link, privacy } = termsLink(output);
 
-            await act(async () => trigger.click());
-            const navigation = output.querySelector('nav[aria-label="Documentation"]');
-            const privacy = navigation?.querySelector('a[href="/privacy"]');
-            const link = navigation?.querySelector<HTMLAnchorElement>('a[href="/terms"]');
-
-            if (!privacy || !link) throw new Error('Missing legal navigation');
-            expect(privacy.getAttribute('aria-current')).toBe('page');
             expect(trigger.getAttribute('aria-expanded')).toBe('true');
 
             await act(async () => {

@@ -31,6 +31,12 @@ function deeplyNested(query: FilterQuery) {
     return JSON.stringify(nested);
 }
 
+async function clearFilters(output: HTMLElement, events: ReturnType<typeof userEvent.setup>) {
+    const clear = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Clear');
+    if (!clear) throw new Error('Missing Clear');
+    await act(async () => events.click(clear));
+}
+
 it('persists filter edits as a full query and clears only its own URL key', async () => {
     // Arrange
     const selected = vi.fn();
@@ -65,9 +71,8 @@ it('persists filter edits as a full query and clears only its own URL key', asyn
         const query = parseFilterQuery(params.get('inventory'));
         expect(query?.rules[0]).toMatchObject({ type: 'rule', path: ['city'], operator: '' });
         expect(selected).toHaveBeenCalledWith('inventory', params.get('inventory'));
-        const clear = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Clear');
-        if (!clear) throw new Error('Missing Clear');
-        await act(async () => events.click(clear));
+        await clearFilters(output, events);
+
         expect(selected).toHaveBeenLastCalledWith('inventory', null);
         expect(output.querySelector('output')?.textContent).toBe('section=activity');
     });

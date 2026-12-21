@@ -14,6 +14,12 @@ function ProtectedAdmin({ onMount }: { onMount: () => void }) {
     return <p>Protected administration</p>;
 }
 
+function expectHiddenAdmin(output: HTMLElement) {
+    expect(output.textContent).not.toContain('Protected administration');
+    expect(output.querySelector('a[href="/admin/compute"]')).toBeNull();
+    expect(output.querySelector('nav[aria-label="Breadcrumb"]')).toBeNull();
+}
+
 it.each([false, true])(
     'admits nested administration only for administrators (administrator: %s)',
     async (administrator) => {
@@ -36,9 +42,8 @@ it.each([false, true])(
                 if (!administrator) {
                     expect(output.querySelector('h1')?.textContent).toBe("We can't find that page");
                     expect(mounted).not.toHaveBeenCalled();
-                    expect(output.textContent).not.toContain('Protected administration');
-                    expect(output.querySelector('a[href="/admin/compute"]')).toBeNull();
-                    expect(output.querySelector('nav[aria-label="Breadcrumb"]')).toBeNull();
+                    expectHiddenAdmin(output);
+
                     return;
                 }
 
