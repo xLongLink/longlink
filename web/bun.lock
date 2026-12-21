@@ -11,7 +11,7 @@
         "@tanstack/react-query": "^5.108.7",
         "@tanstack/react-table": "9.3.1",
         "@tanstack/react-virtual": "^3.14.26",
-        "@xlonglink/core": "0.10.3",
+        "@xlonglink/core": "0.10.4",
         "clsx": "^2.1.1",
         "es-module-shims": "^2.8.4",
         "es-toolkit": "^1.54.0",
@@ -420,7 +420,7 @@
 
     "@upsetjs/venn.js": ["@upsetjs/venn.js@2.0.0", "", { "optionalDependencies": { "d3-selection": "^3.0.0", "d3-transition": "^3.0.1" } }, "sha512-WbBhLrooyePuQ1VZxrJjtLvTc4NVfpOyKx0sKqioq9bX1C1m7Jgykkn8gLrtwumBioXIqam8DLxp88Adbue6Hw=="],
 
-    "@xlonglink/core": ["@xlonglink/core@0.10.3", "", { "dependencies": { "@base-ui/react": "^1.9.0", "@base-ui/utils": "0.5.0", "@dicebear/core": "^11.2.0", "@dicebear/styles": "^11.2.0", "@fontsource-variable/caveat": "^5.3.1", "@fontsource-variable/geist": "^5.3.1", "@fontsource-variable/geist-mono": "^5.3.1", "@types/geojson": "^7946.0.16", "@types/mdast": "^4.0.4", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "lucide-react": "^1.73.0", "mdast-util-directive": "^3.2.1", "mermaid": "^11.17.2", "micromark-extension-directive": "^4.0.0", "roughjs": "^4.6.6", "tailwind-merge": "^3.7.3", "unified": "^11.0.5" }, "peerDependencies": { "@tanstack/react-table": "9.3.1", "@tanstack/react-virtual": "^3.14.26", "maplibre-gl": "6.22.0", "pdfjs-dist": "6.5.438", "react": "^19.0.0", "react-dom": "^19.0.0", "react-error-boundary": "^6.1.7", "react-hook-form": "^7.93.0", "react-router": "^8.5.5", "recharts": "^3.11.0", "shiki": "^4.6.1", "sonner": "^2.0.8", "zod": "^4.6.7" }, "optionalPeers": ["react-router"], "bin": { "core": "bin/core.js" } }, "sha512-Fg1Bs28nAsg667rcOsG3UA/J3ky5JKoeSvw7hW+jMubm9AkYPvecDQ9sfPe7W0otVT4Wf4wDjyA8+1s1KKYHWg=="],
+    "@xlonglink/core": ["@xlonglink/core@0.10.4", "", { "dependencies": { "@base-ui/react": "^1.9.0", "@base-ui/utils": "0.5.0", "@dicebear/core": "^11.2.0", "@dicebear/styles": "^11.2.0", "@fontsource-variable/caveat": "^5.3.1", "@fontsource-variable/geist": "^5.3.1", "@fontsource-variable/geist-mono": "^5.3.1", "@types/geojson": "^7946.0.16", "@types/mdast": "^4.0.4", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "lucide-react": "^1.73.0", "mdast-util-directive": "^3.2.1", "mermaid": "^11.17.2", "micromark-extension-directive": "^4.0.0", "next-themes": "^0.4.6", "roughjs": "^4.6.6", "tailwind-merge": "^3.7.3", "unified": "^11.0.5" }, "peerDependencies": { "@tanstack/react-table": "9.3.1", "@tanstack/react-virtual": "^3.14.26", "maplibre-gl": "6.22.0", "pdfjs-dist": "6.5.438", "react": "^19.0.0", "react-dom": "^19.0.0", "react-error-boundary": "^6.1.7", "react-hook-form": "^7.93.0", "react-router": "^8.5.5", "recharts": "^3.11.0", "shiki": "^4.6.1", "sonner": "^2.0.8", "zod": "^4.6.7" }, "optionalPeers": ["react-router"], "bin": { "core": "bin/core.js" } }, "sha512-ZDjT7AD97N7cbgdhwTXMkblCtlllHx/Y93XLPbAn1ME/uNRkIpSkUqDnZTlK7PlG6b4ZpCyahAXBoas27HmvrQ=="],
 
     "acorn": ["acorn@8.18.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-lGq+9yr1/GuAWaVYIHRjvvySG5/4VfKIvC8EWxStPdcDh/Ka7FG3twP6v4d5BkravUilhIAsG4Qj83t02LWUPQ=="],
 
@@ -951,6 +951,8 @@
     "natural-compare": ["natural-compare@1.4.0", "", {}, "sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw=="],
 
     "natural-orderby": ["natural-orderby@5.0.0", "", {}, "sha512-kKHJhxwpR/Okycz4HhQKKlhWe4ASEfPgkSWNmKFHd7+ezuQlxkA5cM3+XkBPvm1gmHen3w53qsYAv+8GwRrBlg=="],
+
+    "next-themes": ["next-themes@0.4.6", "", { "peerDependencies": { "react": "^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc", "react-dom": "^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc" } }, "sha512-pZvgD5L0IEvX5/9GWyHMf3m8BKiVQwsCMHfoFosXtXBMnaS0ZnIJ9ST4b4NqLVKDEm8QBxoNNGNaBv2JNF6XNA=="],
 
     "node-addon-api": ["node-addon-api@7.1.1", "", {}, "sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ=="],
 

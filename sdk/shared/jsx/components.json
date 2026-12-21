@@ -2355,7 +2355,7 @@
             "name": "Text",
             "category": "Display",
             "introduction": "Displays text with configurable typography, semantic tone, alignment, and optional truncation. Use Heading for titles.",
-            "guidance": "Inherits surrounding typography unless size, weight, tone, or align is supplied. Use tone=\"muted\" for supporting text and tone=\"destructive\" for errors. Native HTML attributes, ARIA and data attributes, and event handlers are forwarded without styling overrides.",
+            "guidance": "Inherits surrounding typography by default. Use tone=\"muted\" for supporting text and tone=\"destructive\" for errors. Native HTML attributes, ARIA and data attributes, and event handlers are forwarded without styling overrides.",
             "properties": [
                 {
                     "name": "as",
@@ -2364,6 +2364,7 @@
                     "description": "Renders inline text or a semantic paragraph."
                 },
                 { "name": "children", "type": "ReactNode", "description": "Text content." },
+                { "name": "font", "type": "\"mono\"", "description": "Uses monospace text and wraps long identifiers." },
                 {
                     "name": "size",
                     "type": "\"xs\" | \"sm\" | \"base\" | \"lg\" | \"xl\" | \"2xl\"",
