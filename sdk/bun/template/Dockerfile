@@ -2,8 +2,8 @@ FROM gcr.io/distroless/cc-debian12:nonroot@sha256:9dac0a79194e45a7da0158a9c6da57
 WORKDIR /app
 COPY dist/solution ./solution
 COPY dist/web ./dist/web
-COPY template/src/views ./template/src/views
-COPY template/migrations ./template/migrations
+COPY src/views ./src/views
+COPY migrations ./migrations
 ENV LONGLINK_ENV=production
 USER 10001:10001
 EXPOSE 8000

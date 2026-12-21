@@ -1,4 +1,4 @@
 {
     "compilerOptions": { "jsx": "react", "target": "ES2022", "lib": ["ES2022", "DOM"] },
-    "include": ["src/views/**/*.jsx", "../node_modules/longlink/dist/jsx/frontend.d.ts"]
+    "include": ["src/views/**/*.jsx", "node_modules/longlink/dist/jsx/frontend.d.ts"]
 }
