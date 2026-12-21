@@ -218,8 +218,7 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
                     database_storage_bytes: 21_474_836_480
                 });
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         transport.mockRestore();
@@ -296,8 +295,7 @@ it('keeps database editing available with failed metrics and cancels without sav
                 expect(patches).not.toHaveBeenCalled();
                 expect(client.getQueryData(['api', `${base}/usage`])).toEqual(usage);
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         transport.mockRestore();
@@ -380,8 +378,7 @@ it('waits for a sleeping database to wake before measuring disk usage and stops 
                 expect(database?.textContent).toContain('- / 2 GiB');
                 expect(database?.textContent).not.toContain('0.5 / 2 GiB');
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         vi.useRealTimers();

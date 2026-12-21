@@ -46,14 +46,18 @@ function CurrentRoute() {
     return <output aria-label="Current route">{pathname + search + hash}</output>;
 }
 
+interface SettingsOptions {
+    access: UserOrganizationMembership;
+    memberRows: OrganizationMemberAccessResponse[];
+    fragment?: string;
+    search?: string;
+    expectedErrors?: unknown[];
+}
+
 /** Mounts the real membership boundary so refreshed permissions reach the settings controls. */
 async function withOrganizationSettings(
-    access: UserOrganizationMembership,
-    memberRows: OrganizationMemberAccessResponse[],
-    check: (output: HTMLElement, client: QueryClient) => Promise<void>,
-    fragment = 'members',
-    search = '',
-    expectedErrors: unknown[] = []
+    { access, memberRows, fragment = 'members', search = '', expectedErrors = [] }: SettingsOptions,
+    check: (output: HTMLElement, client: QueryClient) => Promise<void>
 ) {
     const errors: unknown[] = [];
 
@@ -87,8 +91,7 @@ async function withOrganizationSettings(
             </TestAccountProvider>
         </ApiErrorContext>,
         async (output) => check(output, client),
-        `/orgs/${access.organization.id}/settings${search}#${fragment}`,
-        client
+        { path: `/orgs/${access.organization.id}/settings${search}#${fragment}`, client }
     );
     expect(errors).toEqual(expectedErrors);
 }
@@ -151,7 +154,7 @@ it('refreshes current membership and account permissions after self-demotion', a
     });
 
     try {
-        await withOrganizationSettings(access, accessMembers, async (output) => {
+        await withOrganizationSettings({ access, memberRows: accessMembers }, async (output) => {
             expect(output.querySelector('table button[aria-haspopup="menu"]')).not.toBeNull();
             expect(output.querySelector('output[aria-label="Account organization role"]')?.textContent).toBe('admin');
 
@@ -207,7 +210,7 @@ it('keeps a replacement member confirmation open when an older action completes'
     });
 
     try {
-        await withOrganizationSettings(membership, members, async (output) => {
+        await withOrganizationSettings({ access: membership, memberRows: members }, async (output) => {
             // Act
             await chooseMemberAction(output, 'Mina', 'Set as Write');
 
@@ -256,7 +259,7 @@ it('keeps a replacement member confirmation open when an older action completes'
 });
 
 it('opens organization settings sections from the toolbar menu on the first selection', async () => {
-    await withOrganizationSettings(membership, members, async (output) => {
+    await withOrganizationSettings({ access: membership, memberRows: members }, async (output) => {
         const trigger = output.querySelector<HTMLButtonElement>('button[aria-label="Settings"]');
 
         if (!trigger) throw new Error('Expected the organization settings menu');
@@ -303,8 +306,7 @@ it('falls back to General and loads the destination only after keyboard navigati
 
     try {
         await withOrganizationSettings(
-            membership,
-            members,
+            { access: membership, memberRows: members, fragment: 'unknown', search: '?source=directory' },
             async (output) => {
                 const events = userEvent.setup();
                 const disclosure = [...output.querySelectorAll<HTMLButtonElement>('nav button')].find(
@@ -345,9 +347,7 @@ it('falls back to General and loads the destination only after keyboard navigati
                 expect([
                     ...output.querySelectorAll('nav[aria-label="Settings sections"] a[aria-current="page"]')
                 ]).toEqual([registries]);
-            },
-            'unknown',
-            '?source=directory'
+            }
         );
     } finally {
         transport.mockRestore();
@@ -381,7 +381,7 @@ it.each(['admin', 'owner'] as const)('leaves revoked organization access after s
     });
 
     try {
-        await withOrganizationSettings(access, accessMembers, async (output, client) => {
+        await withOrganizationSettings({ access, memberRows: accessMembers }, async (output, client) => {
             // Act
             await chooseMemberAction(output, user.name, 'Remove member');
 
@@ -453,8 +453,7 @@ it('attempts revocation offline and serializes rapid revocations until refresh c
 
     try {
         await withOrganizationSettings(
-            membership,
-            members,
+            { access: membership, memberRows: members, fragment: 'invitations' },
             async (output, client) => {
                 await act(async () => client.setQueryData(['api', `${base}/invitations`], invitations));
                 await vi.waitFor(() => expect(output.querySelectorAll('tbody button')).toHaveLength(2));
@@ -501,8 +500,7 @@ it('attempts revocation offline and serializes rapid revocations until refresh c
                     `DELETE ${base}/invitations/${invitations[1].id}`,
                     `GET ${base}/invitations`
                 ]);
-            },
-            'invitations'
+            }
         );
     } finally {
         onlineManager.setOnline(wasOnline);
@@ -548,8 +546,7 @@ it('retains a failed invitation draft, refreshes saved invitations, and retries 
 
     try {
         await withOrganizationSettings(
-            membership,
-            members,
+            { access: membership, memberRows: members, fragment: 'invitations', expectedErrors: [expect.any(Error)] },
             async (output) => {
                 const events = userEvent.setup();
                 const open = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Invite');
@@ -597,10 +594,7 @@ it('retains a failed invitation draft, refreshes saved invitations, and retries 
                     `GET ${base}/invitations`
                 ]);
                 await act(async () => finishRefresh(Response.json([invitation])));
-            },
-            'invitations',
-            '',
-            [expect.any(Error)]
+            }
         );
     } finally {
         finishRefresh(Response.json([invitation]));
@@ -639,8 +633,7 @@ it('does not dismiss a reopened invitation dialog when an earlier submission com
 
     try {
         await withOrganizationSettings(
-            membership,
-            members,
+            { access: membership, memberRows: members, fragment: 'invitations' },
             async (output) => {
                 const events = userEvent.setup();
 
@@ -697,8 +690,7 @@ it('does not dismiss a reopened invitation dialog when an earlier submission com
                     )
                 );
                 expect(requests).toEqual([`POST ${base}/invitations`, `GET ${base}/invitations`]);
-            },
-            'invitations'
+            }
         );
     } finally {
         finishInvitation(new Response(null, { status: 204 }));

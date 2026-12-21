@@ -171,7 +171,7 @@ it('captures fragment proof and preserves history state before layout observers 
                 expect(verify.mock.calls[0]?.[0].token).toBe('url-proof');
                 expect(sessionStorage.getItem('verification.token')).toBeNull();
             },
-            '/verify?keep=1#token=url-proof'
+            { path: '/verify?keep=1#token=url-proof' }
         );
     } finally {
         window.history.replaceState(originalState, '', originalUrl);
@@ -246,7 +246,7 @@ it.each(['getItem', 'setItem'] as const)(
                     if (method === 'getItem') expect(verify).not.toHaveBeenCalled();
                     else expect(verify.mock.calls[0]?.[0].signal.aborted).toBe(true);
                 },
-                method === 'setItem' ? '/verify#token=proof' : '/verify'
+                { path: method === 'setItem' ? '/verify#token=proof' : '/verify' }
             );
         } finally {
             storage.mockRestore();

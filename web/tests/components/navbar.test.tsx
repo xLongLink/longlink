@@ -92,7 +92,7 @@ it('navigates away from a missing page and keeps the drawer closed on router bac
             );
             expect(open.getAttribute('aria-expanded')).toBe('false');
         },
-        '/docs/missing/'
+        { path: '/docs/missing/' }
     );
 });
 

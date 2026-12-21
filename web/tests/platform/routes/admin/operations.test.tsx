@@ -134,7 +134,7 @@ it('opens failed operation metadata with its failure reason and creation and com
                 expect(url.searchParams.get('page')).toBe('1');
                 expect(url.searchParams.get('page_size')).toBe('25');
             },
-            '/admin/operations'
+            { path: '/admin/operations' }
         );
     } finally {
         transport.mockRestore();

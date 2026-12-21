@@ -48,7 +48,7 @@ it('uses the sidebar and selects the longest nested route with a trailing slash'
             );
             expect(Array.from(output.querySelectorAll('button'), (button) => button.textContent)).toContain('Account');
         },
-        '/admin/users/active/42/'
+        { path: '/admin/users/active/42/' }
     );
 });
 
@@ -182,7 +182,7 @@ it('supports keyboard SPA navigation and restores selection and breadcrumb after
                 'Overview'
             );
         },
-        '/admin'
+        { path: '/admin' }
     );
 });
 
@@ -246,7 +246,7 @@ it('closes only mobile navigation and only after an unmodified, uncanceled route
             await act(async () => viewport.setViewport({ width: 1280 }));
             expect(output.querySelector('button[aria-label="Collapse sidebar"]')).not.toBeNull();
         },
-        '/admin'
+        { path: '/admin' }
     );
 });
 

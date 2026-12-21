@@ -67,7 +67,7 @@ it.each([
                 expect(errors).toHaveLength(1);
                 expect(errors[0]).toMatchObject({ status });
             },
-            `/orgs/${membership.organization.id}/solutions/solution/nested`
+            { path: `/orgs/${membership.organization.id}/solutions/solution/nested` }
         );
     } finally {
         transport.mockRestore();
@@ -192,8 +192,7 @@ it('keeps the shell and current content during refresh, but clears content when 
                 expect(output.textContent).not.toContain('Updated orders');
                 expect(output.textContent).toContain('Other company');
             },
-            `/orgs/${membership.organization.id}`,
-            client
+            { path: `/orgs/${membership.organization.id}`, client }
         );
     } finally {
         transport.mockRestore();
@@ -291,7 +290,7 @@ it.each([
                 expect(errors[0]).toBeInstanceOf(ApiError);
                 expect(errors[0]).toMatchObject({ status, url: `http://localhost${base}` });
             },
-            `/orgs/${membership.organization.id}`
+            { path: `/orgs/${membership.organization.id}` }
         );
     } finally {
         transport.mockRestore();
@@ -345,7 +344,7 @@ it('mounts nested solution content only after membership is admitted', async () 
                 expect(output.querySelector('[aria-label="Loading solution"]')).toBeNull();
                 expect(reportError).not.toHaveBeenCalled();
             },
-            `/orgs/${membership.organization.id}/solutions/solution/nested`
+            { path: `/orgs/${membership.organization.id}/solutions/solution/nested` }
         );
     } finally {
         transport.mockRestore();

@@ -222,8 +222,7 @@ it('guards revocation through deletion and refresh, reports failure, and permits
                 expect(second.hasAttribute('aria-busy')).toBe(false);
                 expect(reportError).toHaveBeenCalledOnce();
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         failDelete(Response.json({ detail: 'Cannot revoke' }, { status: 503 }));

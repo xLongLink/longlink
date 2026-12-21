@@ -59,8 +59,10 @@ export function renderStatic(children: ReactNode, path = '/', resources: readonl
 export async function withMounted(
     children: ReactNode,
     check: (output: HTMLElement) => Promise<void>,
-    path = '/',
-    client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
+    {
+        path = '/',
+        client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
+    }: { path?: string; client?: QueryClient } = {}
 ) {
     const root = mountRoot();
 

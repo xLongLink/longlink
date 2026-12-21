@@ -203,8 +203,7 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
                 // Assert
                 await submitRegistration(controls, writes);
             },
-            '/admin/compute',
-            client
+            { path: '/admin/compute', client }
         );
     } finally {
         transport.mockRestore();

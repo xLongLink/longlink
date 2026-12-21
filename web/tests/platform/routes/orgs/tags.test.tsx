@@ -118,8 +118,7 @@ it.each([
                 const newFirstUp = await action('Operations', 'Move Up');
                 expect(newFirstUp.getAttribute('aria-disabled')).toBe('true');
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         finishRefresh(Response.json(tags));

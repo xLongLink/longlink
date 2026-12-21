@@ -66,7 +66,7 @@ it('recovers a failed public metadata read through the root boundary without req
                 });
                 expect(requests.some((path) => path.includes('/organizations'))).toBe(false);
             },
-            `/00000000-0000-4000-8000-000000000004/${solutionId}`
+            { path: `/00000000-0000-4000-8000-000000000004/${solutionId}` }
         );
     } finally {
         transport.mockRestore();
@@ -116,7 +116,7 @@ it.each(['missing', 'wrong organization', 'invalid UUID'])(
                         expect(requests.some((path) => path.includes('/public/solutions/'))).toBe(false);
                     }
                 },
-                `/${failure === 'invalid UUID' ? 'not-a-uuid' : organizationId}/${solutionId}/orders/123`
+                { path: `/${failure === 'invalid UUID' ? 'not-a-uuid' : organizationId}/${solutionId}/orders/123` }
             );
         } finally {
             transport.mockRestore();
