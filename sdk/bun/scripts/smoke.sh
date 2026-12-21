@@ -13,7 +13,7 @@ cd "$workspace"
 mkdir cli
 cd cli
 bun add "longlink@file:$archive"
-bun run longlink init ../orders
+bun run longlink init ../orders --ci github
 cd ../orders
 test "$(jq -r .dependencies.longlink package.json)" = "$(jq -r .version ../cli/node_modules/longlink/package.json)"
 bun add "longlink@file:$archive"
@@ -23,7 +23,8 @@ bun run typecheck
 bun test
 bun run generate
 bun run migrate
-bun run build
+test -s .github/workflows/solution.yml
+bun run build --compile-only
 dist/solution environments | jq -e 'any(.name == "PROJECT_LIMIT" and .required == false)'
 LONGLINK_ENV=development dist/solution permissions | jq -e '.endpoints | any(.path == "/api/projects")'
 

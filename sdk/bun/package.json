@@ -16,7 +16,8 @@
         "longlink": "bin/longlink.ts"
     },
     "files": [
-        "bin/longlink.ts",
+        "bin",
+        "ci",
         "src",
         "template/Dockerfile",
         "template/*.ts",
@@ -46,7 +47,7 @@
         "integration": "bun run frontend && TEST_POSTGRES=1 bun test tests",
         "frontend": "bun run --cwd ../../web build:sdk:bundle bun",
         "build": "cd template && bun ../bin/longlink.ts build",
-        "image": "bun scripts/image.ts"
+        "image": "bun run frontend && bun run build"
     },
     "dependencies": {
         "@electric-sql/pglite": "^0.6.3",
