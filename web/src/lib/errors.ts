@@ -1,13 +1,13 @@
 import { ApiError } from '@/lib/api';
 import { createContext, useContext } from 'react';
 import { isNetworkError, isTimeoutError } from 'ky';
-import { isCancelledError } from '@tanstack/react-query';
+import { CancelledError } from '@tanstack/react-query';
 
 export const ApiErrorContext = createContext<ErrorReporter | null>(null);
 
 export function isCanceledRequest(cause: unknown) {
     return (
-        isCancelledError(cause) ||
+        cause instanceof CancelledError ||
         ((cause instanceof Error || cause instanceof DOMException) && cause.name === 'AbortError')
     );
 }

@@ -35,9 +35,8 @@ function findActiveTab(tabs: readonly NavigationTab[], pathname: string): Naviga
     for (const tab of tabs) {
         const tabPathname = tab.href.replace(/\/+$/u, '') || '/';
 
-        if (tabPathname !== normalizedPathname && !normalizedPathname.startsWith(`${tabPathname}/`)) continue;
-
-        if (tabPathname.length > bestMatchLength) {
+        const matches = tabPathname === normalizedPathname || normalizedPathname.startsWith(`${tabPathname}/`);
+        if (matches && tabPathname.length > bestMatchLength) {
             bestTab = tab;
             bestMatchLength = tabPathname.length;
         }

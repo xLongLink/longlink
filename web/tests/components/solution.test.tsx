@@ -836,7 +836,8 @@ describe('SolutionPage', () => {
                     port.postMessage({ id: 1, path: 'entry.js' });
 
                     // Assert
-                    await vi.waitFor(() => expect(replies).toEqual([{ id: 1, source }]));
+                    const expected = [{ id: 1, source }];
+                    await vi.waitFor(() => expect(replies).toEqual(expected));
                 }
                 expect(moduleRequests).toHaveLength(initial === 'verified' ? 1 : 2);
 

@@ -3,8 +3,8 @@
 import { z } from 'zod';
 import { ApiError } from '@/lib/api';
 import { it, expect, vi } from 'vitest';
+import { QueryObserver, CancelledError } from '@tanstack/react-query';
 import { apiQueryOptions, createQueryRuntime } from '@/lib/react-query';
-import { QueryObserver, isCancelledError } from '@tanstack/react-query';
 
 it('automatically cancels and removes prior-account API queries when a new identity is published', async () => {
     // Arrange
@@ -45,7 +45,7 @@ it('automatically cancels and removes prior-account API queries when a new ident
         runtime.client.setQueryData(privateKey, ['private-a']);
         runtime.client.setQueryData(runtimeKey, 'runtime');
         pending = Promise.allSettled([
-            runtime.client.fetchQuery({
+            runtime.client.query({
                 queryKey: pendingKey,
                 retry: false,
                 queryFn: async ({ signal }) => {
@@ -68,7 +68,7 @@ it('automatically cancels and removes prior-account API queries when a new ident
             expect(runtime.client.getQueryState(pendingKey)).toBeUndefined();
         });
         const [result] = await pending;
-        expect(result.status === 'rejected' && isCancelledError(result.reason)).toBe(true);
+        expect(result.status === 'rejected' && result.reason instanceof CancelledError).toBe(true);
         expect(runtime.client.getQueryData(identityKey)).toEqual({ id: 'account-b' });
         expect(runtime.client.getQueryData(runtimeKey)).toBe('runtime');
         expect(publicSignals.every((signal) => !signal.aborted)).toBe(true);
@@ -80,8 +80,8 @@ it('automatically cancels and removes prior-account API queries when a new ident
             )
         );
     } finally {
-        unsubscribePublic.forEach((unsubscribe) => unsubscribe());
-        publicObservers.forEach((observer) => observer.destroy());
+        for (const unsubscribe of unsubscribePublic) unsubscribe();
+        for (const observer of publicObservers) observer.destroy();
         releasePublic(['public-data']);
         runtime.client.clear();
         release(['late-private-a']);
@@ -138,7 +138,7 @@ it('revalidates resource 401s without losing a valid session, but clears private
 
         // Act
         const protectedOptions = apiQueryOptions('/api/v1/protected', z.object({ id: z.string() }));
-        const resource = runtime.client.fetchQuery(protectedOptions);
+        const resource = runtime.client.query(protectedOptions);
 
         // Assert
         await expect(resource).rejects.toBeInstanceOf(ApiError);
@@ -212,19 +212,19 @@ it('reports a polling incident once until success resets it, even beyond generic
 
     try {
         // Act / Assert
-        await expect(runtime.client.fetchQuery(options)).rejects.toBe(firstFailure);
+        await expect(runtime.client.query(options)).rejects.toBe(firstFailure);
         expect(messages).toEqual(['Deployment unavailable']);
 
         clock.mockReturnValue(16_000);
-        await expect(runtime.client.fetchQuery(options)).rejects.toBe(repeatedFailure);
+        await expect(runtime.client.query(options)).rejects.toBe(repeatedFailure);
         expect(messages).toEqual(['Deployment unavailable']);
 
         clock.mockReturnValue(22_000);
-        await expect(runtime.client.fetchQuery(options)).resolves.toBe('ready');
+        await expect(runtime.client.query(options)).resolves.toBe('ready');
         expect(messages).toEqual(['Deployment unavailable']);
 
         clock.mockReturnValue(28_000);
-        await expect(runtime.client.fetchQuery(options)).rejects.toBe(recurringFailure);
+        await expect(runtime.client.query(options)).rejects.toBe(recurringFailure);
         expect(messages).toEqual(['Deployment unavailable', 'Deployment unavailable']);
     } finally {
         runtime.client.clear();

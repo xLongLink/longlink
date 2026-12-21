@@ -10,17 +10,24 @@ export {
     CompanyLoading as HydrateFallback
 } from '@/platform/components/company-state';
 
+function companySearch(page: number, query?: string) {
+    const params = new URLSearchParams();
+    if (query !== undefined) params.set('q', query);
+    params.set('page', String(page));
+    return params;
+}
+
 /** Loads public search results with navigation cancellation. */
 export async function loader({ request }: LoaderFunctionArgs) {
     const search = new URL(request.url).searchParams;
-    const q = (search.get('q') ?? '').trim();
+    const query = (search.get('q') ?? '').trim();
     const requestedPage = Number(search.get('page') ?? 1);
     const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
-    const payload = await api
-        .get('/api/v1/companies', { searchParams: { q, page, page_size: 25 }, signal: request.signal })
-        .json<unknown>();
+    const searchParams = companySearch(page, query);
+    searchParams.set('page_size', '25');
+    const payload = await api.get('/api/v1/companies', { searchParams, signal: request.signal }).json<unknown>();
 
-    return { ...zCompanyPage.parse(payload), q };
+    return { ...zCompanyPage.parse(payload), query };
 }
 
 /** Lists companies with URL-backed search and pagination. */
@@ -56,12 +63,12 @@ export default function ExploreCompanies() {
     }, [location.pathname, navigation.location]);
 
     useEffect(() => {
-        if (searchInput.current && submittedQuery.current !== data.q) {
-            searchInput.current.value = data.q;
+        if (searchInput.current && submittedQuery.current !== data.query) {
+            searchInput.current.value = data.query;
         }
         submittedQuery.current = null;
         // oxlint-disable-next-line react-hooks/exhaustive-effect-dependencies -- History entries can change while the query stays the same.
-    }, [data.q, location.key]);
+    }, [data.query, location.key]);
 
     return (
         <Stack as="section" container="5xl" gap={8} aria-label="Companies" aria-busy={navigation.state !== 'idle'}>
@@ -83,7 +90,7 @@ export default function ExploreCompanies() {
                                 maxLength={200}
                                 aria-label="Search companies"
                                 placeholder="Search companies"
-                                defaultValue={data.q}
+                                defaultValue={data.query}
                                 onChange={() => {
                                     clearTimeout(searchTimer.current);
                                     const form = searchInput.current?.form;
@@ -158,7 +165,7 @@ export default function ExploreCompanies() {
                     page={data.page}
                     pageSize={data.page_size}
                     totalItems={data.total}
-                    onPageChange={(page) => setSearchParams({ ...(data.q ? { q: data.q } : {}), page: String(page) })}
+                    onPageChange={(page) => setSearchParams(companySearch(page, data.query || undefined))}
                 />
             )}
         </Stack>

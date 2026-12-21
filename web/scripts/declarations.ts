@@ -15,16 +15,7 @@ export async function declarations() {
     const symbol = source && checker.getSymbolAtLocation(source);
     if (!symbol) throw new Error('Frontend declaration entry could not be resolved.');
     const exports = checker.getExportsOfModule(symbol);
-    const libraries = new Set<string>();
-    for (const file of program.getSourceFiles()) {
-        const name = file.fileName.split('/node_modules/').at(-1);
-        if (name === undefined || name === '' || name === file.fileName) continue;
-        const pkg = name
-            .split('/')
-            .slice(0, name.startsWith('@') ? 2 : 1)
-            .join('/');
-        if (pkg !== 'lucide-react') libraries.add(pkg);
-    }
+    const libraries = collectLibraries(program);
 
     const [bundle] = generateDtsBundle(
         [
@@ -82,4 +73,20 @@ export async function declarations() {
         .join(' | ');
     const globalDeclarations = `${globals.trimEnd().replaceAll(/^declare /gmu, '')}\n\ntype IconName = ${icons};\n\n${aliases}`;
     return `import * as NativeFrontend from './frontend';\n\n${native}\n\ndeclare global {\n${globalDeclarations.replaceAll(/^.+$/gmu, '    $&')}\n}\n`;
+}
+
+function collectLibraries(program: ts.Program) {
+    const libraries = new Set<string>();
+    for (const file of program.getSourceFiles()) {
+        const name = file.fileName.split('/node_modules/').at(-1);
+        if (name !== undefined && name !== '' && name !== file.fileName) {
+            const pkg = name
+                .split('/')
+                .slice(0, name.startsWith('@') ? 2 : 1)
+                .join('/');
+            if (pkg !== 'lucide-react') libraries.add(pkg);
+        }
+    }
+
+    return libraries;
 }

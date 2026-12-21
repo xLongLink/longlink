@@ -82,27 +82,15 @@ export function resolveNavigationUrl(baseUrl: string, path: string): string {
     const base = new URL(baseUrl, RELATIVE_URL_ORIGIN);
     const pathUrl = new URL(path, RELATIVE_URL_ORIGIN);
     const resolvedSegments = base.pathname.split('/').filter(Boolean);
-    const baseDepth = resolvedSegments.length;
+    const relative: string[] = [];
     const pathEnd = path.search(/[?#]/u);
     const pathSegments = (pathEnd === -1 ? path : path.slice(0, pathEnd)).split('/');
 
     // Apply relative path segments on top of the base path.
     for (const segment of pathSegments) {
-        // Ignore empty and current-directory segments.
-        if (!segment || segment === '.') continue;
-
-        // Resolve parent-directory segments without escaping the base.
-        if (segment === '..') {
-            // Only pop segments added by the relative path.
-            if (resolvedSegments.length > baseDepth) {
-                resolvedSegments.pop();
-            }
-
-            continue;
-        }
-
-        resolvedSegments.push(segment);
+        if (segment === '..') relative.pop();
+        else if (segment && segment !== '.') relative.push(segment);
     }
 
-    return `${base.origin === RELATIVE_URL_ORIGIN ? '' : base.origin}/${resolvedSegments.join('/')}${pathUrl.search}${pathUrl.hash}`;
+    return `${base.origin === RELATIVE_URL_ORIGIN ? '' : base.origin}/${[...resolvedSegments, ...relative].join('/')}${pathUrl.search}${pathUrl.hash}`;
 }
