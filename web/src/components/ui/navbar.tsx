@@ -39,7 +39,7 @@ export function Navbar({
     return (
         <header
             className={cn(
-                'public-navbar px-4 text-foreground [--primary:var(--foreground)] [--primary-foreground:var(--background)] sm:px-8',
+                'public-navbar px-4 text-foreground sm:px-8',
                 bordered && (!fixed || scrolled) && 'inset-shadow-[0_-1px_var(--border)]',
                 fixed && 'fixed inset-x-0 top-0 z-30',
                 fixed ? scrolled && 'bg-background/50 backdrop-blur-sm' : 'bg-background'
@@ -67,16 +67,14 @@ export function Navbar({
 
 /** Keeps public destinations and native link gestures identical in both navigation regions. */
 function PublicLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {
-    const tone = mobile ? undefined : 'muted';
-
     return (
         <>
             {publicLinks.map((link) => (
-                <Link key={link.href} tone={tone} href={link.href} onClick={onNavigate}>
+                <Link key={link.href} href={link.href} onClick={onNavigate}>
                     {link.label}
                 </Link>
             ))}
-            <Link tone={tone} href="https://github.com/xLongLink/longlink" isExternalLink onClick={onNavigate}>
+            <Link href="https://github.com/xLongLink/longlink" isExternalLink onClick={onNavigate}>
                 GitHub
             </Link>
             <Link variant="primary" size={mobile ? 'default' : 'sm'} href="/login/" onClick={onNavigate}>

@@ -1,11 +1,11 @@
 import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
 import { useForm } from 'react-hook-form';
+import { AuthLayout } from './auth-layout';
 import { useNavigate } from 'react-router';
 import { passwordSchema } from './validation';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AuthLayout, authButton } from './auth-layout';
 import { useQueryClient } from '@tanstack/react-query';
 import { clearSessionQueries } from '@/lib/react-query';
 import { useCurrentUser } from '@/platform/hooks/use-user';
@@ -57,11 +57,11 @@ export default function VerifyEmail() {
         >
             <title>Verify Your Email | LongLink</title>
             {verification?.status === 'error' ? (
-                <Link href="/auth/register" {...authButton}>
+                <Link href="/auth/register" variant="primary">
                     Request a new registration link
                 </Link>
             ) : (
-                <Button {...authButton} disabled aria-busy="true">
+                <Button disabled aria-busy="true">
                     Verifying your email...
                 </Button>
             )}
@@ -109,7 +109,7 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
         return (
             <AuthLayout title="Complete your account" description="Request a new registration link to continue.">
                 <title>Verify Your Email | LongLink</title>
-                <Link href={`/auth/register?${new URLSearchParams({ email })}`} {...authButton}>
+                <Link href={`/auth/register?${new URLSearchParams({ email })}`} variant="primary">
                     Request a new registration link
                 </Link>
             </AuthLayout>
@@ -128,9 +128,7 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
                         <Field name="password" required label="Password">
                             <Input aria-required="true" autoComplete="new-password" type="password" />
                         </Field>
-                        <Button {...authButton} type="submit">
-                            Create account
-                        </Button>
+                        <Button type="submit">Create account</Button>
                     </Stack>
                 </PlatformForm>
                 <Separator />

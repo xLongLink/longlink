@@ -1,7 +1,7 @@
 import { api } from '@/lib/api';
 import { useState } from 'react';
+import { AuthLayout } from './auth-layout';
 import { useSubmit } from '@/lib/hooks/use-submit';
-import { AuthLayout, authButton } from './auth-layout';
 import { Navigate, useSearchParams } from 'react-router';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -149,16 +149,10 @@ function ConsentForm({ consent, state }: ConsentProps) {
                         </Text>
                     ) : null}
                     <Stack gap={2}>
-                        <Button
-                            {...authButton}
-                            type="submit"
-                            name="decision"
-                            value="allow"
-                            disabled={selected.length === 0}
-                        >
+                        <Button type="submit" name="decision" value="allow" disabled={selected.length === 0}>
                             Allow access
                         </Button>
-                        <Button {...authButton} type="submit" name="decision" value="deny">
+                        <Button type="submit" name="decision" value="deny">
                             Deny
                         </Button>
                     </Stack>

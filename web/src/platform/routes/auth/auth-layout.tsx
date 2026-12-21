@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react';
 import { Box, Icon, Link, Text, Stack, Heading } from '@xlonglink/core/ui';
 
-export const authButton = { variant: 'outline', 'data-theme': 'light' } as const;
-
 /** Renders the shared standalone account page frame. */
 export function AuthLayout({
     children,
@@ -45,7 +43,7 @@ export function PasswordConfirmation({ children }: { children: string }) {
                     {children}
                 </Text>
             </Stack>
-            <Link href="/login" {...authButton}>
+            <Link href="/login" variant="primary">
                 Back to sign in
             </Link>
         </Stack>

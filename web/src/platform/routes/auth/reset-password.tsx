@@ -6,8 +6,8 @@ import { passwordSchema } from './validation';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useVerification } from '@/lib/hooks/use-verification';
+import { AuthLayout, PasswordConfirmation } from './auth-layout';
 import { PlatformForm } from '@/platform/components/platform-form';
-import { AuthLayout, authButton, PasswordConfirmation } from './auth-layout';
 import { Field, Link, Text, Input, Stack, Button } from '@xlonglink/core/ui';
 
 const PASSWORD_RESET_TOKEN_KEY = 'longlink.password-reset.token';
@@ -30,7 +30,7 @@ export default function ResetPassword() {
     });
 
     let body: ReactNode = (
-        <Button {...authButton} disabled aria-busy="true">
+        <Button disabled aria-busy="true">
             Reset password
         </Button>
     );
@@ -51,7 +51,7 @@ function ExpiredResetLink() {
             <Text as="p" size="sm" tone="muted" align="center">
                 This password reset link is invalid or expired. Request a new link to continue.
             </Text>
-            <Link href="/auth/forgot-password" {...authButton}>
+            <Link href="/auth/forgot-password" variant="primary">
                 Request another reset link
             </Link>
         </Stack>
@@ -92,9 +92,7 @@ function ResetPasswordForm() {
                 <Field name="password" required label="New password">
                     <Input autoComplete="new-password" aria-required="true" type="password" />
                 </Field>
-                <Button {...authButton} type="submit">
-                    Reset password
-                </Button>
+                <Button type="submit">Reset password</Button>
             </Stack>
         </PlatformForm>
     );

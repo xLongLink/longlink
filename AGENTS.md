@@ -71,6 +71,8 @@ TYPESCRIPT:
 - AVOID single-use helpers, unnecessary abstractions, duplicated state, dead code, or complex solutions.
 
 UI/COMPONENTS:
+- DO define shared components, styles, themes, and design tokens in `~/Documents/core`.
+- DO flag UI workarounds in LongLink, fix the cause in Core, and remove the workaround.
 - DO import reusable UI and styling from the public `@xlonglink/core` API.
 - DO keep routing, data fetching, submission, and error reporting in LongLink.
 - DON'T move application providers, SDK bindings, or sandbox policies into Core.
