@@ -13,7 +13,7 @@ import { createStaticHandler, createStaticRouter, StaticRouterProvider, type Rou
 const [target, destination = 'all'] = Bun.argv.slice(2);
 if (target !== 'api' && target !== 'sdk') throw new Error('Expected api or sdk');
 const sdk = target === 'sdk';
-if (!['all', 'shared', 'bun'].includes(destination)) throw new Error('Expected all, shared or bun');
+if (sdk && !['all', 'shared', 'bun'].includes(destination)) throw new Error('Expected all, shared or bun');
 const output = `build/${target}`;
 const directory = sdk ? `${output}/web` : output;
 const assets = sdk ? '/_longlink/assets' : '/assets';
@@ -30,7 +30,6 @@ const { outputs } = await Bun.build({
     minify: true,
     splitting: true,
     define: {
-        'import.meta.env.PROD': 'true',
         'import.meta.env.DEV': 'false',
         'import.meta.env.VERSION': JSON.stringify(process.env.VERSION ?? 'v0.0.0'),
         'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl)
@@ -72,10 +71,6 @@ async function document(file: string, pathname = '', children?: React.ReactNode)
     await Bun.write(`${directory}/${file}`, new Response(prelude));
 }
 
-function pagePath(page: string) {
-    return page === '/' ? '/' : `${page}/`;
-}
-
 function pageFile(page: string) {
     if (page === '/') return '__root.html';
     if (page === '/404') return '404.html';
@@ -90,7 +85,7 @@ if (sdk) {
     await cp('../sdk/shared/jsx', `${output}/jsx`, { recursive: true });
     await Bun.write(`${output}/jsx/frontend.d.ts`, await declarations());
     await publish(output, shared);
-    if (destination === 'all' || destination === 'bun') await publishSolution(shared, '../sdk/bun/dist');
+    if (destination !== 'shared') await publishSolution(shared, '../sdk/bun/dist');
     if (destination === 'all') await publishSolution(shared, '../sdk/python/longlink/.static');
 } else {
     await import('./preload');
@@ -98,18 +93,20 @@ if (sdk) {
     const { legalPaths, documentationPaths } = await import('../src/platform/publications');
     const pages = ['/', '/login', '/pricing', '/solutions', '/explore', ...legalPaths, ...documentationPaths];
     const handler = createStaticHandler(routes);
+    const urls = [];
     for (const page of [...pages, '/404']) {
-        const pathname = pagePath(page);
-        const context = await handler.query(new Request(new URL(pathname, siteUrl)));
+        const url = new URL(path.posix.join(page, '/'), siteUrl);
+        if (page !== '/login' && page !== '/404') urls.push(`    <url><loc>${url.href}</loc></url>`);
+        const context = await handler.query(new Request(url));
         if (context instanceof Response || context.errors) throw new Error(`Cannot render ${page}`, { cause: context });
         const router = createStaticRouter(handler.dataRoutes, context);
         await document(
             pageFile(page),
-            pathname,
+            url.pathname,
             <StaticRouterProvider router={router} context={context} hydrate={false} />
         );
     }
-    function spa(route: RouteObject): string[] {
+    const patterns = routes.flatMap(function spa(route: RouteObject): string[] {
         if (route.children) return route.children.flatMap(spa);
         if (route.path === undefined || route.path === '' || route.handle === 'not-found') return [];
         const pattern = `/${route.path}`;
@@ -117,15 +114,11 @@ if (sdk) {
         return (pattern.endsWith('/*') ? [pattern.slice(0, -2), pattern] : [pattern]).map((url) =>
             url.replaceAll(/:(?<param>[^/]+)/gu, '{$<param>}').replaceAll('*', '{path:path}')
         );
-    }
-    await Bun.write(`${directory}/spa.json`, JSON.stringify(routes.flatMap((route) => spa(route))));
-    const urls = pages
-        .filter((page) => page !== '/login')
-        .map((page) => `    <url><loc>${new URL(pagePath(page), siteUrl).href}</loc></url>`)
-        .join('\n');
+    });
+    await Bun.write(`${directory}/spa.json`, JSON.stringify(patterns));
     await Bun.write(
         `${directory}/sitemap-pages.xml`,
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
     );
     await Bun.write(
         `${directory}/robots.txt`,
