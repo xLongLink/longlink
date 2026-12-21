@@ -66,8 +66,15 @@ export function Sketch({ drawing, accent, labels, animate = false }: SketchProps
                     className={animate ? 'motion-safe:draw-accent' : undefined}
                 />
             </g>
-            {labels?.map((label, i) => (
-                <text key={label} x="21" y={i * 30 - 55} stroke="none" fill="#f5efdd" className="font-mono text-base">
+            {labels?.map((label, index) => (
+                <text
+                    key={label}
+                    x="21"
+                    y={index * 30 - 55}
+                    stroke="none"
+                    fill="#f5efdd"
+                    className="font-mono text-base"
+                >
                     {label}
                 </text>
             ))}

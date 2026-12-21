@@ -87,7 +87,7 @@ it('opens failed operation metadata with its failure reason and creation and com
         finished_at: '2026-10-16T12:01:00Z'
     });
     const operations = [
-        ...Array.from({ length: 24 }, (_, index) => ({
+        ...Array.from({ length: 24 }, (_value, index) => ({
             ...operation,
             id: `00000000-0000-4000-8000-${String(index + 10).padStart(12, '0')}`,
             resource_name: `Deployment ${index + 1}`,

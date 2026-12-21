@@ -1,8 +1,8 @@
 const layers = [
-    { name: 'General purpose', top: 141, bottom: 196, y: 312, label: -158 },
-    { name: 'Your industry', top: 92, bottom: 141, y: 218, label: 146 },
-    { name: 'Your country', top: 49, bottom: 92, y: 132, label: -120 },
-    { name: 'Your company', top: 0, bottom: 49, y: 22, label: 104 }
+    { name: 'General purpose', top: 141, bottom: 196, offsetY: 312, label: -158 },
+    { name: 'Your industry', top: 92, bottom: 141, offsetY: 218, label: 146 },
+    { name: 'Your country', top: 49, bottom: 92, offsetY: 132, label: -120 },
+    { name: 'Your company', top: 0, bottom: 49, offsetY: 22, label: 104 }
 ];
 
 /** Separate the four levels of customization, from shared tools to company-specific rules. */
@@ -47,14 +47,14 @@ export function Pyramid() {
                 </filter>
             </defs>
             <circle cx="220" cy="77" r="116" fill="url(#pyramid-glow)" />
-            {layers.map(({ name, top, bottom, y, label }, index) => {
+            {layers.map(({ name, top, bottom, offsetY, label }, index) => {
                 const tip = top === 0;
                 const end = (top + bottom) / 2 + (tip ? 24 : 14);
                 const height = (bottom - top) * 1.55;
                 const edge = (width: number) => `${-width} 0 L${width * 0.16} ${width * 0.31} L${width} 0`;
                 const face = `M${-top} 0 L${top * 0.16} ${top * 0.31} L${bottom * 0.16} ${height + bottom * 0.31} L${-bottom} ${height}Z`;
                 return (
-                    <g key={name} transform={`translate(220 ${y})`} color={tip ? '#ffb020' : '#f5efdd'}>
+                    <g key={name} transform={`translate(220 ${offsetY})`} color={tip ? '#ffb020' : '#f5efdd'}>
                         <path
                             transform={`scale(${Math.sign(label)} 1)`}
                             d={`M${Math.abs(label) + 100} 10 Q${end + 52} 3 ${end} ${height / 2} l9 -18 M${end} ${height / 2} l20 -1`}

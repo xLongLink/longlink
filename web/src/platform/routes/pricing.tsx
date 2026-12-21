@@ -28,8 +28,8 @@ const resources = [
         drawing: (
             <g transform="rotate(-12)">
                 <path d="M-114 -39H114V33H-114Z" fill="url(#graphite)" />
-                {[-101, -59, -17, 25, 67].map((x) => (
-                    <rect key={x} x={x} y="-26" width="34" height="43" rx="3" fill="#191919" />
+                {[-101, -59, -17, 25, 67].map((offsetX) => (
+                    <rect key={offsetX} x={offsetX} y="-26" width="34" height="43" rx="3" fill="#191919" />
                 ))}
                 <path d="M-109 33V45H-20V33M-10 33V45H109V33" />
             </g>
