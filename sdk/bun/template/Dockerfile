@@ -3,6 +3,7 @@ WORKDIR /app
 COPY dist/solution ./solution
 COPY dist/web ./dist/web
 COPY src/views ./src/views
+COPY src/assets ./src/assets
 COPY migrations ./migrations
 ENV LONGLINK_ENV=production
 USER 10001:10001

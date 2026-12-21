@@ -1,5 +1,5 @@
 [fmt]
-ignorePatterns = [".build/", "dist/", "template/migrations/"]
+ignorePatterns = [".build/", "dist/", "template/migrations/", "template/src/assets/"]
 arrowParens = "always"
 objectWrap = "collapse"
 printWidth = 120
@@ -10,7 +10,7 @@ tabWidth = 4
 trailingComma = "none"
 
 [lint]
-ignorePatterns = [".build/", "dist/", "template/migrations/"]
+ignorePatterns = [".build/", "dist/", "template/migrations/", "template/src/assets/"]
 typeAware = true
 typeCheck = true
 
@@ -57,3 +57,9 @@ all = "error"
 "import/group-exports" = "off"
 "import/exports-last" = "off"
 "import/consistent-type-specifier-style" = "off"
+
+[[lint.overrides]]
+files = ["template/src/views/**/*.jsx"]
+
+[lint.overrides.rules]
+"max-lines-per-function" = "off"

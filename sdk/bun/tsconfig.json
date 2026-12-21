@@ -8,5 +8,6 @@
         "types": ["bun"],
         "paths": { "@/*": ["./template/src/*"] }
     },
-    "include": ["bin", "src", "template", "tests", "scripts"]
+    "include": ["bin", "src", "template", "tests", "scripts"],
+    "exclude": ["template/src/assets"]
 }
