@@ -24,8 +24,7 @@ import {
     TableCell
 } from '@xlonglink/core/ui';
 
-/** Owns role-change and seat-removal confirmations only while the members section is active. */
-export default function MembersSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
+function useMemberSelection(base: string, role: OrganizationContext['role']) {
     const user = useAuthenticatedUser();
     const client = useQueryClient();
     const navigate = useNavigate();
@@ -42,84 +41,145 @@ export default function MembersSection({ base, role }: { base: string; role: Org
     // An open confirmation must respect refreshed caller and target roles as well as its original menu.
     const selectedMember = member ? members.find((row) => row.user.id === member.id) : undefined;
 
-    const canManageSelectedMember =
-        selectedMember !== undefined && permissions.canManageMember(role, selectedMember.role);
+    return {
+        user,
+        client,
+        navigate,
+        canAdminister,
+        member,
+        setMember,
+        closeMember,
+        members,
+        invalidateMembers,
+        selectedMember,
+        role
+    };
+}
 
+function useMembers(base: string, role: OrganizationContext['role']) {
+    const state = useMemberSelection(base, role);
+    const { user, client, navigate, member, closeMember, invalidateMembers } = state;
+
+    async function leaveOrganization() {
+        await navigate('/user/organizations', { replace: true });
+        client.removeQueries({ queryKey: ['api', base], exact: true });
+        await client.invalidateQueries({ queryKey: ['api', '/api/v1/me/organizations'], exact: true });
+    }
+    async function confirmChange() {
+        if (!member) return;
+        // Update access on the server before refreshing the member list.
+        if (member.action.kind === 'remove') {
+            await api.delete(`${base}/members/${member.id}`);
+
+            // Leave before clearing revoked access, without refetching an inaccessible member list.
+            if (member.id === user.id) {
+                await leaveOrganization();
+                return;
+            }
+        } else {
+            await api.patch(`${base}/members/${member.id}`, { json: { role: member.action.role } });
+        }
+
+        await refreshAccess(member.action.kind === 'role' && member.id === user.id);
+        closeMember();
+    }
+
+    async function refreshAccess(roleChanged: boolean) {
+        const refreshes = [invalidateMembers()];
+
+        if (roleChanged) {
+            refreshes.push(
+                client.invalidateQueries({ queryKey: ['api', base], exact: true }),
+                client.invalidateQueries({ queryKey: ['api', '/api/v1/me/organizations'], exact: true })
+            );
+        }
+
+        await Promise.all(refreshes);
+    }
+
+    return { ...state, confirmChange };
+}
+
+type Members = ReturnType<typeof useMembers>;
+function MemberActions({ row, setMember }: { row: Members['members'][number]; setMember: Members['setMember'] }) {
     return (
-        <>
-            <Stack gap={0}>
-                <Stack gap={4}>
-                    <Heading level={2}>Members</Heading>
-                    <Separator />
-                </Stack>
-                <Table wrap>
-                    <TableBody>
-                        {members.map((row) => (
-                            <TableRow key={row.user.id}>
-                                <TableCell>
-                                    <Stack direction="horizontal" gap={3} align="center">
-                                        <Avatar name={row.user.name} src={row.user.avatar} />
-                                        <Stack gap={0} align="start">
-                                            <Stack direction="horizontal" gap={1} align="center">
-                                                <Text>{row.user.name}</Text>
-                                                <Text size="xs" tone="muted">
-                                                    {row.role}
-                                                </Text>
-                                            </Stack>
+        <Dropdown
+            align="end"
+            trigger={
+                <Button variant="ghost" size="icon" aria-label={`Actions for ${row.user.name}`}>
+                    <Icon icon="ellipsis" size="sm" />
+                </Button>
+            }
+            items={[
+                ...permissions.assignableRoleSchema.options
+                    .filter((candidate) => candidate !== row.role)
+                    .map((candidate) => ({
+                        label: `Set as ${candidate[0].toUpperCase() + candidate.slice(1)}`,
+                        onClick: () => setMember({ id: row.user.id, action: { kind: 'role', role: candidate } })
+                    })),
+                { label: 'Remove member', onClick: () => setMember({ id: row.user.id, action: { kind: 'remove' } }) }
+            ]}
+        />
+    );
+}
+
+function MemberTable({ members, canAdminister, role, setMember }: Members) {
+    return (
+        <Stack gap={0}>
+            <Stack gap={4}>
+                <Heading level={2}>Members</Heading>
+                <Separator />
+            </Stack>
+            <Table wrap>
+                <TableBody>
+                    {members.map((row) => (
+                        <TableRow key={row.user.id}>
+                            <TableCell>
+                                <Stack direction="horizontal" gap={3} align="center">
+                                    <Avatar name={row.user.name} src={row.user.avatar} />
+                                    <Stack gap={0} align="start">
+                                        <Stack direction="horizontal" gap={1} align="center">
+                                            <Text>{row.user.name}</Text>
                                             <Text size="xs" tone="muted">
-                                                {row.user.email}
+                                                {row.role}
                                             </Text>
                                         </Stack>
+                                        <Text size="xs" tone="muted">
+                                            {row.user.email}
+                                        </Text>
                                     </Stack>
+                                </Stack>
+                            </TableCell>
+                            {canAdminister && (
+                                <TableCell align="end">
+                                    {permissions.canManageMember(role, row.role) && (
+                                        <MemberActions row={row} setMember={setMember} />
+                                    )}
                                 </TableCell>
-                                {canAdminister && (
-                                    <TableCell align="end">
-                                        {permissions.canManageMember(role, row.role) && (
-                                            <Dropdown
-                                                align="end"
-                                                trigger={
-                                                    <Button
-                                                        variant="ghost"
-                                                        size="icon"
-                                                        aria-label={`Actions for ${row.user.name}`}
-                                                    >
-                                                        <Icon icon="ellipsis" size="sm" />
-                                                    </Button>
-                                                }
-                                                items={[
-                                                    ...permissions.assignableRoleSchema.options
-                                                        .filter((candidate) => candidate !== row.role)
-                                                        .map((candidate) => ({
-                                                            label: `Set as ${candidate[0].toUpperCase() + candidate.slice(1)}`,
-                                                            onClick: () =>
-                                                                setMember({
-                                                                    id: row.user.id,
-                                                                    action: { kind: 'role', role: candidate }
-                                                                })
-                                                        })),
-                                                    {
-                                                        label: 'Remove member',
-                                                        onClick: () =>
-                                                            setMember({ id: row.user.id, action: { kind: 'remove' } })
-                                                    }
-                                                ]}
-                                            />
-                                        )}
-                                    </TableCell>
-                                )}
-                            </TableRow>
-                        ))}
-                        {members.length === 0 && (
-                            <TableRow>
-                                <TableCell colSpan={canAdminister ? 2 : 1} align="center">
-                                    <Empty title="No data" />
-                                </TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
-            </Stack>
-            {canManageSelectedMember && member && (
+                            )}
+                        </TableRow>
+                    ))}
+                    {members.length === 0 && (
+                        <TableRow>
+                            <TableCell colSpan={canAdminister ? 2 : 1} align="center">
+                                <Empty title="No data" />
+                            </TableCell>
+                        </TableRow>
+                    )}
+                </TableBody>
+            </Table>
+        </Stack>
+    );
+}
+
+/** Owns role-change and seat-removal confirmations only while the members section is active. */
+export default function MembersSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
+    const state = useMembers(base, role);
+    const { member, selectedMember, closeMember, confirmChange } = state;
+    return (
+        <>
+            <MemberTable {...state} />
+            {selectedMember && permissions.canManageMember(role, selectedMember.role) && member && (
                 <MembershipConfirmation
                     destructive={member.action.kind === 'remove'}
                     title={member.action.kind === 'remove' ? 'Remove member' : 'Change role'}
@@ -130,39 +190,7 @@ export default function MembersSection({ base, role }: { base: string; role: Org
                     }
                     actionLabel={member.action.kind === 'remove' ? 'Remove member' : 'Confirm'}
                     onClose={closeMember}
-                    onConfirm={async () => {
-                        // Update access on the server before refreshing the member list.
-                        if (member.action.kind === 'remove') {
-                            await api.delete(`${base}/members/${member.id}`);
-
-                            // Leave before clearing revoked access, without refetching an inaccessible member list.
-                            if (member.id === user.id) {
-                                await navigate('/user/organizations', { replace: true });
-                                client.removeQueries({ queryKey: ['api', base], exact: true });
-                                await client.invalidateQueries({
-                                    queryKey: ['api', '/api/v1/me/organizations'],
-                                    exact: true
-                                });
-
-                                return;
-                            }
-                        } else {
-                            await api.patch(`${base}/members/${member.id}`, { json: { role: member.action.role } });
-                        }
-
-                        // Refresh access-dependent controls after changing the current user's role.
-                        const refreshes = [invalidateMembers()];
-
-                        if (member.action.kind === 'role' && member.id === user.id) {
-                            refreshes.push(
-                                client.invalidateQueries({ queryKey: ['api', base], exact: true }),
-                                client.invalidateQueries({ queryKey: ['api', '/api/v1/me/organizations'], exact: true })
-                            );
-                        }
-
-                        await Promise.all(refreshes);
-                        closeMember();
-                    }}
+                    onConfirm={confirmChange}
                 />
             )}
         </>
