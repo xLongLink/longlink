@@ -97,17 +97,13 @@
     },
     "src/platform/routes/user/settings.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/solution/development.ts": { "unicorn/no-document-cookie": { "count": 1 } },
-    "src/views/actions.tsx": { "@typescript-eslint/max-params": { "count": 1 } },
     "src/views/compiler.ts": { "no-new-func": { "count": 1 } },
-    "src/views/filter-url.ts": { "complexity": { "count": 1 } },
     "src/views/hooks/use-api.ts": { "@typescript-eslint/no-unnecessary-type-parameters": { "count": 1 } },
     "src/views/hooks/use-form.ts": {
         "@typescript-eslint/no-use-before-define": { "count": 1 },
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 3 }
     },
-    "src/views/host.ts": { "max-statements": { "count": 2 }, "unicorn/prefer-export-from": { "count": 1 } },
-    "src/views/host/assets.ts": { "@typescript-eslint/max-params": { "count": 2 }, "max-statements": { "count": 1 } },
     "src/views/host/jsx-view.tsx": {
         "default-case": { "count": 1 },
         "max-lines": { "count": 1 },
@@ -133,7 +129,6 @@
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 2 }
     },
-    "src/views/url.ts": { "max-statements": { "count": 2 } },
     "tests/components/api-boundary.test.tsx": {
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 1 },

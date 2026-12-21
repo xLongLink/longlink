@@ -155,7 +155,10 @@ export function JsxView({
         // Authenticate the bootstrap by its WindowProxy and fresh session before transferring a private port.
         window.addEventListener('message', ready);
 
-        const loadModule = createModuleLoader(requestBaseUrl, runtime, kernel.modules, controller.signal);
+        const loadModule = createModuleLoader(
+            { base: requestBaseUrl, runtime, signal: controller.signal },
+            kernel.modules
+        );
         listen(assets.port1, controller.signal, async (event: MessageEvent<unknown>) => {
             if (controller.signal.aborted) return;
             const parsed = moduleMessageSchema.safeParse(event.data);
