@@ -20,6 +20,7 @@
         "ci",
         "src",
         "template/AGENTS.md",
+        "template/bunfig.toml",
         "template/Dockerfile",
         "template/*.ts",
         "template/*.json",

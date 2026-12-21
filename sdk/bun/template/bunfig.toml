@@ -1,0 +1,15 @@
+[fmt]
+ignorePatterns = ["dist/", "migrations/"]
+objectWrap = "collapse"
+printWidth = 120
+singleQuote = true
+sortPackageJson = false
+tabWidth = 4
+trailingComma = "none"
+
+[lint]
+ignorePatterns = ["dist/", "migrations/"]
+typeAware = true
+
+[lint.rules]
+"bun/format" = "error"
