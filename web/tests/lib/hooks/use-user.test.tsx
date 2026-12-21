@@ -143,8 +143,7 @@ it('serializes independent account controls and publishes canonical responses be
                     await vi.waitFor(() => expect(client.isMutating()).toBe(0));
                 }
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         unsubscribe();
@@ -220,8 +219,7 @@ it.each([
                     await vi.waitFor(() => expect(client.isMutating()).toBe(0));
                 }
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         transport.mockRestore();

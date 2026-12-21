@@ -202,8 +202,7 @@ it('attempts checkout offline, guards rapid activation, and permits retry after 
                 expect(requests).toHaveLength(2);
                 expect(reportError).toHaveBeenCalledOnce();
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         onlineManager.setOnline(wasOnline);

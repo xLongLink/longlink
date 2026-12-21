@@ -113,7 +113,7 @@ it.each([204, 503])('only confirms a reset email after a successful response, st
 
                 observer.disconnect();
             },
-            '/auth/forgot-password'
+            { path: '/auth/forgot-password' }
         );
     } finally {
         completeRequest(new Response(null, { status: 204 }));

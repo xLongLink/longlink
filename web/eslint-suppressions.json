@@ -216,7 +216,6 @@
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 2 }
     },
-    "tests/platform/render.tsx": { "@typescript-eslint/max-params": { "count": 1 } },
     "tests/platform/root.test.tsx": {
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 2 },
@@ -262,7 +261,6 @@
         "max-statements": { "count": 3 }
     },
     "tests/platform/routes/orgs/deployment-review.test.tsx": {
-        "@typescript-eslint/max-params": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 7 },
         "max-statements": { "count": 5 }
@@ -284,7 +282,6 @@
         "max-statements": { "count": 2 }
     },
     "tests/platform/routes/orgs/settings.test.tsx": {
-        "@typescript-eslint/max-params": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 8 },
         "max-statements": { "count": 8 }
@@ -326,7 +323,6 @@
         "max-statements": { "count": 4 }
     },
     "tests/publish.test.ts": { "max-statements": { "count": 1 } },
-    "tests/render.tsx": { "@typescript-eslint/max-params": { "count": 1 } },
     "tests/solution/profile.test.tsx": {
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 2 },

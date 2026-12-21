@@ -518,7 +518,7 @@ it('updates menu fragments and query keys independently and restores history ove
                 transfer.mockRestore();
             }
         },
-        '/solutions/orders/?filter=open&section=overview#details'
+        { path: '/solutions/orders/?filter=open&section=overview#details' }
     );
 });
 

@@ -118,8 +118,7 @@ it('keeps submission pending until the request and memberships refresh finish', 
                     expect(output.querySelector('table')?.textContent).toContain(membership.organization.name);
                 });
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         finishRequest(new Response(null, { status: 204 }));

@@ -163,8 +163,7 @@ it('revokes an open member confirmation when its target becomes an owner', async
             expect(document.querySelector('[role="alertdialog"]')).toBeNull();
             expect(memberActions(output, owner.email)).toBeNull();
         },
-        `${path}#members`,
-        client
+        { path: `${path}#members`, client }
     );
 });
 
@@ -206,8 +205,7 @@ it.each([
                 Array.from(listbox.querySelectorAll('[role="option"]'), (option) => option.textContent?.trim())
             ).toEqual(options);
         },
-        `${path}#invitations`,
-        client
+        { path: `${path}#invitations`, client }
     );
 });
 

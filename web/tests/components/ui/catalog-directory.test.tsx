@@ -211,8 +211,7 @@ it('switches the shipped usage period with keyboard controls and clears stale re
                 expect(usageCard.querySelector('[role="status"]')?.textContent).toBe('No data');
                 expect(usageCard.querySelector('[data-slot="chart-legend"]')?.textContent).toBe('Claude—GPT—Gemini—');
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         width.mockRestore();
