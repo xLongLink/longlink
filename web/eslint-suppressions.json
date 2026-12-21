@@ -136,29 +136,6 @@
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 1 }
     },
-    "tests/platform/routes/auth/forgot-password.test.tsx": {
-        "max-lines-per-function": { "count": 2 },
-        "max-statements": { "count": 1 }
-    },
-    "tests/platform/routes/auth/login.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 6 },
-        "max-statements": { "count": 6 }
-    },
-    "tests/platform/routes/auth/mcp.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 4 },
-        "max-statements": { "count": 2 }
-    },
-    "tests/platform/routes/auth/reset-password.test.tsx": {
-        "max-lines-per-function": { "count": 3 },
-        "max-statements": { "count": 2 }
-    },
-    "tests/platform/routes/auth/verify-email.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 7 },
-        "max-statements": { "count": 9 }
-    },
     "tests/platform/routes/docs/sdk/views/use-confirm.test.tsx": { "max-statements": { "count": 1 } },
     "tests/platform/routes/docs/sdk/views/view-layout.test.tsx": { "max-statements": { "count": 4 } },
     "tests/platform/routes/explore-solutions.test.tsx": { "max-statements": { "count": 3 } },
