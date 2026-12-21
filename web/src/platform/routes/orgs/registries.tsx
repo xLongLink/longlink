@@ -6,11 +6,61 @@ import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { RegistryForm } from '@/platform/routes/orgs/dialogs/registry-form';
 import { Empty, Stack, Table, Button, Heading, TableRow, Separator, TableBody, TableCell } from '@xlonglink/core/ui';
 
-/** Lists organization-owned registry connections without loading credentials. */
-export default function Registries({ base, canMaintain }: { base: string; canMaintain: boolean }) {
+function useRegistryList({ base, canMaintain }: { base: string; canMaintain: boolean }) {
     const confirm = useConfirm();
     const [connections, invalidate] = useApi(`${base}/registries`, schemas.zRegistryResponse.array());
     const [action, setAction, closeAction] = useSelection<symbol>();
+    return { connections, invalidate, confirm, base, canMaintain, action, setAction, closeAction };
+}
+
+function RegistryTable({ connections, invalidate, confirm, base, canMaintain }: ReturnType<typeof useRegistryList>) {
+    return (
+        <Table wrap>
+            <TableBody>
+                {connections.map((row) => (
+                    <TableRow key={row.id}>
+                        <TableCell>{row.host}</TableCell>
+                        <TableCell>{row.username}</TableCell>
+                        {canMaintain && (
+                            <TableCell align="end">
+                                <Button
+                                    size="sm"
+                                    variant="destructive"
+                                    onClick={() =>
+                                        confirm({
+                                            title: 'Delete registry',
+                                            description: `Delete ${row.username} (${row.host})? Connections used by retained Solution revisions cannot be deleted.`,
+                                            actionLabel: 'Delete',
+                                            actionVariant: 'destructive',
+                                            onAction: async () => {
+                                                await api.delete(`${base}/registries/${row.id}`);
+                                                await invalidate();
+                                            }
+                                        })
+                                    }
+                                >
+                                    Delete
+                                </Button>
+                            </TableCell>
+                        )}
+                    </TableRow>
+                ))}
+                {connections.length === 0 && (
+                    <TableRow>
+                        <TableCell colSpan={canMaintain ? 3 : 2} align="center">
+                            <Empty title="No data" />
+                        </TableCell>
+                    </TableRow>
+                )}
+            </TableBody>
+        </Table>
+    );
+}
+
+/** Lists organization-owned registry connections without loading credentials. */
+export default function Registries({ base, canMaintain }: { base: string; canMaintain: boolean }) {
+    const state = useRegistryList({ base, canMaintain });
+    const { invalidate, action, setAction, closeAction } = state;
 
     return (
         <>
@@ -26,45 +76,7 @@ export default function Registries({ base, canMaintain }: { base: string; canMai
                     </Stack>
                     <Separator />
                 </Stack>
-                <Table wrap>
-                    <TableBody>
-                        {connections.map((row) => (
-                            <TableRow key={row.id}>
-                                <TableCell>{row.host}</TableCell>
-                                <TableCell>{row.username}</TableCell>
-                                {canMaintain && (
-                                    <TableCell align="end">
-                                        <Button
-                                            size="sm"
-                                            variant="destructive"
-                                            onClick={() =>
-                                                confirm({
-                                                    title: 'Delete registry',
-                                                    description: `Delete ${row.username} (${row.host})? Connections used by retained Solution revisions cannot be deleted.`,
-                                                    actionLabel: 'Delete',
-                                                    actionVariant: 'destructive',
-                                                    onAction: async () => {
-                                                        await api.delete(`${base}/registries/${row.id}`);
-                                                        await invalidate();
-                                                    }
-                                                })
-                                            }
-                                        >
-                                            Delete
-                                        </Button>
-                                    </TableCell>
-                                )}
-                            </TableRow>
-                        ))}
-                        {connections.length === 0 && (
-                            <TableRow>
-                                <TableCell colSpan={canMaintain ? 3 : 2} align="center">
-                                    <Empty title="No data" />
-                                </TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
+                <RegistryTable {...state} />
             </Stack>
             {action && <RegistryForm base={base} onSaved={invalidate} onClose={closeAction} />}
         </>
