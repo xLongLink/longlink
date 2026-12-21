@@ -129,7 +129,6 @@
     },
     "src/platform/routes/docs/sdk/views/switzerland.ts": { "unicorn/max-nested-calls": { "count": 16 } },
     "src/platform/routes/docs/sdk/views/view-layout.tsx": {
-        "@typescript-eslint/no-use-before-define": { "count": 1 },
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 1 }
     },
@@ -465,7 +464,7 @@
         "max-statements": { "count": 9 }
     },
     "tests/platform/routes/docs/sdk/views/use-confirm.test.tsx": { "max-statements": { "count": 1 } },
-    "tests/platform/routes/docs/sdk/views/view-layout.test.tsx": { "max-statements": { "count": 4 } },
+    "tests/platform/routes/docs/sdk/views/view-layout.test.tsx": { "max-statements": { "count": 3 } },
     "tests/platform/routes/explore-solutions.test.tsx": { "max-statements": { "count": 3 }, "no-void": { "count": 1 } },
     "tests/platform/routes/orgs/create-solution.test.tsx": {
         "@typescript-eslint/array-type": { "count": 1 },
