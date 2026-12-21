@@ -2995,14 +2995,14 @@ wheels = [
 
 [[package]]
 name = "types-authlib"
-version = "1.9.11.20261216"
+version = "1.9.12.20261218"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/48/64/f5b5cb3940dacaaadbf6428b83b854676eca1915419f712e21b27258fe2b/types_authlib-1.9.11.20261216.tar.gz", hash = "sha256:1a4ae92c94957d103ca979e303a9c140865920344c6dccf1a2379fc37b630594", size = 54355, upload-time = "2026-12-16T12:58:32.794Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/17/32/e7059e97851ca6f38786dc7b64cd35940776c51fe1b9e65ef18522fbb483/types_authlib-1.9.12.20261218.tar.gz", hash = "sha256:9d0700147862842f6cb81cdec8ea573e1dd76e46b246331d43506ec821873693", size = 54452, upload-time = "2026-12-18T07:27:32.606Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/54/4e/a7a01a21785eef9597f59389afd9ead366c7d6e0d2c2c54afcddc75ec254/types_authlib-1.9.11.20261216-py3-none-any.whl", hash = "sha256:7aecf4b5b6539f274f9db26a440818e28a65a5e793b8630110d84758a144f339", size = 114718, upload-time = "2026-12-16T12:58:30.717Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/15/260413d58866d4fafa859e195d084382767e0f8ec02940a7666195a382fc/types_authlib-1.9.12.20261218-py3-none-any.whl", hash = "sha256:3d639b6887c1d80b8f519039c2177bff5e10db02e1d86e82bf14979858f83a54", size = 114720, upload-time = "2026-12-18T07:27:31.534Z" },
 ]
 
 [[package]]
