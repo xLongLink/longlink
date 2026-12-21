@@ -7,13 +7,8 @@ import Page from '@/platform/routes/admin/operations';
 import { ApiProvider, ApiBoundary } from '@/components/api';
 import { zOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 
-it('advances again while the previous result page is still loading', async () => {
-    const user = userEvent.setup();
-    const requests: number[] = [];
-
-    const { promise: second, resolve: finishSecond } = Promise.withResolvers<Response>();
-
-    const result = (page: number) => ({
+function result(page: number) {
+    return {
         items: [
             {
                 id: `00000000-0000-4000-8000-00000000000${page}`,
@@ -27,55 +22,19 @@ it('advances again while the previous result page is still loading', async () =>
             }
         ],
         total: 75
-    });
+    };
+}
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const url = new URL(request.url);
+async function nextPage(output: HTMLElement, user: ReturnType<typeof userEvent.setup>) {
+    await vi.waitFor(() => expect(output.textContent).toContain('Resource unavailable'));
+    const next = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Go to next page');
 
-        if (url.pathname !== '/api/v1/operations') throw new Error(`Unexpected request: ${url.pathname}`);
-        const page = Number(url.searchParams.get('page'));
-        requests.push(page);
+    if (!next) throw new Error('Expected operations pagination');
+    await act(async () => user.click(next));
+    return next;
+}
 
-        return page === 2 ? second : Response.json(result(page));
-    });
-
-    try {
-        await withMounted(
-            <Suspense fallback="Loading operations">
-                <Page />
-            </Suspense>,
-            async (output) => {
-                await vi.waitFor(() => expect(output.textContent).toContain('Resource unavailable'));
-                const next = [...output.querySelectorAll('button')].find(
-                    (button) => button.textContent === 'Go to next page'
-                );
-
-                if (!next) throw new Error('Expected operations pagination');
-                await act(async () => user.click(next));
-                expect(requests).toContain(2);
-                expect(output.textContent).toContain('Resource unavailable');
-                expect(output.querySelector('[aria-current="page"]')?.textContent).toBe('2');
-                await act(async () => user.click(next));
-                await vi.waitFor(() => expect(output.textContent).toContain('Result page 3'));
-                expect(requests).toContain(3);
-                await act(async () => {
-                    finishSecond(Response.json(result(2)));
-                    await second;
-                });
-                expect(output.textContent).toContain('Result page 3');
-                expect(output.textContent).not.toContain('Result page 2');
-            }
-        );
-    } finally {
-        finishSecond(Response.json(result(2)));
-        transport.mockRestore();
-    }
-});
-
-it('opens failed operation metadata with its failure reason and creation and completion timestamps', async () => {
-    // Arrange
-    const actor = userEvent.setup();
+function operationHistory() {
     const operation = zOperationResponse.parse({
         id: '00000000-0000-4000-8000-000000000003',
         kind: 'solution.deploy',
@@ -98,51 +57,34 @@ it('opens failed operation metadata with its failure reason and creation and com
         operation
     ];
     const transport = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ items: operations, total: 50 }));
+    return { operation, transport };
+}
 
-    try {
-        await withMounted(
-            <ApiProvider platformSession>
-                <ApiBoundary>
-                    <Page />
-                </ApiBoundary>
-            </ApiProvider>,
-            async (output) => {
-                await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain('Orders'));
-                const row = [...output.querySelectorAll('tbody tr')].find((candidate) =>
-                    candidate.textContent?.includes('Orders')
-                );
-                const metadata = row?.querySelector('button[aria-label="Metadata"]');
+async function openMetadata(output: HTMLElement, actor: ReturnType<typeof userEvent.setup>) {
+    await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain('Orders'));
+    const row = [...output.querySelectorAll('tbody tr')].find((candidate) => candidate.textContent?.includes('Orders'));
+    const metadata = row?.querySelector('button[aria-label="Metadata"]');
 
-                if (!metadata) throw new Error('Expected metadata action');
+    if (!metadata) throw new Error('Expected metadata action');
 
-                // Act
-                await act(async () => actor.click(metadata));
+    // Act
+    await act(async () => actor.click(metadata));
+    return row;
+}
 
-                // Assert
-                const dialog = document.querySelector('[role="dialog"]');
-                if (!dialog) throw new Error('Expected operation metadata dialog');
-                expect(dialog.textContent).toContain(operation.id);
-                expect(dialog.textContent).toContain('Deployment unavailable');
-                expect(dialog.querySelector('[data-slot="badge"]')?.textContent).toBe('failed');
-                expect([...dialog.querySelectorAll('time')].map((time) => time.dateTime)).toEqual([
-                    '2026-10-16T12:00:00.000Z',
-                    '2026-10-16T12:01:00.000Z'
-                ]);
-                expect(row?.querySelector('time')?.getAttribute('datetime')).toBe('2026-10-16T12:01:00.000Z');
-                const [[request]] = transport.mock.calls;
-                const url = new URL(request instanceof Request ? request.url : String(request), location.origin);
-                expect(url.searchParams.get('page')).toBe('1');
-                expect(url.searchParams.get('page_size')).toBe('25');
-            },
-            { path: '/admin/operations' }
-        );
-    } finally {
-        transport.mockRestore();
-    }
-});
+function expectMetadata(operation: ReturnType<typeof operationHistory>['operation']) {
+    const dialog = document.querySelector('[role="dialog"]');
+    if (!dialog) throw new Error('Expected operation metadata dialog');
+    expect(dialog.textContent).toContain(operation.id);
+    expect(dialog.textContent).toContain('Deployment unavailable');
+    expect(dialog.querySelector('[data-slot="badge"]')?.textContent).toBe('failed');
+    expect([...dialog.querySelectorAll('time')].map((time) => time.dateTime)).toEqual([
+        '2026-10-16T12:00:00.000Z',
+        '2026-10-16T12:01:00.000Z'
+    ]);
+}
 
-it('resets pagination when searching and restores unfiltered results and input focus when cleared', async () => {
-    const user = userEvent.setup();
+function searchTransport() {
     const requests: { page: number; search: string }[] = [];
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
@@ -170,6 +112,52 @@ it('resets pagination when searching and restores unfiltered results and input f
             total: search ? 1 : 50
         });
     });
+    return { requests, transport };
+}
+
+async function searchOperations(output: HTMLElement, user: ReturnType<typeof userEvent.setup>) {
+    await vi.waitFor(() => expect(output.textContent).toContain('Unfiltered page 1'));
+    const next = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Go to next page');
+
+    const input = output.querySelector<HTMLInputElement>('input[aria-label="Search operations"]');
+
+    if (!next || !input) throw new Error('Expected labeled search and pagination');
+    await act(async () => user.click(next));
+    await vi.waitFor(() => expect(output.textContent).toContain('Unfiltered page 2'));
+    await act(async () => user.type(input, '  deploy & audit  '));
+    await vi.waitFor(() => expect(output.textContent).toContain('Matching deployment'));
+    expect(input.value).toBe('  deploy & audit  ');
+    return input;
+}
+
+async function clearSearch(output: HTMLElement, user: ReturnType<typeof userEvent.setup>, input: HTMLInputElement) {
+    const clear = output.querySelector<HTMLButtonElement>('[aria-label="Clear Search operations"]');
+
+    if (!clear) throw new Error('Expected search clear action');
+    await act(async () => user.click(clear));
+    await vi.waitFor(() => expect(output.textContent).toContain('Unfiltered page 1'));
+    expect(input.value).toBe('');
+    expect(document.activeElement).toBe(input);
+    expect(output.textContent).not.toContain('Matching deployment');
+    expect(output.querySelector('[aria-label="Clear Search operations"]')).toBeNull();
+}
+
+it('advances again while the previous result page is still loading', async () => {
+    const user = userEvent.setup();
+    const requests: number[] = [];
+
+    const { promise: second, resolve: finishSecond } = Promise.withResolvers<Response>();
+
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        const url = new URL(request.url);
+
+        if (url.pathname !== '/api/v1/operations') throw new Error(`Unexpected request: ${url.pathname}`);
+        const page = Number(url.searchParams.get('page'));
+        requests.push(page);
+
+        return page === 2 ? second : Response.json(result(page));
+    });
 
     try {
         await withMounted(
@@ -177,30 +165,74 @@ it('resets pagination when searching and restores unfiltered results and input f
                 <Page />
             </Suspense>,
             async (output) => {
-                await vi.waitFor(() => expect(output.textContent).toContain('Unfiltered page 1'));
-                const next = [...output.querySelectorAll('button')].find(
-                    (button) => button.textContent === 'Go to next page'
-                );
+                const next = await nextPage(output, user);
 
-                const input = output.querySelector<HTMLInputElement>('input[aria-label="Search operations"]');
-
-                if (!next || !input) throw new Error('Expected labeled search and pagination');
+                expect(requests).toContain(2);
+                expect(output.textContent).toContain('Resource unavailable');
+                expect(output.querySelector('[aria-current="page"]')?.textContent).toBe('2');
                 await act(async () => user.click(next));
-                await vi.waitFor(() => expect(output.textContent).toContain('Unfiltered page 2'));
-                await act(async () => user.type(input, '  deploy & audit  '));
-                await vi.waitFor(() => expect(output.textContent).toContain('Matching deployment'));
-                expect(input.value).toBe('  deploy & audit  ');
+                await vi.waitFor(() => expect(output.textContent).toContain('Result page 3'));
+                expect(requests).toContain(3);
+                await act(async () => {
+                    finishSecond(Response.json(result(2)));
+                    await second;
+                });
+                expect(output.textContent).toContain('Result page 3');
+                expect(output.textContent).not.toContain('Result page 2');
+            }
+        );
+    } finally {
+        finishSecond(Response.json(result(2)));
+        transport.mockRestore();
+    }
+});
+
+it('opens failed operation metadata with its failure reason and creation and completion timestamps', async () => {
+    // Arrange
+    const actor = userEvent.setup();
+    const { operation, transport } = operationHistory();
+
+    try {
+        await withMounted(
+            <ApiProvider platformSession>
+                <ApiBoundary>
+                    <Page />
+                </ApiBoundary>
+            </ApiProvider>,
+            async (output) => {
+                const row = await openMetadata(output, actor);
+
+                // Assert
+                expectMetadata(operation);
+
+                expect(row?.querySelector('time')?.getAttribute('datetime')).toBe('2026-10-16T12:01:00.000Z');
+                const [[request]] = transport.mock.calls;
+                const url = new URL(request instanceof Request ? request.url : String(request), location.origin);
+                expect(url.searchParams.get('page')).toBe('1');
+                expect(url.searchParams.get('page_size')).toBe('25');
+            },
+            { path: '/admin/operations' }
+        );
+    } finally {
+        transport.mockRestore();
+    }
+});
+
+it('resets pagination when searching and restores unfiltered results and input focus when cleared', async () => {
+    const user = userEvent.setup();
+    const { requests, transport } = searchTransport();
+
+    try {
+        await withMounted(
+            <Suspense fallback="Loading operations">
+                <Page />
+            </Suspense>,
+            async (output) => {
+                const input = await searchOperations(output, user);
+
                 expect(requests.at(-1)).toEqual({ page: 1, search: 'deploy & audit' });
                 expect(requests.some((request) => request.page !== 1 && request.search !== '')).toBe(false);
-                const clear = output.querySelector<HTMLButtonElement>('[aria-label="Clear Search operations"]');
-
-                if (!clear) throw new Error('Expected search clear action');
-                await act(async () => user.click(clear));
-                await vi.waitFor(() => expect(output.textContent).toContain('Unfiltered page 1'));
-                expect(input.value).toBe('');
-                expect(document.activeElement).toBe(input);
-                expect(output.textContent).not.toContain('Matching deployment');
-                expect(output.querySelector('[aria-label="Clear Search operations"]')).toBeNull();
+                await clearSearch(output, user, input);
             }
         );
     } finally {

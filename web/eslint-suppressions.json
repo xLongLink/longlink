@@ -80,15 +80,6 @@
     "src/views/compiler.ts": { "no-new-func": { "count": 1 } },
     "src/views/hooks/use-api.ts": { "@typescript-eslint/no-unnecessary-type-parameters": { "count": 1 } },
     "src/views/lazy.tsx": { "unicorn/custom-error-definition": { "count": 1 } },
-    "tests/platform/routes/admin/operations.test.tsx": {
-        "max-lines-per-function": { "count": 3 },
-        "max-statements": { "count": 3 }
-    },
-    "tests/platform/routes/admin/selection.test.tsx": {
-        "max-lines-per-function": { "count": 2 },
-        "max-statements": { "count": 1 }
-    },
-    "tests/platform/routes/explore-solutions.test.tsx": { "max-statements": { "count": 3 } },
     "tests/platform/routes/orgs/create-solution.test.tsx": {
         "complexity": { "count": 1 },
         "max-lines-per-function": { "count": 3 },
@@ -121,7 +112,6 @@
         "max-lines-per-function": { "count": 4 },
         "max-statements": { "count": 6 }
     },
-    "tests/platform/routes/public-solution.test.tsx": { "max-lines-per-function": { "count": 1 } },
     "tests/platform/routes/user/create-organization.test.tsx": {
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 3 }
