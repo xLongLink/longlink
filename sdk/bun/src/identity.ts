@@ -13,7 +13,7 @@ const profile = t.Object({
     updated_at: t.String({ format: 'date-time' })
 });
 export const User = t.Object({ id: t.String({ format: 'uuid' }), ...profile.properties });
-export const developmentUsers = [
+const builtins = [
     {
         role: 'read',
         user: {
@@ -38,8 +38,29 @@ export const developmentUsers = [
 
 const selection = t.Object({ user: t.Object({ id: t.String() }) });
 
-export function developmentIdentity(value: unknown) {
-    if (value === undefined) return developmentUsers[1];
+function developmentUsers(endpoints: Endpoint[]) {
+    const roles = new Set(endpoints.flatMap((endpoint) => endpoint.roles));
+    roles.delete('read');
+    roles.delete('write');
+    return [
+        ...builtins,
+        ...[...roles].toSorted().map((role) => {
+            const id = new Bun.CryptoHasher('sha256').update(role).digest('hex');
+            return {
+                role,
+                user: {
+                    ...builtins[1].user,
+                    name: `${role} user`,
+                    email: `${role}@example.com`,
+                    id: `${id.slice(0, 8)}-0000-4000-8000-${id.slice(8, 20)}`
+                }
+            };
+        })
+    ];
+}
+
+export function developmentIdentity(value: unknown, users: typeof builtins) {
+    if (value === undefined) return builtins[1];
     let selected: unknown = value;
     if (typeof value === 'string') {
         try {
@@ -49,7 +70,7 @@ export function developmentIdentity(value: unknown) {
         }
     }
     if (!Value.Check(selection, selected)) return null;
-    return developmentUsers.find(({ user }) => user.id === selected.user.id) ?? null;
+    return users.find(({ user }) => user.id === selected.user.id) ?? null;
 }
 
 const claims = t.Union([
@@ -60,18 +81,40 @@ export function isReadMethod(method: string) {
     return method === 'GET' || method === 'HEAD' || method === 'OPTIONS';
 }
 
+const roleNames = t.Array(t.String({ pattern: '^[a-z][a-z0-9_-]{0,63}$' }), { maxItems: 64, uniqueItems: true });
+interface Endpoint {
+    path: string;
+    roles: string[];
+    method: string;
+}
+interface Route {
+    path: string;
+    method: string;
+    hooks: { detail?: { 'x-longlink-roles'?: unknown } };
+}
+declare module 'elysia/types' {
+    interface DocumentDecoration {
+        'x-longlink-roles'?: string[];
+    }
+}
+
+const key = (endpoint: Endpoint) => `${endpoint.method} ${endpoint.path}`;
+
 /** Match the Platform's sorted endpoint indices and serialized field order. */
 export function permissions(app: AnyElysia) {
     const endpoints = app.routes
         .filter(({ path }) => path.startsWith('/api/'))
-        .map(({ path, method }) => {
+        .map(({ path, method, hooks }: Route) => {
             const read = isReadMethod(method);
             if (!read && !['POST', 'PATCH', 'PUT', 'DELETE'].includes(method)) {
                 throw new Error(`Unsupported method: ${method}`);
             }
-            return { path, roles: read ? ['read', 'write'] : ['write'], method };
+            const declared = hooks.detail?.['x-longlink-roles'];
+            const defaults = read ? ['read', 'write'] : ['write'];
+            const roles = declared === undefined ? defaults : declared;
+            if (!Value.Check(roleNames, roles)) throw new Error(`Invalid roles: ${method} ${path}`);
+            return { path, roles, method };
         });
-    const key = (endpoint: (typeof endpoints)[number]) => `${endpoint.method} ${endpoint.path}`;
     endpoints.sort((left, right) => {
         const leftKey = key(left);
         const rightKey = key(right);
@@ -92,13 +135,26 @@ export function permissions(app: AnyElysia) {
 }
 
 /** Build the catalog on first use, after the Solution registers its routes. */
-export function createAccessCheck(app: AnyElysia) {
+export function createCatalog(app: AnyElysia) {
     let catalog: ReturnType<typeof permissions> | null = null;
-    return (grants: typeof access.static, method: string, route: string) => {
-        catalog ??= permissions(app);
-        if (grants.catalog !== catalog.digest) return false;
-        const index = catalog.endpoints.findIndex((item) => item.method === method && item.path === route);
-        return index !== -1 && grants.endpoints.includes(index);
+    let users: typeof builtins | null = null;
+    return {
+        profiles() {
+            catalog ??= permissions(app);
+            users ??= developmentUsers(catalog.endpoints);
+            return users;
+        },
+        allows(grants: typeof access.static, method: string, route: string) {
+            catalog ??= permissions(app);
+            if (grants.catalog !== catalog.digest) return false;
+            const index = catalog.endpoints.findIndex((item) => item.method === method && item.path === route);
+            return index !== -1 && grants.endpoints.includes(index);
+        },
+        allowsRole(role: string, method: string, route: string) {
+            catalog ??= permissions(app);
+            const endpoint = catalog.endpoints.find((item) => item.method === method && item.path === route);
+            return endpoint ? endpoint.roles.includes(role) : !route.startsWith('/api/');
+        }
     };
 }
 
