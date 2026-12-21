@@ -8,10 +8,11 @@
         "build:views": "bun scripts/views.ts",
         "build": "bun run build:api && bun run build:sdk:bundle",
         "check": "bun lint --quiet && bun fmt --check",
-        "typecheck": "bun --bun tsc && bun run typecheck:views",
-        "typecheck:views": "bun --bun tsc -p tests/views/fixtures/tsconfig.json",
-        "build:api": "bun --bun tsc && bun scripts/build.tsx api",
-        "build:sdk": "bun --bun tsc && bun run build:sdk:bundle",
+        "tsc": "bun node_modules/typescript7/bin/tsc",
+        "typecheck": "bun run tsc && bun run typecheck:views",
+        "typecheck:views": "bun run tsc -p tests/views/fixtures/tsconfig.json",
+        "build:api": "bun run tsc && bun scripts/build.tsx api",
+        "build:sdk": "bun run tsc && bun run build:sdk:bundle",
         "build:sdk:bundle": "bun scripts/build.tsx sdk",
         "export:platform-api": "uv --directory ../api run --env-file .env.sample python -m scripts.openapi",
         "format": "bun lint --quiet --fix && bun fmt",
@@ -71,7 +72,8 @@
         "remark-gfm": "^4.0.1",
         "remark-mdx-frontmatter": "^6.0.0",
         "tailwindcss": "^4.3.5",
-        "typescript": "5.9.3"
+        "typescript": "6.0.3",
+        "typescript7": "npm:typescript@7.1.2"
     },
     "patchedDependencies": {
         "dts-bundle-generator@10.0.0": "patches/dts-bundle-generator@10.0.0.patch"
