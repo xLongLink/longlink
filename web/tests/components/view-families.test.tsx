@@ -5,8 +5,7 @@ import type { Map as MapRef } from 'maplibre-gl';
 // @vitest-environment happy-dom
 import { act, createContext, createRef, useContext, useImperativeHandle, type ReactNode } from 'react';
 
-it('loads chart and composed map families independently without hiding siblings or losing map context and refs', async () => {
-    // Arrange
+async function deferFamilies() {
     const charts: PromiseWithResolvers<void> = Promise.withResolvers();
     const maps: PromiseWithResolvers<void> = Promise.withResolvers();
     const loaded = { charts: false, maps: false };
@@ -32,6 +31,13 @@ it('loads chart and composed map families independently without hiding siblings 
             MapGeoJSON: () => <span>{useContext(MapContext) ? 'Map geography' : 'Missing context'}</span>
         };
     });
+    return { charts, maps, loaded, ref, map };
+}
+
+it('loads chart and composed map families independently without hiding siblings or losing map context and refs', async () => {
+    // Arrange
+    const { charts, maps, loaded, ref, map } = await deferFamilies();
+
     const { ChartLegend, Map, MapControls, MapGeoJSON } = await import('@/views/lazy');
     expect(loaded).toEqual({ charts: false, maps: false });
 
