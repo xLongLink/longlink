@@ -10,8 +10,7 @@ import { Outlet, Route, Routes } from 'react-router';
 import { membership, TestAccountProvider } from '../render';
 import { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 
-it('selects the query category and updates it when following organization links', async () => {
-    // Arrange
+function categoryNavigation() {
     const base = `/orgs/${membership.organization.id}`;
 
     const tags = zOrganizationTagResponse.array().parse([
@@ -24,6 +23,12 @@ it('selects the query category and updates it when following organization links'
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0, refetchOnMount: false } } });
 
     client.setQueryData(['api', `/api/v1/organizations/${membership.organization.id}/tags`], tags);
+    return { base, tags, categoryHref, client };
+}
+
+it('selects the query category and updates it when following organization links', async () => {
+    // Arrange
+    const { base, tags, categoryHref, client } = categoryNavigation();
 
     // Act
     await withMounted(
@@ -44,13 +49,12 @@ it('selects the query category and updates it when following organization links'
             </TestAccountProvider>
         </ApiErrorContext>,
         async (output) => {
-            // Assert
-            expect(
+            const currentLinks = () =>
                 Array.from(
                     output.querySelectorAll('nav[aria-label="Section navigation"] a[aria-current="page"]'),
                     (link) => link.getAttribute('href')
-                )
-            ).toEqual([categoryHref]);
+                );
+            expect(currentLinks()).toEqual([categoryHref]);
 
             // Act
             await act(async () =>
@@ -60,23 +64,13 @@ it('selects the query category and updates it when following organization links'
             );
 
             // Assert
-            expect(
-                Array.from(
-                    output.querySelectorAll('nav[aria-label="Section navigation"] a[aria-current="page"]'),
-                    (link) => link.getAttribute('href')
-                )
-            ).toEqual([base]);
+            expect(currentLinks()).toEqual([base]);
 
             // Act
             await act(async () => output.querySelector<HTMLAnchorElement>(`a[href="${categoryHref}"]`)?.click());
 
             // Assert
-            expect(
-                Array.from(
-                    output.querySelectorAll('nav[aria-label="Section navigation"] a[aria-current="page"]'),
-                    (link) => link.getAttribute('href')
-                )
-            ).toEqual([categoryHref]);
+            expect(currentLinks()).toEqual([categoryHref]);
         },
         { path: `${base}?view=grid&tag=${tags[1].id}`, client }
     );

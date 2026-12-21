@@ -12,19 +12,29 @@ let directory = '';
 let source = '';
 let destination = '';
 
-it.each(['success', 'staging', 'promotion'])('publishes matching SDK assets and declarations: %s', async (outcome) => {
-    // Arrange
-    const root = path.dirname(destination);
+async function prepareInstalledAssets(root: string) {
     await fs.mkdir(destination, { recursive: true });
     await fs.writeFile(path.join(destination, 'index.html'), 'Working build');
     await fs.mkdir(path.join(root, 'jsx'));
     await fs.writeFile(path.join(root, 'jsx', 'frontend.d.ts'), 'Working declarations');
     await fs.writeFile(path.join(root, 'jsx', 'components.json'), 'Working registry');
+}
+
+async function stageAssets() {
     await fs.mkdir(path.join(source, 'web'));
     await fs.rename(path.join(source, 'index.html'), path.join(source, 'web', 'index.html'));
     await fs.mkdir(path.join(source, 'jsx'));
     await fs.writeFile(path.join(source, 'jsx', 'frontend.d.ts'), 'New declarations');
     await fs.writeFile(path.join(source, 'jsx', 'components.json'), 'New registry');
+}
+
+it.each(['success', 'staging', 'promotion'])('publishes matching SDK assets and declarations: %s', async (outcome) => {
+    // Arrange
+    const root = path.dirname(destination);
+    await prepareInstalledAssets(root);
+
+    await stageAssets();
+
     await fs.mkdir(path.join(root, 'new'));
     await fs.writeFile(path.join(root, 'new', 'main.py'), 'Project template');
     if (outcome === 'staging') await fs.rm(source, { recursive: true });

@@ -19,8 +19,7 @@ import {
     TableCell
 } from '@xlonglink/core/ui';
 
-/** Owns invitation drafts and actions only while their section is active. */
-export default function InvitationsSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
+function useInvitationList({ base, role }: { base: string; role: OrganizationContext['role'] }) {
     const [invitationAttempt, setInvitationAttempt, closeInvitation] = useSelection<symbol>();
     const canMaintain = permissions.canMaintain(role);
     const canInviteAdmin = permissions.canAdminister(role);
@@ -41,6 +40,73 @@ export default function InvitationsSection({ base, role }: { base: string; role:
         });
     }
 
+    return {
+        invitations,
+        revoking,
+        revokeInvitation,
+        canMaintain,
+        canInviteAdmin,
+        invitationAttempt,
+        setInvitationAttempt,
+        closeInvitation,
+        invalidateInvitations
+    };
+}
+
+function InvitationTable({
+    invitations,
+    revoking,
+    revokeInvitation,
+    canMaintain
+}: ReturnType<typeof useInvitationList>) {
+    return (
+        <Table wrap>
+            <TableBody>
+                {invitations.map((row) => (
+                    <TableRow key={row.id}>
+                        <TableCell>{row.email}</TableCell>
+                        <TableCell>
+                            <Text size="xs" tone="muted">
+                                {row.role}
+                            </Text>
+                        </TableCell>
+                        {canMaintain && (
+                            <TableCell align="end">
+                                <Button
+                                    variant="destructive"
+                                    disabled={revoking}
+                                    aria-busy={revoking || undefined}
+                                    onClick={() => revokeInvitation(row.id)}
+                                >
+                                    Revoke
+                                </Button>
+                            </TableCell>
+                        )}
+                    </TableRow>
+                ))}
+                {invitations.length === 0 && (
+                    <TableRow>
+                        <TableCell colSpan={canMaintain ? 3 : 2} align="center">
+                            <Empty title="No data" />
+                        </TableCell>
+                    </TableRow>
+                )}
+            </TableBody>
+        </Table>
+    );
+}
+
+/** Owns invitation drafts and actions only while their section is active. */
+export default function InvitationsSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
+    const state = useInvitationList({ base, role });
+    const {
+        canMaintain,
+        canInviteAdmin,
+        invitationAttempt,
+        setInvitationAttempt,
+        closeInvitation,
+        invalidateInvitations
+    } = state;
     return (
         <>
             <Stack gap={0}>
@@ -55,39 +121,7 @@ export default function InvitationsSection({ base, role }: { base: string; role:
                     </Stack>
                     <Separator />
                 </Stack>
-                <Table wrap>
-                    <TableBody>
-                        {invitations.map((row) => (
-                            <TableRow key={row.id}>
-                                <TableCell>{row.email}</TableCell>
-                                <TableCell>
-                                    <Text size="xs" tone="muted">
-                                        {row.role}
-                                    </Text>
-                                </TableCell>
-                                {canMaintain && (
-                                    <TableCell align="end">
-                                        <Button
-                                            variant="destructive"
-                                            disabled={revoking}
-                                            aria-busy={revoking || undefined}
-                                            onClick={() => revokeInvitation(row.id)}
-                                        >
-                                            Revoke
-                                        </Button>
-                                    </TableCell>
-                                )}
-                            </TableRow>
-                        ))}
-                        {invitations.length === 0 && (
-                            <TableRow>
-                                <TableCell colSpan={canMaintain ? 3 : 2} align="center">
-                                    <Empty title="No data" />
-                                </TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
+                <InvitationTable {...state} />
             </Stack>
             {invitationAttempt !== null && (
                 <InviteMember

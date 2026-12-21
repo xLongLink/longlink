@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import * as React from 'react';
 import * as components from './index';
-import { compileView } from './compiler';
 import { PendingRequests } from './pending';
 import { createRoot } from 'react-dom/client';
 import { ReportedError } from '@/lib/reported';
 import { appearanceSchema } from '@/lib/appearance';
 import { ErrorBoundary } from 'react-error-boundary';
+import { compileView, type CompileOptions } from './compiler';
 import { createMenuNavigation, createUrlState } from './navigation';
 import { observeLayout, updateLayout, renderAppearance } from './layout';
 import { Box, Empty, Spinner, ConfirmationProvider } from '@xlonglink/core/ui';
@@ -191,15 +191,17 @@ function listen(runtime: Runtime) {
     return () => port.removeEventListener('message', receive);
 }
 
-function mountView(runtime: Runtime, data: Initialization) {
+async function mountView(runtime: Runtime, data: Initialization, load?: CompileOptions['load']) {
     const { mount, disconnect, pending, client, port } = runtime;
     const stop = listen(runtime);
     const root = createRoot(mount);
+    const controller = new AbortController();
 
     // Release all resources acquired by this initialized sandbox in one teardown.
     window.addEventListener(
         'pagehide',
         () => {
+            controller.abort();
             stop();
             disconnect();
             pending.dispose(new Error('View closed'));
@@ -210,19 +212,19 @@ function mountView(runtime: Runtime, data: Initialization) {
         { once: true }
     );
 
-    const content = renderView(runtime, data);
-
     // Start from the handshake, then receive live preferences over the private port.
     renderAppearance(data.appearance);
+    const content = await renderView(runtime, data, { signal: controller.signal, load });
+    if (controller.signal.aborted) return;
     root.render(<section aria-label="Solution View">{content}</section>);
 }
 
 // Compilation and evaluation happen only in the sandbox, never in the Platform module graph.
-function renderView(runtime: Runtime, data: Initialization) {
+async function renderView(runtime: Runtime, data: Initialization, options: CompileOptions) {
     const { client, url, menu, modalActivity } = runtime;
     const { navigate, download, request } = capabilities(runtime);
     try {
-        const View = compileView(data.source);
+        const View = await compileView(data.source, options);
         const params = Object.freeze(data.params);
         return (
             <ViewBoundary client={client}>
@@ -258,7 +260,7 @@ function renderView(runtime: Runtime, data: Initialization) {
 }
 
 /** Admits source once, then accepts capabilities only over the transferred port. */
-export function initialize(payload: unknown, port: MessagePort): void {
+export async function initialize(payload: unknown, port: MessagePort, load?: CompileOptions['load']): Promise<void> {
     if (initialized) return;
     const parsed = initialization.safeParse(payload);
 
@@ -273,5 +275,5 @@ export function initialize(payload: unknown, port: MessagePort): void {
     }
 
     const runtime = createRuntime(mount, port, parsed.data);
-    mountView(runtime, parsed.data);
+    await mountView(runtime, parsed.data, load);
 }

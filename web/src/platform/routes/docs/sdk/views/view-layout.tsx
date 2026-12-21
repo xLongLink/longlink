@@ -84,37 +84,85 @@ export function ExampleWindow({ title, preview, isMap = false, children }: Examp
     );
 }
 
+function propertyGroups({ name, properties, relatedComponents }: ViewLayoutProps) {
+    // Prepare property tables for the reference tab.
+    const groups = new Map<string, ViewProperty[]>();
+
+    for (const reference of [name, ...(relatedComponents ?? [])]) {
+        const referenceProperties =
+            viewCatalog.components.find((entry) => entry.name === reference)?.properties ??
+            (reference === name ? properties : undefined);
+        for (const property of referenceProperties ?? []) {
+            const separator = /^[A-Z]/u.test(property.name) ? property.name.indexOf('.') : -1;
+            const group = separator < 0 ? reference : property.name.slice(0, separator);
+
+            const rows = groups.get(group) ?? [];
+            rows.push({ ...property, name: property.name.slice(separator + 1) });
+            groups.set(group, rows);
+        }
+    }
+    return groups;
+}
+
+function PropertyRow({ row }: { row: ViewProperty }) {
+    const defaultValue = row.default;
+
+    return (
+        <TableRow>
+            <TableCell>
+                <InlineCode>{row.name}</InlineCode>
+            </TableCell>
+            <TableCell>
+                <InlineCode>{row.type}</InlineCode>
+            </TableCell>
+            <TableCell>
+                {defaultValue === undefined ? '-' : <InlineCode>{JSON.stringify(defaultValue)}</InlineCode>}
+            </TableCell>
+        </TableRow>
+    );
+}
+
+function PropertyTables({ groups }: { groups: Map<string, ViewProperty[]> }) {
+    return (
+        <Stack gap={5} paddingBlock={3}>
+            {[...groups].map(([group, rows]) => (
+                <Stack key={group}>
+                    {groups.size > 1 && (
+                        <h3>
+                            <Text size="sm" weight="medium">
+                                {group}
+                            </Text>
+                        </h3>
+                    )}
+                    <Table aria-label={`${group} properties`} wrap>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead scope="col">Prop</TableHead>
+                                <TableHead scope="col">Type</TableHead>
+                                <TableHead scope="col">Default</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {rows.map((row) => (
+                                <PropertyRow key={row.name} row={row} />
+                            ))}
+                        </TableBody>
+                    </Table>
+                </Stack>
+            ))}
+        </Stack>
+    );
+}
+
 /** Provides an example and property references for an independently authored View page. */
-export default function ViewLayout({ name, properties, relatedComponents, children }: ViewLayoutProps) {
+export default function ViewLayout(props: ViewLayoutProps) {
+    const { name, children } = props;
     // Resolve navigation metadata for this explicit page.
     const component = componentDocumentation.find((entry) => entry.name === name);
 
     if (!component) throw new Error(`Missing View documentation: ${name}`);
 
-    const references = [name, ...(relatedComponents ?? [])].map((referenceName) => ({
-        name: referenceName,
-        component: viewCatalog.components.find((entry) => entry.name === referenceName)
-    }));
-
-    // Prepare property tables for the reference tab.
-    const groups = new Map<string, ViewProperty[]>();
-
-    for (const reference of references) {
-        const referenceProperties =
-            reference.component?.properties ?? (reference.name === name ? properties : undefined);
-        for (const property of referenceProperties ?? []) {
-            const separator = /^[A-Z]/u.test(property.name) ? property.name.indexOf('.') : -1;
-            const group = separator < 0 ? reference.name : property.name.slice(0, separator);
-
-            const row = { ...property, name: separator < 0 ? property.name : property.name.slice(separator + 1) };
-
-            const rows = groups.get(group);
-
-            if (rows) rows.push(row);
-            else groups.set(group, [row]);
-        }
-    }
-
+    const groups = propertyGroups(props);
     return (
         <Stack as="section" gap={0}>
             <h2 id={component.slug}>
@@ -142,59 +190,7 @@ export default function ViewLayout({ name, properties, relatedComponents, childr
                                     </Stack>
                                 )
                             },
-                            {
-                                value: 'properties',
-                                label: 'Properties',
-                                content: (
-                                    <Stack gap={5} paddingBlock={3}>
-                                        {[...groups].map(([group, rows]) => (
-                                            <Stack key={group}>
-                                                {groups.size > 1 && (
-                                                    <h3>
-                                                        <Text size="sm" weight="medium">
-                                                            {group}
-                                                        </Text>
-                                                    </h3>
-                                                )}
-                                                <Table aria-label={`${group} properties`} wrap>
-                                                    <TableHeader>
-                                                        <TableRow>
-                                                            <TableHead scope="col">Prop</TableHead>
-                                                            <TableHead scope="col">Type</TableHead>
-                                                            <TableHead scope="col">Default</TableHead>
-                                                        </TableRow>
-                                                    </TableHeader>
-                                                    <TableBody>
-                                                        {rows.map((row) => {
-                                                            const defaultValue = row.default;
-
-                                                            return (
-                                                                <TableRow key={row.name}>
-                                                                    <TableCell>
-                                                                        <InlineCode>{row.name}</InlineCode>
-                                                                    </TableCell>
-                                                                    <TableCell>
-                                                                        <InlineCode>{row.type}</InlineCode>
-                                                                    </TableCell>
-                                                                    <TableCell>
-                                                                        {defaultValue === undefined ? (
-                                                                            '-'
-                                                                        ) : (
-                                                                            <InlineCode>
-                                                                                {JSON.stringify(defaultValue)}
-                                                                            </InlineCode>
-                                                                        )}
-                                                                    </TableCell>
-                                                                </TableRow>
-                                                            );
-                                                        })}
-                                                    </TableBody>
-                                                </Table>
-                                            </Stack>
-                                        ))}
-                                    </Stack>
-                                )
-                            }
+                            { value: 'properties', label: 'Properties', content: <PropertyTables groups={groups} /> }
                         ]}
                     />
                 </Stack>

@@ -1,27 +1,68 @@
+import { it, expect } from 'vitest';
 // @vitest-environment happy-dom
 import { Users } from 'lucide-react';
 import { act, useState } from 'react';
+import { withMounted } from '../../render';
+import { setupViewport } from './viewport';
 import userEvent from '@testing-library/user-event';
 import Platform from '@/components/layouts/platform';
-import { hasViewport, withMounted } from '../../render';
 import { useLocation, useNavigate } from 'react-router';
-import { it, expect, afterEach, beforeEach } from 'vitest';
 
-if (!hasViewport(window)) throw new Error('Expected happy-dom');
-const viewport = window.happyDOM;
+const viewport = setupViewport();
 
-const initialViewport = { width: window.innerWidth, height: window.innerHeight };
+async function editDraft(output: HTMLElement) {
+    const draft = output.querySelector<HTMLInputElement>('input[aria-label="Unsaved name"]');
+    if (!draft) throw new Error('Missing draft input');
+    const user = userEvent.setup();
 
-const initialMotion = viewport.settings.device.prefersReducedMotion;
+    await act(async () => {
+        await user.clear(draft);
+        await user.type(draft, 'Unsaved edit');
+    });
+    return draft;
+}
 
-beforeEach(() => {
-    viewport.settings.device.prefersReducedMotion = 'reduce';
-});
+async function focusUsers(output: HTMLElement) {
+    const users = output.querySelector<HTMLAnchorElement>('a[href="/admin/users"]');
 
-afterEach(() => {
-    viewport.setViewport(initialViewport);
-    viewport.settings.device.prefersReducedMotion = initialMotion;
-});
+    if (!users) throw new Error('Missing Users link');
+    const user = userEvent.setup();
+    users.focus();
+
+    await act(async () => user.keyboard('{Enter}'));
+    return users;
+}
+
+function expectUsers(output: HTMLElement, users: HTMLAnchorElement) {
+    expect(output.querySelector('output')?.textContent).toBe('/admin/users');
+    expect(output.querySelector('a[aria-current="page"]')).toBe(users);
+    expect(output.querySelector('nav[aria-label="Breadcrumb"] [aria-current="page"]')?.textContent).toBe('Users');
+    expect(output.querySelector('nav[aria-label="Breadcrumb"] a')).toBeNull();
+    expect(document.activeElement).toBe(users);
+}
+
+async function openUsers(output: HTMLElement) {
+    await act(async () => output.querySelector<HTMLButtonElement>('button[aria-controls]')?.click());
+    const users = document.querySelector<HTMLAnchorElement>('[role="dialog"] a[href="/admin/users"]');
+
+    if (!users) throw new Error('Missing Users link');
+
+    await act(async () => users.click());
+    expect(output.querySelector('button[aria-label="Collapse sidebar"]')).not.toBeNull();
+    expect(output.querySelector('output')?.textContent).toBe('/admin');
+    await act(async () => output.querySelector<HTMLButtonElement>('main button:not([aria-controls])')?.click());
+    return users;
+}
+
+async function modifiedClicks(output: HTMLElement, users: HTMLAnchorElement) {
+    for (const gesture of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {
+        await act(async () =>
+            users.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...gesture }))
+        );
+        expect(output.querySelector('button[aria-label="Collapse sidebar"]')).not.toBeNull();
+        expect(output.querySelector('output')?.textContent).toBe('/admin');
+    }
+}
 
 it('uses the sidebar and selects the longest nested route with a trailing slash', async () => {
     // Arrange
@@ -96,14 +137,8 @@ it('retains focused content drafts when crossing the standard desktop breakpoint
             <input aria-label="Unsaved name" defaultValue="Original" />
         </Platform>,
         async (output) => {
-            const draft = output.querySelector<HTMLInputElement>('input[aria-label="Unsaved name"]');
-            if (!draft) throw new Error('Missing draft input');
-            const user = userEvent.setup();
+            const draft = await editDraft(output);
 
-            await act(async () => {
-                await user.clear(draft);
-                await user.type(draft, 'Unsaved edit');
-            });
             await act(async () => viewport.setViewport({ width: 767 }));
             expect(output.querySelector('button[aria-label="Expand sidebar"]')).not.toBeNull();
             expect(document.activeElement).toBe(draft);
@@ -149,20 +184,9 @@ it('supports keyboard SPA navigation and restores selection and breadcrumb after
     await withMounted(
         <NavigationPage />,
         async (output) => {
-            const users = output.querySelector<HTMLAnchorElement>('a[href="/admin/users"]');
+            const users = await focusUsers(output);
 
-            if (!users) throw new Error('Missing Users link');
-            const user = userEvent.setup();
-            users.focus();
-
-            await act(async () => user.keyboard('{Enter}'));
-            expect(output.querySelector('output')?.textContent).toBe('/admin/users');
-            expect(output.querySelector('a[aria-current="page"]')).toBe(users);
-            expect(output.querySelector('nav[aria-label="Breadcrumb"] [aria-current="page"]')?.textContent).toBe(
-                'Users'
-            );
-            expect(output.querySelector('nav[aria-label="Breadcrumb"] a')).toBeNull();
-            expect(document.activeElement).toBe(users);
+            expectUsers(output, users);
 
             await act(async () => output.querySelector<HTMLButtonElement>('main button:not([aria-controls])')?.click());
             expect(output.querySelector('output')?.textContent).toBe('/admin');
@@ -203,29 +227,9 @@ it('closes only mobile navigation and only after an unmodified, uncanceled route
         <GuardedNavigation />,
         async (output) => {
             await act(async () => viewport.setViewport({ width: 767 }));
-            await act(async () => output.querySelector<HTMLButtonElement>('button[aria-controls]')?.click());
-            const users = document.querySelector<HTMLAnchorElement>('[role="dialog"] a[href="/admin/users"]');
+            const users = await openUsers(output);
 
-            if (!users) throw new Error('Missing Users link');
-
-            await act(async () => users.click());
-            expect(output.querySelector('button[aria-label="Collapse sidebar"]')).not.toBeNull();
-            expect(output.querySelector('output')?.textContent).toBe('/admin');
-            await act(async () => output.querySelector<HTMLButtonElement>('main button:not([aria-controls])')?.click());
-
-            for (const gesture of [
-                { ctrlKey: true },
-                { metaKey: true },
-                { shiftKey: true },
-                { altKey: true },
-                { button: 1 }
-            ]) {
-                await act(async () =>
-                    users.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...gesture }))
-                );
-                expect(output.querySelector('button[aria-label="Collapse sidebar"]')).not.toBeNull();
-                expect(output.querySelector('output')?.textContent).toBe('/admin');
-            }
+            await modifiedClicks(output, users);
 
             await act(async () => users.click());
             expect(output.querySelector('button[aria-label="Expand sidebar"]')).not.toBeNull();

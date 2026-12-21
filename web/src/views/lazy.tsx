@@ -6,7 +6,9 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { lazy, Suspense, type ReactNode } from 'react';
 import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 
-class FamilyLoadError extends Error {}
+class FamilyLoadError extends Error {
+    public override name = 'FamilyLoadError';
+}
 
 async function loadCharts() {
     try {

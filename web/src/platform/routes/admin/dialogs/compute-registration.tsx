@@ -15,13 +15,7 @@ const registrationSchema = schemas.zComputeRegistryCreate.extend({
     kubeconfig: z.string().refine((value) => value.trim().length > 0)
 });
 
-export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => void; onSuccess: () => Promise<void> }) {
-    const form = useForm({
-        resolver: zodResolver(registrationSchema),
-        defaultValues: { name: '', gateway_url: '', storage_endpoint: '', kubeconfig: '' }
-    });
-
-    const kubeconfig = useWatch({ control: form.control, name: 'kubeconfig' });
+function useFileReader(onClose: () => void, setContents: (contents: string) => void) {
     const readAttempt = useRef<symbol | null>(null);
     const [fileRead, setFileRead] = useState<
         { kind: 'idle' } | { kind: 'reading' } | { kind: 'error'; message: string }
@@ -39,10 +33,49 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
         onClose();
     }
 
-    async function selectKubeconfig(selected: File | undefined) {
+    async function readFile(selected: File, attempt: symbol) {
+        try {
+            const contents = await selected.text();
+
+            if (attempt !== readAttempt.current) return;
+
+            if (!contents.trim()) {
+                setFileRead({ kind: 'error', message: 'The kubeconfig file is empty.' });
+
+                return;
+            }
+
+            setContents(contents);
+            setFileRead({ kind: 'idle' });
+        } catch {
+            if (attempt !== readAttempt.current) return;
+
+            setFileRead({ kind: 'error', message: 'Unable to read the kubeconfig file. Choose another file.' });
+        }
+    }
+
+    function beginRead() {
         const attempt = Symbol('read-config');
         readAttempt.current = attempt;
-        form.setValue('kubeconfig', '');
+        setContents('');
+        return attempt;
+    }
+
+    return { beginRead, fileRead, setFileRead, close, readFile };
+}
+
+function useKubeconfig(onClose: () => void) {
+    const form = useForm({
+        resolver: zodResolver(registrationSchema),
+        defaultValues: { name: '', gateway_url: '', storage_endpoint: '', kubeconfig: '' }
+    });
+    const kubeconfig = useWatch({ control: form.control, name: 'kubeconfig' });
+    const { beginRead, fileRead, setFileRead, close, readFile } = useFileReader(onClose, (contents) =>
+        form.setValue('kubeconfig', contents)
+    );
+
+    async function selectKubeconfig(selected: File | undefined) {
+        const attempt = beginRead();
 
         if (!selected) {
             setFileRead({ kind: 'idle' });
@@ -57,64 +90,16 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
         }
 
         setFileRead({ kind: 'reading' });
-
-        try {
-            const contents = await selected.text();
-
-            if (attempt !== readAttempt.current) return;
-
-            if (!contents.trim()) {
-                setFileRead({ kind: 'error', message: 'The kubeconfig file is empty.' });
-
-                return;
-            }
-
-            form.setValue('kubeconfig', contents);
-            setFileRead({ kind: 'idle' });
-        } catch {
-            if (attempt !== readAttempt.current) return;
-
-            setFileRead({ kind: 'error', message: 'Unable to read the kubeconfig file. Choose another file.' });
-        }
+        await readFile(selected, attempt);
     }
+    return { form, kubeconfig, fileRead, close, selectKubeconfig };
+}
 
-    async function registerCompute(data: z.output<typeof registrationSchema>) {
-        if (fileRead.kind === 'reading') return;
-
-        await api.post('/api/v1/computes', { json: data });
-        await onSuccess();
-    }
-
-    const submit = useSubmit(registerCompute, () =>
-        form.setError('root', { message: 'Could not register the Compute. Please try again.' })
-    );
+function KubeconfigFields({ form, fileRead, selectKubeconfig }: ReturnType<typeof useKubeconfig>) {
     const { isSubmitting } = form.formState;
     const reading = fileRead.kind === 'reading';
-
     return (
-        <IllustratedForm
-            form={form}
-            title="Register Compute"
-            illustration="compute"
-            onSubmit={(event) => {
-                void form.handleSubmit(submit)(event);
-            }}
-            onClose={close}
-            action={
-                <Button type="submit" disabled={reading || !kubeconfig.trim()}>
-                    Register
-                </Button>
-            }
-        >
-            <Field name="name" label="Name">
-                <Input />
-            </Field>
-            <Field name="gateway_url" label="Gateway URL">
-                <Input />
-            </Field>
-            <Field name="storage_endpoint" label="Storage endpoint">
-                <Input />
-            </Field>
+        <>
             <Field
                 id="compute-file"
                 label="Kubeconfig file"
@@ -143,6 +128,50 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
                     Loading
                 </Text>
             )}
+        </>
+    );
+}
+
+export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => void; onSuccess: () => Promise<void> }) {
+    const config = useKubeconfig(onClose);
+    const { form, fileRead, kubeconfig, close } = config;
+    async function registerCompute(data: z.output<typeof registrationSchema>) {
+        if (fileRead.kind === 'reading') return;
+
+        await api.post('/api/v1/computes', { json: data });
+        await onSuccess();
+    }
+
+    const submit = useSubmit(registerCompute, () =>
+        form.setError('root', { message: 'Could not register the Compute. Please try again.' })
+    );
+    const reading = fileRead.kind === 'reading';
+
+    return (
+        <IllustratedForm
+            form={form}
+            title="Register Compute"
+            illustration="compute"
+            onSubmit={(event) => {
+                void form.handleSubmit(submit)(event);
+            }}
+            onClose={close}
+            action={
+                <Button type="submit" disabled={reading || !kubeconfig.trim()}>
+                    Register
+                </Button>
+            }
+        >
+            <Field name="name" label="Name">
+                <Input />
+            </Field>
+            <Field name="gateway_url" label="Gateway URL">
+                <Input />
+            </Field>
+            <Field name="storage_endpoint" label="Storage endpoint">
+                <Input />
+            </Field>
+            <KubeconfigFields {...config} />
         </IllustratedForm>
     );
 }

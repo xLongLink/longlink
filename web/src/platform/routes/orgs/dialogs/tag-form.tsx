@@ -13,18 +13,14 @@ const tagSchema = schemas.zOrganizationTagWrite.extend({
 });
 
 const icons = schemas.zTagIcon.options.map((value) => ({ value, label: tabs.icons[value].label }));
-
-export function TagForm({
-    base,
-    tag,
-    onSuccess,
-    onClose
-}: {
+interface TagFormProps {
     onClose: () => void;
     base: string;
     tag: z.output<typeof schemas.zOrganizationTagResponse> | null;
     onSuccess: () => Promise<void>;
-}) {
+}
+
+function useTagForm({ base, tag, onSuccess }: TagFormProps) {
     const form = useForm({
         resolver: zodResolver(tagSchema),
         defaultValues: { name: tag?.name ?? '', icon: tag?.icon ?? 'tag' }
@@ -37,7 +33,12 @@ export function TagForm({
         },
         () => form.setError('root', { message: 'Could not save the tab. Please try again.' })
     );
+    return { form, submit };
+}
 
+export function TagForm(props: TagFormProps) {
+    const { form, submit } = useTagForm(props);
+    const { onClose, tag } = props;
     return (
         <IllustratedForm
             form={form}

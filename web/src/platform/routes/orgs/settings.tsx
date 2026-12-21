@@ -29,6 +29,51 @@ function panel(value: string, label: string, content: ReactNode) {
     };
 }
 
+function billingMenu(base: string, isOwner: boolean) {
+    const { billing } = organizationSettings;
+    return {
+        type: 'submenu' as const,
+        defaultOpen: true,
+        label: billing.label,
+        icon: billing.icon,
+        items: [
+            panel(billing.value, 'Usage', <Usage base={base} canManage={isOwner} />),
+            panel('payment-methods', 'Payment Methods', <PaymentMethods base={base} canManage={isOwner} />),
+            panel('invoices', 'Invoices', <Invoices base={base} canManage={isOwner} />)
+        ]
+    };
+}
+
+function peopleMenu(base: string, role: OrganizationContext['role']) {
+    const { people } = organizationSettings;
+    return {
+        type: 'submenu' as const,
+        defaultOpen: true,
+        label: people.label,
+        icon: people.icon,
+        items: [
+            panel(people.value, 'Members', <MembersSection base={base} role={role} />),
+            panel('invitations', 'Invitations', <InvitationsSection base={base} role={role} />)
+        ]
+    };
+}
+
+function SettingsHeader({ organization }: OrganizationContext) {
+    return (
+        <Stack direction="horizontal" gap={3} align="center">
+            <Avatar shape="rounded" name={organization.name} />
+            <Stack gap={0}>
+                <Heading level={1} size={4}>
+                    {organization.name}
+                </Heading>
+                <Text size="xs" tone="muted">
+                    Organization
+                </Text>
+            </Stack>
+        </Stack>
+    );
+}
+
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {
     const membership = useOutletContext<OrganizationContext>();
@@ -37,7 +82,7 @@ export default function OrganizationSettings() {
     const canMaintain = permissions.canMaintain(role);
     const isOwner = role === 'owner';
 
-    const { billing, people, solutions } = organizationSettings;
+    const { solutions } = organizationSettings;
     const general = (
         <GeneralSection
             base={base}
@@ -51,17 +96,7 @@ export default function OrganizationSettings() {
     return (
         <Stack gap={8}>
             <title>Organization Settings | LongLink</title>
-            <Stack direction="horizontal" gap={3} align="center">
-                <Avatar shape="rounded" name={organization.name} />
-                <Stack gap={0}>
-                    <Heading level={1} size={4}>
-                        {organization.name}
-                    </Heading>
-                    <Text size="xs" tone="muted">
-                        Organization
-                    </Text>
-                </Stack>
-            </Stack>
+            <SettingsHeader {...membership} />
             <SettingsMenu
                 key={organization.id}
                 items={[
@@ -79,31 +114,8 @@ export default function OrganizationSettings() {
                             )
                         ]
                     },
-                    {
-                        type: 'submenu',
-                        defaultOpen: true,
-                        label: billing.label,
-                        icon: billing.icon,
-                        items: [
-                            panel(billing.value, 'Usage', <Usage base={base} canManage={isOwner} />),
-                            panel(
-                                'payment-methods',
-                                'Payment Methods',
-                                <PaymentMethods base={base} canManage={isOwner} />
-                            ),
-                            panel('invoices', 'Invoices', <Invoices base={base} canManage={isOwner} />)
-                        ]
-                    },
-                    {
-                        type: 'submenu',
-                        defaultOpen: true,
-                        label: people.label,
-                        icon: people.icon,
-                        items: [
-                            panel(people.value, 'Members', <MembersSection base={base} role={role} />),
-                            panel('invitations', 'Invitations', <InvitationsSection base={base} role={role} />)
-                        ]
-                    },
+                    billingMenu(base, isOwner),
+                    peopleMenu(base, role),
                     {
                         ...panel(solutions.value, solutions.label, <SolutionSettings membership={membership} />),
                         icon: solutions.icon
@@ -114,20 +126,7 @@ export default function OrganizationSettings() {
     );
 }
 
-/** Shows shared navigation categories and owner-only organization deletion. */
-function GeneralSection({
-    base,
-    tags,
-    name,
-    canMaintain,
-    canDelete
-}: {
-    base: string;
-    tags: OrganizationContext['tags'];
-    name: string;
-    canMaintain: boolean;
-    canDelete: boolean;
-}) {
+function DeleteOrganization({ name, base }: { name: string; base: string }) {
     const confirm = useConfirm();
     const warning = 'Once deleted, it will be gone forever. Please be certain.';
 
@@ -145,6 +144,37 @@ function GeneralSection({
     }
 
     return (
+        <Stack gap={3}>
+            <Heading level={3} size={4}>
+                <Text tone="destructive">Danger zone</Text>
+            </Heading>
+            <Card
+                title="Delete this organization"
+                description={warning}
+                action={
+                    <Button variant="destructive" onClick={handleDelete}>
+                        Delete
+                    </Button>
+                }
+            />
+        </Stack>
+    );
+}
+
+function GeneralSection({
+    base,
+    tags,
+    name,
+    canMaintain,
+    canDelete
+}: {
+    base: string;
+    tags: OrganizationContext['tags'];
+    name: string;
+    canMaintain: boolean;
+    canDelete: boolean;
+}) {
+    return (
         <Stack gap={4}>
             <Box minHeight="2rem" align="end">
                 <Heading level={2} trim>
@@ -153,22 +183,7 @@ function GeneralSection({
             </Box>
             <Separator />
             <TabsSection base={base} tags={tags} canMaintain={canMaintain} />
-            {canDelete && (
-                <Stack gap={3}>
-                    <Heading level={3} size={4}>
-                        <Text tone="destructive">Danger zone</Text>
-                    </Heading>
-                    <Card
-                        title="Delete this organization"
-                        description={warning}
-                        action={
-                            <Button variant="destructive" onClick={handleDelete}>
-                                Delete
-                            </Button>
-                        }
-                    />
-                </Stack>
-            )}
+            {canDelete && <DeleteOrganization base={base} name={name} />}
         </Stack>
     );
 }

@@ -11,15 +11,15 @@ import Registries from '@/platform/routes/orgs/registries';
 import { QueryCache, QueryClient } from '@tanstack/react-query';
 import { zRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 
+const connection = zRegistryResponse.parse({
+    id: '00000000-0000-4000-8000-000000000003',
+    provider: 'ghcr',
+    host: 'ghcr.io',
+    username: 'acme'
+});
+const path = '/api/v1/organizations/acme/registries';
 it('shows connection identity without maintenance actions for readers', () => {
     // Arrange
-    const connection = zRegistryResponse.parse({
-        id: '00000000-0000-4000-8000-000000000003',
-        provider: 'ghcr',
-        host: 'ghcr.io',
-        username: 'acme'
-    });
-
     // Act
     const output = renderPlatform(<Registries base="/api/v1/organizations/acme" canMaintain={false} />, {
         resources: [['/api/v1/organizations/acme/registries', [connection]]]
@@ -32,24 +32,7 @@ it('shows connection identity without maintenance actions for readers', () => {
     expect(output.textContent).not.toContain('Delete');
 });
 
-it('preserves a replacement credential draft when an earlier registry save completes', async () => {
-    // Arrange
-    const path = '/api/v1/organizations/acme/registries';
-
-    const connection = zRegistryResponse.parse({
-        id: '00000000-0000-4000-8000-000000000003',
-        provider: 'ghcr',
-        host: 'ghcr.io',
-        username: 'acme'
-    });
-
-    const errors: unknown[] = [];
-    const credentials: unknown[] = [];
-
-    const { promise: pendingSave, resolve: finishSave } = Promise.withResolvers<Response>();
-    const { promise: pendingRefresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
-    const reads: string[] = [];
-
+function registryClient(errors: unknown[]) {
     const client = new QueryClient({
         queryCache: new QueryCache({
             onError: (error) => {
@@ -60,7 +43,17 @@ it('preserves a replacement credential draft when an earlier registry save compl
     });
 
     client.setQueryData(['api', path], []);
+    return client;
+}
 
+function registrySession() {
+    const errors: unknown[] = [];
+    const credentials: unknown[] = [];
+
+    const { promise: pendingSave, resolve: finishSave } = Promise.withResolvers<Response>();
+    const { promise: pendingRefresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
+    const reads: string[] = [];
+    const client = registryClient(errors);
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         const { pathname } = new URL(request.url);
@@ -78,109 +71,136 @@ it('preserves a replacement credential draft when an earlier registry save compl
 
         throw new Error(`Unexpected request: ${request.method} ${pathname}`);
     });
+    return {
+        client,
+        errors,
+        credentials,
+        reads,
+        finishSave,
+        finishRefresh,
+        [Symbol.dispose]() {
+            finishSave(new Response(null, { status: 204 }));
+            finishRefresh(Response.json([connection]));
+            transport.mockRestore();
+        }
+    };
+}
 
-    try {
-        await withMounted(
-            <ApiErrorContext
-                value={(error) => {
-                    errors.push(error);
-                }}
-            >
-                <ApiBoundary>
-                    <Registries base="/api/v1/organizations/acme" canMaintain />
-                </ApiBoundary>
-            </ApiErrorContext>,
-            async (output) => {
-                const events = userEvent.setup();
+type Session = ReturnType<typeof registrySession>;
 
-                const open = [...output.querySelectorAll('button')].find(
-                    (button) => button.textContent === 'Add registry'
-                );
+async function connect(output: HTMLElement, { credentials }: Session) {
+    const events = userEvent.setup();
 
-                if (!open) throw new Error('Expected the registry action');
+    const open = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Add registry');
 
-                try {
-                    // Act
-                    await act(async () => open.click());
+    if (!open) throw new Error('Expected the registry action');
+    // Act
+    await act(async () => open.click());
 
-                    const credential = document.querySelector<HTMLInputElement>(
-                        '[role="dialog"] input[name="credential"]'
-                    );
+    const credential = document.querySelector<HTMLInputElement>('[role="dialog"] input[name="credential"]');
 
-                    const submit = document.querySelector<HTMLButtonElement>('[role="dialog"] button[type="submit"]');
+    const submit = document.querySelector<HTMLButtonElement>('[role="dialog"] button[type="submit"]');
 
-                    if (!credential || !submit) throw new Error('Expected the registry form');
+    if (!credential || !submit) throw new Error('Expected the registry form');
 
-                    await act(async () => {
-                        await events.type(credential, 'ghp_credential_A');
-                        await events.click(submit);
-                    });
-                    await vi.waitFor(() =>
-                        expect(credentials).toEqual([{ provider: 'ghcr', credential: 'ghp_credential_A' }])
-                    );
-                    expect(document.querySelector('[role="dialog"] form')?.getAttribute('aria-busy')).toBe('true');
-                    const cancel = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
-                        (button) => button.textContent === 'Cancel'
-                    );
-                    if (!cancel) throw new Error('Expected the registry cancel action');
-                    expect(cancel.disabled).toBe(true);
-                    await act(async () => cancel.click());
-                    expect(document.querySelector('[role="dialog"]')).not.toBeNull();
-                    await act(async () => finishSave(new Response(null, { status: 204 })));
-                    await vi.waitFor(() => expect(reads).toEqual([path]));
-                    expect(document.querySelector('[role="dialog"] form')?.getAttribute('aria-busy')).toBe('true');
-                    expect(output.querySelector('tbody')?.textContent).not.toContain('ghcr.io');
+    await act(async () => {
+        await events.type(credential, 'ghp_credential_A');
+        await events.click(submit);
+    });
+    await vi.waitFor(() => expect(credentials).toEqual([{ provider: 'ghcr', credential: 'ghp_credential_A' }]));
+    return { events, open };
+}
 
-                    const close = document.querySelector<HTMLButtonElement>(
-                        '[role="dialog"] [data-slot="dialog-close"]'
-                    );
+async function cancelPending() {
+    expect(document.querySelector('[role="dialog"] form')?.getAttribute('aria-busy')).toBe('true');
+    const cancel = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
+        (button) => button.textContent === 'Cancel'
+    );
+    if (!cancel) throw new Error('Expected the registry cancel action');
+    expect(cancel.disabled).toBe(true);
+    await act(async () => cancel.click());
+    expect(document.querySelector('[role="dialog"]')).not.toBeNull();
+}
 
-                    if (!close) throw new Error('Expected the pending form to remain dismissible');
+async function replaceCredential({ open, events }: Awaited<ReturnType<typeof connect>>) {
+    const close = document.querySelector<HTMLButtonElement>('[role="dialog"] [data-slot="dialog-close"]');
 
-                    await act(async () => close.click());
-                    await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
-                    await act(async () => open.click());
+    if (!close) throw new Error('Expected the pending form to remain dismissible');
 
-                    const replacementCredential = document.querySelector<HTMLInputElement>(
-                        '[role="dialog"] input[name="credential"]'
-                    );
+    await act(async () => close.click());
+    await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+    await act(async () => open.click());
 
-                    if (!replacementCredential) throw new Error('Expected the replacement credential form');
+    const replacementCredential = document.querySelector<HTMLInputElement>('[role="dialog"] input[name="credential"]');
 
-                    expect(replacementCredential.value).toBe('');
-                    await act(async () => events.type(replacementCredential, 'ghp_credential_B'));
-                    await act(async () => finishRefresh(Response.json([connection])));
+    if (!replacementCredential) throw new Error('Expected the replacement credential form');
 
-                    // Assert
-                    await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain('ghcr.io'));
-                    expect(output.querySelector('tbody')?.textContent).toContain('acme');
+    expect(replacementCredential.value).toBe('');
+    await act(async () => events.type(replacementCredential, 'ghp_credential_B'));
+}
 
-                    const replacement = document.querySelector('[role="dialog"]');
-                    expect(replacement).not.toBeNull();
-                    expect(replacement?.textContent).toContain('Connect a registry');
-                    expect(replacement?.querySelector<HTMLInputElement>('input[name="credential"]')?.value).toBe(
-                        'ghp_credential_B'
-                    );
-                    expect(replacement?.querySelector('fieldset')?.disabled).toBe(false);
-                    expect(credentials).toEqual([{ provider: 'ghcr', credential: 'ghp_credential_A' }]);
-                    const cancelReplacement = [...(replacement?.querySelectorAll('button') ?? [])].find(
-                        (button) => button.textContent === 'Cancel'
-                    );
-                    if (!cancelReplacement) throw new Error('Expected the replacement cancel action');
-                    await act(async () => cancelReplacement.click());
-                    expect(document.querySelector('[role="dialog"]')).toBeNull();
-                    expect(credentials).toHaveLength(1);
-                } finally {
-                    await act(async () => finishSave(new Response(null, { status: 204 })));
-                    await act(async () => finishRefresh(Response.json([connection])));
-                }
-            },
-            { client }
-        );
-        expect(errors).toEqual([]);
-    } finally {
-        finishSave(new Response(null, { status: 204 }));
-        finishRefresh(Response.json([connection]));
-        transport.mockRestore();
-    }
+async function refreshRegistry(output: HTMLElement, { finishRefresh, credentials }: Session) {
+    await act(async () => finishRefresh(Response.json([connection])));
+
+    // Assert
+    await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain('ghcr.io'));
+    expect(output.querySelector('tbody')?.textContent).toContain('acme');
+
+    const replacement = document.querySelector('[role="dialog"]');
+    expect(replacement).not.toBeNull();
+    expect(replacement?.textContent).toContain('Connect a registry');
+    expect(replacement?.querySelector<HTMLInputElement>('input[name="credential"]')?.value).toBe('ghp_credential_B');
+    expect(replacement?.querySelector('fieldset')?.disabled).toBe(false);
+    expect(credentials).toEqual([{ provider: 'ghcr', credential: 'ghp_credential_A' }]);
+    return replacement;
+}
+
+async function cancelReplacementDraft(replacement: Element | null, { credentials }: Session) {
+    const cancelReplacement = [...(replacement?.querySelectorAll('button') ?? [])].find(
+        (button) => button.textContent === 'Cancel'
+    );
+    if (!cancelReplacement) throw new Error('Expected the replacement cancel action');
+    await act(async () => cancelReplacement.click());
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
+    expect(credentials).toHaveLength(1);
+}
+
+async function submitRegistry(output: HTMLElement, session: Session) {
+    const { finishSave, reads } = session;
+    const controls = await connect(output, session);
+    await cancelPending();
+    await act(async () => finishSave(new Response(null, { status: 204 })));
+    await vi.waitFor(() => expect(reads).toEqual([path]));
+    expect(document.querySelector('[role="dialog"] form')?.getAttribute('aria-busy')).toBe('true');
+    expect(output.querySelector('tbody')?.textContent).not.toContain('ghcr.io');
+    await replaceCredential(controls);
+    const replacement = await refreshRegistry(output, session);
+    await cancelReplacementDraft(replacement, session);
+}
+
+it('preserves a replacement credential draft when an earlier registry save completes', async () => {
+    // Arrange
+    using session = registrySession();
+    const { client, errors, finishSave, finishRefresh } = session;
+    await withMounted(
+        <ApiErrorContext
+            value={(error) => {
+                errors.push(error);
+            }}
+        >
+            <ApiBoundary>
+                <Registries base="/api/v1/organizations/acme" canMaintain />
+            </ApiBoundary>
+        </ApiErrorContext>,
+        async (output) => {
+            try {
+                await submitRegistry(output, session);
+            } finally {
+                await act(async () => finishSave(new Response(null, { status: 204 })));
+                await act(async () => finishRefresh(Response.json([connection])));
+            }
+        },
+        { client }
+    );
+    expect(errors).toEqual([]);
 });
