@@ -21,8 +21,7 @@ export default function Settings() {
     );
 }
 
-/** Edits the authenticated profile and manages owned organizations. */
-function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> }) {
+function useAccountSettings(user: z.output<typeof schemas.zCurrentUser>) {
     const [name, setName] = useState(user.name);
     const userUpdate = useUpdateUser();
 
@@ -56,7 +55,12 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
             <AppearanceSettings />
         </Stack>
     );
+    return { account, name };
+}
 
+/** Edits the authenticated profile and manages owned organizations. */
+function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> }) {
+    const { account, name } = useAccountSettings(user);
     return (
         <Stack gap={8}>
             <Stack direction="horizontal" align="center" gap={3}>
