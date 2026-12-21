@@ -1,10 +1,10 @@
 import { Tabs } from '@/views';
 import { useState, type ReactNode } from 'react';
-import { Snippet } from '@/components/ui/snippet';
 import { componentDocumentation } from '@/platform/publications';
 import viewCatalog from '../../../../../../../sdk/shared/jsx/components.json';
 import {
     Box,
+    CodeBlock,
     Frame,
     Stack,
     Text,
@@ -170,7 +170,8 @@ export default function ViewLayout(props: ViewLayoutProps) {
             </h2>
             <Box>
                 <Stack gap={5}>
-                    <Snippet
+                    <CodeBlock
+                        copyable
                         code={`longlink docs component ${component.category === 'Hooks' ? 'Hooks' : name}`}
                         language="bash"
                         wrap

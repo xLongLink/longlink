@@ -6,7 +6,7 @@ import * as permissions from '@/platform/permissions';
 import { SolutionPage } from '@/views/host/solution-page';
 import { useParams, useOutletContext } from 'react-router';
 import NotFoundLayout from '@/components/layouts/not-found';
-import { Box, Text, Stack, Empty, Heading } from '@xlonglink/core/ui';
+import { Text, Stack, Empty, Heading } from '@xlonglink/core/ui';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { DeploymentLogOutput } from '@/platform/components/deployment-log-output';
@@ -40,25 +40,15 @@ function DeploymentStatus({ solutionAccess, membership }: { solutionAccess: Solu
     return (
         <Platform action={action} breadcrumb={breadcrumb}>
             <title>{`${solutionAccess.name} | LongLink`}</title>
-            <Box
-                justify="center"
-                align={solutionAccess.status === 'failed' ? 'start' : 'center'}
-                padding={6}
-                minHeight="calc(100vh - 14rem)"
-            >
-                <Box width="100%" maxWidth={1200}>
-                    {solutionAccess.status === 'failed' && canMaintain ? (
-                        <ApiBoundary
-                            fallback={<Text tone="muted">Loading pod logs…</Text>}
-                            fallbackRender={() => notice}
-                        >
-                            <DeploymentLogs key={solutionAccess.id} solutionId={solutionAccess.id} />
-                        </ApiBoundary>
-                    ) : (
-                        notice
-                    )}
-                </Box>
-            </Box>
+            <Stack fill container={1200} padding={6} justify={solutionAccess.status === 'failed' ? 'start' : 'center'}>
+                {solutionAccess.status === 'failed' && canMaintain ? (
+                    <ApiBoundary fallback={<Text tone="muted">Loading pod logs…</Text>} fallbackRender={() => notice}>
+                        <DeploymentLogs key={solutionAccess.id} solutionId={solutionAccess.id} />
+                    </ApiBoundary>
+                ) : (
+                    notice
+                )}
+            </Stack>
         </Platform>
     );
 }
