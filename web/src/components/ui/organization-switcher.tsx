@@ -12,7 +12,10 @@ import {
     AccountMenuTrigger
 } from '@/components/ui/account-menu';
 
-export type OrganizationIdentity = { id: string; name?: string };
+export interface OrganizationIdentity {
+    id: string;
+    name?: string;
+}
 
 /** Switches Organizations from the sidebar account row. */
 export function OrganizationSwitcher({ organization }: { organization: OrganizationIdentity }) {

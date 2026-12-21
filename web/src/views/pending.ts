@@ -1,11 +1,11 @@
 // Allow the Platform's 120-second Solution proxy timeout to finish, including cold starts.
 export const REQUEST_TIMEOUT = 130_000;
 
-type PendingRequest<T> = {
+interface PendingRequest<T> {
     resolve: (value: T) => void;
     reject: (error: unknown) => void;
     timer: ReturnType<typeof setTimeout>;
-};
+}
 
 /** Owns request identifiers and deadlines without interpreting channel messages. */
 export class PendingRequests<T> {
@@ -14,11 +14,11 @@ export class PendingRequests<T> {
     private readonly pending = new Map<number, PendingRequest<T>>();
     private readonly timeoutMessage: string;
 
-    constructor(timeoutMessage: string) {
+    public constructor(timeoutMessage: string) {
         this.timeoutMessage = timeoutMessage;
     }
 
-    async request(send: (id: number) => void): Promise<T> {
+    public async request(send: (id: number) => void): Promise<T> {
         if (this.closed) throw this.closed;
 
         const { promise, resolve, reject } = Promise.withResolvers<T>();
@@ -36,7 +36,7 @@ export class PendingRequests<T> {
         return await promise;
     }
 
-    take(id: number): PendingRequest<T> | undefined {
+    public take(id: number): PendingRequest<T> | undefined {
         const request = this.pending.get(id);
         if (!request) return;
         this.pending.delete(id);
@@ -44,7 +44,7 @@ export class PendingRequests<T> {
         return request;
     }
 
-    dispose(error: Error): void {
+    public dispose(error: Error): void {
         this.closed = error;
         for (const request of this.pending.values()) {
             clearTimeout(request.timer);

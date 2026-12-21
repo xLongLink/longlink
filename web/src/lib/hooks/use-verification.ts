@@ -3,7 +3,10 @@ import { useLocation } from 'react-router';
 import { useErrorBoundary } from 'react-error-boundary';
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-export type VerificationRequest = { signal: AbortSignal; token: string };
+export interface VerificationRequest {
+    signal: AbortSignal;
+    token: string;
+}
 
 /** Captures emailed credentials and owns their exchange, consumption, and cancellation. */
 export function useVerification<T>(storageKey: string, verify: (request: VerificationRequest) => Promise<T>) {

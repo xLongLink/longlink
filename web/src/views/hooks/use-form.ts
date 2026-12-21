@@ -9,14 +9,14 @@ import { RequestContext } from '../capabilities';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useSingleFlight } from '@/lib/hooks/use-single-flight';
 
-export type FormOptions<T extends forms.FieldValues = forms.FieldValues, U extends forms.FieldValues = T> = {
+export interface FormOptions<T extends forms.FieldValues = forms.FieldValues, U extends forms.FieldValues = T> {
     schema?: z.ZodType<U, T>;
     defaultValues?: forms.DefaultValues<T>;
     method?: 'POST' | 'PUT' | 'PATCH' | 'DELETE';
     serialize?: (values: U) => FormData;
     onSuccess?: (data: ViewData) => void | Promise<void>;
     onError?: (error: Error) => void | Promise<void>;
-};
+}
 
 function formValues(data: FormData): forms.FieldValues {
     const values: Record<string, unknown> = { __proto__: null };

@@ -15,13 +15,18 @@ import atlas from '../../../../sdk/python/longlink/.static/new/src/assets/world.
 import modelSource from '../../../../sdk/python/longlink/.static/new/src/views/models.jsx?raw';
 import analyticsFixture from '../../../../sdk/python/longlink/.static/new/src/assets/analytics.json';
 
-type Layer = { id: string; type: string; source: string; paint: Record<string, unknown> };
-type Source = {
+interface Layer {
+    id: string;
+    type: string;
+    source: string;
+    paint: Record<string, unknown>;
+}
+interface Source {
     data: FeatureCollection<Polygon, { name: string }>;
     setData: (data: FeatureCollection<Polygon, { name: string }>) => Promise<void>;
-};
+}
 type Listener = (event?: unknown) => void;
-type Engine = {
+interface Engine {
     removed: boolean;
     styles: unknown[];
     layers: Map<string, Layer>;
@@ -29,7 +34,7 @@ type Engine = {
     listeners: Map<string, Set<Listener>>;
     getCenter: () => { lng: number; lat: number };
     fire: (event: string, layer?: string, value?: unknown) => void;
-};
+}
 
 const engines = vi.hoisted(() => ({ maps: [] as Engine[], failNext: false }));
 
@@ -37,17 +42,17 @@ const engines = vi.hoisted(() => ({ maps: [] as Engine[], failNext: false }));
 jest.mock('maplibre-gl', () => ({
     getWorkerUrl: () => 'bundled-worker',
     Map: class implements Engine {
-        painter = {};
-        removed = false;
-        styles: unknown[];
-        layers = new Map<string, Layer>();
-        sources = new Map<string, Source>();
-        listeners = new Map<string, Set<Listener>>();
-        canvas = document.createElement('canvas');
-        center: [number, number];
-        zoom: number;
+        public painter = {};
+        public removed = false;
+        public styles: unknown[];
+        public layers = new Map<string, Layer>();
+        public sources = new Map<string, Source>();
+        public listeners = new Map<string, Set<Listener>>();
+        public canvas = document.createElement('canvas');
+        public center: [number, number];
+        public zoom: number;
 
-        constructor(options: { center: [number, number]; zoom: number; style: unknown }) {
+        public constructor(options: { center: [number, number]; zoom: number; style: unknown }) {
             if (engines.failNext) {
                 engines.failNext = false;
                 throw new Error('WebGL initialization failed');
@@ -57,7 +62,7 @@ jest.mock('maplibre-gl', () => ({
             this.styles = [options.style];
             engines.maps.push(this);
         }
-        on(event: string, layer: string | Listener, handler?: Listener) {
+        public on(event: string, layer: string | Listener, handler?: Listener) {
             const key = typeof layer === 'string' ? `${event}:${layer}` : event;
             const listener = typeof layer === 'string' ? handler : layer;
             if (!listener) throw new Error('Expected map listener');
@@ -66,17 +71,17 @@ jest.mock('maplibre-gl', () => ({
             this.listeners.set(key, listeners);
             return this;
         }
-        off(event: string, layer: string | Listener, handler?: Listener) {
+        public off(event: string, layer: string | Listener, handler?: Listener) {
             const key = typeof layer === 'string' ? `${event}:${layer}` : event;
             const listener = typeof layer === 'string' ? handler : layer;
             if (listener) this.listeners.get(key)?.delete(listener);
             return this;
         }
-        fire(event: string, layer?: string, value?: unknown) {
+        public fire(event: string, layer?: string, value?: unknown) {
             const key = layer === undefined || layer === '' ? event : `${event}:${layer}`;
             for (const listener of this.listeners.get(key) ?? []) listener(value);
         }
-        addSource(id: string, options: { data: Source['data'] }) {
+        public addSource(id: string, options: { data: Source['data'] }) {
             const source: Source = {
                 data: options.data,
                 setData: async (data) => {
@@ -85,46 +90,46 @@ jest.mock('maplibre-gl', () => ({
             };
             this.sources.set(id, source);
         }
-        getSource(id: string) {
+        public getSource(id: string) {
             return this.sources.get(id);
         }
-        removeSource(id: string) {
+        public removeSource(id: string) {
             this.sources.delete(id);
         }
-        addLayer(layer: Layer) {
+        public addLayer(layer: Layer) {
             this.layers.set(layer.id, layer);
         }
-        getLayer(id: string) {
+        public getLayer(id: string) {
             return this.layers.get(id);
         }
-        removeLayer(id: string) {
+        public removeLayer(id: string) {
             this.layers.delete(id);
         }
-        setPaintProperty(id: string, name: string, value: unknown) {
+        public setPaintProperty(id: string, name: string, value: unknown) {
             const layer = this.layers.get(id);
             if (!layer) throw new Error('Expected live map layer');
             layer.paint[name] = value;
         }
-        getCenter() {
+        public getCenter() {
             return { lng: this.center[0], lat: this.center[1] };
         }
-        getZoom() {
+        public getZoom() {
             return this.zoom;
         }
-        getCanvas() {
+        public getCanvas() {
             return this.canvas;
         }
-        easeTo(options: { center: [number, number]; zoom: number }) {
+        public easeTo(options: { center: [number, number]; zoom: number }) {
             this.center = options.center;
             this.zoom = options.zoom;
         }
-        stop() {}
-        setProjection() {}
-        setStyle(style: unknown) {
+        public stop() {}
+        public setProjection() {}
+        public setStyle(style: unknown) {
             this.styles.push(style);
             this.fire('style.load');
         }
-        remove() {
+        public remove() {
             this.removed = true;
             this.layers.clear();
             this.sources.clear();

@@ -15,7 +15,7 @@ import {
     DataGridScrollArea
 } from '@xlonglink/core/ui';
 
-type ListingProps<Row extends { id: string }> = {
+interface ListingProps<Row extends { id: string }> {
     title: string;
     placeholder: string;
     filters: ReturnType<typeof useFilters>;
@@ -24,7 +24,7 @@ type ListingProps<Row extends { id: string }> = {
     onMetadata?: (id: string) => void;
     action?: ReactNode;
     children?: ReactNode;
-};
+}
 
 export function Listing<Row extends { id: string }>({
     title,

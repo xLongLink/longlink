@@ -12,7 +12,10 @@ import {
     BreadcrumbSeparator
 } from '@xlonglink/core/ui/breadcrumb';
 
-export type BreadcrumbItem = { label: ReactNode; href?: string };
+export interface BreadcrumbItem {
+    label: ReactNode;
+    href?: string;
+}
 
 /** Decodes a URL path segment without throwing for malformed percent encoding. */
 function decodePathSegment(segment: string): string {
