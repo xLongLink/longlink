@@ -1,10 +1,5 @@
 {
-    "scripts/build.tsx": { "unicorn/no-array-callback-reference": { "count": 1 } },
-    "scripts/declarations.ts": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 1 } },
-    "scripts/dev.ts": { "no-console": { "count": 1 } },
-    "scripts/frontend.globals.d.ts": { "@typescript-eslint/consistent-indexed-object-style": { "count": 1 } },
     "scripts/frontend.ts": { "oxc/no-barrel-file": { "count": 1 } },
-    "scripts/publish.ts": { "max-statements": { "count": 1 } },
     "src/components/layouts/platform.tsx": { "react/jsx-handler-names": { "count": 2 } },
     "src/lib/hooks/use-single-flight.ts": { "@typescript-eslint/promise-function-async": { "count": 1 } },
     "src/lib/reported.ts": { "unicorn/custom-error-definition": { "count": 1 } },
@@ -101,43 +96,21 @@
     },
     "src/platform/routes/user/settings.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/solution/development.ts": { "unicorn/no-document-cookie": { "count": 1 } },
-    "src/views/actions.tsx": { "@typescript-eslint/max-params": { "count": 1 } },
     "src/views/compiler.ts": { "no-new-func": { "count": 1 } },
-    "src/views/filter-url.ts": { "complexity": { "count": 1 } },
     "src/views/hooks/use-api.ts": { "@typescript-eslint/no-unnecessary-type-parameters": { "count": 1 } },
     "src/views/hooks/use-form.ts": {
         "@typescript-eslint/no-use-before-define": { "count": 1 },
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 3 }
     },
-    "src/views/host.ts": { "max-statements": { "count": 2 }, "unicorn/prefer-export-from": { "count": 1 } },
-    "src/views/host/assets.ts": { "@typescript-eslint/max-params": { "count": 2 }, "max-statements": { "count": 1 } },
-    "src/views/host/jsx-view.tsx": {
-        "default-case": { "count": 1 },
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 2 },
-        "max-statements": { "count": 4 },
-        "no-console": { "count": 1 },
-        "unicorn/prefer-code-point": { "count": 1 }
-    },
-    "src/views/host/solution-page.tsx": {
-        "complexity": { "count": 1 },
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 1 },
-        "unicorn/prefer-string-slice": { "count": 1 }
-    },
-    "src/views/host/solution-view.tsx": { "max-lines-per-function": { "count": 1 }, "no-console": { "count": 1 } },
-    "src/views/host/use-modal-frame.ts": { "id-length": { "count": 4 }, "max-statements": { "count": 2 } },
     "src/views/lazy.tsx": { "unicorn/custom-error-definition": { "count": 1 } },
     "src/views/media.tsx": { "unicorn/prefer-default-parameters": { "count": 1 } },
     "src/views/navigation.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/views/protocol.ts": { "id-length": { "count": 2 } },
     "src/views/runtime.tsx": {
         "default-case": { "count": 1 },
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 2 }
     },
-    "src/views/url.ts": { "max-statements": { "count": 2 } },
     "tests/components/api-boundary.test.tsx": {
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 1 },
@@ -169,7 +142,6 @@
     "tests/components/navbar.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 4 } },
     "tests/components/profile.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 3 } },
     "tests/components/solution.test.tsx": {
-        "id-length": { "count": 4 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 7 },
         "max-statements": { "count": 19 },
@@ -220,7 +192,6 @@
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 2 }
     },
-    "tests/platform/render.tsx": { "@typescript-eslint/max-params": { "count": 1 } },
     "tests/platform/root.test.tsx": {
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 2 },
@@ -266,7 +237,6 @@
         "max-statements": { "count": 3 }
     },
     "tests/platform/routes/orgs/deployment-review.test.tsx": {
-        "@typescript-eslint/max-params": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 7 },
         "max-statements": { "count": 5 }
@@ -288,7 +258,6 @@
         "max-statements": { "count": 2 }
     },
     "tests/platform/routes/orgs/settings.test.tsx": {
-        "@typescript-eslint/max-params": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 8 },
         "max-statements": { "count": 8 }
@@ -330,7 +299,6 @@
         "max-statements": { "count": 4 }
     },
     "tests/publish.test.ts": { "max-statements": { "count": 1 } },
-    "tests/render.tsx": { "@typescript-eslint/max-params": { "count": 1 } },
     "tests/solution/profile.test.tsx": {
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 2 },
@@ -342,13 +310,6 @@
         "unicorn/prefer-ternary": { "count": 1 }
     },
     "tests/views/card.test.tsx": { "max-statements": { "count": 2 }, "no-script-url": { "count": 1 } },
-    "tests/views/file-viewer.test.tsx": {
-        "max-classes-per-file": { "count": 1 },
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 6 },
-        "max-statements": { "count": 8 },
-        "unicorn/number-literal-case": { "count": 1 }
-    },
     "tests/views/filters.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 2 } },
     "tests/views/form-actions.test.tsx": { "max-statements": { "count": 1 } },
     "tests/views/form-submission.test.tsx": {
@@ -376,7 +337,6 @@
     },
     "tests/views/pending.test.ts": { "max-statements": { "count": 2 } },
     "tests/views/protocol.test.ts": { "max-lines-per-function": { "count": 1 } },
-    "tests/views/runtime.test.tsx": { "id-length": { "count": 4 } },
     "tests/views/transport.test.ts": { "max-lines-per-function": { "count": 2 }, "max-statements": { "count": 3 } },
     "tests/views/url.test.ts": { "no-script-url": { "count": 3 } }
 }

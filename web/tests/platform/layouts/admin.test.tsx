@@ -47,7 +47,7 @@ it.each([false, true])(
                 expect(output.querySelector('nav[aria-label="Breadcrumb"] [aria-current="page"]')).not.toBeNull();
                 expect(output.querySelector('a[href="/admin/compute"]')).not.toBeNull();
             },
-            '/admin/users'
+            { path: '/admin/users' }
         );
     }
 );

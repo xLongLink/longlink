@@ -34,6 +34,10 @@ function isFilterNode(node: unknown, depth: number, ids: Set<string>): node is F
             node.rules.every((rule) => isFilterNode(rule, depth + 1, ids))
         );
     }
+    return isFilterRule(node);
+}
+
+function isFilterRule(node: Record<string, unknown>) {
     return (
         node.type === 'rule' &&
         Array.isArray(node.path) &&

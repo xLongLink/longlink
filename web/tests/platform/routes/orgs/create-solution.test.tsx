@@ -163,8 +163,7 @@ it('gates creation on inspection and validation, retaining configuration through
                 expect(client.getQueryData(['api', path])).toEqual([{ id: 'created' }]);
                 expect(submissions).toHaveLength(2);
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         resolveInspection(Response.json(metadata));

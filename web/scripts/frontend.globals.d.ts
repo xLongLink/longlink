@@ -30,8 +30,6 @@ namespace React {
             children: unknown;
         }
 
-        interface IntrinsicElements {
-            [name: string]: Record<string, unknown>;
-        }
+        type IntrinsicElements = Record<string, Record<string, unknown>>;
     }
 }

@@ -118,7 +118,7 @@ if (sdk) {
             url.replaceAll(/:(?<param>[^/]+)/gu, '{$<param>}').replaceAll('*', '{path:path}')
         );
     }
-    await Bun.write(`${directory}/spa.json`, JSON.stringify(routes.flatMap(spa)));
+    await Bun.write(`${directory}/spa.json`, JSON.stringify(routes.flatMap((route) => spa(route))));
     const urls = pages
         .filter((page) => page !== '/login')
         .map((page) => `    <url><loc>${new URL(pagePath(page), siteUrl).href}</loc></url>`)

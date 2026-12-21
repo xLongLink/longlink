@@ -7,9 +7,11 @@ it('uses the resolved Solution name rather than its slug for the current breadcr
     // Act
     const output = renderPlatform(
         <OrganizationBreadcrumb organization={membership.organization} solutionName="Order dashboard" />,
-        `/orgs/${membership.organization.id}/solutions/00000000-0000-4000-8000-000000000003`,
-        [],
-        '/orgs/:organization/solutions/:solution/*'
+        {
+            path: `/orgs/${membership.organization.id}/solutions/00000000-0000-4000-8000-000000000003`,
+            resources: [],
+            pattern: '/orgs/:organization/solutions/:solution/*'
+        }
     );
 
     // Assert
@@ -27,9 +29,11 @@ it('appends only the View path and keeps every ancestor within the resolved orga
     // Resolve real route parameters rather than showing identifier path segments as labels.
     const output = renderPlatform(
         <OrganizationBreadcrumb organization={membership.organization} solutionName="Order dashboard" />,
-        `${base}/customer-orders/pending%20review`,
-        [],
-        '/orgs/:organization/solutions/:solution/*'
+        {
+            path: `${base}/customer-orders/pending%20review`,
+            resources: [],
+            pattern: '/orgs/:organization/solutions/:solution/*'
+        }
     );
 
     expect(output.querySelector(`a[href="/orgs/${membership.organization.id}"]`)?.textContent).toBe('Acme');

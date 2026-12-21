@@ -18,43 +18,49 @@ export async function publish(source: string, destination: string): Promise<void
 }
 
 /** Retains the previous build until staged assets can replace it. */
-async function replace(destination: string, stage: (next: string) => Promise<void>): Promise<void> {
+async function replace(destination: string, prepare: (next: string) => Promise<void>): Promise<void> {
     const parent = path.dirname(destination);
     await mkdir(parent, { recursive: true });
     const directory = await mkdtemp(path.join(parent, '.publish-'));
-    const next = path.join(directory, 'next');
-    const previous = path.join(directory, 'previous');
-    let retainBackup = false;
-
+    const stage = {
+        next: path.join(directory, 'next'),
+        previous: path.join(directory, 'previous'),
+        retainBackup: false
+    };
     try {
-        await stage(next);
-        let replaced = false;
-
-        try {
-            await rename(destination, previous);
-            replaced = true;
-        } catch (error) {
-            if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
-        }
-
-        try {
-            await rename(next, destination);
-        } catch (error) {
-            if (replaced) {
-                try {
-                    await rename(previous, destination);
-                } catch (rollbackError) {
-                    retainBackup = true;
-                    throw new AggregateError(
-                        [error, rollbackError],
-                        `Asset publication and rollback failed; previous build retained at ${previous}`,
-                        { cause: rollbackError }
-                    );
-                }
-            }
-            throw error;
-        }
+        await prepare(stage.next);
+        await promote(stage, destination);
     } finally {
-        if (!retainBackup) await rm(directory, { recursive: true, force: true });
+        if (!stage.retainBackup) await rm(directory, { recursive: true, force: true });
+    }
+}
+
+async function backup(destination: string, previous: string) {
+    try {
+        await rename(destination, previous);
+        return true;
+    } catch (error) {
+        if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return false;
+        throw error;
+    }
+}
+
+async function promote(stage: { next: string; previous: string; retainBackup: boolean }, destination: string) {
+    const replaced = await backup(destination, stage.previous);
+    try {
+        await rename(stage.next, destination);
+    } catch (error) {
+        if (!replaced) throw error;
+        try {
+            await rename(stage.previous, destination);
+        } catch (rollbackError) {
+            stage.retainBackup = true;
+            throw new AggregateError(
+                [error, rollbackError],
+                `Asset publication and rollback failed; previous build retained at ${stage.previous}`,
+                { cause: rollbackError }
+            );
+        }
+        throw error;
     }
 }
