@@ -2,7 +2,7 @@ import { Tabs } from '@/views';
 import { useState, type ReactNode } from 'react';
 import { Snippet } from '@/components/ui/snippet';
 import { componentDocumentation } from '@/platform/publications';
-import viewCatalog from '../../../../../../../sdk/python/longlink/.static/jsx/components.json';
+import viewCatalog from '../../../../../../../sdk/shared/jsx/components.json';
 import {
     Box,
     Frame,
