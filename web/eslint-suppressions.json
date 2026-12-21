@@ -80,7 +80,6 @@
     "src/views/compiler.ts": { "no-new-func": { "count": 1 } },
     "src/views/hooks/use-api.ts": { "@typescript-eslint/no-unnecessary-type-parameters": { "count": 1 } },
     "src/views/lazy.tsx": { "unicorn/custom-error-definition": { "count": 1 } },
-    "src/views/media.tsx": { "unicorn/prefer-default-parameters": { "count": 1 } },
     "tests/components/appearance.test.tsx": {
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 1 }
@@ -196,13 +195,7 @@
         "max-statements": { "count": 3 }
     },
     "tests/views/form.test.tsx": { "max-statements": { "count": 2 } },
-    "tests/views/image.test.tsx": { "max-lines-per-function": { "count": 2 }, "max-statements": { "count": 3 } },
     "tests/views/link.test.tsx": { "max-lines": { "count": 1 }, "max-statements": { "count": 7 } },
-    "tests/views/logo.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 4 },
-        "max-statements": { "count": 7 }
-    },
     "tests/views/pending.test.ts": { "max-statements": { "count": 2 } },
     "tests/views/protocol.test.ts": { "max-lines-per-function": { "count": 1 } }
 }
