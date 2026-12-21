@@ -59,7 +59,9 @@ function destination(
             if (event.defaultPrevented || !internal) return;
             if (attachment) {
                 event.preventDefault();
-                return run(() => navigation.download(href, typeof download === 'string' ? download : 'attachment'));
+                return run(
+                    async () => await navigation.download(href, typeof download === 'string' ? download : 'attachment')
+                );
             }
             if (
                 (target === undefined || target === '' || target === '_self') &&

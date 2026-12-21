@@ -9,10 +9,10 @@ for (const [name, file] of Object.entries(branding)) {
     files[`/${name}`] = new Response(file);
 }
 
-function proxy(request: Request) {
+async function proxy(request: Request) {
     const url = new URL(request.url);
     url.host = 'localhost:8000';
-    return fetch(new Request(url, request), { redirect: 'manual' });
+    return await fetch(new Request(url, request), { redirect: 'manual' });
 }
 
 if (sdk) {

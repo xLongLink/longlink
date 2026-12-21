@@ -19,7 +19,7 @@ it('ignores late successes and failures from canceled verification attempts', as
     }[] = [];
 
     /** Settle canceled work even when its underlying operation ignores cancellation. */
-    function verify(request: VerificationRequest): Promise<string> {
+    async function verify(request: VerificationRequest): Promise<string> {
         return new Promise((resolve, reject) => {
             attempts.push({ request, resolve, reject });
         });

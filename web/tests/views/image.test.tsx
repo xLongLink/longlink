@@ -49,7 +49,7 @@ it('releases owned SVG previews on source changes and ignores late responses', a
     // Hold host responses independently so stale requests cannot overwrite the current photo.
     const pending = new Map<string, (blob: Blob) => void>();
 
-    const request = (path: string) =>
+    const request = async (path: string) =>
         new Promise<Blob>((resolve) => {
             pending.set(path, resolve);
         });

@@ -29,7 +29,7 @@ import {
 export const legalPages = [
     {
         url: '/terms',
-        load: () => import('./routes/legal/terms'),
+        load: async () => await import('./routes/legal/terms'),
         section: 'Legal',
         title: 'Terms of Service',
         icon: FileText,
@@ -38,7 +38,7 @@ export const legalPages = [
     },
     {
         url: '/impressum',
-        load: () => import('./routes/legal/impressum'),
+        load: async () => await import('./routes/legal/impressum'),
         section: 'Legal',
         title: 'Impressum',
         icon: Building2,
@@ -47,7 +47,7 @@ export const legalPages = [
     },
     {
         url: '/privacy',
-        load: () => import('./routes/legal/privacy'),
+        load: async () => await import('./routes/legal/privacy'),
         section: 'Legal',
         title: 'Privacy Policy',
         icon: ShieldCheck,

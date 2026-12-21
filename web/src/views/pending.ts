@@ -18,7 +18,7 @@ export class PendingRequests<T> {
         this.timeoutMessage = timeoutMessage;
     }
 
-    request(send: (id: number) => void): Promise<T> {
+    async request(send: (id: number) => void): Promise<T> {
         return new Promise<T>((resolve, reject) => {
             if (this.closed) {
                 reject(this.closed);

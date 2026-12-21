@@ -73,7 +73,7 @@ describe('SolutionPage', () => {
             finish = resolve;
         });
 
-        stubFetch(() => pending);
+        stubFetch(async () => await pending);
         const output = await renderPage('/home');
         const progress = output.querySelector('[data-slot="spinner"]');
 
@@ -90,7 +90,7 @@ describe('SolutionPage', () => {
         // Arrange
         const manifest = pendingResponse();
         let removed = false;
-        stubFetch((url) => {
+        stubFetch(async (url) => {
             if (!url.endsWith('/views.json')) return sourceResponse('export default function Home() { return null; }');
             return removed ? manifestResponse([]) : manifest.promise;
         });
@@ -415,7 +415,7 @@ describe('SolutionPage', () => {
         });
 
         let request: Request | undefined;
-        stubFetch((url, incoming) => {
+        stubFetch(async (url, incoming) => {
             if (url.endsWith('/views.json')) return manifestResponse([{ path: 'home.jsx', route: '/home' }]);
 
             if (url.endsWith('/home.jsx')) return sourceResponse('export default function Home() { return null; }');
@@ -560,13 +560,13 @@ describe('SolutionPage', () => {
             const styles = pendingResponse();
             const requests: string[] = [];
             stubFetch(
-                (url) => {
+                async (url) => {
                     if (url.endsWith('/views.json')) return manifestResponse([{ path: 'home.jsx', route: '/home' }]);
                     requests.push(new URL(url).pathname);
 
                     return source.promise;
                 },
-                (url) => {
+                async (url) => {
                     const path = new URL(url).pathname;
                     requests.push(path);
 
@@ -615,13 +615,13 @@ describe('SolutionPage', () => {
         // Arrange
         const response = pendingResponse();
         const requests: Request[] = [];
-        const pending = (_url: string, request: Request) => {
+        const pending = async (_url: string, request: Request) => {
             requests.push(request);
 
             return response.promise;
         };
         stubFetch(
-            (url, request) =>
+            async (url, request) =>
                 url.endsWith('/views.json')
                     ? manifestResponse([{ path: 'home.jsx', route: '/home' }])
                     : pending(url, request),
@@ -648,7 +648,7 @@ describe('SolutionPage', () => {
             const settings = pendingResponse();
             const source = 'export default function Settings() { return <Text>Settings</Text>; }';
             let requests = 0;
-            stubFetch((url) => {
+            stubFetch(async (url) => {
                 if (url.endsWith('/views.json'))
                     return manifestResponse([
                         { path: 'home.jsx', route: '/home' },
@@ -877,7 +877,7 @@ describe('SolutionPage', () => {
         let previousRequest: Request | undefined;
         const source = 'export default function Settings() { return null; }';
         stubFetch(
-            (url, request) => {
+            async (url, request) => {
                 if (url.endsWith('/views.json'))
                     return manifestResponse([
                         { path: 'home.jsx', route: '/home' },

@@ -22,7 +22,6 @@
         "unicorn/prefer-string-replace-all": { "count": 3 }
     },
     "scripts/dev.ts": {
-        "@typescript-eslint/promise-function-async": { "count": 1 },
         "n/no-sync": { "count": 1 },
         "no-console": { "count": 1 },
         "unicorn/no-await-expression-member": { "count": 2 }
@@ -34,11 +33,7 @@
     "scripts/frontend.ts": { "oxc/no-barrel-file": { "count": 1 } },
     "scripts/mdx.ts": { "require-unicode-regexp": { "count": 1 } },
     "scripts/publish.ts": { "max-statements": { "count": 1 } },
-    "scripts/views.ts": {
-        "@typescript-eslint/promise-function-async": { "count": 1 },
-        "id-length": { "count": 2 },
-        "unicorn/max-nested-calls": { "count": 1 }
-    },
+    "scripts/views.ts": { "id-length": { "count": 2 }, "unicorn/max-nested-calls": { "count": 1 } },
     "src/browser.tsx": { "max-statements": { "count": 1 }, "unicorn/prefer-query-selector": { "count": 1 } },
     "src/components/api.tsx": { "react/hook-use-state": { "count": 1 } },
     "src/components/layouts/page-container.tsx": { "@typescript-eslint/consistent-type-definitions": { "count": 1 } },
@@ -152,14 +147,12 @@
         "unicorn/catch-error-name": { "count": 1 }
     },
     "src/platform/publications.ts": {
-        "@typescript-eslint/promise-function-async": { "count": 3 },
         "oxc/no-map-spread": { "count": 1 },
         "prefer-named-capture-group": { "count": 2 },
         "require-unicode-regexp": { "count": 2 },
         "unicorn/prefer-string-replace-all": { "count": 2 }
     },
     "src/platform/root.tsx": { "prefer-named-capture-group": { "count": 4 }, "require-unicode-regexp": { "count": 3 } },
-    "src/platform/routes.tsx": { "@typescript-eslint/promise-function-async": { "count": 41 } },
     "src/platform/routes/admin/compute.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/admin/dialogs/compute-registration.tsx": {
         "arrow-body-style": { "count": 1 },
@@ -350,10 +343,7 @@
         "@typescript-eslint/init-declarations": { "count": 1 },
         "unicorn/no-document-cookie": { "count": 1 }
     },
-    "src/views/actions.tsx": {
-        "@typescript-eslint/max-params": { "count": 1 },
-        "@typescript-eslint/promise-function-async": { "count": 1 }
-    },
+    "src/views/actions.tsx": { "@typescript-eslint/max-params": { "count": 1 } },
     "src/views/bootstrap.ts": {
         "@typescript-eslint/init-declarations": { "count": 1 },
         "@typescript-eslint/prefer-destructuring": { "count": 2 },
@@ -434,7 +424,6 @@
     "src/views/pending.ts": {
         "@typescript-eslint/consistent-type-definitions": { "count": 1 },
         "@typescript-eslint/explicit-member-accessibility": { "count": 4 },
-        "@typescript-eslint/promise-function-async": { "count": 1 },
         "no-plusplus": { "count": 1 },
         "promise/avoid-new": { "count": 1 }
     },
@@ -472,7 +461,6 @@
         "@typescript-eslint/no-deprecated": { "count": 1 },
         "@typescript-eslint/no-empty-function": { "count": 2 },
         "@typescript-eslint/no-invalid-void-type": { "count": 1 },
-        "@typescript-eslint/promise-function-async": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 7 },
         "max-statements": { "count": 6 },
@@ -540,7 +528,6 @@
         "@typescript-eslint/no-loop-func": { "count": 1 },
         "@typescript-eslint/prefer-destructuring": { "count": 7 },
         "@typescript-eslint/prefer-regexp-exec": { "count": 1 },
-        "@typescript-eslint/promise-function-async": { "count": 9 },
         "id-length": { "count": 4 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 8 },
@@ -612,7 +599,6 @@
         "unicorn/no-useless-undefined": { "count": 3 }
     },
     "tests/lib/hooks/use-verification.test.ts": {
-        "@typescript-eslint/promise-function-async": { "count": 1 },
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 2 },
         "no-void": { "count": 2 },
@@ -625,7 +611,6 @@
     "tests/lib/react-query.test.ts": {
         "@typescript-eslint/init-declarations": { "count": 7 },
         "@typescript-eslint/no-deprecated": { "count": 7 },
-        "@typescript-eslint/promise-function-async": { "count": 3 },
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 3 },
         "promise/avoid-new": { "count": 3 },
@@ -646,7 +631,6 @@
     },
     "tests/platform/layouts/organization-access.test.tsx": {
         "@typescript-eslint/init-declarations": { "count": 3 },
-        "@typescript-eslint/promise-function-async": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 5 },
         "max-statements": { "count": 4 },
@@ -677,7 +661,6 @@
     },
     "tests/platform/root.test.tsx": {
         "@typescript-eslint/init-declarations": { "count": 1 },
-        "@typescript-eslint/promise-function-async": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 2 },
@@ -889,7 +872,6 @@
         "unicorn/prefer-spread": { "count": 1 }
     },
     "tests/platform/routes/user/create-organization.test.tsx": {
-        "@typescript-eslint/promise-function-async": { "count": 1 },
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 3 },
         "promise/avoid-new": { "count": 2 },
@@ -978,7 +960,6 @@
     },
     "tests/views/form-submission.test.tsx": {
         "@typescript-eslint/init-declarations": { "count": 4 },
-        "@typescript-eslint/promise-function-async": { "count": 1 },
         "id-length": { "count": 1 },
         "max-lines-per-function": { "count": 3 },
         "max-statements": { "count": 4 },
@@ -1006,7 +987,6 @@
     },
     "tests/views/image.test.tsx": {
         "@typescript-eslint/no-empty-function": { "count": 6 },
-        "@typescript-eslint/promise-function-async": { "count": 1 },
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 3 },
         "promise/avoid-new": { "count": 1 },
@@ -1015,7 +995,6 @@
     "tests/views/link.test.tsx": {
         "@typescript-eslint/init-declarations": { "count": 2 },
         "@typescript-eslint/no-empty-function": { "count": 1 },
-        "@typescript-eslint/promise-function-async": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 7 },
@@ -1026,7 +1005,6 @@
     "tests/views/logo.test.tsx": {
         "@typescript-eslint/init-declarations": { "count": 2 },
         "@typescript-eslint/no-empty-function": { "count": 5 },
-        "@typescript-eslint/promise-function-async": { "count": 2 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 4 },
         "max-statements": { "count": 7 },

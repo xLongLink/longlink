@@ -189,7 +189,7 @@ it('keeps the fixed frame through loading, decode failure, recovery, and removal
     const complete = vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
     let resolve: ((body: Blob) => void) | undefined;
     const request = vi.fn(
-        () =>
+        async () =>
             new Promise<Blob>((done) => {
                 resolve = done;
             })
@@ -333,7 +333,7 @@ it('trims sources, ignores stale scoped responses, and only releases owned URLs'
     const complete = vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
     const pending = new Map<string, (body: Blob) => void>();
     const request = vi.fn(
-        (path: string) =>
+        async (path: string) =>
             new Promise<Blob>((resolve) => {
                 pending.set(path, resolve);
             })

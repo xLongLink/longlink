@@ -33,7 +33,7 @@ it('automatically cancels and removes prior-account API queries when a new ident
             new QueryObserver(runtime.client, {
                 queryKey,
                 retry: false,
-                queryFn: ({ signal }) => {
+                queryFn: async ({ signal }) => {
                     publicSignals.push(signal);
 
                     return publicResponse;
@@ -58,7 +58,7 @@ it('automatically cancels and removes prior-account API queries when a new ident
             .fetchQuery({
                 queryKey: pendingKey,
                 retry: false,
-                queryFn: ({ signal }) => {
+                queryFn: async ({ signal }) => {
                     pendingSignal = signal;
 
                     return response;
@@ -119,7 +119,7 @@ it('revalidates resource 401s without losing a valid session, but clears private
     const publicObserver = new QueryObserver(runtime.client, {
         queryKey: publicKey,
         retry: false,
-        queryFn: ({ signal }) => {
+        queryFn: async ({ signal }) => {
             publicSignal = signal;
 
             return publicResponse;
