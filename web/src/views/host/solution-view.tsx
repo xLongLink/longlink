@@ -2,6 +2,7 @@ import * as host from '@/views/host';
 import { useParams } from 'react-router';
 import { Button } from '@xlonglink/core/ui';
 import { JsxView } from '@/views/host/jsx-view';
+import { reportStartupFailure } from './sandbox';
 import { loadKernel } from '@/views/host/assets';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useEffectEvent } from 'react';
@@ -32,8 +33,7 @@ function useViewKernel(requestBaseUrl: string, runtime: ViewRuntime, routePath: 
 
     useEffect(() => {
         // Report only the failure stage and error type, never source or response data.
-        if (Boolean(import.meta.env?.DEV) && runtimeError)
-            console.error('View startup failed: assets', runtimeError.name);
+        if (runtimeError) reportStartupFailure('assets', runtimeError.name);
     }, [runtimeError]);
 
     return { kernel, runtimeError, refetchRuntime };
