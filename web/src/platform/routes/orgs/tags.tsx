@@ -24,8 +24,7 @@ import {
 
 type Tag = z.output<typeof zOrganizationTagResponse>;
 type TagAction = { kind: 'create' } | { kind: 'edit'; tag: Tag };
-
-export default function TabsSection({ base, tags, canMaintain }: { base: string; tags: Tag[]; canMaintain: boolean }) {
+function useTabMutations(base: string) {
     const confirm = useConfirm();
     const client = useQueryClient();
     const [action, setAction, closeAction] = useSelection<TagAction>();
@@ -44,6 +43,12 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
         retry: false,
         networkMode: 'always'
     });
+
+    return { move, action, setAction, closeAction, refreshTags, confirm, client };
+}
+
+function useTabActions(base: string, tags: Tag[]) {
+    const { move, action, setAction, closeAction, refreshTags, confirm, client } = useTabMutations(base);
 
     function actions(tag: Tag, index: number): DropdownItem[] {
         if (move.isPending) return [];
@@ -83,6 +88,60 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
         ];
     }
 
+    return { action, setAction, closeAction, actions, refreshTags };
+}
+
+function TabTable({
+    tags,
+    canMaintain,
+    state
+}: {
+    tags: Tag[];
+    canMaintain: boolean;
+    state: ReturnType<typeof useTabActions>;
+}) {
+    const { actions } = state;
+    return (
+        <Table wrap>
+            <TableBody>
+                {tags.map((tag, index) => (
+                    <TableRow key={tag.id}>
+                        <TableCell>
+                            <Stack direction="horizontal" gap={2} align="center">
+                                <Icon icon={tag.icon} size="sm" aria-hidden="true" />
+                                <Text>{tag.name}</Text>
+                            </Stack>
+                        </TableCell>
+                        {canMaintain && (
+                            <TableCell align="end">
+                                <Dropdown
+                                    align="end"
+                                    trigger={
+                                        <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${tag.name}`}>
+                                            <Icon icon="ellipsis" size="sm" />
+                                        </Button>
+                                    }
+                                    items={actions(tag, index)}
+                                />
+                            </TableCell>
+                        )}
+                    </TableRow>
+                ))}
+                {tags.length === 0 && (
+                    <TableRow>
+                        <TableCell colSpan={canMaintain ? 2 : 1} align="center">
+                            <Empty title="No data" />
+                        </TableCell>
+                    </TableRow>
+                )}
+            </TableBody>
+        </Table>
+    );
+}
+
+export default function TabsSection({ base, tags, canMaintain }: { base: string; tags: Tag[]; canMaintain: boolean }) {
+    const state = useTabActions(base, tags);
+    const { action, setAction, closeAction, refreshTags } = state;
     return (
         <Stack gap={0}>
             <Stack gap={3}>
@@ -98,44 +157,7 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
                 </Stack>
                 <Separator />
             </Stack>
-            <Table wrap>
-                <TableBody>
-                    {tags.map((tag, index) => (
-                        <TableRow key={tag.id}>
-                            <TableCell>
-                                <Stack direction="horizontal" gap={2} align="center">
-                                    <Icon icon={tag.icon} size="sm" aria-hidden="true" />
-                                    <Text>{tag.name}</Text>
-                                </Stack>
-                            </TableCell>
-                            {canMaintain && (
-                                <TableCell align="end">
-                                    <Dropdown
-                                        align="end"
-                                        trigger={
-                                            <Button
-                                                variant="ghost"
-                                                size="icon-sm"
-                                                aria-label={`Actions for ${tag.name}`}
-                                            >
-                                                <Icon icon="ellipsis" size="sm" />
-                                            </Button>
-                                        }
-                                        items={actions(tag, index)}
-                                    />
-                                </TableCell>
-                            )}
-                        </TableRow>
-                    ))}
-                    {tags.length === 0 && (
-                        <TableRow>
-                            <TableCell colSpan={canMaintain ? 2 : 1} align="center">
-                                <Empty title="No data" />
-                            </TableCell>
-                        </TableRow>
-                    )}
-                </TableBody>
-            </Table>
+            <TabTable tags={tags} canMaintain={canMaintain} state={state} />
             {action && (
                 <TagForm
                     key={action.kind === 'create' ? 'create' : action.tag.id}

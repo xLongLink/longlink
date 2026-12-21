@@ -25,26 +25,14 @@
     "src/platform/routes/orgs/dialogs/solution-permissions.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/orgs/dialogs/solution-tags.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/orgs/dialogs/tag-form.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/platform/routes/orgs/invitations.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/orgs/invoices.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/platform/routes/orgs/members.tsx": {
-        "max-lines-per-function": { "count": 2 },
-        "max-statements": { "count": 1 }
-    },
-    "src/platform/routes/orgs/organization.tsx": {
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 1 }
-    },
     "src/platform/routes/orgs/payment-methods.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/platform/routes/orgs/registries.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/platform/routes/orgs/settings.tsx": { "max-lines-per-function": { "count": 2 } },
     "src/platform/routes/orgs/solution-settings.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/orgs/solution-visibility.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/orgs/solution.tsx": {
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 1 }
     },
-    "src/platform/routes/orgs/tags.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/orgs/usage.tsx": { "max-lines": { "count": 1 }, "max-lines-per-function": { "count": 3 } },
     "src/views/compiler.ts": { "no-new-func": { "count": 1 } },
     "src/views/hooks/use-api.ts": { "@typescript-eslint/no-unnecessary-type-parameters": { "count": 1 } },

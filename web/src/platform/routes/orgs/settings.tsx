@@ -29,6 +29,51 @@ function panel(value: string, label: string, content: ReactNode) {
     };
 }
 
+function billingMenu(base: string, isOwner: boolean) {
+    const { billing } = organizationSettings;
+    return {
+        type: 'submenu' as const,
+        defaultOpen: true,
+        label: billing.label,
+        icon: billing.icon,
+        items: [
+            panel(billing.value, 'Usage', <Usage base={base} canManage={isOwner} />),
+            panel('payment-methods', 'Payment Methods', <PaymentMethods base={base} canManage={isOwner} />),
+            panel('invoices', 'Invoices', <Invoices base={base} canManage={isOwner} />)
+        ]
+    };
+}
+
+function peopleMenu(base: string, role: OrganizationContext['role']) {
+    const { people } = organizationSettings;
+    return {
+        type: 'submenu' as const,
+        defaultOpen: true,
+        label: people.label,
+        icon: people.icon,
+        items: [
+            panel(people.value, 'Members', <MembersSection base={base} role={role} />),
+            panel('invitations', 'Invitations', <InvitationsSection base={base} role={role} />)
+        ]
+    };
+}
+
+function SettingsHeader({ organization }: OrganizationContext) {
+    return (
+        <Stack direction="horizontal" gap={3} align="center">
+            <Avatar shape="rounded" name={organization.name} />
+            <Stack gap={0}>
+                <Heading level={1} size={4}>
+                    {organization.name}
+                </Heading>
+                <Text size="xs" tone="muted">
+                    Organization
+                </Text>
+            </Stack>
+        </Stack>
+    );
+}
+
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {
     const membership = useOutletContext<OrganizationContext>();
@@ -37,7 +82,7 @@ export default function OrganizationSettings() {
     const canMaintain = permissions.canMaintain(role);
     const isOwner = role === 'owner';
 
-    const { billing, people, solutions } = organizationSettings;
+    const { solutions } = organizationSettings;
     const general = (
         <GeneralSection
             base={base}
@@ -51,17 +96,7 @@ export default function OrganizationSettings() {
     return (
         <Stack gap={8}>
             <title>Organization Settings | LongLink</title>
-            <Stack direction="horizontal" gap={3} align="center">
-                <Avatar shape="rounded" name={organization.name} />
-                <Stack gap={0}>
-                    <Heading level={1} size={4}>
-                        {organization.name}
-                    </Heading>
-                    <Text size="xs" tone="muted">
-                        Organization
-                    </Text>
-                </Stack>
-            </Stack>
+            <SettingsHeader {...membership} />
             <SettingsMenu
                 key={organization.id}
                 items={[
@@ -79,37 +114,50 @@ export default function OrganizationSettings() {
                             )
                         ]
                     },
-                    {
-                        type: 'submenu',
-                        defaultOpen: true,
-                        label: billing.label,
-                        icon: billing.icon,
-                        items: [
-                            panel(billing.value, 'Usage', <Usage base={base} canManage={isOwner} />),
-                            panel(
-                                'payment-methods',
-                                'Payment Methods',
-                                <PaymentMethods base={base} canManage={isOwner} />
-                            ),
-                            panel('invoices', 'Invoices', <Invoices base={base} canManage={isOwner} />)
-                        ]
-                    },
-                    {
-                        type: 'submenu',
-                        defaultOpen: true,
-                        label: people.label,
-                        icon: people.icon,
-                        items: [
-                            panel(people.value, 'Members', <MembersSection base={base} role={role} />),
-                            panel('invitations', 'Invitations', <InvitationsSection base={base} role={role} />)
-                        ]
-                    },
+                    billingMenu(base, isOwner),
+                    peopleMenu(base, role),
                     {
                         ...panel(solutions.value, solutions.label, <SolutionSettings membership={membership} />),
                         icon: solutions.icon
                     }
                 ]}
             />
+        </Stack>
+    );
+}
+
+function DeleteOrganization({ name, base }: { name: string; base: string }) {
+    const confirm = useConfirm();
+    return (
+        <Stack gap={3}>
+            <div className="flex flex-col text-red-600 dark:text-red-400">
+                <Heading level={3} size={4}>
+                    Danger zone
+                </Heading>
+            </div>
+            <div className="flex flex-wrap items-center justify-between p-4 gap-4 rounded-lg border border-red-600 dark:border-red-400">
+                <Stack gap={0}>
+                    <Text weight="bold">Delete this organization</Text>
+                    <Text tone="muted">Once deleted, it will be gone forever. Please be certain.</Text>
+                </Stack>
+                <Button
+                    variant="destructive"
+                    onClick={() =>
+                        confirm({
+                            title: 'Delete organization',
+                            description: `Delete ${name}? Once deleted, it will be gone forever. Please be certain.`,
+                            actionLabel: 'Delete',
+                            actionVariant: 'destructive',
+                            onAction: async () => {
+                                await api.delete(base);
+                                window.location.assign('/user/organizations');
+                            }
+                        })
+                    }
+                >
+                    Delete
+                </Button>
+            </div>
         </Stack>
     );
 }
@@ -128,8 +176,6 @@ function GeneralSection({
     canMaintain: boolean;
     canDelete: boolean;
 }) {
-    const confirm = useConfirm();
-
     return (
         <Stack gap={4}>
             <Box minHeight="2rem" align="end">
@@ -139,38 +185,7 @@ function GeneralSection({
             </Box>
             <Separator />
             <TabsSection base={base} tags={tags} canMaintain={canMaintain} />
-            {canDelete && (
-                <Stack gap={3}>
-                    <div className="flex flex-col text-red-600 dark:text-red-400">
-                        <Heading level={3} size={4}>
-                            Danger zone
-                        </Heading>
-                    </div>
-                    <div className="flex flex-wrap items-center justify-between p-4 gap-4 rounded-lg border border-red-600 dark:border-red-400">
-                        <Stack gap={0}>
-                            <Text weight="bold">Delete this organization</Text>
-                            <Text tone="muted">Once deleted, it will be gone forever. Please be certain.</Text>
-                        </Stack>
-                        <Button
-                            variant="destructive"
-                            onClick={() =>
-                                confirm({
-                                    title: 'Delete organization',
-                                    description: `Delete ${name}? Once deleted, it will be gone forever. Please be certain.`,
-                                    actionLabel: 'Delete',
-                                    actionVariant: 'destructive',
-                                    onAction: async () => {
-                                        await api.delete(base);
-                                        window.location.assign('/user/organizations');
-                                    }
-                                })
-                            }
-                        >
-                            Delete
-                        </Button>
-                    </div>
-                </Stack>
-            )}
+            {canDelete && <DeleteOrganization base={base} name={name} />}
         </Stack>
     );
 }
