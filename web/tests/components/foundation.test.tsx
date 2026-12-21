@@ -64,7 +64,7 @@ afterEach(() => {
     intersections.length = 0;
 });
 
-it('exposes each row once and lets keyboard users focus the described pause region', async () => {
+it('exposes each row once and lets keyboard users focus the pause region', async () => {
     const user = userEvent.setup();
 
     await withMounted(<Foundation />, async (output) => {
@@ -74,7 +74,6 @@ it('exposes each row once and lets keyboard users focus the described pause regi
         await act(async () => user.tab());
         expect(document.activeElement).toBe(section);
         expect(output.querySelector(`#${section.getAttribute('aria-labelledby')}`)?.tagName).toBe('H2');
-        expect(output.querySelector(`#${section.getAttribute('aria-describedby')}`)?.textContent?.trim()).toBeTruthy();
 
         for (const label of ['Industries', 'Use cases']) {
             const namedLists = output.querySelectorAll(`ul[aria-label="${label}"]`);

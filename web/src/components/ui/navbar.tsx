@@ -127,7 +127,6 @@ function PublicLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavig
             >
                 GitHub
                 <ExternalLink aria-hidden="true" />
-                <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <Link variant="primary" size={mobile ? 'default' : 'sm'} href="/login/" onClick={onNavigate}>
                 Sign In

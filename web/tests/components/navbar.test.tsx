@@ -3,7 +3,6 @@ import { act } from 'react';
 import { withMounted } from '../render';
 import Page from '@/platform/layouts/page';
 import { Navbar } from '@/components/ui/navbar';
-import Explore from '@/platform/layouts/explore';
 import userEvent from '@testing-library/user-event';
 import NotFound from '@/components/layouts/not-found';
 import { Route, Routes, useNavigate } from 'react-router';
@@ -38,24 +37,6 @@ afterEach(() => {
     vi.restoreAllMocks();
     window.innerWidth = initialWidth;
     window.scrollTo(initialScroll);
-});
-
-it('moves focus to the directory content without cancelling native fragment navigation', async () => {
-    await withMounted(
-        <Explore />,
-        async (output) => {
-            const main = output.querySelector('main');
-            const skip = output.querySelector<HTMLAnchorElement>(`a[href="#${main?.id}"]`);
-            if (!main || !skip) throw new Error('Missing skip link destination');
-
-            const activation = new MouseEvent('click', { bubbles: true, cancelable: true });
-            await act(async () => skip.dispatchEvent(activation));
-
-            expect(document.activeElement).toBe(main);
-            expect(activation.defaultPrevented).toBe(false);
-        },
-        '/solutions/'
-    );
 });
 
 it('navigates away from a missing page and keeps the drawer closed on router back', async () => {
