@@ -30,14 +30,7 @@ type OrganizationFrameProps = Pick<
     'activeTab' | 'tabs' | 'children' | 'navigationFallback' | 'sidebarHeader'
 > & { organization: OrganizationIdentity };
 
-export function OrganizationFrame({
-    organization,
-    activeTab,
-    tabs: navigationTabs,
-    children,
-    navigationFallback,
-    sidebarHeader
-}: OrganizationFrameProps) {
+function OrganizationToolbar({ organization }: { organization: OrganizationIdentity }) {
     const path = `/api/v1/organizations/${encodeURIComponent(organization.id)}`;
     const fetching = useIsFetching({
         predicate: (query) => {
@@ -47,7 +40,43 @@ export function OrganizationFrame({
             );
         }
     });
+    return (
+        <Stack direction="horizontal" align="center">
+            {fetching > 0 && <Spinner label="Refreshing organization" />}
+            <Dropdown
+                trigger={
+                    <Button variant="outline" size="icon" aria-label="Settings">
+                        <Settings aria-hidden />
+                    </Button>
+                }
+                align="end"
+                aria-label="Settings"
+                link={Link}
+                items={[
+                    {
+                        type: 'group',
+                        label: 'Settings',
+                        items: Object.values(organizationSettings).map((item) => ({
+                            type: 'link',
+                            label: item.label,
+                            href: `/orgs/${organization.id}/settings#${item.value}`,
+                            icon: item.icon
+                        }))
+                    }
+                ]}
+            />
+        </Stack>
+    );
+}
 
+export function OrganizationFrame({
+    organization,
+    activeTab,
+    tabs: navigationTabs,
+    children,
+    navigationFallback,
+    sidebarHeader
+}: OrganizationFrameProps) {
     return (
         <Platform
             action={<ProfileMenu />}
@@ -56,49 +85,20 @@ export function OrganizationFrame({
             navigationFallback={navigationFallback}
             activeTab={activeTab}
             tabs={navigationTabs}
-            toolbarAction={
-                <Stack direction="horizontal" align="center">
-                    {fetching > 0 && <Spinner label="Refreshing organization" />}
-                    <Dropdown
-                        trigger={
-                            <Button variant="outline" size="icon" aria-label="Settings">
-                                <Settings aria-hidden />
-                            </Button>
-                        }
-                        align="end"
-                        aria-label="Settings"
-                        link={Link}
-                        items={[
-                            {
-                                type: 'group',
-                                label: 'Settings',
-                                items: Object.values(organizationSettings).map((item) => ({
-                                    type: 'link',
-                                    label: item.label,
-                                    href: `/orgs/${organization.id}/settings#${item.value}`,
-                                    icon: item.icon
-                                }))
-                            }
-                        ]}
-                    />
-                </Stack>
-            }
+            toolbarAction={<OrganizationToolbar organization={organization} />}
         >
             <PageContainer gap={8}>{children}</PageContainer>
         </Platform>
     );
 }
 
-/** Renders shared category navigation around organization pages. */
-export default function OrganizationLayout() {
-    const membership = useOutletContext<z.output<typeof zUserOrganizationMembership> | undefined>();
-    const { organization = '' } = useParams();
+function useOrganizationTabs(organization: string, enabled: boolean) {
     const { data: tags } = useQuery({
         ...apiQueryOptions(
             `/api/v1/organizations/${encodeURIComponent(organization)}/tags`,
             zOrganizationTagResponse.array()
         ),
-        enabled: membership !== undefined,
+        enabled,
         staleTime: 1000,
         throwOnError: (_error, query) => query.state.data === undefined
     });
@@ -116,7 +116,14 @@ export default function OrganizationLayout() {
 
     const settings = `${base}/settings`;
     const activeTab = location.pathname.replace(/\/+$/u, '') === settings ? settings : tabHref(activeTag);
+    return { activeTab, activeTag, tags, tabHref };
+}
 
+/** Renders shared category navigation around organization pages. */
+export default function OrganizationLayout() {
+    const membership = useOutletContext<z.output<typeof zUserOrganizationMembership> | undefined>();
+    const { organization = '' } = useParams();
+    const { activeTab, activeTag, tags, tabHref } = useOrganizationTabs(organization, membership !== undefined);
     return (
         <OrganizationFrame
             organization={membership?.organization ?? { id: organization }}
