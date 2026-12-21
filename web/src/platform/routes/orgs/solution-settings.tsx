@@ -6,11 +6,11 @@ import { useSelection } from '@/lib/hooks/use-selection';
 import { SolutionVisibility } from './solution-visibility';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
-import { SolutionTags } from '@/platform/routes/orgs/dialogs/solution-tags';
-import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
 import { SolutionLogsDialog } from '@/platform/routes/orgs/dialogs/solution-logs';
-import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
+import { SolutionTags, type TagSolution } from '@/platform/routes/orgs/dialogs/solution-tags';
 import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
+import DeploymentReview, { type DeploymentSolution } from '@/platform/routes/orgs/dialogs/deployment-review';
+import { isDeploying, type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 import {
     Icon,
     Text,
@@ -27,12 +27,10 @@ import {
     type DropdownItem
 } from '@xlonglink/core/ui';
 
-type Solution = ReturnType<typeof useOrganizationSolutions>[0][number];
-
 type SolutionAction =
     | { kind: 'create' }
-    | { kind: 'tags'; solution: Pick<Solution, 'id' | 'name' | 'tag_ids'> }
-    | { kind: 'update'; item: { id: string; name: string } }
+    | { kind: 'tags'; solution: TagSolution }
+    | { kind: 'update'; item: DeploymentSolution }
     | { kind: 'logs'; id: string }
     | { kind: 'permissions'; id: string };
 
@@ -62,7 +60,7 @@ export default function SolutionSettings({ membership }: { membership: Organizat
             });
         }
         items.push({ label: 'Tags', icon: 'tags', onClick: () => setSelected({ kind: 'tags', solution }) });
-        if (solution.desired_revision_id && !solution.deployment_pending && solution.status !== 'creating') {
+        if (solution.desired_revision_id && !isDeploying(solution)) {
             items.push({
                 label: 'Update',
                 icon: 'refresh-cw',

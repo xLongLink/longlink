@@ -46,7 +46,10 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
             query.state.data?.status === 'creating' || query.state.data?.database_state === 'waking' ? 5000 : false
     });
     const [editor, setEditor] = useState<CapacitySection | null>(null);
-    const editing = canManage && (editor === 'database' || usage.has_payment_method) ? editor : null;
+
+    function canEdit(section: CapacitySection) {
+        return canManage && (section === 'database' || usage.has_payment_method);
+    }
 
     return (
         <Stack gap={4}>
@@ -55,6 +58,7 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
             <Stack gap={4}>
                 {(['compute', 'database', 'storage'] as const).map((section) => {
                     const { title } = sections[section];
+                    const editable = canEdit(section);
                     const cardFields: Partial<Record<ResourceKey, CapacityField>> = sections[section].fields;
                     let details;
                     if (section === 'database' && usage.database_state !== 'available') {
@@ -113,12 +117,12 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                                             <ExternalLink size="1rem" aria-hidden="true" />
                                         </Link>
                                     )}
-                                    {canManage && section !== 'database' && !usage.has_payment_method && (
+                                    {canManage && !editable && (
                                         <Link href="#payment-methods" variant="primary" size="sm">
                                             Add Card
                                         </Link>
                                     )}
-                                    {canManage && (section === 'database' || usage.has_payment_method) && (
+                                    {editable && (
                                         <Button
                                             type="button"
                                             variant="primary"
@@ -170,12 +174,12 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                         Capacity update failed.
                     </Text>
                 )}
-                {editing && (
+                {editor && canEdit(editor) && (
                     <CapacityEditor
-                        key={editing}
+                        key={editor}
                         base={base}
                         usage={usage}
-                        section={editing}
+                        section={editor}
                         onSaved={invalidate}
                         onClose={() => setEditor(null)}
                     />

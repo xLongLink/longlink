@@ -1,5 +1,4 @@
-import { z } from 'zod';
-import { useApi } from '@/lib/hooks/use-api';
+import type { z } from 'zod';
 import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
 import { Snippet } from '@/components/ui/snippet';
@@ -11,8 +10,8 @@ import NotFoundLayout from '@/components/layouts/not-found';
 import { Box, Text, Stack, Empty, Heading } from '@xlonglink/core/ui';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
-import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 import type { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import { useSolutionLogs, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 
 /** Renders one proxy-backed organization solution after membership resolves. */
 export default function OrganizationSolution() {
@@ -96,7 +95,7 @@ export default function OrganizationSolution() {
 
 /** Reads failed-deployment logs only for authorized maintainers. */
 function DeploymentLogs({ solutionId }: { solutionId: string }) {
-    const [logs] = useApi(`/api/v1/solutions/${solutionId}/logs`, z.array(z.string()));
+    const { data: logs } = useSolutionLogs(solutionId);
 
     return (
         <Stack gap={2}>

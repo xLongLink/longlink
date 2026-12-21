@@ -1,12 +1,22 @@
+import { z } from 'zod';
 import { useApi } from '@/lib/hooks/use-api';
+import { apiQueryOptions } from '@/lib/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { zOrganizationSolutionSummary } from '@/lib/generated/platform-api-v1/zod.gen';
+
+export type Solution = z.output<typeof zOrganizationSolutionSummary>;
+
+export function useSolutionLogs(solutionId: string) {
+    return useSuspenseQuery(apiQueryOptions(`/api/v1/solutions/${solutionId}/logs`, z.array(z.string())));
+}
+
+export function isDeploying(solution: Solution) {
+    return solution.status === 'creating' || solution.deployment_pending;
+}
 
 /** Loads organization Solutions, refreshing only while a deployment is pending. */
 export function useOrganizationSolutions(organizationId: string) {
     return useApi(`/api/v1/organizations/${organizationId}/solutions`, zOrganizationSolutionSummary.array(), {
-        refetchInterval: (query) =>
-            query.state.data?.some((solution) => solution.status === 'creating' || solution.deployment_pending) === true
-                ? 5000
-                : false
+        refetchInterval: (query) => (query.state.data?.some(isDeploying) === true ? 5000 : false)
     });
 }

@@ -12,25 +12,18 @@ import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solu
 export default function Organization() {
     const membership = useOutletContext<OrganizationContext>();
     const [solutions, invalidateSolutions] = useOrganizationSolutions(membership.organization.id);
-    const [creation, setCreation, closeCreation] = useSelection<{ kind: 'create' }>();
-    const { organization, tags, activeTag, role } = membership;
+    const [creation, setCreation, closeCreation] = useSelection<symbol>();
+    const { organization, activeTag, role } = membership;
     const canMaintain = permissions.canMaintain(role);
     const onboarding = solutions.length === 0;
     const categoryName = activeTag?.name ?? 'Solutions';
 
-    const visibleSolutions =
-        activeTag?.kind === 'all'
-            ? solutions
-            : solutions.filter(
-                  (solution) => activeTag !== undefined && solution.tag_ids?.includes(activeTag.id) === true
-              );
-
     function openCreate() {
-        setCreation((current) => current ?? { kind: 'create' });
+        setCreation((current) => current ?? Symbol('create-solution'));
     }
 
     let content;
-    if (tags.length === 0) {
+    if (!activeTag) {
         content = (
             <Empty
                 title={onboarding ? <h1>No tabs configured</h1> : 'No tabs configured'}
@@ -66,6 +59,11 @@ export default function Organization() {
             </Empty>
         );
     } else {
+        const visibleSolutions =
+            activeTag.kind === 'all'
+                ? solutions
+                : solutions.filter((solution) => solution.tag_ids?.includes(activeTag.id) === true);
+
         content = (
             <ul aria-label="Solutions" className="flex flex-wrap items-start gap-x-10.5 gap-y-7">
                 {visibleSolutions.map((solution) => (

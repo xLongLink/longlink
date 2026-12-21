@@ -30,11 +30,10 @@ export type OrganizationContext = z.output<typeof zUserOrganizationMembership> &
 type OrganizationFrameProps = Pick<
     ComponentProps<typeof Platform>,
     'activeTab' | 'tabs' | 'children' | 'navigationFallback' | 'sidebarHeader'
-> & { organization: OrganizationIdentity; showSwitcher: boolean };
+> & { organization: OrganizationIdentity };
 
 export function OrganizationFrame({
     organization,
-    showSwitcher,
     activeTab,
     tabs: navigationTabs,
     children,
@@ -57,9 +56,7 @@ export function OrganizationFrame({
         <Platform
             action={<ProfileMenu />}
             breadcrumb={<OrganizationBreadcrumb organization={organization} />}
-            sidebarHeader={
-                sidebarHeader ?? (showSwitcher ? <OrganizationSwitcher organization={organization} /> : undefined)
-            }
+            sidebarHeader={sidebarHeader}
             navigationFallback={navigationFallback}
             activeTab={activeTab}
             tabs={navigationTabs}
@@ -113,30 +110,29 @@ export default function OrganizationLayout() {
 
     const activeTag = tags?.find((tag) => tag.id === requestedTag) ?? tags?.[0];
 
-    let activeTab;
-    if (location.pathname.replace(/\/+$/, '') === `${base}/settings`) {
-        activeTab = `${base}/settings`;
-    } else if (activeTag && activeTag.id !== tags?.[0]?.id) {
-        activeTab = `${base}?tag=${activeTag.id}`;
-    } else {
-        activeTab = base;
+    function tabHref(tag: OrganizationContext['activeTag']) {
+        return tag && tag.id !== tags?.[0]?.id ? `${base}?tag=${tag.id}` : base;
     }
+
+    const settings = `${base}/settings`;
+    const activeTab = location.pathname.replace(/\/+$/u, '') === settings ? settings : tabHref(activeTag);
 
     return (
         <OrganizationFrame
             organization={membership?.organization ?? { id: organization }}
-            showSwitcher
             activeTab={activeTab}
-            sidebarHeader={membership === undefined ? <OrganizationHeaderLoading /> : undefined}
+            sidebarHeader={
+                membership ? (
+                    <OrganizationSwitcher organization={membership.organization} />
+                ) : (
+                    <OrganizationHeaderLoading />
+                )
+            }
             navigationFallback={tags === undefined ? <OrganizationNavigationLoading /> : undefined}
-            tabs={tags?.map((tag, index) => {
+            tabs={tags?.map((tag) => {
                 const Icon = tabs.icons[tag.icon].component;
 
-                return {
-                    href: index === 0 ? base : `${base}?tag=${tag.id}`,
-                    icon: <Icon aria-hidden="true" size={16} />,
-                    label: tag.name
-                };
+                return { href: tabHref(tag), icon: <Icon aria-hidden="true" size={16} />, label: tag.name };
             })}
         >
             <ApiBoundary fallback={<OrganizationLoading />}>

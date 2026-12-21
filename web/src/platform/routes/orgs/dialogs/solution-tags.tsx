@@ -6,6 +6,9 @@ import { Field, Combobox } from '@xlonglink/core/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
+import type { Solution } from '@/platform/hooks/use-organization-solutions';
+
+export type TagSolution = Pick<Solution, 'id' | 'name' | 'tag_ids'>;
 
 export function SolutionTags({
     base,
@@ -18,7 +21,7 @@ export function SolutionTags({
     onClose: () => void;
     base: string;
     tags: z.output<typeof schemas.zOrganizationTagResponse>[];
-    solution: Pick<z.output<typeof schemas.zOrganizationSolutionSummary>, 'id' | 'name' | 'tag_ids'>;
+    solution: TagSolution;
 }) {
     const options = tags.filter((tag) => tag.kind === 'tag').map((tag) => ({ value: tag.id, label: tag.name }));
     const form = useForm({
