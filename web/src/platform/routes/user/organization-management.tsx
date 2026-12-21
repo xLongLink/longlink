@@ -54,7 +54,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
     return (
         <>
             {!settings && rows.length === 0 ? (
-                <Box minHeight="var(--page-content-height)" center>
+                <Box minHeight="var(--page-content-height)" align="center" justify="center">
                     <Empty
                         icon="building-2"
                         title={<h1>Your Organizations</h1>}

@@ -107,7 +107,7 @@ export default function Organization() {
         <>
             <title>Organization Solutions | LongLink</title>
             {onboarding ? (
-                <Box minHeight="var(--page-content-height)" center>
+                <Box minHeight="var(--page-content-height)" align="center" justify="center">
                     {content}
                 </Box>
             ) : (

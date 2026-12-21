@@ -8,7 +8,6 @@ export function Link(props: LinkProps) {
     const router = useInRouterContext();
     if (
         !router ||
-        props.href === undefined ||
         props.href === '' ||
         (props.download !== undefined && props.download !== false) ||
         props.isExternalLink === true ||
@@ -19,7 +18,7 @@ export function Link(props: LinkProps) {
     return <RouterLink {...props} />;
 }
 
-function RouterLink(props: Extract<LinkProps, { href: string }>) {
+function RouterLink(props: LinkProps) {
     const href = useHref(props.href);
     const navigate = useLinkClickHandler(props.href, { target: props.target });
     return (

@@ -66,7 +66,7 @@ function ViewBoundary({ client, children }: { client: QueryClient; children: Rea
                     >
                         <React.Suspense
                             fallback={
-                                <Box minHeight="100dvh" width="100%" center>
+                                <Box minHeight="100dvh" width="100%" align="center" justify="center">
                                     <Spinner label="Loading View" />
                                 </Box>
                             }

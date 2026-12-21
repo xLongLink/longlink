@@ -19,36 +19,36 @@ export function MenuExample() {
         >
             <Stack gap={0} padding={4}>
                 <Menu
-                    sections={[
+                    items={[
                         {
-                            title: 'Settings',
-                            entries: [
+                            type: 'group',
+                            label: 'Settings',
+                            items: [
                                 {
-                                    kind: 'item',
-                                    label: 'Profile',
+                                    value: 'profile', label: 'Profile',
                                     icon: 'user-round',
                                     content: <span>Profile settings</span>
                                 },
                                 {
-                                    kind: 'subsection',
+                                    type: 'submenu',
                                     label: 'Workflow',
                                     icon: 'wrench',
                                     items: [
                                         {
-                                            label: 'Automation',
+                                            value: 'automation', label: 'Automation',
                                             icon: 'refresh-cw',
                                             content: <span>Automation settings</span>
                                         },
-                                        { label: 'Schedule', icon: 'calendar', content: <span>Schedule settings</span> }
+                                        { value: 'schedule', label: 'Schedule', icon: 'calendar', content: <span>Schedule settings</span> }
                                     ]
                                 },
                                 {
-                                    kind: 'subsection',
+                                    type: 'submenu',
                                     label: 'Workspace',
                                     icon: 'building-complex',
                                     items: [
-                                        { label: 'Members', icon: 'users', content: <span>Workspace members</span> },
-                                        { label: 'Data', icon: 'database', content: <span>Workspace data</span> }
+                                        { value: 'members', label: 'Members', icon: 'users', content: <span>Workspace members</span> },
+                                        { value: 'data', label: 'Data', icon: 'database', content: <span>Workspace data</span> }
                                     ]
                                 }
                             ]
@@ -70,36 +70,53 @@ function Example() {
     return (
         <Stack padding={4}>
             <Menu
-                sections={[
+                items={[
                     {
-                        title: 'Settings',
-                        entries: [
+                        type: 'group',
+                        label: 'Settings',
+                        items: [
                             {
-                                kind: 'item',
+                                value: 'profile',
                                 label: 'Profile',
                                 icon: 'user-round',
                                 content: <Text>Profile settings</Text>
                             },
                             {
-                                kind: 'subsection',
+                                type: 'submenu',
                                 label: 'Workflow',
                                 icon: 'wrench',
                                 items: [
                                     {
+                                        value: 'automation',
                                         label: 'Automation',
                                         icon: 'refresh-cw',
                                         content: <Text>Automation settings</Text>
                                     },
-                                    { label: 'Schedule', icon: 'calendar', content: <Text>Schedule settings</Text> }
+                                    {
+                                        value: 'schedule',
+                                        label: 'Schedule',
+                                        icon: 'calendar',
+                                        content: <Text>Schedule settings</Text>
+                                    }
                                 ]
                             },
                             {
-                                kind: 'subsection',
+                                type: 'submenu',
                                 label: 'Workspace',
                                 icon: 'building-complex',
                                 items: [
-                                    { label: 'Members', icon: 'users', content: <Text>Workspace members</Text> },
-                                    { label: 'Data', icon: 'database', content: <Text>Workspace data</Text> }
+                                    {
+                                        value: 'members',
+                                        label: 'Members',
+                                        icon: 'users',
+                                        content: <Text>Workspace members</Text>
+                                    },
+                                    {
+                                        value: 'data',
+                                        label: 'Data',
+                                        icon: 'database',
+                                        content: <Text>Workspace data</Text>
+                                    }
                                 ]
                             }
                         ]

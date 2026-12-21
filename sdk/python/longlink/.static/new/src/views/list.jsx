@@ -45,12 +45,12 @@ export default function List() {
             accessorKey: 'filename',
             header: ({ column }) => <DataGridColumnHeader column={column} title="File" />,
             cell: ({ row }) => (
-                <Link onClick={() => setPreview(row.original.filename)} aria-haspopup="dialog">
+                <Button variant="link" size={null} onClick={() => setPreview(row.original.filename)} aria-haspopup="dialog">
                     <Stack direction="horizontal" align="center" gap={2}>
                         <FileType type={row.original.type} size="xs" aria-hidden="true" />
                         {row.original.filename}
                     </Stack>
-                </Link>
+                </Button>
             )
         },
         {

@@ -18,7 +18,7 @@ function Location() {
 
 /** Finds native controls, including the portalled retry action. */
 function button(label: string) {
-    const control = [...document.querySelectorAll('button')].find(
+    const control = [...document.querySelectorAll<HTMLElement>('button, [role="menuitem"]')].find(
         (element) => element.getAttribute('aria-label') === label || element.textContent === label
     );
 

@@ -54,7 +54,7 @@ export default function ItemDetails({ params }) {
                         </Link>
                     </Stack>
                     <Stack direction="horizontal" align="center" gap={5}>
-                        <Box width={72} minWidth={72} height={72} center background="muted">
+                        <Box width={72} minWidth={72} height={72} align="center" justify="center" background="muted">
                             <Icon icon={item.icon} size="lg" />
                         </Box>
                         <Stack gap={1}>
@@ -83,7 +83,7 @@ export default function ItemDetails({ params }) {
                                 { icon: 'hash', label: 'Item ID', value: item.id }
                             ].map((detail) => (
                                 <Stack key={detail.label} direction="horizontal" align="center" gap={3}>
-                                    <Box width={32} minWidth={32} height={32} center background="muted">
+                                    <Box width={32} minWidth={32} height={32} align="center" justify="center" background="muted">
                                         <Icon icon={detail.icon} size="sm" />
                                     </Box>
                                     <Stack gap={0}>

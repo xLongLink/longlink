@@ -123,7 +123,7 @@ it('preserves a replacement credential draft when an earlier registry save compl
                         (button) => button.textContent === 'Cancel'
                     );
                     if (!cancel) throw new Error('Expected the registry cancel action');
-                    expect(cancel.getAttribute('aria-disabled')).toBe('true');
+                    expect(cancel.disabled).toBe(true);
                     await act(async () => cancel.click());
                     expect(document.querySelector('[role="dialog"]')).not.toBeNull();
                     await act(async () => finishSave(new Response(null, { status: 204 })));

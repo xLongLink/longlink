@@ -1,19 +1,17 @@
 import type { z } from 'zod';
 import * as tabs from '@/platform/tabs';
 import { Settings } from 'lucide-react';
-import { Menu } from '@base-ui/react/menu';
 import type { ComponentProps } from 'react';
 import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
 import { apiQueryOptions } from '@/lib/react-query';
 import Platform from '@/components/layouts/platform';
-import { Stack, Button, Spinner } from '@xlonglink/core/ui';
 import { useIsFetching, useQuery } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
+import { Stack, Button, Spinner, Dropdown } from '@xlonglink/core/ui';
 import { organizationSettings } from '@/platform/organization-settings';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { Link, Outlet, useLocation, useOutletContext, useParams } from 'react-router';
-import { AccountMenuContent, AccountMenuGroup, AccountMenuItem } from '@/components/ui/account-menu';
 import { OrganizationSwitcher, type OrganizationIdentity } from '@/components/ui/organization-switcher';
 import { zOrganizationTagResponse, type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import {
@@ -61,24 +59,28 @@ export function OrganizationFrame({
             toolbarAction={
                 <Stack direction="horizontal" align="center">
                     {fetching > 0 && <Spinner label="Refreshing organization" />}
-                    <Menu.Root>
-                        <Menu.Trigger render={<Button variant="outline" size="icon" />} aria-label="Settings">
-                            <Settings aria-hidden="true" />
-                        </Menu.Trigger>
-                        <AccountMenuContent align="end" sideOffset={4} aria-label="Settings">
-                            <AccountMenuGroup title="Settings">
-                                {Object.values(organizationSettings).map((item) => (
-                                    <AccountMenuItem
-                                        key={item.id}
-                                        render={<Link to={`/orgs/${organization.id}/settings#${item.id}`} />}
-                                    >
-                                        <item.icon aria-hidden size={16} />
-                                        {item.label}
-                                    </AccountMenuItem>
-                                ))}
-                            </AccountMenuGroup>
-                        </AccountMenuContent>
-                    </Menu.Root>
+                    <Dropdown
+                        trigger={
+                            <Button variant="outline" size="icon" aria-label="Settings">
+                                <Settings aria-hidden />
+                            </Button>
+                        }
+                        align="end"
+                        aria-label="Settings"
+                        link={Link}
+                        items={[
+                            {
+                                type: 'group',
+                                label: 'Settings',
+                                items: Object.values(organizationSettings).map((item) => ({
+                                    type: 'link',
+                                    label: item.label,
+                                    href: `/orgs/${organization.id}/settings#${item.id}`,
+                                    icon: <item.icon aria-hidden size={16} />
+                                }))
+                            }
+                        ]}
+                    />
                 </Stack>
             }
         >

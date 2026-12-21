@@ -39,6 +39,8 @@ const chartKey = <LineChart data={chartRows} xKey="missing" series={[{ key: 'tot
 const chartSeries = <LineChart data={chartRows} xKey="month" series={[{ key: 'month' }]} />;
 const valid = (
     <>
+        <Menu items={[{ value: 'orders', label: 'Orders', content: <Link href="/orders">Open orders</Link> }]} />
+        <Dropdown trigger="Account" items={[{ type: 'link', label: 'Settings', href: '/settings' }]} />
         <Text tone="muted">
             {values.get('value')}
             {text.data}

@@ -1,4 +1,3 @@
-import { Link } from '@/components/ui/link';
 import type { ComponentProps, ReactNode } from 'react';
 import { FormIllustration, type Illustration } from './form-illustration';
 import { Form, Text, Stack, Button, Dialog, Heading } from '@xlonglink/core/ui';
@@ -57,9 +56,9 @@ export function IllustratedForm<T extends FieldValues, U>({
                                     </Text>
                                 )}
                                 <Stack direction="horizontal" wrap="wrap" align="center" justify="between" gap={2}>
-                                    <Link disabled={pending} onClick={onClose}>
+                                    <Button variant="link" size={null} disabled={pending} onClick={onClose}>
                                         Cancel
-                                    </Link>
+                                    </Button>
                                     {typeof action === 'string' ? (
                                         <Button type="submit" disabled={pending}>
                                             {action}

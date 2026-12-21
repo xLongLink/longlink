@@ -1,16 +1,10 @@
 import { useState } from 'react';
-import { Menu } from '@base-ui/react/menu';
 import { useQuery } from '@tanstack/react-query';
 import { Link as RouterLink } from 'react-router';
 import { apiQueryOptions } from '@/lib/react-query';
-import { Text, Button, Avatar, Skeleton } from '@xlonglink/core/ui';
+import { AccountTrigger } from '@/components/ui/account-menu';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
-import {
-    AccountMenuContent,
-    AccountMenuGroup,
-    AccountMenuItem,
-    AccountMenuTrigger
-} from '@/components/ui/account-menu';
+import { Text, Dropdown, Avatar, Skeleton, type DropdownItem } from '@xlonglink/core/ui';
 
 export interface OrganizationIdentity {
     id: string;
@@ -37,64 +31,75 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
         organization.name ?? memberships?.find((item) => item.organization.id === organization.id)?.organization.name;
     const name = resolvedName ?? 'Organization';
 
-    let options;
+    let options: DropdownItem[];
     if (error) {
-        options = (
-            <>
-                <Text as="p" size="xs" tone="muted" role="alert">
-                    Unable to load organizations.
-                </Text>
-                <Button type="button" onClick={() => void refetch()} variant="ghost" size="sm">
-                    Retry
-                </Button>
-            </>
-        );
+        options = [
+            {
+                type: 'content',
+                content: (
+                    <Text as="p" size="xs" tone="muted" role="alert">
+                        Unable to load organizations.
+                    </Text>
+                )
+            },
+            { label: 'Retry', onClick: () => void refetch(), closeOnClick: false }
+        ];
     } else if (isPending) {
-        options = (
-            <Text as="p" size="xs" tone="muted" role="status">
-                Loading organizations…
-            </Text>
-        );
+        options = [
+            {
+                type: 'content',
+                content: (
+                    <Text as="p" size="xs" tone="muted" role="status">
+                        Loading organizations…
+                    </Text>
+                )
+            }
+        ];
     } else if (memberships.length === 0) {
-        options = (
-            <Text as="p" size="xs" tone="muted">
-                No organizations available.
-            </Text>
-        );
+        options = [
+            {
+                type: 'content',
+                content: (
+                    <Text as="p" size="xs" tone="muted">
+                        No organizations available.
+                    </Text>
+                )
+            }
+        ];
     } else {
-        options = (
-            <>
-                {memberships.map(({ organization: item }) => (
-                    <AccountMenuItem
-                        render={<RouterLink to={`/orgs/${item.id}`} />}
-                        aria-current={item.id === organization.id ? 'page' : undefined}
-                        key={item.id}
-                    >
-                        <Avatar shape="rounded" size="sm" name={item.name} />
-                        <Text maxLines={1}>{item.name}</Text>
-                    </AccountMenuItem>
-                ))}
-            </>
-        );
+        options = memberships.map(({ organization: item }) => ({
+            type: 'link',
+            id: item.id,
+            label: item.name,
+            href: `/orgs/${item.id}`,
+            'aria-current': item.id === organization.id ? 'page' : undefined,
+            icon: <Avatar shape="rounded" size="sm" name={item.name} />,
+            content: <Text maxLines={1}>{item.name}</Text>
+        }));
     }
 
     return (
-        <Menu.Root open={isOpen} onOpenChange={setIsOpen}>
-            <AccountMenuTrigger name={name} avatar={<Avatar shape="rounded" name={name} />}>
-                {resolvedName !== undefined && resolvedName !== '' ? (
-                    <Text maxLines={1} size="sm">
-                        {resolvedName}
+        <Dropdown
+            open={isOpen}
+            onOpenChange={setIsOpen}
+            trigger={
+                <AccountTrigger aria-label={name} avatar={<Avatar shape="rounded" name={name} />}>
+                    {resolvedName !== undefined && resolvedName !== '' ? (
+                        <Text maxLines={1} size="sm">
+                            {resolvedName}
+                        </Text>
+                    ) : (
+                        <Skeleton />
+                    )}
+                    <Text maxLines={1} size="xs" tone="muted">
+                        Organization
                     </Text>
-                ) : (
-                    <Skeleton />
-                )}
-                <Text maxLines={1} size="xs" tone="muted">
-                    Organization
-                </Text>
-            </AccountMenuTrigger>
-            <AccountMenuContent side="top" align="start" aria-label="Switch organization">
-                <AccountMenuGroup title="Organizations">{options}</AccountMenuGroup>
-            </AccountMenuContent>
-        </Menu.Root>
+                </AccountTrigger>
+            }
+            link={RouterLink}
+            side="top"
+            aria-label="Switch organization"
+            items={[{ type: 'group', label: 'Organizations', items: options }]}
+        />
     );
 }
