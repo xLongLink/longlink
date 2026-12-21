@@ -12,8 +12,8 @@ export {
     ButtonGroup,
     ButtonGroupText,
     ButtonGroupSeparator,
-    Dropdown,
     type DropdownItem,
+    type MenuItem,
     Separator,
     Table,
     TableHeader,
@@ -84,5 +84,5 @@ export { useForm, type FormOptions } from './hooks/use-form';
 export { Tabs, Menu } from './selection';
 export { Filters } from './filters';
 export { Image, Logo, FileViewer } from './media';
-export { Link, Card, Button, Dialog } from './actions';
+export { Link, Card, Button, Dialog, Dropdown } from './actions';
 export { Form } from './form';

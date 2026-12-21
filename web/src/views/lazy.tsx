@@ -74,7 +74,7 @@ function Family({ children, name }: { children: ReactNode; name: 'chart' | 'map'
         >
             <Suspense
                 fallback={
-                    <Box minHeight="4rem" center role="status">
+                    <Box minHeight="4rem" align="center" justify="center" role="status">
                         <Spinner label={`Loading ${name}`} />
                     </Box>
                 }

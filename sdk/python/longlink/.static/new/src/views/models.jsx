@@ -241,7 +241,7 @@ export default function Models() {
                             action={<Badge variant="secondary">{providerCount} providers</Badge>}
                             footer={<Text>{topShare.toFixed(1)}% from the top 3 providers</Text>}
                         >
-                            <Box height="100%" center>
+                            <Box height="100%" align="center" justify="center">
                                 <Box width="100%">
                                     <Grid columns={2} align="center" gap={4}>
                                         <Box height={192}>

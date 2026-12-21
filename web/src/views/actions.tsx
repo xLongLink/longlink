@@ -22,15 +22,9 @@ function run(action: () => unknown) {
 }
 
 type ButtonProps = ComponentProps<typeof core.Button>;
-type ButtonEvent = Parameters<NonNullable<ButtonProps['onClick']>>[0];
-
-// Core tracks returned promises to prevent repeat activation while an action is pending.
-const ActionButton: (
-    props: Omit<ButtonProps, 'onClick'> & { onClick: (event: ButtonEvent) => unknown }
-) => React.ReactNode = core.Button;
 
 export function Button({ onClick, ...props }: ButtonProps) {
-    return <ActionButton {...props} onClick={(event) => run(() => onClick?.(event))} />;
+    return <core.Button {...props} onClick={(event) => run(() => onClick?.(event))} />;
 }
 
 export function Dialog(props: Omit<ComponentProps<typeof core.Dialog>, 'onVisibilityChange'>) {
@@ -80,7 +74,6 @@ function destination(
 
 export function Link(props: ComponentProps<typeof core.Link>) {
     const navigation = useContext(LinkNavigationContext);
-    if (props.href === undefined) return <core.Link {...props} onClick={(event) => run(() => props.onClick(event))} />;
     if (!navigation) return <platform.Link {...props} />;
     const link = destination(navigation, props.href, props.target, props.download);
     return (
@@ -99,6 +92,35 @@ export function Link(props: ComponentProps<typeof core.Link>) {
             }}
         />
     );
+}
+
+function MenuLink({ to, children, ...props }: Omit<ComponentProps<'a'>, 'href'> & { to: string }) {
+    const navigation = useContext(LinkNavigationContext);
+    if (!navigation)
+        return (
+            <a {...props} href={to}>
+                {children}
+            </a>
+        );
+    const link = destination(navigation, to, props.target);
+    return (
+        <a
+            {...props}
+            href={link.href || undefined}
+            target={link.target}
+            rel="noopener noreferrer"
+            onClick={(event) => {
+                props.onClick?.(event);
+                link.activate(event);
+            }}
+        >
+            {children}
+        </a>
+    );
+}
+
+export function Dropdown(props: Omit<ComponentProps<typeof core.Dropdown>, 'link'>) {
+    return <core.Dropdown {...props} link={MenuLink} />;
 }
 
 type CardProps<T = ComponentProps<typeof core.Card>> = T extends unknown ? Omit<T, 'onNavigate'> : never;

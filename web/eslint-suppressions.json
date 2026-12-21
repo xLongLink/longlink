@@ -114,12 +114,7 @@
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 1 }
     },
-    "src/platform/profile.tsx": {
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 1 },
-        "no-void": { "count": 1 },
-        "unicorn/catch-error-name": { "count": 1 }
-    },
+    "src/platform/profile.tsx": { "max-lines-per-function": { "count": 1 }, "no-void": { "count": 1 } },
     "src/platform/publications.ts": {
         "oxc/no-map-spread": { "count": 1 },
         "prefer-named-capture-group": { "count": 2 },

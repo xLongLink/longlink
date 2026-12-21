@@ -4,7 +4,11 @@ import { Box, Empty, Spinner } from '@xlonglink/core/ui';
 /** Renders a full-page loading indicator. */
 export function PageLoading({ label }: { label?: string }) {
     return (
-        <Box minHeight="var(--page-content-height, var(--surface-content-height, 100dvh))" center>
+        <Box
+            minHeight="var(--page-content-height, var(--surface-content-height, 100dvh))"
+            align="center"
+            justify="center"
+        >
             <Spinner label={label} />
         </Box>
     );
@@ -21,7 +25,7 @@ export function PageError({
     children?: ReactNode;
 }) {
     return (
-        <Box minHeight="70dvh" center role="status" aria-atomic="true">
+        <Box minHeight="70dvh" align="center" justify="center" role="status" aria-atomic="true">
             <Empty title={<h1>{title}</h1>} description={description}>
                 {children}
             </Empty>
