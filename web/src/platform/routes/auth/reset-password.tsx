@@ -58,7 +58,7 @@ function ExpiredResetLink() {
     );
 }
 
-function ResetPasswordForm() {
+function usePasswordReset() {
     const form = useForm<ResetPasswordValues>({
         defaultValues: { password: '' },
         resolver: zodResolver(resetPasswordSchema)
@@ -76,6 +76,11 @@ function ResetPasswordForm() {
         (cause) => form.setError('root', { message: cause.message })
     );
 
+    return { form, save };
+}
+
+function ResetPasswordForm() {
+    const { form, save } = usePasswordReset();
     if (form.formState.errors.root?.credential) return <ExpiredResetLink />;
     if (form.formState.isSubmitSuccessful) {
         return <PasswordConfirmation>Your password has been reset. You can now sign in.</PasswordConfirmation>;

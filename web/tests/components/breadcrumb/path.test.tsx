@@ -21,6 +21,29 @@ function HistoryBack() {
     );
 }
 
+async function visitDocumentation(output: HTMLElement) {
+    const ancestor = output.querySelector<HTMLAnchorElement>('nav a[href="/docs/"]');
+
+    if (!ancestor) throw new Error('Expected documentation ancestor');
+    expect(ancestor.textContent).toBe('Documentation');
+
+    // Navigate through the actual breadcrumb anchor, then return through history.
+    await act(async () => ancestor.click());
+    expect(output.querySelector('[aria-current="page"]')?.textContent).toBe('Documentation');
+    expect(output.querySelector('nav a[href="/docs/"]')).toBeNull();
+}
+
+async function visitArticle(output: HTMLElement) {
+    const article = output.querySelector<HTMLAnchorElement>('a[href="/docs/hello%20world/example/"]');
+
+    if (!article) throw new Error('Expected article link');
+    await act(async () => article.click());
+    expect(output.querySelector('[aria-current="page"]')?.textContent).toBe('Example');
+    expect(output.querySelector('nav a[href="/docs/hello%20world/"]')?.textContent).toBe('Hello World');
+    expect(output.querySelector('nav')?.textContent).not.toContain('Storage');
+    expect(output.querySelector('nav > ol > li a[href="/"]')?.textContent).toBe('Home');
+}
+
 it('updates the mounted trail after ancestor navigation, history traversal, and a different encoded path', async () => {
     // Keep the same breadcrumb mounted throughout real router transitions.
     await withMounted(
@@ -30,15 +53,7 @@ it('updates the mounted trail after ancestor navigation, history traversal, and 
             <HistoryBack />
         </>,
         async (output) => {
-            const ancestor = output.querySelector<HTMLAnchorElement>('nav a[href="/docs/"]');
-
-            if (!ancestor) throw new Error('Expected documentation ancestor');
-            expect(ancestor.textContent).toBe('Documentation');
-
-            // Navigate through the actual breadcrumb anchor, then return through history.
-            await act(async () => ancestor.click());
-            expect(output.querySelector('[aria-current="page"]')?.textContent).toBe('Documentation');
-            expect(output.querySelector('nav a[href="/docs/"]')).toBeNull();
+            await visitDocumentation(output);
 
             const back = output.querySelector('button');
 
@@ -46,14 +61,7 @@ it('updates the mounted trail after ancestor navigation, history traversal, and 
             await act(async () => back.click());
             expect(output.querySelector('[aria-current="page"]')?.textContent).toBe('Storage');
 
-            const article = output.querySelector<HTMLAnchorElement>('a[href="/docs/hello%20world/example/"]');
-
-            if (!article) throw new Error('Expected article link');
-            await act(async () => article.click());
-            expect(output.querySelector('[aria-current="page"]')?.textContent).toBe('Example');
-            expect(output.querySelector('nav a[href="/docs/hello%20world/"]')?.textContent).toBe('Hello World');
-            expect(output.querySelector('nav')?.textContent).not.toContain('Storage');
-            expect(output.querySelector('nav > ol > li a[href="/"]')?.textContent).toBe('Home');
+            await visitArticle(output);
         },
         { path: '/docs/storage/' }
     );

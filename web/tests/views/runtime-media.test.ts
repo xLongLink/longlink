@@ -98,7 +98,6 @@ async function retryUpdate(runtime: Runtime, counts: Counts, { update, user, bef
 
 it('shares scoped image and file bytes without colliding with JSON and refreshes only after successful writes', async () => {
     // Arrange
-    using photos = photoUrls();
     using runtime = await initializeRuntime(`export default function View() {
         const [data] = useApi('/api/photo');
         const form = useForm('/api/photo');
@@ -110,6 +109,7 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
             <Button variant="link" onClick={async () => { await form.submit(); }}>Update</Button>
         </>;
     }`);
+    using photos = photoUrls();
     const counts = servePhotos(runtime);
     const controls = await photoControls(runtime, counts);
 
@@ -133,10 +133,10 @@ function checkReleasedPhotos(photos: ReturnType<typeof photoUrls>) {
 
 it('rejects non-Blob binary replies before they reach file renderers', async () => {
     // Arrange
-    const create = vi.spyOn(URL, 'createObjectURL');
     const runtime = await initializeRuntime(`export default function View() {
         return <><Image src="/api/photo" alt="Photo" /><FileViewer src="/api/report" title="Report" /></>;
     }`);
+    const create = vi.spyOn(URL, 'createObjectURL');
     const requests: string[] = [];
     runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
@@ -194,11 +194,11 @@ async function deliverReport(runtime: Runtime, cleanup: ReturnType<typeof observ
 
 it('renders file bytes inside the View and releases them with authored effects on pagehide', async () => {
     // Arrange
-    using cleanup = observeFileCleanup();
     using runtime = await initializeRuntime(`export default function View() {
         useEffect(() => () => window.dispatchEvent(new Event('authored-cleanup')), []);
         return <FileViewer src="/api/report" title="Report" />;
     }`);
+    using cleanup = observeFileCleanup();
 
     const close = vi.spyOn(runtime.channel.port1, 'close');
     try {

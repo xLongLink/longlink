@@ -56,7 +56,7 @@ export function runtimeSession(session: string) {
         channel,
         async initialize(url: string, source: string, hash?: string) {
             const initialize = await loadRuntime(url);
-            initialize(
+            await initialize(
                 {
                     source,
                     hash,

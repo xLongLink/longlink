@@ -2,8 +2,7 @@ import * as core from '@xlonglink/core/ui';
 import type { ComponentProps } from 'react';
 import { useBinaryQuery } from './hooks/use-binary-query';
 
-function useImageSource(source?: string | null) {
-    const src = source ?? '';
+function useImageSource(src = '') {
     const local = src.startsWith('data:image/') || src.startsWith('blob:');
     const { data, isError } = useBinaryQuery(local || src === '' ? undefined : src);
     if (local) return src;
@@ -12,7 +11,7 @@ function useImageSource(source?: string | null) {
 }
 
 export function Image({ src, ...props }: Omit<ComponentProps<typeof core.Image>, 'src'> & { src: string }) {
-    const source = useImageSource(src);
+    const source = useImageSource(src ?? '');
     return <core.Image {...props} src={source} />;
 }
 

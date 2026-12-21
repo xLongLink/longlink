@@ -1,71 +1,69 @@
 import { describe, expect, it } from 'vitest';
 import { commandSchema, menuNavigationSchema } from '@/views/protocol';
 
-describe('Solution request body admission', () => {
-    it.each([
-        { method: 'GET' },
-        { method: 'POST', form: [] },
-        {
-            method: 'POST',
-            form: [
-                ['tag', 'first'],
-                ['tag', 'second'],
-                ['file', new Blob(['contents'])]
-            ]
-        }
-    ])('accepts a valid request: %j', (request) => {
-        // Arrange
-        const command = { type: 'request', id: 0, path: '/items', ...request };
+it.each([
+    { method: 'GET' },
+    { method: 'POST', form: [] },
+    {
+        method: 'POST',
+        form: [
+            ['tag', 'first'],
+            ['tag', 'second'],
+            ['file', new Blob(['contents'])]
+        ]
+    }
+])('accepts a valid request: %j', (request) => {
+    // Arrange
+    const command = { type: 'request', id: 0, path: '/items', ...request };
 
-        // Act
-        const parsed = commandSchema.parse(command);
+    // Act
+    const parsed = commandSchema.parse(command);
 
-        // Assert
-        expect(parsed).toEqual(command);
-    });
-
-    it('rejects an explicit GET form body even when empty', () => {
-        // Arrange
-        const command = { type: 'request', id: 0, path: '/items', method: 'GET', form: [] };
-
-        // Act
-        const result = commandSchema.safeParse(command);
-
-        // Assert
-        expect(result).toMatchObject({
-            success: false,
-            error: { issues: [{ path: ['method'], message: 'GET requests cannot send a body' }] }
-        });
-    });
-
-    it('rejects the obsolete JSON body option', () => {
-        // Arrange
-        const command = { type: 'request', id: 0, path: '/items', method: 'POST', json: null };
-
-        // Act
-        const result = commandSchema.safeParse(command);
-
-        // Assert
-        expect(result).toMatchObject({
-            success: false,
-            error: { issues: [{ code: 'unrecognized_keys', keys: ['json'] }] }
-        });
-    });
-
-    it.each([{ headers: { Authorization: 'Bearer attacker' } }, { credentials: 'include' }, { redirect: 'follow' }])(
-        'rejects sandbox-supplied host fetch options: %j',
-        (options) => {
-            // Arrange
-            const command = { type: 'request', id: 0, path: '/items', method: 'POST', ...options };
-
-            // Act
-            const result = commandSchema.safeParse(command);
-
-            // Assert
-            expect(result.success).toBe(false);
-        }
-    );
+    // Assert
+    expect(parsed).toEqual(command);
 });
+
+it('rejects an explicit GET form body even when empty', () => {
+    // Arrange
+    const command = { type: 'request', id: 0, path: '/items', method: 'GET', form: [] };
+
+    // Act
+    const result = commandSchema.safeParse(command);
+
+    // Assert
+    expect(result).toMatchObject({
+        success: false,
+        error: { issues: [{ path: ['method'], message: 'GET requests cannot send a body' }] }
+    });
+});
+
+it('rejects the obsolete JSON body option', () => {
+    // Arrange
+    const command = { type: 'request', id: 0, path: '/items', method: 'POST', json: null };
+
+    // Act
+    const result = commandSchema.safeParse(command);
+
+    // Assert
+    expect(result).toMatchObject({
+        success: false,
+        error: { issues: [{ code: 'unrecognized_keys', keys: ['json'] }] }
+    });
+});
+
+it.each([{ headers: { Authorization: 'Bearer attacker' } }, { credentials: 'include' }, { redirect: 'follow' }])(
+    'rejects sandbox-supplied host fetch options: %j',
+    (options) => {
+        // Arrange
+        const command = { type: 'request', id: 0, path: '/items', method: 'POST', ...options };
+
+        // Act
+        const result = commandSchema.safeParse(command);
+
+        // Assert
+        expect(result.success).toBe(false);
+    }
+);
 
 describe('Solution navigation admission', () => {
     it('admits the longest menu selection as a fragment and rejects oversized selections and fragments', () => {

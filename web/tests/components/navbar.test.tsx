@@ -39,6 +39,70 @@ afterEach(() => {
     window.scrollTo(initialScroll);
 });
 
+function expectMissingPage(output: HTMLElement) {
+    expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow');
+    const externalLinks = output.querySelectorAll<HTMLAnchorElement>('footer a[target="_blank"]');
+    expect(externalLinks.length).toBeGreaterThan(0);
+    for (const link of externalLinks) {
+        expect(link.rel.split(' ')).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+    }
+}
+
+async function openDrawer(output: HTMLElement) {
+    const open = output.querySelector<HTMLButtonElement>('button[aria-label="Open navigation"]');
+
+    if (!open) throw new Error('Expected the navigation toggle');
+
+    await act(async () => open.click());
+    expect(open.getAttribute('aria-expanded')).toBe('true');
+    return open;
+}
+
+async function visitDocs() {
+    const link = document.querySelector<HTMLAnchorElement>('[role="dialog"] a[href="/docs/"]');
+
+    if (!link) throw new Error('Expected the mobile documentation link');
+
+    // Act
+    await act(async () => link.click());
+}
+
+async function goBack(output: HTMLElement, open: HTMLButtonElement) {
+    // Assert history was pushed rather than replacing the page or entry.
+    const back = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Back');
+
+    if (!back) throw new Error('Expected history control');
+    await act(async () => back.click());
+    expect(output.querySelector('h1')?.textContent).toBe("We can't find that page");
+    expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow');
+    expect(open.getAttribute('aria-expanded')).toBe('false');
+}
+
+async function openWithPointer(output: HTMLElement, user: ReturnType<typeof userEvent.setup>) {
+    const open = output.querySelector<HTMLButtonElement>('button[aria-label="Open navigation"]');
+
+    if (!open) throw new Error('Expected navigation toggle');
+    expect(open.getAttribute('aria-expanded')).toBe('false');
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
+    await act(async () => user.click(open));
+    expect(open.getAttribute('aria-expanded')).toBe('true');
+    expect(document.querySelector('[role="dialog"] nav[aria-label="Public pages"]')).not.toBeNull();
+    return open;
+}
+
+async function modifiedDocsClick() {
+    const link = document.querySelector<HTMLAnchorElement>('[role="dialog"] a[href="/docs/"]');
+
+    if (!link) throw new Error('Expected documentation link');
+    expect(link.getAttribute('role')).toBeNull();
+    const gesture = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+
+    await act(async () => {
+        link.dispatchEvent(gesture);
+    });
+    expect(gesture.defaultPrevented).toBe(false);
+}
+
 it('navigates away from a missing page and keeps the drawer closed on router back', async () => {
     // Arrange
     await withMounted(
@@ -52,28 +116,11 @@ it('navigates away from a missing page and keeps the drawer closed on router bac
             </Routes>
         </>,
         async (output) => {
-            expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
-                'noindex, nofollow'
-            );
-            const externalLinks = output.querySelectorAll<HTMLAnchorElement>('footer a[target="_blank"]');
-            expect(externalLinks.length).toBeGreaterThan(0);
-            for (const link of externalLinks) {
-                expect(link.rel.split(' ')).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
-            }
+            expectMissingPage(output);
 
-            const open = output.querySelector<HTMLButtonElement>('button[aria-label="Open navigation"]');
+            const open = await openDrawer(output);
 
-            if (!open) throw new Error('Expected the navigation toggle');
-
-            await act(async () => open.click());
-            expect(open.getAttribute('aria-expanded')).toBe('true');
-
-            const link = document.querySelector<HTMLAnchorElement>('[role="dialog"] a[href="/docs/"]');
-
-            if (!link) throw new Error('Expected the mobile documentation link');
-
-            // Act
-            await act(async () => link.click());
+            await visitDocs();
 
             // Assert
             expect(output.querySelector('h1')?.textContent).toBe('Documentation');
@@ -81,16 +128,7 @@ it('navigates away from a missing page and keeps the drawer closed on router bac
             expect(open.getAttribute('aria-expanded')).toBe('false');
             await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
 
-            // Assert history was pushed rather than replacing the page or entry.
-            const back = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Back');
-
-            if (!back) throw new Error('Expected history control');
-            await act(async () => back.click());
-            expect(output.querySelector('h1')?.textContent).toBe("We can't find that page");
-            expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
-                'noindex, nofollow'
-            );
-            expect(open.getAttribute('aria-expanded')).toBe('false');
+            await goBack(output, open);
         },
         { path: '/docs/missing/' }
     );
@@ -99,14 +137,7 @@ it('navigates away from a missing page and keeps the drawer closed on router bac
 it('dismisses with Escape and restores focus so keyboard users can reopen navigation', async () => {
     const user = userEvent.setup();
     await withMounted(<Navbar />, async (output) => {
-        const open = output.querySelector<HTMLButtonElement>('button[aria-label="Open navigation"]');
-
-        if (!open) throw new Error('Expected navigation toggle');
-        expect(open.getAttribute('aria-expanded')).toBe('false');
-        expect(document.querySelector('[role="dialog"]')).toBeNull();
-        await act(async () => user.click(open));
-        expect(open.getAttribute('aria-expanded')).toBe('true');
-        expect(document.querySelector('[role="dialog"] nav[aria-label="Public pages"]')).not.toBeNull();
+        const open = await openWithPointer(output, user);
 
         await act(async () => user.keyboard('{Escape}'));
         await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
@@ -130,17 +161,8 @@ it('leaves modified link gestures to the browser while closing the drawer', asyn
 
             if (!open) throw new Error('Expected navigation toggle');
             await act(async () => open.click());
-            const link = document.querySelector<HTMLAnchorElement>('[role="dialog"] a[href="/docs/"]');
+            await modifiedDocsClick();
 
-            if (!link) throw new Error('Expected documentation link');
-            expect(link.getAttribute('role')).toBeNull();
-            const gesture = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
-
-            await act(async () => {
-                link.dispatchEvent(gesture);
-            });
-
-            expect(gesture.defaultPrevented).toBe(false);
             expect(output.querySelector('h1')?.textContent).toBe('Home');
             expect(open.getAttribute('aria-expanded')).toBe('false');
             await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
@@ -151,12 +173,7 @@ it('leaves modified link gestures to the browser while closing the drawer', asyn
 it('closes the mobile drawer at the desktop breakpoint and keeps it closed on return', async () => {
     // Arrange
     await withMounted(<Navbar />, async (output) => {
-        const open = output.querySelector<HTMLButtonElement>('button[aria-label="Open navigation"]');
-
-        if (!open) throw new Error('Expected the navigation toggle');
-
-        await act(async () => open.click());
-        expect(open.getAttribute('aria-expanded')).toBe('true');
+        const open = await openDrawer(output);
 
         // Act
         await act(async () => {

@@ -34,8 +34,7 @@ type SolutionAction =
     | { kind: 'logs'; id: string }
     | { kind: 'permissions'; id: string };
 
-/** Owns settings actions and their dialogs while the settings section is active. */
-export default function SolutionSettings({ membership }: { membership: OrganizationContext }) {
+function useSolutionSettings(membership: OrganizationContext) {
     const confirm = useConfirm();
     const { organization, tags, role } = membership;
     const [solutions, invalidateSolutions] = useOrganizationSolutions(organization.id);
@@ -49,113 +48,107 @@ export default function SolutionSettings({ membership }: { membership: Organizat
         setSelected((current) => (current?.kind === 'create' ? current : { kind: 'create' }));
     }
 
-    function actions(solution: Solution) {
-        const { id, name } = solution;
-        const items: DropdownItem[] = [];
-        if (canAdminister) {
-            items.push({
-                label: 'Permissions',
-                icon: 'shield',
-                onClick: () => setSelected({ kind: 'permissions', id })
-            });
-        }
-        items.push({ label: 'Tags', icon: 'tags', onClick: () => setSelected({ kind: 'tags', solution }) });
-        if (Boolean(solution.desired_revision_id) && !isDeploying(solution)) {
-            items.push({
-                label: 'Update',
-                icon: 'refresh-cw',
-                onClick: () =>
-                    setSelected((current) =>
-                        current?.kind === 'update' ? current : { kind: 'update', item: { id, name } }
-                    )
-            });
-        }
-        items.push(
-            { label: 'Logs', icon: 'logs', onClick: () => setSelected({ kind: 'logs', id }) },
-            {
-                label: 'Delete',
-                icon: 'trash',
-                onClick: () =>
-                    confirm({
-                        title: 'Delete solution',
-                        description: `Delete solution ${name}?`,
-                        actionLabel: 'Delete',
-                        actionVariant: 'destructive',
-                        onAction: async () => {
-                            await api.delete(`/api/v1/solutions/${id}`);
-                            await invalidateSolutions();
-                        }
-                    })
-            }
-        );
-        return items;
-    }
+    return {
+        confirm,
+        organization,
+        tags,
+        solutions,
+        invalidateSolutions,
+        canMaintain,
+        canAdminister,
+        selected,
+        setSelected,
+        closeSelected,
+        base,
+        openCreate
+    };
+}
 
+type Settings = ReturnType<typeof useSolutionSettings>;
+function solutionActions(solution: Solution, { canAdminister, setSelected, confirm, invalidateSolutions }: Settings) {
+    const { id, name } = solution;
+    const items: DropdownItem[] = [];
+    if (canAdminister) {
+        items.push({ label: 'Permissions', icon: 'shield', onClick: () => setSelected({ kind: 'permissions', id }) });
+    }
+    items.push({ label: 'Tags', icon: 'tags', onClick: () => setSelected({ kind: 'tags', solution }) });
+    if (Boolean(solution.desired_revision_id) && !isDeploying(solution)) {
+        items.push({
+            label: 'Update',
+            icon: 'refresh-cw',
+            onClick: () =>
+                setSelected((current) =>
+                    current?.kind === 'update' ? current : { kind: 'update', item: { id, name } }
+                )
+        });
+    }
+    items.push(
+        { label: 'Logs', icon: 'logs', onClick: () => setSelected({ kind: 'logs', id }) },
+        {
+            label: 'Delete',
+            icon: 'trash',
+            onClick: () =>
+                confirm({
+                    title: 'Delete solution',
+                    description: `Delete solution ${name}?`,
+                    actionLabel: 'Delete',
+                    actionVariant: 'destructive',
+                    onAction: async () => {
+                        await api.delete(`/api/v1/solutions/${id}`);
+                        await invalidateSolutions();
+                    }
+                })
+        }
+    );
+    return items;
+}
+
+function SolutionRows({ state }: { state: Settings }) {
+    const { solutions, canMaintain, organization, invalidateSolutions } = state;
     return (
         <>
-            <Stack gap={0}>
-                <Stack gap={4}>
-                    <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
-                        <Heading level={2}>Solutions</Heading>
-                        {canMaintain && (
-                            <Button size="sm" onClick={openCreate}>
-                                New Solution
-                            </Button>
+            {solutions.map((row) => (
+                <TableRow key={row.id}>
+                    <TableCell>
+                        <Stack gap={0} align="start">
+                            <Link href={`/orgs/${organization.id}/solutions/${row.id}`}>{row.name}</Link>
+                            {Boolean(row.description) && (
+                                <Text size="xs" tone="muted">
+                                    {row.description}
+                                </Text>
+                            )}
+                        </Stack>
+                    </TableCell>
+                    <TableCell align="end">{(row.deployed_version ?? '') || '—'}</TableCell>
+                    <TableCell align="end">
+                        {canMaintain ? (
+                            <SolutionVisibility solution={row} invalidate={invalidateSolutions} />
+                        ) : (
+                            <Text size="sm">{row.public ? 'Public' : 'Private'}</Text>
                         )}
-                    </Stack>
-                    <Separator />
-                </Stack>
-                <Table wrap>
-                    <TableBody>
-                        {solutions.map((row) => (
-                            <TableRow key={row.id}>
-                                <TableCell>
-                                    <Stack gap={0} align="start">
-                                        <Link href={`/orgs/${organization.id}/solutions/${row.id}`}>{row.name}</Link>
-                                        {Boolean(row.description) && (
-                                            <Text size="xs" tone="muted">
-                                                {row.description}
-                                            </Text>
-                                        )}
-                                    </Stack>
-                                </TableCell>
-                                <TableCell align="end">{(row.deployed_version ?? '') || '—'}</TableCell>
-                                <TableCell align="end">
-                                    {canMaintain ? (
-                                        <SolutionVisibility solution={row} invalidate={invalidateSolutions} />
-                                    ) : (
-                                        <Text size="sm">{row.public ? 'Public' : 'Private'}</Text>
-                                    )}
-                                </TableCell>
-                                {canMaintain && (
-                                    <TableCell align="end">
-                                        <Dropdown
-                                            align="end"
-                                            trigger={
-                                                <Button
-                                                    variant="ghost"
-                                                    size="icon-sm"
-                                                    aria-label={`Actions for ${row.name}`}
-                                                >
-                                                    <Icon icon="ellipsis" size="sm" />
-                                                </Button>
-                                            }
-                                            items={actions(row)}
-                                        />
-                                    </TableCell>
-                                )}
-                            </TableRow>
-                        ))}
-                        {solutions.length === 0 && (
-                            <TableRow>
-                                <TableCell colSpan={canMaintain ? 4 : 3} align="center">
-                                    <Empty title="No data" />
-                                </TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
-            </Stack>
+                    </TableCell>
+                    {canMaintain && (
+                        <TableCell align="end">
+                            <Dropdown
+                                align="end"
+                                trigger={
+                                    <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${row.name}`}>
+                                        <Icon icon="ellipsis" size="sm" />
+                                    </Button>
+                                }
+                                items={solutionActions(row, state)}
+                            />
+                        </TableCell>
+                    )}
+                </TableRow>
+            ))}
+        </>
+    );
+}
+
+function SolutionDialogs({ selected, organization, invalidateSolutions, closeSelected, base, tags }: Settings) {
+    return (
+        <>
             {selected?.kind === 'create' && (
                 <CreateSolution
                     organizationId={organization.id}
@@ -189,6 +182,42 @@ export default function SolutionSettings({ membership }: { membership: Organizat
                 />
             )}
             {selected?.kind === 'logs' && <SolutionLogsDialog solutionId={selected.id} onClose={closeSelected} />}
+        </>
+    );
+}
+
+/** Owns settings actions and their dialogs while the settings section is active. */
+export default function SolutionSettings({ membership }: { membership: OrganizationContext }) {
+    const state = useSolutionSettings(membership);
+    const { solutions, canMaintain, openCreate } = state;
+    return (
+        <>
+            <Stack gap={0}>
+                <Stack gap={4}>
+                    <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
+                        <Heading level={2}>Solutions</Heading>
+                        {canMaintain && (
+                            <Button size="sm" onClick={openCreate}>
+                                New Solution
+                            </Button>
+                        )}
+                    </Stack>
+                    <Separator />
+                </Stack>
+                <Table wrap>
+                    <TableBody>
+                        <SolutionRows state={state} />
+                        {solutions.length === 0 && (
+                            <TableRow>
+                                <TableCell colSpan={canMaintain ? 4 : 3} align="center">
+                                    <Empty title="No data" />
+                                </TableCell>
+                            </TableRow>
+                        )}
+                    </TableBody>
+                </Table>
+            </Stack>
+            <SolutionDialogs {...state} />
         </>
     );
 }

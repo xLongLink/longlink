@@ -43,7 +43,7 @@ for (const { name, Page, item } of [
     { name: 'organizations', Page: Organizations, item: organization },
     { name: 'solutions', Page: Solutions, item: solution }
 ]) {
-    it(`forgets missing ${name} metadata but retries deletion using the captured identity`, async () => {
+    function listing() {
         const actor = userEvent.setup();
         const deletions: string[] = [];
         let present = true;
@@ -64,91 +64,134 @@ for (const { name, Page, item } of [
 
             return Response.json({ items: present ? [item] : [], total: present ? 1 : 0 });
         });
+        return {
+            actor,
+            deletions,
+            setPresent(value: boolean) {
+                present = value;
+            },
+            [Symbol.dispose]() {
+                transport.mockRestore();
+            }
+        };
+    }
 
-        try {
-            await withMounted(
-                <ApiProvider platformSession>
-                    <TestAccountProvider account={{ ...user, administrator: true }}>
-                        <Refresh />
-                        <ApiBoundary>
-                            <Page />
-                        </ApiBoundary>
-                    </TestAccountProvider>
-                </ApiProvider>,
-                async (output) => {
-                    await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain(item.name));
-                    if (name === 'organizations') {
-                        expect(output.querySelector(`a[href="/orgs/${item.id}"]`)?.textContent).toBe(item.name);
-                    }
-                    const metadata = output.querySelector<HTMLButtonElement>('button[aria-label="Metadata"]');
-                    const refresh = [...output.querySelectorAll('button')].find(
-                        (button) => button.textContent === 'Refresh rows'
-                    );
+    type Listing = ReturnType<typeof listing>;
 
-                    if (!metadata || !refresh) throw new Error('Expected metadata and refresh actions');
-                    await act(async () => actor.click(metadata));
-                    expect(document.querySelector('[role="dialog"]')?.textContent).toContain(item.id);
-                    expect(document.querySelector('[role="dialog"] [data-slot="badge"]')?.textContent).toBe(
-                        item.status
-                    );
-                    if (name === 'solutions') {
-                        expect(document.querySelector('[role="dialog"] time')?.getAttribute('datetime')).toBe(
-                            '2026-10-16T12:00:00.000Z'
-                        );
-                    }
-
-                    present = false;
-                    await act(async () => actor.click(refresh));
-                    await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).not.toContain(item.name));
-                    await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
-
-                    present = true;
-                    await act(async () => actor.click(refresh));
-                    await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain(item.name));
-                    expect(document.querySelector('[role="dialog"]')).toBeNull();
-                    expect(document.querySelector('[role="alertdialog"]')).toBeNull();
-
-                    const restoredMetadata = output.querySelector<HTMLButtonElement>('button[aria-label="Metadata"]');
-
-                    if (!restoredMetadata) throw new Error('Expected restored metadata action');
-                    await act(async () => actor.click(restoredMetadata));
-                    const begin = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
-                        (button) => button.textContent === 'Delete'
-                    );
-
-                    if (!begin) throw new Error('Expected metadata deletion action');
-                    await act(async () => actor.click(begin));
-                    present = false;
-                    await act(async () => actor.click(refresh));
-                    await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).not.toContain(item.name));
-                    const dialog = document.querySelector('[role="alertdialog"]');
-                    const confirm = [...(dialog?.querySelectorAll<HTMLButtonElement>('button') ?? [])].find(
-                        (button) => button.textContent === 'Delete'
-                    );
-
-                    if (!confirm) throw new Error('Expected deletion confirmation');
-                    expect(dialog?.textContent).toContain(item.name);
-
-                    await act(async () => actor.click(confirm));
-                    await vi.waitFor(() =>
-                        expect(dialog?.querySelector('[role="alert"]')?.textContent).toContain('Deletion unavailable')
-                    );
-                    expect(document.querySelector('[role="alertdialog"]')).toBe(dialog);
-                    expect(deletions).toEqual([`/api/v1/${name}/${item.id}`]);
-
-                    present = true;
-                    await act(async () => actor.click(refresh));
-                    await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain(item.name));
-                    await act(async () => actor.click(confirm));
-
-                    await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).not.toContain(item.name));
-                    await vi.waitFor(() => expect(document.querySelector('[role="alertdialog"]')).toBeNull());
-                    expect(deletions).toEqual([`/api/v1/${name}/${item.id}`, `/api/v1/${name}/${item.id}`]);
-                },
-                { path: `/admin/${name}` }
-            );
-        } finally {
-            transport.mockRestore();
+    async function openMetadata(output: HTMLElement, { actor }: Listing) {
+        await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain(item.name));
+        if (name === 'organizations') {
+            expect(output.querySelector(`a[href="/orgs/${item.id}"]`)?.textContent).toBe(item.name);
         }
+        const metadata = output.querySelector<HTMLButtonElement>('button[aria-label="Metadata"]');
+        const refresh = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Refresh rows');
+
+        if (!metadata || !refresh) throw new Error('Expected metadata and refresh actions');
+        await act(async () => actor.click(metadata));
+        return refresh;
+    }
+
+    function expectMetadata() {
+        expect(document.querySelector('[role="dialog"]')?.textContent).toContain(item.id);
+        expect(document.querySelector('[role="dialog"] [data-slot="badge"]')?.textContent).toBe(item.status);
+        if (name === 'solutions') {
+            expect(document.querySelector('[role="dialog"] time')?.getAttribute('datetime')).toBe(
+                '2026-10-16T12:00:00.000Z'
+            );
+        }
+    }
+
+    async function restoreRow(output: HTMLElement, session: Listing, refresh: HTMLButtonElement) {
+        const { actor } = session;
+        session.setPresent(false);
+        await act(async () => actor.click(refresh));
+        await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).not.toContain(item.name));
+        await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+
+        session.setPresent(true);
+        await act(async () => actor.click(refresh));
+        await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain(item.name));
+        expect(document.querySelector('[role="dialog"]')).toBeNull();
+        expect(document.querySelector('[role="alertdialog"]')).toBeNull();
+    }
+
+    async function startDeletion(output: HTMLElement, { actor }: Listing) {
+        const restoredMetadata = output.querySelector<HTMLButtonElement>('button[aria-label="Metadata"]');
+
+        if (!restoredMetadata) throw new Error('Expected restored metadata action');
+        await act(async () => actor.click(restoredMetadata));
+        const begin = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
+            (button) => button.textContent === 'Delete'
+        );
+
+        if (!begin) throw new Error('Expected metadata deletion action');
+        await act(async () => actor.click(begin));
+    }
+
+    async function removeRow(output: HTMLElement, session: Listing, refresh: HTMLButtonElement) {
+        const { actor } = session;
+        session.setPresent(false);
+        await act(async () => actor.click(refresh));
+        await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).not.toContain(item.name));
+        const dialog = document.querySelector('[role="alertdialog"]');
+        const confirm = [...(dialog?.querySelectorAll<HTMLButtonElement>('button') ?? [])].find(
+            (button) => button.textContent === 'Delete'
+        );
+
+        if (!confirm) throw new Error('Expected deletion confirmation');
+        expect(dialog?.textContent).toContain(item.name);
+        return { dialog, confirm };
+    }
+
+    async function denyDeletion(
+        { actor, deletions }: Listing,
+        { dialog, confirm }: Awaited<ReturnType<typeof removeRow>>
+    ) {
+        await act(async () => actor.click(confirm));
+        await vi.waitFor(() =>
+            expect(dialog?.querySelector('[role="alert"]')?.textContent).toContain('Deletion unavailable')
+        );
+        expect(document.querySelector('[role="alertdialog"]')).toBe(dialog);
+        expect(deletions).toEqual([`/api/v1/${name}/${item.id}`]);
+    }
+
+    async function retryDeletion(
+        output: HTMLElement,
+        session: Listing,
+        controls: { confirm: HTMLButtonElement; refresh: HTMLButtonElement }
+    ) {
+        const { actor, deletions } = session;
+        session.setPresent(true);
+        await act(async () => actor.click(controls.refresh));
+        await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain(item.name));
+        await act(async () => actor.click(controls.confirm));
+
+        await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).not.toContain(item.name));
+        await vi.waitFor(() => expect(document.querySelector('[role="alertdialog"]')).toBeNull());
+        expect(deletions).toEqual([`/api/v1/${name}/${item.id}`, `/api/v1/${name}/${item.id}`]);
+    }
+
+    it(`forgets missing ${name} metadata but retries deletion using the captured identity`, async () => {
+        using session = listing();
+        await withMounted(
+            <ApiProvider platformSession>
+                <TestAccountProvider account={{ ...user, administrator: true }}>
+                    <Refresh />
+                    <ApiBoundary>
+                        <Page />
+                    </ApiBoundary>
+                </TestAccountProvider>
+            </ApiProvider>,
+            async (output) => {
+                const refresh = await openMetadata(output, session);
+                expectMetadata();
+                await restoreRow(output, session, refresh);
+                await startDeletion(output, session);
+                const deletion = await removeRow(output, session, refresh);
+                await denyDeletion(session, deletion);
+                await retryDeletion(output, session, { refresh, confirm: deletion.confirm });
+            },
+            { path: `/admin/${name}` }
+        );
     });
 }

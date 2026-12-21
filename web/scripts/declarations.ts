@@ -5,7 +5,7 @@ import { generateDtsBundle } from 'dts-bundle-generator';
 import iconImports from 'lucide-react/dynamicIconImports.mjs';
 
 export async function declarations() {
-    const entry = path.join(import.meta.dirname, 'frontend.ts');
+    const entry = path.join(import.meta.dirname, '../src/views/index.ts');
     const configPath = path.join(import.meta.dirname, '../tsconfig.json');
     const config = ts.readConfigFile(configPath, (file) => ts.sys.readFile(file));
     const { options } = ts.parseJsonConfigFileContent(config.config, ts.sys, path.dirname(configPath));

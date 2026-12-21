@@ -7,8 +7,19 @@ import PlatformRoot from '@/platform/root';
 import { Route, Routes } from 'react-router';
 import Page from '@/platform/routes/public-solution';
 
-it('recovers a failed public metadata read through the root boundary without requiring an account', async () => {
-    // Arrange
+function publicMetadata(solutionId: string) {
+    return Response.json({
+        id: solutionId,
+        name: 'Public orders',
+        description: null,
+        status: 'running',
+        public: true,
+        deployed_version: null,
+        organization: { id: '00000000-0000-4000-8000-000000000004', name: 'Acme' }
+    });
+}
+
+function publicRequests() {
     const solutionId = '00000000-0000-4000-8000-000000000003';
     let available = false;
     const requests: string[] = [];
@@ -21,15 +32,7 @@ it('recovers a failed public metadata read through the root boundary without req
         if (path === `/api/v1/public/solutions/${solutionId}`) {
             if (!available) return Response.json({ detail: 'Unavailable' }, { status: 503 });
 
-            return Response.json({
-                id: solutionId,
-                name: 'Public orders',
-                description: null,
-                status: 'running',
-                public: true,
-                deployed_version: null,
-                organization: { id: '00000000-0000-4000-8000-000000000004', name: 'Acme' }
-            });
+            return publicMetadata(solutionId);
         }
         if (path === `/api/v1/public/solutions/${solutionId}/proxy/views.json`) {
             return Response.json({ views: [], tabs: [], runtime: { version: 'a'.repeat(64), modules: {} } });
@@ -37,6 +40,19 @@ it('recovers a failed public metadata read through the root boundary without req
 
         throw new Error(`Unexpected request: ${path}`);
     });
+    return {
+        solutionId,
+        requests,
+        transport,
+        publish: () => {
+            available = true;
+        }
+    };
+}
+
+it('recovers a failed public metadata read through the root boundary without requiring an account', async () => {
+    // Arrange
+    const { solutionId, requests, transport, publish } = publicRequests();
 
     try {
         await withMounted(
@@ -51,7 +67,7 @@ it('recovers a failed public metadata read through the root boundary without req
                 if (!retry) throw new Error('Expected a retry action');
 
                 // Act
-                available = true;
+                publish();
                 await act(async () => retry.click());
 
                 // Assert

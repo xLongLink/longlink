@@ -26,19 +26,39 @@ interface ListingProps<Row extends { id: string }> {
     children?: ReactNode;
 }
 
-export function Listing<Row extends { id: string }>({
+export type ListingColumns<Row extends { id: string }> = ListingProps<Row>['columns'];
+
+function ListingSearch({
     title,
-    placeholder,
     filters,
-    data,
-    columns,
-    onMetadata,
-    action,
-    children
-}: ListingProps<Row>) {
-    const { search, setSearch, pagination, setPagination } = filters;
+    placeholder
+}: Pick<ListingProps<{ id: string }>, 'title' | 'filters' | 'placeholder'>) {
+    const { search, setSearch } = filters;
     const input = useRef<HTMLInputElement>(null);
     const searchLabel = `Search ${title.toLowerCase()}`;
+    return (
+        <Stack direction="horizontal" gap={1} align="center">
+            <Input ref={input} aria-label={searchLabel} placeholder={placeholder} value={search} onChange={setSearch} />
+            {search !== '' && (
+                <Button
+                    size="icon"
+                    variant="ghost"
+                    aria-label={`Clear ${searchLabel}`}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => {
+                        setSearch('');
+                        input.current?.focus({ preventScroll: true });
+                    }}
+                >
+                    <Icon icon="x" size="sm" />
+                </Button>
+            )}
+        </Stack>
+    );
+}
+
+function useListingTable<Row extends { id: string }>({ columns, onMetadata, data, filters }: ListingProps<Row>) {
+    const { pagination, setPagination } = filters;
     const tableColumns = [...columns];
     if (onMetadata) {
         tableColumns.push({
@@ -59,7 +79,7 @@ export function Listing<Row extends { id: string }>({
         });
     }
 
-    const table = useTable({
+    return useTable({
         features: dataGridFeatures,
         data: data.items,
         columns: tableColumns,
@@ -70,7 +90,11 @@ export function Listing<Row extends { id: string }>({
         onPaginationChange: setPagination,
         enableSorting: false
     });
+}
 
+export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
+    const { title, filters, placeholder, action, children } = props;
+    const table = useListingTable(props);
     return (
         <Stack gap={2}>
             <title>{`${title} | LongLink`}</title>
@@ -88,32 +112,8 @@ export function Listing<Row extends { id: string }>({
                     dense
                     spacing="sm"
                     padding="none"
-                    action={
-                        <Stack direction="horizontal" gap={1} align="center">
-                            <Input
-                                ref={input}
-                                aria-label={searchLabel}
-                                placeholder={placeholder}
-                                value={search}
-                                onChange={setSearch}
-                            />
-                            {search !== '' && (
-                                <Button
-                                    size="icon"
-                                    variant="ghost"
-                                    aria-label={`Clear ${searchLabel}`}
-                                    onMouseDown={(event) => event.preventDefault()}
-                                    onClick={() => {
-                                        setSearch('');
-                                        input.current?.focus({ preventScroll: true });
-                                    }}
-                                >
-                                    <Icon icon="x" size="sm" />
-                                </Button>
-                            )}
-                        </Stack>
-                    }
-                    footer={<DataGridPagination sizes={[pagination.pageSize]} />}
+                    action={<ListingSearch title={title} filters={filters} placeholder={placeholder} />}
+                    footer={<DataGridPagination sizes={[filters.pagination.pageSize]} />}
                 >
                     <DataGridScrollArea orientation="horizontal">
                         <DataGridTable />

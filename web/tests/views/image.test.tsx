@@ -45,8 +45,7 @@ it('keeps whitespace in scoped image paths rather than treating them as caller U
     );
 });
 
-it('releases owned SVG previews on source changes and ignores late responses', async () => {
-    // Arrange
+function pendingPhoto() {
     // Hold host responses independently so stale requests cannot overwrite the current photo.
     const pending = new Map<string, (blob: Blob) => void>();
 
@@ -74,40 +73,59 @@ it('releases owned SVG previews on source changes and ignores late responses', a
             </RequestContext>
         );
     }
+    return {
+        Photo,
+        pending,
+        create,
+        revoke,
+        [Symbol.dispose]() {
+            create.mockRestore();
+            revoke.mockRestore();
+        }
+    };
+}
 
-    try {
-        await withMounted(<Photo />, async (output) => {
-            // Act
-            expect(output.querySelector('img')).toBeNull();
-            await act(async () => pending.get('/first')?.(new Blob(['first'], { type: 'image/svg+xml' })));
-            await vi.waitFor(async () => {
-                await act(async () => noop());
-                expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:first');
-            });
+type Pending = ReturnType<typeof pendingPhoto>;
 
-            await act(async () => output.querySelectorAll('button')[0]?.click());
-            expect(output.querySelector('img')).toBeNull();
-            expect(revoke).toHaveBeenCalledWith('blob:first');
+async function loadFirst(output: HTMLElement, { pending, revoke }: Pending) {
+    // Act
+    expect(output.querySelector('img')).toBeNull();
+    await act(async () => pending.get('/first')?.(new Blob(['first'], { type: 'image/svg+xml' })));
+    await vi.waitFor(async () => {
+        await act(async () => noop());
+        expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:first');
+    });
 
-            await act(async () => output.querySelectorAll('button')[1]?.click());
-            await act(async () => pending.get('/last')?.(new Blob(['last'], { type: 'image/svg+xml' })));
-            await vi.waitFor(async () => {
-                await act(async () => noop());
-                expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:last');
-            });
-            await act(async () => pending.get('/pending')?.(new Blob(['stale'], { type: 'image/svg+xml' })));
+    await act(async () => output.querySelectorAll('button')[0]?.click());
+    expect(output.querySelector('img')).toBeNull();
+    expect(revoke).toHaveBeenCalledWith('blob:first');
+}
 
-            // Assert
-            expect(create).toHaveBeenCalledTimes(2);
-            expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:last');
-            expect(output.querySelector('svg, iframe, object, embed')).toBeNull();
-        });
+async function loadLast(output: HTMLElement, { pending, create }: Pending) {
+    await act(async () => output.querySelectorAll('button')[1]?.click());
+    await act(async () => pending.get('/last')?.(new Blob(['last'], { type: 'image/svg+xml' })));
+    await vi.waitFor(async () => {
+        await act(async () => noop());
+        expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:last');
+    });
+    await act(async () => pending.get('/pending')?.(new Blob(['stale'], { type: 'image/svg+xml' })));
 
-        expect(revoke.mock.calls).toEqual([['blob:first'], ['blob:last']]);
-    } finally {
-        create.mockRestore();
-        revoke.mockRestore();
-    }
+    // Assert
+    expect(create).toHaveBeenCalledTimes(2);
+    expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:last');
+    expect(output.querySelector('svg, iframe, object, embed')).toBeNull();
+}
+
+it('releases owned SVG previews on source changes and ignores late responses', async () => {
+    // Arrange
+    using photo = pendingPhoto();
+    const { Photo, revoke } = photo;
+    await withMounted(<Photo />, async (output) => {
+        await loadFirst(output, photo);
+        await loadLast(output, photo);
+    });
+
+    expect(revoke.mock.calls).toEqual([['blob:first'], ['blob:last']]);
 });
 
 it.each(['rejected', 'non-image', 'missing', 'empty'] as const)(
@@ -185,8 +203,7 @@ it('recovers from an inline decode failure on source change without revoking cal
     }
 });
 
-it('recovers a scoped SVG preview after a decode failure and releases owned URLs', async () => {
-    // Arrange
+function scopedPhoto() {
     const request = vi.fn(async () => new Blob(['image'], { type: 'image/svg+xml' }));
 
     const create = vi
@@ -209,42 +226,63 @@ it('recovers a scoped SVG preview after a decode failure and releases owned URLs
             </RequestContext>
         );
     }
+    return {
+        Photo,
+        request,
+        revoke,
+        imageRef,
+        onError,
+        [Symbol.dispose]() {
+            create.mockRestore();
+            revoke.mockRestore();
+        }
+    };
+}
 
-    try {
-        await withMounted(<Photo />, async (output) => {
-            await vi.waitFor(async () => {
-                await act(async () => noop());
-                expect(output.querySelector('img')).not.toBeNull();
-            });
-            const image = output.querySelector('img');
+type Scoped = ReturnType<typeof scopedPhoto>;
 
-            if (!image) throw new Error('Missing scoped image');
-            expect(imageRef.current).toBe(image);
+async function failDecode(output: HTMLElement, { imageRef, onError }: Scoped) {
+    await vi.waitFor(async () => {
+        await act(async () => noop());
+        expect(output.querySelector('img')).not.toBeNull();
+    });
+    const image = output.querySelector('img');
 
-            // Act
-            await act(async () => image.dispatchEvent(new Event('error')));
-            // Assert
-            expect(onError.mock.calls[0]?.[0].target).toBe(image);
-            expect(output.querySelector('img')).toBeNull();
-            expect(imageRef.current).toBeNull();
-            expect(output.querySelector('[role="status"]')?.getAttribute('aria-label')).toBe(
-                'Shipment photo: Photo unavailable'
-            );
-            // Act
-            await act(async () => output.querySelector('button')?.click());
-            await vi.waitFor(async () => {
-                await act(async () => noop());
-                expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:replacement');
-            });
-            // Assert
-            expect(imageRef.current).toBe(output.querySelector('img'));
-            expect(request).toHaveBeenLastCalledWith('/replacement', { binary: true });
-            expect(revoke).toHaveBeenCalledExactlyOnceWith('blob:broken-scoped');
-            expect(output.querySelector('svg, iframe, object, embed')).toBeNull();
-        });
-        expect(revoke.mock.calls).toEqual([['blob:broken-scoped'], ['blob:replacement']]);
-    } finally {
-        create.mockRestore();
-        revoke.mockRestore();
-    }
+    if (!image) throw new Error('Missing scoped image');
+    expect(imageRef.current).toBe(image);
+
+    // Act
+    await act(async () => image.dispatchEvent(new Event('error')));
+    // Assert
+    expect(onError.mock.calls[0]?.[0].target).toBe(image);
+    expect(output.querySelector('img')).toBeNull();
+    expect(imageRef.current).toBeNull();
+    expect(output.querySelector('[role="status"]')?.getAttribute('aria-label')).toBe(
+        'Shipment photo: Photo unavailable'
+    );
+}
+
+async function recoverDecode(output: HTMLElement, { imageRef, request, revoke }: Scoped) {
+    // Act
+    await act(async () => output.querySelector('button')?.click());
+    await vi.waitFor(async () => {
+        await act(async () => noop());
+        expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:replacement');
+    });
+    // Assert
+    expect(imageRef.current).toBe(output.querySelector('img'));
+    expect(request).toHaveBeenLastCalledWith('/replacement', { binary: true });
+    expect(revoke).toHaveBeenCalledExactlyOnceWith('blob:broken-scoped');
+    expect(output.querySelector('svg, iframe, object, embed')).toBeNull();
+}
+
+it('recovers a scoped SVG preview after a decode failure and releases owned URLs', async () => {
+    // Arrange
+    using photo = scopedPhoto();
+    const { Photo, revoke } = photo;
+    await withMounted(<Photo />, async (output) => {
+        await failDecode(output, photo);
+        await recoverDecode(output, photo);
+    });
+    expect(revoke.mock.calls).toEqual([['blob:broken-scoped'], ['blob:replacement']]);
 });

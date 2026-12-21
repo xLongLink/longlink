@@ -92,12 +92,6 @@ files = ["**/*.d.ts"]
 "import/unambiguous" = "off"
 
 [[lint.overrides]]
-files = ["src/views/compiler.ts"]
-
-[lint.overrides.rules]
-"import/no-commonjs" = "off"
-
-[[lint.overrides]]
 files = ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts", "tests/**/*.tsx"]
 
 [lint.overrides.rules]
