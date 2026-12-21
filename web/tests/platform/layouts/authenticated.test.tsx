@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { user } from '../render';
+import { noop } from 'es-toolkit';
 import { act, useEffect } from 'react';
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../render';
@@ -114,7 +115,7 @@ it.each([401, 503])(
 
                     // Distinguish session loss from a recoverable API failure.
                     await vi.waitFor(async () => {
-                        await act(async () => {});
+                        await act(async () => noop());
                         expect(output.textContent).toContain(
                             status === 401 ? 'Sign in again' : 'Unable to load your account.'
                         );
@@ -143,7 +144,7 @@ it.each([401, 503])(
                             retry.click();
                         });
                         await vi.waitFor(async () => {
-                            await act(async () => {});
+                            await act(async () => noop());
                             expect(requests).toBe(previousRequests + 1);
                             expect(retry.getAttribute('aria-busy')).toBe('true');
                         });

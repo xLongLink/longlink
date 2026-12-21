@@ -1,3 +1,4 @@
+import { noop } from 'es-toolkit';
 import { it, expect, vi } from 'vitest';
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
@@ -190,7 +191,7 @@ it('discards edited drafts when the deployed permissions revision changes', asyn
 
                 // Assert
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(dialog?.querySelector('[aria-label="Role for Alex"]')?.textContent).toBe('read');
                 });
                 expect(document.querySelector('[role="dialog"]')).toBe(dialog);

@@ -1,4 +1,5 @@
 import { act } from 'react';
+import { noop } from 'es-toolkit';
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost","settings":{"navigation":{"disableChildPageNavigation":true}}}
 import { user } from '../../render';
@@ -332,7 +333,7 @@ it('retains the complete MCP approval query when the persistent identity is alre
             </ApiErrorContext>,
             async (output) => {
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(output.querySelector('output')?.textContent).toBe(destination);
                 });
                 expect(output.querySelector('form')).toBeNull();

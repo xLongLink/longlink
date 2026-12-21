@@ -1,4 +1,5 @@
 import * as vm from 'node:vm';
+import { noop } from 'es-toolkit';
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { withMounted } from '../render';
@@ -42,7 +43,7 @@ it('hydrates cached appearance, follows cross-tab mode changes, and restores hos
     const root = hydrateRoot(output, content, { onRecoverableError: recover });
 
     try {
-        await act(async () => {});
+        await act(async () => noop());
         expect(html.dataset.theme).toBe('dark');
         expect(recover).not.toHaveBeenCalled();
 

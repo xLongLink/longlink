@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { Logo } from '@/views';
+import { noop } from 'es-toolkit';
 import { withMounted } from '../render';
 import { it, expect, vi } from 'vitest';
 import { act, useEffect, useState } from 'react';
@@ -31,7 +32,7 @@ it.each(['load', 'error'])('decodes a new Blob at the same URL after the previou
     try {
         await withMounted(<Supplier />, async (output) => {
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:first');
             });
             const image = output.querySelector('img');
@@ -57,7 +58,7 @@ it.each(['load', 'error'])('decodes a new Blob at the same URL after the previou
                 client?.setQueryData(['api', '/logo', 'binary'], new Blob(['replacement'], { type: 'image/svg+xml' }));
             });
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:replacement');
             });
 
@@ -217,7 +218,7 @@ it('keeps the fixed frame through loading, decode failure, recovery, and removal
             // Act
             await act(async () => resolve(new Blob(['logo'], { type: 'image/svg+xml' })));
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(frame?.querySelector('img')?.getAttribute('src')).toBe('blob:logo');
             });
             const image = frame?.querySelector('img');
@@ -309,7 +310,7 @@ it('uses a decorative unavailable fallback without exposing scoped file contents
         </RequestContext>,
         async (output) => {
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('svg:not([data-slot="spinner"])')).not.toBeNull();
             });
 
@@ -355,7 +356,7 @@ it('trims sources, ignores stale scoped responses, and only releases owned URLs'
             // Act
             await act(async () => pending.get('/logo')?.(new Blob(['logo'], { type: 'image/svg+xml' })));
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:owned-logo');
             });
             await act(async () => output.querySelectorAll('button')[0]?.click());

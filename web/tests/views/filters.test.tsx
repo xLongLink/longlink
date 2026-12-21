@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { Filters } from '@/views';
+import { noop } from 'es-toolkit';
 import { act, useState } from 'react';
 import { withMounted } from '../render';
 import { expect, it, vi } from 'vitest';
@@ -11,7 +12,7 @@ import { parseFilterQuery, serializeFilterQuery } from '@/views/filter-url';
 it('persists filter edits as a full query and clears only its own URL key', async () => {
     // Arrange
     const selected = vi.fn();
-    const subscribe = () => () => {};
+    const subscribe = () => noop;
     function Example() {
         const [search, setSearch] = useState('section=activity');
         return (
@@ -87,7 +88,7 @@ it('rejects unsafe or oversized URL queries without changing valid nested semant
     expect(parseFilterQuery('{"type":"group","id":"root","combinator":"xor","rules":[]}')).toBeNull();
     expect(parseFilterQuery(JSON.stringify({ ...query, rules: [rule, rule] }))).toBeNull();
     expect(parseFilterQuery('['.repeat(20_000))).toBeNull();
-    for (const value of [new Date(), new Map(), NaN, Infinity, () => {}, 'x'.repeat(8192)]) {
+    for (const value of [new Date(), new Map(), NaN, Infinity, noop, 'x'.repeat(8192)]) {
         expect(serializeFilterQuery({ ...query, rules: [{ ...rule, value }] })).toBeNull();
     }
     let nested = query;
@@ -109,7 +110,7 @@ it('restores the new key when a mounted Filters changes IDs with the same URL va
         const [id, setId] = useState('inventory');
         return (
             <UrlStateContext
-                value={{ search: '', keys: ['inventory', 'shipping'], subscribe: () => () => {}, select: () => {} }}
+                value={{ search: '', keys: ['inventory', 'shipping'], subscribe: () => noop, select: noop }}
             >
                 <Filters
                     id={id}

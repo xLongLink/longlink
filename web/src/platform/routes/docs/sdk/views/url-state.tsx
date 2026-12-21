@@ -1,8 +1,9 @@
+import { noop } from 'es-toolkit';
 import type { ReactNode } from 'react';
 import { UrlStateContext } from '@/views/capabilities';
 import { useLocation, useNavigate } from 'react-router';
 
-const subscribe = () => () => {};
+const subscribe = () => noop;
 
 export default function ExampleUrlState({ keys, children }: { keys: readonly string[]; children: ReactNode }) {
     const location = useLocation();
