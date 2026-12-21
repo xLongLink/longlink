@@ -2,11 +2,6 @@
     "scripts/frontend.ts": { "oxc/no-barrel-file": { "count": 1 } },
     "src/lib/reported.ts": { "unicorn/custom-error-definition": { "count": 1 } },
     "src/platform/account.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 1 } },
-    "src/platform/components/city.tsx": {
-        "@typescript-eslint/max-params": { "count": 2 },
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 3 }
-    },
     "src/platform/layouts/documentation.tsx": { "id-length": { "count": 1 } },
     "src/platform/layouts/organization.tsx": {
         "max-lines-per-function": { "count": 2 },
