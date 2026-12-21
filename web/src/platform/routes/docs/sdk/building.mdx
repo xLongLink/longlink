@@ -7,10 +7,6 @@ Package your Solution as a container image. Run the Bun example on Linux x64 wit
 
 :::tabs
 
-```bash title="Python"
-longlink build --tag dev
-```
-
 ```bash title="Bun"
 image=ghcr.io/my-team/orders:v1.2.0
 bun run build --image "$image"
@@ -18,34 +14,15 @@ docker login ghcr.io
 bun run push --image "$image" --latest
 ```
 
+```bash title="Python"
+longlink build --tag dev
+```
+
 :::
 
 ## Metadata
 
 ::::tabs
-
-:::tab{label="Python"}
-
-`pyproject.toml`
-
-```toml
-[project]
-name = "orders"
-version = "1.2.0"
-description = "Order workflow service"
-
-[tool.longlink]
-banner = "https://example.com/banner.webp"
-environments = "src.envs:Env"
-```
-
-| Metadata           | Image label                          |
-| ------------------ | ------------------------------------ |
-| banner (HTTPS URL) | dev.longlink.banner                  |
-| description        | org.opencontainers.image.description |
-| environments       | dev.longlink.environments            |
-
-:::
 
 :::tab{label="Bun"}
 
@@ -87,6 +64,29 @@ The CLI checks required variables and submits the inspected image digest. If the
 ## GitHub Actions
 
 `bunx longlink init my-solution --ci github` adds tests for pull requests and pushes to `main`. A tag such as `v1.2.0` on the default branch builds and publishes `ghcr.io/owner/repository:v1.2.0` and `latest` using `GITHUB_TOKEN`. Deploy separately with the CLI or Platform.
+
+:::
+
+:::tab{label="Python"}
+
+`pyproject.toml`
+
+```toml
+[project]
+name = "orders"
+version = "1.2.0"
+description = "Order workflow service"
+
+[tool.longlink]
+banner = "https://example.com/banner.webp"
+environments = "src.envs:Env"
+```
+
+| Metadata           | Image label                          |
+| ------------------ | ------------------------------------ |
+| banner (HTTPS URL) | dev.longlink.banner                  |
+| description        | org.opencontainers.image.description |
+| environments       | dev.longlink.environments            |
 
 :::
 

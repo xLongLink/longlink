@@ -7,10 +7,11 @@ const technologies = [
         accent: 'M46 21h2M72 99h2'
     },
     {
-        name: 'FastAPI',
+        name: 'Bun',
         position: 'top-6 right-2 sm:top-10 sm:right-16',
-        outline: 'M60 8C130 8 129 112 60 112S-9 8 60 8ZM23 81L32 66M29 86L38 71M84 49L92 36M90 54L97 42',
-        accent: 'M64 23L38 68H57L55 98L82 51H62Z'
+        outline:
+            'M60 12C57 26 8 29 8 66C8 118 112 118 112 66C112 31 73 27 60 12ZM54 25Q38 34 35 45M60 26Q53 34 53 44M67 26Q78 34 80 44M39 63a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M73 63a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',
+        accent: 'M53 70H67Q60 87 53 70ZM31 73H39M81 73H89'
     },
     {
         name: 'React',
