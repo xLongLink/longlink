@@ -1,13 +1,16 @@
 ---
-description: Build LongLink Solutions as standard Python and FastAPI services with the Solution SDK.
-updated: '2026-07-10'
+description: Build LongLink Solutions with Python or Bun.
+updated: '2026-12-21'
 ---
 
-Business processes evolve over time. Requirements change, exceptions happen, and the people involved may change. As information becomes fragmented, more time is spent finding data, reconstructing decisions, coordinating people, and correcting mistakes.
-
-Build dedicated tools with established Python libraries: use [FastAPI](https://github.com/fastapi/fastapi) for routes, [SQLModel](https://sqlmodel.tiangolo.com/) for data, and [Pydantic](https://docs.pydantic.dev/latest/) for validation. Define your processes, rules, and workflows in Python. Focus on the core logic while LongLink handles the infrastructure.
+Build a Solution with FastAPI and SQLModel in Python or Elysia and Drizzle in Bun.
+Both SDKs use the same [Views](/docs/sdk/views).
 
 ## Create a Solution
+
+::::tabs
+
+:::tab{label="Python"}
 
 **GitHub**
 
@@ -21,7 +24,27 @@ uvx --from longlink longlink init --folder . --ci github
 uvx --from longlink longlink init --folder .
 ```
 
+:::
+
+:::tab{label="Bun"}
+
+Use the template in `sdk/bun/template`. Run the Bun commands in these guides from `sdk/bun`.
+
+```bash
+git clone https://github.com/xLongLink/longlink.git
+cd longlink/sdk/bun
+bun install --frozen-lockfile
+```
+
+:::
+
+::::
+
 ## Local Development
+
+::::tabs
+
+:::tab{label="Python"}
 
 ```bash
 uv sync --group dev
@@ -29,3 +52,17 @@ uv run longlink dev
 ```
 
 Open [http://127.0.0.1:1707](http://127.0.0.1:1707) to preview your Solution.
+
+:::
+
+:::tab{label="Bun"}
+
+```bash
+bun run dev
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) to preview your Solution.
+
+:::
+
+::::

@@ -1,15 +1,16 @@
 ---
 description: Define API routes in a LongLink project.
-updated: '2026-10-29'
+updated: '2026-12-21'
 ---
 
-Implement your application logic using standard [FastAPI routes](https://fastapi.tiangolo.com/tutorial/). LongLink provides the current user and common services such as the database and storage through `Context`, so you can use them directly without additional configuration.
-
-**Why?**
-
-FastAPI is widely used, documented, and well represented in AI training data, making it easier for AI models to understand, navigate, and modify the code. The logic is built as a headless API, allowing the same endpoints to be accessed by the interface, external applications, and AI agents.
+Define routes with [FastAPI](https://fastapi.tiangolo.com/tutorial/) in Python or Elysia in Bun.
+LongLink supplies the current user, database, and storage in the request context.
 
 ## Example
+
+::::tabs
+
+:::tab{label="Python"}
 
 `main.py`
 
@@ -28,9 +29,30 @@ async def current_user_name(ctx: Context) -> str:
     return ctx.user.name
 ```
 
+:::
+
+:::tab{label="Bun"}
+
+In `template/main.ts`, import `t` from `elysia`. Register routes after creating `app` inside `run`.
+
+```typescript
+app.get('/api/me', ({ user, status }) => (user ? user.name : status(401, 'Sign in')), {
+    response: { 200: t.String(), 401: t.String() }
+});
+```
+
+:::
+
+::::
+
 ## Permissions
 
-LongLink discovers permissions from registered HTTP methods and path templates at build time and stores the catalog in the container image alongside environment requirements. No operation ID or separate configuration file is needed. GET, HEAD, and OPTIONS default to the read and write roles; POST, PUT, PATCH, and DELETE default to write. These are conventions: declare explicit roles for sensitive reads, approvals, and other operations that need different access.
+LongLink builds a permission catalog from registered routes and stores it in the image.
+GET, HEAD, and OPTIONS default to the read and write roles. POST, PUT, PATCH, and DELETE default to write.
+
+::::tabs
+
+:::tab{label="Python"}
 
 Register all business routes when importing main:app, without requiring runtime configuration or starting services. Route methods, paths, summaries, and roles must be deterministic and must not depend on environment values or lifespan hooks. Builds compare catalogs from two isolated imports; the runtime rejects requests whose permission catalog differs from the image metadata.
 
@@ -46,7 +68,25 @@ async def approve_invoice(id: int) -> dict[str, int]:
 
 Import `APIRouter` from `longlink` to use the `roles` keyword on route decorators. It also works directly on `LongLink` applications. Explicit roles replace method defaults; pass role names as a list, or an empty list for no role defaults. Role names are lowercase identifiers, and Solution admin is not a Platform administrator or an automatic bypass. Endpoints excluded from OpenAPI are still protected. Custom mounts are not supported for business operations.
 
-Build and deploy the image, then open Permissions in the Solution actions under organization settings. Assign each member one of the SDK-defined roles, or select No access to set their role to null and disable Solution access. Individual endpoint permissions are read-only in the Platform and come exclusively from the role declarations in your Solution. Unassigned members have no Solution access, and Write includes DELETE. Endpoint permissions are enforced for every deployed Solution.
+:::
+
+:::tab{label="Bun"}
+
+Bun catalogs routes under `/api/` and assigns roles by HTTP method.
+This route allows the write role. Bun does not support a custom `admin` role on the route.
+
+```typescript
+app.post('/api/invoices/:id/approve', ({ params }) => ({ approved: params.id }), {
+    params: t.Object({ id: t.Numeric() }),
+    response: t.Object({ approved: t.Number() })
+});
+```
+
+:::
+
+::::
+
+Build and deploy the image, then open Permissions in the Solution actions under organization settings. Assign each member one of the SDK-defined roles, or select No access to set their role to null and disable Solution access. Individual endpoint permissions are read-only in the Platform. Unassigned members have no Solution access, and Write includes DELETE. Endpoint permissions are enforced for every deployed Solution.
 
 Deployments update role definitions without changing member role assignments. A changed method or path is a new permission. Failed deployments and recovery retain the appropriate revision defaults. MCP agents act as their authorizing user and use that user's current Solution permissions, including subsequent permission changes.
 
@@ -54,11 +94,19 @@ Permissions are enforced before endpoint dependencies and handlers, including ca
 
 ## Exceptions
 
-Invalid input returns `422`. Unhandled exceptions return a generic `500` response without exposing the original message. Raise `HTTPException` to return a status code and a public error message:
+Return a status code and a public error message when a project is missing.
 
-```python
+:::tabs
+
+```python title="Python"
 from fastapi import HTTPException
 
 
 raise HTTPException(status_code=404, detail="Project not found")
 ```
+
+```typescript title="Bun"
+return status(404, { detail: 'Project not found' });
+```
+
+:::
