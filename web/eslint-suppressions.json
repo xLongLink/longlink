@@ -1,13 +1,7 @@
 {
     "scripts/frontend.ts": { "oxc/no-barrel-file": { "count": 1 } },
     "src/lib/reported.ts": { "unicorn/custom-error-definition": { "count": 1 } },
-    "src/platform/account.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 1 } },
     "src/platform/layouts/documentation.tsx": { "id-length": { "count": 1 } },
-    "src/platform/layouts/organization.tsx": {
-        "max-lines-per-function": { "count": 2 },
-        "max-statements": { "count": 1 }
-    },
-    "src/platform/profile.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/admin/compute.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/admin/dialogs/compute-registration.tsx": {
         "max-lines-per-function": { "count": 1 },
@@ -17,13 +11,6 @@
     "src/platform/routes/admin/operations.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/admin/organizations.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/admin/solutions.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/platform/routes/auth/login.tsx": {
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 1 }
-    },
-    "src/platform/routes/auth/mcp.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 1 } },
-    "src/platform/routes/auth/reset-password.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/platform/routes/auth/verify-email.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/company.tsx": { "max-lines-per-function": { "count": 2 } },
     "src/platform/routes/docs/sdk/views/view-layout.tsx": {
         "max-lines-per-function": { "count": 1 },
@@ -68,9 +55,6 @@
     },
     "src/platform/routes/orgs/tags.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/orgs/usage.tsx": { "max-lines": { "count": 1 }, "max-lines-per-function": { "count": 3 } },
-    "src/platform/routes/user/connections.tsx": { "max-lines-per-function": { "count": 2 } },
-    "src/platform/routes/user/organization-management.tsx": { "max-lines-per-function": { "count": 2 } },
-    "src/platform/routes/user/settings.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/views/compiler.ts": { "no-new-func": { "count": 1 } },
     "src/views/hooks/use-api.ts": { "@typescript-eslint/no-unnecessary-type-parameters": { "count": 1 } },
     "src/views/lazy.tsx": { "unicorn/custom-error-definition": { "count": 1 } }

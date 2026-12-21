@@ -55,7 +55,7 @@ export default function ResetPassword() {
     );
 }
 
-function ResetPasswordForm() {
+function usePasswordReset() {
     const form = useForm<ResetPasswordValues>({
         defaultValues: { password: '' },
         resolver: zodResolver(resetPasswordSchema)
@@ -72,7 +72,11 @@ function ResetPasswordForm() {
         },
         (cause) => form.setError('root', { message: cause.message })
     );
+    return { form, save };
+}
 
+function ResetPasswordForm() {
+    const { form, save } = usePasswordReset();
     let description = 'Choose a new password for your LongLink account.';
     let body: ReactNode = (
         <PasswordConfirmation>Your password has been reset. You can now sign in.</PasswordConfirmation>
