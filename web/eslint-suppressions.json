@@ -111,19 +111,5 @@
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 4 },
         "max-statements": { "count": 6 }
-    },
-    "tests/platform/routes/user/create-organization.test.tsx": {
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 3 }
-    },
-    "tests/platform/routes/user/organization-management.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 5 },
-        "max-statements": { "count": 2 }
-    },
-    "tests/platform/routes/user/settings.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 5 },
-        "max-statements": { "count": 4 }
     }
 }
