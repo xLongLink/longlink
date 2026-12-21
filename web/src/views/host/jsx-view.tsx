@@ -156,7 +156,7 @@ export function JsxView({
         window.addEventListener('message', ready);
 
         const loadModule = createModuleLoader(requestBaseUrl, runtime, kernel.modules, controller.signal);
-        assets.port1.onmessage = async (event: MessageEvent<unknown>) => {
+        listen(assets.port1, controller.signal, async (event: MessageEvent<unknown>) => {
             if (controller.signal.aborted) return;
             const parsed = moduleMessageSchema.safeParse(event.data);
             if (!parsed.success || 'type' in parsed.data) {
@@ -171,7 +171,7 @@ export function JsxView({
             } catch {
                 if (!controller.signal.aborted) assets.port1.postMessage({ id, error: 'Solution module unavailable' });
             }
-        };
+        });
 
         async function execute(command: RequestCommand | DownloadCommand) {
             if (pending.has(command.id)) return;
@@ -226,7 +226,7 @@ export function JsxView({
             }
         }
 
-        channel.port1.onmessage = async (event: MessageEvent<unknown>) => {
+        listen(channel.port1, controller.signal, async (event: MessageEvent<unknown>) => {
             if (controller.signal.aborted) return;
             const parsed = commandSchema.safeParse(event.data);
             if (!parsed.success) return;
@@ -263,7 +263,7 @@ export function JsxView({
                     await execute(command);
                 }
             }
-        };
+        });
 
         /** Confines runtime assets to the sandbox; View source is transferred as data, never interpolated into HTML. */
         async function bootstrap(): Promise<void> {
@@ -326,4 +326,14 @@ export function JsxView({
             />
         </div>
     );
+}
+
+function listen(port: MessagePort, signal: AbortSignal, handle: (event: MessageEvent<unknown>) => Promise<void>) {
+    function receive(event: MessageEvent<unknown>) {
+        void handle(event);
+    }
+
+    port.addEventListener('message', receive);
+    signal.addEventListener('abort', () => port.removeEventListener('message', receive), { once: true });
+    port.start();
 }

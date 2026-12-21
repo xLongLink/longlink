@@ -350,14 +350,14 @@ describe('SolutionPage', () => {
             );
             const args: readonly unknown[] = transfer.mock.calls[0] ?? [];
             const ports = args.at(2);
-            const assets: unknown = Array.isArray(ports) ? ports[1] : null;
-            if (!(assets instanceof MessagePort)) throw new Error('Missing asset capability');
+            const port: unknown = Array.isArray(ports) ? ports[1] : null;
+            if (!(port instanceof MessagePort)) throw new Error('Missing asset capability');
             const closed = vi.fn<() => void>();
-            assets.on('close', closed);
+            port.on('close', closed);
 
             try {
                 // Act
-                assets.postMessage(message);
+                port.postMessage(message);
 
                 // Assert
                 await vi.waitFor(() => {
@@ -366,7 +366,7 @@ describe('SolutionPage', () => {
                     expect(closed).toHaveBeenCalled();
                 });
             } finally {
-                assets.close();
+                port.close();
             }
         }
     );
@@ -437,13 +437,12 @@ describe('SolutionPage', () => {
             await act(async () => release(Response.json({ value: 'late' })));
 
             // Drain the resumed transport and queued port messages without sleeping.
-            let drained = false;
-            barrier.port2.onmessage = () => {
-                drained = true;
-            };
+            const drained = Promise.withResolvers<MessageEvent>();
+            barrier.port2.addEventListener('message', drained.resolve, { once: true });
+            barrier.port2.start();
 
             barrier.port1.postMessage(null);
-            await vi.waitFor(() => expect(drained).toBe(true));
+            await drained.promise;
             expect(replies).toEqual([]);
         } finally {
             await act(async () => release(Response.json(null)));
@@ -1084,7 +1083,7 @@ describe('SolutionPage', () => {
                     .spyOn(parent, 'getBoundingClientRect')
                     .mockReturnValue(new DOMRect(280, -160, 1040, 1600));
                 const layout = vi.fn<(message: unknown) => void>();
-                port.onmessage = (event) => layout(event.data);
+                port.on('message', layout);
                 const frameDocument = frame.contentDocument;
                 const frameWindow = frame.contentWindow;
                 const source = frame.srcdoc;

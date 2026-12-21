@@ -277,10 +277,7 @@
         "unicorn/no-document-cookie": { "count": 1 }
     },
     "src/views/actions.tsx": { "@typescript-eslint/max-params": { "count": 1 } },
-    "src/views/bootstrap.ts": {
-        "@typescript-eslint/init-declarations": { "count": 1 },
-        "unicorn/prefer-add-event-listener": { "count": 1 }
-    },
+    "src/views/bootstrap.ts": { "@typescript-eslint/init-declarations": { "count": 1 } },
     "src/views/compiler.ts": { "no-new-func": { "count": 1 } },
     "src/views/filter-url.ts": { "complexity": { "count": 1 }, "no-plusplus": { "count": 1 } },
     "src/views/hooks/use-api.ts": { "@typescript-eslint/no-unnecessary-type-parameters": { "count": 1 } },
@@ -307,7 +304,6 @@
         "max-statements": { "count": 4 },
         "no-console": { "count": 1 },
         "require-unicode-regexp": { "count": 2 },
-        "unicorn/prefer-add-event-listener": { "count": 2 },
         "unicorn/prefer-code-point": { "count": 1 },
         "unicorn/prefer-string-raw": { "count": 2 },
         "unicorn/prefer-string-replace-all": { "count": 2 }
@@ -356,7 +352,6 @@
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 2 },
         "require-unicode-regexp": { "count": 1 },
-        "unicorn/prefer-add-event-listener": { "count": 2 },
         "unicorn/prefer-string-replace-all": { "count": 1 }
     },
     "src/views/url.ts": {
@@ -400,8 +395,7 @@
         "no-void": { "count": 2 },
         "prefer-named-capture-group": { "count": 5 },
         "require-unicode-regexp": { "count": 6 },
-        "unicorn/number-literal-case": { "count": 2 },
-        "unicorn/require-post-message-target-origin": { "count": 21 }
+        "unicorn/number-literal-case": { "count": 2 }
     },
     "tests/components/layouts/platform.test.tsx": { "max-statements": { "count": 3 } },
     "tests/components/navbar.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 4 } },
@@ -417,9 +411,7 @@
         "max-statements": { "count": 19 },
         "prefer-named-capture-group": { "count": 1 },
         "require-unicode-regexp": { "count": 1 },
-        "unicorn/no-document-cookie": { "count": 1 },
-        "unicorn/prefer-add-event-listener": { "count": 2 },
-        "unicorn/require-post-message-target-origin": { "count": 1 }
+        "unicorn/no-document-cookie": { "count": 1 }
     },
     "tests/components/ui/catalog-directory.test.tsx": {
         "func-names": { "count": 2 },
@@ -734,8 +726,7 @@
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 7 },
         "max-statements": { "count": 27 },
-        "no-plusplus": { "count": 5 },
-        "unicorn/prefer-add-event-listener": { "count": 17 }
+        "no-plusplus": { "count": 5 }
     },
     "tests/views/tabs.test.tsx": { "@typescript-eslint/no-empty-function": { "count": 1 } },
     "tests/views/transport.test.ts": {

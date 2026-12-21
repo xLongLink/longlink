@@ -11,6 +11,26 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 
 let runtimeSequence = 0;
 
+// Happy DOM events cannot be dispatched on Bun's native message ports.
+async function portEventConstructor() {
+    const channel = new MessageChannel();
+    const ready = Promise.withResolvers<MessageEvent>();
+    channel.port1.addEventListener('message', ready.resolve, { once: true });
+    channel.port1.start();
+    channel.port2.postMessage(null);
+    const { constructor: EventClass } = await ready.promise;
+    channel.port1.close();
+    channel.port2.close();
+    if (!isMessageEvent(EventClass)) throw new Error('Expected a native MessageEvent');
+    return EventClass;
+}
+
+function isMessageEvent(value: unknown): value is typeof MessageEvent {
+    return typeof value === 'function' && value.name === 'MessageEvent';
+}
+
+const PortMessageEvent = await portEventConstructor();
+
 function isRuntime(runtime: unknown): runtime is typeof import('@/views/runtime') {
     return (
         runtime !== null &&
@@ -106,14 +126,15 @@ it('starts the emitted runtime, renders a host response, and releases pending wo
     const requests: string[] = [];
     window.addEventListener('packaged-request-settled', settled);
     window.addEventListener('packaged-view-unmounted', unmounted);
-    channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    channel.port2.addEventListener('message', (event: MessageEvent<unknown>) => {
         const command = commandSchema.parse(event.data);
         if (command.type !== 'request') return;
         requests.push(command.path);
         if (command.path === '/api/orders') {
             channel.port2.postMessage({ id: command.id, ok: true, data: { name: 'Packaged order' } });
         }
-    };
+    });
+    channel.port2.start();
 
     try {
         await $`NODE_ENV=production bun run build:views ${directory}`
@@ -182,12 +203,12 @@ it('loads gallery images concurrently with Solution-owned icons', async () => {
     const requests: { id: number; path: string }[] = [];
 
     // Hold image responses until every request is in flight.
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
 
         if (command.type !== 'request') return;
         requests.push(command);
-    };
+    });
 
     try {
         // Assert
@@ -225,11 +246,11 @@ it('rejects an unfinished authored submission with View closed on pagehide befor
     const received = vi.fn();
     const settled = vi.fn<(event: Event) => void>();
     window.addEventListener('pending-request-settled', settled);
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
 
         if (command.type === 'request') received(command);
-    };
+    });
 
     try {
         // Act
@@ -274,10 +295,10 @@ it('rejects an upload that finishes reading after pagehide without sending it to
         return <p>Uploading</p>;
     }`);
     const commands: unknown[] = [];
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
         if (command.type === 'request') commands.push(command);
-    };
+    });
 
     try {
         await vi.waitFor(() => expect(read).toHaveBeenCalled());
@@ -324,7 +345,7 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
             <Button variant="link" onClick={async () => { await form.submit(); }}>Update</Button>
         </>;
     }`);
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
         if (command.type !== 'request') return;
         if (command.method === 'POST') {
@@ -342,7 +363,7 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
             reads++;
             runtime.send({ id: command.id, ok: true, data: { version } });
         }
-    };
+    });
 
     try {
         await vi.waitFor(() => expect(runtime.mount.querySelectorAll('img[src^="blob:"]')).toHaveLength(3));
@@ -394,12 +415,12 @@ it('rejects non-Blob binary replies before they reach file renderers', async () 
         return <><Image src="/api/photo" alt="Photo" /><FileViewer src="/api/report" title="Report" /></>;
     }`);
     const requests: string[] = [];
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
         if (command.type !== 'request') return;
         requests.push(command.path);
         runtime.send({ id: command.id, ok: true, data: { type: 'image/png', size: 5 } });
-    };
+    });
 
     try {
         // Act and assert
@@ -430,12 +451,12 @@ it('renders file bytes inside the View and releases them with authored effects o
 
     const close = vi.spyOn(runtime.channel.port1, 'close');
     let request: { id: number } | undefined;
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
         if (command.type === 'request' && command.path === '/api/report') {
             request = command;
         }
-    };
+    });
 
     try {
         await vi.waitFor(() => expect(request).toBeDefined());
@@ -487,8 +508,12 @@ async function initializeRuntime(source: string, hash = '') {
     return {
         mount,
         channel,
+        listen(handler: (event: MessageEvent<unknown>) => void) {
+            channel.port2.addEventListener('message', handler);
+            channel.port2.start();
+        },
         send(data: unknown) {
-            channel.port1.onmessage?.(new MessageEvent('message', { data }));
+            channel.port1.dispatchEvent(new PortMessageEvent('message', { data }));
         },
         close() {
             window.dispatchEvent(new Event('pagehide'));
@@ -510,10 +535,10 @@ it('ignores malformed runtime messages without consuming a pending request', asy
         return <p>{data.title}</p>;
     }`);
     let id: number | undefined;
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
         if (command.type === 'request') ({ id } = command);
-    };
+    });
 
     try {
         await vi.waitFor(() => expect(id).toBeDefined());
@@ -602,7 +627,7 @@ it('bounds request failures and retries the failed query instead of leaving its 
     const failure = `<script>untrusted diagnostic</script>${'x'.repeat(1500)}`;
     const requests: number[] = [];
 
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
 
         if (command.type !== 'request') return;
@@ -611,7 +636,7 @@ it('bounds request failures and retries the failed query instead of leaving its 
         if (requests.length > 1) {
             runtime.send({ id: command.id, ok: true, data: { message: 'Recovered records' } });
         }
-    };
+    });
 
     try {
         await vi.waitFor(() => expect(requests).toHaveLength(1));
@@ -655,10 +680,10 @@ it('loads tab data locally without hiding the View shell and reuses it on return
         </>;
     }`);
     const requests: number[] = [];
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
         if (command.type === 'request' && command.path === '/api/order-history') requests.push(command.id);
-    };
+    });
 
     try {
         await vi.waitFor(() => expect(runtime.mount.textContent).toContain('Order summary'));
@@ -723,9 +748,9 @@ it('restores independent tab groups and follows history without losing authored 
     }`
     );
     const commands: unknown[] = [];
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         if (commandSchema.parse(event.data).type === 'url-select') commands.push(event.data);
-    };
+    });
 
     try {
         await vi.waitFor(() => expect(runtime.mount.querySelectorAll('[role="tabpanel"]')).toHaveLength(2));
@@ -780,10 +805,10 @@ it('restores host menu fragments and selects optimistically without navigating t
         '#approvals'
     );
     const commands: unknown[] = [];
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
         if (command.type === 'menu') commands.push(command);
-    };
+    });
 
     try {
         await vi.waitFor(() => expect(runtime.mount.textContent).toContain('Approval settings'));
@@ -832,7 +857,9 @@ it('restores ID-keyed filters and tabs without losing drafts or controlled owner
             <output>{JSON.stringify({ query, reason })}</output></>;
     }`);
     const commands: ReturnType<typeof commandSchema.parse>[] = [];
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => commands.push(commandSchema.parse(event.data));
+    runtime.listen((event) => {
+        commands.push(commandSchema.parse(event.data));
+    });
     const nested = {
         id: 'root',
         type: 'group',
@@ -1003,7 +1030,9 @@ it('restores controlled tabs only when their ready URL key changes, including ID
                 ]} /></>;
     }`);
     const commands: unknown[] = [];
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => commands.push(commandSchema.parse(event.data));
+    runtime.listen((event) => {
+        commands.push(commandSchema.parse(event.data));
+    });
     const send = vi.spyOn(runtime.channel.port1, 'postMessage');
     const changes = (): unknown => JSON.parse(runtime.mount.querySelector('output')?.textContent ?? '[]');
 
@@ -1251,7 +1280,7 @@ it('keeps navigation and attachment downloads on distinct scoped capabilities in
     const navigation = vi.fn();
     const downloads = vi.fn();
 
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
 
         if (command.type === 'navigate') navigation(command.path);
@@ -1260,7 +1289,7 @@ it('keeps navigation and attachment downloads on distinct scoped capabilities in
             downloads(command.path, command.filename);
             runtime.send({ id: command.id, ok: true, data: null });
         }
-    };
+    });
 
     try {
         await vi.waitFor(() =>
@@ -1305,14 +1334,14 @@ it('provides authored confirmations without an element or wrapper and balances h
     }`);
     const modal = vi.fn();
     const request = vi.fn();
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
         if (command.type === 'modal') modal(command.open);
         if (command.type === 'request') {
             request(command.path, command.method);
             runtime.send({ id: command.id, ok: true, data: null });
         }
-    };
+    });
 
     try {
         const user = userEvent.setup();
@@ -1348,11 +1377,11 @@ it('keeps the host modal active until the last nested dialog closes', async () =
     }`);
 
     const modal = vi.fn();
-    runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
+    runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
 
         if (command.type === 'modal') modal(command.open);
-    };
+    });
 
     try {
         // Act

@@ -189,7 +189,7 @@ export function initialize(payload: unknown, port: MessagePort): void {
         port.postMessage({ type: 'navigate', path });
     }
 
-    port.onmessage = (reply: MessageEvent<unknown>) => {
+    const receive = (reply: MessageEvent<unknown>) => {
         const message = runtimeMessageSchema.safeParse(reply.data);
         if (!message.success) return;
         const { data } = message;
@@ -223,6 +223,8 @@ export function initialize(payload: unknown, port: MessagePort): void {
             }
         }
     };
+    port.addEventListener('message', receive);
+    port.start();
 
     const root = createRoot(mount);
 
@@ -230,7 +232,7 @@ export function initialize(payload: unknown, port: MessagePort): void {
     window.addEventListener(
         'pagehide',
         () => {
-            port.onmessage = null;
+            port.removeEventListener('message', receive);
             disconnect();
             pending.dispose(new Error('View closed'));
             root.unmount();

@@ -169,8 +169,8 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     const calls: readonly (readonly unknown[])[] = transfer.mock.calls;
                     const ports = calls[0]?.[2];
                     const transferred: unknown[] = Array.isArray(ports) ? ports : [];
-                    const [commands, assets] = transferred;
-                    if (!(assets instanceof workers.MessagePort)) {
+                    const [port, messagePort] = transferred;
+                    if (!(messagePort instanceof workers.MessagePort)) {
                         throw new Error('Expected isolated module transport');
                     }
 
@@ -191,8 +191,8 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                         [2, '../another-solution/entry.js', { id: 2, error: 'Solution module unavailable' }]
                     ] as const) {
                         const reply = Promise.withResolvers<unknown>();
-                        assets.once('message', reply.resolve);
-                        assets.postMessage({ id, path });
+                        messagePort.once('message', reply.resolve);
+                        messagePort.postMessage({ id, path });
                         await expect(reply.promise).resolves.toEqual(expected);
                     }
 
@@ -207,8 +207,8 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     for (const [index, path] of [...paths, 'entry.js'].entries()) {
                         const id = index + 3;
                         const reply = Promise.withResolvers<unknown>();
-                        assets.once('message', reply.resolve);
-                        assets.postMessage({ id, path });
+                        messagePort.once('message', reply.resolve);
+                        messagePort.postMessage({ id, path });
                         await expect(reply.promise).resolves.toEqual({ id, source: module });
                     }
 
@@ -218,7 +218,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     expect(fetched.filter((path) => path === '/proxy/views/stale.js')).toHaveLength(2);
 
                     load.mockRestore();
-                    if (!(commands instanceof workers.MessagePort)) throw new Error('Expected command transport');
+                    if (!(port instanceof workers.MessagePort)) throw new Error('Expected command transport');
                     const activation = Object.getOwnPropertyDescriptor(navigator, 'userActivation');
                     Object.defineProperty(navigator, 'userActivation', {
                         configurable: true,
@@ -240,7 +240,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                         // A following request acknowledges that the preceding navigation commands were processed.
                         const currentUrl = mounted.querySelector('output')?.textContent;
                         const activeReply = Promise.withResolvers<unknown>();
-                        commands.once('message', activeReply.resolve);
+                        port.once('message', activeReply.resolve);
                         await act(async () => {
                             for (const path of [
                                 'https://docs.example/help',
@@ -251,18 +251,18 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                                 '//[',
                                 '//docs.example/help'
                             ]) {
-                                commands.postMessage({ type: 'navigate', path });
+                                port.postMessage({ type: 'navigate', path });
                             }
-                            commands.postMessage({ type: 'request', id: 11, path: 'navigation-check', method: 'GET' });
+                            port.postMessage({ type: 'request', id: 11, path: 'navigation-check', method: 'GET' });
                             await expect(activeReply.promise).resolves.toEqual({ id: 11, ok: true, data: null });
                         });
                         expect(open).not.toHaveBeenCalled();
                         expect(mounted.querySelector('output')?.textContent).toBe(currentUrl);
 
                         const failureReply = Promise.withResolvers<unknown>();
-                        commands.once('message', failureReply.resolve);
+                        port.once('message', failureReply.resolve);
                         await act(async () => {
-                            commands.postMessage({ type: 'request', id: 12, path: 'unavailable', method: 'GET' });
+                            port.postMessage({ type: 'request', id: 12, path: 'unavailable', method: 'GET' });
                             await expect(failureReply.promise).resolves.toEqual({
                                 id: 12,
                                 ok: false,
@@ -338,12 +338,13 @@ it('navigates within the Solution', async () => {
                 });
                 const calls: readonly (readonly unknown[])[] = transfer.mock.calls;
                 const ports = calls[0]?.[2];
-                if (!Array.isArray(ports) || !(ports[0] instanceof workers.MessagePort)) {
+                const port: unknown = Array.isArray(ports) ? ports[0] : null;
+                if (!(port instanceof workers.MessagePort)) {
                     throw new Error('Expected command transport');
                 }
 
                 // Act
-                ports[0].postMessage({ type: 'navigate', path: '/invoices' });
+                port.postMessage({ type: 'navigate', path: '/invoices' });
 
                 // Assert
                 await vi.waitFor(async () => {
@@ -416,21 +417,22 @@ it('updates menu fragments and query keys independently and restores history ove
                 });
                 const calls: readonly (readonly unknown[])[] = transfer.mock.calls;
                 const ports = calls[0]?.[2];
-                if (!Array.isArray(ports) || !(ports[0] instanceof workers.MessagePort)) {
+                const port: unknown = Array.isArray(ports) ? ports[0] : null;
+                if (!(port instanceof workers.MessagePort)) {
                     throw new Error('Expected command transport');
                 }
                 expect(calls[0]?.[0]).toMatchObject({ hash: '#details' });
                 expect(calls[0]?.[0]).not.toHaveProperty('search');
                 const hashes: string[] = [];
                 const states: { keys: string[]; search: string }[] = [];
-                ports[0].on('message', (message: { type: string; search: string; keys: string[]; hash: string }) => {
+                port.on('message', (message: { type: string; search: string; keys: string[]; hash: string }) => {
                     if (message.type === 'menu') hashes.push(message.hash);
                     if (message.type === 'url-state') states.push(message);
                 });
 
                 // Act
-                ports[0].postMessage({ type: 'url-select', key: 'filter', value: 'private' });
-                ports[0].postMessage({ type: 'url-subscribe', keys: ['section', 'inventory'] });
+                port.postMessage({ type: 'url-select', key: 'filter', value: 'private' });
+                port.postMessage({ type: 'url-subscribe', keys: ['section', 'inventory'] });
 
                 // Assert
                 await vi.waitFor(() =>
@@ -440,29 +442,29 @@ it('updates menu fragments and query keys independently and restores history ove
                         search: 'section=overview'
                     })
                 );
-                ports[0].postMessage({ type: 'url-select', key: 'section', value: 'a'.repeat(8193) });
-                ports[0].postMessage({ type: 'url-select', key: 'section', value: 'bad', extra: true });
-                ports[0].postMessage({ type: 'url-subscribe', keys: ['filter&admin'] });
-                ports[0].postMessage({ type: 'url-subscribe', keys: ['section', 'inventory'] });
+                port.postMessage({ type: 'url-select', key: 'section', value: 'a'.repeat(8193) });
+                port.postMessage({ type: 'url-select', key: 'section', value: 'bad', extra: true });
+                port.postMessage({ type: 'url-subscribe', keys: ['filter&admin'] });
+                port.postMessage({ type: 'url-subscribe', keys: ['section', 'inventory'] });
                 await vi.waitFor(() => expect(states).toHaveLength(2));
                 expect(states.at(-1)).toEqual({
                     type: 'url-state',
                     keys: ['section', 'inventory'],
                     search: 'section=overview'
                 });
-                ports[0].postMessage({ type: 'url-select', key: 'section', value: 'activity' });
+                port.postMessage({ type: 'url-select', key: 'section', value: 'activity' });
                 await vi.waitFor(() =>
                     expect(mounted.querySelector('output')?.textContent).toBe(
                         '/solutions/orders/?filter=open&section=activity#details'
                     )
                 );
-                ports[0].postMessage({ type: 'url-select', key: 'inventory', value: '{"type":"group","rules":[]}' });
+                port.postMessage({ type: 'url-select', key: 'inventory', value: '{"type":"group","rules":[]}' });
                 await vi.waitFor(() =>
                     expect(new URLSearchParams(states.at(-1)?.search).get('inventory')).toBe(
                         '{"type":"group","rules":[]}'
                     )
                 );
-                ports[0].postMessage({ type: 'url-select', key: 'section', value: null });
+                port.postMessage({ type: 'url-select', key: 'section', value: null });
                 await vi.waitFor(() => expect(new URLSearchParams(states.at(-1)?.search).has('section')).toBe(false));
                 expect(new URLSearchParams(states.at(-1)?.search).has('filter')).toBe(false);
                 expect(mounted.querySelector('output')?.textContent).toContain('filter=open');
@@ -481,10 +483,10 @@ it('updates menu fragments and query keys independently and restores history ove
                 );
                 const previousUrl = mounted.querySelector('output')?.textContent;
                 if (previousUrl === undefined || previousUrl === '') throw new Error('Expected current URL');
-                ports[0].postMessage({ type: 'menu', slug: '' });
-                ports[0].postMessage({ type: 'menu', slug: '../admin?filter=private' });
-                ports[0].postMessage({ type: 'menu', slug: 'a'.repeat(257) });
-                ports[0].postMessage({ type: 'menu', slug: 'approvals' });
+                port.postMessage({ type: 'menu', slug: '' });
+                port.postMessage({ type: 'menu', slug: '../admin?filter=private' });
+                port.postMessage({ type: 'menu', slug: 'a'.repeat(257) });
+                port.postMessage({ type: 'menu', slug: 'approvals' });
                 await vi.waitFor(() => {
                     expect(mounted.querySelector('output')?.textContent).toBe(
                         previousUrl.replace('#details', '#approvals')
@@ -567,17 +569,17 @@ it('returns binary file replies without opening a host preview', async () => {
                     const calls: readonly (readonly unknown[])[] = transfer.mock.calls;
                     const ports = calls[0]?.[2];
 
-                    const commands: unknown = Array.isArray(ports) ? ports[0] : null;
-                    if (!(commands instanceof workers.MessagePort)) {
+                    const port: unknown = Array.isArray(ports) ? ports[0] : null;
+                    if (!(port instanceof workers.MessagePort)) {
                         throw new Error('Expected isolated preview transport');
                     }
 
                     // Act
                     const pdfReply = Promise.withResolvers<unknown>();
-                    commands.once('message', pdfReply.resolve);
+                    port.once('message', pdfReply.resolve);
 
                     await act(async () => {
-                        commands.postMessage({ id: 0, type: 'request', path: 'report', method: 'GET', binary: true });
+                        port.postMessage({ id: 0, type: 'request', path: 'report', method: 'GET', binary: true });
                         await pdfReply.promise;
                     });
                     // Assert
@@ -594,10 +596,10 @@ it('returns binary file replies without opening a host preview', async () => {
                     expect(document.querySelector('[role="dialog"]')).toBeNull();
 
                     const textReply = Promise.withResolvers<unknown>();
-                    commands.once('message', textReply.resolve);
+                    port.once('message', textReply.resolve);
 
                     await act(async () => {
-                        commands.postMessage({ id: 1, type: 'request', path: 'source', method: 'GET', binary: true });
+                        port.postMessage({ id: 1, type: 'request', path: 'source', method: 'GET', binary: true });
                         await textReply.promise;
                     });
                     const source: unknown = postMessage.mock.lastCall?.[0];
