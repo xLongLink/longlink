@@ -133,7 +133,8 @@ const componentPages: { name: string; category: keyof typeof viewPaths; label?: 
 ];
 
 export const componentDocumentation = componentPages.map((component) => ({
-    ...component,
+    name: component.name,
+    category: component.category,
     path: viewPaths[component.category],
     label: component.label ?? component.name,
     slug:

@@ -49,8 +49,10 @@ const resources = [
         ),
         accent: 'M40 -13l12 -4M40 18l12 -4M40 49l12 -4'
     }
-].map(({ rate, unit, ...card }) => ({
-    ...card,
+].map(({ rate, unit, title, drawing, accent }) => ({
+    title,
+    drawing,
+    accent,
     description: (
         <>
             <span className="mr-1 text-2xl font-semibold tracking-tight text-white">CHF {rate / 100}</span>{' '}

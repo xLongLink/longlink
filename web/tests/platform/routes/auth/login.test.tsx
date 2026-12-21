@@ -1,32 +1,208 @@
-import { act } from 'react';
-import { noop } from 'es-toolkit';
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost","settings":{"navigation":{"disableChildPageNavigation":true}}}
+import { act } from 'react';
 import { user } from '../../render';
 import { it, expect, vi } from 'vitest';
+import { LocationProbe } from './location';
+import { Route, Routes } from 'react-router';
+import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import Page from '@/platform/routes/auth/login';
 import BrandLayout from '@/platform/layouts/brand';
 import userEvent from '@testing-library/user-event';
 import { AccountProvider } from '@/platform/account';
 import AccountLayout from '@/platform/layouts/account';
-import Register from '@/platform/routes/auth/register';
 import McpAuthorization from '@/platform/routes/auth/mcp';
-import { Route, Routes, useLocation } from 'react-router';
-import { ApiBoundary, ApiProvider } from '@/components/api';
 import { withMounted, referencedElement } from '../../../render';
 import AuthenticatedLayout from '@/platform/layouts/authenticated';
 
-/** Exposes the actual router destination without replacing navigation. */
-function LocationProbe() {
-    const location = useLocation();
+function consent(request: Request, consentRequests: string[]) {
+    consentRequests.push(request.url);
 
-    return (
-        <output>
-            {location.pathname}
-            {location.search}
-        </output>
+    return Response.json({
+        expires_in: 2_592_000,
+        client_name: 'Review client',
+        solutions: [],
+        redirect_uri: 'https://client.example/callback'
+    });
+}
+
+function loginSession() {
+    const errors: unknown[] = [];
+    const attempts: unknown[] = [];
+    let identityReads = 0;
+    const consentRequests: string[] = [];
+
+    async function login(request: Request) {
+        attempts.push(await request.json());
+
+        return attempts.length === 1
+            ? Response.json({ detail: 'Invalid email or password.' }, { status: 400 })
+            : new Response(null, { status: 204 });
+    }
+
+    function identity() {
+        identityReads += 1;
+
+        return attempts.length > 1
+            ? Response.json(user)
+            : Response.json({ detail: 'Not authenticated' }, { status: 401 });
+    }
+
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        const path = new URL(request.url).pathname;
+
+        if (path === '/api/v1/me') return identity();
+        if (path === '/api/v1/auth/oauth') return Response.json({ google: false, github: false });
+
+        if (path === '/api/v1/mcp/consent' && request.method === 'GET') return consent(request, consentRequests);
+        if (path === '/api/v1/auth/password/login' && request.method === 'POST') return await login(request);
+
+        throw new Error(`Unexpected request: ${request.method} ${path}`);
+    });
+    return {
+        errors,
+        attempts,
+        consentRequests,
+        get identityReads() {
+            return identityReads;
+        },
+        [Symbol.dispose]() {
+            transport.mockRestore();
+        }
+    };
+}
+
+function signInForm(output: HTMLElement, session: ReturnType<typeof loginSession>) {
+    const events = userEvent.setup();
+    const email = output.querySelector<HTMLInputElement>('input[name="email"]');
+    const password = output.querySelector<HTMLInputElement>('input[name="password"]');
+    const submit = output.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    if (!email || !password || !submit) throw new Error('Expected the sign-in form');
+    return {
+        output,
+        events,
+        email,
+        password,
+        submit,
+        session,
+        attempts: session.attempts,
+        anonymousReads: session.identityReads
+    };
+}
+type Form = ReturnType<typeof signInForm>;
+
+async function focusEmail({ output, email, events, attempts }: Form) {
+    const emailLabel = [...output.querySelectorAll('label')].find((label) => label.htmlFor === email.id);
+
+    if (!emailLabel) throw new Error('Expected the email label');
+    expect(emailLabel.classList.contains('sr-only')).toBe(false);
+    await act(async () => events.click(emailLabel));
+    expect(document.activeElement).toBe(email);
+    expect(attempts).toEqual([]);
+}
+
+async function validatePassword({ output, password, events, submit, attempts }: Form) {
+    await act(async () => events.click(submit));
+    expect(password.getAttribute('aria-required')).toBe('true');
+    expect(password.getAttribute('aria-invalid')).toBe('true');
+    expect(referencedElement(password.getAttribute('aria-describedby'))?.textContent).toBe('Password is required');
+
+    await act(async () => {
+        const label = output.querySelector(`label[for="${password.id}"]`);
+        if (!label) throw new Error('Expected the password label');
+        await events.click(label);
+        expect(document.activeElement).toBe(password);
+        await events.paste('x'.repeat(1025));
+        await events.click(submit);
+    });
+    expect(referencedElement(password.getAttribute('aria-describedby'))?.textContent).toBe(
+        'Password cannot exceed 1024 characters'
     );
+    expect(attempts).toEqual([]);
+}
+
+async function enterDraft({ events, password }: Form) {
+    await act(async () => {
+        await events.clear(password);
+        await events.type(password, 'Wrong-password-123');
+    });
+
+    // Revealing and masking the draft must not submit or erase the credentials.
+    expect(password.getAttribute('aria-invalid')).not.toBe('true');
+    expect(password.hasAttribute('aria-describedby')).toBe(false);
+}
+async function revealDraft({ events, password, output, attempts }: Form) {
+    const reveal = output.querySelector<HTMLButtonElement>('button[aria-label="Show password"]');
+
+    if (!reveal) throw new Error('Expected password visibility control');
+
+    await act(async () => events.click(reveal));
+    expect(password.type).toBe('text');
+    expect(password.value).toBe('Wrong-password-123');
+    expect(reveal.getAttribute('aria-label')).toBe('Hide password');
+    expect(attempts).toEqual([]);
+    return reveal;
+}
+
+async function maskDraft(form: Form) {
+    const { events, password, attempts } = form;
+    await enterDraft(form);
+    const reveal = await revealDraft(form);
+    await act(async () => events.keyboard('{Enter}'));
+    expect(password.type).toBe('password');
+    expect(password.value).toBe('Wrong-password-123');
+    expect(reveal.getAttribute('aria-label')).toBe('Show password');
+    expect(attempts).toEqual([]);
+}
+
+async function rejectDraft({ events, password, submit, output, session: { errors } }: Form) {
+    await act(async () => {
+        await events.click(submit);
+    });
+
+    // Keep the editable form in place and report the backend message once.
+    await vi.waitFor(() => expect(errors).toHaveLength(1));
+    expect(errors).toEqual([expect.objectContaining({ status: 400, message: 'Invalid email or password.' })]);
+    expect(output.textContent).not.toContain('Unable to load this page.');
+    expect(output.querySelector('input[name="password"]')).toBe(password);
+    expect(output.querySelector<HTMLInputElement>('input[name="email"]')?.value).toBe('owner@example.com');
+    expect(password.value).toBe('Wrong-password-123');
+}
+
+function expectAnonymous({ session, anonymousReads, output }: Form) {
+    expect(session.identityReads).toBe(anonymousReads);
+    expect(session.consentRequests).toEqual([]);
+    expect(output.textContent).not.toContain('Organizations');
+    expect(output.textContent).not.toContain('MCP approval');
+}
+
+async function retryLogin(
+    { events, password, submit, output, session, anonymousReads, attempts }: Form,
+    destination: string,
+    content: string
+) {
+    // Retry with a corrected password and reach the signed-in destination.
+    await act(async () => {
+        await events.clear(password);
+        await events.type(password, ' Correct-password-123 ');
+        await events.click(submit);
+    });
+    await vi.waitFor(() => expect(output.textContent).toContain(content));
+    expect(output.querySelector('output')?.textContent).toBe(destination);
+    expect(session.consentRequests).toEqual(
+        destination.startsWith('/mcp/authorize?')
+            ? ['http://localhost/api/v1/mcp/consent?client_id=trusted&state=original']
+            : []
+    );
+    expect(session.identityReads).toBeGreaterThan(anonymousReads);
+    expect(attempts).toEqual([
+        { email: 'owner@example.com', password: 'Wrong-password-123' },
+        { email: 'owner@example.com', password: ' Correct-password-123 ' }
+    ]);
+    expect(session.errors).toHaveLength(1);
 }
 
 it.each([
@@ -40,475 +216,40 @@ it.each([
     'keeps rejected drafts and retries to the permitted destination: $destination',
     async ({ returnTo, destination, content }) => {
         // Arrange
-        const errors: unknown[] = [];
-        const attempts: unknown[] = [];
-        let signedIn = false;
-        let identityReads = 0;
-        const consentRequests: string[] = [];
-
-        const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-            const request = input instanceof Request ? input : new Request(input, options);
-            const path = new URL(request.url).pathname;
-
-            if (path === '/api/v1/me') {
-                identityReads += 1;
-
-                return signedIn ? Response.json(user) : Response.json({ detail: 'Not authenticated' }, { status: 401 });
-            }
-
-            if (path === '/api/v1/auth/oauth') return Response.json({ google: false, github: false });
-
-            if (path === '/api/v1/mcp/consent' && request.method === 'GET') {
-                consentRequests.push(request.url);
-
-                return Response.json({
-                    expires_in: 2_592_000,
-                    client_name: 'Review client',
-                    solutions: [],
-                    redirect_uri: 'https://client.example/callback'
-                });
-            }
-
-            if (path === '/api/v1/auth/password/login' && request.method === 'POST') {
-                attempts.push(await request.json());
-                signedIn = attempts.length > 1;
-
-                return attempts.length === 1
-                    ? Response.json({ detail: 'Invalid email or password.' }, { status: 400 })
-                    : new Response(null, { status: 204 });
-            }
-
-            throw new Error(`Unexpected request: ${request.method} ${path}`);
-        });
-
-        try {
-            await withMounted(
-                <ApiErrorContext
-                    value={(error) => {
-                        errors.push(error);
-                    }}
-                >
-                    <LocationProbe />
-                    <AccountProvider>
-                        <ApiBoundary>
-                            <Routes>
-                                <Route element={<AccountLayout />}>
-                                    <Route path="/login" element={<Page />} />
-                                </Route>
-                                <Route element={<BrandLayout />}>
-                                    <Route path="/mcp/authorize" element={<McpAuthorization />} />
-                                </Route>
-                                <Route element={<AuthenticatedLayout />}>
-                                    <Route path="/user/organizations" element={<p>Organizations</p>} />
-                                </Route>
-                            </Routes>
-                        </ApiBoundary>
-                    </AccountProvider>
-                </ApiErrorContext>,
-                async (output) => {
-                    // Submit valid form values with an incorrect password.
-                    const events = userEvent.setup();
-                    const email = output.querySelector<HTMLInputElement>('input[name="email"]');
-                    const password = output.querySelector<HTMLInputElement>('input[name="password"]');
-                    const submit = output.querySelector<HTMLButtonElement>('button[type="submit"]');
-
-                    if (!email || !password || !submit) throw new Error('Expected the sign-in form');
-                    const anonymousReads = identityReads;
-
-                    const emailLabel = [...output.querySelectorAll('label')].find(
-                        (label) => label.htmlFor === email.id
-                    );
-
-                    if (!emailLabel) throw new Error('Expected the email label');
-                    expect(emailLabel.classList.contains('sr-only')).toBe(false);
-                    await act(async () => events.click(emailLabel));
-                    expect(document.activeElement).toBe(email);
-                    expect(attempts).toEqual([]);
-
-                    await act(async () => events.click(submit));
-                    expect(password.getAttribute('aria-required')).toBe('true');
-                    expect(password.getAttribute('aria-invalid')).toBe('true');
-                    expect(referencedElement(password.getAttribute('aria-describedby'))?.textContent).toBe(
-                        'Password is required'
-                    );
-
-                    await act(async () => {
-                        const label = output.querySelector(`label[for="${password.id}"]`);
-                        if (!label) throw new Error('Expected the password label');
-                        await events.click(label);
-                        expect(document.activeElement).toBe(password);
-                        await events.paste('x'.repeat(1025));
-                        await events.click(submit);
-                    });
-                    expect(referencedElement(password.getAttribute('aria-describedby'))?.textContent).toBe(
-                        'Password cannot exceed 1024 characters'
-                    );
-                    expect(attempts).toEqual([]);
-
-                    await act(async () => {
-                        await events.clear(password);
-                        await events.type(password, 'Wrong-password-123');
-                    });
-
-                    // Revealing and masking the draft must not submit or erase the credentials.
-                    expect(password.getAttribute('aria-invalid')).not.toBe('true');
-                    expect(password.hasAttribute('aria-describedby')).toBe(false);
-                    const reveal = output.querySelector<HTMLButtonElement>('button[aria-label="Show password"]');
-
-                    if (!reveal) throw new Error('Expected password visibility control');
-
-                    await act(async () => events.click(reveal));
-                    expect(password.type).toBe('text');
-                    expect(password.value).toBe('Wrong-password-123');
-                    expect(reveal.getAttribute('aria-label')).toBe('Hide password');
-                    expect(attempts).toEqual([]);
-
-                    await act(async () => events.keyboard('{Enter}'));
-                    expect(password.type).toBe('password');
-                    expect(password.value).toBe('Wrong-password-123');
-                    expect(reveal.getAttribute('aria-label')).toBe('Show password');
-                    expect(attempts).toEqual([]);
-
-                    await act(async () => {
-                        await events.click(submit);
-                    });
-
-                    // Keep the editable form in place and report the backend message once.
-                    await vi.waitFor(() => expect(errors).toHaveLength(1));
-                    expect(errors).toEqual([
-                        expect.objectContaining({ status: 400, message: 'Invalid email or password.' })
-                    ]);
-                    expect(output.textContent).not.toContain('Unable to load this page.');
-                    expect(output.querySelector('input[name="password"]')).toBe(password);
-                    expect(output.querySelector<HTMLInputElement>('input[name="email"]')?.value).toBe(
-                        'owner@example.com'
-                    );
-                    expect(password.value).toBe('Wrong-password-123');
-                    expect(identityReads).toBe(anonymousReads);
-                    expect(consentRequests).toEqual([]);
-                    expect(output.textContent).not.toContain('Organizations');
-                    expect(output.textContent).not.toContain('MCP approval');
-
-                    // Retry with a corrected password and reach the signed-in destination.
-                    await act(async () => {
-                        await events.clear(password);
-                        await events.type(password, ' Correct-password-123 ');
-                        await events.click(submit);
-                    });
-                    await vi.waitFor(() => expect(output.textContent).toContain(content));
-                    expect(output.querySelector('output')?.textContent).toBe(destination);
-                    expect(consentRequests).toEqual(
-                        destination.startsWith('/mcp/authorize?')
-                            ? ['http://localhost/api/v1/mcp/consent?client_id=trusted&state=original']
-                            : []
-                    );
-                    expect(identityReads).toBeGreaterThan(anonymousReads);
-                    expect(attempts).toEqual([
-                        { email: 'owner@example.com', password: 'Wrong-password-123' },
-                        { email: 'owner@example.com', password: ' Correct-password-123 ' }
-                    ]);
-                    expect(errors).toHaveLength(1);
-                },
-                { path: `/login?${new URLSearchParams({ email: ' owner@example.com ', return_to: returnTo })}` }
-            );
-        } finally {
-            transport.mockRestore();
-        }
-    }
-);
-
-it('reports a failed identity refresh without redirecting and lets the retained sign-in form retry', async () => {
-    // Arrange
-    const errors: unknown[] = [];
-    let signedIn = false;
-    let refreshFails = true;
-
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
-        if (path === '/api/v1/me') {
-            if (!signedIn) return Response.json({ detail: 'Not authenticated' }, { status: 401 });
-            if (refreshFails) return Response.json({ detail: 'Identity temporarily unavailable' }, { status: 503 });
-
-            return Response.json(user);
-        }
-
-        if (path === '/api/v1/auth/oauth') return Response.json({ google: false, github: false });
-
-        if (path === '/api/v1/auth/password/login' && request.method === 'POST') {
-            signedIn = true;
-
-            return new Response(null, { status: 204 });
-        }
-
-        throw new Error(`Unexpected request: ${request.method} ${path}`);
-    });
-
-    try {
+        using session = loginSession();
         await withMounted(
             <ApiErrorContext
                 value={(error) => {
-                    errors.push(error);
+                    session.errors.push(error);
                 }}
             >
                 <LocationProbe />
                 <AccountProvider>
                     <ApiBoundary>
                         <Routes>
-                            <Route path="/login" element={<Page />} />
-                            <Route path="/user/organizations" element={<p>Organizations</p>} />
-                        </Routes>
-                    </ApiBoundary>
-                </AccountProvider>
-            </ApiErrorContext>,
-            async (output) => {
-                const events = userEvent.setup();
-                const password = output.querySelector<HTMLInputElement>('input[name="password"]');
-                const submit = output.querySelector<HTMLButtonElement>('button[type="submit"]');
-
-                if (!password || !submit) throw new Error('Expected the sign-in form');
-
-                // Act
-                await act(async () => {
-                    await events.type(password, 'Correct-password-123');
-                    await events.click(submit);
-                });
-
-                // Assert
-                await vi.waitFor(() =>
-                    expect(errors).toEqual([
-                        expect.objectContaining({ status: 503, message: 'Identity temporarily unavailable' })
-                    ])
-                );
-                expect(output.querySelector('output')?.textContent).toBe('/login?email=owner%40example.com');
-                expect(output.querySelector('input[name="password"]')).toBe(password);
-                expect(password.value).toBe('Correct-password-123');
-                expect(output.querySelector<HTMLInputElement>('input[name="email"]')?.value).toBe('owner@example.com');
-                expect(output.textContent).not.toContain('Organizations');
-
-                // Act
-                refreshFails = false;
-                await act(async () => events.click(submit));
-
-                // Assert
-                await vi.waitFor(() => expect(output.querySelector('output')?.textContent).toBe('/user/organizations'));
-                expect(output.textContent).toContain('Organizations');
-                expect(errors).toHaveLength(1);
-            },
-            { path: '/login?email=owner%40example.com' }
-        );
-    } finally {
-        transport.mockRestore();
-    }
-});
-
-it('retains the complete MCP approval query when the persistent identity is already authenticated', async () => {
-    // Resolve the real identity observer before the sign-in page redirects.
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
-        if (path === '/api/v1/me') return Response.json(user);
-
-        if (path === '/api/v1/auth/oauth') return Response.json({ google: false, github: false });
-
-        throw new Error(`Unexpected request: ${request.method} ${path}`);
-    });
-
-    const destination = '/mcp/authorize?client_id=trusted&state=original';
-
-    try {
-        await withMounted(
-            <ApiErrorContext value={vi.fn<() => void>()}>
-                <LocationProbe />
-                <AccountProvider>
-                    <ApiBoundary>
-                        <Routes>
-                            <Route path="/login" element={<Page />} />
-                            <Route path="/mcp/authorize" element={<p>MCP approval</p>} />
-                        </Routes>
-                    </ApiBoundary>
-                </AccountProvider>
-            </ApiErrorContext>,
-            async (output) => {
-                await vi.waitFor(async () => {
-                    await act(async () => noop());
-                    expect(output.querySelector('output')?.textContent).toBe(destination);
-                });
-                expect(output.querySelector('form')).toBeNull();
-            },
-            { path: `/login?${new URLSearchParams({ return_to: destination })}` }
-        );
-    } finally {
-        transport.mockRestore();
-    }
-});
-
-it('keeps the email through the registration handoff, retries a rejected request, and returns to sign in', async () => {
-    const registrations: unknown[] = [];
-
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
-        if (path === '/api/v1/me') return Response.json({ detail: 'Not authenticated' }, { status: 401 });
-
-        if (path === '/api/v1/auth/oauth') return Response.json({ google: false, github: false });
-
-        if (request.method === 'POST' && path === '/api/v1/auth/register') {
-            registrations.push(await request.json());
-
-            return registrations.length === 1
-                ? Response.json({ detail: 'Registration temporarily unavailable' }, { status: 503 })
-                : new Response(null, { status: 204 });
-        }
-
-        throw new Error(`Unexpected request: ${request.method} ${path}`);
-    });
-
-    try {
-        await withMounted(
-            <ApiProvider platformSession>
-                <AccountProvider>
-                    <ApiBoundary>
-                        <Routes>
-                            <Route element={<BrandLayout />}>
+                            <Route element={<AccountLayout />}>
                                 <Route path="/login" element={<Page />} />
-                                <Route path="/auth/register" element={<Register />} />
+                            </Route>
+                            <Route element={<BrandLayout />}>
+                                <Route path="/mcp/authorize" element={<McpAuthorization />} />
+                            </Route>
+                            <Route element={<AuthenticatedLayout />}>
+                                <Route path="/user/organizations" element={<p>Organizations</p>} />
                             </Route>
                         </Routes>
                     </ApiBoundary>
                 </AccountProvider>
-            </ApiProvider>,
-            async (output) => {
-                // Editing email updates only the registration handoff, without submitting credentials.
-                const events = userEvent.setup();
-                const email = output.querySelector<HTMLInputElement>('input[name="email"]');
-
-                if (!email) throw new Error('Expected email field');
-
-                await act(async () => events.type(email, '  next+draft@example.com  '));
-                const register = output.querySelector<HTMLAnchorElement>('a[href^="/auth/register"]');
-                const docs = output.querySelector<HTMLAnchorElement>('a[href="/docs/"]');
-
-                if (!register || !docs) throw new Error('Expected registration and documentation links');
-                expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
-                    'noindex, nofollow'
-                );
-                expect(document.querySelector('link[rel="canonical"]')).toBeNull();
-                expect(docs.target).toBe('_blank');
-                expect(docs.rel.split(' ')).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
-                const click = new MouseEvent('click', { bubbles: true, cancelable: true });
-                await act(async () => docs.dispatchEvent(click));
-                expect(click.defaultPrevented).toBe(false);
-                expect(output.querySelector('input[name="email"]')).toBe(email);
-
-                expect(register.getAttribute('href')).toBe('/auth/register?email=next%2Bdraft%40example.com');
-                expect(email.value).toBe('next+draft@example.com');
-                await act(async () => events.click(register));
-                const registrationEmail = output.querySelector<HTMLInputElement>('input[name="email"]');
-                const submit = output.querySelector<HTMLButtonElement>('button[type="submit"]');
-                const signIn = output.querySelector<HTMLAnchorElement>('a[href^="/login?email="]');
-
-                if (!registrationEmail || !submit || !signIn)
-                    throw new Error('Expected registration form and return link');
-                expect(registrationEmail.value).toBe(email.value);
-                expect(registrations).toEqual([]);
-
-                await act(async () => events.click(submit));
-                await vi.waitFor(() => {
-                    expect(document.body.textContent).toContain('Registration temporarily unavailable');
-                });
-                expect(document.body.textContent).not.toContain('Check your inbox for the registration link.');
-                expect(registrationEmail.value).toBe('next+draft@example.com');
-
-                await act(async () => events.click(submit));
-                await vi.waitFor(() => {
-                    const confirmation = [...document.querySelectorAll('[data-sonner-toast]')].find((notification) =>
-                        notification.textContent?.includes('Check your inbox for the registration link.')
-                    );
-                    expect(confirmation?.closest('[aria-live]')?.getAttribute('aria-live')).toBe('polite');
-                    expect(confirmation?.closest('[aria-hidden="true"], [inert]')).toBeNull();
-                });
-                expect(registrations).toEqual([{ email: email.value }, { email: email.value }]);
-
-                await act(async () => events.click(signIn));
-                expect(output.querySelector('input[name="password"]')).not.toBeNull();
-                expect(output.querySelector<HTMLInputElement>('input[name="email"]')?.value).toBe(
-                    'next+draft@example.com'
-                );
-            },
-            { path: '/login' }
-        );
-    } finally {
-        transport.mockRestore();
-        localStorage.removeItem('longlink:appearance');
-    }
-});
-
-it('uses document navigation for enabled OAuth providers without submitting password drafts', async () => {
-    // Keep the real provider query and identity observer; replace only external document navigation and HTTP.
-    const errors: unknown[] = [];
-    const assign = vi.spyOn(window.location, 'assign').mockReturnValue();
-
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
-        if (path === '/api/v1/me') return Response.json({ detail: 'Not authenticated' }, { status: 401 });
-
-        if (path === '/api/v1/auth/oauth') return Response.json({ google: true, github: false });
-
-        throw new Error(`Unexpected request: ${request.method} ${path}`);
-    });
-
-    const destination = '/mcp/authorize?client_id=trusted&state=original';
-
-    try {
-        await withMounted(
-            <ApiErrorContext
-                value={(error) => {
-                    errors.push(error);
-                }}
-            >
-                <AccountProvider>
-                    <ApiBoundary>
-                        <Page />
-                    </ApiBoundary>
-                </AccountProvider>
             </ApiErrorContext>,
             async (output) => {
-                const events = userEvent.setup();
-                const password = output.querySelector<HTMLInputElement>('input[name="password"]');
-
-                if (!password) throw new Error('Expected password field');
-
-                await act(async () => events.type(password, 'Retained-password-123'));
-
-                const google = [...output.querySelectorAll('button')].find(
-                    (button) => button.textContent === 'Continue with Google'
-                );
-
-                if (!google) throw new Error('Expected enabled Google provider');
-
-                expect(output.textContent).not.toContain('Continue with GitHub');
-                await act(async () => events.click(google));
-                expect(assign).toHaveBeenCalledExactlyOnceWith(
-                    `/api/v1/auth/oauth/google?${new URLSearchParams({ return_to: destination })}`
-                );
-                expect(password.value).toBe('Retained-password-123');
-                expect(errors).toEqual([
-                    expect.objectContaining({
-                        status: 400,
-                        message: 'Unable to sign in with this provider. Please try again.'
-                    })
-                ]);
+                const form = signInForm(output, session);
+                await focusEmail(form);
+                await validatePassword(form);
+                await maskDraft(form);
+                await rejectDraft(form);
+                expectAnonymous(form);
+                await retryLogin(form, destination, content);
             },
-            { path: `/login?${new URLSearchParams({ oauth_error: '1', return_to: destination })}` }
+            { path: `/login?${new URLSearchParams({ email: ' owner@example.com ', return_to: returnTo })}` }
         );
-    } finally {
-        transport.mockRestore();
-        assign.mockRestore();
     }
-});
+);
