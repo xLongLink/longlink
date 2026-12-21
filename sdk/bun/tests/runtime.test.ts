@@ -2,7 +2,7 @@ import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { SignJWT } from 'jose';
 import { Elysia, t } from 'elysia';
-import { connect, frontend, longlink, permissions, settings } from '@xlonglink/sdk';
+import { connect, frontend, longlink, permissions, settings } from 'longlink';
 import { storage } from '../src/storage';
 import { Value } from '@sinclair/typebox/value';
 import { manifestSchema } from '../src/views';

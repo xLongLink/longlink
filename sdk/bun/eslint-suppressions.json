@@ -1,5 +1,4 @@
 {
-    "scripts/image.ts": { "import/extensions": { "count": 1 } },
     "src/identity.ts": {
         "@typescript-eslint/init-declarations": { "count": 1 },
         "id-length": { "count": 2 },
