@@ -3,6 +3,7 @@ import logging.config
 from alembic import context
 from src.utils import urls
 from sqlalchemy import Enum, pool
+from src.database import rotation
 from src.environments import env
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
@@ -40,7 +41,12 @@ def include_name(name: str | None, type_: NameFilterType, parent_names: NameFilt
 
 
 def run_migrations_offline() -> None:
-    """Emit migrations without opening a database connection."""
+    """Emit migrations without opening a database connection.
+
+    Raises:
+        RuntimeError: If key rotation is requested without a live connection.
+
+    """
     # Configure deterministic SQL generation from the database URL.
     url = config.get_main_option("sqlalchemy.url")
     context.configure(
@@ -50,6 +56,11 @@ def run_migrations_offline() -> None:
         dialect_opts={"paramstyle": "named"},
         include_name=include_name,
     )
+
+    # Rotation requires live ciphertext and cannot be represented by an offline SQL script.
+    if env.OLD_ENCRYPTION_KEY is not None and context.get_context().opts.get("destination_rev") == "head":
+        msg = "Encryption key rotation requires online alembic upgrade head; --sql is not supported"
+        raise RuntimeError(msg)
 
     # Emit all pending migrations within one Alembic transaction.
     with context.begin_transaction():
@@ -83,6 +94,12 @@ def run_migrations_online() -> None:
 
             with context.begin_transaction():
                 context.run_migrations()
+
+            # Rotate only upgrades to head, including runs with no pending schema revisions.
+            if env.OLD_ENCRYPTION_KEY is not None and context.get_context().opts.get("destination_rev") == "head":
+                rotated = rotation.rotate(sync_connection, target_metadata, env.OLD_ENCRYPTION_KEY, env.ENCRYPTION_KEY)
+                sync_connection.commit()
+                logging.getLogger("alembic").info("Rotated %s encrypted credential values", rotated)
 
         try:
             # Run synchronous Alembic operations through the async connection.
