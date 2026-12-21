@@ -51,7 +51,7 @@ it('hydrates cached appearance, follows cross-tab mode changes, and restores hos
             localStorage.setItem('longlink:appearance', JSON.stringify({ theme: 'system' }));
             window.dispatchEvent(new StorageEvent('storage', { key: 'longlink:appearance' }));
         });
-        expect(html.hasAttribute('data-theme')).toBe(false);
+        expect(html.dataset.theme).toBeUndefined();
 
         await act(async () => {
             localStorage.setItem('longlink:appearance', JSON.stringify({ theme: 'dark' }));
@@ -63,7 +63,7 @@ it('hydrates cached appearance, follows cross-tab mode changes, and restores hos
             localStorage.removeItem('longlink:appearance');
             window.dispatchEvent(new StorageEvent('storage', { key: null }));
         });
-        expect(html.hasAttribute('data-theme')).toBe(false);
+        expect(html.dataset.theme).toBeUndefined();
 
         // Authoritative preferences win over startup data and subsequent cross-tab notifications.
         await act(async () =>

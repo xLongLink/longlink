@@ -1,10 +1,10 @@
 import { it, expect, vi } from 'vitest';
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
 import { act, useEffect, useState } from 'react';
 import userEvent from '@testing-library/user-event';
+import { withMounted, referencedElement } from '../../../render';
 import { useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
 
@@ -258,7 +258,7 @@ it.each(['read', null])('discards a reverted role draft when the saved role is %
                 // Act
                 for (const role of ['write', savedRole ?? 'No access']) {
                     await act(async () => user.click(trigger));
-                    const list = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
+                    const list = referencedElement(trigger.getAttribute('aria-controls'));
                     const option = [...(list?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])].find(
                         (item) => item.textContent === role
                     );
@@ -456,7 +456,7 @@ it('retries only the outstanding member draft after a partially successful save'
                     if (!trigger) throw new Error(`Expected role control for ${name}`);
                     await act(async () => user.click(trigger));
 
-                    const list = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
+                    const list = referencedElement(trigger.getAttribute('aria-controls'));
                     const option = [...(list?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])].find(
                         (item) => item.textContent === role
                     );

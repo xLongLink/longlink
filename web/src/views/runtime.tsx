@@ -131,7 +131,7 @@ export function initialize(payload: unknown, port: MessagePort): void {
 
     if (!parsed.success || parsed.data.session !== session) return;
     initialized = true;
-    const mount = document.getElementById('view');
+    const mount = document.querySelector<HTMLElement>('#view');
 
     if (!mount) {
         port.close();

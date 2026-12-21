@@ -3,7 +3,6 @@ import { act } from 'react';
 // @vitest-environment-options {"url":"http://localhost","settings":{"navigation":{"disableChildPageNavigation":true}}}
 import { user } from '../../render';
 import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
 import Page from '@/platform/routes/auth/login';
 import BrandLayout from '@/platform/layouts/brand';
@@ -14,6 +13,7 @@ import Register from '@/platform/routes/auth/register';
 import McpAuthorization from '@/platform/routes/auth/mcp';
 import { Route, Routes, useLocation } from 'react-router';
 import { ApiBoundary, ApiProvider } from '@/components/api';
+import { withMounted, referencedElement } from '../../../render';
 import AuthenticatedLayout from '@/platform/layouts/authenticated';
 
 /** Exposes the actual router destination without replacing navigation. */
@@ -127,7 +127,7 @@ it.each([
                     await act(async () => events.click(submit));
                     expect(password.getAttribute('aria-required')).toBe('true');
                     expect(password.getAttribute('aria-invalid')).toBe('true');
-                    expect(document.getElementById(password.getAttribute('aria-describedby') ?? '')?.textContent).toBe(
+                    expect(referencedElement(password.getAttribute('aria-describedby'))?.textContent).toBe(
                         'Password is required'
                     );
 
@@ -139,7 +139,7 @@ it.each([
                         await events.paste('x'.repeat(1025));
                         await events.click(submit);
                     });
-                    expect(document.getElementById(password.getAttribute('aria-describedby') ?? '')?.textContent).toBe(
+                    expect(referencedElement(password.getAttribute('aria-describedby'))?.textContent).toBe(
                         'Password cannot exceed 1024 characters'
                     );
                     expect(attempts).toEqual([]);

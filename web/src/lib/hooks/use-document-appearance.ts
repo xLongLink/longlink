@@ -8,14 +8,14 @@ export function useDocumentAppearance(mode: Appearance['theme'] | undefined) {
 
         // CSS owns color-scheme and follows the system preference without a media listener.
         const root = document.documentElement;
-        const theme = root.getAttribute('data-theme');
+        const { theme } = root.dataset;
 
-        if (mode === 'system') root.removeAttribute('data-theme');
+        if (mode === 'system') delete root.dataset.theme;
         else root.dataset.theme = mode;
 
         return () => {
-            if (theme === null) root.removeAttribute('data-theme');
-            else root.setAttribute('data-theme', theme);
+            if (theme === undefined) delete root.dataset.theme;
+            else root.dataset.theme = theme;
         };
     }, [mode]);
 }

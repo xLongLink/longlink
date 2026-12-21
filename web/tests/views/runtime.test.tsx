@@ -96,7 +96,7 @@ it('starts the emitted runtime, renders a host response, and releases pending wo
     await mkdir(cacheDirectory, { recursive: true });
     const directory = await mkdtemp(path.join(cacheDirectory, 'longlink-views-'));
     const previousSession = window.__VIEW_SESSION__;
-    const previousTheme = document.documentElement.getAttribute('data-theme');
+    const previousTheme = document.documentElement.dataset.theme;
     const mount = document.createElement('div');
     mount.id = 'view';
     document.body.append(mount);
@@ -165,8 +165,8 @@ it('starts the emitted runtime, renders a host response, and releases pending wo
         channel.port2.close();
         mount.remove();
         window.__VIEW_SESSION__ = previousSession;
-        if (previousTheme === null) document.documentElement.removeAttribute('data-theme');
-        else document.documentElement.setAttribute('data-theme', previousTheme);
+        if (previousTheme === undefined) delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = previousTheme;
         window.removeEventListener('packaged-request-settled', settled);
         window.removeEventListener('packaged-view-unmounted', unmounted);
         await rm(directory, { recursive: true, force: true });
@@ -463,7 +463,7 @@ it('renders file bytes inside the View and releases them with authored effects o
 /** Admits real authored source and restores the sandbox-owned document after each regression. */
 async function initializeRuntime(source: string, hash = '') {
     const previousSession = window.__VIEW_SESSION__;
-    const previousTheme = document.documentElement.getAttribute('data-theme');
+    const previousTheme = document.documentElement.dataset.theme;
     window.__VIEW_SESSION__ = 'appearance-test-session';
     const mount = document.createElement('div');
     mount.id = 'view';
@@ -497,8 +497,8 @@ async function initializeRuntime(source: string, hash = '') {
             mount.remove();
             window.__VIEW_SESSION__ = previousSession;
 
-            if (previousTheme === null) document.documentElement.removeAttribute('data-theme');
-            else document.documentElement.setAttribute('data-theme', previousTheme);
+            if (previousTheme === undefined) delete document.documentElement.dataset.theme;
+            else document.documentElement.dataset.theme = previousTheme;
         }
     };
 }

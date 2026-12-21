@@ -5,12 +5,12 @@ import type { z } from 'zod';
 import { it, expect, vi } from 'vitest';
 import { useApi } from '@/lib/hooks/use-api';
 import { Route, Routes } from 'react-router';
-import { withMounted } from '../../../render';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import userEvent from '@testing-library/user-event';
 import Settings from '@/platform/routes/orgs/settings';
 import Organization from '@/platform/layouts/organization';
+import { withMounted, referencedElement } from '../../../render';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { onlineManager, QueryClient } from '@tanstack/react-query';
 import { membership, user, TestAccountProvider } from '../../render';
@@ -96,7 +96,7 @@ async function chooseMemberAction(output: HTMLElement, name: string, label: stri
 
     await act(async () => menu.click());
 
-    const popup = document.getElementById(menu.getAttribute('aria-controls') ?? '');
+    const popup = referencedElement(menu.getAttribute('aria-controls'));
 
     if (!popup) throw new Error(`Expected the open menu for ${name}`);
 
@@ -312,7 +312,7 @@ it('falls back to General and loads the destination only after keyboard navigati
                     await events.keyboard('{Enter}');
                 });
                 expect(disclosure.getAttribute('aria-expanded')).toBe('false');
-                const panel = document.getElementById(disclosure.getAttribute('aria-controls') ?? '');
+                const panel = referencedElement(disclosure.getAttribute('aria-controls'));
                 expect(panel === null || panel.hidden).toBe(true);
 
                 await act(async () => events.keyboard(' '));
@@ -546,7 +546,7 @@ it('retains a failed invitation draft, refreshes saved invitations, and retries 
                 // Act
                 await act(async () => events.click(open));
                 const email = document.querySelector<HTMLInputElement>('[role="dialog"] input[name="email"]');
-                const role = document.getElementById('invite-role');
+                const role = document.querySelector<HTMLElement>('#invite-role');
                 const submit = document.querySelector<HTMLButtonElement>('[role="dialog"] button[type="submit"]');
 
                 if (!email || !role || !submit) throw new Error('Expected the invitation form');
