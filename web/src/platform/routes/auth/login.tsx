@@ -3,6 +3,7 @@ import { api, ApiError } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
 import { useEffect, useState } from 'react';
 import { useSubmit } from '@/lib/hooks/use-submit';
+import { useForm, useWatch } from 'react-hook-form';
 import { GitHubIcon } from '@/components/svg/github';
 import { GoogleIcon } from '@/components/svg/google';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -12,7 +13,6 @@ import { Navigate, useSearchParams } from 'react-router';
 import { emailSchema, passwordSchema } from './validation';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useForm, useWatch, FormProvider } from 'react-hook-form';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
 import { Field, Form, Icon, Item, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
 
@@ -118,26 +118,24 @@ type LoginState = ReturnType<typeof useLogin>;
 
 function PasswordLogin({ form, save }: Pick<LoginState, 'form' | 'save'>) {
     return (
-        <FormProvider {...form}>
-            <Form
-                noValidate
-                onSubmit={(event) => {
-                    void form.handleSubmit(save)(event);
-                }}
-                aria-busy={form.formState.isSubmitting}
-            >
-                <Stack gap={2}>
-                    <Field name="email" label="Email">
-                        <Input autoComplete="username" type="email" />
-                    </Field>
-                    <PasswordField />
-                    <Button {...authButton} type="submit">
-                        <Icon icon="log-in" size="sm" />
-                        Sign In
-                    </Button>
-                </Stack>
-            </Form>
-        </FormProvider>
+        <Form
+            form={form}
+            noValidate
+            onSubmit={(event) => {
+                void form.handleSubmit(save)(event);
+            }}
+        >
+            <Stack gap={2}>
+                <Field name="email" label="Email">
+                    <Input autoComplete="username" type="email" />
+                </Field>
+                <PasswordField />
+                <Button {...authButton} type="submit">
+                    <Icon icon="log-in" size="sm" />
+                    Sign In
+                </Button>
+            </Stack>
+        </Form>
     );
 }
 

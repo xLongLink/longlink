@@ -67,6 +67,7 @@ async function submitEmail({ email, user, submit, output }: Form, payloads: unkn
     expect(email.getAttribute('aria-invalid')).not.toBe('true');
     expect(email.hasAttribute('aria-describedby')).toBe(false);
     expect(payloads).toEqual([{ email: 'unknown@example.com' }]);
+    expect(output.querySelector('form')?.getAttribute('aria-busy')).toBe('true');
     expect(output.textContent).not.toContain('instructions are on the way');
 }
 
@@ -88,7 +89,7 @@ async function settle(
             expect(
                 status === 204
                     ? output.textContent?.includes('instructions are on the way')
-                    : output.querySelector('form')?.getAttribute('aria-busy') === 'false'
+                    : output.querySelector('form:not([aria-busy="true"])') !== null
             ).toBe(true)
         );
     });

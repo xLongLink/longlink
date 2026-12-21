@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
+import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { passwordSchema } from './validation';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -7,7 +8,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AuthLayout, authButton } from './auth-layout';
 import { useQueryClient } from '@tanstack/react-query';
 import { clearSessionQueries } from '@/lib/react-query';
-import { useForm, FormProvider } from 'react-hook-form';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useVerification } from '@/lib/hooks/use-verification';
 import { zEmailPayload } from '@/lib/generated/platform-api-v1/zod.gen';
@@ -119,27 +119,25 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
             <title>Verify Your Email | LongLink</title>
             <Stack gap={3}>
                 <Separator />
-                <FormProvider {...form}>
-                    <Form
-                        noValidate
-                        onSubmit={(event) => {
-                            void form.handleSubmit(save)(event);
-                        }}
-                        aria-busy={form.formState.isSubmitting}
-                    >
-                        <Stack gap={2}>
-                            <Field name="name" required label="Name">
-                                <Input aria-required="true" autoComplete="name" />
-                            </Field>
-                            <Field name="password" required label="Password">
-                                <Input aria-required="true" autoComplete="new-password" type="password" />
-                            </Field>
-                            <Button {...authButton} type="submit">
-                                Create account
-                            </Button>
-                        </Stack>
-                    </Form>
-                </FormProvider>
+                <Form
+                    form={form}
+                    noValidate
+                    onSubmit={(event) => {
+                        void form.handleSubmit(save)(event);
+                    }}
+                >
+                    <Stack gap={2}>
+                        <Field name="name" required label="Name">
+                            <Input aria-required="true" autoComplete="name" />
+                        </Field>
+                        <Field name="password" required label="Password">
+                            <Input aria-required="true" autoComplete="new-password" type="password" />
+                        </Field>
+                        <Button {...authButton} type="submit">
+                            Create account
+                        </Button>
+                    </Stack>
+                </Form>
                 <Separator />
                 <Text as="p" size="xs" align="center" tone="muted">
                     By continuing, you agree to our <br />

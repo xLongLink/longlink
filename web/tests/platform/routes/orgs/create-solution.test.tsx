@@ -93,6 +93,7 @@ async function expectInspecting({ input, dialog }: Inspection, { requests, compl
     ]);
     expect([...new URL(requests[0]?.url ?? '').searchParams]).toEqual([['image', image]]);
     expect(input.disabled || input.closest('fieldset')?.disabled).toBe(true);
+    expect(dialog?.querySelector('[aria-busy="true"]')).not.toBeNull();
     expect(dialog?.querySelector('input[name="name"]')).toBeNull();
     expect(completions).toEqual([]);
 }
@@ -102,6 +103,7 @@ async function finishInspection({ dialog }: Inspection, { resolveInspection, req
 
     // Assert
     await vi.waitFor(() => expect(dialog?.querySelector('input[name="name"]')).not.toBeNull());
+    expect(dialog?.querySelector('[aria-busy="true"]')).toBeNull();
     expect(dialog?.querySelector('input[name="image"]')).toBeNull();
     expect(dialog?.querySelector<HTMLInputElement>('input[name="description"]')?.value).toBe('Sample Solution');
     expect(requests).toHaveLength(1);
