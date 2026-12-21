@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router';
 import { useLayoutEffect } from 'react';
-import Content from '@/components/layouts/content';
+import { Dashboard } from '@xlonglink/core/layouts';
 
 /** Renders standalone account pages inside the shared content surface. */
 export default function Account() {
@@ -9,9 +9,9 @@ export default function Account() {
         return () => document.documentElement.classList.remove('[scrollbar-gutter:auto]');
     }, []);
     return (
-        <Content>
+        <Dashboard>
             <meta name="robots" content="noindex, nofollow" />
             <Outlet />
-        </Content>
+        </Dashboard>
     );
 }

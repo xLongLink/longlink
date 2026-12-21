@@ -1,28 +1,10 @@
-import Content from '@/components/layouts/content';
 import { useSidebar } from '@xlonglink/core/hooks';
-import { SkipLink } from '@/components/ui/skip-link';
+import { Dashboard } from '@xlonglink/core/layouts';
+import type { ReactElement, ReactNode } from 'react';
 import { Logo, Wordmark } from '@xlonglink/core/brand';
 import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { Link as RouterLink, useLocation } from 'react-router';
-import { useId, useRef, type ReactElement, type ReactNode } from 'react';
-import {
-    Box,
-    Item,
-    Stack,
-    Separator,
-    TooltipProvider,
-    Sidebar,
-    SidebarContent,
-    SidebarFooter,
-    SidebarGroup,
-    SidebarHeader,
-    SidebarMenu,
-    SidebarMenuButton,
-    SidebarMenuItem,
-    SidebarProvider,
-    SidebarSeparator,
-    SidebarTrigger
-} from '@xlonglink/core/ui';
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@xlonglink/core/ui';
 
 type NavigationTab = { href: string; icon?: ReactElement; label: string; prefetch?: () => void };
 
@@ -59,20 +41,67 @@ function findActiveTab(tabs: readonly NavigationTab[], pathname: string): Naviga
     return bestTab;
 }
 
-/** Owns sidebar navigation, responsive collapse state, and the content toolbar. */
-export default function Platform(props: PlatformProps) {
+function Home({ href }: { href: string }) {
+    const { state, isMobile } = useSidebar();
     return (
-        <TooltipProvider>
-            <SidebarProvider>
-                <PlatformLayout {...props} />
-            </SidebarProvider>
-        </TooltipProvider>
+        <SidebarMenuButton size="lg" render={<RouterLink to={href} aria-label="LongLink home" />}>
+            {!isMobile && state === 'collapsed' ? (
+                <Logo aria-hidden className="size-8!" />
+            ) : (
+                <Wordmark aria-hidden className="h-auto! w-full!" />
+            )}
+        </SidebarMenuButton>
+    );
+}
+
+function Navigation({
+    tabs,
+    selected,
+    fallback
+}: {
+    tabs: readonly NavigationTab[];
+    selected?: NavigationTab;
+    fallback?: ReactNode;
+}) {
+    const { setOpenMobile } = useSidebar();
+    return (
+        <SidebarMenu>
+            {tabs.length === 0 && fallback}
+            {tabs.map((tab) => (
+                <SidebarMenuItem key={tab.href}>
+                    <SidebarMenuButton
+                        isActive={selected === tab}
+                        tooltip={tab.label}
+                        aria-label={tab.label}
+                        aria-current={selected === tab ? 'page' : undefined}
+                        onFocus={tab.prefetch}
+                        onPointerEnter={tab.prefetch}
+                        onClick={(event) => {
+                            if (
+                                event.defaultPrevented ||
+                                event.button !== 0 ||
+                                event.metaKey ||
+                                event.ctrlKey ||
+                                event.shiftKey ||
+                                event.altKey
+                            )
+                                return;
+                            setOpenMobile(false);
+                        }}
+                        render={<RouterLink to={tab.href} />}
+                    >
+                        {tab.icon}
+                        <span>{tab.label}</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            ))}
+        </SidebarMenu>
     );
 }
 
 const emptyTabs: readonly NavigationTab[] = [];
 
-function PlatformLayout({
+export default function Platform({
     action,
     activeTab,
     breadcrumb,
@@ -84,118 +113,18 @@ function PlatformLayout({
     toolbarAction
 }: PlatformProps) {
     const { pathname } = useLocation();
-    const selectedTab =
+    const selected =
         activeTab === undefined ? findActiveTab(tabs, pathname) : tabs.find((tab) => tab.href === activeTab);
-    const { state, isMobile, openMobile, setOpenMobile } = useSidebar();
-    const isCollapsed = !isMobile && state === 'collapsed';
-    const expanded = isMobile ? openMobile : !isCollapsed;
-    const mainId = useId();
-    const navId = useId();
-    const mainRef = useRef<HTMLElement>(null);
 
     return (
-        <>
-            <SkipLink destinationId={mainId} mainRef={mainRef} />
-            <Sidebar collapsible="icon">
-                <SidebarHeader>
-                    <SidebarMenu>
-                        <SidebarMenuItem>
-                            {sidebarHeader ?? (
-                                <SidebarMenuButton
-                                    size="lg"
-                                    render={<RouterLink to={homeHref} aria-label="LongLink home" />}
-                                >
-                                    {isCollapsed ? (
-                                        <Logo aria-hidden className="size-8!" />
-                                    ) : (
-                                        <Wordmark aria-hidden className="h-auto! w-full!" />
-                                    )}
-                                </SidebarMenuButton>
-                            )}
-                        </SidebarMenuItem>
-                    </SidebarMenu>
-                </SidebarHeader>
-                <SidebarSeparator />
-                <SidebarContent>
-                    <SidebarGroup>
-                        <nav aria-label="Section navigation" id={navId}>
-                            <SidebarMenu>
-                                {tabs.length === 0 && navigationFallback}
-                                {tabs.map((tab) => (
-                                    <SidebarMenuItem key={tab.href}>
-                                        <SidebarMenuButton
-                                            isActive={selectedTab?.href === tab.href}
-                                            tooltip={tab.label}
-                                            aria-label={tab.label}
-                                            aria-current={selectedTab?.href === tab.href ? 'page' : undefined}
-                                            onFocus={tab.prefetch}
-                                            onPointerEnter={tab.prefetch}
-                                            onClick={(event) => {
-                                                if (
-                                                    event.defaultPrevented ||
-                                                    event.button !== 0 ||
-                                                    event.metaKey ||
-                                                    event.ctrlKey ||
-                                                    event.shiftKey ||
-                                                    event.altKey
-                                                )
-                                                    return;
-                                                setOpenMobile(false);
-                                            }}
-                                            render={<RouterLink to={tab.href} />}
-                                        >
-                                            {tab.icon && (
-                                                <span
-                                                    aria-hidden="true"
-                                                    className="flex size-4 flex-none items-center justify-center [&_svg]:size-full"
-                                                >
-                                                    {tab.icon}
-                                                </span>
-                                            )}
-                                            <span>{tab.label}</span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-                                ))}
-                            </SidebarMenu>
-                        </nav>
-                    </SidebarGroup>
-                </SidebarContent>
-                <SidebarSeparator />
-                <SidebarFooter>
-                    <SidebarMenu>
-                        <SidebarMenuItem>{action}</SidebarMenuItem>
-                    </SidebarMenu>
-                </SidebarFooter>
-            </Sidebar>
-            <main
-                className="min-w-0 flex-1 pb-[env(safe-area-inset-bottom,0px)] outline-none"
-                id={mainId}
-                ref={mainRef}
-                tabIndex={-1}
-            >
-                <Content
-                    flushStart={isCollapsed}
-                    toolbar={
-                        <Stack as="section" direction="horizontal" align="center" gap={2} paddingInline={4}>
-                            <SidebarTrigger
-                                type="button"
-                                aria-controls={navId}
-                                aria-expanded={expanded}
-                                aria-label={expanded ? 'Collapse sidebar' : 'Expand sidebar'}
-                            />
-                            <Box height="1.25rem" align="stretch">
-                                <Separator orientation="vertical" />
-                            </Box>
-                            <Item size="fill">
-                                {breadcrumb ?? <Breadcrumbs items={[{ label: selectedTab?.label }]} />}
-                            </Item>
-                            {toolbarAction && <Item size="static">{toolbarAction}</Item>}
-                        </Stack>
-                    }
-                >
-                    {children}
-                </Content>
-            </main>
-        </>
+        <Dashboard
+            sidebarHeader={sidebarHeader ?? <Home href={homeHref} />}
+            navigation={<Navigation tabs={tabs} selected={selected} fallback={navigationFallback} />}
+            sidebarFooter={action}
+            breadcrumb={breadcrumb ?? <Breadcrumbs items={[{ label: selected?.label }]} />}
+            actions={toolbarAction}
+        >
+            {children}
+        </Dashboard>
     );
 }

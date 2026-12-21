@@ -1,8 +1,8 @@
 import { Reader } from './layouts/reader';
 import { marketingPath } from '@/lib/appearance';
-import Content from '@/components/layouts/content';
 import { Outlet, useLocation } from 'react-router';
 import { PageLoading } from '@/components/ui/utils';
+import { Dashboard } from '@xlonglink/core/layouts';
 import { AccountProvider } from '@/platform/account';
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { AppearanceProvider } from '@/components/appearance';
@@ -20,9 +20,9 @@ export function HydrateFallback() {
     if (/^\/(user|admin|orgs)(\/|$)/.test(pathname)) return <PlatformLoading />;
     if (/^\/(login|auth)(\/|$)/.test(pathname) || pathname === '/mcp/authorize')
         return (
-            <Content>
+            <Dashboard>
                 <PageLoading label="Loading" />
-            </Content>
+            </Dashboard>
         );
     // The document's startup theme styles the fallback before providers mount.
     return <PageLoading label="Loading" />;

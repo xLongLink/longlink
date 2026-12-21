@@ -7,15 +7,6 @@
 }
 
 @layer components {
-    .shell-content {
-        --shell-height: 100dvh;
-        --surface-content-height: calc(var(--shell-height) - var(--platform-toolbar-height, 0px) - var(--spacing) * 4);
-    }
-
-    .shell-content[data-toolbar] {
-        --platform-toolbar-height: calc(var(--spacing) * 14);
-    }
-
     [data-page-container] {
         --page-content-height: calc(var(--surface-content-height) - var(--spacing) * 4);
     }
