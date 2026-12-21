@@ -41,9 +41,9 @@ it('withholds approval actions until the server has validated the consent reques
         if (request.method === 'GET' && pathname === '/api/v1/me') return Response.json(user);
 
         if (request.method === 'GET' && pathname === '/api/v1/mcp/consent') {
-            return await new Promise<Response>((resolve) => {
-                resolveConsent = resolve;
-            });
+            const { promise, resolve } = Promise.withResolvers<Response>();
+            resolveConsent = resolve;
+            return await promise;
         }
 
         throw new Error(`Unexpected request: ${request.method} ${request.url}`);
@@ -200,8 +200,7 @@ it.each([
 
 it('prevents duplicate decisions while pending and permits retry after a reported, invalid redirect response', async () => {
     // Arrange
-    const decisions: Request[] = [];
-    const responses: Array<(response: Response) => void> = [];
+    const decisions: Array<{ request: Request; respond: (response: Response) => void }> = [];
     const reportError = vi.fn<(error: unknown) => void>();
     const url = 'https://client.example/callback?error=access_denied';
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
@@ -220,10 +219,9 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
         }
 
         if (request.method === 'POST' && pathname === '/api/v1/mcp/consent') {
-            decisions.push(request);
-            return await new Promise<Response>((resolve) => {
-                responses.push(resolve);
-            });
+            const { promise, resolve } = Promise.withResolvers<Response>();
+            decisions.push({ request, respond: resolve });
+            return await promise;
         }
 
         throw new Error(`Unexpected request: ${request.method} ${request.url}`);
@@ -257,7 +255,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 });
                 await vi.waitFor(() => expect(decisions).toHaveLength(1));
                 await vi.waitFor(() => expect(form.getAttribute('aria-busy')).toBe('true'));
-                expect(await decisions[0]?.clone().json()).toEqual({
+                expect(await decisions[0]?.request.clone().json()).toEqual({
                     approve: true,
                     organization_id: solution.organization_id,
                     solution_ids: [solution.id]
@@ -266,7 +264,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 expect(navigation).not.toHaveBeenCalled();
 
                 // An invalid response must not navigate or expose validation details inline.
-                const fail = responses.at(0);
+                const fail = decisions.at(0)?.respond;
 
                 if (!fail) throw new Error('Expected the pending decision');
 
@@ -285,14 +283,14 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 await act(async () => deny.click());
                 await vi.waitFor(() => expect(decisions).toHaveLength(2));
                 await vi.waitFor(() => expect(form.getAttribute('aria-busy')).toBe('true'));
-                expect(await decisions[1]?.clone().json()).toEqual({
+                expect(await decisions[1]?.request.clone().json()).toEqual({
                     approve: false,
                     organization_id: null,
                     solution_ids: []
                 });
                 expect(output.querySelector('[role="alert"]')).toBeNull();
 
-                const succeed = responses.at(1);
+                const succeed = decisions.at(1)?.respond;
 
                 if (!succeed) throw new Error('Expected the retry decision');
 

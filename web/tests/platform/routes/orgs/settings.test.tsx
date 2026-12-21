@@ -185,11 +185,8 @@ it('refreshes current membership and account permissions after self-demotion', a
 it('keeps a replacement member confirmation open when an older action completes', async () => {
     // Arrange
     const requests: string[] = [];
-    let finishChange: (response: Response) => void = () => undefined;
 
-    const pendingChange = new Promise<Response>((resolve) => {
-        finishChange = resolve;
-    });
+    const { promise: pendingChange, resolve: finishChange } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -418,14 +415,8 @@ it('attempts revocation offline and serializes rapid revocations until refresh c
     ]);
     const requests: string[] = [];
     const wasOnline = onlineManager.isOnline();
-    let finishDeletion: (response: Response) => void = () => undefined;
-    let finishRefresh: (response: Response) => void = () => undefined;
-    const pendingDeletion = new Promise<Response>((resolve) => {
-        finishDeletion = resolve;
-    });
-    const pendingRefresh = new Promise<Response>((resolve) => {
-        finishRefresh = resolve;
-    });
+    const { promise: pendingDeletion, resolve: finishDeletion } = Promise.withResolvers<Response>();
+    const { promise: pendingRefresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -521,10 +512,7 @@ it('retains a failed invitation draft, refreshes saved invitations, and retries 
 
     let attempts = 0;
     const requests: string[] = [];
-    let finishRefresh: (response: Response) => void = () => undefined;
-    const pendingRefresh = new Promise<Response>((resolve) => {
-        finishRefresh = resolve;
-    });
+    const { promise: pendingRefresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -621,11 +609,8 @@ it('does not dismiss a reopened invitation dialog when an earlier submission com
     });
 
     const requests: string[] = [];
-    let finishInvitation: (response: Response) => void = () => undefined;
 
-    const pendingInvitation = new Promise<Response>((resolve) => {
-        finishInvitation = resolve;
-    });
+    const { promise: pendingInvitation, resolve: finishInvitation } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);

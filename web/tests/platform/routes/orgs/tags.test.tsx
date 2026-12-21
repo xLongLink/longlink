@@ -36,10 +36,7 @@ it.each([
     client.setQueryData(['api', `${base}/tags`], tags);
     const events = userEvent.setup();
     const requests: { method: string; path: string; body?: unknown }[] = [];
-    let finishRefresh: (response: Response) => void = () => undefined;
-    const refresh = new Promise<Response>((resolve) => {
-        finishRefresh = resolve;
-    });
+    const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         const path = new URL(request.url).pathname;

@@ -10,11 +10,8 @@ import { zOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 it('advances again while the previous result page is still loading', async () => {
     const user = userEvent.setup();
     const requests: number[] = [];
-    let finishSecond: (response: Response) => void = () => undefined;
 
-    const second = new Promise<Response>((resolve) => {
-        finishSecond = resolve;
-    });
+    const { promise: second, resolve: finishSecond } = Promise.withResolvers<Response>();
 
     const result = (page: number) => ({
         items: [

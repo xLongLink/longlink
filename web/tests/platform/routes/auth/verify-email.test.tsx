@@ -21,11 +21,8 @@ it('allows account credential entry only after the email proof exchange succeeds
     const originalState: unknown = window.history.state;
     const requests: Request[] = [];
     const errors: unknown[] = [];
-    let resolveVerification: (response: Response) => void = () => undefined;
 
-    const verificationResponse = new Promise<Response>((resolve) => {
-        resolveVerification = resolve;
-    });
+    const { promise: verificationResponse, resolve: resolveVerification } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -116,12 +113,9 @@ it.each([200, 400])('retains pending proof when canceled verification later retu
     const path = '/auth/verify-email?keep=1#section';
     const url = new URL(path, originalUrl).href;
     sessionStorage.setItem(storageKey, 'pending-proof');
-    let resolveVerification: (response: Response) => void = () => undefined;
     let verificationRequest: Request | undefined;
 
-    const verificationResponse = new Promise<Response>((resolve) => {
-        resolveVerification = resolve;
-    });
+    const { promise: verificationResponse, resolve: resolveVerification } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -252,10 +246,7 @@ it.each([400, 409])('admits replacement proof after completion status %s', async
     let setupRequests = 0;
     let identityRequests = 0;
     let registered = false;
-    let resolveVerification: (response: Response) => void = () => undefined;
-    const verificationResponse = new Promise<Response>((resolve) => {
-        resolveVerification = resolve;
-    });
+    const { promise: verificationResponse, resolve: resolveVerification } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);

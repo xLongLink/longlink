@@ -38,10 +38,8 @@ describe('DeploymentReview', () => {
         const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
         const path = '/api/v1/organizations/organization/solutions';
         const onClose = vi.fn<() => void>();
-        let finishRefresh: () => void = () => undefined;
-        const refresh = new Promise<Response>((resolve) => {
-            finishRefresh = () => resolve(Response.json([{ id: solutionId }]));
-        });
+        const { promise: refresh, resolve } = Promise.withResolvers<Response>();
+        const finishRefresh = () => resolve(Response.json([{ id: solutionId }]));
         client.setQueryData(['api', path], []);
         const observer = new QueryObserver(client, {
             ...apiQueryOptions(path, z.array(z.unknown())),

@@ -3,6 +3,7 @@ import { act } from 'react';
 import { createHash } from 'node:crypto';
 import { createRoot } from 'react-dom/client';
 import { Dialog } from '@base-ui/react/dialog';
+import * as timers from 'node:timers/promises';
 import { MessagePort } from 'node:worker_threads';
 import { DevelopmentProfile } from '@/solution/profile';
 import { SolutionPage } from '@/views/host/solution-page';
@@ -67,11 +68,7 @@ describe('SolutionPage', () => {
     });
 
     it('replaces a pending manifest indicator with the eventual failure without exposing a frame', async () => {
-        let finish: (response: Response) => void = () => undefined;
-
-        const pending = new Promise<Response>((resolve) => {
-            finish = resolve;
-        });
+        const { promise: pending, resolve: finish } = Promise.withResolvers<Response>();
 
         stubFetch(async () => await pending);
         const output = await renderPage('/home');
@@ -408,11 +405,8 @@ describe('SolutionPage', () => {
 
     it('aborts an outstanding request and delivers no reply after unmount', async () => {
         // Arrange
-        let release!: (response: Response) => void;
 
-        const response = new Promise<Response>((resolve) => {
-            release = resolve;
-        });
+        const { promise: response, resolve: release } = Promise.withResolvers<Response>();
 
         let request: Request | undefined;
         stubFetch(async (url, incoming) => {
@@ -1223,9 +1217,7 @@ describe('SolutionPage', () => {
                     dialogMounted = false;
                 }
 
-                await new Promise((resolve) => {
-                    setTimeout(resolve, 20);
-                });
+                await timers.setTimeout(20);
                 expect(body.style.overflowY).toBe('hidden');
                 expect(html.style.scrollbarGutter).toBe('stable both-edges');
 

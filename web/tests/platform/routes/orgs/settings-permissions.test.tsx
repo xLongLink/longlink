@@ -3,6 +3,7 @@
 import { act } from 'react';
 import { it, expect } from 'vitest';
 import { ApiErrorContext } from '@/lib/errors';
+import * as timers from 'node:timers/promises';
 import { QueryClient } from '@tanstack/react-query';
 import { Outlet, Route, Routes } from 'react-router';
 import Settings from '@/platform/routes/orgs/settings';
@@ -157,9 +158,7 @@ it('revokes an open member confirmation when its target becomes an owner', async
                         { user: owner, role: 'owner' }
                     ]
                 );
-                await new Promise((resolve) => {
-                    window.setTimeout(resolve, 0);
-                });
+                await timers.setTimeout(0);
             });
 
             // Assert

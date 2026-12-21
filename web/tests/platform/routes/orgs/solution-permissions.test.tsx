@@ -289,11 +289,8 @@ it('retains an explicit no-access draft after save failure and retries against t
     const writes: unknown[] = [];
     const close = vi.fn<() => void>();
     const reportError = vi.fn<(error: unknown) => void>();
-    let finishFirstWrite: (response: Response) => void = () => {};
 
-    const firstWrite = new Promise<Response>((resolve) => {
-        finishFirstWrite = resolve;
-    });
+    const { promise: firstWrite, resolve: finishFirstWrite } = Promise.withResolvers<Response>();
 
     const user = userEvent.setup();
     let savedRole: string | null = 'read';

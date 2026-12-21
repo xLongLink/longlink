@@ -45,15 +45,9 @@ it('preserves a replacement credential draft when an earlier registry save compl
 
     const errors: unknown[] = [];
     const credentials: unknown[] = [];
-    let finishSave: (response: Response) => void = () => undefined;
 
-    const pendingSave = new Promise<Response>((resolve) => {
-        finishSave = resolve;
-    });
-    let finishRefresh: (response: Response) => void = () => undefined;
-    const pendingRefresh = new Promise<Response>((resolve) => {
-        finishRefresh = resolve;
-    });
+    const { promise: pendingSave, resolve: finishSave } = Promise.withResolvers<Response>();
+    const { promise: pendingRefresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     const reads: string[] = [];
 
     const client = new QueryClient({

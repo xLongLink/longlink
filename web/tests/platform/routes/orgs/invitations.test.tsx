@@ -28,10 +28,7 @@ it('reports a failed post-revocation refresh without trapping the list busy and 
     ];
     const requests: string[] = [];
     let reads = 0;
-    let finishRefresh: (response: Response) => void = () => {};
-    const refresh = new Promise<Response>((resolve) => {
-        finishRefresh = resolve;
-    });
+    const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         const path = new URL(request.url).pathname;
@@ -141,18 +138,9 @@ it('guards revocation through deletion and refresh, reports failure, and permits
             created_at: '2026-01-01T00:00:00Z'
         }
     ]);
-    let failDelete: (response: Response) => void = () => {};
-    const failure = new Promise<Response>((resolve) => {
-        failDelete = resolve;
-    });
-    let finishDelete: (response: Response) => void = () => {};
-    const deletion = new Promise<Response>((resolve) => {
-        finishDelete = resolve;
-    });
-    let finishRefresh: (response: Response) => void = () => {};
-    const refresh = new Promise<Response>((resolve) => {
-        finishRefresh = resolve;
-    });
+    const { promise: failure, resolve: failDelete } = Promise.withResolvers<Response>();
+    const { promise: deletion, resolve: finishDelete } = Promise.withResolvers<Response>();
+    const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     const requests: string[] = [];
     let deletes = 0;
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {

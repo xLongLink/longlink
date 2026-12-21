@@ -57,9 +57,9 @@ it('keeps the app tile loading shape through account, membership, tags, and apps
     const pending = new Map<string, (response: Response) => void>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
-        return new Promise<Response>((resolve) => {
-            pending.set(new URL(request.url).pathname, resolve);
-        });
+        const { promise, resolve } = Promise.withResolvers<Response>();
+        pending.set(new URL(request.url).pathname, resolve);
+        return await promise;
     });
 
     async function respond(path: string, data: unknown) {
@@ -205,10 +205,7 @@ it('renders the SDK hydration shell before its API providers exist', () => {
 
 it('keeps the protected startup shell while the root outlet suspends, then replaces it without nested shells', async () => {
     // Arrange
-    let resume!: () => void;
-    const ready = new Promise<void>((resolve) => {
-        resume = resolve;
-    });
+    const { promise: ready, resolve: resume }: PromiseWithResolvers<void> = Promise.withResolvers();
     function PendingPage() {
         use(ready);
         return <main>Loaded page</main>;

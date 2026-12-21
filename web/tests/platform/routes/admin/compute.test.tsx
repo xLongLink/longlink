@@ -9,11 +9,8 @@ import userEvent from '@testing-library/user-event';
 it('submits exact secret YAML and metadata after file-read recovery without accepting obsolete credentials', async () => {
     // A pending file must not submit stale pasted credentials or let a manual edit race its result.
     const user = userEvent.setup({ applyAccept: false });
-    let resolveRead: (value: string) => void = () => undefined;
 
-    const read = new Promise<string>((resolve) => {
-        resolveRead = resolve;
-    });
+    const { promise: read, resolve: resolveRead } = Promise.withResolvers<string>();
 
     const yaml = 'apiVersion: v1\nusers:\n  - name: fixture\n    user:\n      token: test-only-token\n\n';
 
@@ -56,10 +53,7 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
                 await act(async () => user.click(register));
 
                 // Arrange a read that outlives dismissal and a fresh registration attempt.
-                let finishDismissed: (value: string) => void = () => undefined;
-                const dismissed = new Promise<string>((resolve) => {
-                    finishDismissed = resolve;
-                });
+                const { promise: dismissed, resolve: finishDismissed } = Promise.withResolvers<string>();
 
                 class DismissedFile extends File {
                     override async text() {
@@ -167,11 +161,8 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
                 expect(document.querySelector('[aria-invalid="true"]')).toBeNull();
 
                 // Replacing an in-flight selection invalidates its eventual completion.
-                let finishObsolete: (value: string) => void = () => undefined;
 
-                const obsolete = new Promise<string>((resolve) => {
-                    finishObsolete = resolve;
-                });
+                const { promise: obsolete, resolve: finishObsolete } = Promise.withResolvers<string>();
 
                 class PendingFile extends File {
                     override async text() {

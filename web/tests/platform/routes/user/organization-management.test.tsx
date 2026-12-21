@@ -19,16 +19,10 @@ const invitation = {
 it('starts invitations before memberships resolve and waits for both responses', async () => {
     // Arrange
     const requests: string[] = [];
-    let resolveMemberships: (response: Response) => void = () => undefined;
-    let resolveInvitations: (response: Response) => void = () => undefined;
 
-    const membershipsResponse = new Promise<Response>((resolve) => {
-        resolveMemberships = resolve;
-    });
+    const { promise: membershipsResponse, resolve: resolveMemberships } = Promise.withResolvers<Response>();
 
-    const invitationsResponse = new Promise<Response>((resolve) => {
-        resolveInvitations = resolve;
-    });
+    const { promise: invitationsResponse, resolve: resolveInvitations } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -171,10 +165,7 @@ it.each([
     const errors: unknown[] = [];
     const user = userEvent.setup();
     let attempted = false;
-    let finishRefresh: (response: Response) => void = () => undefined;
-    const refresh = new Promise<Response>((resolve) => {
-        finishRefresh = resolve;
-    });
+    const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         const path = new URL(request.url).pathname;

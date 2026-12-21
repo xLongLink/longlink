@@ -18,10 +18,7 @@ function ProtectedOrganizations({ onMount }: { onMount: () => void }) {
 it('mounts protected content only after the identity request succeeds', async () => {
     // Arrange
     const mounted = vi.fn<() => void>();
-    let respond!: (response: Response) => void;
-    const response = new Promise<Response>((resolve) => {
-        respond = resolve;
-    });
+    const { promise: response, resolve: respond } = Promise.withResolvers<Response>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
 
@@ -137,10 +134,8 @@ it.each([401, 503])(
 
                         // Keep duplicate retries from restarting a pending identity request.
                         const previousRequests = requests;
-                        let completeRecovery: ((response: Response) => void) | undefined;
-                        recovery = new Promise<Response>((resolve) => {
-                            completeRecovery = resolve;
-                        });
+                        const { promise, resolve: resolveRecovery } = Promise.withResolvers<Response>();
+                        recovery = promise;
 
                         await act(async () => {
                             failure = undefined;
@@ -156,9 +151,6 @@ it.each([401, 503])(
                         expect(output.textContent).not.toContain('Sign in again');
 
                         // Retry the same observer without returning to the sign-in form.
-                        const resolveRecovery = completeRecovery;
-
-                        if (!resolveRecovery) throw new Error('Expected pending account recovery');
 
                         await act(async () => {
                             resolveRecovery(Response.json(user));

@@ -25,10 +25,7 @@ it.each([
     // Arrange
     const errors: unknown[] = [];
     const mounted = vi.fn<() => void>();
-    let respond!: (response: Response) => void;
-    const response = new Promise<Response>((resolve) => {
-        respond = resolve;
-    });
+    const { promise: response, resolve: respond } = Promise.withResolvers<Response>();
     const transport = vi.spyOn(globalThis, 'fetch').mockReturnValue(response);
 
     try {
@@ -85,9 +82,9 @@ it('keeps the shell and current content during refresh, but clears content when 
     const pending = new Map<string, (response: Response) => void>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
-        return new Promise<Response>((resolve) => {
-            pending.set(new URL(request.url).pathname, resolve);
-        });
+        const { promise, resolve } = Promise.withResolvers<Response>();
+        pending.set(new URL(request.url).pathname, resolve);
+        return await promise;
     });
     const tags = [{ id: '00000000-0000-4000-8000-000000000003', name: 'Company', kind: 'all', icon: 'app-window' }];
     const solution = {
@@ -203,10 +200,7 @@ it.each([
     const requests: string[] = [];
     const errors: unknown[] = [];
     const mounted = vi.fn<() => void>();
-    let respond!: (response: Response) => void;
-    const response = new Promise<Response>((resolve) => {
-        respond = resolve;
-    });
+    const { promise: response, resolve: respond } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -299,10 +293,7 @@ it('mounts nested solution content only after membership is admitted', async () 
     // Arrange
     const mounted = vi.fn<() => void>();
     const reportError = vi.fn<(error: unknown) => void>();
-    let respond!: (response: Response) => void;
-    const response = new Promise<Response>((resolve) => {
-        respond = resolve;
-    });
+    const { promise: response, resolve: respond } = Promise.withResolvers<Response>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
 

@@ -25,15 +25,9 @@ it('gates creation on inspection and validation, retaining configuration through
         refetchOnMount: false
     });
     const unsubscribe = observer.subscribe(() => undefined);
-    let finishRefresh: (response: Response) => void = () => undefined;
-    const refresh = new Promise<Response>((resolve) => {
-        finishRefresh = resolve;
-    });
-    let resolveInspection: (response: Response) => void = () => undefined;
+    const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
 
-    const inspectionResponse = new Promise<Response>((resolve) => {
-        resolveInspection = resolve;
-    });
+    const { promise: inspectionResponse, resolve: resolveInspection } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -198,9 +192,9 @@ it('reports failed inspection and allows retrying the same image without losing 
         }
 
         expect(new URL(request.url).searchParams.get('image')).toBe(image);
-        return await new Promise<Response>((resolve) => {
-            responses.push(resolve);
-        });
+        const { promise, resolve } = Promise.withResolvers<Response>();
+        responses.push(resolve);
+        return await promise;
     });
 
     try {

@@ -24,10 +24,7 @@ it('automatically cancels and removes prior-account API queries when a new ident
         ['api', 'solution-view', '/api/v1/public/solutions/public-id/proxy/views.json', 'index.jsx']
     ];
     const publicSignals: AbortSignal[] = [];
-    let releasePublic: ((data: string[]) => void) | undefined;
-    const publicResponse = new Promise<string[]>((resolve) => {
-        releasePublic = resolve;
-    });
+    const { promise: publicResponse, resolve: releasePublic } = Promise.withResolvers<string[]>();
     const publicObservers = publicKeys.map(
         (queryKey) =>
             new QueryObserver(runtime.client, {
@@ -42,11 +39,8 @@ it('automatically cancels and removes prior-account API queries when a new ident
     );
     const unsubscribePublic = publicObservers.map((observer) => observer.subscribe(() => undefined));
     let pendingSignal: AbortSignal | undefined;
-    let release: ((data: string[]) => void) | undefined;
 
-    const response = new Promise<string[]>((resolve) => {
-        release = resolve;
-    });
+    const { promise: response, resolve: release } = Promise.withResolvers<string[]>();
 
     let pending: Promise<[PromiseSettledResult<string[]>]> | undefined;
 
@@ -83,7 +77,7 @@ it('automatically cancels and removes prior-account API queries when a new ident
         expect(runtime.client.getQueryData(runtimeKey)).toBe('runtime');
         expect(publicSignals.every((signal) => !signal.aborted)).toBe(true);
         expect(publicObservers.every((observer) => observer.getCurrentResult().fetchStatus === 'fetching')).toBe(true);
-        releasePublic?.(['public-data']);
+        releasePublic(['public-data']);
         await vi.waitFor(() =>
             expect(publicObservers.map((observer) => observer.getCurrentResult().data)).toEqual(
                 publicKeys.map(() => ['public-data'])
@@ -92,9 +86,9 @@ it('automatically cancels and removes prior-account API queries when a new ident
     } finally {
         unsubscribePublic.forEach((unsubscribe) => unsubscribe());
         publicObservers.forEach((observer) => observer.destroy());
-        releasePublic?.(['public-data']);
+        releasePublic(['public-data']);
         runtime.client.clear();
-        release?.(['late-private-a']);
+        release(['late-private-a']);
         await pending;
     }
 });
@@ -113,10 +107,7 @@ it('revalidates resource 401s without losing a valid session, but clears private
     const privateKey = ['api', '/api/v1/organizations'];
     const publicKey = apiQueryOptions('/api/v1/public/solutions', z.string().array()).queryKey;
     let publicSignal: AbortSignal | undefined;
-    let releasePublic: ((data: string[]) => void) | undefined;
-    const publicResponse = new Promise<string[]>((resolve) => {
-        releasePublic = resolve;
-    });
+    const { promise: publicResponse, resolve: releasePublic } = Promise.withResolvers<string[]>();
     const publicObserver = new QueryObserver(runtime.client, {
         queryKey: publicKey,
         retry: false,
@@ -184,12 +175,12 @@ it('revalidates resource 401s without losing a valid session, but clears private
         expect(messages).toEqual(['Resource credentials expired']);
         expect(publicSignal?.aborted).toBe(false);
         expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
-        releasePublic?.(['public-data']);
+        releasePublic(['public-data']);
         await vi.waitFor(() => expect(publicObserver.getCurrentResult().data).toEqual(['public-data']));
     } finally {
         unsubscribePublic();
         publicObserver.destroy();
-        releasePublic?.(['public-data']);
+        releasePublic(['public-data']);
         unsubscribe?.();
         observer.destroy();
         runtime.client.clear();
