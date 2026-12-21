@@ -227,12 +227,6 @@
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 2 }
     },
-    "tests/platform/routes/admin/compute.test.tsx": {
-        "@typescript-eslint/class-methods-use-this": { "count": 5 },
-        "max-classes-per-file": { "count": 1 },
-        "max-lines-per-function": { "count": 2 },
-        "max-statements": { "count": 2 }
-    },
     "tests/platform/routes/admin/operations.test.tsx": {
         "max-lines-per-function": { "count": 3 },
         "max-statements": { "count": 3 }
@@ -383,12 +377,7 @@
     },
     "tests/views/pending.test.ts": { "max-statements": { "count": 2 } },
     "tests/views/protocol.test.ts": { "max-lines-per-function": { "count": 1 } },
-    "tests/views/runtime.test.tsx": {
-        "id-length": { "count": 4 },
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 7 },
-        "max-statements": { "count": 27 }
-    },
+    "tests/views/runtime.test.tsx": { "id-length": { "count": 4 } },
     "tests/views/transport.test.ts": { "max-lines-per-function": { "count": 2 }, "max-statements": { "count": 3 } },
     "tests/views/url.test.ts": { "no-script-url": { "count": 3 } }
 }
