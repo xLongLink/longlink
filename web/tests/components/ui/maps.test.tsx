@@ -16,7 +16,7 @@ import modelSource from '../../../../sdk/python/longlink/.static/new/src/views/m
 import analyticsFixture from '../../../../sdk/python/longlink/.static/new/src/assets/analytics.json';
 
 // Replace only the WebGL engine; mapcn's layer lifecycle and the application selection remain real.
-jest.mock('maplibre-gl', () => ({ getWorkerUrl: () => 'bundled-worker', Map: Engine }));
+jest.mock('maplibre-gl', () => ({ AttributionControl: jest.fn(), getWorkerUrl: () => 'bundled-worker', Map: Engine }));
 
 beforeEach(() => {
     engines.maps.length = 0;

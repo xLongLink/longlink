@@ -35,11 +35,7 @@ let initialized = false;
 function ViewFailure({ title, message, retry }: { title: string; message: string; retry?: () => void }) {
     return (
         <Box role="status">
-            <Empty
-                icon="circle-x"
-                title={<h2>{title}</h2>}
-                description={<p style={{ overflowWrap: 'anywhere' }}>{message.slice(0, 1024)}</p>}
-            >
+            <Empty icon="circle-x" title={<h2>{title}</h2>} description={message.slice(0, 1024)}>
                 {retry && (
                     <components.Button type="button" variant="outline" onClick={retry}>
                         Retry

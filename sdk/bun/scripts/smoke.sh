@@ -19,11 +19,15 @@ test "$(jq -r .dependencies.longlink package.json)" = "$(jq -r .version ../cli/n
 bun add "longlink@file:$archive"
 test -s node_modules/longlink/dist/jsx/frontend.d.ts
 test -s node_modules/longlink/dist/jsx/components.json
+bun run typecheck
+bun test
 bun run generate
 bun run migrate
 bun run build
+dist/solution environments | jq -e 'any(.name == "PROJECT_LIMIT" and .required == false)'
 LONGLINK_ENV=development dist/solution permissions | jq -e '.endpoints | any(.path == "/api/projects")'
 
+echo 'PROJECT_LIMIT=1' > .env
 PORT=18007 setsid bun run dev >dev.log 2>&1 &
 server=$!
 url=http://127.0.0.1:18007
@@ -35,4 +39,5 @@ curl -fsS "$url/views.json" | jq -e '.tabs | any(.route == "/projects")'
 curl -fsS "$url/views/runtime.js" -o runtime.js
 test -s runtime.js
 curl -fsS "$url/api/projects" -H 'Content-Type: application/json' -d '{"name":"Launch"}' | jq -e '.name == "Launch"'
-curl -fsS "$url/api/projects" | jq -e 'any(.name == "Launch")'
+curl -fsS "$url/api/projects" -H 'Content-Type: application/json' -d '{"name":"Next"}' | jq -e '.name == "Next"'
+curl -fsS "$url/api/projects" | jq -e 'length == 1 and .[0].name == "Launch"'

@@ -5,7 +5,8 @@
         "strict": true,
         "noEmit": true,
         "skipLibCheck": true,
-        "types": ["bun"]
+        "types": ["bun"],
+        "paths": { "@/*": ["./template/src/*"] }
     },
     "include": ["bin", "src", "template", "tests", "scripts"]
 }
