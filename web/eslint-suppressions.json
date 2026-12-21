@@ -95,7 +95,6 @@
         "unicorn/prefer-ternary": { "count": 1 }
     },
     "src/platform/routes/user/settings.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/solution/development.ts": { "unicorn/no-document-cookie": { "count": 1 } },
     "src/views/compiler.ts": { "no-new-func": { "count": 1 } },
     "src/views/hooks/use-api.ts": { "@typescript-eslint/no-unnecessary-type-parameters": { "count": 1 } },
     "src/views/lazy.tsx": { "unicorn/custom-error-definition": { "count": 1 } },
@@ -133,8 +132,7 @@
     "tests/components/solution.test.tsx": {
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 7 },
-        "max-statements": { "count": 19 },
-        "unicorn/no-document-cookie": { "count": 1 }
+        "max-statements": { "count": 19 }
     },
     "tests/components/ui/catalog-directory.test.tsx": {
         "func-names": { "count": 2 },
@@ -288,11 +286,6 @@
         "max-statements": { "count": 4 }
     },
     "tests/publish.test.ts": { "max-statements": { "count": 1 } },
-    "tests/solution/profile.test.tsx": {
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 2 },
-        "unicorn/no-document-cookie": { "count": 6 }
-    },
     "tests/views/bootstrap.test.ts": {
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 1 },
