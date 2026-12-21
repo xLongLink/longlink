@@ -19,6 +19,25 @@ async function activateControls(controls: NodeListOf<HTMLElement>) {
     }
 }
 
+async function activateCard(output: HTMLElement) {
+    const controls = output.querySelectorAll<HTMLElement>('[data-slot="card-control"]');
+    expect(controls).toHaveLength(3);
+    const texts = output.querySelectorAll('p');
+    expect(texts).toHaveLength(3);
+    const nestedButton = output.querySelector<HTMLButtonElement>('button:not([data-slot="card-control"])');
+    const link = output.querySelector('a');
+
+    if (!nestedButton || !link) throw new Error('Expected nested button and disabled link');
+
+    await activateControls(controls);
+
+    await act(async () => {
+        for (const text of texts) text.click();
+        nestedButton.click();
+    });
+    return link;
+}
+
 it('keeps disabled primary controls focusable without live destinations or activation', async () => {
     const action = vi.fn<() => void>();
     const changed = vi.fn<(selected: boolean) => void>();
@@ -40,21 +59,7 @@ it('keeps disabled primary controls focusable without live destinations or activ
             </Card>
         </LinkNavigationContext>,
         async (output) => {
-            const controls = output.querySelectorAll<HTMLElement>('[data-slot="card-control"]');
-            expect(controls).toHaveLength(3);
-            const texts = output.querySelectorAll('p');
-            expect(texts).toHaveLength(3);
-            const nestedButton = output.querySelector<HTMLButtonElement>('button:not([data-slot="card-control"])');
-            const link = output.querySelector('a');
-
-            if (!nestedButton || !link) throw new Error('Expected nested button and disabled link');
-
-            await activateControls(controls);
-
-            await act(async () => {
-                for (const text of texts) text.click();
-                nestedButton.click();
-            });
+            const link = await activateCard(output);
             expect(link.hasAttribute('href')).toBe(false);
             expect(action).not.toHaveBeenCalled();
             expect(changed).not.toHaveBeenCalled();
@@ -91,6 +96,17 @@ it('routes plain surface clicks through the validated primary link without steal
     );
 });
 
+function linkCards(output: HTMLElement) {
+    const elements = output.querySelectorAll<HTMLElement>('[data-slot="card"]');
+    if (elements.length < 2) throw new Error('Expected safe and unsafe link cards');
+    const [card, unsafeCard] = elements;
+    const anchor = card.querySelector('a');
+    const unsafeAnchor = unsafeCard.querySelector('a');
+
+    if (!anchor || !unsafeAnchor) throw new Error('Expected primary links');
+    return { card, unsafeCard, anchor, unsafeAnchor };
+}
+
 it('forwards modifier and middle gestures using the resolved destination and rejects unsafe URLs', async () => {
     const navigate = vi.fn<(path: string) => void>();
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
@@ -106,13 +122,7 @@ it('forwards modifier and middle gestures using the resolved destination and rej
                 </Card>
             </LinkNavigationContext>,
             async (output) => {
-                const elements = output.querySelectorAll<HTMLElement>('[data-slot="card"]');
-                if (elements.length < 2) throw new Error('Expected safe and unsafe link cards');
-                const [card, unsafeCard] = elements;
-                const anchor = card.querySelector('a');
-                const unsafeAnchor = unsafeCard.querySelector('a');
-
-                if (!anchor || !unsafeAnchor) throw new Error('Expected primary links');
+                const { card, unsafeCard, anchor, unsafeAnchor } = linkCards(output);
                 const gestures: boolean[] = [];
                 anchor.addEventListener('click', (event) => {
                     gestures.push(event.ctrlKey);

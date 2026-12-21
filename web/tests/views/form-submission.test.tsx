@@ -46,6 +46,57 @@ export default function AttachmentForm() {
 }
 `);
 
+type User = ReturnType<typeof userEvent.setup>;
+
+async function openItem(output: HTMLElement, user: User) {
+    const add = [...output.querySelectorAll('button')].find((button) => button.textContent?.includes('Add item'));
+
+    if (!add) throw new Error('Expected the item action');
+
+    // Act
+    await act(async () => user.click(add));
+
+    const form = document.querySelector('form');
+    const title = document.querySelector<HTMLInputElement>('input[name="title"]');
+    const upload = document.querySelector<HTMLInputElement>('input[type="file"]');
+
+    if (!form || !title || !upload) throw new Error('Expected the item dialog form');
+    return { form, title, upload, user };
+}
+
+type Item = Awaited<ReturnType<typeof openItem>>;
+
+async function validateAttachment({ form, title, upload, user }: Item, writes: unknown[]) {
+    await act(async () => form.requestSubmit());
+
+    // Assert
+    expect(writes).toEqual([]);
+    expect(document.querySelectorAll('[role="alert"]').length).toBeGreaterThan(0);
+
+    await act(async () => user.type(title, 'Review invoice'));
+
+    // Native file inputs leave size validation to the form schema before any scoped write.
+    await act(async () => user.upload(upload, new File([new Uint8Array(10_485_761)], 'oversized.pdf')));
+    await act(async () => form.requestSubmit());
+    expect(writes).toEqual([]);
+    expect(form.textContent).toContain('Choose a file smaller than 10 MB.');
+}
+
+async function submitAttachment({ form, title, upload, user }: Item, writes: unknown[], file: File) {
+    await act(async () => user.upload(upload, file));
+    await act(async () => form.requestSubmit());
+    expect(writes).toEqual([
+        [
+            ['title', 'Review invoice'],
+            ['attachment', file]
+        ]
+    ]);
+    expect(document.contains(form)).toBe(true);
+    expect(title.value).toBe('Review invoice');
+    expect(upload.files?.[0]).toBe(file);
+    expect(form.textContent).toContain('Unavailable');
+}
+
 it('validates a compiled form, retains the file and draft on failure, and closes only after a successful retry', async () => {
     // Arrange
     const user = userEvent.setup();
@@ -70,49 +121,10 @@ it('validates a compiled form, retains the file and draft on failure, and closes
             </Suspense>
         </RequestContext>,
         async (output) => {
-            const add = [...output.querySelectorAll('button')].find((button) =>
-                button.textContent?.includes('Add item')
-            );
-
-            if (!add) throw new Error('Expected the item action');
-
-            // Act
-            await act(async () => user.click(add));
-
-            const form = document.querySelector('form');
-            const title = document.querySelector<HTMLInputElement>('input[name="title"]');
-            const upload = document.querySelector<HTMLInputElement>('input[type="file"]');
-
-            if (!form || !title || !upload) throw new Error('Expected the item dialog form');
-
-            await act(async () => form.requestSubmit());
-
-            // Assert
-            expect(writes).toEqual([]);
-            expect(document.querySelectorAll('[role="alert"]').length).toBeGreaterThan(0);
-
-            await act(async () => user.type(title, 'Review invoice'));
-
-            // Native file inputs leave size validation to the form schema before any scoped write.
-            await act(async () => user.upload(upload, new File([new Uint8Array(10_485_761)], 'oversized.pdf')));
-            await act(async () => form.requestSubmit());
-            expect(writes).toEqual([]);
-            expect(form.textContent).toContain('Choose a file smaller than 10 MB.');
-
-            await act(async () => user.upload(upload, file));
-            await act(async () => form.requestSubmit());
-            expect(writes).toEqual([
-                [
-                    ['title', 'Review invoice'],
-                    ['attachment', file]
-                ]
-            ]);
-            expect(document.contains(form)).toBe(true);
-            expect(title.value).toBe('Review invoice');
-            expect(upload.files?.[0]).toBe(file);
-            expect(form.textContent).toContain('Unavailable');
-
-            await act(async () => form.requestSubmit());
+            const item = await openItem(output, user);
+            await validateAttachment(item, writes);
+            await submitAttachment(item, writes, file);
+            await act(async () => item.form.requestSubmit());
             expect(writes).toEqual([
                 [
                     ['title', 'Review invoice'],
@@ -128,12 +140,7 @@ it('validates a compiled form, retains the file and draft on failure, and closes
     );
 });
 
-it('shares draft updates, validation and reset between custom and named controls', async () => {
-    // Arrange
-    const user = userEvent.setup();
-    const { promise: pending, resolve: complete } = Promise.withResolvers<null>();
-    const request = vi.fn(async () => await pending);
-    const Editor = compileView(`
+const Editor = compileView(`
         export default function Editor() {
             const form = useForm('/api/orders', {
                 defaultValues: { title: '', point: { x: 0 }, active: false, status: 'draft' },
@@ -163,6 +170,48 @@ it('shares draft updates, validation and reset between custom and named controls
             </Form>;
         }
     `);
+
+function orderControls(output: HTMLElement) {
+    const title = output.querySelector<HTMLInputElement>('input[name="title"]');
+    const active = output.querySelector<HTMLElement>('[role="checkbox"]');
+    const point = output.querySelector<HTMLButtonElement>('button[name="point"]');
+    const fill = output.querySelector('#fill');
+    const save = output.querySelector('button[type="submit"]');
+    const reset = output.querySelector('button[type="reset"]');
+    if (!title || !active || !point || !fill || !save || !reset) throw new Error('Missing order controls');
+    return { title, active, point, fill, save, reset, output };
+}
+
+type Order = ReturnType<typeof orderControls>;
+
+async function fillOrder({ title, active, fill, save }: Order, user: User) {
+    // Act
+    await act(async () => user.type(title, ' Order '));
+    await act(async () => user.click(active));
+    await act(async () => user.click(fill));
+    await act(async () => user.click(save));
+}
+
+function expectInvalid({ point, output }: Order) {
+    expect(point.textContent).toBe('1');
+    expect(point.getAttribute('aria-invalid')).toBe('true');
+    expect(referencedElement(point.getAttribute('aria-describedby'))?.textContent).toContain('Move further');
+    expect(output.querySelector('[role="combobox"]')?.textContent).toContain('Ready');
+}
+
+async function resetOrder({ reset, point, title, active, output }: Order, user: User) {
+    await act(async () => user.click(reset));
+    expect(point.textContent).toBe('0');
+    expect(title.value).toBe('');
+    expect(active.getAttribute('aria-checked')).toBe('false');
+    expect(output.querySelector('[role="combobox"]')?.textContent).toContain('Draft');
+}
+
+it('shares draft updates, validation and reset between custom and named controls', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    const { promise: pending, resolve: complete } = Promise.withResolvers<null>();
+    const request = vi.fn(async () => await pending);
     await withMounted(
         <RequestContext value={request}>
             <Suspense>
@@ -170,27 +219,12 @@ it('shares draft updates, validation and reset between custom and named controls
             </Suspense>
         </RequestContext>,
         async (output) => {
-            const title = output.querySelector<HTMLInputElement>('input[name="title"]');
-            const active = output.querySelector<HTMLElement>('[role="checkbox"]');
-            const point = output.querySelector<HTMLButtonElement>('button[name="point"]');
-            const fill = output.querySelector('#fill');
-            const save = output.querySelector('button[type="submit"]');
-            const reset = output.querySelector('button[type="reset"]');
-            if (!title || !active || !point || !fill || !save || !reset) throw new Error('Missing order controls');
-
-            // Act
-            await act(async () => user.type(title, ' Order '));
-            await act(async () => user.click(active));
-            await act(async () => user.click(fill));
-            await act(async () => user.click(save));
-
+            const controls = orderControls(output);
+            const { point, save } = controls;
+            await fillOrder(controls, user);
             // Assert
             expect(request).not.toHaveBeenCalled();
-            expect(point.textContent).toBe('1');
-            expect(point.getAttribute('aria-invalid')).toBe('true');
-            expect(referencedElement(point.getAttribute('aria-describedby'))?.textContent).toContain('Move further');
-            expect(output.querySelector('[role="combobox"]')?.textContent).toContain('Ready');
-
+            expectInvalid(controls);
             // Act
             await act(async () => user.click(point));
             await act(async () => user.click(save));
@@ -198,16 +232,12 @@ it('shares draft updates, validation and reset between custom and named controls
             // Assert
             expect(request).toHaveBeenCalledExactlyOnceWith('/api/orders', {
                 method: 'POST',
-                form: [['order', JSON.stringify({ title: 'Order', point: { x: 2 }, active: true, status: 'ready' })]]
+                form: [['order', '{"title":"Order","point":{"x":2},"active":true,"status":"ready"}']]
             });
             expect(save.hasAttribute('disabled')).toBe(true);
             await act(async () => complete(null));
             expect(save.hasAttribute('disabled')).toBe(false);
-            await act(async () => user.click(reset));
-            expect(point.textContent).toBe('0');
-            expect(title.value).toBe('');
-            expect(active.getAttribute('aria-checked')).toBe('false');
-            expect(output.querySelector('[role="combobox"]')?.textContent).toContain('Draft');
+            await resetOrder(controls, user);
         }
     );
 });
@@ -239,19 +269,16 @@ it('shares callback submissions until asynchronous error handling finishes and a
 
             // Act
             const first = submit('First');
-            const duplicate = submit('Duplicate');
+            expect(submit('Duplicate')).toBe(first);
             await started;
-            const duringHandling = submit('Still duplicate');
+            expect(submit('Still duplicate')).toBe(first);
             finishHandling();
             await first;
             await submit('Retry');
-
-            // Assert
-            expect(duplicate).toBe(first);
-            expect(duringHandling).toBe(first);
-            expect(action.mock.calls).toEqual([['First'], ['Retry']]);
-            expect(reportError).toHaveBeenCalledExactlyOnceWith(cause);
-            expect(onError).toHaveBeenCalledExactlyOnceWith(cause);
         }
     );
+    // Assert
+    expect(action.mock.calls).toEqual([['First'], ['Retry']]);
+    expect(reportError).toHaveBeenCalledExactlyOnceWith(cause);
+    expect(onError).toHaveBeenCalledExactlyOnceWith(cause);
 });

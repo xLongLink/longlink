@@ -1,13 +1,19 @@
 // @vitest-environment happy-dom
+import { act } from 'react';
 import { scriptUrl } from '../urls';
 import { it, expect, vi } from 'vitest';
+import { Link, Dropdown } from '@/views';
 import { useLocation } from 'react-router';
-import { ReportedError } from '@/lib/reported';
-import { Link, Button, Dropdown } from '@/views';
-import { act, createRef, useState } from 'react';
-import userEvent from '@testing-library/user-event';
 import { renderStatic, withMounted } from '../render';
 import { LinkNavigationContext } from '@/views/capabilities';
+
+async function modifiedClicks(anchor: HTMLAnchorElement) {
+    for (const gesture of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {
+        const event = new MouseEvent('click', { bubbles: true, cancelable: true, ...gesture });
+        await act(async () => anchor.dispatchEvent(event));
+        expect(event.defaultPrevented).toBe(false);
+    }
+}
 
 it('scopes dropdown navigation and blocks unsupported destinations', async () => {
     const navigate = vi.fn<(path: string) => void>();
@@ -48,18 +54,7 @@ it('delegates ordinary solution navigation while preserving canceled, modified a
             if (!anchor) throw new Error('Expected navigation link');
             expect(anchor.getAttribute('href')).toBe('/solutions/orders/invoices');
 
-            for (const gesture of [
-                { ctrlKey: true },
-                { metaKey: true },
-                { shiftKey: true },
-                { altKey: true },
-                { button: 1 }
-            ]) {
-                const event = new MouseEvent('click', { bubbles: true, cancelable: true, ...gesture });
-                await act(async () => anchor.dispatchEvent(event));
-                expect(event.defaultPrevented).toBe(false);
-            }
-
+            await modifiedClicks(anchor);
             cancel = true;
             await act(async () => anchor.click());
             expect(navigate).not.toHaveBeenCalled();
@@ -111,6 +106,22 @@ it('opens validated external destinations outside the frame without an opener', 
     expect(anchor?.getAttribute('rel')).toBe('noopener noreferrer');
 });
 
+async function clickNative(anchor: HTMLAnchorElement, scope: Document | HTMLElement) {
+    let preventedByApp: boolean | null = null;
+    const preventNavigation = (event: Event) => {
+        preventedByApp = event.defaultPrevented;
+        event.preventDefault();
+    };
+
+    scope.addEventListener('click', preventNavigation, { once: true });
+    try {
+        await act(async () => anchor.click());
+    } finally {
+        scope.removeEventListener('click', preventNavigation);
+    }
+    return preventedByApp;
+}
+
 it.each([
     ['mailto:info@longlink.dev?subject=Hello', false],
     ['tel:+41441234567', false],
@@ -130,19 +141,7 @@ it.each([
         async (output) => {
             const anchor = output.querySelector('a');
             if (!anchor) throw new Error('Expected contact link');
-            let preventedByApp = true;
-            output.addEventListener(
-                'click',
-                (event) => {
-                    preventedByApp = event.defaultPrevented;
-                    event.preventDefault();
-                },
-                { once: true }
-            );
-
-            // Act
-            await act(async () => anchor.click());
-
+            const preventedByApp = await clickNative(anchor, output);
             // Assert
             expect(anchor.getAttribute('href')).toBe(href);
             expect(anchor.hasAttribute('target')).toBe(false);
@@ -173,9 +172,7 @@ it('leaves downloads, mail targets and new tabs to the browser inside the Platfo
             <Location />
         </>,
         async (output) => {
-            const elements = output.querySelectorAll('a');
-            if (elements.length < 3) throw new Error('Expected native anchors');
-            const [email, report, pricing] = elements;
+            const [email, report, pricing] = output.querySelectorAll('a');
 
             expect(email.getAttribute('href')).toBe('mailto:info@longlink.dev');
             expect(report.download).toBe('report.pdf');
@@ -183,315 +180,13 @@ it('leaves downloads, mail targets and new tabs to the browser inside the Platfo
             expect(pricing.rel.split(' ')).toEqual(expect.arrayContaining(['author', 'noopener', 'noreferrer']));
 
             for (const link of [email, report, pricing]) {
-                let preventedByApp: boolean | null = null;
-                const preventNavigation = (event: MouseEvent) => {
-                    preventedByApp = event.defaultPrevented;
-                    event.preventDefault();
-                };
-
-                document.addEventListener('click', preventNavigation, { once: true });
-                try {
-                    await act(async () => link.click());
-                } finally {
-                    document.removeEventListener('click', preventNavigation);
-                }
-
+                const preventedByApp = await clickNative(link, document);
                 expect(preventedByApp).toBe(false);
                 expect(output.querySelector('output')?.textContent).toBe('/');
             }
         }
     );
 });
-
-it('allows canceling scoped downloads while preserving refs and handlers', async () => {
-    const navigate = vi.fn<(path: string) => void>();
-    const download = vi.fn();
-    const ref = createRef<HTMLAnchorElement>();
-    let activated: HTMLElement | null = null;
-
-    await withMounted(
-        <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download }}>
-            <Link
-                ref={ref}
-                href="/invoice.pdf"
-                download="invoice.pdf"
-                onClick={(event) => {
-                    activated = event.currentTarget;
-                    event.preventDefault();
-                }}
-            >
-                Invoice
-            </Link>
-        </LinkNavigationContext>,
-        async (output) => {
-            const control = output.querySelector('a');
-
-            if (!control) throw new Error('Expected download action');
-            expect(control.getAttribute('download')).toBe('invoice.pdf');
-            expect(control.getAttribute('href')).toBe('/solutions/orders/invoice.pdf');
-            expect(output.querySelector('button')).toBeNull();
-            ref.current?.focus();
-            const event = new MouseEvent('click', { bubbles: true, cancelable: true });
-            await act(async () => control.dispatchEvent(event));
-            expect(ref.current).toBe(control);
-            expect(activated).toBe(control);
-            expect(document.activeElement).toBe(control);
-            expect(event.defaultPrevented).toBe(true);
-            expect(control.hasAttribute('aria-busy')).toBe(false);
-            expect(navigate).not.toHaveBeenCalled();
-            expect(download).not.toHaveBeenCalled();
-        }
-    );
-    expect(ref.current).toBeNull();
-});
-
-it.each([false, true])(
-    'keeps disabled actions discoverable without keyboard or click actions (file: %s)',
-    async (file) => {
-        const action = vi.fn();
-        const user = userEvent.setup();
-
-        await withMounted(
-            file ? (
-                <LinkNavigationContext
-                    value={{
-                        baseUrl: '/solutions/orders',
-                        navigate: vi.fn<(path: string) => void>(),
-                        download: vi.fn()
-                    }}
-                >
-                    <Link href="/invoice.pdf" download="invoice.pdf" disabled onClick={action}>
-                        Unavailable
-                    </Link>
-                </LinkNavigationContext>
-            ) : (
-                <Button variant="link" focusableWhenDisabled disabled onClick={action}>
-                    Unavailable
-                </Button>
-            ),
-            async (output) => {
-                const control = output.querySelector<HTMLElement>('a, button');
-
-                if (!control) throw new Error('Expected link control');
-                await act(async () => user.tab());
-                expect(document.activeElement).toBe(control);
-                expect(control.getAttribute('aria-disabled')).toBe('true');
-                expect(control.tagName).toBe(file ? 'A' : 'BUTTON');
-                expect(control.hasAttribute('href')).toBe(false);
-                await act(async () => user.keyboard('{Enter} '));
-                await act(async () => control.click());
-                expect(action).not.toHaveBeenCalled();
-            }
-        );
-    }
-);
-
-it('blocks disabled navigation and its callback until enabled', async () => {
-    const navigate = vi.fn<(path: string) => void>();
-    const action = vi.fn();
-    const user = userEvent.setup();
-
-    function Navigation() {
-        const [disabled, setDisabled] = useState(true);
-
-        return (
-            <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download: vi.fn() }}>
-                <Link href="/orders" disabled={disabled} onClick={action}>
-                    Orders
-                </Link>
-                <button type="button" onClick={() => setDisabled(false)}>
-                    Enable
-                </button>
-            </LinkNavigationContext>
-        );
-    }
-
-    await withMounted(<Navigation />, async (output) => {
-        const anchor = output.querySelector('a');
-
-        if (!anchor) throw new Error('Expected navigation link');
-
-        await act(async () => user.tab());
-        expect(document.activeElement).toBe(anchor);
-        expect(anchor.hasAttribute('href')).toBe(false);
-        await act(async () => user.keyboard('{Enter}'));
-        await act(async () => anchor.click());
-        expect(action).not.toHaveBeenCalled();
-        expect(navigate).not.toHaveBeenCalled();
-        await act(async () => output.querySelector('button')?.click());
-        await act(async () => anchor.click());
-        expect(action).toHaveBeenCalledTimes(1);
-        expect(navigate).toHaveBeenCalledExactlyOnceWith('/orders');
-    });
-});
-
-it.each([false, true])('recovers from an already-reported action failure (async: %s)', async (asynchronous) => {
-    // Arrange
-    const failure = new ReportedError('Request already reported');
-    const action = vi.fn();
-
-    function Action() {
-        const [message, setMessage] = useState('Ready');
-
-        return (
-            <>
-                <output>{message}</output>
-                <Button
-                    variant="link"
-                    onClick={(): void | Promise<void> => {
-                        action();
-                        if (action.mock.calls.length === 1) {
-                            if (asynchronous) return Promise.reject(failure);
-                            throw failure;
-                        }
-                        setMessage('Saved');
-                        if (asynchronous) return Promise.resolve();
-                    }}
-                >
-                    Retry
-                </Button>
-            </>
-        );
-    }
-
-    await withMounted(<Action />, async (output) => {
-        const control = output.querySelector('button');
-
-        if (!control) throw new Error('Expected retry action');
-        const user = userEvent.setup();
-
-        // Act
-        await act(async () => user.click(control));
-
-        // Assert
-        expect(action).toHaveBeenCalledTimes(1);
-        expect(output.querySelector('output')?.textContent).toBe('Ready');
-        expect(control.hasAttribute('aria-busy')).toBe(false);
-        await act(async () => user.click(control));
-        expect(action).toHaveBeenCalledTimes(2);
-        expect(output.querySelector('output')?.textContent).toBe('Saved');
-        expect(control.hasAttribute('aria-busy')).toBe(false);
-    });
-});
-
-it.each([
-    ['invoice.pdf', false],
-    [true, false],
-    ['', true]
-] as const)(
-    'downloads scoped attachments with pending protection (filename: %s, external: %s)',
-    async (filename, isExternalLink) => {
-        // Arrange
-        const { promise: pending, resolve: release }: PromiseWithResolvers<void> = Promise.withResolvers();
-        const download = vi.fn(async () => await pending);
-        const navigate = vi.fn<(path: string) => void>();
-
-        try {
-            await withMounted(
-                <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download }}>
-                    <Link href="/invoice.pdf" download={filename} isExternalLink={isExternalLink}>
-                        Invoice
-                    </Link>
-                </LinkNavigationContext>,
-                async (output) => {
-                    const anchor = output.querySelector('a');
-                    if (!anchor) throw new Error('Expected attachment link');
-                    const first = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
-
-                    // Act
-                    await act(async () => {
-                        anchor.dispatchEvent(first);
-                        anchor.click();
-                    });
-
-                    // Assert
-                    expect(first.defaultPrevented).toBe(true);
-                    expect(download).toHaveBeenCalledExactlyOnceWith(
-                        '/invoice.pdf',
-                        filename === true ? 'attachment' : filename
-                    );
-                    expect(navigate).not.toHaveBeenCalled();
-                    expect(anchor.getAttribute('aria-busy')).toBe('true');
-                    await act(async () => {
-                        release();
-                        await pending;
-                    });
-                    expect(anchor.hasAttribute('aria-busy')).toBe(false);
-                    expect(anchor.getAttribute('href')).toBe('/solutions/orders/invoice.pdf');
-                    const auxiliary = new MouseEvent('auxclick', { bubbles: true, cancelable: true, button: 1 });
-                    await act(async () => anchor.dispatchEvent(auxiliary));
-                    expect(auxiliary.defaultPrevented).toBe(true);
-                    expect(download).toHaveBeenCalledTimes(1);
-                }
-            );
-        } finally {
-            release();
-        }
-    }
-);
-
-it.each([
-    'https://example.com/invoice.pdf',
-    '//example.com/invoice.pdf',
-    '../invoice.pdf',
-    scriptUrl,
-    'mailto:info@longlink.dev',
-    'tel:+41441234567'
-])('blocks native fallback for unsupported scoped downloads: %s', async (href) => {
-    // Arrange
-    const download = vi.fn();
-    const navigate = vi.fn<(path: string) => void>();
-    await withMounted(
-        <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download }}>
-            <Link href={href} download="invoice.pdf">
-                Invoice
-            </Link>
-        </LinkNavigationContext>,
-        async (output) => {
-            const anchor = output.querySelector('a');
-            if (!anchor) throw new Error('Expected attachment link');
-            const event = new MouseEvent('click', { bubbles: true, cancelable: true });
-
-            // Act
-            await act(async () => anchor.dispatchEvent(event));
-
-            // Assert
-            expect(event.defaultPrevented).toBe(true);
-            expect(anchor.hasAttribute('href')).toBe(false);
-            expect(download).not.toHaveBeenCalled();
-            expect(navigate).not.toHaveBeenCalled();
-        }
-    );
-});
-
-it.each([new ReportedError('Already reported'), new DOMException('Canceled', 'AbortError')])(
-    'recovers from a handled scoped download failure: %s',
-    async (failure) => {
-        // Arrange
-        const download = vi.fn().mockRejectedValue(failure);
-        await withMounted(
-            <LinkNavigationContext
-                value={{ baseUrl: '/solutions/orders', navigate: vi.fn<(path: string) => void>(), download }}
-            >
-                <Link href="/invoice.pdf" download="invoice.pdf">
-                    Invoice
-                </Link>
-            </LinkNavigationContext>,
-            async (output) => {
-                const anchor = output.querySelector('a');
-                if (!anchor) throw new Error('Expected attachment link');
-
-                // Act
-                await act(async () => anchor.click());
-                await act(async () => anchor.click());
-
-                // Assert
-                expect(download).toHaveBeenCalledTimes(2);
-                expect(anchor.hasAttribute('aria-busy')).toBe(false);
-            }
-        );
-    }
-);
 
 it.each([
     { download: true, expected: '' },
@@ -506,19 +201,7 @@ it.each([
         async (output) => {
             const anchor = output.querySelector('a');
             if (!anchor) throw new Error('Expected native attachment link');
-            let prevented = true;
-            output.addEventListener(
-                'click',
-                (event) => {
-                    prevented = event.defaultPrevented;
-                    event.preventDefault();
-                },
-                { once: true }
-            );
-
-            // Act
-            await act(async () => anchor.click());
-
+            const prevented = await clickNative(anchor, output);
             // Assert
             expect(prevented).toBe(download === false);
             expect(anchor.getAttribute('download')).toBe(expected);

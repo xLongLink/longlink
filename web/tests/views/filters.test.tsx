@@ -9,6 +9,28 @@ import type { FilterQuery } from '@xlonglink/core/ui';
 import { UrlStateContext } from '@/views/capabilities';
 import { parseFilterQuery, serializeFilterQuery } from '@/views/filter-url';
 
+async function addCity(output: HTMLElement) {
+    const events = userEvent.setup();
+    const add = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Add filter');
+    if (!add) throw new Error('Missing Add filter');
+
+    // Act
+    await act(async () => events.click(add));
+    const city = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find((option) =>
+        option.textContent?.includes('City')
+    );
+    if (!city) throw new Error('Missing City field');
+    await act(async () => events.click(city));
+    return events;
+}
+
+function deeplyNested(query: FilterQuery) {
+    let nested = query;
+    for (let depth = 0; depth < 10; depth += 1)
+        nested = { id: `group${depth}`, type: 'group', combinator: 'and', rules: [nested] };
+    return JSON.stringify(nested);
+}
+
 it('persists filter edits as a full query and clears only its own URL key', async () => {
     // Arrange
     const selected = vi.fn();
@@ -36,18 +58,7 @@ it('persists filter edits as a full query and clears only its own URL key', asyn
         );
     }
     await withMounted(<Example />, async (output) => {
-        const events = userEvent.setup();
-        const add = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Add filter');
-        if (!add) throw new Error('Missing Add filter');
-
-        // Act
-        await act(async () => events.click(add));
-        const city = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find((option) =>
-            option.textContent?.includes('City')
-        );
-        if (!city) throw new Error('Missing City field');
-        await act(async () => events.click(city));
-
+        const events = await addCity(output);
         // Assert
         const params = new URLSearchParams(output.querySelector('output')?.textContent ?? '');
         expect(params.get('section')).toBe('activity');
@@ -91,10 +102,7 @@ it('rejects unsafe or oversized URL queries without changing valid nested semant
     for (const value of [new Date(), new Map(), Number.NaN, Infinity, noop, 'x'.repeat(8192)]) {
         expect(serializeFilterQuery({ ...query, rules: [{ ...rule, value }] })).toBeNull();
     }
-    let nested = query;
-    for (let depth = 0; depth < 10; depth += 1)
-        nested = { id: `group${depth}`, type: 'group', combinator: 'and', rules: [nested] };
-    expect(parseFilterQuery(JSON.stringify(nested))).toBeNull();
+    expect(parseFilterQuery(deeplyNested(query))).toBeNull();
 });
 
 it('restores the new key when a mounted Filters changes IDs with the same URL value', async () => {
