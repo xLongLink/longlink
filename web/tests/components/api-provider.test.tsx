@@ -134,13 +134,14 @@ it('retains its query runtime through StrictMode replay and clears it after unmo
             effects += 1;
             observed.client = queryClient;
             queryClient.setQueryData(['api', 'retained'], 'Cached document');
-            void queryClient.prefetchQuery({
+            const pending = queryClient.query({
                 queryKey: ['api', 'pending'],
                 queryFn: async (context) => {
                     signals.push(context.signal);
                     return response;
                 }
             });
+            void Promise.allSettled([pending]);
         }, [queryClient]);
         return null;
     }

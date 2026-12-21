@@ -1,8 +1,8 @@
 import type { z } from 'zod';
-import type { FormEvent } from 'react';
 import * as forms from 'react-hook-form';
 import { useContext, useRef } from 'react';
 import type { ViewData } from '../protocol';
+import type { SyntheticEvent } from 'react';
 import { ApiErrorContext } from '@/lib/errors';
 import { ReportedError } from '@/lib/reported';
 import { RequestContext } from '../capabilities';
@@ -58,7 +58,7 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
 ): forms.UseFormReturn<T, unknown, U> & {
     schema: z.ZodType<U, T> | undefined;
     submit: (data?: T | FormData) => Promise<void>;
-    onSubmit: (event?: FormEvent<HTMLFormElement>) => Promise<void>;
+    onSubmit: (event?: SyntheticEvent<HTMLFormElement>) => Promise<void>;
 } {
     const request = useContext(RequestContext);
     const reportError = useContext(ApiErrorContext);
@@ -128,7 +128,7 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
         }
     });
 
-    const onSubmit = async (event?: FormEvent<HTMLFormElement>): Promise<void> => {
+    const onSubmit = async (event?: SyntheticEvent<HTMLFormElement>): Promise<void> => {
         event?.preventDefault();
         event?.stopPropagation();
         try {
