@@ -1,95 +1,91 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
-import { user } from '../../render';
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import Page from '@/platform/routes/auth/mcp';
-import { ApiErrorContext } from '@/lib/errors';
-import userEvent from '@testing-library/user-event';
 import { AccountProvider } from '@/platform/account';
-
-const solution = {
-    id: '00000000-0000-4000-8000-000000000004',
-    name: 'Invoices',
-    organization_id: '00000000-0000-4000-8000-000000000005',
-    organization_name: 'Acme'
-};
-
-async function selectSolution(output: HTMLElement) {
-    const events = userEvent.setup();
-    const organization = output.querySelector('[role="combobox"]');
-    if (!organization) throw new Error('Expected organization selection');
-    await act(async () => events.click(organization));
-    const option = [...document.querySelectorAll('[role="option"]')].find(
-        (item) => item.textContent === solution.organization_name
-    );
-    if (!option) throw new Error('Expected the organization option');
-    await act(async () => events.click(option));
-    const checkbox = output.querySelector('[role="checkbox"]');
-    if (!checkbox) throw new Error('Expected Solution selection');
-    await act(async () => events.click(checkbox));
-}
+import { solution, selectSolution, consent, consentRequests } from './consent';
 
 it('withholds approval actions until the server has validated the consent request', async () => {
     // Arrange
-    let resolveConsent: ((response: Response) => void) | null = null;
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const { pathname } = new URL(request.url);
+    const pending = Promise.withResolvers<Response>();
+    using transport = consentRequests(async () => pending.promise);
+    await withMounted(
+        <AccountProvider>
+            <Page />
+        </AccountProvider>,
+        async (output) => {
+            await act(async () => {
+                await vi.waitFor(() => expect(transport.requests.at(1)?.url).toContain('/api/v1/mcp/consent'));
+            });
+            expect(output.querySelector('[name="decision"]')).toBeNull();
 
-        if (request.method === 'GET' && pathname === '/api/v1/me') return Response.json(user);
+            await act(async () => pending.resolve(consent()));
+            // Assert
+            await vi.waitFor(() => {
+                expect(output.querySelector('button[name="decision"][value="allow"]')?.textContent).toBe(
+                    'Allow access'
+                );
+                expect(output.querySelector('button[name="decision"][value="deny"]')?.textContent).toBe('Deny');
+            });
+        },
+        { path: '/mcp/authorize' }
+    );
+});
 
-        if (request.method === 'GET' && pathname === '/api/v1/mcp/consent') {
-            const { promise, resolve } = Promise.withResolvers<Response>();
-            resolveConsent = resolve;
-            return await promise;
-        }
+const authorization = {
+    client_id: '00000000-0000-4000-8000-000000000003',
+    redirect_uri: 'https://client.example/callback?source=mcp&session=one%2Btwo',
+    response_type: 'code',
+    resource: 'http://localhost/api/v1/mcp',
+    scope: 'mcp',
+    state: 'session +/&?=#% value',
+    code_challenge: 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG',
+    code_challenge_method: 'S256'
+};
 
-        throw new Error(`Unexpected request: ${request.method} ${request.url}`);
+async function submitDecision(output: HTMLElement, approve: boolean, label: string) {
+    await act(async () => {
+        await vi.waitFor(() => expect(output.textContent).toContain('MCP client requests access to LongLink.'));
     });
 
-    try {
-        await withMounted(
-            <AccountProvider>
-                <Page />
-            </AccountProvider>,
-            async (output) => {
-                await act(async () => {
-                    await vi.waitFor(() => expect(resolveConsent).not.toBeNull());
-                });
-                expect(output.querySelector('[name="decision"]')).toBeNull();
-
-                const respond = resolveConsent;
-
-                if (!respond) throw new Error('Expected the pending consent request');
-
-                // Act
-                await act(async () =>
-                    respond(
-                        Response.json({
-                            client_name: 'MCP client',
-                            redirect_uri: 'https://client.example/callback',
-                            solutions: [solution],
-                            expires_in: 2_592_000
-                        })
-                    )
-                );
-
-                // Assert
-                await vi.waitFor(() => {
-                    expect(output.querySelector('button[name="decision"][value="allow"]')?.textContent).toBe(
-                        'Allow access'
-                    );
-                    expect(output.querySelector('button[name="decision"][value="deny"]')?.textContent).toBe('Deny');
-                });
-            },
-            { path: '/mcp/authorize' }
-        );
-    } finally {
-        transport.mockRestore();
+    if (approve) {
+        expect(output.querySelector<HTMLButtonElement>('button[value="allow"]')?.disabled).toBe(true);
+        await selectSolution(output);
     }
-});
+    const button = [...output.querySelectorAll('button')].find((candidate) => candidate.textContent === label);
+
+    if (!button) throw new Error(`Expected the ${label} button`);
+
+    // Act
+    await act(async () => button.click());
+}
+
+async function expectDecision(requests: Request[], approve: boolean) {
+    expect(requests.map((request) => `${request.method} ${new URL(request.url).pathname}`)).toEqual([
+        'GET /api/v1/me',
+        'GET /api/v1/mcp/consent',
+        'POST /api/v1/mcp/consent'
+    ]);
+    const consentRequest = requests.at(1);
+
+    if (!consentRequest) throw new Error('Expected the consent request');
+
+    expect(Object.fromEntries(new URL(consentRequest.url).searchParams)).toEqual(authorization);
+
+    const decisionRequest = requests.at(2);
+
+    if (!decisionRequest) throw new Error('Expected the decision request');
+
+    expect(new URL(decisionRequest.url).search).toBe('');
+    expect(await decisionRequest.clone().json()).toEqual({
+        ...authorization,
+        approve,
+        organization_id: approve ? solution.organization_id : null,
+        solution_ids: approve ? [solution.id] : []
+    });
+}
 
 it.each([
     ['Allow access', true, 'https://client.example/callback?code=approved&state=returned'],
@@ -98,211 +94,27 @@ it.each([
     'submits %s with the authorization parameters and follows the server redirect',
     async (label, approve, url) => {
         // Arrange
-        const authorization = {
-            client_id: '00000000-0000-4000-8000-000000000003',
-            redirect_uri: 'https://client.example/callback?source=mcp&session=one%2Btwo',
-            response_type: 'code',
-            resource: 'http://localhost/api/v1/mcp',
-            scope: 'mcp',
-            state: 'session +/&?=#% value',
-            code_challenge: 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG',
-            code_challenge_method: 'S256'
-        };
-
-        const requests: Request[] = [];
-
-        const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-            const request = input instanceof Request ? input : new Request(input, options);
-            const { pathname } = new URL(request.url);
-            requests.push(request);
-
-            if (request.method === 'GET' && pathname === '/api/v1/me') return Response.json(user);
-
-            if (request.method === 'GET' && pathname === '/api/v1/mcp/consent') {
-                return Response.json({
-                    client_name: 'MCP client',
-                    redirect_uri: authorization.redirect_uri,
-                    solutions: [solution],
-                    expires_in: 2_592_000
-                });
-            }
-
-            if (request.method === 'POST' && pathname === '/api/v1/mcp/consent') {
-                return Response.json({ url });
-            }
-
-            throw new Error(`Unexpected request: ${request.method} ${request.url}`);
-        });
+        using transport = consentRequests(
+            () => consent(authorization.redirect_uri),
+            () => Response.json({ url })
+        );
+        const navigation = vi.spyOn(window.location, 'assign').mockReturnValue();
 
         try {
-            const navigation = vi.spyOn(window.location, 'assign').mockReturnValue();
-
-            try {
-                await withMounted(
-                    <AccountProvider>
-                        <Page />
-                    </AccountProvider>,
-                    async (output) => {
-                        await act(async () => {
-                            await vi.waitFor(() =>
-                                expect(output.textContent).toContain('MCP client requests access to LongLink.')
-                            );
-                        });
-
-                        if (approve) {
-                            expect(output.querySelector<HTMLButtonElement>('button[value="allow"]')?.disabled).toBe(
-                                true
-                            );
-                            await selectSolution(output);
-                        }
-                        const button = [...output.querySelectorAll('button')].find(
-                            (candidate) => candidate.textContent === label
-                        );
-
-                        if (!button) throw new Error(`Expected the ${label} button`);
-
-                        // Act
-                        await act(async () => button.click());
-
-                        // Assert
-                        await vi.waitFor(() => expect(navigation).toHaveBeenCalledExactlyOnceWith(url));
-                        expect(requests.map((request) => `${request.method} ${new URL(request.url).pathname}`)).toEqual(
-                            ['GET /api/v1/me', 'GET /api/v1/mcp/consent', 'POST /api/v1/mcp/consent']
-                        );
-                        const consentRequest = requests.at(1);
-
-                        if (!consentRequest) throw new Error('Expected the consent request');
-
-                        expect(Object.fromEntries(new URL(consentRequest.url).searchParams)).toEqual(authorization);
-
-                        const decisionRequest = requests.at(2);
-
-                        if (!decisionRequest) throw new Error('Expected the decision request');
-
-                        expect(new URL(decisionRequest.url).search).toBe('');
-                        expect(await decisionRequest.clone().json()).toEqual({
-                            ...authorization,
-                            approve,
-                            organization_id: approve ? solution.organization_id : null,
-                            solution_ids: approve ? [solution.id] : []
-                        });
-                    },
-                    { path: `/mcp/authorize?${new URLSearchParams(authorization)}` }
-                );
-            } finally {
-                navigation.mockRestore();
-            }
+            await withMounted(
+                <AccountProvider>
+                    <Page />
+                </AccountProvider>,
+                async (output) => {
+                    await submitDecision(output, approve, label);
+                    // Assert
+                    await vi.waitFor(() => expect(navigation).toHaveBeenCalledExactlyOnceWith(url));
+                    await expectDecision(transport.requests, approve);
+                },
+                { path: `/mcp/authorize?${new URLSearchParams(authorization)}` }
+            );
         } finally {
-            transport.mockRestore();
+            navigation.mockRestore();
         }
     }
 );
-
-it('prevents duplicate decisions while pending and permits retry after a reported, invalid redirect response', async () => {
-    // Arrange
-    const decisions: { request: Request; respond: (response: Response) => void }[] = [];
-    const reportError = vi.fn<(error: unknown) => void>();
-    const url = 'https://client.example/callback?error=access_denied';
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const { pathname } = new URL(request.url);
-
-        if (request.method === 'GET' && pathname === '/api/v1/me') return Response.json(user);
-
-        if (request.method === 'GET' && pathname === '/api/v1/mcp/consent') {
-            return Response.json({
-                client_name: 'MCP client',
-                redirect_uri: 'https://client.example/callback',
-                solutions: [solution],
-                expires_in: 2_592_000
-            });
-        }
-
-        if (request.method === 'POST' && pathname === '/api/v1/mcp/consent') {
-            const { promise, resolve } = Promise.withResolvers<Response>();
-            decisions.push({ request, respond: resolve });
-            return await promise;
-        }
-
-        throw new Error(`Unexpected request: ${request.method} ${request.url}`);
-    });
-    const navigation = vi.spyOn(window.location, 'assign').mockReturnValue();
-
-    try {
-        await withMounted(
-            <ApiErrorContext value={reportError}>
-                <AccountProvider>
-                    <Page />
-                </AccountProvider>
-            </ApiErrorContext>,
-            async (output) => {
-                await act(async () => {
-                    await vi.waitFor(() => expect(output.textContent).toContain('Allow access'));
-                });
-
-                const form = output.querySelector('form');
-                const fieldset = form?.querySelector('fieldset');
-                const allow = output.querySelector<HTMLButtonElement>('button[value="allow"]');
-                const deny = output.querySelector<HTMLButtonElement>('button[value="deny"]');
-
-                if (!form || !fieldset || !allow || !deny) throw new Error('Expected consent controls');
-                await selectSolution(output);
-
-                // Activate both decisions before React can disable the fieldset.
-                await act(async () => {
-                    allow.click();
-                    deny.click();
-                });
-                await vi.waitFor(() => expect(decisions).toHaveLength(1));
-                await vi.waitFor(() => expect(form.getAttribute('aria-busy')).toBe('true'));
-                expect(await decisions[0]?.request.clone().json()).toEqual({
-                    approve: true,
-                    organization_id: solution.organization_id,
-                    solution_ids: [solution.id]
-                });
-                expect(fieldset.disabled).toBe(true);
-                expect(navigation).not.toHaveBeenCalled();
-
-                // An invalid response must not navigate or expose validation details inline.
-                const fail = decisions.at(0)?.respond;
-
-                if (!fail) throw new Error('Expected the pending decision');
-
-                await act(async () => fail(Response.json({ url: 42 })));
-                await vi.waitFor(() =>
-                    expect(output.querySelector('[role="alert"]')?.textContent).toBe(
-                        'Could not submit the decision. Please try again.'
-                    )
-                );
-                expect(reportError).toHaveBeenCalledOnce();
-                expect(navigation).not.toHaveBeenCalled();
-                expect(form.getAttribute('aria-busy')).toBe('false');
-                expect(fieldset.disabled).toBe(false);
-
-                // Retry with the other decision and clear the previous error while pending.
-                await act(async () => deny.click());
-                await vi.waitFor(() => expect(decisions).toHaveLength(2));
-                await vi.waitFor(() => expect(form.getAttribute('aria-busy')).toBe('true'));
-                expect(await decisions[1]?.request.clone().json()).toEqual({
-                    approve: false,
-                    organization_id: null,
-                    solution_ids: []
-                });
-                expect(output.querySelector('[role="alert"]')).toBeNull();
-
-                const succeed = decisions.at(1)?.respond;
-
-                if (!succeed) throw new Error('Expected the retry decision');
-
-                await act(async () => succeed(Response.json({ url })));
-                await vi.waitFor(() => expect(navigation).toHaveBeenCalledExactlyOnceWith(url));
-                expect(decisions).toHaveLength(2);
-                expect(reportError).toHaveBeenCalledOnce();
-            },
-            { path: '/mcp/authorize' }
-        );
-    } finally {
-        navigation.mockRestore();
-        transport.mockRestore();
-    }
-});

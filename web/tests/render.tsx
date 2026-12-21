@@ -61,10 +61,11 @@ export async function withMounted(
     check: (output: HTMLElement) => Promise<void>,
     {
         path = '/',
+        onCaughtError,
         client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
-    }: { path?: string; client?: QueryClient } = {}
+    }: { path?: string; client?: QueryClient; onCaughtError?: RootOptions['onCaughtError'] } = {}
 ) {
-    const root = mountRoot();
+    const root = mountRoot({ onCaughtError });
 
     try {
         await root.render(
@@ -96,6 +97,9 @@ export function mountRoot(options?: RootOptions) {
         output,
         async render(children: ReactNode) {
             await act(async () => root.render(children));
+        },
+        async [Symbol.asyncDispose]() {
+            await this.unmount();
         },
         async unmount() {
             try {

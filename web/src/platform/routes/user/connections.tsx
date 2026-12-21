@@ -82,13 +82,10 @@ export default function Connections() {
                             const data = new FormData(event.currentTarget);
                             const solutionIds = data.getAll('solution');
                             run(async () => {
-                                if (solutionIds.length === 0) {
-                                    await api.delete(`/api/v1/mcp/tokens/${connection.id}`);
-                                } else {
-                                    await api.patch(`/api/v1/mcp/tokens/${connection.id}`, {
-                                        json: { solution_ids: solutionIds }
-                                    });
-                                }
+                                const endpoint = `/api/v1/mcp/tokens/${connection.id}`;
+                                await (solutionIds.length === 0
+                                    ? api.delete(endpoint)
+                                    : api.patch(endpoint, { json: { solution_ids: solutionIds } }));
                                 await invalidate();
                                 notify(solutionIds.length === 0 ? 'Disconnected' : 'Access updated');
                             });

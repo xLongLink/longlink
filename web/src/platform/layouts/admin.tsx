@@ -23,8 +23,9 @@ export default function Admin() {
             action={<ProfileMenu />}
             homeHref="/user/organizations"
             breadcrumb={<Breadcrumbs items={[{ label: 'Admin' }]} />}
-            tabs={adminNavigation.map(({ icon: Icon, ...tab }) => ({
-                ...tab,
+            tabs={adminNavigation.map(({ icon: Icon, label, href }) => ({
+                label,
+                href,
                 icon: <Icon aria-hidden="true" size={16} />
             }))}
         >

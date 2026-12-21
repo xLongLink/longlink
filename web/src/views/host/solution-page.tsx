@@ -98,7 +98,7 @@ function useSolutionTabs({ manifest, viewsUrl, requestBaseUrl, navigationBaseUrl
                     ) : (
                         <FileText aria-hidden="true" size={16} />
                     ),
-                prefetch: () => {
+                handlePrefetch: () => {
                     if (!view) return;
                     void prefetchView(view.path);
                 }

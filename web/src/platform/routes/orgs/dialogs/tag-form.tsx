@@ -32,11 +32,7 @@ export function TagForm({
 
     const submit = useSubmit(
         async (json: z.output<typeof tagSchema>) => {
-            if (tag) {
-                await api.patch(`${base}/tags/${tag.id}`, { json });
-            } else {
-                await api.post(`${base}/tags`, { json });
-            }
+            await (tag ? api.patch(`${base}/tags/${tag.id}`, { json }) : api.post(`${base}/tags`, { json }));
             await onSuccess();
         },
         () => form.setError('root', { message: 'Could not save the tab. Please try again.' })
@@ -66,7 +62,7 @@ export function TagForm({
                                 options={icons}
                                 value={field.value}
                                 ref={field.ref}
-                                onBlur={field.onBlur}
+                                onBlur={() => field.onBlur()}
                                 onChange={(value) => field.onChange(value ?? 'tag')}
                                 disabled={form.formState.isSubmitting}
                                 emptyText="No results found"

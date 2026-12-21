@@ -10,7 +10,7 @@ interface NavigationTab {
     href: string;
     icon?: ReactElement;
     label: string;
-    prefetch?: () => void;
+    handlePrefetch?: () => void;
 }
 
 interface PlatformProps {
@@ -74,8 +74,8 @@ function Navigation({
                         tooltip={tab.label}
                         aria-label={tab.label}
                         aria-current={selected === tab ? 'page' : undefined}
-                        onFocus={tab.prefetch}
-                        onPointerEnter={tab.prefetch}
+                        onFocus={tab.handlePrefetch}
+                        onPointerEnter={tab.handlePrefetch}
                         onClick={(event) => {
                             if (
                                 event.defaultPrevented ||
