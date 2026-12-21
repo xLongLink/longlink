@@ -20,6 +20,8 @@ const invoice = {
 };
 
 /** Mounts the section with real providers and an isolated HTTP API boundary. */
+const base = '/api/v1/organizations/acme';
+
 async function withInvoices(
     respond: (request: Request) => Response | Promise<Response>,
     check: (output: HTMLElement, render: (canManage: boolean) => Promise<void>, errors: unknown[]) => Promise<void>
@@ -30,9 +32,8 @@ async function withInvoices(
         return respond(request);
     });
 
-    const base = '/api/v1/organizations/acme';
     const root = mountRoot({ onCaughtError: vi.fn<() => void>() });
-    const { output } = root;
+
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
     const errors: unknown[] = [];
 
@@ -56,12 +57,38 @@ async function withInvoices(
     }
 
     try {
-        await check(output, render, errors);
+        await check(root.output, render, errors);
     } finally {
         await root.unmount();
         client.clear();
         transport.mockRestore();
     }
+}
+
+async function expectInvoice(output: HTMLElement) {
+    // Assert
+    await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('ACME-001'));
+    expect(output.querySelector('a[href="https://example.com/invoices/acme"]')?.textContent).toContain('ACME-001');
+    expect(
+        output.querySelector('a[href$="/api/v1/organizations/acme/invoices/in_acme/pdf"]')?.getAttribute('target')
+    ).toBe('_blank');
+}
+
+function expectHidden(output: HTMLElement) {
+    expect(output.querySelector('table')).toBeNull();
+    expect(output.querySelector('a[href="https://example.com/invoices/acme"]')).toBeNull();
+    expect(output.querySelector('a[href$="/api/v1/organizations/acme/invoices/in_acme/pdf"]')).toBeNull();
+}
+
+async function retryInvoices(output: HTMLElement) {
+    // Act
+    const retry = output.querySelector('button');
+    expect(retry?.textContent).toBe('Retry');
+    retry?.click();
+
+    // Assert
+    await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('ACME-001'));
+    expect(output.querySelector('button')).toBeNull();
 }
 
 it('loads private invoices only with owner access and hides them when access is revoked', async () => {
@@ -96,27 +123,16 @@ it('loads private invoices only with owner access and hides them when access is 
                 // Act
                 release();
 
-                // Assert
-                await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('ACME-001'));
-                expect(output.querySelector('a[href="https://example.com/invoices/acme"]')?.textContent).toContain(
-                    'ACME-001'
-                );
-                expect(
-                    output
-                        .querySelector('a[href$="/api/v1/organizations/acme/invoices/in_acme/pdf"]')
-                        ?.getAttribute('target')
-                ).toBe('_blank');
-                expect(requests).toHaveLength(1);
+                await expectInvoice(output);
 
                 // Act
                 await render(false);
 
                 // Assert
-                expect(output.querySelector('table')).toBeNull();
-                expect(output.querySelector('a[href="https://example.com/invoices/acme"]')).toBeNull();
-                expect(output.querySelector('a[href$="/api/v1/organizations/acme/invoices/in_acme/pdf"]')).toBeNull();
+                expectHidden(output);
             }
         );
+        expect(requests).toHaveLength(1);
     } finally {
         release();
     }
@@ -148,14 +164,8 @@ it('keeps a failed invoice read inside the section and retries it successfully',
                 expect.objectContaining({ name: 'ApiError', status: 503, message: 'Invoice provider unavailable' })
             ]);
 
-            // Act
-            const retry = output.querySelector('button');
-            expect(retry?.textContent).toBe('Retry');
-            retry?.click();
+            await retryInvoices(output);
 
-            // Assert
-            await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('ACME-001'));
-            expect(output.querySelector('button')).toBeNull();
             expect(requests).toEqual([
                 'GET /api/v1/organizations/acme/invoices',
                 'GET /api/v1/organizations/acme/invoices'
