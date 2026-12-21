@@ -1,13 +1,11 @@
 import type { z } from 'zod';
 import { useState } from 'react';
 import Connections from './connections';
-import { useLocation } from 'react-router';
 import AppearanceSettings from './appearance';
 import { ApiBoundary } from '@/components/api';
-import { Plug, UserRound, Building2 } from 'lucide-react';
+import { SettingsMenu } from '@/platform/layouts/settings';
 import OrganizationManagement from './organization-management';
 import type * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
 import { useUpdateUser, useAuthenticatedUser } from '@/platform/hooks/use-user';
 import { Box, Field, Text, Stack, Avatar, Heading, Input, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
 
@@ -27,15 +25,6 @@ export default function Settings() {
 function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> }) {
     const [name, setName] = useState(user.name);
     const userUpdate = useUpdateUser();
-    const location = useLocation();
-
-    // Unknown fragments select Account without loading other settings.
-    let section = 'account';
-    if (location.hash === '#organizations') {
-        section = 'organizations';
-    } else if (location.hash === '#connections') {
-        section = 'connections';
-    }
 
     /** Saves the validated account name and refreshes the profile. */
     function saveAccount() {
@@ -45,47 +34,28 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
     }
 
     // Keep account editing independent of organization loading and failures.
-    function renderContent() {
-        if (section === 'organizations') {
-            return (
-                <ApiBoundary>
-                    <OrganizationManagement presentation="settings" />
-                </ApiBoundary>
-            );
-        }
-        if (section === 'connections') {
-            return (
-                <ApiBoundary>
-                    <ConfirmationProvider>
-                        <Connections />
-                    </ConfirmationProvider>
-                </ApiBoundary>
-            );
-        }
-
-        return (
-            <Stack gap={8}>
-                <Stack gap={4}>
-                    <Box minHeight="2rem" align="end">
-                        <Heading level={2} trim>
-                            Account
-                        </Heading>
-                    </Box>
-                    <Separator />
-                    <Field label="Username" id="account-name" required>
-                        <Input
-                            value={name}
-                            aria-required
-                            readOnly={userUpdate.isPending}
-                            onChange={setName}
-                            onBlur={saveAccount}
-                        />
-                    </Field>
-                </Stack>
-                <AppearanceSettings />
+    const account = (
+        <Stack gap={8}>
+            <Stack gap={4}>
+                <Box minHeight="2rem" align="end">
+                    <Heading level={2} trim>
+                        Account
+                    </Heading>
+                </Box>
+                <Separator />
+                <Field label="Username" id="account-name" required>
+                    <Input
+                        value={name}
+                        aria-required
+                        readOnly={userUpdate.isPending}
+                        onChange={setName}
+                        onBlur={saveAccount}
+                    />
+                </Field>
             </Stack>
-        );
-    }
+            <AppearanceSettings />
+        </Stack>
+    );
 
     return (
         <Stack gap={8}>
@@ -100,26 +70,33 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
                     </Text>
                 </Stack>
             </Stack>
-            <SettingsLayout
-                navigation={
-                    <>
-                        <SettingsLink active={section} id="account">
-                            <UserRound size="1rem" aria-hidden="true" />
-                            Account
-                        </SettingsLink>
-                        <SettingsLink active={section} id="organizations">
-                            <Building2 size="1rem" aria-hidden="true" />
-                            Organizations
-                        </SettingsLink>
-                        <SettingsLink active={section} id="connections">
-                            <Plug size="1rem" aria-hidden="true" />
-                            Connected apps
-                        </SettingsLink>
-                    </>
-                }
-            >
-                {renderContent()}
-            </SettingsLayout>
+            <SettingsMenu
+                items={[
+                    { value: 'account', label: 'Account', icon: 'user-round', content: account },
+                    {
+                        value: 'organizations',
+                        label: 'Organizations',
+                        icon: 'building-2',
+                        content: (
+                            <ApiBoundary>
+                                <OrganizationManagement presentation="settings" />
+                            </ApiBoundary>
+                        )
+                    },
+                    {
+                        value: 'connections',
+                        label: 'Connected apps',
+                        icon: 'plug',
+                        content: (
+                            <ApiBoundary>
+                                <ConfirmationProvider>
+                                    <Connections />
+                                </ConfirmationProvider>
+                            </ApiBoundary>
+                        )
+                    }
+                ]}
+            />
         </Stack>
     );
 }
