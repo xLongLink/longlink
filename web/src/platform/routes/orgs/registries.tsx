@@ -6,14 +6,15 @@ import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { RegistryForm } from '@/platform/routes/orgs/dialogs/registry-form';
 import { Empty, Stack, Table, Button, Heading, TableRow, Separator, TableBody, TableCell } from '@xlonglink/core/ui';
 
-function useRegistryList({ base, canMaintain }: { base: string; canMaintain: boolean }) {
-    const confirm = useConfirm();
-    const [connections, invalidate] = useApi(`${base}/registries`, schemas.zRegistryResponse.array());
-    const [action, setAction, closeAction] = useSelection<symbol>();
-    return { connections, invalidate, confirm, base, canMaintain, action, setAction, closeAction };
+interface RegistryTableProps {
+    base: string;
+    canMaintain: boolean;
+    connections: ReturnType<typeof schemas.zRegistryResponse.parse>[];
+    invalidate: () => Promise<void>;
 }
 
-function RegistryTable({ connections, invalidate, confirm, base, canMaintain }: ReturnType<typeof useRegistryList>) {
+function RegistryTable({ connections, invalidate, base, canMaintain }: RegistryTableProps) {
+    const confirm = useConfirm();
     return (
         <Table wrap>
             <TableBody>
@@ -59,8 +60,8 @@ function RegistryTable({ connections, invalidate, confirm, base, canMaintain }: 
 
 /** Lists organization-owned registry connections without loading credentials. */
 export default function Registries({ base, canMaintain }: { base: string; canMaintain: boolean }) {
-    const state = useRegistryList({ base, canMaintain });
-    const { invalidate, action, setAction, closeAction } = state;
+    const [connections, invalidate] = useApi(`${base}/registries`, schemas.zRegistryResponse.array());
+    const [action, setAction, closeAction] = useSelection<symbol>();
 
     return (
         <>
@@ -76,7 +77,12 @@ export default function Registries({ base, canMaintain }: { base: string; canMai
                     </Stack>
                     <Separator />
                 </Stack>
-                <RegistryTable {...state} />
+                <RegistryTable
+                    base={base}
+                    canMaintain={canMaintain}
+                    connections={connections}
+                    invalidate={invalidate}
+                />
             </Stack>
             {action && <RegistryForm base={base} onSaved={invalidate} onClose={closeAction} />}
         </>

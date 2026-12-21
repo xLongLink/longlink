@@ -52,9 +52,7 @@ export function InviteMember(props: InviteMemberProps) {
             form={form}
             title="Invite user"
             illustration="invite"
-            onSubmit={(event) => {
-                void form.handleSubmit(submit)(event);
-            }}
+            onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Invite"
         >

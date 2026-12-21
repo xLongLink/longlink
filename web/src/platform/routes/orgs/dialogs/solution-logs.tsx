@@ -1,8 +1,8 @@
 import { RefreshCw } from 'lucide-react';
 import { ApiBoundary } from '@/components/api';
-import { Snippet } from '@/components/ui/snippet';
-import { Box, Stack, Button, Dialog } from '@xlonglink/core/ui';
+import { Stack, Button, Dialog } from '@xlonglink/core/ui';
 import { useSolutionLogs } from '@/platform/hooks/use-organization-solutions';
+import { DeploymentLogOutput } from '@/platform/components/deployment-log-output';
 
 export function SolutionLogsDialog({ solutionId, onClose }: { solutionId: string; onClose: () => void }) {
     return (
@@ -26,9 +26,7 @@ function SolutionLogs({ solutionId, onClose }: { solutionId: string; onClose: ()
 
     return (
         <Stack>
-            <Box maxHeight="60vh" overflow="auto" role="region" aria-label="Deployment logs" tabIndex={0}>
-                <Snippet code={logs.join('\n')} showLineNumbers wrap />
-            </Box>
+            <DeploymentLogOutput logs={logs} wrap />
             <Stack direction="horizontal" gap={2} justify="between" wrap="wrap">
                 <Button variant="ghost" onClick={onClose}>
                     Close

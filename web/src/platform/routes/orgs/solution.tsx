@@ -1,7 +1,6 @@
 import type { z } from 'zod';
 import { ApiBoundary } from '@/components/api';
 import { ProfileMenu } from '@/platform/profile';
-import { Snippet } from '@/components/ui/snippet';
 import Platform from '@/components/layouts/platform';
 import * as permissions from '@/platform/permissions';
 import { SolutionPage } from '@/views/host/solution-page';
@@ -10,13 +9,13 @@ import NotFoundLayout from '@/components/layouts/not-found';
 import { Box, Text, Stack, Empty, Heading } from '@xlonglink/core/ui';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
+import { DeploymentLogOutput } from '@/platform/components/deployment-log-output';
 import type { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useSolutionLogs, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
+import { type Solution, useSolutionLogs, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 
-type Access = ReturnType<typeof useOrganizationSolutions>[0][number];
 type Membership = z.output<typeof zUserOrganizationMembership>;
 
-function DeploymentStatus({ solutionAccess, membership }: { solutionAccess: Access; membership: Membership }) {
+function DeploymentStatus({ solutionAccess, membership }: { solutionAccess: Solution; membership: Membership }) {
     const action = <ProfileMenu />;
 
     const breadcrumb = (
@@ -67,7 +66,7 @@ function DeploymentStatus({ solutionAccess, membership }: { solutionAccess: Acce
 /** Renders one proxy-backed organization solution after membership resolves. */
 export default function OrganizationSolution() {
     const { solution = '' } = useParams();
-    const membership = useOutletContext<z.output<typeof zUserOrganizationMembership>>();
+    const membership = useOutletContext<Membership>();
 
     const [solutions] = useOrganizationSolutions(membership.organization.id);
 
@@ -105,9 +104,7 @@ function DeploymentLogs({ solutionId }: { solutionId: string }) {
         <Stack gap={2}>
             <Heading level={1}>Solution deployment has failed</Heading>
             {logs.length > 0 ? (
-                <Box maxHeight="60vh" overflow="auto" role="region" aria-label="Deployment logs" tabIndex={0}>
-                    <Snippet code={logs.join('\n')} showLineNumbers />
-                </Box>
+                <DeploymentLogOutput logs={logs} />
             ) : (
                 <Text tone="muted">No pod logs are available for this deployment.</Text>
             )}

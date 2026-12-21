@@ -1,29 +1,23 @@
-import { z } from 'zod';
 import { api } from '@/lib/api';
-import { useApi } from '@/lib/hooks/use-api';
 import { useConfirm } from '@xlonglink/core/hooks';
+import { apiQueryOptions } from '@/lib/react-query';
 import { useNotification } from '@/lib/notifications';
 import { useAction } from '@/platform/hooks/use-action';
+import { useSuspenseQueries } from '@tanstack/react-query';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import { Text, Stack, Heading, Button, Separator } from '@xlonglink/core/ui';
 
-function useConnections() {
-    const [metadata] = useApi('/.well-known/oauth-protected-resource/api/v1/mcp', schemas.zResourceMetadata);
-    const [connections, invalidate] = useApi('/api/v1/mcp/tokens', z.array(schemas.zTokenSummary));
-    const [solutions] = useApi('/api/v1/mcp/solutions', z.array(schemas.zSolutionChoice));
-    const { isPending, run } = useAction();
-    const notify = useNotification();
-    const confirm = useConfirm();
-    return { metadata, connections, solutions, invalidate, isPending, run, notify, confirm };
-}
+const tokensPath = '/api/v1/mcp/tokens';
+const queries = [
+    apiQueryOptions('/.well-known/oauth-protected-resource/api/v1/mcp', schemas.zResourceMetadata),
+    apiQueryOptions(tokensPath, schemas.zTokenSummary.array()),
+    apiQueryOptions('/api/v1/mcp/solutions', schemas.zSolutionChoice.array())
+] as const;
 
-type Apps = ReturnType<typeof useConnections>;
-interface AppProps {
-    connection: Apps['connections'][number];
-    apps: Apps;
-}
+type Connection = ReturnType<typeof schemas.zTokenSummary.parse>;
 
-function ConnectionHeader({ metadata, isPending, run, notify }: Apps) {
+function ConnectionHeader({ isPending, onCopy }: { isPending: boolean; onCopy: () => void }) {
     return (
         <Stack gap={4}>
             <Stack direction="horizontal" wrap="wrap" align="center" justify="between">
@@ -35,12 +29,7 @@ function ConnectionHeader({ metadata, isPending, run, notify }: Apps) {
                     size="sm"
                     disabled={isPending}
                     aria-busy={isPending || undefined}
-                    onClick={() => {
-                        run(async () => {
-                            await navigator.clipboard.writeText(metadata.resource);
-                            notify('Copied');
-                        });
-                    }}
+                    onClick={onCopy}
                 >
                     Copy MCP server URL
                 </Button>
@@ -53,8 +42,16 @@ function ConnectionHeader({ metadata, isPending, run, notify }: Apps) {
     );
 }
 
-function ConnectedApp({ connection, apps }: AppProps) {
-    const { isPending, confirm, invalidate } = apps;
+function ConnectedApp({
+    connection,
+    isPending,
+    onDisconnect
+}: {
+    connection: Connection;
+    isPending: boolean;
+    onDisconnect: () => Promise<void>;
+}) {
+    const confirm = useConfirm();
     return (
         <Stack direction="horizontal" wrap="wrap" justify="between" align="center">
             <Stack gap={1}>
@@ -75,10 +72,7 @@ function ConnectedApp({ connection, apps }: AppProps) {
                         description: `Revoke ${connection.client_name}'s access to LongLink?`,
                         actionLabel: 'Disconnect',
                         actionVariant: 'destructive',
-                        onAction: async () => {
-                            await api.delete(`/api/v1/mcp/tokens/${connection.id}`);
-                            await invalidate();
-                        }
+                        onAction: onDisconnect
                     })
                 }
             >
@@ -88,23 +82,21 @@ function ConnectedApp({ connection, apps }: AppProps) {
     );
 }
 
-function AppAccess({ connection, apps }: AppProps) {
-    const { isPending, solutions, run, invalidate, notify } = apps;
+interface AppAccessProps {
+    connection: Connection;
+    names: ReadonlyMap<string, string>;
+    isPending: boolean;
+    onSave: (ids: FormDataEntryValue[]) => void;
+}
+
+function AppAccess({ connection, names, isPending, onSave }: AppAccessProps) {
     return (
         <form
             key={connection.solution_ids.join(',')}
             onSubmit={(event) => {
                 event.preventDefault();
                 const data = new FormData(event.currentTarget);
-                const solutionIds = data.getAll('solution');
-                run(async () => {
-                    const endpoint = `/api/v1/mcp/tokens/${connection.id}`;
-                    await (solutionIds.length === 0
-                        ? api.delete(endpoint)
-                        : api.patch(endpoint, { json: { solution_ids: solutionIds } }));
-                    await invalidate();
-                    notify(solutionIds.length === 0 ? 'Disconnected' : 'Access updated');
-                });
+                onSave(data.getAll('solution'));
             }}
         >
             <fieldset disabled={isPending} className="flex flex-col gap-3">
@@ -112,7 +104,7 @@ function AppAccess({ connection, apps }: AppProps) {
                 {connection.solution_ids.map((id) => (
                     <label key={id} className="flex items-start gap-2 text-sm">
                         <input type="checkbox" name="solution" value={id} defaultChecked className="mt-1 shrink-0" />
-                        {solutions.find((solution) => solution.id === id)?.name ?? 'Unavailable Solution'}
+                        {names.get(id) ?? 'Unavailable Solution'}
                     </label>
                 ))}
                 <Stack direction="horizontal" align="center" gap={3} wrap="wrap">
@@ -130,16 +122,49 @@ function AppAccess({ connection, apps }: AppProps) {
 
 /** Manages account-level MCP connections without exposing bearer credentials. */
 export default function Connections() {
-    const apps = useConnections();
-    const { connections } = apps;
+    const [{ data: metadata }, { data: connections }, { data: solutions }] = useSuspenseQueries({ queries });
+    const names = new Map(solutions.map(({ id, name }) => [id, name]));
+    const invalidate = useApiInvalidation(tokensPath);
+    const { isPending, run } = useAction();
+    const notify = useNotification();
+
+    function copyUrl() {
+        run(async () => {
+            await navigator.clipboard.writeText(metadata.resource);
+            notify('Copied');
+        });
+    }
+
+    async function updateAccess(id: string, ids: FormDataEntryValue[]) {
+        const endpoint = `${tokensPath}/${id}`;
+        await (ids.length === 0 ? api.delete(endpoint) : api.patch(endpoint, { json: { solution_ids: ids } }));
+        await invalidate();
+    }
+
+    function saveAccess(id: string, ids: FormDataEntryValue[]) {
+        run(async () => {
+            await updateAccess(id, ids);
+            notify(ids.length === 0 ? 'Disconnected' : 'Access updated');
+        });
+    }
+
     return (
         <Stack gap={6}>
-            <ConnectionHeader {...apps} />
+            <ConnectionHeader isPending={isPending} onCopy={copyUrl} />
             {connections.length === 0 ? <Text size="sm">No connected apps.</Text> : null}
             {connections.map((connection) => (
                 <Stack key={connection.id} gap={3}>
-                    <ConnectedApp connection={connection} apps={apps} />
-                    <AppAccess connection={connection} apps={apps} />
+                    <ConnectedApp
+                        connection={connection}
+                        isPending={isPending}
+                        onDisconnect={async () => await updateAccess(connection.id, [])}
+                    />
+                    <AppAccess
+                        connection={connection}
+                        names={names}
+                        isPending={isPending}
+                        onSave={(ids) => saveAccess(connection.id, ids)}
+                    />
                     <Separator />
                 </Stack>
             ))}

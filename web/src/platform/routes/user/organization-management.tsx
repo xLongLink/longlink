@@ -2,8 +2,9 @@ import { api } from '@/lib/api';
 import { Plus } from 'lucide-react';
 import { apiQueryOptions } from '@/lib/react-query';
 import { useSelection } from '@/lib/hooks/use-selection';
+import { useSuspenseQueries } from '@tanstack/react-query';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
+import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
 import {
@@ -25,44 +26,22 @@ import {
     TableCell
 } from '@xlonglink/core/ui';
 
-const membershipsQuery = apiQueryOptions('/api/v1/me/organizations', schemas.zUserOrganizationMembership.array());
+const membershipsPath = '/api/v1/me/organizations';
+const invitationsPath = '/api/v1/me/invitations';
+const queries = [
+    apiQueryOptions(membershipsPath, schemas.zUserOrganizationMembership.array()),
+    apiQueryOptions(invitationsPath, schemas.zUserOrganizationInvitation.array())
+] as const;
 
-const invitationsQuery = apiQueryOptions('/api/v1/me/invitations', schemas.zUserOrganizationInvitation.array());
-
-function useOrganizations() {
-    const [selected, setSelected, closeSelected] = useSelection<
-        { type: 'create' } | { type: 'accept' | 'decline'; id: string; name: string }
-    >();
-
-    const client = useQueryClient();
-
-    // Start independent account reads together, retaining their separate cache entries.
-    const [{ data: memberships }, { data: invitations }] = useSuspenseQueries({
-        queries: [membershipsQuery, invitationsQuery]
-    });
-
-    async function invalidateMemberships() {
-        await client.invalidateQueries({ queryKey: membershipsQuery.queryKey, exact: true });
-    }
-
-    // List pending invitations above memberships in the same organization table.
-    const rows: ((typeof invitations)[number] | (typeof memberships)[number])[] = [...invitations, ...memberships];
-    return {
-        rows,
-        selected,
-        setSelected,
-        closeSelected,
-        client,
-        invalidateMemberships,
-        hasInvitations: invitations.length > 0
-    };
-}
-
-type Organizations = ReturnType<typeof useOrganizations>;
-type Row = Organizations['rows'][number];
+type Selection = { type: 'create' } | { type: 'accept' | 'decline'; id: string; name: string };
+type Row =
+    | ReturnType<typeof schemas.zUserOrganizationInvitation.parse>
+    | ReturnType<typeof schemas.zUserOrganizationMembership.parse>;
 interface ListProps {
     settings: boolean;
-    organizations: Organizations;
+    rows: Row[];
+    hasInvitations: boolean;
+    setSelected: (selection: Selection) => void;
 }
 
 function OrganizationName({ row, settings }: { row: Row; settings: boolean }) {
@@ -86,7 +65,7 @@ function InvitationActions({
     setSelected
 }: {
     row: Extract<Row, { id: string }>;
-    setSelected: Organizations['setSelected'];
+    setSelected: ListProps['setSelected'];
 }) {
     function choose(type: 'accept' | 'decline') {
         setSelected({ type, id: row.id, name: row.organization.name });
@@ -103,8 +82,7 @@ function InvitationActions({
     );
 }
 
-function OrganizationRows({ settings, organizations }: ListProps) {
-    const { rows, setSelected, hasInvitations } = organizations;
+function OrganizationRows({ settings, rows, setSelected, hasInvitations }: ListProps) {
     return (
         <TableBody>
             {rows.map((row) => {
@@ -141,8 +119,8 @@ function OrganizationRows({ settings, organizations }: ListProps) {
     );
 }
 
-function OrganizationList({ settings, organizations }: ListProps) {
-    const { setSelected, hasInvitations } = organizations;
+function OrganizationList(props: ListProps) {
+    const { settings, setSelected, hasInvitations } = props;
     return (
         <Stack gap={settings ? 0 : 4}>
             <Stack gap={4}>
@@ -165,54 +143,52 @@ function OrganizationList({ settings, organizations }: ListProps) {
                         </TableRow>
                     </TableHeader>
                 )}
-                <OrganizationRows settings={settings} organizations={organizations} />
+                <OrganizationRows {...props} />
             </Table>
         </Stack>
     );
 }
 
-function MembershipDialogs({ selected, closeSelected, client, invalidateMemberships }: Organizations) {
+function MembershipDialog({ selected, onClose }: { selected: Selection; onClose: () => void }) {
+    const invalidateMemberships = useApiInvalidation(membershipsPath);
+    const invalidateInvitations = useApiInvalidation(invitationsPath);
+    if (selected.type === 'create') {
+        return <CreateOrganization onSaved={invalidateMemberships} onClose={onClose} />;
+    }
+
+    const accept = selected.type === 'accept';
+    const path = `${invitationsPath}/${selected.id}`;
+    async function confirm() {
+        try {
+            await (accept ? api.post(`${path}/accept`) : api.delete(path));
+        } finally {
+            // Refresh even when the invitation expired or was revoked before confirmation.
+            const refresh = invalidateInvitations();
+            await (accept ? Promise.all([refresh, invalidateMemberships()]) : refresh);
+            onClose();
+        }
+    }
     return (
-        <>
-            {selected?.type === 'create' && (
-                <CreateOrganization onSaved={invalidateMemberships} onClose={closeSelected} />
-            )}
-            {selected && selected.type !== 'create' && (
-                <MembershipConfirmation
-                    destructive={selected.type === 'decline'}
-                    title={selected.type === 'accept' ? 'Accept invitation' : 'Decline invitation'}
-                    description={
-                        selected.type === 'accept'
-                            ? `Accept the invitation to join ${selected.name}?`
-                            : `Decline the invitation to ${selected.name}? You will need a new invitation to join.`
-                    }
-                    actionLabel={selected.type === 'accept' ? 'Accept' : 'Decline'}
-                    onClose={closeSelected}
-                    onConfirm={async () => {
-                        // Apply only the confirmed invitation action.
-                        try {
-                            await (selected.type === 'accept'
-                                ? api.post(`/api/v1/me/invitations/${selected.id}/accept`)
-                                : api.delete(`/api/v1/me/invitations/${selected.id}`));
-                        } finally {
-                            // Refresh even when the invitation expired or was revoked before confirmation.
-                            await Promise.all([
-                                client.invalidateQueries({ queryKey: invitationsQuery.queryKey, exact: true }),
-                                ...(selected.type === 'accept' ? [invalidateMemberships()] : [])
-                            ]);
-                            closeSelected();
-                        }
-                    }}
-                />
-            )}
-        </>
+        <MembershipConfirmation
+            destructive={!accept}
+            title={accept ? 'Accept invitation' : 'Decline invitation'}
+            description={
+                accept
+                    ? `Accept the invitation to join ${selected.name}?`
+                    : `Decline the invitation to ${selected.name}? You will need a new invitation to join.`
+            }
+            actionLabel={accept ? 'Accept' : 'Decline'}
+            onClose={onClose}
+            onConfirm={confirm}
+        />
     );
 }
 
 /** Owns membership loading, pending invitations, and organization creation for the overview and account settings. */
 export default function OrganizationManagement({ presentation }: { presentation: 'overview' | 'settings' }) {
-    const organizations = useOrganizations();
-    const { rows, setSelected } = organizations;
+    const [selected, setSelected, closeSelected] = useSelection<Selection>();
+    const [{ data: memberships }, { data: invitations }] = useSuspenseQueries({ queries });
+    const rows = [...invitations, ...memberships];
     const settings = presentation === 'settings';
     return (
         <>
@@ -233,9 +209,14 @@ export default function OrganizationManagement({ presentation }: { presentation:
                     </Empty>
                 </Box>
             ) : (
-                <OrganizationList settings={settings} organizations={organizations} />
+                <OrganizationList
+                    settings={settings}
+                    rows={rows}
+                    setSelected={setSelected}
+                    hasInvitations={invitations.length > 0}
+                />
             )}
-            <MembershipDialogs {...organizations} />
+            {selected && <MembershipDialog selected={selected} onClose={closeSelected} />}
         </>
     );
 }

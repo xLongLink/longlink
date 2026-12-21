@@ -4,48 +4,22 @@ import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
-import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 import { Box, Link, Tile, Stack, Badge, Empty, Button, Heading } from '@xlonglink/core/ui';
+import { type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 
-function useSolutionList() {
-    const membership = useOutletContext<OrganizationContext>();
-    const [solutions, invalidateSolutions] = useOrganizationSolutions(membership.organization.id);
-    const [creation, setCreation, closeCreation] = useSelection<symbol>();
-    const { organization, activeTag, role } = membership;
-    const canMaintain = permissions.canMaintain(role);
-    const onboarding = solutions.length === 0;
-    const categoryName = activeTag?.name ?? 'Solutions';
-
-    function openCreate() {
-        setCreation((current) => current ?? Symbol('create-solution'));
-    }
-    return {
-        organization,
-        activeTag,
-        solutions,
-        onboarding,
-        canMaintain,
-        categoryName,
-        openCreate,
-        creation,
-        invalidateSolutions,
-        closeCreation
-    };
+interface SolutionListProps {
+    organizationId: string;
+    solutions: Solution[];
+    openCreate?: () => void;
 }
 
-type List = ReturnType<typeof useSolutionList>;
-
-function SolutionList({ state, tag }: { state: List; tag: NonNullable<List['activeTag']> }) {
-    const { organization, solutions, canMaintain, openCreate } = state;
-    const visibleSolutions =
-        tag.kind === 'all' ? solutions : solutions.filter((solution) => solution.tag_ids?.includes(tag.id) === true);
-
+function SolutionList({ organizationId, solutions, openCreate }: SolutionListProps) {
     return (
         <Stack as="ul" aria-label="Solutions" direction="horizontal" wrap="wrap" align="start" gap={7}>
-            {visibleSolutions.map((solution) => (
+            {solutions.map((solution) => (
                 <li key={solution.id}>
                     <Tile
-                        href={`/orgs/${organization.id}/solutions/${solution.id}`}
+                        href={`/orgs/${organizationId}/solutions/${solution.id}`}
                         icon="boxes"
                         label={solution.name}
                         title={(solution.description ?? '') || undefined}
@@ -58,7 +32,7 @@ function SolutionList({ state, tag }: { state: List; tag: NonNullable<List['acti
                     </Tile>
                 </li>
             ))}
-            {canMaintain && (
+            {openCreate && (
                 <li>
                     <Tile icon="plus" aria-label="New Solution" variant="outline" onClick={openCreate} />
                 </li>
@@ -67,19 +41,24 @@ function SolutionList({ state, tag }: { state: List; tag: NonNullable<List['acti
     );
 }
 
-function OrganizationContent({ state }: { state: List }) {
-    const { activeTag, canMaintain, onboarding, openCreate } = state;
+function OrganizationContent({
+    activeTag,
+    solutions,
+    organizationId,
+    openCreate
+}: SolutionListProps & Pick<OrganizationContext, 'activeTag'>) {
+    const onboarding = solutions.length === 0;
     if (!activeTag) {
         return (
             <Empty
                 title={onboarding ? <h1>No tabs configured</h1> : 'No tabs configured'}
                 description={
-                    canMaintain
+                    openCreate
                         ? 'Add tabs in organization settings under General.'
                         : 'Ask an organization maintainer to add a tab.'
                 }
             >
-                {canMaintain && !onboarding && <Button onClick={openCreate}>New Solution</Button>}
+                {openCreate && !onboarding && <Button onClick={openCreate}>New Solution</Button>}
             </Empty>
         );
     }
@@ -89,7 +68,7 @@ function OrganizationContent({ state }: { state: List }) {
                 icon="boxes"
                 title={<h1>Your Solutions</h1>}
                 description={
-                    canMaintain
+                    openCreate
                         ? 'Create your first solution to get started.'
                         : 'No solutions have been created in this organization yet.'
                 }
@@ -97,7 +76,7 @@ function OrganizationContent({ state }: { state: List }) {
                 <Link variant="outline" href="/docs/" isExternalLink>
                     Read the docs
                 </Link>
-                {canMaintain && (
+                {openCreate && (
                     <Button onClick={openCreate}>
                         <Plus size="1rem" aria-hidden="true" />
                         Create solution
@@ -106,25 +85,42 @@ function OrganizationContent({ state }: { state: List }) {
             </Empty>
         );
     }
-    return <SolutionList state={state} tag={activeTag} />;
+    const visible =
+        activeTag.kind === 'all'
+            ? solutions
+            : solutions.filter((solution) => solution.tag_ids?.includes(activeTag.id) === true);
+    return <SolutionList organizationId={organizationId} solutions={visible} openCreate={openCreate} />;
 }
 
 /** Lists an organization's Solutions; the layout owns organization-scoped state resets. */
 export default function Organization() {
-    const state = useSolutionList();
-    const { organization, onboarding, categoryName, creation, invalidateSolutions, closeCreation } = state;
-    const content = <OrganizationContent state={state} />;
+    const { organization, activeTag, role } = useOutletContext<OrganizationContext>();
+    const [solutions, invalidateSolutions] = useOrganizationSolutions(organization.id);
+    const [creation, setCreation, closeCreation] = useSelection<symbol>();
+
+    function openCreate() {
+        setCreation((current) => current ?? Symbol('create-solution'));
+    }
+
+    const content = (
+        <OrganizationContent
+            organizationId={organization.id}
+            activeTag={activeTag}
+            solutions={solutions}
+            openCreate={permissions.canMaintain(role) ? openCreate : undefined}
+        />
+    );
     return (
         <>
             <title>Organization Solutions | LongLink</title>
-            {onboarding ? (
+            {solutions.length === 0 ? (
                 <Box minHeight="var(--page-content-height)" align="center" justify="center">
                     {content}
                 </Box>
             ) : (
                 <Stack gap={9}>
                     <Heading level={1} size={2}>
-                        {categoryName}
+                        {activeTag?.name ?? 'Solutions'}
                     </Heading>
                     {content}
                 </Stack>

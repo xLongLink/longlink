@@ -10,8 +10,9 @@ import { useQueryClient } from '@tanstack/react-query';
 import { clearSessionQueries } from '@/lib/react-query';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useVerification } from '@/lib/hooks/use-verification';
+import { PlatformForm } from '@/platform/components/platform-form';
 import { zEmailPayload } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Form, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
+import { Field, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
 
 const REGISTRATION_TOKEN_KEY = 'longlink.registration.token';
 
@@ -119,13 +120,7 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
             <title>Verify Your Email | LongLink</title>
             <Stack gap={3}>
                 <Separator />
-                <Form
-                    form={form}
-                    noValidate
-                    onSubmit={(event) => {
-                        void form.handleSubmit(save)(event);
-                    }}
-                >
+                <PlatformForm form={form} onSubmit={form.handleSubmit(save)}>
                     <Stack gap={2}>
                         <Field name="name" required label="Name">
                             <Input aria-required="true" autoComplete="name" />
@@ -137,7 +132,7 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
                             Create account
                         </Button>
                     </Stack>
-                </Form>
+                </PlatformForm>
                 <Separator />
                 <Text as="p" size="xs" align="center" tone="muted">
                     By continuing, you agree to our <br />

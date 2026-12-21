@@ -4,7 +4,7 @@ import { ReportedError } from '@/lib/reported';
 import { useSingleFlight } from '@/lib/hooks/use-single-flight';
 
 /** Protects a callback from duplicate activation until its work and error handling finish. */
-export function useSubmit<T>(
+export function useSubmit<T = void>(
     action: (data: T) => void | Promise<void>,
     onError?: (error: Error) => void | Promise<void>
 ): (data: T) => Promise<void> {

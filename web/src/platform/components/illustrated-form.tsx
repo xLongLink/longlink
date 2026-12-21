@@ -1,19 +1,17 @@
-import type { ComponentProps, ReactNode } from 'react';
-import type { FieldValues, UseFormReturn } from 'react-hook-form';
+import type { ReactNode } from 'react';
+import type { FieldValues } from 'react-hook-form';
+import { PlatformForm, type PlatformFormProps } from './platform-form';
 import { FormIllustration, type Illustration } from './form-illustration';
-import { Form, Text, Stack, Button, Dialog, Heading } from '@xlonglink/core/ui';
+import { Text, Stack, Button, Dialog, Heading } from '@xlonglink/core/ui';
 
-interface IllustratedFormProps<T extends FieldValues, U extends FieldValues> {
-    form: UseFormReturn<T, unknown, U>;
+interface IllustratedFormProps<T extends FieldValues, U extends FieldValues> extends PlatformFormProps<T, U> {
     title: string;
     heading?: string;
     illustration: Illustration;
     pending?: boolean;
     dismissible?: boolean;
-    onSubmit: NonNullable<ComponentProps<'form'>['onSubmit']>;
     onClose: () => void;
     action: ReactNode;
-    children: ReactNode;
 }
 
 export function IllustratedForm<T extends FieldValues, U extends FieldValues>(props: IllustratedFormProps<T, U>) {
@@ -33,7 +31,7 @@ export function IllustratedForm<T extends FieldValues, U extends FieldValues>(pr
             }}
         >
             <div className="grid min-h-full grid-cols-1 items-center sm:grid-cols-2">
-                <Form form={form} noValidate onSubmit={onSubmit}>
+                <PlatformForm form={form} onSubmit={onSubmit}>
                     <fieldset
                         aria-label={title}
                         aria-busy={props.pending}
@@ -53,7 +51,7 @@ export function IllustratedForm<T extends FieldValues, U extends FieldValues>(pr
                             <FormActions pending={pending} onClose={onClose} action={action} />
                         </Stack>
                     </fieldset>
-                </Form>
+                </PlatformForm>
                 <div className="flex h-full items-center justify-center bg-radial-[at_50%_25%] from-[#1c1c1d] to-[#0e0e0f] p-6">
                     <FormIllustration name={illustration} />
                 </div>

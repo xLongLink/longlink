@@ -232,9 +232,7 @@ export default function DeploymentReview(props: DeploymentReviewProps) {
             title={`Update ${item.name}`}
             onClose={onClose}
             illustration="solution"
-            onSubmit={(event) => {
-                void form.handleSubmit(submit)(event);
-            }}
+            onSubmit={form.handleSubmit(submit)}
             action={
                 candidate ? (
                     <Button type="submit" disabled={!form.formState.isValid || !hasChanges}>

@@ -44,9 +44,7 @@ export function TagForm(props: TagFormProps) {
             form={form}
             title={tag ? 'Edit tab' : 'New tab'}
             illustration="tags"
-            onSubmit={(event) => {
-                void form.handleSubmit(submit)(event);
-            }}
+            onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action={tag ? 'Save' : 'Create tab'}
         >

@@ -6,8 +6,9 @@ import { passwordSchema } from './validation';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useVerification } from '@/lib/hooks/use-verification';
+import { PlatformForm } from '@/platform/components/platform-form';
 import { AuthLayout, authButton, PasswordConfirmation } from './auth-layout';
-import { Field, Form, Link, Text, Input, Stack, Button } from '@xlonglink/core/ui';
+import { Field, Link, Text, Input, Stack, Button } from '@xlonglink/core/ui';
 
 const PASSWORD_RESET_TOKEN_KEY = 'longlink.password-reset.token';
 
@@ -86,13 +87,7 @@ function ResetPasswordForm() {
     }
 
     return (
-        <Form
-            form={form}
-            noValidate
-            onSubmit={(event) => {
-                void form.handleSubmit(save)(event);
-            }}
-        >
+        <PlatformForm form={form} onSubmit={form.handleSubmit(save)}>
             <Stack gap={4}>
                 <Field name="password" required label="New password">
                     <Input autoComplete="new-password" aria-required="true" type="password" />
@@ -101,6 +96,6 @@ function ResetPasswordForm() {
                     Reset password
                 </Button>
             </Stack>
-        </Form>
+        </PlatformForm>
     );
 }

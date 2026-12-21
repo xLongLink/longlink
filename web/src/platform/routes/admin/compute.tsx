@@ -1,10 +1,8 @@
-import { api } from '@/lib/api';
 import { useFilters } from './use-filters';
 import { useApi } from '@/lib/hooks/use-api';
-import { useConfirm } from '@xlonglink/core/hooks';
+import { Text, Stack } from '@xlonglink/core/ui';
+import { DeleteResource } from './delete-resource';
 import { Listing, type ListingColumns } from './listing';
-import { useSelection } from '@/lib/hooks/use-selection';
-import { Text, Stack, Button, Dialog } from '@xlonglink/core/ui';
 import { ComputeRegistration } from './dialogs/compute-registration';
 import { zPageComputeRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 
@@ -44,49 +42,9 @@ function ComputeDetails({ metadata }: { metadata: ComputeRow }) {
     );
 }
 
-function DeleteCompute({
-    metadata,
-    onClose,
-    invalidate
-}: {
-    metadata: ComputeRow;
-    onClose: () => void;
-    invalidate: () => Promise<void>;
-}) {
-    const confirm = useConfirm();
-    return (
-        <Button
-            type="button"
-            variant="destructive"
-            onClick={() => {
-                onClose();
-                confirm({
-                    title: 'Delete compute',
-                    description: `Remove compute ${metadata.name} from the LongLink Platform? Its Kubernetes resources will remain unchanged.`,
-                    actionLabel: 'Delete',
-                    actionVariant: 'destructive',
-                    onAction: async () => {
-                        await api.delete(`/api/v1/computes/${metadata.id}`);
-                        await invalidate();
-                    }
-                });
-            }}
-        >
-            Delete
-        </Button>
-    );
-}
-
 export default function Compute() {
     const filters = useFilters();
-    const [dialog, setDialog, closeDialog] = useSelection<
-        { kind: 'registration' } | { kind: 'metadata'; id: string }
-    >();
     const [computes, invalidate] = useApi(`/api/v1/computes${filters.suffix}`, zPageComputeRegistryResponse);
-
-    // Use current metadata and clear missing selections so returning to a page cannot reopen the dialog.
-    const metadata = dialog?.kind === 'metadata' ? computes.items.find((item) => item.id === dialog.id) : undefined;
-    if (dialog?.kind === 'metadata' && !metadata) setDialog(null);
 
     return (
         <Listing
@@ -94,31 +52,24 @@ export default function Compute() {
             placeholder="Search by name or endpoint"
             filters={filters}
             data={computes}
-            action={<Button onClick={() => setDialog({ kind: 'registration' })}>Register Compute</Button>}
-            onMetadata={(id) => setDialog({ kind: 'metadata', id })}
             columns={columns}
-        >
-            {dialog?.kind === 'registration' && (
-                <ComputeRegistration
-                    onSuccess={async () => {
-                        await invalidate();
-                        closeDialog();
-                    }}
-                    onClose={closeDialog}
-                />
-            )}
-            {metadata && (
-                <Dialog
-                    open
-                    onOpenChange={(open) => {
-                        if (!open) closeDialog();
-                    }}
-                    title="Compute metadata"
-                    footer={<DeleteCompute metadata={metadata} onClose={closeDialog} invalidate={invalidate} />}
-                >
-                    <ComputeDetails metadata={metadata} />
-                </Dialog>
-            )}
-        </Listing>
+            action={{
+                label: 'Register Compute',
+                dialog: (close) => <ComputeRegistration onSuccess={invalidate} onClose={close} />
+            }}
+            metadata={{
+                title: 'Compute metadata',
+                details: ComputeDetails,
+                footer: (metadata, close) => (
+                    <DeleteResource
+                        title="Delete compute"
+                        description={`Remove compute ${metadata.name} from the LongLink Platform? Its Kubernetes resources will remain unchanged.`}
+                        path={`/api/v1/computes/${metadata.id}`}
+                        onClose={close}
+                        invalidate={invalidate}
+                    />
+                )
+            }}
+        />
     );
 }
