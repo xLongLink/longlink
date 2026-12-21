@@ -22,21 +22,25 @@ export default [
         HydrateFallback,
         children: [
             {
-                lazy: page(() => import('./layouts/page')),
+                lazy: page(async () => await import('./layouts/page')),
                 children: [
-                    { index: true, lazy: page(() => import('./routes/index')) },
-                    { path: 'pricing', lazy: page(() => import('./routes/pricing')) },
+                    { index: true, lazy: page(async () => await import('./routes/index')) },
+                    { path: 'pricing', lazy: page(async () => await import('./routes/pricing')) },
                     { path: 'ch', loader, id: 'companies' },
-                    { path: 'ch/:slug', lazy: page(() => import('./routes/company')), id: 'company' }
+                    { path: 'ch/:slug', lazy: page(async () => await import('./routes/company')), id: 'company' }
                 ]
             },
             {
-                lazy: page(() => import('./layouts/explore')),
+                lazy: page(async () => await import('./layouts/explore')),
                 children: [
-                    { path: 'solutions', lazy: page(() => import('./routes/explore-solutions')), id: 'solutions' },
+                    {
+                        path: 'solutions',
+                        lazy: page(async () => await import('./routes/explore-solutions')),
+                        id: 'solutions'
+                    },
                     {
                         path: 'explore/companies',
-                        lazy: page(() => import('./routes/explore-companies')),
+                        lazy: page(async () => await import('./routes/explore-companies')),
                         id: 'explore-companies'
                     }
                 ]
@@ -44,137 +48,146 @@ export default [
             {
                 path: 'explore/solutions/*',
                 handle: 'not-found',
-                lazy: page(() => import('../components/layouts/not-found')),
+                lazy: page(async () => await import('../components/layouts/not-found')),
                 id: 'retired-solutions'
             },
             {
                 path: 'branding/*',
                 handle: 'not-found',
-                lazy: page(() => import('../components/layouts/not-found')),
+                lazy: page(async () => await import('../components/layouts/not-found')),
                 id: 'retired-branding'
             },
             {
                 id: 'public-solution',
                 path: ':organization/:solution/*',
-                lazy: page(() => import('./routes/public-solution'))
+                lazy: page(async () => await import('./routes/public-solution'))
             },
             {
                 id: 'documentation',
-                lazy: page(() => import('./layouts/documentation')),
+                lazy: page(async () => await import('./layouts/documentation')),
                 children: [
                     ...documentationPages.map(({ url, components }) => ({
                         path: url.slice(1),
                         id: url.slice(1),
                         lazy:
                             components.length > 0
-                                ? page(() => import('./routes/docs/sdk/views'))
-                                : page(() => import('./routes/docs/index'))
+                                ? page(async () => await import('./routes/docs/sdk/views'))
+                                : page(async () => await import('./routes/docs/index'))
                     })),
                     ...componentDocumentation.map(({ slug }) => ({
                         path: `docs/sdk/views/${slug}`,
                         id: `view-${slug}`,
-                        lazy: page(() => import('./routes/docs/redirect'))
+                        lazy: page(async () => await import('./routes/docs/redirect'))
                     })),
                     {
                         path: 'docs/*',
                         handle: 'not-found',
-                        lazy: page(() => import('../components/layouts/not-found')),
+                        lazy: page(async () => await import('../components/layouts/not-found')),
                         id: 'docs-not-found'
                     }
                 ]
             },
             {
-                lazy: page(() => import('./layouts/legal')),
+                lazy: page(async () => await import('./layouts/legal')),
                 children: legalPages.map(({ url, load }) => ({ path: url.slice(1), lazy: page(load) }))
             },
             {
-                lazy: page(() => import('./layouts/account')),
+                lazy: page(async () => await import('./layouts/account')),
                 children: [
-                    { path: 'login', lazy: page(() => import('./routes/auth/login')) },
-                    { path: 'mcp/authorize', lazy: page(() => import('./routes/auth/mcp')) },
-                    { path: 'auth/register', lazy: page(() => import('./routes/auth/register')) },
-                    { path: 'auth/verify-email', lazy: page(() => import('./routes/auth/verify-email')) },
-                    { path: 'auth/forgot-password', lazy: page(() => import('./routes/auth/forgot-password')) },
-                    { path: 'auth/reset-password', lazy: page(() => import('./routes/auth/reset-password')) }
+                    { path: 'login', lazy: page(async () => await import('./routes/auth/login')) },
+                    { path: 'mcp/authorize', lazy: page(async () => await import('./routes/auth/mcp')) },
+                    { path: 'auth/register', lazy: page(async () => await import('./routes/auth/register')) },
+                    { path: 'auth/verify-email', lazy: page(async () => await import('./routes/auth/verify-email')) },
+                    {
+                        path: 'auth/forgot-password',
+                        lazy: page(async () => await import('./routes/auth/forgot-password'))
+                    },
+                    {
+                        path: 'auth/reset-password',
+                        lazy: page(async () => await import('./routes/auth/reset-password'))
+                    }
                 ]
             },
             {
-                lazy: page(() => import('./layouts/brand')),
+                lazy: page(async () => await import('./layouts/brand')),
                 children: [
                     {
                         path: '404',
                         handle: 'not-found',
-                        lazy: page(() => import('../components/layouts/not-found')),
+                        lazy: page(async () => await import('../components/layouts/not-found')),
                         id: 'not-found'
                     },
                     {
                         id: 'catch-all',
                         path: '*',
                         handle: 'not-found',
-                        lazy: page(() => import('../components/layouts/not-found'))
+                        lazy: page(async () => await import('../components/layouts/not-found'))
                     }
                 ]
             },
             {
-                lazy: page(() => import('./layouts/authenticated')),
+                lazy: page(async () => await import('./layouts/authenticated')),
                 children: [
                     {
-                        lazy: page(() => import('./layouts/user')),
+                        lazy: page(async () => await import('./layouts/user')),
                         children: [
-                            { path: 'user/organizations', lazy: page(() => import('./routes/user/organizations')) },
-                            { path: 'user/settings', lazy: page(() => import('./routes/user/settings')) }
+                            {
+                                path: 'user/organizations',
+                                lazy: page(async () => await import('./routes/user/organizations'))
+                            },
+                            { path: 'user/settings', lazy: page(async () => await import('./routes/user/settings')) }
                         ]
                     },
                     {
-                        lazy: page(() => import('./layouts/admin')),
+                        lazy: page(async () => await import('./layouts/admin')),
                         children: [
                             {
                                 id: 'admin-users',
                                 path: 'admin/users',
-                                lazy: page(() => import('./routes/admin/users'))
+                                lazy: page(async () => await import('./routes/admin/users'))
                             },
                             {
                                 id: 'admin-solutions',
                                 path: 'admin/solutions',
-                                lazy: page(() => import('./routes/admin/solutions'))
+                                lazy: page(async () => await import('./routes/admin/solutions'))
                             },
                             {
                                 id: 'admin-organizations',
                                 path: 'admin/organizations',
-                                lazy: page(() => import('./routes/admin/organizations'))
+                                lazy: page(async () => await import('./routes/admin/organizations'))
                             },
                             {
                                 id: 'admin-compute',
                                 path: 'admin/compute',
-                                lazy: page(() => import('./routes/admin/compute'))
+                                lazy: page(async () => await import('./routes/admin/compute'))
                             },
                             {
                                 id: 'admin-operations',
                                 path: 'admin/operations',
-                                lazy: page(() => import('./routes/admin/operations'))
+                                lazy: page(async () => await import('./routes/admin/operations'))
                             }
                         ]
                     },
                     {
-                        lazy: page(() => import('./layouts/organization-access')),
+                        lazy: page(async () => await import('./layouts/organization-access')),
                         children: [
                             {
-                                lazy: page(() => import('./layouts/organization')),
+                                lazy: page(async () => await import('./layouts/organization')),
                                 children: [
                                     {
                                         path: 'orgs/:organization',
                                         index: true,
-                                        lazy: page(() => import('./routes/orgs/organization'))
+                                        lazy: page(async () => await import('./routes/orgs/organization'))
                                     },
                                     {
                                         path: 'orgs/:organization/settings',
-                                        lazy: page(() => import('./routes/orgs/settings'))
+                                        lazy: page(async () => await import('./routes/orgs/settings'))
                                     }
                                 ]
                             },
                             {
                                 path: 'orgs/:organization/solutions/:solution/*',
-                                lazy: page(() => import('./routes/orgs/solution'))
+                                lazy: page(async () => await import('./routes/orgs/solution'))
                             }
                         ]
                     }

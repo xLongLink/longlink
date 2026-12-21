@@ -132,7 +132,7 @@ it('retains its query runtime through StrictMode replay and clears it after unmo
             void queryClient
                 .fetchQuery({
                     queryKey: ['api', 'pending'],
-                    queryFn: (context) => {
+                    queryFn: async (context) => {
                         signals.push(context.signal);
                         return response;
                     }

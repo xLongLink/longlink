@@ -12,7 +12,7 @@ it('validates and retries organization creation without losing the name', async 
     // Arrange
     const writes: unknown[] = [];
     const complete = vi.fn<() => void>();
-    const refresh = vi.fn(() => Promise.resolve());
+    const refresh = vi.fn<() => Promise<void>>().mockResolvedValue();
     const user = userEvent.setup();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);

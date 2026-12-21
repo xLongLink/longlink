@@ -311,7 +311,7 @@ it.each([false, true])('recovers from an already-reported action failure (async:
             <>
                 <output>{message}</output>
                 <Link
-                    onClick={() => {
+                    onClick={(): void | Promise<void> => {
                         action();
                         if (action.mock.calls.length === 1) {
                             if (asynchronous) return Promise.reject(failure);

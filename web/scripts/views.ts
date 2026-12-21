@@ -32,7 +32,7 @@ for (const output of runtime.outputs.toSorted((a, b) => a.path.localeCompare(b.p
 const version = hash(`${script}\n${styles}\n${JSON.stringify(modules)}`);
 if (!Bun.argv[2]) await rm(directory, { recursive: true, force: true });
 await Promise.all([
-    ...runtime.outputs.map((output) => Bun.write(`${directory}/${output.path}`, output)),
+    ...runtime.outputs.map(async (output) => await Bun.write(`${directory}/${output.path}`, output)),
     Bun.write(`${directory}/runtime.js`, script),
     Bun.write(`${directory}/runtime.css`, styles),
     Bun.write(`${directory}/runtime.json`, JSON.stringify({ version, modules }))

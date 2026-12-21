@@ -135,7 +135,7 @@ it('shares draft updates, validation and reset between custom and named controls
     const pending = new Promise<null>((resolve) => {
         complete = () => resolve(null);
     });
-    const request = vi.fn(() => pending);
+    const request = vi.fn(async () => await pending);
     const Editor = compileView(`
         export default function Editor() {
             const form = useForm('/api/orders', {
