@@ -17,6 +17,29 @@ import {
     TableCell
 } from '@xlonglink/core/ui';
 
+function PaymentStatus({ enabled, canRegister, base }: { enabled: boolean; canRegister: boolean; base: string }) {
+    if (!enabled) {
+        return (
+            <Text as="p" tone="muted">
+                Card registration is not enabled on this deployment.
+            </Text>
+        );
+    }
+    if (canRegister) {
+        return (
+            <ApiBoundary fallback={<Text tone="muted">Loading registered cards…</Text>}>
+                <RegisteredCards base={base} />
+            </ApiBoundary>
+        );
+    }
+
+    return (
+        <Text as="p" tone="muted">
+            An organization owner can view and register cards.
+        </Text>
+    );
+}
+
 /** Owns card registration and saved-card reads only while Payment Methods is active. */
 export default function PaymentMethods({ base, canManage }: { base: string; canManage: boolean }) {
     const [usage] = useApi(`${base}/usage`, schemas.zOrganizationUsage);
@@ -34,29 +57,6 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
         });
     }
 
-    function renderPayment() {
-        if (!usage.stripe_enabled) {
-            return (
-                <Text as="p" tone="muted">
-                    Card registration is not enabled on this deployment.
-                </Text>
-            );
-        }
-        if (canRegister) {
-            return (
-                <ApiBoundary fallback={<Text tone="muted">Loading registered cards…</Text>}>
-                    <RegisteredCards base={base} />
-                </ApiBoundary>
-            );
-        }
-
-        return (
-            <Text as="p" tone="muted">
-                An organization owner can view and register cards.
-            </Text>
-        );
-    }
-
     return (
         <Stack gap={0}>
             <Stack gap={4}>
@@ -70,7 +70,7 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
                 </Stack>
                 <Separator />
             </Stack>
-            {renderPayment()}
+            <PaymentStatus enabled={usage.stripe_enabled} canRegister={canRegister} base={base} />
         </Stack>
     );
 }

@@ -38,6 +38,42 @@ export default function Invoices({ base, canManage }: { base: string; canManage:
     );
 }
 
+function InvoiceRow({ row, base }: { row: ReturnType<typeof schemas.zPaymentInvoice.parse>; base: string }) {
+    const currency = row.currency.toUpperCase();
+    const fractionDigits =
+        new Intl.NumberFormat(undefined, { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 2;
+
+    return (
+        <TableRow>
+            <TableCell>
+                {row.hosted_invoice_url !== null && row.hosted_invoice_url !== '' ? (
+                    <Link href={row.hosted_invoice_url} isExternalLink>
+                        {row.number ?? row.id}
+                    </Link>
+                ) : (
+                    (row.number ?? row.id)
+                )}
+            </TableCell>
+            <TableCell>
+                <Timestamp value={row.created_at} format="date" timeZone="UTC" />
+            </TableCell>
+            <TableCell align="end">
+                <Currency value={row.total / 10 ** fractionDigits} currency={currency} />
+            </TableCell>
+            <TableCell>
+                <Badge variant="secondary">{row.status?.replaceAll('_', ' ') ?? 'Unknown'}</Badge>
+            </TableCell>
+            <TableCell>
+                {row.has_pdf ? (
+                    <Link href={`${base}/invoices/${row.id}/pdf`} isExternalLink>
+                        PDF
+                    </Link>
+                ) : null}
+            </TableCell>
+        </TableRow>
+    );
+}
+
 /** Reads issued invoices and links directly to their Stripe-hosted documents. */
 function InvoiceTable({ base }: { base: string }) {
     const [invoices] = useApi(`${base}/invoices`, schemas.zPaymentInvoice.array());
@@ -45,42 +81,9 @@ function InvoiceTable({ base }: { base: string }) {
     return (
         <Table wrap>
             <TableBody>
-                {invoices.map((row) => {
-                    const currency = row.currency.toUpperCase();
-                    const fractionDigits =
-                        new Intl.NumberFormat(undefined, { style: 'currency', currency }).resolvedOptions()
-                            .maximumFractionDigits ?? 2;
-
-                    return (
-                        <TableRow key={row.id}>
-                            <TableCell>
-                                {row.hosted_invoice_url !== null && row.hosted_invoice_url !== '' ? (
-                                    <Link href={row.hosted_invoice_url} isExternalLink>
-                                        {row.number ?? row.id}
-                                    </Link>
-                                ) : (
-                                    (row.number ?? row.id)
-                                )}
-                            </TableCell>
-                            <TableCell>
-                                <Timestamp value={row.created_at} format="date" timeZone="UTC" />
-                            </TableCell>
-                            <TableCell align="end">
-                                <Currency value={row.total / 10 ** fractionDigits} currency={currency} />
-                            </TableCell>
-                            <TableCell>
-                                <Badge variant="secondary">{row.status?.replaceAll('_', ' ') ?? 'Unknown'}</Badge>
-                            </TableCell>
-                            <TableCell>
-                                {row.has_pdf ? (
-                                    <Link href={`${base}/invoices/${row.id}/pdf`} isExternalLink>
-                                        PDF
-                                    </Link>
-                                ) : null}
-                            </TableCell>
-                        </TableRow>
-                    );
-                })}
+                {invoices.map((row) => (
+                    <InvoiceRow key={row.id} row={row} base={base} />
+                ))}
                 {invoices.length === 0 && (
                     <TableRow>
                         <TableCell colSpan={5} align="center">
