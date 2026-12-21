@@ -63,7 +63,7 @@ export function IllustratedForm<T extends FieldValues, U extends FieldValues>(pr
 function FormActions({ pending, onClose, action }: { pending: boolean; onClose: () => void; action: ReactNode }) {
     return (
         <Stack direction="horizontal" wrap="wrap" align="center" justify="between" gap={2}>
-            <Button variant="link" size={null} disabled={pending} onClick={onClose}>
+            <Button variant="link" disabled={pending} onClick={onClose}>
                 Cancel
             </Button>
             {typeof action === 'string' ? (

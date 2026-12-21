@@ -1,11 +1,5 @@
 @import './theme.css';
 
-@layer base {
-    html:has(.public-navbar) {
-        overflow-y: scroll;
-    }
-}
-
 @layer components {
     [data-page-container] {
         --page-content-height: calc(var(--surface-content-height) - var(--spacing) * 4);

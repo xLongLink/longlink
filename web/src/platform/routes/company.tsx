@@ -56,16 +56,8 @@ function ContactLinks({ contact }: { contact: Pick<Profile, 'email' | 'phone'> }
     const phone = contact.phone ?? '';
     return (
         <>
-            {email && (
-                <Link tone="muted" href={`mailto:${encodeURIComponent(email)}`}>
-                    {email}
-                </Link>
-            )}
-            {phone && (
-                <Link tone="muted" href={`tel:${encodeURIComponent(phone)}`}>
-                    {phone}
-                </Link>
-            )}
+            {email && <Link href={`mailto:${encodeURIComponent(email)}`}>{email}</Link>}
+            {phone && <Link href={`tel:${encodeURIComponent(phone)}`}>{phone}</Link>}
         </>
     );
 }
@@ -236,7 +228,7 @@ export default function Company() {
                         </Heading>
                         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 wrap-anywhere empty:hidden [&_a]:max-w-full">
                             {website && (
-                                <Link tone="muted" href={website} target="_blank">
+                                <Link href={website} target="_blank">
                                     {new URL(website).hostname}
                                 </Link>
                             )}
