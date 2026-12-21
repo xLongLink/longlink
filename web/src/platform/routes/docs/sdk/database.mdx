@@ -27,7 +27,7 @@ async def create_project(ctx: Context) -> None:
 ```
 
 ```typescript title="Bun"
-import type { Database } from '@xlonglink/sdk';
+import type { Database } from 'longlink';
 import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
 
 export const projects = pgTable('projects', { id: uuid().defaultRandom().primaryKey(), name: text().notNull() });
@@ -89,7 +89,7 @@ Bun provides the current user on the request. Store the user's ID explicitly.
 The SDK does not create a local user directory or populate audit fields.
 
 ```typescript
-import type { Database } from '@xlonglink/sdk';
+import type { Database } from 'longlink';
 import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
 
 export const projects = pgTable('projects', {

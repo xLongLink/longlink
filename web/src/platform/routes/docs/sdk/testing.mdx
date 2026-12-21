@@ -40,7 +40,7 @@ def test_healthcheck() -> None:
 
 ```typescript title="Bun"
 import { expect, test } from 'bun:test';
-import { connect, frontend, longlink, settings } from '@xlonglink/sdk';
+import { connect, frontend, longlink, settings } from 'longlink';
 
 test('health check', async () => {
     const config = settings({ LONGLINK_ENV: 'testing' });
