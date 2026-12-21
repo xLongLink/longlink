@@ -1,35 +1,16 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
-import { SignJWT } from 'jose';
+import { config, profile, signed, subject } from './identity';
 import { Elysia, t } from 'elysia';
 import { connect, frontend, longlink, permissions, settings } from 'longlink';
 import { storage } from '../src/storage';
 import { Value } from '@sinclair/typebox/value';
 import { manifestSchema } from '../src/views';
 import { environment } from '../src/settings';
+import { schema, projects } from '@/models';
 
-const secret = crypto.randomUUID();
-const config = settings({
-    LONGLINK_ENV: 'production',
-    LONGLINK_IDENTITY_SECRET: secret,
-    LONGLINK_DATABASE_HOST: 'localhost',
-    LONGLINK_DATABASE_PORT: '1',
-    LONGLINK_DATABASE_NAME: 'test',
-    LONGLINK_DATABASE_USERNAME: 'test',
-    LONGLINK_DATABASE_PASSWORD: 'test',
-    LONGLINK_DATABASE_SCHEMA: 'test',
-    LONGLINK_DATABASE_CERTIFICATE: 'unused',
-    LONGLINK_STORAGE_ENDPOINT_URL: 'https://storage.invalid',
-    LONGLINK_STORAGE_USERNAME: 'test',
-    LONGLINK_STORAGE_PASSWORD: 'test',
-    LONGLINK_STORAGE_BUCKET: 'test',
-    LONGLINK_STORAGE_PREFIX: 'solutions/test/',
-    LONGLINK_STORAGE_REGION: 'us-east-1'
-});
 const root = await mkdtemp('./.runtime-');
 const connection = await connect(config);
-const profile = { name: 'User', email: 'user@example.com', updated_at: new Date().toISOString() };
-const subject = crypto.randomUUID();
 const web = `${root}/web`;
 const views = `${root}/views`;
 const itemPath = '/api/items/42';
@@ -62,24 +43,107 @@ async function application() {
     return app.use(items);
 }
 
-async function signed(
-    path: string,
-    catalog: string,
-    { endpoints, guest = false, method = 'GET' }: { endpoints: number[]; guest?: boolean; method?: string }
-) {
-    const token = await new SignJWT({ profile: guest ? null : profile, access: { catalog, endpoints } })
-        .setProtectedHeader({ alg: 'HS256' })
-        .setSubject(guest ? 'anonymous' : subject)
-        .setAudience('longlink:identity')
-        .setIssuedAt()
-        .setExpirationTime('5m')
-        .sign(new TextEncoder().encode(secret));
-    return new Request(`http://localhost${path}`, { method, headers: { 'x-longlink-identity': token } });
+const auditPath = '/api/audit';
+const editor = crypto.randomUUID();
+
+async function auditedApp() {
+    const session = await connect(settings({ LONGLINK_ENV: 'testing' }), schema);
+    await session.migrate('template/migrations');
+    const app = longlink(config, session.database, await frontend(views, web));
+    return { app, ...session };
 }
 
+test('overlapping requests attribute each insert to its own signed user', async () => {
+    const { app, database, close } = await auditedApp();
+    const both = Promise.withResolvers<number>();
+    let pending = 2;
+    app.post(
+        auditPath,
+        async ({ user }) => {
+            if (!user) throw new Error('Expected user');
+            pending -= 1;
+            if (pending === 0) both.resolve(pending);
+            await both.promise;
+            await database.insert(projects).values({ name: user.id });
+            return true;
+        },
+        { response: t.Boolean() }
+    );
+    try {
+        await Promise.all(
+            [subject, editor].map(async (id) => {
+                const request = await signed(auditPath, permissions(app).digest, {
+                    endpoints: [0],
+                    method: 'POST',
+                    id
+                });
+                const response = await app.handle(request);
+                expect(response.status).toBe(200);
+            })
+        );
+
+        const rows = await database.query.projects.findMany({ with: { creator: true, editor: true } });
+        expect(rows).toHaveLength(2);
+        for (const row of rows) expect([row.creator?.id, row.editor?.id]).toEqual([row.name, row.name]);
+    } finally {
+        await close();
+    }
+}, 15_000);
+
+async function editProject() {
+    const session = await auditedApp();
+    const { app, database } = session;
+    app.get(auditPath, () => true, { response: t.Boolean() });
+    app.post(
+        auditPath,
+        async () => {
+            await database.insert(projects).values({ name: 'First' });
+            return true;
+        },
+        { response: t.Boolean() }
+    );
+    app.put(
+        auditPath,
+        async () => {
+            await database.update(projects).set({ name: 'Edited' });
+            return true;
+        },
+        { response: t.Boolean() }
+    );
+    const { digest } = permissions(app);
+    return {
+        ...session,
+        request: async (method: string, id: string, details = profile) => {
+            const request = await signed(auditPath, digest, { endpoints: [0, 1, 2], method, id, details });
+            const response = await app.handle(request);
+            expect(response.status).toBe(200);
+        }
+    };
+}
+
+test('edits preserve the creator and stale profiles cannot undo a refresh', async () => {
+    const { database, request, close } = await editProject();
+    const newer = { ...profile, name: 'Renamed', updated_at: '2026-01-02T00:00:00Z' };
+    try {
+        await request('POST', subject);
+        await request('GET', subject, newer);
+        await request('GET', subject);
+        await request('PUT', editor);
+
+        const row = await database.query.projects.findFirst({ with: { creator: true, editor: true } });
+        expect(row).toMatchObject({
+            name: 'Edited',
+            creator: { id: subject, name: 'Renamed' },
+            editor: { id: editor }
+        });
+    } finally {
+        await close();
+    }
+}, 15_000);
+
 test('invalid environment values report the field without exposing secrets', () => {
-    const schema = t.Object({ API_KEY: t.String({ minLength: 12 }) });
-    const load = () => environment(schema, { API_KEY: 'private' });
+    const variables = t.Object({ API_KEY: t.String({ minLength: 12 }) });
+    const load = () => environment(variables, { API_KEY: 'private' });
 
     expect(load).toThrow(/^Missing or invalid environment: API_KEY$/u);
 });

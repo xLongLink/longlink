@@ -113,6 +113,7 @@ it('shows versions and all secrets together, validates required edits, and submi
                                 NEW_SECRET: 'new-fixture-value',
                                 OPTIONAL_SECRET: null
                             },
+                            expected_image: secretCandidate.metadata.image,
                             expected_revision_id: revisionId
                         }
                     }
@@ -165,6 +166,7 @@ function expectSubmissions(submissions: unknown[]) {
             path: `/api/v1/solutions/${solutionId}/update`,
             body: {
                 envs: { NEW_SECRET: 'first-value', OPTIONAL_SECRET: 'optional-value' },
+                expected_image: secretCandidate.metadata.image,
                 expected_revision_id: revisionId
             }
         },
@@ -172,6 +174,7 @@ function expectSubmissions(submissions: unknown[]) {
             path: `/api/v1/solutions/${solutionId}/update`,
             body: {
                 envs: { NEW_SECRET: 'retry-value', OPTIONAL_SECRET: 'optional-value' },
+                expected_image: secretCandidate.metadata.image,
                 expected_revision_id: revisionId
             }
         }
@@ -233,7 +236,11 @@ it('retains an edit when removal is toggled off and deploys an explicit empty en
                 expect(submissions).toEqual([
                     {
                         path: `/api/v1/solutions/${solutionId}/update`,
-                        body: { envs: { OPTIONAL_SECRET: '' }, expected_revision_id: revisionId }
+                        body: {
+                            envs: { OPTIONAL_SECRET: '' },
+                            expected_image: secretCandidate.metadata.image,
+                            expected_revision_id: revisionId
+                        }
                     }
                 ])
             );
