@@ -75,8 +75,8 @@ export function OrganizationFrame({
                                 items: Object.values(organizationSettings).map((item) => ({
                                     type: 'link',
                                     label: item.label,
-                                    href: `/orgs/${organization.id}/settings#${item.id}`,
-                                    icon: <item.icon aria-hidden size={16} />
+                                    href: `/orgs/${organization.id}/settings#${item.value}`,
+                                    icon: item.icon
                                 }))
                             }
                         ]}
