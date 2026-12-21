@@ -42,20 +42,18 @@ export function createQueryRuntime(
                 url.origin === window.location.origin &&
                 url.pathname.startsWith('/api/v1/')
             ) {
-                void client
-                    .invalidateQueries({ queryKey: currentUserKey, exact: true }, { cancelRefetch: false })
-                    .catch(notifyError);
+                void refreshIdentity(client, notifyError);
             }
         }
 
         if (shouldNotify) notifyError(cause);
     }
 
-    async function endSession(query: Query<unknown, unknown>) {
-        const identity = query.state;
+    async function clearPreviousSession(expired?: Query<unknown, unknown>) {
+        const identity = expired?.state;
         try {
             await clearSessionQueries(client, true);
-            if (query.state === identity) client.setQueryData(query.queryKey, null);
+            if (expired && expired.state === identity) client.setQueryData(expired.queryKey, null);
         } catch (error) {
             notifyError(error);
         }
@@ -67,7 +65,7 @@ export function createQueryRuntime(
 
             // Only the identity read establishes anonymous state; writes still report their failure.
             if (platformSession && isCurrentUserQuery(query) && error instanceof ApiError && error.status === 401) {
-                void endSession(query);
+                void clearPreviousSession(query);
                 return;
             }
 
@@ -114,11 +112,19 @@ export function createQueryRuntime(
             if (userId !== null && userId !== nextUserId) resetNotifications();
             userId = nextUserId;
 
-            if (changedAccount) void clearSessionQueries(client, true).catch(notifyError);
+            if (changedAccount) void clearPreviousSession();
         });
     }
 
     return { client, reportError };
+}
+
+async function refreshIdentity(client: QueryClient, notifyError: (cause: unknown) => void) {
+    try {
+        await client.invalidateQueries({ queryKey: currentUserKey, exact: true }, { cancelRefetch: false });
+    } catch (error) {
+        notifyError(error);
+    }
 }
 
 function isCurrentUserQuery({ queryKey }: { queryKey: readonly unknown[] }) {

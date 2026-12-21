@@ -63,11 +63,7 @@
         "max-statements": { "count": 1 },
         "no-void": { "count": 1 }
     },
-    "src/lib/api.ts": {
-        "@typescript-eslint/explicit-member-accessibility": { "count": 3 },
-        "promise/prefer-await-to-then": { "count": 1 },
-        "unicorn/prefer-top-level-await": { "count": 1 }
-    },
+    "src/lib/api.ts": { "@typescript-eslint/explicit-member-accessibility": { "count": 3 } },
     "src/lib/appearance.ts": { "prefer-named-capture-group": { "count": 3 }, "require-unicode-regexp": { "count": 2 } },
     "src/lib/documentation.ts": {
         "@typescript-eslint/consistent-type-definitions": { "count": 1 },
@@ -78,10 +74,7 @@
     "src/lib/errors.ts": { "@typescript-eslint/no-deprecated": { "count": 1 } },
     "src/lib/hooks/use-document-appearance.ts": { "unicorn/prefer-dom-node-dataset": { "count": 4 } },
     "src/lib/hooks/use-media-query.ts": { "@typescript-eslint/no-empty-function": { "count": 1 } },
-    "src/lib/hooks/use-single-flight.ts": {
-        "@typescript-eslint/promise-function-async": { "count": 1 },
-        "promise/prefer-await-to-then": { "count": 1 }
-    },
+    "src/lib/hooks/use-single-flight.ts": { "@typescript-eslint/promise-function-async": { "count": 1 } },
     "src/lib/hooks/use-submit.ts": { "unicorn/catch-error-name": { "count": 1 } },
     "src/lib/hooks/use-verification.ts": {
         "@typescript-eslint/consistent-type-definitions": { "count": 1 },
@@ -94,7 +87,6 @@
     "src/lib/react-query.ts": {
         "@typescript-eslint/no-use-before-define": { "count": 3 },
         "max-lines-per-function": { "count": 1 },
-        "promise/prefer-await-to-then": { "count": 2 },
         "require-unicode-regexp": { "count": 1 }
     },
     "src/lib/reported.ts": { "unicorn/custom-error-definition": { "count": 1 } },
@@ -172,11 +164,9 @@
         "prefer-named-capture-group": { "count": 1 },
         "require-unicode-regexp": { "count": 1 }
     },
-    "src/platform/routes/auth/forgot-password.tsx": { "promise/prefer-await-to-callbacks": { "count": 1 } },
     "src/platform/routes/auth/login.tsx": {
         "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 1 },
-        "promise/prefer-await-to-callbacks": { "count": 1 }
+        "max-statements": { "count": 1 }
     },
     "src/platform/routes/auth/mcp.tsx": {
         "max-lines-per-function": { "count": 1 },
@@ -184,18 +174,15 @@
         "unicorn/no-useless-undefined": { "count": 1 },
         "unicorn/numeric-separators-style": { "count": 1 }
     },
-    "src/platform/routes/auth/register.tsx": { "promise/prefer-await-to-callbacks": { "count": 1 } },
     "src/platform/routes/auth/reset-password.tsx": {
         "@typescript-eslint/init-declarations": { "count": 1 },
         "max-lines-per-function": { "count": 1 },
-        "promise/prefer-await-to-callbacks": { "count": 1 },
         "unicorn/catch-error-name": { "count": 1 },
         "unicorn/prefer-ternary": { "count": 1 }
     },
     "src/platform/routes/auth/validation.ts": { "@typescript-eslint/no-deprecated": { "count": 1 } },
     "src/platform/routes/auth/verify-email.tsx": {
         "max-lines-per-function": { "count": 1 },
-        "promise/prefer-await-to-callbacks": { "count": 1 },
         "unicorn/catch-error-name": { "count": 1 }
     },
     "src/platform/routes/company.tsx": {
@@ -235,8 +222,6 @@
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 1 },
         "no-console": { "count": 1 },
-        "promise/prefer-await-to-callbacks": { "count": 1 },
-        "promise/prefer-await-to-then": { "count": 1 },
         "unicorn/no-useless-undefined": { "count": 1 }
     },
     "src/platform/routes/explore-solutions.tsx": {
@@ -320,8 +305,7 @@
         "@typescript-eslint/init-declarations": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 3 },
-        "max-statements": { "count": 1 },
-        "promise/prefer-await-to-callbacks": { "count": 1 }
+        "max-statements": { "count": 1 }
     },
     "src/platform/routes/pricing.tsx": { "id-length": { "count": 1 }, "oxc/no-map-spread": { "count": 1 } },
     "src/platform/routes/user/connections.tsx": {
@@ -380,7 +364,6 @@
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 4 },
         "no-console": { "count": 1 },
-        "promise/prefer-await-to-then": { "count": 1 },
         "require-unicode-regexp": { "count": 2 },
         "unicorn/prefer-add-event-listener": { "count": 2 },
         "unicorn/prefer-code-point": { "count": 1 },
@@ -459,16 +442,14 @@
     "tests/components/api-provider.test.tsx": {
         "@typescript-eslint/init-declarations": { "count": 4 },
         "@typescript-eslint/no-deprecated": { "count": 1 },
-        "@typescript-eslint/no-empty-function": { "count": 2 },
-        "@typescript-eslint/no-invalid-void-type": { "count": 1 },
+        "@typescript-eslint/no-empty-function": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 7 },
         "max-statements": { "count": 6 },
         "n/no-sync": { "count": 8 },
         "no-plusplus": { "count": 1 },
-        "no-void": { "count": 2 },
+        "no-void": { "count": 1 },
         "promise/avoid-new": { "count": 2 },
-        "promise/prefer-await-to-then": { "count": 4 },
         "unicorn/prefer-dom-node-dataset": { "count": 3 },
         "unicorn/prefer-spread": { "count": 2 }
     },
@@ -485,7 +466,6 @@
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 3 },
         "promise/avoid-new": { "count": 1 },
-        "promise/prefer-await-to-callbacks": { "count": 1 },
         "unicorn/prefer-number-coercion": { "count": 2 }
     },
     "tests/components/jsx-view.test.tsx": {
@@ -523,7 +503,7 @@
         "unicorn/prefer-spread": { "count": 1 }
     },
     "tests/components/solution.test.tsx": {
-        "@typescript-eslint/init-declarations": { "count": 8 },
+        "@typescript-eslint/init-declarations": { "count": 7 },
         "@typescript-eslint/no-empty-function": { "count": 5 },
         "@typescript-eslint/no-loop-func": { "count": 1 },
         "@typescript-eslint/prefer-destructuring": { "count": 7 },
@@ -533,8 +513,7 @@
         "max-lines-per-function": { "count": 8 },
         "max-statements": { "count": 19 },
         "prefer-named-capture-group": { "count": 1 },
-        "promise/avoid-new": { "count": 4 },
-        "promise/param-names": { "count": 1 },
+        "promise/avoid-new": { "count": 3 },
         "require-unicode-regexp": { "count": 1 },
         "unicorn/no-document-cookie": { "count": 1 },
         "unicorn/no-useless-undefined": { "count": 5 },
@@ -572,17 +551,14 @@
         "no-continue": { "count": 1 },
         "no-plusplus": { "count": 1 },
         "oxc/no-map-spread": { "count": 1 },
-        "promise/prefer-await-to-callbacks": { "count": 2 },
         "unicorn/max-nested-calls": { "count": 1 },
         "unicorn/prefer-at": { "count": 1 }
     },
     "tests/components/ui/menu.test.tsx": { "max-statements": { "count": 1 } },
     "tests/components/view-families.test.tsx": {
-        "@typescript-eslint/no-empty-function": { "count": 3 },
+        "@typescript-eslint/no-empty-function": { "count": 2 },
         "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 1 },
-        "promise/avoid-new": { "count": 1 },
-        "promise/param-names": { "count": 1 }
+        "max-statements": { "count": 1 }
     },
     "tests/lib/api.test.ts": { "max-lines-per-function": { "count": 1 } },
     "tests/lib/hooks/use-selection.test.tsx": {
@@ -593,20 +569,16 @@
     "tests/lib/hooks/use-user.test.tsx": {
         "max-lines-per-function": { "count": 3 },
         "max-statements": { "count": 3 },
-        "promise/avoid-new": { "count": 1 },
-        "promise/param-names": { "count": 1 },
         "react/button-has-type": { "count": 2 },
-        "unicorn/no-useless-undefined": { "count": 3 }
+        "unicorn/no-useless-undefined": { "count": 2 }
     },
     "tests/lib/hooks/use-verification.test.ts": {
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 2 },
         "no-void": { "count": 2 },
-        "promise/avoid-new": { "count": 2 },
-        "promise/param-names": { "count": 2 },
+        "promise/avoid-new": { "count": 1 },
         "react/button-has-type": { "count": 2 },
-        "unicorn/max-nested-calls": { "count": 2 },
-        "unicorn/no-useless-undefined": { "count": 2 }
+        "unicorn/max-nested-calls": { "count": 2 }
     },
     "tests/lib/react-query.test.ts": {
         "@typescript-eslint/init-declarations": { "count": 7 },
@@ -614,8 +586,6 @@
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 3 },
         "promise/avoid-new": { "count": 3 },
-        "promise/prefer-await-to-callbacks": { "count": 1 },
-        "promise/prefer-await-to-then": { "count": 1 },
         "unicorn/max-nested-calls": { "count": 1 },
         "unicorn/no-array-for-each": { "count": 2 },
         "unicorn/no-useless-undefined": { "count": 7 }
@@ -648,10 +618,8 @@
     "tests/platform/organization-switcher.test.tsx": {
         "@typescript-eslint/init-declarations": { "count": 1 },
         "@typescript-eslint/prefer-destructuring": { "count": 1 },
-        "@typescript-eslint/prefer-promise-reject-errors": { "count": 1 },
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 2 },
-        "promise/avoid-new": { "count": 1 },
         "unicorn/prefer-spread": { "count": 1 }
     },
     "tests/platform/render.tsx": {
@@ -748,14 +716,11 @@
         "@typescript-eslint/array-type": { "count": 1 },
         "@typescript-eslint/no-empty-function": { "count": 2 },
         "@typescript-eslint/prefer-destructuring": { "count": 1 },
-        "@typescript-eslint/prefer-promise-reject-errors": { "count": 1 },
         "complexity": { "count": 1 },
-        "id-length": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 3 },
         "max-statements": { "count": 3 },
-        "promise/avoid-new": { "count": 4 },
-        "promise/param-names": { "count": 1 },
+        "promise/avoid-new": { "count": 3 },
         "unicorn/max-nested-calls": { "count": 1 },
         "unicorn/no-useless-undefined": { "count": 3 },
         "unicorn/prefer-spread": { "count": 1 }
@@ -831,14 +796,12 @@
         "unicorn/prefer-spread": { "count": 6 }
     },
     "tests/platform/routes/orgs/solution-settings.test.tsx": {
-        "@typescript-eslint/init-declarations": { "count": 4 },
-        "id-length": { "count": 1 },
+        "@typescript-eslint/init-declarations": { "count": 2 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 6 },
-        "max-statements": { "count": 6 },
+        "max-statements": { "count": 5 },
         "no-plusplus": { "count": 3 },
-        "promise/avoid-new": { "count": 5 },
-        "promise/param-names": { "count": 1 },
+        "promise/avoid-new": { "count": 3 },
         "react/button-has-type": { "count": 1 },
         "unicorn/no-useless-undefined": { "count": 1 },
         "unicorn/numeric-separators-style": { "count": 1 },
@@ -928,15 +891,12 @@
         "@typescript-eslint/array-type": { "count": 3 },
         "@typescript-eslint/consistent-type-definitions": { "count": 1 },
         "@typescript-eslint/explicit-member-accessibility": { "count": 7 },
-        "@typescript-eslint/init-declarations": { "count": 1 },
         "@typescript-eslint/no-empty-function": { "count": 22 },
         "max-classes-per-file": { "count": 1 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 7 },
         "max-statements": { "count": 8 },
-        "promise/avoid-new": { "count": 3 },
-        "promise/param-names": { "count": 1 },
-        "promise/prefer-await-to-callbacks": { "count": 1 },
+        "promise/avoid-new": { "count": 2 },
         "unicorn/no-useless-undefined": { "count": 1 },
         "unicorn/number-literal-case": { "count": 1 },
         "unicorn/prefer-spread": { "count": 1 }
@@ -1003,13 +963,12 @@
         "react/button-has-type": { "count": 1 }
     },
     "tests/views/logo.test.tsx": {
-        "@typescript-eslint/init-declarations": { "count": 2 },
+        "@typescript-eslint/init-declarations": { "count": 1 },
         "@typescript-eslint/no-empty-function": { "count": 5 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 4 },
         "max-statements": { "count": 7 },
-        "promise/avoid-new": { "count": 2 },
-        "promise/param-names": { "count": 1 },
+        "promise/avoid-new": { "count": 1 },
         "unicorn/no-useless-undefined": { "count": 3 }
     },
     "tests/views/pending.test.ts": { "max-statements": { "count": 2 } },
@@ -1041,9 +1000,7 @@
         "@typescript-eslint/prefer-destructuring": { "count": 1 },
         "max-lines-per-function": { "count": 3 },
         "max-statements": { "count": 3 },
-        "promise/avoid-new": { "count": 4 },
-        "promise/prefer-await-to-callbacks": { "count": 1 },
-        "promise/prefer-await-to-then": { "count": 1 }
+        "promise/avoid-new": { "count": 4 }
     },
     "tests/views/url.test.ts": { "no-script-url": { "count": 3 }, "unicorn/prefer-string-raw": { "count": 2 } }
 }

@@ -15,6 +15,14 @@ import userEvent from '@testing-library/user-event';
 import { act, StrictMode, useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
+async function post(path: string, reportError: (cause: unknown) => void) {
+    try {
+        await api.post(path);
+    } catch (error) {
+        reportError(error);
+    }
+}
+
 const orderSchema = z.object({ name: z.string() });
 
 it('keeps pending feedback and its dismissal when document appearance and direction change', async () => {
@@ -129,15 +137,13 @@ it('retains its query runtime through StrictMode replay and clears it after unmo
             effects++;
             client = queryClient;
             queryClient.setQueryData(['api', 'retained'], 'Cached document');
-            void queryClient
-                .fetchQuery({
-                    queryKey: ['api', 'pending'],
-                    queryFn: async (context) => {
-                        signals.push(context.signal);
-                        return response;
-                    }
-                })
-                .catch(() => {});
+            void queryClient.prefetchQuery({
+                queryKey: ['api', 'pending'],
+                queryFn: async (context) => {
+                    signals.push(context.signal);
+                    return response;
+                }
+            });
         }, [queryClient]);
         return null;
     }
@@ -187,7 +193,12 @@ it('keeps API failures in Sonner’s live region while a real dialog opens and c
 
         const content = (
             <>
-                <button type="button" onClick={() => void api.post('/api/v1/membership').catch(reportError)}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        void post('/api/v1/membership', reportError);
+                    }}
+                >
                     Change membership
                 </button>
                 <button type="button" onClick={() => setOpen(false)}>
@@ -376,7 +387,7 @@ it('reports direct API failures without a legacy toast provider and clears prior
                     type="button"
                     onClick={() => {
                         client.setQueryData(['api', '/api/v1/me'], { id: 'account-a' });
-                        void api.post('/api/v1/orders').catch(reportError);
+                        void post('/api/v1/orders', reportError);
                     }}
                 >
                     Change order
@@ -438,7 +449,7 @@ it('dismisses only its own notifications and prevents late direct failures from 
     const output = document.createElement('section');
     document.body.append(output);
     const root = createRoot(output);
-    let request: Promise<Response | void> | undefined;
+    let request: Promise<void> | undefined;
     let unrelatedId: string | number | undefined;
 
     /** Starts a direct request which can outlive its provider. */
@@ -449,7 +460,7 @@ it('dismisses only its own notifications and prevents late direct failures from 
             <button
                 type="button"
                 onClick={() => {
-                    request = api.post('/api/v1/orders').catch(reportError);
+                    request = post('/api/v1/orders', reportError);
                 }}
             >
                 Change order

@@ -9,13 +9,13 @@ const intersections: VisibilityObserver[] = [];
 
 /** Supplies viewport visibility at the DOM observer boundary. */
 class VisibilityObserver extends IntersectionObserver {
-    readonly callback: IntersectionObserverCallback;
+    readonly onIntersection: IntersectionObserverCallback;
     target: Element | undefined;
     disconnected = false;
 
-    constructor(callback: IntersectionObserverCallback) {
-        super(callback);
-        this.callback = callback;
+    constructor(onIntersection: IntersectionObserverCallback) {
+        super(onIntersection);
+        this.onIntersection = onIntersection;
         intersections.push(this);
     }
 
@@ -32,7 +32,7 @@ class VisibilityObserver extends IntersectionObserver {
 
         if (!target || this.disconnected) return;
         const bounds = target.getBoundingClientRect();
-        this.callback(
+        this.onIntersection(
             [
                 {
                     target,

@@ -271,9 +271,11 @@ it('cancels inspection when its creation attempt unmounts without reporting an e
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         requests.push(request);
-        return await new Promise<Response>((_, reject) => {
-            request.signal.addEventListener('abort', () => reject(request.signal.reason), { once: true });
+        const { promise, reject } = Promise.withResolvers<Response>();
+        request.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), {
+            once: true
         });
+        return await promise;
     });
 
     try {

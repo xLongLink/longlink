@@ -28,17 +28,6 @@ const newerUser = zCurrentUser.parse({
     theme: 'light'
 });
 
-/** Holds the HTTP boundary open until a test releases the response. */
-function deferredResponse() {
-    let resolve: (response: Response) => void = () => undefined;
-
-    const promise = new Promise<Response>((release) => {
-        resolve = release;
-    });
-
-    return { promise, resolve };
-}
-
 /** Reads the same authenticated context used by account consumers. */
 function AccountSnapshot() {
     return <output aria-label="Account">{JSON.stringify(useAuthenticatedUser())}</output>;
@@ -68,8 +57,8 @@ function AccountControls() {
 it('serializes independent account controls and publishes canonical responses before the next appearance preview', async () => {
     // Arrange
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
-    const nameResponse = deferredResponse();
-    const appearanceResponse = deferredResponse();
+    const nameResponse = Promise.withResolvers<Response>();
+    const appearanceResponse = Promise.withResolvers<Response>();
     const requests: Request[] = [];
     const snapshots: unknown[] = [];
     const canonicalName = { ...user, name: 'Canonical Owner', avatar: 'canonical.svg' };
@@ -173,7 +162,7 @@ it.each([
 ])('$behavior after a failed appearance save', async ({ refresh, expected }) => {
     // Arrange
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
-    const response = deferredResponse();
+    const response = Promise.withResolvers<Response>();
     const requests: Request[] = [];
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {

@@ -6,17 +6,18 @@ export function useSingleFlight<Args extends unknown[]>(
 ): (...args: Args) => Promise<void> {
     const pending = useRef<Promise<void> | null>(null);
 
-    return (...args: Args) => {
-        if (pending.current) return pending.current;
+    async function execute(...args: Args) {
+        // Publish the shared promise before the action can reenter.
+        await Promise.resolve();
+        try {
+            await action(...args);
+        } finally {
+            pending.current = null;
+        }
+    }
 
-        const operation = Promise.resolve().then(async () => {
-            try {
-                return await action(...args);
-            } finally {
-                pending.current = null;
-            }
-        });
-        pending.current = operation;
-        return operation;
+    return (...args: Args) => {
+        pending.current ??= execute(...args);
+        return pending.current;
     };
 }

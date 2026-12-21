@@ -99,7 +99,7 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
         await refetch();
         void navigate('/user/organizations', { replace: true });
     }
-    const save = useSubmit(handleComplete, (error) => form.setError('root', { message: error.message }));
+    const save = useSubmit(handleComplete, (cause) => form.setError('root', { message: cause.message }));
 
     if (form.formState.errors.root?.accountConflict) {
         return (

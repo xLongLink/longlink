@@ -40,27 +40,19 @@ function RefreshableFile() {
     );
 }
 
-function deferred<T>() {
-    let resolve!: (value: T) => void;
-    const promise = new Promise<T>((complete) => {
-        resolve = complete;
-    });
-    return { promise, resolve };
-}
-
 it.each([undefined, 'page'] as const)(
     'fits PDF pages with fit=%s after resize and orientation changes',
     async (fit) => {
         // Arrange
         type ResizeCallback = (entries: { contentRect: { width: number; height: number } }[]) => void;
-        const observers: Array<{ callback: ResizeCallback; disconnect: ReturnType<typeof vi.fn> }> = [];
+        const observers: Array<{ onResize: ResizeCallback; disconnect: ReturnType<typeof vi.fn> }> = [];
         vi.stubGlobal(
             'ResizeObserver',
             class {
                 disconnect = vi.fn();
                 observe = vi.fn();
-                constructor(callback: ResizeCallback) {
-                    observers.push({ callback, disconnect: this.disconnect });
+                constructor(onResize: ResizeCallback) {
+                    observers.push({ onResize, disconnect: this.disconnect });
                 }
             }
         );
@@ -92,7 +84,7 @@ it.each([undefined, 'page'] as const)(
         async function resize(width: number, height: number) {
             const observer = observers.at(-1);
             if (!observer) throw new Error('Missing PDF page observer');
-            await act(async () => observer.callback([{ contentRect: { width, height } }]));
+            await act(async () => observer.onResize([{ contentRect: { width, height } }]));
         }
 
         try {
@@ -462,7 +454,7 @@ it('shares a pending binary request across images and files and reloads after bo
 
 it('resets text on same-source replacement and ignores a superseded decoder completion', async () => {
     // Arrange
-    const pending = deferred<string>();
+    const pending = Promise.withResolvers<string>();
     const first = new Blob(['first'], { type: 'text/plain' });
     const second = new Blob(['second'], { type: 'text/plain' });
     const third = new Blob(['<script>replacement()</script>'], { type: 'text/html' });
@@ -508,8 +500,8 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
     const first = new Blob(['first'], { type: 'application/pdf' });
     const second = new Blob(['second'], { type: 'application/pdf' });
     const third = new Blob(['third'], { type: 'application/pdf' });
-    const pending = deferred<TestDocument>();
-    const latest = deferred<TestDocument>();
+    const pending = Promise.withResolvers<TestDocument>();
+    const latest = Promise.withResolvers<TestDocument>();
     const document = { numPages: 3 };
     const replacement = { numPages: 1 };
     const destroy = [vi.fn<() => void>(), vi.fn<() => void>(), vi.fn<() => void>()];

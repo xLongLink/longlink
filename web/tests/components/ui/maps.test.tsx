@@ -57,18 +57,18 @@ jest.mock('maplibre-gl', () => ({
             this.styles = [options.style];
             engines.maps.push(this);
         }
-        on(event: string, layer: string | Listener, callback?: Listener) {
+        on(event: string, layer: string | Listener, handler?: Listener) {
             const key = typeof layer === 'string' ? `${event}:${layer}` : event;
-            const listener = typeof layer === 'string' ? callback : layer;
+            const listener = typeof layer === 'string' ? handler : layer;
             if (!listener) throw new Error('Expected map listener');
             const listeners = this.listeners.get(key) ?? new Set<Listener>();
             listeners.add(listener);
             this.listeners.set(key, listeners);
             return this;
         }
-        off(event: string, layer: string | Listener, callback?: Listener) {
+        off(event: string, layer: string | Listener, handler?: Listener) {
             const key = typeof layer === 'string' ? `${event}:${layer}` : event;
-            const listener = typeof layer === 'string' ? callback : layer;
+            const listener = typeof layer === 'string' ? handler : layer;
             if (listener) this.listeners.get(key)?.delete(listener);
             return this;
         }

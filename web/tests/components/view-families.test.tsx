@@ -4,19 +4,10 @@ import type { Map as MapRef } from 'maplibre-gl';
 // @vitest-environment happy-dom
 import { act, createContext, createRef, useContext, useImperativeHandle, type ReactNode } from 'react';
 
-/** Holds an external dependency pending until the test admits its load. */
-function deferred() {
-    let resolve = () => {};
-    const promise = new Promise<void>((complete) => {
-        resolve = complete;
-    });
-    return { promise, resolve };
-}
-
 it('loads chart and composed map families independently without hiding siblings or losing map context and refs', async () => {
     // Arrange
-    const charts = deferred();
-    const maps = deferred();
+    const charts: PromiseWithResolvers<void> = Promise.withResolvers();
+    const maps: PromiseWithResolvers<void> = Promise.withResolvers();
     const loaded = { charts: false, maps: false };
     const MapContext = createContext(false);
     const ref = createRef<MapRef>();
@@ -84,7 +75,7 @@ it('loads chart and composed map families independently without hiding siblings 
 it('keeps a failed optional chart dependency local to its region', async () => {
     // Arrange
     vi.resetModules();
-    const charts = deferred();
+    const charts: PromiseWithResolvers<void> = Promise.withResolvers();
     await vi.doMock('@xlonglink/core/ui/chart-legend', async () => {
         await charts.promise;
         throw new Error('Chart chunk unavailable');
