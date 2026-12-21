@@ -9,7 +9,7 @@
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 1 },
         "no-continue": { "count": 1 },
-        "unicorn/prefer-string-replace-all": { "count": 3 }
+        "unicorn/prefer-string-replace-all": { "count": 2 }
     },
     "scripts/dev.ts": {
         "n/no-sync": { "count": 1 },

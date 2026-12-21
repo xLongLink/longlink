@@ -80,6 +80,6 @@ export async function declarations() {
     const icons = Object.keys(iconImports)
         .map((name) => JSON.stringify(name))
         .join(' | ');
-    const globalDeclarations = `${globals.trimEnd().replace(/^declare /gmu, '')}\n\ntype IconName = ${icons};\n\n${aliases}`;
+    const globalDeclarations = `${globals.trimEnd()}\n\ntype IconName = ${icons};\n\n${aliases}`;
     return `import * as NativeFrontend from './frontend';\n\n${native}\n\ndeclare global {\n${globalDeclarations.replace(/^.+$/gmu, '    $&')}\n}\n`;
 }
