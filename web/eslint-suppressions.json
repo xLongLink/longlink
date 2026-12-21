@@ -81,16 +81,6 @@
     "src/views/hooks/use-api.ts": { "@typescript-eslint/no-unnecessary-type-parameters": { "count": 1 } },
     "src/views/lazy.tsx": { "unicorn/custom-error-definition": { "count": 1 } },
     "src/views/media.tsx": { "unicorn/prefer-default-parameters": { "count": 1 } },
-    "tests/components/api-boundary.test.tsx": {
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 1 },
-        "no-console": { "count": 1 }
-    },
-    "tests/components/api-provider.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 7 },
-        "max-statements": { "count": 5 }
-    },
     "tests/components/appearance.test.tsx": {
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 1 }
