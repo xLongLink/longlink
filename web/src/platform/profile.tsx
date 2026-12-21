@@ -53,10 +53,35 @@ const administration: DropdownItem[] = [
     }
 ];
 
+function signOutItems({ failed, pending, signOut, label }: ReturnType<typeof useSignOut>) {
+    const items: DropdownItem[] = [];
+    if (failed) {
+        items.push({
+            type: 'content',
+            content: (
+                <Text as="p" role="alert" size="sm" tone="destructive">
+                    Sign out failed. Please try again.
+                </Text>
+            )
+        });
+    }
+    items.push({
+        id: 'sign-out',
+        label,
+        icon: 'log-out',
+        disabled: pending,
+        'aria-busy': pending || undefined,
+        onClick: () => {
+            void signOut();
+        }
+    });
+    return items;
+}
+
 export function ProfileMenu() {
     const user = useAuthenticatedUser();
     const [isOpen, setIsOpen] = useState(false);
-    const { failed, pending, signOut, label } = useSignOut(setIsOpen);
+    const logout = useSignOut(setIsOpen);
     const avatar = <Avatar size="md" src={user.avatar} name={user.name} />;
     const profile = <ProfileLabel name={user.name} email={user.email} />;
     const items: DropdownItem[] = [
@@ -80,28 +105,9 @@ export function ProfileMenu() {
             ]
         },
         ...(user.administrator ? administration : []),
-        { type: 'separator' }
+        { type: 'separator' },
+        ...signOutItems(logout)
     ];
-    if (failed) {
-        items.push({
-            type: 'content',
-            content: (
-                <Text as="p" role="alert" size="sm" tone="destructive">
-                    Sign out failed. Please try again.
-                </Text>
-            )
-        });
-    }
-    items.push({
-        id: 'sign-out',
-        label,
-        icon: 'log-out',
-        disabled: pending,
-        'aria-busy': pending || undefined,
-        onClick: () => {
-            void signOut();
-        }
-    });
 
     return (
         <Dropdown

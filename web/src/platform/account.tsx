@@ -9,15 +9,10 @@ import { zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useQuery, useIsMutating, type UseQueryResult } from '@tanstack/react-query';
 import { appearanceCacheKey, clearAppearanceCache, defaultAppearance } from '@/lib/appearance';
 
-/** Owns account identity and synchronizes preferences across focus and session changes. */
-export function AccountProvider({ children }: { children: ReactNode }) {
-    // Keep one identity observer for both appearance and route access decisions.
-    const currentUser: UseQueryResult<z.output<typeof zCurrentUser> | null> = useQuery({
-        ...apiQueryOptions(currentUserPath, zCurrentUser),
-        refetchOnWindowFocus: true
-    });
+type AccountQuery = UseQueryResult<z.output<typeof zCurrentUser> | null>;
 
-    const { data: user, error, refetch } = currentUser;
+function useAccountAppearance(currentUser: AccountQuery) {
+    const { data: user, error } = currentUser;
     const accountId = user?.id;
     const isSaving = useIsMutating({ mutationKey: ['current-user'] }) > 0;
     const isAnonymous = !user && (user === null || (error instanceof ApiError && error.status === 401));
@@ -46,7 +41,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
             // Saving to the account does not depend on browser storage.
         }
     }, [accountId, cachedPreference, isAnonymous, isSaving]);
+    return preference;
+}
 
+function useSessionRefresh({ refetch }: AccountQuery) {
     // Revalidate the account rather than trusting another tab's cached identity.
     useEffect(() => {
         const refresh = (event: StorageEvent) => {
@@ -57,7 +55,18 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
         return () => window.removeEventListener('storage', refresh);
     }, [refetch]);
+}
 
+/** Owns account identity and synchronizes preferences across focus and session changes. */
+export function AccountProvider({ children }: { children: ReactNode }) {
+    // Keep one identity observer for both appearance and route access decisions.
+    const currentUser: AccountQuery = useQuery({
+        ...apiQueryOptions(currentUserPath, zCurrentUser),
+        refetchOnWindowFocus: true
+    });
+
+    const preference = useAccountAppearance(currentUser);
+    useSessionRefresh(currentUser);
     return (
         <CurrentUserContext value={currentUser}>
             <AppearanceProvider preference={preference}>{children}</AppearanceProvider>

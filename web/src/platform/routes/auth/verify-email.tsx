@@ -69,7 +69,7 @@ export default function VerifyEmail() {
     );
 }
 
-function RegistrationForm({ email, onExpired }: { email: string; onExpired: () => void }) {
+function useRegistration(onExpired: () => void) {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { refetch } = useCurrentUser();
@@ -100,7 +100,11 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
         void navigate('/user/organizations', { replace: true });
     }
     const save = useSubmit(handleComplete, (cause) => form.setError('root', { message: cause.message }));
+    return { form, save };
+}
 
+function RegistrationForm({ email, onExpired }: { email: string; onExpired: () => void }) {
+    const { form, save } = useRegistration(onExpired);
     if (form.formState.errors.root?.accountConflict) {
         return (
             <AuthLayout title="Complete your account" description="Request a new registration link to continue.">
