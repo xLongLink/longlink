@@ -37,11 +37,10 @@ function encodeValues(values: unknown): [string, string | Blob][] {
     const data: [string, string | Blob][] = [];
     for (const [key, value] of Object.entries(values)) {
         for (const entry of Array.isArray(value) ? value : [value]) {
-            if (entry === null || entry === undefined) continue;
             if (entry instanceof Blob) data.push([key, entry]);
             else if (typeof entry === 'string' || typeof entry === 'number' || typeof entry === 'boolean') {
                 data.push([key, String(entry)]);
-            } else {
+            } else if (entry !== null && entry !== undefined) {
                 throw new Error(`Unsupported form value for "${key}": expected a primitive or file`);
             }
         }

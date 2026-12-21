@@ -101,12 +101,26 @@ function MemberPermissions({
 }) {
     const client = useQueryClient();
     const reportError = useApiError();
-    const [roles, setRoles] = useState<Partial<Record<string, string>>>({});
+    const [roles, setRoles] = useState(() => new Map<string, string>());
 
     // Load independent assignments together so every member appears in the table.
     const assignments = useSuspenseQueries({
         queries: members.map(({ user }) => apiQueryOptions(`${base}/members/${user.id}/access`, schemas.zMemberAccess))
     });
+
+    async function saveRole(userId: string, selected: string) {
+        const role = selected === '' ? null : selected;
+        const path = `${base}/members/${userId}/access`;
+        await api.put(path, { json: schemas.zAccessUpdate.parse({ role, revision_id: settings.revision_id }) });
+        client.setQueryData<z.output<typeof schemas.zMemberAccess>>(['api', path], (current) =>
+            current ? { ...current, role } : current
+        );
+        setRoles((current) => {
+            const updated = new Map(current);
+            updated.delete(userId);
+            return updated;
+        });
+    }
 
     // Acknowledge each saved assignment before proceeding so failed saves can be retried safely.
     const save = useMutation({
@@ -114,20 +128,8 @@ function MemberPermissions({
         networkMode: 'always',
         mutationFn: async () => {
             for (const { user } of members) {
-                const selected = roles[user.id];
-                if (selected === undefined) continue;
-                const role = selected === '' ? null : selected;
-                const path = `${base}/members/${user.id}/access`;
-                await api.put(path, { json: schemas.zAccessUpdate.parse({ role, revision_id: settings.revision_id }) });
-                client.setQueryData<z.output<typeof schemas.zMemberAccess>>(['api', path], (current) =>
-                    current ? { ...current, role } : current
-                );
-                setRoles((current) => {
-                    const updated = { ...current };
-                    delete updated[user.id];
-
-                    return updated;
-                });
+                const selected = roles.get(user.id);
+                if (selected !== undefined) await saveRole(user.id, selected);
             }
         },
         onError: reportError,
@@ -160,7 +162,7 @@ function MemberPermissions({
                             <TableCell>
                                 <Select
                                     disabled={save.isPending}
-                                    value={roles[user.id] ?? assignments[index].data.role ?? ''}
+                                    value={roles.get(user.id) ?? assignments[index].data.role ?? ''}
                                     aria-label={`Role for ${user.name}`}
                                     options={[
                                         { value: '', label: 'No access' },
@@ -168,12 +170,12 @@ function MemberPermissions({
                                     ]}
                                     onChange={(role) =>
                                         setRoles((current) => {
-                                            const updated = { ...current };
+                                            const updated = new Map(current);
                                             const value = role ?? '';
                                             if (value === (assignments[index].data.role ?? '')) {
-                                                delete updated[user.id];
+                                                updated.delete(user.id);
                                             } else {
-                                                updated[user.id] = value;
+                                                updated.set(user.id, value);
                                             }
 
                                             return updated;
@@ -199,7 +201,7 @@ function MemberPermissions({
                 <Button
                     size="sm"
                     aria-busy={save.isPending || undefined}
-                    disabled={save.isPending || Object.keys(roles).length === 0}
+                    disabled={save.isPending || roles.size === 0}
                     onClick={() => save.mutate()}
                 >
                     Save

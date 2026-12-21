@@ -80,8 +80,8 @@ it('automatically cancels and removes prior-account API queries when a new ident
             )
         );
     } finally {
-        unsubscribePublic.forEach((unsubscribe) => unsubscribe());
-        publicObservers.forEach((observer) => observer.destroy());
+        for (const unsubscribe of unsubscribePublic) unsubscribe();
+        for (const observer of publicObservers) observer.destroy();
         releasePublic(['public-data']);
         runtime.client.clear();
         release(['late-private-a']);

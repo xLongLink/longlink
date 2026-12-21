@@ -14,9 +14,10 @@ function disableBackground(element: HTMLElement) {
     let ancestor = element;
     while (ancestor.parentElement && ancestor !== document.body) {
         for (const sibling of ancestor.parentElement.children) {
-            if (sibling === ancestor || !(sibling instanceof HTMLElement)) continue;
-            siblings.set(sibling, sibling.inert);
-            sibling.inert = true;
+            if (sibling !== ancestor && sibling instanceof HTMLElement) {
+                siblings.set(sibling, sibling.inert);
+                sibling.inert = true;
+            }
         }
         ancestor = ancestor.parentElement;
     }
