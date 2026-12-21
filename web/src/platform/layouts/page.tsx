@@ -15,7 +15,7 @@ export default function Page() {
         <div
             className={cn(
                 'flex min-h-screen flex-col',
-                isMarketing ? 'bg-black text-white [--primary:var(--foreground)]' : 'bg-background',
+                isMarketing ? 'bg-black text-white' : 'bg-background',
                 constrained && '[--page-width:var(--container-xl)] lg:[--page-width:var(--container-6xl)]'
             )}
         >

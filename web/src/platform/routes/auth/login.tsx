@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
+import { AuthLayout } from './auth-layout';
 import { useApiError } from '@/lib/errors';
 import { useEffect, useState } from 'react';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -7,7 +8,6 @@ import { useForm, useWatch } from 'react-hook-form';
 import { GitHubIcon } from '@/components/svg/github';
 import { GoogleIcon } from '@/components/svg/google';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AuthLayout, authButton } from './auth-layout';
 import { clearSessionQueries } from '@/lib/react-query';
 import { Navigate, useSearchParams } from 'react-router';
 import { emailSchema, passwordSchema } from './validation';
@@ -36,9 +36,7 @@ function PasswordField() {
                         Password
                     </Text>
                 </label>
-                <Link href="/auth/forgot-password" tone="muted">
-                    Forgot password?
-                </Link>
+                <Link href="/auth/forgot-password">Forgot password?</Link>
             </Stack>
             <Stack direction="horizontal" gap={1} align="start">
                 <Field id="login-password" name="password" required>
@@ -125,7 +123,7 @@ function PasswordLogin({ form, save }: Pick<LoginState, 'form' | 'save'>) {
                     <Input autoComplete="username" type="email" />
                 </Field>
                 <PasswordField />
-                <Button {...authButton} type="submit">
+                <Button type="submit">
                     <Icon icon="log-in" size="sm" />
                     Sign In
                 </Button>
@@ -152,7 +150,6 @@ function ProviderLogin({ providers, destination }: Pick<LoginState, 'providers' 
             {providers.map((provider) => (
                 <Button
                     key={provider.availability}
-                    {...authButton}
                     type="button"
                     onClick={() =>
                         window.location.assign(`${provider.path}?${new URLSearchParams({ return_to: destination })}`)

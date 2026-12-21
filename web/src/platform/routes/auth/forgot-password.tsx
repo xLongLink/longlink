@@ -2,9 +2,9 @@ import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { AuthLayout, PasswordConfirmation } from './auth-layout';
 import { PlatformForm } from '@/platform/components/platform-form';
 import { emailPayloadSchema, type EmailPayload } from './validation';
-import { AuthLayout, authButton, PasswordConfirmation } from './auth-layout';
 import { Field, Icon, Link, Text, Input, Stack, Button } from '@xlonglink/core/ui';
 
 /** Requests a password reset email without disclosing whether an account exists. */
@@ -34,7 +34,7 @@ export default function ForgotPassword() {
                             <Field name="email" required label="Email">
                                 <Input aria-required="true" autoComplete="email" type="email" />
                             </Field>
-                            <Button {...authButton} type="submit">
+                            <Button type="submit">
                                 <Icon icon="mail" size="sm" />
                                 Send reset email
                             </Button>
