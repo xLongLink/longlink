@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { scriptUrl } from '../urls';
 import { it, expect, vi } from 'vitest';
 import { useLocation } from 'react-router';
 import { ReportedError } from '@/lib/reported';
@@ -69,7 +70,7 @@ it('delegates ordinary solution navigation while preserving canceled, modified a
     );
 });
 
-it.each(['javascript:alert(1)', 'https://user:password@example.com/private', '../users'])(
+it.each([scriptUrl, 'https://user:password@example.com/private', '../users'])(
     'withholds unsafe destination %s without delegating it to the host',
     async (href) => {
         const navigate = vi.fn<(path: string) => void>();
@@ -433,7 +434,7 @@ it.each([
     'https://example.com/invoice.pdf',
     '//example.com/invoice.pdf',
     '../invoice.pdf',
-    'javascript:alert(1)',
+    scriptUrl,
     'mailto:info@longlink.dev',
     'tel:+41441234567'
 ])('blocks native fallback for unsupported scoped downloads: %s', async (href) => {

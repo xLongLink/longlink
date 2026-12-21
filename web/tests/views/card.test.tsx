@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
 import { Card } from '@/views';
+import { scriptUrl } from '../urls';
 import { withMounted } from '../render';
 import { it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
@@ -100,7 +101,7 @@ it('forwards modifier and middle gestures using the resolved destination and rej
                 <Card href="/orders">
                     <p>Order</p>
                 </Card>
-                <Card href="javascript:alert(1)">
+                <Card href={scriptUrl}>
                     <p>Unsafe</p>
                 </Card>
             </LinkNavigationContext>,
