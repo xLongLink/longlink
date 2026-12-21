@@ -1302,6 +1302,12 @@
             "guidance": "Use <Dialog title=\"Details\" trigger={<Button>View</Button>}>...</Dialog> for a self-contained dialog. Use open and onOpenChange to control visibility from the View. Choose size=\"full\" for document previews. The body scrolls while the header and footer stay in place. Set dismissible={false} during noninterruptible work and close through controlled state. Use useConfirm for destructive confirmations.",
             "introduction": "A responsive dialog with a required title, scrollable body, and optional footer.",
             "properties": [
+                {
+                    "name": "role",
+                    "type": "\"dialog\" | \"alertdialog\"",
+                    "default": "dialog",
+                    "description": "Use alertdialog for decisions that require a response. Provide a Cancel action in the footer. Outside clicks leave the alert open."
+                },
                 { "name": "open", "type": "boolean", "description": "Controlled visibility." },
                 {
                     "name": "defaultOpen",
@@ -1840,8 +1846,8 @@
                 },
                 {
                     "name": "submenu",
-                    "type": "{ type: 'submenu', label, icon?, items }",
-                    "description": "Show a collapsible list of panels."
+                    "type": "{ type: 'submenu', label, icon?, defaultOpen?, items }",
+                    "description": "Show a collapsible list of panels. Set defaultOpen to true to start expanded."
                 }
             ],
             "source": "custom",

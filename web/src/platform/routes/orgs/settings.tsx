@@ -4,85 +4,49 @@ import TabsSection from './tags';
 import Invoices from './invoices';
 import Registries from './registries';
 import MembersSection from './members';
-import { ChevronDown } from 'lucide-react';
+import type { ReactNode } from 'react';
 import InvitationsSection from './invitations';
 import PaymentMethods from './payment-methods';
 import { ApiBoundary } from '@/components/api';
+import { useOutletContext } from 'react-router';
 import SolutionSettings from './solution-settings';
 import { useConfirm } from '@xlonglink/core/hooks';
 import * as permissions from '@/platform/permissions';
-import { Collapsible } from '@base-ui/react/collapsible';
-import { useLocation, useOutletContext } from 'react-router';
+import { SettingsMenu } from '@/platform/layouts/settings';
 import { organizationSettings } from '@/platform/organization-settings';
 import type { OrganizationContext } from '@/platform/layouts/organization';
-import { SettingsLayout, SettingsLink } from '@/platform/layouts/settings';
 import { Box, Text, Stack, Avatar, Heading, Button, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
+
+function panel(value: string, label: string, content: ReactNode) {
+    return {
+        value,
+        label,
+        content: (
+            <ApiBoundary key={value}>
+                <ConfirmationProvider>{content}</ConfirmationProvider>
+            </ApiBoundary>
+        )
+    };
+}
 
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {
     const membership = useOutletContext<OrganizationContext>();
     const { organization, role, tags } = membership;
     const base = `/api/v1/organizations/${organization.id}`;
-    const requested = useLocation().hash.slice(1);
     const canMaintain = permissions.canMaintain(role);
     const isOwner = role === 'owner';
 
-    const general = {
-        id: organizationSettings.organization.id,
-        label: 'General',
-        content: (
-            <GeneralSection
-                base={base}
-                tags={tags}
-                name={organization.name}
-                canMaintain={canMaintain}
-                canDelete={isOwner}
-            />
-        )
-    };
-    const groups = [
-        {
-            ...organizationSettings.organization,
-            sections: [
-                general,
-                {
-                    id: 'private-registries',
-                    label: 'Private registries',
-                    content: <Registries base={base} canMaintain={canMaintain} />
-                }
-            ]
-        },
-        {
-            ...organizationSettings.billing,
-            sections: [
-                {
-                    id: organizationSettings.billing.id,
-                    label: 'Usage',
-                    content: <Usage base={base} canManage={isOwner} />
-                },
-                {
-                    id: 'payment-methods',
-                    label: 'Payment Methods',
-                    content: <PaymentMethods base={base} canManage={isOwner} />
-                },
-                { id: 'invoices', label: 'Invoices', content: <Invoices base={base} canManage={isOwner} /> }
-            ]
-        },
-        {
-            ...organizationSettings.people,
-            sections: [
-                {
-                    id: organizationSettings.people.id,
-                    label: 'Members',
-                    content: <MembersSection base={base} role={role} />
-                },
-                { id: 'invitations', label: 'Invitations', content: <InvitationsSection base={base} role={role} /> }
-            ]
-        }
-    ];
-    const solutions = { ...organizationSettings.solutions, content: <SolutionSettings membership={membership} /> };
-    const section =
-        [solutions, ...groups.flatMap((group) => group.sections)].find((item) => item.id === requested) ?? general;
+    const { billing, people, solutions } = organizationSettings;
+    const general = (
+        <GeneralSection
+            base={base}
+            tags={tags}
+            name={organization.name}
+            canMaintain={canMaintain}
+            canDelete={isOwner}
+        />
+    );
 
     return (
         <Stack gap={8}>
@@ -98,38 +62,54 @@ export default function OrganizationSettings() {
                     </Text>
                 </Stack>
             </Stack>
-            <SettingsLayout
-                navigation={
-                    <>
-                        {groups.map((group) => (
-                            <Collapsible.Root key={group.label} defaultOpen>
-                                <Collapsible.Trigger className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-accent [&_svg]:size-4">
-                                    <group.icon aria-hidden="true" />
-                                    {group.label}
-                                    <ChevronDown className="ms-auto in-data-open:rotate-180" aria-hidden="true" />
-                                </Collapsible.Trigger>
-                                <Collapsible.Panel>
-                                    <div className="flex flex-col gap-0.5 ps-6">
-                                        {group.sections.map((item) => (
-                                            <SettingsLink active={section.id} id={item.id} key={item.id}>
-                                                {item.label}
-                                            </SettingsLink>
-                                        ))}
-                                    </div>
-                                </Collapsible.Panel>
-                            </Collapsible.Root>
-                        ))}
-                        <SettingsLink active={section.id} id={solutions.id}>
-                            <solutions.icon size="1rem" aria-hidden="true" />
-                            {solutions.label}
-                        </SettingsLink>
-                    </>
-                }
-            >
-                <ApiBoundary key={section.id}>
-                    <ConfirmationProvider key={organization.id}>{section.content}</ConfirmationProvider>
-                </ApiBoundary>
-            </SettingsLayout>
+            <SettingsMenu
+                key={organization.id}
+                items={[
+                    {
+                        type: 'submenu',
+                        defaultOpen: true,
+                        label: organizationSettings.organization.label,
+                        icon: organizationSettings.organization.icon,
+                        items: [
+                            panel(organizationSettings.organization.value, 'General', general),
+                            panel(
+                                'private-registries',
+                                'Private registries',
+                                <Registries base={base} canMaintain={canMaintain} />
+                            )
+                        ]
+                    },
+                    {
+                        type: 'submenu',
+                        defaultOpen: true,
+                        label: billing.label,
+                        icon: billing.icon,
+                        items: [
+                            panel(billing.value, 'Usage', <Usage base={base} canManage={isOwner} />),
+                            panel(
+                                'payment-methods',
+                                'Payment Methods',
+                                <PaymentMethods base={base} canManage={isOwner} />
+                            ),
+                            panel('invoices', 'Invoices', <Invoices base={base} canManage={isOwner} />)
+                        ]
+                    },
+                    {
+                        type: 'submenu',
+                        defaultOpen: true,
+                        label: people.label,
+                        icon: people.icon,
+                        items: [
+                            panel(people.value, 'Members', <MembersSection base={base} role={role} />),
+                            panel('invitations', 'Invitations', <InvitationsSection base={base} role={role} />)
+                        ]
+                    },
+                    {
+                        ...panel(solutions.value, solutions.label, <SolutionSettings membership={membership} />),
+                        icon: solutions.icon
+                    }
+                ]}
+            />
         </Stack>
     );
 }
