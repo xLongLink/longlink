@@ -178,7 +178,7 @@ it('coordinates the composed starter country panel and recovers its map without 
             { id: 'east', name: 'East', flag: '🇯🇵', share: 40, center: [30, 10], zoom: 2, ...metrics }
         ]
     };
-    const Models = compileView(modelSource);
+    const Models = await compileView(modelSource);
 
     await withMounted(
         <RequestContext

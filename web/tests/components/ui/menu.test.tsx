@@ -31,7 +31,7 @@ async function editCompany(output: HTMLElement, user: ReturnType<typeof userEven
 
 it('retains settings drafts across menu navigation and shares currency with approvals', async () => {
     // Arrange
-    const Settings = compileView(settingsSource);
+    const Settings = await compileView(settingsSource);
     const user = userEvent.setup();
     function Example() {
         const [hash, setHash] = useState('');

@@ -1,5 +1,6 @@
 /// <reference types="es-module-shims" />
 
+import { loadModule } from './module';
 import { PendingRequests } from './pending';
 
 const moduleBase = 'https://solution.invalid/views/';
@@ -42,7 +43,8 @@ function startModules(event: MessageEvent<unknown>): void {
         try {
             const runtime = (await globalThis.importShim(`${moduleBase}entry.js`)) as typeof import('./runtime');
             if (assetPort !== port) return;
-            runtime.initialize(data, commands);
+            // Native imports keep local View blobs out of the shim's packaged asset transport.
+            await runtime.initialize(data, commands, loadModule);
         } catch {
             if (assetPort === port) port.postMessage({ type: 'failed' });
         }

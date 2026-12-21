@@ -10,9 +10,9 @@ it.each([
     ['selected={false}', 'both selected and onSelectedChange'],
     ['onSelectedChange={() => {}}', 'both selected and onSelectedChange'],
     ['target="_blank"', 'target requires href']
-])('rejects ambiguous or incomplete Card props in JSX: %s', (props, message) => {
+])('rejects ambiguous or incomplete Card props in JSX: %s', async (props, message) => {
     // Arrange
-    const View = compileView(`export default function Example() { return <Card ${props} />; }`);
+    const View = await compileView(`export default function Example() { return <Card ${props} />; }`);
     // Act and assert
     expect(() => renderStatic(<View params={{}} />)).toThrow(message);
 });

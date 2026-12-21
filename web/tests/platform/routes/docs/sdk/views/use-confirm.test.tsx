@@ -26,7 +26,7 @@ it('runs the documented deletion and replaces the action with a return link afte
         source = output.querySelector('pre code.language-jsx')?.textContent ?? '';
     });
     if (!source) throw new Error('Missing confirmation example');
-    const DeleteItem = compileView(source);
+    const DeleteItem = await compileView(source);
     const request = vi.fn(async () => null);
     const user = userEvent.setup();
 

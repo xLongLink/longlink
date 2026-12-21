@@ -13,7 +13,7 @@ import modelSource from '../../../../sdk/python/longlink/.static/new/src/views/m
 import geographyFixture from '../../../../sdk/python/longlink/.static/new/src/assets/world.json';
 import analyticsFixture from '../../../../sdk/python/longlink/.static/new/src/assets/analytics.json';
 
-const List = compileView(source);
+const List = await compileView(source);
 
 type User = ReturnType<typeof userEvent.setup>;
 
@@ -222,7 +222,7 @@ it('switches the shipped usage period with keyboard controls and clears stale re
         gemini: (index + 1) * 60_000
     }));
     const analytics = { ...analyticsFixture, usage: data };
-    const Models = compileView(modelSource);
+    const Models = await compileView(modelSource);
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
 
     const dimensions = chartDimensions();
