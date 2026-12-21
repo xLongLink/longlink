@@ -25,14 +25,17 @@ const [runtime, bootstrap, shim, styles] = await Promise.all([
 ]);
 const script = `${await bootstrap.outputs[0].text()}\n${shim}`;
 const modules: Record<string, string> = {};
+const files = [];
 for (const output of runtime.outputs.toSorted((a, b) => a.path.localeCompare(b.path))) {
     if (!output.path.endsWith('.js')) throw new Error(`Unexpected runtime asset: ${output.path}`);
-    modules[output.path.slice(2)] = hash(await output.text());
+    const name = output.path.slice(2);
+    modules[name] = hash(await output.text());
+    files.push({ name, output });
 }
 const version = hash(`${script}\n${styles}\n${JSON.stringify(modules)}`);
 if (!Bun.argv[2]) await rm(directory, { recursive: true, force: true });
 await Promise.all([
-    ...runtime.outputs.map(async (output) => await Bun.write(`${directory}/${output.path}`, output)),
+    ...files.map(async ({ name, output }) => await Bun.write(`${directory}/${name}`, output)),
     Bun.write(`${directory}/runtime.js`, script),
     Bun.write(`${directory}/runtime.css`, styles),
     Bun.write(`${directory}/runtime.json`, JSON.stringify({ version, modules }))

@@ -1,3 +1,4 @@
+import { noop } from 'es-toolkit';
 import { useSyncExternalStore, type ReactNode } from 'react';
 import { MenuNavigationContext, UrlStateContext } from './capabilities';
 import { menuSelectionSchema, urlSelectionSchema, urlSubscriptionSchema } from './protocol';
@@ -64,7 +65,7 @@ export function createUrlState(port: MessagePort) {
                 type: 'url-subscribe',
                 keys: [...subscriptions.keys(), key]
             });
-            if (!command.success) return () => {};
+            if (!command.success) return noop;
             port.postMessage(command.data);
         }
         subscriptions.set(key, count + 1);

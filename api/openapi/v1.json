@@ -7091,6 +7091,17 @@
             "type": "object",
             "title": "Envs"
           },
+          "expected_image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Image"
+          },
           "expected_revision_id": {
             "anyOf": [
               {

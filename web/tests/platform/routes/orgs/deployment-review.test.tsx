@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { z } from 'zod';
+import { noop } from 'es-toolkit';
 import { act, useState } from 'react';
 import { withMounted } from '../../../render';
 import { describe, expect, it, vi } from 'vitest';
@@ -145,7 +146,11 @@ describe('DeploymentReview', () => {
                     expect(submissions).toEqual([
                         {
                             path: `/api/v1/solutions/${solutionId}/update`,
-                            body: { envs: {}, expected_revision_id: recoveredRevisionId }
+                            body: {
+                                envs: {},
+                                expected_image: candidate.metadata.image,
+                                expected_revision_id: recoveredRevisionId
+                            }
                         }
                     ]);
                     expect(onClose).toHaveBeenCalledTimes(1);
@@ -214,6 +219,7 @@ describe('DeploymentReview', () => {
                                     NEW_SECRET: 'new-fixture-value',
                                     OPTIONAL_SECRET: null
                                 },
+                                expected_image: secretCandidate.metadata.image,
                                 expected_revision_id: revisionId
                             }
                         }
@@ -276,6 +282,7 @@ describe('DeploymentReview', () => {
                         path: `/api/v1/solutions/${solutionId}/update`,
                         body: {
                             envs: { NEW_SECRET: 'first-value', OPTIONAL_SECRET: 'optional-value' },
+                            expected_image: secretCandidate.metadata.image,
                             expected_revision_id: revisionId
                         }
                     },
@@ -283,6 +290,7 @@ describe('DeploymentReview', () => {
                         path: `/api/v1/solutions/${solutionId}/update`,
                         body: {
                             envs: { NEW_SECRET: 'retry-value', OPTIONAL_SECRET: 'optional-value' },
+                            expected_image: secretCandidate.metadata.image,
                             expected_revision_id: revisionId
                         }
                     }
@@ -321,7 +329,11 @@ describe('DeploymentReview', () => {
                     expect(submissions).toEqual([
                         {
                             path: `/api/v1/solutions/${solutionId}/update`,
-                            body: { envs: { OPTIONAL_SECRET: '' }, expected_revision_id: revisionId }
+                            body: {
+                                envs: { OPTIONAL_SECRET: '' },
+                                expected_image: secretCandidate.metadata.image,
+                                expected_revision_id: revisionId
+                            }
                         }
                     ])
                 );
@@ -333,7 +345,7 @@ describe('DeploymentReview', () => {
     async function withReview(
         inspect: () => Response,
         check: (submissions: { path: string; body: unknown }[]) => Promise<void>,
-        onClose: () => void = () => {},
+        onClose: () => void = noop,
         deploy: () => Response = () => new Response(null, { status: 204 })
     ) {
         const submissions: { path: string; body: unknown }[] = [];
@@ -367,8 +379,7 @@ describe('DeploymentReview', () => {
     /** Finds a secret input through its visible label. */
     function input(name: string): HTMLInputElement {
         const found = [...document.querySelectorAll('label')].find((item) => item.textContent?.startsWith(name));
-        const control =
-            found && found.htmlFor !== '' ? document.getElementById(found.htmlFor) : found?.querySelector('input');
+        const control = found?.control;
 
         if (!(control instanceof HTMLInputElement)) throw new Error(`Input not found: ${name}`);
 
@@ -400,7 +411,7 @@ function ReviewHost({ onClose }: { onClose: () => void }) {
     return open ? (
         <DeploymentReview
             item={{ id: solutionId, name: 'Sample' }}
-            onSaved={async () => {}}
+            onSaved={async () => noop()}
             onClose={() => {
                 onClose();
                 setOpen(false);

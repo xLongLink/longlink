@@ -61,7 +61,10 @@ export default function Solutions() {
                     cell: ({ row: { original: solution } }) => (
                         <Stack gap={0} align="start">
                             <Text>
-                                {solution.image_desired.replace(/@sha256:[a-f0-9]{5,}([a-f0-9]{4})$/, '@sha25...$1')}
+                                {solution.image_desired.replace(
+                                    /@sha256:[a-f0-9]{5,}(?<suffix>[a-f0-9]{4})$/u,
+                                    '@sha25...$<suffix>'
+                                )}
                             </Text>
                             <Text size="xs" tone="muted">
                                 Revision: {solution.desired_revision_id ?? 'Not selected'}

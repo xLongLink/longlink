@@ -35,14 +35,14 @@ export function resolveRequestUrl(baseUrl: string, path: string): string {
     }
 
     // Reject encoded separators and dot segments before browser URL normalization can escape the proxy prefix.
-    if (/(?:^|\/)(?=[^/]*%2e)(?:\.|%2e){1,2}(?=\/|$)|%2f|%5c/i.test(value.split(/[?#]/, 1)[0])) {
+    if (/(?:^|\/)(?=[^/]*%2e)(?:\.|%2e){1,2}(?=\/|$)|%2f|%5c/iu.test(value.split(/[?#]/u, 1)[0])) {
         throw new Error('Solution request URL must remain within the solution');
     }
 
     // Preserve solution-relative leading slashes while resolving through the platform solution proxy.
     const base = new URL(baseUrl, RELATIVE_URL_ORIGIN);
     const basePathname = base.pathname.endsWith('/') ? base.pathname : `${base.pathname}/`;
-    const url = new URL(value.replace(/^\/+/, ''), `${base.origin}${basePathname}`);
+    const url = new URL(value.replace(/^\/+/u, ''), `${base.origin}${basePathname}`);
 
     // Require the normalized browser URL to retain the complete solution proxy path.
     if (!url.pathname.startsWith(basePathname)) {
@@ -54,7 +54,7 @@ export function resolveRequestUrl(baseUrl: string, path: string): string {
 
 /** Resolves a capability URL without proxy-prefix traversal or ambiguous decoding. */
 export function requestUrl(base: string, path: string): string {
-    if (/%(?:[01][0-9a-f]|7f|25|2e|2f|5c)|[\s\\]|\p{Cc}/iu.test(path.split(/[?#]/, 1)[0])) {
+    if (/%(?:[01][0-9a-f]|7f|25|2e|2f|5c)|[\s\\]|\p{Cc}/iu.test(path.split(/[?#]/u, 1)[0])) {
         throw new Error('Request path must remain within the Solution');
     }
 
@@ -83,7 +83,7 @@ export function resolveNavigationUrl(baseUrl: string, path: string): string {
     const pathUrl = new URL(path, RELATIVE_URL_ORIGIN);
     const resolvedSegments = base.pathname.split('/').filter(Boolean);
     const baseDepth = resolvedSegments.length;
-    const pathEnd = path.search(/[?#]/);
+    const pathEnd = path.search(/[?#]/u);
     const pathSegments = (pathEnd === -1 ? path : path.slice(0, pathEnd)).split('/');
 
     // Apply relative path segments on top of the base path.

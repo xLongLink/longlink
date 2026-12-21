@@ -1,17 +1,37 @@
 import postgres from 'postgres';
-import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js';
+import { drizzle, type PostgresJsQueryResultHKT } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
-import type { PgliteDatabase } from 'drizzle-orm/pglite';
+import type { PgliteQueryResultHKT } from 'drizzle-orm/pglite';
+import type { PgDatabase } from 'drizzle-orm/pg-core';
 import type { Settings } from './settings';
+import type { User } from './identity';
+import { actor, users } from './audit';
+import { lt } from 'drizzle-orm';
 
-export type Database = PostgresJsDatabase | PgliteDatabase;
+export type Schema = Record<string, unknown>;
+export type Database<S extends Schema = Record<string, never>> = PgDatabase<
+    PostgresJsQueryResultHKT | PgliteQueryResultHKT,
+    S
+>;
+
+export async function synchronize<S extends Schema>(database: Database<S>, user: typeof User.static) {
+    if (database._.fullSchema.users !== users) return;
+    const context = actor.getStore();
+    if (!context) throw new Error('Missing request context');
+    const profile = { name: user.name, email: user.email, avatar: user.avatar ?? '', updatedAt: user.updated_at };
+    await database
+        .insert(users)
+        .values({ id: user.id, ...profile })
+        .onConflictDoUpdate({ target: users.id, set: profile, setWhere: lt(users.updatedAt, user.updated_at) });
+    context.id = user.id;
+}
 
 /** Use the Solution's schema for application queries and migration bookkeeping. */
-export async function connect(config: Settings) {
+export async function connect<S extends Schema = Record<string, never>>(config: Settings, models?: S) {
     if (config.mode !== 'production') {
         const pglite = await import('drizzle-orm/pglite');
         const migrations = await import('drizzle-orm/pglite/migrator');
-        const database = pglite.drizzle(config.mode === 'testing' ? 'memory://' : '.database');
+        const database = pglite.drizzle<S>(config.mode === 'testing' ? 'memory://' : '.database', { schema: models });
         return {
             database,
             migrate: async (migrationsFolder: string) =>
@@ -31,7 +51,7 @@ export async function connect(config: Settings) {
         idle_timeout: 20,
         max: 1
     });
-    const database = drizzle(client);
+    const database = drizzle<S>(client, { schema: models });
     return {
         database,
         migrate: async (migrationsFolder: string) =>

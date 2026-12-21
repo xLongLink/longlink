@@ -33,7 +33,7 @@ export function buildBreadcrumbs(pathname: string, labels?: Record<string, strin
 
     return segments.map((segment, index) => {
         const decoded = decodePathSegment(segment);
-        const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(decoded);
+        const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu.test(decoded);
 
         return {
             label: labels?.[segment] ?? (isUuid ? decoded : startCase(decoded)),

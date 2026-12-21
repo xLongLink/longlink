@@ -7,9 +7,9 @@ import * as timers from 'node:timers/promises';
 import { QueryClient } from '@tanstack/react-query';
 import { Outlet, Route, Routes } from 'react-router';
 import Settings from '@/platform/routes/orgs/settings';
-import { renderStatic, withMounted } from '../../../render';
 import { membership, user, TestAccountProvider } from '../../render';
 import type { OrganizationContext } from '@/platform/layouts/organization';
+import { renderStatic, withMounted, referencedElement } from '../../../render';
 
 const base = `/api/v1/organizations/${membership.organization.id}`;
 
@@ -54,6 +54,25 @@ function memberActions(output: HTMLElement, email: string) {
 
     return row.querySelector('button[aria-haspopup="menu"]');
 }
+
+it('reserves organization deletion for owners and asks them to confirm the organization by name', async () => {
+    const admin = renderStatic(settingsFor('admin'), `${path}#general`);
+    expect(admin.textContent).toContain('General');
+    expect(admin.textContent).not.toContain('Delete this organization');
+
+    await withMounted(
+        settingsFor('owner'),
+        async (output) => {
+            const button = [...output.querySelectorAll('button')].find((item) => item.textContent === 'Delete');
+            if (!button) throw new Error('Expected the organization delete button');
+
+            await act(async () => button.click());
+
+            expect(document.querySelector('[role="alertdialog"]')?.textContent).toContain(membership.organization.name);
+        },
+        `${path}#general`
+    );
+});
 
 it('hides owner actions from admins while keeping actions for nonowners', () => {
     // Arrange
@@ -196,7 +215,7 @@ it.each([
 
             await act(async () => selector.click());
 
-            const listbox = document.getElementById(selector.getAttribute('aria-controls') ?? '');
+            const listbox = referencedElement(selector.getAttribute('aria-controls'));
 
             if (!listbox) throw new Error('Expected the open role options');
 

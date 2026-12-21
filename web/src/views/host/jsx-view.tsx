@@ -156,7 +156,7 @@ export function JsxView({
         window.addEventListener('message', ready);
 
         const loadModule = createModuleLoader(requestBaseUrl, runtime, kernel.modules, controller.signal);
-        assets.port1.onmessage = async (event: MessageEvent<unknown>) => {
+        listen(assets.port1, controller.signal, async (event: MessageEvent<unknown>) => {
             if (controller.signal.aborted) return;
             const parsed = moduleMessageSchema.safeParse(event.data);
             if (!parsed.success || 'type' in parsed.data) {
@@ -171,7 +171,7 @@ export function JsxView({
             } catch {
                 if (!controller.signal.aborted) assets.port1.postMessage({ id, error: 'Solution module unavailable' });
             }
-        };
+        });
 
         async function execute(command: RequestCommand | DownloadCommand) {
             if (pending.has(command.id)) return;
@@ -226,7 +226,7 @@ export function JsxView({
             }
         }
 
-        channel.port1.onmessage = async (event: MessageEvent<unknown>) => {
+        listen(channel.port1, controller.signal, async (event: MessageEvent<unknown>) => {
             if (controller.signal.aborted) return;
             const parsed = commandSchema.safeParse(event.data);
             if (!parsed.success) return;
@@ -263,13 +263,13 @@ export function JsxView({
                     await execute(command);
                 }
             }
-        };
+        });
 
         /** Confines runtime assets to the sandbox; View source is transferred as data, never interpolated into HTML. */
         async function bootstrap(): Promise<void> {
             try {
                 const code = `window.__VIEW_SESSION__=${JSON.stringify(session)};\n${script}`.replace(
-                    /<\/script/gi,
+                    /<\/[sS][cC][rR][iI][pP][tT]/gu,
                     '<\\/script'
                 );
 
@@ -284,7 +284,7 @@ export function JsxView({
                     handshakeTimer = setTimeout(() => fail('readiness'), BOOTSTRAP_TIMEOUT_MS);
                     const appearance = currentAppearance.current;
                     const mode = appearance.theme === 'system' ? '' : ` data-theme="${appearance.theme}"`;
-                    const document = `<!doctype html><html class="overflow-hidden [scrollbar-gutter:auto]"${mode}><head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><style>${styles.replace(/<\/style/gi, '<\\/style')}</style></head><body class="overflow-hidden bg-transparent text-foreground"><main id="view"></main><script>${code}</script></body></html>`;
+                    const document = `<!doctype html><html class="overflow-hidden [scrollbar-gutter:auto]"${mode}><head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><style>${styles.replace(/<\/[sS][tT][yY][lL][eE]/gu, '<\\/style')}</style></head><body class="overflow-hidden bg-transparent text-foreground"><main id="view"></main><script>${code}</script></body></html>`;
 
                     // Keep startup failure latched until the route owner mounts a fresh View.
                     setBootstrapState((current) =>
@@ -326,4 +326,14 @@ export function JsxView({
             />
         </div>
     );
+}
+
+function listen(port: MessagePort, signal: AbortSignal, handle: (event: MessageEvent<unknown>) => Promise<void>) {
+    function receive(event: MessageEvent<unknown>) {
+        void handle(event);
+    }
+
+    port.addEventListener('message', receive);
+    signal.addEventListener('abort', () => port.removeEventListener('message', receive), { once: true });
+    port.start();
 }

@@ -1,9 +1,8 @@
-import { frontend, longlink, run } from 'longlink';
-import { projectRoutes } from './src/routes/projects';
+import { longlink } from 'longlink';
+import { env } from '@/env';
+import { schema } from '@/models';
+import { projectRoutes } from '@/routes/projects';
 
-await run('template/migrations', async (config, database) => {
-    const web = await frontend('template/src/views', 'dist/web', [{ path: 'projects.jsx', label: 'Projects' }]);
-    const app = longlink(config, database, web);
-    app.use(projectRoutes(database));
-    return app;
-});
+await longlink({ env, schema, tabs: [{ path: 'projects.jsx', label: 'Projects' }] })
+    .use(projectRoutes)
+    .start();

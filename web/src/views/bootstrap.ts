@@ -34,11 +34,26 @@ function startModules(event: MessageEvent<unknown>): void {
     }
 
     window.removeEventListener('message', startModules);
-    const [, port] = event.ports;
+    const [commands, port] = event.ports;
+    connectAssets(port);
+
+    // Load the module graph before initializing the application runtime.
+    void (async () => {
+        try {
+            const runtime = (await globalThis.importShim(`${moduleBase}entry.js`)) as typeof import('./runtime');
+            if (assetPort !== port) return;
+            runtime.initialize(data, commands);
+        } catch {
+            if (assetPort === port) port.postMessage({ type: 'failed' });
+        }
+    })();
+}
+
+function connectAssets(port: MessagePort) {
     assetPort = port;
 
     // Keep module responses on their own channel, separate from application requests.
-    port.onmessage = (reply: MessageEvent<unknown>) => {
+    const receive = (reply: MessageEvent<unknown>) => {
         const message = reply.data;
 
         if (typeof message !== 'object' || message === null || !('id' in message) || typeof message.id !== 'number') {
@@ -52,6 +67,8 @@ function startModules(event: MessageEvent<unknown>): void {
         if ('source' in message && typeof message.source === 'string') request.resolve(message.source);
         else request.reject(new Error('Solution module could not be loaded'));
     };
+    port.addEventListener('message', receive);
+    port.start();
 
     // Closing the frame releases every unresolved module request and its deadline.
     window.addEventListener(
@@ -59,21 +76,11 @@ function startModules(event: MessageEvent<unknown>): void {
         () => {
             assetPort = undefined;
             pending.dispose(new Error('View closed'));
+            port.removeEventListener('message', receive);
             port.close();
         },
         { once: true }
     );
-
-    // Load the module graph before initializing the application runtime.
-    void (async () => {
-        try {
-            const runtime = (await globalThis.importShim(`${moduleBase}entry.js`)) as typeof import('./runtime');
-            if (assetPort !== port) return;
-            runtime.initialize(data, event.ports[0]);
-        } catch {
-            if (assetPort === port) port.postMessage({ type: 'failed' });
-        }
-    })();
 }
 
 window.addEventListener('message', startModules);

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { Image } from '@/views';
+import { noop } from 'es-toolkit';
 import { it, expect, vi } from 'vitest';
 import { act, createRef, useState } from 'react';
 import { renderStatic, withMounted } from '../render';
@@ -33,7 +34,7 @@ it('keeps whitespace in scoped image paths rather than treating them as caller U
         </RequestContext>,
         async (output) => {
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.textContent).toContain('Photo unavailable');
             });
 
@@ -80,7 +81,7 @@ it('releases owned SVG previews on source changes and ignores late responses', a
             expect(output.querySelector('img')).toBeNull();
             await act(async () => pending.get('/first')?.(new Blob(['first'], { type: 'image/svg+xml' })));
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:first');
             });
 
@@ -91,7 +92,7 @@ it('releases owned SVG previews on source changes and ignores late responses', a
             await act(async () => output.querySelectorAll('button')[1]?.click());
             await act(async () => pending.get('/last')?.(new Blob(['last'], { type: 'image/svg+xml' })));
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:last');
             });
             await act(async () => pending.get('/pending')?.(new Blob(['stale'], { type: 'image/svg+xml' })));
@@ -128,7 +129,7 @@ it.each(['rejected', 'non-image', 'missing', 'empty'] as const)(
             </RequestContext>,
             async (output) => {
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(output.textContent).toContain('Photo unavailable');
                 });
                 expect(requests).toEqual(
@@ -212,7 +213,7 @@ it('recovers a scoped SVG preview after a decode failure and releases owned URLs
     try {
         await withMounted(<Photo />, async (output) => {
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('img')).not.toBeNull();
             });
             const image = output.querySelector('img');
@@ -232,7 +233,7 @@ it('recovers a scoped SVG preview after a decode failure and releases owned URLs
             // Act
             await act(async () => output.querySelector('button')?.click());
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:replacement');
             });
             // Assert

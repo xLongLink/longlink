@@ -135,7 +135,7 @@ function isCurrentUserQuery({ queryKey }: { queryKey: readonly unknown[] }) {
 export function isPublicSolutionQuery({ queryKey }: { queryKey: readonly unknown[] }): boolean {
     const path = queryKey[1] === 'solution-view' ? queryKey[2] : queryKey[1];
 
-    return queryKey[0] === 'api' && typeof path === 'string' && /^\/api\/v1\/public\/solutions(?:[/?]|$)/.test(path);
+    return queryKey[0] === 'api' && typeof path === 'string' && /^\/api\/v1\/public\/solutions(?:[/?]|$)/u.test(path);
 }
 
 /** Cancels and removes session-bound API data from the previous identity. */

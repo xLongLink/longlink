@@ -24,7 +24,11 @@ const chartRows = [{ month: 'January', total: 12 }];
 function ConfirmationExample() {
     const confirm = useConfirm();
     return (
-        <Button onClick={() => confirm({ title: 'Delete order?', actionLabel: 'Delete', onAction: async () => {} })}>
+        <Button
+            onClick={() =>
+                confirm({ title: 'Delete order?', actionLabel: 'Delete', onAction: async () => values.clear() })
+            }
+        >
             Delete
         </Button>
     );

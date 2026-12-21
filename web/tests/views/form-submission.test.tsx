@@ -1,6 +1,5 @@
 // @vitest-environment happy-dom
 import { act, Suspense } from 'react';
-import { withMounted } from '../render';
 import { it, expect, vi } from 'vitest';
 import { ApiErrorContext } from '@/lib/errors';
 import { ReportedError } from '@/lib/reported';
@@ -8,6 +7,7 @@ import { compileView } from '@/views/compiler';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/views/capabilities';
+import { withMounted, referencedElement } from '../render';
 
 const AttachmentForm = compileView(`
 const schema = z.object({
@@ -188,9 +188,7 @@ it('shares draft updates, validation and reset between custom and named controls
             expect(request).not.toHaveBeenCalled();
             expect(point.textContent).toBe('1');
             expect(point.getAttribute('aria-invalid')).toBe('true');
-            expect(document.getElementById(point.getAttribute('aria-describedby') ?? '')?.textContent).toContain(
-                'Move further'
-            );
+            expect(referencedElement(point.getAttribute('aria-describedby'))?.textContent).toContain('Move further');
             expect(output.querySelector('[role="combobox"]')?.textContent).toContain('Ready');
 
             // Act

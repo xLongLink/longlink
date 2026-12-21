@@ -2,6 +2,7 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { z } from 'zod';
 import { act } from 'react';
+import { noop } from 'es-toolkit';
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
@@ -24,7 +25,7 @@ it('gates creation on inspection and validation, retaining configuration through
         ...apiQueryOptions(path, z.array(z.unknown())),
         refetchOnMount: false
     });
-    const unsubscribe = observer.subscribe(vi.fn<() => void>());
+    const unsubscribe = observer.subscribe(noop);
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
 
     const { promise: inspectionResponse, resolve: resolveInspection } = Promise.withResolvers<Response>();
@@ -38,10 +39,7 @@ it('gates creation on inspection and validation, retaining configuration through
             return inspectionResponse;
         }
 
-        if (
-            request.method === 'POST' &&
-            new URL(request.url).pathname === '/api/v1/organizations/organization/solutions'
-        ) {
+        if (request.method === 'POST' && new URL(request.url).pathname === path) {
             submissions.push(await request.json());
             return submissions.length === 1
                 ? Response.json({ detail: 'Unavailable' }, { status: 503 })
@@ -200,7 +198,7 @@ it('reports failed inspection and allows retrying the same image without losing 
     try {
         await withMounted(
             <ApiErrorContext value={reportError}>
-                <CreateSolution organizationId="organization" onSaved={async () => {}} onClose={onClose} />
+                <CreateSolution organizationId="organization" onSaved={async () => noop()} onClose={onClose} />
             </ApiErrorContext>,
             async () => {
                 const events = userEvent.setup();
@@ -275,7 +273,7 @@ it('cancels inspection when its creation attempt unmounts without reporting an e
     try {
         await withMounted(
             <ApiErrorContext value={reportError}>
-                <CreateSolution organizationId="organization" onSaved={async () => {}} onClose={onClose} />
+                <CreateSolution organizationId="organization" onSaved={async () => noop()} onClose={onClose} />
             </ApiErrorContext>,
             async () => {
                 const events = userEvent.setup();

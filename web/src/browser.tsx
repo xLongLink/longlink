@@ -2,7 +2,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider, type RouteObject } from 'react-router';
 
 export function start(routes: RouteObject[]) {
-    const root = document.getElementById('root');
+    const root = document.querySelector<HTMLElement>('#root');
     if (!root) throw new Error('Missing application root');
     const router = createBrowserRouter(routes);
     const app = <RouterProvider router={router} />;

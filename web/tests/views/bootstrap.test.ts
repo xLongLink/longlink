@@ -22,11 +22,11 @@ it.each([
     // Arrange
     const listeners = new Map<string, (event: unknown) => void>();
     const parent = { postMessage: vi.fn() };
-    const assetPort = {
+    const assetPort = Object.assign(new EventTarget(), {
         postMessage: vi.fn<(message: { id: number; path: string }) => void>(),
         close: vi.fn(),
-        onmessage: null as ((event: MessageEvent) => void) | null
-    };
+        start: vi.fn()
+    });
     const operationPort = { postMessage: vi.fn(), close: vi.fn() };
     const sandbox = {
         __VIEW_SESSION__: 'bootstrap-session',
@@ -62,7 +62,7 @@ it.each([
     const command = assetPort.postMessage.mock.calls.at(0)?.[0];
     if (!command) throw new Error('Missing entry module request');
     const { id } = command;
-    assetPort.onmessage?.(
+    assetPort.dispatchEvent(
         new MessageEvent('message', {
             data: failed ? { id, error: 'Unavailable' } : { id, source: 'export const ready = true;' }
         })

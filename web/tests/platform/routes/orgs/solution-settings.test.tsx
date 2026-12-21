@@ -2,13 +2,13 @@ import { it, expect, vi } from 'vitest';
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { membership } from '../../render';
-import { withMounted } from '../../../render';
 import { ApiProvider } from '@/components/api';
 import { act, Suspense, useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { Outlet, Route, Routes } from 'react-router';
 import Connections from '@/platform/routes/user/connections';
 import Organization from '@/platform/routes/orgs/organization';
+import { withMounted, referencedElement } from '../../../render';
 import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import { SolutionLogsDialog } from '@/platform/routes/orgs/dialogs/solution-logs';
@@ -496,7 +496,7 @@ it.each([
         // Act
         await act(async () => trigger.click());
 
-        const menu = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
+        const menu = referencedElement(trigger.getAttribute('aria-controls'));
 
         if (!menu) throw new Error('Expected the open solution menu');
 

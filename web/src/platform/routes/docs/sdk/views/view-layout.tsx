@@ -31,28 +31,6 @@ interface ViewLayoutProps {
     children: ReactNode;
 }
 
-/** Collapses MapLibre's attribution once, after the preview's compact control becomes available. */
-function collapseMapAttribution(preview: HTMLDivElement | null) {
-    if (!preview) return;
-
-    const collapse = () => {
-        const attribution = preview.querySelector<HTMLDetailsElement>(
-            'details.maplibregl-ctrl-attrib.maplibregl-compact'
-        );
-        if (!attribution) return;
-
-        observer.disconnect();
-        attribution.open = false;
-        attribution.classList.remove('maplibregl-compact-show');
-    };
-
-    const observer = new MutationObserver(collapse);
-    observer.observe(preview, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
-    collapse();
-
-    return () => observer.disconnect();
-}
-
 interface ExampleWindowProps {
     title: string;
     preview: ReactNode;
@@ -89,20 +67,18 @@ export function ExampleWindow({ title, preview, isMap = false, children }: Examp
                 padding="none"
                 action={<Switch size="sm" aria-label="Show code" value={showCode} onChange={setShowCode} />}
             >
-                <div ref={isMap ? collapseMapAttribution : undefined}>
-                    <Box height="27rem" overflow="auto" padding={2}>
-                        <Box
-                            hidden={showCode}
-                            minHeight="100%"
-                            align="center"
-                            justify="center"
-                            aria-label={`${title} preview`}
-                        >
-                            {visible && preview}
-                        </Box>
-                        {showCode && children}
+                <Box height="27rem" overflow="auto" padding={2}>
+                    <Box
+                        hidden={showCode}
+                        minHeight="100%"
+                        align="center"
+                        justify="center"
+                        aria-label={`${title} preview`}
+                    >
+                        {visible && preview}
                     </Box>
-                </div>
+                    {showCode && children}
+                </Box>
             </Frame>
         </div>
     );
@@ -127,7 +103,7 @@ export default function ViewLayout({ name, properties, relatedComponents, childr
         const referenceProperties =
             reference.component?.properties ?? (reference.name === name ? properties : undefined);
         for (const property of referenceProperties ?? []) {
-            const separator = /^[A-Z]/.test(property.name) ? property.name.indexOf('.') : -1;
+            const separator = /^[A-Z]/u.test(property.name) ? property.name.indexOf('.') : -1;
             const group = separator < 0 ? reference.name : property.name.slice(0, separator);
 
             const row = { ...property, name: separator < 0 ? property.name : property.name.slice(separator + 1) };

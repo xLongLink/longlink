@@ -93,7 +93,7 @@ if (sdk) {
     if (destination === 'all' || destination === 'bun') await publishSolution(shared, '../sdk/bun/dist');
     if (destination === 'all') await publishSolution(shared, '../sdk/python/longlink/.static');
 } else {
-    Bun.plugin(mdx);
+    await import('./preload');
     const { default: routes } = await import('../src/platform/routes');
     const { legalPaths, documentationPaths } = await import('../src/platform/publications');
     const pages = ['/', '/login', '/pricing', '/solutions', '/explore', ...legalPaths, ...documentationPaths];
@@ -115,7 +115,7 @@ if (sdk) {
         const pattern = `/${route.path}`;
         if (pages.includes(pattern)) return [];
         return (pattern.endsWith('/*') ? [pattern.slice(0, -2), pattern] : [pattern]).map((url) =>
-            url.replace(/:([^/]+)/g, '{$1}').replace(/\*/g, '{path:path}')
+            url.replace(/:(?<param>[^/]+)/gu, '{$<param>}').replace(/\*/gu, '{path:path}')
         );
     }
     await Bun.write(`${directory}/spa.json`, JSON.stringify(routes.flatMap(spa)));

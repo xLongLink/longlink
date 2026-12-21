@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
 import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import userEvent from '@testing-library/user-event';
 import Page from '@/platform/routes/auth/forgot-password';
+import { withMounted, referencedElement } from '../../../render';
 
 it.each([204, 503])('only confirms a reset email after a successful response, status %s', async (status) => {
     const payloads: unknown[] = [];
@@ -55,12 +55,12 @@ it.each([204, 503])('only confirms a reset email after a successful response, st
 
                 const label = output.querySelector('label');
                 expect(label?.textContent).toBe('Email');
-                expect(document.getElementById(email.getAttribute('aria-labelledby') ?? '')).toBe(label);
+                expect(referencedElement(email.getAttribute('aria-labelledby'))).toBe(label);
                 expect(email.getAttribute('aria-required')).toBe('true');
 
                 await act(async () => user.click(submit));
                 expect(email.getAttribute('aria-invalid')).toBe('true');
-                expect(document.getElementById(email.getAttribute('aria-describedby') ?? '')?.textContent).toBe(
+                expect(referencedElement(email.getAttribute('aria-describedby'))?.textContent).toBe(
                     'Email is required'
                 );
                 expect(payloads).toEqual([]);

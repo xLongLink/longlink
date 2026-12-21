@@ -34,11 +34,7 @@ let initialized = false;
 function ViewFailure({ title, message, retry }: { title: string; message: string; retry?: () => void }) {
     return (
         <Box role="status">
-            <Empty
-                icon="circle-x"
-                title={<h2>{title}</h2>}
-                description={<p style={{ overflowWrap: 'anywhere' }}>{message.slice(0, 1024)}</p>}
-            >
+            <Empty icon="circle-x" title={<h2>{title}</h2>} description={message.slice(0, 1024)}>
                 {retry && (
                     <components.Button type="button" variant="outline" onClick={retry}>
                         Retry
@@ -87,7 +83,7 @@ const initialization = z
         params: parametersSchema,
         appearance: appearanceSchema,
         hash: z.string().max(MENU_HASH_MAX_LENGTH).default(''),
-        navigationBaseUrl: z.url({ protocol: /^https?$/ })
+        navigationBaseUrl: z.url({ protocol: /^https?$/u })
     })
     .strict();
 
@@ -131,7 +127,7 @@ export function initialize(payload: unknown, port: MessagePort): void {
 
     if (!parsed.success || parsed.data.session !== session) return;
     initialized = true;
-    const mount = document.getElementById('view');
+    const mount = document.querySelector<HTMLElement>('#view');
 
     if (!mount) {
         port.close();
@@ -189,7 +185,7 @@ export function initialize(payload: unknown, port: MessagePort): void {
         port.postMessage({ type: 'navigate', path });
     }
 
-    port.onmessage = (reply: MessageEvent<unknown>) => {
+    const receive = (reply: MessageEvent<unknown>) => {
         const message = runtimeMessageSchema.safeParse(reply.data);
         if (!message.success) return;
         const { data } = message;
@@ -223,6 +219,8 @@ export function initialize(payload: unknown, port: MessagePort): void {
             }
         }
     };
+    port.addEventListener('message', receive);
+    port.start();
 
     const root = createRoot(mount);
 
@@ -230,7 +228,7 @@ export function initialize(payload: unknown, port: MessagePort): void {
     window.addEventListener(
         'pagehide',
         () => {
-            port.onmessage = null;
+            port.removeEventListener('message', receive);
             disconnect();
             pending.dispose(new Error('View closed'));
             root.unmount();

@@ -8,6 +8,11 @@ import { AppearanceProvider } from '@/components/appearance';
 import { ConfirmationProvider } from '@xlonglink/core/ui/confirmation';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
+export function referencedElement(id: string | null) {
+    if (id === null || id === '') return null;
+    return document.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
+}
+
 export function hasViewport(
     value: Window
 ): value is Window & { happyDOM: Pick<DetachedWindowAPI, 'setViewport' | 'settings'> } {

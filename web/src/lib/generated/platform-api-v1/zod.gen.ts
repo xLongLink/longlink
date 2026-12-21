@@ -671,6 +671,7 @@ export const zSolutionCreate = z.object({
  */
 export const zSolutionPatch = z.object({
     envs: z.record(z.string(), z.string().nullable()).optional(),
+    expected_image: z.string().nullish(),
     expected_revision_id: z.uuid().nullish()
 });
 

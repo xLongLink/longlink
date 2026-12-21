@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
+import { noop } from 'es-toolkit';
 import { it, expect, vi } from 'vitest';
 import { withMounted } from '../../../render';
 import { ApiErrorContext } from '@/lib/errors';
@@ -255,7 +256,7 @@ it('keeps database editing available with failed metrics and cancels without sav
     });
     try {
         await withMounted(
-            <ApiErrorContext value={() => {}}>
+            <ApiErrorContext value={noop}>
                 <Usage base={base} canManage />
             </ApiErrorContext>,
             async (output) => {
@@ -341,7 +342,7 @@ it('waits for a sleeping database to wake before measuring disk usage and stops 
 
     try {
         await withMounted(
-            <ApiErrorContext value={() => {}}>
+            <ApiErrorContext value={noop}>
                 <Usage base={base} canManage={false} />
             </ApiErrorContext>,
             async (output) => {

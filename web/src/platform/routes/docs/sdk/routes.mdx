@@ -33,12 +33,23 @@ async def current_user_name(ctx: Context) -> str:
 
 :::tab{label="Bun"}
 
-In `template/main.ts`, import `t` from `elysia`. Register routes after creating `app` inside `run`.
+Register Elysia plugins in `main.ts`. The `@/` alias points to `src/`.
 
 ```typescript
-app.get('/api/me', ({ user, status }) => (user ? user.name : status(401, 'Sign in')), {
-    response: { 200: t.String(), 401: t.String() }
-});
+import { t } from 'elysia';
+import { longlink } from 'longlink';
+import { env } from '@/env';
+import { schema } from '@/models';
+import { projectRoutes } from '@/routes/projects';
+
+await longlink({ env, schema })
+    .use(projectRoutes)
+    .use((app) =>
+        app.get('/api/me', ({ user, status }) => (user ? user.name : status(401, 'Sign in')), {
+            response: { 200: t.String(), 401: t.String() }
+        })
+    )
+    .start();
 ```
 
 :::
@@ -73,10 +84,12 @@ Import `APIRouter` from `longlink` to use the `roles` keyword on route decorator
 :::tab{label="Bun"}
 
 Bun catalogs routes under `/api/` and assigns roles by HTTP method.
-This route allows the write role. Bun does not support a custom `admin` role on the route.
+Set `roles` on a route to replace the defaults. An empty list grants no roles.
+In development, select a role from the user menu to test access.
 
 ```typescript
 app.post('/api/invoices/:id/approve', ({ params }) => ({ approved: params.id }), {
+    roles: ['admin'],
     params: t.Object({ id: t.Numeric() }),
     response: t.Object({ approved: t.Number() })
 });

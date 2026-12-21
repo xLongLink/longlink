@@ -4,21 +4,21 @@ import { cp, mkdir, mkdtemp, rename, rm } from 'node:fs/promises';
 /** Publishes matching SDK declarations and browser assets while retaining other packaged templates. */
 export async function publishSolution(source: string, destination: string): Promise<void> {
     await mkdir(destination, { recursive: true });
-    const directory = await mkdtemp(path.join(path.dirname(destination), '.static-'));
     const web = path.join(destination, 'web');
     const jsx = path.join(destination, 'jsx');
 
-    try {
-        await cp(destination, directory, { recursive: true, filter: (file) => file !== web && file !== jsx });
-        await cp(source, directory, { recursive: true });
-        await publish(directory, destination);
-    } finally {
-        await rm(directory, { recursive: true, force: true });
-    }
+    await replace(destination, async (next) => {
+        await cp(destination, next, { recursive: true, filter: (file) => file !== web && file !== jsx });
+        await cp(source, next, { recursive: true });
+    });
+}
+
+export async function publish(source: string, destination: string): Promise<void> {
+    await replace(destination, async (next) => await rename(source, next));
 }
 
 /** Retains the previous build until staged assets can replace it. */
-export async function publish(source: string, destination: string): Promise<void> {
+async function replace(destination: string, stage: (next: string) => Promise<void>): Promise<void> {
     const parent = path.dirname(destination);
     await mkdir(parent, { recursive: true });
     const directory = await mkdtemp(path.join(parent, '.publish-'));
@@ -27,7 +27,7 @@ export async function publish(source: string, destination: string): Promise<void
     let retainBackup = false;
 
     try {
-        await rename(source, next);
+        await stage(next);
         let replaced = false;
 
         try {

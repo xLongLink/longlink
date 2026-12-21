@@ -27,13 +27,13 @@ interface PlatformProps {
 
 /** Finds the longest platform tab path that matches a pathname. */
 function findActiveTab(tabs: readonly NavigationTab[], pathname: string): NavigationTab | undefined {
-    const normalizedPathname = pathname.replace(/\/+$/, '') || '/';
+    const normalizedPathname = pathname.replace(/\/+$/u, '') || '/';
     let bestTab: NavigationTab | undefined;
     let bestMatchLength = 0;
 
     // Rank normalized paths while retaining the original tab identity.
     for (const tab of tabs) {
-        const tabPathname = tab.href.replace(/\/+$/, '') || '/';
+        const tabPathname = tab.href.replace(/\/+$/u, '') || '/';
 
         if (tabPathname !== normalizedPathname && !normalizedPathname.startsWith(`${tabPathname}/`)) continue;
 
@@ -50,11 +50,7 @@ function Home({ href }: { href: string }) {
     const { state, isMobile } = useSidebar();
     return (
         <SidebarMenuButton size="lg" render={<RouterLink to={href} aria-label="LongLink home" />}>
-            {!isMobile && state === 'collapsed' ? (
-                <Logo aria-hidden className="size-8!" />
-            ) : (
-                <Wordmark aria-hidden className="h-auto! w-full!" />
-            )}
+            {!isMobile && state === 'collapsed' ? <Logo aria-hidden /> : <Wordmark aria-hidden width="100%" />}
         </SidebarMenuButton>
     );
 }
