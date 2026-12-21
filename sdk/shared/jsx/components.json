@@ -567,6 +567,11 @@
             "properties": [
                 { "name": "children", "type": "ReactNode" },
                 { "name": "blank", "type": "boolean", "default": false },
+                {
+                    "name": "attributionControl",
+                    "type": "{ customAttribution?: string | string[], compact?: boolean }",
+                    "description": "Add credits for your own data. Compact credits start closed. Set compact to false to keep them visible."
+                },
                 { "name": "center", "type": "[number, number]" },
                 { "name": "zoom", "type": "number" },
                 { "name": "projection", "type": "{ type: \"mercator\" | \"globe\" }" },
