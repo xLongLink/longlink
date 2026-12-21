@@ -106,12 +106,6 @@
     },
     "src/views/lazy.tsx": { "unicorn/custom-error-definition": { "count": 1 } },
     "src/views/media.tsx": { "unicorn/prefer-default-parameters": { "count": 1 } },
-    "src/views/navigation.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/views/runtime.tsx": {
-        "default-case": { "count": 1 },
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 2 }
-    },
     "tests/components/api-boundary.test.tsx": {
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 1 },
