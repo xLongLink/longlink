@@ -41,7 +41,7 @@ it('retains an unsaved content draft when its toolbar is removed and restored', 
         if (!input || !toggle) throw new Error('Expected draft and toolbar controls');
         await act(async () => user.type(input, 'Retained draft'));
 
-        for (let index = 0; index < 2; index++) {
+        for (let index = 0; index < 2; index += 1) {
             await act(async () => user.click(toggle));
             expect(output.querySelector('input')).toBe(input);
         }

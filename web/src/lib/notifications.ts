@@ -43,11 +43,12 @@ export function createNotifications(toasterId: string) {
         dismiss,
         activate: () => {
             active = true;
-            generation++;
+            generation += 1;
         },
         dispose: () => {
             active = false;
-            const disposedGeneration = ++generation;
+            generation += 1;
+            const disposedGeneration = generation;
 
             // StrictMode reconnects the same owner before microtasks; a real unmount does not.
             queueMicrotask(() => {

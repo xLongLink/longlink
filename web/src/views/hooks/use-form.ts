@@ -1,8 +1,8 @@
 import type { z } from 'zod';
-import type { FormEvent } from 'react';
 import * as forms from 'react-hook-form';
 import { useContext, useRef } from 'react';
 import type { ViewData } from '../protocol';
+import type { SyntheticEvent } from 'react';
 import { ApiErrorContext } from '@/lib/errors';
 import { ReportedError } from '@/lib/reported';
 import { RequestContext } from '../capabilities';
@@ -37,11 +37,10 @@ function encodeValues(values: unknown): [string, string | Blob][] {
     const data: [string, string | Blob][] = [];
     for (const [key, value] of Object.entries(values)) {
         for (const entry of Array.isArray(value) ? value : [value]) {
-            if (entry === null || entry === undefined) continue;
             if (entry instanceof Blob) data.push([key, entry]);
             else if (typeof entry === 'string' || typeof entry === 'number' || typeof entry === 'boolean') {
                 data.push([key, String(entry)]);
-            } else {
+            } else if (entry !== null && entry !== undefined) {
                 throw new Error(`Unsupported form value for "${key}": expected a primitive or file`);
             }
         }
@@ -49,21 +48,17 @@ function encodeValues(values: unknown): [string, string | Blob][] {
     return data;
 }
 
-/**
- * Validates and submits scoped multipart writes without resetting field drafts.
- * Invalid values populate field errors and reject; submission failures reject unless onError handles them.
- */
-export function useForm<T extends forms.FieldValues = forms.FieldValues, U extends forms.FieldValues = T>(
-    path: string,
+function resolverInput<T extends forms.FieldValues>(data: T | FormData): T {
+    if (!(data instanceof FormData)) return data;
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The Zod resolver validates raw fields before returning U.
+    return formValues(data) as T;
+}
+
+function useValidatedForm<T extends forms.FieldValues, U extends forms.FieldValues>(
+    supplied: React.RefObject<T | FormData | null>,
     options?: FormOptions<T, U>
-): forms.UseFormReturn<T, unknown, U> & {
-    schema: z.ZodType<U, T> | undefined;
-    submit: (data?: T | FormData) => Promise<void>;
-    onSubmit: (event?: FormEvent<HTMLFormElement>) => Promise<void>;
-} {
-    const request = useContext(RequestContext);
+) {
     const reportError = useContext(ApiErrorContext);
-    const supplied = useRef<T | FormData | null>(null);
     const schema = options?.schema;
     const resolver: forms.Resolver<T, unknown, U> = async (values, context, resolverOptions) => {
         try {
@@ -72,47 +67,59 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
                 // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Without a schema the resolver passes T through unchanged (U defaults to T).
                 return { values: input as unknown as U, errors: {} };
             }
-            let input = supplied.current ?? values;
-            if (input instanceof FormData) {
-                // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The Zod resolver validates raw fields before returning U.
-                input = formValues(input) as T;
-            }
+            const input = resolverInput<T>(supplied.current ?? values);
             return await zodResolver(schema)(input, context, resolverOptions);
-        } catch (cause) {
-            const error = await fail(cause);
+        } catch (error) {
+            const failure = await fail(error);
             const errors: forms.FieldErrors<T> = {};
-            forms.set(errors, 'root', { type: 'submission', message: error.message });
+            forms.set(errors, 'root', { type: 'submission', message: failure.message });
             return { values: {}, errors };
         }
     };
     const form = forms.useForm<T, unknown, U>({ defaultValues: options?.defaultValues, resolver });
 
-    const fail = async (cause: unknown): Promise<Error> => {
+    async function fail(cause: unknown): Promise<Error> {
         const error = cause instanceof Error ? cause : new Error('Submission failed', { cause });
         form.setError('root', { type: 'submission', message: error.message });
         if (!(error instanceof ReportedError)) reportError?.(error);
         if (!options?.onError) throw error;
         await options.onError(error);
         return error;
-    };
+    }
 
+    return { form, fail };
+}
+
+function submissionData<T extends forms.FieldValues, U extends forms.FieldValues>(
+    values: U,
+    input: T | FormData | null,
+    options?: FormOptions<T, U>
+) {
+    if (!options?.schema && input instanceof FormData) return encodeValues(input);
+    if (!options?.serialize) return encodeValues(values);
+    const payload = options.serialize(values);
+    if (!(payload instanceof FormData)) throw new Error('Form serialize must return FormData');
+    return encodeValues(payload);
+}
+
+function useSubmission<T extends forms.FieldValues, U extends forms.FieldValues>(
+    path: string,
+    options?: FormOptions<T, U>
+) {
+    const request = useContext(RequestContext);
+    const supplied = useRef<T | FormData | null>(null);
+    const { form, fail } = useValidatedForm(supplied, options);
     const send = async (values: U): Promise<void> => {
         try {
             const method = options?.method ?? 'POST';
             if (!request) throw new Error('Scoped submissions require the Solution runtime');
             if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) throw new Error('Unsupported write method');
             if (typeof path !== 'string') throw new Error('Scoped submissions require an endpoint path');
-            let payload: FormData | U = values;
-            if (!schema && supplied.current instanceof FormData) payload = supplied.current;
-            else if (options?.serialize) {
-                payload = options.serialize(values);
-                if (!(payload instanceof FormData)) throw new Error('Form serialize must return FormData');
-            }
-            const data = encodeValues(payload);
+            const data = submissionData(values, supplied.current, options);
             const result = await request(path, { method, form: data });
             await options?.onSuccess?.(result);
-        } catch (cause) {
-            await fail(cause);
+        } catch (error) {
+            await fail(error);
         }
     };
 
@@ -128,8 +135,23 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
             supplied.current = null;
         }
     });
+    return { form, submit };
+}
 
-    const onSubmit = async (event?: FormEvent<HTMLFormElement>): Promise<void> => {
+/**
+ * Validates and submits scoped multipart writes without resetting field drafts.
+ * Invalid values populate field errors and reject; submission failures reject unless onError handles them.
+ */
+export function useForm<T extends forms.FieldValues = forms.FieldValues, U extends forms.FieldValues = T>(
+    path: string,
+    options?: FormOptions<T, U>
+): forms.UseFormReturn<T, unknown, U> & {
+    schema: z.ZodType<U, T> | undefined;
+    submit: (data?: T | FormData) => Promise<void>;
+    onSubmit: (event?: SyntheticEvent<HTMLFormElement>) => Promise<void>;
+} {
+    const { form, submit } = useSubmission(path, options);
+    const onSubmit = async (event?: SyntheticEvent<HTMLFormElement>): Promise<void> => {
         event?.preventDefault();
         event?.stopPropagation();
         try {
@@ -139,5 +161,5 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
         }
     };
 
-    return { ...form, schema, onSubmit, submit };
+    return { ...form, schema: options?.schema, onSubmit, submit };
 }

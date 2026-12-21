@@ -28,7 +28,12 @@ function Refresh() {
     const client = useQueryClient();
 
     return (
-        <button type="button" onClick={() => void client.invalidateQueries({ queryKey: ['api'] })}>
+        <button
+            type="button"
+            onClick={() => {
+                void client.invalidateQueries({ queryKey: ['api'] });
+            }}
+        >
             Refresh rows
         </button>
     );
@@ -140,7 +145,7 @@ for (const { name, Page, item } of [
                     await vi.waitFor(() => expect(document.querySelector('[role="alertdialog"]')).toBeNull());
                     expect(deletions).toEqual([`/api/v1/${name}/${item.id}`, `/api/v1/${name}/${item.id}`]);
                 },
-                `/admin/${name}`
+                { path: `/admin/${name}` }
             );
         } finally {
             transport.mockRestore();

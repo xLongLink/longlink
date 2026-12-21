@@ -1,10 +1,10 @@
 import { act } from 'react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
-import { createRoot } from 'react-dom/client';
 import type { DetachedWindowAPI } from 'happy-dom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AppearanceProvider } from '@/components/appearance';
+import { createRoot, type RootOptions } from 'react-dom/client';
 import { ConfirmationProvider } from '@xlonglink/core/ui/confirmation';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -27,11 +27,7 @@ export function hasViewport(
 }
 
 /** Renders a component through real theme, routing, and query providers without browser automation. */
-export function renderStatic(
-    children: ReactNode,
-    path = '/',
-    resources: ReadonlyArray<readonly [string, object]> = []
-) {
+export function renderStatic(children: ReactNode, path = '/', resources: readonly (readonly [string, object])[] = []) {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
 
     // Seed explicit server responses without replacing query or rendering behavior.
@@ -63,36 +59,52 @@ export function renderStatic(
 export async function withMounted(
     children: ReactNode,
     check: (output: HTMLElement) => Promise<void>,
-    path = '/',
-    client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
+    {
+        path = '/',
+        client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
+    }: { path?: string; client?: QueryClient } = {}
 ) {
-    const output = document.createElement('section');
-    document.body.append(output);
-    const root = createRoot(output);
-    const actEnvironment = Object.getOwnPropertyDescriptor(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
-    Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { configurable: true, writable: true, value: true });
+    const root = mountRoot();
 
     try {
-        await act(async () =>
-            root.render(
-                <MemoryRouter initialEntries={[path]}>
-                    <AppearanceProvider preference={{ theme: 'dark' }}>
-                        <div data-theme="dark">
-                            <QueryClientProvider client={client}>
-                                <ConfirmationProvider>{children}</ConfirmationProvider>
-                            </QueryClientProvider>
-                        </div>
-                    </AppearanceProvider>
-                </MemoryRouter>
-            )
+        await root.render(
+            <MemoryRouter initialEntries={[path]}>
+                <AppearanceProvider preference={{ theme: 'dark' }}>
+                    <div data-theme="dark">
+                        <QueryClientProvider client={client}>
+                            <ConfirmationProvider>{children}</ConfirmationProvider>
+                        </QueryClientProvider>
+                    </div>
+                </AppearanceProvider>
+            </MemoryRouter>
         );
-        await check(output);
+        await check(root.output);
     } finally {
-        await act(async () => root.unmount());
+        await root.unmount();
         client.clear();
-        output.remove();
-
-        if (actEnvironment) Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', actEnvironment);
-        else Reflect.deleteProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
     }
+}
+
+export function mountRoot(options?: RootOptions) {
+    const output = document.createElement('section');
+    document.body.append(output);
+    const root = createRoot(output, options);
+    const previous = Object.getOwnPropertyDescriptor(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+    Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { configurable: true, writable: true, value: true });
+
+    return {
+        output,
+        async render(children: ReactNode) {
+            await act(async () => root.render(children));
+        },
+        async unmount() {
+            try {
+                await act(async () => root.unmount());
+            } finally {
+                output.remove();
+                if (previous) Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previous);
+                else Reflect.deleteProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+            }
+        }
+    };
 }

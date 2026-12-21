@@ -68,7 +68,7 @@ it.each([
         const onError = vi.fn(async (_error: Error) => {
             throw callbackError;
         });
-        let submit: ((data: FormData) => Promise<void>) | undefined;
+        let submit: ((data: FormData) => Promise<void>) | null = null;
 
         function Example() {
             ({ submit } = useForm('/api/tasks', { onError }));
@@ -109,7 +109,7 @@ it('keeps the admitted form input through error handling, then submits current d
         startedHandling();
         await handling;
     };
-    let form: ReturnType<typeof useForm<{ title: string }>> | undefined;
+    let form: ReturnType<typeof useForm<{ title: string }>> | null = null;
 
     function Example() {
         form = useForm('/api/tasks', { defaultValues: { title: 'Draft' }, onError });

@@ -34,7 +34,7 @@ export default function PublicSolution() {
         <SolutionPage
             key={solution.id}
             action={<PublicAccount />}
-            breadcrumb={<Breadcrumbs items={[{ label: 'Solutions', href: '/solutions/' }, { label: solution.name }]} />}
+            breadcrumb={<Breadcrumbs items={[{ label: 'Explore', href: '/explore/' }, { label: solution.name }]} />}
             fallbackTitle={solution.name}
             navigationBaseUrl={`/${solution.organization.id}/${solution.id}`}
             viewsUrl={`/api/v1/public/solutions/${solution.id}/proxy/views.json`}

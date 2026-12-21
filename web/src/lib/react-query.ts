@@ -29,63 +29,51 @@ export function createQueryRuntime(
     const notifyError = createErrorReporter(notify);
     const failedQueries = new WeakMap<object, string>();
 
-    /** Apply session policy consistently to cached and direct requests. */
-    function reportError(cause: unknown, shouldNotify = true) {
-        if (isCanceledRequest(cause)) return;
-
-        if (platformSession && cause instanceof ApiError && cause.status === 401 && cause.url !== '') {
-            const url = new URL(cause.url);
-
-            // Reuse the cancellable identity query; a Solution 401 does not prove session loss.
-            if (
-                typeof window !== 'undefined' &&
-                url.origin === window.location.origin &&
-                url.pathname.startsWith('/api/v1/')
-            ) {
-                void refreshIdentity(client, notifyError);
-            }
-        }
-
-        if (shouldNotify) notifyError(cause);
-    }
-
-    async function clearPreviousSession(expired?: Query<unknown, unknown>) {
-        const identity = expired?.state;
-        try {
-            await clearSessionQueries(client, true);
-            if (expired && expired.state === identity) client.setQueryData(expired.queryKey, null);
-        } catch (error) {
-            notifyError(error);
-        }
-    }
-
     const queryCache = new QueryCache({
-        onError: (error, query) => {
-            if (isCanceledRequest(error)) return;
-
-            // Only the identity read establishes anonymous state; writes still report their failure.
-            if (platformSession && isCurrentUserQuery(query) && error instanceof ApiError && error.status === 401) {
-                void clearPreviousSession(query);
-                return;
-            }
-
-            // Suppress repeated polling notifications, never status handling or changed failures.
-            let repeated = false;
-
-            if (query.meta?.polling === true) {
-                const incident = error instanceof ApiError ? `${error.status}:${error.message}` : error.name;
-                repeated = failedQueries.get(query) === incident;
-                failedQueries.set(query, incident);
-            }
-
-            reportError(error, !repeated);
-        },
+        onError,
         onSuccess: (_data, query) => {
             failedQueries.delete(query);
         }
     });
+    const client = createClient(queryCache);
 
-    const client = new QueryClient({
+    function onError(error: Error, query: Query<unknown, unknown>) {
+        if (isCanceledRequest(error)) return;
+
+        // Only the identity read establishes anonymous state; writes still report their failure.
+        if (platformSession && isCurrentUserQuery(query) && error instanceof ApiError && error.status === 401) {
+            void clearPreviousSession(client, notifyError, query);
+            return;
+        }
+
+        reportError(error, !isRepeatedFailure(failedQueries, query, error));
+    }
+
+    function reportError(cause: unknown, shouldNotify = true) {
+        if (isCanceledRequest(cause)) return;
+        if (platformSession && isPlatformUnauthorized(cause)) void refreshIdentity(client, notifyError);
+        if (shouldNotify) notifyError(cause);
+    }
+
+    if (platformSession) {
+        watchIdentity(queryCache, resetNotifications, () => {
+            void clearPreviousSession(client, notifyError);
+        });
+    }
+
+    return { client, reportError };
+}
+
+function isRepeatedFailure(failures: WeakMap<object, string>, query: Query<unknown, unknown>, error: Error) {
+    if (query.meta?.polling !== true) return false;
+    const incident = error instanceof ApiError ? `${error.status}:${error.message}` : error.name;
+    const repeated = failures.get(query) === incident;
+    failures.set(query, incident);
+    return repeated;
+}
+
+function createClient(queryCache: QueryCache) {
+    return new QueryClient({
         queryCache,
         defaultOptions: {
             queries: {
@@ -96,29 +84,47 @@ export function createQueryRuntime(
             }
         }
     });
-
-    // Only Platform sessions monitor account switches discovered by a focus refresh.
-    if (platformSession) {
-        let userId: string | null = null;
-        queryCache.subscribe((event) => {
-            if (event.type !== 'updated' || event.action.type !== 'success' || !isCurrentUserQuery(event.query)) return;
-            // Only a validated identity can trigger an account switch.
-            const user = identitySchema.safeParse(event.query.state.data);
-            const nextUserId = user.success ? user.data.id : null;
-
-            const changedAccount = userId !== null && nextUserId !== null && userId !== nextUserId;
-
-            // Drop previous-account feedback on identity replacement or logout, without changing session policy.
-            if (userId !== null && userId !== nextUserId) resetNotifications();
-            userId = nextUserId;
-
-            if (changedAccount) void clearPreviousSession();
-        });
-    }
-
-    return { client, reportError };
 }
 
+function isPlatformUnauthorized(cause: unknown) {
+    if (!(cause instanceof ApiError) || cause.status !== 401 || cause.url === '') return false;
+    const url = new URL(cause.url);
+    return (
+        typeof window !== 'undefined' && url.origin === window.location.origin && url.pathname.startsWith('/api/v1/')
+    );
+}
+
+async function clearPreviousSession(
+    client: QueryClient,
+    notifyError: (cause: unknown) => void,
+    expired?: Query<unknown, unknown>
+) {
+    const identity = expired?.state;
+    try {
+        await clearSessionQueries(client, true);
+        if (expired && expired.state === identity) client.setQueryData(expired.queryKey, null);
+    } catch (error) {
+        notifyError(error);
+    }
+}
+
+function watchIdentity(queryCache: QueryCache, resetNotifications: () => void, onSwitch: () => void) {
+    let userId: string | null = null;
+    queryCache.subscribe((event) => {
+        if (event.type !== 'updated' || event.action.type !== 'success' || !isCurrentUserQuery(event.query)) return;
+        // Only a validated identity can trigger an account switch.
+        const user = identitySchema.safeParse(event.query.state.data);
+        const nextUserId = user.success ? user.data.id : null;
+
+        const changedAccount = userId !== null && nextUserId !== null && userId !== nextUserId;
+
+        // Drop previous-account feedback on identity replacement or logout, without changing session policy.
+        if (userId !== null && userId !== nextUserId) resetNotifications();
+        userId = nextUserId;
+
+        if (changedAccount) onSwitch();
+    });
+}
 async function refreshIdentity(client: QueryClient, notifyError: (cause: unknown) => void) {
     try {
         await client.invalidateQueries({ queryKey: currentUserKey, exact: true }, { cancelRefetch: false });

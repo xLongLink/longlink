@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
@@ -45,133 +46,21 @@ export default function ExploreSolutions() {
     const solutions = isError ? [] : (data?.items ?? []);
     const total = data?.total ?? 0;
 
-    let results;
-    if (isPending) {
-        results = (
-            <Stack gap={4} role="status" aria-label="Loading solutions">
-                {[0, 1, 2].map((index) => (
-                    <Card key={index}>
-                        <Stack gap={4}>
-                            <Stack direction="horizontal" align="start" justify="between" gap={4}>
-                                <Box width="66.67%">
-                                    <Stack gap={2}>
-                                        <Box height="1.75rem">
-                                            <Skeleton shape="block" />
-                                        </Box>
-                                        <Stack direction="horizontal" align="center" gap={2}>
-                                            <Box width="1.5rem" height="1.5rem">
-                                                <Skeleton shape="block" />
-                                            </Box>
-                                            <Box height="1.25rem" width="50%">
-                                                <Skeleton shape="block" />
-                                            </Box>
-                                        </Stack>
-                                    </Stack>
-                                </Box>
-                                <Box width="3rem">
-                                    <Skeleton />
-                                </Box>
-                            </Stack>
-                            <Stack gap={2}>
-                                <Box height="1.25rem" width="100%">
-                                    <Skeleton shape="block" />
-                                </Box>
-                                <Box height="1.25rem" width="75%">
-                                    <Skeleton shape="block" />
-                                </Box>
-                            </Stack>
-                        </Stack>
-                    </Card>
-                ))}
-            </Stack>
-        );
-    } else if (isError) {
-        results = (
-            <Box overflow="clip" background="outline" padding={4} role="status">
-                <Empty title="Unable to load solutions">
-                    <Button type="button" size="sm" variant="outline" onClick={() => void refetch()}>
-                        Retry
-                    </Button>
-                </Empty>
-            </Box>
-        );
-    } else if (solutions.length === 0) {
-        results = (
-            <Box overflow="clip" background="outline" padding={4} role="status">
-                <Empty title="No public solutions">
-                    <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={() => {
-                            if (page > 1) {
-                                setPage(1);
+    function reload() {
+        if (!isError && page > 1) setPage(1);
+        else void refetch();
+    }
 
-                                return;
-                            }
-
-                            void refetch();
-                        }}
-                    >
-                        {page > 1 ? 'First page' : 'Refresh'}
-                    </Button>
-                </Empty>
-            </Box>
-        );
-    } else {
-        results = (
+    function renderResults() {
+        if (isPending) return <LoadingSolutions />;
+        if (isError || solutions.length === 0)
+            return <EmptySolutions failed={isError} firstPage={page === 1} onRetry={reload} />;
+        return (
             <>
                 <Stack as="ul" gap={4}>
-                    {solutions.map((solution) => {
-                        const version = solution.deployed_version ?? '';
-
-                        return (
-                            <li key={solution.id}>
-                                <Link
-                                    to={`/${solution.organization.id}/${solution.id}`}
-                                    className="block rounded-xl wrap-anywhere hover:ring-1 hover:ring-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                                >
-                                    <Card padding="none">
-                                        <SolutionBanner key={solution.banner} src={solution.banner} />
-                                        <Stack gap={4} padding={4}>
-                                            <Stack direction="horizontal" align="start" justify="between" gap={4}>
-                                                <Item size="fill">
-                                                    <Stack gap={1}>
-                                                        <Heading level={2} size={4}>
-                                                            {solution.name}
-                                                        </Heading>
-                                                        <Stack direction="horizontal" align="center" gap={2}>
-                                                            <Avatar
-                                                                shape="rounded"
-                                                                size="sm"
-                                                                name={solution.organization.name}
-                                                                aria-hidden
-                                                            />
-                                                            <Text as="p" size="sm" tone="muted">
-                                                                {solution.organization.name}
-                                                            </Text>
-                                                        </Stack>
-                                                    </Stack>
-                                                </Item>
-                                                {version && (
-                                                    <Badge variant="outline">
-                                                        <span className="min-w-0 text-muted-foreground tabular-nums whitespace-normal [overflow-wrap:anywhere]">
-                                                            v{version.replace(/^v/u, '')}
-                                                        </span>
-                                                    </Badge>
-                                                )}
-                                            </Stack>
-                                            {Boolean(solution.description) && (
-                                                <Text as="p" size="sm">
-                                                    {solution.description}
-                                                </Text>
-                                            )}
-                                        </Stack>
-                                    </Card>
-                                </Link>
-                            </li>
-                        );
-                    })}
+                    {solutions.map((solution) => (
+                        <SolutionCard key={solution.id} solution={solution} />
+                    ))}
                 </Stack>
                 {total > pageSize && (
                     <Pagination page={page} pageSize={pageSize} totalItems={total} onPageChange={setPage} />
@@ -182,7 +71,111 @@ export default function ExploreSolutions() {
 
     return (
         <Stack as="section" container="3xl" gap={4} aria-label="Public solutions" aria-busy={isPending}>
-            {results}
+            {renderResults()}
         </Stack>
+    );
+}
+
+function LoadingSolutions() {
+    return (
+        <Stack gap={4} role="status" aria-label="Loading solutions">
+            {[0, 1, 2].map((index) => (
+                <Card key={index}>
+                    <Stack gap={4}>
+                        <Stack direction="horizontal" align="start" justify="between" gap={4}>
+                            <Box width="66.67%">
+                                <Stack gap={2}>
+                                    <Box height="1.75rem">
+                                        <Skeleton shape="block" />
+                                    </Box>
+                                    <Stack direction="horizontal" align="center" gap={2}>
+                                        <Box width="1.5rem" height="1.5rem">
+                                            <Skeleton shape="block" />
+                                        </Box>
+                                        <Box height="1.25rem" width="50%">
+                                            <Skeleton shape="block" />
+                                        </Box>
+                                    </Stack>
+                                </Stack>
+                            </Box>
+                            <Box width="3rem">
+                                <Skeleton />
+                            </Box>
+                        </Stack>
+                        <Stack gap={2}>
+                            <Box height="1.25rem" width="100%">
+                                <Skeleton shape="block" />
+                            </Box>
+                            <Box height="1.25rem" width="75%">
+                                <Skeleton shape="block" />
+                            </Box>
+                        </Stack>
+                    </Stack>
+                </Card>
+            ))}
+        </Stack>
+    );
+}
+type PublicSolution = z.output<typeof zPagePublicSolution>['items'][number];
+function SolutionCard({ solution }: { solution: PublicSolution }) {
+    return (
+        <li>
+            <Link
+                to={`/${solution.organization.id}/${solution.id}`}
+                className="block rounded-xl wrap-anywhere hover:ring-1 hover:ring-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+                <Card padding="none">
+                    <SolutionBanner key={solution.banner} src={solution.banner} />
+                    <Stack gap={4} padding={4}>
+                        <SolutionHeader solution={solution} />
+                        {Boolean(solution.description) && (
+                            <Text as="p" size="sm">
+                                {solution.description}
+                            </Text>
+                        )}
+                    </Stack>
+                </Card>
+            </Link>
+        </li>
+    );
+}
+function SolutionHeader({ solution }: { solution: PublicSolution }) {
+    const version = solution.deployed_version ?? '';
+    return (
+        <Stack direction="horizontal" align="start" justify="between" gap={4}>
+            <Item size="fill">
+                <Stack gap={1}>
+                    <Heading level={2} size={4}>
+                        {solution.name}
+                    </Heading>
+                    <Stack direction="horizontal" align="center" gap={2}>
+                        <Avatar shape="rounded" size="sm" name={solution.organization.name} aria-hidden />
+                        <Text as="p" size="sm" tone="muted">
+                            {solution.organization.name}
+                        </Text>
+                    </Stack>
+                </Stack>
+            </Item>
+            {version && (
+                <Badge variant="outline">
+                    <span className="min-w-0 text-muted-foreground tabular-nums whitespace-normal [overflow-wrap:anywhere]">
+                        v{version.replace(/^v/u, '')}
+                    </span>
+                </Badge>
+            )}
+        </Stack>
+    );
+}
+
+function EmptySolutions({ failed, firstPage, onRetry }: { failed: boolean; firstPage: boolean; onRetry: () => void }) {
+    const action = firstPage ? 'Refresh' : 'First page';
+    return (
+        <Box overflow="clip" background="outline" padding={4} role="status">
+            <Empty title={failed ? 'Unable to load solutions' : 'No public solutions'}>
+                <Button type="button" size="sm" variant="outline" onClick={onRetry}>
+                    {failed ? 'Retry' : action}
+                </Button>
+            </Empty>
+        </Box>
     );
 }

@@ -27,11 +27,12 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
         { kind: 'idle' } | { kind: 'reading' } | { kind: 'error'; message: string }
     >({ kind: 'idle' });
 
-    useEffect(() => {
-        return () => {
+    useEffect(
+        () => () => {
             readAttempt.current = null;
-        };
-    }, []);
+        },
+        []
+    );
 
     function close() {
         readAttempt.current = null;
@@ -39,7 +40,7 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
     }
 
     async function selectKubeconfig(selected: File | undefined) {
-        const attempt = Symbol();
+        const attempt = Symbol('read-config');
         readAttempt.current = attempt;
         form.setValue('kubeconfig', '');
 

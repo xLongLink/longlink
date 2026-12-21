@@ -35,8 +35,7 @@ export function Dialog(props: Omit<ComponentProps<typeof core.Dialog>, 'onVisibi
 function destination(
     navigation: NonNullable<React.ContextType<typeof LinkNavigationContext>>,
     href: string,
-    target?: string,
-    download?: string | boolean
+    { target, download }: { target?: string; download?: string | boolean }
 ) {
     const internal = resolveScopedNavigationUrl(navigation.baseUrl, href);
     const contact = URL.canParse(href) && ['mailto:', 'tel:'].includes(new URL(href).protocol);
@@ -75,7 +74,7 @@ function destination(
 export function Link(props: ComponentProps<typeof core.Link>) {
     const navigation = useContext(LinkNavigationContext);
     if (!navigation) return <platform.Link {...props} />;
-    const link = destination(navigation, props.href, props.target, props.download);
+    const link = destination(navigation, props.href, props);
     return (
         <core.Link
             {...props}
@@ -102,7 +101,7 @@ function MenuLink({ to, children, ...props }: Omit<ComponentProps<'a'>, 'href'> 
                 {children}
             </a>
         );
-    const link = destination(navigation, to, props.target);
+    const link = destination(navigation, to, { target: props.target });
     return (
         <a
             {...props}
@@ -128,7 +127,7 @@ type CardProps<T = ComponentProps<typeof core.Card>> = T extends unknown ? Omit<
 export function Card(props: CardProps) {
     const navigation = useContext(LinkNavigationContext);
     if (!navigation || props.href === undefined) return <core.Card {...props} />;
-    const link = destination(navigation, props.href, props.target);
+    const link = destination(navigation, props.href, { target: props.target });
     return (
         <core.Card
             {...props}

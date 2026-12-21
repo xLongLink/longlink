@@ -28,8 +28,8 @@ const resources = [
         drawing: (
             <g transform="rotate(-12)">
                 <path d="M-114 -39H114V33H-114Z" fill="url(#graphite)" />
-                {[-101, -59, -17, 25, 67].map((x) => (
-                    <rect key={x} x={x} y="-26" width="34" height="43" rx="3" fill="#191919" />
+                {[-101, -59, -17, 25, 67].map((offsetX) => (
+                    <rect key={offsetX} x={offsetX} y="-26" width="34" height="43" rx="3" fill="#191919" />
                 ))}
                 <path d="M-109 33V45H-20V33M-10 33V45H109V33" />
             </g>
@@ -63,7 +63,7 @@ const resources = [
 export default function Pricing() {
     return (
         <Page description="Monthly CPU, RAM, and storage capacity pricing for LongLink." title="Pricing | LongLink">
-            <main className="flex flex-col gap-10 mx-auto w-full max-w-(--pricing-width) pt-24 pb-16 sm:pt-32 sm:pb-24">
+            <main className="flex flex-col gap-10 mx-auto w-full max-w-(--page-width) pt-24 pb-16 sm:pt-32 sm:pb-24">
                 <Stack gap={2} align="center">
                     <h1 className="font-handwritten text-6xl leading-none font-bold sm:text-7xl">Pricing</h1>
                     <Text as="p" tone="muted">

@@ -1,3 +1,4 @@
+import { scriptUrl } from '../urls';
 import { describe, expect, it } from 'vitest';
 import {
     requestUrl,
@@ -18,7 +19,7 @@ describe('resolveExternalUrl', () => {
 
     it.each([
         '/orders',
-        'javascript:alert(1)',
+        scriptUrl,
         'data:text/html,unsafe',
         'https://user@example.com/private',
         'https://:password@example.com/private',
@@ -46,7 +47,7 @@ describe('resolveNavigationUrl', () => {
         expect(resolveNavigationUrl(baseUrl, path)).toBe(expected);
     });
 
-    it.each(['javascript:alert(1)', 'https://evil.example/items', '//evil.example/items', '\\evil.example/items'])(
+    it.each([scriptUrl, 'https://evil.example/items', '//evil.example/items', String.raw`\evil.example/items`])(
         'drops unsafe navigation destinations: %s',
         (path) => {
             expect(resolveNavigationUrl('/api', path)).toBe('');
@@ -67,8 +68,8 @@ describe('resolveRequestUrl', () => {
         'https://evil.example/items',
         '//evil.example/items',
         '///evil.example/items',
-        '\\evil.example/items',
-        'javascript:alert(1)',
+        String.raw`\evil.example/items`,
+        scriptUrl,
         'data:text/html,payload'
     ])('rejects request URL evasion paths: %s', (path) => {
         expect(() => resolveRequestUrl('/api/solutions/123/proxy', path)).toThrow(

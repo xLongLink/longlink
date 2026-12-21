@@ -11,8 +11,8 @@ it('preserves multipart values and filenames when object submissions reach the h
     // Arrange
     const attachment = new File(['invoice'], 'invoice.pdf', { type: 'application/pdf' });
     const preview = new Blob(['preview'], { type: 'image/png' });
-    let received: FormData | undefined;
-    let serialized: string | undefined;
+    let received: FormData | null = null;
+    let serialized: string | null = null;
     const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
         if (!(input instanceof Request)) throw new Error('Expected an HTTP request');
         serialized = await input.clone().text();
@@ -23,7 +23,7 @@ it('preserves multipart values and filenames when object submissions reach the h
         const command = requestSchema.parse({ ...options, type: 'request', id: 0, path });
         return await host.request('https://solution.example/', command, new AbortController().signal);
     });
-    let form: ReturnType<typeof useForm> | undefined;
+    let form: ReturnType<typeof useForm> | null = null;
 
     function Example() {
         form = useForm('/api/orders');

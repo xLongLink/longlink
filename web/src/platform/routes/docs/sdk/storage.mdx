@@ -9,19 +9,6 @@ Use request storage to read and write files asynchronously. Both SDKs use local 
 
 ::::tabs
 
-:::tab{label="Python"}
-
-```python
-from longlink import Context
-
-async def write_report(ctx: Context) -> None:
-    await ctx.storage.write("reports/example.txt", b"hello")
-```
-
-`write(path, bytes)` creates parent directories automatically. Use `await ctx.storage.exists(path)` to check for a file and `await ctx.storage.remove(path)` to delete it. Removing a missing file is safe. `open(path)` returns a read-only binary file context.
-
-:::
-
 :::tab{label="Bun"}
 
 Use `storage` in a route handler. Import `t` from `elysia` in your route module.
@@ -42,11 +29,48 @@ Use `await storage.read(path)` to read the bytes and `await storage.delete(path)
 
 :::
 
+:::tab{label="Python"}
+
+```python
+from longlink import Context
+
+async def write_report(ctx: Context) -> None:
+    await ctx.storage.write("reports/example.txt", b"hello")
+```
+
+`write(path, bytes)` creates parent directories automatically. Use `await ctx.storage.exists(path)` to check for a file and `await ctx.storage.remove(path)` to delete it. Removing a missing file is safe. `open(path)` returns a read-only binary file context.
+
+:::
+
 ::::
 
 ## Previews and downloads
 
 ::::tabs
+
+:::tab{label="Bun"}
+
+Bun reads the whole file into memory. Set the PDF content type and handle missing files explicitly.
+
+```typescript
+app.get(
+    '/api/reports/latest',
+    async ({ storage, status }) => {
+        try {
+            const pdf = await storage.read('reports/latest.pdf');
+            return new Response(pdf, { headers: { 'Content-Type': 'application/pdf' } });
+        } catch (error) {
+            if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+                return status(404, 'Report not found');
+            }
+            throw error;
+        }
+    },
+    { response: { 200: t.Any(), 404: t.String() } }
+);
+```
+
+:::
 
 :::tab{label="Python"}
 
@@ -81,30 +105,6 @@ async def report(
 
     while chunk := await stored_file.read(1024 * 1024):
         yield chunk
-```
-
-:::
-
-:::tab{label="Bun"}
-
-Bun reads the whole file into memory. Set the PDF content type and handle missing files explicitly.
-
-```typescript
-app.get(
-    '/api/reports/latest',
-    async ({ storage, status }) => {
-        try {
-            const pdf = await storage.read('reports/latest.pdf');
-            return new Response(pdf, { headers: { 'Content-Type': 'application/pdf' } });
-        } catch (error) {
-            if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
-                return status(404, 'Report not found');
-            }
-            throw error;
-        }
-    },
-    { response: { 200: t.Any(), 404: t.String() } }
-);
 ```
 
 :::

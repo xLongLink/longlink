@@ -55,7 +55,12 @@ function ExplorePage() {
 
     return (
         <>
-            <button type="button" onClick={() => void client.invalidateQueries({ queryKey: ['api'] })}>
+            <button
+                type="button"
+                onClick={() => {
+                    void client.invalidateQueries({ queryKey: ['api'] });
+                }}
+            >
                 Reload
             </button>
             <ExploreSolutions />

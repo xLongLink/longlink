@@ -15,6 +15,8 @@ jobs:
     validate-release:
         runs-on: ubuntu-24.04
         timeout-minutes: 5
+        outputs:
+            version: ${{ steps.release.outputs.version }}
 
         permissions:
             contents: read
@@ -26,21 +28,29 @@ jobs:
                   fetch-depth: 0
 
             - name: Verify release commit
+              id: release
               env:
                   DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
               run: |
                   set -euo pipefail
 
+                  if [[ ! "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+                      echo 'Expected a stable vMAJOR.MINOR.PATCH release tag.' >&2
+                      exit 1
+                  fi
                   if ! git merge-base --is-ancestor "${GITHUB_SHA}^{commit}" "origin/${DEFAULT_BRANCH}"; then
                       printf 'Release tag must point to a commit on %s.\n' "$DEFAULT_BRANCH" >&2
                       exit 1
                   fi
+                  echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
     tests:
         needs: validate-release
         permissions:
             contents: read
         uses: ./.github/workflows/tests.yml
+        with:
+            sdk-version: ${{ needs.validate-release.outputs.version }}
 
     # The SDK is published to PyPI.
     publish-sdk:
@@ -56,33 +66,20 @@ jobs:
             contents: read
 
         steps:
-            - name: Checkout repository
-              uses: actions/checkout@v7.0.1
-              with:
-                  fetch-depth: 1
-                  fetch-tags: true
-
-            - name: Setup Python
+            - name: Setup uv
               uses: astral-sh/setup-uv@v10.4.2
               with:
-                  enable-cache: true
-                  cache-dependency-glob: sdk/python/uv.lock
+                  enable-cache: false
                   version: '0.13.4'
-                  python-version: '3.14.6'
 
-            - name: Download tested SDK assets
+            - name: Download tested Python SDK
               uses: actions/download-artifact@v8.0.2
               with:
-                  name: sdk-assets
-                  path: sdk/python/longlink/.static
-
-            - name: Build SDK distribution
-              working-directory: sdk/python
-              run: uv build
+                  name: python-sdk
+                  path: dist
 
             - name: Publish to PyPI
-              working-directory: sdk/python
-              run: uv publish --trusted-publishing automatic
+              run: uv publish --trusted-publishing always
 
     publish-bun-sdk:
         needs: tests
@@ -104,9 +101,7 @@ jobs:
                   package-manager-cache: false
 
             - name: Publish tested Bun SDK to npm
-              run: |
-                  tar -xOf longlink.tgz package/package.json | jq -e --arg version "${GITHUB_REF_NAME#v}" '.name == "longlink" and .version == $version'
-                  npm publish ./longlink.tgz --access public --provenance --ignore-scripts
+              run: npm publish ./longlink.tgz --access public --provenance --ignore-scripts
 
     # Publish the matching Compute chart both as an OCI artifact and inside the API image.
     publish-api-image:

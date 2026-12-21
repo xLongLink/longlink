@@ -3,7 +3,7 @@
 import { PendingRequests } from './pending';
 
 const moduleBase = 'https://solution.invalid/views/';
-let assetPort: MessagePort | undefined;
+let assetPort: MessagePort | null = null;
 const pending = new PendingRequests<string>('Solution module request timed out');
 
 // Configure the packaged shim before it initializes, without a native network fallback.
@@ -74,7 +74,7 @@ function connectAssets(port: MessagePort) {
     window.addEventListener(
         'pagehide',
         () => {
-            assetPort = undefined;
+            assetPort = null;
             pending.dispose(new Error('View closed'));
             port.removeEventListener('message', receive);
             port.close();

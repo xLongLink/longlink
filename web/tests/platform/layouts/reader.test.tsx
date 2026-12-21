@@ -27,7 +27,7 @@ it.each(['/terms', '/docs/sdk'])('keeps the active sidebar link available while 
             expect(current?.getAttribute('href')).toBe(path);
             expect(output.querySelector('article [role="status"]')).not.toBeNull();
         },
-        `${path}/`
+        { path: `${path}/` }
     );
 });
 
@@ -70,6 +70,6 @@ it('navigates legal pages from the docs menu without a table of contents', async
             expect(link.getAttribute('aria-current')).toBe('page');
             expect(privacy.hasAttribute('aria-current')).toBe(false);
         },
-        '/privacy/'
+        { path: '/privacy/' }
     );
 });

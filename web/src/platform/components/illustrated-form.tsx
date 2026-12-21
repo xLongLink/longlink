@@ -16,18 +16,9 @@ interface IllustratedFormProps<T extends FieldValues, U> {
     children: ReactNode;
 }
 
-export function IllustratedForm<T extends FieldValues, U>({
-    form,
-    title,
-    heading = title,
-    illustration,
-    pending = form.formState.isSubmitting,
-    dismissible,
-    onSubmit,
-    onClose,
-    action,
-    children
-}: IllustratedFormProps<T, U>) {
+export function IllustratedForm<T extends FieldValues, U>(props: IllustratedFormProps<T, U>) {
+    const { form, title, heading = title, illustration, dismissible, onSubmit, onClose, action, children } = props;
+    const pending = props.pending ?? form.formState.isSubmitting;
     const error = form.formState.errors.root?.message;
 
     return (
@@ -55,18 +46,7 @@ export function IllustratedForm<T extends FieldValues, U>({
                                         {error}
                                     </Text>
                                 )}
-                                <Stack direction="horizontal" wrap="wrap" align="center" justify="between" gap={2}>
-                                    <Button variant="link" size={null} disabled={pending} onClick={onClose}>
-                                        Cancel
-                                    </Button>
-                                    {typeof action === 'string' ? (
-                                        <Button type="submit" disabled={pending}>
-                                            {action}
-                                        </Button>
-                                    ) : (
-                                        action
-                                    )}
-                                </Stack>
+                                <FormActions pending={pending} onClose={onClose} action={action} />
                             </Stack>
                         </fieldset>
                     </Form>
@@ -76,5 +56,22 @@ export function IllustratedForm<T extends FieldValues, U>({
                 </div>
             </div>
         </Dialog>
+    );
+}
+
+function FormActions({ pending, onClose, action }: { pending: boolean; onClose: () => void; action: ReactNode }) {
+    return (
+        <Stack direction="horizontal" wrap="wrap" align="center" justify="between" gap={2}>
+            <Button variant="link" size={null} disabled={pending} onClick={onClose}>
+                Cancel
+            </Button>
+            {typeof action === 'string' ? (
+                <Button type="submit" disabled={pending}>
+                    {action}
+                </Button>
+            ) : (
+                action
+            )}
+        </Stack>
     );
 }

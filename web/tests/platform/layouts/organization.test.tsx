@@ -78,7 +78,6 @@ it('selects the query category and updates it when following organization links'
                 )
             ).toEqual([categoryHref]);
         },
-        `${base}?view=grid&tag=${tags[1].id}`,
-        client
+        { path: `${base}?view=grid&tag=${tags[1].id}`, client }
     );
 });

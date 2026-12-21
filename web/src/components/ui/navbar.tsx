@@ -11,6 +11,7 @@ import { useMediaQuery } from '@/lib/hooks/use-media-query';
 
 const publicLinks = [
     { href: '/solutions/', label: 'Solutions' },
+    { href: '/explore/', label: 'Explore' },
     // Restore /explore/companies/ in the navbar, footer, and sitemap when the directory launches.
     { href: '/docs/', label: 'Documentation' },
     { href: '/pricing/', label: 'Pricing' }
@@ -27,15 +28,6 @@ export function Navbar({
     fixed?: boolean;
 }) {
     const [scrolled, setScrolled] = useState(false);
-    const [menuOpen, setMenuOpen] = useState(false);
-    const isDesktop = useMediaQuery('(min-width: 64rem)');
-
-    // Close the mobile drawer when switching to desktop navigation.
-    useEffect(() => {
-        // oxlint-disable-next-line react/set-state-in-effect -- Synchronize drawer dismissal with the viewport.
-        if (isDesktop) setMenuOpen(false);
-    }, [isDesktop]);
-
     useEffect(() => {
         if (!fixed) return;
         const onScroll = () => setScrolled(window.scrollY > 0);
@@ -68,34 +60,7 @@ export function Navbar({
                         <PublicLinks />
                     </div>
                     <div className="lg:hidden">
-                        <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
-                            <Dialog.Trigger
-                                render={<Button variant="ghost" size="icon" />}
-                                aria-label="Open navigation"
-                            >
-                                <Menu aria-hidden="true" size={20} />
-                            </Dialog.Trigger>
-                            <Dialog.Portal>
-                                <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/20" />
-                                <Dialog.Popup
-                                    finalFocus={!isDesktop}
-                                    className="fixed inset-y-0 right-0 z-50 w-80 max-w-full overflow-auto overscroll-contain border-l bg-background p-4 shadow-lg"
-                                >
-                                    <div className="mb-4 flex items-center justify-between">
-                                        <Dialog.Title className="font-semibold">Navigation</Dialog.Title>
-                                        <Dialog.Close
-                                            aria-label="Close navigation"
-                                            render={<Button variant="ghost" size="icon" />}
-                                        >
-                                            <X aria-hidden="true" />
-                                        </Dialog.Close>
-                                    </div>
-                                    <Stack as="nav" aria-label="Public pages" gap={4}>
-                                        <PublicLinks mobile onNavigate={() => setMenuOpen(false)} />
-                                    </Stack>
-                                </Dialog.Popup>
-                            </Dialog.Portal>
-                        </Dialog.Root>
+                        <MobileMenu />
                     </div>
                 </div>
             </nav>
@@ -132,5 +97,41 @@ function PublicLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavig
                 Sign In
             </Link>
         </>
+    );
+}
+
+function MobileMenu() {
+    const [menuOpen, setMenuOpen] = useState(false);
+    const isDesktop = useMediaQuery('(min-width: 64rem)');
+
+    // Close the mobile drawer when switching to desktop navigation.
+    useEffect(() => {
+        // oxlint-disable-next-line react/set-state-in-effect -- Synchronize drawer dismissal with the viewport.
+        if (isDesktop) setMenuOpen(false);
+    }, [isDesktop]);
+
+    return (
+        <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
+            <Dialog.Trigger render={<Button variant="ghost" size="icon" />} aria-label="Open navigation">
+                <Menu aria-hidden="true" size={20} />
+            </Dialog.Trigger>
+            <Dialog.Portal>
+                <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/20" />
+                <Dialog.Popup
+                    finalFocus={!isDesktop}
+                    className="fixed inset-y-0 right-0 z-50 w-80 max-w-full overflow-auto overscroll-contain border-l bg-background p-4 shadow-lg"
+                >
+                    <div className="mb-4 flex items-center justify-between">
+                        <Dialog.Title className="font-semibold">Navigation</Dialog.Title>
+                        <Dialog.Close aria-label="Close navigation" render={<Button variant="ghost" size="icon" />}>
+                            <X aria-hidden="true" />
+                        </Dialog.Close>
+                    </div>
+                    <Stack as="nav" aria-label="Public pages" gap={4}>
+                        <PublicLinks mobile onNavigate={() => setMenuOpen(false)} />
+                    </Stack>
+                </Dialog.Popup>
+            </Dialog.Portal>
+        </Dialog.Root>
     );
 }

@@ -11,6 +11,10 @@ export function start(routes: RouteObject[]) {
         createRoot(root).render(app);
         return;
     }
+    hydrateWhenReady(router, app);
+}
+
+function hydrateWhenReady(router: ReturnType<typeof createBrowserRouter>, app: React.ReactNode) {
     function hydrate() {
         hydrateRoot(
             document,

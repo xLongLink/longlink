@@ -25,6 +25,7 @@ export default [
                 lazy: page(async () => await import('./layouts/page')),
                 children: [
                     { index: true, lazy: page(async () => await import('./routes/index')) },
+                    { path: 'solutions', lazy: page(async () => await import('./routes/solutions')) },
                     { path: 'pricing', lazy: page(async () => await import('./routes/pricing')) },
                     { path: 'ch', loader, id: 'companies' },
                     { path: 'ch/:slug', lazy: page(async () => await import('./routes/company')), id: 'company' }
@@ -34,9 +35,9 @@ export default [
                 lazy: page(async () => await import('./layouts/explore')),
                 children: [
                     {
-                        path: 'solutions',
+                        path: 'explore',
                         lazy: page(async () => await import('./routes/explore-solutions')),
-                        id: 'solutions'
+                        id: 'explore'
                     },
                     {
                         path: 'explore/companies',

@@ -3,7 +3,7 @@ import { container, deployment, gauge } from './sketches';
 
 const cards = [
     {
-        title: 'A standard Python project',
+        title: 'A standard Bun project',
         description: 'Code and tests in one Git repo.',
         drawing: (
             <g>
@@ -11,12 +11,12 @@ const cards = [
                 <path d="M-124 -17L-120 -57 -58 -51 -61 -16Z" fill="#181818" />
                 <path d="M-134 35L-142 -23H-37L-32 35Z" fill="#222" />
                 <path d="M-26 7H-6M-6 -60V60" />
-                {[-60, -30, 0, 30, 60].map((y) => (
-                    <path key={y} d={`M-6 ${y}h17`} />
+                {[-60, -30, 0, 30, 60].map((offsetY) => (
+                    <path key={offsetY} d={`M-6 ${offsetY}h17`} />
                 ))}
             </g>
         ),
-        labels: ['main.py', 'src/', 'tests/', 'migrations/', 'pyproject.toml'],
+        labels: ['main.ts', 'src/', 'tests/', 'migrations/', 'package.json'],
         accent: 'M-102 -5L-115 6 -101 16M-82 -10L-93 21M-72 -5L-59 6 -71 17'
     },
     {

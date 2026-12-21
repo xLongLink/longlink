@@ -209,7 +209,7 @@ it.each([
                     ]);
                     expect(errors).toHaveLength(1);
                 },
-                `/login?${new URLSearchParams({ email: ' owner@example.com ', return_to: returnTo })}`
+                { path: `/login?${new URLSearchParams({ email: ' owner@example.com ', return_to: returnTo })}` }
             );
         } finally {
             transport.mockRestore();
@@ -296,7 +296,7 @@ it('reports a failed identity refresh without redirecting and lets the retained 
                 expect(output.textContent).toContain('Organizations');
                 expect(errors).toHaveLength(1);
             },
-            '/login?email=owner%40example.com'
+            { path: '/login?email=owner%40example.com' }
         );
     } finally {
         transport.mockRestore();
@@ -338,7 +338,7 @@ it('retains the complete MCP approval query when the persistent identity is alre
                 });
                 expect(output.querySelector('form')).toBeNull();
             },
-            `/login?${new URLSearchParams({ return_to: destination })}`
+            { path: `/login?${new URLSearchParams({ return_to: destination })}` }
         );
     } finally {
         transport.mockRestore();
@@ -439,7 +439,7 @@ it('keeps the email through the registration handoff, retries a rejected request
                     'next+draft@example.com'
                 );
             },
-            '/login'
+            { path: '/login' }
         );
     } finally {
         transport.mockRestore();
@@ -505,7 +505,7 @@ it('uses document navigation for enabled OAuth providers without submitting pass
                     })
                 ]);
             },
-            `/login?${new URLSearchParams({ oauth_error: '1', return_to: destination })}`
+            { path: `/login?${new URLSearchParams({ oauth_error: '1', return_to: destination })}` }
         );
     } finally {
         transport.mockRestore();

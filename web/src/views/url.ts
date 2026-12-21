@@ -25,10 +25,7 @@ function isSolutionRelativeUrl(path: string): boolean {
     }
 }
 
-/** Resolves a Solution request URL while blocking cross-origin and protocol URLs. */
-export function resolveRequestUrl(baseUrl: string, path: string): string {
-    const value = path.trim();
-
+function validateRequestPath(value: string) {
     // Reject requests that would leave the solution origin.
     if (!isSolutionRelativeUrl(value)) {
         throw new Error('Solution request URL must be solution-relative');
@@ -38,6 +35,12 @@ export function resolveRequestUrl(baseUrl: string, path: string): string {
     if (/(?:^|\/)(?=[^/]*%2e)(?:\.|%2e){1,2}(?=\/|$)|%2f|%5c/iu.test(value.split(/[?#]/u, 1)[0])) {
         throw new Error('Solution request URL must remain within the solution');
     }
+}
+
+/** Resolves a Solution request URL while blocking cross-origin and protocol URLs. */
+export function resolveRequestUrl(baseUrl: string, path: string): string {
+    const value = path.trim();
+    validateRequestPath(value);
 
     // Preserve solution-relative leading slashes while resolving through the platform solution proxy.
     const base = new URL(baseUrl, RELATIVE_URL_ORIGIN);
@@ -82,27 +85,21 @@ export function resolveNavigationUrl(baseUrl: string, path: string): string {
     const base = new URL(baseUrl, RELATIVE_URL_ORIGIN);
     const pathUrl = new URL(path, RELATIVE_URL_ORIGIN);
     const resolvedSegments = base.pathname.split('/').filter(Boolean);
-    const baseDepth = resolvedSegments.length;
+    const relative = navigationSegments(path);
+
+    return `${base.origin === RELATIVE_URL_ORIGIN ? '' : base.origin}/${[...resolvedSegments, ...relative].join('/')}${pathUrl.search}${pathUrl.hash}`;
+}
+
+function navigationSegments(path: string) {
+    const relative: string[] = [];
     const pathEnd = path.search(/[?#]/u);
     const pathSegments = (pathEnd === -1 ? path : path.slice(0, pathEnd)).split('/');
 
     // Apply relative path segments on top of the base path.
     for (const segment of pathSegments) {
-        // Ignore empty and current-directory segments.
-        if (!segment || segment === '.') continue;
-
-        // Resolve parent-directory segments without escaping the base.
-        if (segment === '..') {
-            // Only pop segments added by the relative path.
-            if (resolvedSegments.length > baseDepth) {
-                resolvedSegments.pop();
-            }
-
-            continue;
-        }
-
-        resolvedSegments.push(segment);
+        if (segment === '..') relative.pop();
+        else if (segment && segment !== '.') relative.push(segment);
     }
 
-    return `${base.origin === RELATIVE_URL_ORIGIN ? '' : base.origin}/${resolvedSegments.join('/')}${pathUrl.search}${pathUrl.hash}`;
+    return relative;
 }

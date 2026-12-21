@@ -7,10 +7,11 @@ const technologies = [
         accent: 'M46 21h2M72 99h2'
     },
     {
-        name: 'FastAPI',
+        name: 'Bun',
         position: 'top-6 right-2 sm:top-10 sm:right-16',
-        outline: 'M60 8C130 8 129 112 60 112S-9 8 60 8ZM23 81L32 66M29 86L38 71M84 49L92 36M90 54L97 42',
-        accent: 'M64 23L38 68H57L55 98L82 51H62Z'
+        outline:
+            'M60 12C57 26 8 29 8 66C8 118 112 118 112 66C112 31 73 27 60 12ZM54 25Q38 34 35 45M60 26Q53 34 53 44M67 26Q78 34 80 44M39 63a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M73 63a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',
+        accent: 'M53 70H67Q60 87 53 70ZM31 73H39M81 73H89'
     },
     {
         name: 'React',
@@ -77,44 +78,50 @@ export function TechnologySketches() {
                     </g>
                 </svg>
             ))}
-            <svg aria-hidden="true" className="size-10 sm:size-12" viewBox="0 0 60 60">
-                <defs>
-                    <pattern
-                        id="swiss-pencil"
-                        width="7"
-                        height="60"
-                        patternUnits="userSpaceOnUse"
-                        patternTransform="rotate(32)"
-                    >
-                        <rect width="7" height="60" fill="#96191b" />
-                        <path d="M1 0Q0 32 2 60M5 0L4 41 5 60" stroke="#ff4141" strokeWidth="2.4" />
-                    </pattern>
-                    <filter id="icon-pencil">
-                        <feTurbulence baseFrequency=".09" numOctaves="2" result="grain" />
-                        <feDisplacementMap
-                            in="SourceGraphic"
-                            in2="grain"
-                            scale="2.4"
-                            xChannelSelector="R"
-                            yChannelSelector="G"
-                        />
-                    </filter>
-                </defs>
-                <g filter="url(#icon-pencil)" strokeLinecap="round" strokeLinejoin="round">
-                    <path
-                        d="M6 9C22 1 37 13 54 5L53 51C36 59 22 46 6 55Z"
-                        fill="url(#swiss-pencil)"
-                        stroke="#ff6760"
-                        strokeWidth="2"
-                    />
-                    <path d="M4 12L5 56M11 7Q18 4 29 7M33 54Q46 57 55 51" fill="none" stroke="#ff9991" />
-                    <path
-                        d="M25 14L35 15V26L46 27V36L35 35L34 46L25 45V34L14 33V24L25 25Z"
-                        fill="#fffaf0"
-                        stroke="#fffaf0"
-                    />
-                </g>
-            </svg>
+            <SwissFlag />
         </>
+    );
+}
+
+function SwissFlag() {
+    return (
+        <svg aria-hidden="true" className="size-10 sm:size-12" viewBox="0 0 60 60">
+            <defs>
+                <pattern
+                    id="swiss-pencil"
+                    width="7"
+                    height="60"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(32)"
+                >
+                    <rect width="7" height="60" fill="#96191b" />
+                    <path d="M1 0Q0 32 2 60M5 0L4 41 5 60" stroke="#ff4141" strokeWidth="2.4" />
+                </pattern>
+                <filter id="icon-pencil">
+                    <feTurbulence baseFrequency=".09" numOctaves="2" result="grain" />
+                    <feDisplacementMap
+                        in="SourceGraphic"
+                        in2="grain"
+                        scale="2.4"
+                        xChannelSelector="R"
+                        yChannelSelector="G"
+                    />
+                </filter>
+            </defs>
+            <g filter="url(#icon-pencil)" strokeLinecap="round" strokeLinejoin="round">
+                <path
+                    d="M6 9C22 1 37 13 54 5L53 51C36 59 22 46 6 55Z"
+                    fill="url(#swiss-pencil)"
+                    stroke="#ff6760"
+                    strokeWidth="2"
+                />
+                <path d="M4 12L5 56M11 7Q18 4 29 7M33 54Q46 57 55 51" fill="none" stroke="#ff9991" />
+                <path
+                    d="M25 14L35 15V26L46 27V36L35 35L34 46L25 45V34L14 33V24L25 25Z"
+                    fill="#fffaf0"
+                    stroke="#fffaf0"
+                />
+            </g>
+        </svg>
     );
 }

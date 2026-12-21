@@ -96,7 +96,7 @@ if (sdk) {
     await import('./preload');
     const { default: routes } = await import('../src/platform/routes');
     const { legalPaths, documentationPaths } = await import('../src/platform/publications');
-    const pages = ['/', '/login', '/pricing', '/solutions', ...legalPaths, ...documentationPaths];
+    const pages = ['/', '/login', '/pricing', '/solutions', '/explore', ...legalPaths, ...documentationPaths];
     const handler = createStaticHandler(routes);
     for (const page of [...pages, '/404']) {
         const pathname = pagePath(page);
@@ -115,10 +115,10 @@ if (sdk) {
         const pattern = `/${route.path}`;
         if (pages.includes(pattern)) return [];
         return (pattern.endsWith('/*') ? [pattern.slice(0, -2), pattern] : [pattern]).map((url) =>
-            url.replace(/:(?<param>[^/]+)/gu, '{$<param>}').replace(/\*/gu, '{path:path}')
+            url.replaceAll(/:(?<param>[^/]+)/gu, '{$<param>}').replaceAll('*', '{path:path}')
         );
     }
-    await Bun.write(`${directory}/spa.json`, JSON.stringify(routes.flatMap(spa)));
+    await Bun.write(`${directory}/spa.json`, JSON.stringify(routes.flatMap((route) => spa(route))));
     const urls = pages
         .filter((page) => page !== '/login')
         .map((page) => `    <url><loc>${new URL(pagePath(page), siteUrl).href}</loc></url>`)

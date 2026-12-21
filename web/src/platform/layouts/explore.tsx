@@ -5,9 +5,12 @@ import { Outlet, useLocation } from 'react-router';
 
 export default function Explore() {
     const { pathname } = useLocation();
-    const title = pathname.startsWith('/solutions') ? 'Solutions' : 'Companies';
+    const companies = pathname.startsWith('/explore/companies');
     return (
-        <Page title={`${title} | LongLink`} description={`Browse ${title.toLowerCase()} on LongLink.`}>
+        <Page
+            title={`${companies ? 'Companies' : 'Explore'} | LongLink`}
+            description={`Browse ${companies ? 'companies' : 'public solutions'} on LongLink.`}
+        >
             <div className="flex min-h-dvh flex-col bg-background">
                 <Navbar />
                 <main className="mx-auto w-full max-w-[1320px] flex-1 overflow-clip pb-[env(safe-area-inset-bottom,0px)]">

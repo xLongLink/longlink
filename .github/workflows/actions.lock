@@ -27,8 +27,7 @@ workflows:
         - 'docker/setup-buildx-action@v4.4.1'
         - 'softprops/action-gh-release@v3.0.6'
     '.github/workflows/sync-sample.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.4.2'
+        - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/tests.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'

@@ -52,10 +52,10 @@ const drawings = {
                 <path d="M-96 -55H104V66H-96Z" fill="url(#graphite)" />
                 <path d="M-103 -62H97V59H-103Z" fill="#181819" />
                 <path d="M-103 -40H97M-90 -51h2m9 0h2m9 0h2" strokeWidth="3" />
-                {[-16, 10, 36].map((y, i) => (
-                    <g key={y} transform={`translate(0 ${y})`}>
+                {[-16, 10, 36].map((offsetY, index) => (
+                    <g key={offsetY} transform={`translate(0 ${offsetY})`}>
                         <path d="M-79 0H72" />
-                        <circle cx={[-37, 39, -9][i]} r="8" fill="url(#graphite)" />
+                        <circle cx={[-37, 39, -9][index]} r="8" fill="url(#graphite)" />
                     </g>
                 ))}
             </g>

@@ -5,10 +5,10 @@ export const container = {
             <path d="M-111 -34L-39 -5V75L-111 45Z" fill="#181819" />
             <path d="M-39 -5L98 -39V41L-39 75Z" fill="#202021" />
             <path d="M-105 -24L-45 0V65L-105 40Z M-75 -12V52M-92 -15V41M-58 -1V54M-98 16L-86 21M-64 30L-52 35" />
-            {Array.from({ length: 10 }, (_, i) => (
+            {Array.from({ length: 10 }, (_value, index) => (
                 <path
-                    key={i}
-                    transform={`translate(${i * 13 - 31} ${3 - i * 3.2})`}
+                    key={index}
+                    transform={`translate(${index * 13 - 31} ${3 - index * 3.2})`}
                     d="M0 0V62L4 61V-1Z"
                     fill="url(#graphite)"
                 />
@@ -21,8 +21,8 @@ export const container = {
 
 export const servers = (
     <>
-        {[28, -5, -38].map((y) => (
-            <g key={y} transform={`translate(-16 ${y})`}>
+        {[28, -5, -38].map((offsetY) => (
+            <g key={offsetY} transform={`translate(-16 ${offsetY})`}>
                 <path d="M-85 -3L-8 -34 85 -12 11 21Z" fill="#242425" />
                 <path d="M-85 -3L11 21V45L-85 20Z" fill="#151516" />
                 <path d="M11 21L85 -12V12L11 45Z" fill="url(#graphite)" />
@@ -50,8 +50,12 @@ export const gauge = {
             <path d="M-95 45C-110 -102 109 -103 95 45Z" fill="url(#graphite)" />
             <path d="M-84 43C-99 -86 97 -87 84 43Z" fill="#151516" />
             <path d="M-96 45L-86 54H85L95 45M-112 55L104 54M-62 62H42" opacity=".6" />
-            {Array.from({ length: 21 }, (_, i) => (
-                <path key={i} transform={`rotate(${i * 9 - 90} 0 32)`} d={i % 5 ? 'M0 -41V-35' : 'M0 -41V-27'} />
+            {Array.from({ length: 21 }, (_value, index) => (
+                <path
+                    key={index}
+                    transform={`rotate(${index * 9 - 90} 0 32)`}
+                    d={index % 5 ? 'M0 -41V-35' : 'M0 -41V-27'}
+                />
             ))}
             <circle cy="32" r="8" fill="url(#graphite)" />
         </>

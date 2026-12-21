@@ -16,12 +16,11 @@ it('does not mount the runtime while a resolved Solution is still deploying', ()
     });
 
     // Act
-    const output = renderPlatform(
-        <Page />,
-        `/orgs/${membership.organization.id}/solutions/${solution.id}`,
-        [[`/api/v1/organizations/${membership.organization.id}/solutions`, [solution]]],
-        '/orgs/:organization/solutions/:solution'
-    );
+    const output = renderPlatform(<Page />, {
+        path: `/orgs/${membership.organization.id}/solutions/${solution.id}`,
+        resources: [[`/api/v1/organizations/${membership.organization.id}/solutions`, [solution]]],
+        pattern: '/orgs/:organization/solutions/:solution'
+    });
 
     // Assert
     expect(output.querySelector('[role="alert"] h1')?.textContent).toBe('Solution is being deployed');
@@ -40,16 +39,15 @@ it.each(['read', 'maintain'] as const)('limits failed-deployment logs for the %s
     });
 
     // Cached logs must remain undisclosed to members without maintenance access.
-    const output = renderPlatform(
-        <Page />,
-        `/orgs/${membership.organization.id}/solutions/${solution.id}`,
-        [
+    const output = renderPlatform(<Page />, {
+        path: `/orgs/${membership.organization.id}/solutions/${solution.id}`,
+        resources: [
             [`/api/v1/organizations/${membership.organization.id}/solutions`, [solution]],
             [`/api/v1/solutions/${solution.id}/logs`, ['Private deployment diagnostics']]
         ],
-        '/orgs/:organization/solutions/:solution',
-        { ...membership, role }
-    );
+        pattern: '/orgs/:organization/solutions/:solution',
+        context: { ...membership, role }
+    });
 
     expect(output.textContent?.includes('Private deployment diagnostics')).toBe(role === 'maintain');
     expect(output.querySelector('iframe')).toBeNull();

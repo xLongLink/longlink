@@ -10,7 +10,12 @@ function HistoryBack() {
     const navigate = useNavigate();
 
     return (
-        <button type="button" onClick={() => void navigate(-1)}>
+        <button
+            type="button"
+            onClick={() => {
+                void navigate(-1);
+            }}
+        >
             Back
         </button>
     );
@@ -50,7 +55,7 @@ it('updates the mounted trail after ancestor navigation, history traversal, and 
             expect(output.querySelector('nav')?.textContent).not.toContain('Storage');
             expect(output.querySelector('nav > ol > li a[href="/"]')?.textContent).toBe('Home');
         },
-        '/docs/storage/'
+        { path: '/docs/storage/' }
     );
 });
 

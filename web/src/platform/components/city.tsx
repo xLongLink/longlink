@@ -51,11 +51,11 @@ function drawCity(ctx: CanvasRenderingContext2D) {
     });
     const strokes = new Map<string, Drawable>();
 
-    function path(d: string, fill?: string) {
-        const key = d + fill;
+    function path(commands: string, fill?: string) {
+        const key = commands + fill;
         let stroke = strokes.get(key);
         if (!stroke) {
-            stroke = pen.generator.path(d, {
+            stroke = pen.generator.path(commands, {
                 seed: strokes.size + 1,
                 fill,
                 stroke: fill === gold ? '#ffcc68' : '#bdb9ae'
@@ -65,9 +65,9 @@ function drawCity(ctx: CanvasRenderingContext2D) {
         pen.draw(stroke);
     }
 
-    function at(x: number, y: number, draw: () => void, scale = 1) {
+    function at(offsetX: number, offsetY: number, draw: () => void, scale = 1) {
         ctx.save();
-        ctx.translate(x, y);
+        ctx.translate(offsetX, offsetY);
         ctx.scale(scale, scale);
         draw();
         ctx.restore();
@@ -81,23 +81,23 @@ function drawCity(ctx: CanvasRenderingContext2D) {
             path(`M0 0V${-height}H${size}V0Z`, charcoal);
             ctx.strokeStyle = '#bdb9ae';
             ctx.lineWidth = 1;
-            for (let floor = 0; floor < floors; floor++) {
+            for (let floor = 0; floor < floors; floor += 1) {
                 const light = (floor * 13 + floors * 3 + side * 7) % 19;
-                const y = -floor * 15 - 12;
+                const offsetY = -floor * 15 - 12;
                 ctx.globalAlpha = side === 1 ? 0.42 : 0.9;
                 ctx.beginPath();
-                ctx.moveTo(0, y - 3);
-                ctx.lineTo(size, y - 3);
-                for (let x = 1; x < size; x += 16) {
-                    ctx.rect(x, y, 13, 9);
-                    ctx.moveTo(x + 4, y + 1);
-                    ctx.lineTo(x + 1, y + 6);
-                    ctx.moveTo(x + 8, y + 1);
-                    ctx.lineTo(x + 3, y + 8);
+                ctx.moveTo(0, offsetY - 3);
+                ctx.lineTo(size, offsetY - 3);
+                for (let offsetX = 1; offsetX < size; offsetX += 16) {
+                    ctx.rect(offsetX, offsetY, 13, 9);
+                    ctx.moveTo(offsetX + 4, offsetY + 1);
+                    ctx.lineTo(offsetX + 1, offsetY + 6);
+                    ctx.moveTo(offsetX + 8, offsetY + 1);
+                    ctx.lineTo(offsetX + 3, offsetY + 8);
                 }
                 ctx.stroke();
                 ctx.globalAlpha = 1;
-                if (light < 6) at((light % (size / 16)) * 16 + 2, y, () => path('M0 0H11V8H0Z', gold));
+                if (light < 6) at((light % (size / 16)) * 16 + 2, offsetY, () => path('M0 0H11V8H0Z', gold));
             }
             ctx.restore();
         }
@@ -126,8 +126,8 @@ function drawCity(ctx: CanvasRenderingContext2D) {
         path('M-87 -78L-82 -203H-68L-63 -78Z', charcoal);
         path('M-83 -189H-67V-180H-83Z', gold);
         path('M0 0L111 -36V-86L0 -50Z', charcoal);
-        for (const i of [2, 1, 0]) {
-            at(-42 * i, -42 * i * slope, () => {
+        for (const index of [2, 1, 0]) {
+            at(-42 * index, -42 * index * slope, () => {
                 path('M-42 -63.65L69 -99.65 111 -104 0 -68Z', charcoal);
                 path('M0 -68L111 -104V-86L0 -50Z', charcoal);
                 path('M0 -64L111 -100M0 -54L111 -90');
@@ -174,13 +174,13 @@ function drawCity(ctx: CanvasRenderingContext2D) {
     }
 
     function block(kind: (typeof blocks)[number][2], row: number) {
-        const lots: { x: number; y: number; draw: () => void; scale: number }[] = [];
-        function place(u: number, v: number, draw: () => void, scale = 1) {
-            lots.push({ x: u - v, y: (u + v) * slope, draw, scale });
+        const lots: { offsetX: number; offsetY: number; draw: () => void; scale: number }[] = [];
+        function place(east: number, south: number, draw: () => void, scale = 1) {
+            lots.push({ offsetX: east - south, offsetY: (east + south) * slope, draw, scale });
         }
         if (kind === 'houses') {
-            for (const u of [-16, 102]) {
-                for (const v of [-62, 26, 114]) place(u, v, () => at(-12, 0, () => house(v !== 26)));
+            for (const east of [-16, 102]) {
+                for (const south of [-62, 26, 114]) place(east, south, () => at(-12, 0, () => house(south !== 26)));
             }
         } else if (kind === 'factory') {
             place(83, 74, factory, 1.2);
@@ -208,12 +208,12 @@ function drawCity(ctx: CanvasRenderingContext2D) {
             place(98, -38, () => office(tall ? 9 : 5));
             place(94, 94, () => office(tall ? 5 : 3, 48));
         }
-        for (let i = -100; i <= 100; i += 40) {
-            if (kind === 'factory') place(i, -114, tree);
-            if (kind !== 'houses' && kind !== 'park') place(119, i, tree, 0.78);
+        for (let index = -100; index <= 100; index += 40) {
+            if (kind === 'factory') place(index, -114, tree);
+            if (kind !== 'houses' && kind !== 'park') place(119, index, tree, 0.78);
         }
-        lots.sort((a, b) => a.y - b.y);
-        for (const lot of lots) at(lot.x, lot.y, lot.draw, lot.scale);
+        lots.sort((left, right) => left.offsetY - right.offsetY);
+        for (const lot of lots) at(lot.offsetX, lot.offsetY, lot.draw, lot.scale);
     }
 
     for (const [col, row] of blocks) {

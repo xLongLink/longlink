@@ -39,7 +39,9 @@ export function CompanyErrorBoundary() {
                 <Button
                     variant="outline"
                     disabled={revalidator.state !== 'idle'}
-                    onClick={() => void revalidator.revalidate()}
+                    onClick={() => {
+                        void revalidator.revalidate();
+                    }}
                 >
                     Retry
                 </Button>

@@ -19,7 +19,7 @@ export default function Registries({ base, canMaintain }: { base: string; canMai
                     <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
                         <Heading level={2}>Private registries</Heading>
                         {canMaintain && (
-                            <Button size="sm" onClick={() => setAction((current) => current ?? Symbol())}>
+                            <Button size="sm" onClick={() => setAction((current) => current ?? Symbol('registry'))}>
                                 Add registry
                             </Button>
                         )}

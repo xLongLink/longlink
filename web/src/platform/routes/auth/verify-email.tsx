@@ -83,13 +83,13 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
         // Recover only expected account-creation transport failures.
         try {
             await api('/api/v1/auth/register/complete', { json: payload, method: 'POST' });
-        } catch (cause: unknown) {
-            if (!(cause instanceof ApiError) || ![400, 409].includes(cause.status)) throw cause;
+        } catch (error: unknown) {
+            if (!(error instanceof ApiError) || ![400, 409].includes(error.status)) throw error;
 
-            if (cause.status === 409) form.setError('root.accountConflict', { type: 'conflict' });
+            if (error.status === 409) form.setError('root.accountConflict', { type: 'conflict' });
 
             // Expired setup cookies require recovering or replacing the registration link.
-            if (cause.status === 400) onExpired();
+            if (error.status === 400) onExpired();
 
             return;
         }

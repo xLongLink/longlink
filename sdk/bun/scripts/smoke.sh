@@ -15,6 +15,7 @@ cd cli
 bun add "longlink@file:$archive"
 bun run longlink init ../orders --ci github
 cd ../orders
+test -s AGENTS.md
 test "$(jq -r .dependencies.longlink package.json)" = "$(jq -r .version ../cli/node_modules/longlink/package.json)"
 bun add "longlink@file:$archive"
 test -s node_modules/longlink/dist/jsx/frontend.d.ts

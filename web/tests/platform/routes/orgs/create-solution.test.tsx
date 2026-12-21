@@ -21,10 +21,8 @@ it('gates creation on inspection and validation, retaining configuration through
     const path = '/api/v1/organizations/organization/solutions';
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
     client.setQueryData(['api', path], []);
-    const observer = new QueryObserver(client, {
-        ...apiQueryOptions(path, z.array(z.unknown())),
-        refetchOnMount: false
-    });
+    const query = apiQueryOptions(path, z.array(z.unknown()));
+    const observer = new QueryObserver(client, { ...query, refetchOnMount: false });
     const unsubscribe = observer.subscribe(noop);
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
 
@@ -165,8 +163,7 @@ it('gates creation on inspection and validation, retaining configuration through
                 expect(client.getQueryData(['api', path])).toEqual([{ id: 'created' }]);
                 expect(submissions).toHaveLength(2);
             },
-            '/',
-            client
+            { client }
         );
     } finally {
         resolveInspection(Response.json(metadata));
@@ -179,7 +176,7 @@ it('gates creation on inspection and validation, retaining configuration through
 it('reports failed inspection and allows retrying the same image without losing the draft', async () => {
     // Arrange
     const image = 'ghcr.io/xlonglink/sample:latest';
-    const responses: Array<(response: Response) => void> = [];
+    const responses: ((response: Response) => void)[] = [];
     const reportError = vi.fn<(error: unknown) => void>();
     const onClose = vi.fn<() => void>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {

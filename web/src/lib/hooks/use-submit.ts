@@ -13,12 +13,12 @@ export function useSubmit<T>(
     return useSingleFlight(async (data: T) => {
         try {
             await action(data);
-        } catch (cause) {
-            const error = cause instanceof Error ? cause : new Error('Submission failed', { cause });
+        } catch (error) {
+            const failure = error instanceof Error ? error : new Error('Submission failed', { cause: error });
 
-            if (!(error instanceof ReportedError)) reportError?.(error);
+            if (!(failure instanceof ReportedError)) reportError?.(failure);
 
-            await onError?.(error);
+            await onError?.(failure);
         }
     });
 }

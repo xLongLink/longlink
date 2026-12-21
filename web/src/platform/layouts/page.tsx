@@ -8,19 +8,19 @@ import { Outlet, useLocation } from 'react-router';
 export default function Page() {
     const { pathname } = useLocation();
     const isMarketing = marketingPath.test(pathname);
-    const isPricing = isMarketing && pathname !== '/';
-    const maxWidth = isPricing ? 'var(--pricing-width)' : undefined;
+    const constrained = isMarketing && pathname !== '/';
+    const maxWidth = constrained ? 'var(--page-width)' : undefined;
 
     return (
         <div
             className={cn(
                 'flex min-h-screen flex-col',
                 isMarketing ? 'bg-black text-white [--primary:var(--foreground)]' : 'bg-background',
-                isPricing && '[--pricing-width:var(--container-xl)] lg:[--pricing-width:var(--container-6xl)]'
+                constrained && '[--page-width:var(--container-xl)] lg:[--page-width:var(--container-6xl)]'
             )}
         >
             <Navbar fixed={isMarketing} />
-            <div className={cn('min-h-0 min-w-0 grow', isPricing && 'px-6')}>
+            <div className={cn('min-h-0 min-w-0 grow', constrained && 'px-6')}>
                 <Outlet />
             </div>
             <Footer maxWidth={maxWidth} />

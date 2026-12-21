@@ -98,7 +98,9 @@ export function ProfileMenu() {
         icon: 'log-out',
         disabled: pending,
         'aria-busy': pending || undefined,
-        onClick: () => void signOut()
+        onClick: () => {
+            void signOut();
+        }
     });
 
     return (

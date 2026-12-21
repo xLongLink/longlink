@@ -1,7 +1,9 @@
 import type { FilterQuery, FilterNode } from '@xlonglink/core/ui';
 
 function isJsonValue(value: unknown, depth: number, budget: { remaining: number }): boolean {
-    if (depth > 16 || --budget.remaining < 0) return false;
+    if (depth > 16) return false;
+    budget.remaining -= 1;
+    if (budget.remaining < 0) return false;
     if (value === null || typeof value === 'string' || typeof value === 'boolean') return true;
     if (typeof value === 'number') return Number.isFinite(value);
     if (Array.isArray(value)) {
@@ -32,6 +34,10 @@ function isFilterNode(node: unknown, depth: number, ids: Set<string>): node is F
             node.rules.every((rule) => isFilterNode(rule, depth + 1, ids))
         );
     }
+    return isFilterRule(node);
+}
+
+function isFilterRule(node: Record<string, unknown>) {
     return (
         node.type === 'rule' &&
         Array.isArray(node.path) &&
