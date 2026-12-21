@@ -14,9 +14,11 @@ longlink build --tag dev
 ```bash title="Bun"
 bun run build
 catalog=$(LONGLINK_ENV=development dist/solution permissions)
+environments=$(dist/solution environments)
 version=$(bun -p 'require("./package.json").version')
-docker build -f template/Dockerfile \
+docker build \
     --label "dev.longlink.permissions=$catalog" \
+    --label "dev.longlink.environments=$environments" \
     --label "org.opencontainers.image.version=$version" \
     -t orders:dev .
 ```
@@ -58,10 +60,11 @@ Set the version in `package.json`.
 { "name": "orders", "version": "1.2.0" }
 ```
 
-| Metadata          | Image label                      |
-| ----------------- | -------------------------------- |
-| version           | org.opencontainers.image.version |
-| Route permissions | dev.longlink.permissions         |
+| Metadata           | Image label                      |
+| ------------------ | -------------------------------- |
+| version            | org.opencontainers.image.version |
+| Route permissions  | dev.longlink.permissions         |
+| Environment schema | dev.longlink.environments        |
 
 :::
 

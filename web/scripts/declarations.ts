@@ -23,7 +23,7 @@ async function frontendGlobals(aliases: string) {
     const icons = Object.keys(iconImports)
         .map((name) => JSON.stringify(name))
         .join(' | ');
-    return `${globals.trimEnd().replaceAll(/^declare /gmu, '')}\n\ntype IconName = ${icons};\n\n${aliases}`;
+    return `${globals.trimEnd()}\n\ntype IconName = ${icons};\n\n${aliases}`;
 }
 
 function frontendAliases(program: ts.Program, entry: string) {
