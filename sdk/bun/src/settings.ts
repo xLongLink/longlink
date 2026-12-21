@@ -1,5 +1,16 @@
 import { t } from 'elysia';
 import { Value } from '@sinclair/typebox/value';
+import type { TObject } from '@sinclair/typebox';
+
+export function environment<T extends TObject>(schema: T, source: Record<string, string | undefined> = Bun.env) {
+    const values = Object.fromEntries(Object.keys(schema.properties).map((name) => [name, source[name]]));
+    const converted = Value.Convert(schema, Value.Default(schema, values));
+    if (!Value.Check(schema, converted)) {
+        const fields = new Set(Array.from(Value.Errors(schema, converted), (issue) => issue.path.slice(1)));
+        throw new Error(`Missing or invalid environment: ${[...fields].join(', ')}`);
+    }
+    return Value.Decode(schema, converted);
+}
 
 const required = t.String({ pattern: '\\S' });
 const production = t.Object({
