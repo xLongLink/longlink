@@ -13,7 +13,7 @@ export function AuthLayout({
     title?: string;
 }) {
     return (
-        <Box minHeight="var(--surface-content-height)" center>
+        <Box minHeight="var(--surface-content-height)" align="center" justify="center">
             <div className="w-full max-w-96 min-w-0 wrap-anywhere">
                 <Stack gap={description ? 4 : 2} paddingInline={4} paddingBlock={8}>
                     <Stack gap={1}>

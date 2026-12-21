@@ -323,7 +323,7 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
             <Image src="/api/photo" alt="First" />
             <Image src="/api/photo" alt="Second" />
             <FileViewer src="/api/photo" title="Attachment" />
-            <Link onClick={async () => { await form.submit(); }}>Update</Link>
+            <Button variant="link" onClick={async () => { await form.submit(); }}>Update</Button>
         </>;
     }`);
     runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
@@ -774,9 +774,9 @@ it('restores host menu fragments and selects optimistically without navigating t
     const runtime = await initializeRuntime(
         `export default function View() {
             return <><input aria-label="Draft" defaultValue="Keep this" />
-                <Menu sections={[{ title: 'Settings', entries: [
-                    { kind: 'item', label: 'General', content: <p>General settings</p> },
-                    { kind: 'item', label: 'Approvals', content: <p>Approval settings</p> }
+                <Menu items={[{ type: 'group', label: 'Settings', items: [
+                    { value: 'general', label: 'General', content: <p>General settings</p> },
+                    { value: 'approvals', label: 'Approvals', content: <p>Approval settings</p> }
                 ]}]} /></>;
         }`,
         '#approvals'

@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { api } from '@/lib/api';
 import { useForm } from 'react-hook-form';
-import { Link } from '@/components/ui/link';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Field, Input, Stack, Button } from '@xlonglink/core/ui';
@@ -151,9 +150,14 @@ export default function CreateSolution({
                     <Field name="image" label="Image" id="solution-image">
                         <Input autoFocus placeholder="ghcr.io/longlink/dashboard:latest" />
                     </Field>
-                    <Link disabled={pending} onClick={() => form.setValue('image', 'ghcr.io/xlonglink/sample:latest')}>
+                    <Button
+                        variant="link"
+                        size={null}
+                        disabled={pending}
+                        onClick={() => form.setValue('image', 'ghcr.io/xlonglink/sample:latest')}
+                    >
                         Use sample image
-                    </Link>
+                    </Button>
                 </Stack>
             ) : (
                 <>

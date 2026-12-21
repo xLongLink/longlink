@@ -1,12 +1,35 @@
 // @vitest-environment happy-dom
-import { Link } from '@/views';
 import { it, expect, vi } from 'vitest';
 import { useLocation } from 'react-router';
 import { ReportedError } from '@/lib/reported';
+import { Link, Button, Dropdown } from '@/views';
 import { act, createRef, useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { renderStatic, withMounted } from '../render';
 import { LinkNavigationContext } from '@/views/capabilities';
+
+it('scopes dropdown navigation and blocks unsupported destinations', async () => {
+    const navigate = vi.fn<(path: string) => void>();
+    await withMounted(
+        <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download: vi.fn() }}>
+            <Dropdown
+                defaultOpen
+                trigger="Actions"
+                items={[
+                    { type: 'link', label: 'Unsafe', href: '../users' },
+                    { type: 'link', label: 'Invoices', href: '/invoices' }
+                ]}
+            />
+        </LinkNavigationContext>,
+        async () => {
+            const links = document.querySelectorAll<HTMLAnchorElement>('a[role="menuitem"]');
+            expect(links[0].hasAttribute('href')).toBe(false);
+            expect(links[1].getAttribute('href')).toBe('/solutions/orders/invoices');
+            await act(async () => links[1].click());
+            expect(navigate).toHaveBeenCalledWith('/invoices');
+        }
+    );
+});
 
 it('delegates ordinary solution navigation while preserving canceled, modified and middle clicks', async () => {
     const navigate = vi.fn<(path: string) => void>();
@@ -182,7 +205,7 @@ it('leaves downloads, mail targets and new tabs to the browser inside the Platfo
 it('allows canceling scoped downloads while preserving refs and handlers', async () => {
     const navigate = vi.fn<(path: string) => void>();
     const download = vi.fn();
-    const ref = createRef<HTMLElement>();
+    const ref = createRef<HTMLAnchorElement>();
     let activated: HTMLElement | undefined;
 
     await withMounted(
@@ -241,9 +264,9 @@ it.each([false, true])(
                     </Link>
                 </LinkNavigationContext>
             ) : (
-                <Link disabled onClick={action}>
+                <Button variant="link" focusableWhenDisabled disabled onClick={action}>
                     Unavailable
-                </Link>
+                </Button>
             ),
             async (output) => {
                 const control = output.querySelector<HTMLElement>('a, button');
@@ -310,7 +333,8 @@ it.each([false, true])('recovers from an already-reported action failure (async:
         return (
             <>
                 <output>{message}</output>
-                <Link
+                <Button
+                    variant="link"
                     onClick={(): void | Promise<void> => {
                         action();
                         if (action.mock.calls.length === 1) {
@@ -322,7 +346,7 @@ it.each([false, true])('recovers from an already-reported action failure (async:
                     }}
                 >
                     Retry
-                </Link>
+                </Button>
             </>
         );
     }

@@ -1108,7 +1108,7 @@
             "name": "Box",
             "category": "Layouts",
             "introduction": "Controls container dimensions, semantic backgrounds, and optional content centering.",
-            "guidance": "Use Box around Stack or Grid to control sizing. Set center to center children on both axes, or use align and justify independently; explicit alignment overrides center on that axis. Numeric dimensions are pixels; strings are CSS sizes. Padding uses theme spacing units, like Stack. Inline and block padding override padding, including zero. Omitted backgrounds remain transparent. Native div attributes and events are supported without refs or styling overrides.",
+            "guidance": "Use Box around Stack or Grid to control sizing. Set align=\"center\" and justify=\"center\" to center children on both axes. Numeric dimensions are pixels; strings are CSS sizes. Padding uses theme spacing units, like Stack. Inline and block padding override padding, including zero. Omitted backgrounds remain transparent. Native div attributes and events are supported without refs or styling overrides.",
             "keywords": ["container", "width", "height", "background", "sizing"],
             "properties": [
                 { "name": "children", "type": "ReactNode" },
@@ -1137,12 +1137,6 @@
                     "description": "Overflow behavior within the configured dimensions."
                 },
                 {
-                    "name": "center",
-                    "type": "boolean",
-                    "default": false,
-                    "description": "Centers children horizontally and vertically."
-                },
-                {
                     "name": "background",
                     "type": "\"none\" | \"muted\" | \"primary\" | \"secondary\" | \"outline\"",
                     "description": "Surface style with matching foreground text. None is transparent and inherits text color; outline adds a theme border.",
@@ -1157,13 +1151,13 @@
             "category": "Action",
             "introduction": "Button with Base UI behavior and component-owned styling.",
             "keywords": ["action", "approve", "reject", "save", "submit"],
-            "guidance": "Return a Promise from onClick to show a spinner, keep keyboard focus, and prevent repeat clicks until it settles. Handle error feedback in the View. Compose with Link through render and nativeButton={false} for scoped navigation.",
+            "guidance": "Return a Promise from onClick to show a spinner, keep keyboard focus, and prevent repeat clicks until it settles. Handle error feedback in the View. Use Link with href for navigation.",
             "properties": [
                 {
                     "name": "nativeButton",
                     "type": "boolean",
                     "default": true,
-                    "description": "Set false when render produces a non-button element such as Link. Native DOM attributes, events, and refs are inherited; className and style are not exposed."
+                    "description": "Set false when render produces a non-button element. Native DOM attributes, events, and refs are inherited; className and style are not exposed."
                 },
                 {
                     "name": "children",
@@ -1178,8 +1172,8 @@
                 },
                 {
                     "name": "size",
-                    "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\"",
-                    "description": "Size variant.",
+                    "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null",
+                    "description": "Use null to remove the default height and padding for inline actions.",
                     "default": "default"
                 },
                 {
@@ -1390,8 +1384,10 @@
                     "name": "items",
                     "type": "readonly DropdownItem[]",
                     "required": true,
-                    "description": "Actions, groups, separators, submenus, checkboxes, and radio groups in display order."
+                    "description": "Use a stable id when labels repeat or change. Keep label as plain text for keyboard search when providing custom content."
                 },
+                { "name": "aria-label", "type": "string", "description": "Accessible name for the popup." },
+                { "name": "side", "type": "\"top\" | \"bottom\" | \"left\" | \"right\"", "default": "bottom" },
                 {
                     "name": "align",
                     "type": "\"start\" | \"center\" | \"end\"",
@@ -1412,8 +1408,18 @@
                 },
                 {
                     "name": "DropdownItem.action",
-                    "type": "{ label, onClick, icon?, disabled?, variant?, shortcut? }",
-                    "description": "Default item type. Use a Lucide icon name and optional destructive variant. A shortcut displays a key hint; it does not register a keyboard binding."
+                    "type": "{ label, onClick, content?, icon?, disabled?, variant?, shortcut?, closeOnClick? }",
+                    "description": "Omit type for actions. Set closeOnClick to false to keep the menu open."
+                },
+                {
+                    "name": "DropdownItem.link",
+                    "type": "{ type: 'link', label, href, content?, icon?, disabled?, isExternalLink? }",
+                    "description": "Navigate within the Solution or open an external URL."
+                },
+                {
+                    "name": "DropdownItem.content",
+                    "type": "{ type: 'content', content }",
+                    "description": "Display noninteractive content."
                 },
                 {
                     "name": "DropdownItem.separator",
@@ -1730,24 +1736,25 @@
             "name": "Link",
             "category": "Action",
             "source": "custom",
-            "justification": "Coordinates scoped navigation, file capabilities, and async actions while preserving native anchor or button semantics.",
-            "introduction": "Link for navigation, downloads, and callback actions.",
-            "guidance": "Use href for navigation within the current Solution, or href with download for a scoped attachment saved through the host. External HTTP(S) navigation opens in a new tab. Omit href for an onClick action. Open preview dialogs from onClick and render files separately with FileViewer. Callback actions and scoped downloads provide async loading and duplicate-click protection. Server routes own authorization and business rules. Choose styling props instead of className or style.",
+            "justification": "Coordinates scoped navigation and downloads through native anchors.",
+            "introduction": "Navigate to a destination or download a file.",
+            "guidance": "Use href for navigation within the current Solution. Add download to save a scoped attachment. External HTTP(S) navigation opens in a new tab. Use Button variant=\"link\" for callback-only actions.",
             "properties": [
                 {
                     "name": "href",
                     "type": "string",
-                    "description": "Solution-relative or safe external HTTP(S) navigation destination, or scoped file path. Omit for callback-only actions."
+                    "required": true,
+                    "description": "Solution-relative or safe external HTTP(S) navigation destination, or scoped file path."
                 },
                 {
                     "name": "...props",
-                    "type": "native anchor or button props",
-                    "description": "Navigation accepts anchor props; callback actions accept button props. Refs point to the rendered anchor or button. className and style are excluded."
+                    "type": "native anchor props",
+                    "description": "Refs point to the anchor. className and style are excluded."
                 },
                 {
                     "name": "onClick",
                     "type": "(event: MouseEvent) => void | Promise<void>",
-                    "description": "Runs a callback; actions track async loading. preventDefault cancels navigation or file handling."
+                    "description": "Call preventDefault to cancel navigation or file handling."
                 },
                 {
                     "name": "download",
@@ -1758,7 +1765,7 @@
                 {
                     "name": "isExternalLink",
                     "type": "boolean",
-                    "description": "Opens navigation links in a new tab with an external-link indicator. Also supported for native downloads; not available for callback actions.",
+                    "description": "Opens navigation links in a new tab with an external-link indicator.",
                     "default": false
                 },
                 {
@@ -1794,9 +1801,10 @@
                     "default": "Navigation"
                 },
                 {
-                    "name": "sections",
-                    "type": "readonly MenuSection[]",
-                    "description": "Sections containing navigation entries and their content."
+                    "name": "items",
+                    "required": true,
+                    "type": "readonly MenuItem[]",
+                    "description": "Pass panels directly or organize them with groups and submenus."
                 },
                 {
                     "name": "gap",
@@ -1805,19 +1813,9 @@
                     "default": 3
                 },
                 {
-                    "name": "sections[].entries",
-                    "type": "readonly MenuEntry[]",
-                    "description": "Item records with kind: item, or collapsible groups with kind: subsection and an items array."
-                },
-                {
-                    "name": "sections[].isHeaderHidden",
-                    "type": "boolean",
-                    "description": "Hides the section heading; visible by default."
-                },
-                {
-                    "name": "sections[].title",
-                    "type": "string",
-                    "description": "Section heading displayed in the navigation."
+                    "name": "group",
+                    "type": "{ type: 'group', label, items }",
+                    "description": "Display a heading above panels and submenus."
                 },
                 {
                     "name": "item.content",
@@ -1830,29 +1828,20 @@
                     "description": "Optional Lucide icon name displayed beside the label."
                 },
                 {
-                    "name": "item.id",
+                    "name": "item.value",
+                    "required": true,
                     "type": "string",
                     "description": "Stable, unique URL fragment. Use lowercase letters and digits separated by single hyphens, up to 256 characters."
                 },
                 {
                     "name": "item.label",
                     "type": "string",
-                    "description": "Navigation label. When id is omitted, Menu derives a unique fragment from the label."
+                    "description": "Navigation label."
                 },
                 {
-                    "name": "subsection.items",
-                    "type": "readonly MenuItem[]",
-                    "description": "Item records nested inside this collapsible group."
-                },
-                {
-                    "name": "subsection.icon",
-                    "type": "IconName",
-                    "description": "Optional Lucide icon name displayed beside the group label."
-                },
-                {
-                    "name": "subsection.label",
-                    "type": "string",
-                    "description": "Label displayed on the collapsible navigation group."
+                    "name": "submenu",
+                    "type": "{ type: 'submenu', label, icon?, items }",
+                    "description": "Show a collapsible list of panels."
                 }
             ],
             "source": "custom",

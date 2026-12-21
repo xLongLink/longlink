@@ -3,27 +3,20 @@ import { MenuNavigationContext } from './capabilities';
 import { useUrlSelection } from './hooks/use-url-state';
 import { useCallback, useContext, type ComponentProps } from 'react';
 
-export function Menu(props: Pick<ComponentProps<typeof core.Menu>, 'sections' | 'gap' | 'aria-label'>) {
+export function Menu(props: Pick<ComponentProps<typeof core.Menu>, 'items' | 'gap' | 'aria-label'>) {
     const navigation = useContext(MenuNavigationContext);
     return <core.Menu {...props} value={navigation?.hash.slice(1)} onValueChange={navigation?.select} />;
 }
 
 export function Tabs({ id, items, value, defaultValue, onValueChange, ...props }: ComponentProps<typeof core.Tabs>) {
-    const fallback =
-        items.find((item) => item.value === defaultValue && item.disabled !== true)?.value ??
-        items.find((item) => item.disabled !== true)?.value;
-    const resolve = useCallback(
-        (selection: string | null | undefined) =>
-            items.find((item) => item.value === selection && item.disabled !== true)?.value ?? fallback,
-        [items, fallback]
-    );
+    const fallback = core.resolveTabValue(items, defaultValue);
     const restore = useCallback(
         (raw: string | null, previousId?: string) => {
             if (previousId !== id && raw === null) return;
-            const selected = resolve(raw);
+            const selected = core.resolveTabValue(items, raw, defaultValue);
             if (selected !== undefined && selected !== value) onValueChange?.(selected);
         },
-        [id, resolve, value, onValueChange]
+        [id, items, defaultValue, value, onValueChange]
     );
     const navigation = useUrlSelection(id, value === undefined ? undefined : restore);
 
@@ -33,7 +26,7 @@ export function Tabs({ id, items, value, defaultValue, onValueChange, ...props }
             items={items}
             id={id}
             defaultValue={defaultValue}
-            value={value ?? (navigation ? resolve(navigation.raw) : undefined)}
+            value={value ?? (navigation ? core.resolveTabValue(items, navigation.raw, defaultValue) : undefined)}
             onValueChange={(next) => {
                 navigation?.select(next === fallback ? null : next);
                 onValueChange?.(next);

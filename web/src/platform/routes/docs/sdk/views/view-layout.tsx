@@ -18,14 +18,18 @@ import {
     TableCell
 } from '@xlonglink/core/ui';
 
-type ViewProperty = { name: string; type: string; default?: unknown };
+interface ViewProperty {
+    name: string;
+    type: string;
+    default?: unknown;
+}
 
-type ViewLayoutProps = {
+interface ViewLayoutProps {
     name: string;
     properties?: ViewProperty[];
     relatedComponents?: readonly string[];
     children: ReactNode;
-};
+}
 
 /** Collapses MapLibre's attribution once, after the preview's compact control becomes available. */
 function collapseMapAttribution(preview: HTMLDivElement | null) {
@@ -49,18 +53,15 @@ function collapseMapAttribution(preview: HTMLDivElement | null) {
     return () => observer.disconnect();
 }
 
-/** Keeps an example's showcase mounted while switching between preview and code. */
-export function ExampleWindow({
-    title,
-    preview,
-    isMap = false,
-    children
-}: {
+interface ExampleWindowProps {
     title: string;
     preview: ReactNode;
     isMap?: boolean;
     children: ReactNode;
-}) {
+}
+
+/** Keeps an example's showcase mounted while switching between preview and code. */
+export function ExampleWindow({ title, preview, isMap = false, children }: ExampleWindowProps) {
     const [showCode, setShowCode] = useState(false);
     const [visible, setVisible] = useState(!isMap);
 
@@ -90,7 +91,13 @@ export function ExampleWindow({
             >
                 <div ref={isMap ? collapseMapAttribution : undefined}>
                     <Box height="27rem" overflow="auto" padding={2}>
-                        <Box hidden={showCode} minHeight="100%" center aria-label={`${title} preview`}>
+                        <Box
+                            hidden={showCode}
+                            minHeight="100%"
+                            align="center"
+                            justify="center"
+                            aria-label={`${title} preview`}
+                        >
                             {visible && preview}
                         </Box>
                         {showCode && children}

@@ -12,12 +12,13 @@ export default function ProjectSettings() {
     return (
         <Stack gap={4} paddingInline={8} paddingBlock={2}>
             <Menu
-                sections={[
+                items={[
                     {
-                        title: 'Projects',
-                        entries: [
+                        type: 'group',
+                        label: 'Projects',
+                        items: [
                             {
-                                kind: 'item',
+                                value: 'general',
                                 label: 'General',
                                 icon: 'settings',
                                 content: (
@@ -45,7 +46,7 @@ export default function ProjectSettings() {
                                 )
                             },
                             {
-                                kind: 'item',
+                                value: 'approvals',
                                 label: 'Approvals',
                                 icon: 'circle-check',
                                 content: (
@@ -70,7 +71,7 @@ export default function ProjectSettings() {
                                 )
                             },
                             {
-                                kind: 'item',
+                                value: 'notifications',
                                 label: 'Notifications',
                                 icon: 'bell',
                                 content: (
