@@ -1,6 +1,5 @@
 import path from 'node:path';
 import * as ts from 'typescript';
-import { readFile } from 'node:fs/promises';
 import { generateDtsBundle } from 'dts-bundle-generator';
 import iconImports from 'lucide-react/dynamicIconImports.mjs';
 
@@ -19,7 +18,7 @@ export async function declarations() {
 }
 
 async function frontendGlobals(aliases: string) {
-    const globals = await readFile(path.join(import.meta.dirname, 'frontend.globals.d.ts'), 'utf8');
+    const globals = await Bun.file(path.join(import.meta.dirname, 'frontend.globals.d.ts')).text();
     const icons = Object.keys(iconImports)
         .map((name) => JSON.stringify(name))
         .join(' | ');

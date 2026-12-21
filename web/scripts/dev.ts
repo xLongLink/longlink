@@ -21,11 +21,11 @@ if (sdk) {
 }
 
 const page = sdk ? await import('../src/solution/index.html') : await import('../src/platform/index.html');
+const { DEV_HOST = '', DEV_PORT = '' } = process.env;
 const server = Bun.serve({
-    hostname: (process.env.VITE_DEV_HOST ?? '') || 'localhost',
-    port: Number((process.env.VITE_DEV_PORT ?? '') || 5173),
+    hostname: DEV_HOST || 'localhost',
+    port: Number(DEV_PORT || 5173),
     idleTimeout: 150,
-    development: true,
     routes: { ...files, '/api': proxy, '/api/*': proxy, '/.well-known/*': proxy, '/*': page.default }
 });
-await Bun.write(Bun.stdout, `${server.url.href}\n`);
+await Bun.write(Bun.stdout, `\n  Bun v${Bun.version}\n\n  ➜  Local:   ${server.url.href}\n\n`);

@@ -18,8 +18,8 @@
         "format": "bun lint --quiet --fix && bun fmt",
         "generate:platform-api": "bun run export:platform-api && bun --bun openapi-ts --file openapi-ts.config.ts",
         "check:platform-api": "bun run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
-        "dev": "bun scripts/dev.ts api",
-        "dev:sdk": "bun scripts/dev.ts sdk",
+        "dev": "bun --hot scripts/dev.ts",
+        "dev:sdk": "bun --hot scripts/dev.ts sdk",
         "test": "bun test --parallel=4"
     },
     "dependencies": {
