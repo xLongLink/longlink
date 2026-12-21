@@ -7,13 +7,9 @@ import { Project, ProjectId, ProjectInput, Missing } from '../schemas/projects';
 /** Register the project's list and editing operations. */
 export function projectRoutes(database: Database) {
     const router = new Elysia({ prefix: '/api/projects' });
-    router.get(
-        '',
-        async () => {
-            return await database.select().from(projects).orderBy(projects.id);
-        },
-        { response: t.Array(Project) }
-    );
+    router.get('', async () => await database.select().from(projects).orderBy(projects.id), {
+        response: t.Array(Project)
+    });
 
     router.post(
         '',
