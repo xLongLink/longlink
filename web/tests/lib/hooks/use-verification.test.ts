@@ -64,19 +64,9 @@ it('ignores late successes and failures from canceled verification attempts', as
         const root = createRoot(container);
 
         try {
-            await act(async () =>
-                root.render(
-                    createElement(
-                        StrictMode,
-                        null,
-                        createElement(
-                            MemoryRouter,
-                            null,
-                            createElement(ErrorBoundary, { fallback: 'Failure' }, createElement(Probe))
-                        )
-                    )
-                )
-            );
+            const probe = createElement(ErrorBoundary, { fallback: 'Failure' }, createElement(Probe));
+            const router = createElement(MemoryRouter, null, probe);
+            await act(async () => root.render(createElement(StrictMode, null, router)));
 
             // Assert
             expect(attempts[0]?.request.signal.aborted).toBe(true);

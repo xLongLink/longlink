@@ -137,7 +137,8 @@ it('revalidates resource 401s without losing a valid session, but clears private
         runtime.client.setQueryData(privateKey, ['private-a']);
 
         // Act
-        const resource = runtime.client.fetchQuery(apiQueryOptions('/api/v1/protected', z.object({ id: z.string() })));
+        const protectedOptions = apiQueryOptions('/api/v1/protected', z.object({ id: z.string() }));
+        const resource = runtime.client.fetchQuery(protectedOptions);
 
         // Assert
         await expect(resource).rejects.toBeInstanceOf(ApiError);

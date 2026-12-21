@@ -7,7 +7,8 @@ import { zOrganizationSolutionSummary } from '@/lib/generated/platform-api-v1/zo
 export type Solution = z.output<typeof zOrganizationSolutionSummary>;
 
 export function useSolutionLogs(solutionId: string) {
-    return useSuspenseQuery(apiQueryOptions(`/api/v1/solutions/${solutionId}/logs`, z.array(z.string())));
+    const options = apiQueryOptions(`/api/v1/solutions/${solutionId}/logs`, z.array(z.string()));
+    return useSuspenseQuery(options);
 }
 
 export function isDeploying(solution: Solution) {

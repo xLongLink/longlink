@@ -9,6 +9,7 @@ const define = {
     'import.meta.env.DEV': 'false'
 };
 const hash = (text: string) => createHash('sha256').update(text).digest('hex');
+const shimUrl = new URL(import.meta.resolve('es-module-shims'));
 const [runtime, bootstrap, shim, styles] = await Promise.all([
     Bun.build({
         entrypoints: ['src/views/runtime.tsx'],
@@ -20,12 +21,12 @@ const [runtime, bootstrap, shim, styles] = await Promise.all([
         loader: { '.css': 'empty' }
     }),
     Bun.build({ entrypoints: ['src/views/bootstrap.ts'], format: 'iife', minify: true, define }),
-    Bun.file(new URL(import.meta.resolve('es-module-shims'))).text(),
+    Bun.file(shimUrl).text(),
     Bun.$`bun --bun tailwindcss -i src/theme.css --minify`.text()
 ]);
 const script = `${await bootstrap.outputs[0].text()}\n${shim}`;
 const modules: Record<string, string> = {};
-for (const output of runtime.outputs.toSorted((a, b) => a.path.localeCompare(b.path))) {
+for (const output of runtime.outputs.toSorted((left, right) => left.path.localeCompare(right.path))) {
     if (!output.path.endsWith('.js')) throw new Error(`Unexpected runtime asset: ${output.path}`);
     modules[output.path.slice(2)] = hash(await output.text());
 }

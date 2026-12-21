@@ -7,55 +7,54 @@ import { withMounted } from '../render';
 import { it, expect, vi } from 'vitest';
 import { RequestContext } from '@/views/capabilities';
 
-it.each([
-    { method: 'POST' },
-    {
-        method: 'PUT',
-        schema: z.object({ tag: z.array(z.string()), decision: z.string(), attachment: z.instanceof(File) })
-    }
-] as const)('submits $method through the scoped bridge without flattening multipart entries', async (options) => {
-    // Arrange
-    const file = new File(['invoice'], 'invoice.pdf', { type: 'application/pdf' });
-    const data = new FormData();
-    data.append('tag', 'red');
-    data.append('tag', 'blue');
-    data.append('tag', 'green');
-    data.append('decision', 'save');
-    data.append('attachment', file);
-    const request = vi.fn().mockResolvedValue(null);
-    let submit: ((data: FormData) => Promise<void>) | null = null;
+const orderSchema = z.object({ tag: z.array(z.string()), decision: z.string(), attachment: z.instanceof(File) });
 
-    function Example() {
-        ({ submit } = useForm('/api/orders', options));
+it.each([{ method: 'POST' }, { method: 'PUT', schema: orderSchema }] as const)(
+    'submits $method through the scoped bridge without flattening multipart entries',
+    async (options) => {
+        // Arrange
+        const file = new File(['invoice'], 'invoice.pdf', { type: 'application/pdf' });
+        const data = new FormData();
+        data.append('tag', 'red');
+        data.append('tag', 'blue');
+        data.append('tag', 'green');
+        data.append('decision', 'save');
+        data.append('attachment', file);
+        const request = vi.fn().mockResolvedValue(null);
+        let submit: ((data: FormData) => Promise<void>) | null = null;
 
-        return null;
-    }
+        function Example() {
+            ({ submit } = useForm('/api/orders', options));
 
-    await withMounted(
-        <RequestContext value={request}>
-            <Example />
-        </RequestContext>,
-        async () => {
-            // Act
-            await act(async () => {
-                if (!submit) throw new Error('Expected scoped submission');
-                await submit(data);
-            });
-
-            // Assert
-            expect(request).toHaveBeenCalledExactlyOnceWith('/api/orders', {
-                method: options.method,
-                form: [
-                    ['tag', 'red'],
-                    ['tag', 'blue'],
-                    ['tag', 'green'],
-                    ['decision', 'save'],
-                    ['attachment', file]
-                ]
-            });
+            return null;
         }
-    );
-});
+
+        await withMounted(
+            <RequestContext value={request}>
+                <Example />
+            </RequestContext>,
+            async () => {
+                // Act
+                await act(async () => {
+                    if (!submit) throw new Error('Expected scoped submission');
+                    await submit(data);
+                });
+
+                // Assert
+                expect(request).toHaveBeenCalledExactlyOnceWith('/api/orders', {
+                    method: options.method,
+                    form: [
+                        ['tag', 'red'],
+                        ['tag', 'blue'],
+                        ['tag', 'green'],
+                        ['decision', 'save'],
+                        ['attachment', file]
+                    ]
+                });
+            }
+        );
+    }
+);
 
 it('keeps a scoped submission guarded until its success callback completes', async () => {
     // Arrange
