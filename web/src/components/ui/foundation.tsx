@@ -115,15 +115,11 @@ export function Foundation() {
         <section
             ref={sectionRef}
             aria-labelledby="foundation-heading"
-            aria-describedby="foundation-motion-description"
             className="foundation overflow-hidden py-20 font-sans sm:py-32"
             data-paused="true"
             tabIndex={0}
         >
             <Stack gap={10}>
-                <p id="foundation-motion-description" className="sr-only">
-                    Automatic motion pauses while this section has keyboard focus.
-                </p>
                 <MovingRow items={industryNames} label="Industries" />
                 <div
                     id="your-company"

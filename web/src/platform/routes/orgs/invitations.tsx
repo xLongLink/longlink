@@ -1,6 +1,5 @@
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks/use-api';
-import { LoadingStatus } from '@/components/ui/utils';
 import * as permissions from '@/platform/permissions';
 import { useAction } from '@/platform/hooks/use-action';
 import { useSelection } from '@/lib/hooks/use-selection';
@@ -90,7 +89,6 @@ export default function InvitationsSection({ base, role }: { base: string; role:
                     </TableBody>
                 </Table>
             </Stack>
-            <LoadingStatus pending={revoking} />
             {invitationAttempt !== null && (
                 <InviteMember
                     base={base}

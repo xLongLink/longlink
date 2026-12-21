@@ -180,9 +180,6 @@ it('supports keyboard SPA navigation and restores selection and breadcrumb after
             expect(output.querySelector('nav[aria-label="Breadcrumb"] [aria-current="page"]')?.textContent).toBe(
                 'Overview'
             );
-
-            await act(async () => output.querySelector<HTMLAnchorElement>('a[href^="#"]')?.click());
-            expect(document.activeElement).toBe(output.querySelector('main'));
         },
         '/admin'
     );

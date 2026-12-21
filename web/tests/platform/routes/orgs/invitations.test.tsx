@@ -89,7 +89,6 @@ it('reports a failed post-revocation refresh without trapping the list busy and 
                 await vi.waitFor(() => expect(first.disabled).toBe(false));
                 expect(second.disabled).toBe(false);
                 expect(first.hasAttribute('aria-busy')).toBe(false);
-                expect(output.querySelector('[role="status"]')?.textContent).toBe('');
                 expect(output.textContent).toContain('first@example.com');
                 expect(output.textContent).toContain('second@example.com');
                 expect(output.textContent).not.toContain('Unable to load this page.');
@@ -107,7 +106,6 @@ it('reports a failed post-revocation refresh without trapping the list busy and 
                 expect(output.textContent).not.toContain('first@example.com');
                 expect(output.textContent).not.toContain('second@example.com');
                 expect(output.querySelector('[aria-busy="true"]')).toBeNull();
-                expect(output.querySelector('[role="status"]')?.textContent).toBe('');
                 expect(requests).toEqual([
                     `GET ${base}/invitations`,
                     `DELETE ${base}/invitations/${invitations[0].id}`,
@@ -194,7 +192,6 @@ it('guards revocation through deletion and refresh, reports failure, and permits
                 await vi.waitFor(() => expect(requests).toHaveLength(1));
                 expect(buttons.every((button) => button.disabled)).toBe(true);
                 expect(first.getAttribute('aria-busy')).toBe('true');
-                expect(output.querySelector('[role="status"]')?.textContent).toBe('Loading');
 
                 // Act
                 await act(async () => failDelete(Response.json({ detail: 'Cannot revoke' }, { status: 503 })));
@@ -235,7 +232,6 @@ it('guards revocation through deletion and refresh, reports failure, and permits
                 expect(output.textContent).not.toContain('first@example.com');
                 expect(output.textContent).toContain('second@example.com');
                 expect(second.hasAttribute('aria-busy')).toBe(false);
-                expect(output.querySelector('[role="status"]')?.textContent).toBe('');
                 expect(reportError).toHaveBeenCalledOnce();
             },
             '/',

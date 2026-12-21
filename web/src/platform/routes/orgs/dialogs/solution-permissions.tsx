@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useApiError } from '@/lib/errors';
 import { ApiBoundary } from '@/components/api';
 import { apiQueryOptions } from '@/lib/react-query';
-import { LoadingStatus } from '@/components/ui/utils';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useMutation, useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
 import {
@@ -204,7 +203,6 @@ function MemberPermissions({
                 >
                     Save
                 </Button>
-                <LoadingStatus pending={save.isPending} />
             </Stack>
         </Stack>
     );

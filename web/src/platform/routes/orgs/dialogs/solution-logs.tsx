@@ -1,7 +1,6 @@
 import { RefreshCw } from 'lucide-react';
 import { ApiBoundary } from '@/components/api';
 import { Snippet } from '@/components/ui/snippet';
-import { LoadingStatus } from '@/components/ui/utils';
 import { Box, Stack, Button, Dialog } from '@xlonglink/core/ui';
 import { useSolutionLogs } from '@/platform/hooks/use-organization-solutions';
 
@@ -46,7 +45,6 @@ function SolutionLogs({ solutionId, onClose }: { solutionId: string; onClose: ()
                     <RefreshCw size="1rem" aria-hidden="true" />
                     Refresh logs
                 </Button>
-                <LoadingStatus pending={isFetching} />
             </Stack>
         </Stack>
     );
