@@ -15,7 +15,7 @@ import * as permissions from '@/platform/permissions';
 import { SettingsMenu } from '@/platform/layouts/settings';
 import { organizationSettings } from '@/platform/organization-settings';
 import type { OrganizationContext } from '@/platform/layouts/organization';
-import { Box, Text, Stack, Avatar, Heading, Button, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
+import { Box, Card, Text, Stack, Avatar, Heading, Button, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
 
 function panel(value: string, label: string, content: ReactNode) {
     return {
@@ -128,41 +128,39 @@ export default function OrganizationSettings() {
 
 function DeleteOrganization({ name, base }: { name: string; base: string }) {
     const confirm = useConfirm();
+    const warning = 'Once deleted, it will be gone forever. Please be certain.';
+
+    function handleDelete() {
+        confirm({
+            title: 'Delete organization',
+            description: `Delete ${name}? ${warning}`,
+            actionLabel: 'Delete',
+            actionVariant: 'destructive',
+            onAction: async () => {
+                await api.delete(base);
+                window.location.assign('/user/organizations');
+            }
+        });
+    }
+
     return (
         <Stack gap={3}>
-            <div className="flex flex-col text-red-600 dark:text-red-400">
-                <Heading level={3} size={4}>
-                    Danger zone
-                </Heading>
-            </div>
-            <div className="flex flex-wrap items-center justify-between p-4 gap-4 rounded-lg border border-red-600 dark:border-red-400">
-                <Stack gap={0}>
-                    <Text weight="bold">Delete this organization</Text>
-                    <Text tone="muted">Once deleted, it will be gone forever. Please be certain.</Text>
-                </Stack>
-                <Button
-                    variant="destructive"
-                    onClick={() =>
-                        confirm({
-                            title: 'Delete organization',
-                            description: `Delete ${name}? Once deleted, it will be gone forever. Please be certain.`,
-                            actionLabel: 'Delete',
-                            actionVariant: 'destructive',
-                            onAction: async () => {
-                                await api.delete(base);
-                                window.location.assign('/user/organizations');
-                            }
-                        })
-                    }
-                >
-                    Delete
-                </Button>
-            </div>
+            <Heading level={3} size={4}>
+                <Text tone="destructive">Danger zone</Text>
+            </Heading>
+            <Card
+                title="Delete this organization"
+                description={warning}
+                action={
+                    <Button variant="destructive" onClick={handleDelete}>
+                        Delete
+                    </Button>
+                }
+            />
         </Stack>
     );
 }
 
-/** Shows shared navigation categories and owner-only organization deletion. */
 function GeneralSection({
     base,
     tags,

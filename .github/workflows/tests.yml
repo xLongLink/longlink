@@ -5,6 +5,13 @@ on:
     merge_group:
     workflow_dispatch:
     workflow_call:
+        inputs:
+            sdk-version:
+                required: true
+                type: string
+
+env:
+    SDK_VERSION: ${{ inputs.sdk-version || '0.0.0' }}
 
 permissions:
     contents: read
@@ -145,9 +152,14 @@ jobs:
 
             - name: Build SDK web bundle
               working-directory: web
-              run: bun run build:sdk:bundle shared
+              run: |
+                  if [[ "$GITHUB_EVENT_NAME" == push && "$VERSION" != "$GITHUB_REF_NAME" ]]; then
+                      echo 'SDK version does not match the release tag.' >&2
+                      exit 1
+                  fi
+                  bun run build:sdk:bundle shared
               env:
-                  VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.0.0' }}
+                  VERSION: v${{ env.SDK_VERSION }}
 
             - name: Upload SDK browser assets
               uses: actions/upload-artifact@v7.0.2
@@ -220,7 +232,13 @@ jobs:
             - name: Build SDK distribution
               if: matrix.python-version == '3.14.6'
               working-directory: sdk/python
-              run: uv build
+              env:
+                  SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK: ${{ env.SDK_VERSION }}
+              run: |
+                  set -euo pipefail
+                  uv build
+                  unzip -p dist/*.whl '*/METADATA' | grep -Fx "Version: $SDK_VERSION"
+                  tar -xOf dist/*.tar.gz "longlink-$SDK_VERSION/PKG-INFO" | grep -Fx "Version: $SDK_VERSION"
 
             - name: Smoke test SDK wheel
               if: matrix.python-version == '3.14.6'
@@ -239,7 +257,7 @@ jobs:
               if: matrix.python-version == '3.14.6'
               run: |
                   set -euo pipefail
-                  export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK=0.0.0
+                  export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK="$SDK_VERSION"
 
                   uv run --locked --project sdk/python longlink init --folder "$RUNNER_TEMP/sample" --ci github
                   mkdir "$RUNNER_TEMP/sample/sdk"
@@ -248,6 +266,16 @@ jobs:
                   uv lock --project "$RUNNER_TEMP/sample"
                   cd "$RUNNER_TEMP/sample"
                   uv run --locked longlink build --tag ci
+
+            - name: Upload tested Python distributions
+              if: matrix.python-version == '3.14.6' && github.ref_type == 'tag'
+              uses: actions/upload-artifact@v7.0.2
+              with:
+                  name: python-sdk
+                  path: |
+                      sdk/python/dist/*.whl
+                      sdk/python/dist/*.tar.gz
+                  if-no-files-found: error
 
     # Build the production image independently so publishing cannot discover Docker-only failures.
     api-image:
@@ -343,10 +371,10 @@ jobs:
             - name: Verify the installable Bun SDK
               working-directory: sdk/bun
               run: |
-                  if [[ "$GITHUB_REF_TYPE" == tag ]]; then
-                      bun pm version "${GITHUB_REF_NAME#v}" --no-git-tag-version
-                  fi
+                  set -euo pipefail
+                  bun pm pkg set version="$SDK_VERSION"
                   bun pm pack --quiet --filename "$RUNNER_TEMP/longlink.tgz"
+                  tar -xOf "$RUNNER_TEMP/longlink.tgz" package/package.json | jq -e --arg version "$SDK_VERSION" '.name == "longlink" and .version == $version'
                   bash scripts/smoke.sh "$RUNNER_TEMP/longlink.tgz"
 
             - name: Upload tested npm package

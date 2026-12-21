@@ -3,12 +3,35 @@ description: Define API routes in a LongLink project.
 updated: '2026-12-21'
 ---
 
-Define routes with [FastAPI](https://fastapi.tiangolo.com/tutorial/) in Python or Elysia in Bun.
+Define routes with Elysia on Bun or [FastAPI](https://fastapi.tiangolo.com/tutorial/) in Python.
 LongLink supplies the current user, database, and storage in the request context.
 
 ## Example
 
 ::::tabs
+
+:::tab{label="Bun"}
+
+Register Elysia plugins in `main.ts`. The `@/` alias points to `src/`.
+
+```typescript
+import { t } from 'elysia';
+import { longlink } from 'longlink';
+import { env } from '@/env';
+import { schema } from '@/models';
+import { projectRoutes } from '@/routes/projects';
+
+await longlink({ env, schema })
+    .use(projectRoutes)
+    .use((app) =>
+        app.get('/api/me', ({ user, status }) => (user ? user.name : status(401, 'Sign in')), {
+            response: { 200: t.String(), 401: t.String() }
+        })
+    )
+    .start();
+```
+
+:::
 
 :::tab{label="Python"}
 
@@ -31,28 +54,6 @@ async def current_user_name(ctx: Context) -> str:
 
 :::
 
-:::tab{label="Bun"}
-
-Register Elysia plugins in `main.ts`. The `@/` alias points to `src/`.
-
-```typescript
-import { t } from 'elysia';
-import { longlink } from 'longlink';
-import { env } from '@/env';
-import { projectRoutes } from '@/routes/projects';
-
-await longlink({ env })
-    .use(projectRoutes)
-    .use((app) =>
-        app.get('/api/me', ({ user, status }) => (user ? user.name : status(401, 'Sign in')), {
-            response: { 200: t.String(), 401: t.String() }
-        })
-    )
-    .start();
-```
-
-:::
-
 ::::
 
 ## Permissions
@@ -61,6 +62,22 @@ LongLink builds a permission catalog from registered routes and stores it in the
 GET, HEAD, and OPTIONS default to the read and write roles. POST, PUT, PATCH, and DELETE default to write.
 
 ::::tabs
+
+:::tab{label="Bun"}
+
+Bun catalogs routes under `/api/` and assigns roles by HTTP method.
+Set `roles` on a route to replace the defaults. An empty list grants no roles.
+In development, select a role from the user menu to test access.
+
+```typescript
+app.post('/api/invoices/:id/approve', ({ params }) => ({ approved: params.id }), {
+    roles: ['admin'],
+    params: t.Object({ id: t.Numeric() }),
+    response: t.Object({ approved: t.Number() })
+});
+```
+
+:::
 
 :::tab{label="Python"}
 
@@ -80,22 +97,6 @@ Import `APIRouter` from `longlink` to use the `roles` keyword on route decorator
 
 :::
 
-:::tab{label="Bun"}
-
-Bun catalogs routes under `/api/` and assigns roles by HTTP method.
-Set `roles` on a route to replace the defaults. An empty list grants no roles.
-In development, select a role from the user menu to test access.
-
-```typescript
-app.post('/api/invoices/:id/approve', ({ params }) => ({ approved: params.id }), {
-    roles: ['admin'],
-    params: t.Object({ id: t.Numeric() }),
-    response: t.Object({ approved: t.Number() })
-});
-```
-
-:::
-
 ::::
 
 Build and deploy the image, then open Permissions in the Solution actions under organization settings. Assign each member one of the SDK-defined roles, or select No access to set their role to null and disable Solution access. Individual endpoint permissions are read-only in the Platform. Unassigned members have no Solution access, and Write includes DELETE. Endpoint permissions are enforced for every deployed Solution.
@@ -110,15 +111,15 @@ Return a status code and a public error message when a project is missing.
 
 :::tabs
 
+```typescript title="Bun"
+return status(404, { detail: 'Project not found' });
+```
+
 ```python title="Python"
 from fastapi import HTTPException
 
 
 raise HTTPException(status_code=404, detail="Project not found")
-```
-
-```typescript title="Bun"
-return status(404, { detail: 'Project not found' });
 ```
 
 :::

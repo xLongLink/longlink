@@ -106,6 +106,8 @@ async def apply_update(session: auth.Session, user: auth.CurrentUser, solution: 
     solution = await solutions.access(session, solution.id, user.id)
     if solution.desired_revision_id != revision.id:
         raise HTTPException(status_code=409, detail="Desired revision changed during inspection. Check again.")
+    if payload.expected_image is not None and payload.expected_image != metadata.image:
+        raise HTTPException(status_code=409, detail="Latest image changed since review. Check again.")
 
     # Apply explicit environment edits while preserving untouched secrets.
     environment = dict(revision.envs)

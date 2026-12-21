@@ -8,7 +8,7 @@ import { HowItWorks } from '@/platform/components/how-it-works';
 import { TechnologySketches } from '@/platform/components/technology-sketches';
 
 const homeDescription =
-    'LongLink is the open-source foundation for building, deploying, and operating dedicated business software in Python.';
+    'Build, deploy, and operate business software with TypeScript on Bun or with Python on the open-source LongLink platform.';
 
 /** Renders the public home page. */
 export default function Home() {
