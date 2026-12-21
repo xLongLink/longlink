@@ -1,23 +1,34 @@
 {
-    "name": "@xlonglink/sdk",
-    "version": "0.0.0",
-    "private": true,
+    "name": "longlink",
+    "version": "0.0.1",
+    "description": "Bun SDK and CLI for building LongLink Solutions.",
+    "license": "UNLICENSED",
+    "bin": {
+        "longlink": "bin/longlink.ts"
+    },
+    "files": [
+        "bin/longlink.ts",
+        "src",
+        "template",
+        "dist/web"
+    ],
     "type": "module",
     "exports": "./src/index.ts",
     "scripts": {
         "check": "bun lint --quiet && bun fmt --check",
         "format": "bun lint --quiet --fix && bun fmt",
         "predev": "test -f dist/web/views/runtime.json || bun run frontend",
-        "dev": "LONGLINK_ENV=development bun --watch template/main.ts",
-        "migrate": "LONGLINK_ENV=development bun template/main.ts migrate",
+        "dev": "bun bin/longlink.ts dev",
+        "migrate": "bun bin/longlink.ts migrate",
         "generate": "drizzle-kit generate --dialect=postgresql --schema='./template/src/models/*.ts' --out=./template/migrations",
         "typecheck": "tsc --noEmit",
         "integration": "bun run frontend && TEST_POSTGRES=1 bun test tests",
         "frontend": "bun scripts/frontend.ts",
-        "build": "bun build template/main.ts --compile --external 'drizzle-orm/pglite*' --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/solution",
+        "build": "bun bin/longlink.ts build",
         "image": "bun scripts/image.ts"
     },
     "dependencies": {
+        "@electric-sql/pglite": "^0.6.3",
         "@sinclair/typebox": "^0.34.52",
         "drizzle-orm": "^0.45.4",
         "elysia": "^1.4.33",
@@ -25,7 +36,6 @@
         "postgres": "^4.3.0"
     },
     "devDependencies": {
-        "@electric-sql/pglite": "^0.6.3",
         "@types/bun": "^1.5.0",
         "drizzle-kit": "^0.31.11",
         "typescript": "^7.1.2"

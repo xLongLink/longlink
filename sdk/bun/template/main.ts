@@ -1,4 +1,4 @@
-import { frontend, longlink, run } from '@xlonglink/sdk';
+import { frontend, longlink, run } from 'longlink';
 import { projectRoutes } from './src/routes/projects';
 
 await run('template/migrations', async (config, database) => {
