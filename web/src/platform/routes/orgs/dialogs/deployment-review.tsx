@@ -207,7 +207,9 @@ function useDeployment({ item, onSaved, onClose }: DeploymentReviewProps) {
         if (!candidate) return;
         const edits = environmentEdits(values.envs);
         if (candidate.metadata.image === candidate.current_image && Object.keys(edits).length === 0) return;
-        await api.post(path, { json: { envs: edits, expected_revision_id: candidate.revision_id } });
+        await api.post(path, {
+            json: { envs: edits, expected_image: candidate.metadata.image, expected_revision_id: candidate.revision_id }
+        });
         await onSaved();
         onClose();
     }

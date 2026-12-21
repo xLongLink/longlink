@@ -1,10 +1,10 @@
 import { drizzle } from 'drizzle-orm/postgres-js';
 import { permissions } from './identity';
 import type { AnyElysia } from 'elysia';
-import { connect, type Database } from './database';
+import { connect, type Database, type Schema } from './database';
 import { settings, type Settings } from './settings';
 
-type CreateApp = (config: Settings, database: Database) => Promise<AnyElysia>;
+type CreateApp<S extends Schema> = (config: Settings, database: Database<S>) => Promise<AnyElysia>;
 
 async function stop(app: AnyElysia) {
     try {
@@ -26,16 +26,20 @@ function listen(app: AnyElysia, config: Settings) {
 }
 
 /** Run the same executable for migration jobs, image inspection and HTTP traffic. */
-export async function run(migrationsFolder: string, createApp: CreateApp) {
+export async function run<S extends Schema = Record<string, never>>(
+    migrationsFolder: string,
+    createApp: CreateApp<S>,
+    schema?: S
+) {
     const config = settings();
     const command = Bun.argv.at(2) ?? '';
     if (command === 'permissions') {
-        const app = await createApp(config, drizzle.mock());
+        const app = await createApp(config, drizzle.mock<S>({ schema }));
         process.stdout.write(`${permissions(app).catalog}\n`);
         return;
     }
     if (command === 'migrate') await migrate(config, migrationsFolder);
-    else if (command === '') await serve(config, migrationsFolder, createApp);
+    else if (command === '') await serve(config, migrationsFolder, { createApp, schema });
     else throw new Error(`Unknown command: ${command}`);
 }
 
@@ -48,8 +52,12 @@ async function migrate(config: Settings, migrationsFolder: string) {
     }
 }
 
-async function serve(config: Settings, migrationsFolder: string, createApp: CreateApp) {
-    const connection = await connect(config);
+async function serve<S extends Schema>(
+    config: Settings,
+    migrationsFolder: string,
+    { createApp, schema }: { createApp: CreateApp<S>; schema?: S }
+) {
+    const connection = await connect(config, schema);
     try {
         if (config.mode !== 'production') await connection.migrate(migrationsFolder);
         const app = await createApp(config, connection.database);

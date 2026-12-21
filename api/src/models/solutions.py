@@ -72,6 +72,7 @@ class SolutionPatch(BaseModel):
     """Preserve omitted values and remove variables explicitly set to null."""
 
     envs: Annotated[dict[str, str | None], AfterValidator(validate_environment_variables)] = Field(default_factory=dict)
+    expected_image: ValidatedImage | None = None
     expected_revision_id: UUID | None = None
 
 

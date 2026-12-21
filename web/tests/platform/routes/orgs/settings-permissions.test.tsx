@@ -55,6 +55,25 @@ function memberActions(output: HTMLElement, email: string) {
     return row.querySelector('button[aria-haspopup="menu"]');
 }
 
+it('reserves organization deletion for owners and asks them to confirm the organization by name', async () => {
+    const admin = renderStatic(settingsFor('admin'), `${path}#general`);
+    expect(admin.textContent).toContain('General');
+    expect(admin.textContent).not.toContain('Delete this organization');
+
+    await withMounted(
+        settingsFor('owner'),
+        async (output) => {
+            const button = [...output.querySelectorAll('button')].find((item) => item.textContent === 'Delete');
+            if (!button) throw new Error('Expected the organization delete button');
+
+            await act(async () => button.click());
+
+            expect(document.querySelector('[role="alertdialog"]')?.textContent).toContain(membership.organization.name);
+        },
+        { path: `${path}#general` }
+    );
+});
+
 it('hides owner actions from admins while keeping actions for nonowners', () => {
     // Arrange
     const reader = {

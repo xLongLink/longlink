@@ -3,17 +3,17 @@ description: Test LongLink projects and their Views.
 updated: '2026-12-21'
 ---
 
-Run tests with [pytest](https://docs.pytest.org/en/stable/) or `bun test`.
+Run tests with `bun test` or [pytest](https://docs.pytest.org/en/stable/).
 Both SDKs support in-memory databases. Bun uses local files for test storage.
 
 :::tabs
 
-```bash title="Python"
-uv run pytest
-```
-
 ```bash title="Bun"
 bun test
+```
+
+```bash title="Python"
+uv run pytest
 ```
 
 :::
@@ -21,6 +21,24 @@ bun test
 ## Example
 
 :::tabs
+
+```typescript title="Bun"
+import { expect, test } from 'bun:test';
+import { connect, frontend, longlink, settings } from 'longlink';
+
+test('health check', async () => {
+    const config = settings({ LONGLINK_ENV: 'testing' });
+    const web = await frontend('src/views', 'node_modules/longlink/dist/web');
+    const connection = await connect(config);
+    try {
+        const app = longlink().create(config, connection.database, web);
+        const response = await app.handle(new Request('http://localhost/health'));
+        expect(response.status).toBe(200);
+    } finally {
+        await connection.close();
+    }
+});
+```
 
 ```python title="Python"
 from main import app
@@ -35,24 +53,6 @@ def test_healthcheck() -> None:
     response = client.get("/health")
 
     assert response.status_code == 200
-```
-
-```typescript title="Bun"
-import { expect, test } from 'bun:test';
-import { connect, frontend, longlink, settings } from 'longlink';
-
-test('health check', async () => {
-    const config = settings({ LONGLINK_ENV: 'testing' });
-    const web = await frontend('src/views', 'node_modules/longlink/dist/web');
-    const connection = await connect(config);
-    try {
-        const app = longlink(config, connection.database, web);
-        const response = await app.handle(new Request('http://localhost/health'));
-        expect(response.status).toBe(200);
-    } finally {
-        await connection.close();
-    }
-});
 ```
 
 :::
