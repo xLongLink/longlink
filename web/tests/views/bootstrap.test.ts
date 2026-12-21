@@ -90,7 +90,8 @@ async function checkInitialized(
 
     // Assert
     expect(importShim).toHaveBeenCalledWith('https://solution.invalid/views/entry.js');
-    expect(initialize).toHaveBeenCalledExactlyOnceWith(data, operationPort);
+    expect(initialize).toHaveBeenCalledExactlyOnceWith(data, operationPort, expect.anything());
+    expect(typeof initialize.mock.calls[0][2]).toBe('function');
     expect(operationPort.postMessage).not.toHaveBeenCalled();
 }
 

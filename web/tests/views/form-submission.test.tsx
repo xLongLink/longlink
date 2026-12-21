@@ -9,7 +9,7 @@ import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/views/capabilities';
 import { withMounted, referencedElement } from '../render';
 
-const AttachmentForm = compileView(`
+const AttachmentForm = await compileView(`
 const schema = z.object({
     title: z.string().trim().min(1, 'Enter a title.'),
     attachment: z.instanceof(File).nullable()
@@ -159,7 +159,7 @@ it('validates a compiled form, retains the file and draft on failure, and closes
     );
 });
 
-const Editor = compileView(`
+const Editor = await compileView(`
         export default function Editor() {
             const form = useForm('/api/orders', {
                 defaultValues: { title: '', point: { x: 0 }, active: false, status: 'draft' },

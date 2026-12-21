@@ -45,14 +45,14 @@ it('ignores a mismatched session and releases an admitted port when its mount is
     };
 
     // Act
-    initialize({ ...proof, session: 'wrong-session' }, observed.port);
-    initialize({ ...proof, session: 'runtime-test-session', params: { id: 42 } }, observed.port);
+    await initialize({ ...proof, session: 'wrong-session' }, observed.port);
+    await initialize({ ...proof, session: 'runtime-test-session', params: { id: 42 } }, observed.port);
 
     // Assert
     expect(observed.close).not.toHaveBeenCalled();
-    initialize({ ...proof, session: 'runtime-test-session' }, observed.port);
+    await initialize({ ...proof, session: 'runtime-test-session' }, observed.port);
     expect(observed.close).toHaveBeenCalledOnce();
-    initialize({ ...proof, session: 'runtime-test-session' }, observed.port);
+    await initialize({ ...proof, session: 'runtime-test-session' }, observed.port);
     expect(observed.close).toHaveBeenCalledOnce();
 }, 30_000);
 

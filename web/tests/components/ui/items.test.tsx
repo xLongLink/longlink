@@ -8,8 +8,8 @@ import { Route, Routes, useParams } from 'react-router';
 import itemsSource from '../../../../sdk/python/longlink/.static/new/src/views/items.jsx?raw';
 import detailSource from '../../../../sdk/python/longlink/.static/new/src/views/items/[id].jsx?raw';
 
-const Items = compileView(itemsSource);
-const Item = compileView(detailSource);
+const Items = await compileView(itemsSource);
+const Item = await compileView(detailSource);
 
 function ItemRoute() {
     const { id } = useParams();
