@@ -18,7 +18,14 @@
     "files": [
         "bin/longlink.ts",
         "src",
-        "template",
+        "template/Dockerfile",
+        "template/*.ts",
+        "template/*.json",
+        "template/src",
+        "template/tests",
+        "template/migrations",
+        "template/.env.example",
+        "template/.dockerignore",
         "dist/web",
         "dist/jsx"
     ],
@@ -29,13 +36,13 @@
         "format": "bun lint --quiet --fix && bun fmt",
         "prepack": "test -s dist/web/views/runtime.json && test -s dist/jsx/frontend.d.ts && test -s dist/jsx/components.json",
         "predev": "test -f dist/web/views/runtime.json || bun run frontend",
-        "dev": "bun bin/longlink.ts dev",
-        "migrate": "bun bin/longlink.ts migrate",
-        "generate": "drizzle-kit generate --dialect=postgresql --schema='./template/src/models/*.ts' --out=./template/migrations",
+        "dev": "cd template && bun ../bin/longlink.ts dev",
+        "migrate": "cd template && bun ../bin/longlink.ts migrate",
+        "generate": "cd template && drizzle-kit generate",
         "typecheck": "tsc --noEmit",
         "integration": "bun run frontend && TEST_POSTGRES=1 bun test tests",
         "frontend": "bun run --cwd ../../web build:sdk:bundle bun",
-        "build": "bun bin/longlink.ts build",
+        "build": "cd template && bun ../bin/longlink.ts build",
         "image": "bun scripts/image.ts"
     },
     "dependencies": {

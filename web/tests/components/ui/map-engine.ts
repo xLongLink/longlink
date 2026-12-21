@@ -97,6 +97,7 @@ export class Engine {
         this.zoom = options.zoom;
     }
     public stop = vi.fn<() => void>();
+    public addControl = vi.fn<() => void>();
     public setProjection = vi.fn<() => void>();
     public setStyle(style: unknown) {
         this.styles.push(style);
