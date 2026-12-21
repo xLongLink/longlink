@@ -104,11 +104,9 @@
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 3 }
     },
-    "src/views/host/use-modal-frame.ts": { "id-length": { "count": 4 }, "max-statements": { "count": 2 } },
     "src/views/lazy.tsx": { "unicorn/custom-error-definition": { "count": 1 } },
     "src/views/media.tsx": { "unicorn/prefer-default-parameters": { "count": 1 } },
     "src/views/navigation.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/views/protocol.ts": { "id-length": { "count": 2 } },
     "src/views/runtime.tsx": {
         "default-case": { "count": 1 },
         "max-lines-per-function": { "count": 1 },
@@ -145,7 +143,6 @@
     "tests/components/navbar.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 4 } },
     "tests/components/profile.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 3 } },
     "tests/components/solution.test.tsx": {
-        "id-length": { "count": 4 },
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 7 },
         "max-statements": { "count": 19 },
@@ -341,7 +338,6 @@
     },
     "tests/views/pending.test.ts": { "max-statements": { "count": 2 } },
     "tests/views/protocol.test.ts": { "max-lines-per-function": { "count": 1 } },
-    "tests/views/runtime.test.tsx": { "id-length": { "count": 4 } },
     "tests/views/transport.test.ts": { "max-lines-per-function": { "count": 2 }, "max-statements": { "count": 3 } },
     "tests/views/url.test.ts": { "no-script-url": { "count": 3 } }
 }

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
+import { pick } from 'es-toolkit/compat';
 import { commandSchema } from '@/views/protocol';
 import { it, expect, vi, beforeAll } from 'vitest';
 import { initializeRuntime } from './runtime-fixture';
@@ -233,7 +234,7 @@ it('ignores malformed runtime messages without consuming a pending request', asy
         [],
         {},
         { type: 'appearance', appearance: null },
-        { type: 'modal-layout', bounds: { x: 0, y: 0, width: -1 } },
+        { type: 'modal-layout', bounds: pick(new DOMRect(0, 0, -1), ['x', 'y', 'width']) },
         { id, ok: 'true', data: { title: 'Invalid reply' } },
         { id, ok: false, error: {} },
         { id, ok: true },
@@ -256,7 +257,10 @@ async function promote(runtime: Runtime) {
 
     // Act
     await act(async () =>
-        runtime.channel.port2.postMessage({ type: 'modal-layout', bounds: { x: 280, y: -160, width: 1040 } })
+        runtime.channel.port2.postMessage({
+            type: 'modal-layout',
+            bounds: pick(new DOMRect(280, -160, 1040), ['x', 'y', 'width'])
+        })
     );
 
     // Assert
