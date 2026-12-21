@@ -21,7 +21,7 @@ async function selectSolution(output: HTMLElement) {
     const organization = output.querySelector('[role="combobox"]');
     if (!organization) throw new Error('Expected organization selection');
     await act(async () => events.click(organization));
-    const option = Array.from(document.querySelectorAll('[role="option"]')).find(
+    const option = [...document.querySelectorAll('[role="option"]')].find(
         (item) => item.textContent === solution.organization_name
     );
     if (!option) throw new Error('Expected the organization option');
@@ -36,7 +36,7 @@ it('withholds approval actions until the server has validated the consent reques
     let resolveConsent: ((response: Response) => void) | undefined;
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
-        const pathname = new URL(request.url).pathname;
+        const { pathname } = new URL(request.url);
 
         if (request.method === 'GET' && pathname === '/api/v1/me') return Response.json(user);
 
@@ -113,7 +113,7 @@ it.each([
 
         const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
             const request = input instanceof Request ? input : new Request(input, options);
-            const pathname = new URL(request.url).pathname;
+            const { pathname } = new URL(request.url);
             requests.push(request);
 
             if (request.method === 'GET' && pathname === '/api/v1/me') return Response.json(user);
@@ -155,7 +155,7 @@ it.each([
                             );
                             await selectSolution(output);
                         }
-                        const button = Array.from(output.querySelectorAll('button')).find(
+                        const button = [...output.querySelectorAll('button')].find(
                             (candidate) => candidate.textContent === label
                         );
 
@@ -205,7 +205,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
     const url = 'https://client.example/callback?error=access_denied';
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
-        const pathname = new URL(request.url).pathname;
+        const { pathname } = new URL(request.url);
 
         if (request.method === 'GET' && pathname === '/api/v1/me') return Response.json(user);
 

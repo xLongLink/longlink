@@ -537,7 +537,7 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
                     await act(async () => {});
                     expect(output.textContent).toContain('1 / 3');
                 });
-                const controls = Array.from(output.querySelectorAll('button'));
+                const controls = [...output.querySelectorAll('button')];
                 const reload = controls.find((button) => button.textContent === 'Refresh');
                 const rename = controls.find((button) => button.textContent === 'Rename');
                 const next = output.querySelector<HTMLButtonElement>('[aria-label="Next page"]');

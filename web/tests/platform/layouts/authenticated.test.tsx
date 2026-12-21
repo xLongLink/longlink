@@ -126,7 +126,7 @@ it.each([401, 503])(
                     } else {
                         expect(localStorage.getItem('longlink:appearance')).toBe(JSON.stringify({ theme: user.theme }));
 
-                        const retry = Array.from(output.querySelectorAll('button')).find(
+                        const retry = [...output.querySelectorAll('button')].find(
                             (button) => button.textContent === 'Retry'
                         );
 

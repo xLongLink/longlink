@@ -50,7 +50,7 @@ it('shows authored hook properties without copying them to an absent companion r
             <p>Hook example</p>
         </ViewLayout>,
         async (output) => {
-            const propertiesTab = Array.from(output.querySelectorAll<HTMLButtonElement>('[role="tab"]')).find(
+            const propertiesTab = [...output.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(
                 (tab) => tab.textContent === 'Properties'
             );
             if (!propertiesTab) throw new Error('Expected properties tab');

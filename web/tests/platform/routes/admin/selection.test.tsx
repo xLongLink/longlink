@@ -10,7 +10,7 @@ import Organizations from '@/platform/routes/admin/organizations';
 import { membership, user, TestAccountProvider } from '../../render';
 import { zSolutionResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 
-const organization = membership.organization;
+const { organization } = membership;
 const solution = zSolutionResponse.parse({
     id: '00000000-0000-4000-8000-000000000003',
     name: 'Orders',

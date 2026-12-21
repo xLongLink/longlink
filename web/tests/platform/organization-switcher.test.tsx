@@ -18,7 +18,7 @@ function Location() {
 
 /** Finds native controls, including the portalled retry action. */
 function button(label: string) {
-    const control = Array.from(document.querySelectorAll('button')).find(
+    const control = [...document.querySelectorAll('button')].find(
         (element) => element.getAttribute('aria-label') === label || element.textContent === label
     );
 
@@ -86,7 +86,7 @@ it('supports keyboard, outside, and touch dismissal and aborts the request when 
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
         if (!(input instanceof Request)) throw new Error('Expected API request');
-        signal = input.signal;
+        ({ signal } = input);
 
         const { promise, reject } = Promise.withResolvers<Response>();
         input.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });

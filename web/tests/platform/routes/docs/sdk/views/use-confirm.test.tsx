@@ -29,7 +29,7 @@ it('runs the documented deletion and replaces the action with a return link afte
             // Act
             await React.act(async () => user.click(trigger));
             const dialog = document.querySelector('[role="alertdialog"]');
-            const confirm = Array.from(dialog?.querySelectorAll('button') ?? []).find(
+            const confirm = [...(dialog?.querySelectorAll('button') ?? [])].find(
                 (button) => button.textContent === 'Delete'
             );
             if (!confirm) throw new Error('Expected the confirmation action');

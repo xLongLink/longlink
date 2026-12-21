@@ -158,7 +158,7 @@ export function initialize(payload: unknown, port: MessagePort): void {
 
         // Chromium cannot upload disk-backed files received from an opaque-origin frame; copy bytes here.
         for (const entry of command.form ?? []) {
-            const value = entry[1];
+            const [, value] = entry;
 
             if (value instanceof Blob) {
                 const bytes = await value.arrayBuffer();

@@ -25,7 +25,7 @@ it.each([
     let submit: ((data: FormData) => Promise<void>) | undefined;
 
     function Example() {
-        submit = useForm('/api/orders', options).submit;
+        ({ submit } = useForm('/api/orders', options));
 
         return null;
     }
@@ -66,7 +66,7 @@ it('keeps a scoped submission guarded until its success callback completes', asy
     let submit: ((data: FormData) => Promise<void>) | undefined;
 
     function Example() {
-        submit = useForm('/api/orders', { onSuccess }).submit;
+        ({ submit } = useForm('/api/orders', { onSuccess }));
         return null;
     }
 
@@ -102,7 +102,7 @@ it('rejects unsupported runtime write methods before reaching scoped transport',
 
     function Example() {
         // @ts-expect-error Authored JavaScript can supply a disallowed method.
-        submit = useForm('/api/orders', { method: 'GET', onError }).submit;
+        ({ submit } = useForm('/api/orders', { method: 'GET', onError }));
         return null;
     }
 
@@ -132,7 +132,7 @@ it('rejects callback endpoints without invoking them or reaching scoped transpor
 
     function Example() {
         // @ts-expect-error Callback submissions are not part of the public Views API.
-        submit = useForm(action, { onError }).submit;
+        ({ submit } = useForm(action, { onError }));
         return null;
     }
 

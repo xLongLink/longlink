@@ -28,7 +28,7 @@ class VisibilityObserver extends IntersectionObserver {
     }
 
     public emit(visible: boolean) {
-        const target = this.target;
+        const { target } = this;
 
         if (!target || this.disconnected) return;
         const bounds = target.getBoundingClientRect();
@@ -78,7 +78,7 @@ it('exposes each row once and lets keyboard users focus the pause region', async
         for (const label of ['Industries', 'Use cases']) {
             const namedLists = output.querySelectorAll(`ul[aria-label="${label}"]`);
             expect(namedLists).toHaveLength(1);
-            const list = namedLists[0];
+            const [list] = namedLists;
 
             if (!list?.parentElement) throw new Error(`Expected ${label} row`);
             const rowLists = [...list.parentElement.querySelectorAll('ul')];
@@ -107,7 +107,7 @@ it('limits motion to visible content, follows reduced-motion changes, and cleans
 
         if (!section) throw new Error('Expected Foundation section');
         vi.spyOn(section, 'getBoundingClientRect').mockImplementation(measure);
-        const observer = intersections[0];
+        const [observer] = intersections;
 
         expect(observer.target).toBe(section);
         expect(section.dataset.paused).toBe('true');
