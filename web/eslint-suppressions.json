@@ -86,30 +86,15 @@
         "max-statements": { "count": 1 }
     },
     "tests/components/breadcrumb/path.test.tsx": { "max-statements": { "count": 1 } },
-    "tests/components/foundation.test.tsx": {
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 3 },
-        "unicorn/prefer-number-coercion": { "count": 2 }
-    },
     "tests/components/layouts/platform.test.tsx": { "max-statements": { "count": 3 } },
     "tests/components/navbar.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 4 } },
     "tests/components/profile.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 3 } },
-    "tests/components/ui/catalog-directory.test.tsx": {
-        "func-names": { "count": 2 },
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 5 }
-    },
     "tests/components/ui/form.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 2 } },
     "tests/components/ui/items.test.tsx": {
         "max-lines-per-function": { "count": 1 },
         "max-statements": { "count": 1 }
     },
     "tests/components/ui/layout.test.tsx": { "max-statements": { "count": 1 } },
-    "tests/components/ui/maps.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 3 },
-        "max-statements": { "count": 2 }
-    },
     "tests/components/ui/menu.test.tsx": { "max-statements": { "count": 1 } },
     "tests/components/view-families.test.tsx": {
         "max-lines-per-function": { "count": 1 },
