@@ -50,11 +50,7 @@ function Home({ href }: { href: string }) {
     const { state, isMobile } = useSidebar();
     return (
         <SidebarMenuButton size="lg" render={<RouterLink to={href} aria-label="LongLink home" />}>
-            {!isMobile && state === 'collapsed' ? (
-                <Logo aria-hidden className="size-8!" />
-            ) : (
-                <Wordmark aria-hidden className="h-auto! w-full!" />
-            )}
+            {!isMobile && state === 'collapsed' ? <Logo aria-hidden /> : <Wordmark aria-hidden width="100%" />}
         </SidebarMenuButton>
     );
 }

@@ -651,7 +651,9 @@ it('bounds request failures and retries the failed query instead of leaving its 
         expect(runtime.mount.querySelector('[role="region"], section')?.getAttribute('aria-label')).toBe(
             'Solution View'
         );
-        expect(runtime.mount.querySelector('[role="status"] p')?.textContent).toBe(failure.slice(0, 1024));
+        expect(runtime.mount.querySelector('[role="status"] [data-slot="empty-description"]')?.textContent).toBe(
+            failure.slice(0, 1024)
+        );
         expect(runtime.mount.querySelector('script')).toBeNull();
         const retry = runtime.mount.querySelector('button');
 
@@ -1453,7 +1455,9 @@ it('keeps evaluation diagnostics bounded and inert in the same Solution View reg
     try {
         await vi.waitFor(() => expect(runtime.mount.querySelector('h2')?.textContent).toBe('View compilation failed'));
         expect(runtime.mount.querySelector('section')?.getAttribute('aria-label')).toBe('Solution View');
-        expect(runtime.mount.querySelector('[role="status"] p')?.textContent).toBe(failure.slice(0, 1024));
+        expect(runtime.mount.querySelector('[role="status"] [data-slot="empty-description"]')?.textContent).toBe(
+            failure.slice(0, 1024)
+        );
         expect(runtime.mount.querySelector('img')).toBeNull();
         expect(runtime.mount.querySelector('button')).toBeNull();
     } finally {
