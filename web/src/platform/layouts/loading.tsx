@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router';
+import { SolutionTiles } from '@/platform/components/solution-tiles';
 import { AppLoading, SidebarIdentityLoading, ViewLoading } from '@/components/layouts/loading';
 import { Stack, Box, Skeleton, SidebarMenuSkeleton, SidebarMenuItem } from '@xlonglink/core/ui';
 
@@ -41,7 +42,7 @@ export function OrganizationLoading({ label = 'Loading organization' }: { label?
 
     return (
         <Stack gap={9} role="status" aria-label={label}>
-            <Box height="2rem" width="10rem">
+            <Box height={landing ? '2.25rem' : '2rem'} width="10rem">
                 <Skeleton shape="block" />
             </Box>
             {settings ? (
@@ -60,18 +61,7 @@ export function OrganizationLoading({ label = 'Loading organization' }: { label?
                     </Stack>
                 </Box>
             ) : (
-                <div aria-hidden="true" className="flex flex-wrap gap-x-10.5 gap-y-7">
-                    {['first', 'second', 'third', 'fourth'].map((item) => (
-                        <Stack key={item} align="center" gap={2}>
-                            <Box width="6rem" height="6rem">
-                                <Skeleton shape="block" />
-                            </Box>
-                            <Box height="1.5rem" width="5rem">
-                                <Skeleton shape="block" />
-                            </Box>
-                        </Stack>
-                    ))}
-                </div>
+                <SolutionTiles loading />
             )}
         </Stack>
     );

@@ -1,11 +1,12 @@
-import { Boxes, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
+import { useOutletContext } from 'react-router';
 import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { Link as RouterLink, useOutletContext } from 'react-router';
+import { SolutionTiles } from '@/platform/components/solution-tiles';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
-import { Box, Link, Stack, Badge, Empty, Button, Heading } from '@xlonglink/core/ui';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
+import { Box, Link, Tile, Stack, Badge, Empty, Button, Heading } from '@xlonglink/core/ui';
 
 function useSolutionList() {
     const membership = useOutletContext<OrganizationContext>();
@@ -41,39 +42,29 @@ function SolutionList({ state, tag }: { state: List; tag: NonNullable<List['acti
         tag.kind === 'all' ? solutions : solutions.filter((solution) => solution.tag_ids?.includes(tag.id) === true);
 
     return (
-        <ul aria-label="Solutions" className="flex flex-wrap items-start gap-x-10.5 gap-y-7">
+        <SolutionTiles>
             {visibleSolutions.map((solution) => (
-                <li key={solution.id} className="w-24">
-                    <RouterLink
-                        to={`/orgs/${organization.id}/solutions/${solution.id}`}
-                        className="group flex flex-col items-center gap-2 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-card"
+                <li key={solution.id}>
+                    <Tile
+                        href={`/orgs/${organization.id}/solutions/${solution.id}`}
+                        icon="boxes"
+                        label={solution.name}
                         title={(solution.description ?? '') || undefined}
                     >
-                        <span className="flex size-24 items-center justify-center rounded-xl border border-border bg-muted text-foreground transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
-                            <Boxes size="2.5rem" strokeWidth={1.5} aria-hidden="true" />
-                        </span>
-                        <span className="w-full text-center text-lg leading-6 wrap-break-word">{solution.name}</span>
                         {solution.status !== 'running' && (
                             <Badge variant={solution.status === 'creating' ? 'secondary' : 'destructive'}>
                                 {solution.status === 'creating' ? 'Creating' : 'Failed'}
                             </Badge>
                         )}
-                    </RouterLink>
+                    </Tile>
                 </li>
             ))}
             {canMaintain && (
                 <li>
-                    <button
-                        type="button"
-                        onClick={openCreate}
-                        aria-label="New Solution"
-                        className="flex size-24 cursor-pointer items-center justify-center rounded-xl border border-dashed border-border text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-card"
-                    >
-                        <Plus size="1.75rem" aria-hidden="true" />
-                    </button>
+                    <Tile icon="plus" aria-label="New Solution" variant="outline" onClick={openCreate} />
                 </li>
             )}
-        </ul>
+        </SolutionTiles>
     );
 }
 

@@ -38,21 +38,24 @@ function loadingRequests() {
 
 type Requests = ReturnType<typeof loadingRequests>;
 
-function tileShape(output: HTMLElement) {
+function expectLoadingTiles(output: HTMLElement) {
     // Assert
-    const tiles = [...output.querySelectorAll<HTMLElement>('main [role="status"] [data-slot="box"]')];
-    expect(tiles.some(({ style }) => style.width === '6rem' && style.height === '6rem')).toBe(true);
-    const shape = output.querySelector('main div[role="status"]')?.innerHTML;
+    const tiles = output.querySelector('main [role="status"] ul[aria-label="Solutions"]');
+    expect(tiles?.querySelector('[data-slot="skeleton"]')).toBeTruthy();
+    expect(tiles?.querySelector('a, button')).toBeNull();
+}
+
+function expectInitialLoading(output: HTMLElement) {
+    expectLoadingTiles(output);
     expect(output.querySelectorAll('main')).toHaveLength(1);
     expect(output.querySelector('[data-slot="avatar"]')).toBeNull();
     expect(output.textContent).not.toContain(user.name);
     expect(output.querySelector('[data-sidebar="header"] [aria-label="Loading organization"]')).not.toBeNull();
     expect(output.querySelector('[aria-label="LongLink home"]')).toBeNull();
-    return shape;
 }
 
 async function loadAccount(output: HTMLElement, { respond }: Requests) {
-    const shape = tileShape(output);
+    expectInitialLoading(output);
     for (const [path, data] of [
         ['/api/v1/me', user],
         [base, membership],
@@ -65,9 +68,7 @@ async function loadAccount(output: HTMLElement, { respond }: Requests) {
         await respond(path, data);
 
         // Assert
-        await act(async () => {
-            await vi.waitFor(() => expect(output.querySelector('main div[role="status"]')?.innerHTML).toBe(shape));
-        });
+        expectLoadingTiles(output);
         expect(output.querySelectorAll('main')).toHaveLength(1);
         await act(async () => {
             await vi.waitFor(() => {
@@ -97,9 +98,12 @@ async function loadApps(output: HTMLElement, { respond }: Requests) {
     // Assert
     await act(async () => {
         await vi.waitFor(() =>
-            expect(output.querySelector('ul[aria-label="Solutions"]')?.textContent).toContain('Orders')
+            expect(output.querySelector('ul[aria-label="Solutions"] a')?.textContent).toContain('Orders')
         );
     });
+    expect(output.querySelector('ul[aria-label="Solutions"] a')?.getAttribute('href')).toBe(
+        `/orgs/${membership.organization.id}/solutions/00000000-0000-4000-8000-000000000004`
+    );
     expect(output.querySelector('main div[role="status"]')).toBeNull();
     expect(output.querySelectorAll('main')).toHaveLength(1);
     expect(output.querySelector('[data-slot="avatar"]')).not.toBeNull();
