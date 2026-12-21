@@ -24,32 +24,13 @@ function isIconName(name: string): name is IconName {
 /** Formats a View filename, including dynamic parameter files, as its display title. */
 function viewLabel(path: string): string {
     // SDK paths omit the extension; custom manifests may retain it.
-    const filename = path.substring(path.lastIndexOf('/') + 1).replace(/\.jsx$/u, '');
+    const filename = path.slice(path.lastIndexOf('/') + 1).replace(/\.jsx$/u, '');
 
     return startCase(filename.replace(/^\[(?<name>.*)\]$/u, '$<name>'));
 }
 
-/** Resolves the current manifest-defined View and renders its page frame. */
-export function SolutionPage({
-    action,
-    breadcrumb,
-    developmentAction,
-    fallbackTitle,
-    navigationBaseUrl = '/',
-    sidebarHeader,
-    viewsUrl = '/views.json'
-}: {
-    action: ReactNode;
-    breadcrumb: ReactNode;
-    developmentAction?: (users: readonly DevelopmentUser[]) => ReactNode;
-    fallbackTitle?: string;
-    navigationBaseUrl?: string;
-    sidebarHeader?: ReactNode;
-    viewsUrl?: string;
-}) {
+function useSolutionRoute(viewsUrl: string, navigationBaseUrl: string) {
     const { '*': routePath = '' } = useParams();
-    const client = useQueryClient();
-
     const {
         data: manifest,
         error: viewsError,
@@ -70,12 +51,30 @@ export function SolutionPage({
         views.map((view) => ({ path: view.route, view })),
         `/${routePath}`
     )?.[0];
+    const isNotFound = manifest !== undefined && routePath.length > 0 && match === undefined;
+    return {
+        manifest,
+        match,
+        isNotFound,
+        viewsError,
+        refetchManifest,
+        viewsUrl,
+        navigationBaseUrl,
+        routePath,
+        requestBaseUrl: assetBase(viewsUrl)
+    };
+}
 
+type SolutionRoute = ReturnType<typeof useSolutionRoute>;
+
+function assetBase(viewsUrl: string) {
     const viewsLocation = new URL(viewsUrl, 'https://solution.invalid');
     const requestBaseLocation = new URL('.', viewsLocation);
-    const requestBaseUrl = viewsUrl.startsWith('/') ? requestBaseLocation.pathname : requestBaseLocation.toString();
+    return viewsUrl.startsWith('/') ? requestBaseLocation.pathname : requestBaseLocation.toString();
+}
 
-    // Build one static navigation target per solution tab.
+function useSolutionTabs({ manifest, viewsUrl, requestBaseUrl, navigationBaseUrl }: SolutionRoute) {
+    const client = useQueryClient();
     async function prefetchView(path: string) {
         try {
             await client.query(viewSourceOptions(viewsUrl, requestBaseUrl, path));
@@ -84,51 +83,52 @@ export function SolutionPage({
         }
     }
 
-    const tabs =
-        manifest?.tabs.map((tab) => ({
-            route: tab.route,
-            href: resolveNavigationUrl(navigationBaseUrl, tab.route),
-            label: tab.label ?? viewLabel(views.find((view) => view.route === tab.route)?.path ?? tab.route),
-            // SAFETY: The icon loader checks manifest names against Lucide's catalog and falls back for unknown names.
-            icon:
-                tab.icon !== undefined && isIconName(tab.icon) ? (
-                    <Icon icon={tab.icon} size="sm" />
-                ) : (
-                    <FileText aria-hidden="true" size={16} />
-                ),
-            prefetch: () => {
-                const view = views.find((candidate) => candidate.route === tab.route);
-                if (!view) return;
-                void prefetchView(view.path);
-            }
-        })) ?? [];
+    // Build one static navigation target per solution tab.
+    return (
+        manifest?.tabs.map((tab) => {
+            const view = manifest.views.find((candidate) => candidate.route === tab.route);
+            return {
+                route: tab.route,
+                href: resolveNavigationUrl(navigationBaseUrl, tab.route),
+                label: tab.label ?? viewLabel(view?.path ?? tab.route),
+                // SAFETY: The icon loader checks manifest names against Lucide's catalog and falls back for unknown names.
+                icon:
+                    tab.icon !== undefined && isIconName(tab.icon) ? (
+                        <Icon icon={tab.icon} size="sm" />
+                    ) : (
+                        <FileText aria-hidden="true" size={16} />
+                    ),
+                prefetch: () => {
+                    if (!view) return;
+                    void prefetchView(view.path);
+                }
+            };
+        }) ?? []
+    );
+}
+
+function pageTitle(
+    { match, isNotFound }: SolutionRoute,
+    tabs: ReturnType<typeof useSolutionTabs>,
+    fallbackTitle?: string
+) {
     const activeView = match?.route.view;
 
     const activeViewTitle = activeView
         ? (tabs.find((tab) => tab.route === activeView.route)?.label ?? viewLabel(activeView.path))
         : undefined;
-
-    const isNotFound = manifest !== undefined && routePath.length > 0 && match === undefined;
     const title = isNotFound ? 'Page Not Found' : (activeViewTitle ?? fallbackTitle);
-    const brandedTitle = title === undefined || title === '' ? 'LongLink' : `${title} | LongLink`;
-    const developmentUsers = manifest?.development_users ?? [];
+    return title === undefined || title === '' ? 'LongLink' : `${title} | LongLink`;
+}
 
-    // Keep wordmark navigation on the solution's first page.
-    const homeHref = tabs[0]?.href ?? navigationBaseUrl;
-
-    // The browser never requests the solution server root, so mirror its redirect client-side.
-    if (!routePath && tabs.length > 0) {
-        return <Navigate replace to={tabs[0].href} />;
-    }
-
-    // The solution base redirects above; render errors and views below.
-    let content: ReactNode = <PageLoading />;
+function ViewContent({ route }: { route: SolutionRoute }) {
+    const { match, manifest, isNotFound, viewsError, refetchManifest, viewsUrl, navigationBaseUrl, requestBaseUrl } =
+        route;
     if (isNotFound) {
-        content = (
-            <PageError description="This page doesn't exist or isn't available." title="We can't find that page" />
-        );
-    } else if (viewsError) {
-        content = (
+        return <PageError description="This page doesn't exist or isn't available." title="We can't find that page" />;
+    }
+    if (viewsError) {
+        return (
             <PageError description="The solution definition could not be loaded." title="Unable to load this solution">
                 <Button
                     type="button"
@@ -141,8 +141,9 @@ export function SolutionPage({
                 </Button>
             </PageError>
         );
-    } else if (match && manifest) {
-        content = (
+    }
+    if (match && manifest) {
+        return (
             <SolutionView
                 path={match.route.view.path}
                 viewsUrl={viewsUrl}
@@ -154,13 +155,47 @@ export function SolutionPage({
                 requestBaseUrl={requestBaseUrl}
             />
         );
-    } else if (manifest && !activeView) {
-        content = (
+    }
+    if (manifest) {
+        return (
             <PageError
                 description="The solution did not expose any views to render."
                 title="Unexpected solution response"
             />
         );
+    }
+    return <PageLoading />;
+}
+
+/** Resolves the current manifest-defined View and renders its page frame. */
+export function SolutionPage({
+    action,
+    breadcrumb,
+    developmentAction,
+    fallbackTitle,
+    navigationBaseUrl = '/',
+    sidebarHeader,
+    viewsUrl = '/views.json'
+}: {
+    action: ReactNode;
+    breadcrumb: ReactNode;
+    developmentAction?: (users: readonly DevelopmentUser[]) => ReactNode;
+    fallbackTitle?: string;
+    navigationBaseUrl?: string;
+    sidebarHeader?: ReactNode;
+    viewsUrl?: string;
+}) {
+    const route = useSolutionRoute(viewsUrl, navigationBaseUrl);
+    const tabs = useSolutionTabs(route);
+    const { manifest, routePath, match } = route;
+    const developmentUsers = manifest?.development_users ?? [];
+
+    // Keep wordmark navigation on the solution's first page.
+    const homeHref = tabs[0]?.href ?? navigationBaseUrl;
+
+    // The browser never requests the solution server root, so mirror its redirect client-side.
+    if (!routePath && tabs.length > 0) {
+        return <Navigate replace to={tabs[0].href} />;
     }
 
     return (
@@ -171,9 +206,9 @@ export function SolutionPage({
             sidebarHeader={sidebarHeader}
             tabs={tabs}
         >
-            <title>{brandedTitle}</title>
-            <PageContainer fill wide={activeView?.width === 'wide'}>
-                {content}
+            <title>{pageTitle(route, tabs, fallbackTitle)}</title>
+            <PageContainer fill wide={match?.route.view.width === 'wide'}>
+                <ViewContent route={route} />
             </PageContainer>
         </Platform>
     );
