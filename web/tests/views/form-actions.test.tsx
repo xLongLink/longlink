@@ -125,16 +125,14 @@ it('keeps the admitted form input through error handling, then submits current d
 
             // Act
             const first = form.submit({ title: 'First' });
-            const duplicate = form.submit({ title: 'Duplicate' });
+            expect(form.submit({ title: 'Duplicate' })).toBe(first);
             await started;
-            const duringHandling = form.submit({ title: 'Still duplicate' });
+            expect(form.submit({ title: 'Still duplicate' })).toBe(first);
             finishHandling();
             await first;
             await form.submit();
 
             // Assert
-            expect(duplicate).toBe(first);
-            expect(duringHandling).toBe(first);
             expect(request.mock.calls).toEqual([
                 ['/api/tasks', { method: 'POST', form: [['title', 'First']] }],
                 ['/api/tasks', { method: 'POST', form: [['title', 'Draft']] }]

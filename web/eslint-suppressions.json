@@ -186,16 +186,6 @@
         "max-statements": { "count": 4 }
     },
     "tests/publish.test.ts": { "max-statements": { "count": 1 } },
-    "tests/views/card.test.tsx": { "max-statements": { "count": 2 } },
-    "tests/views/filters.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 2 } },
-    "tests/views/form-actions.test.tsx": { "max-statements": { "count": 1 } },
-    "tests/views/form-submission.test.tsx": {
-        "id-length": { "count": 1 },
-        "max-lines-per-function": { "count": 3 },
-        "max-statements": { "count": 3 }
-    },
-    "tests/views/form.test.tsx": { "max-statements": { "count": 2 } },
-    "tests/views/link.test.tsx": { "max-lines": { "count": 1 }, "max-statements": { "count": 7 } },
-    "tests/views/pending.test.ts": { "max-statements": { "count": 2 } },
-    "tests/views/protocol.test.ts": { "max-lines-per-function": { "count": 1 } }
+    "tests/views/filters.test.tsx": { "max-statements": { "count": 1 } },
+    "tests/views/form-submission.test.tsx": { "max-statements": { "count": 2 } }
 }

@@ -9,17 +9,22 @@ import { RequestContext } from '@/views/capabilities';
 
 const orderSchema = z.object({ tag: z.array(z.string()), decision: z.string(), attachment: z.instanceof(File) });
 
+function invoice() {
+    const file = new File(['invoice'], 'invoice.pdf', { type: 'application/pdf' });
+    const data = new FormData();
+    data.append('tag', 'red');
+    data.append('tag', 'blue');
+    data.append('tag', 'green');
+    data.append('decision', 'save');
+    data.append('attachment', file);
+    return { file, data };
+}
+
 it.each([{ method: 'POST' }, { method: 'PUT', schema: orderSchema }] as const)(
     'submits $method through the scoped bridge without flattening multipart entries',
     async (options) => {
         // Arrange
-        const file = new File(['invoice'], 'invoice.pdf', { type: 'application/pdf' });
-        const data = new FormData();
-        data.append('tag', 'red');
-        data.append('tag', 'blue');
-        data.append('tag', 'green');
-        data.append('decision', 'save');
-        data.append('attachment', file);
+        const { file, data } = invoice();
         const request = vi.fn().mockResolvedValue(null);
         let submit: ((data: FormData) => Promise<void>) | null = null;
 
@@ -89,9 +94,9 @@ it('keeps a scoped submission guarded until its success callback completes', asy
             complete();
             await submission;
             await submit(new FormData());
-            expect(request).toHaveBeenCalledTimes(2);
         }
     );
+    expect(request).toHaveBeenCalledTimes(2);
 });
 
 it('rejects unsupported runtime write methods before reaching scoped transport', async () => {
