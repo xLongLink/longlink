@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
+import Cookies from 'js-cookie';
 import { noop } from 'es-toolkit';
 import { pick } from 'es-toolkit/compat';
 import { createHash } from 'node:crypto';
@@ -176,7 +177,7 @@ describe('SolutionPage', () => {
                 expect(output.querySelector('[aria-label="Reviewer"]') !== null).toBe(users === 'available');
                 expect(document.cookie.includes(developmentCookie)).toBe(users === 'available');
             } finally {
-                document.cookie = `${developmentCookie}=; Path=/; Max-Age=0`;
+                Cookies.remove(developmentCookie);
             }
         }
     );
