@@ -165,11 +165,6 @@
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 2 }
     },
-    "tests/platform/routes/orgs/solution-permissions.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 6 },
-        "max-statements": { "count": 9 }
-    },
     "tests/platform/routes/orgs/solution-settings.test.tsx": {
         "max-lines": { "count": 1 },
         "max-lines-per-function": { "count": 6 },
