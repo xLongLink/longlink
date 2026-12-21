@@ -5,8 +5,18 @@
         "strict": true,
         "noEmit": true,
         "skipLibCheck": true,
+        "allowJs": true,
+        "checkJs": false,
+        "jsx": "react",
         "types": ["bun"],
         "paths": { "@/*": ["./src/*"] }
     },
-    "include": ["main.ts", "drizzle.config.ts", "src/**/*.ts", "tests/**/*.ts"]
+    "include": [
+        "main.ts",
+        "drizzle.config.ts",
+        "src/**/*.ts",
+        "src/views/**/*.jsx",
+        "tests/**/*.ts",
+        "node_modules/longlink/dist/jsx/frontend.d.ts"
+    ]
 }
