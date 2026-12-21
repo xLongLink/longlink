@@ -2,7 +2,7 @@
 import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { $ } from 'bun';
-import { dependencies, version } from '../package.json' with { type: 'json' };
+import { dependencies, devDependencies, scripts, version } from '../package.json' with { type: 'json' };
 
 const [command, directory, ...extra] = Bun.argv.slice(2);
 const root = path.resolve(import.meta.dir, '..');
@@ -18,9 +18,16 @@ if (extra.length > 0 || (directory !== undefined && command !== 'init')) {
     if (entries.length > 0) throw new Error('Choose an empty directory');
     const project = {
         private: true,
+        version: '0.1.0',
         type: 'module',
-        scripts: { dev: 'longlink dev', migrate: 'longlink migrate', build: 'longlink build' },
-        dependencies: { longlink: version, elysia: dependencies.elysia, 'drizzle-orm': dependencies['drizzle-orm'] }
+        scripts: {
+            dev: 'longlink dev',
+            generate: scripts.generate,
+            migrate: 'longlink migrate',
+            build: 'longlink build'
+        },
+        dependencies: { longlink: version, elysia: dependencies.elysia, 'drizzle-orm': dependencies['drizzle-orm'] },
+        devDependencies: { 'drizzle-kit': devDependencies['drizzle-kit'] }
     };
     await cp(path.join(root, 'template'), path.join(target, 'template'), {
         recursive: true,
