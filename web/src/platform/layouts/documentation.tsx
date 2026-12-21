@@ -2,8 +2,8 @@ import { Reader } from './reader';
 import { Page } from '@/components/ui/page';
 import { guides } from '@/lib/documentation';
 import type { ComponentPropsWithoutRef } from 'react';
-import { CodeBlock, DocsTable } from '@xlonglink/core/docs';
 import { Link, Outlet, useLocation, Navigate } from 'react-router';
+import { CodeBlock, DocsTable, DocsTabs } from '@xlonglink/core/docs';
 import {
     documentationPages,
     documentationNavigation,
@@ -42,7 +42,7 @@ function DocsLink({ href, children, ...props }: ComponentPropsWithoutRef<'a'>) {
     );
 }
 
-const elements = { a: DocsLink, pre: CodeBlock, table: DocsTable };
+const elements = { a: DocsLink, pre: CodeBlock, table: DocsTable, DocsTabs };
 
 export default function DocumentationLayout() {
     const { pathname, hash, search } = useLocation();

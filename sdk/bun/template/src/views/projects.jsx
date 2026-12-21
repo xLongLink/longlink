@@ -70,7 +70,7 @@ export default function Projects() {
                     {
                         key: 'id',
                         label: 'Actions',
-                        render: (_, project) => <Actions project={project} onEdit={() => setEditing(project)} />
+                        render: (_id, project) => <Actions project={project} onEdit={() => setEditing(project)} />
                     }
                 ]}
             />

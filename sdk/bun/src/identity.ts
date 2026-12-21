@@ -45,11 +45,11 @@ export function developmentIdentity(value: unknown) {
         try {
             selected = JSON.parse(value);
         } catch {
-            return undefined;
+            return null;
         }
     }
-    if (!Value.Check(selection, selected)) return undefined;
-    return developmentUsers.find(({ user }) => user.id === selected.user.id);
+    if (!Value.Check(selection, selected)) return null;
+    return developmentUsers.find(({ user }) => user.id === selected.user.id) ?? null;
 }
 
 const claims = t.Union([
@@ -73,27 +73,27 @@ export function permissions(app: AnyElysia) {
         });
     const key = (endpoint: (typeof endpoints)[number]) => `${endpoint.method} ${endpoint.path}`;
     endpoints.sort((left, right) => {
-        const a = key(left);
-        const b = key(right);
-        if (a === b) return 0;
-        return a < b ? -1 : 1;
+        const leftKey = key(left);
+        const rightKey = key(right);
+        if (leftKey === rightKey) return 0;
+        return leftKey < rightKey ? -1 : 1;
     });
     if (
-        new Set(endpoints.map(key)).size !== endpoints.length ||
+        new Set(endpoints.map((endpoint) => key(endpoint))).size !== endpoints.length ||
         endpoints.length > 512 ||
         endpoints.some(({ path }) => path.length > 512)
     ) {
         throw new Error('Invalid endpoint catalog');
     }
     const catalog = JSON.stringify({ endpoints });
-    if (Buffer.byteLength(catalog) > 262144) throw new Error('Endpoint catalog too large');
+    if (Buffer.byteLength(catalog) > 262_144) throw new Error('Endpoint catalog too large');
     const digest = new Bun.CryptoHasher('sha256').update(catalog).digest('hex');
     return { catalog, digest, endpoints };
 }
 
 /** Build the catalog on first use, after the Solution registers its routes. */
 export function createAccessCheck(app: AnyElysia) {
-    let catalog: ReturnType<typeof permissions> | undefined;
+    let catalog: ReturnType<typeof permissions> | null = null;
     return (grants: typeof access.static, method: string, route: string) => {
         catalog ??= permissions(app);
         if (grants.catalog !== catalog.digest) return false;
