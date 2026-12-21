@@ -1,14 +1,26 @@
+import { modalAxes } from '@/views/protocol';
 import { useScrollLock } from '@base-ui/utils/useScrollLock';
 import { useLayoutEffect, useRef, type RefObject } from 'react';
 
 function disableBackground(element: HTMLElement) {
-    const siblings = new Map<HTMLElement, boolean>();
     const overscroll = new Map<HTMLElement, string>();
 
     for (const root of [document.documentElement, document.body]) {
         overscroll.set(root, root.style.overscrollBehaviorY);
         root.style.overscrollBehaviorY = 'none';
     }
+    const siblings = disableSiblings(element);
+
+    return () => {
+        for (const [sibling, inert] of siblings) sibling.inert = inert;
+        for (const [root, value] of overscroll) {
+            if (root.style.overscrollBehaviorY === 'none') root.style.overscrollBehaviorY = value;
+        }
+    };
+}
+
+function disableSiblings(element: HTMLElement) {
+    const siblings = new Map<HTMLElement, boolean>();
 
     // Keep the frame accessible while disabling host controls at every ancestor level.
     let ancestor = element;
@@ -21,12 +33,29 @@ function disableBackground(element: HTMLElement) {
         }
         ancestor = ancestor.parentElement;
     }
+    return siblings;
+}
+
+function promote(element: HTMLIFrameElement, container: HTMLElement, port: MessagePort | null) {
+    const updateLayout = () => {
+        const rect = container.getBoundingClientRect();
+        port?.postMessage({
+            type: 'modal-layout',
+            bounds: { [modalAxes.horizontal]: rect.x, [modalAxes.vertical]: rect.y, width: rect.width }
+        });
+    };
+
+    updateLayout();
+    window.addEventListener('resize', updateLayout);
+    element.showPopover();
+    const restoreBackground = disableBackground(element);
 
     return () => {
-        for (const [sibling, inert] of siblings) sibling.inert = inert;
-        for (const [root, value] of overscroll) {
-            if (root.style.overscrollBehaviorY === 'none') root.style.overscrollBehaviorY = value;
-        }
+        window.removeEventListener('resize', updateLayout);
+        port?.postMessage({ type: 'modal-layout', bounds: null });
+        if (element.matches(':popover-open')) element.hidePopover();
+
+        restoreBackground();
     };
 }
 
@@ -44,24 +73,7 @@ export function useModalFrame(modalOpen: boolean, viewPort: RefObject<MessagePor
         if (!modalOpen || !element) return;
         const container = element.parentElement;
         if (!container) return;
-
-        const updateLayout = () => {
-            const { x, y, width } = container.getBoundingClientRect();
-            port?.postMessage({ type: 'modal-layout', bounds: { x, y, width } });
-        };
-
-        updateLayout();
-        window.addEventListener('resize', updateLayout);
-        element.showPopover();
-        const restoreBackground = disableBackground(element);
-
-        return () => {
-            window.removeEventListener('resize', updateLayout);
-            port?.postMessage({ type: 'modal-layout', bounds: null });
-            if (element.matches(':popover-open')) element.hidePopover();
-
-            restoreBackground();
-        };
+        return promote(element, container, port);
     }, [modalOpen, viewPort]);
 
     return frame;
