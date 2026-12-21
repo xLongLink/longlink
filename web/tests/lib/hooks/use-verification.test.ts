@@ -8,10 +8,7 @@ import { MemoryRouter, useNavigate } from 'react-router';
 import { act, createElement, StrictMode, useLayoutEffect } from 'react';
 import { useVerification, type VerificationRequest } from '@/lib/hooks/use-verification';
 
-it('ignores late successes and failures from canceled verification attempts', async () => {
-    // Arrange
-    const originalUrl = window.location.href;
-    const originalState: unknown = window.history.state;
+function verificationAttempts() {
     const attempts: {
         request: VerificationRequest;
         resolve: (value: string) => void;
@@ -56,7 +53,50 @@ it('ignores late successes and failures from canceled verification attempts', as
             )
         );
     }
+    return { attempts, Probe };
+}
 
+type Attempts = ReturnType<typeof verificationAttempts>['attempts'];
+
+async function replaceProof(output: HTMLElement, attempts: Attempts) {
+    // Assert
+    expect(attempts[0]?.request.signal.aborted).toBe(true);
+    expect(output.querySelector('output')?.textContent).toBe('Pending');
+
+    await act(async () => output.querySelectorAll('button')[0]?.click());
+    expect(attempts[1]?.request.signal.aborted).toBe(true);
+    expect(output.querySelector('output')?.textContent).toBe('Pending');
+
+    await act(async () => output.querySelectorAll('button')[1]?.click());
+    expect(attempts[2]?.request.signal.aborted).toBe(true);
+    expect(attempts[3]?.request.token).toBe('replacement');
+    expect(output.querySelector('output')?.textContent).toBe('Pending');
+}
+
+async function settleCanceled(output: HTMLElement, attempts: Attempts) {
+    sessionStorage.setItem('verification.token', 'next-proof');
+    await act(async () => attempts[0]?.resolve('stale'));
+    expect(output.querySelector('output')?.textContent).toBe('verified');
+    expect(output.textContent).not.toContain('Failure');
+    expect(sessionStorage.getItem('verification.token')).toBe('next-proof');
+}
+
+async function settleRetries(output: HTMLElement, attempts: Attempts) {
+    await act(async () => attempts[1]?.reject(new Error('Canceled exchange failed')));
+    expect(output.querySelector('output')?.textContent).toBe('verified');
+    expect(output.textContent).not.toContain('Failure');
+
+    await act(async () => attempts[2]?.resolve('stale retry'));
+    expect(output.querySelector('output')?.textContent).toBe('verified');
+    expect(output.textContent).not.toContain('Failure');
+    expect(sessionStorage.getItem('verification.token')).toBe('next-proof');
+}
+
+it('ignores late successes and failures from canceled verification attempts', async () => {
+    // Arrange
+    const originalUrl = window.location.href;
+    const originalState: unknown = window.history.state;
+    const { attempts, Probe } = verificationAttempts();
     sessionStorage.setItem('verification.token', 'proof');
     await withMounted(createElement('section'), async (output) => {
         const container = output.querySelector('section');
@@ -64,42 +104,7 @@ it('ignores late successes and failures from canceled verification attempts', as
         const root = createRoot(container);
 
         try {
-            const probe = createElement(ErrorBoundary, { fallback: 'Failure' }, createElement(Probe));
-            const router = createElement(MemoryRouter, null, probe);
-            await act(async () => root.render(createElement(StrictMode, null, router)));
-
-            // Assert
-            expect(attempts[0]?.request.signal.aborted).toBe(true);
-            expect(output.querySelector('output')?.textContent).toBe('Pending');
-
-            await act(async () => output.querySelectorAll('button')[0]?.click());
-            expect(attempts[1]?.request.signal.aborted).toBe(true);
-            expect(output.querySelector('output')?.textContent).toBe('Pending');
-
-            await act(async () => output.querySelectorAll('button')[1]?.click());
-            expect(attempts[2]?.request.signal.aborted).toBe(true);
-            expect(attempts[3]?.request.token).toBe('replacement');
-            expect(output.querySelector('output')?.textContent).toBe('Pending');
-
-            sessionStorage.setItem('verification.token', 'replacement');
-            await act(async () => attempts[3]?.resolve('verified'));
-            expect(output.querySelector('output')?.textContent).toBe('verified');
-            expect(sessionStorage.getItem('verification.token')).toBeNull();
-
-            sessionStorage.setItem('verification.token', 'next-proof');
-            await act(async () => attempts[0]?.resolve('stale'));
-            expect(output.querySelector('output')?.textContent).toBe('verified');
-            expect(output.textContent).not.toContain('Failure');
-            expect(sessionStorage.getItem('verification.token')).toBe('next-proof');
-
-            await act(async () => attempts[1]?.reject(new Error('Canceled exchange failed')));
-            expect(output.querySelector('output')?.textContent).toBe('verified');
-            expect(output.textContent).not.toContain('Failure');
-
-            await act(async () => attempts[2]?.resolve('stale retry'));
-            expect(output.querySelector('output')?.textContent).toBe('verified');
-            expect(output.textContent).not.toContain('Failure');
-            expect(sessionStorage.getItem('verification.token')).toBe('next-proof');
+            await verifyReplacement(root, output, { Probe, attempts });
         } finally {
             await act(async () => root.unmount());
             sessionStorage.removeItem('verification.token');
@@ -107,6 +112,23 @@ it('ignores late successes and failures from canceled verification attempts', as
         }
     });
 });
+
+async function verifyReplacement(
+    root: ReturnType<typeof createRoot>,
+    output: HTMLElement,
+    { Probe, attempts }: ReturnType<typeof verificationAttempts>
+) {
+    const probe = createElement(ErrorBoundary, { fallback: 'Failure' }, createElement(Probe));
+    const router = createElement(MemoryRouter, null, probe);
+    await act(async () => root.render(createElement(StrictMode, null, router)));
+    await replaceProof(output, attempts);
+    sessionStorage.setItem('verification.token', 'replacement');
+    await act(async () => attempts[3]?.resolve('verified'));
+    expect(output.querySelector('output')?.textContent).toBe('verified');
+    expect(sessionStorage.getItem('verification.token')).toBeNull();
+    await settleCanceled(output, attempts);
+    await settleRetries(output, attempts);
+}
 
 it('surfaces credential consumption failures instead of classifying them as invalid credentials', async () => {
     // Arrange
@@ -137,10 +159,7 @@ it('surfaces credential consumption failures instead of classifying them as inva
     }
 });
 
-it('captures fragment proof and preserves history state before layout observers run', async () => {
-    // Arrange
-    const originalUrl = window.location.href;
-    const originalState: unknown = window.history.state;
+function fragmentProbe() {
     const state = { idx: 3, key: 'entry', usr: { returnTo: '/account' } };
     const verify = vi.fn(async (_request: VerificationRequest) => 'accepted');
     const observed: { hash: string; search: string; proof: string | null; state: unknown }[] = [];
@@ -160,7 +179,14 @@ it('captures fragment proof and preserves history state before layout observers 
         }, []);
         return null;
     }
+    return { Probe, state, observed, verify };
+}
 
+it('captures fragment proof and preserves history state before layout observers run', async () => {
+    // Arrange
+    const originalUrl = window.location.href;
+    const originalState: unknown = window.history.state;
+    const { Probe, state, observed, verify } = fragmentProbe();
     try {
         // Act
         await withMounted(
