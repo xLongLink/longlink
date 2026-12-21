@@ -29,7 +29,7 @@ it.each([false, true])('revokes allocated capabilities for failed transfer=%s', 
 
     try {
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <JsxView
                     source=""
                     params={{}}
@@ -301,7 +301,7 @@ it('navigates within the Solution', async () => {
     }
 
     await withMounted(
-        <ApiErrorContext value={() => undefined}>
+        <ApiErrorContext value={vi.fn<() => void>()}>
             <JsxView
                 source=""
                 params={{}}
@@ -376,7 +376,7 @@ it('updates menu fragments and query keys independently and restores history ove
     }
 
     await withMounted(
-        <ApiErrorContext value={() => undefined}>
+        <ApiErrorContext value={vi.fn<() => void>()}>
             <JsxView
                 source=""
                 params={{}}

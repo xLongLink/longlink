@@ -20,16 +20,16 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
         stripe_enabled: true,
         has_payment_method: true,
         compute_cpu_millicores: 1000,
-        compute_ram_bytes: 1073741824,
-        storage_bytes: 10737418240,
+        compute_ram_bytes: 1_073_741_824,
+        storage_bytes: 10_737_418_240,
         database_cpu_millicores: 1000,
-        database_ram_bytes: 1073741825,
-        database_storage_bytes: 1073741824
+        database_ram_bytes: 1_073_741_825,
+        database_storage_bytes: 1_073_741_824
     });
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
     client.setQueryData(['api', `${base}/usage`], usage);
-    client.setQueryData(['api', `${base}/storage`], { space_used: 1073741824, quota_bytes: 10737418240 });
-    client.setQueryData(['api', `${base}/database`], { space_used: 536870912, quota_bytes: 1073741824 });
+    client.setQueryData(['api', `${base}/storage`], { space_used: 1_073_741_824, quota_bytes: 10_737_418_240 });
+    client.setQueryData(['api', `${base}/database`], { space_used: 536_870_912, quota_bytes: 1_073_741_824 });
     const requests: unknown[] = [];
     const reportError = vi.fn<(error: unknown) => void>();
     let releaseFailure: ((response: Response) => void) | undefined;
@@ -123,7 +123,7 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
                 await vi.waitFor(() => expect(dialog?.textContent).toContain('Unavailable'));
                 expect(cpu.value).toBe('0.5');
                 expect(reportError).toHaveBeenCalledOnce();
-                saved = { ...saved, compute_cpu_millicores: 2000, storage_bytes: 21474836480 };
+                saved = { ...saved, compute_cpu_millicores: 2000, storage_bytes: 21_474_836_480 };
                 await act(async () => {
                     client.setQueryData(['api', `${base}/usage`], saved);
                 });
@@ -137,7 +137,7 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
                 await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
                 const computeUpdate = {
                     compute_cpu_millicores: 500,
-                    compute_ram_bytes: 268435456,
+                    compute_ram_bytes: 268_435_456,
                     storage_bytes: saved.storage_bytes,
                     database_cpu_millicores: usage.database_cpu_millicores,
                     database_ram_bytes: usage.database_ram_bytes,
@@ -172,8 +172,8 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
                 expect(requests[2]).toEqual({
                     ...computeUpdate,
                     database_cpu_millicores: 4000,
-                    database_ram_bytes: 2147483648,
-                    database_storage_bytes: 21474836480
+                    database_ram_bytes: 2_147_483_648,
+                    database_storage_bytes: 21_474_836_480
                 });
 
                 const editStorage = storage?.querySelector('button');
@@ -211,10 +211,10 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
                 await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
                 expect(requests[3]).toEqual({
                     ...computeUpdate,
-                    storage_bytes: 3221225472,
+                    storage_bytes: 3_221_225_472,
                     database_cpu_millicores: 4000,
-                    database_ram_bytes: 2147483648,
-                    database_storage_bytes: 21474836480
+                    database_ram_bytes: 2_147_483_648,
+                    database_storage_bytes: 21_474_836_480
                 });
             },
             '/',
@@ -236,11 +236,11 @@ it('keeps database editing available with failed metrics and cancels without sav
         stripe_enabled: true,
         has_payment_method: false,
         compute_cpu_millicores: 1000,
-        compute_ram_bytes: 1073741824,
-        storage_bytes: 1073741824,
+        compute_ram_bytes: 1_073_741_824,
+        storage_bytes: 1_073_741_824,
         database_cpu_millicores: 1000,
-        database_ram_bytes: 1073741824,
-        database_storage_bytes: 1073741824
+        database_ram_bytes: 1_073_741_824,
+        database_storage_bytes: 1_073_741_824
     });
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
     client.setQueryData(['api', `${base}/usage`], usage);
@@ -250,7 +250,7 @@ it('keeps database editing available with failed metrics and cancels without sav
         const request = input instanceof Request ? input : new Request(input, options);
         if (request.method === 'PATCH') patches();
         return metricsAvailable
-            ? Response.json({ space_used: 0, quota_bytes: 1073741824 })
+            ? Response.json({ space_used: 0, quota_bytes: 1_073_741_824 })
             : Response.json({ detail: 'Metrics unavailable' }, { status: 503 });
     });
     try {
@@ -316,15 +316,15 @@ it('waits for a sleeping database to wake before measuring disk usage and stops 
         stripe_enabled: true,
         has_payment_method: false,
         compute_cpu_millicores: 1000,
-        compute_ram_bytes: 1073741824,
-        storage_bytes: 10737418240,
+        compute_ram_bytes: 1_073_741_824,
+        storage_bytes: 10_737_418_240,
         database_cpu_millicores: 1000,
-        database_ram_bytes: 1073741824,
-        database_storage_bytes: 2147483648
+        database_ram_bytes: 1_073_741_824,
+        database_storage_bytes: 2_147_483_648
     });
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
     client.setQueryData(['api', `${base}/usage`], usage);
-    client.setQueryData(['api', `${base}/storage`], { space_used: 1073741824, quota_bytes: 10737418240 });
+    client.setQueryData(['api', `${base}/storage`], { space_used: 1_073_741_824, quota_bytes: 10_737_418_240 });
     const measurements = vi.fn();
     const polls = vi.fn();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
@@ -337,7 +337,7 @@ it('waits for a sleeping database to wake before measuring disk usage and stops 
         }
         if (path !== `${base}/database`) throw new Error('Unexpected request');
         measurements();
-        return Response.json({ space_used: 536870912, quota_bytes: 2147483648 });
+        return Response.json({ space_used: 536_870_912, quota_bytes: 2_147_483_648 });
     });
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
 
@@ -369,7 +369,7 @@ it('waits for a sleeping database to wake before measuring disk usage and stops 
                 expect(measurements).toHaveBeenCalled();
                 expect(database?.textContent).not.toContain('Database waking…');
                 const completedPolls = polls.mock.calls.length;
-                await act(async () => vi.advanceTimersByTimeAsync(15000));
+                await act(async () => vi.advanceTimersByTimeAsync(15_000));
                 expect(polls).toHaveBeenCalledTimes(completedPolls);
 
                 await act(async () => {

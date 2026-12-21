@@ -1095,7 +1095,7 @@ describe('SolutionPage', () => {
                 const initialInert = sibling.inert;
 
                 // Happy DOM lacks native top-layer promotion; keep the real mounted frame and document.
-                Object.assign(frame, { showPopover: () => undefined, hidePopover: () => undefined });
+                Object.assign(frame, { showPopover: vi.fn<() => void>(), hidePopover: vi.fn<() => void>() });
                 await act(async () => port.postMessage({ type: 'modal', open: true }));
                 await vi.waitFor(() => expect(body.style.overflowY).toBe('hidden'));
                 expect(frame.getAttribute('popover')).toBe('manual');
@@ -1193,7 +1193,7 @@ describe('SolutionPage', () => {
                 if (!frame) throw new Error('Missing isolated frame');
 
                 // Happy DOM does not implement top-layer promotion.
-                Object.assign(frame, { showPopover: () => undefined, hidePopover: () => undefined });
+                Object.assign(frame, { showPopover: vi.fn<() => void>(), hidePopover: vi.fn<() => void>() });
                 await act(async () => port.postMessage({ type: 'modal', open: true }));
                 await vi.waitFor(() => expect(body.style.overflowY).toBe('hidden'));
                 await act(async () =>

@@ -38,7 +38,7 @@ it('starts invitations before memberships resolve and waits for both responses',
 
     try {
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <ApiBoundary>
                     <Management presentation="settings" />
                 </ApiBoundary>
@@ -269,7 +269,7 @@ it.each(['Cancel', 'Escape'])('discards a creation draft on %s and opens a fresh
 
     try {
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <ApiBoundary>
                     <Management presentation="settings" />
                 </ApiBoundary>

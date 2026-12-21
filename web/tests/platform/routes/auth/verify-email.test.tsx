@@ -132,7 +132,7 @@ it.each([200, 400])('retains pending proof when canceled verification later retu
     try {
         window.history.replaceState(null, '', url);
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <AccountProvider>
                     <ApiBoundary>
                         <Page />

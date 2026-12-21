@@ -148,7 +148,7 @@ it.each([
                 // Assert
                 await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain('1.2.0'));
                 expect(requests).toBe(2);
-                await act(async () => vi.advanceTimersByTimeAsync(15000));
+                await act(async () => vi.advanceTimersByTimeAsync(15_000));
                 expect(requests).toBe(2);
                 expect(output.querySelector('tbody tr')?.textContent).toContain('1.2.0');
             }

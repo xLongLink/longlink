@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { it, expect } from 'vitest';
+import { it, vi, expect } from 'vitest';
 import { withMounted } from '../../render';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
@@ -27,7 +27,7 @@ it('selects the query category and updates it when following organization links'
 
     // Act
     await withMounted(
-        <ApiErrorContext value={() => undefined}>
+        <ApiErrorContext value={vi.fn<() => void>()}>
             <TestAccountProvider>
                 <Routes>
                     <Route element={<Outlet context={membership} />}>

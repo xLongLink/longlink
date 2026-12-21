@@ -110,7 +110,7 @@ it('keeps the shell and current content during refresh, but clears content when 
     try {
         // Act
         await withMounted(
-            <ApiErrorContext value={() => undefined}>
+            <ApiErrorContext value={vi.fn<() => void>()}>
                 <TestAccountProvider>
                     <Navigation />
                     <Routes>

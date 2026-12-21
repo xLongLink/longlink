@@ -45,7 +45,7 @@ describe('DeploymentReview', () => {
             ...apiQueryOptions(path, z.array(z.unknown())),
             refetchOnMount: false
         });
-        const unsubscribe = observer.subscribe(() => undefined);
+        const unsubscribe = observer.subscribe(vi.fn<() => void>());
         const deploy = vi.fn(() => new Response(null, { status: 204 }));
         const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (resource, init) => {
             const request = resource instanceof Request ? resource : new Request(resource, init);

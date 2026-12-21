@@ -156,7 +156,7 @@ it.each(['create', 'edit'] as const)(
                     base={`/api/v1/organizations/${membership.organization.id}`}
                     tag={tag}
                     onSuccess={completed}
-                    onClose={() => undefined}
+                    onClose={vi.fn<() => void>()}
                 />,
                 async () => {
                     const dialog = document.querySelector('[role="dialog"]');

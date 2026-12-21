@@ -63,7 +63,7 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
 } {
     const request = useContext(RequestContext);
     const reportError = useContext(ApiErrorContext);
-    const supplied = useRef<T | FormData | undefined>(undefined);
+    const supplied = useRef<T | FormData | null>(null);
     const schema = options?.schema;
     const resolver: forms.Resolver<T, unknown, U> = async (values, context, resolverOptions) => {
         try {
@@ -117,7 +117,7 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
     };
 
     const submit = useSingleFlight(async (data?: T | FormData): Promise<void> => {
-        supplied.current = data;
+        supplied.current = data ?? null;
         try {
             let invalid = false;
             await form.handleSubmit(send, (errors) => {
@@ -125,7 +125,7 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
             })();
             if (invalid) throw new Error('Form validation failed');
         } finally {
-            supplied.current = undefined;
+            supplied.current = null;
         }
     });
 

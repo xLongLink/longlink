@@ -24,7 +24,7 @@ it('gates creation on inspection and validation, retaining configuration through
         ...apiQueryOptions(path, z.array(z.unknown())),
         refetchOnMount: false
     });
-    const unsubscribe = observer.subscribe(() => undefined);
+    const unsubscribe = observer.subscribe(vi.fn<() => void>());
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
 
     const { promise: inspectionResponse, resolve: resolveInspection } = Promise.withResolvers<Response>();

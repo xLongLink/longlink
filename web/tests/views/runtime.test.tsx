@@ -247,7 +247,7 @@ it('rejects an unfinished authored submission with View closed on pagehide befor
         expect(close).toHaveBeenCalled();
         await vi.waitFor(
             () => expect(settled).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ detail: 'View closed' })),
-            { timeout: 2_000 }
+            { timeout: 2000 }
         );
     } finally {
         runtime.close();

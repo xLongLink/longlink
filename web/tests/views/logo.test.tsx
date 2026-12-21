@@ -13,7 +13,7 @@ it.each(['load', 'error'])('decodes a new Blob at the same URL after the previou
         .spyOn(URL, 'createObjectURL')
         .mockReturnValueOnce('blob:first')
         .mockReturnValueOnce('blob:replacement');
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
     const request = vi.fn(async () => new Blob(['first'], { type: 'image/svg+xml' }));
     let client: QueryClient | undefined;
     function Supplier() {
@@ -190,7 +190,7 @@ it('keeps the fixed frame through loading, decode failure, recovery, and removal
     const { promise, resolve } = Promise.withResolvers<Blob>();
     const request = vi.fn(async () => await promise);
     const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:logo');
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
 
     function Supplier() {
         const [src, setSrc] = useState<string | undefined>('/logo');
@@ -333,7 +333,7 @@ it('trims sources, ignores stale scoped responses, and only releases owned URLs'
         return await promise;
     });
     const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:owned-logo');
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
 
     function Supplier() {
         const [src, setSrc] = useState(' /logo ');

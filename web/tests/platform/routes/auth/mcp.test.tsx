@@ -71,7 +71,7 @@ it('withholds approval actions until the server has validated the consent reques
                             client_name: 'MCP client',
                             redirect_uri: 'https://client.example/callback',
                             solutions: [solution],
-                            expires_in: 2592000
+                            expires_in: 2_592_000
                         })
                     )
                 );
@@ -123,7 +123,7 @@ it.each([
                     client_name: 'MCP client',
                     redirect_uri: authorization.redirect_uri,
                     solutions: [solution],
-                    expires_in: 2592000
+                    expires_in: 2_592_000
                 });
             }
 
@@ -135,7 +135,7 @@ it.each([
         });
 
         try {
-            const navigation = vi.spyOn(window.location, 'assign').mockImplementation(() => undefined);
+            const navigation = vi.spyOn(window.location, 'assign').mockReturnValue();
 
             try {
                 await withMounted(
@@ -214,7 +214,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 client_name: 'MCP client',
                 redirect_uri: 'https://client.example/callback',
                 solutions: [solution],
-                expires_in: 2592000
+                expires_in: 2_592_000
             });
         }
 
@@ -226,7 +226,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
 
         throw new Error(`Unexpected request: ${request.method} ${request.url}`);
     });
-    const navigation = vi.spyOn(window.location, 'assign').mockImplementation(() => undefined);
+    const navigation = vi.spyOn(window.location, 'assign').mockReturnValue();
 
     try {
         await withMounted(

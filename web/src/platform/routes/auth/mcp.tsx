@@ -49,7 +49,7 @@ export default function McpAuthorization() {
             window.location.assign(result.url);
         }
     });
-    const submit = useSubmit(decision.mutateAsync, () => undefined);
+    const submit = useSubmit(decision.mutateAsync);
 
     // Preserve only this first-party approval route across password or provider login.
     if (loadingUser) return <title>Authorize MCP | LongLink</title>;
@@ -88,7 +88,7 @@ export default function McpAuthorization() {
                                     <Stack gap={2} paddingBlock={2}>
                                         <Text as="p" size="xs" tone="muted">
                                             Uses your current permissions. Expires after{' '}
-                                            {Math.round(consent.expires_in / 86400)} days.
+                                            {Math.round(consent.expires_in / 86_400)} days.
                                         </Text>
                                         <p className="break-all">{consent.redirect_uri}</p>
                                         <Text as="p" size="xs" tone="muted">

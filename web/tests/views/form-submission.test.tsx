@@ -94,7 +94,7 @@ it('validates a compiled form, retains the file and draft on failure, and closes
             await act(async () => user.type(title, 'Review invoice'));
 
             // Native file inputs leave size validation to the form schema before any scoped write.
-            await act(async () => user.upload(upload, new File([new Uint8Array(10485761)], 'oversized.pdf')));
+            await act(async () => user.upload(upload, new File([new Uint8Array(10_485_761)], 'oversized.pdf')));
             await act(async () => form.requestSubmit());
             expect(writes).toEqual([]);
             expect(form.textContent).toContain('Choose a file smaller than 10 MB.');
@@ -219,7 +219,7 @@ it('shares callback submissions until asynchronous error handling finishes and a
     const { promise: handling, resolve: finishHandling }: PromiseWithResolvers<void> = Promise.withResolvers();
     const { promise: started, resolve: startedHandling }: PromiseWithResolvers<void> = Promise.withResolvers();
     const cause = new Error('Unavailable');
-    const action = vi.fn<(value: string) => Promise<void>>().mockRejectedValueOnce(cause).mockResolvedValue(undefined);
+    const action = vi.fn<(value: string) => Promise<void>>().mockRejectedValueOnce(cause).mockResolvedValue();
     const reportError = vi.fn<(error: unknown) => void>();
     const onError = vi.fn(async () => {
         startedHandling();
