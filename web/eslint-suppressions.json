@@ -227,12 +227,6 @@
         "max-lines-per-function": { "count": 2 },
         "max-statements": { "count": 2 }
     },
-    "tests/platform/routes/admin/compute.test.tsx": {
-        "@typescript-eslint/class-methods-use-this": { "count": 5 },
-        "max-classes-per-file": { "count": 1 },
-        "max-lines-per-function": { "count": 2 },
-        "max-statements": { "count": 2 }
-    },
     "tests/platform/routes/admin/operations.test.tsx": {
         "max-lines-per-function": { "count": 3 },
         "max-statements": { "count": 3 }
