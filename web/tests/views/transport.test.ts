@@ -115,23 +115,18 @@ describe('Solution HTTP transport', () => {
             if (!address || typeof address === 'string') throw new Error('Expected a TCP address');
 
             // Observe settlement without leaving an unhandled rejection on a failed assertion.
-            const pending = (async () => {
-                const response = await load(`http://127.0.0.1:${address.port}/items`, { signal: caller.signal });
-                return await response.blob();
-            })();
-
             let settled = false;
             let rejection: unknown;
-
-            const completion = pending.then(
-                () => {
-                    settled = true;
-                },
-                (error: unknown) => {
+            const completion = (async () => {
+                try {
+                    const response = await load(`http://127.0.0.1:${address.port}/items`, { signal: caller.signal });
+                    await response.blob();
+                } catch (error) {
                     rejection = error;
+                } finally {
                     settled = true;
                 }
-            );
+            })();
 
             try {
                 await vi.waitFor(() => expect(consumeBody).toHaveBeenCalled());

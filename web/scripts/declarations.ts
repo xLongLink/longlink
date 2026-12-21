@@ -1,5 +1,5 @@
-import ts from 'typescript';
 import path from 'node:path';
+import * as ts from 'typescript';
 import { readFile } from 'node:fs/promises';
 import { generateDtsBundle } from 'dts-bundle-generator';
 import iconImports from 'lucide-react/dynamicIconImports.mjs';
@@ -7,7 +7,7 @@ import iconImports from 'lucide-react/dynamicIconImports.mjs';
 export async function declarations() {
     const entry = path.join(import.meta.dirname, 'frontend.ts');
     const configPath = path.join(import.meta.dirname, '../tsconfig.json');
-    const config = ts.readConfigFile(configPath, ts.sys.readFile);
+    const config = ts.readConfigFile(configPath, (file) => ts.sys.readFile(file));
     const { options } = ts.parseJsonConfigFileContent(config.config, ts.sys, path.dirname(configPath));
     const program = ts.createProgram([entry], options);
     const checker = program.getTypeChecker();

@@ -1,0 +1,59 @@
+{
+    "scripts/image.ts": { "import/extensions": { "count": 1 } },
+    "src/identity.ts": {
+        "@typescript-eslint/init-declarations": { "count": 1 },
+        "id-length": { "count": 2 },
+        "unicorn/no-array-callback-reference": { "count": 1 },
+        "unicorn/no-useless-undefined": { "count": 2 },
+        "unicorn/numeric-separators-style": { "count": 1 }
+    },
+    "src/index.ts": {
+        "max-lines-per-function": { "count": 1 },
+        "max-statements": { "count": 1 },
+        "require-unicode-regexp": { "count": 2 },
+        "unicorn/prefer-string-replace-all": { "count": 2 }
+    },
+    "src/runtime.ts": {
+        "@typescript-eslint/prefer-destructuring": { "count": 1 },
+        "max-statements": { "count": 1 },
+        "no-console": { "count": 2 },
+        "promise/prefer-await-to-callbacks": { "count": 1 },
+        "promise/prefer-await-to-then": { "count": 1 }
+    },
+    "src/settings.ts": {
+        "promise/prefer-await-to-callbacks": { "count": 1 },
+        "unicorn/numeric-separators-style": { "count": 1 }
+    },
+    "src/storage.ts": {
+        "max-lines-per-function": { "count": 1 },
+        "require-unicode-regexp": { "count": 1 },
+        "unicorn/import-style": { "count": 1 }
+    },
+    "src/views.ts": {
+        "@typescript-eslint/consistent-type-definitions": { "count": 1 },
+        "max-statements": { "count": 2 },
+        "n/no-sync": { "count": 1 },
+        "require-unicode-regexp": { "count": 4 },
+        "unicorn/import-style": { "count": 1 },
+        "unicorn/max-nested-calls": { "count": 13 },
+        "unicorn/prefer-spread": { "count": 1 },
+        "unicorn/prefer-string-replace-all": { "count": 1 }
+    },
+    "template/src/routes/projects.ts": { "arrow-body-style": { "count": 1 } },
+    "template/src/schemas/projects.ts": { "unicorn/numeric-separators-style": { "count": 1 } },
+    "template/src/views/projects.jsx": { "id-length": { "count": 1 } },
+    "tests/projects.test.ts": {
+        "max-lines-per-function": { "count": 1 },
+        "max-statements": { "count": 2 },
+        "no-plusplus": { "count": 1 },
+        "unicorn/no-await-expression-member": { "count": 7 },
+        "unicorn/numeric-separators-style": { "count": 2 }
+    },
+    "tests/runtime.test.ts": {
+        "@typescript-eslint/max-params": { "count": 1 },
+        "max-statements": { "count": 1 },
+        "no-plusplus": { "count": 1 },
+        "unicorn/max-nested-calls": { "count": 1 },
+        "unicorn/no-await-expression-member": { "count": 10 }
+    }
+}

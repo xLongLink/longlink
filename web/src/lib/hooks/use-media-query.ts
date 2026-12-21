@@ -13,7 +13,7 @@ export function useMediaQuery(query: string) {
         [query]
     );
 
-    const getSnapshot = useCallback(() => Boolean(window.matchMedia) && window.matchMedia(query).matches, [query]);
+    const getSnapshot = useCallback(() => window.matchMedia?.(query).matches ?? false, [query]);
 
     return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }

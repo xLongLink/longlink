@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
 import type { StandardSchemaV1 } from 'ky';
 import { createErrorReporter, isCanceledRequest } from '@/lib/errors';
-import { QueryCache, QueryClient, queryOptions } from '@tanstack/react-query';
+import { type Query, QueryCache, QueryClient, queryOptions } from '@tanstack/react-query';
 
 const identitySchema = z.object({ id: z.string() });
 
@@ -51,19 +51,23 @@ export function createQueryRuntime(
         if (shouldNotify) notifyError(cause);
     }
 
+    async function endSession(query: Query<unknown, unknown>) {
+        const identity = query.state;
+        try {
+            await clearSessionQueries(client, true);
+            if (query.state === identity) client.setQueryData(query.queryKey, null);
+        } catch (error) {
+            notifyError(error);
+        }
+    }
+
     const queryCache = new QueryCache({
         onError: (error, query) => {
             if (isCanceledRequest(error)) return;
 
             // Only the identity read establishes anonymous state; writes still report their failure.
             if (platformSession && isCurrentUserQuery(query) && error instanceof ApiError && error.status === 401) {
-                const identity = query.state;
-                void clearSessionQueries(client, true)
-                    .then(() => {
-                        if (query.state === identity) client.setQueryData(query.queryKey, null);
-                    })
-                    .catch(notifyError);
-
+                void endSession(query);
                 return;
             }
 

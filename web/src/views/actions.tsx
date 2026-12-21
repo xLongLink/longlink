@@ -47,7 +47,7 @@ function destination(
         href: url,
         attachment,
         target: !internal && !contact ? '_blank' : target,
-        activate(event: MouseEvent<HTMLAnchorElement>) {
+        activate: (event: MouseEvent<HTMLAnchorElement>) => {
             if (event.defaultPrevented || !internal) return;
             if (attachment) {
                 event.preventDefault();

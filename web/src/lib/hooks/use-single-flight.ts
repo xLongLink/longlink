@@ -11,7 +11,7 @@ export function useSingleFlight<Args extends unknown[]>(
 
         const operation = Promise.resolve().then(async () => {
             try {
-                await action(...args);
+                return await action(...args);
             } finally {
                 pending.current = null;
             }
