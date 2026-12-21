@@ -1,3 +1,6 @@
+import { amber, chalk } from '@xlonglink/core/brand';
+import { ChalkFilter, HatchPattern } from '@xlonglink/core/brand/drawing';
+
 const layers = [
     { name: 'General purpose', top: 141, bottom: 196, offsetY: 312, label: -158 },
     { name: 'Your industry', top: 92, bottom: 141, offsetY: 218, label: 146 },
@@ -11,13 +14,8 @@ const definitions = (
             <stop stopColor="#ffaf20" stopOpacity=".25" />
             <stop offset="1" stopColor="#ffaf20" stopOpacity="0" />
         </radialGradient>
-        <pattern id="pyramid-hatch" width="10" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-            <path d="M2 0Q0 44 2 84M6 0L7 28 6 84M9 15L9 65" stroke="#f5efdd" strokeWidth="1.35" opacity=".32" />
-        </pattern>
-        <filter id="pyramid-pencil">
-            <feTurbulence baseFrequency=".09" numOctaves="3" result="grain" />
-            <feDisplacementMap in="SourceGraphic" in2="grain" scale="5" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
+        <HatchPattern id="pyramid-hatch" />
+        <ChalkFilter id="pyramid-pencil" type="turbulence" baseFrequency={0.09} scale={5} />
     </defs>
 );
 
@@ -29,7 +27,7 @@ function PyramidLayer({ layer, index }: { layer: (typeof layers)[number]; index:
     const edge = (width: number) => `${-width} 0 L${width * 0.16} ${width * 0.31} L${width} 0`;
     const face = `M${-top} 0 L${top * 0.16} ${top * 0.31} L${bottom * 0.16} ${height + bottom * 0.31} L${-bottom} ${height}Z`;
     return (
-        <g transform={`translate(220 ${offsetY})`} color={tip ? '#ffb020' : '#f5efdd'}>
+        <g transform={`translate(220 ${offsetY})`} color={tip ? amber : chalk}>
             <LayerLabel layer={layer} height={height} />
             <g className={tip ? 'motion-safe:float-tip' : undefined}>
                 <g

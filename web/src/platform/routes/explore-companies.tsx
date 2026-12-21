@@ -3,8 +3,8 @@ import { useEffect, useRef } from 'react';
 import { useApiError } from '@/lib/errors';
 import type { LoaderFunctionArgs } from 'react-router';
 import { zCompanyPage } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Stack, Box, Text, Field, Avatar, Pagination, Input, Button, Heading, Item } from '@xlonglink/core/ui';
-import { Form, Link, useLoaderData, useLocation, useNavigation, useSearchParams, useSubmit } from 'react-router';
+import { Form, useLoaderData, useLocation, useNavigation, useSearchParams, useSubmit } from 'react-router';
+import { Stack, Box, Link, Text, Field, Avatar, Pagination, Input, Button, Heading, Item } from '@xlonglink/core/ui';
 
 export {
     CompanyErrorBoundary as ErrorBoundary,
@@ -121,33 +121,33 @@ function CompanyResult({ company }: { company: Company }) {
     const sector = company.sector ?? '';
     const website = company.website ?? '';
     return (
-        <li className="hover:bg-muted/50">
+        <li className="hover:bg-muted/50 [&_a]:max-w-full">
             <Stack direction="horizontal" align="center" gap={2} padding={2}>
                 <Avatar src={company.logo} name={company.name} shape="rounded" size="lg" aria-hidden />
                 <Box>
-                    <Link
-                        to={`/ch/${encodeURIComponent(company.slug)}`}
-                        className="block truncate hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                    >
-                        {company.name}
+                    <Link href={`/ch/${encodeURIComponent(company.slug)}`}>
+                        <Text maxLines={1}>{company.name}</Text>
                     </Link>
                     {(canton || sector || website) && (
-                        <div className="mt-0.5 flex min-w-0 items-center gap-1 text-muted-foreground">
-                            {canton && <span>{canton}</span>}
-                            {canton && sector && <span aria-hidden>·</span>}
-                            {sector && <Text maxLines={1}>{sector}</Text>}
-                            {(canton || sector) && website && <span aria-hidden>·</span>}
-                            {website && (
-                                <a
-                                    href={website}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="truncate hover:underline"
-                                >
-                                    {new URL(website).hostname}
-                                </a>
+                        <Stack direction="horizontal" align="center" gap={1}>
+                            {(canton || sector) && (
+                                <Text tone="muted" maxLines={1}>
+                                    {[canton, sector].filter(Boolean).join(' · ')}
+                                </Text>
                             )}
-                        </div>
+                            {(canton || sector) && website && (
+                                <Text tone="muted" aria-hidden>
+                                    ·
+                                </Text>
+                            )}
+                            {website && (
+                                <Box>
+                                    <Link href={website} tone="muted" target="_blank">
+                                        <Text maxLines={1}>{new URL(website).hostname}</Text>
+                                    </Link>
+                                </Box>
+                            )}
+                        </Stack>
                     )}
                 </Box>
             </Stack>

@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Page } from '@/components/ui/page';
 import { capacityRates } from '@/lib/pricing';
+import { amber, chalk } from '@xlonglink/core/brand';
 import { Link, Text, Stack } from '@xlonglink/core/ui';
 import { SketchCards } from '@/platform/components/sketch-cards';
 
@@ -83,9 +84,9 @@ export default function Pricing() {
                         strokeWidth="2"
                         filter="url(#chalk)"
                     >
-                        <path d="M4 65C49 107 83 25 48 43S68 104 105 47" stroke="#f5efdd" strokeDasharray="6 7" />
-                        <path d="M80 29L150 6 126 65 110 44 100 57 99 37Z" fill="url(#graphite)" stroke="#f5efdd" />
-                        <path d="M99 37L150 6 110 44 100 57Z" fill="#171717" stroke="#ffb020" />
+                        <path d="M4 65C49 107 83 25 48 43S68 104 105 47" stroke={chalk} strokeDasharray="6 7" />
+                        <path d="M80 29L150 6 126 65 110 44 100 57 99 37Z" fill="url(#graphite)" stroke={chalk} />
+                        <path d="M99 37L150 6 110 44 100 57Z" fill="#171717" stroke={amber} />
                     </svg>
                     <div>
                         <h2 className="font-handwritten text-4xl leading-tight font-bold text-balance sm:text-5xl">
@@ -93,7 +94,7 @@ export default function Pricing() {
                         </h2>
                         <a
                             href="mailto:info@longlink.dev"
-                            className="mt-2 inline-block text-lg text-[#ffb020] underline-offset-4 hover:underline"
+                            className="mt-2 inline-block text-lg text-(--longlink-amber) underline-offset-4 hover:underline"
                         >
                             info@longlink.dev
                         </a>

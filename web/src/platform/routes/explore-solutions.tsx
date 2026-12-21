@@ -151,8 +151,8 @@ function SolutionHeader({ solution }: { solution: PublicSolution }) {
                 </Stack>
             </Item>
             {version && (
-                <Badge variant="outline">
-                    <span className="min-w-0 text-muted-foreground tabular-nums whitespace-normal [overflow-wrap:anywhere]">
+                <Badge variant="outline" title={version}>
+                    <span className="max-w-24 truncate text-muted-foreground tabular-nums">
                         v{version.replace(/^v/u, '')}
                     </span>
                 </Badge>

@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { amber, chalk } from '@xlonglink/core/brand';
+import { ChalkFilter, GraphitePattern } from '@xlonglink/core/brand/drawing';
 
 interface SketchProps {
     drawing: ReactNode;
@@ -11,31 +13,8 @@ export function SketchDefs() {
     return (
         <svg aria-hidden="true" className="absolute size-0">
             <defs>
-                <pattern
-                    id="graphite"
-                    width="12"
-                    height="64"
-                    patternUnits="userSpaceOnUse"
-                    patternTransform="rotate(36)"
-                >
-                    <rect width="12" height="64" fill="#202021" />
-                    <path
-                        d="M1 0Q3 26 1 64M6 0L5 41 6 64M10 12V54"
-                        stroke="#f5efdd"
-                        strokeOpacity=".4"
-                        strokeWidth="1.5"
-                    />
-                </pattern>
-                <filter id="chalk">
-                    <feTurbulence baseFrequency=".12" numOctaves="3" result="grain" />
-                    <feDisplacementMap
-                        in="SourceGraphic"
-                        in2="grain"
-                        scale="3.5"
-                        xChannelSelector="R"
-                        yChannelSelector="G"
-                    />
-                </filter>
+                <GraphitePattern id="graphite" />
+                <ChalkFilter id="chalk" type="turbulence" baseFrequency={0.12} scale={3.5} />
             </defs>
         </svg>
     );
@@ -47,7 +26,7 @@ export function Sketch({ drawing, accent, labels, animate = false }: SketchProps
             aria-hidden="true"
             viewBox="-160 -92 320 184"
             className="size-full"
-            stroke="#f5efdd"
+            stroke={chalk}
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -60,21 +39,14 @@ export function Sketch({ drawing, accent, labels, animate = false }: SketchProps
                 {drawing}
                 <path
                     d={accent}
-                    stroke="#ffb020"
+                    stroke={amber}
                     strokeWidth="4"
                     pathLength="1"
                     className={animate ? 'motion-safe:draw-accent' : undefined}
                 />
             </g>
             {labels?.map((label, index) => (
-                <text
-                    key={label}
-                    x="21"
-                    y={index * 30 - 55}
-                    stroke="none"
-                    fill="#f5efdd"
-                    className="font-mono text-base"
-                >
+                <text key={label} x="21" y={index * 30 - 55} stroke="none" fill={chalk} className="font-mono text-base">
                     {label}
                 </text>
             ))}
