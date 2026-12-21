@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
+import { noop } from 'es-toolkit';
 import { createHash } from 'node:crypto';
 import { createRoot } from 'react-dom/client';
 import { Dialog } from '@base-ui/react/dialog';
@@ -192,7 +193,7 @@ describe('SolutionPage', () => {
 
         const output = await renderPage('/');
         await vi.waitFor(async () => {
-            await act(async () => {});
+            await act(async () => noop());
             expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings');
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
@@ -207,7 +208,7 @@ describe('SolutionPage', () => {
         ]);
         await act(async () => links[1].click());
         await vi.waitFor(async () => {
-            await act(async () => {});
+            await act(async () => noop());
             expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/orders');
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
@@ -229,7 +230,7 @@ describe('SolutionPage', () => {
 
         const output = await renderPage('/');
         await vi.waitFor(async () => {
-            await act(async () => {});
+            await act(async () => noop());
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
         expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/');
@@ -974,7 +975,7 @@ describe('SolutionPage', () => {
         );
         const output = await renderPage('/home');
         await vi.waitFor(async () => {
-            await act(async () => {});
+            await act(async () => noop());
             expect(output.querySelector('h1')?.textContent).toBe('Unable to load this view');
             expect(
                 mountedClient
@@ -1247,7 +1248,7 @@ describe('SolutionPage', () => {
     /** Observes the ready frame's capability transfer without dispatching a handshake. */
     async function observeView(output: HTMLElement) {
         await vi.waitFor(async () => {
-            await act(async () => {});
+            await act(async () => noop());
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
         const frame = output.querySelector('iframe');

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { Tabs } from '@/views';
+import { noop } from 'es-toolkit';
 import { act, useState } from 'react';
 import { withMounted } from '../render';
 import { it, expect, vi } from 'vitest';
@@ -15,7 +16,7 @@ it('restores controlled tabs from navigation without echoing local selections or
                 value={{
                     search,
                     keys: ['orders', 'returns'],
-                    subscribe: () => () => {},
+                    subscribe: () => noop,
                     select: (key, value) => setSearch(value !== null && value !== '' ? `?${key}=${value}` : '')
                 }}
             >

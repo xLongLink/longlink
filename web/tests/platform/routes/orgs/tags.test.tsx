@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
+import { noop } from 'es-toolkit';
 import { it, expect, vi } from 'vitest';
 import { membership } from '../../render';
 import { useApi } from '@/lib/hooks/use-api';
@@ -130,7 +131,7 @@ it.each(['create', 'edit'] as const)(
     'validates and retries a %s tab name without losing the draft or icon',
     async (mode) => {
         const writes: unknown[] = [];
-        const completed = vi.fn(async () => {});
+        const completed = vi.fn<() => Promise<void>>().mockResolvedValue();
         const events = userEvent.setup();
         const tag = mode === 'edit' ? tags[1] : null;
         const path = `/api/v1/organizations/${membership.organization.id}/tags`;
@@ -245,7 +246,7 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
                     name: 'Purchase approvals',
                     tag_ids: edit === 'unknown' ? [tags[0].id, '00000000-0000-4000-8000-000000000099'] : [tags[0].id]
                 }}
-                onSaved={async () => {}}
+                onSaved={async () => noop()}
                 onClose={completed}
             />,
             async () => {

@@ -2,6 +2,7 @@
 import { $ } from 'bun';
 import { act } from 'react';
 import path from 'node:path';
+import { noop } from 'es-toolkit';
 import { pathToFileURL } from 'node:url';
 import * as timers from 'node:timers/promises';
 import { commandSchema } from '@/views/protocol';
@@ -333,7 +334,7 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
         urls.push(url);
         return url;
     });
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(noop);
     const runtime = await initializeRuntime(`export default function View() {
         const [data] = useApi('/api/photo');
         const form = useForm('/api/photo');
@@ -442,7 +443,7 @@ it('renders file bytes inside the View and releases them with authored effects o
     const cleaned = vi.fn<(event: Event) => void>();
     window.addEventListener('authored-cleanup', cleaned);
     const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:inline-file');
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(noop);
 
     const runtime = await initializeRuntime(`export default function View() {
         useEffect(() => () => window.dispatchEvent(new Event('authored-cleanup')), []);

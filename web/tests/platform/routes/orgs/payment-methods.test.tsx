@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
+import { noop } from 'es-toolkit';
 import { flushSync } from 'react-dom';
 import { it, expect, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
@@ -148,7 +149,7 @@ it('attempts checkout offline, guards rapid activation, and permits retry after 
         requests.push(path);
         return requests.length === 1 ? checkout : Response.json({ url: destination });
     });
-    const navigate = vi.spyOn(window.location, 'assign').mockImplementation(() => {});
+    const navigate = vi.spyOn(window.location, 'assign').mockImplementation(noop);
 
     client.setQueryData(
         ['api', `${base}/usage`],

@@ -1,4 +1,5 @@
 import { jest } from 'bun:test';
+import { noop } from 'es-toolkit';
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
 import { withMounted } from '../render';
@@ -96,7 +97,7 @@ it.each([undefined, 'page'] as const)(
                 </RequestContext>,
                 async (output) => {
                     await vi.waitFor(async () => {
-                        await act(async () => {});
+                        await act(async () => noop());
                         expect(output.querySelector('[role="group"]')).not.toBeNull();
                     });
 
@@ -171,7 +172,7 @@ it.each(['missing', 'rejected'] as const)('reports a %s file capability without 
         async (output) => {
             // Assert
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('[role="status"]')?.textContent).toBe(
                     result === 'missing' ? 'File preview unavailable' : 'File request denied'
                 );
@@ -193,7 +194,7 @@ it.each([
         .spyOn(URL, 'createObjectURL')
         .mockReturnValueOnce('blob:image')
         .mockReturnValue('blob:replacement');
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(noop);
 
     function Example() {
         const [title, setTitle] = useState('Invoice');
@@ -224,7 +225,7 @@ it.each([
             </RequestContext>,
             async (output) => {
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(output.querySelector(tag)?.getAttribute('src')).toBe('blob:image');
                 });
                 const image = output.querySelector(tag);
@@ -239,7 +240,7 @@ it.each([
                 expect(load).toHaveBeenCalledExactlyOnceWith('/api/image', { binary: true });
                 await act(async () => output.querySelectorAll('button')[1]?.click());
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(load).toHaveBeenCalledTimes(2);
                 });
                 expect(output.querySelector(tag)).toBe(image);
@@ -248,7 +249,7 @@ it.each([
                 expect(revoke).not.toHaveBeenCalled();
                 await act(async () => output.querySelectorAll('button')[1]?.click());
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(image.getAttribute('src')).toBe('blob:replacement');
                 });
                 expect(output.querySelector(tag)).toBe(image);
@@ -267,7 +268,7 @@ it('ignores a pending response after replacing the file and releases the display
     const { promise: first, resolve: finish } = Promise.withResolvers<Blob>();
 
     const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:replacement');
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(noop);
 
     function Example() {
         const [src, setSrc] = useState('/api/first');
@@ -293,7 +294,7 @@ it('ignores a pending response after replacing the file and releases the display
                 expect(output.querySelector('[role="progressbar"]')).not.toBeNull();
                 await act(async () => output.querySelector('button')?.click());
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:replacement');
                 });
                 await act(async () => {
@@ -325,7 +326,7 @@ it('displays active text documents as inert text without creating nested frames'
                 </RequestContext>,
                 async (output) => {
                     await vi.waitFor(async () => {
-                        await act(async () => {});
+                        await act(async () => noop());
                         expect(output.querySelector('pre')?.textContent).toBe('<script>active()</script>');
                     });
                     expect(output.querySelector('iframe, script, object, embed, button')).toBeNull();
@@ -353,7 +354,7 @@ it('keeps PDF bytes out of text rendering and embedded documents despite a text 
         async (output) => {
             // Assert
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('[role="status"]')?.textContent).toBe('Unable to display this PDF.');
             });
             expect(output.querySelector('pre, iframe, object, embed')).toBeNull();
@@ -372,7 +373,7 @@ it('does not embed or interpret unsupported SVG files', async () => {
             </RequestContext>,
             async (output) => {
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(output.querySelector('[role="status"]')?.textContent).toContain('Preview unavailable');
                 });
                 expect(output.querySelector('img, script, iframe, object, embed')).toBeNull();
@@ -396,7 +397,7 @@ it('shares a pending binary request across images and files and reloads after bo
         .mockReturnValueOnce('blob:first')
         .mockReturnValueOnce('blob:second')
         .mockReturnValue('blob:replacement');
-    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(noop);
     const user = userEvent.setup();
 
     function Example() {
@@ -424,7 +425,7 @@ it('shares a pending binary request across images and files and reloads after bo
             // Act
             await act(async () => finish(new Blob(['image'], { type: 'image/png' })));
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelectorAll('img')).toHaveLength(2);
             });
             const toggle = output.querySelector('button');
@@ -435,7 +436,7 @@ it('shares a pending binary request across images and files and reloads after bo
             expect(revoke.mock.calls).toEqual([['blob:first'], ['blob:second']]);
             await act(async () => user.click(toggle));
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelectorAll('img[src="blob:replacement"]')).toHaveLength(2);
             });
             expect(request).toHaveBeenCalledTimes(2);
@@ -462,7 +463,7 @@ it('resets text on same-source replacement and ignores a superseded decoder comp
         </RequestContext>,
         async (output) => {
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('pre')?.textContent).toBe('first');
             });
 
@@ -471,14 +472,14 @@ it('resets text on same-source replacement and ignores a superseded decoder comp
             if (!refresh) throw new Error('Missing refresh control');
             await act(async () => refresh.click());
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(decode).toHaveBeenCalledTimes(1);
                 expect(output.querySelector('pre')).toBeNull();
                 expect(output.querySelector('[role="progressbar"]')).not.toBeNull();
             });
             await act(async () => refresh.click());
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(output.querySelector('pre')?.textContent).toBe('<script>replacement()</script>');
             });
             await act(async () => pending.resolve('obsolete'));
@@ -534,7 +535,7 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
             </RequestContext>,
             async (output) => {
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(output.textContent).toContain('1 / 3');
                 });
                 const controls = [...output.querySelectorAll('button')];
@@ -549,7 +550,7 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
                 await act(async () => rename.click());
                 await act(async () => reload.click());
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(request).toHaveBeenCalledTimes(2);
                 });
 
@@ -563,7 +564,7 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
                 // Act
                 await act(async () => reload.click());
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(ports).toHaveLength(2);
                     expect(output.querySelector('[role="group"]')).toBeNull();
                 });
@@ -572,7 +573,7 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
                 expect(ports[0].terminate).toHaveBeenCalledTimes(1);
                 await act(async () => reload.click());
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(ports).toHaveLength(3);
                 });
                 await act(async () => pending.resolve(document));

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
+import { noop } from 'es-toolkit';
 import * as host from '@/views/host';
 import { withMounted } from '../render';
 import { it, expect, vi } from 'vitest';
@@ -41,7 +42,7 @@ it.each([false, true])('revokes allocated capabilities for failed transfer=%s', 
             </ApiErrorContext>,
             async (mounted) => {
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(mounted.querySelector('iframe')).not.toBeNull();
                 });
                 const frame = mounted.querySelector('iframe');
@@ -146,7 +147,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
             </ApiErrorContext>,
             async (mounted) => {
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(mounted.querySelector('iframe')).not.toBeNull();
                 });
                 const frame = mounted.querySelector('iframe');
@@ -156,7 +157,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                 const session = /__VIEW_SESSION__=(?<session>"[^"]+");/u.exec(frame.srcdoc)?.groups?.session;
 
                 if (session === undefined) throw new Error('Expected bootstrap session');
-                const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
+                const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(noop);
 
                 try {
                     const token: unknown = JSON.parse(session);
@@ -314,7 +315,7 @@ it('navigates within the Solution', async () => {
         </ApiErrorContext>,
         async (mounted) => {
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(mounted.querySelector('iframe')).not.toBeNull();
             });
             const frame = mounted.querySelector('iframe');
@@ -324,7 +325,7 @@ it('navigates within the Solution', async () => {
             const session = /__VIEW_SESSION__=(?<session>"[^"]+");/u.exec(frame.srcdoc)?.groups?.session;
 
             if (session === undefined) throw new Error('Expected bootstrap session');
-            const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
+            const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(noop);
 
             try {
                 await act(async () => {
@@ -348,7 +349,7 @@ it('navigates within the Solution', async () => {
 
                 // Assert
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(mounted.querySelector('output')?.textContent).toBe('/solutions/orders/invoices');
                 });
             } finally {
@@ -394,7 +395,7 @@ it('updates menu fragments and query keys independently and restores history ove
         </ApiErrorContext>,
         async (mounted) => {
             await vi.waitFor(async () => {
-                await act(async () => {});
+                await act(async () => noop());
                 expect(mounted.querySelector('iframe')).not.toBeNull();
             });
             const frame = mounted.querySelector('iframe');
@@ -403,7 +404,7 @@ it('updates menu fragments and query keys independently and restores history ove
             const document = frame.srcdoc;
             const session = /__VIEW_SESSION__=(?<session>"[^"]+");/u.exec(document)?.groups?.session;
             if (session === undefined) throw new Error('Expected bootstrap session');
-            const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
+            const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(noop);
 
             try {
                 await act(async () => {
@@ -544,7 +545,7 @@ it('returns binary file replies without opening a host preview', async () => {
             </ApiErrorContext>,
             async (mounted) => {
                 await vi.waitFor(async () => {
-                    await act(async () => {});
+                    await act(async () => noop());
                     expect(mounted.querySelector('iframe')).not.toBeNull();
                 });
                 const frame = mounted.querySelector('iframe');
@@ -554,7 +555,7 @@ it('returns binary file replies without opening a host preview', async () => {
                 const session = /__VIEW_SESSION__=(?<session>"[^"]+");/u.exec(frame.srcdoc)?.groups?.session;
 
                 if (session === undefined) throw new Error('Expected bootstrap session');
-                const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
+                const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(noop);
 
                 try {
                     await act(async () => {

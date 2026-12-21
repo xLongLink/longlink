@@ -1,3 +1,4 @@
+import { noop } from 'es-toolkit';
 import { withMounted } from '../render';
 import { expect, it, vi } from 'vitest';
 import type { Map as MapRef } from 'maplibre-gl';
@@ -81,7 +82,7 @@ it('keeps a failed optional chart dependency local to its region', async () => {
         throw new Error('Chart chunk unavailable');
     });
     const { ChartLegend } = await import('@/views/lazy');
-    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const error = vi.spyOn(console, 'error').mockImplementation(noop);
 
     try {
         await withMounted(
@@ -123,7 +124,7 @@ it('recovers a child query render failure after its dependency is corrected and 
         const { data } = useSuspenseQuery({ queryKey: ['chart-data'], queryFn: request });
         return <span>{data}</span>;
     }
-    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const error = vi.spyOn(console, 'error').mockImplementation(noop);
 
     try {
         await withMounted(
