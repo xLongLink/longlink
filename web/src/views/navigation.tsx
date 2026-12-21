@@ -41,7 +41,10 @@ export function createMenuNavigation(port: MessagePort, initialHash: string) {
     return { Provider, update: store.update };
 }
 
-type UrlSnapshot = { search: string; keys: readonly string[] };
+interface UrlSnapshot {
+    search: string;
+    keys: readonly string[];
+}
 
 export function createUrlState(port: MessagePort) {
     const store = createStore<UrlSnapshot>({ search: '', keys: [] });

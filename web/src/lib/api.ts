@@ -12,10 +12,10 @@ const locationPartSchema = z.union([z.string(), z.number()]);
 
 /** Error thrown for failed API responses. */
 export class ApiError extends Error {
-    status: number;
-    url: string;
+    public status: number;
+    public url: string;
 
-    constructor(message: string, status: number, url = '') {
+    public constructor(message: string, status: number, url = '') {
         super(message);
         this.name = 'ApiError';
         this.status = status;

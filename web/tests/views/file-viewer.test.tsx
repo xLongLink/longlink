@@ -10,7 +10,9 @@ import { RequestContext } from '@/views/capabilities';
 import { useQueryClient } from '@tanstack/react-query';
 
 type TestDocument = Pick<PDFDocumentProxy, 'numPages'>;
-type Destroyable = { destroy: () => void };
+interface Destroyable {
+    destroy: () => void;
+}
 const getDocument = vi.fn<() => Destroyable & { promise: Promise<TestDocument> }>(() => {
     throw new Error('Invalid PDF');
 });
@@ -49,9 +51,9 @@ it.each([undefined, 'page'] as const)(
         vi.stubGlobal(
             'ResizeObserver',
             class {
-                disconnect = vi.fn();
-                observe = vi.fn();
-                constructor(onResize: ResizeCallback) {
+                public disconnect = vi.fn();
+                public observe = vi.fn();
+                public constructor(onResize: ResizeCallback) {
                     observers.push({ onResize, disconnect: this.disconnect });
                 }
             }
@@ -59,8 +61,8 @@ it.each([undefined, 'page'] as const)(
         vi.stubGlobal(
             'Worker',
             class {
-                addEventListener = vi.fn();
-                terminate = vi.fn();
+                public addEventListener = vi.fn();
+                public terminate = vi.fn();
             }
         );
         const renders: Array<{ width: number; height: number }> = [];
@@ -503,8 +505,8 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
     vi.stubGlobal(
         'Worker',
         class extends EventTarget {
-            terminate = vi.fn();
-            constructor() {
+            public terminate = vi.fn();
+            public constructor() {
                 super();
                 ports.push(this);
             }

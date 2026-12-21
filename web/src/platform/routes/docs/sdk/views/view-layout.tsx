@@ -18,14 +18,18 @@ import {
     TableCell
 } from '@xlonglink/core/ui';
 
-type ViewProperty = { name: string; type: string; default?: unknown };
+interface ViewProperty {
+    name: string;
+    type: string;
+    default?: unknown;
+}
 
-type ViewLayoutProps = {
+interface ViewLayoutProps {
     name: string;
     properties?: ViewProperty[];
     relatedComponents?: readonly string[];
     children: ReactNode;
-};
+}
 
 /** Collapses MapLibre's attribution once, after the preview's compact control becomes available. */
 function collapseMapAttribution(preview: HTMLDivElement | null) {

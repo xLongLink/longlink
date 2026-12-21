@@ -4,7 +4,7 @@ import { FormIllustration, type Illustration } from './form-illustration';
 import { Form, Text, Stack, Button, Dialog, Heading } from '@xlonglink/core/ui';
 import { FormProvider, type FieldValues, type UseFormReturn } from 'react-hook-form';
 
-type IllustratedFormProps<T extends FieldValues, U> = {
+interface IllustratedFormProps<T extends FieldValues, U> {
     form: UseFormReturn<T, unknown, U>;
     title: string;
     heading?: string;
@@ -15,7 +15,7 @@ type IllustratedFormProps<T extends FieldValues, U> = {
     onClose: () => void;
     action: ReactNode;
     children: ReactNode;
-};
+}
 
 export function IllustratedForm<T extends FieldValues, U>({
     form,

@@ -6,9 +6,14 @@ import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { Link as RouterLink, useLocation } from 'react-router';
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@xlonglink/core/ui';
 
-type NavigationTab = { href: string; icon?: ReactElement; label: string; prefetch?: () => void };
+interface NavigationTab {
+    href: string;
+    icon?: ReactElement;
+    label: string;
+    prefetch?: () => void;
+}
 
-type PlatformProps = {
+interface PlatformProps {
     action: ReactNode;
     activeTab?: string;
     breadcrumb?: ReactNode;
@@ -18,7 +23,7 @@ type PlatformProps = {
     sidebarHeader?: ReactNode;
     tabs?: readonly NavigationTab[];
     toolbarAction?: ReactNode;
-};
+}
 
 /** Finds the longest platform tab path that matches a pathname. */
 function findActiveTab(tabs: readonly NavigationTab[], pathname: string): NavigationTab | undefined {

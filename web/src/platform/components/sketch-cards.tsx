@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react';
 
-type SketchProps = { drawing: ReactNode; accent: string; labels?: string[] };
+interface SketchProps {
+    drawing: ReactNode;
+    accent: string;
+    labels?: string[];
+}
 type SketchCard = SketchProps & { title: string; description: ReactNode };
 
 export function SketchDefs() {

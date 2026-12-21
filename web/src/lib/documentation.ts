@@ -1,9 +1,9 @@
 import type { ComponentType, ElementType } from 'react';
 
-type Markdown = {
+interface Markdown {
     default: ComponentType<{ components: Record<string, ElementType> }>;
     frontmatter: { description: string; updated?: string };
-};
+}
 
 const indexIds: Partial<Record<string, string>> = {
     '/docs': 'introduction',

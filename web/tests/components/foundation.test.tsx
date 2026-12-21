@@ -9,25 +9,25 @@ const intersections: VisibilityObserver[] = [];
 
 /** Supplies viewport visibility at the DOM observer boundary. */
 class VisibilityObserver extends IntersectionObserver {
-    readonly onIntersection: IntersectionObserverCallback;
-    target: Element | undefined;
-    disconnected = false;
+    public readonly onIntersection: IntersectionObserverCallback;
+    public target: Element | undefined;
+    public disconnected = false;
 
-    constructor(onIntersection: IntersectionObserverCallback) {
+    public constructor(onIntersection: IntersectionObserverCallback) {
         super(onIntersection);
         this.onIntersection = onIntersection;
         intersections.push(this);
     }
 
-    override observe(target: Element) {
+    public override observe(target: Element) {
         this.target = target;
     }
 
-    override disconnect() {
+    public override disconnect() {
         this.disconnected = true;
     }
 
-    emit(visible: boolean) {
+    public emit(visible: boolean) {
         const target = this.target;
 
         if (!target || this.disconnected) return;

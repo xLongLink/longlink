@@ -11,9 +11,15 @@ import { Field, Icon, Text, Input, Stack, Button, Checkbox } from '@xlonglink/co
 
 export type DeploymentSolution = Pick<Solution, 'id' | 'name'>;
 
-type DeploymentReviewProps = { item: DeploymentSolution; onSaved: () => Promise<void>; onClose: () => void };
+interface DeploymentReviewProps {
+    item: DeploymentSolution;
+    onSaved: () => Promise<void>;
+    onClose: () => void;
+}
 
-type DeploymentDraft = { envs: Record<string, { value?: string; removed?: boolean }> };
+interface DeploymentDraft {
+    envs: Record<string, { value?: string; removed?: boolean }>;
+}
 
 function environmentEdits(envs: DeploymentDraft['envs']): Record<string, string | null> {
     const edits: [string, string | null][] = [];

@@ -3,7 +3,9 @@
 
 type ViewNode = React.JSX.Element | string | number | boolean | null | undefined | ViewNode[];
 type ViewComponent<P> = (props: P & { children?: ViewNode }) => React.JSX.Element;
-type ViewProps = { params: Readonly<Record<string, string>> };
+interface ViewProps {
+    params: Readonly<Record<string, string>>;
+}
 type ViewJson = Exclude<ViewData, Blob>;
 type Spacing = 0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10;
 

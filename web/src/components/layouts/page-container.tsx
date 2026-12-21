@@ -1,7 +1,12 @@
 import type { ReactNode } from 'react';
 import { Box, Stack } from '@xlonglink/core/ui';
 
-type PageContainerProps = { children: ReactNode; gap?: number; wide?: boolean; fill?: boolean };
+interface PageContainerProps {
+    children: ReactNode;
+    gap?: number;
+    wide?: boolean;
+    fill?: boolean;
+}
 
 /** Centers Platform content without inheriting padding from its surrounding layout. */
 export function PageContainer({ wide = false, fill = false, children, gap = 0 }: PageContainerProps) {

@@ -15,7 +15,7 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
     const yaml = 'apiVersion: v1\nusers:\n  - name: fixture\n    user:\n      token: test-only-token\n\n';
 
     class KubeconfigFile extends File {
-        override async text() {
+        public override async text() {
             return await read;
         }
     }
@@ -56,7 +56,7 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
                 const { promise: dismissed, resolve: finishDismissed } = Promise.withResolvers<string>();
 
                 class DismissedFile extends File {
-                    override async text() {
+                    public override async text() {
                         return await dismissed;
                     }
                 }
@@ -130,7 +130,7 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
                 let invalidReads = 0;
 
                 class InvalidFile extends File {
-                    override async text() {
+                    public override async text() {
                         invalidReads++;
 
                         return 'must not be read';
@@ -145,7 +145,7 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
 
                 // A failed read exposes only the safe error; a later selection can recover.
                 class UnreadableFile extends File {
-                    override async text(): Promise<string> {
+                    public override async text(): Promise<string> {
                         throw new Error('private file contents');
                     }
                 }
@@ -165,7 +165,7 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
                 const { promise: obsolete, resolve: finishObsolete } = Promise.withResolvers<string>();
 
                 class PendingFile extends File {
-                    override async text() {
+                    public override async text() {
                         return await obsolete;
                     }
                 }
