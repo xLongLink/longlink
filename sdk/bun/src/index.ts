@@ -116,6 +116,7 @@ function actorScope(handle: (...args: unknown[]) => unknown) {
 
 interface Options<T extends TObject, S extends Schema> {
     tabs?: Tab[];
+    assets?: string;
     env?: T;
     schema?: S;
 }
@@ -124,7 +125,7 @@ export type Solution<T extends TObject = TObject, S extends Schema = Record<stri
     typeof application<T, S>
 >;
 
-function solution<T extends TObject, S extends Schema>({ tabs, env, schema }: Options<T, S>) {
+function solution<T extends TObject, S extends Schema>({ tabs, assets, env, schema }: Options<T, S>) {
     const plugins: ((app: Solution<T, S>) => AnyElysia)[] = [];
     function create(config: Settings, database: Database<S>, web: Frontend) {
         const app = application(config, database, { web, schema: env ?? empty });
@@ -151,6 +152,11 @@ function solution<T extends TObject, S extends Schema>({ tabs, env, schema }: Op
                 'migrations',
                 async (config, database) => {
                     const web = await frontend('src/views', 'dist/web', tabs);
+                    if (assets !== undefined) {
+                        for await (const file of new Bun.Glob('**/*').scan(assets)) {
+                            web.files.set(`/assets/${file}`, `${assets}/${file}`);
+                        }
+                    }
                     return create(config, database, web);
                 },
                 schema
