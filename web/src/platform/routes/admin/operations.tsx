@@ -37,7 +37,9 @@ export default function Operations() {
                                 <Badge variant={operation.status === 'failed' ? 'destructive' : 'secondary'}>
                                     {statuses[operation.status]}
                                 </Badge>
-                                {operation.finished_at && <Timestamp value={operation.finished_at} />}
+                                {operation.finished_at !== null && operation.finished_at !== '' && (
+                                    <Timestamp value={operation.finished_at} />
+                                )}
                             </Stack>
                         </Stack>
                     )
@@ -97,12 +99,12 @@ export default function Operations() {
                         <Text>
                             <Text weight="bold">Created</Text> <Timestamp value={metadata.created_at} />
                         </Text>
-                        {metadata.finished_at && (
+                        {metadata.finished_at !== null && metadata.finished_at !== '' && (
                             <Text>
                                 <Text weight="bold">Finished</Text> <Timestamp value={metadata.finished_at} />
                             </Text>
                         )}
-                        {metadata.failed && (
+                        {Boolean(metadata.failed) && (
                             <Text>
                                 <Text weight="bold">Reason</Text> {metadata.failed}
                             </Text>

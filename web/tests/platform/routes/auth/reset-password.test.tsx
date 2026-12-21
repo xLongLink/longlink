@@ -57,7 +57,7 @@ it.each([204, 400])('admits a replacement reset link after submission status %s'
                 const observer = new MutationObserver(() => {
                     const text = output.querySelector('.native-auth-banner [role="status"]')?.textContent;
 
-                    if (text && announcements.at(-1) !== text) announcements.push(text);
+                    if (text !== undefined && text !== '' && announcements.at(-1) !== text) announcements.push(text);
                 });
 
                 observer.observe(output, { childList: true, subtree: true, characterData: true });

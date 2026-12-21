@@ -78,7 +78,7 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
     return (
         <Menu.Root open={isOpen} onOpenChange={setIsOpen}>
             <AccountMenuTrigger name={name} avatar={<Avatar shape="rounded" name={name} />}>
-                {resolvedName ? (
+                {resolvedName !== undefined && resolvedName !== '' ? (
                     <Text maxLines={1} size="sm">
                         {resolvedName}
                     </Text>

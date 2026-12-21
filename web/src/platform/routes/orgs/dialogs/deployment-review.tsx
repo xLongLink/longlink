@@ -131,11 +131,11 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                 <>
                     <Stack direction="horizontal" align="center" gap={3}>
                         <span className="min-w-0 flex-1 break-all text-center font-mono text-sm text-muted-foreground">
-                            {candidate.current_version || imageDigest(candidate.current_image)}
+                            {(candidate.current_version ?? '') || imageDigest(candidate.current_image)}
                         </span>
                         <Icon icon="arrow-right" tone="muted" aria-hidden="true" />
                         <span className="min-w-0 flex-1 break-all text-center font-mono text-sm">
-                            {candidate.metadata.version || imageDigest(candidate.metadata.image)}
+                            {(candidate.metadata.version ?? '') || imageDigest(candidate.metadata.image)}
                         </span>
                     </Stack>
                     {candidate.metadata.environments?.map((environment) => {
@@ -144,6 +144,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
 
                         const isRemoved = envs[environment.name]?.removed === true;
                         const required = environment.required && (!configured || isRemoved);
+                        const description = environment.description ?? '';
 
                         // Configured secrets remain hidden; blank untouched inputs preserve them.
                         return (
@@ -158,14 +159,14 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                                         } else if (configured) {
                                             placeholder = 'Configured: preserve existing value';
                                         } else {
-                                            placeholder = environment.description || 'Enter value';
+                                            placeholder = description || 'Enter value';
                                         }
 
                                         return (
                                             <Field
                                                 id={field.name}
                                                 label={environment.name}
-                                                description={environment.description || undefined}
+                                                description={description || undefined}
                                                 error={fieldState.error?.message}
                                                 required={required}
                                             >

@@ -258,7 +258,7 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
                     (candidate) => candidate.textContent?.trim() === 'Tags'
                 );
 
-                const picker = label?.htmlFor ? document.getElementById(label.htmlFor) : null;
+                const picker = label && label.htmlFor !== '' ? document.getElementById(label.htmlFor) : null;
 
                 if (!dialog || !(picker instanceof HTMLInputElement)) throw new Error('Expected the tag editor');
 

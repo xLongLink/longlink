@@ -58,7 +58,7 @@ it.each([
     // Act
     const data = { session: 'bootstrap-session' };
     receive({ source: parent, ports: [operationPort, assetPort], data });
-    const command = assetPort.postMessage.mock.calls[0]?.[0];
+    const command = assetPort.postMessage.mock.calls.at(0)?.[0];
     if (!command) throw new Error('Missing entry module request');
     const { id } = command;
     assetPort.onmessage?.(

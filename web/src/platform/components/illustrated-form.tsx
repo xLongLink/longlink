@@ -51,7 +51,7 @@ export function IllustratedForm<T extends FieldValues, U>({
                                     {heading}
                                 </Heading>
                                 {children}
-                                {error && (
+                                {Boolean(error) && (
                                     <Text role="alert" tone="destructive" size="sm">
                                         {error}
                                     </Text>

@@ -8,8 +8,11 @@ export type VerificationRequest = { signal: AbortSignal; token: string };
 /** Captures emailed credentials and owns their exchange, consumption, and cancellation. */
 export function useVerification<T>(storageKey: string, verify: (request: VerificationRequest) => Promise<T>) {
     const location = useLocation();
-    const fragmentToken = new URLSearchParams(location.hash.slice(1)).get('token');
-    const token = useMemo(() => fragmentToken || sessionStorage.getItem(storageKey) || '', [fragmentToken, storageKey]);
+    const fragmentToken = new URLSearchParams(location.hash.slice(1)).get('token') ?? '';
+    const token = useMemo(
+        () => fragmentToken || (sessionStorage.getItem(storageKey) ?? ''),
+        [fragmentToken, storageKey]
+    );
     const controller = useRef<AbortController | null>(null);
     const [verification, setVerification] = useState<{ status: 'verified'; data: T } | { status: 'error' } | null>(
         null
@@ -17,7 +20,7 @@ export function useVerification<T>(storageKey: string, verify: (request: Verific
     const { showBoundary } = useErrorBoundary();
 
     useLayoutEffect(() => {
-        if (fragmentToken) {
+        if (fragmentToken !== '') {
             sessionStorage.setItem(storageKey, fragmentToken);
             window.history.replaceState(window.history.state, '', `${location.pathname}${location.search}`);
         }

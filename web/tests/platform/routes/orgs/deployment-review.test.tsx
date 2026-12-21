@@ -369,7 +369,8 @@ describe('DeploymentReview', () => {
     /** Finds a secret input through its visible label. */
     function input(name: string): HTMLInputElement {
         const found = [...document.querySelectorAll('label')].find((item) => item.textContent?.startsWith(name));
-        const control = found?.htmlFor ? document.getElementById(found.htmlFor) : found?.querySelector('input');
+        const control =
+            found && found.htmlFor !== '' ? document.getElementById(found.htmlFor) : found?.querySelector('input');
 
         if (!(control instanceof HTMLInputElement)) throw new Error(`Input not found: ${name}`);
 

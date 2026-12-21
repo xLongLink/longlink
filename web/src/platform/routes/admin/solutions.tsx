@@ -37,7 +37,7 @@ export default function Solutions() {
                                     </Badge>
                                 )}
                             </Stack>
-                            {solution.description && (
+                            {Boolean(solution.description) && (
                                 <Text size="xs" tone="muted">
                                     {solution.description}
                                 </Text>
@@ -123,7 +123,7 @@ export default function Solutions() {
                         <Text>
                             <Text weight="bold">ID</Text> {metadata.id}
                         </Text>
-                        {metadata.description && (
+                        {Boolean(metadata.description) && (
                             <Text>
                                 <Text weight="bold">Description</Text> {metadata.description}
                             </Text>

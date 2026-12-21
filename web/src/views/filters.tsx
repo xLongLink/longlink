@@ -31,7 +31,8 @@ export function Filters<Value = unknown, Option = unknown>({
         }
     });
 
-    if (!id) return <core.Filters {...props} query={query} defaultQuery={defaultQuery} onQueryChange={onQueryChange} />;
+    if (id === undefined || id === '')
+        return <core.Filters {...props} query={query} defaultQuery={defaultQuery} onQueryChange={onQueryChange} />;
 
     return (
         <core.Filters

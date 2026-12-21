@@ -4,7 +4,7 @@ import { useCallback, useSyncExternalStore } from 'react';
 export function useMediaQuery(query: string) {
     const subscribe = useCallback(
         (notify: () => void) => {
-            if (!window.matchMedia) return () => {};
+            if (typeof window.matchMedia !== 'function') return () => {};
             const media = window.matchMedia(query);
             media.addEventListener('change', notify);
 

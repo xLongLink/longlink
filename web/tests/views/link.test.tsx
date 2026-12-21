@@ -149,8 +149,9 @@ it('leaves downloads, mail targets and new tabs to the browser inside the Platfo
             <Location />
         </>,
         async (output) => {
-            const [email, report, pricing] = output.querySelectorAll('a');
-            if (!email || !report || !pricing) throw new Error('Expected native anchors');
+            const elements = output.querySelectorAll('a');
+            if (elements.length < 3) throw new Error('Expected native anchors');
+            const [email, report, pricing] = elements;
 
             expect(email.getAttribute('href')).toBe('mailto:info@longlink.dev');
             expect(report.download).toBe('report.pdf');

@@ -83,7 +83,7 @@ it('installs the initial request persona before passive requests and reloads onl
         document.cookie = `${developmentCookie}=; Path=/; Max-Age=0`;
         const previousPersona = previousCookie.split('; ').find((cookie) => cookie.startsWith(`${developmentCookie}=`));
 
-        if (previousPersona) document.cookie = `${previousPersona}; Path=/; SameSite=Strict`;
+        if (previousPersona !== undefined) document.cookie = `${previousPersona}; Path=/; SameSite=Strict`;
     }
 });
 

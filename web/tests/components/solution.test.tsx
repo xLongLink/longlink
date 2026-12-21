@@ -1265,7 +1265,7 @@ describe('SolutionPage', () => {
         if (!frame?.contentWindow) throw new Error('Missing isolated frame');
         const session = frame.srcdoc.match(/__VIEW_SESSION__="([^"]+)"/)?.[1];
 
-        if (!session) throw new Error('Missing bootstrap session');
+        if (session === undefined) throw new Error('Missing bootstrap session');
         const transfer = vi.spyOn(frame.contentWindow, 'postMessage');
 
         return { frame, session, transfer };

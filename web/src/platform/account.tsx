@@ -37,7 +37,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         }
 
         // Keep previews local until the profile write settles.
-        if (!accountId || !cachedPreference || isSaving) return;
+        if (accountId === undefined || accountId === '' || cachedPreference === undefined || isSaving) return;
 
         try {
             if (localStorage.getItem(appearanceCacheKey) !== cachedPreference)

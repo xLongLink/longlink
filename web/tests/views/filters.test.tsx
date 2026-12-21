@@ -79,7 +79,7 @@ it('rejects unsafe or oversized URL queries without changing valid nested semant
             { id: 'nested', type: 'group', combinator: 'and', rules: [] }
         ]
     };
-    const rule = query.rules[0];
+    const rule = query.rules.at(0);
     if (!rule || rule.type !== 'rule') throw new Error('Missing rule');
 
     // Act and assert

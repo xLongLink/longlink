@@ -20,10 +20,10 @@ import {
 
 const pageSize = 25;
 
-function SolutionBanner({ src }: { src: string }) {
+function SolutionBanner({ src }: { src?: string | null }) {
     const [failed, setFailed] = useState(false);
 
-    if (failed) return null;
+    if (failed || typeof src !== 'string' || src === '') return null;
 
     return (
         <img
@@ -123,7 +123,7 @@ export default function ExploreSolutions() {
             <>
                 <Stack as="ul" gap={4}>
                     {solutions.map((solution) => {
-                        const { banner } = solution;
+                        const version = solution.deployed_version ?? '';
 
                         return (
                             <li key={solution.id}>
@@ -132,7 +132,7 @@ export default function ExploreSolutions() {
                                     className="block rounded-xl wrap-anywhere hover:ring-1 hover:ring-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                                 >
                                     <Card padding="none">
-                                        {banner && <SolutionBanner key={banner} src={banner} />}
+                                        <SolutionBanner key={solution.banner} src={solution.banner} />
                                         <Stack gap={4} padding={4}>
                                             <Stack direction="horizontal" align="start" justify="between" gap={4}>
                                                 <Item size="fill">
@@ -153,15 +153,15 @@ export default function ExploreSolutions() {
                                                         </Stack>
                                                     </Stack>
                                                 </Item>
-                                                {solution.deployed_version && (
+                                                {version && (
                                                     <Badge variant="outline">
                                                         <span className="min-w-0 text-muted-foreground tabular-nums whitespace-normal [overflow-wrap:anywhere]">
-                                                            v{solution.deployed_version.replace(/^v/, '')}
+                                                            v{version.replace(/^v/, '')}
                                                         </span>
                                                     </Badge>
                                                 )}
                                             </Stack>
-                                            {solution.description && (
+                                            {Boolean(solution.description) && (
                                                 <Text as="p" size="sm">
                                                     {solution.description}
                                                 </Text>

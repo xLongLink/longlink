@@ -19,7 +19,7 @@ export function OrganizationBreadcrumb({
     if (solutionName !== undefined) {
         items.push({ label: solutionName, href: solutionHref });
 
-        if (solution) {
+        if (solution !== undefined && solution !== '') {
             items.push(...buildBreadcrumbs(path).map(({ label, href }) => ({ label, href: `${solutionHref}${href}` })));
         }
     }

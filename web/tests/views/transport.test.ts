@@ -42,7 +42,7 @@ describe('Solution HTTP transport', () => {
 
         // SAFETY: TCP listen above guarantees an IP address rather than a Unix socket path.
         const address = server.address();
-        if (!address || typeof address === 'string') throw new Error('Expected a TCP address');
+        if (address === null || typeof address === 'string') throw new Error('Expected a TCP address');
 
         // Act
         const completion = load(`http://127.0.0.1:${address.port}/source`, { signal: controller.signal }).then(
@@ -112,7 +112,7 @@ describe('Solution HTTP transport', () => {
 
             // SAFETY: TCP listen above guarantees an IP address rather than a Unix socket path.
             const address = server.address();
-            if (!address || typeof address === 'string') throw new Error('Expected a TCP address');
+            if (address === null || typeof address === 'string') throw new Error('Expected a TCP address');
 
             // Observe settlement without leaving an unhandled rejection on a failed assertion.
             let settled = false;

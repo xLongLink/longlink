@@ -98,47 +98,50 @@ export default function ExploreCompanies() {
             <div>
                 {data.items.length > 0 ? (
                     <ul aria-label="Companies" className="divide-y border-y text-sm">
-                        {data.items.map((company) => (
-                            <li key={company.id} className="hover:bg-muted/50">
-                                <Stack direction="horizontal" align="center" gap={2} padding={2}>
-                                    <Avatar
-                                        src={company.logo}
-                                        name={company.name}
-                                        shape="rounded"
-                                        size="lg"
-                                        aria-hidden
-                                    />
-                                    <Box>
-                                        <Link
-                                            to={`/ch/${encodeURIComponent(company.slug)}`}
-                                            className="block truncate hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                                        >
-                                            {company.name}
-                                        </Link>
-                                        {(company.canton || company.sector || company.website) && (
-                                            <div className="mt-0.5 flex min-w-0 items-center gap-1 text-muted-foreground">
-                                                {company.canton && <span>{company.canton}</span>}
-                                                {company.canton && company.sector && <span aria-hidden>·</span>}
-                                                {company.sector && <Text maxLines={1}>{company.sector}</Text>}
-                                                {(company.canton || company.sector) && company.website && (
-                                                    <span aria-hidden>·</span>
-                                                )}
-                                                {company.website && (
-                                                    <a
-                                                        href={company.website}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="truncate hover:underline"
-                                                    >
-                                                        {new URL(company.website).hostname}
-                                                    </a>
-                                                )}
-                                            </div>
-                                        )}
-                                    </Box>
-                                </Stack>
-                            </li>
-                        ))}
+                        {data.items.map((company) => {
+                            const canton = company.canton ?? '';
+                            const sector = company.sector ?? '';
+                            const website = company.website ?? '';
+                            return (
+                                <li key={company.id} className="hover:bg-muted/50">
+                                    <Stack direction="horizontal" align="center" gap={2} padding={2}>
+                                        <Avatar
+                                            src={company.logo}
+                                            name={company.name}
+                                            shape="rounded"
+                                            size="lg"
+                                            aria-hidden
+                                        />
+                                        <Box>
+                                            <Link
+                                                to={`/ch/${encodeURIComponent(company.slug)}`}
+                                                className="block truncate hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                            >
+                                                {company.name}
+                                            </Link>
+                                            {(canton || sector || website) && (
+                                                <div className="mt-0.5 flex min-w-0 items-center gap-1 text-muted-foreground">
+                                                    {canton && <span>{canton}</span>}
+                                                    {canton && sector && <span aria-hidden>·</span>}
+                                                    {sector && <Text maxLines={1}>{sector}</Text>}
+                                                    {(canton || sector) && website && <span aria-hidden>·</span>}
+                                                    {website && (
+                                                        <a
+                                                            href={website}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="truncate hover:underline"
+                                                        >
+                                                            {new URL(website).hostname}
+                                                        </a>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </Box>
+                                    </Stack>
+                                </li>
+                            );
+                        })}
                     </ul>
                 ) : (
                     <Box paddingBlock={6}>

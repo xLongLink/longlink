@@ -50,7 +50,7 @@ it.each([false, true])('revokes allocated capabilities for failed transfer=%s', 
                 if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
                 const session = /__VIEW_SESSION__=("[^"]+");/.exec(frame.srcdoc)?.[1];
 
-                if (!session) throw new Error('Expected bootstrap session');
+                if (session === undefined) throw new Error('Expected bootstrap session');
                 const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {
                     if (failTransfer) throw new Error('Capability transfer failed');
                 });
@@ -155,7 +155,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                 if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
                 const session = /__VIEW_SESSION__=("[^"]+");/.exec(frame.srcdoc)?.[1];
 
-                if (!session) throw new Error('Expected bootstrap session');
+                if (session === undefined) throw new Error('Expected bootstrap session');
                 const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
 
                 try {
@@ -327,7 +327,7 @@ it('navigates within the Solution', async () => {
             if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
             const session = /__VIEW_SESSION__=("[^"]+");/.exec(frame.srcdoc)?.[1];
 
-            if (!session) throw new Error('Expected bootstrap session');
+            if (session === undefined) throw new Error('Expected bootstrap session');
             const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
 
             try {
@@ -401,7 +401,7 @@ it('updates menu fragments and query keys independently and restores history ove
             if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
             const document = frame.srcdoc;
             const session = /__VIEW_SESSION__=("[^"]+");/.exec(document)?.[1];
-            if (!session) throw new Error('Expected bootstrap session');
+            if (session === undefined) throw new Error('Expected bootstrap session');
             const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
 
             try {
@@ -480,7 +480,7 @@ it('updates menu fragments and query keys independently and restores history ove
                     )
                 );
                 const previousUrl = mounted.querySelector('output')?.textContent;
-                if (!previousUrl) throw new Error('Expected current URL');
+                if (previousUrl === undefined || previousUrl === '') throw new Error('Expected current URL');
                 ports[0].postMessage({ type: 'menu', slug: '' });
                 ports[0].postMessage({ type: 'menu', slug: '../admin?filter=private' });
                 ports[0].postMessage({ type: 'menu', slug: 'a'.repeat(257) });
@@ -551,7 +551,7 @@ it('returns binary file replies without opening a host preview', async () => {
                 if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
                 const session = /__VIEW_SESSION__=("[^"]+");/.exec(frame.srcdoc)?.[1];
 
-                if (!session) throw new Error('Expected bootstrap session');
+                if (session === undefined) throw new Error('Expected bootstrap session');
                 const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
 
                 try {
@@ -584,7 +584,7 @@ it('returns binary file replies without opening a host preview', async () => {
                     // Assert
                     const pdf: unknown = postMessage.mock.lastCall?.[0];
 
-                    if (!pdf || typeof pdf !== 'object' || !('data' in pdf) || !(pdf.data instanceof Blob)) {
+                    if (pdf === null || typeof pdf !== 'object' || !('data' in pdf) || !(pdf.data instanceof Blob)) {
                         throw new Error('Expected PDF Blob reply');
                     }
                     expect(postMessage).toHaveBeenLastCalledWith({ id: 0, ok: true, data: pdf.data });
@@ -605,7 +605,7 @@ it('returns binary file replies without opening a host preview', async () => {
                     const source: unknown = postMessage.mock.lastCall?.[0];
 
                     if (
-                        !source ||
+                        source === null ||
                         typeof source !== 'object' ||
                         !('data' in source) ||
                         !(source.data instanceof Blob)

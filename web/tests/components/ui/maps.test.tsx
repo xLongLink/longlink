@@ -73,7 +73,8 @@ jest.mock('maplibre-gl', () => ({
             return this;
         }
         fire(event: string, layer?: string, value?: unknown) {
-            for (const listener of this.listeners.get(layer ? `${event}:${layer}` : event) ?? []) listener(value);
+            const key = layer === undefined || layer === '' ? event : `${event}:${layer}`;
+            for (const listener of this.listeners.get(key) ?? []) listener(value);
         }
         addSource(id: string, options: { data: Source['data'] }) {
             const source: Source = {
