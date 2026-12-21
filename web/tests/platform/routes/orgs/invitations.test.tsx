@@ -126,7 +126,7 @@ it('guards revocation through deletion and refresh, reports failure, and permits
     // Arrange
     const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
-    const reportError = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
     const invitations = schemas.zOrganizationInvitationResponse.array().parse([
         {
             id: '00000000-0000-4000-8000-000000000003',

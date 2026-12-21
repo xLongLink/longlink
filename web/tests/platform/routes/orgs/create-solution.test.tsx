@@ -64,7 +64,9 @@ it('gates creation on inspection and validation, retaining configuration through
                 onSaved={async () => {
                     await client.invalidateQueries({ queryKey: ['api', path], exact: true });
                 }}
-                onClose={() => completions.push('created')}
+                onClose={() => {
+                    completions.push('created');
+                }}
             />,
             async () => {
                 const events = userEvent.setup();
@@ -186,8 +188,8 @@ it('reports failed inspection and allows retrying the same image without losing 
     // Arrange
     const image = 'ghcr.io/xlonglink/sample:latest';
     const responses: Array<(response: Response) => void> = [];
-    const reportError = vi.fn();
-    const onClose = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
+    const onClose = vi.fn<() => void>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
 
@@ -263,8 +265,8 @@ it('reports failed inspection and allows retrying the same image without losing 
 
 it('cancels inspection when its creation attempt unmounts without reporting an error', async () => {
     // Arrange
-    const reportError = vi.fn();
-    const onClose = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
+    const onClose = vi.fn<() => void>();
     const requests: Request[] = [];
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);

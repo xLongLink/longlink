@@ -38,7 +38,7 @@ it('hydrates cached appearance, follows cross-tab mode changes, and restores hos
     vm.runInNewContext(appearanceBootstrap, { document, location, localStorage });
     expect(html.dataset.theme).toBe('dark');
 
-    const recover = vi.fn();
+    const recover = vi.fn<(error: unknown) => void>();
     const root = hydrateRoot(output, content, { onRecoverableError: recover });
 
     try {

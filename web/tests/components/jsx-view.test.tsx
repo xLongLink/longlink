@@ -106,7 +106,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
     const cachedModules = new Map<string, string>();
     const version = 'a'.repeat(64);
     const fetched: string[] = [];
-    const reportError = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
     function Location() {
         const location = useLocation();
         return (
@@ -526,7 +526,7 @@ it('returns binary file replies without opening a host preview', async () => {
         if (path === '/proxy/source') return new Response(text, { headers: { 'Content-Type': 'text/html' } });
         throw new Error(`Unexpected request: ${path}`);
     });
-    const reportError = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
 
     try {
         await withMounted(

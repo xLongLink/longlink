@@ -6,7 +6,7 @@ import { it, expect, vi } from 'vitest';
 import { UrlStateContext } from '@/views/capabilities';
 
 it('restores controlled tabs from navigation without echoing local selections or resetting a new key', async () => {
-    const change = vi.fn();
+    const change = vi.fn<(value: string) => void>();
     function Example() {
         const [id, setId] = useState('orders');
         const [search, setSearch] = useState('?orders=history');

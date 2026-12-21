@@ -45,7 +45,11 @@ async function withInvoices(
                 <MemoryRouter>
                     <AppearanceProvider preference={{ theme: 'dark' }}>
                         <QueryClientProvider client={client}>
-                            <ApiErrorContext value={(error) => errors.push(error)}>
+                            <ApiErrorContext
+                                value={(error) => {
+                                    errors.push(error);
+                                }}
+                            >
                                 <Invoices base={base} canManage={canManage} />
                             </ApiErrorContext>
                         </QueryClientProvider>

@@ -61,7 +61,11 @@ async function withOrganizationSettings(
     client.setQueryData(['api', '/api/v1/me/organizations'], [access]);
 
     await withMounted(
-        <ApiErrorContext value={(error) => errors.push(error)}>
+        <ApiErrorContext
+            value={(error) => {
+                errors.push(error);
+            }}
+        >
             <TestAccountProvider>
                 <ApiBoundary>
                     <AccountRole />

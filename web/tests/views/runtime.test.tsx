@@ -1,9 +1,8 @@
 // @vitest-environment happy-dom
+import { $ } from 'bun';
 import { act } from 'react';
 import path from 'node:path';
-import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
-import { execFile } from 'node:child_process';
 import { commandSchema } from '@/views/protocol';
 import { it, expect, vi, beforeAll } from 'vitest';
 import userEvent from '@testing-library/user-event';
@@ -101,8 +100,8 @@ it('starts the emitted runtime, renders a host response, and releases pending wo
     mount.id = 'view';
     document.body.append(mount);
     const channel = new MessageChannel();
-    const settled = vi.fn();
-    const unmounted = vi.fn();
+    const settled = vi.fn<(event: Event) => void>();
+    const unmounted = vi.fn<(event: Event) => void>();
     const requests: string[] = [];
     window.addEventListener('packaged-request-settled', settled);
     window.addEventListener('packaged-view-unmounted', unmounted);
@@ -116,10 +115,9 @@ it('starts the emitted runtime, renders a host response, and releases pending wo
     };
 
     try {
-        await promisify(execFile)('bun', ['run', 'build:views', directory], {
-            cwd: path.resolve(import.meta.dirname, '../..'),
-            env: { ...process.env, NODE_ENV: 'production' }
-        });
+        await $`NODE_ENV=production bun run build:views ${directory}`
+            .cwd(path.resolve(import.meta.dirname, '../..'))
+            .quiet();
         window.__VIEW_SESSION__ = 'packaged-runtime-session';
         const initialize = await loadRuntime(pathToFileURL(path.join(directory, 'entry.js')).href);
 
@@ -224,7 +222,7 @@ it('rejects an unfinished authored submission with View closed on pagehide befor
 
     const close = vi.spyOn(runtime.channel.port1, 'close');
     const received = vi.fn();
-    const settled = vi.fn();
+    const settled = vi.fn<(event: Event) => void>();
     window.addEventListener('pending-request-settled', settled);
     runtime.channel.port2.onmessage = (event: MessageEvent<unknown>) => {
         const command = commandSchema.parse(event.data);
@@ -264,7 +262,7 @@ it('rejects an upload that finishes reading after pagehide without sending it to
         finishRead = resolve;
     });
     const read = vi.spyOn(File.prototype, 'arrayBuffer').mockReturnValue(bytes);
-    const settled = vi.fn();
+    const settled = vi.fn<(event: Event) => void>();
     window.addEventListener('upload-settled', settled);
     const runtime = await initializeRuntime(`export default function View() {
         const form = useForm('/api/upload');
@@ -422,7 +420,7 @@ it('rejects non-Blob binary replies before they reach file renderers', async () 
 
 it('renders file bytes inside the View and releases them with authored effects on pagehide', async () => {
     // Observe real unmount cleanup without keeping the authored tree alive.
-    const cleaned = vi.fn();
+    const cleaned = vi.fn<(event: Event) => void>();
     window.addEventListener('authored-cleanup', cleaned);
     const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:inline-file');
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});

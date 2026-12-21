@@ -17,7 +17,7 @@ it('loads cards only with management access and hides them even when a refresh f
     // Arrange
     const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
-    const reportError = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
     const requests: string[] = [];
     const card = { id: 'pm_private', brand: 'visa', last4: '4242', exp_month: 12, exp_year: 2030, is_default: true };
     let finishRefresh: (response: Response) => void = () => {};
@@ -133,7 +133,7 @@ it('attempts checkout offline, guards rapid activation, and permits retry after 
     // Arrange
     const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
-    const reportError = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
     let finish: (response: Response) => void = () => {};
     const checkout = new Promise<Response>((resolve) => {
         finish = resolve;

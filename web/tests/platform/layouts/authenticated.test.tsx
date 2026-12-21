@@ -17,7 +17,7 @@ function ProtectedOrganizations({ onMount }: { onMount: () => void }) {
 
 it('mounts protected content only after the identity request succeeds', async () => {
     // Arrange
-    const mounted = vi.fn();
+    const mounted = vi.fn<() => void>();
     let respond!: (response: Response) => void;
     const response = new Promise<Response>((resolve) => {
         respond = resolve;

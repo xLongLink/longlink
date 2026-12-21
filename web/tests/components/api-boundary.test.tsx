@@ -17,7 +17,7 @@ it('keeps a pending read inside the existing shell and replaces its skeleton whe
         respond = resolve;
     });
     const transport = vi.spyOn(globalThis, 'fetch').mockReturnValue(pending);
-    const reportError = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
     function Orders() {
         const [orders] = useApi('/api/orders', z.object({ name: z.string() }));
         return <p>{orders.name}</p>;
@@ -84,7 +84,11 @@ it('resets the failed read when navigating to another page', async () => {
     try {
         // Act
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <Link to="/healthy">Healthy orders</Link>
                 <ApiBoundary>
                     <Routes>

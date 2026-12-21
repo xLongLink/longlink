@@ -50,7 +50,11 @@ it('trims blur saves, locks the pending field, and publishes the canonical accou
 
     try {
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <AccountSettings />
             </ApiErrorContext>,
             async (output) => {
@@ -252,7 +256,11 @@ it('keeps a failed name draft and saves it successfully on retry', async () => {
 
     try {
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <AccountSettings />
             </ApiErrorContext>,
             async (output) => {
@@ -323,7 +331,11 @@ it.each(['  Owner  ', '   '])('does not save an unchanged or blank name on blur:
 
     try {
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <AccountSettings />
             </ApiErrorContext>,
             async (output) => {

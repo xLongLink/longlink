@@ -63,7 +63,7 @@ it.each([
             .fn<NonNullable<ContextType<typeof RequestContext>>>()
             .mockRejectedValueOnce(cause)
             .mockResolvedValue(null);
-        const reportError = vi.fn();
+        const reportError = vi.fn<(error: unknown) => void>();
         const callbackError = new Error('Callback failed');
         const onError = vi.fn(async (_error: Error) => {
             throw callbackError;

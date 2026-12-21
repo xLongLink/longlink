@@ -35,7 +35,13 @@ export default function Register() {
             <Stack gap={3}>
                 <Separator />
                 <FormProvider {...form}>
-                    <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
+                    <Form
+                        noValidate
+                        onSubmit={(event) => {
+                            void form.handleSubmit(save)(event);
+                        }}
+                        aria-busy={form.formState.isSubmitting}
+                    >
                         <Stack gap={3}>
                             <Field name="email" required label="Email">
                                 <Input aria-required="true" autoComplete="email" type="email" />

@@ -229,7 +229,7 @@ it('shares callback submissions until asynchronous error handling finishes and a
     });
     const cause = new Error('Unavailable');
     const action = vi.fn<(value: string) => Promise<void>>().mockRejectedValueOnce(cause).mockResolvedValue(undefined);
-    const reportError = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
     const onError = vi.fn(async () => {
         startedHandling();
         await handling;

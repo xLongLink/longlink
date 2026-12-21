@@ -92,7 +92,13 @@ export default function Login() {
                 <Separator />
                 <Stack gap={2}>
                     <FormProvider {...form}>
-                        <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
+                        <Form
+                            noValidate
+                            onSubmit={(event) => {
+                                void form.handleSubmit(save)(event);
+                            }}
+                            aria-busy={form.formState.isSubmitting}
+                        >
                             <Stack gap={2}>
                                 <Field name="email" label="Email">
                                     <Input autoComplete="username" type="email" />

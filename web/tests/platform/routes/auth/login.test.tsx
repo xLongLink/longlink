@@ -82,7 +82,11 @@ it.each([
 
         try {
             await withMounted(
-                <ApiErrorContext value={(error) => errors.push(error)}>
+                <ApiErrorContext
+                    value={(error) => {
+                        errors.push(error);
+                    }}
+                >
                     <LocationProbe />
                     <AccountProvider>
                         <ApiBoundary>
@@ -242,7 +246,11 @@ it('reports a failed identity refresh without redirecting and lets the retained 
 
     try {
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <LocationProbe />
                 <AccountProvider>
                     <ApiBoundary>
@@ -458,7 +466,11 @@ it('uses document navigation for enabled OAuth providers without submitting pass
 
     try {
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <AccountProvider>
                     <ApiBoundary>
                         <Page />

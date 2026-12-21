@@ -381,7 +381,12 @@ it('reports direct API failures without a legacy toast provider and clears prior
                 >
                     Change order
                 </button>
-                <button type="button" onClick={() => client.setQueryData(['api', '/api/v1/me'], { id: 'account-b' })}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        client.setQueryData(['api', '/api/v1/me'], { id: 'account-b' });
+                    }}
+                >
                     Switch account
                 </button>
             </>

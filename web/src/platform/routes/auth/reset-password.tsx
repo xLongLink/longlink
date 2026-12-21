@@ -91,7 +91,13 @@ function ResetPasswordForm() {
     } else {
         body = (
             <FormProvider {...form}>
-                <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
+                <Form
+                    noValidate
+                    onSubmit={(event) => {
+                        void form.handleSubmit(save)(event);
+                    }}
+                    aria-busy={form.formState.isSubmitting}
+                >
                     <Stack gap={4}>
                         <Field name="password" required label="New password">
                             <Input autoComplete="new-password" aria-required="true" type="password" />

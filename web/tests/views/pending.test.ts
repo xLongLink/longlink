@@ -53,7 +53,7 @@ it('settles concurrent replies independently and disposes unresolved requests an
         secondId = id;
     });
     const closed = new Error('View closed');
-    const send = vi.fn();
+    const send = vi.fn<(id: number) => void>();
 
     try {
         // Act

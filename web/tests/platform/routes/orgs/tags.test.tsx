@@ -219,7 +219,7 @@ it.each(['create', 'edit'] as const)(
 it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag edits: %s', async (edit) => {
     // Arrange an existing assignment and observe only the external write boundary.
     const writes: unknown[] = [];
-    const completed = vi.fn();
+    const completed = vi.fn<() => void>();
     const user = userEvent.setup();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {

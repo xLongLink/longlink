@@ -356,7 +356,7 @@ describe('SolutionPage', () => {
             if (!Array.isArray(ports) || !(ports[1] instanceof MessagePort))
                 throw new Error('Missing asset capability');
             const assets = ports[1];
-            const closed = vi.fn();
+            const closed = vi.fn<() => void>();
             assets.on('close', closed);
 
             try {
@@ -388,7 +388,9 @@ describe('SolutionPage', () => {
         });
         const port = await connectView(await renderPage('/home'));
         const replies: unknown[] = [];
-        port.on('message', replies.push.bind(replies));
+        port.on('message', (message: unknown) => {
+            replies.push(message);
+        });
 
         try {
             // Act
@@ -423,7 +425,9 @@ describe('SolutionPage', () => {
         });
         const port = await connectView(await renderPage('/home'));
         const replies: unknown[] = [];
-        port.on('message', replies.push.bind(replies));
+        port.on('message', (message: unknown) => {
+            replies.push(message);
+        });
         const barrier = new MessageChannel();
 
         try {
@@ -802,7 +806,9 @@ describe('SolutionPage', () => {
             const output = await renderPage('/home');
             const replies: unknown[] = [];
             let port = await connectView(output, 1);
-            port.on('message', replies.push.bind(replies));
+            port.on('message', (message: unknown) => {
+                replies.push(message);
+            });
 
             try {
                 // Act
@@ -828,7 +834,9 @@ describe('SolutionPage', () => {
                     });
                     port = await connectView(output, 1);
                     replies.length = 0;
-                    port.on('message', replies.push.bind(replies));
+                    port.on('message', (message: unknown) => {
+                        replies.push(message);
+                    });
                     port.postMessage({ id: 1, path: 'entry.js' });
 
                     // Assert
@@ -846,7 +854,9 @@ describe('SolutionPage', () => {
                 port.close();
                 port = await connectView(output, 1);
                 replies.length = 0;
-                port.on('message', replies.push.bind(replies));
+                port.on('message', (message: unknown) => {
+                    replies.push(message);
+                });
                 port.postMessage({ id: 1, path: 'entry.js' });
 
                 // Assert
@@ -1296,7 +1306,7 @@ describe('SolutionPage', () => {
 
         await act(async () => {
             mountedRoot.render(
-                <ApiErrorContext value={createErrorReporter(vi.fn())}>
+                <ApiErrorContext value={createErrorReporter(vi.fn<(message: string) => void>())}>
                     <QueryClientProvider client={client}>
                         <MemoryRouter initialEntries={[initialPath]}>
                             <Routes>

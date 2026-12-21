@@ -144,7 +144,7 @@ it.each(['rejected', 'non-image', 'missing', 'empty'] as const)(
 it('recovers from an inline decode failure on source change without revoking caller URLs', async () => {
     // A failed image must not leave the next source stuck in its placeholder state.
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
-    const onError = vi.fn();
+    const onError = vi.fn<(event: React.SyntheticEvent<HTMLImageElement>) => void>();
     const request = vi.fn(async () => new Blob());
 
     function Photo() {

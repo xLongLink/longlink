@@ -18,7 +18,7 @@ function PermissionsHost() {
 
 it.each(['Cancel', 'Escape', 'Close'])('dismisses the permissions dialog with %s', async (dismissal) => {
     // Arrange
-    const reportError = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
     const user = userEvent.setup();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -67,7 +67,7 @@ it('retries a failed assignment read within the permissions dialog', async () =>
     // Arrange
     const revision = '00000000-0000-4000-8000-000000000001';
     const member = '00000000-0000-4000-8000-000000000002';
-    const reportError = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
     const user = userEvent.setup();
     let assignmentReads = 0;
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
@@ -155,7 +155,7 @@ it('discards edited drafts when the deployed permissions revision changes', asyn
 
     try {
         await withMounted(
-            <ApiErrorContext value={vi.fn()}>
+            <ApiErrorContext value={vi.fn<(error: unknown) => void>()}>
                 <Host />
             </ApiErrorContext>,
             async () => {
@@ -210,8 +210,8 @@ it.each(['read', null])('discards a reverted role draft when the saved role is %
     const revision = '00000000-0000-4000-8000-000000000001';
     const member = '00000000-0000-4000-8000-000000000002';
     const writes: unknown[] = [];
-    const close = vi.fn();
-    const reportError = vi.fn();
+    const close = vi.fn<() => void>();
+    const reportError = vi.fn<(error: unknown) => void>();
     const user = userEvent.setup();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -287,8 +287,8 @@ it('retains an explicit no-access draft after save failure and retries against t
     const revision = '00000000-0000-4000-8000-000000000001';
     const member = '00000000-0000-4000-8000-000000000002';
     const writes: unknown[] = [];
-    const close = vi.fn();
-    const reportError = vi.fn();
+    const close = vi.fn<() => void>();
+    const reportError = vi.fn<(error: unknown) => void>();
     let finishFirstWrite: (response: Response) => void = () => {};
 
     const firstWrite = new Promise<Response>((resolve) => {
@@ -394,8 +394,8 @@ it('retries only the outstanding member draft after a partially successful save'
         { id: '00000000-0000-4000-8000-000000000004', name: 'Casey' }
     ];
     const writes: { memberId: string; body: unknown }[] = [];
-    const close = vi.fn();
-    const reportError = vi.fn();
+    const close = vi.fn<() => void>();
+    const reportError = vi.fn<(error: unknown) => void>();
     const user = userEvent.setup();
     let failed = false;
     const assignmentReads: string[] = [];

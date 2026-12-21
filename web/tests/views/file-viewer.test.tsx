@@ -27,7 +27,9 @@ function RefreshableFile() {
             <FileViewer src="/api/report" title={title} />
             <button
                 type="button"
-                onClick={async () => await client.refetchQueries({ queryKey: ['api', '/api/report'] })}
+                onClick={() => {
+                    void client.refetchQueries({ queryKey: ['api', '/api/report'] });
+                }}
             >
                 Refresh
             </button>
@@ -81,8 +83,11 @@ it.each([undefined, 'page'] as const)(
             },
             getTextContent: async () => ({ items: [{ str: `Page ${page}` }] })
         }));
-        createWorker.mockReturnValueOnce({ destroy: vi.fn() });
-        getDocument.mockReturnValueOnce({ promise: Promise.resolve({ numPages: 2, getPage }), destroy: vi.fn() });
+        createWorker.mockReturnValueOnce({ destroy: vi.fn<() => void>() });
+        getDocument.mockReturnValueOnce({
+            promise: Promise.resolve({ numPages: 2, getPage }),
+            destroy: vi.fn<() => void>()
+        });
 
         async function resize(width: number, height: number) {
             const observer = observers.at(-1);
@@ -206,7 +211,12 @@ it.each([
                 <button type="button" onClick={() => setTitle('Updated invoice')}>
                     Rename
                 </button>
-                <button type="button" onClick={async () => await client.refetchQueries()}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        void client.refetchQueries();
+                    }}
+                >
                     Refresh
                 </button>
             </>
@@ -502,8 +512,8 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
     const latest = deferred<TestDocument>();
     const document = { numPages: 3 };
     const replacement = { numPages: 1 };
-    const destroy = [vi.fn(), vi.fn(), vi.fn()];
-    const workers = [vi.fn(), vi.fn(), vi.fn()];
+    const destroy = [vi.fn<() => void>(), vi.fn<() => void>(), vi.fn<() => void>()];
+    const workers = [vi.fn<() => void>(), vi.fn<() => void>(), vi.fn<() => void>()];
     const ports: Array<EventTarget & { terminate: ReturnType<typeof vi.fn> }> = [];
     vi.stubGlobal(
         'Worker',

@@ -24,7 +24,7 @@ it.each([
 ])('blocks nested solution content when membership returns $status', async ({ status, title }) => {
     // Arrange
     const errors: unknown[] = [];
-    const mounted = vi.fn();
+    const mounted = vi.fn<() => void>();
     let respond!: (response: Response) => void;
     const response = new Promise<Response>((resolve) => {
         respond = resolve;
@@ -34,7 +34,11 @@ it.each([
     try {
         // Act
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <TestAccountProvider>
                     <Routes>
                         <Route element={<Layout />}>
@@ -198,7 +202,7 @@ it.each([
     const base = `/api/v1/organizations/${membership.organization.id}`;
     const requests: string[] = [];
     const errors: unknown[] = [];
-    const mounted = vi.fn();
+    const mounted = vi.fn<() => void>();
     let respond!: (response: Response) => void;
     const response = new Promise<Response>((resolve) => {
         respond = resolve;
@@ -221,7 +225,11 @@ it.each([
     try {
         // Act
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <TestAccountProvider>
                     <Routes>
                         <Route element={<Layout />}>
@@ -289,8 +297,8 @@ it.each([
 
 it('mounts nested solution content only after membership is admitted', async () => {
     // Arrange
-    const mounted = vi.fn();
-    const reportError = vi.fn();
+    const mounted = vi.fn<() => void>();
+    const reportError = vi.fn<(error: unknown) => void>();
     let respond!: (response: Response) => void;
     const response = new Promise<Response>((resolve) => {
         respond = resolve;

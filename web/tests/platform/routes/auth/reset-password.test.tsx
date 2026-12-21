@@ -41,7 +41,11 @@ it.each([204, 400])('admits a replacement reset link after submission status %s'
 
     try {
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <ApiBoundary>
                     <Page />
                     <Link to="/auth/reset-password#token=replacement-proof">Use replacement link</Link>
@@ -157,7 +161,11 @@ it('allows password editing only after the reset token exchange succeeds', async
     try {
         // Act
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <ApiBoundary>
                     <Page />
                 </ApiBoundary>

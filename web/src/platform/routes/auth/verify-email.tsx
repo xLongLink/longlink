@@ -117,7 +117,13 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
             <Stack gap={3}>
                 <Separator />
                 <FormProvider {...form}>
-                    <Form noValidate onSubmit={form.handleSubmit(save)} aria-busy={form.formState.isSubmitting}>
+                    <Form
+                        noValidate
+                        onSubmit={(event) => {
+                            void form.handleSubmit(save)(event);
+                        }}
+                        aria-busy={form.formState.isSubmitting}
+                    >
                         <Stack gap={2}>
                             <Field name="name" required label="Name">
                                 <Input aria-required="true" autoComplete="name" />

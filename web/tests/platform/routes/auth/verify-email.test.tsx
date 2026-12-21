@@ -46,7 +46,11 @@ it('allows account credential entry only after the email proof exchange succeeds
     try {
         // Act
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <AccountProvider>
                     <Brand>
                         <ApiBoundary>
@@ -203,7 +207,11 @@ it.each(['transport failure', 'invalid response'])('retains email proof for retr
 
     try {
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <AccountProvider>
                     <ApiBoundary>
                         <Page />
@@ -397,7 +405,11 @@ it('withholds account credentials and offers a new link when email proof is reje
     try {
         // Act
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <AccountProvider>
                     <Brand>
                         <ApiBoundary>
