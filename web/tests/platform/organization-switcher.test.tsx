@@ -88,9 +88,9 @@ it('supports keyboard, outside, and touch dismissal and aborts the request when 
         if (!(input instanceof Request)) throw new Error('Expected API request');
         signal = input.signal;
 
-        return await new Promise<Response>((_resolve, reject) => {
-            input.signal.addEventListener('abort', () => reject(input.signal.reason), { once: true });
-        });
+        const { promise, reject } = Promise.withResolvers<Response>();
+        input.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+        return await promise;
     });
 
     try {

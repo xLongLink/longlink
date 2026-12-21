@@ -267,32 +267,36 @@ export function JsxView({
 
         /** Confines runtime assets to the sandbox; View source is transferred as data, never interpolated into HTML. */
         async function bootstrap(): Promise<void> {
-            const code = `window.__VIEW_SESSION__=${JSON.stringify(session)};\n${script}`.replace(
-                /<\/script/gi,
-                '<\\/script'
-            );
-
-            const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
-            const hash = btoa(String.fromCharCode(...new Uint8Array(digest)));
-            // Bundle map and PDF workers locally; external requests remain limited to CARTO assets.
-            const mapSources = 'https://basemaps.cartocdn.com https://tiles.basemaps.cartocdn.com';
-            const policy = `default-src 'none'; script-src 'sha256-${hash}' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob: ${mapSources}; media-src blob:; font-src data: blob:; connect-src data: ${mapSources}; frame-src 'none'; worker-src data:; object-src 'none'; base-uri 'none'; form-action 'none'`;
-
-            if (!controller.signal.aborted) {
-                // A blocked bootstrap script must surface an error instead of leaving a blank frame.
-                handshakeTimer = setTimeout(() => fail('readiness'), BOOTSTRAP_TIMEOUT_MS);
-                const appearance = currentAppearance.current;
-                const mode = appearance.theme === 'system' ? '' : ` data-theme="${appearance.theme}"`;
-                const document = `<!doctype html><html class="overflow-hidden [scrollbar-gutter:auto]"${mode}><head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><style>${styles.replace(/<\/style/gi, '<\\/style')}</style></head><body class="overflow-hidden bg-transparent text-foreground"><main id="view"></main><script>${code}</script></body></html>`;
-
-                // Keep startup failure latched until the route owner mounts a fresh View.
-                setBootstrapState((current) =>
-                    current.status === 'failed' ? current : { status: 'prepared', document }
+            try {
+                const code = `window.__VIEW_SESSION__=${JSON.stringify(session)};\n${script}`.replace(
+                    /<\/script/gi,
+                    '<\\/script'
                 );
+
+                const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+                const hash = btoa(String.fromCharCode(...new Uint8Array(digest)));
+                // Bundle map and PDF workers locally; external requests remain limited to CARTO assets.
+                const mapSources = 'https://basemaps.cartocdn.com https://tiles.basemaps.cartocdn.com';
+                const policy = `default-src 'none'; script-src 'sha256-${hash}' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob: ${mapSources}; media-src blob:; font-src data: blob:; connect-src data: ${mapSources}; frame-src 'none'; worker-src data:; object-src 'none'; base-uri 'none'; form-action 'none'`;
+
+                if (!controller.signal.aborted) {
+                    // A blocked bootstrap script must surface an error instead of leaving a blank frame.
+                    handshakeTimer = setTimeout(() => fail('readiness'), BOOTSTRAP_TIMEOUT_MS);
+                    const appearance = currentAppearance.current;
+                    const mode = appearance.theme === 'system' ? '' : ` data-theme="${appearance.theme}"`;
+                    const document = `<!doctype html><html class="overflow-hidden [scrollbar-gutter:auto]"${mode}><head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><style>${styles.replace(/<\/style/gi, '<\\/style')}</style></head><body class="overflow-hidden bg-transparent text-foreground"><main id="view"></main><script>${code}</script></body></html>`;
+
+                    // Keep startup failure latched until the route owner mounts a fresh View.
+                    setBootstrapState((current) =>
+                        current.status === 'failed' ? current : { status: 'prepared', document }
+                    );
+                }
+            } catch {
+                fail('preparation');
             }
         }
 
-        void bootstrap().catch(() => fail('preparation'));
+        void bootstrap();
 
         // Replacing or unmounting a View revokes its channel and cancels every outstanding operation.
         return dispose;

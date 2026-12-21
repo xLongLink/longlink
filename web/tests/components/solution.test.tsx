@@ -88,7 +88,7 @@ describe('SolutionPage', () => {
 
     it('updates titles from a pending manifest to Home and then not found', async () => {
         // Arrange
-        const manifest = pendingResponse();
+        const manifest = Promise.withResolvers<Response>();
         let removed = false;
         stubFetch(async (url) => {
             if (!url.endsWith('/views.json')) return sourceResponse('export default function Home() { return null; }');
@@ -555,9 +555,9 @@ describe('SolutionPage', () => {
         'overlaps source and runtime requests and waits for both when %s finishes first',
         async (first) => {
             // Arrange
-            const source = pendingResponse();
-            const script = pendingResponse();
-            const styles = pendingResponse();
+            const source = Promise.withResolvers<Response>();
+            const script = Promise.withResolvers<Response>();
+            const styles = Promise.withResolvers<Response>();
             const requests: string[] = [];
             stubFetch(
                 async (url) => {
@@ -613,7 +613,7 @@ describe('SolutionPage', () => {
 
     it('aborts source and runtime requests when the page unmounts during startup', async () => {
         // Arrange
-        const response = pendingResponse();
+        const response = Promise.withResolvers<Response>();
         const requests: Request[] = [];
         const pending = async (_url: string, request: Request) => {
             requests.push(request);
@@ -645,7 +645,7 @@ describe('SolutionPage', () => {
         'prefetches View source on %s and reuses it after navigation',
         async (event) => {
             // Arrange
-            const settings = pendingResponse();
+            const settings = Promise.withResolvers<Response>();
             const source = 'export default function Settings() { return <Text>Settings</Text>; }';
             let requests = 0;
             stubFetch(async (url) => {
@@ -871,8 +871,8 @@ describe('SolutionPage', () => {
 
     it('keeps pending runtime requests alive across tab navigation without retaining the previous source', async () => {
         // Arrange
-        const previousSource = pendingResponse();
-        const runtime = pendingResponse();
+        const previousSource = Promise.withResolvers<Response>();
+        const runtime = Promise.withResolvers<Response>();
         const assets: Request[] = [];
         let previousRequest: Request | undefined;
         const source = 'export default function Settings() { return null; }';
@@ -1379,14 +1379,4 @@ function manifestResponse(
 /** Creates a source fetch response. */
 function sourceResponse(body: string): Response {
     return new Response(body, { headers: { 'Content-Type': 'text/plain' } });
-}
-
-/** Controls completion of an HTTP request independently of the other startup requests. */
-function pendingResponse() {
-    let resolve!: (response: Response) => void;
-    const promise = new Promise<Response>((finish) => {
-        resolve = finish;
-    });
-
-    return { promise, resolve };
 }

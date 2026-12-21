@@ -187,13 +187,8 @@ it.each([undefined, null, '', '   '])(
 it('keeps the fixed frame through loading, decode failure, recovery, and removal', async () => {
     // Arrange
     const complete = vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
-    let resolve: ((body: Blob) => void) | undefined;
-    const request = vi.fn(
-        async () =>
-            new Promise<Blob>((done) => {
-                resolve = done;
-            })
-    );
+    const { promise, resolve } = Promise.withResolvers<Blob>();
+    const request = vi.fn(async () => await promise);
     const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:logo');
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
 
@@ -220,7 +215,7 @@ it('keeps the fixed frame through loading, decode failure, recovery, and removal
             expect(frame?.querySelector('[role="status"]')?.getAttribute('aria-label')).toBe('Loading Supplier');
 
             // Act
-            await act(async () => resolve?.(new Blob(['logo'], { type: 'image/svg+xml' })));
+            await act(async () => resolve(new Blob(['logo'], { type: 'image/svg+xml' })));
             await vi.waitFor(async () => {
                 await act(async () => {});
                 expect(frame?.querySelector('img')?.getAttribute('src')).toBe('blob:logo');

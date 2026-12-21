@@ -45,24 +45,17 @@ describe('Solution HTTP transport', () => {
         if (address === null || typeof address === 'string') throw new Error('Expected a TCP address');
 
         // Act
-        const completion = load(`http://127.0.0.1:${address.port}/source`, { signal: controller.signal }).then(
-            () => ({ rejected: false, error: undefined }),
-            (error: unknown) => ({ rejected: true, error })
-        );
-
         try {
-            const result = await completion;
+            const request = load(`http://127.0.0.1:${address.port}/source`, { signal: controller.signal });
 
             // Assert
-            expect(result.rejected).toBe(true);
-            expect(result.error).toBeInstanceOf(Error);
+            await expect(request).rejects.toBeInstanceOf(Error);
             expect(sourceRequests).toBeGreaterThan(0);
             expect(destinationRequests).toBe(0);
             expect(unexpectedRequests).toEqual([]);
         } finally {
             controller.abort();
             server.closeAllConnections();
-            await completion;
             await new Promise<void>((resolve, reject) => {
                 server.close((error) => (error ? reject(error) : resolve()));
             });

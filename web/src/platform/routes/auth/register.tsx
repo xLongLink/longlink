@@ -26,7 +26,7 @@ export default function Register() {
             await api('/api/v1/auth/register', { json: payload, method: 'POST' });
             showNotification('Check your inbox for the registration link.');
         },
-        (error) => form.setError('root', { message: error.message })
+        (cause) => form.setError('root', { message: cause.message })
     );
 
     return (

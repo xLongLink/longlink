@@ -14,7 +14,7 @@ export default function ForgotPassword() {
         async (payload: EmailPayload) => {
             await api('/api/v1/auth/forgot-password', { json: payload, method: 'POST' });
         },
-        (error) => form.setError('root', { message: error.message })
+        (cause) => form.setError('root', { message: cause.message })
     );
 
     return (

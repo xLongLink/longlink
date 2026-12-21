@@ -48,14 +48,14 @@ it('automatically cancels and removes prior-account API queries when a new ident
         release = resolve;
     });
 
-    let pending: Promise<unknown> | undefined;
+    let pending: Promise<[PromiseSettledResult<string[]>]> | undefined;
 
     try {
         runtime.client.setQueryData(identityKey, { id: 'account-a' });
         runtime.client.setQueryData(privateKey, ['private-a']);
         runtime.client.setQueryData(runtimeKey, 'runtime');
-        pending = runtime.client
-            .fetchQuery({
+        pending = Promise.allSettled([
+            runtime.client.fetchQuery({
                 queryKey: pendingKey,
                 retry: false,
                 queryFn: async ({ signal }) => {
@@ -64,7 +64,7 @@ it('automatically cancels and removes prior-account API queries when a new ident
                     return response;
                 }
             })
-            .catch((error: unknown) => error);
+        ]);
         expect(pendingSignal?.aborted).toBe(false);
         expect(runtime.client.getQueryState(pendingKey)?.fetchStatus).toBe('fetching');
 
@@ -77,7 +77,8 @@ it('automatically cancels and removes prior-account API queries when a new ident
             expect(runtime.client.getQueryState(privateKey)).toBeUndefined();
             expect(runtime.client.getQueryState(pendingKey)).toBeUndefined();
         });
-        expect(isCancelledError(await pending)).toBe(true);
+        const [result] = await pending;
+        expect(result.status === 'rejected' && isCancelledError(result.reason)).toBe(true);
         expect(runtime.client.getQueryData(identityKey)).toEqual({ id: 'account-b' });
         expect(runtime.client.getQueryData(runtimeKey)).toBe('runtime');
         expect(publicSignals.every((signal) => !signal.aborted)).toBe(true);

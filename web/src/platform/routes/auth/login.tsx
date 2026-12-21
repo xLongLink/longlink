@@ -72,7 +72,7 @@ export default function Login() {
             await clearSessionQueries(queryClient);
             await refetch({ throwOnError: true });
         },
-        (error) => form.setError('root', { message: error.message })
+        (cause) => form.setError('root', { message: cause.message })
     );
 
     // Keep authenticated users out of the sign-in page.

@@ -176,12 +176,7 @@ it.each(['accepted', 'rejected'])(
     async (outcome) => {
         // Arrange
         sessionStorage.setItem('verification.token', 'stored-proof');
-        let resolve: (value: string) => void = () => undefined;
-        let reject: (reason: Error) => void = () => undefined;
-        const response = new Promise<string>((accept, fail) => {
-            resolve = accept;
-            reject = fail;
-        });
+        const { promise: response, resolve, reject } = Promise.withResolvers<string>();
         const verify = vi.fn(async (_request: VerificationRequest) => await response);
 
         /** Uses stored proof without choosing a recovery request implicitly. */

@@ -5,7 +5,8 @@ const errorPayloadSchema = z.object({ detail: z.unknown().optional() });
 
 const errorMessageSchema = z.string().refine((message) => message.trim() !== '');
 
-const validationIssueSchema = z.object({ msg: z.string(), loc: z.array(z.unknown()).catch([]) });
+const issueLocation = z.array(z.unknown()).or(z.unknown().transform(() => []));
+const validationIssueSchema = z.object({ msg: z.string(), loc: issueLocation });
 
 const locationPartSchema = z.union([z.string(), z.number()]);
 

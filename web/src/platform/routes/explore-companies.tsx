@@ -34,6 +34,16 @@ export default function ExploreCompanies() {
     const searchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const submittedQuery = useRef<string | null>(null);
 
+    async function search(form: HTMLFormElement) {
+        submittedQuery.current = searchInput.current?.value.trim() ?? '';
+        try {
+            await submit(form, { replace: true });
+        } catch (error) {
+            if (error instanceof Error && error.name === 'AbortError') return;
+            console.error('Company search failed', error);
+        }
+    }
+
     useEffect(() => {
         return () => clearTimeout(searchTimer.current);
     }, []);
@@ -82,11 +92,7 @@ export default function ExploreCompanies() {
                                     if (!form) return;
 
                                     searchTimer.current = setTimeout(() => {
-                                        submittedQuery.current = searchInput.current?.value.trim() ?? '';
-                                        submit(form, { replace: true }).catch((error: unknown) => {
-                                            if (error instanceof Error && error.name === 'AbortError') return;
-                                            console.error('Company search failed', error);
-                                        });
+                                        void search(form);
                                     }, 250);
                                 }}
                             />

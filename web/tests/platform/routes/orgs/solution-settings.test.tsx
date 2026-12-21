@@ -397,14 +397,8 @@ it('opens row tags with the existing assignment and saves edits before closing',
 it('blocks duplicate account MCP copies, reports failure, and permits a successful retry', async () => {
     // Arrange
     const events = userEvent.setup();
-    let failCopy: ((cause: Error) => void) | undefined;
-    let finishCopy: (() => void) | undefined;
-    const failed = new Promise<void>((_, reject) => {
-        failCopy = reject;
-    });
-    const copied = new Promise<void>((resolve) => {
-        finishCopy = resolve;
-    });
+    const { promise: failed, reject: failCopy }: PromiseWithResolvers<void> = Promise.withResolvers();
+    const { promise: copied, resolve: finishCopy }: PromiseWithResolvers<void> = Promise.withResolvers();
     const clipboard = vi.spyOn(navigator.clipboard, 'writeText').mockReturnValueOnce(failed).mockReturnValue(copied);
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -451,7 +445,7 @@ it('blocks duplicate account MCP copies, reports failure, and permits a successf
 
                 // Act
                 await act(async () =>
-                    failCopy?.(
+                    failCopy(
                         new Error(
                             'Clipboard unavailable; upstream=https://internal.example/private?token=transport-secret'
                         )
@@ -478,7 +472,7 @@ it('blocks duplicate account MCP copies, reports failure, and permits a successf
                 expect(document.querySelector('[data-sonner-toaster]')?.textContent).not.toContain('Copied');
 
                 // Act
-                await act(async () => finishCopy?.());
+                await act(async () => finishCopy());
 
                 // Assert
                 await vi.waitFor(() => {
@@ -489,7 +483,7 @@ it('blocks duplicate account MCP copies, reports failure, and permits a successf
             }
         );
     } finally {
-        finishCopy?.();
+        finishCopy();
         clipboard.mockRestore();
         transport.mockRestore();
     }

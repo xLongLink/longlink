@@ -254,9 +254,9 @@ function CapacityEditor({
             await onSaved();
             onClose();
         },
-        (error) =>
+        (cause) =>
             form.setError('root', {
-                message: error instanceof ApiError ? error.message : 'Could not save capacity. Please try again.'
+                message: cause instanceof ApiError ? cause.message : 'Could not save capacity. Please try again.'
             })
     );
 
