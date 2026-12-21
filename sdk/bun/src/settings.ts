@@ -28,10 +28,10 @@ export function settings(env: Record<string, string | undefined> = Bun.env) {
         return { mode, schema: 'public' } as const;
     }
     if (!Value.Check(production, env)) {
-        const fields = new Set(Array.from(Value.Errors(production, env), (error) => error.path.slice(1)));
+        const fields = new Set(Array.from(Value.Errors(production, env), (issue) => issue.path.slice(1)));
         throw new Error(`Missing or invalid settings: ${[...fields].join(', ')}`);
     }
-    if (Number(env.LONGLINK_DATABASE_PORT) > 65535) throw new Error('Invalid database port');
+    if (Number(env.LONGLINK_DATABASE_PORT) > 65_535) throw new Error('Invalid database port');
     return { mode: 'production' as const, schema: env.LONGLINK_DATABASE_SCHEMA, env };
 }
 

@@ -31,7 +31,7 @@ const profile = { name: 'User', email: 'user@example.com', updated_at: new Date(
 const subject = crypto.randomUUID();
 const web = `${root}/web`;
 const views = `${root}/views`;
-let writes = 0;
+const itemPath = '/api/items/42';
 
 beforeAll(async () => {
     await mkdir(`${web}/views`, { recursive: true });
@@ -50,20 +50,22 @@ afterAll(async () => {
 async function application() {
     const app = longlink(config, connection.database, await frontend(views, web));
     app.get('/api/me', ({ user }) => user?.id ?? 'guest', { response: t.String() });
-    app.use(
-        new Elysia().post(
-            '/api/items/:id',
-            ({ params }) => {
-                writes++;
-                return params.id;
-            },
-            { params: t.Object({ id: t.Integer() }), response: t.Number() }
-        )
+    const items = new Elysia().state('writes', 0).post(
+        '/api/items/:id',
+        ({ params, store }) => {
+            store.writes += 1;
+            return params.id;
+        },
+        { params: t.Object({ id: t.Integer() }), response: t.Number() }
     );
-    return app;
+    return app.use(items);
 }
 
-async function signed(path: string, catalog: string, endpoints: number[], guest = false, method = 'GET') {
+async function signed(
+    path: string,
+    catalog: string,
+    { endpoints, guest = false, method = 'GET' }: { endpoints: number[]; guest?: boolean; method?: string }
+) {
     const token = await new SignJWT({ profile: guest ? null : profile, access: { catalog, endpoints } })
         .setProtectedHeader({ alg: 'HS256' })
         .setSubject(guest ? 'anonymous' : subject)
@@ -78,34 +80,47 @@ test('only liveness succeeds without authentication when the database is unavail
     const app = await application();
     const get = async (path: string) => await app.handle(new Request(`http://localhost${path}`));
 
-    expect(await (await get('/health')).json()).toEqual({ ok: true });
-    expect((await get('/ready')).status).toBe(503);
-    expect((await get('/views.json')).status).toBe(401);
-    expect((await get('/api/me')).status).toBe(401);
+    const health = await get('/health');
+    const ready = await get('/ready');
+    const manifest = await get('/views.json');
+    const profileResponse = await get('/api/me');
+
+    expect(await health.json()).toEqual({ ok: true });
+    expect(ready.status).toBe(503);
+    expect(manifest.status).toBe(401);
+    expect(profileResponse.status).toBe(401);
 });
 
-test('signed grants bind to the actual method, route pattern and current catalog', async () => {
+test('wrong endpoint, stale catalog and guest grants cannot write', async () => {
     const app = await application();
     const { digest } = permissions(app);
-    const path = '/api/items/42';
-    const before = writes;
-
     for (const request of [
-        await signed(path, digest, [0], false, 'POST'),
-        await signed(path, '0'.repeat(64), [1], false, 'POST'),
-        await signed(path, digest, [1], true, 'POST')
+        await signed(itemPath, digest, { endpoints: [0], method: 'POST' }),
+        await signed(itemPath, '0'.repeat(64), { endpoints: [1], method: 'POST' }),
+        await signed(itemPath, digest, { endpoints: [1], guest: true, method: 'POST' })
     ]) {
-        expect((await app.handle(request)).status).toBe(403);
+        const response = await app.handle(request);
+        expect(response.status).toBe(403);
     }
-    expect(writes).toBe(before);
-    expect(await (await app.handle(await signed('/api/me', digest, [0]))).text()).toBe(subject);
+    expect(app.store.writes).toBe(0);
+});
+
+test('signed reads expose the authenticated subject', async () => {
+    const app = await application();
+    const request = await signed('/api/me', permissions(app).digest, { endpoints: [0] });
+    const response = await app.handle(request);
+    expect(await response.text()).toBe(subject);
+});
+
+test('signed writes match the route pattern over HTTP', async () => {
+    const app = await application();
+    const request = await signed(itemPath, permissions(app).digest, { endpoints: [1], method: 'POST' });
     app.listen({ hostname: '127.0.0.1', port: 0 });
     try {
-        const request = await signed(path, digest, [1], false, 'POST');
         if (!app.server) throw new Error('Server is not listening');
-        const result = await fetch(new URL(path, app.server.url), { method: 'POST', headers: request.headers });
+        const result = await fetch(new URL(itemPath, app.server.url), { method: 'POST', headers: request.headers });
         expect(await result.json()).toBe(42);
-        expect(writes).toBe(before + 1);
+        expect(app.store.writes).toBe(1);
     } finally {
         await app.stop();
     }
@@ -113,16 +128,20 @@ test('signed grants bind to the actual method, route pattern and current catalog
 
 test('guest navigation resolves catalog paths to JSX and browser assets', async () => {
     const app = await application();
-    const get = async (path: string) => await app.handle(await signed(path, permissions(app).digest, [], true));
+    const text = async (path: string) => {
+        const request = await signed(path, permissions(app).digest, { endpoints: [], guest: true });
+        const response = await app.handle(request);
+        return await response.text();
+    };
 
-    const manifest: unknown = await (await get('/views.json')).json();
+    const manifest: unknown = JSON.parse(await text('/views.json'));
     if (!Value.Check(manifestSchema, manifest)) throw new Error('Invalid manifest');
     expect(manifest.tabs).toEqual([{ route: '/projects' }]);
     const detail = manifest.views.find((view) => view.route === '/projects/:id');
     if (!detail) throw new Error('Missing project detail view');
-    expect(await (await get(`/${detail.path}`)).text()).toBe('Detail');
-    expect(await (await get('/projects/42')).text()).toBe('index.html');
-    expect(await (await get('/views/runtime.js')).text()).toBe('views/runtime.js');
+    expect(await text(`/${detail.path}`)).toBe('Detail');
+    expect(await text('/projects/42')).toBe('index.html');
+    expect(await text('/views/runtime.js')).toBe('views/runtime.js');
 });
 
 test('local storage keeps nested writes and deletes inside the Solution', async () => {

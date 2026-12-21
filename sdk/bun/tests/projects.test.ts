@@ -2,7 +2,7 @@ import { $, sleep } from 'bun';
 import { Value } from '@sinclair/typebox/value';
 import { Project } from '../template/src/schemas/projects';
 import { expect, test } from 'bun:test';
-import { drizzle } from 'drizzle-orm/postgres-js';
+import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import { connect, frontend, longlink, settings } from 'longlink';
 import { projects } from '../template/src/models/projects';
@@ -11,81 +11,114 @@ import { projectRoutes } from '../template/src/routes/projects';
 const config = settings({ LONGLINK_ENV: 'testing' });
 const migrationsFolder = 'template/migrations';
 
-test('PGlite keeps project data across migrations and isolates test sessions', async () => {
-    const first = await connect(config);
+async function withPglite(run: (session: Awaited<ReturnType<typeof connect>>) => Promise<void>) {
+    const session = await connect(config);
     try {
-        await first.migrate(migrationsFolder);
+        await session.migrate(migrationsFolder);
+        await run(session);
+    } finally {
+        await session.close();
+    }
+}
+
+test('PGlite keeps project data across migrations and isolates test sessions', async () => {
+    await withPglite(async (first) => {
         await first.database.insert(projects).values({ name: 'Bridge' });
         await first.migrate(migrationsFolder);
         expect(await first.database.select().from(projects)).toEqual([{ id: 1, name: 'Bridge' }]);
-    } finally {
-        await first.close();
-    }
+    });
 
-    const second = await connect(config);
-    try {
-        await second.migrate(migrationsFolder);
+    await withPglite(async (second) => {
         expect(await second.database.select().from(projects)).toEqual([]);
-    } finally {
-        await second.close();
+    });
+}, 15_000);
+
+async function postgresUrl(container: string) {
+    const address = await $`docker port ${container} 5432`.text();
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+        const result = await $`docker exec ${container} pg_isready -h 127.0.0.1 -U postgres`.quiet().nothrow();
+        if (result.exitCode === 0) return `postgres://postgres:test@${address.trim()}/postgres`;
+        await sleep(100);
     }
-}, 15000);
+    throw new Error('PostgreSQL did not become ready');
+}
+
+function projectClient(base: URL) {
+    return async (method: string, path: string, name?: string) =>
+        await fetch(new URL(path, base), {
+            method,
+            ...(name !== undefined && {
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ name })
+            })
+        });
+}
+
+const projectsPath = '/api/projects';
+
+async function createProject(request: ReturnType<typeof projectClient>) {
+    const ready = await request('GET', '/ready');
+    expect(ready.status).toBe(200);
+    const invalid = await request('POST', projectsPath, ' ');
+    expect(invalid.status).toBe(422);
+    const response = await request('POST', projectsPath, 'Bridge');
+    const created: unknown = await response.json();
+    if (!Value.Check(Project, created)) throw new Error('Invalid project');
+    return created.id;
+}
+
+async function deleteProject(request: ReturnType<typeof projectClient>, item: string) {
+    const deleted = await request('DELETE', item);
+    expect(deleted.status).toBe(200);
+    const missingUpdate = await request('PUT', item, 'Repairs');
+    expect(missingUpdate.status).toBe(404);
+    const missingDelete = await request('DELETE', item);
+    expect(missingDelete.status).toBe(404);
+    const remaining = await request('GET', projectsPath);
+    expect(await remaining.json()).toEqual([]);
+}
+
+async function checkProjects(base: URL, database: PostgresJsDatabase) {
+    const request = projectClient(base);
+    const id = await createProject(request);
+    const item = `${projectsPath}/${id}`;
+    const updated = await request('PUT', item, 'Repairs');
+    expect(updated.status).toBe(200);
+    await migrate(database, { migrationsFolder });
+    const list = await request('GET', projectsPath);
+    expect(await list.json()).toEqual([{ id, name: 'Repairs' }]);
+    await deleteProject(request, item);
+}
+
+async function serveProjects(database: PostgresJsDatabase) {
+    await migrate(database, { migrationsFolder });
+    const web = await frontend('template/src/views', 'dist/web');
+    const app = longlink(config, database, web).use(projectRoutes(database));
+    app.listen({ hostname: '127.0.0.1', port: 0 });
+    try {
+        if (!app.server) throw new Error('Server is not listening');
+        await checkProjects(app.server.url, database);
+    } finally {
+        await app.stop();
+    }
+}
 
 test.skipIf(Bun.env.TEST_POSTGRES !== '1')(
     'migrations and project CRUD on PostgreSQL',
     async () => {
-        const container = (
-            await $`docker run --rm -d -p 127.0.0.1::5432 -e POSTGRES_PASSWORD=test postgres:17-alpine`.text()
-        ).trim();
+        const output =
+            await $`docker run --rm -d -p 127.0.0.1::5432 -e POSTGRES_PASSWORD=test postgres:17-alpine`.text();
+        const container = output.trim();
         try {
-            const address = (await $`docker port ${container} 5432`.text()).trim();
-            const url = `postgres://postgres:test@${address}/postgres`;
-            for (let attempt = 0; attempt < 50; attempt++) {
-                const result = await $`docker exec ${container} pg_isready -h 127.0.0.1 -U postgres`.quiet().nothrow();
-                if (result.exitCode === 0) break;
-                await sleep(100);
-            }
-            const database = drizzle(url);
-            await migrate(database, { migrationsFolder });
-            const web = await frontend('template/src/views', 'dist/web');
-            const app = longlink(config, database, web).use(projectRoutes(database));
-            app.listen({ hostname: '127.0.0.1', port: 0 });
-            const request = async (method: string, path: string, name?: string) => {
-                if (!app.server) throw new Error('Server is not listening');
-                return await fetch(new URL(path, app.server.url), {
-                    method,
-                    ...(name !== undefined && {
-                        headers: { 'content-type': 'application/json' },
-                        body: JSON.stringify({ name })
-                    })
-                });
-            };
-
+            const database = drizzle(await postgresUrl(container));
             try {
-                const path = '/api/projects';
-                expect((await request('GET', '/ready')).status).toBe(200);
-                expect((await request('POST', path, ' ')).status).toBe(422);
-                const created: unknown = await (await request('POST', path, 'Bridge')).json();
-                if (!Value.Check(Project, created)) throw new Error('Invalid project');
-                const item = `${path}/${created.id}`;
-                expect((await request('PUT', item, 'Repairs')).status).toBe(200);
-                await migrate(database, { migrationsFolder });
-                expect(await (await request('GET', path)).json()).toEqual([{ id: created.id, name: 'Repairs' }]);
-                const deleted = await request('DELETE', item);
-                expect(deleted.status).toBe(200);
-                const missingUpdate = await request('PUT', item, 'Repairs');
-                expect(missingUpdate.status).toBe(404);
-                const missingDelete = await request('DELETE', item);
-                expect(missingDelete.status).toBe(404);
-                const remaining = await request('GET', path);
-                expect(await remaining.json()).toEqual([]);
+                await serveProjects(database);
             } finally {
-                await app.stop();
                 await database.$client.end();
             }
         } finally {
             await $`docker rm -f ${container}`.quiet();
         }
     },
-    60000
+    60_000
 );
