@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import type { ReactNode } from 'react';
 import { api, ApiError } from '@/lib/api';
+import { useForm } from 'react-hook-form';
 import { passwordSchema } from './validation';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, FormProvider } from 'react-hook-form';
 import { useVerification } from '@/lib/hooks/use-verification';
 import { AuthLayout, authButton, PasswordConfirmation } from './auth-layout';
 import { Field, Form, Link, Text, Input, Stack, Button } from '@xlonglink/core/ui';
@@ -86,23 +86,21 @@ function ResetPasswordForm() {
     }
 
     return (
-        <FormProvider {...form}>
-            <Form
-                noValidate
-                onSubmit={(event) => {
-                    void form.handleSubmit(save)(event);
-                }}
-                aria-busy={form.formState.isSubmitting}
-            >
-                <Stack gap={4}>
-                    <Field name="password" required label="New password">
-                        <Input autoComplete="new-password" aria-required="true" type="password" />
-                    </Field>
-                    <Button {...authButton} type="submit">
-                        Reset password
-                    </Button>
-                </Stack>
-            </Form>
-        </FormProvider>
+        <Form
+            form={form}
+            noValidate
+            onSubmit={(event) => {
+                void form.handleSubmit(save)(event);
+            }}
+        >
+            <Stack gap={4}>
+                <Field name="password" required label="New password">
+                    <Input autoComplete="new-password" aria-required="true" type="password" />
+                </Field>
+                <Button {...authButton} type="submit">
+                    Reset password
+                </Button>
+            </Stack>
+        </Form>
     );
 }

@@ -1,7 +1,7 @@
 import { api } from '@/lib/api';
+import { useForm } from 'react-hook-form';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, FormProvider } from 'react-hook-form';
 import { emailPayloadSchema, type EmailPayload } from './validation';
 import { AuthLayout, authButton, PasswordConfirmation } from './auth-layout';
 import { Field, Form, Icon, Link, Text, Input, Stack, Button } from '@xlonglink/core/ui';
@@ -24,16 +24,16 @@ export default function ForgotPassword() {
                     If an account exists for that email, password reset instructions are on the way.
                 </PasswordConfirmation>
             ) : (
-                <FormProvider {...form}>
+                <>
                     <Text align="center">
                         <Link href="/login">Back to sign in</Link>
                     </Text>
                     <Form
+                        form={form}
                         noValidate
                         onSubmit={(event) => {
                             void form.handleSubmit(save)(event);
                         }}
-                        aria-busy={form.formState.isSubmitting}
                     >
                         <Stack gap={4}>
                             <Field name="email" required label="Email">
@@ -45,7 +45,7 @@ export default function ForgotPassword() {
                             </Button>
                         </Stack>
                     </Form>
-                </FormProvider>
+                </>
             )}
             <Text size="sm" align="center">
                 <Link href="mailto:info@longlink.dev">Contact support</Link>
