@@ -1,7 +1,7 @@
 import { api } from '@/lib/api';
 import { useState } from 'react';
-import { AuthLayout } from './auth-layout';
 import { useSubmit } from '@/lib/hooks/use-submit';
+import { AuthLayout, authButton } from './auth-layout';
 import { Navigate, useSearchParams } from 'react-router';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -77,7 +77,7 @@ export default function McpAuthorization() {
                     }}
                     aria-busy={decision.isPending}
                 >
-                    <fieldset disabled={decision.isPending} className="contents">
+                    <fieldset disabled={decision.isPending} className="contents wrap-anywhere">
                         <Stack gap={4}>
                             <Stack gap={2}>
                                 <Text as="p">{consent.client_name} requests access to LongLink.</Text>
@@ -143,7 +143,7 @@ export default function McpAuthorization() {
                             ) : null}
                             <Stack gap={2}>
                                 <Button
-                                    variant="primary"
+                                    {...authButton}
                                     type="submit"
                                     name="decision"
                                     value="allow"
@@ -151,7 +151,7 @@ export default function McpAuthorization() {
                                 >
                                     Allow access
                                 </Button>
-                                <Button variant="secondary" type="submit" name="decision" value="deny">
+                                <Button {...authButton} type="submit" name="decision" value="deny">
                                     Deny
                                 </Button>
                             </Stack>

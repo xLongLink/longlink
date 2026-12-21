@@ -1758,6 +1758,11 @@
                     "description": "Solution-relative or safe external HTTP(S) navigation destination, or scoped file path."
                 },
                 {
+                    "name": "tone",
+                    "type": "\"muted\"",
+                    "description": "Mutes the text and hover underline for the link variant."
+                },
+                {
                     "name": "...props",
                     "type": "native anchor props",
                     "description": "Refs point to the anchor. className and style are excluded."

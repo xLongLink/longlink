@@ -52,7 +52,7 @@ it.each([204, 400])('admits a replacement reset link after submission status %s'
                 const announcements: string[] = [];
 
                 const observer = new MutationObserver(() => {
-                    const text = output.querySelector('.native-auth-banner [role="status"]')?.textContent;
+                    const text = output.querySelector('[role="status"]')?.textContent;
 
                     if (text !== undefined && text !== '' && announcements.at(-1) !== text) announcements.push(text);
                 });
@@ -93,9 +93,7 @@ it.each([204, 400])('admits a replacement reset link after submission status %s'
                     await vi.waitFor(() =>
                         expect(announcements).toEqual(['Your password has been reset. You can now sign in.'])
                     );
-                    expect(
-                        output.querySelectorAll('.native-auth-banner [role="status"], .native-auth-banner [aria-live]')
-                    ).toHaveLength(1);
+                    expect(output.querySelectorAll('[role="status"], [aria-live]')).toHaveLength(1);
                 } else {
                     expect(announcements).toEqual([]);
                 }

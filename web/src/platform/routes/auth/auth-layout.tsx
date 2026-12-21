@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Link } from '@/components/ui/link';
 import { Box, Icon, Text, Stack, Heading } from '@xlonglink/core/ui';
 
+export const authButton = { variant: 'outline', 'data-theme': 'light' } as const;
+
 /** Renders the shared standalone account page frame. */
 export function AuthLayout({
     children,
@@ -10,25 +12,27 @@ export function AuthLayout({
 }: {
     children: ReactNode;
     description?: string;
-    title?: string;
+    title?: string | null;
 }) {
     return (
         <Box minHeight="var(--surface-content-height)" align="center" justify="center">
-            <div className="w-full max-w-96 min-w-0 wrap-anywhere">
+            <Box width="100%" maxWidth="24rem">
                 <Stack gap={description ? 4 : 2} paddingInline={4} paddingBlock={8}>
-                    <Stack gap={1}>
-                        <Heading level={1} size={description ? 1 : 3} align="center">
-                            {title}
-                        </Heading>
-                        {description && (
-                            <Text as="p" size="sm" weight="normal" tone="muted" align="center">
-                                {description}
-                            </Text>
-                        )}
-                    </Stack>
+                    {title !== null && (
+                        <Stack gap={1}>
+                            <Heading level={1} size={description ? 1 : 3} align="center">
+                                {title}
+                            </Heading>
+                            {description && (
+                                <Text as="p" size="sm" weight="normal" tone="muted" align="center">
+                                    {description}
+                                </Text>
+                            )}
+                        </Stack>
+                    )}
                     {children}
                 </Stack>
-            </div>
+            </Box>
         </Box>
     );
 }
@@ -36,15 +40,13 @@ export function AuthLayout({
 export function PasswordConfirmation({ children }: { children: string }) {
     return (
         <Stack gap={4}>
-            <div className="native-auth-banner rounded-xl bg-success/10 text-success-foreground forced-colors:outline">
-                <Stack direction="horizontal" gap={2} align="start" paddingInline={4} paddingBlock={3}>
-                    <Icon icon="circle-check" />
-                    <Text as="p" role="status" aria-atomic="true" size="sm" weight="semibold">
-                        {children}
-                    </Text>
-                </Stack>
-            </div>
-            <Link href="/login" variant="primary">
+            <Stack direction="horizontal" gap={2} align="start">
+                <Icon icon="circle-check" tone="success" aria-hidden />
+                <Text as="p" role="status" aria-atomic="true" size="sm">
+                    {children}
+                </Text>
+            </Stack>
+            <Link href="/login" {...authButton}>
                 Back to sign in
             </Link>
         </Stack>

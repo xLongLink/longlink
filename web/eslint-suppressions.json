@@ -30,10 +30,7 @@
         "max-statements": { "count": 1 }
     },
     "src/platform/routes/auth/mcp.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 1 } },
-    "src/platform/routes/auth/reset-password.tsx": {
-        "max-lines-per-function": { "count": 1 },
-        "unicorn/prefer-ternary": { "count": 1 }
-    },
+    "src/platform/routes/auth/reset-password.tsx": { "unicorn/prefer-ternary": { "count": 1 } },
     "src/platform/routes/auth/verify-email.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/company.tsx": { "max-lines-per-function": { "count": 2 } },
     "src/platform/routes/docs/sdk/views/view-layout.tsx": {

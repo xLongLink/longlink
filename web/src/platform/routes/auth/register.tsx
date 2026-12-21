@@ -1,10 +1,10 @@
 import { api } from '@/lib/api';
-import { AuthLayout } from './auth-layout';
 import { Link } from '@/components/ui/link';
 import { useSearchParams } from 'react-router';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { useNotification } from '@/lib/notifications';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { AuthLayout, authButton } from './auth-layout';
 import { useForm, useWatch, FormProvider } from 'react-hook-form';
 import { emailPayloadSchema, type EmailPayload } from './validation';
 import { Field, Form, Icon, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
@@ -46,7 +46,7 @@ export default function Register() {
                             <Field name="email" required label="Email">
                                 <Input aria-required="true" autoComplete="email" type="email" />
                             </Field>
-                            <Button type="submit">
+                            <Button {...authButton} type="submit">
                                 <Icon icon="mail" size="sm" />
                                 Send registration link
                             </Button>

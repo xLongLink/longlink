@@ -41,7 +41,7 @@ it.each([204, 503])('only confirms a reset email after a successful response, st
                 const announcements: string[] = [];
 
                 const observer = new MutationObserver(() => {
-                    const text = output.querySelector('.native-auth-banner [role="status"]')?.textContent;
+                    const text = output.querySelector('[role="status"]')?.textContent;
 
                     if (text !== undefined && text !== '' && announcements.at(-1) !== text) announcements.push(text);
                 });
@@ -102,9 +102,7 @@ it.each([204, 503])('only confirms a reset email after a successful response, st
                             'If an account exists for that email, password reset instructions are on the way.'
                         ])
                     );
-                    expect(
-                        output.querySelectorAll('.native-auth-banner [role="status"], .native-auth-banner [aria-live]')
-                    ).toHaveLength(1);
+                    expect(output.querySelectorAll('[role="status"], [aria-live]')).toHaveLength(1);
                 } else {
                     expect(announcements).toEqual([]);
                     expect(output.querySelector('input[name="email"]')).toBe(email);
