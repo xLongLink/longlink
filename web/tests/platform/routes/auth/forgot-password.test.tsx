@@ -10,11 +10,8 @@ import Page from '@/platform/routes/auth/forgot-password';
 it.each([204, 503])('only confirms a reset email after a successful response, status %s', async (status) => {
     const payloads: unknown[] = [];
     const errors: unknown[] = [];
-    let completeRequest: (response: Response) => void = () => undefined;
 
-    const response = new Promise<Response>((resolve) => {
-        completeRequest = resolve;
-    });
+    const { promise: response, resolve: completeRequest } = Promise.withResolvers<Response>();
 
     // Keep the real submission pending to distinguish a confirmed request from an optimistic banner.
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {

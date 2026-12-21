@@ -99,14 +99,8 @@ it.each([
 
 it('keeps the admitted form input through error handling, then submits current drafts on retry', async () => {
     // Arrange
-    let finishHandling: () => void;
-    let startedHandling: () => void;
-    const handling = new Promise<void>((resolve) => {
-        finishHandling = resolve;
-    });
-    const started = new Promise<void>((resolve) => {
-        startedHandling = resolve;
-    });
+    const { promise: handling, resolve: finishHandling }: PromiseWithResolvers<void> = Promise.withResolvers();
+    const { promise: started, resolve: startedHandling }: PromiseWithResolvers<void> = Promise.withResolvers();
     const request = vi
         .fn<NonNullable<ContextType<typeof RequestContext>>>()
         .mockRejectedValueOnce(new ReportedError('Unavailable'))

@@ -1,3 +1,4 @@
+import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { load } from '@/views/host/transport';
 import { REQUEST_TIMEOUT } from '@/views/pending';
@@ -36,9 +37,8 @@ describe('Solution HTTP transport', () => {
             response.end();
         });
 
-        await new Promise<void>((resolve) => {
-            server.listen(0, '127.0.0.1', resolve);
-        });
+        server.listen(0, '127.0.0.1');
+        await once(server, 'listening');
 
         // SAFETY: TCP listen above guarantees an IP address rather than a Unix socket path.
         const address = server.address();
@@ -56,9 +56,7 @@ describe('Solution HTTP transport', () => {
         } finally {
             controller.abort();
             server.closeAllConnections();
-            await new Promise<void>((resolve, reject) => {
-                server.close((error) => (error ? reject(error) : resolve()));
-            });
+            await server[Symbol.asyncDispose]();
         }
     });
 
@@ -99,9 +97,8 @@ describe('Solution HTTP transport', () => {
                 response.write('started');
             });
 
-            await new Promise<void>((resolve) => {
-                server.listen(0, '127.0.0.1', resolve);
-            });
+            server.listen(0, '127.0.0.1');
+            await once(server, 'listening');
 
             // SAFETY: TCP listen above guarantees an IP address rather than a Unix socket path.
             const address = server.address();
@@ -139,9 +136,7 @@ describe('Solution HTTP transport', () => {
                 deadline.abort(failure);
                 server.closeAllConnections();
                 await completion;
-                await new Promise<void>((resolve, reject) => {
-                    server.close((error) => (error ? reject(error) : resolve()));
-                });
+                await server[Symbol.asyncDispose]();
             }
         }
     );

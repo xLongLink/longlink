@@ -72,11 +72,8 @@ async function withInvoices(
 it('loads private invoices only with owner access and hides them when access is revoked', async () => {
     // Arrange
     const requests: string[] = [];
-    let release: () => void = () => undefined;
 
-    const pending = new Promise<void>((resolve) => {
-        release = resolve;
-    });
+    const { promise: pending, resolve: release }: PromiseWithResolvers<void> = Promise.withResolvers();
 
     try {
         await withInvoices(

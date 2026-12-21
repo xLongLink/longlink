@@ -31,10 +31,7 @@ it.each(['overview', 'settings'])(
         const events = userEvent.setup();
         const base = `/api/v1/organizations/${membership.organization.id}`;
         let requests = 0;
-        let finishRefresh: ((response: Response) => void) | undefined;
-        const refresh = new Promise<Response>((resolve) => {
-            finishRefresh = resolve;
-        });
+        const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
         const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
             const request = input instanceof Request ? input : new Request(input, options);
             const path = new URL(request.url).pathname;
@@ -102,14 +99,14 @@ it.each(['overview', 'settings'])(
                     expect(create.disabled).toBe(true);
 
                     // Act
-                    await act(async () => finishRefresh?.(Response.json([solution])));
+                    await act(async () => finishRefresh(Response.json([solution])));
 
                     // Assert
                     await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
                 }
             );
         } finally {
-            finishRefresh?.(Response.json([solution]));
+            finishRefresh(Response.json([solution]));
             transport.mockRestore();
         }
     }
@@ -165,10 +162,7 @@ it.each([
 it('joins repeated log refreshes, retains logs after failure, and recovers before reopening', async () => {
     const events = userEvent.setup();
     let requests = 0;
-    let finishRefresh: ((response: Response) => void) | undefined;
-    const refresh = new Promise<Response>((resolve) => {
-        finishRefresh = resolve;
-    });
+    const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
 
@@ -221,7 +215,7 @@ it('joins repeated log refreshes, retains logs after failure, and recovers befor
                     expect(button.getAttribute('aria-busy')).toBe('true');
                 });
 
-                await act(async () => finishRefresh?.(Response.json({ detail: 'Logs unavailable' }, { status: 503 })));
+                await act(async () => finishRefresh(Response.json({ detail: 'Logs unavailable' }, { status: 503 })));
                 await vi.waitFor(() => {
                     expect(button.disabled).toBe(false);
                     expect(document.querySelector('[data-sonner-toast]')?.textContent).toContain('Logs unavailable');
@@ -260,7 +254,7 @@ it('joins repeated log refreshes, retains logs after failure, and recovers befor
             }
         );
     } finally {
-        finishRefresh?.(Response.json([]));
+        finishRefresh(Response.json([]));
         transport.mockRestore();
     }
 });
@@ -321,10 +315,7 @@ it('opens row tags with the existing assignment and saves edits before closing',
     const base = `/api/v1/organizations/${membership.organization.id}`;
     const writes: unknown[] = [];
     let tagIds = [tagId];
-    let finishRefresh: (response: Response) => void = () => undefined;
-    const refresh = new Promise<Response>((resolve) => {
-        finishRefresh = resolve;
-    });
+    const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         const path = new URL(request.url).pathname;

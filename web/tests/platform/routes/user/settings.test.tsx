@@ -31,11 +31,8 @@ it('trims blur saves, locks the pending field, and publishes the canonical accou
     // Arrange
     const errors: unknown[] = [];
     const requests: Request[] = [];
-    let resolveSave: (response: Response) => void = () => undefined;
 
-    const saveResponse = new Promise<Response>((resolve) => {
-        resolveSave = resolve;
-    });
+    const { promise: saveResponse, resolve: resolveSave } = Promise.withResolvers<Response>();
 
     const canonicalUser = { ...user, name: 'Canonical Owner' };
 
@@ -127,10 +124,7 @@ it('saves theme by keyboard without discarding the name draft, then resets the d
     const appearanceKey = 'longlink:appearance';
     const cached = localStorage.getItem(appearanceKey);
     const savedAccount = { ...user, theme: 'light' } satisfies typeof user;
-    let resolveSave: (response: Response) => void = () => undefined;
-    const save = new Promise<Response>((resolve) => {
-        resolveSave = resolve;
-    });
+    const { promise: save, resolve: resolveSave } = Promise.withResolvers<Response>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
 
@@ -236,11 +230,8 @@ it('keeps a failed name draft and saves it successfully on retry', async () => {
     // Arrange
     const errors: unknown[] = [];
     const requests: Request[] = [];
-    let resolveSave: (response: Response) => void = () => undefined;
 
-    const saveResponse = new Promise<Response>((resolve) => {
-        resolveSave = resolve;
-    });
+    const { promise: saveResponse, resolve: resolveSave } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);

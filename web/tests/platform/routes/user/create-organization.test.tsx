@@ -60,14 +60,8 @@ it('validates and retries organization creation without losing the name', async 
 
 it('keeps submission pending until the request and memberships refresh finish', async () => {
     // Arrange
-    let finishRequest: (response: Response) => void = () => undefined;
-    let finishRefresh: (response: Response) => void = () => undefined;
-    const response = new Promise<Response>((resolve) => {
-        finishRequest = resolve;
-    });
-    const refresh = new Promise<Response>((resolve) => {
-        finishRefresh = resolve;
-    });
+    const { promise: response, resolve: finishRequest } = Promise.withResolvers<Response>();
+    const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     const path = '/api/v1/me/organizations';
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0, refetchOnMount: false } } });
     client.setQueryData(['api', path], []);

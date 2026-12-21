@@ -355,10 +355,7 @@ it.each([
     'downloads scoped attachments with pending protection (filename: %s, external: %s)',
     async (filename, isExternalLink) => {
         // Arrange
-        let release = () => {};
-        const pending = new Promise<void>((resolve) => {
-            release = resolve;
-        });
+        const { promise: pending, resolve: release }: PromiseWithResolvers<void> = Promise.withResolvers();
         const download = vi.fn(async () => await pending);
         const navigate = vi.fn<(path: string) => void>();
 

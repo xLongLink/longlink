@@ -82,12 +82,11 @@ it('closes logout urgently, retains the session preference on denial, and retrie
     const events = userEvent.setup();
     let respond: (response: Response) => void = () => undefined;
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(
-        async () =>
-            await new Promise<Response>((resolve) => {
-                respond = resolve;
-            })
-    );
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
+        const { promise, resolve } = Promise.withResolvers<Response>();
+        respond = resolve;
+        return await promise;
+    });
 
     const previousAppearance = localStorage.getItem('longlink:appearance');
     const appearance = JSON.stringify({ theme: 'dark' });

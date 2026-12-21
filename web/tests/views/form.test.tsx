@@ -59,10 +59,7 @@ it.each([
 it('keeps a scoped submission guarded until its success callback completes', async () => {
     // Arrange
     const request = vi.fn().mockResolvedValue(null);
-    let complete: () => void = () => {};
-    const completion = new Promise<void>((resolve) => {
-        complete = resolve;
-    });
+    const { promise: completion, resolve: complete }: PromiseWithResolvers<void> = Promise.withResolvers();
     const onSuccess = vi.fn(async () => {
         await completion;
     });

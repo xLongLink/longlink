@@ -49,10 +49,11 @@ it('releases owned SVG previews on source changes and ignores late responses', a
     // Hold host responses independently so stale requests cannot overwrite the current photo.
     const pending = new Map<string, (blob: Blob) => void>();
 
-    const request = async (path: string) =>
-        new Promise<Blob>((resolve) => {
-            pending.set(path, resolve);
-        });
+    const request = async (path: string) => {
+        const { promise, resolve } = Promise.withResolvers<Blob>();
+        pending.set(path, resolve);
+        return await promise;
+    };
 
     const create = vi.spyOn(URL, 'createObjectURL').mockReturnValueOnce('blob:first').mockReturnValueOnce('blob:last');
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);

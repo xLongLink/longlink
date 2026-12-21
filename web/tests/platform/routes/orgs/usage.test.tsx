@@ -40,9 +40,9 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
         if (new URL(request.url).pathname !== `${base}/usage`) throw new Error('Unexpected request');
         if (request.method === 'GET') {
             if (requests.length === 2) {
-                return await new Promise<Response>((resolve) => {
-                    releaseRefresh = resolve;
-                });
+                const { promise, resolve } = Promise.withResolvers<Response>();
+                releaseRefresh = resolve;
+                return await promise;
             }
             return Response.json(saved);
         }
@@ -50,9 +50,9 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
         const json = schemas.zOrganizationUsageUpdate.parse(await request.json());
         requests.push(json);
         if (requests.length === 1) {
-            return await new Promise<Response>((resolve) => {
-                releaseFailure = resolve;
-            });
+            const { promise, resolve } = Promise.withResolvers<Response>();
+            releaseFailure = resolve;
+            return await promise;
         }
         saved = { ...saved, ...json };
         return new Response(null, { status: 204 });

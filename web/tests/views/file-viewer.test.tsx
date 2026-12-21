@@ -262,11 +262,7 @@ it.each([
 });
 
 it('ignores a pending response after replacing the file and releases the displayed URL', async () => {
-    let finish: (value: Blob) => void = () => undefined;
-
-    const first = new Promise<Blob>((resolve) => {
-        finish = resolve;
-    });
+    const { promise: first, resolve: finish } = Promise.withResolvers<Blob>();
 
     const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:replacement');
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
@@ -388,10 +384,7 @@ it('does not embed or interpret unsupported SVG files', async () => {
 
 it('shares a pending binary request across images and files and reloads after both close, releasing their URLs', async () => {
     // Arrange
-    let finish: (body: Blob) => void = () => {};
-    const pending = new Promise<Blob>((resolve) => {
-        finish = resolve;
-    });
+    const { promise: pending, resolve: finish } = Promise.withResolvers<Blob>();
     const request = vi
         .fn()
         .mockReturnValueOnce(pending)

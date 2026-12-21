@@ -13,10 +13,7 @@ it.each([204, 400])('admits a replacement reset link after submission status %s'
     // Arrange an accepted setup whose credential may expire before submission.
     const passwords: unknown[] = [];
     const errors: unknown[] = [];
-    let resolveVerification: (response: Response) => void = () => undefined;
-    const verificationResponse = new Promise<Response>((resolve) => {
-        resolveVerification = resolve;
-    });
+    const { promise: verificationResponse, resolve: resolveVerification } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -141,11 +138,8 @@ it('allows password editing only after the reset token exchange succeeds', async
     const originalState: unknown = window.history.state;
     const requests: Request[] = [];
     const errors: unknown[] = [];
-    let resolveVerification: (response: Response) => void = () => undefined;
 
-    const verificationResponse = new Promise<Response>((resolve) => {
-        resolveVerification = resolve;
-    });
+    const { promise: verificationResponse, resolve: resolveVerification } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);

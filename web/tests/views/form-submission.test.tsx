@@ -131,10 +131,7 @@ it('validates a compiled form, retains the file and draft on failure, and closes
 it('shares draft updates, validation and reset between custom and named controls', async () => {
     // Arrange
     const user = userEvent.setup();
-    let complete: () => void;
-    const pending = new Promise<null>((resolve) => {
-        complete = () => resolve(null);
-    });
+    const { promise: pending, resolve: complete } = Promise.withResolvers<null>();
     const request = vi.fn(async () => await pending);
     const Editor = compileView(`
         export default function Editor() {
@@ -206,7 +203,7 @@ it('shares draft updates, validation and reset between custom and named controls
                 form: [['order', JSON.stringify({ title: 'Order', point: { x: 2 }, active: true, status: 'ready' })]]
             });
             expect(save.hasAttribute('disabled')).toBe(true);
-            await act(async () => complete());
+            await act(async () => complete(null));
             expect(save.hasAttribute('disabled')).toBe(false);
             await act(async () => user.click(reset));
             expect(point.textContent).toBe('0');
@@ -219,14 +216,8 @@ it('shares draft updates, validation and reset between custom and named controls
 
 it('shares callback submissions until asynchronous error handling finishes and admits a retry', async () => {
     // Arrange
-    let finishHandling: () => void;
-    let startedHandling: () => void;
-    const handling = new Promise<void>((resolve) => {
-        finishHandling = resolve;
-    });
-    const started = new Promise<void>((resolve) => {
-        startedHandling = resolve;
-    });
+    const { promise: handling, resolve: finishHandling }: PromiseWithResolvers<void> = Promise.withResolvers();
+    const { promise: started, resolve: startedHandling }: PromiseWithResolvers<void> = Promise.withResolvers();
     const cause = new Error('Unavailable');
     const action = vi.fn<(value: string) => Promise<void>>().mockRejectedValueOnce(cause).mockResolvedValue(undefined);
     const reportError = vi.fn<(error: unknown) => void>();

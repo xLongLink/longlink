@@ -3,6 +3,7 @@ import { $ } from 'bun';
 import { act } from 'react';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import * as timers from 'node:timers/promises';
 import { commandSchema } from '@/views/protocol';
 import { it, expect, vi, beforeAll } from 'vitest';
 import userEvent from '@testing-library/user-event';
@@ -257,10 +258,7 @@ it('rejects an unfinished authored submission with View closed on pagehide befor
 
 it('rejects an upload that finishes reading after pagehide without sending it to the host', async () => {
     // Arrange
-    let finishRead: (bytes: ArrayBuffer) => void = () => {};
-    const bytes = new Promise<ArrayBuffer>((resolve) => {
-        finishRead = resolve;
-    });
+    const { promise: bytes, resolve: finishRead } = Promise.withResolvers<ArrayBuffer>();
     const read = vi.spyOn(File.prototype, 'arrayBuffer').mockReturnValue(bytes);
     const settled = vi.fn<(event: Event) => void>();
     window.addEventListener('upload-settled', settled);
@@ -801,9 +799,7 @@ it('restores host menu fragments and selects optimistically without navigating t
         expect(runtime.mount.textContent).toContain('General settings');
         await vi.waitFor(() => expect(commands).toEqual([{ type: 'menu', slug: 'general' }]));
         await userEvent.setup().click(general);
-        await new Promise<void>((resolve) => {
-            setImmediate(resolve);
-        });
+        await timers.setImmediate();
         expect(commands).toEqual([{ type: 'menu', slug: 'general' }]);
         expect(window.location.href).toBe(sandboxUrl);
         runtime.send({ type: 'menu', hash: '#approvals' });

@@ -126,10 +126,7 @@ it('retains its query runtime through StrictMode replay and clears it after unmo
     const signals: AbortSignal[] = [];
     let effects = 0;
     let client: ReturnType<typeof useQueryClient> | undefined;
-    let finish = () => {};
-    const response = new Promise<null>((resolve) => {
-        finish = () => resolve(null);
-    });
+    const { promise: response, resolve: finish } = Promise.withResolvers<null>();
 
     function PendingQuery() {
         const queryClient = useQueryClient();
@@ -176,7 +173,7 @@ it('retains its query runtime through StrictMode replay and clears it after unmo
         expect(client?.getQueryCache().getAll()).toEqual([]);
     } finally {
         root.unmount();
-        finish();
+        finish(null);
         output.remove();
     }
 });
@@ -435,11 +432,8 @@ it('reports direct API failures without a legacy toast provider and clears prior
 
 it('dismisses only its own notifications and prevents late direct failures from reaching the next provider', async () => {
     // Arrange
-    let finishRequest: ((response: Response) => void) | undefined;
 
-    const response = new Promise<Response>((resolve) => {
-        finishRequest = resolve;
-    });
+    const { promise: response, resolve: finishRequest } = Promise.withResolvers<Response>();
 
     const transport = vi
         .spyOn(globalThis, 'fetch')
@@ -503,7 +497,7 @@ it('dismisses only its own notifications and prevents late direct failures from 
                 </>
             )
         );
-        finishRequest?.(Response.json({ detail: 'Late old-account failure' }, { status: 403 }));
+        finishRequest(Response.json({ detail: 'Late old-account failure' }, { status: 403 }));
         await request;
 
         // Assert
@@ -518,7 +512,7 @@ it('dismisses only its own notifications and prevents late direct failures from 
         root.unmount();
 
         if (unrelatedId !== undefined) toast.dismiss(unrelatedId);
-        finishRequest?.(Response.json({}));
+        finishRequest(Response.json({}));
         await request;
         output.remove();
         transport.mockRestore();

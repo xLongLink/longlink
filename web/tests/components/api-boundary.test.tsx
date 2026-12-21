@@ -12,10 +12,7 @@ import Platform from '@/components/layouts/platform';
 
 it('keeps a pending read inside the existing shell and replaces its skeleton when data arrives', async () => {
     // Arrange
-    let respond!: (response: Response) => void;
-    const pending = new Promise<Response>((resolve) => {
-        respond = resolve;
-    });
+    const { promise: pending, resolve: respond } = Promise.withResolvers<Response>();
     const transport = vi.spyOn(globalThis, 'fetch').mockReturnValue(pending);
     const reportError = vi.fn<(error: unknown) => void>();
     function Orders() {

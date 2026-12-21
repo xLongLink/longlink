@@ -189,11 +189,10 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                         [1, 'stale.js', { id: 1, error: 'Solution module unavailable' }],
                         [2, '../another-solution/entry.js', { id: 2, error: 'Solution module unavailable' }]
                     ] as const) {
-                        const reply = new Promise<unknown>((resolve) => {
-                            assets.once('message', resolve);
-                        });
+                        const reply = Promise.withResolvers<unknown>();
+                        assets.once('message', reply.resolve);
                         assets.postMessage({ id, path });
-                        await expect(reply).resolves.toEqual(expected);
+                        await expect(reply.promise).resolves.toEqual(expected);
                     }
 
                     expect(fetched).toEqual(['/proxy/views/entry.js', '/proxy/views/stale.js']);
@@ -206,11 +205,10 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     ];
                     for (const [index, path] of [...paths, 'entry.js'].entries()) {
                         const id = index + 3;
-                        const reply = new Promise<unknown>((resolve) => {
-                            assets.once('message', resolve);
-                        });
+                        const reply = Promise.withResolvers<unknown>();
+                        assets.once('message', reply.resolve);
                         assets.postMessage({ id, path });
-                        await expect(reply).resolves.toEqual({ id, source: module });
+                        await expect(reply.promise).resolves.toEqual({ id, source: module });
                     }
 
                     // Assert
@@ -241,9 +239,8 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     try {
                         // A following request acknowledges that the preceding navigation commands were processed.
                         const currentUrl = mounted.querySelector('output')?.textContent;
-                        const activeReply = new Promise<unknown>((resolve) => {
-                            commands.once('message', resolve);
-                        });
+                        const activeReply = Promise.withResolvers<unknown>();
+                        commands.once('message', activeReply.resolve);
                         await act(async () => {
                             for (const path of [
                                 'https://docs.example/help',
@@ -257,17 +254,16 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                                 commands.postMessage({ type: 'navigate', path });
                             }
                             commands.postMessage({ type: 'request', id: 11, path: 'navigation-check', method: 'GET' });
-                            await expect(activeReply).resolves.toEqual({ id: 11, ok: true, data: null });
+                            await expect(activeReply.promise).resolves.toEqual({ id: 11, ok: true, data: null });
                         });
                         expect(open).not.toHaveBeenCalled();
                         expect(mounted.querySelector('output')?.textContent).toBe(currentUrl);
 
-                        const failureReply = new Promise<unknown>((resolve) => {
-                            commands.once('message', resolve);
-                        });
+                        const failureReply = Promise.withResolvers<unknown>();
+                        commands.once('message', failureReply.resolve);
                         await act(async () => {
                             commands.postMessage({ type: 'request', id: 12, path: 'unavailable', method: 'GET' });
-                            await expect(failureReply).resolves.toEqual({
+                            await expect(failureReply.promise).resolves.toEqual({
                                 id: 12,
                                 ok: false,
                                 error: 'The server could not complete the request. Please try again.'
@@ -573,13 +569,12 @@ it('returns binary file replies without opening a host preview', async () => {
                     const commands = ports[0];
 
                     // Act
-                    const pdfReply = new Promise<void>((resolve) => {
-                        commands.once('message', () => resolve());
-                    });
+                    const pdfReply = Promise.withResolvers<unknown>();
+                    commands.once('message', pdfReply.resolve);
 
                     await act(async () => {
                         commands.postMessage({ id: 0, type: 'request', path: 'report', method: 'GET', binary: true });
-                        await pdfReply;
+                        await pdfReply.promise;
                     });
                     // Assert
                     const pdf: unknown = postMessage.mock.lastCall?.[0];
@@ -594,13 +589,12 @@ it('returns binary file replies without opening a host preview', async () => {
                     );
                     expect(document.querySelector('[role="dialog"]')).toBeNull();
 
-                    const textReply = new Promise<void>((resolve) => {
-                        commands.once('message', () => resolve());
-                    });
+                    const textReply = Promise.withResolvers<unknown>();
+                    commands.once('message', textReply.resolve);
 
                     await act(async () => {
                         commands.postMessage({ id: 1, type: 'request', path: 'source', method: 'GET', binary: true });
-                        await textReply;
+                        await textReply.promise;
                     });
                     const source: unknown = postMessage.mock.lastCall?.[0];
 

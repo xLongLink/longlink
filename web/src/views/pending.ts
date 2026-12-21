@@ -19,24 +19,21 @@ export class PendingRequests<T> {
     }
 
     async request(send: (id: number) => void): Promise<T> {
-        return new Promise<T>((resolve, reject) => {
-            if (this.closed) {
-                reject(this.closed);
-                return;
-            }
+        if (this.closed) throw this.closed;
 
-            const id = this.sequence++;
-            const timer = setTimeout(() => {
-                this.take(id)?.reject(new Error(this.timeoutMessage));
-            }, REQUEST_TIMEOUT);
-            this.pending.set(id, { resolve, reject, timer });
+        const { promise, resolve, reject } = Promise.withResolvers<T>();
+        const id = this.sequence++;
+        const timer = setTimeout(() => {
+            this.take(id)?.reject(new Error(this.timeoutMessage));
+        }, REQUEST_TIMEOUT);
+        this.pending.set(id, { resolve, reject, timer });
 
-            try {
-                send(id);
-            } catch (error) {
-                this.take(id)?.reject(error);
-            }
-        });
+        try {
+            send(id);
+        } catch (error) {
+            this.take(id)?.reject(error);
+        }
+        return await promise;
     }
 
     take(id: number): PendingRequest<T> | undefined {
