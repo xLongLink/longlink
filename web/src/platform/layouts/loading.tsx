@@ -1,7 +1,6 @@
 import { useLocation } from 'react-router';
-import { SolutionTiles } from '@/platform/components/solution-tiles';
 import { AppLoading, SidebarIdentityLoading, ViewLoading } from '@/components/layouts/loading';
-import { Stack, Box, Skeleton, SidebarMenuSkeleton, SidebarMenuItem } from '@xlonglink/core/ui';
+import { Stack, Box, Tile, Skeleton, SidebarMenuSkeleton, SidebarMenuItem } from '@xlonglink/core/ui';
 
 export function OrganizationHeaderLoading() {
     return <SidebarIdentityLoading organization />;
@@ -61,7 +60,21 @@ export function OrganizationLoading({ label = 'Loading organization' }: { label?
                     </Stack>
                 </Box>
             ) : (
-                <SolutionTiles loading />
+                <Stack
+                    as="ul"
+                    aria-label="Solutions"
+                    aria-hidden
+                    direction="horizontal"
+                    wrap="wrap"
+                    align="start"
+                    gap={7}
+                >
+                    {['first', 'second', 'third', 'fourth'].map((key) => (
+                        <li key={key}>
+                            <Tile loading />
+                        </li>
+                    ))}
+                </Stack>
             )}
         </Stack>
     );

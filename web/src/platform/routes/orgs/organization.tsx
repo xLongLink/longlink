@@ -2,7 +2,6 @@ import { Plus } from 'lucide-react';
 import { useOutletContext } from 'react-router';
 import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { SolutionTiles } from '@/platform/components/solution-tiles';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
@@ -42,7 +41,7 @@ function SolutionList({ state, tag }: { state: List; tag: NonNullable<List['acti
         tag.kind === 'all' ? solutions : solutions.filter((solution) => solution.tag_ids?.includes(tag.id) === true);
 
     return (
-        <SolutionTiles>
+        <Stack as="ul" aria-label="Solutions" direction="horizontal" wrap="wrap" align="start" gap={7}>
             {visibleSolutions.map((solution) => (
                 <li key={solution.id}>
                     <Tile
@@ -64,7 +63,7 @@ function SolutionList({ state, tag }: { state: List; tag: NonNullable<List['acti
                     <Tile icon="plus" aria-label="New Solution" variant="outline" onClick={openCreate} />
                 </li>
             )}
-        </SolutionTiles>
+        </Stack>
     );
 }
 
