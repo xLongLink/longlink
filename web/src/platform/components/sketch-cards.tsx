@@ -82,6 +82,8 @@ export function Sketch({ drawing, accent, labels, animate = false }: SketchProps
     );
 }
 
+export const sketchCardClass = 'rounded-2xl border border-white/10 bg-radial-[at_50%_25%] from-[#1c1c1d] to-[#0e0e0f]';
+
 export function SketchCards({ cards }: { cards: SketchCard[] }) {
     return (
         <>
@@ -90,7 +92,7 @@ export function SketchCards({ cards }: { cards: SketchCard[] }) {
                 {cards.map(({ title, description, drawing, accent, labels }) => (
                     <div
                         key={title}
-                        className="flex flex-col rounded-2xl border border-white/10 bg-radial-[at_50%_25%] from-[#1c1c1d] to-[#0e0e0f] p-5 sm:p-6 lg:col-span-2 lg:nth-4:col-start-2 xl:p-8"
+                        className={`${sketchCardClass} flex flex-col p-5 sm:p-6 lg:col-span-2 lg:nth-4:col-start-2 xl:p-8`}
                     >
                         <div className="mx-auto mb-10 mt-2 h-40 w-full">
                             <Sketch drawing={drawing} accent={accent} labels={labels} animate />

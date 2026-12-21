@@ -11,6 +11,7 @@ import { useMediaQuery } from '@/lib/hooks/use-media-query';
 
 const publicLinks = [
     { href: '/solutions/', label: 'Solutions' },
+    { href: '/explore/', label: 'Explore' },
     // Restore /explore/companies/ in the navbar, footer, and sitemap when the directory launches.
     { href: '/docs/', label: 'Documentation' },
     { href: '/pricing/', label: 'Pricing' }

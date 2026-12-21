@@ -96,7 +96,7 @@ if (sdk) {
     await import('./preload');
     const { default: routes } = await import('../src/platform/routes');
     const { legalPaths, documentationPaths } = await import('../src/platform/publications');
-    const pages = ['/', '/login', '/pricing', '/solutions', ...legalPaths, ...documentationPaths];
+    const pages = ['/', '/login', '/pricing', '/solutions', '/explore', ...legalPaths, ...documentationPaths];
     const handler = createStaticHandler(routes);
     for (const page of [...pages, '/404']) {
         const pathname = pagePath(page);
