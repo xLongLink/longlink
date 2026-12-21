@@ -24,7 +24,7 @@ it('keeps a pending read inside the existing shell and replaces its skeleton whe
         // Act
         await withMounted(
             <ApiErrorContext value={reportError}>
-                <Platform action={<button>Account</button>}>
+                <Platform action={<button type="button">Account</button>}>
                     <ApiBoundary>
                         <Orders />
                     </ApiBoundary>

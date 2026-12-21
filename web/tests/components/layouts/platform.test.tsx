@@ -30,7 +30,7 @@ it('uses the sidebar and selects the longest nested route with a trailing slash'
     // Act
     await withMounted(
         <Platform
-            action={<button>Account</button>}
+            action={<button type="button">Account</button>}
             tabs={[
                 { href: '/admin', label: 'Overview' },
                 { href: '/admin/users', label: 'Users' },
@@ -101,7 +101,7 @@ it('retains focused content drafts when crossing the standard desktop breakpoint
     await withMounted(
         <Platform
             action={<input aria-label="Sidebar draft" defaultValue="Account note" />}
-            sidebarHeader={<button>Workspace switcher</button>}
+            sidebarHeader={<button type="button">Workspace switcher</button>}
             tabs={[{ href: '/admin', label: 'Overview' }]}
         >
             <input aria-label="Unsaved name" defaultValue="Original" />
@@ -143,6 +143,7 @@ function NavigationPage() {
         >
             <output>{pathname}</output>
             <button
+                type="button"
                 onClick={() => {
                     void navigate(-1);
                 }}
@@ -198,7 +199,9 @@ function GuardedNavigation() {
         >
             <Platform action={null} tabs={[{ href: '/admin/users', label: 'Users' }]}>
                 <output>{pathname}</output>
-                <button onClick={() => setGuarded(false)}>Allow navigation</button>
+                <button type="button" onClick={() => setGuarded(false)}>
+                    Allow navigation
+                </button>
             </Platform>
         </section>
     );

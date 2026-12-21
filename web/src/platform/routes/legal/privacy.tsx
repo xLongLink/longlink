@@ -10,16 +10,17 @@ export default function Privacy() {
             <p>
                 This Policy explains how LongLink handles personal data when you visit our website, use our hosted
                 platform, connect infrastructure, or contact us. The hosted platform is for users aged 18 or older. We
-                do not knowingly collect children's data through the platform; contact us if you believe a child has
-                provided it.
+                do not knowingly collect children&apos;s data through the platform; contact us if you believe a child
+                has provided it.
             </p>
             <p>
                 The controller is LongLink SAGL, UID CHE-150.642.313. Privacy enquiries and requests may be sent to{' '}
                 <Link href="mailto:info@longlink.dev">info@longlink.dev</Link>.
             </p>
             <p>
-                "Service" means our website, hosted platform, and related support, including the SDK and runtime when
-                connected to our platform. Separate service or data processing agreements also apply where relevant.
+                &quot;Service&quot; means our website, hosted platform, and related support, including the SDK and
+                runtime when connected to our platform. Separate service or data processing agreements also apply where
+                relevant.
             </p>
 
             <h2 id="our-roles">2. Our roles</h2>
@@ -127,7 +128,7 @@ export default function Privacy() {
             </p>
 
             <h2 id="service-providers-and-other-recipients">5. Service providers and other recipients</h2>
-            <p>We disclose only the data reasonably needed for the recipient's role:</p>
+            <p>We disclose only the data reasonably needed for the recipient&apos;s role:</p>
             <ul>
                 <li>
                     <span>
@@ -255,7 +256,7 @@ export default function Privacy() {
             </p>
             <p>
                 We assess personal-data breaches and notify the Federal Data Protection and Information Commissioner
-                (FDPIC) where a breach is likely to result in a high risk to a person's personality or fundamental
+                (FDPIC) where a breach is likely to result in a high risk to a person&apos;s personality or fundamental
                 rights. We notify affected individuals where required by law or where notification is necessary for
                 their protection.
             </p>

@@ -27,7 +27,11 @@ const solution = zSolutionResponse.parse({
 function Refresh() {
     const client = useQueryClient();
 
-    return <button onClick={() => void client.invalidateQueries({ queryKey: ['api'] })}>Refresh rows</button>;
+    return (
+        <button type="button" onClick={() => void client.invalidateQueries({ queryKey: ['api'] })}>
+            Refresh rows
+        </button>
+    );
 }
 
 for (const { name, Page, item } of [

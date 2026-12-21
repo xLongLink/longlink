@@ -298,7 +298,9 @@ it('blocks disabled navigation and its callback until enabled', async () => {
                 <Link href="/orders" disabled={disabled} onClick={action}>
                     Orders
                 </Link>
-                <button onClick={() => setDisabled(false)}>Enable</button>
+                <button type="button" onClick={() => setDisabled(false)}>
+                    Enable
+                </button>
             </LinkNavigationContext>
         );
     }

@@ -183,7 +183,9 @@ it('joins repeated log refreshes, retains logs after failure, and recovers befor
         return open ? (
             <SolutionLogsDialog solutionId={solution.id} onClose={() => setOpen(false)} />
         ) : (
-            <button onClick={() => setOpen(true)}>Open logs</button>
+            <button type="button" onClick={() => setOpen(true)}>
+                Open logs
+            </button>
         );
     }
 

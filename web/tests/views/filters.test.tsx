@@ -118,7 +118,9 @@ it('restores the new key when a mounted Filters changes IDs with the same URL va
                     onQueryChange={changes}
                     showClear
                 />
-                <button onClick={() => setId('shipping')}>Shipping filters</button>
+                <button type="button" onClick={() => setId('shipping')}>
+                    Shipping filters
+                </button>
             </UrlStateContext>
         );
     }

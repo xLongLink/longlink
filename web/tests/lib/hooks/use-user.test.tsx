@@ -40,10 +40,10 @@ function AccountControls() {
 
     return (
         <TestAccountProvider account={user}>
-            <button name="profile" onClick={() => profile.mutate({ name: 'Updated Owner' })}>
+            <button type="button" name="profile" onClick={() => profile.mutate({ name: 'Updated Owner' })}>
                 Save name
             </button>
-            <button name="appearance" onClick={() => appearance.mutate({ theme: 'dark' })}>
+            <button type="button" name="appearance" onClick={() => appearance.mutate({ theme: 'dark' })}>
                 Save appearance
             </button>
             <output aria-label="Appearance status">
