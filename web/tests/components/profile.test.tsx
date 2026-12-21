@@ -28,6 +28,74 @@ function button(label: string) {
     return control;
 }
 
+async function openSettingsMenu(events: ReturnType<typeof userEvent.setup>, administrator: boolean) {
+    await act(async () => await events.click(button('Owner')));
+    const popup = document.querySelector('[role="menu"]');
+    expect(Boolean(popup?.querySelector('[aria-label="Administration"]'))).toBe(administrator);
+    expect(Boolean(popup?.querySelector('a[href="/admin/users"]'))).toBe(administrator);
+
+    const settings = popup?.querySelector<HTMLAnchorElement>('a[href="/user/settings"]');
+
+    if (!settings) throw new Error('Missing settings link');
+    return settings;
+}
+
+async function modifiedSettingsClick(settings: HTMLAnchorElement, output: HTMLElement) {
+    // Modified activation stays a native anchor action instead of navigating the current Router.
+    const modified = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+    await act(async () => settings.dispatchEvent(modified));
+    expect(modified.defaultPrevented).toBe(false);
+    expect(output.querySelector('output')?.textContent).toBe('/');
+    expect(button('Owner').getAttribute('aria-expanded')).toBe('false');
+}
+
+async function checkDocumentation(events: ReturnType<typeof userEvent.setup>) {
+    await act(async () => await events.click(button('Owner')));
+    const documentation = document.querySelector<HTMLAnchorElement>('a[href="/docs/"]');
+    expect(documentation?.target).toBe('_blank');
+    expect(documentation?.relList.contains('noopener')).toBe(true);
+    expect(documentation?.relList.contains('noreferrer')).toBe(true);
+}
+
+async function signOutTwice(events: ReturnType<typeof userEvent.setup>) {
+    await act(async () => await events.click(button('Owner')));
+    const signOut = button('Sign out');
+    await act(async () => {
+        signOut.click();
+        signOut.click();
+    });
+    expect(button('Owner').getAttribute('aria-expanded')).toBe('false');
+}
+
+async function retryTwice() {
+    const retry = button('Retry sign out');
+    await act(async () => {
+        retry.click();
+        retry.click();
+    });
+    expect(button('Owner').getAttribute('aria-expanded')).toBe('false');
+}
+
+function expectLogoutRequests(calls: unknown[][]) {
+    const requests = calls.map(([request]) => {
+        if (!(request instanceof Request)) throw new Error('Expected an authenticated API request');
+
+        return request;
+    });
+
+    expect(requests.map((request) => [new URL(request.url).pathname, request.method, request.credentials])).toEqual([
+        ['/api/v1/auth/logout', 'POST', 'include'],
+        ['/api/v1/auth/logout', 'POST', 'include']
+    ]);
+}
+
+function cacheAppearance() {
+    const previousAppearance = localStorage.getItem('longlink:appearance');
+    const appearance = JSON.stringify({ theme: 'dark' });
+    localStorage.setItem('longlink:appearance', appearance);
+    return { previousAppearance, appearance };
+}
+
 it.each([false, true])(
     'keeps account navigation in the SPA and gates administrator actions (%s)',
     async (administrator) => {
@@ -43,27 +111,11 @@ it.each([false, true])(
                 <Location />
             </TestAccountProvider>,
             async (output) => {
-                await act(async () => await events.click(button('Owner')));
-                const popup = document.querySelector('[role="menu"]');
-                expect(Boolean(popup?.querySelector('[aria-label="Administration"]'))).toBe(administrator);
-                expect(Boolean(popup?.querySelector('a[href="/admin/users"]'))).toBe(administrator);
+                const settings = await openSettingsMenu(events, administrator);
 
-                const settings = popup?.querySelector<HTMLAnchorElement>('a[href="/user/settings"]');
+                await modifiedSettingsClick(settings, output);
 
-                if (!settings) throw new Error('Missing settings link');
-
-                // Modified activation stays a native anchor action instead of navigating the current Router.
-                const modified = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
-                await act(async () => settings.dispatchEvent(modified));
-                expect(modified.defaultPrevented).toBe(false);
-                expect(output.querySelector('output')?.textContent).toBe('/');
-                expect(button('Owner').getAttribute('aria-expanded')).toBe('false');
-
-                await act(async () => await events.click(button('Owner')));
-                const documentation = document.querySelector<HTMLAnchorElement>('a[href="/docs/"]');
-                expect(documentation?.target).toBe('_blank');
-                expect(documentation?.relList.contains('noopener')).toBe(true);
-                expect(documentation?.relList.contains('noreferrer')).toBe(true);
+                await checkDocumentation(events);
 
                 const href = administrator ? '/admin/users' : '/user/settings';
                 const destination = document.querySelector<HTMLAnchorElement>(`a[href="${href}"]`);
@@ -77,7 +129,7 @@ it.each([false, true])(
     }
 );
 
-it('closes logout urgently, retains the session preference on denial, and retries without duplicate writes', async () => {
+function logoutSession() {
     // Replace only the HTTP transport and terminal document navigation; authentication/logout code stays real.
     const events = userEvent.setup();
     let respond: (response: Response) => void = vi.fn<() => void>();
@@ -88,76 +140,71 @@ it('closes logout urgently, retains the session preference on denial, and retrie
         return await promise;
     });
 
-    const previousAppearance = localStorage.getItem('longlink:appearance');
-    const appearance = JSON.stringify({ theme: 'dark' });
-    localStorage.setItem('longlink:appearance', appearance);
+    const { previousAppearance, appearance } = cacheAppearance();
 
     const navigate = vi.spyOn(window.location, 'assign').mockImplementation(() => {
         expect(localStorage.getItem('longlink:appearance')).toBeNull();
     });
+    return {
+        events,
+        transport,
+        navigate,
+        appearance,
+        respond: (response: Response) => respond(response),
+        [Symbol.dispose]() {
+            transport.mockRestore();
+            navigate.mockRestore();
 
-    try {
-        await withMounted(
-            <TestAccountProvider>
-                <ErrorBoundary fallback={<p role="alert">Profile unavailable</p>}>
-                    <SidebarProvider>
-                        <ProfileMenu />
-                    </SidebarProvider>
-                </ErrorBoundary>
-            </TestAccountProvider>,
-            async () => {
-                await act(async () => await events.click(button('Owner')));
-                const signOut = button('Sign out');
-                await act(async () => {
-                    signOut.click();
-                    signOut.click();
-                });
-                expect(button('Owner').getAttribute('aria-expanded')).toBe('false');
-                expect(transport).toHaveBeenCalledTimes(1);
-                expect(navigate).not.toHaveBeenCalled();
-                expect(localStorage.getItem('longlink:appearance')).toBe(appearance);
+            if (previousAppearance === null) localStorage.removeItem('longlink:appearance');
+            else localStorage.setItem('longlink:appearance', previousAppearance);
+        }
+    };
+}
 
-                await act(async () => await events.click(button('Owner')));
-                expect(button('Signing out…').getAttribute('aria-disabled')).toBe('true');
-                await act(async () => respond(Response.json({ detail: 'Logout denied' }, { status: 403 })));
-                await vi.waitFor(() =>
-                    expect(document.querySelector('[role="alert"]')?.textContent).toContain('Sign out failed')
-                );
-                expect(localStorage.getItem('longlink:appearance')).toBe(appearance);
-                expect(navigate).not.toHaveBeenCalled();
+type Logout = ReturnType<typeof logoutSession>;
 
-                const retry = button('Retry sign out');
-                await act(async () => {
-                    retry.click();
-                    retry.click();
-                });
-                expect(button('Owner').getAttribute('aria-expanded')).toBe('false');
-                expect(transport).toHaveBeenCalledTimes(2);
-                expect(localStorage.getItem('longlink:appearance')).toBe(appearance);
-                expect(navigate).not.toHaveBeenCalled();
-                await act(async () => respond(new Response(null, { status: 204 })));
-                await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith('/user/organizations'));
-                expect(localStorage.getItem('longlink:appearance')).toBeNull();
+async function denyLogout({ events, respond, navigate, appearance }: Logout) {
+    await act(async () => await events.click(button('Owner')));
+    expect(button('Signing out…').getAttribute('aria-disabled')).toBe('true');
+    await act(async () => respond(Response.json({ detail: 'Logout denied' }, { status: 403 })));
+    await vi.waitFor(() => expect(document.querySelector('[role="alert"]')?.textContent).toContain('Sign out failed'));
+    expect(localStorage.getItem('longlink:appearance')).toBe(appearance);
+    expect(navigate).not.toHaveBeenCalled();
+}
 
-                const requests = transport.mock.calls.map(([request]) => {
-                    if (!(request instanceof Request)) throw new Error('Expected an authenticated API request');
+async function retryLogout({ transport, navigate, appearance, respond }: Logout) {
+    await retryTwice();
 
-                    return request;
-                });
+    expect(transport).toHaveBeenCalledTimes(2);
+    expect(localStorage.getItem('longlink:appearance')).toBe(appearance);
+    expect(navigate).not.toHaveBeenCalled();
+    await act(async () => respond(new Response(null, { status: 204 })));
+    await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith('/user/organizations'));
+    expect(localStorage.getItem('longlink:appearance')).toBeNull();
 
-                expect(
-                    requests.map((request) => [new URL(request.url).pathname, request.method, request.credentials])
-                ).toEqual([
-                    ['/api/v1/auth/logout', 'POST', 'include'],
-                    ['/api/v1/auth/logout', 'POST', 'include']
-                ]);
-            }
-        );
-    } finally {
-        transport.mockRestore();
-        navigate.mockRestore();
+    expectLogoutRequests(transport.mock.calls);
+}
 
-        if (previousAppearance === null) localStorage.removeItem('longlink:appearance');
-        else localStorage.setItem('longlink:appearance', previousAppearance);
-    }
+it('closes logout urgently, retains the session preference on denial, and retries without duplicate writes', async () => {
+    using session = logoutSession();
+    const { events, transport, navigate, appearance } = session;
+    await withMounted(
+        <TestAccountProvider>
+            <ErrorBoundary fallback={<p role="alert">Profile unavailable</p>}>
+                <SidebarProvider>
+                    <ProfileMenu />
+                </SidebarProvider>
+            </ErrorBoundary>
+        </TestAccountProvider>,
+        async () => {
+            await signOutTwice(events);
+
+            expect(transport).toHaveBeenCalledTimes(1);
+            expect(navigate).not.toHaveBeenCalled();
+            expect(localStorage.getItem('longlink:appearance')).toBe(appearance);
+
+            await denyLogout(session);
+            await retryLogout(session);
+        }
+    );
 });

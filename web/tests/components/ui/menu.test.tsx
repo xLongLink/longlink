@@ -7,6 +7,28 @@ import userEvent from '@testing-library/user-event';
 import { MenuNavigationContext } from '@/views/capabilities';
 import settingsSource from '../../../../sdk/python/longlink/.static/new/src/views/settings.jsx?raw';
 
+async function editCompany(output: HTMLElement, user: ReturnType<typeof userEvent.setup>) {
+    const company = output.querySelector<HTMLInputElement>('#company-name');
+    const currency = output.querySelector<HTMLElement>('#default-currency');
+    const approvals = output.querySelector<HTMLAnchorElement>('a[href="#approvals"]');
+    if (!company || !currency || !approvals) throw new Error('Expected settings controls and navigation');
+
+    // Act
+    await act(async () => {
+        await user.clear(company);
+        await user.type(company, 'Updated company');
+        await user.click(currency);
+    });
+    const euro = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(
+        (option) => option.textContent === 'EUR'
+    );
+    if (!euro) throw new Error('Expected the EUR option');
+    await act(async () => {
+        await user.click(euro);
+        await user.click(approvals);
+    });
+}
+
 it('retains settings drafts across menu navigation and shares currency with approvals', async () => {
     // Arrange
     const Settings = compileView(settingsSource);
@@ -21,25 +43,7 @@ it('retains settings drafts across menu navigation and shares currency with appr
     }
 
     await withMounted(<Example />, async (output) => {
-        const company = output.querySelector<HTMLInputElement>('#company-name');
-        const currency = output.querySelector<HTMLElement>('#default-currency');
-        const approvals = output.querySelector<HTMLAnchorElement>('a[href="#approvals"]');
-        if (!company || !currency || !approvals) throw new Error('Expected settings controls and navigation');
-
-        // Act
-        await act(async () => {
-            await user.clear(company);
-            await user.type(company, 'Updated company');
-            await user.click(currency);
-        });
-        const euro = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(
-            (option) => option.textContent === 'EUR'
-        );
-        if (!euro) throw new Error('Expected the EUR option');
-        await act(async () => {
-            await user.click(euro);
-            await user.click(approvals);
-        });
+        await editCompany(output, user);
 
         // Assert
         expect(output.querySelector('label[for="approval-threshold"]')?.textContent).toBe('Approval threshold (EUR)');
