@@ -108,14 +108,13 @@ export function SolutionPage({
     // Keep wordmark navigation on the solution's first page.
     const homeHref = tabs[0]?.href ?? navigationBaseUrl;
 
-    let content: ReactNode;
-
     // The browser never requests the solution server root, so mirror its redirect client-side.
     if (!routePath && tabs.length > 0) {
         return <Navigate replace to={tabs[0].href} />;
     }
 
     // The solution base redirects above; render errors and views below.
+    let content: ReactNode = <PageLoading />;
     if (isNotFound) {
         content = (
             <PageError description="This page doesn't exist or isn't available." title="We can't find that page" />
@@ -148,8 +147,6 @@ export function SolutionPage({
                 title="Unexpected solution response"
             />
         );
-    } else {
-        content = <PageLoading />;
     }
 
     return (

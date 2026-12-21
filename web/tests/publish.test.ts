@@ -8,9 +8,9 @@ await vi.mock('node:fs/promises', async (original) => {
     return { ...originalFs, rename: vi.fn(originalFs.rename) };
 });
 
-let directory: string;
-let source: string;
-let destination: string;
+let directory = '';
+let source = '';
+let destination = '';
 
 it.each(['success', 'staging', 'promotion'])('publishes matching SDK assets and declarations: %s', async (outcome) => {
     // Arrange

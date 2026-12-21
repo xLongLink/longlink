@@ -6,19 +6,19 @@ import { useSelection } from '@/lib/hooks/use-selection';
 
 it('keeps replacement attempts open when an older render closes, including an empty render', async () => {
     // Arrange
-    let selection!: ReturnType<typeof useSelection<{ kind: 'create' }>>;
+    const view: { selection?: ReturnType<typeof useSelection<{ kind: 'create' }>> } = {};
 
     function Selection() {
-        selection = useSelection<{ kind: 'create' }>();
+        view.selection = useSelection<{ kind: 'create' }>();
 
         return null;
     }
 
     await withMounted(<Selection />, async () => {
-        const [, selectFirst, closeEmpty] = selection;
-        const first = { kind: 'create' } as const;
-        await act(async () => selectFirst(first));
-        const [, replace, closeFirst] = selection;
+        if (!view.selection) throw new Error('Expected mounted selection');
+        const [, selectFirst, closeEmpty] = view.selection;
+        await act(async () => selectFirst({ kind: 'create' }));
+        const [, replace, closeFirst] = view.selection;
 
         // Act
         const replacement = { kind: 'create' } as const;
@@ -29,33 +29,34 @@ it('keeps replacement attempts open when an older render closes, including an em
         });
 
         // Assert
-        expect(selection[0]).toBe(replacement);
-        await act(async () => selection[2]());
-        expect(selection[0]).toBeNull();
+        expect(view.selection[0]).toBe(replacement);
+        await act(async () => view.selection?.[2]());
+        expect(view.selection[0]).toBeNull();
     });
 });
 
 it('retains attempt identity through functional updates and closes it from an earlier render', async () => {
     // Arrange
-    let selection!: ReturnType<typeof useSelection<symbol>>;
+    const view: { selection?: ReturnType<typeof useSelection<symbol>> } = {};
 
     function Selection() {
-        selection = useSelection<symbol>();
+        view.selection = useSelection<symbol>();
 
         return null;
     }
 
     await withMounted(<Selection />, async () => {
         const attempt = Symbol();
-        await act(async () => selection[1](attempt));
-        const [, update, closeAttempt] = selection;
+        await act(async () => view.selection?.[1](attempt));
+        if (!view.selection) throw new Error('Expected mounted selection');
+        const [, update, closeAttempt] = view.selection;
 
         // Act
         await act(async () => update((current) => current ?? Symbol()));
 
         // Assert
-        expect(selection[0]).toBe(attempt);
+        expect(view.selection[0]).toBe(attempt);
         await act(async () => closeAttempt());
-        expect(selection[0]).toBeNull();
+        expect(view.selection[0]).toBeNull();
     });
 });

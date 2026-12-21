@@ -242,44 +242,47 @@ export function initialize(payload: unknown, port: MessagePort): void {
         { once: true }
     );
 
-    let content: React.ReactNode;
-
     // Compilation and evaluation happen only in the sandbox, never in the Platform module graph.
-    try {
-        const View = compileView(parsed.data.source);
-        const params = Object.freeze(parsed.data.params);
-        content = (
-            <ViewBoundary client={client}>
-                <LinkNavigationContext value={{ baseUrl: parsed.data.navigationBaseUrl, navigate, download }}>
-                    <url.Provider>
-                        <menu.Provider>
-                            <DialogActivityContext value={modalActivity}>
-                                <RequestContext value={request}>
-                                    <ConfirmationProvider
-                                        onVisibilityChange={modalActivity}
-                                        onActionError={(error) => error instanceof ReportedError}
-                                    >
-                                        <View params={params} />
-                                    </ConfirmationProvider>
-                                </RequestContext>
-                            </DialogActivityContext>
-                        </menu.Provider>
-                    </url.Provider>
-                </LinkNavigationContext>
-            </ViewBoundary>
-        );
-    } catch (error) {
-        // Compilation diagnostics belong to the authored source, not privileged host state.
-        content = (
-            <ViewFailure
-                title="View compilation failed"
-                message={
-                    error instanceof Error ? error.message : 'Export a default JSX component without package imports.'
-                }
-            />
-        );
-    }
+    const renderView = () => {
+        try {
+            const View = compileView(parsed.data.source);
+            const params = Object.freeze(parsed.data.params);
+            return (
+                <ViewBoundary client={client}>
+                    <LinkNavigationContext value={{ baseUrl: parsed.data.navigationBaseUrl, navigate, download }}>
+                        <url.Provider>
+                            <menu.Provider>
+                                <DialogActivityContext value={modalActivity}>
+                                    <RequestContext value={request}>
+                                        <ConfirmationProvider
+                                            onVisibilityChange={modalActivity}
+                                            onActionError={(error) => error instanceof ReportedError}
+                                        >
+                                            <View params={params} />
+                                        </ConfirmationProvider>
+                                    </RequestContext>
+                                </DialogActivityContext>
+                            </menu.Provider>
+                        </url.Provider>
+                    </LinkNavigationContext>
+                </ViewBoundary>
+            );
+        } catch (error) {
+            // Compilation diagnostics belong to the authored source, not privileged host state.
+            return (
+                <ViewFailure
+                    title="View compilation failed"
+                    message={
+                        error instanceof Error
+                            ? error.message
+                            : 'Export a default JSX component without package imports.'
+                    }
+                />
+            );
+        }
+    };
 
+    const content = renderView();
     // Start from the handshake, then receive live preferences over the private port.
     renderAppearance(parsed.data.appearance);
     root.render(<section aria-label="Solution View">{content}</section>);

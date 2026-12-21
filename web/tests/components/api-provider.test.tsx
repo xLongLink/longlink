@@ -125,14 +125,14 @@ it('retains its query runtime through StrictMode replay and clears it after unmo
     const root = createRoot(output);
     const signals: AbortSignal[] = [];
     let effects = 0;
-    let client: ReturnType<typeof useQueryClient> | undefined;
+    const observed: { client?: ReturnType<typeof useQueryClient> } = {};
     const { promise: response, resolve: finish } = Promise.withResolvers<null>();
 
     function PendingQuery() {
         const queryClient = useQueryClient();
         useEffect(() => {
             effects++;
-            client = queryClient;
+            observed.client = queryClient;
             queryClient.setQueryData(['api', 'retained'], 'Cached document');
             void queryClient.prefetchQuery({
                 queryKey: ['api', 'pending'],
@@ -162,7 +162,7 @@ it('retains its query runtime through StrictMode replay and clears it after unmo
         expect(effects).toBe(2);
         expect(signals).toHaveLength(1);
         expect(signals[0].aborted).toBe(false);
-        expect(client?.getQueryData(['api', 'retained'])).toBe('Cached document');
+        expect(observed.client?.getQueryData(['api', 'retained'])).toBe('Cached document');
 
         // Act
         flushSync(() => root.render(null));
@@ -170,7 +170,7 @@ it('retains its query runtime through StrictMode replay and clears it after unmo
 
         // Assert
         expect(signals[0].aborted).toBe(true);
-        expect(client?.getQueryCache().getAll()).toEqual([]);
+        expect(observed.client?.getQueryCache().getAll()).toEqual([]);
     } finally {
         root.unmount();
         finish(null);
@@ -443,8 +443,8 @@ it('dismisses only its own notifications and prevents late direct failures from 
     const output = document.createElement('section');
     document.body.append(output);
     const root = createRoot(output);
-    let request: Promise<void> | undefined;
-    let unrelatedId: string | number | undefined;
+    const observed: { request?: Promise<void> } = {};
+    let unrelatedId: string | number | null = null;
 
     /** Starts a direct request which can outlive its provider. */
     function DirectRequest() {
@@ -454,7 +454,7 @@ it('dismisses only its own notifications and prevents late direct failures from 
             <button
                 type="button"
                 onClick={() => {
-                    request = post('/api/v1/orders', reportError);
+                    observed.request = post('/api/v1/orders', reportError);
                 }}
             >
                 Change order
@@ -498,7 +498,7 @@ it('dismisses only its own notifications and prevents late direct failures from 
             )
         );
         finishRequest(Response.json({ detail: 'Late old-account failure' }, { status: 403 }));
-        await request;
+        await observed.request;
 
         // Assert
         await vi.waitFor(() => {
@@ -511,9 +511,9 @@ it('dismisses only its own notifications and prevents late direct failures from 
     } finally {
         root.unmount();
 
-        if (unrelatedId !== undefined) toast.dismiss(unrelatedId);
+        if (unrelatedId !== null) toast.dismiss(unrelatedId);
         finishRequest(Response.json({}));
-        await request;
+        await observed.request;
         output.remove();
         transport.mockRestore();
     }

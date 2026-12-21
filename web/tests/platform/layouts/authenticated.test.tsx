@@ -73,8 +73,8 @@ it.each([401, 503])(
     'handles an identity refresh failure (%s) without retaining protected content or losing recovery',
     async (status) => {
         // Arrange a valid session before a cross-tab refresh fails.
-        let failure: number | undefined;
-        let recovery: Promise<Response> | undefined;
+        let failure: number | null = null;
+        let recovery: Promise<Response> | null = null;
         let requests = 0;
 
         const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
@@ -86,7 +86,7 @@ it.each([401, 503])(
 
             if (recovery) return await recovery;
 
-            if (failure === undefined) return Response.json(user);
+            if (failure === null) return Response.json(user);
             return Response.json({ detail: 'Identity unavailable' }, { status: failure });
         });
 
@@ -139,7 +139,7 @@ it.each([401, 503])(
                         recovery = promise;
 
                         await act(async () => {
-                            failure = undefined;
+                            failure = null;
                             retry.click();
                             retry.click();
                         });

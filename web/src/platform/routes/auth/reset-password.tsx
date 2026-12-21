@@ -76,7 +76,9 @@ function ResetPasswordForm() {
     );
 
     let description = 'Choose a new password for your LongLink account.';
-    let body: ReactNode;
+    let body: ReactNode = (
+        <PasswordConfirmation>Your password has been reset. You can now sign in.</PasswordConfirmation>
+    );
 
     // Invalid and expired credentials require a replacement email.
     if (form.formState.errors.root?.credential) {
@@ -86,9 +88,7 @@ function ResetPasswordForm() {
                 Request another reset link
             </Link>
         );
-    } else if (form.formState.isSubmitSuccessful) {
-        body = <PasswordConfirmation>Your password has been reset. You can now sign in.</PasswordConfirmation>;
-    } else {
+    } else if (!form.formState.isSubmitSuccessful) {
         body = (
             <FormProvider {...form}>
                 <Form

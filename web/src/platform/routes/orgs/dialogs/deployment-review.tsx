@@ -159,13 +159,11 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                                     name={`envs.${environment.name}.value`}
                                     control={form.control}
                                     render={({ field, fieldState }) => {
-                                        let placeholder;
+                                        let placeholder = description || 'Enter value';
                                         if (isRemoved) {
                                             placeholder = 'Will be removed';
                                         } else if (configured) {
                                             placeholder = 'Configured: preserve existing value';
-                                        } else {
-                                            placeholder = description || 'Enter value';
                                         }
 
                                         return (

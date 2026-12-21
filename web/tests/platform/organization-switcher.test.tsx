@@ -82,11 +82,11 @@ it('loads lazily, recovers from a failed request, and closes immediately on nati
 it('supports keyboard, outside, and touch dismissal and aborts the request when its owner unmounts', async () => {
     // Leaving the owning header must not leave its in-flight request running.
     const events = userEvent.setup();
-    let signal: AbortSignal | undefined;
+    const observed: { signal?: AbortSignal } = {};
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
         if (!(input instanceof Request)) throw new Error('Expected API request');
-        ({ signal } = input);
+        observed.signal = input.signal;
 
         const { promise, reject } = Promise.withResolvers<Response>();
         input.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
@@ -122,10 +122,10 @@ it('supports keyboard, outside, and touch dismissal and aborts the request when 
                     ]);
                 });
                 expect(button('Acme').getAttribute('aria-expanded')).toBe('true');
-                expect(signal?.aborted).toBe(false);
+                expect(observed.signal?.aborted).toBe(false);
             }
         );
-        expect(signal?.aborted).toBe(true);
+        expect(observed.signal?.aborted).toBe(true);
     } finally {
         transport.mockRestore();
     }

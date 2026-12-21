@@ -182,7 +182,7 @@ it('leaves downloads, mail targets and new tabs to the browser inside the Platfo
             expect(pricing.rel.split(' ')).toEqual(expect.arrayContaining(['author', 'noopener', 'noreferrer']));
 
             for (const link of [email, report, pricing]) {
-                let preventedByApp: boolean | undefined;
+                let preventedByApp: boolean | null = null;
                 const preventNavigation = (event: MouseEvent) => {
                     preventedByApp = event.defaultPrevented;
                     event.preventDefault();
@@ -206,7 +206,7 @@ it('allows canceling scoped downloads while preserving refs and handlers', async
     const navigate = vi.fn<(path: string) => void>();
     const download = vi.fn();
     const ref = createRef<HTMLAnchorElement>();
-    let activated: HTMLElement | undefined;
+    let activated: HTMLElement | null = null;
 
     await withMounted(
         <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download }}>

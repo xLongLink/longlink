@@ -35,7 +35,7 @@ export default function OrganizationSolution() {
 
     const canMaintain = permissions.canMaintain(membership.role);
 
-    let deploymentNotice;
+    let deploymentNotice = null;
     if (solutionAccess.status === 'creating') {
         deploymentNotice = { description: 'Please try again in a moment.', title: 'Solution is being deployed' };
     } else if (solutionAccess.status === 'failed') {
@@ -43,8 +43,6 @@ export default function OrganizationSolution() {
             description: 'Review the failed operation in the Platform administration area.',
             title: 'Solution deployment failed'
         };
-    } else {
-        deploymentNotice = null;
     }
 
     // Show pod logs for accessible failed deployments and the notice otherwise.

@@ -30,13 +30,11 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
     const location = useLocation();
 
     // Unknown fragments select Account without loading other settings.
-    let section;
+    let section = 'account';
     if (location.hash === '#organizations') {
         section = 'organizations';
     } else if (location.hash === '#connections') {
         section = 'connections';
-    } else {
-        section = 'account';
     }
 
     /** Saves the validated account name and refreshes the profile. */
@@ -47,23 +45,25 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
     }
 
     // Keep account editing independent of organization loading and failures.
-    let content;
-    if (section === 'organizations') {
-        content = (
-            <ApiBoundary>
-                <OrganizationManagement presentation="settings" />
-            </ApiBoundary>
-        );
-    } else if (section === 'connections') {
-        content = (
-            <ApiBoundary>
-                <ConfirmationProvider>
-                    <Connections />
-                </ConfirmationProvider>
-            </ApiBoundary>
-        );
-    } else {
-        content = (
+    function renderContent() {
+        if (section === 'organizations') {
+            return (
+                <ApiBoundary>
+                    <OrganizationManagement presentation="settings" />
+                </ApiBoundary>
+            );
+        }
+        if (section === 'connections') {
+            return (
+                <ApiBoundary>
+                    <ConfirmationProvider>
+                        <Connections />
+                    </ConfirmationProvider>
+                </ApiBoundary>
+            );
+        }
+
+        return (
             <Stack gap={8}>
                 <Stack gap={4}>
                     <Box minHeight="2rem" align="end">
@@ -118,7 +118,7 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
                     </>
                 }
             >
-                {content}
+                {renderContent()}
             </SettingsLayout>
         </Stack>
     );

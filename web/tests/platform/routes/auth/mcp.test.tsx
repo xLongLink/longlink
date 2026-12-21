@@ -33,7 +33,7 @@ async function selectSolution(output: HTMLElement) {
 
 it('withholds approval actions until the server has validated the consent request', async () => {
     // Arrange
-    let resolveConsent: ((response: Response) => void) | undefined;
+    let resolveConsent: ((response: Response) => void) | null = null;
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         const { pathname } = new URL(request.url);
@@ -56,7 +56,7 @@ it('withholds approval actions until the server has validated the consent reques
             </AccountProvider>,
             async (output) => {
                 await act(async () => {
-                    await vi.waitFor(() => expect(resolveConsent).toBeDefined());
+                    await vi.waitFor(() => expect(resolveConsent).not.toBeNull());
                 });
                 expect(output.querySelector('[name="decision"]')).toBeNull();
 

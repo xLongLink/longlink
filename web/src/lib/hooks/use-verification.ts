@@ -38,14 +38,13 @@ export function useVerification<T>(storageKey: string, verify: (request: Verific
         setVerification(null);
 
         try {
-            let outcome: { status: 'verified'; data: T } | { status: 'error' };
+            let outcome: NonNullable<typeof verification> = { status: 'error' };
             try {
                 const data = await verify({ signal: nextController.signal, token: verificationToken });
                 outcome = { status: 'verified', data };
             } catch (cause) {
                 if (nextController.signal.aborted) return;
                 if (!(cause instanceof ApiError) || cause.status !== 400) throw cause;
-                outcome = { status: 'error' };
             }
 
             if (nextController.signal.aborted) return;

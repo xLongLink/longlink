@@ -299,13 +299,11 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
 
                 await act(async () => form.requestSubmit(submit));
                 await vi.waitFor(() => expect(completed).toHaveBeenCalledOnce());
-                let expectedIds: string[];
+                let expectedIds = [tags[0].id];
                 if (edit === 'cleared') {
                     expectedIds = [];
                 } else if (edit === 'unknown') {
                     expectedIds = [tags[0].id, '00000000-0000-4000-8000-000000000099', tags[1].id];
-                } else {
-                    expectedIds = [tags[0].id];
                 }
 
                 expect(writes).toEqual([{ tag_ids: expectedIds }]);

@@ -16,7 +16,7 @@ it.each(['load', 'error'])('decodes a new Blob at the same URL after the previou
         .mockReturnValueOnce('blob:replacement');
     const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
     const request = vi.fn(async () => new Blob(['first'], { type: 'image/svg+xml' }));
-    let client: QueryClient | undefined;
+    let client: QueryClient | null = null;
     function Supplier() {
         const queryClient = useQueryClient();
         useEffect(() => {

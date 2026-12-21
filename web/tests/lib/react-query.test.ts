@@ -34,11 +34,11 @@ it('automatically cancels and removes prior-account API queries when a new ident
             })
     );
     const unsubscribePublic = publicObservers.map((observer) => observer.subscribe(vi.fn<() => void>()));
-    let pendingSignal: AbortSignal | undefined;
+    const observed: { pendingSignal?: AbortSignal } = {};
 
     const { promise: response, resolve: release } = Promise.withResolvers<string[]>();
 
-    let pending: Promise<[PromiseSettledResult<string[]>]> | undefined;
+    let pending: Promise<[PromiseSettledResult<string[]>]> | null = null;
 
     try {
         runtime.client.setQueryData(identityKey, { id: 'account-a' });
@@ -49,13 +49,13 @@ it('automatically cancels and removes prior-account API queries when a new ident
                 queryKey: pendingKey,
                 retry: false,
                 queryFn: async ({ signal }) => {
-                    pendingSignal = signal;
+                    observed.pendingSignal = signal;
 
                     return response;
                 }
             })
         ]);
-        expect(pendingSignal?.aborted).toBe(false);
+        expect(observed.pendingSignal?.aborted).toBe(false);
         expect(runtime.client.getQueryState(pendingKey)?.fetchStatus).toBe('fetching');
 
         // Act
@@ -63,7 +63,7 @@ it('automatically cancels and removes prior-account API queries when a new ident
 
         // Assert
         await vi.waitFor(() => {
-            expect(pendingSignal?.aborted).toBe(true);
+            expect(observed.pendingSignal?.aborted).toBe(true);
             expect(runtime.client.getQueryState(privateKey)).toBeUndefined();
             expect(runtime.client.getQueryState(pendingKey)).toBeUndefined();
         });
@@ -102,13 +102,13 @@ it('revalidates resource 401s without losing a valid session, but clears private
     const identityOptions = apiQueryOptions('/api/v1/me', z.object({ id: z.string() }).nullable());
     const privateKey = ['api', '/api/v1/organizations'];
     const publicKey = apiQueryOptions('/api/v1/public/solutions', z.string().array()).queryKey;
-    let publicSignal: AbortSignal | undefined;
+    const observed: { publicSignal?: AbortSignal } = {};
     const { promise: publicResponse, resolve: releasePublic } = Promise.withResolvers<string[]>();
     const publicObserver = new QueryObserver(runtime.client, {
         queryKey: publicKey,
         retry: false,
         queryFn: async ({ signal }) => {
-            publicSignal = signal;
+            observed.publicSignal = signal;
 
             return publicResponse;
         }
@@ -125,12 +125,12 @@ it('revalidates resource 401s without losing a valid session, but clears private
         .mockResolvedValueOnce(Response.json({ detail: 'Session expired' }, { status: 401 }));
 
     const observer = new QueryObserver(runtime.client, identityOptions);
-    let unsubscribe: (() => void) | undefined;
+    let unsubscribe: (() => void) | null = null;
 
     try {
         unsubscribe = observer.subscribe(vi.fn<() => void>());
         await vi.waitFor(() => expect(observer.getCurrentResult().data).toBeNull());
-        expect(publicSignal?.aborted).toBe(false);
+        expect(observed.publicSignal?.aborted).toBe(false);
         expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
         await observer.refetch();
         await vi.waitFor(() => expect(observer.getCurrentResult().isSuccess).toBe(true));
@@ -169,7 +169,7 @@ it('revalidates resource 401s without losing a valid session, but clears private
         });
         expect(transport).toHaveBeenCalledTimes(5);
         expect(messages).toEqual(['Resource credentials expired']);
-        expect(publicSignal?.aborted).toBe(false);
+        expect(observed.publicSignal?.aborted).toBe(false);
         expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
         releasePublic(['public-data']);
         await vi.waitFor(() => expect(publicObserver.getCurrentResult().data).toEqual(['public-data']));

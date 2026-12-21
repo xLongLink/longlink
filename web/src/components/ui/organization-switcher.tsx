@@ -31,43 +31,46 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
         organization.name ?? memberships?.find((item) => item.organization.id === organization.id)?.organization.name;
     const name = resolvedName ?? 'Organization';
 
-    let options: DropdownItem[];
-    if (error) {
-        options = [
-            {
-                type: 'content',
-                content: (
-                    <Text as="p" size="xs" tone="muted" role="alert">
-                        Unable to load organizations.
-                    </Text>
-                )
-            },
-            { label: 'Retry', onClick: () => void refetch(), closeOnClick: false }
-        ];
-    } else if (isPending) {
-        options = [
-            {
-                type: 'content',
-                content: (
-                    <Text as="p" size="xs" tone="muted" role="status">
-                        Loading organizations…
-                    </Text>
-                )
-            }
-        ];
-    } else if (memberships.length === 0) {
-        options = [
-            {
-                type: 'content',
-                content: (
-                    <Text as="p" size="xs" tone="muted">
-                        No organizations available.
-                    </Text>
-                )
-            }
-        ];
-    } else {
-        options = memberships.map(({ organization: item }) => ({
+    function getOptions(): DropdownItem[] {
+        if (error) {
+            return [
+                {
+                    type: 'content',
+                    content: (
+                        <Text as="p" size="xs" tone="muted" role="alert">
+                            Unable to load organizations.
+                        </Text>
+                    )
+                },
+                { label: 'Retry', onClick: () => void refetch(), closeOnClick: false }
+            ];
+        }
+        if (isPending) {
+            return [
+                {
+                    type: 'content',
+                    content: (
+                        <Text as="p" size="xs" tone="muted" role="status">
+                            Loading organizations…
+                        </Text>
+                    )
+                }
+            ];
+        }
+        if (memberships.length === 0) {
+            return [
+                {
+                    type: 'content',
+                    content: (
+                        <Text as="p" size="xs" tone="muted">
+                            No organizations available.
+                        </Text>
+                    )
+                }
+            ];
+        }
+
+        return memberships.map(({ organization: item }) => ({
             type: 'link',
             id: item.id,
             label: item.name,
@@ -77,6 +80,8 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
             content: <Text maxLines={1}>{item.name}</Text>
         }));
     }
+
+    const options = getOptions();
 
     return (
         <Dropdown

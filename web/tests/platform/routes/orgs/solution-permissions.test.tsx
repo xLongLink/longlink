@@ -129,7 +129,7 @@ it('discards edited drafts when the deployed permissions revision changes', asyn
     const nextRevision = '00000000-0000-4000-8000-000000000003';
     const member = '00000000-0000-4000-8000-000000000002';
     const user = userEvent.setup();
-    let client: QueryClient | undefined;
+    let client: QueryClient | null = null;
     function Host() {
         const queryClient = useQueryClient();
         useEffect(() => {

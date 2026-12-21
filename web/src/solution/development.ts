@@ -6,7 +6,7 @@ export const developmentCookie = 'longlink-development-user';
 export function getDevelopmentUser(users: readonly DevelopmentUser[]): DevelopmentUser | undefined {
     const cookie = document.cookie.split('; ').find((value) => value.startsWith(`${developmentCookie}=`));
     const value = cookie?.slice(developmentCookie.length + 1);
-    let userId: unknown;
+    let userId: unknown = null;
 
     if (value !== undefined && value !== '') {
         try {

@@ -11,12 +11,12 @@ afterEach(() => {
 describe('Solution response loading', () => {
     it.each([false, true])('sends explicit multipart data with populated=%s', async (populated) => {
         // Arrange
-        let form: FormData | undefined;
+        const observed: { form?: FormData } = {};
         let contentType: string | null = null;
         vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
             if (!(input instanceof Request)) throw new Error('Expected HTTP request');
             contentType = input.headers.get('Content-Type');
-            form = await input.formData();
+            observed.form = await input.formData();
             return new Response(null, { status: 204 });
         });
 
@@ -40,14 +40,14 @@ describe('Solution response loading', () => {
         );
 
         // Assert
-        if (!form) throw new Error('Expected multipart data');
+        if (!observed.form) throw new Error('Expected multipart data');
         expect(contentType).toMatch(/^multipart\/form-data; boundary=/u);
-        expect(form.getAll('tag')).toEqual(populated ? ['first', 'second'] : []);
+        expect(observed.form.getAll('tag')).toEqual(populated ? ['first', 'second'] : []);
         if (!populated) {
-            expect([...form]).toEqual([]);
+            expect([...observed.form]).toEqual([]);
             return;
         }
-        const file = form.get('file');
+        const file = observed.form.get('file');
         if (!(file instanceof Blob)) throw new Error('Expected uploaded blob');
         expect(await file.text()).toBe('contents');
     });

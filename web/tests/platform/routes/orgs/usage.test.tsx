@@ -33,8 +33,8 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
     client.setQueryData(['api', `${base}/database`], { space_used: 536_870_912, quota_bytes: 1_073_741_824 });
     const requests: unknown[] = [];
     const reportError = vi.fn<(error: unknown) => void>();
-    let releaseFailure: ((response: Response) => void) | undefined;
-    let releaseRefresh: ((response: Response) => void) | undefined;
+    let releaseFailure: ((response: Response) => void) | null = null;
+    let releaseRefresh: ((response: Response) => void) | null = null;
     let saved = usage;
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);

@@ -113,7 +113,7 @@ it.each([200, 400])('retains pending proof when canceled verification later retu
     const path = '/auth/verify-email?keep=1#section';
     const url = new URL(path, originalUrl).href;
     sessionStorage.setItem(storageKey, 'pending-proof');
-    let verificationRequest: Request | undefined;
+    const observed: { verificationRequest?: Request } = {};
 
     const { promise: verificationResponse, resolve: resolveVerification } = Promise.withResolvers<Response>();
 
@@ -124,7 +124,7 @@ it.each([200, 400])('retains pending proof when canceled verification later retu
             return Response.json({ detail: 'Not authenticated' }, { status: 401 });
         }
 
-        verificationRequest = request;
+        observed.verificationRequest = request;
 
         return verificationResponse;
     });
@@ -140,8 +140,8 @@ it.each([200, 400])('retains pending proof when canceled verification later retu
                 </AccountProvider>
             </ApiErrorContext>,
             async (output) => {
-                await vi.waitFor(() => expect(verificationRequest).toBeDefined());
-                const request = verificationRequest;
+                await vi.waitFor(() => expect(observed.verificationRequest).toBeDefined());
+                const request = observed.verificationRequest;
                 if (!request) throw new Error('Expected a verification request');
                 expect(request.method).toBe('POST');
                 expect(new URL(request.url).pathname).toBe('/api/v1/auth/verify');
@@ -154,7 +154,7 @@ it.each([200, 400])('retains pending proof when canceled verification later retu
         );
 
         // Neither late acceptance nor rejection can discard the canceled attempt's retry credential.
-        expect(verificationRequest?.signal.aborted).toBe(true);
+        expect(observed.verificationRequest?.signal.aborted).toBe(true);
         await act(async () =>
             resolveVerification(
                 status === 200

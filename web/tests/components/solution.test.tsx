@@ -15,9 +15,9 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 describe('SolutionPage', () => {
-    let root: ReturnType<typeof createRoot> | undefined;
-    let mountedClient: QueryClient | undefined;
-    let mountedContainer: HTMLDivElement | undefined;
+    let root: ReturnType<typeof createRoot> | null = null;
+    let mountedClient: QueryClient | null = null;
+    let mountedContainer: HTMLDivElement | null = null;
 
     afterEach(async () => {
         // Unmount before removing the container and restoring globals.
@@ -25,16 +25,16 @@ describe('SolutionPage', () => {
 
         if (mountedRoot) await act(async () => mountedRoot.unmount());
 
-        root = undefined;
+        root = null;
 
         // Restore transport observers after the runtime has released its capabilities.
         vi.restoreAllMocks();
 
         // Clear cached queries before restoring their timers and globals.
         mountedClient?.clear();
-        mountedClient = undefined;
+        mountedClient = null;
         mountedContainer?.remove();
-        mountedContainer = undefined;
+        mountedContainer = null;
         vi.unstubAllGlobals();
         vi.useRealTimers();
     });
@@ -141,41 +141,44 @@ describe('SolutionPage', () => {
         await vi.waitFor(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
     });
 
-    it.each(['available', 'empty', 'absent'])('exposes development profiles only when users are %s', async (users) => {
-        // Arrange
-        const user = { role: 'reviewer', user: { id: 'reviewer-1', name: 'Reviewer', email: 'review@example.com' } };
-        stubFetch((url) => {
-            if (!url.endsWith('/views.json')) return sourceResponse('export default function Home() { return null; }');
+    it.each(['available', 'empty', 'absent'] as const)(
+        'exposes development profiles only when users are %s',
+        async (users) => {
+            // Arrange
+            const user = {
+                role: 'reviewer',
+                user: { id: 'reviewer-1', name: 'Reviewer', email: 'review@example.com' }
+            };
+            stubFetch((url) => {
+                if (!url.endsWith('/views.json'))
+                    return sourceResponse('export default function Home() { return null; }');
 
-            let developmentUsers;
-            if (users === 'available') {
-                developmentUsers = [user];
-            } else if (users === 'empty') {
-                developmentUsers = [];
-            } else {
-                developmentUsers = undefined;
-            }
+                const profiles = { available: [user], empty: [], absent: undefined };
+                const developmentUsers = profiles[users];
 
-            return Response.json({
-                views: [{ path: 'home.jsx', route: '/home' }],
-                runtime: { version: createHash('sha256').update('\n\n{}').digest('hex'), modules: {} },
-                tabs: [{ route: '/home' }],
-                development_users: developmentUsers
+                return Response.json({
+                    views: [{ path: 'home.jsx', route: '/home' }],
+                    runtime: { version: createHash('sha256').update('\n\n{}').digest('hex'), modules: {} },
+                    tabs: [{ route: '/home' }],
+                    development_users: developmentUsers
+                });
             });
-        });
 
-        try {
-            // Act
-            const output = await renderPage('/home');
-            await vi.waitFor(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
+            try {
+                // Act
+                const output = await renderPage('/home');
+                await vi.waitFor(() =>
+                    expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy')
+                );
 
-            // Assert
-            expect(output.querySelector('[aria-label="Reviewer"]') !== null).toBe(users === 'available');
-            expect(document.cookie.includes(developmentCookie)).toBe(users === 'available');
-        } finally {
-            document.cookie = `${developmentCookie}=; Path=/; Max-Age=0`;
+                // Assert
+                expect(output.querySelector('[aria-label="Reviewer"]') !== null).toBe(users === 'available');
+                expect(document.cookie.includes(developmentCookie)).toBe(users === 'available');
+            } finally {
+                document.cookie = `${developmentCookie}=; Path=/; Max-Age=0`;
+            }
         }
-    });
+    );
 
     it('honors explicit tab order and labels while resolving unlabeled tabs from View filenames', async () => {
         stubFetch((url) =>
@@ -408,12 +411,12 @@ describe('SolutionPage', () => {
 
         const { promise: response, resolve: release } = Promise.withResolvers<Response>();
 
-        let request: Request | undefined;
+        const observed: { request?: Request } = {};
         stubFetch(async (url, incoming) => {
             if (url.endsWith('/views.json')) return manifestResponse([{ path: 'home.jsx', route: '/home' }]);
 
             if (url.endsWith('/home.jsx')) return sourceResponse('export default function Home() { return null; }');
-            request = incoming;
+            observed.request = incoming;
 
             return response;
         });
@@ -427,14 +430,14 @@ describe('SolutionPage', () => {
         try {
             // Act
             port.postMessage({ type: 'request', id: 1, path: 'items', method: 'GET' });
-            await vi.waitFor(() => expect(request).toBeDefined());
-            expect(request?.signal.aborted).toBe(false);
+            await vi.waitFor(() => expect(observed.request).toBeDefined());
+            expect(observed.request?.signal.aborted).toBe(false);
             await act(async () => root?.unmount());
-            root = undefined;
+            root = null;
 
             // Assert
             // Observe cancellation before any teardown hook can abort the transport.
-            expect(request?.signal.aborted).toBe(true);
+            expect(observed.request?.signal.aborted).toBe(true);
             await act(async () => release(Response.json({ value: 'late' })));
 
             // Drain the resumed transport and queued port messages without sleeping.
@@ -626,7 +629,7 @@ describe('SolutionPage', () => {
 
         // Act
         await act(async () => root?.unmount());
-        root = undefined;
+        root = null;
 
         // Assert
         expect(requests.every((request) => request.signal.aborted)).toBe(true);
@@ -867,7 +870,7 @@ describe('SolutionPage', () => {
         const previousSource = Promise.withResolvers<Response>();
         const runtime = Promise.withResolvers<Response>();
         const assets: Request[] = [];
-        let previousRequest: Request | undefined;
+        const observed: { previousRequest?: Request } = {};
         const source = 'export default function Settings() { return null; }';
         stubFetch(
             async (url, request) => {
@@ -877,7 +880,7 @@ describe('SolutionPage', () => {
                         { path: 'settings.jsx', route: '/settings' }
                     ]);
                 if (url.endsWith('/home.jsx')) {
-                    previousRequest = request;
+                    observed.previousRequest = request;
 
                     return previousSource.promise;
                 }
@@ -893,7 +896,7 @@ describe('SolutionPage', () => {
         );
         const output = await renderPage('/home');
         await vi.waitFor(() => {
-            expect(previousRequest).toBeDefined();
+            expect(observed.previousRequest).toBeDefined();
             expect(assets).toHaveLength(2);
         });
         const link = output.querySelector<HTMLAnchorElement>('a[href="/settings"]');
@@ -907,7 +910,7 @@ describe('SolutionPage', () => {
         );
 
         // Assert
-        expect(previousRequest?.signal.aborted).toBe(true);
+        expect(observed.previousRequest?.signal.aborted).toBe(true);
         expect(assets.every((request) => !request.signal.aborted)).toBe(true);
         expect(assets).toHaveLength(2);
         expect(output.querySelector('iframe')).toBeNull();
@@ -1142,7 +1145,7 @@ describe('SolutionPage', () => {
                 await act(async () => port.postMessage({ type: 'modal', open: true }));
                 await vi.waitFor(() => expect(body.style.overflowY).toBe('hidden'));
                 await act(async () => root?.unmount());
-                root = undefined;
+                root = null;
                 await vi.waitFor(() => {
                     expect(body.style.cssText).toBe(initialBody);
                     expect(html.style.cssText).toBe(initialHtml);
@@ -1152,7 +1155,7 @@ describe('SolutionPage', () => {
                 expect(html.scrollLeft).toBe(24);
             } finally {
                 await act(async () => root?.unmount());
-                root = undefined;
+                root = null;
 
                 // Base UI releases its shared scroll lock on the next task.
                 await vi.waitFor(() => expect(body.style.overflowY).toBe('scroll'));
@@ -1210,7 +1213,7 @@ describe('SolutionPage', () => {
                 // Exercise both ownership orders, including a View disappearing while its modal is active.
                 if (first === 'view') {
                     await act(async () => root?.unmount());
-                    root = undefined;
+                    root = null;
                 } else {
                     await act(async () => dialogRoot.unmount());
                     dialogMounted = false;
@@ -1225,7 +1228,7 @@ describe('SolutionPage', () => {
                     dialogMounted = false;
                 } else {
                     await act(async () => root?.unmount());
-                    root = undefined;
+                    root = null;
                 }
 
                 await vi.waitFor(() => {

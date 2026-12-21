@@ -74,7 +74,7 @@ describe('Solution HTTP transport', () => {
 
             const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(deadline.signal);
 
-            let consumeBody: Response['blob'] | undefined;
+            let consumeBody: Response['blob'] | null = null;
             let transportClosed = false;
 
             const { fetch } = globalThis;
@@ -106,7 +106,7 @@ describe('Solution HTTP transport', () => {
 
             // Observe settlement without leaving an unhandled rejection on a failed assertion.
             let settled = false;
-            let rejection: unknown;
+            let rejection: unknown = null;
             const completion = (async () => {
                 try {
                     const response = await load(`http://127.0.0.1:${address.port}/items`, { signal: caller.signal });

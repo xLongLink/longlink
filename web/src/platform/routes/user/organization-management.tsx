@@ -94,20 +94,22 @@ export default function OrganizationManagement({ presentation }: { presentation:
                         <TableBody>
                             {rows.map((row) => {
                                 const isInvitation = 'id' in row;
-                                let organizationName;
-                                if (isInvitation) {
-                                    organizationName = <Text>{row.organization.name}</Text>;
-                                } else if (settings) {
-                                    organizationName = (
-                                        <Stack direction="horizontal" gap={1} align="center">
-                                            <Link href={`/orgs/${row.organization.id}`}>{row.organization.name}</Link>
-                                            <Badge variant="secondary">{row.role}</Badge>
-                                        </Stack>
-                                    );
-                                } else {
-                                    organizationName = (
-                                        <Link href={`/orgs/${row.organization.id}`}>{row.organization.name}</Link>
-                                    );
+                                function renderOrganizationName() {
+                                    if (isInvitation) {
+                                        return <Text>{row.organization.name}</Text>;
+                                    }
+                                    if (settings) {
+                                        return (
+                                            <Stack direction="horizontal" gap={1} align="center">
+                                                <Link href={`/orgs/${row.organization.id}`}>
+                                                    {row.organization.name}
+                                                </Link>
+                                                <Badge variant="secondary">{row.role}</Badge>
+                                            </Stack>
+                                        );
+                                    }
+
+                                    return <Link href={`/orgs/${row.organization.id}`}>{row.organization.name}</Link>;
                                 }
 
                                 return (
@@ -116,7 +118,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
                                             <Stack direction="horizontal" gap={3} align="center">
                                                 <Avatar shape="rounded" name={row.organization.name} />
                                                 <Stack align="start" gap={0}>
-                                                    {organizationName}
+                                                    {renderOrganizationName()}
                                                     <Text size="xs" tone="muted">
                                                         {isInvitation ? `Invitation · ${row.role}` : 'Organization'}
                                                     </Text>

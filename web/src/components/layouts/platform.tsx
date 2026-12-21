@@ -28,7 +28,7 @@ interface PlatformProps {
 /** Finds the longest platform tab path that matches a pathname. */
 function findActiveTab(tabs: readonly NavigationTab[], pathname: string): NavigationTab | undefined {
     const normalizedPathname = pathname.replace(/\/+$/u, '') || '/';
-    let bestTab: NavigationTab | undefined;
+    let bestTab: NavigationTab | null = null;
     let bestMatchLength = 0;
 
     // Rank normalized paths while retaining the original tab identity.
@@ -43,7 +43,7 @@ function findActiveTab(tabs: readonly NavigationTab[], pathname: string): Naviga
         }
     }
 
-    return bestTab;
+    return bestTab ?? undefined;
 }
 
 function Home({ href }: { href: string }) {

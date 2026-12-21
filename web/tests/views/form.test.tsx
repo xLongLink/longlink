@@ -23,7 +23,7 @@ it.each([
     data.append('decision', 'save');
     data.append('attachment', file);
     const request = vi.fn().mockResolvedValue(null);
-    let submit: ((data: FormData) => Promise<void>) | undefined;
+    let submit: ((data: FormData) => Promise<void>) | null = null;
 
     function Example() {
         ({ submit } = useForm('/api/orders', options));
@@ -64,7 +64,7 @@ it('keeps a scoped submission guarded until its success callback completes', asy
     const onSuccess = vi.fn(async () => {
         await completion;
     });
-    let submit: ((data: FormData) => Promise<void>) | undefined;
+    let submit: ((data: FormData) => Promise<void>) | null = null;
 
     function Example() {
         ({ submit } = useForm('/api/orders', { onSuccess }));
@@ -99,7 +99,7 @@ it('rejects unsupported runtime write methods before reaching scoped transport',
     // Arrange
     const request = vi.fn().mockResolvedValue(null);
     const onError = vi.fn();
-    let submit: ((data: FormData) => Promise<void>) | undefined;
+    let submit: ((data: FormData) => Promise<void>) | null = null;
 
     function Example() {
         // @ts-expect-error Authored JavaScript can supply a disallowed method.
@@ -129,7 +129,7 @@ it('rejects callback endpoints without invoking them or reaching scoped transpor
     const request = vi.fn().mockResolvedValue(null);
     const action = vi.fn();
     const onError = vi.fn();
-    let submit: ((data: FormData) => Promise<void>) | undefined;
+    let submit: ((data: FormData) => Promise<void>) | null = null;
 
     function Example() {
         // @ts-expect-error Callback submissions are not part of the public Views API.

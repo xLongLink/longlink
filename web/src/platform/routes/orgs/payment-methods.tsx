@@ -34,21 +34,23 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
         });
     }
 
-    let payment;
-    if (!usage.stripe_enabled) {
-        payment = (
-            <Text as="p" tone="muted">
-                Card registration is not enabled on this deployment.
-            </Text>
-        );
-    } else if (canRegister) {
-        payment = (
-            <ApiBoundary fallback={<Text tone="muted">Loading registered cards…</Text>}>
-                <RegisteredCards base={base} />
-            </ApiBoundary>
-        );
-    } else {
-        payment = (
+    function renderPayment() {
+        if (!usage.stripe_enabled) {
+            return (
+                <Text as="p" tone="muted">
+                    Card registration is not enabled on this deployment.
+                </Text>
+            );
+        }
+        if (canRegister) {
+            return (
+                <ApiBoundary fallback={<Text tone="muted">Loading registered cards…</Text>}>
+                    <RegisteredCards base={base} />
+                </ApiBoundary>
+            );
+        }
+
+        return (
             <Text as="p" tone="muted">
                 An organization owner can view and register cards.
             </Text>
@@ -68,7 +70,7 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
                 </Stack>
                 <Separator />
             </Stack>
-            {payment}
+            {renderPayment()}
         </Stack>
     );
 }

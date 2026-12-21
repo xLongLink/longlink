@@ -451,18 +451,18 @@ it('renders file bytes inside the View and releases them with authored effects o
     }`);
 
     const close = vi.spyOn(runtime.channel.port1, 'close');
-    let request: { id: number } | undefined;
+    const observed: { request?: { id: number } } = {};
     runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
         if (command.type === 'request' && command.path === '/api/report') {
-            request = command;
+            observed.request = command;
         }
     });
 
     try {
-        await vi.waitFor(() => expect(request).toBeDefined());
-        if (!request) throw new Error('Expected a scoped file request');
-        runtime.send({ id: request.id, ok: true, data: new Blob(['image'], { type: 'image/png' }) });
+        await vi.waitFor(() => expect(observed.request).toBeDefined());
+        if (!observed.request) throw new Error('Expected a scoped file request');
+        runtime.send({ id: observed.request.id, ok: true, data: new Blob(['image'], { type: 'image/png' }) });
         await vi.waitFor(() =>
             expect(runtime.mount.querySelector('img')?.getAttribute('src')).toBe('blob:inline-file')
         );
@@ -535,14 +535,14 @@ it('ignores malformed runtime messages without consuming a pending request', asy
         const [data] = useApi('/messages');
         return <p>{data.title}</p>;
     }`);
-    let id: number | undefined;
+    let id: number | null = null;
     runtime.listen((event) => {
         const command = commandSchema.parse(event.data);
         if (command.type === 'request') ({ id } = command);
     });
 
     try {
-        await vi.waitFor(() => expect(id).toBeDefined());
+        await vi.waitFor(() => expect(id).not.toBeNull());
 
         // Act
         for (const message of [

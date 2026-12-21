@@ -16,14 +16,7 @@ export const STARTUP_FAILURES = {
 /** Executes one validated request using only host-owned credentials and fixed options. */
 export async function request(base: string, command: RequestCommand, signal: AbortSignal): Promise<ViewData> {
     const url = requestUrl(base, command.path);
-    let form: FormData | undefined;
-
-    // Preserve an explicit empty form while populating only supplied entries.
-    if (command.form !== undefined) {
-        form = new FormData();
-
-        for (const [name, value] of command.form) form.append(name, value);
-    }
+    const form = command.form === undefined ? undefined : requestForm(command.form);
 
     // Revalidate binary previews when files change without changing their URLs.
     const binary = command.binary ?? false;
@@ -45,6 +38,12 @@ export async function request(base: string, command: RequestCommand, signal: Abo
 
     // Validate the serialized response before sending it over the capability channel.
     return text ? responseSchema.parse(JSON.parse(text)) : null;
+}
+
+function requestForm(entries: NonNullable<RequestCommand['form']>) {
+    const form = new FormData();
+    for (const [name, value] of entries) form.append(name, value);
+    return form;
 }
 
 /** Downloads Solution bytes in the host without granting sandbox navigation or downloads. */

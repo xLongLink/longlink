@@ -90,7 +90,7 @@ export function JsxView({
         const session = crypto.randomUUID();
         const pending = new Set<number>();
         urlKeys.current = [];
-        let handshakeTimer: ReturnType<typeof setTimeout> | undefined;
+        let handshakeTimer = 0;
 
         /** Revokes the attempt's capabilities and startup deadline on failure or unmount. */
         function dispose(): void {
@@ -281,7 +281,7 @@ export function JsxView({
 
                 if (!controller.signal.aborted) {
                     // A blocked bootstrap script must surface an error instead of leaving a blank frame.
-                    handshakeTimer = setTimeout(() => fail('readiness'), BOOTSTRAP_TIMEOUT_MS);
+                    handshakeTimer = window.setTimeout(() => fail('readiness'), BOOTSTRAP_TIMEOUT_MS);
                     const appearance = currentAppearance.current;
                     const mode = appearance.theme === 'system' ? '' : ` data-theme="${appearance.theme}"`;
                     const document = `<!doctype html><html class="overflow-hidden [scrollbar-gutter:auto]"${mode}><head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><style>${styles.replace(/<\/[sS][tT][yY][lL][eE]/gu, '<\\/style')}</style></head><body class="overflow-hidden bg-transparent text-foreground"><main id="view"></main><script>${code}</script></body></html>`;

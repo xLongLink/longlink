@@ -61,7 +61,7 @@ it('preserves directory filters when redirecting the legacy company entry point'
     const request = new Request('https://longlink.example/ch?search=ACME%20Ink&page=2');
 
     // Act
-    let redirect: unknown;
+    let redirect: unknown = null;
     try {
         loader({
             request,

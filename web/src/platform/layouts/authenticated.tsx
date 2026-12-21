@@ -10,7 +10,7 @@ import { PlatformLoading } from '@/platform/layouts/loading';
 /** Guards all nested Platform routes behind the shared authentication UI. */
 export default function AuthenticatedLayout() {
     const { data: user, isLoading, isFetching, error, refetch } = useCurrentUser();
-    let content: ReactNode;
+    let content: ReactNode = <Outlet />;
 
     // Wait for profile loading before deciding access.
     if (isLoading) {
@@ -39,9 +39,7 @@ export default function AuthenticatedLayout() {
                 </PageError>
             </Brand>
         );
-    } else if (user) {
-        content = <Outlet />;
-    } else {
+    } else if (!user) {
         // Keep protected routes focused on authenticated application content.
         content = (
             <>
