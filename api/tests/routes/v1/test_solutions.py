@@ -864,6 +864,32 @@ async def test_update_rejects_stale_revision(
     assert stale_response.status_code == HTTPStatus.CONFLICT
 
 
+async def test_update_rejects_changed_image(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Keep the reviewed revision when latest moves between inspection and submission."""
+    # Arrange
+    organization = await create_organization(users[0])
+    solution = await create_solution(organization)
+    candidate = LongLinkMetadata(image=Image("ghcr.io/longlink/dashboard@sha256:new"), permissions=Catalog(endpoints=[]))
+    monkeypatch.setattr(images, "required_metadata", AsyncMock(return_value=candidate))
+
+    # Act
+    response = await clients[0].post(
+        f"/api/v1/solutions/{solution.id}/update",
+        json={"expected_revision_id": str(solution.desired_revision_id), "expected_image": "ghcr.io/longlink/dashboard@sha256:reviewed"},
+    )
+
+    # Assert
+    assert response.status_code == HTTPStatus.CONFLICT
+    async with session_scope() as session:
+        current = await session.get(Solution, solution.id)
+        assert current is not None
+        assert current.desired_revision_id == solution.desired_revision_id
+
+
 async def test_update_rejects_solution_without_desired_revision(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
@@ -923,7 +949,10 @@ async def test_update_allows_unchanged_deployments(
     monkeypatch.setattr(images, "required_metadata", AsyncMock(side_effect=metadata))
 
     # Verify the first update saves the resolved digest while preserving environment values.
-    initial_response = await clients[0].post(url, json={})
+    initial_response = await clients[0].post(
+        url,
+        json={"expected_revision_id": str(solution.desired_revision_id), "expected_image": resolved.image.value},
+    )
     assert initial_response.status_code == HTTPStatus.NO_CONTENT
     async with session_scope() as session:
         current = await session.get(Solution, solution.id)

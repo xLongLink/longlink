@@ -2,7 +2,8 @@ import { Elysia, redirect, status, t, type AnyElysia } from 'elysia';
 import { sql } from 'drizzle-orm';
 import { developmentIdentity, createCatalog, identity, isReadMethod } from './identity';
 import { storage } from './storage';
-import type { Database } from './database';
+import { synchronize, type Database, type Schema } from './database';
+import { actor } from './audit';
 import { environment, type Settings } from './settings';
 import { manifestSchema, frontend, type Tab } from './views';
 import { run } from './runtime';
@@ -13,6 +14,7 @@ export { settings } from './settings';
 export { permissions, User } from './identity';
 export { frontend } from './views';
 export { run } from './runtime';
+export { audit, users } from './audit';
 
 const ok = t.Object({ ok: t.Boolean() });
 const empty = t.Object({});
@@ -50,7 +52,7 @@ function serveFrontend(web: Frontend, path: string) {
     return new Response(Bun.file(index));
 }
 
-async function ready(database: Database) {
+async function ready<S extends Schema>(database: Database<S>) {
     try {
         await database.execute(sql`select 1`);
         return { ok: true };
@@ -60,9 +62,9 @@ async function ready(database: Database) {
 }
 
 /** Create an Elysia application with LongLink services and signed endpoint grants. */
-function application<T extends TObject>(
+function application<T extends TObject, S extends Schema>(
     config: Settings,
-    database: Database,
+    database: Database<S>,
     { web, schema }: { web: Frontend; schema: T }
 ) {
     const app = new Elysia({ strictPath: true, systemRouter: false });
@@ -70,6 +72,7 @@ function application<T extends TObject>(
     const files = storage(config);
     const env = Bun.argv[2] === 'permissions' ? undefined : environment(schema);
     return app
+        .wrap(actorScope)
         .macro({ roles: (roles: string[]) => ({ detail: { 'x-longlink-roles': roles } }) })
         .derive({ as: 'global' }, () => {
             if (env === undefined) throw new Error('Environment unavailable during inspection');
@@ -89,6 +92,9 @@ function application<T extends TObject>(
             }
             return { user: profile.user };
         })
+        .onBeforeHandle({ as: 'global' }, async ({ user, route }) => {
+            if (user && route.startsWith('/api/')) await synchronize(database, user);
+        })
         .get('/health', () => ({ ok: true }), { response: ok })
         .get('/ready', async () => await ready(database), { response: { 200: ok, 503: ok } })
         .get(
@@ -104,23 +110,30 @@ function application<T extends TObject>(
         });
 }
 
-interface Options<T extends TObject> {
-    tabs?: Tab[];
-    env?: T;
+function actorScope(handle: (...args: unknown[]) => unknown) {
+    return (...args: unknown[]) => actor.run({}, handle, ...args);
 }
 
-export type Solution<T extends TObject = TObject> = ReturnType<typeof application<T>>;
+interface Options<T extends TObject, S extends Schema> {
+    tabs?: Tab[];
+    env?: T;
+    schema?: S;
+}
 
-function solution<T extends TObject>({ tabs, env }: Options<T>) {
-    const plugins: ((app: Solution<T>) => AnyElysia)[] = [];
-    function create(config: Settings, database: Database, web: Frontend) {
+export type Solution<T extends TObject = TObject, S extends Schema = Record<string, never>> = ReturnType<
+    typeof application<T, S>
+>;
+
+function solution<T extends TObject, S extends Schema>({ tabs, env, schema }: Options<T, S>) {
+    const plugins: ((app: Solution<T, S>) => AnyElysia)[] = [];
+    function create(config: Settings, database: Database<S>, web: Frontend) {
         const app = application(config, database, { web, schema: env ?? empty });
         for (const plugin of plugins) app.use(plugin);
         return app;
     }
     return {
         create,
-        use(plugin: (app: Solution<T>) => AnyElysia) {
+        use(plugin: (app: Solution<T, S>) => AnyElysia) {
             plugins.push(plugin);
             return this;
         },
@@ -134,17 +147,31 @@ function solution<T extends TObject>({ tabs, env }: Options<T>) {
                 process.stdout.write(`${JSON.stringify(fields)}\n`);
                 return;
             }
-            await run('migrations', async (config, database) => {
-                const web = await frontend('src/views', 'dist/web', tabs);
-                return create(config, database, web);
-            });
+            await run(
+                'migrations',
+                async (config, database) => {
+                    const web = await frontend('src/views', 'dist/web', tabs);
+                    return create(config, database, web);
+                },
+                schema
+            );
         }
     };
 }
 
-export function longlink(config: Settings, database: Database, web: Frontend): Solution<typeof empty>;
-export function longlink<T extends TObject = typeof empty>(options?: Options<T>): ReturnType<typeof solution<T>>;
-export function longlink<T extends TObject>(options: Options<T> | Settings = {}, database?: Database, web?: Frontend) {
+export function longlink<S extends Schema>(
+    config: Settings,
+    database: Database<S>,
+    web: Frontend
+): Solution<typeof empty, S>;
+export function longlink<T extends TObject = typeof empty, S extends Schema = Record<string, never>>(
+    options?: Options<T, S>
+): ReturnType<typeof solution<T, S>>;
+export function longlink<T extends TObject, S extends Schema>(
+    options: Options<T, S> | Settings = {},
+    database?: Database<S>,
+    web?: Frontend
+) {
     if ('mode' in options) {
         if (!database || !web) throw new Error('Missing database or frontend');
         return application(options, database, { web, schema: empty });

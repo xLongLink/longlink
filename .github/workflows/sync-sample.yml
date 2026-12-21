@@ -35,16 +35,9 @@ jobs:
             SAMPLE_VERSION: ${{ inputs.version }}
 
         steps:
-            - name: Checkout LongLink
-              uses: actions/checkout@v7.0.1
-
-            - name: Setup Python
-              uses: astral-sh/setup-uv@v10.4.2
+            - uses: oven-sh/setup-bun@v2.2.0
               with:
-                  enable-cache: true
-                  cache-dependency-glob: sdk/python/uv.lock
-                  version: '0.13.4'
-                  python-version: '3.14.6'
+                  bun-version: '1.5.0'
 
             - name: Generate scaffold
               run: |
@@ -55,15 +48,9 @@ jobs:
                       exit 1
                   fi
 
-                  uv sync --locked --project sdk/python
-                  uv run --locked --project sdk/python longlink init --folder "$RUNNER_TEMP/sample" --ci github
-                  perl -0pi -e 's/^version = "0\.0\.0"$/version = "$ENV{SAMPLE_VERSION}"/m' "$RUNNER_TEMP/sample/pyproject.toml"
-
                   sdk_version="${SAMPLE_VERSION#v}"
-                  SDK_VERSION="$sdk_version" perl -0pi -e 's/"longlink"/"longlink==$ENV{SDK_VERSION}"/' "$RUNNER_TEMP/sample/pyproject.toml"
-
                   for attempt in {1..31}; do
-                      if uv lock --project "$RUNNER_TEMP/sample" --refresh-package longlink; then
+                      if bun add --exact "longlink@$sdk_version"; then
                           break
                       fi
                       if [ "$attempt" = 31 ]; then
@@ -71,19 +58,27 @@ jobs:
                       fi
                       sleep 10
                   done
+                  bun run longlink init "$RUNNER_TEMP/sample" --ci github
+                  cd "$RUNNER_TEMP/sample"
+                  jq -e --arg version "$sdk_version" '.dependencies.longlink == $version' package.json
+                  jq --arg version "$sdk_version" '.version = $version' package.json > package.tmp
+                  mv package.tmp package.json
+                  bun install --lockfile-only
 
             - name: Validate scaffold
               working-directory: ${{ runner.temp }}/sample
               run: |
                   set -euo pipefail
 
-                  uv sync --locked --project "$RUNNER_TEMP/sample" --group dev
-                  uv run --locked --project "$RUNNER_TEMP/sample" ruff check .
-                  uv run --locked --project "$RUNNER_TEMP/sample" pytest
+                  test -s AGENTS.md
+                  test -s .github/workflows/solution.yml
+                  bun install --frozen-lockfile
+                  bun run typecheck
+                  bun test
 
             - name: Build scaffold image
               working-directory: ${{ runner.temp }}/sample
-              run: uv run --locked longlink build --tag ci
+              run: bun run build
 
             - name: Replace sample history
               env:
@@ -94,6 +89,7 @@ jobs:
 
                   gh auth setup-git
                   cd "$RUNNER_TEMP/sample"
+                  git init -b main
                   git remote add origin https://github.com/xlongLink/sample.git
                   git add --all
                   git -c user.name="longlink-bot" -c user.email="bot@longlink.dev" commit -m "chore: sync LongLink scaffold"
