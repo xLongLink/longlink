@@ -112,13 +112,7 @@
         "no-console": { "count": 1 },
         "unicorn/prefer-code-point": { "count": 1 }
     },
-    "src/views/host/solution-page.tsx": {
-        "complexity": { "count": 1 },
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 1 },
-        "unicorn/prefer-string-slice": { "count": 1 }
-    },
-    "src/views/host/solution-view.tsx": { "max-lines-per-function": { "count": 1 }, "no-console": { "count": 1 } },
+    "src/views/host/solution-view.tsx": { "no-console": { "count": 1 } },
     "src/views/host/use-modal-frame.ts": { "id-length": { "count": 4 }, "max-statements": { "count": 2 } },
     "src/views/lazy.tsx": { "unicorn/custom-error-definition": { "count": 1 } },
     "src/views/media.tsx": { "unicorn/prefer-default-parameters": { "count": 1 } },
