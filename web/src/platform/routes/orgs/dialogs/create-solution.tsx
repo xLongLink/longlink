@@ -184,7 +184,7 @@ function CreationFields({ draft, pending }: { draft: Draft; pending: boolean }) 
                     id={`solution-env-${environment.name}`}
                     label={environment.name}
                 >
-                        <Input type="password" placeholder={environment.description ?? undefined} />
+                    <Input type="password" placeholder={environment.description ?? undefined} />
                 </Field>
             ))}
         </>
