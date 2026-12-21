@@ -1,12 +1,11 @@
 import { api } from '@/lib/api';
 import { useFilters } from './use-filters';
-import { Link } from '@/components/ui/link';
 import { useMetadata } from './use-metadata';
 import { useApi } from '@/lib/hooks/use-api';
 import { useConfirm } from '@xlonglink/core/hooks';
 import { Listing, type ListingColumns } from './listing';
-import { Text, Stack, Badge, Button, Dialog, Avatar } from '@xlonglink/core/ui';
 import { zPageOrganizationIdentity } from '@/lib/generated/platform-api-v1/zod.gen';
+import { Link, Text, Stack, Badge, Button, Dialog, Avatar } from '@xlonglink/core/ui';
 
 type OrganizationRow = ReturnType<typeof zPageOrganizationIdentity.parse>['items'][number];
 

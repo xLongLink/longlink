@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link as RouterLink } from 'react-router';
 import { apiQueryOptions } from '@/lib/react-query';
 import { AccountTrigger } from '@/components/ui/account-menu';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
@@ -40,7 +39,6 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
                     </Text>
                 </AccountTrigger>
             }
-            link={RouterLink}
             side="top"
             aria-label="Switch organization"
             items={[{ type: 'group', label: 'Organizations', items: options }]}

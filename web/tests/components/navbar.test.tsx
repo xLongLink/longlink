@@ -189,7 +189,7 @@ it('closes the mobile drawer at the desktop breakpoint and keeps it closed on re
         });
 
         // Assert
-        expect(open.getAttribute('aria-expanded')).toBe('false');
+        expect(output.contains(open)).toBe(false);
         await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
         expect(restoreFocus).not.toHaveBeenCalled();
 
@@ -197,6 +197,6 @@ it('closes the mobile drawer at the desktop breakpoint and keeps it closed on re
             window.innerWidth = 390;
             window.dispatchEvent(new Event('resize'));
         });
-        expect(open.getAttribute('aria-expanded')).toBe('false');
+        expect(output.querySelector('[aria-label="Open navigation"]')?.getAttribute('aria-expanded')).toBe('false');
     });
 });

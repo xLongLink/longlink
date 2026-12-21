@@ -1,6 +1,6 @@
-import type { ElementType } from 'react';
 import { useOutletContext } from 'react-router';
 import type { Guide } from '@/lib/documentation';
+import { docsComponents } from '@xlonglink/core/docs';
 
 const previousAnchors: Partial<Record<string, string>> = {
     'previews-and-downloads': 'file-responses',
@@ -20,13 +20,10 @@ function Heading({ id, children }: React.ComponentProps<'h2'>) {
 }
 
 export default function Article() {
-    const {
-        guide: { default: Content, id },
-        elements
-    } = useOutletContext<{ guide: Guide; elements: Record<string, ElementType> }>();
+    const { default: Content, id } = useOutletContext<Guide>();
     return (
         <div id={id}>
-            <Content components={{ ...elements, h2: Heading }} />
+            <Content components={{ ...docsComponents, h2: Heading }} />
         </div>
     );
 }

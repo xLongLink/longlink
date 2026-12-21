@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link } from '@/components/ui/link';
-import { Box, Icon, Text, Stack, Heading } from '@xlonglink/core/ui';
+import { Box, Icon, Link, Text, Stack, Heading } from '@xlonglink/core/ui';
 
 export const authButton = { variant: 'outline', 'data-theme': 'light' } as const;
 

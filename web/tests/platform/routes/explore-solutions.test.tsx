@@ -8,7 +8,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import ExploreSolutions from '@/platform/routes/explore-solutions';
 
 const banner = 'https://example.com/banner.png';
-const bannerSelector = `a img[src="${banner}"]`;
+const bannerSelector = `img[src="${banner}"]`;
 const initialSolutions = [
     {
         id: '00000000-0000-4000-8000-000000000001',
@@ -85,7 +85,7 @@ async function failedBanner(output: HTMLElement) {
 }
 
 async function failReplacement(output: HTMLElement) {
-    const replacementSelector = 'li:first-child a img[src="https://example.com/replacement.png"]';
+    const replacementSelector = 'li:first-child img[src="https://example.com/replacement.png"]';
     await vi.waitFor(() => expect(output.querySelector(replacementSelector)).not.toBeNull());
     const replacement = output.querySelector(replacementSelector);
     if (!replacement) throw new Error('Expected a replacement banner');
@@ -107,7 +107,7 @@ it('isolates failures for cards sharing a banner URL and keeps the failed card n
             expect(cards[0].querySelector(bannerSelector)).toBeNull();
             expect(cards[1].querySelector(bannerSelector)).toBe(images[1]);
             expect(cards[0].textContent).toContain('Manage orders');
-            const link = cards[0].querySelector('a');
+            const link = cards[0].querySelector<HTMLAnchorElement>('a[aria-label="Orders"]');
             if (!link) throw new Error('Expected the failed banner card to remain navigable');
             expect(link.getAttribute('href')).toBe(`/${initialSolutions[0].organization.id}/${initialSolutions[0].id}`);
             await act(async () => link.click());

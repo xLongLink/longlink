@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
-import { Link } from '@/components/ui/link';
 import { useEffect, useState } from 'react';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { GitHubIcon } from '@/components/svg/github';
@@ -15,7 +14,7 @@ import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm, useWatch, FormProvider } from 'react-hook-form';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Form, Icon, Item, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
+import { Field, Form, Icon, Item, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
 
 const loginSchema = z.object({ email: emailSchema, password: passwordSchema });
 

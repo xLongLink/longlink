@@ -1,6 +1,5 @@
 import { siteUrl } from '@/site';
 import { api, ApiError } from '@/lib/api';
-import { Link } from '@/components/ui/link';
 import { Page } from '@/components/ui/page';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { zCompanyProfile } from '@/lib/generated/platform-api-v1/zod.gen';
@@ -12,6 +11,7 @@ import {
     Heading,
     Icon,
     Item,
+    Link,
     Stack,
     Table,
     TableBody,

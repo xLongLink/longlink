@@ -2,8 +2,8 @@
 import { act } from 'react';
 import { it, expect, vi } from 'vitest';
 import { pick } from 'es-toolkit/compat';
+import { Dialog } from '@xlonglink/core/ui';
 import { createRoot } from 'react-dom/client';
-import { Dialog } from '@base-ui/react/dialog';
 import * as timers from 'node:timers/promises';
 import { connectView, renderPage, stubFetch, sourceResponse, manifestResponse, unmountPage } from './solution-fixture';
 
@@ -201,17 +201,7 @@ async function openOverlays({ body, dialogRoot }: ReturnType<typeof dialogOverla
     const { port } = await modalFrame();
     await act(async () => port.postMessage({ type: 'modal', open: true }));
     await vi.waitFor(() => expect(body.style.overflowY).toBe('hidden'));
-    await act(async () =>
-        dialogRoot.render(
-            <Dialog.Root open>
-                <Dialog.Portal>
-                    <Dialog.Popup>
-                        <Dialog.Title>Preview</Dialog.Title>
-                    </Dialog.Popup>
-                </Dialog.Portal>
-            </Dialog.Root>
-        )
-    );
+    await act(async () => dialogRoot.render(<Dialog open title="Preview" />));
 }
 
 async function releaseOverlays(first: string, dialog: ReturnType<typeof dialogOverlay>) {

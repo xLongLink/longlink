@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { api, ApiError } from '@/lib/api';
-import { Link as RouterLink } from 'react-router';
 import { adminNavigation } from '@/platform/admin';
 import { isNetworkError, isTimeoutError } from 'ky';
 import { clearAppearanceCache } from '@/lib/appearance';
@@ -118,7 +117,6 @@ export function ProfileMenu() {
                     {profile}
                 </AccountTrigger>
             }
-            link={RouterLink}
             side="top"
             aria-label={user.name}
             items={items}

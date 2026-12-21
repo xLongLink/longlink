@@ -1,6 +1,5 @@
 import type { z } from 'zod';
 import { useState } from 'react';
-import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { apiQueryOptions } from '@/lib/react-query';
 import { zPagePublicSolution } from '@/lib/generated/platform-api-v1/zod.gen';
@@ -120,22 +119,17 @@ type PublicSolution = z.output<typeof zPagePublicSolution>['items'][number];
 function SolutionCard({ solution }: { solution: PublicSolution }) {
     return (
         <li>
-            <Link
-                to={`/${solution.organization.id}/${solution.id}`}
-                className="block rounded-xl wrap-anywhere hover:ring-1 hover:ring-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-                <Card padding="none">
-                    <SolutionBanner key={solution.banner} src={solution.banner} />
-                    <Stack gap={4} padding={4}>
-                        <SolutionHeader solution={solution} />
-                        {Boolean(solution.description) && (
-                            <Text as="p" size="sm">
-                                {solution.description}
-                            </Text>
-                        )}
-                    </Stack>
-                </Card>
-            </Link>
+            <Card href={`/${solution.organization.id}/${solution.id}`} label={solution.name} padding="none">
+                <SolutionBanner key={solution.banner} src={solution.banner} />
+                <Stack gap={4} padding={4}>
+                    <SolutionHeader solution={solution} />
+                    {Boolean(solution.description) && (
+                        <Text as="p" size="sm">
+                            {solution.description}
+                        </Text>
+                    )}
+                </Stack>
+            </Card>
         </li>
     );
 }

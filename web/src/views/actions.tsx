@@ -1,6 +1,5 @@
 import * as core from '@xlonglink/core/ui';
 import { ReportedError } from '@/lib/reported';
-import * as platform from '@/components/ui/link';
 import { isCanceledRequest } from '@/lib/errors';
 import { resolveExternalUrl, resolveScopedNavigationUrl } from './url';
 import { useContext, type ComponentProps, type MouseEvent } from 'react';
@@ -73,7 +72,7 @@ function destination(
 
 export function Link(props: ComponentProps<typeof core.Link>) {
     const navigation = useContext(LinkNavigationContext);
-    if (!navigation) return <platform.Link {...props} />;
+    if (!navigation) return <core.Link {...props} />;
     const link = destination(navigation, props.href, props);
     return (
         <core.Link

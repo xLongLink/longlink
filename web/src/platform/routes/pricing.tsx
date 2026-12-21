@@ -1,8 +1,7 @@
 import { ArrowRight } from 'lucide-react';
-import { Link } from '@/components/ui/link';
 import { Page } from '@/components/ui/page';
 import { capacityRates } from '@/lib/pricing';
-import { Text, Stack } from '@xlonglink/core/ui';
+import { Link, Text, Stack } from '@xlonglink/core/ui';
 import { SketchCards } from '@/platform/components/sketch-cards';
 
 const resources = [

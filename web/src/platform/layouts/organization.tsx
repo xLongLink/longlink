@@ -10,8 +10,8 @@ import { useIsFetching, useQuery } from '@tanstack/react-query';
 import { PageContainer } from '@/components/layouts/page-container';
 import { Stack, Button, Spinner, Dropdown } from '@xlonglink/core/ui';
 import { organizationSettings } from '@/platform/organization-settings';
+import { Outlet, useLocation, useOutletContext, useParams } from 'react-router';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
-import { Link, Outlet, useLocation, useOutletContext, useParams } from 'react-router';
 import { OrganizationSwitcher, type OrganizationIdentity } from '@/components/ui/organization-switcher';
 import { zOrganizationTagResponse, type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import {
@@ -51,7 +51,6 @@ function OrganizationToolbar({ organization }: { organization: OrganizationIdent
                 }
                 align="end"
                 aria-label="Settings"
-                link={Link}
                 items={[
                     {
                         type: 'group',
