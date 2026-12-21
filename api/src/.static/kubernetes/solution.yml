@@ -30,7 +30,8 @@ spec:
             containers:
                 - name: migration
                   image: $image
-                  command:
+                  # Preserve the image entrypoint. Python images have only a CMD.
+                  args:
                       - python
                       - -m
                       - longlink.database.migrations

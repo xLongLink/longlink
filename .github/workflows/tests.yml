@@ -375,7 +375,7 @@ jobs:
                   bun pm pkg set version="$SDK_VERSION"
                   bun pm pack --quiet --filename "$RUNNER_TEMP/longlink.tgz"
                   tar -xOf "$RUNNER_TEMP/longlink.tgz" package/package.json | jq -e --arg version "$SDK_VERSION" '.name == "longlink" and .version == $version'
-                  bash scripts/smoke.sh "$RUNNER_TEMP/longlink.tgz"
+                  TEST_POSTGRES=1 bash scripts/smoke.sh "$RUNNER_TEMP/longlink.tgz"
 
             - name: Upload tested npm package
               if: github.ref_type == 'tag'

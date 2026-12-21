@@ -1,6 +1,6 @@
 import postgres from 'postgres';
 import { drizzle, type PostgresJsQueryResultHKT } from 'drizzle-orm/postgres-js';
-import { migrate } from 'drizzle-orm/postgres-js/migrator';
+import { readMigrationFiles } from 'drizzle-orm/migrator';
 import type { PgliteQueryResultHKT } from 'drizzle-orm/pglite';
 import type { PgDatabase } from 'drizzle-orm/pg-core';
 import type { Settings } from './settings';
@@ -24,6 +24,22 @@ export async function synchronize<S extends Schema>(database: Database<S>, user:
         .values({ id: user.id, ...profile })
         .onConflictDoUpdate({ target: users.id, set: profile, setWhere: lt(users.updatedAt, user.updated_at) });
     context.id = user.id;
+}
+
+// Drizzle's PostgreSQL migrator issues CREATE SCHEMA, which requires database-wide CREATE.
+async function migrate(client: postgres.Sql, migrationsFolder: string) {
+    const migrations = readMigrationFiles({ migrationsFolder });
+    await client.begin(async (sql) => {
+        await sql`CREATE TABLE IF NOT EXISTS __drizzle_migrations (
+            id serial PRIMARY KEY, hash text NOT NULL, created_at bigint
+        )`;
+        await sql`LOCK TABLE __drizzle_migrations IN EXCLUSIVE MODE`;
+        const [latest] = await sql`SELECT max(created_at) AS applied FROM __drizzle_migrations`;
+        for (const migration of migrations.filter(({ folderMillis }) => folderMillis > Number(latest.applied))) {
+            for (const statement of migration.sql) await sql.unsafe(statement);
+            await sql`INSERT INTO __drizzle_migrations (hash, created_at) VALUES (${migration.hash}, ${migration.folderMillis})`;
+        }
+    });
 }
 
 /** Use the Solution's schema for application queries and migration bookkeeping. */
@@ -54,8 +70,7 @@ export async function connect<S extends Schema = Record<string, never>>(config: 
     const database = drizzle<S>(client, { schema: models });
     return {
         database,
-        migrate: async (migrationsFolder: string) =>
-            await migrate(database, { migrationsFolder, migrationsSchema: schema }),
+        migrate: async (migrationsFolder: string) => await migrate(client, migrationsFolder),
         close: async () => await client.end()
     };
 }
