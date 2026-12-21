@@ -85,24 +85,33 @@ async def create_project(ctx: Context, owner: User) -> Project:
 
 :::tab{label="Bun"}
 
-Bun provides the current user on the request. Store the user's ID explicitly.
-The SDK does not create a local user directory or populate audit fields.
+The starter registers the `users` table in `src/models/index.ts`. LongLink saves the signed user's profile before each authorized API handler. An older profile cannot overwrite a newer one.
+
+Spread `audit` into a Drizzle table to track `createdAt`, `updatedAt`, `createdBy`, and `updatedBy`. The user columns hold UUIDs. They can be null for existing rows or writes outside a user request.
 
 ```typescript
-import type { Database } from 'longlink';
+import { audit, users } from 'longlink/schema';
+import { relations } from 'drizzle-orm';
 import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
 
 export const projects = pgTable('projects', {
     id: uuid().defaultRandom().primaryKey(),
     name: text().notNull(),
-    ownerId: uuid('owner_id').notNull()
+    ...audit
 });
 
-async function createProject(database: Database, ownerId: string) {
-    const [project] = await database.insert(projects).values({ name: 'Launch', ownerId }).returning();
-    return project;
-}
+export const projectRelations = relations(projects, ({ one }) => ({
+    creator: one(users, { fields: [projects.createdBy], references: [users.id] })
+}));
 ```
+
+Export tables and relations from `src/models/index.ts` and include them in its `schema` object. Pass `schema` to `longlink({ env, schema })` and to `connect(config, schema)` in tests.
+
+```typescript
+const rows = await database.query.projects.findMany({ with: { creator: { columns: { name: true } } } });
+```
+
+Drizzle sets audit values for inserts and updates. Raw SQL bypasses Drizzle's hooks. Keep audit fields out of request bodies.
 
 :::
 
@@ -124,3 +133,5 @@ bun run migrate
 ```
 
 :::
+
+For Bun, review generated SQL before migration. Drizzle Kit can qualify foreign keys with `"public"`. Use `REFERENCES "users"("id")` so PostgreSQL resolves the table in the Solution's schema. After SDK upgrades, run `bun run generate` to include changes to the SDK tables.
