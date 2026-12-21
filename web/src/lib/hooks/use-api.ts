@@ -1,7 +1,7 @@
-import { useCallback } from 'react';
 import { apiQueryOptions } from '@/lib/react-query';
+import { useApiInvalidation } from './use-api-invalidation';
 import type { StandardSchemaV1, StandardSchemaV1InferOutput } from 'ky';
-import { useQueryClient, useSuspenseQuery, type UseSuspenseQueryOptions } from '@tanstack/react-query';
+import { useSuspenseQuery, type UseSuspenseQueryOptions } from '@tanstack/react-query';
 
 /** Returns API-validated data and an awaitable invalidator scoped to the full request path. */
 export function useApi<Schema extends StandardSchemaV1>(
@@ -17,7 +17,7 @@ export function useApi<Schema extends StandardSchemaV1>(
         'refetchInterval'
     >
 ): readonly [StandardSchemaV1InferOutput<Schema>, () => Promise<void>] {
-    const client = useQueryClient();
+    const invalidate = useApiInvalidation(path);
 
     // A configured interval owns polling notifications even while its callback pauses refetching.
     const { data } = useSuspenseQuery({
@@ -25,11 +25,6 @@ export function useApi<Schema extends StandardSchemaV1>(
         meta: { polling: Boolean(options?.refetchInterval) },
         ...apiQueryOptions(path, schema)
     });
-
-    const invalidate = useCallback(
-        async () => await client.invalidateQueries({ queryKey: ['api', path], exact: true }),
-        [client, path]
-    );
 
     return [data, invalidate];
 }

@@ -1,11 +1,9 @@
-import { api } from '@/lib/api';
 import { useFilters } from './use-filters';
-import { useMetadata } from './use-metadata';
 import { useApi } from '@/lib/hooks/use-api';
-import { useConfirm } from '@xlonglink/core/hooks';
+import { DeleteResource } from './delete-resource';
 import { Listing, type ListingColumns } from './listing';
+import { Link, Text, Stack, Badge, Avatar } from '@xlonglink/core/ui';
 import { zPageOrganizationIdentity } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Link, Text, Stack, Badge, Button, Dialog, Avatar } from '@xlonglink/core/ui';
 
 type OrganizationRow = ReturnType<typeof zPageOrganizationIdentity.parse>['items'][number];
 
@@ -43,43 +41,9 @@ function OrganizationDetails({ metadata }: { metadata: OrganizationRow }) {
     );
 }
 
-function DeleteOrganization({
-    metadata,
-    onClose,
-    invalidate
-}: {
-    metadata: OrganizationRow;
-    onClose: () => void;
-    invalidate: () => Promise<void>;
-}) {
-    const confirm = useConfirm();
-    return (
-        <Button
-            type="button"
-            variant="destructive"
-            onClick={() => {
-                onClose();
-                confirm({
-                    title: 'Delete organization',
-                    description: `Delete organization ${metadata.name}?`,
-                    actionLabel: 'Delete',
-                    actionVariant: 'destructive',
-                    onAction: async () => {
-                        await api.delete(`/api/v1/organizations/${metadata.id}`);
-                        await invalidate();
-                    }
-                });
-            }}
-        >
-            Delete
-        </Button>
-    );
-}
-
 export default function Organizations() {
     const filters = useFilters();
     const [organizations, invalidate] = useApi(`/api/v1/organizations${filters.suffix}`, zPageOrganizationIdentity);
-    const [metadata, selectMetadata] = useMetadata(organizations.items);
 
     return (
         <Listing
@@ -87,27 +51,20 @@ export default function Organizations() {
             placeholder="Search by name"
             filters={filters}
             data={organizations}
-            onMetadata={selectMetadata}
             columns={columns}
-        >
-            {metadata && (
-                <Dialog
-                    open
-                    onOpenChange={(open) => {
-                        if (!open) selectMetadata(null);
-                    }}
-                    title="Organization metadata"
-                    footer={
-                        <DeleteOrganization
-                            metadata={metadata}
-                            onClose={() => selectMetadata(null)}
-                            invalidate={invalidate}
-                        />
-                    }
-                >
-                    <OrganizationDetails metadata={metadata} />
-                </Dialog>
-            )}
-        </Listing>
+            metadata={{
+                title: 'Organization metadata',
+                details: OrganizationDetails,
+                footer: (metadata, close) => (
+                    <DeleteResource
+                        title="Delete organization"
+                        description={`Delete organization ${metadata.name}?`}
+                        path={`/api/v1/organizations/${metadata.id}`}
+                        onClose={close}
+                        invalidate={invalidate}
+                    />
+                )
+            }}
+        />
     );
 }

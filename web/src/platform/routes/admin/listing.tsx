@@ -1,5 +1,6 @@
-import { useRef, type ReactNode } from 'react';
 import type { useFilters } from './use-filters';
+import { useSelection } from '@/lib/hooks/use-selection';
+import { useRef, type ReactNode, type ComponentType } from 'react';
 import { useTable, dataGridFeatures, type ColumnDef, type DataGridFeatures } from '@xlonglink/core/hooks';
 import {
     Icon,
@@ -8,6 +9,7 @@ import {
     Input,
     Stack,
     Button,
+    Dialog,
     Heading,
     DataGrid,
     DataGridTable,
@@ -21,9 +23,12 @@ interface ListingProps<Row extends { id: string }> {
     filters: ReturnType<typeof useFilters>;
     data: { items: Row[]; total: number };
     columns: ColumnDef<DataGridFeatures, Row>[];
-    onMetadata?: (id: string) => void;
-    action?: ReactNode;
-    children?: ReactNode;
+    metadata?: {
+        title: string;
+        details: ComponentType<{ metadata: Row }>;
+        footer?: (row: Row, close: () => void) => ReactNode;
+    };
+    action?: { label: string; dialog: (close: () => void) => ReactNode };
 }
 
 export type ListingColumns<Row extends { id: string }> = ListingProps<Row>['columns'];
@@ -57,10 +62,13 @@ function ListingSearch({
     );
 }
 
-function useListingTable<Row extends { id: string }>({ columns, onMetadata, data, filters }: ListingProps<Row>) {
+function useListingTable<Row extends { id: string }>(
+    { columns, metadata, data, filters }: ListingProps<Row>,
+    onMetadata: (id: string) => void
+) {
     const { pagination, setPagination } = filters;
     const tableColumns = [...columns];
-    if (onMetadata) {
+    if (metadata) {
         tableColumns.push({
             id: 'actions',
             header: () => <Text align="end">Actions</Text>,
@@ -93,14 +101,17 @@ function useListingTable<Row extends { id: string }>({ columns, onMetadata, data
 }
 
 export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
-    const { title, filters, placeholder, action, children } = props;
-    const table = useListingTable(props);
+    const { title, filters, placeholder, action, metadata, data } = props;
+    const [dialog, setDialog, close] = useSelection<{ kind: 'action' } | { kind: 'metadata'; id: string }>();
+    const table = useListingTable(props, (id) => setDialog({ kind: 'metadata', id }));
+    const row = dialog?.kind === 'metadata' ? data.items.find((item) => item.id === dialog.id) : undefined;
+    if (dialog?.kind === 'metadata' && !row) setDialog(null);
     return (
         <Stack gap={2}>
             <title>{`${title} | LongLink`}</title>
             <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
                 <Heading level={1}>{title}</Heading>
-                {action}
+                {action && <Button onClick={() => setDialog({ kind: 'action' })}>{action.label}</Button>}
             </Stack>
             <DataGrid
                 table={table}
@@ -120,7 +131,19 @@ export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
                     </DataGridScrollArea>
                 </Frame>
             </DataGrid>
-            {children}
+            {dialog?.kind === 'action' && action?.dialog(close)}
+            {row && metadata && (
+                <Dialog
+                    open
+                    title={metadata.title}
+                    onOpenChange={(open) => {
+                        if (!open) close();
+                    }}
+                    footer={metadata.footer?.(row, close)}
+                >
+                    <metadata.details metadata={row} />
+                </Dialog>
+            )}
         </Stack>
     );
 }

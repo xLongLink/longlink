@@ -6,6 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
 import {
@@ -24,11 +25,12 @@ import {
     TableCell
 } from '@xlonglink/core/ui';
 
-function useMemberSelection(base: string, role: OrganizationContext['role']) {
+function useMembers(base: string) {
     const user = useAuthenticatedUser();
     const client = useQueryClient();
     const navigate = useNavigate();
-    const canAdminister = permissions.canAdminister(role);
+    const refreshOrganization = useApiInvalidation(base);
+    const refreshMemberships = useApiInvalidation('/api/v1/me/organizations');
 
     const [member, setMember, closeMember] = useSelection<{
         id: string;
@@ -38,66 +40,31 @@ function useMemberSelection(base: string, role: OrganizationContext['role']) {
     // Load and invalidate members independently of pending invitations.
     const [members, invalidateMembers] = useApi(`${base}/members`, schemas.zOrganizationMemberAccessResponse.array());
 
-    // An open confirmation must respect refreshed caller and target roles as well as its original menu.
-    const selectedMember = member ? members.find((row) => row.user.id === member.id) : undefined;
-
-    return {
-        user,
-        client,
-        navigate,
-        canAdminister,
-        member,
-        setMember,
-        closeMember,
-        members,
-        invalidateMembers,
-        selectedMember,
-        role
-    };
-}
-
-function useMembers(base: string, role: OrganizationContext['role']) {
-    const state = useMemberSelection(base, role);
-    const { user, client, navigate, member, closeMember, invalidateMembers } = state;
-
     async function leaveOrganization() {
         await navigate('/user/organizations', { replace: true });
         client.removeQueries({ queryKey: ['api', base], exact: true });
-        await client.invalidateQueries({ queryKey: ['api', '/api/v1/me/organizations'], exact: true });
+        await refreshMemberships();
     }
+
     async function confirmChange() {
         if (!member) return;
-        // Update access on the server before refreshing the member list.
+        const self = member.id === user.id;
         if (member.action.kind === 'remove') {
             await api.delete(`${base}/members/${member.id}`);
 
             // Leave before clearing revoked access, without refetching an inaccessible member list.
-            if (member.id === user.id) {
-                await leaveOrganization();
-                return;
-            }
+            if (self) return await leaveOrganization();
         } else {
             await api.patch(`${base}/members/${member.id}`, { json: { role: member.action.role } });
         }
 
-        await refreshAccess(member.action.kind === 'role' && member.id === user.id);
+        await (self
+            ? Promise.all([invalidateMembers(), refreshOrganization(), refreshMemberships()])
+            : invalidateMembers());
         closeMember();
     }
 
-    async function refreshAccess(roleChanged: boolean) {
-        const refreshes = [invalidateMembers()];
-
-        if (roleChanged) {
-            refreshes.push(
-                client.invalidateQueries({ queryKey: ['api', base], exact: true }),
-                client.invalidateQueries({ queryKey: ['api', '/api/v1/me/organizations'], exact: true })
-            );
-        }
-
-        await Promise.all(refreshes);
-    }
-
-    return { ...state, confirmChange };
+    return { members, member, setMember, closeMember, confirmChange };
 }
 
 type Members = ReturnType<typeof useMembers>;
@@ -123,7 +90,10 @@ function MemberActions({ row, setMember }: { row: Members['members'][number]; se
     );
 }
 
-function MemberTable({ members, canAdminister, role, setMember }: Members) {
+type MemberTableProps = Pick<Members, 'members' | 'setMember'> & { role: OrganizationContext['role'] };
+
+function MemberTable({ members, role, setMember }: MemberTableProps) {
+    const canAdminister = permissions.canAdminister(role);
     return (
         <Stack gap={0}>
             <Stack gap={4}>
@@ -174,11 +144,11 @@ function MemberTable({ members, canAdminister, role, setMember }: Members) {
 
 /** Owns role-change and seat-removal confirmations only while the members section is active. */
 export default function MembersSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
-    const state = useMembers(base, role);
-    const { member, selectedMember, closeMember, confirmChange } = state;
+    const { members, member, setMember, closeMember, confirmChange } = useMembers(base);
+    const selectedMember = member ? members.find((row) => row.user.id === member.id) : undefined;
     return (
         <>
-            <MemberTable {...state} />
+            <MemberTable members={members} role={role} setMember={setMember} />
             {selectedMember && permissions.canManageMember(role, selectedMember.role) && member && (
                 <MembershipConfirmation
                     destructive={member.action.kind === 'remove'}

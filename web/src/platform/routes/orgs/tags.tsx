@@ -2,9 +2,10 @@ import type { z } from 'zod';
 import { api } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
 import { useConfirm } from '@xlonglink/core/hooks';
+import { useMutation } from '@tanstack/react-query';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import type { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import {
     Icon,
@@ -24,17 +25,10 @@ import {
 
 type Tag = z.output<typeof zOrganizationTagResponse>;
 type TagAction = { kind: 'create' } | { kind: 'edit'; tag: Tag };
-function useTabMutations(base: string) {
-    const confirm = useConfirm();
-    const client = useQueryClient();
-    const [action, setAction, closeAction] = useSelection<TagAction>();
+
+function useMoveTab(base: string, refreshTags: () => Promise<void>) {
     const reportError = useApiError();
-
-    async function refreshTags() {
-        await client.invalidateQueries({ queryKey: ['api', `${base}/tags`], exact: true });
-    }
-
-    const move = useMutation({
+    return useMutation({
         mutationFn: async ({ id, direction }: { id: string; direction: 'up' | 'down' }) => {
             await api.post(`${base}/tags/${id}/move`, { json: { direction } });
             await refreshTags();
@@ -43,12 +37,14 @@ function useTabMutations(base: string) {
         retry: false,
         networkMode: 'always'
     });
-
-    return { move, action, setAction, closeAction, refreshTags, confirm, client };
 }
 
 function useTabActions(base: string, tags: Tag[]) {
-    const { move, action, setAction, closeAction, refreshTags, confirm, client } = useTabMutations(base);
+    const confirm = useConfirm();
+    const [action, setAction, closeAction] = useSelection<TagAction>();
+    const refreshTags = useApiInvalidation(`${base}/tags`);
+    const refreshSolutions = useApiInvalidation(`${base}/solutions`);
+    const move = useMoveTab(base, refreshTags);
 
     function actions(tag: Tag, index: number): DropdownItem[] {
         if (move.isPending) return [];
@@ -78,10 +74,7 @@ function useTabActions(base: string, tags: Tag[]) {
                         actionVariant: 'destructive',
                         onAction: async () => {
                             await api.delete(`${base}/tags/${tag.id}`);
-                            await Promise.all([
-                                refreshTags(),
-                                client.invalidateQueries({ queryKey: ['api', `${base}/solutions`], exact: true })
-                            ]);
+                            await Promise.all([refreshTags(), refreshSolutions()]);
                         }
                     })
             }
@@ -94,13 +87,12 @@ function useTabActions(base: string, tags: Tag[]) {
 function TabTable({
     tags,
     canMaintain,
-    state
+    actions
 }: {
     tags: Tag[];
     canMaintain: boolean;
-    state: ReturnType<typeof useTabActions>;
+    actions: (tag: Tag, index: number) => DropdownItem[];
 }) {
-    const { actions } = state;
     return (
         <Table wrap>
             <TableBody>
@@ -140,8 +132,7 @@ function TabTable({
 }
 
 export default function TabsSection({ base, tags, canMaintain }: { base: string; tags: Tag[]; canMaintain: boolean }) {
-    const state = useTabActions(base, tags);
-    const { action, setAction, closeAction, refreshTags } = state;
+    const { action, setAction, closeAction, refreshTags, actions } = useTabActions(base, tags);
     return (
         <Stack gap={0}>
             <Stack gap={3}>
@@ -157,7 +148,7 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
                 </Stack>
                 <Separator />
             </Stack>
-            <TabTable tags={tags} canMaintain={canMaintain} state={state} />
+            <TabTable tags={tags} canMaintain={canMaintain} actions={actions} />
             {action && (
                 <TagForm
                     key={action.kind === 'create' ? 'create' : action.tag.id}

@@ -32,9 +32,7 @@ export function RegistryForm({
             title="Connect a registry"
             heading="GitHub Container Registry (ghcr.io)"
             illustration="registry"
-            onSubmit={(event) => {
-                void form.handleSubmit(submit)(event);
-            }}
+            onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Save"
         >

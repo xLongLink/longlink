@@ -1,11 +1,9 @@
-import { api } from '@/lib/api';
 import { useFilters } from './use-filters';
-import { useMetadata } from './use-metadata';
 import { useApi } from '@/lib/hooks/use-api';
-import { useConfirm } from '@xlonglink/core/hooks';
+import { DeleteResource } from './delete-resource';
 import { Listing, type ListingColumns } from './listing';
 import { zPageSolutionResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Link, Text, Stack, Badge, Button, Dialog, Avatar, Timestamp } from '@xlonglink/core/ui';
+import { Link, Text, Stack, Badge, Avatar, Timestamp } from '@xlonglink/core/ui';
 
 type SolutionRow = ReturnType<typeof zPageSolutionResponse.parse>['items'][number];
 
@@ -94,43 +92,9 @@ function SolutionDetails({ metadata }: { metadata: SolutionRow }) {
     );
 }
 
-function DeleteSolution({
-    metadata,
-    onClose,
-    invalidate
-}: {
-    metadata: SolutionRow;
-    onClose: () => void;
-    invalidate: () => Promise<void>;
-}) {
-    const confirm = useConfirm();
-    return (
-        <Button
-            type="button"
-            variant="destructive"
-            onClick={() => {
-                onClose();
-                confirm({
-                    title: 'Delete solution',
-                    description: `Delete solution ${metadata.name}?`,
-                    actionLabel: 'Delete',
-                    actionVariant: 'destructive',
-                    onAction: async () => {
-                        await api.delete(`/api/v1/solutions/${metadata.id}`);
-                        await invalidate();
-                    }
-                });
-            }}
-        >
-            Delete
-        </Button>
-    );
-}
-
 export default function Solutions() {
     const filters = useFilters();
     const [solutions, invalidate] = useApi(`/api/v1/solutions${filters.suffix}`, zPageSolutionResponse);
-    const [metadata, selectMetadata] = useMetadata(solutions.items);
 
     return (
         <Listing
@@ -138,27 +102,20 @@ export default function Solutions() {
             placeholder="Search by name, description, or organization"
             filters={filters}
             data={solutions}
-            onMetadata={selectMetadata}
             columns={columns}
-        >
-            {metadata && (
-                <Dialog
-                    open
-                    onOpenChange={(open) => {
-                        if (!open) selectMetadata(null);
-                    }}
-                    title="Solution metadata"
-                    footer={
-                        <DeleteSolution
-                            metadata={metadata}
-                            onClose={() => selectMetadata(null)}
-                            invalidate={invalidate}
-                        />
-                    }
-                >
-                    <SolutionDetails metadata={metadata} />
-                </Dialog>
-            )}
-        </Listing>
+            metadata={{
+                title: 'Solution metadata',
+                details: SolutionDetails,
+                footer: (metadata, close) => (
+                    <DeleteResource
+                        title="Delete solution"
+                        description={`Delete solution ${metadata.name}?`}
+                        path={`/api/v1/solutions/${metadata.id}`}
+                        onClose={close}
+                        invalidate={invalidate}
+                    />
+                )
+            }}
+        />
     );
 }

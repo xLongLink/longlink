@@ -5,8 +5,9 @@ import { useForm, useWatch } from 'react-hook-form';
 import { useNotification } from '@/lib/notifications';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AuthLayout, authButton } from './auth-layout';
+import { PlatformForm } from '@/platform/components/platform-form';
 import { emailPayloadSchema, type EmailPayload } from './validation';
-import { Field, Form, Icon, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
+import { Field, Icon, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
 
 /** Starts stateless account registration with an email verification link. */
 export default function Register() {
@@ -33,13 +34,7 @@ export default function Register() {
             <title>Create Account | LongLink</title>
             <Stack gap={3}>
                 <Separator />
-                <Form
-                    form={form}
-                    noValidate
-                    onSubmit={(event) => {
-                        void form.handleSubmit(save)(event);
-                    }}
-                >
+                <PlatformForm form={form} onSubmit={form.handleSubmit(save)}>
                     <Stack gap={3}>
                         <Field name="email" required label="Email">
                             <Input aria-required="true" autoComplete="email" type="email" />
@@ -49,7 +44,7 @@ export default function Register() {
                             Send registration link
                         </Button>
                     </Stack>
-                </Form>
+                </PlatformForm>
                 <Text size="sm" tone="muted" align="center">
                     Already have an account? <Link href={`/login${signInSearch}`}>Sign In</Link>
                 </Text>

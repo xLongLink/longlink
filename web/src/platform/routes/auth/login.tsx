@@ -13,8 +13,9 @@ import { Navigate, useSearchParams } from 'react-router';
 import { emailSchema, passwordSchema } from './validation';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { PlatformForm } from '@/platform/components/platform-form';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Form, Icon, Item, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
+import { Field, Icon, Item, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
 
 const loginSchema = z.object({ email: emailSchema, password: passwordSchema });
 
@@ -118,13 +119,7 @@ type LoginState = ReturnType<typeof useLogin>;
 
 function PasswordLogin({ form, save }: Pick<LoginState, 'form' | 'save'>) {
     return (
-        <Form
-            form={form}
-            noValidate
-            onSubmit={(event) => {
-                void form.handleSubmit(save)(event);
-            }}
-        >
+        <PlatformForm form={form} onSubmit={form.handleSubmit(save)}>
             <Stack gap={2}>
                 <Field name="email" label="Email">
                     <Input autoComplete="username" type="email" />
@@ -135,7 +130,7 @@ function PasswordLogin({ form, save }: Pick<LoginState, 'form' | 'save'>) {
                     Sign In
                 </Button>
             </Stack>
-        </Form>
+        </PlatformForm>
     );
 }
 

@@ -95,11 +95,11 @@ function useInspection(organizationId: string, { form, inspection, setInspection
 function useCreation({ organizationId, onSaved, onClose }: Props, draft: Draft) {
     const { form, inspection, stage } = draft;
     const inspect = useInspection(organizationId, draft);
-    return useSubmit<Draft['stage']>(
-        async (step) => {
+    return useSubmit(
+        async () => {
             form.clearErrors('root');
 
-            if (step === 'configure') {
+            if (stage === 'configure') {
                 await form.handleSubmit(async (data) => {
                     if (!inspection || data.image !== inspection.source) return;
                     const json = {
@@ -210,9 +210,7 @@ export default function CreateSolution(props: Props) {
             illustration={stage === 'image' ? 'solution' : 'settings'}
             onSubmit={(event) => {
                 event.preventDefault();
-                startSubmission(async () => {
-                    await submit(stage);
-                });
+                startSubmission(submit);
             }}
             action={<CreationActions draft={draft} pending={pending} />}
         >

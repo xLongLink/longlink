@@ -104,9 +104,7 @@ export function CapacityEditor(props: EditorProps) {
             dismissible={!form.formState.isSubmitting}
             title={`Edit ${sections[section].title.toLowerCase()} capacity`}
             illustration="capacity"
-            onSubmit={(event) => {
-                void form.handleSubmit(submit)(event);
-            }}
+            onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Save capacity"
         >

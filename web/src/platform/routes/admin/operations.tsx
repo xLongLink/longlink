@@ -1,9 +1,8 @@
 import { useFilters } from './use-filters';
-import { useMetadata } from './use-metadata';
 import { useApi } from '@/lib/hooks/use-api';
 import { Listing, type ListingColumns } from './listing';
 import { zPageOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Icon, Text, Stack, Badge, Dialog, Avatar, Timestamp } from '@xlonglink/core/ui';
+import { Icon, Text, Stack, Badge, Avatar, Timestamp } from '@xlonglink/core/ui';
 
 const kinds = {
     'solution.deploy': 'Solution deployment',
@@ -98,7 +97,6 @@ function OperationDetails({ metadata }: { metadata: OperationRow }) {
 export default function Operations() {
     const filters = useFilters();
     const [operations] = useApi(`/api/v1/operations${filters.suffix}`, zPageOperationResponse);
-    const [metadata, selectMetadata] = useMetadata(operations.items);
 
     return (
         <Listing
@@ -106,20 +104,8 @@ export default function Operations() {
             placeholder="Search by operation kind or resource name"
             filters={filters}
             data={operations}
-            onMetadata={selectMetadata}
             columns={columns}
-        >
-            {metadata && (
-                <Dialog
-                    open
-                    onOpenChange={(open) => {
-                        if (!open) selectMetadata(null);
-                    }}
-                    title="Operation metadata"
-                >
-                    <OperationDetails metadata={metadata} />
-                </Dialog>
-            )}
-        </Listing>
+            metadata={{ title: 'Operation metadata', details: OperationDetails }}
+        />
     );
 }

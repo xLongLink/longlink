@@ -19,11 +19,7 @@ import {
     TableCell
 } from '@xlonglink/core/ui';
 
-function useInvitationList({ base, role }: { base: string; role: OrganizationContext['role'] }) {
-    const [invitationAttempt, setInvitationAttempt, closeInvitation] = useSelection<symbol>();
-    const canMaintain = permissions.canMaintain(role);
-    const canInviteAdmin = permissions.canAdminister(role);
-
+function useInvitationList(base: string) {
     // Load and invalidate invitations independently of member access.
     const [invitations, invalidateInvitations] = useApi(
         `${base}/invitations`,
@@ -40,17 +36,7 @@ function useInvitationList({ base, role }: { base: string; role: OrganizationCon
         });
     }
 
-    return {
-        invitations,
-        revoking,
-        revokeInvitation,
-        canMaintain,
-        canInviteAdmin,
-        invitationAttempt,
-        setInvitationAttempt,
-        closeInvitation,
-        invalidateInvitations
-    };
+    return { invitations, revoking, revokeInvitation, invalidateInvitations };
 }
 
 function InvitationTable({
@@ -58,7 +44,7 @@ function InvitationTable({
     revoking,
     revokeInvitation,
     canMaintain
-}: ReturnType<typeof useInvitationList>) {
+}: Omit<ReturnType<typeof useInvitationList>, 'invalidateInvitations'> & { canMaintain: boolean }) {
     return (
         <Table wrap>
             <TableBody>
@@ -98,15 +84,9 @@ function InvitationTable({
 
 /** Owns invitation drafts and actions only while their section is active. */
 export default function InvitationsSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
-    const state = useInvitationList({ base, role });
-    const {
-        canMaintain,
-        canInviteAdmin,
-        invitationAttempt,
-        setInvitationAttempt,
-        closeInvitation,
-        invalidateInvitations
-    } = state;
+    const [invitationAttempt, setInvitationAttempt, closeInvitation] = useSelection<symbol>();
+    const canMaintain = permissions.canMaintain(role);
+    const { invalidateInvitations, ...table } = useInvitationList(base);
     return (
         <>
             <Stack gap={0}>
@@ -121,12 +101,12 @@ export default function InvitationsSection({ base, role }: { base: string; role:
                     </Stack>
                     <Separator />
                 </Stack>
-                <InvitationTable {...state} />
+                <InvitationTable {...table} canMaintain={canMaintain} />
             </Stack>
             {invitationAttempt !== null && (
                 <InviteMember
                     base={base}
-                    canInviteAdmin={canInviteAdmin}
+                    canInviteAdmin={permissions.canAdminister(role)}
                     onSettled={invalidateInvitations}
                     onClose={closeInvitation}
                 />
