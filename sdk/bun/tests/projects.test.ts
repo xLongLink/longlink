@@ -6,14 +6,14 @@ import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import { connect, frontend, longlink, settings } from 'longlink';
 import { env } from '@/env';
-import { projects } from '../template/src/models/projects';
+import { schema, projects } from '@/models';
 import { projectRoutes } from '../template/src/routes/projects';
 
 const config = settings({ LONGLINK_ENV: 'testing' });
 const migrationsFolder = 'template/migrations';
 
-async function withPglite(run: (session: Awaited<ReturnType<typeof connect>>) => Promise<void>) {
-    const session = await connect(config);
+async function withPglite(run: (session: Awaited<ReturnType<typeof connect<typeof schema>>>) => Promise<void>) {
+    const session = await connect(config, schema);
     try {
         await session.migrate(migrationsFolder);
         await run(session);
@@ -26,7 +26,9 @@ test('PGlite keeps project data across migrations and isolates test sessions', a
     await withPglite(async (first) => {
         await first.database.insert(projects).values({ name: 'Bridge' });
         await first.migrate(migrationsFolder);
-        expect(await first.database.select().from(projects)).toEqual([{ id: 1, name: 'Bridge' }]);
+        expect(await first.database.select().from(projects)).toMatchObject([
+            { id: 1, name: 'Bridge', createdBy: null, updatedBy: null }
+        ]);
     });
 
     await withPglite(async (second) => {
@@ -79,22 +81,29 @@ async function deleteProject(request: ReturnType<typeof projectClient>, item: st
     expect(await remaining.json()).toEqual([]);
 }
 
-async function checkProjects(base: URL, database: PostgresJsDatabase) {
+async function checkProjects(base: URL, database: PostgresJsDatabase<typeof schema>) {
     const request = projectClient(base);
     const id = await createProject(request);
     const item = `${projectsPath}/${id}`;
     const updated = await request('PUT', item, 'Repairs');
     expect(updated.status).toBe(200);
-    await migrate(database, { migrationsFolder });
+    await migrate(database, { migrationsFolder, migrationsSchema: 'solution' });
+    await checkAudit(database);
     const list = await request('GET', projectsPath);
     expect(await list.json()).toEqual([{ id, name: 'Repairs' }]);
     await deleteProject(request, item);
 }
 
-async function serveProjects(database: PostgresJsDatabase) {
-    await migrate(database, { migrationsFolder });
+async function checkAudit(database: PostgresJsDatabase<typeof schema>) {
+    const row = await database.query.projects.findFirst({ with: { creator: true, editor: true } });
+    expect(row?.creator?.email).toBe('write@example.com');
+    expect(row?.editor?.email).toBe('write@example.com');
+}
+
+async function serveProjects(database: PostgresJsDatabase<typeof schema>) {
+    await migrate(database, { migrationsFolder, migrationsSchema: 'solution' });
     const web = await frontend('template/src/views', 'dist/web');
-    const app = longlink({ env }).use(projectRoutes).create(config, database, web);
+    const app = longlink({ env, schema }).use(projectRoutes).create(config, database, web);
     app.listen({ hostname: '127.0.0.1', port: 0 });
     try {
         if (!app.server) throw new Error('Server is not listening');
@@ -111,7 +120,10 @@ test.skipIf(Bun.env.TEST_POSTGRES !== '1')(
             await $`docker run --rm -d -p 127.0.0.1::5432 -e POSTGRES_PASSWORD=test postgres:17-alpine`.text();
         const container = output.trim();
         try {
-            const database = drizzle(await postgresUrl(container));
+            const database = drizzle({
+                connection: { url: await postgresUrl(container), connection: { search_path: 'solution' } },
+                schema
+            });
             try {
                 await serveProjects(database);
             } finally {

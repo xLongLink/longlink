@@ -139,7 +139,11 @@ it('retries a failed inspection and deploys the recovered reviewed revision', as
                 expect(submissions).toEqual([
                     {
                         path: `/api/v1/solutions/${solutionId}/update`,
-                        body: { envs: {}, expected_revision_id: recoveredRevisionId }
+                        body: {
+                            envs: {},
+                            expected_image: recoveredCandidate.metadata.image,
+                            expected_revision_id: recoveredRevisionId
+                        }
                     }
                 ]);
                 expect(onClose).toHaveBeenCalledTimes(1);

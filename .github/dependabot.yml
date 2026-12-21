@@ -4,6 +4,7 @@ updates:
       directories:
           - '/'
           - '/sdk/python/longlink/.static/ci/github/.github/workflows'
+          - '/sdk/bun/ci'
       schedule:
           interval: 'weekly'
       cooldown:
