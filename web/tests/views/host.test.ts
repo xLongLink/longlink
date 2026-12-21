@@ -41,7 +41,7 @@ describe('Solution response loading', () => {
 
         // Assert
         if (!form) throw new Error('Expected multipart data');
-        expect(contentType).toMatch(/^multipart\/form-data; boundary=/);
+        expect(contentType).toMatch(/^multipart\/form-data; boundary=/u);
         expect(form.getAll('tag')).toEqual(populated ? ['first', 'second'] : []);
         if (!populated) {
             expect([...form]).toEqual([]);

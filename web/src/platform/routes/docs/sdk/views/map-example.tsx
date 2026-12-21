@@ -38,7 +38,7 @@ export function MapExample({ name }: { name: MapName }) {
         zoom: 5.8,
         controls: true,
         interactive: true,
-        'aria-label': name.replace(/([a-z])([A-Z])/g, '$1 $2')
+        'aria-label': name.replace(/(?<lower>[a-z])(?<upper>[A-Z])/gu, '$<lower> $<upper>')
     } satisfies Parameters<typeof StreetMap>[0];
 
     return (

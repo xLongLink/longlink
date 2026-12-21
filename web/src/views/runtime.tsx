@@ -87,7 +87,7 @@ const initialization = z
         params: parametersSchema,
         appearance: appearanceSchema,
         hash: z.string().max(MENU_HASH_MAX_LENGTH).default(''),
-        navigationBaseUrl: z.url({ protocol: /^https?$/ })
+        navigationBaseUrl: z.url({ protocol: /^https?$/u })
     })
     .strict();
 

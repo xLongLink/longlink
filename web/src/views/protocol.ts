@@ -20,7 +20,7 @@ export const menuSelectionSchema = z
             .string()
             .min(1)
             .max(MENU_SLUG_MAX_LENGTH)
-            .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+            .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u)
     })
     .strict();
 
@@ -32,7 +32,7 @@ const urlStateKeySchema = z
     .string()
     .min(1)
     .max(64)
-    .regex(/^[a-zA-Z0-9_-]+$/);
+    .regex(/^[a-zA-Z0-9_-]+$/u);
 
 export const urlSubscriptionSchema = z
     .object({ type: z.literal('url-subscribe'), keys: z.array(urlStateKeySchema).max(32) })

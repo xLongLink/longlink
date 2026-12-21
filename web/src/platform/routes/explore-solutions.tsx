@@ -156,7 +156,7 @@ export default function ExploreSolutions() {
                                                 {version && (
                                                     <Badge variant="outline">
                                                         <span className="min-w-0 text-muted-foreground tabular-nums whitespace-normal [overflow-wrap:anywhere]">
-                                                            v{version.replace(/^v/, '')}
+                                                            v{version.replace(/^v/u, '')}
                                                         </span>
                                                     </Badge>
                                                 )}

@@ -7,8 +7,8 @@ export type Appearance = z.output<typeof appearanceSchema>;
 
 export const defaultAppearance: Appearance = { theme: 'system' };
 export const appearanceCacheKey = 'longlink:appearance';
-export const uncachedAppearancePath = /^\/(login|register|auth)(\/|$)/;
-export const marketingPath = /^\/(pricing\/?)?$/;
+export const uncachedAppearancePath = /^\/(?:login|register|auth)(?:\/|$)/u;
+export const marketingPath = /^\/(?:pricing\/?)?$/u;
 
 // Restore the saved appearance before the shared stylesheet renders the document.
 export const appearanceBootstrap = `(() => {

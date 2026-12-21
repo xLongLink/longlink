@@ -20,7 +20,7 @@ export function OrganizationNavigationLoading() {
 
 export function PlatformLoading({ label = 'Loading page' }: { label?: string }) {
     const { pathname } = useLocation();
-    const organization = /^\/orgs\/[^/]+(\/|$)/.test(pathname);
+    const organization = /^\/orgs\/[^/]+(?:\/|$)/u.test(pathname);
 
     return (
         <AppLoading
@@ -34,8 +34,8 @@ export function PlatformLoading({ label = 'Loading page' }: { label?: string }) 
 
 export function OrganizationLoading({ label = 'Loading organization' }: { label?: string }) {
     const { pathname } = useLocation();
-    const settings = /^\/orgs\/[^/]+\/settings\/?$/.test(pathname);
-    const landing = /^\/orgs\/[^/]+\/?$/.test(pathname);
+    const settings = /^\/orgs\/[^/]+\/settings\/?$/u.test(pathname);
+    const landing = /^\/orgs\/[^/]+\/?$/u.test(pathname);
 
     if (!settings && !landing) return <ViewLoading label={label} />;
 

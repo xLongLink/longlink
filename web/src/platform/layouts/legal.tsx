@@ -5,7 +5,7 @@ import { legalPages } from '@/platform/publications';
 
 export default function Legal() {
     const { pathname } = useLocation();
-    const path = pathname.replace(/\/+$/, '').toLowerCase();
+    const path = pathname.replace(/\/+$/u, '').toLowerCase();
     const page = legalPages.find(({ url }) => url === path);
     if (!page) return null;
 

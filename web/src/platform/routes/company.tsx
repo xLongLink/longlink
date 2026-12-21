@@ -36,8 +36,8 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
             .json<unknown>();
     } catch (error) {
         if (error instanceof ApiError && error.status === 409 && slug.length <= 255) {
-            const uid = slug.toUpperCase().replace(/[-.]/g, '');
-            if (/^CHE[0-9]{9}$/.test(uid)) throw replace(`/explore/companies/?q=${encodeURIComponent(uid)}`);
+            const uid = slug.toUpperCase().replace(/[-.]/gu, '');
+            if (/^CHE[0-9]{9}$/u.test(uid)) throw replace(`/explore/companies/?q=${encodeURIComponent(uid)}`);
         }
         throw error;
     }

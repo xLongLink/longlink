@@ -11,7 +11,7 @@ export function Link(props: LinkProps) {
         props.href === '' ||
         (props.download !== undefined && props.download !== false) ||
         props.isExternalLink === true ||
-        /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(props.href.trim())
+        /^(?:[a-zA-Z][a-zA-Z\d+.-]*:|\/\/)/u.test(props.href.trim())
     ) {
         return <core.Link {...props} />;
     }

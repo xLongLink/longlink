@@ -48,7 +48,7 @@ it.each([false, true])('revokes allocated capabilities for failed transfer=%s', 
                 const contentWindow = frame?.contentWindow;
 
                 if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
-                const session = /__VIEW_SESSION__=("[^"]+");/.exec(frame.srcdoc)?.[1];
+                const session = /__VIEW_SESSION__=(?<session>"[^"]+");/u.exec(frame.srcdoc)?.groups?.session;
 
                 if (session === undefined) throw new Error('Expected bootstrap session');
                 const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {
@@ -120,7 +120,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
     const load = vi.spyOn(host, 'load').mockImplementation(async (url) => {
         fetched.push(new URL(url).pathname);
 
-        if (url.includes('/views/entry.js?') || /\/views\/module-\d+\.js\?/.test(url)) return new Response(module);
+        if (url.includes('/views/entry.js?') || /\/views\/module-\d+\.js\?/u.test(url)) return new Response(module);
         if (url.includes('/views/stale.js?')) {
             return new Response(
                 fetched.filter((path) => path === '/proxy/views/stale.js').length === 1
@@ -153,7 +153,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                 const contentWindow = frame?.contentWindow;
 
                 if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
-                const session = /__VIEW_SESSION__=("[^"]+");/.exec(frame.srcdoc)?.[1];
+                const session = /__VIEW_SESSION__=(?<session>"[^"]+");/u.exec(frame.srcdoc)?.groups?.session;
 
                 if (session === undefined) throw new Error('Expected bootstrap session');
                 const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
@@ -321,7 +321,7 @@ it('navigates within the Solution', async () => {
             const contentWindow = frame?.contentWindow;
 
             if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
-            const session = /__VIEW_SESSION__=("[^"]+");/.exec(frame.srcdoc)?.[1];
+            const session = /__VIEW_SESSION__=(?<session>"[^"]+");/u.exec(frame.srcdoc)?.groups?.session;
 
             if (session === undefined) throw new Error('Expected bootstrap session');
             const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
@@ -401,7 +401,7 @@ it('updates menu fragments and query keys independently and restores history ove
             const contentWindow = frame?.contentWindow;
             if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
             const document = frame.srcdoc;
-            const session = /__VIEW_SESSION__=("[^"]+");/.exec(document)?.[1];
+            const session = /__VIEW_SESSION__=(?<session>"[^"]+");/u.exec(document)?.groups?.session;
             if (session === undefined) throw new Error('Expected bootstrap session');
             const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
 
@@ -551,7 +551,7 @@ it('returns binary file replies without opening a host preview', async () => {
                 const contentWindow = frame?.contentWindow;
 
                 if (!frame || !contentWindow) throw new Error('Expected prepared sandbox');
-                const session = /__VIEW_SESSION__=("[^"]+");/.exec(frame.srcdoc)?.[1];
+                const session = /__VIEW_SESSION__=(?<session>"[^"]+");/u.exec(frame.srcdoc)?.groups?.session;
 
                 if (session === undefined) throw new Error('Expected bootstrap session');
                 const transfer = vi.spyOn(contentWindow, 'postMessage').mockImplementation(() => {});
