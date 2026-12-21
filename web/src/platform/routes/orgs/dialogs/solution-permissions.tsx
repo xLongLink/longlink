@@ -87,18 +87,14 @@ function SolutionPermissions({
     );
 }
 
-/** Loads member assignments and saves only edited roles, retaining unsaved changes after a failure. */
-function MemberPermissions({
-    base,
-    members,
-    settings,
-    onClose
-}: {
+interface MemberProps {
     base: string;
     members: z.output<typeof schemas.zOrganizationMemberAccessResponse>[];
     settings: z.output<typeof schemas.zPermissionSettings>;
     onClose: () => void;
-}) {
+}
+
+function usePermissions({ base, members, settings, onClose }: MemberProps) {
     const client = useQueryClient();
     const reportError = useApiError();
     const [roles, setRoles] = useState(() => new Map<string, string>());
@@ -136,6 +132,60 @@ function MemberPermissions({
         onSuccess: onClose
     });
 
+    return { roles, setRoles, save, assignments, members, settings };
+}
+
+function PermissionRows({ roles, setRoles, save, assignments, members, settings }: ReturnType<typeof usePermissions>) {
+    return (
+        <>
+            {members.map(({ user }, index) => (
+                <TableRow key={user.id}>
+                    <TableCell>
+                        <Stack direction="horizontal" gap={3} align="center">
+                            <Avatar name={user.name} src={user.avatar} />
+                            <Stack gap={0}>
+                                <span>{user.name}</span>
+                                <Text size="xs" tone="muted">
+                                    {user.email}
+                                </Text>
+                            </Stack>
+                        </Stack>
+                    </TableCell>
+                    <TableCell>
+                        <Select
+                            disabled={save.isPending}
+                            value={roles.get(user.id) ?? assignments[index].data.role ?? ''}
+                            aria-label={`Role for ${user.name}`}
+                            options={[
+                                { value: '', label: 'No access' },
+                                ...settings.roles.map((value) => ({ value, label: value }))
+                            ]}
+                            onChange={(role) =>
+                                setRoles((current) => {
+                                    const updated = new Map(current);
+                                    const value = role ?? '';
+                                    if (value === (assignments[index].data.role ?? '')) {
+                                        updated.delete(user.id);
+                                    } else {
+                                        updated.set(user.id, value);
+                                    }
+
+                                    return updated;
+                                })
+                            }
+                        />
+                    </TableCell>
+                </TableRow>
+            ))}
+        </>
+    );
+}
+
+/** Loads member assignments and saves only edited roles, retaining unsaved changes after a failure. */
+function MemberPermissions(props: MemberProps) {
+    const state = usePermissions(props);
+    const { roles, save, members } = state;
+    const { onClose } = props;
     return (
         <Stack gap={4}>
             <Table>
@@ -146,45 +196,7 @@ function MemberPermissions({
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {members.map(({ user }, index) => (
-                        <TableRow key={user.id}>
-                            <TableCell>
-                                <Stack direction="horizontal" gap={3} align="center">
-                                    <Avatar name={user.name} src={user.avatar} />
-                                    <Stack gap={0}>
-                                        <span>{user.name}</span>
-                                        <Text size="xs" tone="muted">
-                                            {user.email}
-                                        </Text>
-                                    </Stack>
-                                </Stack>
-                            </TableCell>
-                            <TableCell>
-                                <Select
-                                    disabled={save.isPending}
-                                    value={roles.get(user.id) ?? assignments[index].data.role ?? ''}
-                                    aria-label={`Role for ${user.name}`}
-                                    options={[
-                                        { value: '', label: 'No access' },
-                                        ...settings.roles.map((value) => ({ value, label: value }))
-                                    ]}
-                                    onChange={(role) =>
-                                        setRoles((current) => {
-                                            const updated = new Map(current);
-                                            const value = role ?? '';
-                                            if (value === (assignments[index].data.role ?? '')) {
-                                                updated.delete(user.id);
-                                            } else {
-                                                updated.set(user.id, value);
-                                            }
-
-                                            return updated;
-                                        })
-                                    }
-                                />
-                            </TableCell>
-                        </TableRow>
-                    ))}
+                    <PermissionRows {...state} />
                     {members.length === 0 && (
                         <TableRow>
                             <TableCell colSpan={2} align="center">

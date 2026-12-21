@@ -36,8 +36,7 @@ function imageDigest(image: string) {
     return /@(?<digest>sha256:[a-f0-9]{12})[a-f0-9]*$/u.exec(image)?.groups?.digest ?? image;
 }
 
-/** Owns fresh inspection, the deployment draft, and submission for one review attempt. */
-export default function DeploymentReview({ item, onSaved, onClose }: DeploymentReviewProps) {
+function useCandidate(item: DeploymentSolution) {
     const formId = useId();
 
     // Keep inspection attempt-local, cancel on unmount, and never refresh beneath an edited draft.
@@ -56,7 +55,12 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
         refetchOnWindowFocus: false,
         refetchOnReconnect: false
     });
+    return { candidate, isPending, refetch, path };
+}
 
+type Candidate = NonNullable<ReturnType<typeof useCandidate>['candidate']>;
+
+function useDeploymentForm(candidate: Candidate | undefined) {
     // Preserve configured required secrets, and require values for new required environments.
     function isMissingRequired(
         environment: z.output<typeof schemas.zEnvironmentMetadata>,
@@ -95,7 +99,110 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
 
     const hasChanges =
         candidate?.metadata.image !== candidate?.current_image || Object.keys(environmentEdits(envs)).length > 0;
+    return { form, envs, hasChanges };
+}
 
+type DeploymentForm = ReturnType<typeof useDeploymentForm>;
+
+function VersionChange({ candidate }: { candidate: Candidate }) {
+    return (
+        <Stack direction="horizontal" align="center" gap={3}>
+            <Box width="50%">
+                <Text font="mono" size="sm" align="center" tone="muted">
+                    {(candidate.current_version ?? '') || imageDigest(candidate.current_image)}
+                </Text>
+            </Box>
+            <Icon icon="arrow-right" tone="muted" aria-hidden="true" />
+            <Box width="50%">
+                <Text font="mono" size="sm" align="center">
+                    {(candidate.metadata.version ?? '') || imageDigest(candidate.metadata.image)}
+                </Text>
+            </Box>
+        </Stack>
+    );
+}
+
+function secretPlaceholder(configured: boolean, isRemoved: boolean, description: string) {
+    if (isRemoved) return 'Will be removed';
+    if (configured) return 'Configured: preserve existing value';
+    return description || 'Enter value';
+}
+
+interface EnvironmentFieldProps {
+    environment: z.output<typeof schemas.zEnvironmentMetadata>;
+    configured: boolean;
+    state: DeploymentForm;
+}
+
+function EnvironmentField({ environment, configured, state }: EnvironmentFieldProps) {
+    const { form, envs } = state;
+    const isRemoved = envs[environment.name]?.removed === true;
+    const required = environment.required && (!configured || isRemoved);
+    const description = environment.description ?? '';
+
+    // Configured secrets remain hidden; blank untouched inputs preserve them.
+    return (
+        <Stack gap={2}>
+            <Controller
+                name={`envs.${environment.name}.value`}
+                control={form.control}
+                render={({ field, fieldState }) => {
+                    const placeholder = secretPlaceholder(configured, isRemoved, description);
+                    return (
+                        <Field
+                            id={field.name}
+                            label={environment.name}
+                            description={description || undefined}
+                            error={fieldState.error?.message}
+                            required={required}
+                        >
+                            <Input
+                                ref={field.ref}
+                                onChange={(event) => field.onChange(event)}
+                                onBlur={() => field.onBlur()}
+                                type="password"
+                                value={field.value ?? ''}
+                                disabled={isRemoved}
+                                aria-required={required || undefined}
+                                placeholder={placeholder}
+                            />
+                        </Field>
+                    );
+                }}
+            />
+            {configured && !environment.required && (
+                <Field
+                    name={`envs.${environment.name}.removed`}
+                    id={`remove-${environment.name}`}
+                    label={`Remove ${environment.name}`}
+                >
+                    <Checkbox readOnly={form.formState.isSubmitting} />
+                </Field>
+            )}
+        </Stack>
+    );
+}
+
+function ReviewFields({ candidate, state }: { candidate: Candidate; state: DeploymentForm }) {
+    return (
+        <>
+            <VersionChange candidate={candidate} />
+            {candidate.metadata.environments?.map((environment) => (
+                <EnvironmentField
+                    key={environment.name}
+                    environment={environment}
+                    configured={candidate.configured_envs.includes(environment.name)}
+                    state={state}
+                />
+            ))}
+        </>
+    );
+}
+
+function useDeployment({ item, onSaved, onClose }: DeploymentReviewProps) {
+    const { candidate, isPending, refetch, path } = useCandidate(item);
+    const state = useDeploymentForm(candidate);
+    const { form } = state;
     async function updateSolution(values: DeploymentDraft) {
         if (!candidate) return;
         const edits = environmentEdits(values.envs);
@@ -108,7 +215,14 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
     const submit = useSubmit<DeploymentDraft>(updateSolution, () =>
         form.setError('root', { message: 'Could not update the Solution. Please try again.' })
     );
+    return { candidate, isPending, refetch, state, submit };
+}
 
+/** Owns fresh inspection, the deployment draft, and submission for one review attempt. */
+export default function DeploymentReview(props: DeploymentReviewProps) {
+    const { item, onClose } = props;
+    const { candidate, isPending, refetch, state, submit } = useDeployment(props);
+    const { form, hasChanges } = state;
     // Keep version review and environment edits in the same revision-fenced form.
     return (
         <IllustratedForm
@@ -139,77 +253,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
             }
         >
             {candidate ? (
-                <>
-                    <Stack direction="horizontal" align="center" gap={3}>
-                        <Box width="50%">
-                            <Text font="mono" size="sm" align="center" tone="muted">
-                                {(candidate.current_version ?? '') || imageDigest(candidate.current_image)}
-                            </Text>
-                        </Box>
-                        <Icon icon="arrow-right" tone="muted" aria-hidden="true" />
-                        <Box width="50%">
-                            <Text font="mono" size="sm" align="center">
-                                {(candidate.metadata.version ?? '') || imageDigest(candidate.metadata.image)}
-                            </Text>
-                        </Box>
-                    </Stack>
-                    {candidate.metadata.environments?.map((environment) => {
-                        // Resolve the configured secret and its local draft without exposing its value.
-                        const configured = candidate.configured_envs.includes(environment.name);
-
-                        const isRemoved = envs[environment.name]?.removed === true;
-                        const required = environment.required && (!configured || isRemoved);
-                        const description = environment.description ?? '';
-
-                        // Configured secrets remain hidden; blank untouched inputs preserve them.
-                        return (
-                            <Stack key={environment.name} gap={2}>
-                                <Controller
-                                    name={`envs.${environment.name}.value`}
-                                    control={form.control}
-                                    render={({ field, fieldState }) => {
-                                        let placeholder = description || 'Enter value';
-                                        if (isRemoved) {
-                                            placeholder = 'Will be removed';
-                                        } else if (configured) {
-                                            placeholder = 'Configured: preserve existing value';
-                                        }
-
-                                        return (
-                                            <Field
-                                                id={field.name}
-                                                label={environment.name}
-                                                description={description || undefined}
-                                                error={fieldState.error?.message}
-                                                required={required}
-                                            >
-                                                <Input
-                                                    ref={field.ref}
-                                                    onChange={(event) => field.onChange(event)}
-                                                    onBlur={() => field.onBlur()}
-                                                    type="password"
-                                                    value={field.value ?? ''}
-                                                    disabled={isRemoved}
-                                                    aria-required={required || undefined}
-                                                    placeholder={placeholder}
-                                                />
-                                            </Field>
-                                        );
-                                    }}
-                                />
-                                {configured && !environment.required && (
-                                    <Field
-                                        name={`envs.${environment.name}.removed`}
-                                        id={`remove-${environment.name}`}
-                                        label={`Remove ${environment.name}`}
-                                    >
-                                        <Checkbox readOnly={form.formState.isSubmitting} />
-                                    </Field>
-                                )}
-                            </Stack>
-                        );
-                    })}
-                </>
+                <ReviewFields candidate={candidate} state={state} />
             ) : (
                 <Text as="p" role="status">
                     {isPending ? 'Checking for updates…' : 'Could not check for updates.'}

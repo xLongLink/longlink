@@ -9,20 +9,15 @@ import { IllustratedForm } from '@/platform/components/illustrated-form';
 import type { Solution } from '@/platform/hooks/use-organization-solutions';
 
 export type TagSolution = Pick<Solution, 'id' | 'name' | 'tag_ids'>;
-
-export function SolutionTags({
-    base,
-    tags,
-    solution,
-    onSaved,
-    onClose
-}: {
+interface SolutionTagsProps {
     onSaved: () => Promise<void>;
     onClose: () => void;
     base: string;
     tags: z.output<typeof schemas.zOrganizationTagResponse>[];
     solution: TagSolution;
-}) {
+}
+
+function useSolutionTags({ base, tags, solution, onSaved, onClose }: SolutionTagsProps) {
     const options = tags.filter((tag) => tag.kind === 'tag').map((tag) => ({ value: tag.id, label: tag.name }));
     const form = useForm({
         resolver: zodResolver(schemas.zSolutionTagsWrite),
@@ -37,7 +32,12 @@ export function SolutionTags({
         },
         () => form.setError('root', { message: 'Could not save the tags. Please try again.' })
     );
+    return { form, submit, options, selected };
+}
 
+export function SolutionTags(props: SolutionTagsProps) {
+    const { form, submit, options, selected } = useSolutionTags(props);
+    const { onClose, solution } = props;
     return (
         <IllustratedForm
             form={form}
