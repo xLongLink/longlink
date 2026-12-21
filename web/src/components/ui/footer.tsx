@@ -24,7 +24,7 @@ function FooterNavigation({ label, links }: { label: string; links: typeof pages
     return (
         <Stack as="nav" aria-label={label} direction="horizontal" wrap="wrap" justify="center" gap={4}>
             {links.map((link) => (
-                <Link key={link.href} tone="muted" href={link.href}>
+                <Link key={link.href} href={link.href}>
                     {link.label}
                 </Link>
             ))}
@@ -66,22 +66,17 @@ function SocialLinks() {
     return (
         <Stack as="ul" direction="horizontal" align="center">
             <li>
-                <Link
-                    tone="muted"
-                    href="https://www.linkedin.com/company/longlink"
-                    aria-label="LinkedIn"
-                    target="_blank"
-                >
+                <Link href="https://www.linkedin.com/company/longlink" aria-label="LinkedIn" target="_blank">
                     <LinkedInIcon aria-hidden />
                 </Link>
             </li>
             <li>
-                <Link tone="muted" href="https://github.com/xLongLink/longlink" aria-label="GitHub" target="_blank">
+                <Link href="https://github.com/xLongLink/longlink" aria-label="GitHub" target="_blank">
                     <GitHubIcon aria-hidden />
                 </Link>
             </li>
             <li>
-                <Link tone="muted" href="https://pypi.org/project/longlink/" aria-label="PyPI" target="_blank">
+                <Link href="https://pypi.org/project/longlink/" aria-label="PyPI" target="_blank">
                     <Package aria-hidden />
                 </Link>
             </li>

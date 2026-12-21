@@ -142,7 +142,7 @@ function CompanyResult({ company }: { company: Company }) {
                             )}
                             {website && (
                                 <Box>
-                                    <Link href={website} tone="muted" target="_blank">
+                                    <Link href={website} target="_blank">
                                         <Text maxLines={1}>{new URL(website).hostname}</Text>
                                     </Link>
                                 </Box>

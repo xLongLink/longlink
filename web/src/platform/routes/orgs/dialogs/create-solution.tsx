@@ -153,43 +153,40 @@ function CreationActions({ draft, pending }: { draft: Draft; pending: boolean })
 
 function CreationFields({ draft, pending }: { draft: Draft; pending: boolean }) {
     const { stage, form, inspection } = draft;
+    if (stage === 'image') {
+        return (
+            <Stack gap={2} align="start">
+                <Field name="image" label="Image" id="solution-image">
+                    <Input autoFocus placeholder="ghcr.io/longlink/dashboard:latest" />
+                </Field>
+                <Button
+                    variant="link"
+                    disabled={pending}
+                    onClick={() => form.setValue('image', 'ghcr.io/xlonglink/sample:latest')}
+                >
+                    Use sample image
+                </Button>
+            </Stack>
+        );
+    }
     return (
         <>
-            {' '}
-            {stage === 'image' ? (
-                <Stack gap={2} align="start">
-                    <Field name="image" label="Image" id="solution-image">
-                        <Input autoFocus placeholder="ghcr.io/longlink/dashboard:latest" />
-                    </Field>
-                    <Button
-                        variant="link"
-                        size={null}
-                        disabled={pending}
-                        onClick={() => form.setValue('image', 'ghcr.io/xlonglink/sample:latest')}
-                    >
-                        Use sample image
-                    </Button>
-                </Stack>
-            ) : (
-                <>
-                    <Field name="name" label="Name" id="solution-name">
-                        <Input autoFocus />
-                    </Field>
-                    <Field name="description" label="Description" id="solution-description">
-                        <Input />
-                    </Field>
-                    {inspection?.metadata.environments?.map((environment) => (
-                        <Field
-                            key={environment.name}
-                            name={`envs.${environment.name}`}
-                            id={`solution-env-${environment.name}`}
-                            label={environment.name}
-                        >
-                            <Input type="password" placeholder={environment.description ?? undefined} />
-                        </Field>
-                    ))}
-                </>
-            )}
+            <Field name="name" label="Name" id="solution-name">
+                <Input autoFocus />
+            </Field>
+            <Field name="description" label="Description" id="solution-description">
+                <Input />
+            </Field>
+            {inspection?.metadata.environments?.map((environment) => (
+                <Field
+                    key={environment.name}
+                    name={`envs.${environment.name}`}
+                    id={`solution-env-${environment.name}`}
+                    label={environment.name}
+                >
+                        <Input type="password" placeholder={environment.description ?? undefined} />
+                </Field>
+            ))}
         </>
     );
 }

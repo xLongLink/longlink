@@ -8,7 +8,7 @@ export default function Brand({ children }: { children?: ReactNode }) {
     return (
         <Platform
             action={
-                <Link href="/docs/" tone="muted" isExternalLink>
+                <Link href="/docs/" isExternalLink>
                     Documentation
                 </Link>
             }
