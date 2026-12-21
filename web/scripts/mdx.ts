@@ -10,7 +10,7 @@ import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 export default {
     name: 'mdx',
     setup(build) {
-        build.onLoad({ filter: /\.mdx$/ }, async ({ path }) => {
+        build.onLoad({ filter: /\.mdx$/u }, async ({ path }) => {
             const code = await compile(
                 { path, value: await Bun.file(path).text() },
                 {

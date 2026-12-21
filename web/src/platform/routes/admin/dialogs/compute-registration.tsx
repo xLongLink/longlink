@@ -49,7 +49,7 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
             return;
         }
 
-        if (!/\.ya?ml$/i.test(selected.name)) {
+        if (!/\.ya?ml$/iu.test(selected.name)) {
             setFileRead({ kind: 'error', message: `"${selected.name}" is not an accepted file type` });
 
             return;

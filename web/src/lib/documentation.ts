@@ -19,7 +19,7 @@ export type Guide = Markdown & { source: string; id: string | undefined };
 export const guides: Partial<Record<string, Guide>> = Object.fromEntries(
     Object.entries(files).map(([file, guide]) => {
         const [, source] = file.split('/docs/');
-        const url = `/docs/${source}`.replace(/(\/index)?\.mdx$/, '');
+        const url = `/docs/${source}`.replace(/(?:\/index)?\.mdx$/u, '');
         return [url, { ...guide, source, id: indexIds[url] ?? url.split('/').pop() }];
     })
 );

@@ -127,7 +127,7 @@ export default function ViewLayout({ name, properties, relatedComponents, childr
         const referenceProperties =
             reference.component?.properties ?? (reference.name === name ? properties : undefined);
         for (const property of referenceProperties ?? []) {
-            const separator = /^[A-Z]/.test(property.name) ? property.name.indexOf('.') : -1;
+            const separator = /^[A-Z]/u.test(property.name) ? property.name.indexOf('.') : -1;
             const group = separator < 0 ? reference.name : property.name.slice(0, separator);
 
             const row = { ...property, name: separator < 0 ? property.name : property.name.slice(separator + 1) };

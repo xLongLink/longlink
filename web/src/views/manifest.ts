@@ -13,17 +13,17 @@ function isRoute(route: string): boolean {
         .every((segment) => {
             if (!segment || segment === '.' || segment === '..') return false;
 
-            if (segment.startsWith(':')) return /^[A-Za-z_][A-Za-z0-9_]*$/.test(segment.slice(1));
+            if (segment.startsWith(':')) return /^[A-Za-z_][A-Za-z0-9_]*$/u.test(segment.slice(1));
 
-            return /^[A-Za-z0-9._~-]+$/.test(segment);
+            return /^[A-Za-z0-9._~-]+$/u.test(segment);
         });
 }
 
 const runtimeSchema = z.object({
-    version: z.string().regex(/^[a-f0-9]{64}$/),
+    version: z.string().regex(/^[a-f0-9]{64}$/u),
     modules: z.record(
-        z.string().regex(/^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.js$/),
-        z.string().regex(/^[a-f0-9]{64}$/)
+        z.string().regex(/^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.js$/u),
+        z.string().regex(/^[a-f0-9]{64}$/u)
     )
 });
 
@@ -77,7 +77,7 @@ const tabSchema = z.object({
     label: z.string().trim().min(1).optional(),
     icon: z
         .string()
-        .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+        .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u)
         .optional()
 });
 
