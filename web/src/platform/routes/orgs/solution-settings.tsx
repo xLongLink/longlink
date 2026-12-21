@@ -1,5 +1,4 @@
 import { api } from '@/lib/api';
-import { Link } from '@/components/ui/link';
 import { useConfirm } from '@xlonglink/core/hooks';
 import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
@@ -13,6 +12,7 @@ import DeploymentReview, { type DeploymentSolution } from '@/platform/routes/org
 import { isDeploying, type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 import {
     Icon,
+    Link,
     Text,
     Empty,
     Stack,

@@ -1,11 +1,10 @@
 import { Boxes, Plus } from 'lucide-react';
-import { Link } from '@/components/ui/link';
 import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { Link as RouterLink, useOutletContext } from 'react-router';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
-import { Box, Stack, Badge, Empty, Button, Heading } from '@xlonglink/core/ui';
+import { Box, Link, Stack, Badge, Empty, Button, Heading } from '@xlonglink/core/ui';
 import { useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 
 function useSolutionList() {

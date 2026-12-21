@@ -1,4 +1,4 @@
-import { Link } from '@/components/ui/link';
+import { Link } from '@xlonglink/core/ui';
 
 /** Renders the legal notice and company information. */
 export default function Impressum() {

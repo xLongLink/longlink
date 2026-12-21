@@ -1,11 +1,10 @@
 import { useOutletContext } from 'react-router';
-import { CodeBlock } from '@xlonglink/core/docs';
-import { ConfirmationProvider } from '@xlonglink/core/ui';
+import { docsComponents } from '@xlonglink/core/docs';
 import { lazy, Suspense, type ComponentType } from 'react';
 import { componentDocumentation } from '@/platform/publications';
+import { ConfirmationProvider, Stack } from '@xlonglink/core/ui';
 
-const elements = { pre: CodeBlock };
-const modules = import.meta.glob<{ default: ComponentType<{ components: typeof elements }> }>('./views/*.mdx');
+const modules = import.meta.glob<{ default: ComponentType<{ components: typeof docsComponents }> }>('./views/*.mdx');
 const examples = Object.fromEntries(
     componentDocumentation.map(({ slug }) => [slug, lazy(modules[`./views/${slug}.mdx`])])
 );
@@ -14,18 +13,18 @@ export default function ViewCategory() {
     const components = useOutletContext<typeof componentDocumentation>();
     return (
         <>
-            <aside aria-label="On this page" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <Stack as="nav" aria-label="On this page" direction="horizontal" wrap="wrap" gap={3}>
                 {components.map(({ slug, label }) => (
                     <a key={slug} href={`#${slug}`}>
                         {label}
                     </a>
                 ))}
-            </aside>
+            </Stack>
             <Suspense>
                 <ConfirmationProvider>
                     {components.map(({ slug }) => {
                         const Example = examples[slug];
-                        return <Example key={slug} components={elements} />;
+                        return <Example key={slug} components={docsComponents} />;
                     })}
                 </ConfirmationProvider>
             </Suspense>

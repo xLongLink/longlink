@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { loader } from './routes/companies';
+import { Router } from '@xlonglink/core/router';
 import PlatformRoot, { HydrateFallback } from './root';
 import { ScrollRestoration, type RouteObject } from 'react-router';
 import { documentationPages, legalPages, componentDocumentation } from './publications';
@@ -14,10 +15,10 @@ function page(load: () => Promise<{ default: ComponentType }>) {
 export default [
     {
         element: (
-            <>
+            <Router>
                 <PlatformRoot />
                 <ScrollRestoration />
-            </>
+            </Router>
         ),
         HydrateFallback,
         children: [

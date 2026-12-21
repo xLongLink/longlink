@@ -1,9 +1,8 @@
 import { Reader } from './reader';
 import { Page } from '@/components/ui/page';
 import { guides } from '@/lib/documentation';
-import type { ComponentPropsWithoutRef } from 'react';
-import { Link, Outlet, useLocation, Navigate } from 'react-router';
-import { CodeBlock, DocsTable, DocsTabs } from '@xlonglink/core/docs';
+import { Link, Stack } from '@xlonglink/core/ui';
+import { Outlet, useLocation, Navigate } from 'react-router';
 import {
     documentationPages,
     documentationNavigation,
@@ -27,24 +26,6 @@ const pages = documentationPages.map(({ url, title, section, components }) => {
     };
 });
 
-// # Navigation
-function DocsLink({ href, children, ...props }: ComponentPropsWithoutRef<'a'>) {
-    if (href?.startsWith('/docs') !== true)
-        return (
-            <a href={href} {...props}>
-                {children}
-            </a>
-        );
-    return (
-        <Link to={href} {...props}>
-            {children}
-        </Link>
-    );
-}
-
-const anchorTag = 'a';
-const elements = { [anchorTag]: DocsLink, pre: CodeBlock, table: DocsTable, DocsTabs };
-
 export default function DocumentationLayout() {
     const { pathname, hash, search } = useLocation();
     const path = pathname.replace(/\/+$/u, '');
@@ -63,18 +44,23 @@ export default function DocumentationLayout() {
             >
                 <h1>{page.heading}</h1>
                 {path === viewsUrl && (
-                    <nav
+                    <Stack
+                        as="nav"
                         aria-label="View categories"
-                        className="mb-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm"
+                        direction="horizontal"
+                        wrap="wrap"
+                        justify="center"
+                        gap={4}
+                        paddingBlock={4}
                     >
                         {viewCategories.map(({ url, title }) => (
-                            <Link key={url} to={url}>
+                            <Link key={url} href={url}>
                                 {title}
                             </Link>
                         ))}
-                    </nav>
+                    </Stack>
                 )}
-                <Outlet context={page.guide ? { guide: page.guide, elements } : page.components} />
+                <Outlet context={page.guide ?? page.components} />
             </Reader>
         </Page>
     ) : (

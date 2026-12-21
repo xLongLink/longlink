@@ -1,6 +1,7 @@
 import { act } from 'react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
+import { Router } from '@xlonglink/core/router';
 import type { DetachedWindowAPI } from 'happy-dom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { AppearanceProvider } from '@/components/appearance';
@@ -39,7 +40,9 @@ export function renderStatic(children: ReactNode, path = '/', resources: readonl
                 <AppearanceProvider preference={{ theme: 'dark' }}>
                     <div data-theme="dark">
                         <QueryClientProvider client={client}>
-                            <ConfirmationProvider>{children}</ConfirmationProvider>
+                            <Router>
+                                <ConfirmationProvider>{children}</ConfirmationProvider>
+                            </Router>
                         </QueryClientProvider>
                     </div>
                 </AppearanceProvider>
@@ -73,7 +76,9 @@ export async function withMounted(
                 <AppearanceProvider preference={{ theme: 'dark' }}>
                     <div data-theme="dark">
                         <QueryClientProvider client={client}>
-                            <ConfirmationProvider>{children}</ConfirmationProvider>
+                            <Router>
+                                <ConfirmationProvider>{children}</ConfirmationProvider>
+                            </Router>
                         </QueryClientProvider>
                     </div>
                 </AppearanceProvider>

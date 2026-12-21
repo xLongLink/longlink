@@ -1,14 +1,13 @@
 import { z } from 'zod';
 import type { ReactNode } from 'react';
 import { api, ApiError } from '@/lib/api';
-import { Link } from '@/components/ui/link';
 import { passwordSchema } from './validation';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, FormProvider } from 'react-hook-form';
 import { useVerification } from '@/lib/hooks/use-verification';
 import { AuthLayout, authButton, PasswordConfirmation } from './auth-layout';
-import { Field, Form, Text, Input, Stack, Button } from '@xlonglink/core/ui';
+import { Field, Form, Link, Text, Input, Stack, Button } from '@xlonglink/core/ui';
 
 const PASSWORD_RESET_TOKEN_KEY = 'longlink.password-reset.token';
 

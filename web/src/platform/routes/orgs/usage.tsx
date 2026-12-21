@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { Link } from '@/components/ui/link';
 import { ExternalLink } from 'lucide-react';
 import { useApi } from '@/lib/hooks/use-api';
 import { ApiBoundary } from '@/components/api';
 import { CapacityEditor } from './capacity-editor';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { Card, Text, Stack, Button, Heading, Progress, Separator } from '@xlonglink/core/ui';
+import { Card, Link, Text, Stack, Button, Heading, Progress, Separator } from '@xlonglink/core/ui';
 import {
     resources,
     sections,

@@ -1,6 +1,5 @@
 import { api } from '@/lib/api';
 import { Plus } from 'lucide-react';
-import { Link } from '@/components/ui/link';
 import { apiQueryOptions } from '@/lib/react-query';
 import { useSelection } from '@/lib/hooks/use-selection';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
@@ -9,6 +8,7 @@ import CreateOrganization from '@/platform/routes/user/dialogs/create-organizati
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
 import {
     Box,
+    Link,
     Text,
     Stack,
     Badge,
