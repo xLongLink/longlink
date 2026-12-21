@@ -8,6 +8,10 @@ await vi.mock('node:fs/promises', async (original) => {
     return { ...originalFs, rename: vi.fn(originalFs.rename) };
 });
 
+let directory: string;
+let source: string;
+let destination: string;
+
 it.each(['success', 'staging', 'promotion'])('publishes matching SDK assets and declarations: %s', async (outcome) => {
     // Arrange
     const root = path.dirname(destination);
@@ -15,7 +19,12 @@ it.each(['success', 'staging', 'promotion'])('publishes matching SDK assets and 
     await fs.writeFile(path.join(destination, 'index.html'), 'Working build');
     await fs.mkdir(path.join(root, 'jsx'));
     await fs.writeFile(path.join(root, 'jsx', 'frontend.d.ts'), 'Working declarations');
-    await fs.writeFile(path.join(root, 'jsx', 'components.json'), 'Component registry');
+    await fs.writeFile(path.join(root, 'jsx', 'components.json'), 'Working registry');
+    await fs.mkdir(path.join(source, 'web'));
+    await fs.rename(path.join(source, 'index.html'), path.join(source, 'web', 'index.html'));
+    await fs.mkdir(path.join(source, 'jsx'));
+    await fs.writeFile(path.join(source, 'jsx', 'frontend.d.ts'), 'New declarations');
+    await fs.writeFile(path.join(source, 'jsx', 'components.json'), 'New registry');
     await fs.mkdir(path.join(root, 'new'));
     await fs.writeFile(path.join(root, 'new', 'main.py'), 'Project template');
     if (outcome === 'staging') await fs.rm(source, { recursive: true });
@@ -29,7 +38,7 @@ it.each(['success', 'staging', 'promotion'])('publishes matching SDK assets and 
         },
         async () => {
             // Act
-            const publication = publishSolution(source, root, 'New declarations');
+            const publication = publishSolution(source, root);
 
             // Assert
             if (outcome === 'success') {
@@ -45,15 +54,13 @@ it.each(['success', 'staging', 'promotion'])('publishes matching SDK assets and 
             expect(await fs.readFile(path.join(root, 'jsx', 'frontend.d.ts'), 'utf8')).toBe(
                 outcome === 'success' ? 'New declarations' : 'Working declarations'
             );
-            expect(await fs.readFile(path.join(root, 'jsx', 'components.json'), 'utf8')).toBe('Component registry');
+            expect(await fs.readFile(path.join(root, 'jsx', 'components.json'), 'utf8')).toBe(
+                outcome === 'success' ? 'New registry' : 'Working registry'
+            );
             expect(await fs.readFile(path.join(root, 'new', 'main.py'), 'utf8')).toBe('Project template');
         }
     );
 });
-
-let directory: string;
-let source: string;
-let destination: string;
 
 beforeEach(async () => {
     const cache = path.resolve('node_modules/.cache');

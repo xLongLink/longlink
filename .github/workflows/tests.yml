@@ -145,15 +145,15 @@ jobs:
 
             - name: Build SDK web bundle
               working-directory: web
-              run: bun run build:sdk:bundle
+              run: bun run build:sdk:bundle shared
+              env:
+                  VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.0.0' }}
 
             - name: Upload SDK browser assets
               uses: actions/upload-artifact@v7.0.2
               with:
                   name: sdk-assets
-                  path: |
-                      sdk/python/longlink/.static/web
-                      sdk/python/longlink/.static/jsx/frontend.d.ts
+                  path: sdk/shared/dist
                   include-hidden-files: true
                   if-no-files-found: error
 
@@ -230,7 +230,7 @@ jobs:
                   from importlib.resources import files
 
                   assets = files("longlink").joinpath(".static")
-                  for path in ("web/index.html", "jsx/frontend.d.ts"):
+                  for path in ("web/index.html", "jsx/frontend.d.ts", "jsx/components.json"):
                       assert assets.joinpath(path).is_file(), path
                   assert not assets.joinpath("jsx/frontend.native.d.ts").is_file()
                   PY
@@ -329,11 +329,12 @@ jobs:
               uses: actions/download-artifact@v8.0.2
               with:
                   name: sdk-assets
-                  path: sdk/python/longlink/.static
+                  path: sdk/shared/dist
 
             - name: Check Bun SDK
               working-directory: sdk/bun
               run: |
+                  cp -R ../shared/dist dist
                   bun install --frozen-lockfile
                   bun run check
                   bun run typecheck

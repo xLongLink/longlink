@@ -70,19 +70,11 @@ jobs:
                   version: '0.13.4'
                   python-version: '3.14.6'
 
-            - uses: oven-sh/setup-bun@v2.2.0
+            - name: Download tested SDK assets
+              uses: actions/download-artifact@v8.0.2
               with:
-                  bun-version-file: web/package.json
-
-            - name: Install web dependencies
-              working-directory: web
-              run: bun install --frozen-lockfile
-
-            - name: Build web assets for SDK
-              working-directory: web
-              run: bun run build:sdk:bundle
-              env:
-                  VERSION: ${{ github.ref_name }}
+                  name: sdk-assets
+                  path: sdk/python/longlink/.static
 
             - name: Build SDK distribution
               working-directory: sdk/python

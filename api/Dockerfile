@@ -6,6 +6,7 @@ COPY --chown=bun:bun web/patches/ ./patches/
 RUN bun install --frozen-lockfile
 COPY --chown=bun:bun web/ ./
 COPY --chown=bun:bun sdk/python/ /repo/sdk/python/
+COPY --chown=bun:bun sdk/shared/jsx/ /repo/sdk/shared/jsx/
 ARG VERSION=v0.0.0
 ENV VERSION=${VERSION}
 ARG VITE_SITE_URL=https://www.longlink.dev
@@ -43,6 +44,7 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
     && groupadd --system --gid 10001 longlink \
     && useradd --system --uid 10001 --gid 10001 --home-dir /tmp --shell /usr/sbin/nologin longlink
 COPY sdk/python/ /sdk/python/
+COPY sdk/shared/jsx/ /sdk/python/longlink/.static/jsx/
 RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=cache,target=/root/.cache/uv SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LONGLINK=${VERSION} uv sync --frozen --no-dev --no-editable --no-install-project
 COPY api/ /app/

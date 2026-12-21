@@ -913,7 +913,6 @@
     },
     "tests/publish.test.ts": {
         "@typescript-eslint/init-declarations": { "count": 3 },
-        "@typescript-eslint/no-use-before-define": { "count": 6 },
         "max-statements": { "count": 1 },
         "unicorn/max-nested-calls": { "count": 1 }
     },

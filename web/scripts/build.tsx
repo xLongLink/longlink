@@ -13,9 +13,12 @@ import { createStaticHandler, createStaticRouter, StaticRouterProvider, type Rou
 const target = Bun.argv[2];
 if (target !== 'api' && target !== 'sdk') throw new Error('Expected api or sdk');
 const sdk = target === 'sdk';
-const directory = `build/${target}`;
+const destination = Bun.argv[3] ?? 'all';
+if (!['all', 'shared', 'bun'].includes(destination)) throw new Error('Expected all, shared or bun');
+const output = `build/${target}`;
+const directory = sdk ? `${output}/web` : output;
 const assets = sdk ? '/_longlink/assets' : '/assets';
-await rm(directory, { recursive: true, force: true });
+await rm(output, { recursive: true, force: true });
 await cp('public', directory, { recursive: true, filter: (file) => !sdk || file !== 'public/llms.txt' });
 for (const [name, file] of Object.entries(branding)) {
     await Bun.write(`${directory}/${name}`, file);
@@ -84,7 +87,12 @@ await document('index.html');
 if (sdk) {
     const { declarations } = await import('./declarations');
     await Bun.$`bun run build:views ${directory}/views`;
-    await publishSolution(directory, '../sdk/python/longlink/.static', await declarations());
+    const shared = '../sdk/shared/dist';
+    await cp('../sdk/shared/jsx', `${output}/jsx`, { recursive: true });
+    await Bun.write(`${output}/jsx/frontend.d.ts`, await declarations());
+    await publish(output, shared);
+    if (destination === 'all' || destination === 'bun') await publishSolution(shared, '../sdk/bun/dist');
+    if (destination === 'all') await publishSolution(shared, '../sdk/python/longlink/.static');
 } else {
     Bun.plugin(mdx);
     const { default: routes } = await import('../src/platform/routes');

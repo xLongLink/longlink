@@ -1,17 +1,16 @@
 import path from 'node:path';
-import { cp, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, rename, rm } from 'node:fs/promises';
 
 /** Publishes matching SDK declarations and browser assets while retaining other packaged templates. */
-export async function publishSolution(source: string, destination: string, declarations: string): Promise<void> {
-    const directory = await mkdtemp(path.join(path.dirname(source), '.static-'));
+export async function publishSolution(source: string, destination: string): Promise<void> {
+    await mkdir(destination, { recursive: true });
+    const directory = await mkdtemp(path.join(path.dirname(destination), '.static-'));
     const web = path.join(destination, 'web');
-    const frontend = path.join(destination, 'jsx', 'frontend.d.ts');
+    const jsx = path.join(destination, 'jsx');
 
     try {
-        await cp(destination, directory, { recursive: true, filter: (file) => file !== web && file !== frontend });
-        await mkdir(path.join(directory, 'jsx'), { recursive: true });
-        await writeFile(path.join(directory, 'jsx', 'frontend.d.ts'), declarations);
-        await rename(source, path.join(directory, 'web'));
+        await cp(destination, directory, { recursive: true, filter: (file) => file !== web && file !== jsx });
+        await cp(source, directory, { recursive: true });
         await publish(directory, destination);
     } finally {
         await rm(directory, { recursive: true, force: true });

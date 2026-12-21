@@ -10,7 +10,8 @@
         "bin/longlink.ts",
         "src",
         "template",
-        "dist/web"
+        "dist/web",
+        "dist/jsx"
     ],
     "type": "module",
     "exports": "./src/index.ts",
@@ -23,7 +24,7 @@
         "generate": "drizzle-kit generate --dialect=postgresql --schema='./template/src/models/*.ts' --out=./template/migrations",
         "typecheck": "tsc --noEmit",
         "integration": "bun run frontend && TEST_POSTGRES=1 bun test tests",
-        "frontend": "bun scripts/frontend.ts",
+        "frontend": "bun run --cwd ../../web build:sdk:bundle bun",
         "build": "bun bin/longlink.ts build",
         "image": "bun scripts/image.ts"
     },
