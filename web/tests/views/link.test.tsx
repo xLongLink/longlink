@@ -9,7 +9,7 @@ import { renderStatic, withMounted } from '../render';
 import { LinkNavigationContext } from '@/views/capabilities';
 
 it('delegates ordinary solution navigation while preserving canceled, modified and middle clicks', async () => {
-    const navigate = vi.fn();
+    const navigate = vi.fn<(path: string) => void>();
     let cancel = false;
 
     await withMounted(
@@ -49,7 +49,7 @@ it('delegates ordinary solution navigation while preserving canceled, modified a
 it.each(['javascript:alert(1)', 'https://user:password@example.com/private', '../users'])(
     'withholds unsafe destination %s without delegating it to the host',
     async (href) => {
-        const navigate = vi.fn();
+        const navigate = vi.fn<(path: string) => void>();
 
         await withMounted(
             <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download: vi.fn() }}>
@@ -73,7 +73,9 @@ it.each(['javascript:alert(1)', 'https://user:password@example.com/private', '..
 
 it('opens validated external destinations outside the frame without an opener', () => {
     const output = renderStatic(
-        <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate: vi.fn(), download: vi.fn() }}>
+        <LinkNavigationContext
+            value={{ baseUrl: '/solutions/orders', navigate: vi.fn<(path: string) => void>(), download: vi.fn() }}
+        >
             <Link href="https://example.com/docs">Docs</Link>
         </LinkNavigationContext>
     );
@@ -92,7 +94,7 @@ it.each([
     ['tel:+41441234567', true]
 ] as const)('leaves scoped contact navigation to the browser: %s (external: %s)', async (href, isExternalLink) => {
     // Arrange
-    const navigate = vi.fn();
+    const navigate = vi.fn<(path: string) => void>();
     const download = vi.fn();
 
     await withMounted(
@@ -177,7 +179,7 @@ it('leaves downloads, mail targets and new tabs to the browser inside the Platfo
 });
 
 it('allows canceling scoped downloads while preserving refs and handlers', async () => {
-    const navigate = vi.fn();
+    const navigate = vi.fn<(path: string) => void>();
     const download = vi.fn();
     const ref = createRef<HTMLElement>();
     let activated: HTMLElement | undefined;
@@ -226,7 +228,13 @@ it.each([false, true])(
 
         await withMounted(
             file ? (
-                <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate: vi.fn(), download: vi.fn() }}>
+                <LinkNavigationContext
+                    value={{
+                        baseUrl: '/solutions/orders',
+                        navigate: vi.fn<(path: string) => void>(),
+                        download: vi.fn()
+                    }}
+                >
                     <Link href="/invoice.pdf" download="invoice.pdf" disabled onClick={action}>
                         Unavailable
                     </Link>
@@ -254,7 +262,7 @@ it.each([false, true])(
 );
 
 it('blocks disabled navigation and its callback until enabled', async () => {
-    const navigate = vi.fn();
+    const navigate = vi.fn<(path: string) => void>();
     const action = vi.fn();
     const user = userEvent.setup();
 
@@ -351,7 +359,7 @@ it.each([
             release = resolve;
         });
         const download = vi.fn(async () => await pending);
-        const navigate = vi.fn();
+        const navigate = vi.fn<(path: string) => void>();
 
         try {
             await withMounted(
@@ -407,7 +415,7 @@ it.each([
 ])('blocks native fallback for unsupported scoped downloads: %s', async (href) => {
     // Arrange
     const download = vi.fn();
-    const navigate = vi.fn();
+    const navigate = vi.fn<(path: string) => void>();
     await withMounted(
         <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate, download }}>
             <Link href={href} download="invoice.pdf">
@@ -437,7 +445,9 @@ it.each([new ReportedError('Already reported'), new DOMException('Canceled', 'Ab
         // Arrange
         const download = vi.fn().mockRejectedValue(failure);
         await withMounted(
-            <LinkNavigationContext value={{ baseUrl: '/solutions/orders', navigate: vi.fn(), download }}>
+            <LinkNavigationContext
+                value={{ baseUrl: '/solutions/orders', navigate: vi.fn<(path: string) => void>(), download }}
+            >
                 <Link href="/invoice.pdf" download="invoice.pdf">
                     Invoice
                 </Link>

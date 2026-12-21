@@ -21,8 +21,16 @@ function run(action: () => unknown) {
     }
 }
 
-export function Button({ onClick, ...props }: ComponentProps<typeof core.Button>) {
-    return <core.Button {...props} onClick={(event) => run(() => onClick?.(event))} />;
+type ButtonProps = ComponentProps<typeof core.Button>;
+type ButtonEvent = Parameters<NonNullable<ButtonProps['onClick']>>[0];
+
+// Core tracks returned promises to prevent repeat activation while an action is pending.
+const ActionButton: (
+    props: Omit<ButtonProps, 'onClick'> & { onClick: (event: ButtonEvent) => unknown }
+) => React.ReactNode = core.Button;
+
+export function Button({ onClick, ...props }: ButtonProps) {
+    return <ActionButton {...props} onClick={(event) => run(() => onClick?.(event))} />;
 }
 
 export function Dialog(props: Omit<ComponentProps<typeof core.Dialog>, 'onVisibilityChange'>) {
@@ -97,5 +105,14 @@ export function Card(props: CardProps) {
     const navigation = useContext(LinkNavigationContext);
     if (!navigation || props.href === undefined) return <core.Card {...props} />;
     const link = destination(navigation, props.href, props.target);
-    return <core.Card {...props} href={link.href} target={link.target} onNavigate={link.activate} />;
+    return (
+        <core.Card
+            {...props}
+            href={link.href}
+            target={link.target}
+            onNavigate={(event) => {
+                link.activate(event);
+            }}
+        />
+    );
 }

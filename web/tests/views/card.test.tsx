@@ -7,10 +7,10 @@ import userEvent from '@testing-library/user-event';
 import { LinkNavigationContext } from '@/views/capabilities';
 
 it('keeps disabled primary controls focusable without live destinations or activation', async () => {
-    const action = vi.fn();
-    const changed = vi.fn();
-    const nested = vi.fn();
-    const navigate = vi.fn();
+    const action = vi.fn<() => void>();
+    const changed = vi.fn<(selected: boolean) => void>();
+    const nested = vi.fn<() => void>();
+    const navigate = vi.fn<(path: string) => void>();
     await withMounted(
         <LinkNavigationContext value={{ baseUrl: 'https://example.com/app/', navigate, download: vi.fn() }}>
             <Card label="Action" disabled onClick={action}>
@@ -58,7 +58,7 @@ it('keeps disabled primary controls focusable without live destinations or activ
 });
 
 it('routes plain surface clicks through the validated primary link without stealing nested links', async () => {
-    const navigate = vi.fn();
+    const navigate = vi.fn<(path: string) => void>();
     const nested = vi.fn((event: React.MouseEvent) => event.preventDefault());
     await withMounted(
         <LinkNavigationContext value={{ baseUrl: 'https://example.com/app/', navigate, download: vi.fn() }}>
@@ -85,7 +85,7 @@ it('routes plain surface clicks through the validated primary link without steal
 });
 
 it('forwards modifier and middle gestures using the resolved destination and rejects unsafe URLs', async () => {
-    const navigate = vi.fn();
+    const navigate = vi.fn<(path: string) => void>();
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
 
     try {

@@ -43,7 +43,9 @@ export function SolutionTags({
             form={form}
             title={`Tags for ${solution.name}`}
             illustration="tags"
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={(event) => {
+                void form.handleSubmit(submit)(event);
+            }}
             onClose={onClose}
             action="Save"
         >

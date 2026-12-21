@@ -110,7 +110,9 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
             title={`Update ${item.name}`}
             onClose={onClose}
             illustration="solution"
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={(event) => {
+                void form.handleSubmit(submit)(event);
+            }}
             action={
                 candidate ? (
                     <Button type="submit" disabled={!form.formState.isValid || !hasChanges}>

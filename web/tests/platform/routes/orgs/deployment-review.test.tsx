@@ -37,7 +37,7 @@ describe('DeploymentReview', () => {
         // Arrange
         const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
         const path = '/api/v1/organizations/organization/solutions';
-        const onClose = vi.fn();
+        const onClose = vi.fn<() => void>();
         let finishRefresh: () => void = () => undefined;
         const refresh = new Promise<Response>((resolve) => {
             finishRefresh = () => resolve(Response.json([{ id: solutionId }]));
@@ -111,7 +111,7 @@ describe('DeploymentReview', () => {
             .mockImplementationOnce(() => Response.json({ detail: 'Image inspection unavailable' }, { status: 503 }))
             .mockImplementation(() => Response.json(recoveredCandidate));
 
-        const onClose = vi.fn();
+        const onClose = vi.fn<() => void>();
         await withReview(
             inspect,
             async (submissions) => {
@@ -232,7 +232,7 @@ describe('DeploymentReview', () => {
             .fn<() => Response>()
             .mockImplementationOnce(() => Response.json({ detail: 'Try again' }, { status: 409 }))
             .mockImplementation(() => new Response(null, { status: 204 }));
-        const onClose = vi.fn();
+        const onClose = vi.fn<() => void>();
 
         await withReview(
             inspect,

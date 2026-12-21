@@ -266,7 +266,9 @@ function CapacityEditor({
             dismissible={!form.formState.isSubmitting}
             title={`Edit ${sections[section].title.toLowerCase()} capacity`}
             illustration="capacity"
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={(event) => {
+                void form.handleSubmit(submit)(event);
+            }}
             onClose={onClose}
             action="Save capacity"
         >

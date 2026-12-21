@@ -35,7 +35,9 @@ export default function CreateOrganization({
             form={form}
             title="New organization"
             illustration="organization"
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={(event) => {
+                void form.handleSubmit(submit)(event);
+            }}
             onClose={onClose}
             action="Create organization"
         >

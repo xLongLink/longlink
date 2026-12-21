@@ -18,7 +18,7 @@ it.each([false, true])(
     'admits nested administration only for administrators (administrator: %s)',
     async (administrator) => {
         // Arrange
-        const mounted = vi.fn();
+        const mounted = vi.fn<() => void>();
 
         // Act
         await withMounted(

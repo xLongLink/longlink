@@ -31,7 +31,11 @@ it.each([204, 503])('only confirms a reset email after a successful response, st
 
     try {
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <ApiBoundary>
                     <Page />
                 </ApiBoundary>

@@ -31,7 +31,7 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
     client.setQueryData(['api', `${base}/storage`], { space_used: 1073741824, quota_bytes: 10737418240 });
     client.setQueryData(['api', `${base}/database`], { space_used: 536870912, quota_bytes: 1073741824 });
     const requests: unknown[] = [];
-    const reportError = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
     let releaseFailure: ((response: Response) => void) | undefined;
     let releaseRefresh: ((response: Response) => void) | undefined;
     let saved = usage;

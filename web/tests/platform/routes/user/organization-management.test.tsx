@@ -117,7 +117,11 @@ it.each([
 
         try {
             await withMounted(
-                <ApiErrorContext value={(error) => errors.push(error)}>
+                <ApiErrorContext
+                    value={(error) => {
+                        errors.push(error);
+                    }}
+                >
                     <ApiBoundary>
                         <Management presentation="settings" />
                     </ApiBoundary>
@@ -189,7 +193,11 @@ it.each([
 
     try {
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <ApiBoundary>
                     <Management presentation="settings" />
                 </ApiBoundary>

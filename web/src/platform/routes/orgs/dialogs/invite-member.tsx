@@ -50,7 +50,9 @@ export function InviteMember({
             form={form}
             title="Invite user"
             illustration="invite"
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={(event) => {
+                void form.handleSubmit(submit)(event);
+            }}
             onClose={onClose}
             action="Invite"
         >

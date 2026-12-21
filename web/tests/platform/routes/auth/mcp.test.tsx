@@ -202,7 +202,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
     // Arrange
     const decisions: Request[] = [];
     const responses: Array<(response: Response) => void> = [];
-    const reportError = vi.fn();
+    const reportError = vi.fn<(error: unknown) => void>();
     const url = 'https://client.example/callback?error=access_denied';
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);

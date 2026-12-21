@@ -95,7 +95,9 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
             form={form}
             title="Register Compute"
             illustration="compute"
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={(event) => {
+                void form.handleSubmit(submit)(event);
+            }}
             onClose={close}
             action={
                 <Button type="submit" disabled={reading || !kubeconfig.trim()}>

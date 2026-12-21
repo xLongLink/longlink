@@ -102,7 +102,9 @@ it('revalidates resource 401s without losing a valid session, but clears private
     // Arrange
     const messages: string[] = [];
     const runtime = createQueryRuntime(
-        (message) => messages.push(message),
+        (message) => {
+            messages.push(message);
+        },
         true,
         () => undefined
     );
@@ -198,7 +200,9 @@ it('reports a polling incident once until success resets it, even beyond generic
     // Arrange
     const messages: string[] = [];
     const runtime = createQueryRuntime(
-        (message) => messages.push(message),
+        (message) => {
+            messages.push(message);
+        },
         false,
         () => undefined
     );
@@ -214,13 +218,8 @@ it('reports a polling incident once until success resets it, even beyond generic
         .mockResolvedValueOnce('ready')
         .mockRejectedValueOnce(recurringFailure);
 
-    const options = {
-        queryKey: ['api', '/api/v1/deployment'],
-        queryFn,
-        retry: false,
-        staleTime: 0,
-        meta: { polling: true }
-    };
+    const queryKey = ['api', '/api/v1/deployment'];
+    const options = { queryKey, queryFn, retry: false, staleTime: 0, meta: { polling: true } };
 
     try {
         // Act / Assert

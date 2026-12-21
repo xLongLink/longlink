@@ -98,7 +98,7 @@ it('rejects unsafe or oversized URL queries without changing valid nested semant
 
 it('restores the new key when a mounted Filters changes IDs with the same URL value', async () => {
     // Arrange
-    const changes = vi.fn();
+    const changes = vi.fn<() => void>();
     const query: FilterQuery = {
         id: 'root',
         type: 'group',

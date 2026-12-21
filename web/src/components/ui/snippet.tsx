@@ -28,7 +28,16 @@ export function Snippet(props: ComponentProps<typeof CodeBlock>) {
             <Item size="fill">
                 <CodeBlock {...props} />
             </Item>
-            <Button type="button" variant="outline" size="icon-sm" aria-label={status} title={status} onClick={copy}>
+            <Button
+                type="button"
+                variant="outline"
+                size="icon-sm"
+                aria-label={status}
+                title={status}
+                onClick={() => {
+                    void copy();
+                }}
+            >
                 <Icon aria-hidden="true" />
             </Button>
         </Stack>

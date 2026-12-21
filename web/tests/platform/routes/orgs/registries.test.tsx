@@ -57,7 +57,11 @@ it('preserves a replacement credential draft when an earlier registry save compl
     const reads: string[] = [];
 
     const client = new QueryClient({
-        queryCache: new QueryCache({ onError: (error) => errors.push(error) }),
+        queryCache: new QueryCache({
+            onError: (error) => {
+                errors.push(error);
+            }
+        }),
         defaultOptions: { queries: { retry: false, gcTime: 0, refetchOnMount: false } }
     });
 
@@ -83,7 +87,11 @@ it('preserves a replacement credential draft when an earlier registry save compl
 
     try {
         await withMounted(
-            <ApiErrorContext value={(error) => errors.push(error)}>
+            <ApiErrorContext
+                value={(error) => {
+                    errors.push(error);
+                }}
+            >
                 <ApiBoundary>
                     <Registries base="/api/v1/organizations/acme" canMaintain />
                 </ApiBoundary>
