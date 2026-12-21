@@ -54,17 +54,12 @@ function AccountControls() {
     );
 }
 
-it('serializes independent account controls and publishes canonical responses before the next appearance preview', async () => {
-    // Arrange
+function accountUpdates() {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
     const nameResponse = Promise.withResolvers<Response>();
     const appearanceResponse = Promise.withResolvers<Response>();
     const requests: Request[] = [];
     const snapshots: unknown[] = [];
-    const canonicalName = { ...user, name: 'Canonical Owner', avatar: 'canonical.svg' };
-    const preview = { ...canonicalName, theme: 'dark' };
-    const canonicalAppearance = { ...canonicalName, theme: 'light' };
-
     const unsubscribe = client.getQueryCache().subscribe((event) => {
         if (event.type === 'updated' && event.action.type === 'success') snapshots.push(event.query.state.data);
     });
@@ -80,76 +75,120 @@ it('serializes independent account controls and publishes canonical responses be
 
         return requests.length === 1 ? nameResponse.promise : appearanceResponse.promise;
     });
+    return {
+        client,
+        nameResponse,
+        appearanceResponse,
+        requests,
+        snapshots,
+        [Symbol.dispose]() {
+            unsubscribe();
+            transport.mockRestore();
+        }
+    };
+}
 
-    try {
-        await withMounted(
-            <ApiErrorContext value={vi.fn<() => void>()}>
-                <AccountControls />
-            </ApiErrorContext>,
-            async (output) => {
-                try {
-                    // Act
-                    await act(async () => output.querySelector<HTMLButtonElement>('button[name="profile"]')?.click());
-                    await vi.waitFor(() => expect(requests).toHaveLength(1));
-                    await act(async () =>
-                        output.querySelector<HTMLButtonElement>('button[name="appearance"]')?.click()
-                    );
+const canonicalName = { ...user, name: 'Canonical Owner', avatar: 'canonical.svg' };
+const preview = { ...canonicalName, theme: 'dark' };
+const canonicalAppearance = { ...canonicalName, theme: 'light' };
 
-                    // Assert
-                    await vi.waitFor(() =>
-                        expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe(
-                            'pending:queued'
-                        )
-                    );
-                    expect(requests).toHaveLength(1);
-                    expect(await requests[0]?.clone().json()).toEqual({ name: 'Updated Owner' });
-                    expect(client.getQueryData(userKey)).toEqual(user);
-                    expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(user));
-                    expect(snapshots).toEqual([]);
+type Updates = ReturnType<typeof accountUpdates>;
 
-                    // Act
-                    await act(async () => nameResponse.resolve(Response.json(canonicalName)));
-                    await vi.waitFor(() => expect(requests).toHaveLength(2));
+async function queueAppearance(output: HTMLElement, { client, requests, snapshots }: Updates) {
+    // Act
+    await act(async () => output.querySelector<HTMLButtonElement>('button[name="profile"]')?.click());
+    await vi.waitFor(() => expect(requests).toHaveLength(1));
+    await act(async () => output.querySelector<HTMLButtonElement>('button[name="appearance"]')?.click());
 
-                    // Assert
-                    expect(await requests[1]?.clone().json()).toEqual({ theme: 'dark' });
-                    expect(snapshots).toEqual([canonicalName, preview]);
-                    expect(client.getQueryData(userKey)).toEqual(preview);
-                    await vi.waitFor(() =>
-                        expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(
-                            JSON.stringify(preview)
-                        )
-                    );
+    // Assert
+    await vi.waitFor(() =>
+        expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe('pending:queued')
+    );
+    expect(requests).toHaveLength(1);
+    expect(await requests[0]?.clone().json()).toEqual({ name: 'Updated Owner' });
+    expect(client.getQueryData(userKey)).toEqual(user);
+    expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(user));
+    expect(snapshots).toEqual([]);
+}
 
-                    // Act
-                    await act(async () => appearanceResponse.resolve(Response.json(canonicalAppearance)));
+async function publishName(output: HTMLElement, { client, requests, snapshots, nameResponse }: Updates) {
+    // Act
+    await act(async () => nameResponse.resolve(Response.json(canonicalName)));
+    await vi.waitFor(() => expect(requests).toHaveLength(2));
 
-                    // Assert
-                    await vi.waitFor(() =>
-                        expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe(
-                            'success:active'
-                        )
-                    );
-                    expect(client.isMutating()).toBe(0);
-                    expect(requests).toHaveLength(2);
-                    expect(snapshots).toEqual([canonicalName, preview, canonicalAppearance]);
-                    expect(client.getQueryData(userKey)).toEqual(canonicalAppearance);
-                    expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(
-                        JSON.stringify(canonicalAppearance)
-                    );
-                } finally {
-                    nameResponse.resolve(Response.json(user));
-                    appearanceResponse.resolve(Response.json(user));
-                    await vi.waitFor(() => expect(client.isMutating()).toBe(0));
-                }
-            },
-            { client }
-        );
-    } finally {
-        unsubscribe();
-        transport.mockRestore();
-    }
+    // Assert
+    expect(await requests[1]?.clone().json()).toEqual({ theme: 'dark' });
+    expect(snapshots).toEqual([canonicalName, preview]);
+    expect(client.getQueryData(userKey)).toEqual(preview);
+    await vi.waitFor(() =>
+        expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(preview))
+    );
+}
+
+async function publishAppearance(output: HTMLElement, { client, requests, snapshots, appearanceResponse }: Updates) {
+    // Act
+    await act(async () => appearanceResponse.resolve(Response.json(canonicalAppearance)));
+
+    // Assert
+    await vi.waitFor(() =>
+        expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe('success:active')
+    );
+    expect(client.isMutating()).toBe(0);
+    expect(requests).toHaveLength(2);
+    expect(snapshots).toEqual([canonicalName, preview, canonicalAppearance]);
+    expect(client.getQueryData(userKey)).toEqual(canonicalAppearance);
+    expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(canonicalAppearance));
+}
+
+it('serializes independent account controls and publishes canonical responses before the next appearance preview', async () => {
+    // Arrange
+    using updates = accountUpdates();
+    const { client, nameResponse, appearanceResponse } = updates;
+    await withMounted(
+        <ApiErrorContext value={vi.fn<() => void>()}>
+            <AccountControls />
+        </ApiErrorContext>,
+        async (output) => {
+            try {
+                await queueAppearance(output, updates);
+                await publishName(output, updates);
+                await publishAppearance(output, updates);
+            } finally {
+                nameResponse.resolve(Response.json(user));
+                appearanceResponse.resolve(Response.json(user));
+                await vi.waitFor(() => expect(client.isMutating()).toBe(0));
+            }
+        },
+        { client }
+    );
 });
+
+async function previewAppearance(output: HTMLElement, client: QueryClient, requests: Request[]) {
+    // Act
+    await act(async () => output.querySelector<HTMLButtonElement>('button[name="appearance"]')?.click());
+    await vi.waitFor(() => expect(requests).toHaveLength(1));
+
+    // Assert
+    const draft = { ...user, theme: 'dark' };
+    expect(client.getQueryData(userKey)).toEqual(draft);
+    await vi.waitFor(() =>
+        expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(draft))
+    );
+}
+
+function appearanceWrite() {
+    const response = Promise.withResolvers<Response>();
+    const requests: Request[] = [];
+    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+        const request = input instanceof Request ? input : new Request(input, options);
+        if (request.method !== 'PATCH' || new URL(request.url).pathname !== '/api/v1/me') {
+            throw new Error(`Unexpected request: ${request.method} ${request.url}`);
+        }
+        requests.push(request);
+        return response.promise;
+    });
+    return { response, requests, transport };
+}
 
 it.each([
     { behavior: 'rolls back appearance without losing profile fields', refresh: undefined, expected: user },
@@ -161,20 +200,7 @@ it.each([
 ])('$behavior after a failed appearance save', async ({ refresh, expected }) => {
     // Arrange
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
-    const response = Promise.withResolvers<Response>();
-    const requests: Request[] = [];
-
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (request.method !== 'PATCH' || new URL(request.url).pathname !== '/api/v1/me') {
-            throw new Error(`Unexpected request: ${request.method} ${request.url}`);
-        }
-
-        requests.push(request);
-
-        return response.promise;
-    });
+    const { response, requests, transport } = appearanceWrite();
 
     try {
         await withMounted(
@@ -183,21 +209,7 @@ it.each([
             </ApiErrorContext>,
             async (output) => {
                 try {
-                    // Act
-                    await act(async () =>
-                        output.querySelector<HTMLButtonElement>('button[name="appearance"]')?.click()
-                    );
-                    await vi.waitFor(() => expect(requests).toHaveLength(1));
-
-                    // Assert
-                    const preview = { ...user, theme: 'dark' };
-                    expect(client.getQueryData(userKey)).toEqual(preview);
-                    await vi.waitFor(() =>
-                        expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(
-                            JSON.stringify(preview)
-                        )
-                    );
-
+                    await previewAppearance(output, client, requests);
                     // Act
                     await act(async () => {
                         if (refresh) client.setQueryData(userKey, refresh);

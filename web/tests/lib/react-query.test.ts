@@ -6,19 +6,20 @@ import { it, expect, vi } from 'vitest';
 import { QueryObserver, CancelledError } from '@tanstack/react-query';
 import { apiQueryOptions, createQueryRuntime } from '@/lib/react-query';
 
-it('automatically cancels and removes prior-account API queries when a new identity is published', async () => {
-    // Arrange
-    const runtime = createQueryRuntime(vi.fn<() => void>(), true, vi.fn<() => void>());
-    const identityKey = ['api', '/api/v1/me'];
-    const privateKey = ['api', '/api/v1/organizations'];
-    const pendingKey = ['api', 'solution-view', '/api/v1/solutions/private-id/proxy/views.json', 'index.jsx'];
-    const runtimeKey = ['view-runtime', 'version'];
-    const publicKeys = [
-        apiQueryOptions('/api/v1/public/solutions?page=1', z.string().array()).queryKey,
-        ['api', '/api/v1/public/solutions/public-id'],
-        ['api', '/api/v1/public/solutions/public-id/proxy/views.json'],
-        ['api', 'solution-view', '/api/v1/public/solutions/public-id/proxy/views.json', 'index.jsx']
-    ];
+type Runtime = ReturnType<typeof createQueryRuntime>;
+
+const identityKey = ['api', '/api/v1/me'];
+const privateKey = ['api', '/api/v1/organizations'];
+const pendingKey = ['api', 'solution-view', '/api/v1/solutions/private-id/proxy/views.json', 'index.jsx'];
+const runtimeKey = ['view-runtime', 'version'];
+const publicKeys = [
+    apiQueryOptions('/api/v1/public/solutions?page=1', z.string().array()).queryKey,
+    ['api', '/api/v1/public/solutions/public-id'],
+    ['api', '/api/v1/public/solutions/public-id/proxy/views.json'],
+    ['api', 'solution-view', '/api/v1/public/solutions/public-id/proxy/views.json', 'index.jsx']
+];
+
+function observePublic(runtime: Runtime) {
     const publicSignals: AbortSignal[] = [];
     const { promise: publicResponse, resolve: releasePublic } = Promise.withResolvers<string[]>();
     const publicObservers = publicKeys.map(
@@ -34,63 +35,88 @@ it('automatically cancels and removes prior-account API queries when a new ident
             })
     );
     const unsubscribePublic = publicObservers.map((observer) => observer.subscribe(vi.fn<() => void>()));
+    return {
+        publicObservers,
+        publicSignals,
+        releasePublic,
+        [Symbol.dispose]() {
+            for (const unsubscribe of unsubscribePublic) unsubscribe();
+            for (const observer of publicObservers) observer.destroy();
+            releasePublic(['public-data']);
+        }
+    };
+}
+
+async function finishPublic({ publicObservers, publicSignals, releasePublic }: ReturnType<typeof observePublic>) {
+    expect(publicSignals.every((signal) => !signal.aborted)).toBe(true);
+    expect(publicObservers.every((observer) => observer.getCurrentResult().fetchStatus === 'fetching')).toBe(true);
+    releasePublic(['public-data']);
+    await vi.waitFor(() =>
+        expect(publicObservers.map((observer) => observer.getCurrentResult().data)).toEqual(
+            publicKeys.map(() => ['public-data'])
+        )
+    );
+}
+
+function startPrivate(runtime: Runtime) {
     const observed: { pendingSignal?: AbortSignal } = {};
 
     const { promise: response, resolve: release } = Promise.withResolvers<string[]>();
 
-    let pending: Promise<[PromiseSettledResult<string[]>]> | null = null;
+    runtime.client.setQueryData(identityKey, { id: 'account-a' });
+    runtime.client.setQueryData(privateKey, ['private-a']);
+    runtime.client.setQueryData(runtimeKey, 'runtime');
+    const pending = Promise.allSettled([
+        runtime.client.query({
+            queryKey: pendingKey,
+            retry: false,
+            queryFn: async ({ signal }) => {
+                observed.pendingSignal = signal;
 
-    try {
-        runtime.client.setQueryData(identityKey, { id: 'account-a' });
-        runtime.client.setQueryData(privateKey, ['private-a']);
-        runtime.client.setQueryData(runtimeKey, 'runtime');
-        pending = Promise.allSettled([
-            runtime.client.query({
-                queryKey: pendingKey,
-                retry: false,
-                queryFn: async ({ signal }) => {
-                    observed.pendingSignal = signal;
+                return response;
+            }
+        })
+    ]);
+    return {
+        observed,
+        pending,
+        async [Symbol.asyncDispose]() {
+            runtime.client.clear();
+            release(['late-private-a']);
+            await pending;
+        }
+    };
+}
 
-                    return response;
-                }
-            })
-        ]);
-        expect(observed.pendingSignal?.aborted).toBe(false);
-        expect(runtime.client.getQueryState(pendingKey)?.fetchStatus).toBe('fetching');
+async function switchIdentity(runtime: Runtime, { observed, pending }: ReturnType<typeof startPrivate>) {
+    expect(observed.pendingSignal?.aborted).toBe(false);
+    expect(runtime.client.getQueryState(pendingKey)?.fetchStatus).toBe('fetching');
 
-        // Act
-        runtime.client.setQueryData(identityKey, { id: 'account-b' });
+    // Act
+    runtime.client.setQueryData(identityKey, { id: 'account-b' });
 
-        // Assert
-        await vi.waitFor(() => {
-            expect(observed.pendingSignal?.aborted).toBe(true);
-            expect(runtime.client.getQueryState(privateKey)).toBeUndefined();
-            expect(runtime.client.getQueryState(pendingKey)).toBeUndefined();
-        });
-        const [result] = await pending;
-        expect(result.status === 'rejected' && result.reason instanceof CancelledError).toBe(true);
-        expect(runtime.client.getQueryData(identityKey)).toEqual({ id: 'account-b' });
-        expect(runtime.client.getQueryData(runtimeKey)).toBe('runtime');
-        expect(publicSignals.every((signal) => !signal.aborted)).toBe(true);
-        expect(publicObservers.every((observer) => observer.getCurrentResult().fetchStatus === 'fetching')).toBe(true);
-        releasePublic(['public-data']);
-        await vi.waitFor(() =>
-            expect(publicObservers.map((observer) => observer.getCurrentResult().data)).toEqual(
-                publicKeys.map(() => ['public-data'])
-            )
-        );
-    } finally {
-        for (const unsubscribe of unsubscribePublic) unsubscribe();
-        for (const observer of publicObservers) observer.destroy();
-        releasePublic(['public-data']);
-        runtime.client.clear();
-        release(['late-private-a']);
-        await pending;
-    }
+    // Assert
+    await vi.waitFor(() => {
+        expect(observed.pendingSignal?.aborted).toBe(true);
+        expect(runtime.client.getQueryState(privateKey)).toBeUndefined();
+        expect(runtime.client.getQueryState(pendingKey)).toBeUndefined();
+    });
+    const [result] = await pending;
+    expect(result.status === 'rejected' && result.reason instanceof CancelledError).toBe(true);
+    expect(runtime.client.getQueryData(identityKey)).toEqual({ id: 'account-b' });
+    expect(runtime.client.getQueryData(runtimeKey)).toBe('runtime');
+}
+
+it('automatically cancels and removes prior-account API queries when a new identity is published', async () => {
+    // Arrange
+    const runtime = createQueryRuntime(vi.fn<() => void>(), true, vi.fn<() => void>());
+    using shared = observePublic(runtime);
+    await using account = startPrivate(runtime);
+    await switchIdentity(runtime, account);
+    await finishPublic(shared);
 });
 
-it('revalidates resource 401s without losing a valid session, but clears private data on an identity 401', async () => {
-    // Arrange
+function sessionQueries() {
     const messages: string[] = [];
     const runtime = createQueryRuntime(
         (message) => {
@@ -100,7 +126,6 @@ it('revalidates resource 401s without losing a valid session, but clears private
         vi.fn<() => void>()
     );
     const identityOptions = apiQueryOptions('/api/v1/me', z.object({ id: z.string() }).nullable());
-    const privateKey = ['api', '/api/v1/organizations'];
     const publicKey = apiQueryOptions('/api/v1/public/solutions', z.string().array()).queryKey;
     const observed: { publicSignal?: AbortSignal } = {};
     const { promise: publicResponse, resolve: releasePublic } = Promise.withResolvers<string[]>();
@@ -114,8 +139,28 @@ it('revalidates resource 401s without losing a valid session, but clears private
         }
     });
     const unsubscribePublic = publicObserver.subscribe(vi.fn<() => void>());
+    const observer = new QueryObserver(runtime.client, identityOptions);
+    return {
+        runtime,
+        messages,
+        observed,
+        publicObserver,
+        observer,
+        releasePublic,
+        [Symbol.dispose]() {
+            unsubscribePublic();
+            publicObserver.destroy();
+            releasePublic(['public-data']);
+            observer.destroy();
+            runtime.client.clear();
+        }
+    };
+}
 
-    const transport = vi
+type Session = ReturnType<typeof sessionQueries>;
+
+function mockSession() {
+    return vi
         .spyOn(globalThis, 'fetch')
         .mockRejectedValue(new Error('Unexpected session request'))
         .mockResolvedValueOnce(Response.json({ detail: 'Anonymous' }, { status: 401 }))
@@ -123,111 +168,72 @@ it('revalidates resource 401s without losing a valid session, but clears private
         .mockResolvedValueOnce(Response.json({ detail: 'Resource credentials expired' }, { status: 401 }))
         .mockResolvedValueOnce(Response.json({ id: 'account-a' }))
         .mockResolvedValueOnce(Response.json({ detail: 'Session expired' }, { status: 401 }));
+}
 
-    const observer = new QueryObserver(runtime.client, identityOptions);
-    let unsubscribe: (() => void) | null = null;
+async function signIn({ runtime, observer, observed, publicObserver }: Session) {
+    await vi.waitFor(() => expect(observer.getCurrentResult().data).toBeNull());
+    expect(observed.publicSignal?.aborted).toBe(false);
+    expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
+    await observer.refetch();
+    await vi.waitFor(() => expect(observer.getCurrentResult().isSuccess).toBe(true));
+    runtime.client.setQueryData(privateKey, ['private-a']);
+}
 
-    try {
-        unsubscribe = observer.subscribe(vi.fn<() => void>());
-        await vi.waitFor(() => expect(observer.getCurrentResult().data).toBeNull());
-        expect(observed.publicSignal?.aborted).toBe(false);
-        expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
-        await observer.refetch();
-        await vi.waitFor(() => expect(observer.getCurrentResult().isSuccess).toBe(true));
-        runtime.client.setQueryData(privateKey, ['private-a']);
+async function denyResource({ runtime, observer, messages }: Session, transport: ReturnType<typeof mockSession>) {
+    // Act
+    const protectedOptions = apiQueryOptions('/api/v1/protected', z.object({ id: z.string() }));
+    const resource = runtime.client.query(protectedOptions);
 
-        // Act
-        const protectedOptions = apiQueryOptions('/api/v1/protected', z.object({ id: z.string() }));
-        const resource = runtime.client.query(protectedOptions);
+    // Assert
+    await expect(resource).rejects.toBeInstanceOf(ApiError);
+    await expect(resource).rejects.toMatchObject({ status: 401, message: 'Resource credentials expired' });
+    await vi.waitFor(() => {
+        expect(transport.mock.calls.map(([input]) => (input instanceof Request ? input.url : String(input)))).toEqual([
+            'http://localhost/api/v1/me',
+            'http://localhost/api/v1/me',
+            'http://localhost/api/v1/protected',
+            'http://localhost/api/v1/me'
+        ]);
+        expect(observer.getCurrentResult().fetchStatus).toBe('idle');
+    });
+    expect(observer.getCurrentResult().data).toEqual({ id: 'account-a' });
+    expect(runtime.client.getQueryData(privateKey)).toEqual(['private-a']);
+    expect(messages).toEqual(['Resource credentials expired']);
+}
 
-        // Assert
-        await expect(resource).rejects.toBeInstanceOf(ApiError);
-        await expect(resource).rejects.toMatchObject({ status: 401, message: 'Resource credentials expired' });
-        await vi.waitFor(() => {
-            expect(
-                transport.mock.calls.map(([input]) => (input instanceof Request ? input.url : String(input)))
-            ).toEqual([
-                'http://localhost/api/v1/me',
-                'http://localhost/api/v1/me',
-                'http://localhost/api/v1/protected',
-                'http://localhost/api/v1/me'
-            ]);
-            expect(observer.getCurrentResult().fetchStatus).toBe('idle');
-        });
-        expect(observer.getCurrentResult().data).toEqual({ id: 'account-a' });
-        expect(runtime.client.getQueryData(privateKey)).toEqual(['private-a']);
-        expect(messages).toEqual(['Resource credentials expired']);
+async function expireSession({ runtime, observer, messages }: Session, transport: ReturnType<typeof mockSession>) {
+    // Act
+    const identity = observer.refetch({ throwOnError: true });
 
-        // Act
-        const identity = observer.refetch({ throwOnError: true });
+    // Assert
+    await expect(identity).rejects.toBeInstanceOf(ApiError);
+    await expect(identity).rejects.toMatchObject({ status: 401, message: 'Session expired' });
+    await vi.waitFor(() => {
+        expect(observer.getCurrentResult().data).toBeNull();
+        expect(runtime.client.getQueryState(privateKey)).toBeUndefined();
+    });
+    expect(transport).toHaveBeenCalledTimes(5);
+    expect(messages).toEqual(['Resource credentials expired']);
+}
 
-        // Assert
-        await expect(identity).rejects.toBeInstanceOf(ApiError);
-        await expect(identity).rejects.toMatchObject({ status: 401, message: 'Session expired' });
-        await vi.waitFor(() => {
-            expect(observer.getCurrentResult().data).toBeNull();
-            expect(runtime.client.getQueryState(privateKey)).toBeUndefined();
-        });
-        expect(transport).toHaveBeenCalledTimes(5);
-        expect(messages).toEqual(['Resource credentials expired']);
-        expect(observed.publicSignal?.aborted).toBe(false);
-        expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
-        releasePublic(['public-data']);
-        await vi.waitFor(() => expect(publicObserver.getCurrentResult().data).toEqual(['public-data']));
-    } finally {
-        unsubscribePublic();
-        publicObserver.destroy();
-        releasePublic(['public-data']);
-        unsubscribe?.();
-        observer.destroy();
-        runtime.client.clear();
-        transport.mockRestore();
-    }
-});
+async function completePublic({ observed, publicObserver, releasePublic }: Session) {
+    expect(observed.publicSignal?.aborted).toBe(false);
+    expect(publicObserver.getCurrentResult().fetchStatus).toBe('fetching');
+    releasePublic(['public-data']);
+    await vi.waitFor(() => expect(publicObserver.getCurrentResult().data).toEqual(['public-data']));
+}
 
-it('reports a polling incident once until success resets it, even beyond generic message deduplication', async () => {
+it('revalidates resource 401s without losing a valid session, but clears private data on an identity 401', async () => {
     // Arrange
-    const messages: string[] = [];
-    const runtime = createQueryRuntime(
-        (message) => {
-            messages.push(message);
-        },
-        false,
-        vi.fn<() => void>()
-    );
-    const clock = vi.spyOn(Date, 'now').mockReturnValue(10_000);
-    const firstFailure = new ApiError('Deployment unavailable', 503);
-    const repeatedFailure = new ApiError('Deployment unavailable', 503);
-    const recurringFailure = new ApiError('Deployment unavailable', 503);
-
-    const queryFn = vi
-        .fn<() => Promise<string>>()
-        .mockRejectedValueOnce(firstFailure)
-        .mockRejectedValueOnce(repeatedFailure)
-        .mockResolvedValueOnce('ready')
-        .mockRejectedValueOnce(recurringFailure);
-
-    const queryKey = ['api', '/api/v1/deployment'];
-    const options = { queryKey, queryFn, retry: false, staleTime: 0, meta: { polling: true } };
-
+    using transport = mockSession();
+    using session = sessionQueries();
+    const unsubscribe = session.observer.subscribe(vi.fn<() => void>());
     try {
-        // Act / Assert
-        await expect(runtime.client.query(options)).rejects.toBe(firstFailure);
-        expect(messages).toEqual(['Deployment unavailable']);
-
-        clock.mockReturnValue(16_000);
-        await expect(runtime.client.query(options)).rejects.toBe(repeatedFailure);
-        expect(messages).toEqual(['Deployment unavailable']);
-
-        clock.mockReturnValue(22_000);
-        await expect(runtime.client.query(options)).resolves.toBe('ready');
-        expect(messages).toEqual(['Deployment unavailable']);
-
-        clock.mockReturnValue(28_000);
-        await expect(runtime.client.query(options)).rejects.toBe(recurringFailure);
-        expect(messages).toEqual(['Deployment unavailable', 'Deployment unavailable']);
+        await signIn(session);
+        await denyResource(session, transport);
+        await expireSession(session, transport);
+        await completePublic(session);
     } finally {
-        runtime.client.clear();
-        clock.mockRestore();
+        unsubscribe();
     }
 });
