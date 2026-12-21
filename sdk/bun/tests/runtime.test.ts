@@ -6,6 +6,7 @@ import { connect, frontend, longlink, permissions, settings } from 'longlink';
 import { storage } from '../src/storage';
 import { Value } from '@sinclair/typebox/value';
 import { manifestSchema } from '../src/views';
+import { environment } from '../src/settings';
 
 const secret = crypto.randomUUID();
 const config = settings({
@@ -76,6 +77,13 @@ async function signed(
     return new Request(`http://localhost${path}`, { method, headers: { 'x-longlink-identity': token } });
 }
 
+test('invalid environment values report the field without exposing secrets', () => {
+    const schema = t.Object({ API_KEY: t.String({ minLength: 12 }) });
+    const load = () => environment(schema, { API_KEY: 'private' });
+
+    expect(load).toThrow(/^Missing or invalid environment: API_KEY$/u);
+});
+
 test('only liveness succeeds without authentication when the database is unavailable', async () => {
     const app = await application();
     const get = async (path: string) => await app.handle(new Request(`http://localhost${path}`));
@@ -110,6 +118,46 @@ test('signed reads expose the authenticated subject', async () => {
     const request = await signed('/api/me', permissions(app).digest, { endpoints: [0] });
     const response = await app.handle(request);
     expect(await response.text()).toBe(subject);
+});
+
+async function adminCookie(app: Pick<Elysia, 'handle'>) {
+    const manifest = await app.handle(new Request('http://localhost/views.json'));
+    const data: unknown = await manifest.json();
+    if (!Value.Check(manifestSchema, data)) throw new Error('Invalid manifest');
+    const admin = data.development_users?.find((item) => item.role === 'admin');
+    if (!admin) throw new Error('Missing admin');
+    return `longlink-development-user=${encodeURIComponent(JSON.stringify(admin))}`;
+}
+
+test('grouped routes replace default grants and enforce the selected development role', async () => {
+    const local = settings({ LONGLINK_ENV: 'development' });
+    const app = longlink(local, connection.database, await frontend(views, web)).state('count', 0);
+    app.group('/api', (group) =>
+        group.post(
+            '/approve',
+            ({ store }) => {
+                store.count += 1;
+                return store.count;
+            },
+            { roles: ['admin'], response: t.Number() }
+        )
+    );
+    const url = 'http://localhost/api/approve';
+    const cookie = await adminCookie(app);
+
+    const denied = await app.handle(new Request(url, { method: 'POST' }));
+    const approved = await app.handle(new Request(url, { method: 'POST', headers: { cookie } }));
+
+    expect(denied.status).toBe(403);
+    expect(await approved.json()).toBe(1);
+    expect(app.store.count).toBe(1);
+});
+
+test('duplicate roles cannot enter the signed catalog', async () => {
+    const app = await application();
+    app.get('/api/restricted', () => true, { roles: ['admin', 'admin'], response: t.Boolean() });
+
+    expect(() => permissions(app)).toThrow('Invalid roles');
 });
 
 test('signed writes match the route pattern over HTTP', async () => {
