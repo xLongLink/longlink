@@ -2,15 +2,6 @@
     "scripts/frontend.ts": { "oxc/no-barrel-file": { "count": 1 } },
     "src/lib/reported.ts": { "unicorn/custom-error-definition": { "count": 1 } },
     "src/platform/layouts/documentation.tsx": { "id-length": { "count": 1 } },
-    "src/platform/routes/admin/compute.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/platform/routes/admin/dialogs/compute-registration.tsx": {
-        "max-lines-per-function": { "count": 1 },
-        "max-statements": { "count": 2 }
-    },
-    "src/platform/routes/admin/listing.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/platform/routes/admin/operations.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/platform/routes/admin/organizations.tsx": { "max-lines-per-function": { "count": 1 } },
-    "src/platform/routes/admin/solutions.tsx": { "max-lines-per-function": { "count": 1 } },
     "src/platform/routes/company.tsx": { "max-lines-per-function": { "count": 2 } },
     "src/platform/routes/docs/sdk/views/view-layout.tsx": {
         "max-lines-per-function": { "count": 1 },
