@@ -8,17 +8,14 @@ import { Field, Input, Select } from '@xlonglink/core/ui';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import { zOrganizationInvitationCreate } from '@/lib/generated/platform-api-v1/zod.gen';
 
-export function InviteMember({
-    base,
-    canInviteAdmin,
-    onSettled,
-    onClose
-}: {
+interface InviteMemberProps {
     base: string;
     onClose: () => void;
     canInviteAdmin: boolean;
     onSettled: () => Promise<void>;
-}) {
+}
+
+function useInviteMember({ base, canInviteAdmin, onSettled, onClose }: InviteMemberProps) {
     const roleSchema = canInviteAdmin
         ? permissions.assignableRoleSchema
         : permissions.assignableRoleSchema.exclude(['admin']);
@@ -44,7 +41,12 @@ export function InviteMember({
     const submit = useSubmit(inviteMember, () =>
         form.setError('root', { message: 'Could not send the invitation. Please try again.' })
     );
+    return { form, submit, roleSchema };
+}
 
+export function InviteMember(props: InviteMemberProps) {
+    const { form, submit, roleSchema } = useInviteMember(props);
+    const { onClose } = props;
     return (
         <IllustratedForm
             form={form}

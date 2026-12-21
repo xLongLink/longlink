@@ -42,7 +42,8 @@ function DocsLink({ href, children, ...props }: ComponentPropsWithoutRef<'a'>) {
     );
 }
 
-const elements = { a: DocsLink, pre: CodeBlock, table: DocsTable, DocsTabs };
+const anchorTag = 'a';
+const elements = { [anchorTag]: DocsLink, pre: CodeBlock, table: DocsTable, DocsTabs };
 
 export default function DocumentationLayout() {
     const { pathname, hash, search } = useLocation();
