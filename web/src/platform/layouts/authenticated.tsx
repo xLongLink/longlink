@@ -32,7 +32,9 @@ export default function AuthenticatedLayout() {
                         disabled={isFetching}
                         focusableWhenDisabled
                         aria-busy={isFetching}
-                        onClick={() => void refetch({ cancelRefetch: false })}
+                        onClick={() => {
+                            void refetch({ cancelRefetch: false });
+                        }}
                     >
                         Retry
                     </Button>

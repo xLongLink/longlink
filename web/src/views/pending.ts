@@ -22,7 +22,8 @@ export class PendingRequests<T> {
         if (this.closed) throw this.closed;
 
         const { promise, resolve, reject } = Promise.withResolvers<T>();
-        const id = this.sequence++;
+        const id = this.sequence;
+        this.sequence += 1;
         const timer = setTimeout(() => {
             this.take(id)?.reject(new Error(this.timeoutMessage));
         }, REQUEST_TIMEOUT);

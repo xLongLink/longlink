@@ -102,7 +102,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
     const modules = {
         'entry.js': digest,
         'stale.js': digest,
-        ...Object.fromEntries(Array.from({ length: 128 }, (_, index) => [`module-${index}.js`, digest]))
+        ...Object.fromEntries(Array.from({ length: 128 }, (_value, index) => [`module-${index}.js`, digest]))
     };
     const cachedModules = new Map<string, string>();
     const version = 'a'.repeat(64);
@@ -203,7 +203,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
                     const paths = [
                         'stale.js',
                         'entry.js',
-                        ...Array.from({ length: 128 }, (_, index) => `module-${index}.js`)
+                        ...Array.from({ length: 128 }, (_value, index) => `module-${index}.js`)
                     ];
                     for (const [index, path] of [...paths, 'entry.js'].entries()) {
                         const id = index + 3;
@@ -371,10 +371,20 @@ it('updates menu fragments and query keys independently and restores history ove
                     {location.search}
                     {location.hash}
                 </output>
-                <button type="button" onClick={() => void navigate(-1)}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        void navigate(-1);
+                    }}
+                >
                     Back
                 </button>
-                <button type="button" onClick={() => void navigate(1)}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        void navigate(1);
+                    }}
+                >
                     Forward
                 </button>
             </>

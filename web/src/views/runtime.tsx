@@ -179,7 +179,7 @@ export function initialize(payload: unknown, port: MessagePort): void {
 
     /** Asks the host to save an attachment without opening a document inside the sandbox. */
     async function download(path: string, filename: string): Promise<void> {
-        const name = filename.replace(/[/\\\p{Cc}]/gu, '_').slice(0, 256) || 'attachment';
+        const name = filename.replaceAll(/[/\\\p{Cc}]/gu, '_').slice(0, 256) || 'attachment';
         const command = downloadSchema.omit({ id: true }).parse({ type: 'download', path, filename: name });
         await pending.request((id) => port.postMessage({ ...command, id }));
     }

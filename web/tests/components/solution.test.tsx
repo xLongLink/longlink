@@ -836,7 +836,8 @@ describe('SolutionPage', () => {
                     port.postMessage({ id: 1, path: 'entry.js' });
 
                     // Assert
-                    await vi.waitFor(() => expect(replies).toEqual([{ id: 1, source }]));
+                    const expected = [{ id: 1, source }];
+                    await vi.waitFor(() => expect(replies).toEqual(expected));
                 }
                 expect(moduleRequests).toHaveLength(initial === 'verified' ? 1 : 2);
 
@@ -1257,7 +1258,7 @@ describe('SolutionPage', () => {
         const frame = output.querySelector('iframe');
 
         if (!frame?.contentWindow) throw new Error('Missing isolated frame');
-        const session = frame.srcdoc.match(/__VIEW_SESSION__="(?<session>[^"]+)"/u)?.groups?.session;
+        const session = /__VIEW_SESSION__="(?<session>[^"]+)"/u.exec(frame.srcdoc)?.groups?.session;
 
         if (session === undefined) throw new Error('Missing bootstrap session');
         const transfer = vi.spyOn(frame.contentWindow, 'postMessage');

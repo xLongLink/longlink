@@ -133,7 +133,8 @@ it('saves theme by keyboard without discarding the name draft, then resets the d
         if (request.method !== 'PATCH') throw new Error(`Unexpected method: ${request.method}`);
         writes.push(await request.json());
 
-        return (await save).clone();
+        const response = await save;
+        return response.clone();
     });
 
     try {

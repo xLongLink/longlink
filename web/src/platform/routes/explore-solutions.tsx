@@ -46,43 +46,15 @@ export default function ExploreSolutions() {
     const solutions = isError ? [] : (data?.items ?? []);
     const total = data?.total ?? 0;
 
+    function reload() {
+        if (!isError && page > 1) setPage(1);
+        else void refetch();
+    }
+
     function renderResults() {
         if (isPending) return <LoadingSolutions />;
-        if (isError) {
-            return (
-                <Box overflow="clip" background="outline" padding={4} role="status">
-                    <Empty title="Unable to load solutions">
-                        <Button type="button" size="sm" variant="outline" onClick={() => void refetch()}>
-                            Retry
-                        </Button>
-                    </Empty>
-                </Box>
-            );
-        }
-        if (solutions.length === 0) {
-            return (
-                <Box overflow="clip" background="outline" padding={4} role="status">
-                    <Empty title="No public solutions">
-                        <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            onClick={() => {
-                                if (page > 1) {
-                                    setPage(1);
-
-                                    return;
-                                }
-
-                                void refetch();
-                            }}
-                        >
-                            {page > 1 ? 'First page' : 'Refresh'}
-                        </Button>
-                    </Empty>
-                </Box>
-            );
-        }
+        if (isError || solutions.length === 0)
+            return <EmptySolutions failed={isError} firstPage={page === 1} onRetry={reload} />;
         return (
             <>
                 <Stack as="ul" gap={4}>
@@ -192,5 +164,18 @@ function SolutionHeader({ solution }: { solution: PublicSolution }) {
                 </Badge>
             )}
         </Stack>
+    );
+}
+
+function EmptySolutions({ failed, firstPage, onRetry }: { failed: boolean; firstPage: boolean; onRetry: () => void }) {
+    const action = firstPage ? 'Refresh' : 'First page';
+    return (
+        <Box overflow="clip" background="outline" padding={4} role="status">
+            <Empty title={failed ? 'Unable to load solutions' : 'No public solutions'}>
+                <Button type="button" size="sm" variant="outline" onClick={onRetry}>
+                    {failed ? 'Retry' : action}
+                </Button>
+            </Empty>
+        </Box>
     );
 }

@@ -15,7 +15,7 @@ export const branding: Record<string, Blob> = { 'favicon.svg': new Blob([favicon
 for (const mode of ['light', 'dark']) {
     for (const extension of ['svg', 'ico']) {
         const name = `longlink-logo-${mode}.${extension}`;
-        branding[name] = Bun.file(Bun.resolveSync(`@xlonglink/core/assets/${name}`, import.meta.dir));
+        branding[name] = Bun.file(await Bun.resolve(`@xlonglink/core/assets/${name}`, import.meta.dir));
     }
 }
 branding['favicon.ico'] = branding['longlink-logo-light.ico'];

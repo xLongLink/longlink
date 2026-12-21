@@ -22,7 +22,7 @@ const arcs: MapArc[] = locations
     .slice(1)
     .map((location) => ({ id: `zurich-${location.id}`, from: locations[0].coordinates, to: location.coordinates }));
 const clusterLocations: MapMarker[] = locations.flatMap((location) =>
-    Array.from({ length: 12 }, (_, index) => ({
+    Array.from({ length: 12 }, (_value, index) => ({
         id: `${location.id}-${index}`,
         label: `${location.label} ${index + 1}`,
         coordinates: [
@@ -38,7 +38,7 @@ export function MapExample({ name }: { name: MapName }) {
         zoom: 5.8,
         controls: true,
         interactive: true,
-        'aria-label': name.replace(/(?<lower>[a-z])(?<upper>[A-Z])/gu, '$<lower> $<upper>')
+        'aria-label': name.replaceAll(/(?<lower>[a-z])(?<upper>[A-Z])/gu, '$<lower> $<upper>')
     } satisfies Parameters<typeof StreetMap>[0];
 
     return (

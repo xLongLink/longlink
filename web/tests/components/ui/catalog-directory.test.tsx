@@ -135,7 +135,7 @@ it('wires filtered file rows to scoped previews with their own asset path and ti
 it('switches the shipped usage period with keyboard controls and clears stale readouts when data is empty', async () => {
     const user = userEvent.setup();
 
-    const data = Array.from({ length: 30 }, (_, index) => ({
+    const data = Array.from({ length: 30 }, (_value, index) => ({
         date: `2026-10-${String(index + 1).padStart(2, '0')}`,
         claude: (index + 1) * 100_000,
         gpt: (index + 1) * 80_000,

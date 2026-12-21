@@ -28,7 +28,12 @@ function Refresh() {
     const client = useQueryClient();
 
     return (
-        <button type="button" onClick={() => void client.invalidateQueries({ queryKey: ['api'] })}>
+        <button
+            type="button"
+            onClick={() => {
+                void client.invalidateQueries({ queryKey: ['api'] });
+            }}
+        >
             Refresh rows
         </button>
     );

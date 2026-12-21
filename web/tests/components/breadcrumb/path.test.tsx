@@ -10,7 +10,12 @@ function HistoryBack() {
     const navigate = useNavigate();
 
     return (
-        <button type="button" onClick={() => void navigate(-1)}>
+        <button
+            type="button"
+            onClick={() => {
+                void navigate(-1);
+            }}
+        >
             Back
         </button>
     );

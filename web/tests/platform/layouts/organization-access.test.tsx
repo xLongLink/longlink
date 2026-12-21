@@ -98,7 +98,12 @@ it('keeps the shell and current content during refresh, but clears content when 
     function Navigation() {
         const navigate = useNavigate();
         return (
-            <button type="button" onClick={() => void navigate(`/orgs/${other}`)}>
+            <button
+                type="button"
+                onClick={() => {
+                    void navigate(`/orgs/${other}`);
+                }}
+            >
                 Switch test organization
             </button>
         );

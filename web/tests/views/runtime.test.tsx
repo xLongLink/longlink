@@ -350,18 +350,18 @@ it('shares scoped image and file bytes without colliding with JSON and refreshes
         const command = commandSchema.parse(event.data);
         if (command.type !== 'request') return;
         if (command.method === 'POST') {
-            writes++;
+            writes += 1;
             if (writes === 1) {
                 runtime.send({ id: command.id, ok: false, error: 'Write unavailable' });
             } else {
-                version++;
+                version += 1;
                 runtime.send({ id: command.id, ok: true, data: null });
             }
         } else if (command.binary === true) {
-            images++;
+            images += 1;
             runtime.send({ id: command.id, ok: true, data: new Blob([String(version)], { type: 'image/png' }) });
         } else {
-            reads++;
+            reads += 1;
             runtime.send({ id: command.id, ok: true, data: { version } });
         }
     });
@@ -492,7 +492,8 @@ async function initializeRuntime(source: string, hash = '') {
     document.body.append(mount);
     const channel = new MessageChannel();
     const runtimeUrl = pathToFileURL(path.resolve(import.meta.dirname, '../../src/views/runtime.tsx'));
-    runtimeUrl.searchParams.set('fixture', String(++runtimeSequence));
+    runtimeSequence += 1;
+    runtimeUrl.searchParams.set('fixture', String(runtimeSequence));
     const initialize = await loadRuntime(runtimeUrl.href);
     initialize(
         {

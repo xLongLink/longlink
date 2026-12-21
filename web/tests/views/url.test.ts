@@ -46,12 +46,14 @@ describe('resolveNavigationUrl', () => {
         expect(resolveNavigationUrl(baseUrl, path)).toBe(expected);
     });
 
-    it.each(['javascript:alert(1)', 'https://evil.example/items', '//evil.example/items', '\\evil.example/items'])(
-        'drops unsafe navigation destinations: %s',
-        (path) => {
-            expect(resolveNavigationUrl('/api', path)).toBe('');
-        }
-    );
+    it.each([
+        'javascript:alert(1)',
+        'https://evil.example/items',
+        '//evil.example/items',
+        String.raw`\evil.example/items`
+    ])('drops unsafe navigation destinations: %s', (path) => {
+        expect(resolveNavigationUrl('/api', path)).toBe('');
+    });
 });
 
 describe('resolveRequestUrl', () => {
@@ -67,7 +69,7 @@ describe('resolveRequestUrl', () => {
         'https://evil.example/items',
         '//evil.example/items',
         '///evil.example/items',
-        '\\evil.example/items',
+        String.raw`\evil.example/items`,
         'javascript:alert(1)',
         'data:text/html,payload'
     ])('rejects request URL evasion paths: %s', (path) => {

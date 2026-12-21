@@ -1,8 +1,8 @@
 import type { z } from 'zod';
-import type { FormEvent } from 'react';
 import * as forms from 'react-hook-form';
 import { useContext, useRef } from 'react';
 import type { ViewData } from '../protocol';
+import type { SyntheticEvent } from 'react';
 import { ApiErrorContext } from '@/lib/errors';
 import { ReportedError } from '@/lib/reported';
 import { RequestContext } from '../capabilities';
@@ -37,11 +37,10 @@ function encodeValues(values: unknown): [string, string | Blob][] {
     const data: [string, string | Blob][] = [];
     for (const [key, value] of Object.entries(values)) {
         for (const entry of Array.isArray(value) ? value : [value]) {
-            if (entry === null || entry === undefined) continue;
             if (entry instanceof Blob) data.push([key, entry]);
             else if (typeof entry === 'string' || typeof entry === 'number' || typeof entry === 'boolean') {
                 data.push([key, String(entry)]);
-            } else {
+            } else if (entry !== null && entry !== undefined) {
                 throw new Error(`Unsupported form value for "${key}": expected a primitive or file`);
             }
         }
@@ -59,7 +58,7 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
 ): forms.UseFormReturn<T, unknown, U> & {
     schema: z.ZodType<U, T> | undefined;
     submit: (data?: T | FormData) => Promise<void>;
-    onSubmit: (event?: FormEvent<HTMLFormElement>) => Promise<void>;
+    onSubmit: (event?: SyntheticEvent<HTMLFormElement>) => Promise<void>;
 } {
     const request = useContext(RequestContext);
     const reportError = useContext(ApiErrorContext);
@@ -78,10 +77,10 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
                 input = formValues(input) as T;
             }
             return await zodResolver(schema)(input, context, resolverOptions);
-        } catch (cause) {
-            const error = await fail(cause);
+        } catch (error) {
+            const failure = await fail(error);
             const errors: forms.FieldErrors<T> = {};
-            forms.set(errors, 'root', { type: 'submission', message: error.message });
+            forms.set(errors, 'root', { type: 'submission', message: failure.message });
             return { values: {}, errors };
         }
     };
@@ -111,8 +110,8 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
             const data = encodeValues(payload);
             const result = await request(path, { method, form: data });
             await options?.onSuccess?.(result);
-        } catch (cause) {
-            await fail(cause);
+        } catch (error) {
+            await fail(error);
         }
     };
 
@@ -129,7 +128,7 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
         }
     });
 
-    const onSubmit = async (event?: FormEvent<HTMLFormElement>): Promise<void> => {
+    const onSubmit = async (event?: SyntheticEvent<HTMLFormElement>): Promise<void> => {
         event?.preventDefault();
         event?.stopPropagation();
         try {

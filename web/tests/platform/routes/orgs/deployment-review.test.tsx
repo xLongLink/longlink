@@ -42,10 +42,8 @@ describe('DeploymentReview', () => {
         const { promise: refresh, resolve } = Promise.withResolvers<Response>();
         const finishRefresh = () => resolve(Response.json([{ id: solutionId }]));
         client.setQueryData(['api', path], []);
-        const observer = new QueryObserver(client, {
-            ...apiQueryOptions(path, z.array(z.unknown())),
-            refetchOnMount: false
-        });
+        const options = apiQueryOptions(path, z.array(z.unknown()));
+        const observer = new QueryObserver(client, { ...options, refetchOnMount: false });
         const unsubscribe = observer.subscribe(vi.fn<() => void>());
         const deploy = vi.fn(() => new Response(null, { status: 204 }));
         const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (resource, init) => {
