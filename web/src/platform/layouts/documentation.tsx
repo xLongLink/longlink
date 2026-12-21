@@ -46,7 +46,7 @@ const elements = { a: DocsLink, pre: CodeBlock, table: DocsTable, DocsTabs };
 
 export default function DocumentationLayout() {
     const { pathname, hash, search } = useLocation();
-    const path = pathname.replace(/\/+$/, '');
+    const path = pathname.replace(/\/+$/u, '');
     if (path === viewsUrl && hash) {
         const category = Object.entries(viewPaths).find(([name]) => `#${name.toLowerCase()}` === hash);
         if (category) return <Navigate replace to={`${category[1]}/${search}`} />;

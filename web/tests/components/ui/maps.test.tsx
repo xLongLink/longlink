@@ -123,8 +123,8 @@ jest.mock('maplibre-gl', () => ({
             this.center = options.center;
             this.zoom = options.zoom;
         }
-        public stop() {}
-        public setProjection() {}
+        public stop = vi.fn<() => void>();
+        public setProjection = vi.fn<() => void>();
         public setStyle(style: unknown) {
             this.styles.push(style);
             this.fire('style.load');

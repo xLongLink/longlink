@@ -24,9 +24,9 @@ function isIconName(name: string): name is IconName {
 /** Formats a View filename, including dynamic parameter files, as its display title. */
 function viewLabel(path: string): string {
     // SDK paths omit the extension; custom manifests may retain it.
-    const filename = path.substring(path.lastIndexOf('/') + 1).replace(/\.jsx$/, '');
+    const filename = path.substring(path.lastIndexOf('/') + 1).replace(/\.jsx$/u, '');
 
-    return startCase(filename.replace(/^\[(.*)\]$/, '$1'));
+    return startCase(filename.replace(/^\[(?<name>.*)\]$/u, '$<name>'));
 }
 
 /** Resolves the current manifest-defined View and renders its page frame. */

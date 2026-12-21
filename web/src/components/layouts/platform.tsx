@@ -27,13 +27,13 @@ interface PlatformProps {
 
 /** Finds the longest platform tab path that matches a pathname. */
 function findActiveTab(tabs: readonly NavigationTab[], pathname: string): NavigationTab | undefined {
-    const normalizedPathname = pathname.replace(/\/+$/, '') || '/';
+    const normalizedPathname = pathname.replace(/\/+$/u, '') || '/';
     let bestTab: NavigationTab | undefined;
     let bestMatchLength = 0;
 
     // Rank normalized paths while retaining the original tab identity.
     for (const tab of tabs) {
-        const tabPathname = tab.href.replace(/\/+$/, '') || '/';
+        const tabPathname = tab.href.replace(/\/+$/u, '') || '/';
 
         if (tabPathname !== normalizedPathname && !normalizedPathname.startsWith(`${tabPathname}/`)) continue;
 

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { z } from 'zod';
+import { noop } from 'es-toolkit';
 import { act, useState } from 'react';
 import { withMounted } from '../../../render';
 import { describe, expect, it, vi } from 'vitest';
@@ -333,7 +334,7 @@ describe('DeploymentReview', () => {
     async function withReview(
         inspect: () => Response,
         check: (submissions: { path: string; body: unknown }[]) => Promise<void>,
-        onClose: () => void = () => {},
+        onClose: () => void = noop,
         deploy: () => Response = () => new Response(null, { status: 204 })
     ) {
         const submissions: { path: string; body: unknown }[] = [];
@@ -399,7 +400,7 @@ function ReviewHost({ onClose }: { onClose: () => void }) {
     return open ? (
         <DeploymentReview
             item={{ id: solutionId, name: 'Sample' }}
-            onSaved={async () => {}}
+            onSaved={async () => noop()}
             onClose={() => {
                 onClose();
                 setOpen(false);

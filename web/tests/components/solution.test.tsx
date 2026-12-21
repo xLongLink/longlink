@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
+import { noop } from 'es-toolkit';
 import { createHash } from 'node:crypto';
 import { createRoot } from 'react-dom/client';
 import { Dialog } from '@base-ui/react/dialog';
@@ -192,7 +193,7 @@ describe('SolutionPage', () => {
 
         const output = await renderPage('/');
         await vi.waitFor(async () => {
-            await act(async () => {});
+            await act(async () => noop());
             expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings');
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
@@ -207,7 +208,7 @@ describe('SolutionPage', () => {
         ]);
         await act(async () => links[1].click());
         await vi.waitFor(async () => {
-            await act(async () => {});
+            await act(async () => noop());
             expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/orders');
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
@@ -229,7 +230,7 @@ describe('SolutionPage', () => {
 
         const output = await renderPage('/');
         await vi.waitFor(async () => {
-            await act(async () => {});
+            await act(async () => noop());
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
         expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/');
@@ -350,14 +351,14 @@ describe('SolutionPage', () => {
             );
             const args: readonly unknown[] = transfer.mock.calls[0] ?? [];
             const ports = args.at(2);
-            const assets: unknown = Array.isArray(ports) ? ports[1] : null;
-            if (!(assets instanceof MessagePort)) throw new Error('Missing asset capability');
+            const port: unknown = Array.isArray(ports) ? ports[1] : null;
+            if (!(port instanceof MessagePort)) throw new Error('Missing asset capability');
             const closed = vi.fn<() => void>();
-            assets.on('close', closed);
+            port.on('close', closed);
 
             try {
                 // Act
-                assets.postMessage(message);
+                port.postMessage(message);
 
                 // Assert
                 await vi.waitFor(() => {
@@ -366,7 +367,7 @@ describe('SolutionPage', () => {
                     expect(closed).toHaveBeenCalled();
                 });
             } finally {
-                assets.close();
+                port.close();
             }
         }
     );
@@ -437,13 +438,12 @@ describe('SolutionPage', () => {
             await act(async () => release(Response.json({ value: 'late' })));
 
             // Drain the resumed transport and queued port messages without sleeping.
-            let drained = false;
-            barrier.port2.onmessage = () => {
-                drained = true;
-            };
+            const drained = Promise.withResolvers<MessageEvent>();
+            barrier.port2.addEventListener('message', drained.resolve, { once: true });
+            barrier.port2.start();
 
             barrier.port1.postMessage(null);
-            await vi.waitFor(() => expect(drained).toBe(true));
+            await drained.promise;
             expect(replies).toEqual([]);
         } finally {
             await act(async () => release(Response.json(null)));
@@ -975,7 +975,7 @@ describe('SolutionPage', () => {
         );
         const output = await renderPage('/home');
         await vi.waitFor(async () => {
-            await act(async () => {});
+            await act(async () => noop());
             expect(output.querySelector('h1')?.textContent).toBe('Unable to load this view');
             expect(
                 mountedClient
@@ -1084,7 +1084,7 @@ describe('SolutionPage', () => {
                     .spyOn(parent, 'getBoundingClientRect')
                     .mockReturnValue(new DOMRect(280, -160, 1040, 1600));
                 const layout = vi.fn<(message: unknown) => void>();
-                port.onmessage = (event) => layout(event.data);
+                port.on('message', layout);
                 const frameDocument = frame.contentDocument;
                 const frameWindow = frame.contentWindow;
                 const source = frame.srcdoc;
@@ -1248,13 +1248,13 @@ describe('SolutionPage', () => {
     /** Observes the ready frame's capability transfer without dispatching a handshake. */
     async function observeView(output: HTMLElement) {
         await vi.waitFor(async () => {
-            await act(async () => {});
+            await act(async () => noop());
             expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy');
         });
         const frame = output.querySelector('iframe');
 
         if (!frame?.contentWindow) throw new Error('Missing isolated frame');
-        const session = frame.srcdoc.match(/__VIEW_SESSION__="([^"]+)"/)?.[1];
+        const session = frame.srcdoc.match(/__VIEW_SESSION__="(?<session>[^"]+)"/u)?.groups?.session;
 
         if (session === undefined) throw new Error('Missing bootstrap session');
         const transfer = vi.spyOn(frame.contentWindow, 'postMessage');

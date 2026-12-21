@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { act } from 'react';
 import { useForm } from '@/views';
+import { noop } from 'es-toolkit';
 import { withMounted } from '../render';
 import { it, expect, vi } from 'vitest';
 import { RequestContext } from '@/views/capabilities';
@@ -80,7 +81,7 @@ it('keeps a scoped submission guarded until its success callback completes', asy
             // Act
             const submission = submit(new FormData());
             expect(submit(new FormData())).toBe(submission);
-            await act(async () => {});
+            await act(async () => noop());
 
             // Assert
             expect(onSuccess).toHaveBeenCalledTimes(1);

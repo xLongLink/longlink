@@ -139,8 +139,8 @@ export const componentDocumentation = componentPages.map((component) => ({
     slug:
         component.slug ??
         component.name
-            .replace(/([a-z])([A-Z])/g, '$1-$2')
-            .replace(/\s+/g, '-')
+            .replace(/(?<lower>[a-z])(?<upper>[A-Z])/gu, '$<lower>-$<upper>')
+            .replace(/\s+/gu, '-')
             .toLowerCase()
 }));
 
