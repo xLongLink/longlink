@@ -74,7 +74,7 @@ it('installs the initial request persona before passive requests and reloads onl
                 await act(async () => await events.click(auditUser));
                 expect(reload).toHaveBeenCalledTimes(1);
                 expect(getDevelopmentUser(users)?.user.id).toBe('audit-1');
-                expect(JSON.parse(decodeURIComponent(document.cookie.split('=')[1]))).toEqual(users[0]);
+                expect(readProfile()).toEqual(users[0]);
                 expect(observedRoles).toEqual(['write']);
             }
         );
@@ -99,7 +99,7 @@ it('repairs stale identity details by ID before business requests and marks only
     /** Observes the identity sent across the cookie boundary at request startup. */
     function BusinessRequests() {
         useEffect(() => {
-            observedUsers.push(JSON.parse(decodeURIComponent(document.cookie.split('=')[1])));
+            observedUsers.push(readProfile());
         }, []);
 
         return null;
@@ -147,7 +147,7 @@ it.each(['%invalid', encodeURIComponent(JSON.stringify({ user: { id: 'removed-us
                 async (output) => {
                     // Assert
                     expect(output.querySelector('button')?.getAttribute('aria-label')).toBe('Audit user');
-                    expect(JSON.parse(decodeURIComponent(document.cookie.split('=')[1]))).toEqual(users[0]);
+                    expect(readProfile()).toEqual(users[0]);
                 }
             );
         } finally {
@@ -155,3 +155,8 @@ it.each(['%invalid', encodeURIComponent(JSON.stringify({ user: { id: 'removed-us
         }
     }
 );
+
+function readProfile(): unknown {
+    const [, value] = document.cookie.split('=');
+    return JSON.parse(decodeURIComponent(value));
+}

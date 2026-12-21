@@ -21,10 +21,8 @@ it('gates creation on inspection and validation, retaining configuration through
     const path = '/api/v1/organizations/organization/solutions';
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
     client.setQueryData(['api', path], []);
-    const observer = new QueryObserver(client, {
-        ...apiQueryOptions(path, z.array(z.unknown())),
-        refetchOnMount: false
-    });
+    const query = apiQueryOptions(path, z.array(z.unknown()));
+    const observer = new QueryObserver(client, { ...query, refetchOnMount: false });
     const unsubscribe = observer.subscribe(noop);
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
 

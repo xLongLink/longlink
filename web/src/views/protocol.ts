@@ -58,12 +58,14 @@ export const moduleRequestSchema = z
 
 export const moduleMessageSchema = z.union([moduleRequestSchema, z.object({ type: z.literal('failed') }).strict()]);
 
+const formEntry = z.tuple([z.string(), z.union([z.string(), z.instanceof(Blob)])]);
+
 export const requestPayloadSchema = z
     .object({
         type: z.literal('request'),
         path: z.string().min(1),
         method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']),
-        form: z.array(z.tuple([z.string(), z.union([z.string(), z.instanceof(Blob)])])).optional(),
+        form: z.array(formEntry).optional(),
         binary: z.boolean().optional()
     })
     .strict()
@@ -111,16 +113,11 @@ export type DownloadCommand = z.output<typeof downloadSchema>;
 // Replies contain only backend JSON or binary responses, never arbitrary runtime objects.
 export const responseSchema = z.json();
 
+const viewDataSchema = z.union([responseSchema, z.instanceof(Blob)]);
 export type ViewData = z.output<typeof responseSchema> | Blob;
 
 const replySchema = z.discriminatedUnion('ok', [
-    z
-        .object({
-            id: z.number().int().nonnegative(),
-            ok: z.literal(true),
-            data: z.union([responseSchema, z.instanceof(Blob)])
-        })
-        .strict(),
+    z.object({ id: z.number().int().nonnegative(), ok: z.literal(true), data: viewDataSchema }).strict(),
     z.object({ id: z.number().int().nonnegative(), ok: z.literal(false), error: z.string() }).strict()
 ]);
 

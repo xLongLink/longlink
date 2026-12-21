@@ -308,7 +308,8 @@ it('coordinates the composed starter country panel and recovers its map without 
 });
 
 it('keeps bundled country boundaries from stretching across the map at the date line', () => {
-    const polygonCoordinates = z.array(z.array(z.array(z.number())));
+    const ringSchema = z.array(z.array(z.number()));
+    const polygonCoordinates = z.array(ringSchema);
     const geometrySchema = z.discriminatedUnion('type', [
         z.object({ type: z.literal('Polygon'), coordinates: polygonCoordinates }),
         z.object({ type: z.literal('MultiPolygon'), coordinates: polygonCoordinates.array() })

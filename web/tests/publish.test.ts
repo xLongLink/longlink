@@ -116,10 +116,11 @@ it.each(['staging', 'promotion', 'rollback'])('preserves the previous build afte
             // Assert
             if (stage === 'rollback') {
                 await expect(result).rejects.toThrow('Asset publication and rollback failed');
-                const [backup] = await fs.readdir(path.dirname(destination));
-                expect(
-                    await fs.readFile(path.join(path.dirname(destination), backup, 'previous', 'index.html'), 'utf8')
-                ).toBe('Working build');
+                const parent = path.dirname(destination);
+                const [backup] = await fs.readdir(parent);
+                expect(await fs.readFile(path.join(parent, backup, 'previous', 'index.html'), 'utf8')).toBe(
+                    'Working build'
+                );
             } else {
                 await expect(result).rejects.toBe(failure);
                 expect(await fs.readFile(path.join(destination, 'index.html'), 'utf8')).toBe('Working build');
