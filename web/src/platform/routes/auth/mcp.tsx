@@ -66,20 +66,15 @@ function ConnectionDetails({ consent }: { consent: Consent }) {
     return (
         <Stack gap={2}>
             <Text as="p">{consent.client_name} requests access to LongLink.</Text>
-            <details className="text-xs text-muted-foreground">
-                <summary className="w-fit cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2">
-                    Connection details
-                </summary>
-                <Stack gap={2} paddingBlock={2}>
-                    <Text as="p" size="xs" tone="muted">
-                        Uses your current permissions. Expires after {Math.round(consent.expires_in / 86_400)} days.
-                    </Text>
-                    <p className="break-all">{consent.redirect_uri}</p>
-                    <Text as="p" size="xs" tone="muted">
-                        Client names are self-reported. Approve only if you recognize this callback.
-                    </Text>
-                </Stack>
-            </details>
+            <Text as="p" size="xs" tone="muted">
+                Uses your current permissions. Expires after {Math.round(consent.expires_in / 86_400)} days.
+            </Text>
+            <Text as="p" size="xs" tone="muted">
+                Client names are self-reported. Approve only if you recognize this callback.
+            </Text>
+            <Text as="p" size="xs" font="mono">
+                {consent.redirect_uri}
+            </Text>
         </Stack>
     );
 }
