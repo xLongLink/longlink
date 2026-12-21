@@ -1,9 +1,8 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { flushSync } from 'react-dom';
 import { it, vi, expect } from 'vitest';
+import { mountRoot } from '../../../render';
 import { MemoryRouter } from 'react-router';
-import { createRoot } from 'react-dom/client';
 import { ApiErrorContext } from '@/lib/errors';
 import Invoices from '@/platform/routes/orgs/invoices';
 import { AppearanceProvider } from '@/components/appearance';
@@ -23,7 +22,7 @@ const invoice = {
 /** Mounts the section with real providers and an isolated HTTP API boundary. */
 async function withInvoices(
     respond: (request: Request) => Response | Promise<Response>,
-    check: (output: HTMLElement, render: (canManage: boolean) => void, errors: unknown[]) => Promise<void>
+    check: (output: HTMLElement, render: (canManage: boolean) => Promise<void>, errors: unknown[]) => Promise<void>
 ) {
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
@@ -32,39 +31,35 @@ async function withInvoices(
     });
 
     const base = '/api/v1/organizations/acme';
-    const output = document.createElement('section');
-    document.body.append(output);
-    const root = createRoot(output, { onCaughtError: vi.fn<() => void>() });
+    const root = mountRoot({ onCaughtError: vi.fn<() => void>() });
+    const { output } = root;
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
     const errors: unknown[] = [];
 
     // Keep all request and rendering state local to this mounted section.
-    function render(canManage: boolean) {
-        flushSync(() => {
-            root.render(
-                <MemoryRouter>
-                    <AppearanceProvider preference={{ theme: 'dark' }}>
-                        <QueryClientProvider client={client}>
-                            <ApiErrorContext
-                                value={(error) => {
-                                    errors.push(error);
-                                }}
-                            >
-                                <Invoices base={base} canManage={canManage} />
-                            </ApiErrorContext>
-                        </QueryClientProvider>
-                    </AppearanceProvider>
-                </MemoryRouter>
-            );
-        });
+    async function render(canManage: boolean) {
+        await root.render(
+            <MemoryRouter>
+                <AppearanceProvider preference={{ theme: 'dark' }}>
+                    <QueryClientProvider client={client}>
+                        <ApiErrorContext
+                            value={(error) => {
+                                errors.push(error);
+                            }}
+                        >
+                            <Invoices base={base} canManage={canManage} />
+                        </ApiErrorContext>
+                    </QueryClientProvider>
+                </AppearanceProvider>
+            </MemoryRouter>
+        );
     }
 
     try {
         await check(output, render, errors);
     } finally {
-        root.unmount();
+        await root.unmount();
         client.clear();
-        output.remove();
         transport.mockRestore();
     }
 }
@@ -85,14 +80,14 @@ it('loads private invoices only with owner access and hides them when access is 
             },
             async (output, render) => {
                 // Act
-                render(false);
+                await render(false);
 
                 // Assert
                 expect(output.querySelector('table')).toBeNull();
                 expect(requests).toEqual([]);
 
                 // Act
-                render(true);
+                await render(true);
                 await vi.waitFor(() => expect(requests).toEqual(['GET /api/v1/organizations/acme/invoices']));
 
                 // Assert
@@ -114,7 +109,7 @@ it('loads private invoices only with owner access and hides them when access is 
                 expect(requests).toHaveLength(1);
 
                 // Act
-                render(false);
+                await render(false);
 
                 // Assert
                 expect(output.querySelector('table')).toBeNull();
@@ -142,7 +137,7 @@ it('keeps a failed invoice read inside the section and retries it successfully',
         },
         async (output, render, errors) => {
             // Act
-            render(true);
+            await render(true);
 
             // Assert
             await vi.waitFor(() => expect(output.textContent).toContain('Unable to load this page.'));
@@ -181,7 +176,7 @@ it('displays invoice minor units with each currency’s precision and keeps UTC 
         () => Response.json(invoices),
         async (output, render) => {
             // Act
-            render(true);
+            await render(true);
 
             // Assert
             await vi.waitFor(() => expect(output.querySelectorAll('[data-slot="currency"]')).toHaveLength(3));
