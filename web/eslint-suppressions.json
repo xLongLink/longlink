@@ -129,11 +129,6 @@
     "tests/components/layouts/platform.test.tsx": { "max-statements": { "count": 3 } },
     "tests/components/navbar.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 4 } },
     "tests/components/profile.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 3 } },
-    "tests/components/solution.test.tsx": {
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 7 },
-        "max-statements": { "count": 19 }
-    },
     "tests/components/ui/catalog-directory.test.tsx": {
         "func-names": { "count": 2 },
         "max-lines-per-function": { "count": 1 },
