@@ -3,7 +3,7 @@ description: Build and package a LongLink project for deployment.
 updated: '2026-12-21'
 ---
 
-Package your Solution as a container image. The Bun image script requires Docker on Linux x64.
+Package your Solution as a container image. Run the Bun example on Linux x64 with Docker.
 
 :::tabs
 
@@ -12,7 +12,13 @@ longlink build --tag dev
 ```
 
 ```bash title="Bun"
-bun run image orders:dev
+bun run build
+catalog=$(LONGLINK_ENV=development dist/solution permissions)
+version=$(bun -p 'require("./package.json").version')
+docker build -f template/Dockerfile \
+    --label "dev.longlink.permissions=$catalog" \
+    --label "org.opencontainers.image.version=$version" \
+    -t orders:dev .
 ```
 
 :::

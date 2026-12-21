@@ -1,7 +1,16 @@
 {
     "name": "longlink",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "description": "Bun SDK and CLI for building LongLink Solutions.",
+    "homepage": "https://www.longlink.dev/docs/sdk/",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/xLongLink/longlink.git",
+        "directory": "sdk/bun"
+    },
+    "engines": {
+        "bun": ">=1.5.0"
+    },
     "license": "UNLICENSED",
     "bin": {
         "longlink": "bin/longlink.ts"
@@ -18,6 +27,7 @@
     "scripts": {
         "check": "bun lint --quiet && bun fmt --check",
         "format": "bun lint --quiet --fix && bun fmt",
+        "prepack": "test -s dist/web/views/runtime.json && test -s dist/jsx/frontend.d.ts && test -s dist/jsx/components.json",
         "predev": "test -f dist/web/views/runtime.json || bun run frontend",
         "dev": "bun bin/longlink.ts dev",
         "migrate": "bun bin/longlink.ts migrate",

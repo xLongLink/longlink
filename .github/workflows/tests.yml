@@ -340,6 +340,23 @@ jobs:
                   bun run typecheck
                   bun test tests
 
+            - name: Verify the installable Bun SDK
+              working-directory: sdk/bun
+              run: |
+                  if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+                      bun pm version "${GITHUB_REF_NAME#v}" --no-git-tag-version
+                  fi
+                  bun pm pack --quiet --filename "$RUNNER_TEMP/longlink.tgz"
+                  bash scripts/smoke.sh "$RUNNER_TEMP/longlink.tgz"
+
+            - name: Upload tested npm package
+              if: github.ref_type == 'tag'
+              uses: actions/upload-artifact@v7.0.2
+              with:
+                  name: bun-sdk
+                  path: ${{ runner.temp }}/longlink.tgz
+                  if-no-files-found: error
+
             - name: Check web lint and formatting
               working-directory: web
               run: bun run check

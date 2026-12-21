@@ -13,7 +13,6 @@ uv run pytest
 ```
 
 ```bash title="Bun"
-bun run frontend
 bun test
 ```
 
@@ -44,7 +43,7 @@ import { connect, frontend, longlink, settings } from 'longlink';
 
 test('health check', async () => {
     const config = settings({ LONGLINK_ENV: 'testing' });
-    const web = await frontend('template/src/views', 'dist/web');
+    const web = await frontend('template/src/views', 'node_modules/longlink/dist/web');
     const connection = await connect(config);
     try {
         const app = longlink(config, connection.database, web);
