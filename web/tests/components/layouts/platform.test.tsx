@@ -103,31 +103,20 @@ it('keeps mobile and desktop collapse preferences independent across viewport ch
             <h1>Overview</h1>
         </Platform>,
         async (output) => {
-            // Assert
-            expect(output.querySelector('button[aria-label="Collapse sidebar"]')).not.toBeNull();
+            async function toggle(action: 'Expand' | 'Collapse') {
+                const button = output.querySelector<HTMLButtonElement>(`button[aria-label="${action} sidebar"]`);
+                if (!button) throw new Error(`Expected ${action} sidebar button`);
+                await act(async () => button.click());
+            }
 
             // Act
-            await act(async () =>
-                output.querySelector<HTMLButtonElement>('button[aria-label="Collapse sidebar"]')?.click()
-            );
+            await toggle('Collapse');
+            expect(output.querySelector('[aria-label="LongLink home"] svg')?.getAttribute('width')).toBe('32');
             await act(async () => viewport.setViewport({ width: 767 }));
-
-            // Assert
-            expect(output.querySelector('button[aria-label="Expand sidebar"]')).not.toBeNull();
-
-            // Act
-            await act(async () =>
-                output.querySelector<HTMLButtonElement>('button[aria-label="Expand sidebar"]')?.click()
-            );
+            await toggle('Expand');
+            expect(document.querySelector('[aria-label="LongLink home"] svg')?.getAttribute('width')).toBe('100%');
             await act(async () => viewport.setViewport({ width: 1280 }));
-
-            // Assert
-            expect(output.querySelector('button[aria-label="Expand sidebar"]')).not.toBeNull();
-
-            // Act
-            await act(async () =>
-                output.querySelector<HTMLButtonElement>('button[aria-label="Expand sidebar"]')?.click()
-            );
+            await toggle('Expand');
             await act(async () => viewport.setViewport({ width: 767 }));
 
             // Assert
