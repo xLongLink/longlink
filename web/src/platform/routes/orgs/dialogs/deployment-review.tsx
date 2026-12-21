@@ -7,7 +7,7 @@ import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import type { Solution } from '@/platform/hooks/use-organization-solutions';
 import { useForm, useWatch, Controller, type ResolverResult } from 'react-hook-form';
-import { Field, Icon, Text, Input, Stack, Button, Checkbox } from '@xlonglink/core/ui';
+import { Box, Field, Icon, Text, Input, Stack, Button, Checkbox } from '@xlonglink/core/ui';
 
 export type DeploymentSolution = Pick<Solution, 'id' | 'name'>;
 
@@ -136,13 +136,17 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
             {candidate ? (
                 <>
                     <Stack direction="horizontal" align="center" gap={3}>
-                        <span className="min-w-0 flex-1 break-all text-center font-mono text-sm text-muted-foreground">
-                            {(candidate.current_version ?? '') || imageDigest(candidate.current_image)}
-                        </span>
+                        <Box width="50%">
+                            <Text font="mono" size="sm" align="center" tone="muted">
+                                {(candidate.current_version ?? '') || imageDigest(candidate.current_image)}
+                            </Text>
+                        </Box>
                         <Icon icon="arrow-right" tone="muted" aria-hidden="true" />
-                        <span className="min-w-0 flex-1 break-all text-center font-mono text-sm">
-                            {(candidate.metadata.version ?? '') || imageDigest(candidate.metadata.image)}
-                        </span>
+                        <Box width="50%">
+                            <Text font="mono" size="sm" align="center">
+                                {(candidate.metadata.version ?? '') || imageDigest(candidate.metadata.image)}
+                            </Text>
+                        </Box>
                     </Stack>
                     {candidate.metadata.environments?.map((environment) => {
                         // Resolve the configured secret and its local draft without exposing its value.
