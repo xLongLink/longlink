@@ -1,6 +1,7 @@
 import { useParams } from 'react-router';
+import { buildBreadcrumbs } from '@/components/ui/breadcrumbs';
+import { Breadcrumbs, type BreadcrumbEntry } from '@xlonglink/core/ui';
 import type { OrganizationIdentity } from '@/components/ui/organization-switcher';
-import { Breadcrumbs, buildBreadcrumbs, type BreadcrumbItem } from '@/components/ui/breadcrumbs';
 
 /** Renders resolved organization identity for the actual navigation layout. */
 export function OrganizationBreadcrumb({
@@ -13,7 +14,7 @@ export function OrganizationBreadcrumb({
     // Append only the View path, keeping organization and Solution UUIDs out of labels.
     const { solution, '*': path = '' } = useParams();
     const solutionHref = `/orgs/${organization.id}/solutions/${solution}`;
-    const items: BreadcrumbItem[] = [{ label: organization.name ?? 'Organization', href: `/orgs/${organization.id}` }];
+    const items: BreadcrumbEntry[] = [{ label: organization.name ?? 'Organization', href: `/orgs/${organization.id}` }];
 
     // Include resolved Solution identity before its relative View path.
     if (solutionName !== undefined) {
