@@ -41,7 +41,7 @@ export function TestAccountProvider({
 export function renderPlatform(
     children: ReactNode,
     path = '/',
-    resources: ReadonlyArray<readonly [string, object]> = [],
+    resources: readonly (readonly [string, object])[] = [],
     pattern = '*',
     context: typeof membership | OrganizationContext = membership
 ) {

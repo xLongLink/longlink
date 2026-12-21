@@ -322,8 +322,8 @@ it('keeps bundled country boundaries from stretching across the map at the date 
         for (const polygon of polygons) {
             for (const ring of polygon) {
                 expect(new Set(ring.map((point) => `${point[0]},${point[1]}`)).size).toBeGreaterThanOrEqual(3);
-                expect(ring[0]).toEqual(ring[ring.length - 1]);
-                for (let index = 1; index < ring.length; index++) {
+                expect(ring[0]).toEqual(ring.at(-1));
+                for (let index = 1; index < ring.length; index += 1) {
                     const previous = ring[index - 1];
                     const current = ring[index];
                     if (previous[1] === -90 && current[1] === -90) continue;

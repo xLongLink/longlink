@@ -115,7 +115,7 @@ if (sdk) {
         const pattern = `/${route.path}`;
         if (pages.includes(pattern)) return [];
         return (pattern.endsWith('/*') ? [pattern.slice(0, -2), pattern] : [pattern]).map((url) =>
-            url.replace(/:(?<param>[^/]+)/gu, '{$<param>}').replace(/\*/gu, '{path:path}')
+            url.replaceAll(/:(?<param>[^/]+)/gu, '{$<param>}').replaceAll('*', '{path:path}')
         );
     }
     await Bun.write(`${directory}/spa.json`, JSON.stringify(routes.flatMap(spa)));

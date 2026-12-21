@@ -49,7 +49,7 @@ export default function OrganizationManagement({ presentation }: { presentation:
     const settings = presentation === 'settings';
 
     // List pending invitations above memberships in the same organization table.
-    const rows: Array<(typeof invitations)[number] | (typeof memberships)[number]> = [...invitations, ...memberships];
+    const rows: ((typeof invitations)[number] | (typeof memberships)[number])[] = [...invitations, ...memberships];
 
     return (
         <>

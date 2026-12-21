@@ -131,7 +131,7 @@ it('retains its query runtime through StrictMode replay and clears it after unmo
     function PendingQuery() {
         const queryClient = useQueryClient();
         useEffect(() => {
-            effects++;
+            effects += 1;
             observed.client = queryClient;
             queryClient.setQueryData(['api', 'retained'], 'Cached document');
             void queryClient.prefetchQuery({
@@ -307,7 +307,12 @@ it('reports one failed GET shared by observers, supports dismissal, and recovers
         return (
             <>
                 <p>{orders.data?.name ?? (orders.error ? 'Read failed' : 'Loading')}</p>
-                <button type="button" onClick={() => void orders.refetch()}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        void orders.refetch();
+                    }}
+                >
                     Reload orders
                 </button>
             </>

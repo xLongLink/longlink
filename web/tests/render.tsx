@@ -27,11 +27,7 @@ export function hasViewport(
 }
 
 /** Renders a component through real theme, routing, and query providers without browser automation. */
-export function renderStatic(
-    children: ReactNode,
-    path = '/',
-    resources: ReadonlyArray<readonly [string, object]> = []
-) {
+export function renderStatic(children: ReactNode, path = '/', resources: readonly (readonly [string, object])[] = []) {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
 
     // Seed explicit server responses without replacing query or rendering behavior.

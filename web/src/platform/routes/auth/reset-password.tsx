@@ -67,8 +67,8 @@ function ResetPasswordForm() {
         async (payload: ResetPasswordValues) => {
             try {
                 await api('/api/v1/auth/reset-password', { json: payload, method: 'POST' });
-            } catch (cause: unknown) {
-                if (!isBadTokenError(cause)) throw cause;
+            } catch (error: unknown) {
+                if (!isBadTokenError(error)) throw error;
                 form.setError('root.credential', { type: 'expired' });
             }
         },

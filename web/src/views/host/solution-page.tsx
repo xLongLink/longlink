@@ -122,7 +122,13 @@ export function SolutionPage({
     } else if (viewsError) {
         content = (
             <PageError description="The solution definition could not be loaded." title="Unable to load this solution">
-                <Button type="button" variant="outline" onClick={() => void refetchManifest()}>
+                <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                        void refetchManifest();
+                    }}
+                >
                     Retry
                 </Button>
             </PageError>

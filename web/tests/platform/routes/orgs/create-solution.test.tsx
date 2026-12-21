@@ -179,7 +179,7 @@ it('gates creation on inspection and validation, retaining configuration through
 it('reports failed inspection and allows retrying the same image without losing the draft', async () => {
     // Arrange
     const image = 'ghcr.io/xlonglink/sample:latest';
-    const responses: Array<(response: Response) => void> = [];
+    const responses: ((response: Response) => void)[] = [];
     const reportError = vi.fn<(error: unknown) => void>();
     const onClose = vi.fn<() => void>();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {

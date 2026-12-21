@@ -200,7 +200,7 @@ it.each([
 
 it('prevents duplicate decisions while pending and permits retry after a reported, invalid redirect response', async () => {
     // Arrange
-    const decisions: Array<{ request: Request; respond: (response: Response) => void }> = [];
+    const decisions: { request: Request; respond: (response: Response) => void }[] = [];
     const reportError = vi.fn<(error: unknown) => void>();
     const url = 'https://client.example/callback?error=access_denied';
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {

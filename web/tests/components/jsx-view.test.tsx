@@ -371,10 +371,20 @@ it('updates menu fragments and query keys independently and restores history ove
                     {location.search}
                     {location.hash}
                 </output>
-                <button type="button" onClick={() => void navigate(-1)}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        void navigate(-1);
+                    }}
+                >
                     Back
                 </button>
-                <button type="button" onClick={() => void navigate(1)}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        void navigate(1);
+                    }}
+                >
                     Forward
                 </button>
             </>

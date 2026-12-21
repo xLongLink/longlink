@@ -108,7 +108,7 @@ describe('Solution download filename admission', () => {
         expect(parsed).toHaveProperty('filename', filename);
     });
 
-    it.each(['', '../report.csv', '..\\report.csv', 'report\n.csv', 'report\u0000.csv', 'x'.repeat(257)])(
+    it.each(['', '../report.csv', String.raw`..\report.csv`, 'report\n.csv', 'report\u0000.csv', 'x'.repeat(257)])(
         'rejects an invalid filename: %j',
         (filename) => {
             // Arrange

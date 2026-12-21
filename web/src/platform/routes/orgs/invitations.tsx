@@ -48,7 +48,7 @@ export default function InvitationsSection({ base, role }: { base: string; role:
                     <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
                         <Heading level={2}>Invitations</Heading>
                         {canMaintain && (
-                            <Button size="sm" onClick={() => setInvitationAttempt(Symbol())}>
+                            <Button size="sm" onClick={() => setInvitationAttempt(Symbol('invite-member'))}>
                                 Invite
                             </Button>
                         )}

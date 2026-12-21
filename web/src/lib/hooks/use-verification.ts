@@ -42,16 +42,16 @@ export function useVerification<T>(storageKey: string, verify: (request: Verific
             try {
                 const data = await verify({ signal: nextController.signal, token: verificationToken });
                 outcome = { status: 'verified', data };
-            } catch (cause) {
+            } catch (error) {
                 if (nextController.signal.aborted) return;
-                if (!(cause instanceof ApiError) || cause.status !== 400) throw cause;
+                if (!(error instanceof ApiError) || error.status !== 400) throw error;
             }
 
             if (nextController.signal.aborted) return;
             sessionStorage.removeItem(storageKey);
             setVerification(outcome);
-        } catch (cause) {
-            if (!nextController.signal.aborted) showBoundary(cause);
+        } catch (error) {
+            if (!nextController.signal.aborted) showBoundary(error);
         }
     }
 

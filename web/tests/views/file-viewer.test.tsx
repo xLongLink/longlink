@@ -48,7 +48,7 @@ it.each([undefined, 'page'] as const)(
     async (fit) => {
         // Arrange
         type ResizeCallback = (entries: { contentRect: { width: number; height: number } }[]) => void;
-        const observers: Array<{ onResize: ResizeCallback; disconnect: ReturnType<typeof vi.fn> }> = [];
+        const observers: { onResize: ResizeCallback; disconnect: ReturnType<typeof vi.fn> }[] = [];
         vi.stubGlobal(
             'ResizeObserver',
             class {
@@ -66,7 +66,7 @@ it.each([undefined, 'page'] as const)(
                 public terminate = vi.fn();
             }
         );
-        const renders: Array<{ width: number; height: number }> = [];
+        const renders: { width: number; height: number }[] = [];
         const getPage = vi.fn(async (page: number) => ({
             getViewport: ({ scale }: { scale: number }) => ({
                 width: (page === 1 ? 600 : 800) * scale,
@@ -502,7 +502,7 @@ it('preserves PDF pages on rename and same-Blob refresh, but disposes replaced a
     const replacement = { numPages: 1 };
     const destroy = [vi.fn<() => void>(), vi.fn<() => void>(), vi.fn<() => void>()];
     const workers = [vi.fn<() => void>(), vi.fn<() => void>(), vi.fn<() => void>()];
-    const ports: Array<EventTarget & { terminate: ReturnType<typeof vi.fn> }> = [];
+    const ports: (EventTarget & { terminate: ReturnType<typeof vi.fn> })[] = [];
     vi.stubGlobal(
         'Worker',
         class extends EventTarget {

@@ -81,7 +81,7 @@ function drawCity(ctx: CanvasRenderingContext2D) {
             path(`M0 0V${-height}H${size}V0Z`, charcoal);
             ctx.strokeStyle = '#bdb9ae';
             ctx.lineWidth = 1;
-            for (let floor = 0; floor < floors; floor++) {
+            for (let floor = 0; floor < floors; floor += 1) {
                 const light = (floor * 13 + floors * 3 + side * 7) % 19;
                 const y = -floor * 15 - 12;
                 ctx.globalAlpha = side === 1 ? 0.42 : 0.9;

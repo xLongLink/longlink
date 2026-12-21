@@ -68,7 +68,7 @@ export async function declarations() {
     const native = statements
         .map((node) => node.getFullText(nativeFile))
         .join('')
-        .replace(/[ \t]+$/gmu, '')
+        .replaceAll(/[ \t]+$/gmu, '')
         .trim();
     const globals = await readFile(path.join(import.meta.dirname, 'frontend.globals.d.ts'), 'utf8');
     const aliases = exports
@@ -80,6 +80,6 @@ export async function declarations() {
     const icons = Object.keys(iconImports)
         .map((name) => JSON.stringify(name))
         .join(' | ');
-    const globalDeclarations = `${globals.trimEnd().replace(/^declare /gmu, '')}\n\ntype IconName = ${icons};\n\n${aliases}`;
-    return `import * as NativeFrontend from './frontend';\n\n${native}\n\ndeclare global {\n${globalDeclarations.replace(/^.+$/gmu, '    $&')}\n}\n`;
+    const globalDeclarations = `${globals.trimEnd().replaceAll(/^declare /gmu, '')}\n\ntype IconName = ${icons};\n\n${aliases}`;
+    return `import * as NativeFrontend from './frontend';\n\n${native}\n\ndeclare global {\n${globalDeclarations.replaceAll(/^.+$/gmu, '    $&')}\n}\n`;
 }

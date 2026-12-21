@@ -46,13 +46,13 @@ it('retains attempt identity through functional updates and closes it from an ea
     }
 
     await withMounted(<Selection />, async () => {
-        const attempt = Symbol();
+        const attempt = Symbol('selection');
         await act(async () => view.selection?.[1](attempt));
         if (!view.selection) throw new Error('Expected mounted selection');
         const [, update, closeAttempt] = view.selection;
 
         // Act
-        await act(async () => update((current) => current ?? Symbol()));
+        await act(async () => update((current) => current ?? Symbol('selection')));
 
         // Assert
         expect(view.selection[0]).toBe(attempt);

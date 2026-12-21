@@ -77,7 +77,13 @@ export function SolutionView({
     if (source !== undefined && runtimeError)
         return (
             <PageError title="Unable to load this View" description={host.STARTUP_FAILURES.assets}>
-                <Button type="button" variant="outline" onClick={() => void refetchRuntime()}>
+                <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                        void refetchRuntime();
+                    }}
+                >
                     Retry
                 </Button>
             </PageError>

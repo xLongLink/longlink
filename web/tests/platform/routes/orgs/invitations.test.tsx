@@ -35,7 +35,7 @@ it('reports a failed post-revocation refresh without trapping the list busy and 
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'GET' && path === `${base}/invitations`) {
-            reads++;
+            reads += 1;
             if (reads === 1) return Response.json(invitations);
             if (reads === 2) return refresh;
             return Response.json([]);
@@ -149,7 +149,7 @@ it('guards revocation through deletion and refresh, reports failure, and permits
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'DELETE' && path === `${base}/invitations/${invitations[0].id}`) {
-            deletes++;
+            deletes += 1;
             return deletes === 1 ? failure : deletion;
         }
         if (request.method === 'GET' && path === `${base}/invitations`) return refresh;

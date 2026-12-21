@@ -45,7 +45,7 @@ it('loads cards only with management access and hides them even when a refresh f
             });
         }
         if (request.method === 'GET' && path === `${base}/cards`) {
-            cardReads++;
+            cardReads += 1;
             return cardReads === 1 ? Response.json([card]) : refresh;
         }
         throw new Error(`Unexpected request: ${request.method} ${path}`);

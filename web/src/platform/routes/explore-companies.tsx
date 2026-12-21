@@ -44,9 +44,7 @@ export default function ExploreCompanies() {
         }
     }
 
-    useEffect(() => {
-        return () => clearTimeout(searchTimer.current);
-    }, []);
+    useEffect(() => () => clearTimeout(searchTimer.current), []);
 
     useEffect(() => {
         if (!navigation.location) return;

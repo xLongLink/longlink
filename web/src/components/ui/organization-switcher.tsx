@@ -15,73 +15,12 @@ export interface OrganizationIdentity {
 export function OrganizationSwitcher({ organization }: { organization: OrganizationIdentity }) {
     const [isOpen, setIsOpen] = useState(false);
 
-    // Fetch memberships only when the switcher opens, without suspending the page header.
-    const {
-        data: memberships,
-        error,
-        isPending,
-        refetch
-    } = useQuery({
-        ...apiQueryOptions('/api/v1/me/organizations', zUserOrganizationMembership.array()),
-        enabled: isOpen,
-        staleTime: 60_000
-    });
-
+    const query = useMemberships(isOpen);
     const resolvedName =
-        organization.name ?? memberships?.find((item) => item.organization.id === organization.id)?.organization.name;
+        organization.name ?? query.data?.find((item) => item.organization.id === organization.id)?.organization.name;
     const name = resolvedName ?? 'Organization';
 
-    function getOptions(): DropdownItem[] {
-        if (error) {
-            return [
-                {
-                    type: 'content',
-                    content: (
-                        <Text as="p" size="xs" tone="muted" role="alert">
-                            Unable to load organizations.
-                        </Text>
-                    )
-                },
-                { label: 'Retry', onClick: () => void refetch(), closeOnClick: false }
-            ];
-        }
-        if (isPending) {
-            return [
-                {
-                    type: 'content',
-                    content: (
-                        <Text as="p" size="xs" tone="muted" role="status">
-                            Loading organizations…
-                        </Text>
-                    )
-                }
-            ];
-        }
-        if (memberships.length === 0) {
-            return [
-                {
-                    type: 'content',
-                    content: (
-                        <Text as="p" size="xs" tone="muted">
-                            No organizations available.
-                        </Text>
-                    )
-                }
-            ];
-        }
-
-        return memberships.map(({ organization: item }) => ({
-            type: 'link',
-            id: item.id,
-            label: item.name,
-            href: `/orgs/${item.id}`,
-            'aria-current': item.id === organization.id ? 'page' : undefined,
-            icon: <Avatar shape="rounded" size="sm" name={item.name} />,
-            content: <Text maxLines={1}>{item.name}</Text>
-        }));
-    }
-
-    const options = getOptions();
+    const options = organizationOptions(query, organization.id);
 
     return (
         <Dropdown
@@ -107,4 +46,57 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
             items={[{ type: 'group', label: 'Organizations', items: options }]}
         />
     );
+}
+
+function useMemberships(isOpen: boolean) {
+    return useQuery({
+        ...apiQueryOptions('/api/v1/me/organizations', zUserOrganizationMembership.array()),
+        enabled: isOpen,
+        staleTime: 60_000
+    });
+}
+
+function notice(message: string, role?: 'alert' | 'status'): DropdownItem {
+    return {
+        type: 'content',
+        content: (
+            <Text as="p" size="xs" tone="muted" role={role}>
+                {message}
+            </Text>
+        )
+    };
+}
+
+function organizationOptions(
+    { data: memberships, error, isPending, refetch }: ReturnType<typeof useMemberships>,
+    activeId: string
+): DropdownItem[] {
+    if (error) {
+        return [
+            notice('Unable to load organizations.', 'alert'),
+            {
+                label: 'Retry',
+                onClick: () => {
+                    void refetch();
+                },
+                closeOnClick: false
+            }
+        ];
+    }
+    if (isPending) {
+        return [notice('Loading organizations…', 'status')];
+    }
+    if (memberships.length === 0) {
+        return [notice('No organizations available.')];
+    }
+
+    return memberships.map(({ organization: item }) => ({
+        type: 'link',
+        id: item.id,
+        label: item.name,
+        href: `/orgs/${item.id}`,
+        'aria-current': item.id === activeId ? 'page' : undefined,
+        icon: <Avatar shape="rounded" size="sm" name={item.name} />,
+        content: <Text maxLines={1}>{item.name}</Text>
+    }));
 }

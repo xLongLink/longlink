@@ -78,10 +78,10 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
                 input = formValues(input) as T;
             }
             return await zodResolver(schema)(input, context, resolverOptions);
-        } catch (cause) {
-            const error = await fail(cause);
+        } catch (error) {
+            const failure = await fail(error);
             const errors: forms.FieldErrors<T> = {};
-            forms.set(errors, 'root', { type: 'submission', message: error.message });
+            forms.set(errors, 'root', { type: 'submission', message: failure.message });
             return { values: {}, errors };
         }
     };
@@ -111,8 +111,8 @@ export function useForm<T extends forms.FieldValues = forms.FieldValues, U exten
             const data = encodeValues(payload);
             const result = await request(path, { method, form: data });
             await options?.onSuccess?.(result);
-        } catch (cause) {
-            await fail(cause);
+        } catch (error) {
+            await fail(error);
         }
     };
 

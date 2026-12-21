@@ -11,16 +11,16 @@ class FamilyLoadError extends Error {}
 async function loadCharts() {
     try {
         return await import('./charts');
-    } catch (cause) {
-        throw new FamilyLoadError('Unable to load charts', { cause });
+    } catch (error) {
+        throw new FamilyLoadError('Unable to load charts', { cause: error });
     }
 }
 
 async function loadMaps() {
     try {
         return await import('./maps');
-    } catch (cause) {
-        throw new FamilyLoadError('Unable to load maps', { cause });
+    } catch (error) {
+        throw new FamilyLoadError('Unable to load maps', { cause: error });
     }
 }
 

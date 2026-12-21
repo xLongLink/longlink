@@ -268,9 +268,9 @@ export function JsxView({
         /** Confines runtime assets to the sandbox; View source is transferred as data, never interpolated into HTML. */
         async function bootstrap(): Promise<void> {
             try {
-                const code = `window.__VIEW_SESSION__=${JSON.stringify(session)};\n${script}`.replace(
+                const code = `window.__VIEW_SESSION__=${JSON.stringify(session)};\n${script}`.replaceAll(
                     /<\/[sS][cC][rR][iI][pP][tT]/gu,
-                    '<\\/script'
+                    String.raw`<\/script`
                 );
 
                 const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
@@ -284,7 +284,7 @@ export function JsxView({
                     handshakeTimer = window.setTimeout(() => fail('readiness'), BOOTSTRAP_TIMEOUT_MS);
                     const appearance = currentAppearance.current;
                     const mode = appearance.theme === 'system' ? '' : ` data-theme="${appearance.theme}"`;
-                    const document = `<!doctype html><html class="overflow-hidden [scrollbar-gutter:auto]"${mode}><head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><style>${styles.replace(/<\/[sS][tT][yY][lL][eE]/gu, '<\\/style')}</style></head><body class="overflow-hidden bg-transparent text-foreground"><main id="view"></main><script>${code}</script></body></html>`;
+                    const document = `<!doctype html><html class="overflow-hidden [scrollbar-gutter:auto]"${mode}><head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><style>${styles.replaceAll(/<\/[sS][tT][yY][lL][eE]/gu, String.raw`<\/style`)}</style></head><body class="overflow-hidden bg-transparent text-foreground"><main id="view"></main><script>${code}</script></body></html>`;
 
                     // Keep startup failure latched until the route owner mounts a fresh View.
                     setBootstrapState((current) =>

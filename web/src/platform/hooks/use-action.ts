@@ -12,8 +12,8 @@ export function useAction() {
         startTransition(async () => {
             try {
                 await action();
-            } catch (cause) {
-                reportError(cause);
+            } catch (error) {
+                reportError(error);
             } finally {
                 inFlight.current = false;
             }

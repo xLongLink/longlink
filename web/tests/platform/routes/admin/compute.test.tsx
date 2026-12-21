@@ -131,7 +131,7 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
 
                 class InvalidFile extends File {
                     public override async text() {
-                        invalidReads++;
+                        invalidReads += 1;
 
                         return 'must not be read';
                     }
