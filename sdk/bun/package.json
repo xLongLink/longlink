@@ -19,6 +19,7 @@
         "bin",
         "ci",
         "src",
+        "template/AGENTS.md",
         "template/Dockerfile",
         "template/*.ts",
         "template/*.json",

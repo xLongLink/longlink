@@ -3,12 +3,23 @@ description: Use database services in a LongLink project.
 updated: '2026-12-21'
 ---
 
-Define tables with [SQLModel](https://sqlmodel.tiangolo.com/) in Python or Drizzle in Bun.
-Python uses SQLite locally. Bun uses PGlite. Both use a dedicated schema when deployed.
+Define tables with Drizzle on Bun or [SQLModel](https://sqlmodel.tiangolo.com/) in Python.
+Bun uses PGlite locally. Python uses SQLite. Both use a dedicated schema when deployed.
 
 ## Example
 
 :::tabs
+
+```typescript title="Bun"
+import type { Database } from 'longlink';
+import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
+
+export const projects = pgTable('projects', { id: uuid().defaultRandom().primaryKey(), name: text().notNull() });
+
+async function createProject(database: Database) {
+    await database.insert(projects).values({ name: 'Launch' });
+}
+```
 
 ```python title="Python"
 from uuid import UUID, uuid4
@@ -26,22 +37,43 @@ async def create_project(ctx: Context) -> None:
     await ctx.database.commit()
 ```
 
-```typescript title="Bun"
-import type { Database } from 'longlink';
-import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
-
-export const projects = pgTable('projects', { id: uuid().defaultRandom().primaryKey(), name: text().notNull() });
-
-async function createProject(database: Database) {
-    await database.insert(projects).values({ name: 'Launch' });
-}
-```
-
 :::
 
 ## Users management
 
 ::::tabs
+
+:::tab{label="Bun"}
+
+The starter registers the `users` table in `src/models/index.ts`. LongLink saves the signed user's profile before each authorized API handler. An older profile cannot overwrite a newer one.
+
+Spread `audit` into a Drizzle table to track `createdAt`, `updatedAt`, `createdBy`, and `updatedBy`. The user columns hold UUIDs. They can be null for existing rows or writes outside a user request.
+
+```typescript
+import { audit, users } from 'longlink/schema';
+import { relations } from 'drizzle-orm';
+import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
+
+export const projects = pgTable('projects', {
+    id: uuid().defaultRandom().primaryKey(),
+    name: text().notNull(),
+    ...audit
+});
+
+export const projectRelations = relations(projects, ({ one }) => ({
+    creator: one(users, { fields: [projects.createdBy], references: [users.id] })
+}));
+```
+
+Export tables and relations from `src/models/index.ts` and include them in its `schema` object. Pass `schema` to `longlink({ env, schema })` and to `connect(config, schema)` in tests.
+
+```typescript
+const rows = await database.query.projects.findMany({ with: { creator: { columns: { name: true } } } });
+```
+
+Drizzle sets audit values for inserts and updates. Raw SQL bypasses Drizzle's hooks. Keep audit fields out of request bodies.
+
+:::
 
 :::tab{label="Python"}
 
@@ -83,38 +115,6 @@ async def create_project(ctx: Context, owner: User) -> Project:
 
 :::
 
-:::tab{label="Bun"}
-
-The starter registers the `users` table in `src/models/index.ts`. LongLink saves the signed user's profile before each authorized API handler. An older profile cannot overwrite a newer one.
-
-Spread `audit` into a Drizzle table to track `createdAt`, `updatedAt`, `createdBy`, and `updatedBy`. The user columns hold UUIDs. They can be null for existing rows or writes outside a user request.
-
-```typescript
-import { audit, users } from 'longlink/schema';
-import { relations } from 'drizzle-orm';
-import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
-
-export const projects = pgTable('projects', {
-    id: uuid().defaultRandom().primaryKey(),
-    name: text().notNull(),
-    ...audit
-});
-
-export const projectRelations = relations(projects, ({ one }) => ({
-    creator: one(users, { fields: [projects.createdBy], references: [users.id] })
-}));
-```
-
-Export tables and relations from `src/models/index.ts` and include them in its `schema` object. Pass `schema` to `longlink({ env, schema })` and to `connect(config, schema)` in tests.
-
-```typescript
-const rows = await database.query.projects.findMany({ with: { creator: { columns: { name: true } } } });
-```
-
-Drizzle sets audit values for inserts and updates. Raw SQL bypasses Drizzle's hooks. Keep audit fields out of request bodies.
-
-:::
-
 ::::
 
 ## Migrations
@@ -123,13 +123,13 @@ After you add or change database models, run migrations to keep the schema align
 
 :::tabs
 
-```bash title="Python"
-uv run longlink migrate
-```
-
 ```bash title="Bun"
 bun run generate
 bun run migrate
+```
+
+```bash title="Python"
+uv run longlink migrate
 ```
 
 :::

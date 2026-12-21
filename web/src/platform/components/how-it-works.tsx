@@ -3,7 +3,7 @@ import { container, deployment, gauge } from './sketches';
 
 const cards = [
     {
-        title: 'A standard Python project',
+        title: 'A standard Bun project',
         description: 'Code and tests in one Git repo.',
         drawing: (
             <g>
@@ -16,7 +16,7 @@ const cards = [
                 ))}
             </g>
         ),
-        labels: ['main.py', 'src/', 'tests/', 'migrations/', 'pyproject.toml'],
+        labels: ['main.ts', 'src/', 'tests/', 'migrations/', 'package.json'],
         accent: 'M-102 -5L-115 6 -101 16M-82 -10L-93 21M-72 -5L-59 6 -71 17'
     },
     {
