@@ -107,7 +107,7 @@ export function JsxView(props: JsxViewProps) {
     if (bootstrapState.status === 'preparing') return <PageLoading label="Preparing View" />;
 
     return (
-        <div className="relative flex min-h-(--page-content-height) flex-col" style={{ height }}>
+        <div className="relative flex grow flex-col" style={{ height }}>
             <iframe
                 ref={frame}
                 title="Solution View"

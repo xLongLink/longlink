@@ -1,16 +1,20 @@
 import type { ReactNode } from 'react';
-import { Box, Empty, Spinner } from '@xlonglink/core/ui';
+import { Box, Empty, Stack, Spinner } from '@xlonglink/core/ui';
 
 /** Renders a full-page loading indicator. */
-export function PageLoading({ label }: { label?: string }) {
+export function PageLoading({ label, fullscreen = false }: { label?: string; fullscreen?: boolean }) {
+    const spinner = <Spinner label={label} />;
+    if (fullscreen) {
+        return (
+            <Box minHeight="100dvh" align="center" justify="center">
+                {spinner}
+            </Box>
+        );
+    }
     return (
-        <Box
-            minHeight="var(--page-content-height, var(--surface-content-height, 100dvh))"
-            align="center"
-            justify="center"
-        >
-            <Spinner label={label} />
-        </Box>
+        <Stack fill align="center" justify="center">
+            {spinner}
+        </Stack>
     );
 }
 

@@ -1,11 +1,5 @@
 @import './theme.css';
 
-@layer components {
-    [data-page-container] {
-        --page-content-height: calc(var(--surface-content-height) - var(--spacing) * 4);
-    }
-}
-
 @keyframes technology-float {
     to {
         transform: translateY(calc(var(--spacing) * -2));

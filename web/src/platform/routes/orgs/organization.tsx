@@ -4,7 +4,7 @@ import * as permissions from '@/platform/permissions';
 import { useSelection } from '@/lib/hooks/use-selection';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
-import { Box, Link, Tile, Stack, Badge, Empty, Button, Heading } from '@xlonglink/core/ui';
+import { Link, Tile, Stack, Badge, Empty, Button, Heading } from '@xlonglink/core/ui';
 import { type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 
 interface SolutionListProps {
@@ -114,9 +114,9 @@ export default function Organization() {
         <>
             <title>Organization Solutions | LongLink</title>
             {solutions.length === 0 ? (
-                <Box minHeight="var(--page-content-height)" align="center" justify="center">
+                <Stack fill align="center" justify="center">
                     {content}
-                </Box>
+                </Stack>
             ) : (
                 <Stack gap={9}>
                     <Heading level={1} size={2}>

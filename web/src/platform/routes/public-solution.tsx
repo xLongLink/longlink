@@ -27,7 +27,7 @@ export default function PublicSolution() {
     });
 
     if (!route.success) return <NotFoundLayout />;
-    if (isPending) return <PageLoading label="Loading solution" />;
+    if (isPending) return <PageLoading fullscreen label="Loading solution" />;
     if (isError || solution.organization.id !== route.data.organization.toLowerCase()) return <NotFoundLayout />;
 
     return (
