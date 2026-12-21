@@ -28,4 +28,4 @@ const server = Bun.serve({
     development: true,
     routes: { ...files, '/api': proxy, '/api/*': proxy, '/.well-known/*': proxy, '/*': page.default }
 });
-console.log(server.url.href);
+await Bun.write(Bun.stdout, `${server.url.href}\n`);

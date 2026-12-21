@@ -21,9 +21,9 @@ it('shows connection identity without maintenance actions for readers', () => {
     });
 
     // Act
-    const output = renderPlatform(<Registries base="/api/v1/organizations/acme" canMaintain={false} />, '/', [
-        ['/api/v1/organizations/acme/registries', [connection]]
-    ]);
+    const output = renderPlatform(<Registries base="/api/v1/organizations/acme" canMaintain={false} />, {
+        resources: [['/api/v1/organizations/acme/registries', [connection]]]
+    });
 
     // Assert
     expect(output.textContent).toContain('ghcr.io');
@@ -175,8 +175,7 @@ it('preserves a replacement credential draft when an earlier registry save compl
                     await act(async () => finishRefresh(Response.json([connection])));
                 }
             },
-            '/',
-            client
+            { client }
         );
         expect(errors).toEqual([]);
     } finally {

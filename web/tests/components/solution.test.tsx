@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
 import { noop } from 'es-toolkit';
+import { pick } from 'es-toolkit/compat';
 import { createHash } from 'node:crypto';
 import { createRoot } from 'react-dom/client';
 import { Dialog } from '@base-ui/react/dialog';
@@ -1113,7 +1114,7 @@ describe('SolutionPage', () => {
                 await vi.waitFor(() =>
                     expect(layout).toHaveBeenCalledWith({
                         type: 'modal-layout',
-                        bounds: { x: 280, y: -160, width: 1040 }
+                        bounds: pick(new DOMRect(280, -160, 1040), ['x', 'y', 'width'])
                     })
                 );
                 bounds.mockReturnValue(new DOMRect(240, -160, 800, 1600));
@@ -1121,7 +1122,7 @@ describe('SolutionPage', () => {
                 await vi.waitFor(() =>
                     expect(layout).toHaveBeenCalledWith({
                         type: 'modal-layout',
-                        bounds: { x: 240, y: -160, width: 800 }
+                        bounds: pick(new DOMRect(240, -160, 800), ['x', 'y', 'width'])
                     })
                 );
 

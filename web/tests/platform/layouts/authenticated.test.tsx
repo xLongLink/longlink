@@ -61,7 +61,7 @@ it('mounts protected content only after the identity request succeeds', async ()
                 expect(output.querySelector('output')?.textContent).toBe('Private organizations');
                 expect(output.querySelector('[role="status"]')).toBeNull();
             },
-            '/user/organizations'
+            { path: '/user/organizations' }
         );
     } finally {
         transport.mockRestore();
@@ -160,7 +160,7 @@ it.each([401, 503])(
                         expect(requests).toBe(previousRequests + 1);
                     }
                 },
-                '/user/organizations'
+                { path: '/user/organizations' }
             );
         } finally {
             transport.mockRestore();

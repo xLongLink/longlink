@@ -3,10 +3,19 @@ import { appearanceSchema } from '@/lib/appearance';
 
 const appearanceMessageSchema = z.object({ type: z.literal('appearance'), appearance: appearanceSchema }).strict();
 
+export const modalAxes = { horizontal: 'x', vertical: 'y' } as const;
+
 const modalLayoutSchema = z
     .object({
         type: z.literal('modal-layout'),
-        bounds: z.object({ x: z.number(), y: z.number(), width: z.number().nonnegative() }).strict().nullable()
+        bounds: z
+            .object({
+                [modalAxes.horizontal]: z.number(),
+                [modalAxes.vertical]: z.number(),
+                width: z.number().nonnegative()
+            })
+            .strict()
+            .nullable()
     })
     .strict();
 

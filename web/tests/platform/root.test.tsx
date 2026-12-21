@@ -157,7 +157,7 @@ it('keeps the app tile loading shape through account, membership, tags, and apps
                 expect(output.querySelectorAll('main')).toHaveLength(1);
                 expect(output.querySelector('[data-slot="avatar"]')).not.toBeNull();
             },
-            `/orgs/${membership.organization.id}`
+            { path: `/orgs/${membership.organization.id}` }
         );
     } finally {
         transport.mockRestore();
@@ -232,7 +232,7 @@ it('keeps the protected startup shell while the root outlet suspends, then repla
                 expect(output.textContent).toBe('Loaded page');
                 expect(output.querySelector('[role="status"]')).toBeNull();
             },
-            '/orgs/private-id'
+            { path: '/orgs/private-id' }
         );
     } finally {
         transport.mockRestore();

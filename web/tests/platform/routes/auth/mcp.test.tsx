@@ -84,7 +84,7 @@ it('withholds approval actions until the server has validated the consent reques
                     expect(output.querySelector('button[name="decision"][value="deny"]')?.textContent).toBe('Deny');
                 });
             },
-            '/mcp/authorize'
+            { path: '/mcp/authorize' }
         );
     } finally {
         transport.mockRestore();
@@ -187,7 +187,7 @@ it.each([
                             solution_ids: approve ? [solution.id] : []
                         });
                     },
-                    `/mcp/authorize?${new URLSearchParams(authorization)}`
+                    { path: `/mcp/authorize?${new URLSearchParams(authorization)}` }
                 );
             } finally {
                 navigation.mockRestore();
@@ -299,7 +299,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
                 expect(decisions).toHaveLength(2);
                 expect(reportError).toHaveBeenCalledOnce();
             },
-            '/mcp/authorize'
+            { path: '/mcp/authorize' }
         );
     } finally {
         navigation.mockRestore();

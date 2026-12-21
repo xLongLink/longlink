@@ -88,8 +88,7 @@ describe('DeploymentReview', () => {
                     await vi.waitFor(() => expect(onClose).toHaveBeenCalledOnce());
                     expect(client.getQueryData(['api', path])).toEqual([{ id: solutionId }]);
                 },
-                '/',
-                client
+                { client }
             );
         } finally {
             finishRefresh();
@@ -150,7 +149,7 @@ describe('DeploymentReview', () => {
                     expect(onClose).toHaveBeenCalledTimes(1);
                 });
             },
-            onClose
+            { onClose }
         );
     });
 
@@ -288,8 +287,7 @@ describe('DeploymentReview', () => {
                 ]);
                 expect(inspect).toHaveBeenCalledOnce();
             },
-            onClose,
-            deploy
+            { onClose, deploy }
         );
     });
 
@@ -332,8 +330,10 @@ describe('DeploymentReview', () => {
     async function withReview(
         inspect: () => Response,
         check: (submissions: { path: string; body: unknown }[]) => Promise<void>,
-        onClose: () => void = noop,
-        deploy: () => Response = () => new Response(null, { status: 204 })
+        {
+            onClose = noop,
+            deploy = () => new Response(null, { status: 204 })
+        }: { onClose?: () => void; deploy?: () => Response } = {}
     ) {
         const submissions: { path: string; body: unknown }[] = [];
         const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (resource, init) => {

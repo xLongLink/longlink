@@ -37,13 +37,17 @@ export function TestAccountProvider({
     return <CurrentUserContext value={currentUser}>{children}</CurrentUserContext>;
 }
 
+interface PlatformOptions {
+    path?: string;
+    resources?: readonly (readonly [string, object])[];
+    pattern?: string;
+    context?: typeof membership | OrganizationContext;
+}
+
 /** Renders a resolved Platform route with validated identity and explicit cached API responses. */
 export function renderPlatform(
     children: ReactNode,
-    path = '/',
-    resources: readonly (readonly [string, object])[] = [],
-    pattern = '*',
-    context: typeof membership | OrganizationContext = membership
+    { path = '/', resources = [], pattern = '*', context = membership }: PlatformOptions = {}
 ) {
     return renderStatic(
         <ApiErrorContext value={vi.fn<() => void>()}>

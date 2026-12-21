@@ -109,7 +109,7 @@ it('trims blur saves, locks the pending field, and publishes the canonical accou
                 expect(requests).toHaveLength(1);
                 expect(errors).toEqual([]);
             },
-            '/user/settings'
+            { path: '/user/settings' }
         );
     } finally {
         resolveSave(Response.json(user));
@@ -217,7 +217,7 @@ it('saves theme by keyboard without discarding the name draft, then resets the d
                 });
                 expect(writes).toHaveLength(1);
             },
-            '/user/settings'
+            { path: '/user/settings' }
         );
     } finally {
         resolveSave(Response.json(savedAccount));
@@ -303,7 +303,7 @@ it('keeps a failed name draft and saves it successfully on retry', async () => {
                 expect(input.value).toBe('Rejected Owner');
                 expect(errors).toHaveLength(1);
             },
-            '/user/settings'
+            { path: '/user/settings' }
         );
     } finally {
         resolveSave(Response.json(user));
@@ -350,7 +350,7 @@ it.each(['  Owner  ', '   '])('does not save an unchanged or blank name on blur:
                 expect(input.readOnly).toBe(false);
                 expect(errors).toEqual([]);
             },
-            '/user/settings'
+            { path: '/user/settings' }
         );
     } finally {
         transport.mockRestore();
