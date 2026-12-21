@@ -343,13 +343,6 @@
         "unicorn/prefer-ternary": { "count": 1 }
     },
     "tests/views/card.test.tsx": { "max-statements": { "count": 2 }, "no-script-url": { "count": 1 } },
-    "tests/views/file-viewer.test.tsx": {
-        "max-classes-per-file": { "count": 1 },
-        "max-lines": { "count": 1 },
-        "max-lines-per-function": { "count": 6 },
-        "max-statements": { "count": 8 },
-        "unicorn/number-literal-case": { "count": 1 }
-    },
     "tests/views/filters.test.tsx": { "max-lines-per-function": { "count": 1 }, "max-statements": { "count": 2 } },
     "tests/views/form-actions.test.tsx": { "max-statements": { "count": 1 } },
     "tests/views/form-submission.test.tsx": {
