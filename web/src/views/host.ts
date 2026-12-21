@@ -4,7 +4,7 @@ import { requestUrl } from '@/views/url';
 import { previewKind } from '@xlonglink/core/ui/file-viewer';
 import { responseSchema, type ViewData, type RequestCommand, type DownloadCommand } from './protocol';
 
-export { load };
+export { load } from './host/transport';
 
 export const STARTUP_FAILURES = {
     assets: 'The View runtime assets could not be loaded or did not match the manifest.',
@@ -27,17 +27,19 @@ export async function request(base: string, command: RequestCommand, signal: Abo
         signal
     });
 
-    if (binary) {
-        const body = await response.blob();
-        const media = body.type.split(';', 1)[0].trim().toLowerCase();
-        const type = media === 'image/svg+xml' || previewKind(media) !== undefined ? media : 'application/octet-stream';
-
-        return body.slice(0, body.size, type);
-    }
+    if (binary) return await preview(response);
     const text = await response.text();
 
     // Validate the serialized response before sending it over the capability channel.
     return text ? responseSchema.parse(JSON.parse(text)) : null;
+}
+
+async function preview(response: Response) {
+    const body = await response.blob();
+    const media = body.type.split(';', 1)[0].trim().toLowerCase();
+    const type = media === 'image/svg+xml' || previewKind(media) !== undefined ? media : 'application/octet-stream';
+
+    return body.slice(0, body.size, type);
 }
 
 function requestForm(entries: NonNullable<RequestCommand['form']>) {
@@ -52,10 +54,15 @@ export async function download(base: string, command: DownloadCommand, signal: A
     const response = await load(requestUrl(base, command.path), { signal });
     const body = await response.blob();
     signal.throwIfAborted();
+    saveAttachment(body, command.filename);
+    return null;
+}
+
+function saveAttachment(body: Blob, filename: string) {
     const url = URL.createObjectURL(new Blob([body], { type: 'application/octet-stream' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = command.filename;
+    link.download = filename;
 
     // Let the browser acquire the URL before releasing it, even if activation fails.
     try {
@@ -65,8 +72,6 @@ export async function download(base: string, command: DownloadCommand, signal: A
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 0);
     }
-
-    return null;
 }
 
 /** Exposes bounded client-facing errors without transport URLs, stack traces, or server failures. */
