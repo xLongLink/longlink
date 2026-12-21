@@ -76,6 +76,14 @@ export function SolutionPage({
     const requestBaseUrl = viewsUrl.startsWith('/') ? requestBaseLocation.pathname : requestBaseLocation.toString();
 
     // Build one static navigation target per solution tab.
+    async function prefetchView(path: string) {
+        try {
+            await client.query(viewSourceOptions(viewsUrl, requestBaseUrl, path));
+        } catch {
+            // Navigation handles failures when the user opens the view.
+        }
+    }
+
     const tabs =
         manifest?.tabs.map((tab) => ({
             route: tab.route,
@@ -91,7 +99,7 @@ export function SolutionPage({
             prefetch: () => {
                 const view = views.find((candidate) => candidate.route === tab.route);
                 if (!view) return;
-                void client.prefetchQuery(viewSourceOptions(viewsUrl, requestBaseUrl, view.path));
+                void prefetchView(view.path);
             }
         })) ?? [];
     const activeView = match?.route.view;
