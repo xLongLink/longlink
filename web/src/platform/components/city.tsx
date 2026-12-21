@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { CityDrawing } from './city-drawing';
+import { ChalkFilter } from '@xlonglink/core/brand/drawing';
 
 /** Draw once and let the browser composite the city while scrolling. */
 export function City() {
@@ -14,16 +15,7 @@ export function City() {
         <>
             <svg aria-hidden="true" className="absolute size-0">
                 <defs>
-                    <filter id="city-pencil">
-                        <feTurbulence baseFrequency=".11" numOctaves="2" result="noise" />
-                        <feDisplacementMap
-                            in="SourceGraphic"
-                            in2="noise"
-                            scale="3.6"
-                            xChannelSelector="R"
-                            yChannelSelector="G"
-                        />
-                    </filter>
+                    <ChalkFilter id="city-pencil" type="turbulence" baseFrequency={0.11} numOctaves={2} scale={3.6} />
                 </defs>
             </svg>
             <canvas

@@ -164,13 +164,11 @@ export default function ViewLayout(props: ViewLayoutProps) {
 
     const groups = propertyGroups(props);
     return (
-        <Stack as="section" gap={0}>
+        <>
             <h2 id={component.slug}>
-                <a href={`#${component.slug}`} className="text-inherit no-underline">
-                    {component.label}
-                </a>
+                <a href={`#${component.slug}`}>{component.label}</a>
             </h2>
-            <div className="docs-view">
+            <Box>
                 <Stack gap={5}>
                     <Snippet
                         code={`longlink docs component ${component.category === 'Hooks' ? 'Hooks' : name}`}
@@ -194,7 +192,7 @@ export default function ViewLayout(props: ViewLayoutProps) {
                         ]}
                     />
                 </Stack>
-            </div>
-        </Stack>
+            </Box>
+        </>
     );
 }

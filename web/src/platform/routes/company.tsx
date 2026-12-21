@@ -1,7 +1,7 @@
 import { siteUrl } from '@/site';
+import { ArrowLeft } from 'lucide-react';
 import { api, ApiError } from '@/lib/api';
 import { Page } from '@/components/ui/page';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { zCompanyProfile } from '@/lib/generated/platform-api-v1/zod.gen';
 import { replace, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import {
@@ -51,47 +51,27 @@ async function loadCompany(slug: string, signal: AbortSignal) {
 type Profile = Awaited<ReturnType<typeof loadCompany>>;
 type Site = NonNullable<Profile['locations']>[number];
 
-function ContactLinks({ company }: { company: Profile }) {
-    const website = company.website ?? '';
-    const email = company.email ?? '';
-    const phone = company.phone ?? '';
-    if (!website && !email && !phone) return null;
+function ContactLinks({ contact }: { contact: Pick<Profile, 'email' | 'phone'> }) {
+    const email = contact.email ?? '';
+    const phone = contact.phone ?? '';
     return (
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm break-all text-muted-foreground">
-            {website && (
-                <a
-                    href={website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-foreground hover:underline underline-offset-4"
-                >
-                    {new URL(website).hostname}
-                </a>
-            )}
+        <>
             {email && (
-                <a
-                    href={`mailto:${encodeURIComponent(email)}`}
-                    className="hover:text-foreground hover:underline underline-offset-4"
-                >
+                <Link tone="muted" href={`mailto:${encodeURIComponent(email)}`}>
                     {email}
-                </a>
+                </Link>
             )}
             {phone && (
-                <a
-                    href={`tel:${encodeURIComponent(phone)}`}
-                    className="hover:text-foreground hover:underline underline-offset-4"
-                >
+                <Link tone="muted" href={`tel:${encodeURIComponent(phone)}`}>
                     {phone}
-                </a>
+                </Link>
             )}
-        </div>
+        </>
     );
 }
 
 function SiteAddress({ location }: { location: Site }) {
     const address = location.address ?? '';
-    const siteEmail = location.email ?? '';
-    const sitePhone = location.phone ?? '';
     let siteLabel = 'Location';
     if (location.kind === 'operating') {
         siteLabel = 'Operating site';
@@ -106,31 +86,14 @@ function SiteAddress({ location }: { location: Site }) {
                 </Text>
             </h2>
             {address && (
-                <a
+                <Link
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="whitespace-pre-line hover:underline underline-offset-4"
                 >
-                    {address}
-                </a>
+                    <span className="whitespace-pre-line">{address}</span>
+                </Link>
             )}
-            {siteEmail && (
-                <a
-                    href={`mailto:${encodeURIComponent(siteEmail)}`}
-                    className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
-                >
-                    {siteEmail}
-                </a>
-            )}
-            {sitePhone && (
-                <a
-                    href={`tel:${encodeURIComponent(sitePhone)}`}
-                    className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
-                >
-                    {sitePhone}
-                </a>
-            )}
+            <ContactLinks contact={location} />
         </Stack>
     );
 }
@@ -146,9 +109,11 @@ function CompanySites({ company }: { company: Profile }) {
                         return (
                             <TableRow key={`${location.kind}-${location.address}-${location.email}-${location.phone}`}>
                                 <TableCell>
-                                    <div className="flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]">
-                                        <Icon icon="map-pin" tile="soft" tone="muted" />
-                                        <SiteAddress location={location} />
+                                    <div className="wrap-anywhere">
+                                        <Stack direction="horizontal" align="center" gap={2}>
+                                            <Icon icon="map-pin" tile="soft" tone="muted" />
+                                            <SiteAddress location={location} />
+                                        </Stack>
                                     </div>
                                 </TableCell>
                                 <TableCell align="end">
@@ -194,7 +159,7 @@ function CompanyMetadata({ company }: { company: Profile }) {
                                     {item.label}
                                 </Text>
                             </dt>
-                            <dd className="mt-0.5 text-sm whitespace-pre-line [overflow-wrap:anywhere]">
+                            <dd className="mt-0.5 text-sm wrap-anywhere whitespace-pre-line">
                                 {'href' in item ? (
                                     <Link href={item.href} isExternalLink>
                                         {item.value}
@@ -226,9 +191,7 @@ function CompanyDetails({ company, description }: { company: Profile; descriptio
                             content: (
                                 <Stack paddingBlock={3}>
                                     {description && (
-                                        <p className="leading-6 whitespace-pre-line [overflow-wrap:anywhere]">
-                                            {description}
-                                        </p>
+                                        <p className="leading-6 wrap-anywhere whitespace-pre-line">{description}</p>
                                     )}
                                 </Stack>
                             )
@@ -246,6 +209,7 @@ function CompanyDetails({ company, description }: { company: Profile; descriptio
 export default function Company() {
     const { company } = useLoaderData<typeof loader>();
     const description = company.description ?? '';
+    const website = company.website ?? '';
     return (
         <Page
             title={`${company.name} | LongLink`}
@@ -259,9 +223,8 @@ export default function Company() {
                         Companies
                     </Link>
                     {typeof company.registry_url === 'string' && company.registry_url !== '' && (
-                        <Link href={company.registry_url} target="_blank" rel="noopener noreferrer" variant="outline">
+                        <Link href={company.registry_url} isExternalLink variant="outline">
                             Registry
-                            <ArrowUpRight size={14} aria-hidden />
                         </Link>
                     )}
                 </Stack>
@@ -271,7 +234,14 @@ export default function Company() {
                         <Heading level={1} size={2}>
                             {company.name}
                         </Heading>
-                        <ContactLinks company={company} />
+                        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 wrap-anywhere empty:hidden [&_a]:max-w-full">
+                            {website && (
+                                <Link tone="muted" href={website} target="_blank">
+                                    {new URL(website).hostname}
+                                </Link>
+                            )}
+                            <ContactLinks contact={company} />
+                        </div>
                     </Box>
                 </Stack>
                 <CompanyDetails company={company} description={description} />

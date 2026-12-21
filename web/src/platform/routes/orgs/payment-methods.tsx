@@ -1,5 +1,6 @@
 import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks/use-api';
+import { startCase } from 'es-toolkit/compat';
 import { ApiBoundary } from '@/components/api';
 import { useAction } from '@/platform/hooks/use-action';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
@@ -85,9 +86,7 @@ function RegisteredCards({ base }: { base: string }) {
                 {cards.map((row) => (
                     <TableRow key={row.id}>
                         <TableCell>
-                            <span className="capitalize">
-                                {row.brand.replaceAll('_', ' ')} •••• {row.last4}
-                            </span>
+                            {startCase(row.brand)} •••• {row.last4}
                         </TableCell>
                         <TableCell>{`${String(row.exp_month).padStart(2, '0')}/${row.exp_year}`}</TableCell>
                         <TableCell>{row.is_default ? <Badge variant="secondary">Default</Badge> : null}</TableCell>

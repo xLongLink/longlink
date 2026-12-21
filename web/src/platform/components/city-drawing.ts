@@ -1,4 +1,5 @@
 import rough from 'roughjs';
+import { amber } from '@xlonglink/core/brand';
 import type { Drawable } from 'roughjs/bin/core';
 
 const blocks = [
@@ -27,7 +28,6 @@ const blocks = [
 ] as const;
 
 const charcoal = '#030303';
-const gold = '#ffb020';
 const slope = 0.325;
 
 type Position = [number, number];
@@ -70,7 +70,7 @@ export class CityDrawing {
             stroke = this.pen.generator.path(commands, {
                 seed: this.strokes.size + 1,
                 fill,
-                stroke: fill === gold ? '#ffcc68' : '#bdb9ae'
+                stroke: fill === amber ? '#ffcc68' : '#bdb9ae'
             });
             this.strokes.set(key, stroke);
         }
@@ -110,7 +110,7 @@ export class CityDrawing {
             const light = (floor * 13 + floors * 3 + side * 7) % 19;
             const offsetY = -floor * 15 - 12;
             this.windows(size, offsetY, side);
-            if (light < 6) this.at([(light % (size / 16)) * 16 + 2, offsetY], () => this.path('M0 0H11V8H0Z', gold));
+            if (light < 6) this.at([(light % (size / 16)) * 16 + 2, offsetY], () => this.path('M0 0H11V8H0Z', amber));
         }
     }
 
@@ -141,13 +141,13 @@ export class CityDrawing {
         this.path('M-54 -22V-54L12 -32V0Z M12 0V-32L33 -61 54 -46V-14Z', charcoal);
         this.path('M-57 -54L-33 -83 33 -61 9 -32Z', charcoal);
         this.path('M33 -61L57 -44M-54 -50L12 -28M-33 -79L30 -58M-9 -63L-27 -44M-3 -61L-22 -42');
-        this.path('M-40 -37l9 3v11l-9 -3Z', lit ? gold : charcoal);
+        this.path('M-40 -37l9 3v11l-9 -3Z', lit ? amber : charcoal);
         this.path('M-23 -31l9 3v11l-9 -3ZM-6 -26l9 3v11l-9 -3ZM24 -4v-21l12 -4v21M31 -40l6 -2v6l-6 2Z');
     }
 
     private readonly factory = () => {
         this.path('M-87 -78L-82 -203H-68L-63 -78Z', charcoal);
-        this.path('M-83 -189H-67V-180H-83Z', gold);
+        this.path('M-83 -189H-67V-180H-83Z', amber);
         this.path('M0 0L111 -36V-86L0 -50Z', charcoal);
         for (const index of [2, 1, 0]) {
             this.at([-42 * index, -42 * index * slope], () => {
@@ -160,7 +160,7 @@ export class CityDrawing {
             });
         }
         this.path('M18 -6V-38L54 -50V-18M62 -51L99 -63V-42L62 -30Z');
-        this.path('M65 -49L96 -59V-45L65 -35Z', gold);
+        this.path('M65 -49L96 -59V-45L65 -35Z', amber);
         this.ctx.strokeStyle = charcoal;
         this.ctx.stroke(new Path2D('M74 -52V-38M86 -56V-42'));
     };
