@@ -95,14 +95,15 @@ def run_migrations_online() -> None:
             with context.begin_transaction():
                 context.run_migrations()
 
-                # Rotate only upgrades to head, including runs with no pending schema revisions.
-                if env.OLD_ENCRYPTION_KEY is not None and context.get_context().opts.get("destination_rev") == "head":
-                    rotated = rotation.rotate(sync_connection, target_metadata, env.OLD_ENCRYPTION_KEY, env.ENCRYPTION_KEY)
-                    logging.getLogger("alembic").info("Rotated %s encrypted credential values", rotated)
+            # Rotate only upgrades to head, including runs with no pending schema revisions.
+            if env.OLD_ENCRYPTION_KEY is not None and context.get_context().opts.get("destination_rev") == "head":
+                rotated = rotation.rotate(sync_connection, target_metadata, env.OLD_ENCRYPTION_KEY, env.ENCRYPTION_KEY)
+                sync_connection.commit()
+                logging.getLogger("alembic").info("Rotated %s encrypted credential values", rotated)
 
         try:
             # Run synchronous Alembic operations through the async connection.
-            async with connectable.begin() as connection:
+            async with connectable.connect() as connection:
                 await connection.run_sync(do_run_migrations)
         finally:
             # Release engine resources after every migration attempt.

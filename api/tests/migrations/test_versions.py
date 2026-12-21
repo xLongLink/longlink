@@ -20,6 +20,7 @@ from tests.conftest import kubernetes_client
 from collections.abc import Iterator, AsyncIterator
 from src.environments import env
 from sqlalchemy.engine import URL
+from src.database.types import EncryptedType
 from sqlmodel.sql.sqltypes import UTCDateTime
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from src.database.models.computes import ComputeRegistry
@@ -68,6 +69,39 @@ def test_migrations_execute_and_match_current_metadata(monkeypatch: pytest.Monke
     config = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
     command.upgrade(config, "head")
     command.check(config)
+
+
+async def test_rotation_at_head_persists_credentials_on_retry(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
+    """Rotate existing credentials even when Alembic has no pending revisions."""
+    # Arrange
+    monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
+    config = Config(str(Path(__file__).parents[2] / "alembic.ini"))
+    await asyncio.to_thread(command.upgrade, config, "head")
+    await session.dispose_engine()
+    try:
+        session.get_session()
+        compute = await create_compute()
+    finally:
+        await session.dispose_engine()
+
+    # Act
+    monkeypatch.setattr(env, "OLD_ENCRYPTION_KEY", env.ENCRYPTION_KEY)
+    monkeypatch.setattr(env, "ENCRYPTION_KEY", secrets.token_urlsafe(48))
+    await asyncio.to_thread(command.upgrade, config, "head")
+    await asyncio.to_thread(command.upgrade, config, "head")
+
+    # Assert
+    database = urls.database(migration_urls)
+    engine = create_async_engine(database.url, connect_args=database.connect_args)
+    try:
+        async with engine.connect() as connection:
+            result = await connection.execute(sqlalchemy.text("SELECT kubeconfig, storage_secret_key FROM compute_registries"))
+            kubeconfig, secret = result.one()
+            current = EncryptedType(env.ENCRYPTION_KEY)
+            assert current.process_result_value(kubeconfig, connection.dialect) == compute.kubeconfig
+            assert current.process_result_value(secret, connection.dialect) == compute.storage_secret_key
+    finally:
+        await engine.dispose()
 
 
 @pytest.fixture
