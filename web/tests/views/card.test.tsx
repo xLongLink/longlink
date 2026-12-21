@@ -6,6 +6,18 @@ import { it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { LinkNavigationContext } from '@/views/capabilities';
 
+async function activateControls(controls: NodeListOf<HTMLElement>) {
+    const user = userEvent.setup();
+    for (const control of controls) {
+        control.focus();
+        expect(document.activeElement).toBe(control);
+        await act(async () => {
+            await user.keyboard('{Enter} ');
+            control.click();
+        });
+    }
+}
+
 it('keeps disabled primary controls focusable without live destinations or activation', async () => {
     const action = vi.fn<() => void>();
     const changed = vi.fn<(selected: boolean) => void>();
@@ -15,7 +27,9 @@ it('keeps disabled primary controls focusable without live destinations or activ
         <LinkNavigationContext value={{ baseUrl: 'https://example.com/app/', navigate, download: vi.fn() }}>
             <Card label="Action" disabled onClick={action}>
                 <p>Action</p>
-                <button onClick={nested}>Nested</button>
+                <button type="button" onClick={nested}>
+                    Nested
+                </button>
             </Card>
             <Card label="Selection" disabled selected={false} onSelectedChange={changed}>
                 <p>Selection</p>
@@ -25,7 +39,6 @@ it('keeps disabled primary controls focusable without live destinations or activ
             </Card>
         </LinkNavigationContext>,
         async (output) => {
-            const user = userEvent.setup();
             const controls = output.querySelectorAll<HTMLElement>('[data-slot="card-control"]');
             expect(controls).toHaveLength(3);
             const texts = output.querySelectorAll('p');
@@ -35,14 +48,7 @@ it('keeps disabled primary controls focusable without live destinations or activ
 
             if (!nestedButton || !link) throw new Error('Expected nested button and disabled link');
 
-            for (const control of controls) {
-                control.focus();
-                expect(document.activeElement).toBe(control);
-                await act(async () => {
-                    await user.keyboard('{Enter} ');
-                    control.click();
-                });
-            }
+            await activateControls(controls);
 
             await act(async () => {
                 for (const text of texts) text.click();

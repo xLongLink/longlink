@@ -8,7 +8,8 @@ export default function Terms() {
 
             <h2 id="provider-acceptance-and-eligibility">1. Provider, acceptance and eligibility</h2>
             <p>
-                LongLink is operated by LongLink SAGL ("LongLink", "we", "us" or "our"), UID CHE-150.642.313. Contact:{' '}
+                LongLink is operated by LongLink SAGL (&quot;LongLink&quot;, &quot;we&quot;, &quot;us&quot; or
+                &quot;our&quot;), UID CHE-150.642.313. Contact:{' '}
                 <Link href="mailto:info@longlink.dev">info@longlink.dev</Link>.
             </p>
             <p>
@@ -21,19 +22,20 @@ export default function Terms() {
                 organization, you confirm that you have authority to bind it.
             </p>
             <p>
-                A "consumer" uses the Service mainly for personal purposes; a "business user" uses it mainly for
-                professional or commercial purposes.
+                A &quot;consumer&quot; uses the Service mainly for personal purposes; a &quot;business user&quot; uses
+                it mainly for professional or commercial purposes.
             </p>
 
             <h2 id="definitions-and-contract-documents">2. Definitions and contract documents</h2>
             <p>
-                "Service" means the LongLink hosted platform, its APIs, deployment tooling, and related support,
-                including the SDK and runtime when connected to our platform. "Solution" means a workload registered or
-                operated through the Service. "Organization" means a workspace in LongLink.
+                &quot;Service&quot; means the LongLink hosted platform, its APIs, deployment tooling, and related
+                support, including the SDK and runtime when connected to our platform. &quot;Solution&quot; means a
+                workload registered or operated through the Service. &quot;Organization&quot; means a workspace in
+                LongLink.
             </p>
             <p>
-                "Customer Content" means data, code, configurations, credentials, and other material that you or your
-                users submit, connect, store, or process through the Service, including Solution data.
+                &quot;Customer Content&quot; means data, code, configurations, credentials, and other material that you
+                or your users submit, connect, store, or process through the Service, including Solution data.
             </p>
             <p>
                 Any accepted order and written agreement signed by both parties also apply. A signed agreement prevails
@@ -97,7 +99,7 @@ export default function Terms() {
                     <span>access or interfere with systems, accounts, or data without authorization;</span>
                 </li>
                 <li>
-                    <span>process unlawful content or content that infringes another person's rights;</span>
+                    <span>process unlawful content or content that infringes another person&apos;s rights;</span>
                 </li>
                 <li>
                     <span>bypass access controls, tenant isolation, rate limits, or other security measures;</span>
@@ -195,9 +197,9 @@ export default function Terms() {
 
             <h2 id="warranties">9. Warranties</h2>
             <p>
-                To the fullest extent permitted by law, the Service is provided "as is" and "as available". We do not
-                guarantee uninterrupted operation, a particular result, or preservation of Customer Content. Separately
-                licensed software is subject to the warranty terms of its license.
+                To the fullest extent permitted by law, the Service is provided &quot;as is&quot; and &quot;as
+                available&quot;. We do not guarantee uninterrupted operation, a particular result, or preservation of
+                Customer Content. Separately licensed software is subject to the warranty terms of its license.
             </p>
             <p>
                 For business users, implied warranties are excluded to the extent permitted by law. Mandatory consumer
@@ -226,7 +228,7 @@ export default function Terms() {
             <p>
                 If you are a business user, you will defend and indemnify LongLink SAGL against third-party claims and
                 reasonable costs arising from your Customer Content, your breach of these Terms, or your infringement of
-                others' rights, except to the extent caused by our wilful misconduct or gross negligence.
+                others&apos; rights, except to the extent caused by our wilful misconduct or gross negligence.
             </p>
             <p>
                 We will notify you reasonably promptly and let you control the defense, with our reasonable cooperation
@@ -244,14 +246,14 @@ export default function Terms() {
                 be fixed without urgent action, we will give notice and a reasonable opportunity to remedy it.
             </p>
             <p>
-                We may end a paid service for convenience on at least 30 days' notice. Terms concerning payment,
+                We may end a paid service for convenience on at least 30 days&apos; notice. Terms concerning payment,
                 intellectual property, privacy, liability, indemnity, and governing law survive termination where
                 relevant.
             </p>
 
             <h2 id="changes-to-these-terms">13. Changes to these Terms</h2>
             <p>
-                We may update these Terms as the Service or law changes. We will give at least 30 days' notice of
+                We may update these Terms as the Service or law changes. We will give at least 30 days&apos; notice of
                 material adverse changes by email or through the Service, except where an urgent legal or security
                 change requires earlier effect. We will notify you of urgent changes as soon as practicable.
             </p>

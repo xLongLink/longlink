@@ -28,9 +28,15 @@ it('restores controlled tabs from navigation without echoing local selections or
                         { value: 'history', label: 'History' }
                     ]}
                 />
-                <button onClick={() => setId('returns')}>Returns</button>
-                <button onClick={() => setSearch('?returns=history')}>Back</button>
-                <button onClick={() => setSearch('')}>Forward</button>
+                <button type="button" onClick={() => setId('returns')}>
+                    Returns
+                </button>
+                <button type="button" onClick={() => setSearch('?returns=history')}>
+                    Back
+                </button>
+                <button type="button" onClick={() => setSearch('')}>
+                    Forward
+                </button>
             </UrlStateContext>
         );
     }

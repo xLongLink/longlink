@@ -34,8 +34,12 @@ it('ignores late successes and failures from canceled verification attempts', as
             'div',
             null,
             createElement('output', null, verification?.status === 'verified' ? verification.data : 'Pending'),
-            createElement('button', { onClick: () => void startVerification('proof') }, 'Retry'),
-            createElement('button', { onClick: () => void navigate('/verify#token=replacement') }, 'Change token')
+            createElement('button', { type: 'button', onClick: () => void startVerification('proof') }, 'Retry'),
+            createElement(
+                'button',
+                { type: 'button', onClick: () => void navigate('/verify#token=replacement') },
+                'Change token'
+            )
         );
     }
 

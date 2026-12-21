@@ -97,7 +97,11 @@ it('keeps the shell and current content during refresh, but clears content when 
     };
     function Navigation() {
         const navigate = useNavigate();
-        return <button onClick={() => void navigate(`/orgs/${other}`)}>Switch test organization</button>;
+        return (
+            <button type="button" onClick={() => void navigate(`/orgs/${other}`)}>
+                Switch test organization
+            </button>
+        );
     }
     async function respond(path: string, data: object) {
         await vi.waitFor(() => expect(pending.has(path)).toBe(true));

@@ -85,74 +85,28 @@ function Family({ children, name }: { children: ReactNode; name: 'chart' | 'map'
     );
 }
 
-export const AreaChart: typeof import('./charts').AreaChart = (props) => (
-    <Family name="chart">
-        <LazyAreaChart {...props} />
-    </Family>
-);
-export const BarChart: typeof import('./charts').BarChart = (props) => (
-    <Family name="chart">
-        <LazyBarChart {...props} />
-    </Family>
-);
-export const LineChart: typeof import('./charts').LineChart = (props) => (
-    <Family name="chart">
-        <LazyLineChart {...props} />
-    </Family>
-);
-export const PieChart: typeof import('./charts').PieChart = (props) => (
-    <Family name="chart">
-        <LazyPieChart {...props} />
-    </Family>
-);
-export const RadarChart: typeof import('./charts').RadarChart = (props) => (
-    <Family name="chart">
-        <LazyRadarChart {...props} />
-    </Family>
-);
-export const RadialBarChart: typeof import('./charts').RadialBarChart = (props) => (
-    <Family name="chart">
-        <LazyRadialBarChart {...props} />
-    </Family>
-);
-export const Sankey: typeof import('./charts').Sankey = (props) => (
-    <Family name="chart">
-        <LazySankey {...props} />
-    </Family>
-);
-export const ChartLegend: typeof import('./charts').ChartLegend = (props) => (
-    <Family name="chart">
-        <LazyChartLegend {...props} />
-    </Family>
-);
-const ViewMap: typeof import('./maps').Map = (props) => (
-    <Family name="map">
-        <LazyMap {...props} />
-    </Family>
-);
+function withFamily<P extends object>(name: 'chart' | 'map', Component: (props: P) => ReactNode) {
+    return function FamilyComponent(props: P) {
+        return (
+            <Family name={name}>
+                <Component {...props} />
+            </Family>
+        );
+    };
+}
+
+export const AreaChart: typeof import('./charts').AreaChart = withFamily('chart', LazyAreaChart);
+export const BarChart: typeof import('./charts').BarChart = withFamily('chart', LazyBarChart);
+export const LineChart: typeof import('./charts').LineChart = withFamily('chart', LazyLineChart);
+export const PieChart: typeof import('./charts').PieChart = withFamily('chart', LazyPieChart);
+export const RadarChart: typeof import('./charts').RadarChart = withFamily('chart', LazyRadarChart);
+export const RadialBarChart: typeof import('./charts').RadialBarChart = withFamily('chart', LazyRadialBarChart);
+export const Sankey: typeof import('./charts').Sankey = withFamily('chart', LazySankey);
+export const ChartLegend: typeof import('./charts').ChartLegend = withFamily('chart', LazyChartLegend);
+const ViewMap: typeof import('./maps').Map = withFamily('map', LazyMap);
 export { ViewMap as Map };
-export const StreetMap: typeof import('./maps').StreetMap = (props) => (
-    <Family name="map">
-        <LazyStreetMap {...props} />
-    </Family>
-);
-export const MarkerMap: typeof import('./maps').MarkerMap = (props) => (
-    <Family name="map">
-        <LazyMarkerMap {...props} />
-    </Family>
-);
-export const RouteMap: typeof import('./maps').RouteMap = (props) => (
-    <Family name="map">
-        <LazyRouteMap {...props} />
-    </Family>
-);
-export const ClusterMap: typeof import('./maps').ClusterMap = (props) => (
-    <Family name="map">
-        <LazyClusterMap {...props} />
-    </Family>
-);
-export const ArcMap: typeof import('./maps').ArcMap = (props) => (
-    <Family name="map">
-        <LazyArcMap {...props} />
-    </Family>
-);
+export const StreetMap: typeof import('./maps').StreetMap = withFamily('map', LazyStreetMap);
+export const MarkerMap: typeof import('./maps').MarkerMap = withFamily('map', LazyMarkerMap);
+export const RouteMap: typeof import('./maps').RouteMap = withFamily('map', LazyRouteMap);
+export const ClusterMap: typeof import('./maps').ClusterMap = withFamily('map', LazyClusterMap);
+export const ArcMap: typeof import('./maps').ArcMap = withFamily('map', LazyArcMap);
