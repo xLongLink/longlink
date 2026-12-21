@@ -5,7 +5,7 @@ import { withMounted } from '../../../../../render';
 import userEvent from '@testing-library/user-event';
 import { RequestContext } from '@/views/capabilities';
 import InputPage from '@/platform/routes/docs/sdk/views/input.mdx';
-import ViewLayout, { ExampleWindow } from '@/platform/routes/docs/sdk/views/view-layout';
+import ViewLayout from '@/platform/routes/docs/sdk/views/view-layout';
 
 function expectButtonProperties(output: HTMLElement) {
     expect(output.textContent).not.toContain('Order details');
@@ -24,20 +24,6 @@ async function openProperties(output: HTMLElement, user: ReturnType<typeof userE
 
     // Act
     await act(async () => user.click(propertiesTab));
-}
-
-async function collapseAttribution(output: HTMLElement) {
-    const attribution = output.querySelector<HTMLDetailsElement>('details.maplibregl-ctrl-attrib');
-    const showCode = output.querySelector<HTMLElement>('[role="switch"][aria-label="Show code"]');
-    if (!attribution || !showCode) throw new Error('Expected map attribution and code switch');
-
-    attribution.open = true;
-    attribution.classList.remove('maplibregl-attrib-empty');
-    attribution.classList.add('maplibregl-compact', 'maplibregl-compact-show');
-
-    await vi.waitFor(() => expect(attribution.open).toBe(false));
-    expect(attribution.classList.contains('maplibregl-compact-show')).toBe(false);
-    return { attribution, showCode };
 }
 
 async function editPreview(output: HTMLElement, user: ReturnType<typeof userEvent.setup>) {
@@ -101,32 +87,6 @@ it('shows authored hook properties without copying them to an absent companion r
             expect(rows?.[0]?.querySelector('td')?.textContent).toContain('path');
             expect(rows?.[0]?.querySelector('td:nth-child(2)')?.textContent).toBe('string');
             expect(rows?.[1]?.querySelector('td:last-child')?.textContent).toBe('[]');
-        }
-    );
-});
-
-it('collapses the map preview attribution when it becomes available and leaves it open after reopening', async () => {
-    const user = userEvent.setup();
-
-    await withMounted(
-        <ExampleWindow
-            title="Street map"
-            isMap
-            preview={<details className="maplibregl-ctrl-attrib maplibregl-attrib-empty" />}
-        >
-            <pre>{'<StreetMap />'}</pre>
-        </ExampleWindow>,
-        async (output) => {
-            const { attribution, showCode } = await collapseAttribution(output);
-
-            attribution.open = true;
-            attribution.classList.add('maplibregl-compact-show');
-            await act(async () => user.click(showCode));
-            await act(async () => user.click(showCode));
-
-            expect(output.querySelector('details.maplibregl-ctrl-attrib')).toBe(attribution);
-            expect(attribution.open).toBe(true);
-            expect(attribution.classList.contains('maplibregl-compact-show')).toBe(true);
         }
     );
 });

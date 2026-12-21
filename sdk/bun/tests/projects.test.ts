@@ -5,6 +5,7 @@ import { expect, test } from 'bun:test';
 import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import { connect, frontend, longlink, settings } from 'longlink';
+import { env } from '@/env';
 import { projects } from '../template/src/models/projects';
 import { projectRoutes } from '../template/src/routes/projects';
 
@@ -93,7 +94,7 @@ async function checkProjects(base: URL, database: PostgresJsDatabase) {
 async function serveProjects(database: PostgresJsDatabase) {
     await migrate(database, { migrationsFolder });
     const web = await frontend('template/src/views', 'dist/web');
-    const app = longlink(config, database, web).use(projectRoutes(database));
+    const app = longlink({ env }).use(projectRoutes).create(config, database, web);
     app.listen({ hostname: '127.0.0.1', port: 0 });
     try {
         if (!app.server) throw new Error('Server is not listening');
