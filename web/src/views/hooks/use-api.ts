@@ -2,8 +2,11 @@ import { useCallback, useContext } from 'react';
 import { RequestContext } from '../capabilities';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 
+type ApiResult<T> = readonly [T, () => Promise<void>];
+
 /** Loads Solution data with a caller-declared response shape and invalidates the complete request path. */
-export function useApi<T = unknown>(path: string): readonly [T, () => Promise<void>] {
+export function useApi<T = unknown>(path: string): ApiResult<T>;
+export function useApi(path: string): ApiResult<unknown> {
     const request = useContext(RequestContext);
     const client = useQueryClient();
 
@@ -17,6 +20,5 @@ export function useApi<T = unknown>(path: string): readonly [T, () => Promise<vo
         [client, path]
     );
 
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The caller supplies the response type; this API has no runtime schema.
-    return [data as T, invalidate];
+    return [data, invalidate];
 }
