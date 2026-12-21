@@ -19,7 +19,7 @@ function Location() {
 
 /** Finds the actionable profile control, including controls rendered in a portal. */
 function button(label: string) {
-    const control = Array.from(document.querySelectorAll<HTMLElement>('button, [role="menuitem"]')).find(
+    const control = [...document.querySelectorAll<HTMLElement>('button, [role="menuitem"]')].find(
         (element) => element.getAttribute('aria-label') === label || element.textContent === label
     );
 

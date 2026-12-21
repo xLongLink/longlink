@@ -36,7 +36,7 @@ it.each([
     expect(output.textContent).not.toContain('private-id');
     expect(output.textContent).not.toContain('private-solution');
     expect(output.querySelector('[data-slot="spinner"]')).toBeNull();
-    const boxes = Array.from(output.querySelectorAll<HTMLElement>('main [role="status"] [data-slot="box"]'));
+    const boxes = [...output.querySelectorAll<HTMLElement>('main [role="status"] [data-slot="box"]')];
     expect(boxes.some(({ style }) => style.width === '6rem' && style.height === '6rem')).toBe(
         path === '/orgs/private-id'
     );
@@ -85,9 +85,7 @@ it('keeps the app tile loading shape through account, membership, tags, and apps
             </Routes>,
             async (output) => {
                 // Assert
-                const tiles = Array.from(
-                    output.querySelectorAll<HTMLElement>('main [role="status"] [data-slot="box"]')
-                );
+                const tiles = [...output.querySelectorAll<HTMLElement>('main [role="status"] [data-slot="box"]')];
                 expect(tiles.some(({ style }) => style.width === '6rem' && style.height === '6rem')).toBe(true);
                 const shape = output.querySelector('main div[role="status"]')?.innerHTML;
                 expect(output.querySelectorAll('main')).toHaveLength(1);

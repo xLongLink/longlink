@@ -32,7 +32,7 @@ const gold = '#ffb020';
 const slope = 0.325;
 
 function drawCity(ctx: CanvasRenderingContext2D) {
-    const canvas = ctx.canvas;
+    const { canvas } = ctx;
     const width = Math.min(3200, Math.max(1600, Math.ceil(window.innerWidth * window.devicePixelRatio)));
     canvas.width = width;
     canvas.height = Math.round((width * 9) / 16);

@@ -6,13 +6,13 @@ type ViewComponent = React.ComponentType<{ params: Readonly<Record<string, strin
 
 /** Compiles authored source for evaluation inside the sandbox, never the Platform module graph. */
 export function compileView(source: string): ViewComponent {
-    const code = transform(source, {
+    const { code } = transform(source, {
         transforms: ['jsx', 'imports'],
         jsxRuntime: 'classic',
         jsxPragma: '__jsx',
         jsxFragmentPragma: '__fragment',
         production: true
-    }).code;
+    });
     const bindings = { __jsx: React.createElement, __fragment: React.Fragment, ...components };
     const module = { exports: {} };
 

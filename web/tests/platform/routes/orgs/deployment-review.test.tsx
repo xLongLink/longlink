@@ -173,7 +173,7 @@ describe('DeploymentReview', () => {
 
                 // Act
                 await act(async () => user.type(input('NEW_SECRET'), '   '));
-                const form = input('NEW_SECRET').form;
+                const { form } = input('NEW_SECRET');
 
                 if (!form) throw new Error('Expected the deployment form');
 
@@ -254,7 +254,7 @@ describe('DeploymentReview', () => {
                 expect(input('REQUIRED_SECRET').value).toBe('');
                 await act(async () => user.clear(input('NEW_SECRET')));
                 await act(async () => user.type(input('NEW_SECRET'), '   '));
-                const form = input('NEW_SECRET').form;
+                const { form } = input('NEW_SECRET');
                 if (!form) throw new Error('Expected the deployment form');
                 await act(async () => form.requestSubmit());
 

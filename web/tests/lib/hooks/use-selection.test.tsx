@@ -15,14 +15,14 @@ it('keeps replacement attempts open when an older render closes, including an em
     }
 
     await withMounted(<Selection />, async () => {
-        const closeEmpty = selection[2];
+        const [, selectFirst, closeEmpty] = selection;
         const first = { kind: 'create' } as const;
-        await act(async () => selection[1](first));
-        const closeFirst = selection[2];
+        await act(async () => selectFirst(first));
+        const [, replace, closeFirst] = selection;
 
         // Act
         const replacement = { kind: 'create' } as const;
-        await act(async () => selection[1](replacement));
+        await act(async () => replace(replacement));
         await act(async () => {
             closeEmpty();
             closeFirst();
@@ -48,10 +48,10 @@ it('retains attempt identity through functional updates and closes it from an ea
     await withMounted(<Selection />, async () => {
         const attempt = Symbol();
         await act(async () => selection[1](attempt));
-        const closeAttempt = selection[2];
+        const [, update, closeAttempt] = selection;
 
         // Act
-        await act(async () => selection[1]((current) => current ?? Symbol()));
+        await act(async () => update((current) => current ?? Symbol()));
 
         // Assert
         expect(selection[0]).toBe(attempt);

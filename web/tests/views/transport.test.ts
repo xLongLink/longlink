@@ -77,7 +77,7 @@ describe('Solution HTTP transport', () => {
             let consumeBody: Response['blob'] | undefined;
             let transportClosed = false;
 
-            const fetch = globalThis.fetch;
+            const { fetch } = globalThis;
 
             // Keep native fetch cancellation while observing when the response body is acquired.
             vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {

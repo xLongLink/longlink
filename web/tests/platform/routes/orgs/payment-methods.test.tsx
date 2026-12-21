@@ -178,7 +178,7 @@ it('attempts checkout offline, guards rapid activation, and permits retry after 
                 <PaymentMethods base={base} canManage />
             </ApiErrorContext>,
             async (output) => {
-                const register = Array.from(output.querySelectorAll('button')).find(
+                const register = [...output.querySelectorAll('button')].find(
                     (button) => button.textContent === 'Add card'
                 );
 

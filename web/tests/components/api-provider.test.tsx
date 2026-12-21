@@ -232,7 +232,7 @@ it('keeps API failures in Sonner’s live region while a real dialog opens and c
 
                 if (!modal) throw new Error('Missing active membership dialog');
 
-                const change = Array.from(modal.querySelectorAll('button')).find(
+                const change = [...modal.querySelectorAll('button')].find(
                     (button) => button.textContent === 'Change membership'
                 );
 
@@ -248,7 +248,7 @@ it('keeps API failures in Sonner’s live region while a real dialog opens and c
                 expect(notification?.closest('[aria-live]')?.getAttribute('aria-live')).toBe('polite');
                 expect(notification?.closest('[aria-hidden="true"], [inert]')).toBeNull();
 
-                const keep = Array.from(modal.querySelectorAll('button')).find(
+                const keep = [...modal.querySelectorAll('button')].find(
                     (button) => button.textContent === 'Keep membership'
                 );
 

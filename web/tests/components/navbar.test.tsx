@@ -82,7 +82,7 @@ it('navigates away from a missing page and keeps the drawer closed on router bac
             await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
 
             // Assert history was pushed rather than replacing the page or entry.
-            const back = Array.from(output.querySelectorAll('button')).find((button) => button.textContent === 'Back');
+            const back = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Back');
 
             if (!back) throw new Error('Expected history control');
             await act(async () => back.click());

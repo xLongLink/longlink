@@ -65,7 +65,7 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
                 <Usage base={base} canManage />
             </ApiErrorContext>,
             async (output) => {
-                const cards = Array.from(output.querySelectorAll('[data-slot="card"]'));
+                const cards = [...output.querySelectorAll('[data-slot="card"]')];
                 const compute = cards.find((card) => card.textContent?.includes('Compute'));
                 const database = cards.find((card) => card.textContent?.includes('Database'));
                 const storage = cards.find((card) => card.textContent?.includes('Files'));
@@ -114,7 +114,7 @@ it('edits independent pools atomically, validates steps, and preserves failed ed
                 await vi.waitFor(() => expect(requests).toHaveLength(1));
                 expect(save.disabled).toBe(true);
                 expect(dialog?.querySelector('form')?.getAttribute('aria-busy')).toBe('true');
-                const cancel = Array.from(dialog?.querySelectorAll('button') ?? []).find(
+                const cancel = [...(dialog?.querySelectorAll('button') ?? [])].find(
                     (button) => button.textContent === 'Cancel'
                 );
                 await act(async () => cancel?.click());
@@ -260,9 +260,7 @@ it('keeps database editing available with failed metrics and cancels without sav
             </ApiErrorContext>,
             async (output) => {
                 await vi.waitFor(() => expect(output.textContent).toContain('Database usage unavailable.'));
-                const edit = Array.from(output.querySelectorAll('button')).find(
-                    (button) => button.textContent === 'Edit'
-                );
+                const edit = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Edit');
                 if (!edit) throw new Error('Expected database editor');
 
                 // Act
@@ -275,18 +273,18 @@ it('keeps database editing available with failed metrics and cancels without sav
                     await events.clear(cpu);
                     await events.type(cpu, '4');
                 });
-                const cancel = Array.from(dialog?.querySelectorAll('button') ?? []).find(
+                const cancel = [...(dialog?.querySelectorAll('button') ?? [])].find(
                     (button) => button.textContent === 'Cancel'
                 );
                 await act(async () => cancel?.click());
                 await act(async () => edit.click());
                 expect(document.querySelector<HTMLInputElement>('#capacity-database_cpu')?.value).toBe('1');
-                const reopenedCancel = Array.from(
-                    document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')
-                ).find((button) => button.textContent === 'Cancel');
+                const reopenedCancel = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
+                    (button) => button.textContent === 'Cancel'
+                );
                 await act(async () => reopenedCancel?.click());
                 metricsAvailable = true;
-                const retry = Array.from(output.querySelectorAll('button')).find(
+                const retry = [...output.querySelectorAll('button')].find(
                     (button) => button.textContent === 'Retry database usage'
                 );
                 await act(async () => retry?.click());
@@ -347,7 +345,7 @@ it('waits for a sleeping database to wake before measuring disk usage and stops 
                 <Usage base={base} canManage={false} />
             </ApiErrorContext>,
             async (output) => {
-                const database = Array.from(output.querySelectorAll('[data-slot="card"]')).find((card) =>
+                const database = [...output.querySelectorAll('[data-slot="card"]')].find((card) =>
                     card.textContent?.includes('Database')
                 );
                 expect(database?.textContent).toContain('Database sleeping.');

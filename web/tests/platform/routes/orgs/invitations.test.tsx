@@ -58,7 +58,7 @@ it('reports a failed post-revocation refresh without trapping the list busy and 
             </ApiProvider>,
             async (output) => {
                 await vi.waitFor(() => expect(output.textContent).toContain('first@example.com'));
-                const buttons = Array.from(output.querySelectorAll('button')).filter(
+                const buttons = [...output.querySelectorAll('button')].filter(
                     (button) => button.textContent === 'Revoke'
                 );
                 expect(buttons).toHaveLength(2);
@@ -164,7 +164,7 @@ it('guards revocation through deletion and refresh, reports failure, and permits
                 <InvitationsSection base={base} role="owner" />
             </ApiErrorContext>,
             async (output) => {
-                const buttons = Array.from(output.querySelectorAll('button')).filter(
+                const buttons = [...output.querySelectorAll('button')].filter(
                     (button) => button.textContent === 'Revoke'
                 );
                 expect(buttons).toHaveLength(2);

@@ -43,11 +43,9 @@ export function OrganizationFrame({
     const path = `/api/v1/organizations/${encodeURIComponent(organization.id)}`;
     const fetching = useIsFetching({
         predicate: (query) => {
-            const request = query.queryKey[1];
+            const [scope, request] = query.queryKey;
             return (
-                query.queryKey[0] === 'api' &&
-                typeof request === 'string' &&
-                (request === path || request.startsWith(`${path}/`))
+                scope === 'api' && typeof request === 'string' && (request === path || request.startsWith(`${path}/`))
             );
         }
     });
