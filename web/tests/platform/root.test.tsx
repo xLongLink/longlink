@@ -47,10 +47,9 @@ it.each([
 
     // Assert
     expectProtectedShell(output);
+    const tiles = output.querySelector('main [role="status"] ul[aria-label="Solutions"] [data-slot="skeleton"]');
+    expect(tiles !== null).toBe(path === '/orgs/private-id');
     const boxes = [...output.querySelectorAll<HTMLElement>('main [role="status"] [data-slot="box"]')];
-    expect(boxes.some(({ style }) => style.width === '6rem' && style.height === '6rem')).toBe(
-        path === '/orgs/private-id'
-    );
     expect(boxes.some(({ style }) => style.maxWidth === '36rem')).toBe(path === '/orgs/private-id/settings');
     expectSidebar(output, path);
 });
