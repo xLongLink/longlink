@@ -48,13 +48,126 @@ async function loadCompany(slug: string, signal: AbortSignal) {
     }
 }
 
-/** Presents company details without account or claiming workflows. */
-export default function Company() {
-    const { company } = useLoaderData<typeof loader>();
+type Profile = Awaited<ReturnType<typeof loadCompany>>;
+type Site = NonNullable<Profile['locations']>[number];
+
+function ContactLinks({ company }: { company: Profile }) {
     const website = company.website ?? '';
     const email = company.email ?? '';
     const phone = company.phone ?? '';
-    const description = company.description ?? '';
+    if (!website && !email && !phone) return null;
+    return (
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm break-all text-muted-foreground">
+            {website && (
+                <a
+                    href={website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-foreground hover:underline underline-offset-4"
+                >
+                    {new URL(website).hostname}
+                </a>
+            )}
+            {email && (
+                <a
+                    href={`mailto:${encodeURIComponent(email)}`}
+                    className="hover:text-foreground hover:underline underline-offset-4"
+                >
+                    {email}
+                </a>
+            )}
+            {phone && (
+                <a
+                    href={`tel:${encodeURIComponent(phone)}`}
+                    className="hover:text-foreground hover:underline underline-offset-4"
+                >
+                    {phone}
+                </a>
+            )}
+        </div>
+    );
+}
+
+function SiteAddress({ location }: { location: Site }) {
+    const address = location.address ?? '';
+    const siteEmail = location.email ?? '';
+    const sitePhone = location.phone ?? '';
+    let siteLabel = 'Location';
+    if (location.kind === 'operating') {
+        siteLabel = 'Operating site';
+    } else if (location.kind === 'administrative') {
+        siteLabel = 'Administrative office';
+    }
+    return (
+        <Stack align="start" gap={1}>
+            <h2>
+                <Text size="xs" tone="muted">
+                    {siteLabel}
+                </Text>
+            </h2>
+            {address && (
+                <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="whitespace-pre-line hover:underline underline-offset-4"
+                >
+                    {address}
+                </a>
+            )}
+            {siteEmail && (
+                <a
+                    href={`mailto:${encodeURIComponent(siteEmail)}`}
+                    className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
+                >
+                    {siteEmail}
+                </a>
+            )}
+            {sitePhone && (
+                <a
+                    href={`tel:${encodeURIComponent(sitePhone)}`}
+                    className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
+                >
+                    {sitePhone}
+                </a>
+            )}
+        </Stack>
+    );
+}
+
+function CompanySites({ company }: { company: Profile }) {
+    const locations = company.locations ?? [];
+    return (
+        <Stack paddingBlock={3}>
+            <Table aria-label="Company sites" wrap>
+                <TableBody>
+                    {locations.map((location) => {
+                        const source = location.source_url ?? '';
+                        return (
+                            <TableRow key={`${location.kind}-${location.address}-${location.email}-${location.phone}`}>
+                                <TableCell>
+                                    <div className="flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]">
+                                        <Icon icon="map-pin" tile="soft" tone="muted" />
+                                        <SiteAddress location={location} />
+                                    </div>
+                                </TableCell>
+                                <TableCell align="end">
+                                    {source && (
+                                        <Link href={source} isExternalLink>
+                                            Source
+                                        </Link>
+                                    )}
+                                </TableCell>
+                            </TableRow>
+                        );
+                    })}
+                </TableBody>
+            </Table>
+        </Stack>
+    );
+}
+
+function CompanyMetadata({ company }: { company: Profile }) {
     const metadata = (
         [
             {
@@ -69,8 +182,70 @@ export default function Company() {
             { label: 'Address', value: company.address, icon: 'map-pin' }
         ] as const
     ).filter((item) => Boolean(item.value));
-    const locations = company.locations ?? [];
+    return (
+        <Stack as="aside" aria-label="Company information">
+            <Stack as="dl">
+                {metadata.map((item) => (
+                    <Stack direction="horizontal" align="start" key={item.label}>
+                        <Icon icon={item.icon} size="sm" tile="soft" tone="muted" />
+                        <Box>
+                            <dt>
+                                <Text size="xs" tone="muted">
+                                    {item.label}
+                                </Text>
+                            </dt>
+                            <dd className="mt-0.5 text-sm whitespace-pre-line [overflow-wrap:anywhere]">
+                                {'href' in item ? (
+                                    <Link href={item.href} isExternalLink>
+                                        {item.value}
+                                    </Link>
+                                ) : (
+                                    item.value
+                                )}
+                            </dd>
+                        </Box>
+                    </Stack>
+                ))}
+            </Stack>
+        </Stack>
+    );
+}
 
+function CompanyDetails({ company, description }: { company: Profile; description: string }) {
+    return (
+        <Grid columns={{ md: 3 }} align="start" gap={8}>
+            <Item columns={2}>
+                <Tabs
+                    key={company.id}
+                    variant="line"
+                    aria-label="Company details"
+                    items={[
+                        {
+                            value: 'description',
+                            label: 'Description',
+                            content: (
+                                <Stack paddingBlock={3}>
+                                    {description && (
+                                        <p className="leading-6 whitespace-pre-line [overflow-wrap:anywhere]">
+                                            {description}
+                                        </p>
+                                    )}
+                                </Stack>
+                            )
+                        },
+                        { value: 'sites', label: 'Sites', content: <CompanySites company={company} /> }
+                    ]}
+                />
+            </Item>
+            <CompanyMetadata company={company} />
+        </Grid>
+    );
+}
+
+/** Presents company details without account or claiming workflows. */
+export default function Company() {
+    const { company } = useLoaderData<typeof loader>();
+    const description = company.description ?? '';
     return (
         <Page
             title={`${company.name} | LongLink`}
@@ -96,163 +271,10 @@ export default function Company() {
                         <Heading level={1} size={2}>
                             {company.name}
                         </Heading>
-                        {(website || email || phone) && (
-                            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm break-all text-muted-foreground">
-                                {website && (
-                                    <a
-                                        href={website}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="hover:text-foreground hover:underline underline-offset-4"
-                                    >
-                                        {new URL(website).hostname}
-                                    </a>
-                                )}
-                                {email && (
-                                    <a
-                                        href={`mailto:${encodeURIComponent(email)}`}
-                                        className="hover:text-foreground hover:underline underline-offset-4"
-                                    >
-                                        {email}
-                                    </a>
-                                )}
-                                {phone && (
-                                    <a
-                                        href={`tel:${encodeURIComponent(phone)}`}
-                                        className="hover:text-foreground hover:underline underline-offset-4"
-                                    >
-                                        {phone}
-                                    </a>
-                                )}
-                            </div>
-                        )}
+                        <ContactLinks company={company} />
                     </Box>
                 </Stack>
-                <Grid columns={{ md: 3 }} align="start" gap={8}>
-                    <Item columns={2}>
-                        <Tabs
-                            key={company.id}
-                            variant="line"
-                            aria-label="Company details"
-                            items={[
-                                {
-                                    value: 'description',
-                                    label: 'Description',
-                                    content: (
-                                        <Stack paddingBlock={3}>
-                                            {description && (
-                                                <p className="leading-6 whitespace-pre-line [overflow-wrap:anywhere]">
-                                                    {description}
-                                                </p>
-                                            )}
-                                        </Stack>
-                                    )
-                                },
-                                {
-                                    value: 'sites',
-                                    label: 'Sites',
-                                    content: (
-                                        <Stack paddingBlock={3}>
-                                            <Table aria-label="Company sites" wrap>
-                                                <TableBody>
-                                                    {locations.map((location) => {
-                                                        const address = location.address ?? '';
-                                                        const siteEmail = location.email ?? '';
-                                                        const sitePhone = location.phone ?? '';
-                                                        const source = location.source_url ?? '';
-                                                        let siteLabel = 'Location';
-                                                        if (location.kind === 'operating') {
-                                                            siteLabel = 'Operating site';
-                                                        } else if (location.kind === 'administrative') {
-                                                            siteLabel = 'Administrative office';
-                                                        }
-
-                                                        return (
-                                                            <TableRow
-                                                                key={`${location.kind}-${location.address}-${location.email}-${location.phone}`}
-                                                            >
-                                                                <TableCell>
-                                                                    <div className="flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]">
-                                                                        <Icon icon="map-pin" tile="soft" tone="muted" />
-                                                                        <Stack align="start" gap={1}>
-                                                                            <h2>
-                                                                                <Text size="xs" tone="muted">
-                                                                                    {siteLabel}
-                                                                                </Text>
-                                                                            </h2>
-                                                                            {address && (
-                                                                                <a
-                                                                                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
-                                                                                    target="_blank"
-                                                                                    rel="noopener noreferrer"
-                                                                                    className="whitespace-pre-line hover:underline underline-offset-4"
-                                                                                >
-                                                                                    {address}
-                                                                                </a>
-                                                                            )}
-                                                                            {siteEmail && (
-                                                                                <a
-                                                                                    href={`mailto:${encodeURIComponent(siteEmail)}`}
-                                                                                    className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
-                                                                                >
-                                                                                    {siteEmail}
-                                                                                </a>
-                                                                            )}
-                                                                            {sitePhone && (
-                                                                                <a
-                                                                                    href={`tel:${encodeURIComponent(sitePhone)}`}
-                                                                                    className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4"
-                                                                                >
-                                                                                    {sitePhone}
-                                                                                </a>
-                                                                            )}
-                                                                        </Stack>
-                                                                    </div>
-                                                                </TableCell>
-                                                                <TableCell align="end">
-                                                                    {source && (
-                                                                        <Link href={source} isExternalLink>
-                                                                            Source
-                                                                        </Link>
-                                                                    )}
-                                                                </TableCell>
-                                                            </TableRow>
-                                                        );
-                                                    })}
-                                                </TableBody>
-                                            </Table>
-                                        </Stack>
-                                    )
-                                }
-                            ]}
-                        />
-                    </Item>
-                    <Stack as="aside" aria-label="Company information">
-                        <Stack as="dl">
-                            {metadata.map((item) => (
-                                <Stack direction="horizontal" align="start" key={item.label}>
-                                    <Icon icon={item.icon} size="sm" tile="soft" tone="muted" />
-                                    <Box>
-                                        <dt>
-                                            <Text size="xs" tone="muted">
-                                                {item.label}
-                                            </Text>
-                                        </dt>
-                                        <dd className="mt-0.5 text-sm whitespace-pre-line [overflow-wrap:anywhere]">
-                                            {'href' in item ? (
-                                                <Link href={item.href} isExternalLink>
-                                                    {item.value}
-                                                </Link>
-                                            ) : (
-                                                item.value
-                                            )}
-                                        </dd>
-                                    </Box>
-                                </Stack>
-                            ))}
-                        </Stack>
-                    </Stack>
-                </Grid>
+                <CompanyDetails company={company} description={description} />
             </Stack>
         </Page>
     );
