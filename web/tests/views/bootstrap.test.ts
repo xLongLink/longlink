@@ -68,11 +68,9 @@ it.each([
         })
     );
     if (earlyClose) listeners.get('pagehide')?.(new Event('pagehide'));
-    if (failed) {
-        await expect(importShim.mock.results[0]?.value).rejects.toThrow('Solution module could not be loaded');
-    } else {
-        await importShim.mock.results[0]?.value;
-    }
+    await (failed
+        ? expect(importShim.mock.results[0]?.value).rejects.toThrow('Solution module could not be loaded')
+        : importShim.mock.results[0]?.value);
     await timers.setImmediate();
 
     if (earlyClose) {

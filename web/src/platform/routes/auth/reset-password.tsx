@@ -24,11 +24,9 @@ function isBadTokenError(cause: unknown): boolean {
 /** Accepts a password reset token and saves a new password. */
 export default function ResetPassword() {
     const { verification } = useVerification(PASSWORD_RESET_TOKEN_KEY, async ({ signal, token: resetToken }) => {
-        if (resetToken) {
-            await api('/api/v1/auth/reset-password/verify', { json: { token: resetToken }, method: 'POST', signal });
-        } else {
-            await api('/api/v1/auth/reset-password/setup', { signal });
-        }
+        await (resetToken
+            ? api('/api/v1/auth/reset-password/verify', { json: { token: resetToken }, method: 'POST', signal })
+            : api('/api/v1/auth/reset-password/setup', { signal }));
     });
 
     if (verification?.status === 'verified') return <ResetPasswordForm />;

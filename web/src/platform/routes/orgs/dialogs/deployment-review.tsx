@@ -181,8 +181,8 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
                                             >
                                                 <Input
                                                     ref={field.ref}
-                                                    onChange={field.onChange}
-                                                    onBlur={field.onBlur}
+                                                    onChange={(event) => field.onChange(event)}
+                                                    onBlur={() => field.onBlur()}
                                                     type="password"
                                                     value={field.value ?? ''}
                                                     disabled={isRemoved}

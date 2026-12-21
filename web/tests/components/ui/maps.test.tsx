@@ -143,10 +143,6 @@ beforeEach(() => {
     engines.failNext = false;
 });
 
-const countries = [
-    { id: '12', name: 'West', flag: '🇺🇸', share: 60, center: [-10, 10], zoom: 2 },
-    { id: 'east', name: 'East', flag: '🇯🇵', share: 40, center: [30, 10], zoom: 2 }
-];
 const geography: Source['data'] = {
     type: 'FeatureCollection',
     features: [
@@ -233,9 +229,13 @@ function opacity(map: Engine, id: string) {
 }
 
 it('coordinates the composed starter country panel and recovers its map without losing selection', async () => {
+    const metrics = { messages: 1200, people: 23, model: 'Sample' };
     const analytics = {
         ...analyticsFixture,
-        countries: countries.map((country) => ({ ...country, messages: 1200, people: 23, model: 'Sample' }))
+        countries: [
+            { id: '12', name: 'West', flag: '🇺🇸', share: 60, center: [-10, 10], zoom: 2, ...metrics },
+            { id: 'east', name: 'East', flag: '🇯🇵', share: 40, center: [30, 10], zoom: 2, ...metrics }
+        ]
     };
     const Models = compileView(modelSource);
     const user = userEvent.setup();

@@ -190,11 +190,9 @@ export default function OrganizationManagement({ presentation }: { presentation:
                     onConfirm={async () => {
                         // Apply only the confirmed invitation action.
                         try {
-                            if (selected.type === 'accept') {
-                                await api.post(`/api/v1/me/invitations/${selected.id}/accept`);
-                            } else {
-                                await api.delete(`/api/v1/me/invitations/${selected.id}`);
-                            }
+                            await (selected.type === 'accept'
+                                ? api.post(`/api/v1/me/invitations/${selected.id}/accept`)
+                                : api.delete(`/api/v1/me/invitations/${selected.id}`));
                         } finally {
                             // Refresh even when the invitation expired or was revoked before confirmation.
                             await Promise.all([
