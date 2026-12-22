@@ -9,9 +9,14 @@ if (import.meta.main) await Bun.write('build/types/frontend.d.ts', await declara
 export async function declarations() {
     const entry = path.join(import.meta.dirname, '../src/views/index.ts');
     const configPath = path.join(import.meta.dirname, '../tsconfig.json');
-    const config = ts.readConfigFile(configPath, ts.sys.readFile);
-    const { options } = ts.parseJsonConfigFileContent(config.config, ts.sys, path.dirname(configPath));
-    const program = ts.createProgram([entry], options);
+    const { config, error } = ts.readConfigFile(configPath, ts.sys.readFile);
+    if (error) throw new Error(ts.flattenDiagnosticMessageText(error.messageText, '\n'));
+    const { fileNames, options } = ts.parseJsonConfigFileContent(
+        { ...config, files: [entry], include: [] },
+        ts.sys,
+        path.dirname(configPath)
+    );
+    const program = ts.createProgram(fileNames, options);
 
     const files = program.getSourceFiles();
     const libraries = new Set<string>();
@@ -33,7 +38,7 @@ export async function declarations() {
     if (!bundle) throw new Error('Frontend declaration bundle is empty.');
 
     const native = nativeDeclarations(bundle, files);
-    const globals = await Bun.file(path.join(import.meta.dirname, 'frontend.globals.d.ts')).text();
+    const globals = await Bun.file(new URL('../../sdk/shared/frontend.globals.d.ts', import.meta.url)).text();
     const icons = Object.keys(iconImports)
         .map((name) => JSON.stringify(name))
         .join(' | ');

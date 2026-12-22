@@ -1,8 +1,8 @@
 import { Card, Heading, Stack, Text } from '@xlonglink/core/ui';
 import { useContext } from 'react';
 
+import { AppearanceContext } from '@/components/appearance';
 import { ThemePreview } from '@/components/svg/theme-preview';
-import { AppearanceContext } from '@/lib/hooks/use-appearance';
 import { useUpdateUser } from '@/platform/hooks/use-user';
 
 /** Previews and saves personal appearance without changing any Solution configuration. */

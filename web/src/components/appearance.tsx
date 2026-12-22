@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useMemo, useSyncExternalStore } from 'react';
+import { createContext, useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
 
 import {
     type Appearance,
@@ -8,8 +8,8 @@ import {
     defaultAppearance,
     uncachedAppearancePath
 } from '@/lib/appearance';
-import { AppearanceContext } from '@/lib/hooks/use-appearance';
-import { useDocumentAppearance } from '@/lib/hooks/use-document-appearance';
+
+export const AppearanceContext = createContext<Appearance>(defaultAppearance);
 
 /** Observes optional startup data without sharing state between documents. */
 function subscribeToCache(notify: () => void) {
@@ -53,7 +53,22 @@ export function CachedAppearanceProvider({ children }: { children: ReactNode }) 
 
 /** Applies personal appearance once its owner has resolved the preference. */
 export function AppearanceProvider({ children, preference }: { children: ReactNode; preference?: Appearance }) {
-    useDocumentAppearance(preference?.theme);
+    const mode = preference?.theme;
+
+    useLayoutEffect(() => {
+        if (!mode) return;
+
+        const root = document.documentElement;
+        const { theme } = root.dataset;
+
+        if (mode === 'system') delete root.dataset.theme;
+        else root.dataset.theme = mode;
+
+        return () => {
+            if (theme === undefined) delete root.dataset.theme;
+            else root.dataset.theme = theme;
+        };
+    }, [mode]);
 
     return <AppearanceContext value={preference ?? defaultAppearance}>{children}</AppearanceContext>;
 }

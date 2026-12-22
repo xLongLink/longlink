@@ -70,6 +70,21 @@ async function document(file: string, pathname = '', children?: React.ReactNode)
     await Bun.write(`${directory}/${file}`, new Response(prelude));
 }
 
+await document('index.html');
+if (sdk) await packageSdk();
+else await prerenderPlatform();
+
+async function packageSdk() {
+    const { declarations } = await import('./declarations');
+    const shared = '../sdk/shared/dist';
+    await buildViews(`${directory}/views`);
+    await cp('../sdk/shared/jsx', `${output}/jsx`, { recursive: true });
+    await Bun.write(`${output}/jsx/frontend.d.ts`, await declarations());
+    await publish(output, shared);
+    if (destination !== 'shared') await publishSolution(shared, '../sdk/bun/dist');
+    if (destination === 'all') await publishSolution(shared, '../sdk/python/longlink/.static');
+}
+
 function pageFile(page: string) {
     if (page === '/') return '__root.html';
     if (page === '/404') return '404.html';
@@ -83,18 +98,8 @@ function* pages(routes: RouteObject[]): Generator<RouteObject> {
     }
 }
 
-await document('index.html');
-if (sdk) {
-    const { declarations } = await import('./declarations');
-    await buildViews(`${directory}/views`);
-    const shared = '../sdk/shared/dist';
-    await cp('../sdk/shared/jsx', `${output}/jsx`, { recursive: true });
-    await Bun.write(`${output}/jsx/frontend.d.ts`, await declarations());
-    await publish(output, shared);
-    if (destination !== 'shared') await publishSolution(shared, '../sdk/bun/dist');
-    if (destination === 'all') await publishSolution(shared, '../sdk/python/longlink/.static');
-} else {
-    await import('./preload');
+async function prerenderPlatform() {
+    Bun.plugin(mdx);
     const { default: routes } = await import('../src/platform/routes');
     const handler = createStaticHandler(routes);
     const urls = [];

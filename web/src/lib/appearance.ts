@@ -1,8 +1,6 @@
-import type { z } from 'zod';
+import { z } from 'zod';
 
-import { zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
-
-export const appearanceSchema = zCurrentUser.pick({ theme: true });
+export const appearanceSchema = z.object({ theme: z.enum(['system', 'light', 'dark']) });
 
 export type Appearance = z.output<typeof appearanceSchema>;
 
@@ -17,7 +15,7 @@ export const appearanceBootstrap = `(() => {
         if (${marketingPath}.test(location.pathname) && document.currentScript?.hasAttribute('data-platform')) return;
         if (${uncachedAppearancePath}.test(location.pathname)) return;
         const preference = JSON.parse(localStorage.getItem(${JSON.stringify(appearanceCacheKey)}) || 'null');
-        const modes = ${JSON.stringify(zCurrentUser.shape.theme.options)};
+        const modes = ${JSON.stringify(appearanceSchema.shape.theme.options)};
         if (!preference || !modes.includes(preference.theme)) return;
         const root = document.documentElement;
         if (preference.theme !== 'system') root.dataset.theme = preference.theme;

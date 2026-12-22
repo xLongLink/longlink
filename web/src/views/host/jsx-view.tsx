@@ -2,10 +2,10 @@ import { DashboardLoading } from '@xlonglink/core/layouts';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
+import { AppearanceContext } from '@/components/appearance';
 import { PageError } from '@/components/ui/utils';
 import type { Appearance } from '@/lib/appearance';
 import { useApiError } from '@/lib/errors';
-import { AppearanceContext } from '@/lib/hooks/use-appearance';
 import * as host from '@/views/host';
 import type { ViewRuntime } from '@/views/manifest';
 import { MENU_HASH_MAX_LENGTH } from '@/views/protocol';
