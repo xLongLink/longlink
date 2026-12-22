@@ -26,9 +26,13 @@ export default [
             {
                 lazy: page(async () => await import('./layouts/page')),
                 children: [
-                    { index: true, lazy: page(async () => await import('./routes/index')) },
-                    { path: 'solutions', lazy: page(async () => await import('./routes/solutions')) },
-                    { path: 'pricing', lazy: page(async () => await import('./routes/pricing')) },
+                    { index: true, handle: 'sitemap', lazy: page(async () => await import('./routes/index')) },
+                    {
+                        path: 'solutions',
+                        handle: 'sitemap',
+                        lazy: page(async () => await import('./routes/solutions'))
+                    },
+                    { path: 'pricing', handle: 'sitemap', lazy: page(async () => await import('./routes/pricing')) },
                     { path: 'ch', loader, id: 'companies' },
                     { path: 'ch/:slug', lazy: page(async () => await import('./routes/company')), id: 'company' }
                 ]
@@ -38,6 +42,7 @@ export default [
                 children: [
                     {
                         path: 'explore',
+                        handle: 'sitemap',
                         lazy: page(async () => await import('./routes/explore-solutions')),
                         id: 'explore'
                     },
@@ -71,6 +76,7 @@ export default [
                 children: [
                     ...documentationPages.map(({ url, components }) => ({
                         path: url.slice(1),
+                        handle: 'sitemap',
                         id: url.slice(1),
                         lazy:
                             components.length > 0
@@ -92,12 +98,16 @@ export default [
             },
             {
                 lazy: page(async () => await import('./layouts/legal')),
-                children: legalPages.map(({ url, load }) => ({ path: url.slice(1), lazy: page(load) }))
+                children: legalPages.map(({ url, load }) => ({
+                    path: url.slice(1),
+                    handle: 'sitemap',
+                    lazy: page(load)
+                }))
             },
             {
                 lazy: page(async () => await import('./layouts/account')),
                 children: [
-                    { path: 'login', lazy: page(async () => await import('./routes/auth/login')) },
+                    { path: 'login', handle: 'prerender', lazy: page(async () => await import('./routes/auth/login')) },
                     { path: 'mcp/authorize', lazy: page(async () => await import('./routes/auth/mcp')) },
                     { path: 'auth/register', lazy: page(async () => await import('./routes/auth/register')) },
                     { path: 'auth/verify-email', lazy: page(async () => await import('./routes/auth/verify-email')) },
@@ -116,7 +126,7 @@ export default [
                 children: [
                     {
                         path: '404',
-                        handle: 'not-found',
+                        handle: 'prerender',
                         lazy: page(async () => await import('../components/layouts/not-found')),
                         id: 'not-found'
                     },

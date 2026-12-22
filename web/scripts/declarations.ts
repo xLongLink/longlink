@@ -7,23 +7,36 @@ import * as ts from 'typescript';
 export async function declarations() {
     const entry = path.join(import.meta.dirname, '../src/views/index.ts');
     const configPath = path.join(import.meta.dirname, '../tsconfig.json');
-    const config = ts.readConfigFile(configPath, (file) => ts.sys.readFile(file));
+    const config = ts.readConfigFile(configPath, ts.sys.readFile);
     const { options } = ts.parseJsonConfigFileContent(config.config, ts.sys, path.dirname(configPath));
     const program = ts.createProgram([entry], options);
 
-    const bundle = frontendBundle(entry, configPath, program);
-    const native = nativeDeclarations(bundle, program);
-    const aliases = frontendAliases(program, entry);
-    const globalDeclarations = await frontendGlobals(aliases);
-    return `import * as NativeFrontend from './frontend';\n\n${native}\n\ndeclare global {\n${globalDeclarations.replaceAll(/^.+$/gmu, '    $&')}\n}\n`;
-}
+    const files = program.getSourceFiles();
+    const libraries = new Set<string>();
+    for (const file of files) {
+        const name = file.fileName.match(/^.*\/node_modules\/((?:@[^/]+\/)?[^/]+)\//u)?.[1];
+        if (name && name !== 'lucide-react') libraries.add(name);
+    }
 
-async function frontendGlobals(aliases: string) {
+    const [bundle] = generateDtsBundle(
+        [
+            {
+                filePath: entry,
+                libraries: { inlinedLibraries: [...libraries], allowedTypesLibraries: [] },
+                output: { noBanner: true, umdModuleName: 'NativeFrontend', exportReferencedTypes: false }
+            }
+        ],
+        { preferredConfigPath: configPath }
+    );
+    if (!bundle) throw new Error('Frontend declaration bundle is empty.');
+
+    const native = nativeDeclarations(bundle, files);
     const globals = await Bun.file(path.join(import.meta.dirname, 'frontend.globals.d.ts')).text();
     const icons = Object.keys(iconImports)
         .map((name) => JSON.stringify(name))
         .join(' | ');
-    return `${globals.trimEnd()}\n\ntype IconName = ${icons};\n\n${aliases}`;
+    const declarations = [globals.trimEnd(), `type IconName = ${icons};`, frontendAliases(program, entry)].join('\n\n');
+    return `import * as NativeFrontend from './frontend';\n\n${native}\n\ndeclare global {\n${declarations.replaceAll(/^.+$/gmu, '    $&')}\n}\n`;
 }
 
 function frontendAliases(program: ts.Program, entry: string) {
@@ -41,34 +54,15 @@ function frontendAliases(program: ts.Program, entry: string) {
         .join('\n');
 }
 
-function frontendBundle(entry: string, configPath: string, program: ts.Program) {
-    const libraries = collectLibraries(program);
-
-    const [bundle] = generateDtsBundle(
-        [
-            {
-                filePath: entry,
-                libraries: { inlinedLibraries: [...libraries], allowedTypesLibraries: [] },
-                output: { noBanner: true, umdModuleName: 'NativeFrontend', exportReferencedTypes: false }
-            }
-        ],
-        { preferredConfigPath: configPath }
-    );
-    if (!bundle) throw new Error('Frontend declaration bundle is empty.');
-
-    return bundle;
+function interfaces(files: readonly ts.SourceFile[], suffix: string) {
+    const file = files.find((source) => source.fileName.endsWith(suffix));
+    if (!file) throw new Error(`Missing interface declarations: ${suffix}`);
+    return new Set(file.statements.filter(ts.isInterfaceDeclaration).map((node) => node.name.text));
 }
 
-function nativeDeclarations(bundle: string, program: ts.Program) {
-    const dom = new Set(
-        program
-            .getSourceFiles()
-            .filter((file) => program.isSourceFileDefaultLibrary(file) && file.fileName.endsWith('/lib.dom.d.ts'))
-            .flatMap((file) => file.statements.filter(ts.isInterfaceDeclaration).map((node) => node.name.text))
-    );
-    const reactDom = program.getSourceFiles().find((file) => file.fileName.endsWith('/@types/react/global.d.ts'));
-    if (!reactDom) throw new Error('React DOM fallback declarations could not be resolved.');
-    const fallbacks = new Set(reactDom.statements.filter(ts.isInterfaceDeclaration).map((node) => node.name.text));
+function nativeDeclarations(bundle: string, files: readonly ts.SourceFile[]) {
+    const dom = interfaces(files, '/lib.dom.d.ts');
+    const fallbacks = interfaces(files, '/@types/react/global.d.ts');
     const nativeFile = ts.createSourceFile('frontend.native.d.ts', bundle, ts.ScriptTarget.Latest, true);
     const statements = nativeFile.statements.filter((node) => {
         if (ts.isImportDeclaration(node)) {
@@ -92,20 +86,4 @@ function nativeDeclarations(bundle: string, program: ts.Program) {
         .join('')
         .replaceAll(/[ \t]+$/gmu, '')
         .trim();
-}
-
-function collectLibraries(program: ts.Program) {
-    const libraries = new Set<string>();
-    for (const file of program.getSourceFiles()) {
-        const name = file.fileName.split('/node_modules/').at(-1);
-        if (name !== undefined && name !== '' && name !== file.fileName) {
-            const pkg = name
-                .split('/')
-                .slice(0, name.startsWith('@') ? 2 : 1)
-                .join('/');
-            if (pkg !== 'lucide-react') libraries.add(pkg);
-        }
-    }
-
-    return libraries;
 }

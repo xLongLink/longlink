@@ -56,8 +56,6 @@ export const legalPages = [
     }
 ];
 
-export const legalPaths = legalPages.map((page) => page.url);
-
 // # Views
 export const viewsUrl = '/docs/sdk/views';
 export const viewPaths = {
@@ -194,7 +192,6 @@ export const documentationPages = documentationSections.flatMap(({ section, page
     }))
 );
 
-export const documentationPaths = documentationPages.map(({ url }) => url);
 export const documentationNavigation = documentationPages.filter(({ section }) => section !== 'Views');
 export const viewCategories = documentationPages.filter(({ section }) => section === 'Views');
 
