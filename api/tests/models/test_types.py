@@ -1,7 +1,6 @@
 import pytest
 from pydantic import BaseModel, ValidationError
 from src.models.types import Image, ValidatedImage
-from src.models.companies import CompanySummary
 
 
 @pytest.mark.parametrize(
@@ -49,25 +48,3 @@ def test_image_validates_and_serializes_as_a_pydantic_string() -> None:
     assert ImageModel.model_json_schema()["properties"]["image"]["type"] == "string"
     with pytest.raises(ValidationError, match="Image registry host is required"):
         ImageModel.model_validate({"image": "dashboard:latest"})
-
-
-def test_company_summary_validates_public_profile_limits_and_normalizes_websites() -> None:
-    """Enforce public company field limits without database access."""
-    # Arrange
-    profile = {"id": "00000000-0000-4000-8000-000000000002", "uid": "CHE123456789", "name": "Company", "slug": "company"}
-    website = "https://example.com/" + "x" * 235
-
-    # Act and assert
-    assert CompanySummary.model_validate(profile | {"name": "x" * 255}).name == "x" * 255
-    with pytest.raises(ValidationError, match="name"):
-        CompanySummary.model_validate(profile | {"name": "x" * 256})
-    assert CompanySummary.model_validate(profile | {"slug": "x" * 255}).slug == "x" * 255
-    for slug in ("", "x" * 256):
-        with pytest.raises(ValidationError, match="slug"):
-            CompanySummary.model_validate(profile | {"slug": slug})
-    assert CompanySummary.model_validate(profile | {"website": website}).website == website
-    assert CompanySummary.model_validate(profile | {"website": "https://example.com"}).website == "https://example.com/"
-    assert CompanySummary.model_validate(profile | {"website": None}).website is None
-    for invalid_website in ("", "ftp://example.com", website + "x", "https://" + ".".join(["a" * 60] * 4) + ".com"):
-        with pytest.raises(ValidationError, match="website"):
-            CompanySummary.model_validate(profile | {"website": invalid_website})

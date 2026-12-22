@@ -125,7 +125,7 @@ if (sdk) {
     }
     await Bun.write(`${directory}/spa.json`, JSON.stringify(patterns));
     await Bun.write(
-        `${directory}/sitemap-pages.xml`,
+        `${directory}/sitemap.xml`,
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
     );
     await Bun.write(
