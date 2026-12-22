@@ -27,7 +27,27 @@ export function Footer() {
                             {import.meta.env?.VERSION ?? 'v0.0.0'}
                         </Text>
                     </Stack>
-                    <SocialLinks />
+                    <Stack as="ul" direction="horizontal" align="center" justify="center">
+                        <li>
+                            <Link
+                                href="https://www.linkedin.com/company/longlink"
+                                aria-label="LinkedIn"
+                                target="_blank"
+                            >
+                                <LinkedInIcon aria-hidden />
+                            </Link>
+                        </li>
+                        <li>
+                            <Link href="https://github.com/xLongLink/longlink" aria-label="GitHub" target="_blank">
+                                <GitHubIcon aria-hidden />
+                            </Link>
+                        </li>
+                        <li>
+                            <Link href="https://pypi.org/project/longlink/" aria-label="PyPI" target="_blank">
+                                <Package aria-hidden />
+                            </Link>
+                        </li>
+                    </Stack>
                     <div className="md:justify-self-end">
                         <Stack
                             as="nav"
@@ -46,28 +66,6 @@ export function Footer() {
                     </div>
                 </div>
             </Box>
-        </Stack>
-    );
-}
-
-function SocialLinks() {
-    return (
-        <Stack as="ul" direction="horizontal" align="center" justify="center">
-            <li>
-                <Link href="https://www.linkedin.com/company/longlink" aria-label="LinkedIn" target="_blank">
-                    <LinkedInIcon aria-hidden />
-                </Link>
-            </li>
-            <li>
-                <Link href="https://github.com/xLongLink/longlink" aria-label="GitHub" target="_blank">
-                    <GitHubIcon aria-hidden />
-                </Link>
-            </li>
-            <li>
-                <Link href="https://pypi.org/project/longlink/" aria-label="PyPI" target="_blank">
-                    <Package aria-hidden />
-                </Link>
-            </li>
         </Stack>
     );
 }

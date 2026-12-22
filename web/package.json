@@ -68,7 +68,8 @@
         "typescript7": "npm:typescript@7.1.2"
     },
     "patchedDependencies": {
-        "dts-bundle-generator@10.0.0": "patches/dts-bundle-generator@10.0.0.patch"
+        "dts-bundle-generator@10.0.0": "patches/dts-bundle-generator@10.0.0.patch",
+        "@xlonglink/core@0.10.19": "patches/@xlonglink%2Fcore@0.10.19.patch"
     },
     "packageManager": "bun@1.5.0"
 }

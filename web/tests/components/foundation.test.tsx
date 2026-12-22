@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 
-import { Foundation } from '@/components/ui/foundation';
+import Home from '@/platform/routes/index';
 
 import { withMounted } from '../render';
 
@@ -86,11 +86,14 @@ function expectAccessibleRows(output: HTMLElement) {
 it('exposes each row once and lets keyboard users focus the pause region', async () => {
     const user = userEvent.setup();
 
-    await withMounted(<Foundation />, async (output) => {
+    await withMounted(<Home />, async (output) => {
         const section = output.querySelector('section.foundation');
 
         if (!section) throw new Error('Expected Foundation section');
-        await act(async () => user.tab());
+        await act(async () => {
+            await user.tab();
+            await user.tab();
+        });
         expect(document.activeElement).toBe(section);
         expect(output.querySelector(`#${section.getAttribute('aria-labelledby')}`)?.tagName).toBe('H2');
 
@@ -125,7 +128,8 @@ async function observeMotion(output: HTMLElement, { measure }: Viewport) {
 
     if (!section) throw new Error('Expected Foundation section');
     vi.spyOn(section, 'getBoundingClientRect').mockImplementation(measure);
-    const [observer] = intersections;
+    const observer = intersections.find((entry) => entry.target === section);
+    if (!observer) throw new Error('Expected Foundation observer');
 
     expect(observer.target).toBe(section);
     expect(section.dataset.paused).toBe('true');
@@ -171,7 +175,7 @@ async function pauseOffscreen({ section, observer }: Motion, { measure }: Viewpo
 
 it('limits motion to visible content, follows reduced-motion changes, and cleans up', async () => {
     const screen = viewport();
-    await withMounted(<Foundation />, async (output) => {
+    await withMounted(<Home />, async (output) => {
         const motion = await observeMotion(output, screen);
         const offset = await scrollThrough(motion, screen);
 
@@ -183,7 +187,7 @@ it('limits motion to visible content, follows reduced-motion changes, and cleans
         await pauseOffscreen(motion, screen);
     });
 
-    expect(intersections[0].disconnected).toBe(true);
+    expect(intersections.find((entry) => entry.target?.matches('section.foundation'))?.disconnected).toBe(true);
     window.dispatchEvent(new Event('scroll'));
     window.dispatchEvent(new Event('resize'));
     screen.preference.dispatchEvent(new Event('change'));

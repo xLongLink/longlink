@@ -1,12 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, Field, Icon, Input, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { Button, Field, Form, Icon, Input, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { useForm, useWatch } from 'react-hook-form';
 import { useSearchParams } from 'react-router';
 
 import { api } from '@/lib/api';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { useNotification } from '@/lib/notifications';
-import { PlatformForm } from '@/platform/components/platform-form';
 
 import { AuthLayout } from './auth-layout';
 import { type EmailPayload, emailPayloadSchema } from './validation';
@@ -36,7 +35,7 @@ export default function Register() {
             <title>Create Account | LongLink</title>
             <Stack gap={3}>
                 <Separator />
-                <PlatformForm form={form} onSubmit={form.handleSubmit(save)}>
+                <Form form={form} noValidate onSubmit={form.handleSubmit(save)}>
                     <Stack gap={3}>
                         <Field name="email" required label="Email">
                             <Input aria-required="true" autoComplete="email" type="email" />
@@ -46,7 +45,7 @@ export default function Register() {
                             Send registration link
                         </Button>
                     </Stack>
-                </PlatformForm>
+                </Form>
                 <Text size="sm" tone="muted" align="center">
                     Already have an account? <Link href={`/login${signInSearch}`}>Sign In</Link>
                 </Text>

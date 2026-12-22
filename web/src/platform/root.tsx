@@ -4,7 +4,6 @@ import { Outlet, useLocation } from 'react-router';
 
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { AppearanceProvider } from '@/components/appearance';
-import { PageLoading } from '@/components/ui/utils';
 import { marketingPath } from '@/lib/appearance';
 import { AccountProvider } from '@/platform/account';
 
@@ -36,7 +35,7 @@ export function HydrateFallback() {
             </AccountLayout>
         );
     // The document's startup theme styles the fallback before providers mount.
-    return <PageLoading />;
+    return <DashboardLoading fullPage />;
 }
 
 /** Provides the Platform runtime and native fonts. */

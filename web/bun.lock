@@ -54,6 +54,7 @@
     },
   },
   "patchedDependencies": {
+    "@xlonglink/core@0.10.19": "patches/@xlonglink%2Fcore@0.10.19.patch",
     "dts-bundle-generator@10.0.0": "patches/dts-bundle-generator@10.0.0.patch",
   },
   "packages": {

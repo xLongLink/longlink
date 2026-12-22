@@ -1,15 +1,9 @@
 ---
-description: Build LongLink Solutions with Bun or Python.
+description: Build LongLink Solutions with Bun.
 updated: '2026-12-22'
 ---
 
-Choose Bun (TypeScript, Elysia, Drizzle) or Python (FastAPI, SQLModel). Both SDKs use the same [Views](/docs/sdk/views/).
-
 ## Create a Solution
-
-::::tabs
-
-:::tab{label="Bun"}
 
 Install [Bun](https://bun.sh/) 1.5 or later. Create a project in a new or empty directory.
 
@@ -18,49 +12,9 @@ bun create xLongLink/sample my-solution
 cd my-solution
 ```
 
-The [sample](https://github.com/xLongLink/sample) includes a GitHub Actions workflow. Commit `bun.lock` with your project.
-
-:::
-
-:::tab{label="Python"}
-
-Install Python 3.12 or later and [uv](https://docs.astral.sh/uv/). Run this command in an empty directory.
-
-```bash
-uvx --from longlink longlink init --folder .
-```
-
-Add `--ci github` to generate a GitHub Actions workflow.
-
-:::
-
-::::
-
 ## Local development
 
-::::tabs
-
-:::tab{label="Bun"}
-
 ```bash
+bun install
 bun run dev
 ```
-
-Open the URL printed in the terminal. Bun picks a free port by default. To use a fixed port, run `PORT=8000 bun run dev`.
-
-:::
-
-:::tab{label="Python"}
-
-```bash
-uv sync --group dev
-uv run longlink dev
-```
-
-Open [http://127.0.0.1:1707](http://127.0.0.1:1707) to preview your Solution.
-
-:::
-
-::::
-
-Next, [test your Solution](/docs/sdk/testing/) or [build a container image](/docs/sdk/building/).

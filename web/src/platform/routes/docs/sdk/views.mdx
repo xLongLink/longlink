@@ -16,30 +16,3 @@ export default function ItemDetails({ params }) {
     return <Heading>{item.name}</Heading>;
 }
 ```
-
-## Forms
-
-Wrap each control in a `Field`. Its `name` must match a key in `defaultValues`.
-
-```jsx
-export default function ProjectForm() {
-    const form = useForm('/api/projects', { defaultValues: { name: '' } });
-
-    return (
-        <Form form={form}>
-            <Field name="name" label="Project name" required>
-                <Input />
-            </Field>
-            <Button type="submit">Add project</Button>
-        </Form>
-    );
-}
-```
-
-For [standalone controls](/docs/sdk/views/forms), pass `value` and `onChange`. The callback receives the new value directly.
-
-## Navigation and downloads
-
-- Open a View: `<Link href="/reports">Reports</Link>`.
-- Download a file: `<Link href="/exports/report" download="report.csv">Report</Link>`.
-- External HTTP(S) links open in a new tab without an opener or referrer.

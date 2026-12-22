@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo } from 'react';
 import { Controller, type ResolverResult, useForm, useWatch } from 'react-hook-form';
 import type { z } from 'zod';
 
+import { ContainerSketch } from '@/components/svg/container';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -224,7 +225,7 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
             form={state.form}
             title={`Update ${item.name}`}
             onClose={onClose}
-            illustration="solution"
+            illustration={<ContainerSketch />}
             onSubmit={state.form.handleSubmit(submit)}
             action={
                 candidate ? (

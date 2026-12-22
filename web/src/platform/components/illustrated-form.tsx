@@ -1,14 +1,14 @@
-import { Button, Dialog, Heading, Stack, Text } from '@xlonglink/core/ui';
-import type { ReactNode } from 'react';
-import type { FieldValues } from 'react-hook-form';
+import { Button, Dialog, Form, Heading, Stack, Text } from '@xlonglink/core/ui';
+import type { ReactNode, SyntheticEvent } from 'react';
+import type { FieldValues, UseFormReturn } from 'react-hook-form';
 
-import { FormIllustration, type Illustration } from './form-illustration';
-import { PlatformForm, type PlatformFormProps } from './platform-form';
-
-interface IllustratedFormProps<T extends FieldValues, U extends FieldValues> extends PlatformFormProps<T, U> {
+interface IllustratedFormProps<T extends FieldValues, U extends FieldValues> {
+    form: UseFormReturn<T, unknown, U>;
+    onSubmit: (event: SyntheticEvent<HTMLFormElement>) => void | Promise<void>;
+    children: ReactNode;
     title: string;
     heading?: string;
-    illustration: Illustration;
+    illustration: ReactNode;
     pending?: boolean;
     dismissible?: boolean;
     onClose: () => void;
@@ -32,7 +32,7 @@ export function IllustratedForm<T extends FieldValues, U extends FieldValues>(pr
             }}
         >
             <div className="grid min-h-full grid-cols-1 items-center sm:grid-cols-2">
-                <PlatformForm form={form} onSubmit={onSubmit}>
+                <Form form={form} noValidate onSubmit={onSubmit}>
                     <fieldset
                         aria-label={title}
                         aria-busy={pending}
@@ -49,31 +49,25 @@ export function IllustratedForm<T extends FieldValues, U extends FieldValues>(pr
                                     {error}
                                 </Text>
                             )}
-                            <FormActions pending={pending} onClose={onClose} action={action} />
+                            <Stack direction="horizontal" wrap="wrap" align="center" justify="between" gap={2}>
+                                <Button variant="link" disabled={pending} onClick={onClose}>
+                                    Cancel
+                                </Button>
+                                {typeof action === 'string' ? (
+                                    <Button type="submit" disabled={pending}>
+                                        {action}
+                                    </Button>
+                                ) : (
+                                    action
+                                )}
+                            </Stack>
                         </Stack>
                     </fieldset>
-                </PlatformForm>
+                </Form>
                 <div className="flex h-full items-center justify-center bg-radial-[at_50%_25%] from-[#1c1c1d] to-[#0e0e0f] p-6">
-                    <FormIllustration name={illustration} />
+                    <div className="aspect-40/23 w-full max-w-80">{illustration}</div>
                 </div>
             </div>
         </Dialog>
-    );
-}
-
-function FormActions({ pending, onClose, action }: { pending: boolean; onClose: () => void; action: ReactNode }) {
-    return (
-        <Stack direction="horizontal" wrap="wrap" align="center" justify="between" gap={2}>
-            <Button variant="link" disabled={pending} onClick={onClose}>
-                Cancel
-            </Button>
-            {typeof action === 'string' ? (
-                <Button type="submit" disabled={pending}>
-                    {action}
-                </Button>
-            ) : (
-                action
-            )}
-        </Stack>
     );
 }

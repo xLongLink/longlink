@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, Field, Input, Link, Stack, Text } from '@xlonglink/core/ui';
+import { Button, Field, Form, Input, Link, Stack, Text } from '@xlonglink/core/ui';
 import type { ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -7,7 +7,6 @@ import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { useVerification } from '@/lib/hooks/use-verification';
-import { PlatformForm } from '@/platform/components/platform-form';
 
 import { AuthLayout, PasswordConfirmation } from './auth-layout';
 import { passwordSchema } from './validation';
@@ -89,13 +88,13 @@ function ResetPasswordForm() {
     }
 
     return (
-        <PlatformForm form={form} onSubmit={form.handleSubmit(save)}>
+        <Form form={form} noValidate onSubmit={form.handleSubmit(save)}>
             <Stack gap={4}>
                 <Field name="password" required label="New password">
                     <Input autoComplete="new-password" aria-required="true" type="password" />
                 </Field>
                 <Button type="submit">Reset password</Button>
             </Stack>
-        </PlatformForm>
+        </Form>
     );
 }

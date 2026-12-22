@@ -3,6 +3,7 @@ import { Combobox, Field } from '@xlonglink/core/ui';
 import { useForm, useWatch } from 'react-hook-form';
 import type { z } from 'zod';
 
+import { TagsSketch } from '@/components/svg/tags';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -38,7 +39,7 @@ export function SolutionTags({ organizationId, tags, solution, onSaved, onClose 
         <IllustratedForm
             form={form}
             title={`Tags for ${solution.name}`}
-            illustration="tags"
+            illustration={<TagsSketch />}
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Save"

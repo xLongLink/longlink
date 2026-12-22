@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
-import { Button, Field, Input, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { Button, Field, Form, Input, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { z } from 'zod';
@@ -10,7 +10,6 @@ import { zEmailPayload } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { useVerification } from '@/lib/hooks/use-verification';
 import { clearSessionQueries } from '@/lib/react-query';
-import { PlatformForm } from '@/platform/components/platform-form';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 
 import { AuthLayout } from './auth-layout';
@@ -122,7 +121,7 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
             <title>Verify Your Email | LongLink</title>
             <Stack gap={3}>
                 <Separator />
-                <PlatformForm form={form} onSubmit={form.handleSubmit(save)}>
+                <Form form={form} noValidate onSubmit={form.handleSubmit(save)}>
                     <Stack gap={2}>
                         <Field name="name" required label="Name">
                             <Input aria-required="true" autoComplete="name" />
@@ -132,7 +131,7 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
                         </Field>
                         <Button type="submit">Create account</Button>
                     </Stack>
-                </PlatformForm>
+                </Form>
                 <Separator />
                 <Text as="p" size="xs" align="center" tone="muted">
                     By continuing, you agree to our <br />

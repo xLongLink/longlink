@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { ContainerSketch } from '@/components/svg/container';
+import { SettingsSketch } from '@/components/svg/settings';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -178,7 +180,7 @@ export default function CreateSolution(props: Props) {
             heading={stage === 'image' ? 'Create solution' : 'Configure solution'}
             onClose={props.onClose}
             pending={pending}
-            illustration={stage === 'image' ? 'solution' : 'settings'}
+            illustration={stage === 'image' ? <ContainerSketch /> : <SettingsSketch />}
             onSubmit={(event) => {
                 event.preventDefault();
                 startSubmission(submit);

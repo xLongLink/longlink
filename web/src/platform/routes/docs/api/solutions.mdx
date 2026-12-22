@@ -2,15 +2,3 @@
 description: Manage deployed Solutions and assign access to their operations.
 updated: '2026-12-22'
 ---
-
-Each Solution runs as a separate service and scales to zero when idle. It has its own PostgreSQL schema and S3 prefix within the organization.
-
-## User permissions
-
-Organization admins and owners can assign one role per member for each Solution.
-
-1. Open organization settings.
-2. In the Solution’s actions menu, select **Permissions**.
-3. Choose a role or **No access**. Members without a role cannot use the Solution.
-
-The deployed image defines [which routes each role can use](/docs/sdk/routes/#permissions). To change those rules, update the routes and redeploy. Existing role assignments stay in place.

@@ -1,10 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, Field, Icon, Input, Link, Stack, Text } from '@xlonglink/core/ui';
+import { Button, Field, Form, Icon, Input, Link, Stack, Text } from '@xlonglink/core/ui';
 import { useForm } from 'react-hook-form';
 
 import { api } from '@/lib/api';
 import { useSubmit } from '@/lib/hooks/use-submit';
-import { PlatformForm } from '@/platform/components/platform-form';
 
 import { AuthLayout, PasswordConfirmation } from './auth-layout';
 import { type EmailPayload, emailPayloadSchema } from './validation';
@@ -31,7 +30,7 @@ export default function ForgotPassword() {
                     <Text align="center">
                         <Link href="/login">Back to sign in</Link>
                     </Text>
-                    <PlatformForm form={form} onSubmit={form.handleSubmit(save)}>
+                    <Form form={form} noValidate onSubmit={form.handleSubmit(save)}>
                         <Stack gap={4}>
                             <Field name="email" required label="Email">
                                 <Input aria-required="true" autoComplete="email" type="email" />
@@ -41,7 +40,7 @@ export default function ForgotPassword() {
                                 Send reset email
                             </Button>
                         </Stack>
-                    </PlatformForm>
+                    </Form>
                 </>
             )}
             <Text size="sm" align="center">

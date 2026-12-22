@@ -3,6 +3,7 @@ import { Field, Input } from '@xlonglink/core/ui';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { GaugeSketch } from '@/components/svg/gauge';
 import { api, ApiError } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -105,7 +106,7 @@ export function CapacityEditor(props: EditorProps) {
             form={form}
             dismissible={!form.formState.isSubmitting}
             title={`Edit ${sections[section].title.toLowerCase()} capacity`}
-            illustration="capacity"
+            illustration={<GaugeSketch />}
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Save capacity"

@@ -12,7 +12,10 @@ Bun uses PGlite locally. Python uses SQLite. Both use a dedicated schema when de
 import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
 import type { Database } from 'longlink';
 
-export const projects = pgTable('projects', { id: uuid().defaultRandom().primaryKey(), name: text().notNull() });
+export const projects = pgTable('projects', {
+    id: uuid('id').defaultRandom().primaryKey(),
+    name: text('name').notNull()
+});
 
 async function createProject(database: Database) {
     await database.insert(projects).values({ name: 'Launch' });
@@ -111,19 +114,7 @@ async def create_project(ctx: Context, owner: User) -> Project:
 
 ## Migrations
 
-Run migrations after changing models. On Bun, also regenerate migrations after SDK upgrades.
-
-Review generated SQL before running `bun run migrate`. If Drizzle Kit targets `"public"."users"`, use `REFERENCES "users"("id")` to resolve the Solution’s table.
-
-:::tabs
-
-```bash title="Bun"
+```bash
 bun run generate
 bun run migrate
 ```
-
-```bash title="Python"
-uv run longlink migrate
-```
-
-:::
