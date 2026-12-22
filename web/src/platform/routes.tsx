@@ -4,7 +4,6 @@ import { type RouteObject, ScrollRestoration } from 'react-router';
 
 import { componentDocumentation, documentationPages, legalPages } from './publications';
 import PlatformRoot, { AccountLayout, HydrateFallback } from './root';
-import { loader } from './routes/companies';
 
 function page(load: () => Promise<{ default: ComponentType }>) {
     return async () => {
@@ -32,9 +31,7 @@ export default [
                         handle: 'sitemap',
                         lazy: page(async () => await import('./routes/solutions'))
                     },
-                    { path: 'pricing', handle: 'sitemap', lazy: page(async () => await import('./routes/pricing')) },
-                    { path: 'ch', loader, id: 'companies' },
-                    { path: 'ch/:slug', lazy: page(async () => await import('./routes/company')), id: 'company' }
+                    { path: 'pricing', handle: 'sitemap', lazy: page(async () => await import('./routes/pricing')) }
                 ]
             },
             {
@@ -45,13 +42,18 @@ export default [
                         handle: 'sitemap',
                         lazy: page(async () => await import('./routes/explore-solutions')),
                         id: 'explore'
-                    },
-                    {
-                        path: 'explore/companies',
-                        lazy: page(async () => await import('./routes/explore-companies')),
-                        id: 'explore-companies'
                     }
                 ]
+            },
+            {
+                path: 'ch/*',
+                handle: 'not-found',
+                lazy: page(async () => await import('../components/layouts/not-found'))
+            },
+            {
+                path: 'explore/companies/*',
+                handle: 'not-found',
+                lazy: page(async () => await import('../components/layouts/not-found'))
             },
             {
                 path: 'explore/solutions/*',

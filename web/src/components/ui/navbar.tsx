@@ -6,7 +6,6 @@ import { Wordmark } from '@/components/ui/wordmark';
 const publicLinks: Core.NavbarItem[] = [
     { href: '/solutions/', label: 'Solutions' },
     { href: '/explore/', label: 'Explore' },
-    // Restore /explore/companies/ in the navbar, footer, and sitemap when the directory launches.
     { href: '/docs/', label: 'Documentation' },
     { href: '/pricing/', label: 'Pricing' },
     { href: 'https://github.com/xLongLink/longlink', label: 'GitHub', isExternalLink: true },

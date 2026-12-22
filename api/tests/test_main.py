@@ -265,6 +265,22 @@ async def test_authenticated_compute_deletion_rejects_untrusted_origin_without_m
         assert await session.get(ComputeRegistry, compute.id) is not None
 
 
+def test_static_sitemap_lists_public_pages() -> None:
+    """Serve the public page list directly at the URL advertised to crawlers."""
+    # Arrange
+    client = TestClient(main.app)
+
+    # Act
+    response = client.get("/sitemap.xml")
+
+    # Assert
+    assert response.status_code == HTTPStatus.OK
+    assert "xml" in response.headers["content-type"]
+    assert "/explore/</loc>" in response.text
+    assert "/explore/companies" not in response.text
+    assert "/ch/" not in response.text
+
+
 def test_static_web_bundle_serves_root() -> None:
     """Serve the built API web bundle at the root path."""
     response = TestClient(main.app).get("/")
@@ -280,7 +296,12 @@ def test_static_web_bundle_serves_root() -> None:
         ("/docs/api", 200),
         ("/favicon.ico", 200),
         ("/solutions", 200),
-        ("/explore/companies", 200),
+        ("/explore/companies", 404),
+        ("/ch", 404),
+        ("/ch/example", 404),
+        ("/api/v1/companies", 404),
+        ("/api/v1/companies/example", 404),
+        ("/api/v1/companies/example/logo", 404),
         ("/explore", 200),
         ("/explore/", 200),
         ("/explore/catalog", 404),

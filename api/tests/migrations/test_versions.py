@@ -7,7 +7,7 @@ from uuid import UUID, uuid4
 from alembic import command
 from pathlib import Path
 from datetime import UTC, datetime, timedelta
-from longlink import LegalForm, PlatformModel
+from longlink import PlatformModel
 from sqlmodel import col
 from factories import create_compute
 from src.utils import urls
@@ -21,7 +21,7 @@ from collections.abc import Iterator, AsyncIterator
 from src.environments import env
 from sqlalchemy.engine import URL
 from sqlmodel.sql.sqltypes import UTCDateTime
-from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+from sqlalchemy.ext.asyncio import create_async_engine
 from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
 from src.database.models.registries import RegistryConnection
@@ -35,7 +35,7 @@ def test_alembic_migrations_have_single_linear_head() -> None:
     script = ScriptDirectory.from_config(config)
 
     assert len(script.get_bases()) == 1
-    assert script.get_heads() == ["20261209_0025"]
+    assert script.get_heads() == ["20261222_0026"]
 
 
 @pytest.fixture(
@@ -70,163 +70,31 @@ def test_migrations_execute_and_match_current_metadata(monkeypatch: pytest.Monke
     command.check(config)
 
 
-@pytest.fixture
-async def company_database(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> AsyncIterator[tuple[Config, AsyncEngine]]:
-    """Create the company directory through migrations and own its engine.
-
-    Yields:
-        The migration configuration and isolated database engine.
-
-    """
+async def test_directory_retirement_protects_existing_profiles(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
+    """Keep profiles intact until they have been moved out of the platform."""
+    # Arrange
     monkeypatch.setattr(env, "DATABASE_URL", migration_urls)
     config = Config(str(Path(__file__).parents[2] / "alembic.ini"))
-    await asyncio.to_thread(command.upgrade, config, "20261124_0022")
+    await asyncio.to_thread(command.upgrade, config, "20261222_0026")
+    await asyncio.to_thread(command.downgrade, config, "20261209_0025")
     database = urls.database(migration_urls)
     engine = create_async_engine(database.url, connect_args=database.connect_args, poolclass=sqlalchemy.NullPool)
     try:
-        await asyncio.to_thread(command.upgrade, config, "head")
-        yield config, engine
-    finally:
-        await engine.dispose()
+        async with engine.begin() as connection:
+            companies = await connection.run_sync(lambda sync: sqlalchemy.Table("companies", sqlalchemy.MetaData(), autoload_with=sync))
+            await connection.execute(
+                companies.insert().values(id=uuid4().hex, uid="CHE123456789", name="Example", slug="example", locations=[]),
+            )
 
-
-@pytest.fixture
-def company_profile() -> dict[str, object]:
-    """Supply company values that must survive persistence and directory recreation.
-
-    Returns:
-        A complete company profile, including binary and structured values.
-
-    """
-    return {
-        "id": UUID("00000000-0000-4000-8000-000000000002"),
-        "uid": "CHE123456789",
-        "name": "Retained company",
-        "slug": "retained-company-123",
-        "ehra": "123",
-        "email": "contact@example.com",
-        "phone": "+41 44 123 45 67",
-        "canton": "ZH",
-        "sector": "Technology",
-        "address": "Bahnhofstrasse 1, 8001 Zürich",
-        "website": "https://example.com/",
-        "legal_form": None,
-        "description": "Retained description",
-        "locations": [{"kind": "office", "address": "Bundesplatz 1, 3011 Bern"}],
-        "logo": bytes.fromhex("52494646220000005745425056503820160000003001009d012a010001000ec0fe25a400037000000000"),
-    }
-
-
-async def test_company_creation_preserves_values(
-    company_database: tuple[Config, AsyncEngine],
-    company_profile: dict[str, object],
-) -> None:
-    """Round-trip full profiles, long slugs, source updates, and legal-form values."""
-    # Arrange
-    _, engine = company_database
-    current = PlatformModel.metadata.tables["companies"]
-
-    # Act
-    async with engine.begin() as connection:
-        await connection.execute(current.insert().values(**company_profile))
-        await connection.execute(
-            current.insert().values(
-                id=UUID("00000000-0000-4000-8000-000000000003"),
-                uid="CHE987654321",
-                name="Retained second company",
-                slug="x" * 255,
-                locations=[],
-            ),
-        )
-
-    # Assert
-    async with engine.begin() as connection:
-        result = await connection.execute(current.select().where(current.c.id == company_profile["id"]))
-        retained = result.mappings().one()
-        for name, value in company_profile.items():
-            assert retained[name] == value
-        assert retained["source"] is None
-        await connection.execute(
-            current.update().where(current.c.id == company_profile["id"]).values(source="ch", legal_form=LegalForm.CORPORATION),
-        )
-        result = await connection.execute(current.select().where(current.c.id == company_profile["id"]))
-        updated = result.mappings().one()
-        assert updated["source"] == "ch"
-        assert updated["legal_form"] is LegalForm.CORPORATION
-    async with engine.connect() as connection:
-        assert await connection.scalar(sqlalchemy.text("SELECT legal_form FROM companies WHERE ehra = '123'")) == "0106"
-
-
-async def test_company_creation_matches_schema_contract(company_database: tuple[Config, AsyncEngine]) -> None:
-    """Keep bounded strings, the source index, and standalone legal-form codes."""
-    # Arrange
-    config, engine = company_database
-
-    # Act
-    async with engine.connect() as connection:
-        columns = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_columns("companies"))
-        indexes = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_indexes("companies"))
-        foreign_keys = await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).get_foreign_keys("companies"))
+        # Act
+        with pytest.raises(RuntimeError, match="Export and clear"):
+            await asyncio.to_thread(command.upgrade, config, "20261222_0026")
 
         # Assert
-        name = next(column for column in columns if column["name"] == "name")
-        assert isinstance(name["type"], sqlalchemy.String)
-        source = next(column for column in columns if column["name"] == "source")
-        assert source["nullable"]
-        assert isinstance(source["type"], sqlalchemy.String)
-        assert any(index["name"] == "ix_companies_source" and index["column_names"] == ["source"] for index in indexes)
-        code = next(column for column in columns if column["name"] == "legal_form")
-        assert isinstance(code["type"], sqlalchemy.String)
-        assert {"name": name["type"].length, "source": source["type"].length, "legal_form": code["type"].length} == {
-            "name": 255,
-            "source": 100,
-            "legal_form": 4,
-        }
-        assert not any(
-            column["name"] in {"logo_type", "has_logo", "legal_seat", "legal_seat_id", "legal_form_code", "registry_url"}
-            for column in columns
-        )
-        assert not foreign_keys
-        assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("legal_forms"))
-        assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("municipalities"))
-    await asyncio.to_thread(command.check, config)
-
-
-async def test_company_directory_can_be_downgraded_and_recreated(
-    company_database: tuple[Config, AsyncEngine],
-    company_profile: dict[str, object],
-) -> None:
-    """Remove a populated directory on rollback and recreate a usable empty schema."""
-    # Arrange
-    config, engine = company_database
-    current = PlatformModel.metadata.tables["companies"]
-    async with engine.begin() as connection:
-        await connection.execute(current.insert().values(**company_profile))
-
-    # Act
-    await asyncio.to_thread(command.downgrade, config, "20261124_0022")
-
-    # Assert
-    async with engine.connect() as connection:
-        assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("companies"))
-        assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("legal_forms"))
-        assert not await connection.run_sync(lambda sync: sqlalchemy.inspect(sync).has_table("municipalities"))
-
-    # Act
-    await asyncio.to_thread(command.upgrade, config, "head")
-
-    # Assert
-    await asyncio.to_thread(command.check, config)
-    async with engine.connect() as connection:
-        count = await connection.scalar(sqlalchemy.select(sqlalchemy.func.count()).select_from(current))
-        assert count == 0
-    async with engine.begin() as connection:
-        await connection.execute(current.insert().values(**company_profile))
-        result = await connection.execute(current.select())
-        recreated = result.mappings().one()
-        for name, value in company_profile.items():
-            assert recreated[name] == value
-        assert recreated["source"] is None
+        async with engine.connect() as connection:
+            assert await connection.scalar(sqlalchemy.select(companies.c.slug)) == "example"
+    finally:
+        await engine.dispose()
 
 
 async def test_hibernation_grants_existing_organizations_fresh_grace(monkeypatch: pytest.MonkeyPatch, migration_urls: str) -> None:
