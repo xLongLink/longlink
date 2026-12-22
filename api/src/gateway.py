@@ -55,7 +55,7 @@ class Authentication:
                 else None
             )
         if principal is None:
-            challenge = f'Bearer resource_metadata="{env.PUBLIC_URL}/.well-known/oauth-protected-resource/api/v1/mcp", scope="mcp"'
+            challenge = f'Bearer resource_metadata="{env.api_url}/.well-known/oauth-protected-resource/api/v1/mcp", scope="mcp"'
             if authorization:
                 challenge += ', error="invalid_token"'
             response = JSONResponse(

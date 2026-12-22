@@ -61,6 +61,21 @@ async function ready<S extends Schema>(database: Database<S>) {
     }
 }
 
+function developmentCors(app: Elysia) {
+    const origin = 'http://localhost:5173';
+    app.onRequest(({ request, set }) => {
+        const allowed = request.headers.get('origin') === origin;
+        if (allowed) {
+            set.headers['Access-Control-Allow-Origin'] = origin;
+            set.headers['Access-Control-Allow-Credentials'] = 'true';
+            set.headers.Vary = 'Origin';
+            set.headers['Access-Control-Allow-Methods'] = 'GET, HEAD, POST, PUT, PATCH, DELETE';
+            set.headers['Access-Control-Allow-Headers'] = 'Content-Type';
+        }
+        return allowed && request.method === 'OPTIONS' ? new Response(null, { status: 204 }) : undefined;
+    });
+}
+
 /** Create an Elysia application with LongLink services and signed endpoint grants. */
 function application<T extends TObject, S extends Schema>(
     config: Settings,
@@ -68,6 +83,7 @@ function application<T extends TObject, S extends Schema>(
     { web, schema }: { web: Frontend; schema: T }
 ) {
     const app = new Elysia({ strictPath: true, systemRouter: false });
+    if (config.mode === 'development') developmentCors(app);
     const catalog = createCatalog(app);
     const files = storage(config);
     const env = Bun.argv[2] === 'permissions' ? undefined : environment(schema);

@@ -72,7 +72,7 @@ def redirect_uri(provider: OAuthProvider) -> str:
 
     """
     # The frontend proxy exposes API routes at the same browser-facing public origin.
-    return f"{env.PUBLIC_URL}/api/v1/auth/oauth/{provider}/callback"
+    return f"{env.api_url}/api/v1/auth/oauth/{provider}/callback"
 
 
 def authorization_url(provider: OAuthProvider, state: str, verifier: str) -> str:

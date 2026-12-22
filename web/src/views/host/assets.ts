@@ -1,3 +1,4 @@
+import { apiOrigin } from '@/lib/api';
 import * as host from '@/views/host';
 import type { ViewRuntime } from '@/views/manifest';
 import { requestUrl } from '@/views/url';
@@ -18,7 +19,7 @@ interface AssetSource {
 }
 
 async function loadAsset({ base, runtime, signal }: AssetSource, path: string) {
-    const url = new URL(requestUrl(base, `views/${path}`), window.location.origin);
+    const url = new URL(requestUrl(base, `views/${path}`), apiOrigin ?? window.location.origin);
     url.searchParams.set('v', runtime.version);
     return await host.load(url.href, { signal });
 }

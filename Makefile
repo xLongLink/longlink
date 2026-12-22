@@ -151,7 +151,7 @@ clear:
 api:
 	@umask 077; cp --update=none api/.env.sample api/.env
 	cd api && uv run --locked alembic upgrade head
-	cd api && uv run --locked uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+	cd api && DEV_SERVER=true uv run --locked uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 
 
 mcp:

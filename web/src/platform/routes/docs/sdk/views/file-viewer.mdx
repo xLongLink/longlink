@@ -3,10 +3,11 @@ import { Box, Button, Dialog } from '@xlonglink/core/ui';
 import { FileViewer } from '@/views';
 import { RequestContext } from '@/views/capabilities';
 
+import sample from '../../../../../../public/files/sample.pdf?inline';
 import ViewLayout, { ExampleWindow } from './view-layout';
 
 export async function requestPreviewFile() {
-    const response = await fetch('/files/sample.pdf');
+    const response = await fetch(import.meta.env.DEV ? sample : '/files/sample.pdf');
 
     if (!response.ok) throw new Error('Could not load the preview PDF');
 

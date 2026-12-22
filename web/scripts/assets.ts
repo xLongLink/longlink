@@ -13,7 +13,7 @@ export default {
         }));
         build.onLoad({ filter: /.*/u, namespace: 'asset' }, async ({ path }) => ({
             contents: await Bun.file(path).bytes(),
-            loader: path.endsWith('.jpg') ? 'dataurl' : 'text'
+            loader: path.endsWith('.jpg') || path.endsWith('.pdf') ? 'dataurl' : 'text'
         }));
     }
 } satisfies BunPlugin;

@@ -8,7 +8,9 @@ import pytest_asyncio
 from src import gateway as connector
 from http import HTTPStatus
 from uuid import UUID
+from fastapi import FastAPI
 from pathlib import Path
+from src.mcp import MCPMiddleware
 from datetime import UTC, datetime, timedelta
 from sqlmodel import col
 from factories import create_solution, create_organization
@@ -20,6 +22,7 @@ from longlink.app import LongLink
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import AsyncMock
 from src.kubernetes import namespace
+from src.routes.mcp import router
 from collections.abc import AsyncGenerator
 from src.environments import env
 from src.models.statuses import Status
@@ -171,6 +174,32 @@ async def test_mcp_discovery_challenge_is_public_and_resource_specific(client: h
     assert metadata.json()["authorization_servers"] == [env.PUBLIC_URL]
     assert server.json()["code_challenge_methods_supported"] == ["S256"]
     assert server.json()["grant_types_supported"] == ["authorization_code"]
+
+
+async def test_development_cors_keeps_mcp_clients_separate(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Allow Bun to send cookies without blocking public MCP preflights."""
+    # Arrange
+    monkeypatch.setattr(env, "DEV_SERVER", True)
+    app = FastAPI()
+    app.include_router(router)
+    app.add_middleware(MCPMiddleware)
+    headers = {"origin": env.PUBLIC_URL, "access-control-request-method": "POST", "access-control-request-headers": "content-type"}
+    external = {**headers, "origin": "https://client.example", "access-control-request-headers": "authorization,mcp-protocol-version"}
+
+    # Act
+    async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url=env.api_url) as client:
+        login = await client.options("/api/v1/auth/password/login", headers=headers)
+        resource = await client.options("/api/v1/mcp", headers=external)
+        metadata = await client.get("/.well-known/oauth-protected-resource", headers={"origin": env.PUBLIC_URL})
+
+    # Assert
+    assert login.status_code == HTTPStatus.OK
+    assert login.headers["access-control-allow-origin"] == env.PUBLIC_URL
+    assert login.headers["access-control-allow-credentials"] == "true"
+    assert resource.status_code == HTTPStatus.OK
+    assert "access-control-allow-credentials" not in resource.headers
+    assert metadata.json()["resource"] == "http://localhost:8000/api/v1/mcp"
+    assert metadata.headers["access-control-allow-origin"] == env.PUBLIC_URL
 
 
 async def test_mcp_cors_allows_bearer_clients_but_not_cookie_consent(client: httpx2.AsyncClient) -> None:

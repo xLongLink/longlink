@@ -25,6 +25,7 @@ from longlink.database.base import Database
 from longlink.routes.runtime import router
 from longlink.utils.settings import Envs
 from fastmcp.utilities.openapi import HTTPRoute
+from starlette.middleware.cors import CORSMiddleware
 from fastmcp.server.dependencies import get_http_headers
 from longlink.middleware.identity import IdentityMiddleware
 from fastmcp.server.providers.openapi import OpenAPITool, OpenAPIResource, OpenAPIResourceTemplate
@@ -166,6 +167,14 @@ class LongLink(RouteDecorators, FastAPI):
 
         # Only production requests with a valid Platform identity may reach Solution routes.
         self.add_middleware(IdentityMiddleware, identity_secret=settings.IDENTITY_SECRET, mode=settings.ENV)
+        if settings.ENV == "development":
+            self.add_middleware(
+                CORSMiddleware,
+                allow_origins=["http://localhost:5173"],
+                allow_credentials=True,
+                allow_methods=["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"],
+                allow_headers=["Content-Type"],
+            )
 
         self.state.longlink = runtime
 

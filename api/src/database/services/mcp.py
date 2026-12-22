@@ -53,7 +53,7 @@ def resource() -> str:
         The public MCP resource URL.
 
     """
-    return f"{env.PUBLIC_URL}/api/v1/mcp"
+    return f"{env.api_url}/api/v1/mcp"
 
 
 def validate_resource(value: str) -> None:
