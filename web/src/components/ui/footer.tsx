@@ -1,10 +1,10 @@
+import { Wordmark } from '@xlonglink/core/brand';
 import { Box, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { Package } from 'lucide-react';
 import { Link as RouterLink } from 'react-router';
 
 import { GitHubIcon } from '@/components/svg/github';
 import { LinkedInIcon } from '@/components/svg/linkedin';
-import { Wordmark } from '@/components/ui/wordmark';
 
 const pages = [
     { href: '/docs/', label: 'Documentation' },
@@ -43,7 +43,7 @@ export function Footer({ maxWidth = 'var(--container-5xl)' }: { maxWidth?: numbe
                         <Stack direction="horizontal" adaptive align="center" justify="between" gap={4}>
                             <Stack direction="horizontal" align="center" justify="center" wrap="wrap" gap={4}>
                                 <RouterLink to="/" aria-label="LongLink home">
-                                    <Wordmark />
+                                    <Wordmark size="md" />
                                 </RouterLink>
                                 <SocialLinks />
                             </Stack>

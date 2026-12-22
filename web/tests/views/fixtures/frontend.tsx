@@ -48,7 +48,7 @@ const valid = (
         </Text>
         <Image src="/api/photo" alt="Photo" ratio={2} fit="contain" maxHeight={256} hideOnError />
         <Logo src={null} alt="Supplier" />
-        <Logo src="/api/logo" alt="Supplier" variant="detail" />
+        <Logo src="/api/logo" darkSrc="/api/logo-dark" alt="Supplier" variant="detail" />
         <Map
             center={[0, 20]}
             zoom={2}
