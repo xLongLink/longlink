@@ -35,9 +35,8 @@ LongLink is an open-source platform for building and running custom business too
 Install [Bun](https://bun.sh/) 1.5 or later.
 
 ```bash
-bunx longlink init my-solution
+bun create xLongLink/sample my-solution
 cd my-solution
-bun install
 bun run dev
 ```
 
