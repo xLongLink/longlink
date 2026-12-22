@@ -16,7 +16,7 @@ import {
 import { ArrowLeft } from 'lucide-react';
 import { type LoaderFunctionArgs, replace, useLoaderData } from 'react-router';
 
-import { Page } from '@/components/ui/page';
+import { Page, Section } from '@/components/ui/page';
 import { api, ApiError } from '@/lib/api';
 import { zCompanyProfile } from '@/lib/generated/platform-api-v1/zod.gen';
 import { siteUrl } from '@/site';
@@ -209,38 +209,40 @@ export default function Company() {
             description={description || `Company and contact details for ${company.name}.`}
         >
             <link rel="canonical" href={new URL(`/ch/${encodeURIComponent(company.slug)}`, siteUrl).href} />
-            <Stack as="main" gap={6}>
-                <Stack direction="horizontal" align="center" justify="between" gap={4}>
-                    <Link href="/explore/companies/">
-                        <ArrowLeft size={16} aria-hidden />
-                        Companies
-                    </Link>
-                    {typeof company.registry_url === 'string' && company.registry_url !== '' && (
-                        <Link href={company.registry_url} isExternalLink variant="outline">
-                            Registry
+            <Section>
+                <Stack gap={6}>
+                    <Stack direction="horizontal" align="center" justify="between" gap={4}>
+                        <Link href="/explore/companies/">
+                            <ArrowLeft size={16} aria-hidden />
+                            Companies
                         </Link>
-                    )}
-                </Stack>
-                <Stack as="header" direction="horizontal" align="start" gap={4}>
-                    <Avatar src={company.logo} name={company.name} shape="rounded" size="lg" aria-hidden />
-                    <Stack gap={2}>
-                        <Heading level={1} size={2}>
-                            {company.name}
-                        </Heading>
-                        {(website || company.email || company.phone) && (
-                            <Stack direction="horizontal" wrap="wrap">
-                                {website && (
-                                    <Link href={website} target="_blank">
-                                        {new URL(website).hostname}
-                                    </Link>
-                                )}
-                                <ContactLinks contact={company} />
-                            </Stack>
+                        {typeof company.registry_url === 'string' && company.registry_url !== '' && (
+                            <Link href={company.registry_url} isExternalLink variant="outline">
+                                Registry
+                            </Link>
                         )}
                     </Stack>
+                    <Stack as="header" direction="horizontal" align="start" gap={4}>
+                        <Avatar src={company.logo} name={company.name} shape="rounded" size="lg" aria-hidden />
+                        <Stack gap={2}>
+                            <Heading level={1} size={2}>
+                                {company.name}
+                            </Heading>
+                            {(website || company.email || company.phone) && (
+                                <Stack direction="horizontal" wrap="wrap">
+                                    {website && (
+                                        <Link href={website} target="_blank">
+                                            {new URL(website).hostname}
+                                        </Link>
+                                    )}
+                                    <ContactLinks contact={company} />
+                                </Stack>
+                            )}
+                        </Stack>
+                    </Stack>
+                    <CompanyDetails company={company} description={description} />
                 </Stack>
-                <CompanyDetails company={company} description={description} />
-            </Stack>
+            </Section>
         </Page>
     );
 }

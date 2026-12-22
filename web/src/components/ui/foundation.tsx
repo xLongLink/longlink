@@ -1,6 +1,7 @@
 import { Stack } from '@xlonglink/core/ui';
 import { useEffect, useRef } from 'react';
 
+import { Section } from '@/components/ui/page';
 import { industries, sharedUseCases } from '@/lib/industries';
 import { Pyramid } from '@/platform/components/pyramid';
 
@@ -71,30 +72,32 @@ export function Foundation() {
         >
             <Stack gap={10}>
                 <MovingRow items={industryNames} label="Industries" />
-                <div
-                    id="your-company"
-                    className="grid scroll-mt-16 items-center gap-10 py-4 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-10"
-                >
-                    <div className="text-center lg:text-left">
-                        <h2
-                            id="foundation-heading"
-                            className="font-handwritten text-5xl leading-none font-bold sm:text-6xl lg:text-[clamp(4rem,6vw,5.25rem)]"
-                        >
-                            Software,
-                            <br />
-                            layer by layer.
-                        </h2>
-                        <p className="mx-auto mt-4 max-w-[36ch] text-lg leading-snug text-balance text-white/70 sm:text-xl lg:mx-0 lg:mt-6 xl:text-2xl">
-                            From general functionality to industry requirements and local regulations. The final layer
-                            is{' '}
-                            <span className="font-handwritten text-[1.3em] leading-none font-bold text-[#ffb020]">
-                                yours
-                            </span>{' '}
-                            to define.
-                        </p>
+                <Section>
+                    <div
+                        id="your-company"
+                        className="grid scroll-mt-16 items-center gap-10 py-4 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-10"
+                    >
+                        <div className="text-center lg:text-left">
+                            <h2
+                                id="foundation-heading"
+                                className="font-handwritten text-5xl leading-none font-bold sm:text-6xl lg:text-[clamp(4rem,6vw,5.25rem)]"
+                            >
+                                Software,
+                                <br />
+                                layer by layer.
+                            </h2>
+                            <p className="mx-auto mt-4 max-w-[36ch] text-lg leading-snug text-balance text-white/70 sm:text-xl lg:mx-0 lg:mt-6 xl:text-2xl">
+                                From general functionality to industry requirements and local regulations. The final
+                                layer is{' '}
+                                <span className="font-handwritten text-[1.3em] leading-none font-bold text-[#ffb020]">
+                                    yours
+                                </span>{' '}
+                                to define.
+                            </p>
+                        </div>
+                        <Pyramid />
                     </div>
-                    <Pyramid />
-                </div>
+                </Section>
                 <MovingRow items={allUseCases} label="Use cases" reverse />
             </Stack>
         </section>

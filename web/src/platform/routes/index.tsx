@@ -2,7 +2,7 @@ import { Box, Grid, Link, Stack } from '@xlonglink/core/ui';
 import { ArrowRight, Mail } from 'lucide-react';
 
 import { Foundation } from '@/components/ui/foundation';
-import { Page } from '@/components/ui/page';
+import { Page, Section } from '@/components/ui/page';
 import { City } from '@/platform/components/city';
 import { HowItWorks } from '@/platform/components/how-it-works';
 import { TechnologySketches } from '@/platform/components/technology-sketches';
@@ -14,26 +14,24 @@ const homeDescription =
 export default function Home() {
     return (
         <Page description={homeDescription} title="LongLink | Build and Operate business solutions">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-svh overflow-hidden">
+            <section className="relative flex min-h-svh items-end overflow-hidden p-6 pt-20 sm:p-10 sm:pt-24">
                 <City />
-            </div>
-            <Stack as="main" gap={0}>
-                <section className="flex min-h-[calc(100svh-var(--page-top))] items-end pb-6 sm:pb-10">
-                    <div className="flex flex-col items-start gap-6 relative max-w-3xl text-left">
-                        <h1 className="font-handwritten text-start text-[clamp(2.5rem,12vw,4.5rem)] leading-none font-bold text-white lg:text-[clamp(4.5rem,6vw,6.5rem)]">
-                            <span className="text-[#ffb020]">Your</span> business.
-                            <br />
-                            Defined as code.
-                        </h1>
-                        <p className="text-xs text-white/80">
-                            Currently in testing Beta.{' '}
-                            <Link href="https://github.com/xLongLink/longlink" isExternalLink>
-                                Star LongLink on GitHub.
-                            </Link>
-                        </p>
-                    </div>
-                </section>
-                <Foundation />
+                <div className="flex flex-col items-start gap-6 relative max-w-3xl text-left">
+                    <h1 className="font-handwritten text-start text-[clamp(2.5rem,12vw,4.5rem)] leading-none font-bold text-white lg:text-[clamp(4.5rem,6vw,6.5rem)]">
+                        <span className="text-[#ffb020]">Your</span> business.
+                        <br />
+                        Defined as code.
+                    </h1>
+                    <p className="text-xs text-white/80">
+                        Currently in testing Beta.{' '}
+                        <Link href="https://github.com/xLongLink/longlink" isExternalLink>
+                            Star LongLink on GitHub.
+                        </Link>
+                    </p>
+                </div>
+            </section>
+            <Foundation />
+            <Section>
                 <HowItWorks />
                 <section className="pt-16 pb-8 sm:py-24">
                     <Box paddingBlock={3}>
@@ -58,7 +56,7 @@ export default function Home() {
                         </div>
                     </Box>
                 </section>
-            </Stack>
+            </Section>
         </Page>
     );
 }

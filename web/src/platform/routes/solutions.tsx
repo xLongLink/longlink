@@ -1,6 +1,7 @@
 import { amber, chalk } from '@xlonglink/core/brand';
+import { Stack } from '@xlonglink/core/ui';
 
-import { Page } from '@/components/ui/page';
+import { Page, Section } from '@/components/ui/page';
 import { Sketch, sketchCardClass, SketchDefs } from '@/platform/components/sketch-cards';
 
 const loaders = [
@@ -50,44 +51,46 @@ const loaders = [
 export default function Solutions() {
     return (
         <Page title="Solutions | LongLink" description="New solutions are coming soon to LongLink.">
-            <main className="flex flex-col gap-10">
-                <SketchDefs />
-                <header className="flex items-center justify-between gap-3">
-                    <div>
-                        <h1 className="font-handwritten text-5xl leading-none font-bold sm:text-7xl">Solutions</h1>
-                        <p className="mt-2 text-white/70">We’re building our first collection of business tools.</p>
-                    </div>
-                    <div className="w-20 shrink-0 sm:w-44 lg:w-56">
-                        <Sketch
-                            drawing={
-                                <>
-                                    <path d="M-100 30L0 74 100 30 0 -14Z" fill="url(#graphite)" />
-                                    <path d="M-100 0L0 44 100 0 0 -44Z" fill="#101010" />
-                                    <path d="M-100 -30L0 14 100 -30 0 -74Z" fill="url(#graphite)" />
-                                </>
-                            }
-                            accent="M-100 0L0 44 100 0"
-                            animate
-                        />
-                    </div>
-                </header>
-                <div className="grid gap-5 lg:grid-cols-3">
-                    {loaders.map(({ id, icon }) => (
-                        <div key={id} className={`${sketchCardClass} p-5 sm:p-6 xl:p-8`}>
-                            <svg
-                                aria-hidden="true"
-                                viewBox="-80 -80 160 160"
-                                className="mx-auto mt-2 mb-8 size-40"
-                                fill="none"
-                                strokeLinecap="round"
-                            >
-                                <g filter="url(#chalk)">{icon}</g>
-                            </svg>
-                            <p className="font-handwritten text-4xl">Coming soon</p>
+            <Section>
+                <Stack gap={10}>
+                    <SketchDefs />
+                    <header className="flex items-center justify-between gap-3">
+                        <div>
+                            <h1 className="font-handwritten text-5xl leading-none font-bold sm:text-7xl">Solutions</h1>
+                            <p className="mt-2 text-white/70">We’re building our first collection of business tools.</p>
                         </div>
-                    ))}
-                </div>
-            </main>
+                        <div className="w-20 shrink-0 sm:w-44 lg:w-56">
+                            <Sketch
+                                drawing={
+                                    <>
+                                        <path d="M-100 30L0 74 100 30 0 -14Z" fill="url(#graphite)" />
+                                        <path d="M-100 0L0 44 100 0 0 -44Z" fill="#101010" />
+                                        <path d="M-100 -30L0 14 100 -30 0 -74Z" fill="url(#graphite)" />
+                                    </>
+                                }
+                                accent="M-100 0L0 44 100 0"
+                                animate
+                            />
+                        </div>
+                    </header>
+                    <div className="grid gap-5 lg:grid-cols-3">
+                        {loaders.map(({ id, icon }) => (
+                            <div key={id} className={`${sketchCardClass} p-5 sm:p-6 xl:p-8`}>
+                                <svg
+                                    aria-hidden="true"
+                                    viewBox="-80 -80 160 160"
+                                    className="mx-auto mt-2 mb-8 size-40"
+                                    fill="none"
+                                    strokeLinecap="round"
+                                >
+                                    <g filter="url(#chalk)">{icon}</g>
+                                </svg>
+                                <p className="font-handwritten text-4xl">Coming soon</p>
+                            </div>
+                        ))}
+                    </div>
+                </Stack>
+            </Section>
         </Page>
     );
 }
