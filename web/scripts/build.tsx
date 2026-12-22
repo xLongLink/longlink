@@ -34,7 +34,7 @@ const { outputs } = await Bun.build({
     define: {
         'import.meta.env.DEV': 'false',
         'import.meta.env.VERSION': JSON.stringify(process.env.VERSION ?? 'v0.0.0'),
-        'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl)
+        'import.meta.env.SITE_URL': JSON.stringify(siteUrl)
     }
 });
 const script = outputs.find((file) => file.kind === 'entry-point' && file.path.endsWith('.js'));

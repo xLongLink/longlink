@@ -7,7 +7,6 @@ import { useLocation } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
-import * as host from '@/views/host';
 import { JsxView } from '@/views/host/jsx-view';
 
 import { withMounted } from '../render';
@@ -25,7 +24,7 @@ function Location() {
     );
 }
 
-function moduleTransport() {
+function moduleTransport(version: string) {
     const module = 'export const value = "Solution-owned";';
     const digest = createHash('sha256').update(module).digest('hex');
     const modules = {
@@ -35,11 +34,15 @@ function moduleTransport() {
     };
     const cachedModules = new Map<string, string>();
     const fetched: string[] = [];
-    const load = vi.spyOn(host, 'load').mockImplementation(async (url) => {
-        fetched.push(new URL(url).pathname);
+    const load = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+        const request = input instanceof Request ? input : new Request(input);
+        const { pathname, searchParams } = new URL(request.url);
+        fetched.push(pathname);
 
-        if (url.includes('/views/entry.js?') || /\/views\/module-\d+\.js\?/u.test(url)) return new Response(module);
-        if (url.includes('/views/stale.js?')) {
+        if (searchParams.get('v') !== version) throw new Error('Unexpected runtime version');
+        if (pathname === '/proxy/views/entry.js' || /^\/proxy\/views\/module-\d+\.js$/u.test(pathname))
+            return new Response(module);
+        if (pathname === '/proxy/views/stale.js') {
             return new Response(
                 fetched.filter((path) => path === '/proxy/views/stale.js').length === 1
                     ? 'export const value = "wrong deployment";'
@@ -185,7 +188,7 @@ it('keeps execution isolated and transfers only verified Solution modules', asyn
     const styles = '';
     const version = 'a'.repeat(64);
     const reportError = vi.fn<(error: unknown) => void>();
-    using transport = moduleTransport();
+    using transport = moduleTransport(version);
     const { modules, cachedModules } = transport;
     await withMounted(
         <ApiErrorContext value={reportError}>
