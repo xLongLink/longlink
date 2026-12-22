@@ -6,7 +6,6 @@ import { dynamicIconImports, type IconName } from 'lucide-react/dynamic';
 import type { ReactNode } from 'react';
 import { matchRoutes, Navigate, useParams } from 'react-router';
 
-import { PageContainer } from '@/components/layouts/page-container';
 import Platform from '@/components/layouts/platform';
 import { PageError, PageLoading } from '@/components/ui/utils';
 import * as host from '@/views/host';
@@ -203,14 +202,13 @@ export function SolutionPage({
         <Platform
             action={developmentUsers.length > 0 && developmentAction ? developmentAction(developmentUsers) : action}
             breadcrumb={breadcrumb}
+            container={match?.route.view.width === 'wide' ? 'wide' : 'standard'}
             homeHref={homeHref}
             sidebarHeader={sidebarHeader}
             tabs={tabs}
         >
             <title>{pageTitle(route, tabs, fallbackTitle)}</title>
-            <PageContainer wide={match?.route.view.width === 'wide'}>
-                <ViewContent route={route} />
-            </PageContainer>
+            <ViewContent route={route} />
         </Platform>
     );
 }

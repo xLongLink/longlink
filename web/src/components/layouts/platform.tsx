@@ -1,7 +1,7 @@
 import { Logo, Wordmark } from '@xlonglink/core/brand';
 import { useSidebar } from '@xlonglink/core/hooks';
 import { Dashboard } from '@xlonglink/core/layouts';
-import { Breadcrumbs, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@xlonglink/core/ui';
+import { Breadcrumbs, SidebarMenu, SidebarMenuButton, SidebarMenuItem, Stack } from '@xlonglink/core/ui';
 import type { ReactElement, ReactNode } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router';
 
@@ -17,6 +17,8 @@ interface PlatformProps {
     activeTab?: string;
     breadcrumb?: ReactNode;
     children: ReactNode;
+    container?: 'standard' | 'wide';
+    gap?: number;
     homeHref?: string;
     navigationFallback?: ReactNode;
     sidebarHeader?: ReactNode;
@@ -98,17 +100,17 @@ function Navigation({
     );
 }
 
-const emptyTabs: readonly NavigationTab[] = [];
-
 export default function Platform({
     action,
     activeTab,
     breadcrumb,
     children,
+    container,
+    gap = 0,
     homeHref = '/',
     navigationFallback,
     sidebarHeader,
-    tabs = emptyTabs,
+    tabs = [],
     toolbarAction
 }: PlatformProps) {
     const { pathname } = useLocation();
@@ -123,7 +125,13 @@ export default function Platform({
             breadcrumb={breadcrumb ?? <Breadcrumbs items={[{ label: selected?.label }]} />}
             actions={toolbarAction}
         >
-            {children}
+            {container ? (
+                <Stack fill container={container === 'wide' ? 'full' : 1056} gap={gap} padding={2}>
+                    {children}
+                </Stack>
+            ) : (
+                children
+            )}
         </Dashboard>
     );
 }

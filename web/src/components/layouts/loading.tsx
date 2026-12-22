@@ -2,7 +2,6 @@ import { useSidebar } from '@xlonglink/core/hooks';
 import { Box, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, Skeleton, Stack } from '@xlonglink/core/ui';
 import type { ReactNode } from 'react';
 
-import { PageContainer } from '@/components/layouts/page-container';
 import Platform from '@/components/layouts/platform';
 
 export function SidebarIdentityLoading({ organization = false }: { organization?: boolean }) {
@@ -56,6 +55,14 @@ export function ViewLoading({ label = 'Loading page' }: { label?: string }) {
     );
 }
 
+export function NavigationLoading({ count }: { count: number }) {
+    return Array.from({ length: count }, (_, index) => (
+        <SidebarMenuItem key={index} aria-hidden="true">
+            <SidebarMenuSkeleton />
+        </SidebarMenuItem>
+    ));
+}
+
 export function AppLoading({
     label = 'Loading page',
     children,
@@ -69,6 +76,7 @@ export function AppLoading({
 }) {
     return (
         <Platform
+            container="standard"
             sidebarHeader={sidebarHeader}
             action={<SidebarIdentityLoading />}
             breadcrumb={
@@ -76,16 +84,9 @@ export function AppLoading({
                     <Skeleton shape="block" />
                 </Box>
             }
-            navigationFallback={
-                navigationFallback ??
-                ['first', 'second', 'third'].map((item) => (
-                    <SidebarMenuItem key={item} aria-hidden="true">
-                        <SidebarMenuSkeleton />
-                    </SidebarMenuItem>
-                ))
-            }
+            navigationFallback={navigationFallback ?? <NavigationLoading count={3} />}
         >
-            <PageContainer>{children ?? <ViewLoading label={label} />}</PageContainer>
+            {children ?? <ViewLoading label={label} />}
         </Platform>
     );
 }

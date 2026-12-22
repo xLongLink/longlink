@@ -6,17 +6,12 @@ import { Outlet, useLocation, useOutletContext, useParams } from 'react-router';
 import type { z } from 'zod';
 
 import { ApiBoundary } from '@/components/api';
-import { PageContainer } from '@/components/layouts/page-container';
 import Platform from '@/components/layouts/platform';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { type OrganizationIdentity, OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { zOrganizationTagResponse, type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
-import {
-    OrganizationHeaderLoading,
-    OrganizationLoading,
-    OrganizationNavigationLoading
-} from '@/platform/layouts/loading';
+import { OrganizationLoading, organizationSidebarLoading } from '@/platform/layouts/loading';
 import { organizationSettings } from '@/platform/organization-settings';
 import { ProfileMenu } from '@/platform/profile';
 import * as tabs from '@/platform/tabs';
@@ -69,26 +64,16 @@ function OrganizationToolbar({ organization }: { organization: OrganizationIdent
     );
 }
 
-export function OrganizationFrame({
-    organization,
-    activeTab,
-    tabs: navigationTabs,
-    children,
-    navigationFallback,
-    sidebarHeader
-}: OrganizationFrameProps) {
+export function OrganizationFrame({ organization, ...props }: OrganizationFrameProps) {
     return (
         <Platform
+            {...props}
+            container="standard"
+            gap={8}
             action={<ProfileMenu />}
             breadcrumb={<OrganizationBreadcrumb organization={organization} />}
-            sidebarHeader={sidebarHeader}
-            navigationFallback={navigationFallback}
-            activeTab={activeTab}
-            tabs={navigationTabs}
             toolbarAction={<OrganizationToolbar organization={organization} />}
-        >
-            <PageContainer gap={8}>{children}</PageContainer>
-        </Platform>
+        />
     );
 }
 
@@ -132,10 +117,10 @@ export default function OrganizationLayout() {
                 membership ? (
                     <OrganizationSwitcher organization={membership.organization} />
                 ) : (
-                    <OrganizationHeaderLoading />
+                    organizationSidebarLoading.sidebarHeader
                 )
             }
-            navigationFallback={tags === undefined ? <OrganizationNavigationLoading /> : undefined}
+            navigationFallback={tags === undefined ? organizationSidebarLoading.navigationFallback : undefined}
             tabs={tags?.map((tag) => {
                 const Icon = tabs.icons[tag.icon].component;
 

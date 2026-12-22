@@ -8,9 +8,9 @@ import { expect, it, vi } from 'vitest';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { AccountProvider } from '@/platform/account';
-import AccountLayout from '@/platform/layouts/account';
 import AuthenticatedLayout from '@/platform/layouts/authenticated';
 import BrandLayout from '@/platform/layouts/brand';
+import { AccountLayout } from '@/platform/root';
 import Page from '@/platform/routes/auth/login';
 import McpAuthorization from '@/platform/routes/auth/mcp';
 
