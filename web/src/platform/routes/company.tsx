@@ -1,6 +1,5 @@
 import {
     Avatar,
-    Box,
     Grid,
     Heading,
     Icon,
@@ -82,7 +81,7 @@ function SiteAddress({ location }: { location: Site }) {
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
                     target="_blank"
                 >
-                    <span className="whitespace-pre-line">{address}</span>
+                    <Text multiline>{address}</Text>
                 </Link>
             )}
             <ContactLinks contact={location} />
@@ -101,12 +100,10 @@ function CompanySites({ company }: { company: Profile }) {
                         return (
                             <TableRow key={`${location.kind}-${location.address}-${location.email}-${location.phone}`}>
                                 <TableCell>
-                                    <div className="wrap-anywhere">
-                                        <Stack direction="horizontal" align="center" gap={2}>
-                                            <Icon icon="map-pin" tile="soft" tone="muted" />
-                                            <SiteAddress location={location} />
-                                        </Stack>
-                                    </div>
+                                    <Stack direction="horizontal" align="center" gap={2}>
+                                        <Icon icon="map-pin" tile="soft" tone="muted" />
+                                        <SiteAddress location={location} />
+                                    </Stack>
                                 </TableCell>
                                 <TableCell align="end">
                                     {source && (
@@ -145,22 +142,24 @@ function CompanyMetadata({ company }: { company: Profile }) {
                 {metadata.map((item) => (
                     <Stack direction="horizontal" align="start" key={item.label}>
                         <Icon icon={item.icon} size="sm" tile="soft" tone="muted" />
-                        <Box>
+                        <Stack gap={0.5}>
                             <dt>
                                 <Text size="xs" tone="muted">
                                     {item.label}
                                 </Text>
                             </dt>
-                            <dd className="mt-0.5 text-sm wrap-anywhere whitespace-pre-line">
+                            <dd>
                                 {'href' in item ? (
                                     <Link href={item.href} isExternalLink>
                                         {item.value}
                                     </Link>
                                 ) : (
-                                    item.value
+                                    <Text size="sm" multiline>
+                                        {item.value}
+                                    </Text>
                                 )}
                             </dd>
-                        </Box>
+                        </Stack>
                     </Stack>
                 ))}
             </Stack>
@@ -183,7 +182,9 @@ function CompanyDetails({ company, description }: { company: Profile; descriptio
                             content: (
                                 <Stack paddingBlock={3}>
                                     {description && (
-                                        <p className="leading-6 wrap-anywhere whitespace-pre-line">{description}</p>
+                                        <Text as="p" size="base" multiline>
+                                            {description}
+                                        </Text>
                                     )}
                                 </Stack>
                             )
@@ -222,19 +223,21 @@ export default function Company() {
                 </Stack>
                 <Stack as="header" direction="horizontal" align="start" gap={4}>
                     <Avatar src={company.logo} name={company.name} shape="rounded" size="lg" aria-hidden />
-                    <Box>
+                    <Stack gap={2}>
                         <Heading level={1} size={2}>
                             {company.name}
                         </Heading>
-                        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 wrap-anywhere empty:hidden [&_a]:max-w-full">
-                            {website && (
-                                <Link href={website} target="_blank">
-                                    {new URL(website).hostname}
-                                </Link>
-                            )}
-                            <ContactLinks contact={company} />
-                        </div>
-                    </Box>
+                        {(website || company.email || company.phone) && (
+                            <Stack direction="horizontal" wrap="wrap">
+                                {website && (
+                                    <Link href={website} target="_blank">
+                                        {new URL(website).hostname}
+                                    </Link>
+                                )}
+                                <ContactLinks contact={company} />
+                            </Stack>
+                        )}
+                    </Stack>
                 </Stack>
                 <CompanyDetails company={company} description={description} />
             </Stack>
