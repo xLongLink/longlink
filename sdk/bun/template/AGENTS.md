@@ -3,7 +3,7 @@
 ## Development
 
 - DO use Bun 1.5 or later and commit `bun.lock`.
-- DO run `bun run dev` to preview the Solution at http://127.0.0.1:8000.
+- DO run `bun run dev` and open the URL printed in the terminal.
 - DO run `bun run typecheck` and `bun test` before submitting changes.
 - DO test routes with `app.handle` and an isolated database as in `tests/projects.test.ts`.
 

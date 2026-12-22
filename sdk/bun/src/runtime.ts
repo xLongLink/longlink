@@ -16,10 +16,16 @@ async function stop(app: AnyElysia) {
 }
 
 function listen(app: AnyElysia, config: Settings) {
-    app.listen({
-        hostname: config.mode === 'production' ? '0.0.0.0' : '127.0.0.1',
-        port: Number(Bun.env.PORT ?? 8000)
-    });
+    const development = config.mode === 'development';
+    app.listen(
+        {
+            hostname: config.mode === 'production' ? '0.0.0.0' : '127.0.0.1',
+            port: Number(Bun.env.PORT ?? (development ? 0 : 8000))
+        },
+        (server) => {
+            if (development) process.stdout.write(`Solution: ${server.url.origin}\n`);
+        }
+    );
     process.once('SIGTERM', () => {
         void stop(app);
     });
