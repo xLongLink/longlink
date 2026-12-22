@@ -1065,7 +1065,7 @@
             "category": "Display",
             "introduction": "Displays a count or enumerated state.",
             "keywords": ["status", "count", "state"],
-            "guidance": "Use for counts or enumerated states, not decoration.",
+            "guidance": "Use for counts or enumerated states. Long text labels truncate to fit the available width.",
             "properties": [
                 { "name": "children", "type": "ReactNode", "description": "Badge content, including optional icons." },
                 {
@@ -1727,6 +1727,19 @@
                     "name": "ratio",
                     "type": "number",
                     "description": "Optional frame width divided by height; omit to retain intrinsic proportions."
+                },
+                {
+                    "name": "fit",
+                    "type": "\"cover\" | \"contain\"",
+                    "default": "cover",
+                    "description": "Use contain to show the entire image without cropping."
+                },
+                { "name": "maxHeight", "type": "number", "description": "Maximum height in pixels." },
+                {
+                    "name": "hideOnError",
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Remove the image and its frame if loading fails."
                 }
             ],
             "guidance": "Accepts native img attributes, events, and ref except srcSet, srcset, children, dangerouslySetInnerHTML, and styling overrides. Use src for scoped Solution paths or image data/blob URLs; external URLs cannot bypass scoped loading.",

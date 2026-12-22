@@ -7,6 +7,7 @@ import {
     Card,
     Empty,
     Heading,
+    Image,
     Item,
     Pagination,
     Skeleton,
@@ -20,23 +21,6 @@ import { zPagePublicSolution } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
 
 const pageSize = 25;
-
-function SolutionBanner({ src }: { src?: string | null }) {
-    const [failed, setFailed] = useState(false);
-
-    if (failed || typeof src !== 'string' || src === '') return null;
-
-    return (
-        <img
-            src={src}
-            alt=""
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            className="max-h-64 w-full object-contain"
-            onError={() => setFailed(true)}
-        />
-    );
-}
 
 /** Lists public Solutions with their live display metadata. */
 export default function ExploreSolutions() {
@@ -121,7 +105,17 @@ function SolutionCard({ solution }: { solution: PublicSolution }) {
     return (
         <li>
             <Card href={`/${solution.organization.id}/${solution.id}`} label={solution.name} padding="none">
-                <SolutionBanner key={solution.banner} src={solution.banner} />
+                {solution.banner && (
+                    <Image
+                        src={solution.banner}
+                        alt=""
+                        fit="contain"
+                        maxHeight={256}
+                        hideOnError
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                    />
+                )}
                 <Stack gap={4} padding={4}>
                     <SolutionHeader solution={solution} />
                     {Boolean(solution.description) && (
@@ -152,11 +146,13 @@ function SolutionHeader({ solution }: { solution: PublicSolution }) {
                 </Stack>
             </Item>
             {version && (
-                <Badge variant="outline" title={version}>
-                    <span className="max-w-24 truncate text-muted-foreground tabular-nums">
-                        v{version.replace(/^v/u, '')}
-                    </span>
-                </Badge>
+                <Box maxWidth="7rem">
+                    <Badge variant="outline" title={version}>
+                        <Text maxLines={1} tone="muted" tabularNums>
+                            v{version.replace(/^v/u, '')}
+                        </Text>
+                    </Badge>
+                </Box>
             )}
         </Stack>
     );
