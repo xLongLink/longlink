@@ -13,15 +13,18 @@
     },
     "license": "UNLICENSED",
     "files": [
+        "build.ts",
+        "docker",
         "src",
-        "dist/sample",
+        "dist/sample/bunfig.toml",
+        "dist/sample/*",
         "dist/web",
         "dist/jsx"
     ],
     "type": "module",
     "exports": {
         ".": "./src/index.ts",
-        "./build": "./src/build.ts",
+        "./build": "./build.ts",
         "./schema": "./src/schema.ts"
     },
     "scripts": {
@@ -32,11 +35,11 @@
         "predev": "test -f dist/web/views/runtime.json || bun run frontend",
         "dev": "cd template && LONGLINK_ENV=development bun --watch main.ts",
         "migrate": "cd template && LONGLINK_ENV=development bun main.ts migrate",
-        "generate": "cd template && drizzle-kit generate",
+        "generate": "cd template && drizzle-kit generate --dialect postgresql --schema ./src/models/index.ts --out ./migrations",
         "typecheck": "tsc --noEmit",
         "integration": "bun run frontend && bun test tests && bun pm pack --quiet --filename dist/longlink.tgz && TEST_POSTGRES=1 bash scripts/smoke.sh dist/longlink.tgz",
         "frontend": "bun run --cwd ../../web build:sdk bun",
-        "build": "cd template && bun build.ts",
+        "build": "cd template && bun ../build.ts",
         "image": "bun run frontend && bun run build"
     },
     "dependencies": {

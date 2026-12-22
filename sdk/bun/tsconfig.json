@@ -8,6 +8,6 @@
         "types": ["bun"],
         "paths": { "@/*": ["./template/src/*"] }
     },
-    "include": ["src", "template", "tests", "scripts"],
+    "include": ["build.ts", "src", "template", "tests", "scripts"],
     "exclude": ["template/src/assets"]
 }

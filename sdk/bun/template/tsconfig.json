@@ -13,8 +13,6 @@
     },
     "include": [
         "main.ts",
-        "build.ts",
-        "drizzle.config.ts",
         "src/**/*.ts",
         "src/views/**/*.jsx",
         "tests/**/*.ts",
