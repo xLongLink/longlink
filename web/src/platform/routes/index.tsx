@@ -14,9 +14,11 @@ const homeDescription =
 export default function Home() {
     return (
         <Page description={homeDescription} title="LongLink | Build and Operate business solutions">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-svh overflow-hidden">
+                <City />
+            </div>
             <Stack as="main" gap={0}>
-                <section className="relative flex min-h-svh items-end overflow-hidden bg-black p-6 pt-20 sm:p-10 sm:pt-24">
-                    <City />
+                <section className="flex min-h-[calc(100svh-var(--page-top))] items-end pb-6 sm:pb-10">
                     <div className="flex flex-col items-start gap-6 relative max-w-3xl text-left">
                         <h1 className="font-handwritten text-start text-[clamp(2.5rem,12vw,4.5rem)] leading-none font-bold text-white lg:text-[clamp(4.5rem,6vw,6.5rem)]">
                             <span className="text-[#ffb020]">Your</span> business.
@@ -34,7 +36,7 @@ export default function Home() {
                 <Foundation />
                 <HowItWorks />
                 <section className="pt-16 pb-8 sm:py-24">
-                    <Box paddingInline={6} paddingBlock={3}>
+                    <Box paddingBlock={3}>
                         <div className="flex flex-col items-center gap-6 relative mx-auto w-full max-w-5xl py-32 text-center sm:py-40">
                             <TechnologySketches />
                             <Stack gap={2} align="center">

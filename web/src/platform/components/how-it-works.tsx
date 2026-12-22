@@ -52,11 +52,7 @@ const cards = [
 /** Show how LongLink applications are built and operated. */
 export function HowItWorks() {
     return (
-        <section
-            id="how-it-works"
-            aria-label="How LongLink works"
-            className="mx-auto w-full max-w-[1440px] scroll-mt-12 px-6 py-10"
-        >
+        <section id="how-it-works" aria-label="How LongLink works" className="scroll-mt-12 py-10">
             <SketchCards cards={cards} />
         </section>
     );
