@@ -6,19 +6,18 @@ import { DiskSketch } from '@/components/svg/disk';
 import { PaperPlane } from '@/components/svg/paper-plane';
 import { RamSketch } from '@/components/svg/ram';
 import { Page, Section } from '@/components/ui/page';
-import { capacityRates } from '@/lib/pricing';
 import { SketchCards } from '@/platform/components/sketch-cards';
 
 const resources = [
-    { title: 'CPU', rate: capacityRates.cpu_monthly_price, unit: 'vCPU', Sketch: CpuSketch },
-    { title: 'RAM', rate: capacityRates.ram_gib_monthly_price, unit: 'GiB', Sketch: RamSketch },
-    { title: 'Storage', rate: capacityRates.storage_gib_monthly_price, unit: 'GiB', Sketch: DiskSketch }
+    { title: 'CPU', rate: 10, unit: 'vCPU', Sketch: CpuSketch },
+    { title: 'RAM', rate: 5, unit: 'GiB', Sketch: RamSketch },
+    { title: 'Storage', rate: 0.01, unit: 'GiB', Sketch: DiskSketch }
 ].map(({ rate, unit, title, Sketch }) => ({
     title,
     Sketch,
     description: (
         <>
-            <span className="mr-1 text-2xl font-semibold tracking-tight text-white">CHF {rate / 100}</span>{' '}
+            <span className="mr-1 text-2xl font-semibold tracking-tight text-white">CHF {rate}</span>{' '}
             <span className="inline-block">per {unit} / month</span>
         </>
     )

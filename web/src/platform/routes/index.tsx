@@ -19,8 +19,9 @@ import { SwissFlag } from '@/components/svg/swiss-flag';
 import { TailwindSketch } from '@/components/svg/tailwind';
 import { TypeScriptSketch } from '@/components/svg/typescript';
 import { Page, Section } from '@/components/ui/page';
-import { industries, sharedUseCases } from '@/lib/industries';
 import { SketchCards } from '@/platform/components/sketch-cards';
+
+import { industries, sharedUseCases } from './industries';
 
 const homeDescription =
     'Build, deploy, and operate business software with TypeScript on Bun or with Python on the open-source LongLink platform.';

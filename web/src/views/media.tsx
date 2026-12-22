@@ -1,7 +1,28 @@
+import { useQuery } from '@tanstack/react-query';
 import * as core from '@xlonglink/core/ui';
-import type { ComponentProps } from 'react';
+import { type ComponentProps, useContext } from 'react';
 
-import { useBinaryQuery } from './hooks/use-binary-query';
+import { RequestContext } from './capabilities';
+
+function useBinaryQuery(src: string | undefined) {
+    const request = useContext(RequestContext);
+
+    return useQuery({
+        queryKey: ['api', src, 'binary'],
+        enabled: src !== undefined,
+        queryFn: async () => {
+            if (src === undefined || !request) throw new Error('File preview unavailable');
+            const body = await request(src, { binary: true });
+            if (!(body instanceof Blob)) throw new Error('File preview unavailable');
+            return body;
+        },
+        retry: false,
+        gcTime: 0,
+        staleTime: Infinity,
+        refetchOnWindowFocus: false,
+        refetchOnReconnect: false
+    });
+}
 
 function useImageSource(src = '') {
     const local = src.startsWith('data:image/') || src.startsWith('blob:');

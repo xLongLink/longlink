@@ -19,5 +19,5 @@
         "noUncheckedSideEffectImports": true
     },
     "include": ["src", "scripts", "tests"],
-    "exclude": ["tests/views/fixtures", "scripts/frontend.globals.d.ts"]
+    "exclude": ["tests/views/fixtures"]
 }

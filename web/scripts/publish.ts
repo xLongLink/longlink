@@ -14,14 +14,13 @@ export async function publishSolution(source: string, destination: string): Prom
 }
 
 export async function publish(source: string, destination: string): Promise<void> {
-    await replace(destination, async (next) => await rename(source, next));
+    await mkdir(path.dirname(destination), { recursive: true });
+    await replace(destination, (next) => rename(source, next));
 }
 
 /** Retains the previous build until staged assets can replace it. */
 async function replace(destination: string, prepare: (next: string) => Promise<void>): Promise<void> {
-    const parent = path.dirname(destination);
-    await mkdir(parent, { recursive: true });
-    const directory = await mkdtemp(path.join(parent, '.publish-'));
+    const directory = await mkdtemp(path.join(path.dirname(destination), '.publish-'));
     const next = path.join(directory, 'next');
     const previous = path.join(directory, 'previous');
     let backedUp = false;

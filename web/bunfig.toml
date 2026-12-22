@@ -22,4 +22,4 @@ all = "off"
 plugins = ["./scripts/mdx.ts", "./scripts/assets.ts", "bun-plugin-tailwind"]
 
 [test]
-preload = ["./scripts/preload.ts"]
+preload = ["./scripts/mdx.ts"]

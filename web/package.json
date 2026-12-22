@@ -16,8 +16,8 @@
         "format": "bun fmt",
         "generate:platform-api": "bun run export:platform-api && bun --bun openapi-ts --file openapi-ts.config.ts",
         "check:platform-api": "bun run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
-        "dev": "bun --preload ./scripts/port.ts src/platform/index.html --port=5173",
-        "dev:sdk": "bun --preload ./scripts/port.ts src/solution/index.html --port=5173",
+        "dev": "bun src/platform/index.html --port=5173",
+        "dev:sdk": "bun src/solution/index.html --port=5173",
         "test": "bun test --parallel=4"
     },
     "dependencies": {
@@ -26,8 +26,7 @@
         "@tanstack/react-query": "^5.108.7",
         "@tanstack/react-table": "9.3.1",
         "@tanstack/react-virtual": "^3.15.3",
-        "@xlonglink/core": "0.10.19",
-        "clsx": "^2.1.1",
+        "@xlonglink/core": "0.10.20",
         "es-module-shims": "^2.8.4",
         "es-toolkit": "^1.54.0",
         "js-cookie": "^3.0.8",
@@ -44,7 +43,6 @@
         "roughjs": "^4.6.6",
         "sonner": "2.0.8",
         "sucrase": "^3.35.1",
-        "tailwind-merge": "^3.7.3",
         "zod": "^4.6.7"
     },
     "devDependencies": {
@@ -68,8 +66,7 @@
         "typescript7": "npm:typescript@7.1.2"
     },
     "patchedDependencies": {
-        "dts-bundle-generator@10.0.0": "patches/dts-bundle-generator@10.0.0.patch",
-        "@xlonglink/core@0.10.19": "patches/@xlonglink%2Fcore@0.10.19.patch"
+        "dts-bundle-generator@10.0.0": "patches/dts-bundle-generator@10.0.0.patch"
     },
     "packageManager": "bun@1.5.0"
 }
