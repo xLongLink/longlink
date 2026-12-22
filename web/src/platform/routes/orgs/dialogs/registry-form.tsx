@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Field, Input } from '@xlonglink/core/ui';
 import { useForm } from 'react-hook-form';
 
+import { DeploymentSketch } from '@/components/svg/deployment';
 import { api } from '@/lib/api';
 import { zRegistryCreateWritable } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -32,7 +33,7 @@ export function RegistryForm({
             form={form}
             title="Connect a registry"
             heading="GitHub Container Registry (ghcr.io)"
-            illustration="registry"
+            illustration={<DeploymentSketch />}
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Save"

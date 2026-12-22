@@ -177,9 +177,14 @@ const documentationSections = [
             { url: '/docs/api', title: 'Overview', icon: Gauge },
             { url: '/docs/api/organizations', title: 'Organizations', icon: Building2 },
             { url: '/docs/api/solutions', title: 'Solutions', icon: Package },
-            { url: '/docs/api/mcp', title: 'MCP', icon: Plug },
-            { url: '/docs/api/self-hosted/platform', title: 'Self-hosted Platform', icon: Server },
-            { url: '/docs/api/self-hosted/compute', title: 'Self-hosted Compute', icon: Cpu }
+            { url: '/docs/api/mcp', title: 'MCP', icon: Plug }
+        ]
+    },
+    {
+        section: 'Self-Hosted',
+        pages: [
+            { url: '/docs/api/self-hosted/platform', title: 'Platform', icon: Server },
+            { url: '/docs/api/self-hosted/compute', title: 'Compute', icon: Cpu }
         ]
     }
 ] as const;

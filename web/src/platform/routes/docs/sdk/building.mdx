@@ -39,15 +39,6 @@ The default image tag is `longlink-solution:local`. Use `bun run build --compile
 | Route permissions  | dev.longlink.permissions             |
 | Environment schema | dev.longlink.environments            |
 
-## Deployment
-
-Deploy the published image in the Platform. The build reads `src/env.ts` to label the image with variable names, descriptions and requirements. Set their values in the Platform.
-
-## GitHub Actions
-
-The [generated workflow](/docs/sdk/#create-a-solution) tests pull requests and pushes to `main`.
-A tag such as `v1.2.0` on the default branch publishes `ghcr.io/owner/repository:v1.2.0` and `latest` using `GITHUB_TOKEN`.
-
 :::
 
 :::tab{label="Python"}

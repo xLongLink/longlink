@@ -3,6 +3,7 @@ import { Field, Input } from '@xlonglink/core/ui';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { OrganizationSketch } from '@/components/svg/organization';
 import { api } from '@/lib/api';
 import { zOrganizationCreate } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -35,7 +36,7 @@ export default function CreateOrganization({
         <IllustratedForm
             form={form}
             title="New organization"
-            illustration="organization"
+            illustration={<OrganizationSketch />}
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Create organization"

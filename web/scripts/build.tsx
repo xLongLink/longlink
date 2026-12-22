@@ -8,7 +8,6 @@ import { createStaticHandler, createStaticRouter, type RouteObject, StaticRouter
 import { appearanceBootstrap, marketingPath } from '../src/lib/appearance';
 import { siteUrl } from '../src/site';
 import assetPlugin from './assets';
-import { branding } from './branding';
 import mdx from './mdx';
 import { publish, publishSolution } from './publish';
 import { buildViews } from './views';
@@ -22,9 +21,6 @@ const directory = sdk ? `${output}/web` : output;
 const assets = sdk ? '/_longlink/assets' : '/assets';
 await rm(output, { recursive: true, force: true });
 await cp('public', directory, { recursive: true, filter: (file) => !sdk || file !== 'public/llms.txt' });
-for (const [name, file] of Object.entries(branding)) {
-    await Bun.write(`${directory}/${name}`, file);
-}
 const { outputs } = await Bun.build({
     entrypoints: [`src/${sdk ? 'solution' : 'platform'}/main.tsx`],
     outdir: directory + assets,
@@ -53,7 +49,7 @@ async function document(file: string, pathname = '', children?: React.ReactNode)
                 {sdk && <meta name="robots" content="noindex, nofollow" />}
                 {children === undefined && <title>LongLink</title>}
                 <link rel="icon" href="/favicon.ico" />
-                <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
+                <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
                 {styles.map((style) => (
                     <link key={style.path} rel="stylesheet" href={`${assets}/${path.basename(style.path)}`} />
                 ))}

@@ -3,6 +3,7 @@ import { Field, Input, Select } from '@xlonglink/core/ui';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { InviteSketch } from '@/components/svg/invite';
 import { api } from '@/lib/api';
 import { zOrganizationInvitationCreate } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -47,7 +48,7 @@ export function InviteMember({ path, canInviteAdmin, onSettled, onClose }: Invit
         <IllustratedForm
             form={form}
             title="Invite user"
-            illustration="invite"
+            illustration={<InviteSketch />}
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action="Invite"

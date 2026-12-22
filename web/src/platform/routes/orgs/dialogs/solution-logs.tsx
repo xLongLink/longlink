@@ -1,8 +1,7 @@
-import { Button, Dialog, Stack } from '@xlonglink/core/ui';
+import { Box, Button, CodeBlock, Dialog, Stack } from '@xlonglink/core/ui';
 import { RefreshCw } from 'lucide-react';
 
 import { ApiBoundary } from '@/components/api';
-import { DeploymentLogOutput } from '@/platform/components/deployment-log-output';
 import { useSolutionLogs } from '@/platform/hooks/use-organization-solutions';
 
 export function SolutionLogsDialog({ solutionId, onClose }: { solutionId: string; onClose: () => void }) {
@@ -27,7 +26,9 @@ function SolutionLogs({ solutionId, onClose }: { solutionId: string; onClose: ()
 
     return (
         <Stack>
-            <DeploymentLogOutput logs={logs} wrap />
+            <Box maxHeight="60vh" overflow="auto" role="region" aria-label="Deployment logs" tabIndex={0}>
+                <CodeBlock code={logs.join('\n')} copyable showLineNumbers wrap />
+            </Box>
             <Stack direction="horizontal" gap={2} justify="between" wrap="wrap">
                 <Button variant="ghost" onClick={onClose}>
                     Close

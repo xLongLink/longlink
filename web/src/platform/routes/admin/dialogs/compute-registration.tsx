@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
+import { RegistrationSketch } from '@/components/svg/registration';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -141,7 +142,7 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
         <IllustratedForm
             form={form}
             title="Register Compute"
-            illustration="compute"
+            illustration={<RegistrationSketch />}
             onSubmit={form.handleSubmit(submit)}
             onClose={close}
             action={

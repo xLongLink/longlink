@@ -1,5 +1,5 @@
 import { Dashboard } from '@xlonglink/core/layouts';
-import { Empty, Heading, Stack, Text } from '@xlonglink/core/ui';
+import { Box, CodeBlock, Empty, Heading, Stack, Text } from '@xlonglink/core/ui';
 import { useOutletContext, useParams } from 'react-router';
 import type { z } from 'zod';
 
@@ -9,7 +9,6 @@ import { Home } from '@/components/ui/navigation';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import type { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
-import { DeploymentLogOutput } from '@/platform/components/deployment-log-output';
 import { type Solution, useOrganizationSolutions, useSolutionLogs } from '@/platform/hooks/use-organization-solutions';
 import * as permissions from '@/platform/permissions';
 import { ProfileMenu } from '@/platform/profile';
@@ -95,7 +94,9 @@ function DeploymentLogs({ solutionId }: { solutionId: string }) {
         <Stack gap={2}>
             <Heading level={1}>Solution deployment has failed</Heading>
             {logs.length > 0 ? (
-                <DeploymentLogOutput logs={logs} />
+                <Box maxHeight="60vh" overflow="auto" role="region" aria-label="Deployment logs" tabIndex={0}>
+                    <CodeBlock code={logs.join('\n')} copyable showLineNumbers />
+                </Box>
             ) : (
                 <Text tone="muted">No pod logs are available for this deployment.</Text>
             )}

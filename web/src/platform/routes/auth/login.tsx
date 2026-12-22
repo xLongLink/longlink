@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button, Field, Icon, Input, Item, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { Button, Field, Form, Icon, Input, Item, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { Navigate, useSearchParams } from 'react-router';
@@ -13,7 +13,6 @@ import { useApiError } from '@/lib/errors';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { clearSessionQueries } from '@/lib/react-query';
-import { PlatformForm } from '@/platform/components/platform-form';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 
 import { AuthLayout } from './auth-layout';
@@ -119,7 +118,7 @@ type LoginState = ReturnType<typeof useLogin>;
 
 function PasswordLogin({ form, save }: Pick<LoginState, 'form' | 'save'>) {
     return (
-        <PlatformForm form={form} onSubmit={form.handleSubmit(save)}>
+        <Form form={form} noValidate onSubmit={form.handleSubmit(save)}>
             <Stack gap={2}>
                 <Field name="email" label="Email">
                     <Input autoComplete="username" type="email" />
@@ -130,7 +129,7 @@ function PasswordLogin({ form, save }: Pick<LoginState, 'form' | 'save'>) {
                     Sign In
                 </Button>
             </Stack>
-        </PlatformForm>
+        </Form>
     );
 }
 

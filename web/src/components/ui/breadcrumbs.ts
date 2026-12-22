@@ -1,6 +1,4 @@
-import { type BreadcrumbEntry, Breadcrumbs } from '@xlonglink/core/ui';
 import { startCase } from 'es-toolkit/compat';
-import { useLocation } from 'react-router';
 
 /** Decodes a URL path segment without throwing for malformed percent encoding. */
 function decodePathSegment(segment: string): string {
@@ -25,12 +23,4 @@ export function buildBreadcrumbs(pathname: string, labels?: Record<string, strin
             href: `/${segments.slice(0, index + 1).join('/')}/`
         };
     });
-}
-
-/** Renders breadcrumb items derived from the current URL path. */
-export function PathBreadcrumb({ labels, root }: { labels?: Record<string, string>; root?: BreadcrumbEntry }) {
-    const { pathname } = useLocation();
-    const items = buildBreadcrumbs(pathname, labels);
-
-    return <Breadcrumbs items={root ? [root, ...items] : items} />;
 }

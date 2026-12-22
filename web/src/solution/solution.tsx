@@ -1,11 +1,14 @@
-import { Link } from '@xlonglink/core/ui';
+import { Breadcrumbs, Link } from '@xlonglink/core/ui';
+import { useLocation } from 'react-router';
 
-import { PathBreadcrumb } from '@/components/ui/breadcrumbs';
+import { buildBreadcrumbs } from '@/components/ui/breadcrumbs';
 import { DevelopmentProfile } from '@/solution/profile';
 import { SolutionPage } from '@/views/host/solution-page';
 
 /** Renders an SDK solution from its local view manifest. */
 export default function Solution() {
+    const { pathname } = useLocation();
+
     return (
         <SolutionPage
             sidebarFooter={
@@ -13,7 +16,7 @@ export default function Solution() {
                     Documentation
                 </Link>
             }
-            breadcrumb={<PathBreadcrumb />}
+            breadcrumb={<Breadcrumbs items={buildBreadcrumbs(pathname)} />}
             developmentFooter={(users) => <DevelopmentProfile users={users} />}
         />
     );

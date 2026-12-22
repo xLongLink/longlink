@@ -3,6 +3,7 @@ import { Combobox, Field, Icon, Input, Stack } from '@xlonglink/core/ui';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { TagsSketch } from '@/components/svg/tags';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -40,7 +41,7 @@ export function TagForm({ path, tag, onSaved, onClose }: TagFormProps) {
         <IllustratedForm
             form={form}
             title={tag ? 'Edit tab' : 'New tab'}
-            illustration="tags"
+            illustration={<TagsSketch />}
             onSubmit={form.handleSubmit(submit)}
             onClose={onClose}
             action={tag ? 'Save' : 'Create tab'}

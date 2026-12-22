@@ -1,11 +1,18 @@
 // @vitest-environment happy-dom
+import { Breadcrumbs } from '@xlonglink/core/ui';
 import { act } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router';
+import { Link as RouterLink, useLocation, useNavigate } from 'react-router';
 import { expect, it } from 'vitest';
 
-import { buildBreadcrumbs, PathBreadcrumb } from '@/components/ui/breadcrumbs';
+import { buildBreadcrumbs } from '@/components/ui/breadcrumbs';
 
 import { withMounted } from '../../render';
+
+function DocumentationTrail() {
+    const { pathname } = useLocation();
+    const items = buildBreadcrumbs(pathname, { docs: 'Documentation' });
+    return <Breadcrumbs items={[{ label: 'Home', href: '/' }, ...items]} />;
+}
 
 /** Exposes history traversal without replacing router behavior. */
 function HistoryBack() {
@@ -50,7 +57,7 @@ it('updates the mounted trail after ancestor navigation, history traversal, and 
     // Keep the same breadcrumb mounted throughout real router transitions.
     await withMounted(
         <>
-            <PathBreadcrumb labels={{ docs: 'Documentation' }} root={{ label: 'Home', href: '/' }} />
+            <DocumentationTrail />
             <RouterLink to="/docs/hello%20world/example/">Another article</RouterLink>
             <HistoryBack />
         </>,
