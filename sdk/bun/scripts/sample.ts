@@ -6,16 +6,12 @@ await rm(sample, { recursive: true, force: true });
 for (const file of [
     'AGENTS.md',
     'bunfig.toml',
-    'Dockerfile',
-    'build.ts',
-    'drizzle.config.ts',
     'main.ts',
     'tsconfig.json',
     'src',
     'tests',
     'migrations',
-    '.env.example',
-    '.dockerignore'
+    '.env.example'
 ]) {
     await cp(`template/${file}`, `${sample}/${file}`, { recursive: true });
 }
@@ -28,10 +24,10 @@ const project = {
     type: 'module',
     scripts: {
         dev: 'LONGLINK_ENV=development bun --watch main.ts',
-        generate: 'drizzle-kit generate',
+        generate: 'drizzle-kit generate --dialect postgresql --schema ./src/models/index.ts --out ./migrations',
         typecheck: 'tsc --noEmit',
         migrate: 'LONGLINK_ENV=development bun main.ts migrate',
-        build: 'bun build.ts'
+        build: 'bun node_modules/longlink/build.ts'
     },
     dependencies: {
         longlink: version,

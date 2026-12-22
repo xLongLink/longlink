@@ -4,8 +4,9 @@ import { parseArgs } from 'node:util';
 import path from 'node:path';
 import { t } from 'elysia';
 import { Value } from '@sinclair/typebox/value';
-import { permissions, environments } from './metadata';
+import { permissions, environments } from './src/metadata';
 
+const dockerfile = path.resolve(import.meta.dir, 'docker/Dockerfile');
 const settings = t.Object({ banner: t.Optional(t.String({ maxLength: 2048 })) });
 const project = t.Object({
     version: t.String({ minLength: 1 }),
@@ -36,7 +37,7 @@ function bannerLabel(banner: string) {
 }
 
 async function labels(version?: string) {
-    const template = path.resolve(import.meta.dir, '../template');
+    const template = path.resolve(import.meta.dir, 'template');
     const data: unknown = await Bun.file(process.cwd() === template ? '../package.json' : 'package.json').json();
     if (!Value.Check(project, data)) throw new Error('Invalid Solution package metadata');
     const release = version ?? data.version;
@@ -75,10 +76,12 @@ export async function build() {
     validateImage(image);
     if (values['compile-only'] && (values.image !== undefined || values.version !== undefined))
         throw new Error('Compile-only does not accept image options');
-    await cp(path.resolve(import.meta.dir, '../dist/web'), 'dist/web', { recursive: true });
+    await cp(path.resolve(import.meta.dir, 'dist/web'), 'dist/web', { recursive: true });
     await $`bun build main.ts --compile --external 'drizzle-orm/pglite*' --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/solution`;
     if (values['compile-only']) return;
     if (process.platform !== 'linux' || process.arch !== 'x64') throw new Error('Build images on Linux x64');
     const options = [...(await labels(values.version)), ...(await metadata())];
-    await $`docker build --platform linux/amd64 ${options} --tag ${image} .`;
+    await $`docker build --file ${dockerfile} --platform linux/amd64 ${options} --tag ${image} .`;
 }
+
+if (import.meta.main) await build();

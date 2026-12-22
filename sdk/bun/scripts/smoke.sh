@@ -17,6 +17,7 @@ tar -xzf "$archive" package/dist/sample package/package.json
 bun create "$workspace/package/dist/sample" orders --no-git --no-install
 cd orders
 test -s AGENTS.md
+test -s bunfig.toml
 test -s .gitignore
 test "$(jq -r .dependencies.longlink package.json)" = "$(jq -r .version ../package/package.json)"
 bun add "longlink@file:$archive"
