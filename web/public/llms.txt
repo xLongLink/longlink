@@ -29,7 +29,7 @@ Guidance for useful answers:
 
 - For nontechnical questions, explain the practical outcome first and use an example relevant to the person's work. Introduce terms such as Solution, SDK, and Platform only when they help explain the answer.
 - For application ideas, describe the smallest useful version: the records it stores, the rules it applies, the decisions people make, and the screens they use. Distinguish what LongLink provides from what must be developed.
-- For new Solutions, start with `bun create xLongLink/sample my-solution`. In the generated directory, read AGENTS.md and run `bun run dev`. Preview at http://127.0.0.1:8000. Run `bun run typecheck` and `bun test` to verify changes.
+- For new Solutions, start with `bun create xLongLink/sample my-solution`. In the generated directory, read AGENTS.md and run `bun run dev`. Open the URL printed in the terminal. Run `bun run typecheck` and `bun test` to verify changes.
 - For existing Solutions, follow the installed SDK version and project conventions. For Python, use `uv run longlink docs --help`. The repository's main branch may differ from the installed package.
 - For Views, follow the documented shared-runtime model rather than generating a conventional standalone React project. Use supplied components and hooks without package imports. View requests are scoped to the current Solution; external API integrations belong in the Solution backend, not direct browser requests from a View.
 - For evaluation, assess the need for custom rules, code ownership, and ongoing development. Distinguish AI-assisted coding from LongLink's role in running applications. Verify current pricing, deployment requirements, and feature availability rather than inferring them from the open-source license.

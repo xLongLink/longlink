@@ -40,7 +40,7 @@ cd my-solution
 bun run dev
 ```
 
-Open http://127.0.0.1:8000 to create, edit, and delete projects. See the [sample Solution](https://github.com/xLongLink/sample) and [SDK guide](https://www.longlink.dev/docs/sdk/).
+Open the URL printed by `bun run dev` to create, edit, and delete projects. See the [sample Solution](https://github.com/xLongLink/sample) and [SDK guide](https://www.longlink.dev/docs/sdk/).
 
 ### Python
 

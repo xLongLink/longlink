@@ -40,10 +40,15 @@ dist/solution environments | jq -e 'any(.name == "PROJECT_LIMIT" and .required =
 LONGLINK_ENV=development dist/solution permissions | jq -e '.endpoints | any(.path == "/api/projects")'
 
 echo 'PROJECT_LIMIT=1' > .env
-PORT=18007 setsid bun run dev >dev.log 2>&1 &
+: >dev.log
+env -u PORT setsid bun run dev >>dev.log 2>&1 &
 server=$!
-url=http://127.0.0.1:18007
-if ! curl --retry 20 --retry-connrefused --retry-delay 1 -fs "$url/ready" | jq -e '.ok'; then
+for attempt in {1..20}; do
+    url=$(sed -nE 's|^Solution: (http://127\.0\.0\.1:[1-9][0-9]*)$|\1|p' dev.log)
+    if [[ -n "$url" ]] || ! kill -0 "$server" 2>/dev/null; then break; fi
+    sleep 1
+done
+if [[ -z "$url" ]] || ! curl -fs "$url/ready" | jq -e '.ok'; then
     cat dev.log
     exit 1
 fi
