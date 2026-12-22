@@ -2,7 +2,7 @@ import { amber, chalk } from '@xlonglink/core/brand';
 import { Link, Stack, Text } from '@xlonglink/core/ui';
 import { ArrowRight } from 'lucide-react';
 
-import { Page } from '@/components/ui/page';
+import { Page, Section } from '@/components/ui/page';
 import { capacityRates } from '@/lib/pricing';
 import { SketchCards } from '@/platform/components/sketch-cards';
 
@@ -66,48 +66,50 @@ const resources = [
 export default function Pricing() {
     return (
         <Page description="Monthly CPU, RAM, and storage capacity pricing for LongLink." title="Pricing | LongLink">
-            <main className="flex flex-col gap-10">
-                <Stack gap={2} align="center">
-                    <h1 className="font-handwritten text-6xl leading-none font-bold sm:text-7xl">Pricing</h1>
-                    <Text as="p" tone="muted">
-                        Billed per organization
-                    </Text>
-                </Stack>
-                <SketchCards cards={resources} />
-                <section className="flex flex-col items-center gap-5 text-center sm:py-4 lg:flex-row lg:text-left">
-                    <svg
-                        aria-hidden="true"
-                        viewBox="0 0 156 90"
-                        className="w-32 lg:w-40"
-                        fill="none"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        filter="url(#chalk)"
-                    >
-                        <path d="M4 65C49 107 83 25 48 43S68 104 105 47" stroke={chalk} strokeDasharray="6 7" />
-                        <path d="M80 29L150 6 126 65 110 44 100 57 99 37Z" fill="url(#graphite)" stroke={chalk} />
-                        <path d="M99 37L150 6 110 44 100 57Z" fill="#171717" stroke={amber} />
-                    </svg>
-                    <div>
-                        <h2 className="font-handwritten text-4xl leading-tight font-bold text-balance sm:text-5xl">
-                            Need help estimating costs?
-                        </h2>
-                        <a
-                            href="mailto:info@longlink.dev"
-                            className="mt-2 inline-block text-lg text-(--longlink-amber) underline-offset-4 hover:underline"
+            <Section>
+                <Stack gap={10}>
+                    <Stack gap={2} align="center">
+                        <h1 className="font-handwritten text-6xl leading-none font-bold sm:text-7xl">Pricing</h1>
+                        <Text as="p" tone="muted">
+                            Billed per organization
+                        </Text>
+                    </Stack>
+                    <SketchCards cards={resources} />
+                    <section className="flex flex-col items-center gap-5 text-center sm:py-4 lg:flex-row lg:text-left">
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 156 90"
+                            className="w-32 lg:w-40"
+                            fill="none"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
+                            filter="url(#chalk)"
                         >
-                            info@longlink.dev
-                        </a>
-                    </div>
-                    <div className="w-40 lg:ml-auto">
-                        <Link variant="primary" size="lg" fullWidth href="/login/">
-                            Get Started
-                            <ArrowRight aria-hidden="true" size={16} />
-                        </Link>
-                    </div>
-                </section>
-            </main>
+                            <path d="M4 65C49 107 83 25 48 43S68 104 105 47" stroke={chalk} strokeDasharray="6 7" />
+                            <path d="M80 29L150 6 126 65 110 44 100 57 99 37Z" fill="url(#graphite)" stroke={chalk} />
+                            <path d="M99 37L150 6 110 44 100 57Z" fill="#171717" stroke={amber} />
+                        </svg>
+                        <div>
+                            <h2 className="font-handwritten text-4xl leading-tight font-bold text-balance sm:text-5xl">
+                                Need help estimating costs?
+                            </h2>
+                            <a
+                                href="mailto:info@longlink.dev"
+                                className="mt-2 inline-block text-lg text-(--longlink-amber) underline-offset-4 hover:underline"
+                            >
+                                info@longlink.dev
+                            </a>
+                        </div>
+                        <div className="w-40 lg:ml-auto">
+                            <Link variant="primary" size="lg" fullWidth href="/login/">
+                                Get Started
+                                <ArrowRight aria-hidden="true" size={16} />
+                            </Link>
+                        </div>
+                    </section>
+                </Stack>
+            </Section>
         </Page>
     );
 }

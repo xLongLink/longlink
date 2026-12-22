@@ -6,17 +6,12 @@ import { Navbar } from '@/components/ui/navbar';
 /** Renders public page chrome around page-specific content. */
 export default function Page() {
     return (
-        <div
-            data-theme="dark"
-            className="bg-black text-white [--page-width:var(--container-xl)] lg:[--page-width:var(--container-6xl)]"
-        >
+        <div data-theme="dark" className="bg-black text-white">
             <Navbar fixed />
-            <div className="min-h-screen px-6 pt-(--page-top) pb-16 [--page-top:6rem] sm:pb-24 sm:[--page-top:8rem]">
-                <div className="mx-auto max-w-(--page-width)">
-                    <Outlet />
-                </div>
-            </div>
-            <Footer maxWidth="var(--page-width)" />
+            <main className="min-h-screen pb-16 sm:pb-24 [&>[data-section]:first-child]:pt-24 sm:[&>[data-section]:first-child]:pt-32">
+                <Outlet />
+            </main>
+            <Footer maxWidth="var(--container-6xl)" />
         </div>
     );
 }

@@ -1,4 +1,15 @@
+import { Box } from '@xlonglink/core/ui';
 import type { ReactNode } from 'react';
+
+export function Section({ children }: { children: ReactNode }) {
+    return (
+        <Box data-section="" justify="center" paddingInline={6}>
+            <Box width="100%" maxWidth="var(--container-6xl)">
+                {children}
+            </Box>
+        </Box>
+    );
+}
 
 /** Renders page content with its document metadata. */
 export function Page({ title, description, children }: { title: string; description: string; children: ReactNode }) {
