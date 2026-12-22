@@ -1,40 +1,43 @@
 ---
-description: Configure environments for local development and deployed LongLink services.
-updated: '2026-12-21'
+description: Define required environment variables and defaults for a Solution.
+updated: '2026-12-22'
 ---
 
-Define required settings and defaults before starting your Solution.
+::::tabs
+
+:::tab{label="Bun"}
+
 Bun loads `.env` automatically. Define a TypeBox schema in `src/env.ts` and pass it to `longlink({ env })`.
-The SDK validates `Bun.env` at startup and exposes the typed values as `env` in route handlers.
-Python loads `.env.sample`, `.env`, and process variables with [Pydantic Settings](https://github.com/pydantic/pydantic-settings).
+The SDK validates `Bun.env` at startup. Route handlers receive the typed values as `env`.
 
-## Example
-
-:::tabs
-
-```typescript title="Bun"
+```typescript
 import { t } from 'elysia';
 
 export const env = t.Object({
-    REQUIRED: t.String({ minLength: 1, description: 'Required value' }),
+    API_KEY: t.String({ minLength: 1 }),
     TIMEOUT: t.Integer({ minimum: 1, default: 30, description: 'Timeout in seconds' })
 });
 ```
 
-```python title="Python"
+:::
+
+:::tab{label="Python"}
+
+[Pydantic Settings](https://github.com/pydantic/pydantic-settings) loads `.env.sample`, `.env`, and process variables.
+
+```python
 from pydantic import Field
 from longlink import Environments
 
 
 class Env(Environments):
-    REQUIRED: str = Field(description="Required value")
-    OPTIONAL: str = Field(
-        default="optional", description="Optional value"
-    )
+    API_KEY: str = Field(min_length=1)
+    TIMEOUT: int = Field(default=30, ge=1, description="Timeout in seconds")
 
 
 env = Env()
-print(env.REQUIRED)
 ```
 
 :::
+
+::::
