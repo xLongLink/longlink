@@ -17,12 +17,6 @@ import { SolutionPage } from '@/views/host/solution-page';
 type Membership = z.output<typeof zUserOrganizationMembership>;
 
 function DeploymentStatus({ solutionAccess, membership }: { solutionAccess: Solution; membership: Membership }) {
-    const action = <ProfileMenu />;
-
-    const breadcrumb = (
-        <OrganizationBreadcrumb organization={membership.organization} solutionName={solutionAccess.name} />
-    );
-
     const canMaintain = permissions.canMaintain(membership.role);
 
     const deploymentNotice =
@@ -39,7 +33,7 @@ function DeploymentStatus({ solutionAccess, membership }: { solutionAccess: Solu
     );
 
     return (
-        <Platform action={action} breadcrumb={breadcrumb}>
+        <>
             <title>{`${solutionAccess.name} | LongLink`}</title>
             <Stack fill container={1200} padding={6} justify={solutionAccess.status === 'failed' ? 'start' : 'center'}>
                 {solutionAccess.status === 'failed' && canMaintain ? (
@@ -50,7 +44,7 @@ function DeploymentStatus({ solutionAccess, membership }: { solutionAccess: Solu
                     notice
                 )}
             </Stack>
-        </Platform>
+        </>
     );
 }
 
@@ -68,17 +62,22 @@ export default function OrganizationSolution() {
         return <NotFoundLayout />;
     }
 
+    const navigation = {
+        action: <ProfileMenu />,
+        breadcrumb: <OrganizationBreadcrumb organization={membership.organization} solutionName={solutionAccess.name} />
+    };
+
     if (solutionAccess.status === 'creating' || solutionAccess.status === 'failed') {
-        return <DeploymentStatus solutionAccess={solutionAccess} membership={membership} />;
+        return (
+            <Platform {...navigation}>
+                <DeploymentStatus solutionAccess={solutionAccess} membership={membership} />
+            </Platform>
+        );
     }
-    const breadcrumb = (
-        <OrganizationBreadcrumb organization={membership.organization} solutionName={solutionAccess.name} />
-    );
 
     return (
         <SolutionPage
-            action={<ProfileMenu />}
-            breadcrumb={breadcrumb}
+            {...navigation}
             sidebarHeader={<OrganizationSwitcher organization={membership.organization} />}
             fallbackTitle={solutionAccess.name}
             navigationBaseUrl={`/orgs/${membership.organization.id}/solutions/${solution}`}

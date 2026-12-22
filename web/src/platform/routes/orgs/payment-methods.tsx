@@ -19,15 +19,22 @@ import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
 import { useAction } from '@/platform/hooks/use-action';
 
-function PaymentStatus({ enabled, canRegister, base }: { enabled: boolean; canRegister: boolean; base: string }) {
-    if (!enabled) {
+type Registration = 'disabled' | 'restricted' | 'available';
+
+function registrationStatus(enabled: boolean, canManage: boolean): Registration {
+    if (!enabled) return 'disabled';
+    return canManage ? 'available' : 'restricted';
+}
+
+function PaymentStatus({ registration, base }: { registration: Registration; base: string }) {
+    if (registration === 'disabled') {
         return (
             <Text as="p" tone="muted">
                 Card registration is not enabled on this deployment.
             </Text>
         );
     }
-    if (canRegister) {
+    if (registration === 'available') {
         return (
             <ApiBoundary fallback={<Text tone="muted">Loading registered cards…</Text>}>
                 <RegisteredCards base={base} />
@@ -45,7 +52,7 @@ function PaymentStatus({ enabled, canRegister, base }: { enabled: boolean; canRe
 /** Owns card registration and saved-card reads only while Payment Methods is active. */
 export default function PaymentMethods({ base, canManage }: { base: string; canManage: boolean }) {
     const [usage] = useApi(`${base}/usage`, schemas.zOrganizationUsage);
-    const canRegister = usage.stripe_enabled && canManage;
+    const registration = registrationStatus(usage.stripe_enabled, canManage);
 
     const { isPending: pending, run } = useAction();
 
@@ -64,7 +71,7 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
             <Stack gap={4}>
                 <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
                     <Heading level={2}>Payment Methods</Heading>
-                    {canRegister && (
+                    {registration === 'available' && (
                         <Button size="sm" disabled={pending} aria-busy={pending || undefined} onClick={registerCard}>
                             Add card
                         </Button>
@@ -72,7 +79,7 @@ export default function PaymentMethods({ base, canManage }: { base: string; canM
                 </Stack>
                 <Separator />
             </Stack>
-            <PaymentStatus enabled={usage.stripe_enabled} canRegister={canRegister} base={base} />
+            <PaymentStatus registration={registration} base={base} />
         </Stack>
     );
 }

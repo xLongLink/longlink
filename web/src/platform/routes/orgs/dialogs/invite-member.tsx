@@ -10,13 +10,13 @@ import { IllustratedForm } from '@/platform/components/illustrated-form';
 import * as permissions from '@/platform/permissions';
 
 interface InviteMemberProps {
-    base: string;
+    path: string;
     onClose: () => void;
     canInviteAdmin: boolean;
     onSettled: () => Promise<void>;
 }
 
-function useInviteMember({ base, canInviteAdmin, onSettled, onClose }: InviteMemberProps) {
+export function InviteMember({ path, canInviteAdmin, onSettled, onClose }: InviteMemberProps) {
     const roleSchema = canInviteAdmin
         ? permissions.assignableRoleSchema
         : permissions.assignableRoleSchema.exclude(['admin']);
@@ -31,7 +31,7 @@ function useInviteMember({ base, canInviteAdmin, onSettled, onClose }: InviteMem
 
     async function inviteMember(data: z.output<typeof schema>) {
         try {
-            await api.post(`${base}/invitations`, { json: data });
+            await api.post(path, { json: data });
             onClose();
         } finally {
             // Failed email delivery can still persist the invitation.
@@ -42,12 +42,7 @@ function useInviteMember({ base, canInviteAdmin, onSettled, onClose }: InviteMem
     const submit = useSubmit(inviteMember, () =>
         form.setError('root', { message: 'Could not send the invitation. Please try again.' })
     );
-    return { form, submit, roleSchema };
-}
 
-export function InviteMember(props: InviteMemberProps) {
-    const { form, submit, roleSchema } = useInviteMember(props);
-    const { onClose } = props;
     return (
         <IllustratedForm
             form={form}

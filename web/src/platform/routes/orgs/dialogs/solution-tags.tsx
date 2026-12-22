@@ -13,12 +13,12 @@ export type TagSolution = Pick<Solution, 'id' | 'name' | 'tag_ids'>;
 interface SolutionTagsProps {
     onSaved: () => Promise<void>;
     onClose: () => void;
-    base: string;
+    organizationId: string;
     tags: z.output<typeof schemas.zOrganizationTagResponse>[];
     solution: TagSolution;
 }
 
-function useSolutionTags({ base, tags, solution, onSaved, onClose }: SolutionTagsProps) {
+export function SolutionTags({ organizationId, tags, solution, onSaved, onClose }: SolutionTagsProps) {
     const options = tags.filter((tag) => tag.kind === 'tag').map((tag) => ({ value: tag.id, label: tag.name }));
     const form = useForm({
         resolver: zodResolver(schemas.zSolutionTagsWrite),
@@ -27,18 +27,13 @@ function useSolutionTags({ base, tags, solution, onSaved, onClose }: SolutionTag
     const selected = useWatch({ control: form.control, name: 'tag_ids' });
     const submit = useSubmit(
         async (data: z.output<typeof schemas.zSolutionTagsWrite>) => {
-            await api.patch(`${base}/solutions/${solution.id}/tags`, { json: data });
+            await api.patch(`/api/v1/organizations/${organizationId}/solutions/${solution.id}/tags`, { json: data });
             await onSaved();
             onClose();
         },
         () => form.setError('root', { message: 'Could not save the tags. Please try again.' })
     );
-    return { form, submit, options, selected };
-}
 
-export function SolutionTags(props: SolutionTagsProps) {
-    const { form, submit, options, selected } = useSolutionTags(props);
-    const { onClose, solution } = props;
     return (
         <IllustratedForm
             form={form}

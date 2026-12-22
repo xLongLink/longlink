@@ -35,7 +35,7 @@ export function IllustratedForm<T extends FieldValues, U extends FieldValues>(pr
                 <PlatformForm form={form} onSubmit={onSubmit}>
                     <fieldset
                         aria-label={title}
-                        aria-busy={props.pending}
+                        aria-busy={pending}
                         disabled={pending}
                         className="min-w-0 border-0 p-0"
                     >

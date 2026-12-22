@@ -16,12 +16,12 @@ const tagSchema = schemas.zOrganizationTagWrite.extend({
 const icons = schemas.zTagIcon.options.map((value) => ({ value, label: tabs.icons[value].label }));
 interface TagFormProps {
     onClose: () => void;
-    base: string;
+    path: string;
     tag: z.output<typeof schemas.zOrganizationTagResponse> | null;
-    onSuccess: () => Promise<void>;
+    onSaved: () => Promise<void>;
 }
 
-function useTagForm({ base, tag, onSuccess }: TagFormProps) {
+export function TagForm({ path, tag, onSaved, onClose }: TagFormProps) {
     const form = useForm({
         resolver: zodResolver(tagSchema),
         defaultValues: { name: tag?.name ?? '', icon: tag?.icon ?? 'tag' }
@@ -29,17 +29,13 @@ function useTagForm({ base, tag, onSuccess }: TagFormProps) {
 
     const submit = useSubmit(
         async (json: z.output<typeof tagSchema>) => {
-            await (tag ? api.patch(`${base}/tags/${tag.id}`, { json }) : api.post(`${base}/tags`, { json }));
-            await onSuccess();
+            await (tag ? api.patch(`${path}/${tag.id}`, { json }) : api.post(path, { json }));
+            await onSaved();
+            onClose();
         },
         () => form.setError('root', { message: 'Could not save the tab. Please try again.' })
     );
-    return { form, submit };
-}
 
-export function TagForm(props: TagFormProps) {
-    const { form, submit } = useTagForm(props);
-    const { onClose, tag } = props;
     return (
         <IllustratedForm
             form={form}

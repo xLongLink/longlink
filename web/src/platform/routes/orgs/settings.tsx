@@ -60,13 +60,13 @@ function peopleMenu(base: string, role: OrganizationContext['role']) {
     };
 }
 
-function SettingsHeader({ organization }: OrganizationContext) {
+function SettingsHeader({ name }: { name: string }) {
     return (
         <Stack direction="horizontal" gap={3} align="center">
-            <Avatar shape="rounded" name={organization.name} />
+            <Avatar shape="rounded" name={name} />
             <Stack gap={0}>
                 <Heading level={1} size={4}>
-                    {organization.name}
+                    {name}
                 </Heading>
                 <Text size="xs" tone="muted">
                     Organization
@@ -98,7 +98,7 @@ export default function OrganizationSettings() {
     return (
         <Stack gap={8}>
             <title>Organization Settings | LongLink</title>
-            <SettingsHeader {...membership} />
+            <SettingsHeader name={organization.name} />
             <SettingsMenu
                 key={organization.id}
                 items={[

@@ -23,41 +23,31 @@ import { useApiError } from '@/lib/errors';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
 
-export function SolutionPermissionsDialog({
-    solutionId,
-    organizationId,
-    onClose
-}: {
+interface SolutionPermissionsProps {
     onClose: () => void;
     solutionId: string;
     organizationId: string;
-}) {
+}
+
+export function SolutionPermissionsDialog(props: SolutionPermissionsProps) {
     return (
         <Dialog
             open
             onOpenChange={(open) => {
-                if (!open) onClose();
+                if (!open) props.onClose();
             }}
             title="Solution permissions"
             size="lg"
         >
-            <ApiBoundary key={solutionId}>
-                <SolutionPermissions solutionId={solutionId} organizationId={organizationId} onClose={onClose} />
+            <ApiBoundary key={props.solutionId}>
+                <SolutionPermissions {...props} />
             </ApiBoundary>
         </Dialog>
     );
 }
 
 /** Assigns SDK-defined Solution roles without changing organization roles. */
-function SolutionPermissions({
-    solutionId,
-    organizationId,
-    onClose
-}: {
-    solutionId: string;
-    organizationId: string;
-    onClose: () => void;
-}) {
+function SolutionPermissions({ solutionId, organizationId, onClose }: SolutionPermissionsProps) {
     const base = `/api/v1/solutions/${solutionId}`;
 
     // Load independent settings and membership data together.
@@ -95,6 +85,10 @@ interface MemberProps {
     onClose: () => void;
 }
 
+function accessPath(base: string, userId: string) {
+    return `${base}/members/${userId}/access`;
+}
+
 function usePermissions({ base, members, settings, onClose }: MemberProps) {
     const client = useQueryClient();
     const reportError = useApiError();
@@ -102,12 +96,21 @@ function usePermissions({ base, members, settings, onClose }: MemberProps) {
 
     // Load independent assignments together so every member appears in the table.
     const assignments = useSuspenseQueries({
-        queries: members.map(({ user }) => apiQueryOptions(`${base}/members/${user.id}/access`, schemas.zMemberAccess))
+        queries: members.map(({ user }) => apiQueryOptions(accessPath(base, user.id), schemas.zMemberAccess))
     });
+
+    function changeRole(userId: string, original: string, value: string) {
+        setRoles((current) => {
+            const updated = new Map(current);
+            if (value === original) updated.delete(userId);
+            else updated.set(userId, value);
+            return updated;
+        });
+    }
 
     async function saveRole(userId: string, selected: string) {
         const role = selected === '' ? null : selected;
-        const path = `${base}/members/${userId}/access`;
+        const path = accessPath(base, userId);
         await api.put(path, { json: schemas.zAccessUpdate.parse({ role, revision_id: settings.revision_id }) });
         client.setQueryData<z.output<typeof schemas.zMemberAccess>>(['api', path], (current) =>
             current ? { ...current, role } : current
@@ -133,51 +136,43 @@ function usePermissions({ base, members, settings, onClose }: MemberProps) {
         onSuccess: onClose
     });
 
-    return { roles, setRoles, save, assignments, members, settings };
+    return { roles, changeRole, save, assignments };
 }
 
-function PermissionRows({ roles, setRoles, save, assignments, members, settings }: ReturnType<typeof usePermissions>) {
+type PermissionRowsProps = ReturnType<typeof usePermissions> & Pick<MemberProps, 'members' | 'settings'>;
+
+function PermissionRows({ roles, changeRole, save, assignments, members, settings }: PermissionRowsProps) {
+    const options = [{ value: '', label: 'No access' }, ...settings.roles.map((value) => ({ value, label: value }))];
+
     return (
         <>
-            {members.map(({ user }, index) => (
-                <TableRow key={user.id}>
-                    <TableCell>
-                        <Stack direction="horizontal" gap={3} align="center">
-                            <Avatar name={user.name} src={user.avatar} />
-                            <Stack gap={0}>
-                                <span>{user.name}</span>
-                                <Text size="xs" tone="muted">
-                                    {user.email}
-                                </Text>
+            {members.map(({ user }, index) => {
+                const original = assignments[index].data.role ?? '';
+                return (
+                    <TableRow key={user.id}>
+                        <TableCell>
+                            <Stack direction="horizontal" gap={3} align="center">
+                                <Avatar name={user.name} src={user.avatar} />
+                                <Stack gap={0}>
+                                    <span>{user.name}</span>
+                                    <Text size="xs" tone="muted">
+                                        {user.email}
+                                    </Text>
+                                </Stack>
                             </Stack>
-                        </Stack>
-                    </TableCell>
-                    <TableCell>
-                        <Select
-                            disabled={save.isPending}
-                            value={roles.get(user.id) ?? assignments[index].data.role ?? ''}
-                            aria-label={`Role for ${user.name}`}
-                            options={[
-                                { value: '', label: 'No access' },
-                                ...settings.roles.map((value) => ({ value, label: value }))
-                            ]}
-                            onChange={(role) =>
-                                setRoles((current) => {
-                                    const updated = new Map(current);
-                                    const value = role ?? '';
-                                    if (value === (assignments[index].data.role ?? '')) {
-                                        updated.delete(user.id);
-                                    } else {
-                                        updated.set(user.id, value);
-                                    }
-
-                                    return updated;
-                                })
-                            }
-                        />
-                    </TableCell>
-                </TableRow>
-            ))}
+                        </TableCell>
+                        <TableCell>
+                            <Select
+                                disabled={save.isPending}
+                                value={roles.get(user.id) ?? original}
+                                aria-label={`Role for ${user.name}`}
+                                options={options}
+                                onChange={(role) => changeRole(user.id, original, role ?? '')}
+                            />
+                        </TableCell>
+                    </TableRow>
+                );
+            })}
         </>
     );
 }
@@ -185,8 +180,8 @@ function PermissionRows({ roles, setRoles, save, assignments, members, settings 
 /** Loads member assignments and saves only edited roles, retaining unsaved changes after a failure. */
 function MemberPermissions(props: MemberProps) {
     const state = usePermissions(props);
-    const { roles, save, members } = state;
-    const { onClose } = props;
+    const { roles, save } = state;
+    const { members, settings, onClose } = props;
     return (
         <Stack gap={4}>
             <Table>
@@ -197,7 +192,7 @@ function MemberPermissions(props: MemberProps) {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    <PermissionRows {...state} />
+                    <PermissionRows {...state} members={members} settings={settings} />
                     {members.length === 0 && (
                         <TableRow>
                             <TableCell colSpan={2} align="center">

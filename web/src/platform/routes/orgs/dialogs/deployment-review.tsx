@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Box, Button, Checkbox, Field, Icon, Input, Stack, Text } from '@xlonglink/core/ui';
-import { useEffect, useId } from 'react';
+import { useEffect, useId, useMemo } from 'react';
 import { Controller, type ResolverResult, useForm, useWatch } from 'react-hook-form';
 import type { z } from 'zod';
 
@@ -11,6 +11,7 @@ import { IllustratedForm } from '@/platform/components/illustrated-form';
 import type { Solution } from '@/platform/hooks/use-organization-solutions';
 
 export type DeploymentSolution = Pick<Solution, 'id' | 'name'>;
+type Candidate = z.output<typeof schemas.zSolutionUpdateCheck>;
 
 interface DeploymentReviewProps {
     item: DeploymentSolution;
@@ -22,12 +23,13 @@ interface DeploymentDraft {
     envs: Record<string, { value?: string; removed?: boolean }>;
 }
 
-function environmentEdits(envs: DeploymentDraft['envs']): Record<string, string | null> {
+function deploymentEdits(candidate: Candidate, envs: DeploymentDraft['envs']) {
     const edits: [string, string | null][] = [];
     for (const [name, { value, removed }] of Object.entries(envs)) {
         if (removed === true) edits.push([name, null]);
         else if (value !== undefined) edits.push([name, value]);
     }
+    if (edits.length === 0 && candidate.metadata.image === candidate.current_image) return null;
     return Object.fromEntries(edits);
 }
 
@@ -37,11 +39,11 @@ function imageDigest(image: string) {
     return /@(?<digest>sha256:[a-f0-9]{12})[a-f0-9]*$/u.exec(image)?.groups?.digest ?? image;
 }
 
-function useCandidate(item: DeploymentSolution) {
+function useCandidate(solutionId: string) {
     const formId = useId();
 
     // Keep inspection attempt-local, cancel on unmount, and never refresh beneath an edited draft.
-    const path = `/api/v1/solutions/${item.id}/update`;
+    const path = `/api/v1/solutions/${solutionId}/update`;
 
     const {
         data: candidate,
@@ -56,12 +58,15 @@ function useCandidate(item: DeploymentSolution) {
         refetchOnWindowFocus: false,
         refetchOnReconnect: false
     });
-    return { candidate, isPending, refetch, path };
+    function retry() {
+        void refetch();
+    }
+    return { candidate, isPending, retry, path };
 }
 
-type Candidate = NonNullable<ReturnType<typeof useCandidate>['candidate']>;
-
 function useDeploymentForm(candidate: Candidate | undefined) {
+    const configuredNames = useMemo(() => new Set(candidate?.configured_envs), [candidate?.configured_envs]);
+
     // Preserve configured required secrets, and require values for new required environments.
     function isMissingRequired(
         environment: z.output<typeof schemas.zEnvironmentMetadata>,
@@ -70,7 +75,7 @@ function useDeploymentForm(candidate: Candidate | undefined) {
         if (!environment.required) return false;
         if (draft?.removed === true) return true;
         if (draft?.value !== undefined) return !draft.value.trim();
-        return candidate?.configured_envs.includes(environment.name) !== true;
+        return !configuredNames.has(environment.name);
     }
 
     const form = useForm<DeploymentDraft>({
@@ -98,9 +103,8 @@ function useDeploymentForm(candidate: Candidate | undefined) {
     }, [candidate, trigger]);
     const envs = useWatch({ control: form.control, name: 'envs' });
 
-    const hasChanges =
-        candidate?.metadata.image !== candidate?.current_image || Object.keys(environmentEdits(envs)).length > 0;
-    return { form, envs, hasChanges };
+    const hasChanges = candidate !== undefined && deploymentEdits(candidate, envs) !== null;
+    return { form, envs, hasChanges, configuredNames };
 }
 
 type DeploymentForm = ReturnType<typeof useDeploymentForm>;
@@ -131,12 +135,12 @@ function secretPlaceholder(configured: boolean, isRemoved: boolean, description:
 
 interface EnvironmentFieldProps {
     environment: z.output<typeof schemas.zEnvironmentMetadata>;
-    configured: boolean;
     state: DeploymentForm;
 }
 
-function EnvironmentField({ environment, configured, state }: EnvironmentFieldProps) {
+function EnvironmentField({ environment, state }: EnvironmentFieldProps) {
     const { form, envs } = state;
+    const configured = state.configuredNames.has(environment.name);
     const isRemoved = envs[environment.name]?.removed === true;
     const required = environment.required && (!configured || isRemoved);
     const description = environment.description ?? '';
@@ -189,25 +193,21 @@ function ReviewFields({ candidate, state }: { candidate: Candidate; state: Deplo
         <>
             <VersionChange candidate={candidate} />
             {candidate.metadata.environments?.map((environment) => (
-                <EnvironmentField
-                    key={environment.name}
-                    environment={environment}
-                    configured={candidate.configured_envs.includes(environment.name)}
-                    state={state}
-                />
+                <EnvironmentField key={environment.name} environment={environment} state={state} />
             ))}
         </>
     );
 }
 
-function useDeployment({ item, onSaved, onClose }: DeploymentReviewProps) {
-    const { candidate, isPending, refetch, path } = useCandidate(item);
+/** Owns fresh inspection, the deployment draft, and submission for one review attempt. */
+export default function DeploymentReview({ item, onSaved, onClose }: DeploymentReviewProps) {
+    const { candidate, isPending, retry, path } = useCandidate(item.id);
     const state = useDeploymentForm(candidate);
-    const { form } = state;
+
     async function updateSolution(values: DeploymentDraft) {
         if (!candidate) return;
-        const edits = environmentEdits(values.envs);
-        if (candidate.metadata.image === candidate.current_image && Object.keys(edits).length === 0) return;
+        const edits = deploymentEdits(candidate, values.envs);
+        if (edits === null) return;
         await api.post(path, {
             json: { envs: edits, expected_image: candidate.metadata.image, expected_revision_id: candidate.revision_id }
         });
@@ -216,37 +216,24 @@ function useDeployment({ item, onSaved, onClose }: DeploymentReviewProps) {
     }
 
     const submit = useSubmit<DeploymentDraft>(updateSolution, () =>
-        form.setError('root', { message: 'Could not update the Solution. Please try again.' })
+        state.form.setError('root', { message: 'Could not update the Solution. Please try again.' })
     );
-    return { candidate, isPending, refetch, state, submit };
-}
 
-/** Owns fresh inspection, the deployment draft, and submission for one review attempt. */
-export default function DeploymentReview(props: DeploymentReviewProps) {
-    const { item, onClose } = props;
-    const { candidate, isPending, refetch, state, submit } = useDeployment(props);
-    const { form, hasChanges } = state;
-    // Keep version review and environment edits in the same revision-fenced form.
     return (
         <IllustratedForm
-            form={form}
+            form={state.form}
             title={`Update ${item.name}`}
             onClose={onClose}
             illustration="solution"
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={state.form.handleSubmit(submit)}
             action={
                 candidate ? (
-                    <Button type="submit" disabled={!form.formState.isValid || !hasChanges}>
+                    <Button type="submit" disabled={!state.form.formState.isValid || !state.hasChanges}>
                         Update solution
                     </Button>
                 ) : (
                     !isPending && (
-                        <Button
-                            type="button"
-                            onClick={() => {
-                                void refetch();
-                            }}
-                        >
+                        <Button type="button" onClick={retry}>
                             Retry
                         </Button>
                     )
