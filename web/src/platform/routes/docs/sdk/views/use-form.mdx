@@ -41,16 +41,15 @@ export default function ItemForm() {
 }
 ```
 
-Use `form.setValue('name', 'Chair')` for a single edit or `form.setValues({ name: "Chair", quantity: 2 })` to update several fields without replacing the rest of the draft.
-Pass `{ shouldDirty: true, shouldValidate: true }`
-as the final argument to mark changes and run validation immediately. The supplied schema is available
-as form.schema.
+Use `form.setValue('name', 'Chair')` for one field or `form.setValues({ name: 'Chair', quantity: 2 })` for several.
+Both preserve the rest of the draft. Pass `{ shouldDirty: true, shouldValidate: true }` last to mark changes and validate immediately.
 
-For actions without a form, await form.submit(values) or form.submit(formData). Calling form.submit()
-submits the current values, or an empty payload when no fields are configured. Successful writes refresh
-View data before onSuccess. Draft values remain until reset. Invalid values reject submission and
-populate field errors. Submission failures reject unless onError handles them; omit onError when a
-confirmation must stay open on failure.
+Without a `<Form>`, use `await form.submit(values)` or `await form.submit(formData)`.
+With no argument, `form.submit()` sends the current values or an empty payload if there are no fields.
+
+- Successful writes refresh View data before `onSuccess`. The draft stays until you call `form.reset()`.
+- Invalid values reject submission and populate field errors.
+- Submission failures reject unless `onError` handles them. Omit `onError` to keep a confirmation open on failure.
 
 ```jsx
 export default function RetryItem({ params }) {
@@ -89,11 +88,11 @@ export default function PublishItem({ file }) {
 }
 ```
 
-Values are encoded as multipart FormData: strings are preserved, numbers and booleans become strings,
-and File and Blob values remain binary. Arrays produce repeated entries under the same field name; null
-and undefined are omitted. For nested values, supply a serialize function returning FormData after
-validation. Pass FormData directly when you need explicit multipart entries. With a schema, FormData
-fields become scalars for a single entry and arrays for repeated entries; submit an object to preserve
-single-item arrays.
+`useForm` sends multipart `FormData`. Numbers and booleans become strings. `File` and `Blob` stay binary.
+Arrays repeat the field name. The serializer skips `null` and `undefined`.
+
+For nested values, provide a `serialize` function that returns `FormData` after validation.
+When you pass `FormData` directly with a schema, validation treats a single entry as a scalar and repeated entries as an array.
+Submit an object to preserve single-item arrays.
 
 </ViewLayout>

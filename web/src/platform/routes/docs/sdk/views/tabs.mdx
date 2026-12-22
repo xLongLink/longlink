@@ -38,11 +38,10 @@ function Example() {
 
 </ExampleWindow>
 
-In JSX Views, `id="section"` saves selection as `?section=activity`. Use a unique
-`id` for each control. IDs accept letters, digits, underscores, and hyphens (up to 64
-characters). Default selections omit the parameter. Without an ID, selection stays local or controlled.
-URL-backed values can contain up to 8192 characters. Shared URLs and browser history restore enabled
-tabs; missing or invalid values use `defaultValue`, then the first enabled item. Controlled
-tabs keep `value` ownership and receive URL selections through `onValueChange`.
+With `id="section"`, selecting Activity adds `?section=activity` to the URL. Selecting the default tab removes the parameter.
+Use a unique ID with 1–64 letters, digits, underscores, or hyphens. Tab values can contain up to 8,192 characters in the URL.
+
+Shared links and browser history restore enabled tabs. Missing or invalid values fall back to `defaultValue`, then the first enabled tab.
+For controlled tabs, update `value` in `onValueChange`.
 
 </ViewLayout>

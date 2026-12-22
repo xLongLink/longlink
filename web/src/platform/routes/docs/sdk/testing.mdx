@@ -1,9 +1,8 @@
 ---
-description: Test LongLink projects and their Views.
-updated: '2026-12-21'
+description: Test a Solution’s health endpoint with Bun or pytest.
+updated: '2026-12-22'
 ---
 
-Run tests with `bun test` or [pytest](https://docs.pytest.org/en/stable/).
 Both SDKs support in-memory databases. Bun uses local files for test storage.
 
 :::tabs
@@ -18,12 +17,13 @@ uv run pytest
 
 :::
 
-## Example
+## Test the health endpoint
 
 :::tabs
 
 ```typescript title="Bun"
 import { expect, test } from 'bun:test';
+
 import { connect, frontend, longlink, settings } from 'longlink';
 
 test('health check', async () => {
@@ -49,7 +49,6 @@ client = TestClient(app)
 
 
 def test_healthcheck() -> None:
-    """Return the LongLink runtime health payload."""
     response = client.get("/health")
 
     assert response.status_code == 200

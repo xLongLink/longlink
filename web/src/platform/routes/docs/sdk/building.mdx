@@ -1,6 +1,6 @@
 ---
-description: Build and package a LongLink project for deployment.
-updated: '2026-12-21'
+description: Build a Solution image and deploy it from Bun.
+updated: '2026-12-22'
 ---
 
 Package your Solution as a container image. Run the Bun example on Linux x64 with Docker.
@@ -15,7 +15,7 @@ bun run push --image "$image" --latest
 ```
 
 ```bash title="Python"
-longlink build --tag dev
+uv run longlink build --tag dev
 ```
 
 :::
@@ -26,11 +26,8 @@ longlink build --tag dev
 
 :::tab{label="Bun"}
 
-Set the version in `package.json` or pass `--version 1.2.0` when building. Without `--image`, the local tag is `longlink-solution:local`. Use `bun run build --compile-only` to produce just `dist/solution`.
-
-```json
-{ "name": "orders", "version": "1.2.0" }
-```
+Set the version in `package.json` or pass `--version 1.2.0` when building.
+The default image tag is `longlink-solution:local`. Use `bun run build --compile-only` to produce only `dist/solution`.
 
 | Metadata           | Image label                          |
 | ------------------ | ------------------------------------ |
@@ -42,9 +39,10 @@ Set the version in `package.json` or pass `--version 1.2.0` when building. Witho
 
 ## Deploy from Bun
 
-Use a Platform account with a password and maintainer access. Pipe the password from your password manager or a protected file outside the project. For a self-hosted Platform, add `--platform https://your-host`.
+Use a Platform account with at least the `maintain` organization role. Set `EMAIL` to the account email and `PASSWORD_FILE` to a protected file outside the project containing the password.
+For self-hosting, add `--platform https://your-host`.
 
-Create a Solution with an organization UUID and an image the Platform can read:
+Set `ORG_ID` to the organization UUID. Preview deployment of the image you pushed above:
 
 ```bash
 bun run deploy --email "$EMAIL" --organization "$ORG_ID" \
@@ -53,17 +51,19 @@ bun run deploy --email "$EMAIL" --organization "$ORG_ID" \
 
 Remove `--dry-run` to queue deployment. Pass `--env API_KEY` to send the value of `API_KEY` from `Bun.env`. Repeat `--env` for each variable to set. Updates preserve other configured values.
 
-Update an existing Solution from its repository's `latest` tag:
+To update an existing Solution from the `latest` tag, set `SOLUTION_ID` to its UUID:
 
 ```bash
 bun run deploy --email "$EMAIL" --solution "$SOLUTION_ID" < "$PASSWORD_FILE"
 ```
 
-The CLI checks required variables and submits the inspected image digest. If the revision or image changes during an update, review the new candidate before retrying. Check deployment status in the Platform.
+Check deployment status in the Platform. If the revision or image changes during an update, review the new image before retrying.
 
 ## GitHub Actions
 
-`bunx longlink init my-solution --ci github` adds tests for pull requests and pushes to `main`. A tag such as `v1.2.0` on the default branch builds and publishes `ghcr.io/owner/repository:v1.2.0` and `latest` using `GITHUB_TOKEN`. Deploy separately with the CLI or Platform.
+The [generated workflow](/docs/sdk/#create-a-solution) tests pull requests and pushes to `main`.
+A tag such as `v1.2.0` on the default branch publishes `ghcr.io/owner/repository:v1.2.0` and `latest` using `GITHUB_TOKEN`.
+Deploy separately with the CLI or Platform.
 
 :::
 
