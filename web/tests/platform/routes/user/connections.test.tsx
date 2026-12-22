@@ -26,13 +26,18 @@ function connectionSession() {
         solution_ids: [crypto.randomUUID(), solution.id]
     };
     const reads = new Set<string>();
+    const tokens = [token];
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         const path = new URL(request.url).pathname;
         reads.add(path);
         if (path === '/.well-known/oauth-protected-resource/api/v1/mcp') return await discovery.promise;
         if (path === '/api/v1/mcp/solutions') return Response.json([solution]);
-        if (path === '/api/v1/mcp/tokens') return Response.json([token]);
+        if (path === '/api/v1/mcp/tokens') return Response.json(tokens);
+        if (request.method === 'DELETE' && path === `/api/v1/mcp/tokens/${token.id}`) {
+            tokens.pop();
+            return new Response(null, { status: 204 });
+        }
         if (request.method === 'PATCH' && path === `/api/v1/mcp/tokens/${token.id}`) {
             Object.assign(token, await request.json());
             return new Response(null, { status: 204 });
@@ -52,7 +57,7 @@ function connectionSession() {
     };
 }
 
-it('loads app access alongside discovery and refreshes grants after removing an unavailable Solution', async () => {
+it('loads access alongside discovery, updates grants and disconnects after removing the last Solution', async () => {
     // Arrange
     const events = userEvent.setup();
     using session = connectionSession();
@@ -79,7 +84,7 @@ it('loads app access alongside discovery and refreshes grants after removing an 
                 );
             });
             await vi.waitFor(() => expect(output.textContent).toContain('Unavailable Solution'));
-            const unavailable = output.querySelector<HTMLInputElement>(`input[value="${token.solution_ids[0]}"]`);
+            const unavailable = output.querySelector('[role="checkbox"]');
             const save = output.querySelector<HTMLButtonElement>('button[type="submit"]');
             if (!unavailable || !save) throw new Error('Missing access controls');
             await act(async () => {
@@ -91,6 +96,13 @@ it('loads app access alongside discovery and refreshes grants after removing an 
             await vi.waitFor(() => expect(output.textContent).not.toContain('Unavailable Solution'));
             expect(token.solution_ids).toEqual([solution.id]);
             expect(output.textContent).toContain('Orders');
+
+            const remaining = output.querySelector('[role="checkbox"]');
+            const submit = output.querySelector<HTMLButtonElement>('button[type="submit"]');
+            if (!remaining || !submit) throw new Error('Missing remaining grant');
+            await act(async () => events.click(remaining));
+            await act(async () => events.click(submit));
+            await vi.waitFor(() => expect(output.textContent).toContain('No connected apps.'));
         }
     );
 });

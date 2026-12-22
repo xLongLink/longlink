@@ -1,4 +1,4 @@
-import { Checkbox, Field } from '@xlonglink/core/ui';
+import { Checkbox, CheckboxGroup, Field } from '@xlonglink/core/ui';
 import { useState } from 'react';
 
 import FormPreview from './form-preview';
@@ -13,7 +13,22 @@ export function CheckboxExample() {
     );
 }
 
-<ViewLayout name="Checkbox">
+export function CheckboxGroupExample() {
+    return (
+        <Field name="channels" label="Notifications">
+            <CheckboxGroup
+                defaultValue={['email']}
+                options={[
+                    { value: 'email', label: 'Email' },
+                    { value: 'push', label: 'Push notifications' },
+                    { value: 'sms', label: 'SMS', disabled: true }
+                ]}
+            />
+        </Field>
+    );
+}
+
+<ViewLayout name="Checkbox" relatedComponents={['CheckboxGroup']}>
 
 <ExampleWindow title="Checkbox" preview={<FormPreview><CheckboxExample /></FormPreview>}>
 
@@ -24,6 +39,27 @@ function Example() {
     return (
         <Field name="approved" label="Approved" description="Mark this order as ready for fulfillment.">
             <Checkbox value={approved} onChange={setApproved} />
+        </Field>
+    );
+}
+```
+
+</ExampleWindow>
+
+<ExampleWindow title="CheckboxGroup" preview={<FormPreview><CheckboxGroupExample /></FormPreview>}>
+
+```jsx
+function Example() {
+    return (
+        <Field name="channels" label="Notifications">
+            <CheckboxGroup
+                defaultValue={['email']}
+                options={[
+                    { value: 'email', label: 'Email' },
+                    { value: 'push', label: 'Push notifications' },
+                    { value: 'sms', label: 'SMS', disabled: true }
+                ]}
+            />
         </Field>
     );
 }

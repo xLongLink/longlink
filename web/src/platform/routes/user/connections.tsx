@@ -1,6 +1,6 @@
 import { useSuspenseQueries } from '@tanstack/react-query';
 import { useConfirm } from '@xlonglink/core/hooks';
-import { Button, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { Button, CheckboxGroup, Field, Form, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
 
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
@@ -92,7 +92,7 @@ interface AppAccessProps {
 
 function AppAccess({ connection, names, isPending, onSave }: AppAccessProps) {
     return (
-        <form
+        <Form
             key={connection.solution_ids.join(',')}
             onSubmit={(event) => {
                 event.preventDefault();
@@ -100,24 +100,26 @@ function AppAccess({ connection, names, isPending, onSave }: AppAccessProps) {
                 onSave(data.getAll('solution'));
             }}
         >
-            <fieldset disabled={isPending} className="flex flex-col gap-3">
-                <legend className="mb-2 text-sm font-medium">Allowed Solutions</legend>
-                {connection.solution_ids.map((id) => (
-                    <label key={id} className="flex items-start gap-2 text-sm">
-                        <input type="checkbox" name="solution" value={id} defaultChecked className="mt-1 shrink-0" />
-                        {names.get(id) ?? 'Unavailable Solution'}
-                    </label>
-                ))}
+            <Stack>
+                <Field name="solution" label="Allowed Solutions" disabled={isPending}>
+                    <CheckboxGroup
+                        defaultValue={connection.solution_ids}
+                        options={connection.solution_ids.map((id) => ({
+                            value: id,
+                            label: names.get(id) ?? 'Unavailable Solution'
+                        }))}
+                    />
+                </Field>
                 <Stack direction="horizontal" align="center" gap={3} wrap="wrap">
-                    <Button type="submit" variant="outline" size="sm">
+                    <Button type="submit" variant="outline" size="sm" disabled={isPending}>
                         Save access
                     </Button>
                     <Text size="xs" tone="muted">
                         Reconnect in your AI client to add Solutions.
                     </Text>
                 </Stack>
-            </fieldset>
-        </form>
+            </Stack>
+        </Form>
     );
 }
 
