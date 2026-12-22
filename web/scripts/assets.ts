@@ -7,13 +7,17 @@ export default {
             const bytes = await Bun.file(path).bytes();
             return { contents: `export default "data:text/javascript;base64,${bytes.toBase64()}"`, loader: 'js' };
         });
-        build.onResolve({ filter: /\?(?:raw|inline)$/u }, async ({ path, resolveDir }) => ({
-            path: await Bun.resolve(path.split('?')[0], resolveDir),
-            namespace: 'asset'
+        build.onResolve({ filter: /\?(?:raw|inline)$/u }, async ({ path, resolveDir }) => {
+            const [file, namespace] = path.split('?');
+            return { path: await Bun.resolve(file, resolveDir), namespace };
+        });
+        build.onLoad({ filter: /.*/u, namespace: 'raw' }, async ({ path }) => ({
+            contents: await Bun.file(path).text(),
+            loader: 'text'
         }));
-        build.onLoad({ filter: /.*/u, namespace: 'asset' }, async ({ path }) => ({
+        build.onLoad({ filter: /.*/u, namespace: 'inline' }, async ({ path }) => ({
             contents: await Bun.file(path).bytes(),
-            loader: path.endsWith('.jpg') || path.endsWith('.pdf') ? 'dataurl' : 'text'
+            loader: 'dataurl'
         }));
     }
 } satisfies BunPlugin;
