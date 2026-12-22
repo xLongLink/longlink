@@ -11,7 +11,7 @@ export default function Page() {
             <main className="min-h-screen pb-16 sm:pb-24 [&>[data-section]:first-child]:pt-24 sm:[&>[data-section]:first-child]:pt-32">
                 <Outlet />
             </main>
-            <Footer maxWidth="var(--container-6xl)" />
+            <Footer />
         </div>
     );
 }

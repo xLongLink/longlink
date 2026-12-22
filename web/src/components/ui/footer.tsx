@@ -6,14 +6,6 @@ import { Link as RouterLink } from 'react-router';
 import { GitHubIcon } from '@/components/svg/github';
 import { LinkedInIcon } from '@/components/svg/linkedin';
 
-const pages = [
-    { href: '/docs/', label: 'Documentation' },
-    { href: '/solutions/', label: 'Solutions' },
-    { href: '/explore/', label: 'Explore' },
-    { href: '/pricing/', label: 'Pricing' },
-    { href: '/login/', label: 'Sign In' }
-];
-
 const legal = [
     { href: 'mailto:info@longlink.dev', label: 'Contact' },
     { href: '/impressum/', label: 'Impressum' },
@@ -21,43 +13,38 @@ const legal = [
     { href: '/privacy/', label: 'Privacy' }
 ];
 
-function FooterNavigation({ label, links }: { label: string; links: typeof pages }) {
-    return (
-        <Stack as="nav" aria-label={label} direction="horizontal" wrap="wrap" justify="center" gap={4}>
-            {links.map((link) => (
-                <Link key={link.href} href={link.href}>
-                    {link.label}
-                </Link>
-            ))}
-        </Stack>
-    );
-}
-
-export function Footer({ maxWidth = 'var(--container-5xl)' }: { maxWidth?: number | string }) {
+export function Footer() {
     return (
         <Stack as="footer" gap={0}>
             <Separator />
-            <Box justify="center" paddingInline={6} paddingBlock={10}>
-                <Box width="100%" maxWidth={maxWidth}>
-                    <Stack gap={6}>
-                        <Stack direction="horizontal" adaptive align="center" justify="between" gap={4}>
-                            <Stack direction="horizontal" align="center" justify="center" wrap="wrap" gap={4}>
-                                <RouterLink to="/" aria-label="LongLink home">
-                                    <Wordmark size="md" />
-                                </RouterLink>
-                                <SocialLinks />
-                            </Stack>
-                            <FooterNavigation label="Footer navigation" links={pages} />
-                        </Stack>
-                        <Separator />
-                        <Stack direction="horizontal" adaptive align="center" justify="between">
-                            <Text as="p" size="sm" tone="muted" align="center">
-                                LongLink LLC - 2026 - {import.meta.env?.VERSION ?? 'v0.0.0'}
-                            </Text>
-                            <FooterNavigation label="Legal navigation" links={legal} />
-                        </Stack>
+            <Box paddingInline={6} paddingBlock={10}>
+                <div className="grid items-center justify-items-center gap-6 md:grid-cols-[1fr_auto_1fr] md:justify-items-start">
+                    <Stack direction="horizontal" align="end" gap={3}>
+                        <RouterLink to="/" aria-label="LongLink home">
+                            <Wordmark size="md" />
+                        </RouterLink>
+                        <Text size="sm" tone="muted">
+                            {import.meta.env?.VERSION ?? 'v0.0.0'}
+                        </Text>
                     </Stack>
-                </Box>
+                    <SocialLinks />
+                    <div className="md:justify-self-end">
+                        <Stack
+                            as="nav"
+                            aria-label="Legal navigation"
+                            direction="horizontal"
+                            wrap="wrap"
+                            justify="center"
+                            gap={4}
+                        >
+                            {legal.map((link) => (
+                                <Link key={link.href} href={link.href}>
+                                    {link.label}
+                                </Link>
+                            ))}
+                        </Stack>
+                    </div>
+                </div>
             </Box>
         </Stack>
     );
@@ -65,7 +52,7 @@ export function Footer({ maxWidth = 'var(--container-5xl)' }: { maxWidth?: numbe
 
 function SocialLinks() {
     return (
-        <Stack as="ul" direction="horizontal" align="center">
+        <Stack as="ul" direction="horizontal" align="center" justify="center">
             <li>
                 <Link href="https://www.linkedin.com/company/longlink" aria-label="LinkedIn" target="_blank">
                     <LinkedInIcon aria-hidden />
