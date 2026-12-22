@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { membership } from '../../render';
-import { withMounted } from '../../../render';
+import { expect, it, vi } from 'vitest';
+
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import { invitation } from './invitation-fixture';
-import userEvent from '@testing-library/user-event';
 import Management from '@/platform/routes/user/organization-management';
+
+import { withMounted } from '../../../render';
+import { membership } from '../../render';
+import { invitation } from './invitation-fixture';
 
 function pendingLists() {
     const requests: string[] = [];

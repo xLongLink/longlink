@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
-import { it, expect } from 'vitest';
-import { renderPlatform, membership } from '../render';
+import { expect, it } from 'vitest';
+
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
+
+import { membership, renderPlatform } from '../render';
 
 it('uses the resolved Solution name rather than its slug for the current breadcrumb', () => {
     // Act

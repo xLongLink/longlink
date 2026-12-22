@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
 import { Stack } from '@xlonglink/core/ui';
+import type { ReactNode } from 'react';
 
 interface PageContainerProps {
     children: ReactNode;

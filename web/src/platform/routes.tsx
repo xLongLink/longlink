@@ -1,9 +1,10 @@
-import type { ComponentType } from 'react';
-import { loader } from './routes/companies';
 import { Router } from '@xlonglink/core/router';
+import type { ComponentType } from 'react';
+import { type RouteObject, ScrollRestoration } from 'react-router';
+
+import { componentDocumentation, documentationPages, legalPages } from './publications';
 import PlatformRoot, { HydrateFallback } from './root';
-import { ScrollRestoration, type RouteObject } from 'react-router';
-import { documentationPages, legalPages, componentDocumentation } from './publications';
+import { loader } from './routes/companies';
 
 function page(load: () => Promise<{ default: ComponentType }>) {
     return async () => {

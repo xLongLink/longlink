@@ -1,16 +1,18 @@
-import * as host from '@/views/host';
-import { urlState } from './commands';
-import type { ViewKernel } from './assets';
-import { useApiError } from '@/lib/errors';
-import { useModalFrame } from './use-modal-frame';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+
+import { PageError, PageLoading } from '@/components/ui/utils';
 import type { Appearance } from '@/lib/appearance';
+import { useApiError } from '@/lib/errors';
+import { AppearanceContext } from '@/lib/hooks/use-appearance';
+import * as host from '@/views/host';
 import type { ViewRuntime } from '@/views/manifest';
 import { MENU_HASH_MAX_LENGTH } from '@/views/protocol';
-import { useLocation, useNavigate } from 'react-router';
-import { startSession, type BootstrapState } from './sandbox';
-import { PageError, PageLoading } from '@/components/ui/utils';
-import { AppearanceContext } from '@/lib/hooks/use-appearance';
-import { useContext, useEffect, useRef, useState } from 'react';
+
+import type { ViewKernel } from './assets';
+import { urlState } from './commands';
+import { type BootstrapState, startSession } from './sandbox';
+import { useModalFrame } from './use-modal-frame';
 
 interface JsxViewProps {
     source: string;

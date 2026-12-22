@@ -1,14 +1,15 @@
-import { z } from 'zod';
-import { ApiError } from '@/lib/api';
-import { useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { Breadcrumbs } from '@xlonglink/core/ui';
-import { PageLoading } from '@/components/ui/utils';
-import { apiQueryOptions } from '@/lib/react-query';
-import { SolutionPage } from '@/views/host/solution-page';
+import { useParams } from 'react-router';
+import { z } from 'zod';
+
 import NotFoundLayout from '@/components/layouts/not-found';
 import { PublicAccount } from '@/components/ui/public-account';
+import { PageLoading } from '@/components/ui/utils';
+import { ApiError } from '@/lib/api';
 import { zPublicSolution } from '@/lib/generated/platform-api-v1/zod.gen';
+import { apiQueryOptions } from '@/lib/react-query';
+import { SolutionPage } from '@/views/host/solution-page';
 
 const publicRouteSchema = z.object({ organization: z.uuid(), solution: z.uuid() });
 

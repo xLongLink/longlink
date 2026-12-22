@@ -1,10 +1,11 @@
-import { api } from '@/lib/api';
-import { useForm } from 'react-hook-form';
-import { Field, Input } from '@xlonglink/core/ui';
-import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { IllustratedForm } from '@/platform/components/illustrated-form';
+import { Field, Input } from '@xlonglink/core/ui';
+import { useForm } from 'react-hook-form';
+
+import { api } from '@/lib/api';
 import { zRegistryCreateWritable } from '@/lib/generated/platform-api-v1/zod.gen';
+import { useSubmit } from '@/lib/hooks/use-submit';
+import { IllustratedForm } from '@/platform/components/illustrated-form';
 
 export function RegistryForm({
     base,

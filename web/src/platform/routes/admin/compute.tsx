@@ -1,10 +1,12 @@
-import { useFilters } from './use-filters';
-import { useApi } from '@/lib/hooks/use-api';
-import { Text, Stack } from '@xlonglink/core/ui';
-import { DeleteResource } from './delete-resource';
-import { Listing, type ListingColumns } from './listing';
-import { ComputeRegistration } from './dialogs/compute-registration';
+import { Stack, Text } from '@xlonglink/core/ui';
+
 import { zPageComputeRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';
+import { useApi } from '@/lib/hooks/use-api';
+
+import { DeleteResource } from './delete-resource';
+import { ComputeRegistration } from './dialogs/compute-registration';
+import { Listing, type ListingColumns } from './listing';
+import { useFilters } from './use-filters';
 
 type ComputeRow = ReturnType<typeof zPageComputeRegistryResponse.parse>['items'][number];
 

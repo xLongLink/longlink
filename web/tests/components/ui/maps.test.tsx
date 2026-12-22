@@ -1,19 +1,22 @@
 // @vitest-environment happy-dom
-import { z } from 'zod';
+import { jest } from 'bun:test';
+
+import { createExpression } from '@maplibre/maplibre-gl-style-spec';
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import * as React from 'react';
-import { jest } from 'bun:test';
-import { withMounted } from '../../render';
+import { beforeEach, expect, it, vi } from 'vitest';
+import { z } from 'zod';
+
+import { RequestContext } from '@/views/capabilities';
 import { compileView } from '@/views/compiler';
 import { responseSchema } from '@/views/protocol';
-import userEvent from '@testing-library/user-event';
-import { it, expect, vi, beforeEach } from 'vitest';
-import { RequestContext } from '@/views/capabilities';
-import { engines, Engine, type Source } from './map-engine';
-import { createExpression } from '@maplibre/maplibre-gl-style-spec';
+
+import analyticsFixture from '../../../../sdk/python/longlink/.static/new/src/assets/analytics.json';
 import atlas from '../../../../sdk/python/longlink/.static/new/src/assets/world.json';
 import modelSource from '../../../../sdk/python/longlink/.static/new/src/views/models.jsx?raw';
-import analyticsFixture from '../../../../sdk/python/longlink/.static/new/src/assets/analytics.json';
+import { withMounted } from '../../render';
+import { Engine, engines, type Source } from './map-engine';
 
 // Replace only the WebGL engine; mapcn's layer lifecycle and the application selection remain real.
 jest.mock('maplibre-gl', () => ({ AttributionControl: jest.fn(), getWorkerUrl: () => 'bundled-worker', Map: Engine }));

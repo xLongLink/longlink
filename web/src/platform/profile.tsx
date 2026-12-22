@@ -1,13 +1,14 @@
-import { useState } from 'react';
-import { api, ApiError } from '@/lib/api';
-import { adminNavigation } from '@/platform/admin';
+import { Avatar, Dropdown, type DropdownItem, Stack, Text } from '@xlonglink/core/ui';
 import { isNetworkError, isTimeoutError } from 'ky';
-import { clearAppearanceCache } from '@/lib/appearance';
+import { useState } from 'react';
 import { useErrorBoundary } from 'react-error-boundary';
-import { useSingleFlight } from '@/lib/hooks/use-single-flight';
-import { useAuthenticatedUser } from '@/platform/hooks/use-user';
+
 import { AccountTrigger, ProfileLabel } from '@/components/ui/account-menu';
-import { Text, Avatar, Stack, Dropdown, type DropdownItem } from '@xlonglink/core/ui';
+import { api, ApiError } from '@/lib/api';
+import { clearAppearanceCache } from '@/lib/appearance';
+import { useSingleFlight } from '@/lib/hooks/use-single-flight';
+import { adminNavigation } from '@/platform/admin';
+import { useAuthenticatedUser } from '@/platform/hooks/use-user';
 
 function useSignOut(setIsOpen: (open: boolean) => void) {
     const [status, setStatus] = useState<'idle' | 'pending' | 'failed'>('idle');

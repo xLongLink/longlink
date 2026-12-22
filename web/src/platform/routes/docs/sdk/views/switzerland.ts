@@ -1,4 +1,5 @@
 import { z } from 'zod';
+
 import cantons from './switzerland.json';
 
 const coordinate = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).rest(z.number());

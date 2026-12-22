@@ -1,7 +1,9 @@
-import ViewLayout, { ExampleWindow } from './view-layout';
+import { Box, Button, Dialog } from '@xlonglink/core/ui';
+
 import { FileViewer } from '@/views';
 import { RequestContext } from '@/views/capabilities';
-import { Box, Button, Dialog } from '@xlonglink/core/ui';
+
+import ViewLayout, { ExampleWindow } from './view-layout';
 
 export async function requestPreviewFile() {
     const response = await fetch('/files/sample.pdf');

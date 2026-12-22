@@ -1,17 +1,19 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost","settings":{"navigation":{"disableChildPageNavigation":true}}}
-import { act } from 'react';
+import userEvent from '@testing-library/user-event';
 import { noop } from 'es-toolkit';
-import { user } from '../../render';
-import { it, expect, vi } from 'vitest';
-import { LocationProbe } from './location';
+import { act } from 'react';
 import { Route, Routes } from 'react-router';
-import { withMounted } from '../../../render';
+import { expect, it, vi } from 'vitest';
+
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import Page from '@/platform/routes/auth/login';
-import userEvent from '@testing-library/user-event';
 import { AccountProvider } from '@/platform/account';
+import Page from '@/platform/routes/auth/login';
+
+import { withMounted } from '../../../render';
+import { user } from '../../render';
+import { LocationProbe } from './location';
 
 function identityRefresh() {
     const errors: unknown[] = [];

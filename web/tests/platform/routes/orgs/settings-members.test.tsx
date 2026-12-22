@@ -1,14 +1,15 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { membership, user } from '../../render';
+import { expect, it, vi } from 'vitest';
+
 import { referencedElement } from '../../../render';
+import { membership, user } from '../../render';
 import {
-    type OrganizationMemberAccessResponse,
-    type UserOrganizationMembership,
     base,
     members,
+    type OrganizationMemberAccessResponse,
+    type UserOrganizationMembership,
     withOrganizationSettings
 } from './settings-fixture';
 

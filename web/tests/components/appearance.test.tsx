@@ -1,14 +1,17 @@
 import * as vm from 'node:vm';
+
 import { noop } from 'es-toolkit';
+import { act, StrictMode } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
+import { expect, it, vi } from 'vitest';
+
+import { AppearanceProvider, CachedAppearanceProvider } from '@/components/appearance';
+import { appearanceBootstrap } from '@/lib/appearance';
+
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { withMounted } from '../render';
-import { act, StrictMode } from 'react';
-import { expect, it, vi } from 'vitest';
-import { hydrateRoot } from 'react-dom/client';
-import { renderToString } from 'react-dom/server';
-import { appearanceBootstrap } from '@/lib/appearance';
-import { AppearanceProvider, CachedAppearanceProvider } from '@/components/appearance';
 
 function setHostTheme(html: HTMLElement) {
     // Startup preferences must reach the document before hydration without changing server markup.

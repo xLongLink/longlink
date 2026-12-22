@@ -1,18 +1,20 @@
-import { z } from 'zod';
-import { api, ApiError } from '@/lib/api';
-import { useForm } from 'react-hook-form';
-import { AuthLayout } from './auth-layout';
-import { useNavigate } from 'react-router';
-import { passwordSchema } from './validation';
-import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
-import { clearSessionQueries } from '@/lib/react-query';
-import { useCurrentUser } from '@/platform/hooks/use-user';
-import { useVerification } from '@/lib/hooks/use-verification';
-import { PlatformForm } from '@/platform/components/platform-form';
+import { Button, Field, Input, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router';
+import { z } from 'zod';
+
+import { api, ApiError } from '@/lib/api';
 import { zEmailPayload } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
+import { useSubmit } from '@/lib/hooks/use-submit';
+import { useVerification } from '@/lib/hooks/use-verification';
+import { clearSessionQueries } from '@/lib/react-query';
+import { PlatformForm } from '@/platform/components/platform-form';
+import { useCurrentUser } from '@/platform/hooks/use-user';
+
+import { AuthLayout } from './auth-layout';
+import { passwordSchema } from './validation';
 
 const REGISTRATION_TOKEN_KEY = 'longlink.registration.token';
 

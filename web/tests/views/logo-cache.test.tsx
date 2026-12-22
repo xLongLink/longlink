@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { Logo } from '@/views';
-import { noop } from 'es-toolkit';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
-import { logoUrls } from './logo-fixture';
 import { QueryClient } from '@tanstack/react-query';
+import { noop } from 'es-toolkit';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { Logo } from '@/views';
 import { RequestContext } from '@/views/capabilities';
+
+import { withMounted } from '../render';
+import { logoUrls } from './logo-fixture';
 
 async function decode(output: HTMLElement, event: string) {
     await vi.waitFor(async () => {

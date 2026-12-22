@@ -1,11 +1,12 @@
+import { Badge, Button, Empty, Heading, Link, Stack, Tile } from '@xlonglink/core/ui';
 import { Plus } from 'lucide-react';
 import { useOutletContext } from 'react-router';
-import * as permissions from '@/platform/permissions';
+
 import { useSelection } from '@/lib/hooks/use-selection';
-import type { OrganizationContext } from '@/platform/layouts/organization';
-import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
-import { Link, Tile, Stack, Badge, Empty, Button, Heading } from '@xlonglink/core/ui';
 import { type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
+import type { OrganizationContext } from '@/platform/layouts/organization';
+import * as permissions from '@/platform/permissions';
+import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 
 interface SolutionListProps {
     organizationId: string;

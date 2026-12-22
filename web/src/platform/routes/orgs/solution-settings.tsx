@@ -1,31 +1,33 @@
-import { api } from '@/lib/api';
 import { useConfirm } from '@xlonglink/core/hooks';
-import * as permissions from '@/platform/permissions';
-import { useSelection } from '@/lib/hooks/use-selection';
-import { SolutionVisibility } from './solution-visibility';
-import type { OrganizationContext } from '@/platform/layouts/organization';
-import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
-import { SolutionLogsDialog } from '@/platform/routes/orgs/dialogs/solution-logs';
-import { SolutionTags, type TagSolution } from '@/platform/routes/orgs/dialogs/solution-tags';
-import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
-import DeploymentReview, { type DeploymentSolution } from '@/platform/routes/orgs/dialogs/deployment-review';
-import { isDeploying, type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 import {
+    Button,
+    Dropdown,
+    type DropdownItem,
+    Empty,
+    Heading,
     Icon,
     Link,
-    Text,
-    Empty,
+    Separator,
     Stack,
     Table,
-    Button,
-    Heading,
-    Dropdown,
-    TableRow,
-    Separator,
     TableBody,
     TableCell,
-    type DropdownItem
+    TableRow,
+    Text
 } from '@xlonglink/core/ui';
+
+import { api } from '@/lib/api';
+import { useSelection } from '@/lib/hooks/use-selection';
+import { isDeploying, type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
+import type { OrganizationContext } from '@/platform/layouts/organization';
+import * as permissions from '@/platform/permissions';
+import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
+import DeploymentReview, { type DeploymentSolution } from '@/platform/routes/orgs/dialogs/deployment-review';
+import { SolutionLogsDialog } from '@/platform/routes/orgs/dialogs/solution-logs';
+import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
+import { SolutionTags, type TagSolution } from '@/platform/routes/orgs/dialogs/solution-tags';
+
+import { SolutionVisibility } from './solution-visibility';
 
 type SolutionAction =
     | { kind: 'create' }

@@ -1,12 +1,14 @@
-import { Reader } from './layouts/reader';
-import { marketingPath } from '@/lib/appearance';
-import { Outlet, useLocation } from 'react-router';
-import { PageLoading } from '@/components/ui/utils';
 import { Dashboard } from '@xlonglink/core/layouts';
-import { AccountProvider } from '@/platform/account';
+import { Outlet, useLocation } from 'react-router';
+
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { AppearanceProvider } from '@/components/appearance';
+import { PageLoading } from '@/components/ui/utils';
+import { marketingPath } from '@/lib/appearance';
+import { AccountProvider } from '@/platform/account';
 import { PlatformLoading } from '@/platform/layouts/loading';
+
+import { Reader } from './layouts/reader';
 import { documentationNavigation, documentationNavPath, legalPages } from './publications';
 
 /** Shows the themed loading state while the initial route modules load. */

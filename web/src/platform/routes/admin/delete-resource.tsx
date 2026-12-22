@@ -1,6 +1,7 @@
-import { api } from '@/lib/api';
-import { Button } from '@xlonglink/core/ui';
 import { useConfirm } from '@xlonglink/core/hooks';
+import { Button } from '@xlonglink/core/ui';
+
+import { api } from '@/lib/api';
 
 interface DeleteResourceProps {
     title: string;

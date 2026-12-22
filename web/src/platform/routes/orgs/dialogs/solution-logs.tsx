@@ -1,8 +1,9 @@
+import { Button, Dialog, Stack } from '@xlonglink/core/ui';
 import { RefreshCw } from 'lucide-react';
+
 import { ApiBoundary } from '@/components/api';
-import { Stack, Button, Dialog } from '@xlonglink/core/ui';
-import { useSolutionLogs } from '@/platform/hooks/use-organization-solutions';
 import { DeploymentLogOutput } from '@/platform/components/deployment-log-output';
+import { useSolutionLogs } from '@/platform/hooks/use-organization-solutions';
 
 export function SolutionLogsDialog({ solutionId, onClose }: { solutionId: string; onClose: () => void }) {
     return (

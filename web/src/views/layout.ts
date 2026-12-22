@@ -1,4 +1,5 @@
 import type { Appearance } from '@/lib/appearance';
+
 import type { runtimeMessageSchema } from './protocol';
 
 /** Updates document appearance without reconciling or remounting the authored View. */

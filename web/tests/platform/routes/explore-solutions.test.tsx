@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act } from 'react';
-import { withMounted } from '../../render';
-import { Route, Routes } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
+import { act } from 'react';
+import { Route, Routes } from 'react-router';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
 import ExploreSolutions from '@/platform/routes/explore-solutions';
+
+import { withMounted } from '../../render';
 
 const banner = 'https://example.com/banner.png';
 const bannerSelector = `img[src="${banner}"]`;

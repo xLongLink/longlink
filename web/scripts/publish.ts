@@ -1,5 +1,5 @@
-import path from 'node:path';
 import { cp, mkdir, mkdtemp, rename, rm } from 'node:fs/promises';
+import path from 'node:path';
 
 /** Publishes matching SDK declarations and browser assets while retaining other packaged templates. */
 export async function publishSolution(source: string, destination: string): Promise<void> {

@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { noop } from 'es-toolkit';
-import { act, useState } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
-import { ApiErrorContext } from '@/lib/errors';
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
-import { revision, permissionRequests, chooseRole } from './permission-fixture';
+import { noop } from 'es-toolkit';
+import { act, useState } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { ApiErrorContext } from '@/lib/errors';
 import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
+
+import { withMounted } from '../../../render';
+import { chooseRole, permissionRequests, revision } from './permission-fixture';
 
 function PermissionsHost() {
     const [open, setOpen] = useState(true);

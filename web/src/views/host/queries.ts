@@ -1,6 +1,7 @@
+import { queryOptions } from '@tanstack/react-query';
+
 import * as host from '@/views/host';
 import { resolveRequestUrl } from '@/views/url';
-import { queryOptions } from '@tanstack/react-query';
 
 export function viewSourceOptions(viewsUrl: string, requestBaseUrl: string, path: string) {
     return queryOptions({

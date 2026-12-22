@@ -1,12 +1,13 @@
-import { api } from '@/lib/api';
-import { useConfirm } from '@xlonglink/core/hooks';
-import { apiQueryOptions } from '@/lib/react-query';
-import { useNotification } from '@/lib/notifications';
-import { useAction } from '@/platform/hooks/use-action';
 import { useSuspenseQueries } from '@tanstack/react-query';
+import { useConfirm } from '@xlonglink/core/hooks';
+import { Button, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
+
+import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
-import { Text, Stack, Heading, Button, Separator } from '@xlonglink/core/ui';
+import { useNotification } from '@/lib/notifications';
+import { apiQueryOptions } from '@/lib/react-query';
+import { useAction } from '@/platform/hooks/use-action';
 
 const tokensPath = '/api/v1/mcp/tokens';
 const queries = [

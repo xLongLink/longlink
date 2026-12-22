@@ -1,5 +1,6 @@
-import assets from './assets';
 import { rm } from 'node:fs/promises';
+
+import assets from './assets';
 
 const directory = Bun.argv[2] ?? 'build/views';
 const [runtime, bootstrap, shim, styles] = await Promise.all([

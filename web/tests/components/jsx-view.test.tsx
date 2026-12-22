@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
 import { noop } from 'es-toolkit';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
+import { act } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+import { expect, it, vi } from 'vitest';
+
 import { ApiErrorContext } from '@/lib/errors';
 import { JsxView } from '@/views/host/jsx-view';
-import { useLocation, useNavigate } from 'react-router';
-import { prepareFrame, connectFrame } from './sandbox-fixture';
+
+import { withMounted } from '../render';
+import { connectFrame, prepareFrame } from './sandbox-fixture';
 
 function observeChannels() {
     const NativeMessageChannel = globalThis.MessageChannel;

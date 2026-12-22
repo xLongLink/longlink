@@ -1,13 +1,15 @@
 // @vitest-environment happy-dom
-import { act, Suspense } from 'react';
-import { it, expect, vi } from 'vitest';
-import { ApiErrorContext } from '@/lib/errors';
-import { ReportedError } from '@/lib/reported';
-import { compileView } from '@/views/compiler';
-import { useSubmit } from '@/lib/hooks/use-submit';
 import userEvent from '@testing-library/user-event';
+import { act, Suspense } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { ApiErrorContext } from '@/lib/errors';
+import { useSubmit } from '@/lib/hooks/use-submit';
+import { ReportedError } from '@/lib/reported';
 import { RequestContext } from '@/views/capabilities';
-import { withMounted, referencedElement } from '../render';
+import { compileView } from '@/views/compiler';
+
+import { referencedElement, withMounted } from '../render';
 
 const AttachmentForm = await compileView(`
 const schema = z.object({

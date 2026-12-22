@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
-import Page from '@/platform/routes/auth/mcp';
+import { expect, it, vi } from 'vitest';
+
 import { AccountProvider } from '@/platform/account';
-import { solution, selectSolution, consent, consentRequests } from './consent';
+import Page from '@/platform/routes/auth/mcp';
+
+import { withMounted } from '../../../render';
+import { consent, consentRequests, selectSolution, solution } from './consent';
 
 it('withholds approval actions until the server has validated the consent request', async () => {
     // Arrange

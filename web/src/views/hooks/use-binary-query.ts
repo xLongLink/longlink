@@ -1,6 +1,7 @@
-import { useContext } from 'react';
-import { RequestContext } from '../capabilities';
 import { useQuery } from '@tanstack/react-query';
+import { useContext } from 'react';
+
+import { RequestContext } from '../capabilities';
 
 export function useBinaryQuery(src: string | undefined) {
     const request = useContext(RequestContext);

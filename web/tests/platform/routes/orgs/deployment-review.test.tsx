@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
-import { z } from 'zod';
+import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
-import { withMounted } from '../../../render';
+import { z } from 'zod';
+
 import { apiQueryOptions } from '@/lib/react-query';
-import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
-import { button, withReview, solutionId, candidate } from './deployment-fixture';
+
+import { withMounted } from '../../../render';
+import { button, candidate, solutionId, withReview } from './deployment-fixture';
 
 const path = '/api/v1/organizations/organization/solutions';
 

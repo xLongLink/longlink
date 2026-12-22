@@ -1,7 +1,9 @@
-import { it, expect } from 'vitest';
-import { renderStatic } from '../../render';
+import { expect, it } from 'vitest';
+
 // @vitest-environment happy-dom
 import { compileView } from '@/views/compiler';
+
+import { renderStatic } from '../../render';
 
 it.each([
     ['href="/orders" onClick={() => {}}', 'only one'],

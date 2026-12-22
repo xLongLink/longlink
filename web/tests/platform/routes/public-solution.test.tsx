@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../render';
-import PlatformRoot from '@/platform/root';
 import { Route, Routes } from 'react-router';
+import { expect, it, vi } from 'vitest';
+
+import PlatformRoot from '@/platform/root';
 import Page from '@/platform/routes/public-solution';
+
+import { withMounted } from '../../render';
 
 function publicMetadata(solutionId: string) {
     return Response.json({

@@ -1,8 +1,9 @@
-import { Page } from '@/components/ui/page';
-import { ArrowRight, Mail } from 'lucide-react';
-import { City } from '@/platform/components/city';
-import { Foundation } from '@/components/ui/foundation';
 import { Box, Grid, Link, Stack } from '@xlonglink/core/ui';
+import { ArrowRight, Mail } from 'lucide-react';
+
+import { Foundation } from '@/components/ui/foundation';
+import { Page } from '@/components/ui/page';
+import { City } from '@/platform/components/city';
 import { HowItWorks } from '@/platform/components/how-it-works';
 import { TechnologySketches } from '@/platform/components/technology-sketches';
 

@@ -1,9 +1,10 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useConfirm } from '@xlonglink/core/hooks';
+import { Field, Item, Stack, Switch } from '@xlonglink/core/ui';
+
 import { api } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
-import { useConfirm } from '@xlonglink/core/hooks';
 import { isPublicSolutionQuery } from '@/lib/react-query';
-import { Field, Stack, Switch, Item } from '@xlonglink/core/ui';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 /** Publishes or revokes anonymous read access without optimistic permission changes. */
 interface VisibilityProps {

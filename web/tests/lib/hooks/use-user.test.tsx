@@ -1,13 +1,15 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../render';
-import { ApiErrorContext } from '@/lib/errors';
 import { QueryClient } from '@tanstack/react-query';
-import { TestAccountProvider } from '../../platform/render';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { ApiErrorContext } from '@/lib/errors';
 import { zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useUpdateUser, useAuthenticatedUser } from '@/platform/hooks/use-user';
+import { useAuthenticatedUser, useUpdateUser } from '@/platform/hooks/use-user';
+
+import { TestAccountProvider } from '../../platform/render';
+import { withMounted } from '../../render';
 
 const userKey = ['api', '/api/v1/me'];
 

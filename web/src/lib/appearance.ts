@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+
 import { zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
 
 export const appearanceSchema = zCurrentUser.pick({ theme: true });

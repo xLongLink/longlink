@@ -1,9 +1,11 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { it, expect } from 'vitest';
-import { withMounted } from '../../render';
 import { Link as RouterLink, useNavigate } from 'react-router';
+import { expect, it } from 'vitest';
+
 import { buildBreadcrumbs, PathBreadcrumb } from '@/components/ui/breadcrumbs';
+
+import { withMounted } from '../../render';
 
 /** Exposes history traversal without replacing router behavior. */
 function HistoryBack() {

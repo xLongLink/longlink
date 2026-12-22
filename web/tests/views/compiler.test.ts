@@ -1,4 +1,5 @@
-import { it, expect, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
+
 import { compileView } from '@/views/compiler';
 
 it('releases the module without evaluating a View closed during import', async () => {

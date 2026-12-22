@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
+
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import userEvent from '@testing-library/user-event';
-import { observeAnnouncements } from './announcements';
 import Page from '@/platform/routes/auth/forgot-password';
-import { withMounted, referencedElement } from '../../../render';
+
+import { referencedElement, withMounted } from '../../../render';
+import { observeAnnouncements } from './announcements';
 
 function resetRequest() {
     const payloads: unknown[] = [];

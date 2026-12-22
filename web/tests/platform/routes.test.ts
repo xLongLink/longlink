@@ -1,7 +1,8 @@
-import { it, expect } from 'vitest';
+import { matchRoutes, RouterContextProvider } from 'react-router';
+import { expect, it } from 'vitest';
+
 import routes from '@/platform/routes';
 import { loader } from '@/platform/routes/companies';
-import { matchRoutes, RouterContextProvider } from 'react-router';
 
 it('keeps unknown documentation URLs inside the documentation layout', () => {
     // Arrange

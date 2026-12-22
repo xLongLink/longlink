@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
-import { act, Suspense } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
 import userEvent from '@testing-library/user-event';
-import Page from '@/platform/routes/admin/operations';
-import { ApiProvider, ApiBoundary } from '@/components/api';
+import { act, Suspense } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { ApiBoundary, ApiProvider } from '@/components/api';
 import { zOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
+import Page from '@/platform/routes/admin/operations';
+
+import { withMounted } from '../../../render';
 
 function result(page: number) {
     return {

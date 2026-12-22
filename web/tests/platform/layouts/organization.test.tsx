@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
+import { QueryClient } from '@tanstack/react-query';
 import { act } from 'react';
-import { it, vi, expect } from 'vitest';
-import { withMounted } from '../../render';
+import { Outlet, Route, Routes } from 'react-router';
+import { expect, it, vi } from 'vitest';
+
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import { QueryClient } from '@tanstack/react-query';
-import Layout from '@/platform/layouts/organization';
-import { Outlet, Route, Routes } from 'react-router';
-import { membership, TestAccountProvider } from '../render';
 import { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
+import Layout from '@/platform/layouts/organization';
+
+import { withMounted } from '../../render';
+import { membership, TestAccountProvider } from '../render';
 
 function categoryNavigation() {
     const base = `/orgs/${membership.organization.id}`;

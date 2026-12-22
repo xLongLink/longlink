@@ -1,10 +1,11 @@
+import { useMutation, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
+import { createContext, useContext } from 'react';
 import type { z } from 'zod';
+
 import { api } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
-import { createContext, useContext } from 'react';
+import { zCurrentUser, zUserUpdate } from '@/lib/generated/platform-api-v1/zod.gen';
 import { currentUserKey, currentUserPath } from '@/lib/react-query';
-import { zUserUpdate, zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useMutation, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
 
 // Share the account provider's identity observer across public and protected routes.
 export const CurrentUserContext = createContext<UseQueryResult<z.output<typeof zCurrentUser> | null> | undefined>(

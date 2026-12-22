@@ -1,12 +1,14 @@
-import { api } from '@/lib/api';
-import { useState } from 'react';
-import { AuthLayout } from './auth-layout';
-import { useSubmit } from '@/lib/hooks/use-submit';
-import { Navigate, useSearchParams } from 'react-router';
-import { useCurrentUser } from '@/platform/hooks/use-user';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { zConsent, zAuthorizationRedirect } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Form, Text, Stack, Button, Select, Checkbox, Separator } from '@xlonglink/core/ui';
+import { Button, Checkbox, Field, Form, Select, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { useState } from 'react';
+import { Navigate, useSearchParams } from 'react-router';
+
+import { api } from '@/lib/api';
+import { zAuthorizationRedirect, zConsent } from '@/lib/generated/platform-api-v1/zod.gen';
+import { useSubmit } from '@/lib/hooks/use-submit';
+import { useCurrentUser } from '@/platform/hooks/use-user';
+
+import { AuthLayout } from './auth-layout';
 
 type Consent = ReturnType<typeof zConsent.parse>;
 

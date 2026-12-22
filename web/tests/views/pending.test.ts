@@ -1,4 +1,5 @@
-import { it, expect, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
+
 import { PendingRequests } from '@/views/pending';
 
 function queue(timeout: string) {

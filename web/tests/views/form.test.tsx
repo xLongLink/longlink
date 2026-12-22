@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
-import { z } from 'zod';
-import { act } from 'react';
-import { useForm } from '@/views';
 import { noop } from 'es-toolkit';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+import { z } from 'zod';
+
+import { useForm } from '@/views';
 import { RequestContext } from '@/views/capabilities';
+
+import { withMounted } from '../render';
 
 const orderSchema = z.object({ tag: z.array(z.string()), decision: z.string(), attachment: z.instanceof(File) });
 

@@ -1,6 +1,6 @@
-import { useLocation } from 'react-router';
+import { type BreadcrumbEntry, Breadcrumbs } from '@xlonglink/core/ui';
 import { startCase } from 'es-toolkit/compat';
-import { Breadcrumbs, type BreadcrumbEntry } from '@xlonglink/core/ui';
+import { useLocation } from 'react-router';
 
 /** Decodes a URL path segment without throwing for malformed percent encoding. */
 function decodePathSegment(segment: string): string {

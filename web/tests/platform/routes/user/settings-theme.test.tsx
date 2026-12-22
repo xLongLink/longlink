@@ -1,17 +1,19 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
-import { user } from '../../render';
-import { it, expect, vi } from 'vitest';
 import { Route, Routes } from 'react-router';
-import { withMounted } from '../../../render';
+import { expect, it, vi } from 'vitest';
+
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import UserLayout from '@/platform/layouts/user';
-import Page from '@/platform/routes/user/settings';
-import userEvent from '@testing-library/user-event';
 import { AccountProvider } from '@/platform/account';
 import Authenticated from '@/platform/layouts/authenticated';
+import UserLayout from '@/platform/layouts/user';
+import Page from '@/platform/routes/user/settings';
+
+import { withMounted } from '../../../render';
+import { user } from '../../render';
 
 const appearanceKey = 'longlink:appearance';
 const savedAccount = { ...user, theme: 'light' } satisfies typeof user;

@@ -1,17 +1,19 @@
 // @vitest-environment happy-dom
-import { z } from 'zod';
+import { QueryClient } from '@tanstack/react-query';
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import * as React from 'react';
 import { expect, it, vi } from 'vitest';
-import { withMounted } from '../../render';
-import { compileView } from '@/views/compiler';
-import { QueryClient } from '@tanstack/react-query';
-import userEvent from '@testing-library/user-event';
+import { z } from 'zod';
+
 import { RequestContext } from '@/views/capabilities';
+import { compileView } from '@/views/compiler';
+
+import analyticsFixture from '../../../../sdk/python/longlink/.static/new/src/assets/analytics.json';
+import geographyFixture from '../../../../sdk/python/longlink/.static/new/src/assets/world.json';
 import source from '../../../../sdk/python/longlink/.static/new/src/views/list.jsx?raw';
 import modelSource from '../../../../sdk/python/longlink/.static/new/src/views/models.jsx?raw';
-import geographyFixture from '../../../../sdk/python/longlink/.static/new/src/assets/world.json';
-import analyticsFixture from '../../../../sdk/python/longlink/.static/new/src/assets/analytics.json';
+import { withMounted } from '../../render';
 
 const List = await compileView(source);
 

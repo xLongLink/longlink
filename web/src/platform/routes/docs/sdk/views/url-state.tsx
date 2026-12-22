@@ -1,7 +1,8 @@
 import { noop } from 'es-toolkit';
 import type { ReactNode } from 'react';
-import { UrlStateContext } from '@/views/capabilities';
 import { useLocation, useNavigate } from 'react-router';
+
+import { UrlStateContext } from '@/views/capabilities';
 
 const subscribe = () => noop;
 

@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { it, vi, expect } from 'vitest';
-import { mountRoot } from '../../../render';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router';
+import { expect, it, vi } from 'vitest';
+
+import { AppearanceProvider } from '@/components/appearance';
 import { ApiErrorContext } from '@/lib/errors';
 import Invoices from '@/platform/routes/orgs/invoices';
-import { AppearanceProvider } from '@/components/appearance';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+import { mountRoot } from '../../../render';
 
 const invoice = {
     id: 'in_acme',

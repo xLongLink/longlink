@@ -1,9 +1,11 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { withMounted } from '../render';
-import { afterEach, expect, it, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
+import { act } from 'react';
+import { afterEach, expect, it, vi } from 'vitest';
+
 import { Foundation } from '@/components/ui/foundation';
+
+import { withMounted } from '../render';
 
 const intersections: VisibilityObserver[] = [];
 

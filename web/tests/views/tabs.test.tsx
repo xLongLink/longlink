@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
-import { Tabs } from '@/views';
 import { noop } from 'es-toolkit';
 import { act, useState } from 'react';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
+
+import { Tabs } from '@/views';
 import { UrlStateContext } from '@/views/capabilities';
+
+import { withMounted } from '../render';
 
 it('restores controlled tabs from navigation without echoing local selections or resetting a new key', async () => {
     const change = vi.fn<(value: string) => void>();

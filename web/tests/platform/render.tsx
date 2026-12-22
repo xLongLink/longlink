@@ -1,14 +1,16 @@
-import { vi } from 'vitest';
+import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
-import { renderStatic } from '../render';
+import { Outlet, Route, Routes } from 'react-router';
+import { vi } from 'vitest';
+
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import { useQuery } from '@tanstack/react-query';
+import { zCurrentUser, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { currentUserKey } from '@/lib/react-query';
-import { Outlet, Route, Routes } from 'react-router';
 import { CurrentUserContext } from '@/platform/hooks/use-user';
 import type { OrganizationContext } from '@/platform/layouts/organization';
-import { zCurrentUser, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+
+import { renderStatic } from '../render';
 
 export const user = zCurrentUser.parse({
     id: '00000000-0000-4000-8000-000000000001',

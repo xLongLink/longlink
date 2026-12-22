@@ -1,8 +1,10 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { it, expect, vi } from 'vitest';
 import { createHash } from 'node:crypto';
-import { connectView, renderPage, stubFetch, sourceResponse, pageClient } from './solution-fixture';
+
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { connectView, pageClient, renderPage, sourceResponse, stubFetch } from './solution-fixture';
 
 function trackModules(initial: string) {
     let source = 'export const value = 1;';

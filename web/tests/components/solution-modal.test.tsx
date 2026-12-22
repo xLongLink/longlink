@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { pick } from 'es-toolkit/compat';
-import { Dialog } from '@xlonglink/core/ui';
-import { createRoot } from 'react-dom/client';
 import * as timers from 'node:timers/promises';
-import { connectView, renderPage, stubFetch, sourceResponse, manifestResponse, unmountPage } from './solution-fixture';
+
+import { Dialog } from '@xlonglink/core/ui';
+import { pick } from 'es-toolkit/compat';
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { expect, it, vi } from 'vitest';
+
+import { connectView, manifestResponse, renderPage, sourceResponse, stubFetch, unmountPage } from './solution-fixture';
 
 function stubHome() {
     stubFetch((url) =>

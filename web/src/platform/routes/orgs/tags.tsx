@@ -1,27 +1,28 @@
-import type { z } from 'zod';
-import { api } from '@/lib/api';
-import { useApiError } from '@/lib/errors';
-import { useConfirm } from '@xlonglink/core/hooks';
 import { useMutation } from '@tanstack/react-query';
-import { useSelection } from '@/lib/hooks/use-selection';
-import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
-import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
-import type { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
+import { useConfirm } from '@xlonglink/core/hooks';
 import {
-    Icon,
-    Text,
+    Button,
+    Dropdown,
+    type DropdownItem,
     Empty,
+    Heading,
+    Icon,
+    Separator,
     Stack,
     Table,
-    Button,
-    Heading,
-    Dropdown,
-    TableRow,
-    Separator,
     TableBody,
     TableCell,
-    type DropdownItem
+    TableRow,
+    Text
 } from '@xlonglink/core/ui';
+import type { z } from 'zod';
+
+import { api } from '@/lib/api';
+import { useApiError } from '@/lib/errors';
+import type { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
+import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
+import { useSelection } from '@/lib/hooks/use-selection';
+import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
 
 type Tag = z.output<typeof zOrganizationTagResponse>;
 type TagAction = { kind: 'create' } | { kind: 'edit'; tag: Tag };

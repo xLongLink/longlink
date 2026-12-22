@@ -1,17 +1,18 @@
+import { Empty, Heading, Stack, Text } from '@xlonglink/core/ui';
+import { useOutletContext, useParams } from 'react-router';
 import type { z } from 'zod';
+
 import { ApiBoundary } from '@/components/api';
-import { ProfileMenu } from '@/platform/profile';
-import Platform from '@/components/layouts/platform';
-import * as permissions from '@/platform/permissions';
-import { SolutionPage } from '@/views/host/solution-page';
-import { useParams, useOutletContext } from 'react-router';
 import NotFoundLayout from '@/components/layouts/not-found';
-import { Text, Stack, Empty, Heading } from '@xlonglink/core/ui';
-import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
+import Platform from '@/components/layouts/platform';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
-import { DeploymentLogOutput } from '@/platform/components/deployment-log-output';
+import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import type { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
-import { type Solution, useSolutionLogs, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
+import { DeploymentLogOutput } from '@/platform/components/deployment-log-output';
+import { type Solution, useOrganizationSolutions, useSolutionLogs } from '@/platform/hooks/use-organization-solutions';
+import * as permissions from '@/platform/permissions';
+import { ProfileMenu } from '@/platform/profile';
+import { SolutionPage } from '@/views/host/solution-page';
 
 type Membership = z.output<typeof zUserOrganizationMembership>;
 

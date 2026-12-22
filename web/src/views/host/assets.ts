@@ -1,6 +1,6 @@
 import * as host from '@/views/host';
-import { requestUrl } from '@/views/url';
 import type { ViewRuntime } from '@/views/manifest';
+import { requestUrl } from '@/views/url';
 
 const MODULE_CACHE_CHARACTERS = 8 * 1024 * 1024;
 const MODULE_CACHE_ENTRIES = 128;

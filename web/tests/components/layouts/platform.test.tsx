@@ -1,12 +1,14 @@
-import { it, expect } from 'vitest';
+import userEvent from '@testing-library/user-event';
 // @vitest-environment happy-dom
 import { Users } from 'lucide-react';
 import { act, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+import { expect, it } from 'vitest';
+
+import Platform from '@/components/layouts/platform';
+
 import { withMounted } from '../../render';
 import { setupViewport } from './viewport';
-import userEvent from '@testing-library/user-event';
-import Platform from '@/components/layouts/platform';
-import { useLocation, useNavigate } from 'react-router';
 
 const viewport = setupViewport();
 

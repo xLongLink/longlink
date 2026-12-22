@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
+import { useQueryClient } from '@tanstack/react-query';
+import userEvent from '@testing-library/user-event';
 import { noop } from 'es-toolkit';
 import { act, useState } from 'react';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
-import { Image, FileViewer } from '@/views';
-import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+
+import { FileViewer, Image } from '@/views';
 import { RequestContext } from '@/views/capabilities';
-import { useQueryClient } from '@tanstack/react-query';
+
+import { withMounted } from '../render';
 
 function Invoice() {
     const [title, setTitle] = useState('Invoice');

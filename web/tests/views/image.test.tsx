@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
-import { Image } from '@/views';
 import { noop } from 'es-toolkit';
-import { it, expect, vi } from 'vitest';
 import { act, createRef, useState } from 'react';
-import { renderStatic, withMounted } from '../render';
+import { expect, it, vi } from 'vitest';
+
+import { Image } from '@/views';
 import { RequestContext } from '@/views/capabilities';
+
+import { renderStatic, withMounted } from '../render';
 
 it('rejects alternate network sources supplied by untyped Views', () => {
     // Arrange

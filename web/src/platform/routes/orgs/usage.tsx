@@ -1,18 +1,20 @@
-import { useState } from 'react';
+import { Button, Card, Heading, Link, Progress, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { ExternalLink } from 'lucide-react';
-import { useApi } from '@/lib/hooks/use-api';
+import { useState } from 'react';
+
 import { ApiBoundary } from '@/components/api';
-import { CapacityEditor } from './capacity-editor';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { Card, Link, Text, Stack, Button, Heading, Progress, Separator } from '@xlonglink/core/ui';
+import { useApi } from '@/lib/hooks/use-api';
+
 import {
-    resources,
-    sections,
-    type OrganizationUsage,
+    type CapacityField,
     type CapacitySection,
+    type OrganizationUsage,
     type ResourceKey,
-    type CapacityField
+    resources,
+    sections
 } from './capacity';
+import { CapacityEditor } from './capacity-editor';
 
 const capacityFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
 

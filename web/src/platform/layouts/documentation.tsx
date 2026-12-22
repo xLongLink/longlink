@@ -1,16 +1,18 @@
-import { Reader } from './reader';
+import { Link, Stack } from '@xlonglink/core/ui';
+import { Navigate, Outlet, useLocation } from 'react-router';
+
 import { Page } from '@/components/ui/page';
 import { guides } from '@/lib/documentation';
-import { Link, Stack } from '@xlonglink/core/ui';
-import { Outlet, useLocation, Navigate } from 'react-router';
 import {
-    documentationPages,
     documentationNavigation,
     documentationNavPath,
+    documentationPages,
     viewCategories,
     viewPaths,
     viewsUrl
 } from '@/platform/publications';
+
+import { Reader } from './reader';
 
 // # Pages
 const pages = documentationPages.map(({ url, title, section, components }) => {

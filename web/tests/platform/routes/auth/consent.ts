@@ -1,7 +1,8 @@
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { vi } from 'vitest';
+
 import { user } from '../../render';
-import userEvent from '@testing-library/user-event';
 
 export const solution = {
     id: '00000000-0000-4000-8000-000000000004',

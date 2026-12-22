@@ -1,4 +1,5 @@
 import { ApiBoundary } from '@/components/api';
+
 import OrganizationManagement from './organization-management';
 
 /** Lists the current user's organizations and creates new organizations. */

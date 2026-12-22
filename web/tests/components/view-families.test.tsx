@@ -1,9 +1,10 @@
 import { noop } from 'es-toolkit';
-import { withMounted } from '../render';
-import { expect, it, vi } from 'vitest';
 import type { Map as MapRef } from 'maplibre-gl';
 // @vitest-environment happy-dom
-import { act, createContext, createRef, useContext, useImperativeHandle, type ReactNode } from 'react';
+import { act, createContext, createRef, type ReactNode, useContext, useImperativeHandle } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { withMounted } from '../render';
 
 async function deferFamilies() {
     const charts: PromiseWithResolvers<void> = Promise.withResolvers();

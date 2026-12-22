@@ -1,5 +1,5 @@
-import { vi } from 'vitest';
 import type { FeatureCollection, Polygon } from 'geojson';
+import { vi } from 'vitest';
 
 interface Layer {
     id: string;

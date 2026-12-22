@@ -1,15 +1,17 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { QueryCache, QueryClient } from '@tanstack/react-query';
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
-import { renderPlatform } from '../../render';
+import { expect, it, vi } from 'vitest';
+
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import userEvent from '@testing-library/user-event';
-import Registries from '@/platform/routes/orgs/registries';
-import { QueryCache, QueryClient } from '@tanstack/react-query';
 import { zRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';
+import Registries from '@/platform/routes/orgs/registries';
+
+import { withMounted } from '../../../render';
+import { renderPlatform } from '../../render';
 
 const connection = zRegistryResponse.parse({
     id: '00000000-0000-4000-8000-000000000003',

@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
-import { ApiErrorContext } from '@/lib/errors';
 import userEvent from '@testing-library/user-event';
-import { revision, members, permissionRequests, chooseRole } from './permission-fixture';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { ApiErrorContext } from '@/lib/errors';
 import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
+
+import { withMounted } from '../../../render';
+import { chooseRole, members, permissionRequests, revision } from './permission-fixture';
 
 function failedWrite() {
     const writes: unknown[] = [];

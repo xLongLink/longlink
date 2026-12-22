@@ -1,6 +1,7 @@
+import { type BreadcrumbEntry, Breadcrumbs } from '@xlonglink/core/ui';
 import { useParams } from 'react-router';
+
 import { buildBreadcrumbs } from '@/components/ui/breadcrumbs';
-import { Breadcrumbs, type BreadcrumbEntry } from '@xlonglink/core/ui';
 import type { OrganizationIdentity } from '@/components/ui/organization-switcher';
 
 /** Renders resolved organization identity for the actual navigation layout. */

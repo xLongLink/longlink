@@ -1,11 +1,14 @@
 // @vitest-environment happy-dom
-import { $ } from 'bun';
-import path from 'node:path';
-import { it, expect, vi } from 'vitest';
-import { pathToFileURL } from 'node:url';
-import { commandSchema } from '@/views/protocol';
-import { runtimeSession } from './runtime-fixture';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+import { $ } from 'bun';
+import { expect, it, vi } from 'vitest';
+
+import { commandSchema } from '@/views/protocol';
+
+import { runtimeSession } from './runtime-fixture';
 
 async function buildRuntime() {
     const cacheDirectory = path.resolve(import.meta.dirname, '../../node_modules/.cache');

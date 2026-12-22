@@ -1,24 +1,25 @@
-import type { z } from 'zod';
-import * as tabs from '@/platform/tabs';
+import { useIsFetching, useQuery } from '@tanstack/react-query';
+import { Button, Dropdown, Spinner, Stack } from '@xlonglink/core/ui';
 import { Settings } from 'lucide-react';
 import type { ComponentProps } from 'react';
-import { ApiBoundary } from '@/components/api';
-import { ProfileMenu } from '@/platform/profile';
-import { apiQueryOptions } from '@/lib/react-query';
-import Platform from '@/components/layouts/platform';
-import { useIsFetching, useQuery } from '@tanstack/react-query';
-import { PageContainer } from '@/components/layouts/page-container';
-import { Stack, Button, Spinner, Dropdown } from '@xlonglink/core/ui';
-import { organizationSettings } from '@/platform/organization-settings';
 import { Outlet, useLocation, useOutletContext, useParams } from 'react-router';
+import type { z } from 'zod';
+
+import { ApiBoundary } from '@/components/api';
+import { PageContainer } from '@/components/layouts/page-container';
+import Platform from '@/components/layouts/platform';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
-import { OrganizationSwitcher, type OrganizationIdentity } from '@/components/ui/organization-switcher';
+import { type OrganizationIdentity, OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { zOrganizationTagResponse, type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import { apiQueryOptions } from '@/lib/react-query';
 import {
     OrganizationHeaderLoading,
     OrganizationLoading,
     OrganizationNavigationLoading
 } from '@/platform/layouts/loading';
+import { organizationSettings } from '@/platform/organization-settings';
+import { ProfileMenu } from '@/platform/profile';
+import * as tabs from '@/platform/tabs';
 
 export type OrganizationContext = z.output<typeof zUserOrganizationMembership> & {
     tags: z.output<typeof zOrganizationTagResponse>[];

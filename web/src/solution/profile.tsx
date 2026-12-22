@@ -1,8 +1,9 @@
+import { Avatar, Dropdown, Stack } from '@xlonglink/core/ui';
 import { useLayoutEffect } from 'react';
-import type { DevelopmentUser } from '@/views/manifest';
-import { Avatar, Stack, Dropdown } from '@xlonglink/core/ui';
+
 import { AccountTrigger, ProfileLabel } from '@/components/ui/account-menu';
 import { getDevelopmentUser, setDevelopmentUser } from '@/solution/development';
+import type { DevelopmentUser } from '@/views/manifest';
 
 const documentation = {
     type: 'link',

@@ -1,8 +1,10 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { it, expect, vi } from 'vitest';
 import { createHash } from 'node:crypto';
-import { renderPage, stubFetch, sourceResponse, manifestResponse, pageClient, unmountPage } from './solution-fixture';
+
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { manifestResponse, pageClient, renderPage, sourceResponse, stubFetch, unmountPage } from './solution-fixture';
 
 function mismatchedAssets() {
     // Arrange

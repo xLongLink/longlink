@@ -1,19 +1,20 @@
-import * as host from '@/views/host';
-import type { ReactNode } from 'react';
-import { FileText } from 'lucide-react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Button, Icon } from '@xlonglink/core/ui';
 import { startCase } from 'es-toolkit/compat';
-import { manifestSchema } from '@/views/manifest';
-import { Icon, Button } from '@xlonglink/core/ui';
-import { resolveNavigationUrl } from '@/views/url';
+import { FileText } from 'lucide-react';
+import { dynamicIconImports, type IconName } from 'lucide-react/dynamic';
+import type { ReactNode } from 'react';
+import { matchRoutes, Navigate, useParams } from 'react-router';
+
+import { PageContainer } from '@/components/layouts/page-container';
 import Platform from '@/components/layouts/platform';
-import type { DevelopmentUser } from '@/views/manifest';
+import { PageError, PageLoading } from '@/components/ui/utils';
+import * as host from '@/views/host';
 import { viewSourceOptions } from '@/views/host/queries';
 import { SolutionView } from '@/views/host/solution-view';
-import { PageError, PageLoading } from '@/components/ui/utils';
-import { matchRoutes, Navigate, useParams } from 'react-router';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { PageContainer } from '@/components/layouts/page-container';
-import { dynamicIconImports, type IconName } from 'lucide-react/dynamic';
+import { manifestSchema } from '@/views/manifest';
+import type { DevelopmentUser } from '@/views/manifest';
+import { resolveNavigationUrl } from '@/views/url';
 
 const EMPTY_VIEWS = [] as const;
 

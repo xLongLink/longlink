@@ -1,18 +1,20 @@
-import { z } from 'zod';
-import { api, ApiError } from '@/lib/api';
-import { Field, Input } from '@xlonglink/core/ui';
-import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, Controller } from 'react-hook-form';
+import { Field, Input } from '@xlonglink/core/ui';
+import { Controller, useForm } from 'react-hook-form';
+import { z } from 'zod';
+
+import { api, ApiError } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
+
 import {
-    resources,
-    sections,
-    type OrganizationUsage,
+    type CapacityField,
     type CapacitySection,
+    type OrganizationUsage,
     type ResourceKey,
-    type CapacityField
+    resources,
+    sections
 } from './capacity';
 
 function capacityMinimum(field: CapacityField, step: number, scale: number) {

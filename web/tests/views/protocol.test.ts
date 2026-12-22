@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { commandSchema, menuNavigationSchema } from '@/views/protocol';
 
 it.each([

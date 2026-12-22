@@ -1,4 +1,5 @@
 import { useLayoutEffect } from 'react';
+
 import type { Appearance } from '@/lib/appearance';
 
 /** Applies document appearance while restoring the host's attributes on unmount. */

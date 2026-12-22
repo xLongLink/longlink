@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
-import Page from '@/platform/routes/admin/compute';
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import Page from '@/platform/routes/admin/compute';
+
+import { withMounted } from '../../../render';
 
 type User = ReturnType<typeof userEvent.setup>;
 const yaml = 'apiVersion: v1\nusers:\n  - name: fixture\n    user:\n      token: test-only-token\n\n';

@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import userEvent from '@testing-library/user-event';
 import { act, Suspense } from 'react';
-import { it, expect, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
+
+import { ApiProvider } from '@/components/api';
+import type { OrganizationContext } from '@/platform/layouts/organization';
+import SolutionSettings from '@/platform/routes/orgs/solution-settings';
+
+import { referencedElement, withMounted } from '../../../render';
 import { membership } from '../../render';
 import { solution } from './solution-fixture';
-import { ApiProvider } from '@/components/api';
-import userEvent from '@testing-library/user-event';
-import { withMounted, referencedElement } from '../../../render';
-import SolutionSettings from '@/platform/routes/orgs/solution-settings';
-import type { OrganizationContext } from '@/platform/layouts/organization';
 
 /** Loads a populated settings table through the real query and response schema. */
 async function withSolutions(role: OrganizationContext['role'], check: (output: HTMLElement) => Promise<void>) {

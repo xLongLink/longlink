@@ -1,6 +1,7 @@
-import { modalAxes } from '@/views/protocol';
 import { useScrollLock } from '@base-ui/utils/useScrollLock';
-import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { type RefObject, useLayoutEffect, useRef } from 'react';
+
+import { modalAxes } from '@/views/protocol';
 
 function disableBackground(element: HTMLElement) {
     const overscroll = new Map<HTMLElement, string>();

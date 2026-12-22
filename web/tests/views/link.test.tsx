@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { scriptUrl } from '../urls';
-import { it, expect, vi } from 'vitest';
-import { Link, Dropdown } from '@/views';
 import { useLocation } from 'react-router';
-import { renderStatic, withMounted } from '../render';
+import { expect, it, vi } from 'vitest';
+
+import { Dropdown, Link } from '@/views';
 import { LinkNavigationContext } from '@/views/capabilities';
+
+import { renderStatic, withMounted } from '../render';
+import { scriptUrl } from '../urls';
 
 async function modifiedClicks(anchor: HTMLAnchorElement) {
     for (const gesture of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {

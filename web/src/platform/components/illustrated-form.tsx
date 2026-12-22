@@ -1,8 +1,9 @@
+import { Button, Dialog, Heading, Stack, Text } from '@xlonglink/core/ui';
 import type { ReactNode } from 'react';
 import type { FieldValues } from 'react-hook-form';
-import { PlatformForm, type PlatformFormProps } from './platform-form';
+
 import { FormIllustration, type Illustration } from './form-illustration';
-import { Text, Stack, Button, Dialog, Heading } from '@xlonglink/core/ui';
+import { PlatformForm, type PlatformFormProps } from './platform-form';
 
 interface IllustratedFormProps<T extends FieldValues, U extends FieldValues> extends PlatformFormProps<T, U> {
     title: string;

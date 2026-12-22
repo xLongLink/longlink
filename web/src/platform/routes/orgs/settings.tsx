@@ -1,21 +1,23 @@
-import Usage from './usage';
-import { api } from '@/lib/api';
-import TabsSection from './tags';
-import Invoices from './invoices';
-import Registries from './registries';
-import MembersSection from './members';
-import type { ReactNode } from 'react';
-import InvitationsSection from './invitations';
-import PaymentMethods from './payment-methods';
-import { ApiBoundary } from '@/components/api';
-import { useOutletContext } from 'react-router';
-import SolutionSettings from './solution-settings';
 import { useConfirm } from '@xlonglink/core/hooks';
-import * as permissions from '@/platform/permissions';
+import { Avatar, Box, Button, Card, ConfirmationProvider, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
+import type { ReactNode } from 'react';
+import { useOutletContext } from 'react-router';
+
+import { ApiBoundary } from '@/components/api';
+import { api } from '@/lib/api';
+import type { OrganizationContext } from '@/platform/layouts/organization';
 import { SettingsMenu } from '@/platform/layouts/settings';
 import { organizationSettings } from '@/platform/organization-settings';
-import type { OrganizationContext } from '@/platform/layouts/organization';
-import { Box, Card, Text, Stack, Avatar, Heading, Button, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
+import * as permissions from '@/platform/permissions';
+
+import InvitationsSection from './invitations';
+import Invoices from './invoices';
+import MembersSection from './members';
+import PaymentMethods from './payment-methods';
+import Registries from './registries';
+import SolutionSettings from './solution-settings';
+import TabsSection from './tags';
+import Usage from './usage';
 
 function panel(value: string, label: string, content: ReactNode) {
     return {

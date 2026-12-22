@@ -1,16 +1,18 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act } from 'react';
-import { tags } from './tag-fixture';
-import { it, expect, vi } from 'vitest';
-import { membership } from '../../render';
-import { useApi } from '@/lib/hooks/use-api';
-import { withMounted } from '../../../render';
-import { ApiErrorContext } from '@/lib/errors';
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
-import TabsSection from '@/platform/routes/orgs/tags';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { ApiErrorContext } from '@/lib/errors';
 import { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
+import { useApi } from '@/lib/hooks/use-api';
+import TabsSection from '@/platform/routes/orgs/tags';
+
+import { withMounted } from '../../../render';
+import { membership } from '../../render';
+import { tags } from './tag-fixture';
 
 /** Connects the section to the same shared query refreshed by tab moves. */
 function SharedTabs({ base }: { base: string }) {

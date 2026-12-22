@@ -1,12 +1,13 @@
-import { z } from 'zod';
-import { api } from '@/lib/api';
-import { useForm } from 'react-hook-form';
-import { useSubmit } from '@/lib/hooks/use-submit';
-import * as permissions from '@/platform/permissions';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Field, Input, Select } from '@xlonglink/core/ui';
-import { IllustratedForm } from '@/platform/components/illustrated-form';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+
+import { api } from '@/lib/api';
 import { zOrganizationInvitationCreate } from '@/lib/generated/platform-api-v1/zod.gen';
+import { useSubmit } from '@/lib/hooks/use-submit';
+import { IllustratedForm } from '@/platform/components/illustrated-form';
+import * as permissions from '@/platform/permissions';
 
 interface InviteMemberProps {
     base: string;

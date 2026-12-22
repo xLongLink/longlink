@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../../../render';
 import userEvent from '@testing-library/user-event';
-import { RequestContext } from '@/views/capabilities';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
 import InputPage from '@/platform/routes/docs/sdk/views/input.mdx';
 import ViewLayout from '@/platform/routes/docs/sdk/views/view-layout';
+import { RequestContext } from '@/views/capabilities';
+
+import { withMounted } from '../../../../../render';
 
 function expectButtonProperties(output: HTMLElement) {
     expect(output.textContent).not.toContain('Order details');

@@ -1,5 +1,6 @@
 import * as Core from '@xlonglink/core/ui';
 import type { ComponentProps } from 'react';
+
 import { Wordmark } from '@/components/ui/wordmark';
 
 const publicLinks: Core.NavbarItem[] = [

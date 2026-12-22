@@ -1,14 +1,16 @@
-import { act } from 'react';
-import { noop } from 'es-toolkit';
 import { createHash } from 'node:crypto';
-import { createRoot } from 'react-dom/client';
-import { afterEach, expect, vi } from 'vitest';
 import { MessagePort } from 'node:worker_threads';
+
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { noop } from 'es-toolkit';
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import { afterEach, expect, vi } from 'vitest';
+
+import { ApiErrorContext, createErrorReporter } from '@/lib/errors';
 import { DevelopmentProfile } from '@/solution/profile';
 import { SolutionPage } from '@/views/host/solution-page';
-import { ApiErrorContext, createErrorReporter } from '@/lib/errors';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 let root: ReturnType<typeof createRoot> | null = null;
 let mountedClient: QueryClient | null = null;

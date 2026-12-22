@@ -1,22 +1,23 @@
-import { api } from '@/lib/api';
-import { useApi } from '@/lib/hooks/use-api';
-import { startCase } from 'es-toolkit/compat';
-import { ApiBoundary } from '@/components/api';
-import { useAction } from '@/platform/hooks/use-action';
-import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import {
-    Text,
     Badge,
+    Button,
     Empty,
+    Heading,
+    Separator,
     Stack,
     Table,
-    Button,
-    Heading,
-    TableRow,
-    Separator,
     TableBody,
-    TableCell
+    TableCell,
+    TableRow,
+    Text
 } from '@xlonglink/core/ui';
+import { startCase } from 'es-toolkit/compat';
+
+import { ApiBoundary } from '@/components/api';
+import { api } from '@/lib/api';
+import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useApi } from '@/lib/hooks/use-api';
+import { useAction } from '@/platform/hooks/use-action';
 
 function PaymentStatus({ enabled, canRegister, base }: { enabled: boolean; canRegister: boolean; base: string }) {
     if (!enabled) {

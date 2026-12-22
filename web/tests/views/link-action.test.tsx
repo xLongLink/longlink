@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
 
-import { act, useState } from 'react';
-import { Link, Button } from '@/views';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
-import { ReportedError } from '@/lib/reported';
 import userEvent from '@testing-library/user-event';
+import { act, useState } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { ReportedError } from '@/lib/reported';
+import { Button, Link } from '@/views';
 import { LinkNavigationContext } from '@/views/capabilities';
+
+import { withMounted } from '../render';
 
 it.each([false, true])(
     'keeps disabled actions discoverable without keyboard or click actions (file: %s)',

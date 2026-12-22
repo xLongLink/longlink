@@ -1,9 +1,11 @@
-import { useFilters } from './use-filters';
+import { Avatar, Badge, Link, Stack, Text, Timestamp } from '@xlonglink/core/ui';
+
+import { zPageSolutionResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
+
 import { DeleteResource } from './delete-resource';
 import { Listing, type ListingColumns } from './listing';
-import { zPageSolutionResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Link, Text, Stack, Badge, Avatar, Timestamp } from '@xlonglink/core/ui';
+import { useFilters } from './use-filters';
 
 type SolutionRow = ReturnType<typeof zPageSolutionResponse.parse>['items'][number];
 

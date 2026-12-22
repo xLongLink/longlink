@@ -1,5 +1,5 @@
-import { z } from 'zod';
 import ky, { isHTTPError } from 'ky';
+import { z } from 'zod';
 
 const errorPayloadSchema = z.object({ detail: z.unknown().optional() });
 

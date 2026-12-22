@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { expect, it, vi } from 'vitest';
+
 import { ApiError } from '@/lib/api';
-import { it, expect, vi } from 'vitest';
 import { createQueryRuntime } from '@/lib/react-query';
 
 function pollingFailures() {

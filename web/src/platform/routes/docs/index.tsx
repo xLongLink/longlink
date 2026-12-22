@@ -1,6 +1,7 @@
-import { useOutletContext } from 'react-router';
-import type { Guide } from '@/lib/documentation';
 import { docsComponents } from '@xlonglink/core/docs';
+import { useOutletContext } from 'react-router';
+
+import type { Guide } from '@/lib/documentation';
 
 const previousAnchors: Partial<Record<string, string>> = {
     'previews-and-downloads': 'file-responses',

@@ -1,20 +1,21 @@
-import type { z } from 'zod';
 import type { LucideIcon } from 'lucide-react';
-import type { zTagIcon } from '@/lib/generated/platform-api-v1/zod.gen';
 import {
-    Tag,
-    Users,
+    AppWindow,
+    BookOpen,
+    BriefcaseBusiness,
+    Building2,
+    Calendar,
+    ChartNoAxesCombined,
+    ClipboardList,
     Folder,
     Layers,
-    Wrench,
-    Calendar,
-    BookOpen,
-    Building2,
-    AppWindow,
-    ClipboardList,
-    BriefcaseBusiness,
-    ChartNoAxesCombined
+    Tag,
+    Users,
+    Wrench
 } from 'lucide-react';
+import type { z } from 'zod';
+
+import type { zTagIcon } from '@/lib/generated/platform-api-v1/zod.gen';
 
 export const icons = {
     tag: { label: 'Tag', component: Tag },

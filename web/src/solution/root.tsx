@@ -1,7 +1,8 @@
 import { Outlet } from 'react-router';
-import { AppLoading } from '@/components/layouts/loading';
+
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { CachedAppearanceProvider } from '@/components/appearance';
+import { AppLoading } from '@/components/layouts/loading';
 
 /** Shows the themed loading state while the initial route modules load. */
 export function HydrateFallback() {

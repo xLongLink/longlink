@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { z } from 'zod';
-import { act } from 'react';
-import { noop } from 'es-toolkit';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
-import { apiQueryOptions } from '@/lib/react-query';
-import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryObserver } from '@tanstack/react-query';
+import userEvent from '@testing-library/user-event';
+import { noop } from 'es-toolkit';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+import { z } from 'zod';
+
+import { apiQueryOptions } from '@/lib/react-query';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
+
+import { withMounted } from '../../../render';
 
 const image = 'ghcr.io/xlonglink/sample:latest';
 const metadata = { image, description: 'Sample Solution', environments: [{ name: 'API_KEY', required: true }] };

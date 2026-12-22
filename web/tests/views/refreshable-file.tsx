@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { FileViewer } from '@/views';
 import { useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
+
+import { FileViewer } from '@/views';
 
 export function RefreshableFile() {
     const client = useQueryClient();

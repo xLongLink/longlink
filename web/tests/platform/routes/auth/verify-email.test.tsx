@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
-import Brand from '@/platform/layouts/brand';
-import { withMounted } from '../../../render';
+import { beforeEach, expect, it, vi } from 'vitest';
+
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import userEvent from '@testing-library/user-event';
-import { it, expect, vi, beforeEach } from 'vitest';
 import { AccountProvider } from '@/platform/account';
+import Brand from '@/platform/layouts/brand';
 import Page from '@/platform/routes/auth/verify-email';
+
+import { withMounted } from '../../../render';
 
 const storageKey = 'longlink.registration.token';
 

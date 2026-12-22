@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
-import { Link } from '@/views';
-import { scriptUrl } from '../urls';
 import { act, createRef } from 'react';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
+
 import { ReportedError } from '@/lib/reported';
+import { Link } from '@/views';
 import { LinkNavigationContext } from '@/views/capabilities';
+
+import { withMounted } from '../render';
+import { scriptUrl } from '../urls';
 
 function downloadControl(output: HTMLElement) {
     const control = output.querySelector('a');

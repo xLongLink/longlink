@@ -1,7 +1,8 @@
-import { act } from 'react';
-import { noop } from 'es-toolkit';
-import { expect, vi } from 'vitest';
 import * as workers from 'node:worker_threads';
+
+import { noop } from 'es-toolkit';
+import { act } from 'react';
+import { expect, vi } from 'vitest';
 
 export async function prepareFrame(mounted: HTMLElement, failTransfer = false) {
     await vi.waitFor(async () => {

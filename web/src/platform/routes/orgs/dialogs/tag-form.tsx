@@ -1,12 +1,13 @@
-import { z } from 'zod';
-import { api } from '@/lib/api';
-import * as tabs from '@/platform/tabs';
-import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, Controller } from 'react-hook-form';
+import { Combobox, Field, Icon, Input, Stack } from '@xlonglink/core/ui';
+import { Controller, useForm } from 'react-hook-form';
+import { z } from 'zod';
+
+import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Field, Icon, Input, Stack, Combobox } from '@xlonglink/core/ui';
+import * as tabs from '@/platform/tabs';
 
 const tagSchema = schemas.zOrganizationTagWrite.extend({
     name: z.string().trim().pipe(schemas.zOrganizationTagWrite.shape.name)

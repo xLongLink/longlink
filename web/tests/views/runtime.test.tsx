@@ -1,8 +1,10 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
 import { pick } from 'es-toolkit/compat';
+import { act } from 'react';
+import { beforeAll, expect, it, vi } from 'vitest';
+
 import { commandSchema } from '@/views/protocol';
-import { it, expect, vi, beforeAll } from 'vitest';
+
 import { initializeRuntime } from './runtime-fixture';
 
 // Finish cold module loading before any test can replace the session.

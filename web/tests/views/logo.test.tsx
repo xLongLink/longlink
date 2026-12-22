@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
-import { Logo } from '@/views';
 import { noop } from 'es-toolkit';
 import { act, useState } from 'react';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
+
+import { Logo } from '@/views';
 import { RequestContext } from '@/views/capabilities';
+
+import { withMounted } from '../render';
 
 async function loadSupplier(output: HTMLElement, variant: 'table' | 'detail') {
     const image = output.querySelector('img');

@@ -1,5 +1,5 @@
-import { useDeferredValue, useState } from 'react';
 import type { OnChangeFn, PaginationState } from '@tanstack/react-table';
+import { useDeferredValue, useState } from 'react';
 
 export function useFilters() {
     const pageSize = 25;

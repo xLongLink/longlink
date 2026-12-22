@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import userEvent from '@testing-library/user-event';
 import { act, useState } from 'react';
-import { it, expect, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
+
+import { ApiProvider } from '@/components/api';
+import { SolutionLogsDialog } from '@/platform/routes/orgs/dialogs/solution-logs';
+
 import { withMounted } from '../../../render';
 import { solution } from './solution-fixture';
-import { ApiProvider } from '@/components/api';
-import userEvent from '@testing-library/user-event';
-import { SolutionLogsDialog } from '@/platform/routes/orgs/dialogs/solution-logs';
 
 /** Mounts each logs attempt using the same visibility ownership as Solution settings. */
 function Logs() {

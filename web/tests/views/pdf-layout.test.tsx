@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
 import { noop } from 'es-toolkit';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
 import { FileViewer } from '@/views';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
 import { RequestContext } from '@/views/capabilities';
+
+import { withMounted } from '../render';
 import { createWorker, getDocument, workerPorts } from './pdf';
 
 type ResizeCallback = (entries: { contentRect: { width: number; height: number } }[]) => void;

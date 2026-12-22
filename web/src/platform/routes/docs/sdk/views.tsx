@@ -1,8 +1,9 @@
-import { useOutletContext } from 'react-router';
 import { docsComponents } from '@xlonglink/core/docs';
-import { lazy, Suspense, type ComponentType } from 'react';
-import { componentDocumentation } from '@/platform/publications';
 import { ConfirmationProvider, Stack } from '@xlonglink/core/ui';
+import { type ComponentType, lazy, Suspense } from 'react';
+import { useOutletContext } from 'react-router';
+
+import { componentDocumentation } from '@/platform/publications';
 
 const modules = import.meta.glob<{ default: ComponentType<{ components: typeof docsComponents }> }>('./views/*.mdx');
 const examples = Object.fromEntries(

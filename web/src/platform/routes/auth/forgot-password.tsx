@@ -1,11 +1,13 @@
-import { api } from '@/lib/api';
-import { useForm } from 'react-hook-form';
-import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AuthLayout, PasswordConfirmation } from './auth-layout';
+import { Button, Field, Icon, Input, Link, Stack, Text } from '@xlonglink/core/ui';
+import { useForm } from 'react-hook-form';
+
+import { api } from '@/lib/api';
+import { useSubmit } from '@/lib/hooks/use-submit';
 import { PlatformForm } from '@/platform/components/platform-form';
-import { emailPayloadSchema, type EmailPayload } from './validation';
-import { Field, Icon, Link, Text, Input, Stack, Button } from '@xlonglink/core/ui';
+
+import { AuthLayout, PasswordConfirmation } from './auth-layout';
+import { type EmailPayload, emailPayloadSchema } from './validation';
 
 /** Requests a password reset email without disclosing whether an account exists. */
 export default function ForgotPassword() {

@@ -1,5 +1,6 @@
-import { hasViewport } from '../../render';
 import { afterEach, beforeEach } from 'vitest';
+
+import { hasViewport } from '../../render';
 
 export function setupViewport() {
     if (!hasViewport(window)) throw new Error('Expected happy-dom');

@@ -1,13 +1,14 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Router } from '@xlonglink/core/router';
+import { ConfirmationProvider } from '@xlonglink/core/ui/confirmation';
+import type { DetachedWindowAPI } from 'happy-dom';
 import { act } from 'react';
 import type { ReactNode } from 'react';
-import { MemoryRouter } from 'react-router';
-import { Router } from '@xlonglink/core/router';
-import type { DetachedWindowAPI } from 'happy-dom';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { AppearanceProvider } from '@/components/appearance';
 import { createRoot, type RootOptions } from 'react-dom/client';
-import { ConfirmationProvider } from '@xlonglink/core/ui/confirmation';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router';
+
+import { AppearanceProvider } from '@/components/appearance';
 
 export function referencedElement(id: string | null) {
     if (id === null || id === '') return null;

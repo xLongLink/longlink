@@ -1,13 +1,15 @@
-import type { z } from 'zod';
+import { Avatar, Box, ConfirmationProvider, Field, Heading, Input, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { useState } from 'react';
-import Connections from './connections';
-import AppearanceSettings from './appearance';
+import type { z } from 'zod';
+
 import { ApiBoundary } from '@/components/api';
-import { SettingsMenu } from '@/platform/layouts/settings';
-import OrganizationManagement from './organization-management';
 import type * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useUpdateUser, useAuthenticatedUser } from '@/platform/hooks/use-user';
-import { Box, Field, Text, Stack, Avatar, Heading, Input, ConfirmationProvider, Separator } from '@xlonglink/core/ui';
+import { useAuthenticatedUser, useUpdateUser } from '@/platform/hooks/use-user';
+import { SettingsMenu } from '@/platform/layouts/settings';
+
+import AppearanceSettings from './appearance';
+import Connections from './connections';
+import OrganizationManagement from './organization-management';
 
 /** Renders account metadata and resets drafts when the authenticated identity changes. */
 export default function Settings() {

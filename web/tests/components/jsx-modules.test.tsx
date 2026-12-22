@@ -1,15 +1,18 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { scriptUrl } from '../urls';
-import * as host from '@/views/host';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
 import { createHash } from 'node:crypto';
-import { useLocation } from 'react-router';
-import { ApiErrorContext } from '@/lib/errors';
-import { JsxView } from '@/views/host/jsx-view';
 import type { MessagePort } from 'node:worker_threads';
-import { prepareFrame, connectFrame } from './sandbox-fixture';
+
+import { act } from 'react';
+import { useLocation } from 'react-router';
+import { expect, it, vi } from 'vitest';
+
+import { ApiErrorContext } from '@/lib/errors';
+import * as host from '@/views/host';
+import { JsxView } from '@/views/host/jsx-view';
+
+import { withMounted } from '../render';
+import { scriptUrl } from '../urls';
+import { connectFrame, prepareFrame } from './sandbox-fixture';
 
 function Location() {
     const location = useLocation();

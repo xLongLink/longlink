@@ -1,15 +1,17 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { z } from 'zod';
-import { toast } from 'sonner';
-import { ApiError } from '@/lib/api';
-import { it, vi, expect } from 'vitest';
-import { useApiError } from '@/lib/errors';
-import { ApiProvider } from '@/components/api';
-import { mountRoot, withMounted } from '../render';
-import { act, StrictMode, useEffect } from 'react';
-import { apiQueryOptions } from '@/lib/react-query';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { act, StrictMode, useEffect } from 'react';
+import { toast } from 'sonner';
+import { expect, it, vi } from 'vitest';
+import { z } from 'zod';
+
+import { ApiProvider } from '@/components/api';
+import { ApiError } from '@/lib/api';
+import { useApiError } from '@/lib/errors';
+import { apiQueryOptions } from '@/lib/react-query';
+
+import { mountRoot, withMounted } from '../render';
 
 /** Reports a workflow failure discovered by an initial mounted effect. */
 function InitialFailure({ failure }: { failure: ApiError }) {

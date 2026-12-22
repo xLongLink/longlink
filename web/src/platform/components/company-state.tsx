@@ -1,7 +1,8 @@
-import { ApiError } from '@/lib/api';
-import NotFoundLayout from '@/components/layouts/not-found';
 import { Button, Heading, Link, Stack } from '@xlonglink/core/ui';
 import { isRouteErrorResponse, useLocation, useRevalidator, useRouteError } from 'react-router';
+
+import NotFoundLayout from '@/components/layouts/not-found';
+import { ApiError } from '@/lib/api';
 
 /** Keeps company route loading within the public site layout. */
 export function CompanyLoading() {
