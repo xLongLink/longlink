@@ -1,6 +1,8 @@
 import httpx2
 import asyncio
+import logging
 import secrets
+import argparse
 from uuid import UUID
 from pathlib import Path
 from datetime import UTC, datetime
@@ -110,8 +112,14 @@ async def create_organization(client: httpx2.AsyncClient) -> OrganizationIdentit
     return OrganizationIdentity.model_validate(response.json())
 
 
-async def create_sample(client: httpx2.AsyncClient, settings: SeedSettings, organization: OrganizationIdentity) -> None:
-    """Recreate the local sample with a fresh database and wait until it is ready."""
+async def create_sample(
+    client: httpx2.AsyncClient,
+    settings: SeedSettings,
+    organization: OrganizationIdentity,
+    *,
+    reset_sample: bool,
+) -> None:
+    """Create the sample and preserve existing data unless a reset was requested."""
 
     # Find only the seeded sample; leave other Organization Solutions untouched.
     response = await client.get(f"/api/v1/organizations/{organization.id}/solutions")
@@ -123,6 +131,10 @@ async def create_sample(client: httpx2.AsyncClient, settings: SeedSettings, orga
         raise RuntimeError(f"Multiple development Solutions match {SAMPLE_SOLUTION}; select one before seeding")
     solution = next(iter(matches), None)
     if solution is not None:
+        if not reset_sample:
+            logging.getLogger(__name__).warning("Keeping the deployed sample. To delete its data and replace it: make seed RESET_SAMPLE=1")
+            return
+
         # Request normal lifecycle cleanup so the old schema, credentials, and attachments are removed together.
         print("Removing the local sample Solution, including its database and attachments.")
         response = await client.delete(f"/api/v1/solutions/{solution.id}")
@@ -402,8 +414,8 @@ async def create_invoice(organization_id: UUID) -> None:
     print("Example Stripe test invoice ready for ACME Ink.")
 
 
-async def seed(settings: SeedSettings) -> None:
-    """Reuse local infrastructure and recreate the seeded sample Solution."""
+async def seed(settings: SeedSettings, *, reset_sample: bool) -> None:
+    """Seed local infrastructure and the sample Solution."""
 
     # Never provision development payment fixtures with live Stripe credentials.
     if env.STRIPE_SECRET_KEY is not None and not env.STRIPE_SECRET_KEY.startswith(("sk_test_", "rk_test_")):
@@ -437,7 +449,7 @@ async def seed(settings: SeedSettings) -> None:
                     await asyncio.sleep(1)
 
             await create_invoice(organization.id)
-            await create_sample(client, settings, organization)
+            await create_sample(client, settings, organization, reset_sample=reset_sample)
 
         # Release the seed process's database pool after all API workflows finish.
         finally:
@@ -447,8 +459,11 @@ async def seed(settings: SeedSettings) -> None:
 def main() -> None:
     """Seed local development from a synchronous entrypoint."""
 
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--reset-sample", action="store_true", help="Replace the deployed sample, including its database and attachments.")
+    args = parser.parse_args()
     settings = SeedSettings()
-    asyncio.run(seed(settings))
+    asyncio.run(seed(settings, reset_sample=args.reset_sample))
 
 
 if __name__ == "__main__":

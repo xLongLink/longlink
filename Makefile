@@ -1,7 +1,9 @@
-.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web sdk seed main
+.PHONY: install apt check format build test up image down clear api mcp stripe tunnel web web-deps sample sdk seed main
 
 # Keep user-installed development tools available across separate make invocations.
 export PATH := $(HOME)/.bun/bin:$(HOME)/.local/bin:$(PATH)
+CONFIRM :=
+RESET_SAMPLE :=
 
 # Install host requirements (make, docker, k3d, helm, kubectl, uv, Bun) on Ubuntu.
 apt:
@@ -32,22 +34,24 @@ apt:
 	fi
 
 # Install all development dependencies.
-install:
-	@umask 077; cp --update=none api/.env.sample api/.env
+install: api/.env web-deps
 	cd api && uv sync --locked --extra dev
 	cd sdk/python && uv sync --locked --group dev
 	cd sdk/bun && bun install --frozen-lockfile
+
+api/.env:
+	@umask 077; cp --update=none api/.env.sample api/.env
+
+web-deps:
 	cd web && bun install --frozen-lockfile
 
 
-# Reset local main to origin and remove branches absent from origin.
+# Update main without discarding local commits or edits.
 main:
+	@test -z "$$(git status --porcelain)" || { echo "Commit or stash local changes first." >&2; exit 1; }
 	git fetch origin --prune
 	git switch main
-	git reset --hard origin/main
-	@for branch in $$(git for-each-ref --format='%(refname:short)' refs/heads); do \
-		if [ "$$branch" != main ] && ! git show-ref --verify --quiet "refs/remotes/origin/$$branch"; then git branch -D -- "$$branch"; fi; \
-	done
+	git merge --ff-only origin/main
 
 
 # Run lint, type, and contract checks.
@@ -78,11 +82,11 @@ build:
 
 
 # Build required bundles and run all test suites.
-test:
-	cd web && bun run build
+test: build
 	cd web && bun run typecheck:views
 	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
 	cd sdk/python && uv run --locked --group dev pytest --cov --cov-report=term-missing
+	cd sdk/bun && bun test tests
 	cd web && bun run test
 
 
@@ -94,7 +98,7 @@ up:
 
 	# Start supporting services and install the shared compute infrastructure.
 	docker compose -f dev/compose.yml up --detach --wait mail
-	@k3d cluster list compute >/dev/null 2>&1 || k3d cluster create --config dev/cluster.yaml
+	@if k3d cluster list compute >/dev/null 2>&1; then k3d cluster start compute; else k3d cluster create --config dev/cluster.yaml; fi
 	# Docker's resolver must reach public registries and the local image registry from the k3d node.
 	@docker exec k3d-compute-server-0 nslookup gcr.io. >/dev/null 2>&1 && docker exec k3d-compute-server-0 nslookup longlink-registry. >/dev/null 2>&1 || { echo 'k3d node DNS cannot resolve public or local image registries. Check host/VPN DNS and the Docker network before deploying.' >&2; exit 1; }
 	@umask 077; k3d kubeconfig get compute > dev/kubeconfig.yaml
@@ -114,42 +118,36 @@ up:
 	curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 --cacert "$$certificates/storage.crt" --output /dev/null https://storage.localhost:9443/health/ready
 
 
-# Build and push the local sample, preserving an existing development project.
-# Keep sample preparation explicit in image and sdk so each workflow remains standalone.
-image:
+# Build the SDK and initialize the local sample once.
+sample: web-deps
 	cd web && bun run build:sdk
-	@if [ ! -d sdk/python/dev ]; then \
+	@if [ ! -e sdk/python/dev ]; then \
 		cd sdk/python && uv run --locked longlink init --folder dev --name sample && \
 		printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> dev/pyproject.toml; \
 	fi
+	@test -f sdk/python/dev/pyproject.toml || { echo "Check the existing sample in sdk/python/dev." >&2; exit 1; }
+
+image: sample
 	cd sdk/python && uv run --locked python ../../dev/scripts/image.py
 
 
-# Stop local services and remove generated cluster, API, and sample Solution state.
+# Stop local services without deleting their data.
 down:
-	@if k3d cluster list compute >/dev/null 2>&1; then k3d cluster delete compute; fi
-	@k3d registry delete longlink-registry >/dev/null 2>&1 || :
-	docker compose -f dev/compose.yml down --remove-orphans
-	rm -f api/dev.db dev/kubeconfig.yaml
-	# Remove the local sample, including any edits; make seed or make sdk recreates it.
-	rm -rf sdk/python/dev
-	# Reap volumes orphaned by removed containers and superseded image layers.
-	@docker volume ls -qf dangling=true | xargs -r docker volume rm
-	docker image prune -f
+	@if k3d cluster list compute >/dev/null 2>&1; then k3d cluster stop compute; fi
+	docker compose -f dev/compose.yml stop mail
 
 
 # Reset local development state without changing tracked files or unrelated Docker resources.
 clear:
+	@test "$$CONFIRM" = 1 || { echo "Run make clear CONFIRM=1 to delete the local cluster, registry, mail and API database." >&2; exit 1; }
 	@if k3d cluster list compute >/dev/null 2>&1; then k3d cluster delete compute; fi
 	@if k3d registry list longlink-registry >/dev/null 2>&1; then k3d registry delete longlink-registry; fi
-	docker compose -f dev/compose.yml down --volumes --remove-orphans
-	# Delete all ignored files, including environments, databases, dependencies, and local secrets.
-	git clean -fdX
+	docker compose -f dev/compose.yml rm --stop --force --volumes mail
+	rm -f api/dev.db api/dev.db-wal api/dev.db-shm api/dev.db-journal dev/kubeconfig.yaml
 
 
 # Prepare and run the local LongLink Platform API server.
-api:
-	@umask 077; cp --update=none api/.env.sample api/.env
+api: api/.env
 	cd api && uv run --locked alembic upgrade head
 	cd api && DEV_SERVER=true uv run --locked uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 
@@ -190,26 +188,13 @@ tunnel:
 
 
 # Run the web development server.
-web:
-	cd web && bun install --frozen-lockfile
+web: web-deps
 	cd web && bun run dev
 
 
-# Recreate and run the local sample Solution from the current scaffold.
-sdk:
-	cd web && bun install --frozen-lockfile
-	cd web && bun run build:sdk
-	# Remove only the generated sample, including its database, storage, and local edits.
-	rm -rf -- sdk/python/dev
-	cd sdk/python && uv run --locked longlink init --folder dev --name sample
-	printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> sdk/python/dev/pyproject.toml
+sdk: sample
 	cd sdk/python/dev && uv run longlink dev
 
 
-# Recreate the local sample files, deployed Solution, database, and attachments after the Platform API starts.
-seed:
-	# Remove the generated sample, including any local edits, before rebuilding it.
-	rm -rf sdk/python/dev
-	$(MAKE) image
-	@umask 077; cp --update=none api/.env.sample api/.env
-	cd api && uv run --locked python ../dev/scripts/seed.py
+seed: api/.env image
+	cd api && uv run --locked python ../dev/scripts/seed.py $(if $(filter 1,$(RESET_SAMPLE)),--reset-sample)

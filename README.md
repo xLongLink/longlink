@@ -118,6 +118,8 @@ make web    # In the second terminal, after seeding finishes
 
 The default development email address is `admin@admin.com`, and the password is `admin`.
 
+`make seed` keeps the deployed sample. To replace it and delete its database and attachments, run `make seed RESET_SAMPLE=1`.
+
 View local verification, password-reset, and invitation emails in [Mailpit](http://localhost:8025/) after running `make up`.
 
 ### Develop the SDK runtime
@@ -138,11 +140,15 @@ For Python, run:
 make sdk
 ```
 
+`make sdk` and `make seed` reuse the local project in `sdk/python/dev`.
+
 ### Stop local services
 
 ```bash
 make down
 ```
+
+Run `make up` to resume. To delete the local cluster, registry, mail and API database, run `make clear CONFIRM=1`. This keeps your `.env` files and local sample project.
 
 <br />
 <br />

@@ -12,12 +12,7 @@ from src.database.models.organizations import Organization
 
 
 async def save_card(organization: Organization, hosted: stripe.checkout.Session, connection: stripe.StripeClient) -> None:
-    """Save the verified invoice payment method directly on its Organization.
-
-    Raises:
-        HTTPException: With status 409 if the card-registration session is incomplete.
-
-    """
+    """Save the verified invoice payment method directly on its Organization."""
     if organization.stripe_customer_id is None:
         return
     # A delayed or unrelated Checkout cannot replace this Organization's default card.
@@ -32,8 +27,23 @@ async def save_card(organization: Organization, hosted: stripe.checkout.Session,
 
     # Verify the completed setup intent before retaining its payment method.
     intent = await connection.v1.setup_intents.retrieve_async(hosted.setup_intent)
+    await save_setup_intent(organization, intent, connection)
+
+
+async def save_setup_intent(organization: Organization, intent: stripe.SetupIntent, connection: stripe.StripeClient) -> None:
+    """Set the invoice card from a successful setup for this customer.
+
+    Raises:
+        HTTPException: If the setup is incomplete or belongs to another customer.
+
+    """
     # Only a successful setup for this customer authorizes future invoice payments.
-    if intent.status != "succeeded" or intent.customer != organization.stripe_customer_id or not isinstance(intent.payment_method, str):
+    if (
+        organization.stripe_customer_id is None
+        or intent.status != "succeeded"
+        or intent.customer != organization.stripe_customer_id
+        or not isinstance(intent.payment_method, str)
+    ):
         raise HTTPException(status_code=409, detail="Card registration is not complete")
 
     # Stripe retains payment details; the local reference permits usage beyond the free allowance.

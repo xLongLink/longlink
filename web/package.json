@@ -10,7 +10,7 @@
         "build:sdk": "bun scripts/build.tsx sdk",
         "check": "bun lint --quiet && bun fmt --check",
         "tsc": "bun node_modules/typescript7/bin/tsc",
-        "typecheck": "bun run tsc && bun run build:sdk shared && bun run typecheck:views",
+        "typecheck": "bun run tsc && bun scripts/declarations.ts && bun run typecheck:views --types ../../../build/types/frontend",
         "typecheck:views": "bun run tsc -p tests/views/fixtures/tsconfig.json",
         "export:platform-api": "uv --directory ../api run --env-file .env.sample python -m scripts.openapi",
         "format": "bun fmt",
