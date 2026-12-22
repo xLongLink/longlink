@@ -4,8 +4,8 @@ import ViewLayout, { ExampleWindow } from './view-layout';
 
 export function TextExample() {
     return (
-        <Text as="p" size="sm" tone="muted">
-            Normal <b>bold</b> and <i>italic</i>
+        <Text as="p" size="sm" tone="muted" multiline>
+            {'Bahnhofstrasse 1\n8001 Zürich'}
         </Text>
     );
 }
@@ -17,8 +17,8 @@ export function TextExample() {
 ```jsx
 function Example() {
     return (
-        <Text as="p" size="sm" tone="muted">
-            Normal <b>bold</b> and <i>italic</i>
+        <Text as="p" size="sm" tone="muted" multiline>
+            {'Bahnhofstrasse 1\n8001 Zürich'}
         </Text>
     );
 }

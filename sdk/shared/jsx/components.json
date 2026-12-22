@@ -2390,7 +2390,13 @@
                     "description": "Renders inline text or a semantic paragraph."
                 },
                 { "name": "children", "type": "ReactNode", "description": "Text content." },
-                { "name": "font", "type": "\"mono\"", "description": "Uses monospace text and wraps long identifiers." },
+                { "name": "font", "type": "\"mono\"", "description": "Uses monospace text." },
+                {
+                    "name": "multiline",
+                    "type": "boolean",
+                    "description": "Preserves line breaks unless maxLines is 1. Long words wrap by default.",
+                    "default": false
+                },
                 {
                     "name": "size",
                     "type": "\"xs\" | \"sm\" | \"base\" | \"lg\" | \"xl\" | \"2xl\"",
