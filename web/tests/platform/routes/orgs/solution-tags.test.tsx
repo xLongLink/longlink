@@ -110,7 +110,7 @@ it.each(['unchanged', 'cleared', 'unknown'] as const)('submits only explicit tag
     const { writes, user, completed } = session;
     await withMounted(
         <SolutionTags
-            base={`/api/v1/organizations/${membership.organization.id}`}
+            organizationId={membership.organization.id}
             tags={tags}
             solution={{
                 id: '00000000-0000-4000-8000-000000000004',

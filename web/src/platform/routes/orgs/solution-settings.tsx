@@ -160,7 +160,7 @@ function SolutionDialog({ selected, organizationId, tags, onSaved, onClose }: So
         return (
             <SolutionTags
                 key={selected.solution.id}
-                base={`/api/v1/organizations/${organizationId}`}
+                organizationId={organizationId}
                 tags={tags}
                 solution={selected.solution}
                 onSaved={onSaved}

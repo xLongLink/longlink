@@ -102,19 +102,22 @@ it.each(['create', 'edit'] as const)(
     async (mode) => {
         using session = tabDraft(mode);
         const { tag, completed, writes, events } = session;
+        const close = vi.fn<() => void>();
         await withMounted(
             <TagForm
-                base={`/api/v1/organizations/${membership.organization.id}`}
+                path={`/api/v1/organizations/${membership.organization.id}/tags`}
                 tag={tag}
-                onSuccess={completed}
-                onClose={vi.fn<() => void>()}
+                onSaved={completed}
+                onClose={close}
             />,
             async () => {
                 const controls = tabControls(mode);
                 await validateName(controls, session);
                 const payload = await submitDraft(controls, session, mode);
+                expect(close).not.toHaveBeenCalled();
                 await act(async () => events.click(controls.submit));
-                await vi.waitFor(() => expect(completed).toHaveBeenCalledOnce());
+                await vi.waitFor(() => expect(close).toHaveBeenCalledOnce());
+                expect(completed).toHaveBeenCalledOnce();
                 expect(writes).toEqual([payload, payload]);
             }
         );

@@ -147,19 +147,21 @@ function MemberTable({ members, role, setMember }: MemberTableProps) {
 export default function MembersSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
     const { members, member, setMember, closeMember, confirmChange } = useMembers(base);
     const selectedMember = member ? members.find((row) => row.user.id === member.id) : undefined;
+    const action = member?.action;
+    const removing = action?.kind === 'remove';
     return (
         <>
             <MemberTable members={members} role={role} setMember={setMember} />
-            {selectedMember && permissions.canManageMember(role, selectedMember.role) && member && (
+            {selectedMember && permissions.canManageMember(role, selectedMember.role) && action && (
                 <MembershipConfirmation
-                    destructive={member.action.kind === 'remove'}
-                    title={member.action.kind === 'remove' ? 'Remove member' : 'Change role'}
+                    destructive={removing}
+                    title={removing ? 'Remove member' : 'Change role'}
                     description={
-                        member.action.kind === 'remove'
+                        removing
                             ? `Remove ${selectedMember.user.name} from this organization? Access is revoked immediately.`
-                            : `Change ${selectedMember.user.name} to ${member.action.role}?`
+                            : `Change ${selectedMember.user.name} to ${action.role}?`
                     }
-                    actionLabel={member.action.kind === 'remove' ? 'Remove member' : 'Confirm'}
+                    actionLabel={removing ? 'Remove member' : 'Confirm'}
                     onClose={closeMember}
                     onConfirm={confirmChange}
                 />

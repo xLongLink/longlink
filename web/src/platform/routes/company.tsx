@@ -38,8 +38,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
 
 async function loadCompany(slug: string, signal: AbortSignal) {
     try {
-        const payload = await api.get(`/api/v1/companies/${encodeURIComponent(slug)}`, { signal }).json<unknown>();
-        return zCompanyProfile.parse(payload);
+        return await api.get(`/api/v1/companies/${encodeURIComponent(slug)}`, { signal }).json(zCompanyProfile);
     } catch (error) {
         if (error instanceof ApiError && error.status === 409 && slug.length <= 255) {
             const uid = slug.toUpperCase().replaceAll(/[-.]/gu, '');

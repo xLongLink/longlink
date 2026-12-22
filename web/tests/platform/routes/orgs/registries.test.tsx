@@ -115,6 +115,7 @@ async function connect(output: HTMLElement, { credentials }: Session) {
 
 async function cancelPending() {
     expect(document.querySelector('[role="dialog"] form')?.getAttribute('aria-busy')).toBe('true');
+    expect(document.querySelector('[role="dialog"] fieldset')?.getAttribute('aria-busy')).toBe('true');
     const cancel = [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(
         (button) => button.textContent === 'Cancel'
     );

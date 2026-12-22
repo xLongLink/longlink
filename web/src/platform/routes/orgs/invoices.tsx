@@ -40,6 +40,7 @@ export default function Invoices({ base, canManage }: { base: string; canManage:
 }
 
 function InvoiceRow({ row, base }: { row: ReturnType<typeof schemas.zPaymentInvoice.parse>; base: string }) {
+    const label = row.number ?? row.id;
     const currency = row.currency.toUpperCase();
     const fractionDigits =
         new Intl.NumberFormat(undefined, { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 2;
@@ -49,10 +50,10 @@ function InvoiceRow({ row, base }: { row: ReturnType<typeof schemas.zPaymentInvo
             <TableCell>
                 {row.hosted_invoice_url !== null && row.hosted_invoice_url !== '' ? (
                     <Link href={row.hosted_invoice_url} isExternalLink>
-                        {row.number ?? row.id}
+                        {label}
                     </Link>
                 ) : (
-                    (row.number ?? row.id)
+                    label
                 )}
             </TableCell>
             <TableCell>

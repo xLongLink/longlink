@@ -8,13 +8,13 @@ import { useSelection } from '@/lib/hooks/use-selection';
 import { RegistryForm } from '@/platform/routes/orgs/dialogs/registry-form';
 
 interface RegistryTableProps {
-    base: string;
+    path: string;
     canMaintain: boolean;
     connections: ReturnType<typeof schemas.zRegistryResponse.parse>[];
     invalidate: () => Promise<void>;
 }
 
-function RegistryTable({ connections, invalidate, base, canMaintain }: RegistryTableProps) {
+function RegistryTable({ connections, invalidate, path, canMaintain }: RegistryTableProps) {
     const confirm = useConfirm();
     return (
         <Table wrap>
@@ -35,7 +35,7 @@ function RegistryTable({ connections, invalidate, base, canMaintain }: RegistryT
                                             actionLabel: 'Delete',
                                             actionVariant: 'destructive',
                                             onAction: async () => {
-                                                await api.delete(`${base}/registries/${row.id}`);
+                                                await api.delete(`${path}/${row.id}`);
                                                 await invalidate();
                                             }
                                         })
@@ -61,7 +61,8 @@ function RegistryTable({ connections, invalidate, base, canMaintain }: RegistryT
 
 /** Lists organization-owned registry connections without loading credentials. */
 export default function Registries({ base, canMaintain }: { base: string; canMaintain: boolean }) {
-    const [connections, invalidate] = useApi(`${base}/registries`, schemas.zRegistryResponse.array());
+    const path = `${base}/registries`;
+    const [connections, invalidate] = useApi(path, schemas.zRegistryResponse.array());
     const [action, setAction, closeAction] = useSelection<symbol>();
 
     return (
@@ -79,13 +80,13 @@ export default function Registries({ base, canMaintain }: { base: string; canMai
                     <Separator />
                 </Stack>
                 <RegistryTable
-                    base={base}
+                    path={path}
                     canMaintain={canMaintain}
                     connections={connections}
                     invalidate={invalidate}
                 />
             </Stack>
-            {action && <RegistryForm base={base} onSaved={invalidate} onClose={closeAction} />}
+            {action && <RegistryForm path={path} onSaved={invalidate} onClose={closeAction} />}
         </>
     );
 }

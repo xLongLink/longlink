@@ -8,11 +8,11 @@ import { useSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 
 export function RegistryForm({
-    base,
+    path,
     onSaved,
     onClose
 }: {
-    base: string;
+    path: string;
     onSaved: () => Promise<void>;
     onClose: () => void;
 }) {
@@ -20,7 +20,7 @@ export function RegistryForm({
 
     const submit = useSubmit(
         async (data: { credential: string }) => {
-            await api.post(`${base}/registries`, { json: data });
+            await api.post(path, { json: data });
             await onSaved();
             onClose();
         },

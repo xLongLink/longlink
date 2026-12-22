@@ -10,6 +10,7 @@ import {
     TableRow,
     Text
 } from '@xlonglink/core/ui';
+import type { z } from 'zod';
 
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
@@ -20,32 +21,14 @@ import type { OrganizationContext } from '@/platform/layouts/organization';
 import * as permissions from '@/platform/permissions';
 import { InviteMember } from '@/platform/routes/orgs/dialogs/invite-member';
 
-function useInvitationList(base: string) {
-    // Load and invalidate invitations independently of member access.
-    const [invitations, invalidateInvitations] = useApi(
-        `${base}/invitations`,
-        schemas.zOrganizationInvitationResponse.array()
-    );
-
-    // Serialize revocation until the refreshed list is available.
-    const { isPending: revoking, run } = useAction();
-
-    function revokeInvitation(id: string) {
-        run(async () => {
-            await api.delete(`${base}/invitations/${id}`);
-            await invalidateInvitations();
-        });
-    }
-
-    return { invitations, revoking, revokeInvitation, invalidateInvitations };
+interface InvitationTableProps {
+    invitations: z.output<typeof schemas.zOrganizationInvitationResponse>[];
+    revoking: boolean;
+    revokeInvitation: (id: string) => void;
+    canMaintain: boolean;
 }
 
-function InvitationTable({
-    invitations,
-    revoking,
-    revokeInvitation,
-    canMaintain
-}: Omit<ReturnType<typeof useInvitationList>, 'invalidateInvitations'> & { canMaintain: boolean }) {
+function InvitationTable({ invitations, revoking, revokeInvitation, canMaintain }: InvitationTableProps) {
     return (
         <Table wrap>
             <TableBody>
@@ -87,7 +70,17 @@ function InvitationTable({
 export default function InvitationsSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
     const [invitationAttempt, setInvitationAttempt, closeInvitation] = useSelection<symbol>();
     const canMaintain = permissions.canMaintain(role);
-    const { invalidateInvitations, ...table } = useInvitationList(base);
+    const path = `${base}/invitations`;
+    const [invitations, invalidateInvitations] = useApi(path, schemas.zOrganizationInvitationResponse.array());
+    const { isPending: revoking, run } = useAction();
+
+    function revokeInvitation(id: string) {
+        run(async () => {
+            await api.delete(`${path}/${id}`);
+            await invalidateInvitations();
+        });
+    }
+
     return (
         <>
             <Stack gap={0}>
@@ -102,11 +95,16 @@ export default function InvitationsSection({ base, role }: { base: string; role:
                     </Stack>
                     <Separator />
                 </Stack>
-                <InvitationTable {...table} canMaintain={canMaintain} />
+                <InvitationTable
+                    invitations={invitations}
+                    revoking={revoking}
+                    revokeInvitation={revokeInvitation}
+                    canMaintain={canMaintain}
+                />
             </Stack>
             {invitationAttempt !== null && (
                 <InviteMember
-                    base={base}
+                    path={path}
                     canInviteAdmin={permissions.canAdminister(role)}
                     onSettled={invalidateInvitations}
                     onClose={closeInvitation}

@@ -15,13 +15,10 @@ interface Props {
     onClose: () => void;
 }
 
-function useSolutionDraft() {
-    const [stage, setStage] = useState<'image' | 'configure'>('image');
-    const [inspection, setInspection] = useState<{
-        source: string;
-        metadata: z.output<typeof schemas.zLongLinkMetadata>;
-    }>();
-    const schema = schemas.zSolutionCreate
+type Metadata = z.output<typeof schemas.zLongLinkMetadata>;
+
+function creationSchema(metadata?: Metadata) {
+    return schemas.zSolutionCreate
         .extend({
             image: z.string().trim().min(1),
             name: z.string().trim().pipe(schemas.zSolutionCreate.shape.name),
@@ -29,7 +26,7 @@ function useSolutionDraft() {
             envs: schemas.zSolutionCreate.shape.envs.unwrap()
         })
         .superRefine((values, context) => {
-            for (const environment of inspection?.metadata.environments ?? []) {
+            for (const environment of metadata?.environments ?? []) {
                 if (environment.required && !values.envs[environment.name]?.trim()) {
                     context.addIssue({
                         code: 'custom',
@@ -38,110 +35,87 @@ function useSolutionDraft() {
                     });
                 }
             }
-        });
-
-    const form = useForm({
-        resolver: zodResolver(schema),
-        defaultValues: { image: '', name: '', description: '', envs: {} }
-    });
-    return { form, inspection, setInspection, stage, setStage };
+        })
+        .transform((data) => ({
+            ...data,
+            description: data.description || null,
+            envs: Object.fromEntries(Object.entries(data.envs).filter(([, value]) => value !== ''))
+        }));
 }
 
-type Draft = ReturnType<typeof useSolutionDraft>;
+async function inspectImage(organizationId: string, image: string, signal: AbortSignal) {
+    try {
+        const metadata = await api(`/api/v1/organizations/${organizationId}/image`, {
+            searchParams: { image },
+            signal
+        }).json(schemas.zLongLinkMetadata);
+        if (!signal.aborted) return metadata;
+    } catch (error) {
+        if (!signal.aborted) throw error;
+    }
+    return null;
+}
 
-function useInspection(organizationId: string, { form, inspection, setInspection, setStage }: Draft) {
+function useCreation({ organizationId, onSaved, onClose }: Props) {
+    const [stage, setStage] = useState<'image' | 'configure'>('image');
+    const [inspection, setInspection] = useState<{ source: string; metadata: Metadata }>();
+    const form = useForm({
+        resolver: zodResolver(creationSchema(inspection?.metadata)),
+        defaultValues: { image: '', name: '', description: '', envs: {} }
+    });
     const request = useRef<AbortController | null>(null);
 
-    // Cancel an unfinished inspection when the dialog's attempt ends.
     useEffect(() => () => request.current?.abort(), []);
 
-    function configure(image: string, metadata: z.output<typeof schemas.zLongLinkMetadata>) {
-        form.setValue('image', image);
-        form.setValue('description', metadata.description ?? '');
-        form.setValue('envs', Object.fromEntries((metadata.environments ?? []).map(({ name }) => [name, ''])));
-        form.clearErrors();
-        setInspection({ source: image, metadata });
+    async function inspect(image: string) {
+        if (inspection?.source !== image) {
+            request.current = new AbortController();
+            const metadata = await inspectImage(organizationId, image, request.current.signal);
+            if (!metadata) return;
+            form.setValue('image', image);
+            form.setValue('description', metadata.description ?? '');
+            form.setValue('envs', Object.fromEntries((metadata.environments ?? []).map(({ name }) => [name, ''])));
+            form.clearErrors();
+            setInspection({ source: image, metadata });
+        }
         setStage('configure');
     }
 
-    async function inspect(image: string) {
-        const controller = new AbortController();
-        request.current = controller;
-        try {
-            const metadata = await api(`/api/v1/organizations/${organizationId}/image`, {
-                searchParams: { image },
-                signal: controller.signal
-            }).json(schemas.zLongLinkMetadata);
+    const create = form.handleSubmit(async (json) => {
+        if (!inspection || json.image !== inspection.source) return;
+        await api.post(`/api/v1/organizations/${organizationId}/solutions`, { json });
+        await onSaved();
+        onClose();
+    });
 
-            if (controller.signal.aborted) return;
-
-            configure(image, metadata);
-        } catch (error) {
-            if (!controller.signal.aborted) throw error;
-        }
-    }
-
-    return async () => {
-        if (!(await form.trigger('image', { shouldFocus: true }))) return;
-        const image = form.getValues('image').trim();
-
-        if (inspection?.source === image) {
-            setStage('configure');
-            return;
-        }
-        await inspect(image);
-    };
-}
-
-function useCreation({ organizationId, onSaved, onClose }: Props, draft: Draft) {
-    const { form, inspection, stage } = draft;
-    const inspect = useInspection(organizationId, draft);
-    return useSubmit(
+    const message =
+        stage === 'image'
+            ? 'Could not inspect the image. Please try again.'
+            : 'Could not create the Solution. Please try again.';
+    const submit = useSubmit(
         async () => {
             form.clearErrors('root');
-
-            if (stage === 'configure') {
-                await form.handleSubmit(async (data) => {
-                    if (!inspection || data.image !== inspection.source) return;
-                    const json = {
-                        ...data,
-                        description: data.description || null,
-                        envs: Object.fromEntries(Object.entries(data.envs).filter(([, value]) => value !== ''))
-                    };
-
-                    await api.post(`/api/v1/organizations/${organizationId}/solutions`, { json });
-                    await onSaved();
-                    onClose();
-                })();
-                return;
-            }
-
-            await inspect();
+            if (stage === 'configure') await create();
+            else if (await form.trigger('image', { shouldFocus: true })) await inspect(form.getValues('image').trim());
         },
-        () =>
-            form.setError('root', {
-                message:
-                    stage === 'image'
-                        ? 'Could not inspect the image. Please try again.'
-                        : 'Could not create the Solution. Please try again.'
-            })
+        () => form.setError('root', { message })
     );
+
+    return { form, stage, inspection, setStage, submit };
 }
 
+type Draft = ReturnType<typeof useCreation>;
+
 function CreationActions({ draft, pending }: { draft: Draft; pending: boolean }) {
-    const { form, stage, setStage } = draft;
+    const { stage, form, setStage } = draft;
+    function back() {
+        form.clearErrors('root');
+        setStage('image');
+    }
     return (
         <Stack direction="horizontal" align="center" gap={2}>
             {stage === 'configure' && (
-                <Button
-                    type="button"
-                    variant="outline"
-                    disabled={pending}
-                    onClick={() => {
-                        form.clearErrors('root');
-                        setStage('image');
-                    }}
-                >
+                <Button type="button" variant="outline" disabled={pending} onClick={back}>
                     Back
                 </Button>
             )}
@@ -194,10 +168,9 @@ function CreationFields({ draft, pending }: { draft: Draft; pending: boolean }) 
 
 /** Owns image inspection and configuration for one creation attempt. */
 export default function CreateSolution(props: Props) {
-    const draft = useSolutionDraft();
-    const { stage, form } = draft;
+    const draft = useCreation(props);
+    const { stage, form, submit } = draft;
     const [pending, startSubmission] = useTransition();
-    const submit = useCreation(props, draft);
     return (
         <IllustratedForm
             form={form}

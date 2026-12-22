@@ -27,63 +27,72 @@ export async function loader({ request }: LoaderFunctionArgs) {
     const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
     const searchParams = companySearch(page, query);
     searchParams.set('page_size', '25');
-    const payload = await api.get('/api/v1/companies', { searchParams, signal: request.signal }).json<unknown>();
+    const payload = await api.get('/api/v1/companies', { searchParams, signal: request.signal }).json(zCompanyPage);
 
-    return { ...zCompanyPage.parse(payload), query };
-}
-
-function useSearchSubmission() {
-    const submit = useSubmit();
-    const reportError = useApiError();
-    return async (form: HTMLFormElement) => {
-        try {
-            await submit(form, { replace: true });
-        } catch (error) {
-            if (error instanceof Error && error.name === 'AbortError') return;
-            reportError(error);
-        }
-    };
+    return { ...payload, query };
 }
 
 function searchQuery(location: { search: string }) {
     return new URLSearchParams(location.search).get('q')?.trim() ?? '';
 }
 
-function useCompanySearch() {
+function useCompanySearch(search: (form: HTMLFormElement) => Promise<void>) {
     const location = useLocation();
     const navigation = useNavigation();
     const searchInput = useRef<HTMLInputElement>(null);
-    const searchTimerRef = useRef(0);
-    const submittedQueryRef = useRef<string | null>(null);
+    const pending = useRef<{ timer: number; query: string | null }>({ timer: 0, query: null });
 
-    useEffect(() => () => clearTimeout(searchTimerRef.current), []);
+    useEffect(() => () => clearTimeout(pending.current.timer), []);
 
     useEffect(() => {
         if (!navigation.location) return;
         const query = searchQuery(navigation.location);
-        if (navigation.location.pathname === location.pathname && query === submittedQueryRef.current) return;
+        if (navigation.location.pathname === location.pathname && query === pending.current.query) return;
 
-        clearTimeout(searchTimerRef.current);
-        submittedQueryRef.current = null;
+        clearTimeout(pending.current.timer);
+        pending.current.query = null;
     }, [location.pathname, navigation.location]);
 
     useEffect(() => {
         const query = searchQuery(location);
-        if (searchInput.current && submittedQueryRef.current !== query) {
+        if (searchInput.current && pending.current.query !== query) {
             searchInput.current.value = query;
         }
-        submittedQueryRef.current = null;
+        pending.current.query = null;
     }, [location]);
-    return { searchInput, searchTimerRef, submittedQueryRef };
+
+    function prepareSearch() {
+        clearTimeout(pending.current.timer);
+        pending.current.query = searchInput.current?.value.trim() ?? '';
+    }
+
+    function scheduleSearch() {
+        clearTimeout(pending.current.timer);
+        const form = searchInput.current?.form;
+        if (!form) return;
+        pending.current.timer = window.setTimeout(() => {
+            prepareSearch();
+            void search(form);
+        }, 250);
+    }
+
+    return { searchInput, prepareSearch, scheduleSearch };
 }
 
 function CompanySearch({ query }: { query: string }) {
-    const { searchInput, searchTimerRef, submittedQueryRef } = useCompanySearch();
-    const search = useSearchSubmission();
-    function prepareSearch() {
-        clearTimeout(searchTimerRef.current);
-        submittedQueryRef.current = searchInput.current?.value.trim() ?? '';
+    const submit = useSubmit();
+    const reportError = useApiError();
+    async function search(form: HTMLFormElement) {
+        try {
+            await submit(form, { replace: true });
+        } catch (error) {
+            if (error instanceof Error && error.name === 'AbortError') return;
+            reportError(error);
+        }
     }
+
+    const { searchInput, prepareSearch, scheduleSearch } = useCompanySearch(search);
+
     return (
         <Form method="get" role="search" onSubmit={prepareSearch}>
             <Stack direction="horizontal" adaptive>
@@ -96,16 +105,7 @@ function CompanySearch({ query }: { query: string }) {
                             aria-label="Search companies"
                             placeholder="Search companies"
                             defaultValue={query}
-                            onChange={() => {
-                                clearTimeout(searchTimerRef.current);
-                                const form = searchInput.current?.form;
-                                if (!form) return;
-
-                                searchTimerRef.current = window.setTimeout(() => {
-                                    prepareSearch();
-                                    void search(form);
-                                }, 250);
-                            }}
+                            onChange={scheduleSearch}
                         />
                     </Field>
                 </Item>

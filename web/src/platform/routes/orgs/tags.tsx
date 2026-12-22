@@ -27,11 +27,11 @@ import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
 type Tag = z.output<typeof zOrganizationTagResponse>;
 type TagAction = { kind: 'create' } | { kind: 'edit'; tag: Tag };
 
-function useMoveTab(base: string, refreshTags: () => Promise<void>) {
+function useMoveTab(path: string, refreshTags: () => Promise<void>) {
     const reportError = useApiError();
     return useMutation({
         mutationFn: async ({ id, direction }: { id: string; direction: 'up' | 'down' }) => {
-            await api.post(`${base}/tags/${id}/move`, { json: { direction } });
+            await api.post(`${path}/${id}/move`, { json: { direction } });
             await refreshTags();
         },
         onError: reportError,
@@ -40,12 +40,13 @@ function useMoveTab(base: string, refreshTags: () => Promise<void>) {
     });
 }
 
-function useTabActions(base: string, tags: Tag[]) {
+function useTabActions(base: string, tagCount: number) {
     const confirm = useConfirm();
     const [action, setAction, closeAction] = useSelection<TagAction>();
-    const refreshTags = useApiInvalidation(`${base}/tags`);
+    const path = `${base}/tags`;
+    const refreshTags = useApiInvalidation(path);
     const refreshSolutions = useApiInvalidation(`${base}/solutions`);
-    const move = useMoveTab(base, refreshTags);
+    const move = useMoveTab(path, refreshTags);
 
     function actions(tag: Tag, index: number): DropdownItem[] {
         if (move.isPending) return [];
@@ -60,7 +61,7 @@ function useTabActions(base: string, tags: Tag[]) {
             {
                 label: 'Move Down',
                 icon: 'arrow-down',
-                disabled: index === tags.length - 1,
+                disabled: index === tagCount - 1,
                 onClick: () => move.mutate({ id: tag.id, direction: 'down' })
             },
             {
@@ -74,7 +75,7 @@ function useTabActions(base: string, tags: Tag[]) {
                         actionLabel: 'Delete',
                         actionVariant: 'destructive',
                         onAction: async () => {
-                            await api.delete(`${base}/tags/${tag.id}`);
+                            await api.delete(`${path}/${tag.id}`);
                             await Promise.all([refreshTags(), refreshSolutions()]);
                         }
                     })
@@ -82,18 +83,10 @@ function useTabActions(base: string, tags: Tag[]) {
         ];
     }
 
-    return { action, setAction, closeAction, actions, refreshTags };
+    return { action, setAction, closeAction, actions, refreshTags, path };
 }
 
-function TabTable({
-    tags,
-    canMaintain,
-    actions
-}: {
-    tags: Tag[];
-    canMaintain: boolean;
-    actions: (tag: Tag, index: number) => DropdownItem[];
-}) {
+function TabTable({ tags, actions }: { tags: Tag[]; actions?: (tag: Tag, index: number) => DropdownItem[] }) {
     return (
         <Table wrap>
             <TableBody>
@@ -105,7 +98,7 @@ function TabTable({
                                 <Text>{tag.name}</Text>
                             </Stack>
                         </TableCell>
-                        {canMaintain && (
+                        {actions && (
                             <TableCell align="end">
                                 <Dropdown
                                     align="end"
@@ -122,7 +115,7 @@ function TabTable({
                 ))}
                 {tags.length === 0 && (
                     <TableRow>
-                        <TableCell colSpan={canMaintain ? 2 : 1} align="center">
+                        <TableCell colSpan={actions ? 2 : 1} align="center">
                             <Empty title="No data" />
                         </TableCell>
                     </TableRow>
@@ -133,7 +126,7 @@ function TabTable({
 }
 
 export default function TabsSection({ base, tags, canMaintain }: { base: string; tags: Tag[]; canMaintain: boolean }) {
-    const { action, setAction, closeAction, refreshTags, actions } = useTabActions(base, tags);
+    const { action, setAction, closeAction, refreshTags, actions, path } = useTabActions(base, tags.length);
     return (
         <Stack gap={0}>
             <Stack gap={3}>
@@ -149,17 +142,14 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
                 </Stack>
                 <Separator />
             </Stack>
-            <TabTable tags={tags} canMaintain={canMaintain} actions={actions} />
+            <TabTable tags={tags} actions={canMaintain ? actions : undefined} />
             {action && (
                 <TagForm
                     key={action.kind === 'create' ? 'create' : action.tag.id}
-                    base={base}
+                    path={path}
                     tag={action.kind === 'create' ? null : action.tag}
                     onClose={closeAction}
-                    onSuccess={async () => {
-                        await refreshTags();
-                        closeAction();
-                    }}
+                    onSaved={refreshTags}
                 />
             )}
         </Stack>
