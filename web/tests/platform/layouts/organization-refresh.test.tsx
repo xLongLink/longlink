@@ -7,7 +7,6 @@ import { Route, Routes, useNavigate } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
-import Organization from '@/platform/layouts/organization';
 import Layout from '@/platform/layouts/organization-access';
 import Solutions from '@/platform/routes/orgs/organization';
 
@@ -145,9 +144,7 @@ it('keeps the shell and current content during refresh, but clears content when 
                 <Navigation />
                 <Routes>
                     <Route element={<Layout />}>
-                        <Route element={<Organization />}>
-                            <Route path="/orgs/:organization" element={<Solutions />} />
-                        </Route>
+                        <Route path="/orgs/:organization" element={<Solutions />} />
                     </Route>
                 </Routes>
             </TestAccountProvider>

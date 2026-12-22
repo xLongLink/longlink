@@ -1,13 +1,10 @@
 import { useIsFetching, useQuery } from '@tanstack/react-query';
-import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Button, Dropdown, Spinner, Stack } from '@xlonglink/core/ui';
 import { Settings } from 'lucide-react';
-import type { ComponentProps } from 'react';
-import { Outlet, useLocation, useOutletContext, useParams } from 'react-router';
+import { useLocation, useOutletContext, useParams } from 'react-router';
 import type { z } from 'zod';
 
-import { ApiBoundary } from '@/components/api';
-import Platform from '@/components/layouts/platform';
+import { Navigation } from '@/components/ui/navigation';
 import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
 import { type OrganizationIdentity, OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { zOrganizationTagResponse, type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
@@ -20,11 +17,6 @@ export type OrganizationContext = z.output<typeof zUserOrganizationMembership> &
     tags: z.output<typeof zOrganizationTagResponse>[];
     activeTag: z.output<typeof zOrganizationTagResponse> | undefined;
 };
-
-type OrganizationFrameProps = Pick<
-    ComponentProps<typeof Platform>,
-    'activeTab' | 'tabs' | 'children' | 'sidebarHeader'
-> & { organization: OrganizationIdentity };
 
 function OrganizationToolbar({ organization }: { organization: OrganizationIdentity }) {
     const path = `/api/v1/organizations/${encodeURIComponent(organization.id)}`;
@@ -64,26 +56,23 @@ function OrganizationToolbar({ organization }: { organization: OrganizationIdent
     );
 }
 
-export function OrganizationFrame({ organization, ...props }: OrganizationFrameProps) {
-    return (
-        <Platform
-            {...props}
-            container="standard"
-            gap={8}
-            action={<ProfileMenu />}
-            breadcrumb={<OrganizationBreadcrumb organization={organization} />}
-            toolbarAction={<OrganizationToolbar organization={organization} />}
-        />
-    );
+export function organizationControls(organization: OrganizationIdentity) {
+    return {
+        sidebarFooter: <ProfileMenu />,
+        breadcrumb: <OrganizationBreadcrumb organization={organization} />,
+        actions: <OrganizationToolbar organization={organization} />
+    };
 }
 
-function useOrganizationTabs(organization: string, enabled: boolean) {
+export function useOrganization() {
+    const membership = useOutletContext<z.output<typeof zUserOrganizationMembership> | undefined>();
+    const { organization = '' } = useParams();
     const { data: tags } = useQuery({
         ...apiQueryOptions(
             `/api/v1/organizations/${encodeURIComponent(organization)}/tags`,
             zOrganizationTagResponse.array()
         ),
-        enabled,
+        enabled: membership !== undefined,
         staleTime: 1000,
         throwOnError: (_error, query) => query.state.data === undefined
     });
@@ -101,32 +90,17 @@ function useOrganizationTabs(organization: string, enabled: boolean) {
 
     const settings = `${base}/settings`;
     const activeTab = location.pathname.replace(/\/+$/u, '') === settings ? settings : tabHref(activeTag);
-    return { activeTab, activeTag, tags, tabHref };
-}
+    const links = tags?.map((tag) => {
+        const Icon = tabs.icons[tag.icon].component;
+        return { href: tabHref(tag), icon: <Icon aria-hidden size={16} />, label: tag.name };
+    });
 
-/** Renders shared category navigation around organization pages. */
-export default function OrganizationLayout() {
-    const membership = useOutletContext<z.output<typeof zUserOrganizationMembership> | undefined>();
-    const { organization = '' } = useParams();
-    const { activeTab, activeTag, tags, tabHref } = useOrganizationTabs(organization, membership !== undefined);
-    return (
-        <OrganizationFrame
-            organization={membership?.organization ?? { id: organization }}
-            activeTab={activeTab}
-            sidebarHeader={membership ? <OrganizationSwitcher organization={membership.organization} /> : null}
-            tabs={tags?.map((tag) => {
-                const Icon = tabs.icons[tag.icon].component;
-
-                return { href: tabHref(tag), icon: <Icon aria-hidden="true" size={16} />, label: tag.name };
-            })}
-        >
-            <ApiBoundary fallback={<DashboardLoading label="Loading organization" />}>
-                {membership && tags ? (
-                    <Outlet context={{ ...membership, tags, activeTag } satisfies OrganizationContext} />
-                ) : (
-                    <DashboardLoading label="Loading organization" />
-                )}
-            </ApiBoundary>
-        </OrganizationFrame>
-    );
+    return {
+        membership: membership && tags ? { ...membership, tags, activeTag } : undefined,
+        dashboard: {
+            ...organizationControls(membership?.organization ?? { id: organization }),
+            sidebarHeader: membership && <OrganizationSwitcher organization={membership.organization} />,
+            navigation: <Navigation tabs={links ?? []} activeTab={activeTab} />
+        }
+    };
 }

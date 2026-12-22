@@ -4,12 +4,12 @@ import * as timers from 'node:timers/promises';
 
 import { QueryClient } from '@tanstack/react-query';
 import { act } from 'react';
-import { Outlet, Route, Routes } from 'react-router';
+import { Route, Routes } from 'react-router';
 import { expect, it } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
-import type { OrganizationContext } from '@/platform/layouts/organization';
-import Settings from '@/platform/routes/orgs/settings';
+import type { OrganizationContext } from '@/platform/hooks/use-organization';
+import { SettingsSections } from '@/platform/routes/orgs/settings';
 
 import { referencedElement, renderStatic, withMounted } from '../../../render';
 import { membership, TestAccountProvider, user } from '../../render';
@@ -39,9 +39,7 @@ function settingsFor(role: OrganizationContext['role']) {
         >
             <TestAccountProvider account={caller}>
                 <Routes>
-                    <Route element={<Outlet context={access} />}>
-                        <Route path="/orgs/:organization/settings" element={<Settings />} />
-                    </Route>
+                    <Route path="/orgs/:organization/settings" element={<SettingsSections membership={access} />} />
                 </Routes>
             </TestAccountProvider>
         </ApiErrorContext>

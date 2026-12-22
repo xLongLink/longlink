@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import userEvent from '@testing-library/user-event';
 import { act, Suspense } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { expect, it, vi } from 'vitest';
 
 import { ApiBoundary, ApiProvider } from '@/components/api';
@@ -8,6 +9,7 @@ import { zOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import Page from '@/platform/routes/admin/operations';
 
 import { withMounted } from '../../../render';
+import { TestAccountProvider } from '../../render';
 
 function result(page: number) {
     return {
@@ -164,14 +166,18 @@ it('advances again while the previous result page is still loading', async () =>
     try {
         await withMounted(
             <Suspense fallback="Loading operations">
-                <Page />
+                <TestAccountProvider>
+                    <ErrorBoundary fallback="Failed to load operations">
+                        <Page />
+                    </ErrorBoundary>
+                </TestAccountProvider>
             </Suspense>,
             async (output) => {
                 const next = await nextPage(output, user);
 
                 expect(requests).toContain(2);
                 expect(output.textContent).toContain('Resource unavailable');
-                expect(output.querySelector('[aria-current="page"]')?.textContent).toBe('2');
+                expect(output.querySelector('main button[aria-current="page"]')?.textContent).toBe('2');
                 await act(async () => user.click(next));
                 await vi.waitFor(() => expect(output.textContent).toContain('Result page 3'));
                 expect(requests).toContain(3);
@@ -198,7 +204,9 @@ it('opens failed operation metadata with its failure reason and creation and com
         await withMounted(
             <ApiProvider platformSession>
                 <ApiBoundary>
-                    <Page />
+                    <TestAccountProvider>
+                        <Page />
+                    </TestAccountProvider>
                 </ApiBoundary>
             </ApiProvider>,
             async (output) => {
@@ -227,7 +235,11 @@ it('resets pagination when searching and restores unfiltered results and input f
     try {
         await withMounted(
             <Suspense fallback="Loading operations">
-                <Page />
+                <TestAccountProvider>
+                    <ErrorBoundary fallback="Failed to load operations">
+                        <Page />
+                    </ErrorBoundary>
+                </TestAccountProvider>
             </Suspense>,
             async (output) => {
                 const input = await searchOperations(output, user);

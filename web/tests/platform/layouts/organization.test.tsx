@@ -7,7 +7,7 @@ import { expect, it, vi } from 'vitest';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-import Layout from '@/platform/layouts/organization';
+import Organization from '@/platform/routes/orgs/organization';
 
 import { withMounted } from '../../render';
 import { membership, TestAccountProvider } from '../render';
@@ -25,6 +25,7 @@ function categoryNavigation() {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0, refetchOnMount: false } } });
 
     client.setQueryData(['api', `/api/v1/organizations/${membership.organization.id}/tags`], tags);
+    client.setQueryData(['api', `/api/v1/organizations/${membership.organization.id}/solutions`], []);
     return { base, tags, categoryHref, client };
 }
 
@@ -42,7 +43,7 @@ it('selects the query category and updates it when following organization links'
                             path="/orgs/:organization"
                             element={
                                 <ApiBoundary>
-                                    <Layout />
+                                    <Organization />
                                 </ApiBoundary>
                             }
                         />

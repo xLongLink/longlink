@@ -1,8 +1,7 @@
 import { Logo, Wordmark } from '@xlonglink/core/brand';
 import { useSidebar } from '@xlonglink/core/hooks';
-import { Dashboard } from '@xlonglink/core/layouts';
-import { Breadcrumbs, SidebarMenu, SidebarMenuButton, SidebarMenuItem, Stack } from '@xlonglink/core/ui';
-import type { ReactElement, ReactNode } from 'react';
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@xlonglink/core/ui';
+import { createContext, type ReactElement, type RefObject, useContext, useLayoutEffect } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router';
 
 interface NavigationTab {
@@ -12,18 +11,7 @@ interface NavigationTab {
     handlePrefetch?: () => void;
 }
 
-interface PlatformProps {
-    action: ReactNode;
-    activeTab?: string;
-    breadcrumb?: ReactNode;
-    children: ReactNode;
-    container?: 'standard' | 'wide';
-    gap?: number;
-    homeHref?: string;
-    sidebarHeader?: ReactNode;
-    tabs?: readonly NavigationTab[];
-    toolbarAction?: ReactNode;
-}
+export const SidebarPreference = createContext<RefObject<boolean> | null>(null);
 
 /** Finds the longest platform tab path that matches a pathname. */
 function findActiveTab(tabs: readonly NavigationTab[], pathname: string): NavigationTab | undefined {
@@ -45,7 +33,7 @@ function findActiveTab(tabs: readonly NavigationTab[], pathname: string): Naviga
     return bestTab ?? undefined;
 }
 
-function Home({ href }: { href: string }) {
+export function Home({ href = '/' }: { href?: string }) {
     const { state, isMobile } = useSidebar();
     return (
         <SidebarMenuButton size="lg" render={<RouterLink to={href} aria-label="LongLink home" />}>
@@ -54,8 +42,22 @@ function Home({ href }: { href: string }) {
     );
 }
 
-function Navigation({ tabs, selected }: { tabs: readonly NavigationTab[]; selected?: NavigationTab }) {
-    const { setOpenMobile } = useSidebar();
+export function Navigation({ tabs, activeTab }: { tabs: readonly NavigationTab[]; activeTab?: string }) {
+    const { pathname } = useLocation();
+    const selected =
+        activeTab === undefined ? findActiveTab(tabs, pathname) : tabs.find((tab) => tab.href === activeTab);
+    const { open, setOpen, setOpenMobile } = useSidebar();
+    const preference = useContext(SidebarPreference);
+
+    useLayoutEffect(() => {
+        if (preference) setOpen(preference.current);
+    }, [preference, setOpen]);
+
+    useLayoutEffect(() => {
+        return () => {
+            if (preference) preference.current = open;
+        };
+    }, [preference, open]);
     return (
         <SidebarMenu>
             {tabs.map((tab) => (
@@ -87,40 +89,5 @@ function Navigation({ tabs, selected }: { tabs: readonly NavigationTab[]; select
                 </SidebarMenuItem>
             ))}
         </SidebarMenu>
-    );
-}
-
-export default function Platform({
-    action,
-    activeTab,
-    breadcrumb,
-    children,
-    container,
-    gap = 0,
-    homeHref = '/',
-    sidebarHeader = <Home href={homeHref} />,
-    tabs = [],
-    toolbarAction
-}: PlatformProps) {
-    const { pathname } = useLocation();
-    const selected =
-        activeTab === undefined ? findActiveTab(tabs, pathname) : tabs.find((tab) => tab.href === activeTab);
-
-    return (
-        <Dashboard
-            sidebarHeader={sidebarHeader}
-            navigation={<Navigation tabs={tabs} selected={selected} />}
-            sidebarFooter={action}
-            breadcrumb={breadcrumb ?? <Breadcrumbs items={[{ label: selected?.label }]} />}
-            actions={toolbarAction}
-        >
-            {container ? (
-                <Stack fill container={container === 'wide' ? 'full' : 1056} gap={gap} padding={2}>
-                    {children}
-                </Stack>
-            ) : (
-                children
-            )}
-        </Dashboard>
     );
 }

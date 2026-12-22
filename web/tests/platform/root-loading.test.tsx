@@ -4,7 +4,6 @@ import { Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
 import Authenticated from '@/platform/layouts/authenticated';
-import OrganizationLayout from '@/platform/layouts/organization';
 import OrganizationAccess from '@/platform/layouts/organization-access';
 import PlatformRoot from '@/platform/root';
 import Organization from '@/platform/routes/orgs/organization';
@@ -109,9 +108,7 @@ it('keeps the loader visible as account, membership, navigation and solutions be
             <Route element={<PlatformRoot />}>
                 <Route element={<Authenticated />}>
                     <Route element={<OrganizationAccess />}>
-                        <Route element={<OrganizationLayout />}>
-                            <Route path="/orgs/:organization" element={<Organization />} />
-                        </Route>
+                        <Route path="/orgs/:organization" element={<Organization />} />
                     </Route>
                 </Route>
             </Route>

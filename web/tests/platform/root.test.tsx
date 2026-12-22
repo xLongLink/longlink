@@ -5,10 +5,27 @@ import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
 import PlatformRoot, { HydrateFallback } from '@/platform/root';
+import NotFoundPage from '@/platform/routes/not-found';
 import { HydrateFallback as SolutionHydrateFallback } from '@/solution/root';
 
 import { withMounted } from '../render';
 import { user } from './render';
+
+it('opens documentation from the missing page in a separate tab', async () => {
+    await withMounted(<NotFoundPage />, async (output) => {
+        const docs = output.querySelector<HTMLAnchorElement>('a[href="/docs/"]');
+        if (!docs) throw new Error('Missing documentation link');
+        const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+
+        await act(async () => docs.dispatchEvent(click));
+
+        expect(click.defaultPrevented).toBe(false);
+        expect(docs.target).toBe('_blank');
+        expect(docs.rel.split(' ')).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+        expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow');
+        expect(document.querySelector('link[rel="canonical"]')).toBeNull();
+    });
+});
 
 function expectProtectedShell(output: HTMLElement) {
     expect(output.querySelector('nav, a, button')).toBeNull();

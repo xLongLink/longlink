@@ -103,8 +103,7 @@ export async function renderPage(
                                     <>
                                         <Location />
                                         <SolutionPage
-                                            action={null}
-                                            developmentAction={(users) => <DevelopmentProfile users={users} />}
+                                            developmentFooter={(users) => <DevelopmentProfile users={users} />}
                                             breadcrumb={null}
                                             fallbackTitle={fallbackTitle}
                                             viewsUrl={viewsUrl}

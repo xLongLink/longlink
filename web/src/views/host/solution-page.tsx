@@ -1,13 +1,13 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { DashboardLoading } from '@xlonglink/core/layouts';
-import { Button, Icon } from '@xlonglink/core/ui';
+import { Dashboard, DashboardLoading, type DashboardProps } from '@xlonglink/core/layouts';
+import { Button, Icon, Stack } from '@xlonglink/core/ui';
 import { startCase } from 'es-toolkit/compat';
 import { FileText } from 'lucide-react';
 import { dynamicIconImports, type IconName } from 'lucide-react/dynamic';
 import type { ReactNode } from 'react';
 import { matchRoutes, Navigate, useParams } from 'react-router';
 
-import Platform from '@/components/layouts/platform';
+import { Home, Navigation } from '@/components/ui/navigation';
 import { PageError } from '@/components/ui/utils';
 import * as host from '@/views/host';
 import { viewSourceOptions } from '@/views/host/queries';
@@ -168,24 +168,23 @@ function ViewContent({ route }: { route: SolutionRoute }) {
     return <DashboardLoading />;
 }
 
+type SolutionPageProps = Pick<DashboardProps, 'sidebarHeader' | 'sidebarFooter' | 'breadcrumb'> & {
+    developmentFooter?: (users: readonly DevelopmentUser[]) => ReactNode;
+    fallbackTitle?: string;
+    navigationBaseUrl?: string;
+    viewsUrl?: string;
+};
+
 /** Resolves the current manifest-defined View and renders its page frame. */
 export function SolutionPage({
-    action,
+    sidebarFooter,
     breadcrumb,
-    developmentAction,
+    developmentFooter,
     fallbackTitle,
     navigationBaseUrl = '/',
     sidebarHeader,
     viewsUrl = '/views.json'
-}: {
-    action: ReactNode;
-    breadcrumb: ReactNode;
-    developmentAction?: (users: readonly DevelopmentUser[]) => ReactNode;
-    fallbackTitle?: string;
-    navigationBaseUrl?: string;
-    sidebarHeader?: ReactNode;
-    viewsUrl?: string;
-}) {
+}: SolutionPageProps) {
     const route = useSolutionRoute(viewsUrl, navigationBaseUrl);
     const tabs = useSolutionTabs(route);
     const { manifest, routePath, match } = route;
@@ -200,16 +199,18 @@ export function SolutionPage({
     }
 
     return (
-        <Platform
-            action={developmentUsers.length > 0 && developmentAction ? developmentAction(developmentUsers) : action}
+        <Dashboard
+            sidebarFooter={
+                developmentUsers.length > 0 && developmentFooter ? developmentFooter(developmentUsers) : sidebarFooter
+            }
             breadcrumb={breadcrumb}
-            container={match?.route.view.width === 'wide' ? 'wide' : 'standard'}
-            homeHref={homeHref}
-            sidebarHeader={sidebarHeader}
-            tabs={tabs}
+            sidebarHeader={sidebarHeader ?? <Home href={homeHref} />}
+            navigation={<Navigation tabs={tabs} />}
         >
             <title>{pageTitle(route, tabs, fallbackTitle)}</title>
-            <ViewContent route={route} />
-        </Platform>
+            <Stack fill container={match?.route.view.width === 'wide' ? 'full' : 1056} gap={0} padding={2}>
+                <ViewContent route={route} />
+            </Stack>
+        </Dashboard>
     );
 }

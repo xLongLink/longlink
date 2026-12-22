@@ -1,14 +1,29 @@
-import { Avatar, Box, ConfirmationProvider, Field, Heading, Input, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { Dashboard } from '@xlonglink/core/layouts';
+import {
+    Avatar,
+    Box,
+    Breadcrumbs,
+    ConfirmationProvider,
+    Field,
+    Heading,
+    Input,
+    Separator,
+    Stack,
+    Text
+} from '@xlonglink/core/ui';
 import { useState } from 'react';
 import type { z } from 'zod';
 
 import { ApiBoundary } from '@/components/api';
+import { Home, Navigation } from '@/components/ui/navigation';
 import type * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { SettingsMenu } from '@/platform/components/settings-menu';
 import { useAuthenticatedUser, useUpdateUser } from '@/platform/hooks/use-user';
+import { ProfileMenu } from '@/platform/profile';
 
 import AppearanceSettings from './appearance';
 import Connections from './connections';
+import { userNavigation } from './navigation';
 import OrganizationManagement from './organization-management';
 
 /** Renders account metadata and resets drafts when the authenticated identity changes. */
@@ -16,10 +31,17 @@ export default function Settings() {
     const user = useAuthenticatedUser();
 
     return (
-        <>
+        <Dashboard
+            sidebarHeader={<Home href="/user/organizations" />}
+            navigation={<Navigation tabs={userNavigation} />}
+            sidebarFooter={<ProfileMenu />}
+            breadcrumb={<Breadcrumbs items={[{ label: 'Settings' }]} />}
+        >
             <title>Account Settings | LongLink</title>
-            <SettingsPage key={user.id} user={user} />
-        </>
+            <Stack fill container={1056} gap={0} padding={2}>
+                <SettingsPage key={user.id} user={user} />
+            </Stack>
+        </Dashboard>
     );
 }
 

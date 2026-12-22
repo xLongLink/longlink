@@ -2,11 +2,10 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import userEvent from '@testing-library/user-event';
 import { act, Suspense } from 'react';
-import { Outlet, Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
-import Organization from '@/platform/routes/orgs/organization';
+import { OrganizationSolutions } from '@/platform/routes/orgs/organization';
 import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 
 import { withMounted } from '../../../render';
@@ -82,22 +81,11 @@ it.each(['overview', 'settings'])(
         await withMounted(
             <ApiProvider platformSession>
                 <Suspense fallback={<p>Loading solutions</p>}>
-                    <Routes>
-                        <Route element={<Outlet context={{ ...membership, tags: [], activeTag: undefined }} />}>
-                            <Route
-                                index
-                                element={
-                                    section === 'overview' ? (
-                                        <Organization />
-                                    ) : (
-                                        <SolutionSettings
-                                            membership={{ ...membership, tags: [], activeTag: undefined }}
-                                        />
-                                    )
-                                }
-                            />
-                        </Route>
-                    </Routes>
+                    {section === 'overview' ? (
+                        <OrganizationSolutions membership={{ ...membership, tags: [], activeTag: undefined }} />
+                    ) : (
+                        <SolutionSettings membership={{ ...membership, tags: [], activeTag: undefined }} />
+                    )}
                 </Suspense>
             </ApiProvider>,
             async (output) => {

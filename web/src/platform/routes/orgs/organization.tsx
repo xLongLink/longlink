@@ -1,10 +1,11 @@
+import { Dashboard, DashboardLoading } from '@xlonglink/core/layouts';
 import { Badge, Button, Empty, Heading, Link, Stack, Tile } from '@xlonglink/core/ui';
 import { Plus } from 'lucide-react';
-import { useOutletContext } from 'react-router';
 
+import { ApiBoundary } from '@/components/api';
 import { useSelection } from '@/lib/hooks/use-selection';
+import { type OrganizationContext, useOrganization } from '@/platform/hooks/use-organization';
 import { type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
-import type { OrganizationContext } from '@/platform/layouts/organization';
 import * as permissions from '@/platform/permissions';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 
@@ -93,9 +94,22 @@ function OrganizationContent({
     return <SolutionList organizationId={organizationId} solutions={visible} openCreate={openCreate} />;
 }
 
-/** Lists an organization's Solutions; the layout owns organization-scoped state resets. */
+/** Lists the organization's solutions for the selected category. */
 export default function Organization() {
-    const { organization, activeTag, role } = useOutletContext<OrganizationContext>();
+    const { membership, dashboard } = useOrganization();
+    return (
+        <Dashboard {...dashboard} loading={!membership && 'Loading organization'}>
+            <Stack fill container={1056} gap={8} padding={2}>
+                <ApiBoundary fallback={<DashboardLoading label="Loading organization" />}>
+                    {membership && <OrganizationSolutions membership={membership} />}
+                </ApiBoundary>
+            </Stack>
+        </Dashboard>
+    );
+}
+
+export function OrganizationSolutions({ membership }: { membership: OrganizationContext }) {
+    const { organization, activeTag, role } = membership;
     const [solutions, invalidateSolutions] = useOrganizationSolutions(organization.id);
     const [creation, setCreation, closeCreation] = useSelection<symbol>();
 

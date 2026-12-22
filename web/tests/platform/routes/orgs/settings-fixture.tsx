@@ -7,7 +7,6 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
-import Organization from '@/platform/layouts/organization';
 import OrganizationAccess from '@/platform/layouts/organization-access';
 import Settings from '@/platform/routes/orgs/settings';
 
@@ -81,9 +80,7 @@ export async function withOrganizationSettings(
                 <Routes>
                     <Route path="/user/organizations" element={<h1>Organizations overview</h1>} />
                     <Route element={<OrganizationAccess />}>
-                        <Route element={<Organization />}>
-                            <Route path="/orgs/:organization/settings" element={<Settings />} />
-                        </Route>
+                        <Route path="/orgs/:organization/settings" element={<Settings />} />
                     </Route>
                 </Routes>
             </TestAccountProvider>

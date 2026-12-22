@@ -1,17 +1,22 @@
 import { Dashboard } from '@xlonglink/core/layouts';
-import { Button } from '@xlonglink/core/ui';
-import type { ReactNode } from 'react';
+import { Button, Link } from '@xlonglink/core/ui';
+import { type ReactNode, useRef } from 'react';
 import { Navigate, Outlet } from 'react-router';
 
+import { Home, SidebarPreference } from '@/components/ui/navigation';
 import { PageError } from '@/components/ui/utils';
 import { ApiError } from '@/lib/api';
 import { useCurrentUser } from '@/platform/hooks/use-user';
-import Brand from '@/platform/layouts/brand';
 
 /** Guards all nested Platform routes behind the shared authentication UI. */
 export default function AuthenticatedLayout() {
     const { data: user, isLoading, isFetching, error, refetch } = useCurrentUser();
-    let content: ReactNode = <Outlet />;
+    const sidebarOpen = useRef(true);
+    let content: ReactNode = (
+        <SidebarPreference value={sidebarOpen}>
+            <Outlet />
+        </SidebarPreference>
+    );
 
     // Wait for profile loading before deciding access.
     if (isLoading) {
@@ -23,8 +28,15 @@ export default function AuthenticatedLayout() {
         );
     } else if (error && !(error instanceof ApiError && error.status === 401)) {
         // Keep authenticated users from seeing a sign-in prompt during profile API failures.
-        return (
-            <Brand>
+        content = (
+            <Dashboard
+                sidebarHeader={<Home />}
+                sidebarFooter={
+                    <Link href="/docs/" isExternalLink>
+                        Documentation
+                    </Link>
+                }
+            >
                 <title>Unable to Load Account | LongLink</title>
                 <PageError title="Unable to load your account.">
                     <Button
@@ -40,7 +52,7 @@ export default function AuthenticatedLayout() {
                         Retry
                     </Button>
                 </PageError>
-            </Brand>
+            </Dashboard>
         );
     } else if (!user) {
         // Keep protected routes focused on authenticated application content.

@@ -1,12 +1,12 @@
 import { useConfirm } from '@xlonglink/core/hooks';
+import { Dashboard, DashboardLoading } from '@xlonglink/core/layouts';
 import { Avatar, Box, Button, Card, ConfirmationProvider, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
 import type { ReactNode } from 'react';
-import { useOutletContext } from 'react-router';
 
 import { ApiBoundary } from '@/components/api';
 import { api } from '@/lib/api';
 import { SettingsMenu } from '@/platform/components/settings-menu';
-import type { OrganizationContext } from '@/platform/layouts/organization';
+import { type OrganizationContext, useOrganization } from '@/platform/hooks/use-organization';
 import { organizationSettings } from '@/platform/organization-settings';
 import * as permissions from '@/platform/permissions';
 
@@ -78,7 +78,19 @@ function SettingsHeader({ name }: { name: string }) {
 
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {
-    const membership = useOutletContext<OrganizationContext>();
+    const { membership, dashboard } = useOrganization();
+    return (
+        <Dashboard {...dashboard} loading={!membership && 'Loading organization'}>
+            <Stack fill container={1056} gap={8} padding={2}>
+                <ApiBoundary fallback={<DashboardLoading label="Loading organization" />}>
+                    {membership && <SettingsSections membership={membership} />}
+                </ApiBoundary>
+            </Stack>
+        </Dashboard>
+    );
+}
+
+export function SettingsSections({ membership }: { membership: OrganizationContext }) {
     const { organization, role, tags } = membership;
     const base = `/api/v1/organizations/${organization.id}`;
     const canMaintain = permissions.canMaintain(role);

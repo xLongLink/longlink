@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
+import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { CurrentUserContext } from '@/platform/hooks/use-user';
 import Page from '@/platform/routes/user/settings';
@@ -18,7 +19,9 @@ function AccountSettings() {
 
     return (
         <CurrentUserContext value={currentUser}>
-            <Page />
+            <ApiBoundary>
+                <Page />
+            </ApiBoundary>
             <output aria-label="Authenticated account name">{currentUser.data.name}</output>
         </CurrentUserContext>
     );
