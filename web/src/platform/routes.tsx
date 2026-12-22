@@ -31,12 +31,7 @@ export default [
                         handle: 'sitemap',
                         lazy: page(async () => await import('./routes/solutions'))
                     },
-                    { path: 'pricing', handle: 'sitemap', lazy: page(async () => await import('./routes/pricing')) }
-                ]
-            },
-            {
-                lazy: page(async () => await import('./layouts/explore')),
-                children: [
+                    { path: 'pricing', handle: 'sitemap', lazy: page(async () => await import('./routes/pricing')) },
                     {
                         path: 'explore',
                         handle: 'sitemap',
