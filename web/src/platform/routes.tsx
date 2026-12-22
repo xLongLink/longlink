@@ -3,7 +3,7 @@ import type { ComponentType } from 'react';
 import { type RouteObject, ScrollRestoration } from 'react-router';
 
 import { componentDocumentation, documentationPages, legalPages } from './publications';
-import PlatformRoot, { HydrateFallback } from './root';
+import PlatformRoot, { AccountLayout, HydrateFallback } from './root';
 import { loader } from './routes/companies';
 
 function page(load: () => Promise<{ default: ComponentType }>) {
@@ -105,7 +105,7 @@ export default [
                 }))
             },
             {
-                lazy: page(async () => await import('./layouts/account')),
+                Component: AccountLayout,
                 children: [
                     { path: 'login', handle: 'prerender', lazy: page(async () => await import('./routes/auth/login')) },
                     { path: 'mcp/authorize', lazy: page(async () => await import('./routes/auth/mcp')) },

@@ -5,8 +5,8 @@ import { useOutletContext } from 'react-router';
 
 import { ApiBoundary } from '@/components/api';
 import { api } from '@/lib/api';
+import { SettingsMenu } from '@/platform/components/settings-menu';
 import type { OrganizationContext } from '@/platform/layouts/organization';
-import { SettingsMenu } from '@/platform/layouts/settings';
 import { organizationSettings } from '@/platform/organization-settings';
 import * as permissions from '@/platform/permissions';
 

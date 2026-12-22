@@ -2,7 +2,6 @@ import { Breadcrumbs, ConfirmationProvider } from '@xlonglink/core/ui';
 import { Outlet, useLocation } from 'react-router';
 
 import NotFoundLayout from '@/components/layouts/not-found';
-import { PageContainer } from '@/components/layouts/page-container';
 import Platform from '@/components/layouts/platform';
 import { adminNavigation } from '@/platform/admin';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
@@ -21,6 +20,8 @@ export default function Admin() {
     return (
         <Platform
             action={<ProfileMenu />}
+            container="standard"
+            gap={8}
             homeHref="/user/organizations"
             breadcrumb={<Breadcrumbs items={[{ label: 'Admin' }]} />}
             tabs={adminNavigation.map(({ icon: Icon, label, href }) => ({
@@ -29,11 +30,9 @@ export default function Admin() {
                 icon: <Icon aria-hidden="true" size={16} />
             }))}
         >
-            <PageContainer gap={8}>
-                <ConfirmationProvider key={pathname}>
-                    <Outlet />
-                </ConfirmationProvider>
-            </PageContainer>
+            <ConfirmationProvider key={pathname}>
+                <Outlet />
+            </ConfirmationProvider>
         </Platform>
     );
 }

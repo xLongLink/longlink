@@ -1,7 +1,6 @@
 import { Building2, Settings2 } from 'lucide-react';
 import { Outlet } from 'react-router';
 
-import { PageContainer } from '@/components/layouts/page-container';
 import Platform from '@/components/layouts/platform';
 import { ProfileMenu } from '@/platform/profile';
 
@@ -10,6 +9,7 @@ export default function UserLayout() {
     return (
         <Platform
             action={<ProfileMenu />}
+            container="standard"
             homeHref="/user/organizations"
             tabs={[
                 {
@@ -20,9 +20,7 @@ export default function UserLayout() {
                 { href: '/user/settings', icon: <Settings2 aria-hidden="true" size={16} />, label: 'Settings' }
             ]}
         >
-            <PageContainer>
-                <Outlet />
-            </PageContainer>
+            <Outlet />
         </Platform>
     );
 }

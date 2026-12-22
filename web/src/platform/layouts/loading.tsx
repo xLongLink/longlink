@@ -1,33 +1,19 @@
-import { Box, SidebarMenuItem, SidebarMenuSkeleton, Skeleton, Stack, Tile } from '@xlonglink/core/ui';
+import { Box, Skeleton, Stack, Tile } from '@xlonglink/core/ui';
 import { useLocation } from 'react-router';
 
-import { AppLoading, SidebarIdentityLoading, ViewLoading } from '@/components/layouts/loading';
+import { AppLoading, NavigationLoading, SidebarIdentityLoading, ViewLoading } from '@/components/layouts/loading';
 
-export function OrganizationHeaderLoading() {
-    return <SidebarIdentityLoading organization />;
-}
-
-export function OrganizationNavigationLoading() {
-    return (
-        <>
-            {['first', 'second'].map((item) => (
-                <SidebarMenuItem key={item} aria-hidden="true">
-                    <SidebarMenuSkeleton />
-                </SidebarMenuItem>
-            ))}
-        </>
-    );
-}
+export const organizationSidebarLoading = {
+    sidebarHeader: <SidebarIdentityLoading organization />,
+    navigationFallback: <NavigationLoading count={2} />
+};
 
 export function PlatformLoading({ label = 'Loading page' }: { label?: string }) {
     const { pathname } = useLocation();
     const organization = /^\/orgs\/[^/]+(?:\/|$)/u.test(pathname);
 
     return (
-        <AppLoading
-            sidebarHeader={organization ? <OrganizationHeaderLoading /> : undefined}
-            navigationFallback={organization ? <OrganizationNavigationLoading /> : undefined}
-        >
+        <AppLoading {...(organization ? organizationSidebarLoading : {})}>
             <OrganizationLoading label={label} />
         </AppLoading>
     );

@@ -4,8 +4,8 @@ import type { z } from 'zod';
 
 import { ApiBoundary } from '@/components/api';
 import type * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { SettingsMenu } from '@/platform/components/settings-menu';
 import { useAuthenticatedUser, useUpdateUser } from '@/platform/hooks/use-user';
-import { SettingsMenu } from '@/platform/layouts/settings';
 
 import AppearanceSettings from './appearance';
 import Connections from './connections';
