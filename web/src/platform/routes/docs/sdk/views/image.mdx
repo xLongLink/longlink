@@ -8,7 +8,7 @@ import ViewLayout, { ExampleWindow } from './view-layout';
 export function Preview() {
     return (
         <Box width="80%">
-            <Image src={photo} alt="Skyline office towers" ratio={16 / 9} />
+            <Image src={photo} alt="Skyline office towers" fit="contain" maxHeight={256} />
         </Box>
     );
 }
@@ -21,7 +21,7 @@ export function Preview() {
 function Example() {
     return (
         <Box width="80%">
-            <Image src="/assets/skyline.jpg" alt="Skyline office towers" ratio={16 / 9} />
+            <Image src="/assets/skyline.jpg" alt="Skyline office towers" fit="contain" maxHeight={256} />
         </Box>
     );
 }

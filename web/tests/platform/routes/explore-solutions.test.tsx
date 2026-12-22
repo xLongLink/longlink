@@ -107,6 +107,7 @@ it('isolates failures for cards sharing a banner URL and keeps the failed card n
             // Assert
             const cards = output.querySelectorAll('li');
             expect(cards[0].querySelector(bannerSelector)).toBeNull();
+            expect(cards[0].querySelector('[role="status"]')).toBeNull();
             expect(cards[1].querySelector(bannerSelector)).toBe(images[1]);
             expect(cards[0].textContent).toContain('Manage orders');
             const link = cards[0].querySelector<HTMLAnchorElement>('a[aria-label="Orders"]');

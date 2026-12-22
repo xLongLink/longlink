@@ -46,7 +46,7 @@ const valid = (
             {values.get('value')}
             {text.data}
         </Text>
-        <Image src="/api/photo" alt="Photo" ratio={2} />
+        <Image src="/api/photo" alt="Photo" ratio={2} fit="contain" maxHeight={256} hideOnError />
         <Logo src={null} alt="Supplier" />
         <Logo src="/api/logo" alt="Supplier" variant="detail" />
         <Map
