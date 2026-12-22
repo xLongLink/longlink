@@ -66,7 +66,7 @@ def test_longlink_solution_serves_runtime_routes_and_frontend(monkeypatch: pytes
         frontend_route_response = client.get("/settings", headers={"accept": "text/html"})
         health_response = client.get("/health")
         ready_response = client.get("/ready")
-        user_response = client.get("/api/me")
+        user_response = client.get("/api/me", headers={"Origin": "http://localhost:5173"})
 
     # Assert
     assert frontend_response.status_code == HTTPStatus.OK
@@ -79,6 +79,11 @@ def test_longlink_solution_serves_runtime_routes_and_frontend(monkeypatch: pytes
     assert ready_response.json() == {"ok": True}
     assert user_response.status_code == HTTPStatus.OK
     assert user_response.json() == name
+    if environment == "development":
+        assert user_response.headers["access-control-allow-origin"] == "http://localhost:5173"
+        assert user_response.headers["access-control-allow-credentials"] == "true"
+    else:
+        assert "access-control-allow-origin" not in user_response.headers
 
     # Application shutdown releases the database runtime exactly once.
     assert len(disposed) == 1

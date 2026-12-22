@@ -11,6 +11,7 @@ import assetPlugin from './assets';
 import { branding } from './branding';
 import mdx from './mdx';
 import { publish, publishSolution } from './publish';
+import { buildViews } from './views';
 
 const [target, destination = 'all'] = Bun.argv.slice(2);
 if (target !== 'api' && target !== 'sdk') throw new Error('Expected api or sdk');
@@ -34,7 +35,7 @@ const { outputs } = await Bun.build({
     define: {
         'import.meta.env.DEV': 'false',
         'import.meta.env.VERSION': JSON.stringify(process.env.VERSION ?? 'v0.0.0'),
-        'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl)
+        'import.meta.env.SITE_URL': JSON.stringify(siteUrl)
     }
 });
 const script = outputs.find((file) => file.kind === 'entry-point' && file.path.endsWith('.js'));
@@ -79,10 +80,17 @@ function pageFile(page: string) {
     return `${page.slice(1)}/index.html`;
 }
 
+function* pages(routes: RouteObject[]): Generator<RouteObject> {
+    for (const route of routes) {
+        if (route.children) yield* pages(route.children);
+        else if (route.handle !== 'not-found') yield route;
+    }
+}
+
 await document('index.html');
 if (sdk) {
     const { declarations } = await import('./declarations');
-    await Bun.$`bun run build:views ${directory}/views`;
+    await buildViews(`${directory}/views`);
     const shared = '../sdk/shared/dist';
     await cp('../sdk/shared/jsx', `${output}/jsx`, { recursive: true });
     await Bun.write(`${output}/jsx/frontend.d.ts`, await declarations());
@@ -92,13 +100,20 @@ if (sdk) {
 } else {
     await import('./preload');
     const { default: routes } = await import('../src/platform/routes');
-    const { legalPaths, documentationPaths } = await import('../src/platform/publications');
-    const pages = ['/', '/login', '/pricing', '/solutions', '/explore', ...legalPaths, ...documentationPaths];
     const handler = createStaticHandler(routes);
     const urls = [];
-    for (const page of [...pages, '/404']) {
+    const patterns = [];
+    for (const route of pages(routes)) {
+        const page = `/${route.path ?? ''}`;
+        if (route.handle !== 'sitemap' && route.handle !== 'prerender') {
+            if (!route.path) continue;
+            const pattern = page.replaceAll(/:(?<param>[^/]+)/gu, '{$<param>}');
+            if (pattern.endsWith('/*')) patterns.push(pattern.slice(0, -2));
+            patterns.push(pattern.replaceAll('*', '{path:path}'));
+            continue;
+        }
         const url = new URL(path.posix.join(page, '/'), siteUrl);
-        if (page !== '/login' && page !== '/404') urls.push(`    <url><loc>${url.href}</loc></url>`);
+        if (route.handle === 'sitemap') urls.push(`    <url><loc>${url.href}</loc></url>`);
         const context = await handler.query(new Request(url));
         if (context instanceof Response || context.errors) throw new Error(`Cannot render ${page}`, { cause: context });
         const router = createStaticRouter(handler.dataRoutes, context);
@@ -108,15 +123,6 @@ if (sdk) {
             <StaticRouterProvider router={router} context={context} hydrate={false} />
         );
     }
-    const patterns = routes.flatMap(function spa(route: RouteObject): string[] {
-        if (route.children) return route.children.flatMap(spa);
-        if (route.path === undefined || route.path === '' || route.handle === 'not-found') return [];
-        const pattern = `/${route.path}`;
-        if (pages.includes(pattern)) return [];
-        return (pattern.endsWith('/*') ? [pattern.slice(0, -2), pattern] : [pattern]).map((url) =>
-            url.replaceAll(/:(?<param>[^/]+)/gu, '{$<param>}').replaceAll('*', '{path:path}')
-        );
-    });
     await Bun.write(`${directory}/spa.json`, JSON.stringify(patterns));
     await Bun.write(
         `${directory}/sitemap-pages.xml`,

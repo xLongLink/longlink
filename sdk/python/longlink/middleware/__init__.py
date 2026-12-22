@@ -1,3 +1,3 @@
-from longlink.middleware.frontend import FrontendMiddleware, accepts_gzip
+from longlink.middleware.frontend import DevelopmentCORS, FrontendMiddleware, accepts_gzip
 
-__all__ = ["FrontendMiddleware", "accepts_gzip"]
+__all__ = ["DevelopmentCORS", "FrontendMiddleware", "accepts_gzip"]

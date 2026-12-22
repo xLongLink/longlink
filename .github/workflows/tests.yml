@@ -128,7 +128,7 @@ jobs:
 
             - name: Build API web bundle
               working-directory: web
-              run: bun run build:api
+              run: bun run tsc && bun run build:api
 
             - name: Run tests
               working-directory: api
@@ -157,7 +157,7 @@ jobs:
                       echo 'SDK version does not match the release tag.' >&2
                       exit 1
                   fi
-                  bun run build:sdk:bundle shared
+                  bun run build:sdk shared
               env:
                   VERSION: v${{ env.SDK_VERSION }}
 
@@ -395,7 +395,7 @@ jobs:
 
             - name: Run type checks
               working-directory: web
-              run: bun run typecheck
+              run: bun run tsc && bun run typecheck:views
 
     # Verify Compute installation and removal on a fresh local Kubernetes cluster.
     compute-tests:

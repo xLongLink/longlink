@@ -20,7 +20,7 @@ from src.environments import env
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from src.utils.cookies import AUTHENTICATION_COOKIES
 from starlette.routing import Route
-from longlink.middleware import FrontendMiddleware
+from longlink.middleware import DevelopmentCORS, FrontendMiddleware
 from src.database.session import dispose_engine
 from src.database.services import public
 
@@ -103,6 +103,8 @@ async def apply_response_policies(request: Request, call_next: Callable[[Request
 
 app.add_middleware(FrontendMiddleware)
 app.add_middleware(MCPMiddleware)
+if env.api_url != env.PUBLIC_URL:
+    app.add_middleware(DevelopmentCORS)
 
 
 @app.middleware("http")

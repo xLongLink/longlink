@@ -10,7 +10,7 @@ function siteOrigin(value = 'https://www.longlink.dev'): string {
         url.search ||
         url.hash
     ) {
-        throw new Error('VITE_SITE_URL must contain only an HTTP(S) public site origin.');
+        throw new Error('SITE_URL must contain only an HTTP(S) public site origin.');
     }
 
     // Keep the production site's metadata on its final HTTPS www origin.
@@ -21,4 +21,4 @@ function siteOrigin(value = 'https://www.longlink.dev'): string {
     return url.origin;
 }
 
-export const siteUrl = siteOrigin(import.meta.env?.VITE_SITE_URL);
+export const siteUrl = siteOrigin(import.meta.env?.SITE_URL);

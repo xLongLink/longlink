@@ -3,11 +3,11 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { $ } from 'bun';
 import { expect, it, vi } from 'vitest';
 
 import { commandSchema } from '@/views/protocol';
 
+import { buildViews } from '../../scripts/views';
 import { runtimeSession } from './runtime-fixture';
 
 async function buildRuntime() {
@@ -16,9 +16,7 @@ async function buildRuntime() {
     const directory = await mkdtemp(path.join(cacheDirectory, 'longlink-views-'));
 
     try {
-        await $`NODE_ENV=production bun run build:views ${directory}`
-            .cwd(path.resolve(import.meta.dirname, '../..'))
-            .quiet();
+        await buildViews(directory);
 
         return {
             url: pathToFileURL(path.join(directory, 'entry.js')).href,
