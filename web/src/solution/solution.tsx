@@ -8,13 +8,13 @@ import { SolutionPage } from '@/views/host/solution-page';
 export default function Solution() {
     return (
         <SolutionPage
-            action={
+            sidebarFooter={
                 <Link href="https://www.longlink.dev/docs/" isExternalLink>
                     Documentation
                 </Link>
             }
             breadcrumb={<PathBreadcrumb />}
-            developmentAction={(users) => <DevelopmentProfile users={users} />}
+            developmentFooter={(users) => <DevelopmentProfile users={users} />}
         />
     );
 }

@@ -1,7 +1,10 @@
-import { Avatar, Badge, Link, Stack, Text, Timestamp } from '@xlonglink/core/ui';
+import { Dashboard } from '@xlonglink/core/layouts';
+import { Avatar, Badge, ConfirmationProvider, Link, Stack, Text, Timestamp } from '@xlonglink/core/ui';
 
 import { zPageSolutionResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
+import { adminDashboard } from '@/platform/admin';
+import { ProfileMenu } from '@/platform/profile';
 
 import { DeleteResource } from './delete-resource';
 import { Listing, type ListingColumns } from './listing';
@@ -99,25 +102,31 @@ export default function Solutions() {
     const [solutions, invalidate] = useApi(`/api/v1/solutions${filters.suffix}`, zPageSolutionResponse);
 
     return (
-        <Listing
-            title="Solutions"
-            placeholder="Search by name, description, or organization"
-            filters={filters}
-            data={solutions}
-            columns={columns}
-            metadata={{
-                title: 'Solution metadata',
-                details: SolutionDetails,
-                footer: (metadata, close) => (
-                    <DeleteResource
-                        title="Delete solution"
-                        description={`Delete solution ${metadata.name}?`}
-                        path={`/api/v1/solutions/${metadata.id}`}
-                        onClose={close}
-                        invalidate={invalidate}
+        <Dashboard {...adminDashboard} sidebarFooter={<ProfileMenu />}>
+            <Stack fill container={1056} gap={8} padding={2}>
+                <ConfirmationProvider>
+                    <Listing
+                        title="Solutions"
+                        placeholder="Search by name, description, or organization"
+                        filters={filters}
+                        data={solutions}
+                        columns={columns}
+                        metadata={{
+                            title: 'Solution metadata',
+                            details: SolutionDetails,
+                            footer: (metadata, close) => (
+                                <DeleteResource
+                                    title="Delete solution"
+                                    description={`Delete solution ${metadata.name}?`}
+                                    path={`/api/v1/solutions/${metadata.id}`}
+                                    onClose={close}
+                                    invalidate={invalidate}
+                                />
+                            )
+                        }}
                     />
-                )
-            }}
-        />
+                </ConfirmationProvider>
+            </Stack>
+        </Dashboard>
     );
 }

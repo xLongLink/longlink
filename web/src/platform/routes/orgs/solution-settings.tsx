@@ -18,8 +18,8 @@ import {
 
 import { api } from '@/lib/api';
 import { useSelection } from '@/lib/hooks/use-selection';
+import type { OrganizationContext } from '@/platform/hooks/use-organization';
 import { isDeploying, type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
-import type { OrganizationContext } from '@/platform/layouts/organization';
 import * as permissions from '@/platform/permissions';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 import DeploymentReview, { type DeploymentSolution } from '@/platform/routes/orgs/dialogs/deployment-review';

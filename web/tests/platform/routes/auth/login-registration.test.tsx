@@ -7,7 +7,7 @@ import { expect, it, vi } from 'vitest';
 
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import { AccountProvider } from '@/platform/account';
-import BrandLayout from '@/platform/layouts/brand';
+import { AccountLayout } from '@/platform/root';
 import Page from '@/platform/routes/auth/login';
 import Register from '@/platform/routes/auth/register';
 
@@ -44,24 +44,6 @@ function registrationTransport() {
     };
 }
 
-async function checkDocs(docs: HTMLAnchorElement) {
-    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow');
-    expect(document.querySelector('link[rel="canonical"]')).toBeNull();
-    expect(docs.target).toBe('_blank');
-    expect(docs.rel.split(' ')).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
-    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
-    await act(async () => docs.dispatchEvent(click));
-    expect(click.defaultPrevented).toBe(false);
-}
-
-function registrationLinks(output: HTMLElement) {
-    const register = output.querySelector<HTMLAnchorElement>('a[href^="/auth/register"]');
-    const docs = output.querySelector<HTMLAnchorElement>('a[href="/docs/"]');
-
-    if (!register || !docs) throw new Error('Expected registration and documentation links');
-    expect(register.getAttribute('href')).toBe('/auth/register?email=next%2Bdraft%40example.com');
-    return { register, docs };
-}
 async function openRegistration(output: HTMLElement) {
     // Editing email updates only the registration handoff, without submitting credentials.
     const events = userEvent.setup();
@@ -70,8 +52,10 @@ async function openRegistration(output: HTMLElement) {
     if (!email) throw new Error('Expected email field');
 
     await act(async () => events.type(email, '  next+draft@example.com  '));
-    const { register, docs } = registrationLinks(output);
-    await checkDocs(docs);
+    const register = output.querySelector<HTMLAnchorElement>('a[href^="/auth/register"]');
+    if (!register) throw new Error('Expected registration link');
+    expect(register.getAttribute('href')).toBe('/auth/register?email=next%2Bdraft%40example.com');
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow');
     expect(output.querySelector('input[name="email"]')).toBe(email);
 
     expect(email.value).toBe('next+draft@example.com');
@@ -113,7 +97,7 @@ it('keeps the email through the registration handoff, retries a rejected request
             <AccountProvider>
                 <ApiBoundary>
                     <Routes>
-                        <Route element={<BrandLayout />}>
+                        <Route element={<AccountLayout />}>
                             <Route path="/login" element={<Page />} />
                             <Route path="/auth/register" element={<Register />} />
                         </Route>

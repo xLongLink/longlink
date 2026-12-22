@@ -7,7 +7,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { AccountProvider } from '@/platform/account';
-import Brand from '@/platform/layouts/brand';
+import { AccountLayout } from '@/platform/root';
 import Page from '@/platform/routes/auth/verify-email';
 
 import { withMounted } from '../../../render';
@@ -56,7 +56,7 @@ function exchange() {
     };
 }
 
-async function withBrand(token: string, errors: unknown[], check: (output: HTMLElement) => Promise<void>) {
+async function withAccount(token: string, errors: unknown[], check: (output: HTMLElement) => Promise<void>) {
     await withMounted(
         <ApiErrorContext
             value={(error) => {
@@ -64,11 +64,11 @@ async function withBrand(token: string, errors: unknown[], check: (output: HTMLE
             }}
         >
             <AccountProvider>
-                <Brand>
+                <AccountLayout>
                     <ApiBoundary>
                         <Page />
                     </ApiBoundary>
-                </Brand>
+                </AccountLayout>
             </AccountProvider>
         </ApiErrorContext>,
         check,
@@ -116,7 +116,7 @@ async function checkCredentials(output: HTMLElement, requests: Request[]) {
 it('allows account credential entry only after the email proof exchange succeeds', async () => {
     // Arrange
     using proof = exchange();
-    await withBrand('registration-proof', proof.errors, async (output) => {
+    await withAccount('registration-proof', proof.errors, async (output) => {
         await checkPending(output, proof.requests);
         // Act
         await act(async () => proof.resolveVerification(Response.json({ email: 'new@example.com' })));
@@ -246,7 +246,7 @@ it('withholds account credentials and offers a new link when email proof is reje
     using proof = exchange();
     const { requests, errors } = proof;
     proof.resolveVerification(Response.json({ detail: 'Invalid registration token' }, { status: 400 }));
-    await withBrand('rejected-registration-proof', errors, async (output) => {
+    await withAccount('rejected-registration-proof', errors, async (output) => {
         // Assert
         await vi.waitFor(() =>
             expect(output.querySelector('a[href="/auth/register"]')?.textContent).toBe(

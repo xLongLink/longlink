@@ -1,7 +1,10 @@
-import { Stack, Text } from '@xlonglink/core/ui';
+import { Dashboard } from '@xlonglink/core/layouts';
+import { ConfirmationProvider, Stack, Text } from '@xlonglink/core/ui';
 
 import { zPageComputeRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
+import { adminDashboard } from '@/platform/admin';
+import { ProfileMenu } from '@/platform/profile';
 
 import { DeleteResource } from './delete-resource';
 import { ComputeRegistration } from './dialogs/compute-registration';
@@ -49,29 +52,35 @@ export default function Compute() {
     const [computes, invalidate] = useApi(`/api/v1/computes${filters.suffix}`, zPageComputeRegistryResponse);
 
     return (
-        <Listing
-            title="Compute"
-            placeholder="Search by name or endpoint"
-            filters={filters}
-            data={computes}
-            columns={columns}
-            action={{
-                label: 'Register Compute',
-                dialog: (close) => <ComputeRegistration onSuccess={invalidate} onClose={close} />
-            }}
-            metadata={{
-                title: 'Compute metadata',
-                details: ComputeDetails,
-                footer: (metadata, close) => (
-                    <DeleteResource
-                        title="Delete compute"
-                        description={`Remove compute ${metadata.name} from the LongLink Platform? Its Kubernetes resources will remain unchanged.`}
-                        path={`/api/v1/computes/${metadata.id}`}
-                        onClose={close}
-                        invalidate={invalidate}
+        <Dashboard {...adminDashboard} sidebarFooter={<ProfileMenu />}>
+            <Stack fill container={1056} gap={8} padding={2}>
+                <ConfirmationProvider>
+                    <Listing
+                        title="Compute"
+                        placeholder="Search by name or endpoint"
+                        filters={filters}
+                        data={computes}
+                        columns={columns}
+                        action={{
+                            label: 'Register Compute',
+                            dialog: (close) => <ComputeRegistration onSuccess={invalidate} onClose={close} />
+                        }}
+                        metadata={{
+                            title: 'Compute metadata',
+                            details: ComputeDetails,
+                            footer: (metadata, close) => (
+                                <DeleteResource
+                                    title="Delete compute"
+                                    description={`Remove compute ${metadata.name} from the LongLink Platform? Its Kubernetes resources will remain unchanged.`}
+                                    path={`/api/v1/computes/${metadata.id}`}
+                                    onClose={close}
+                                    invalidate={invalidate}
+                                />
+                            )
+                        }}
                     />
-                )
-            }}
-        />
+                </ConfirmationProvider>
+            </Stack>
+        </Dashboard>
     );
 }

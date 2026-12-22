@@ -6,8 +6,8 @@ import { expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/lib/api';
 import { ApiErrorContext } from '@/lib/errors';
-import Organization from '@/platform/layouts/organization';
 import Layout from '@/platform/layouts/organization-access';
+import Organization from '@/platform/routes/orgs/organization';
 
 import { withMounted } from '../../render';
 import { membership, TestAccountProvider } from '../render';
@@ -99,7 +99,6 @@ function membershipRequest() {
     const base = `/api/v1/organizations/${membership.organization.id}`;
     const requests: string[] = [];
     const errors: unknown[] = [];
-    const mounted = vi.fn<() => void>();
     const { promise: response, resolve: respond } = Promise.withResolvers<Response>();
 
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
@@ -115,21 +114,21 @@ function membershipRequest() {
 
         throw new Error(`Unexpected request: ${request.method} ${path}`);
     });
-    return { base, requests, errors, mounted, respond, transport };
+    return { base, requests, errors, respond, transport };
 }
 
 function expectLoading(output: HTMLElement) {
     expect(output.querySelector('main [role="status"][aria-label="Loading organization"] svg')).not.toBeNull();
     expect(output.querySelector('[data-sidebar="header"] button')).toBeNull();
     expect(output.querySelector('nav a')).toBeNull();
-    expect(output.textContent).not.toContain('Protected organization content');
+    expect(output.querySelector('[aria-label="Solutions"]')).toBeNull();
     expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
     expect(output.querySelectorAll('main')).toHaveLength(1);
 }
 
 function expectBlocked(output: HTMLElement, description: string) {
     expect(output.textContent).toContain(description);
-    expect(output.textContent).not.toContain('Protected organization content');
+    expect(output.querySelector('[aria-label="Solutions"]')).toBeNull();
     expect(output.querySelector('[aria-label="Loading organization"]')).toBeNull();
     expect(output.querySelector('button[aria-label="Organization"]')).toBeNull();
     expect(output.querySelector('nav a')).toBeNull();
@@ -148,7 +147,7 @@ it.each([
     { status: 404, title: "We can't find that page", description: "This page doesn't exist or isn't available." }
 ])('blocks nested organization content when membership returns $status', async ({ status, title, description }) => {
     // Arrange
-    const { base, requests, errors, mounted, respond, transport } = membershipRequest();
+    const { base, requests, errors, respond, transport } = membershipRequest();
     try {
         // Act
         await withMounted(
@@ -160,14 +159,7 @@ it.each([
                 <TestAccountProvider>
                     <Routes>
                         <Route element={<Layout />}>
-                            <Route element={<Organization />}>
-                                <Route
-                                    path="/orgs/:organization"
-                                    element={
-                                        <ProtectedContent onMount={mounted} label="Protected organization content" />
-                                    }
-                                />
-                            </Route>
+                            <Route path="/orgs/:organization" element={<Organization />} />
                         </Route>
                     </Routes>
                 </TestAccountProvider>
@@ -175,11 +167,10 @@ it.each([
             async (output) => {
                 // Assert
                 expectLoading(output);
-                expect(mounted).not.toHaveBeenCalled();
+                expect(requests).toEqual([`GET ${base}`]);
                 await denyAccess(status, respond);
                 // Assert
                 await vi.waitFor(() => expect(output.querySelector('h1')?.textContent).toBe(title));
-                expect(mounted).not.toHaveBeenCalled();
                 expectBlocked(output, description);
                 expect(requests).toEqual([`GET ${base}`]);
                 expect(errors).toHaveLength(1);

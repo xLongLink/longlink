@@ -1,16 +1,48 @@
 import userEvent from '@testing-library/user-event';
+import { Dashboard } from '@xlonglink/core/layouts';
 // @vitest-environment happy-dom
 import { Users } from 'lucide-react';
 import { act, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { Route, Routes, useLocation, useNavigate } from 'react-router';
 import { expect, it } from 'vitest';
 
-import Platform from '@/components/layouts/platform';
+import { Home, Navigation, SidebarPreference } from '@/components/ui/navigation';
 
 import { withMounted } from '../../render';
 import { setupViewport } from './viewport';
 
 const viewport = setupViewport();
+
+it('keeps the desktop sidebar collapsed when a new route mounts its own dashboard', async () => {
+    viewport.setViewport({ width: 1280 });
+    const tabs = [{ href: '/admin/users', label: 'Users' }];
+
+    await withMounted(
+        <SidebarPreference value={{ current: true }}>
+            <Routes>
+                <Route path="/admin" element={<Dashboard key="admin" navigation={<Navigation tabs={tabs} />} />} />
+                <Route
+                    path="/admin/users"
+                    element={
+                        <Dashboard key="users" navigation={<Navigation tabs={tabs} />}>
+                            <h1>Users</h1>
+                        </Dashboard>
+                    }
+                />
+            </Routes>
+        </SidebarPreference>,
+        async (output) => {
+            await act(async () =>
+                output.querySelector<HTMLButtonElement>('button[aria-label="Collapse sidebar"]')?.click()
+            );
+            await focusUsers(output);
+
+            expect(output.querySelector('h1')?.textContent).toBe('Users');
+            expect(output.querySelector('button[aria-label="Expand sidebar"]')).not.toBeNull();
+        },
+        { path: '/admin' }
+    );
+});
 
 async function editDraft(output: HTMLElement) {
     const draft = output.querySelector<HTMLInputElement>('input[aria-label="Unsaved name"]');
@@ -38,8 +70,6 @@ async function focusUsers(output: HTMLElement) {
 function expectUsers(output: HTMLElement, users: HTMLAnchorElement) {
     expect(output.querySelector('output')?.textContent).toBe('/admin/users');
     expect(output.querySelector('a[aria-current="page"]')).toBe(users);
-    expect(output.querySelector('nav[aria-label="Breadcrumb"] [aria-current="page"]')?.textContent).toBe('Users');
-    expect(output.querySelector('nav[aria-label="Breadcrumb"] a')).toBeNull();
     expect(document.activeElement).toBe(users);
 }
 
@@ -72,16 +102,20 @@ it('uses the sidebar and selects the longest nested route with a trailing slash'
 
     // Act
     await withMounted(
-        <Platform
-            action={<button type="button">Account</button>}
-            tabs={[
-                { href: '/admin', label: 'Overview' },
-                { href: '/admin/users', label: 'Users' },
-                { href: '/admin/users/active/', label: 'Active users' }
-            ]}
+        <Dashboard
+            sidebarFooter={<button type="button">Account</button>}
+            navigation={
+                <Navigation
+                    tabs={[
+                        { href: '/admin', label: 'Overview' },
+                        { href: '/admin/users', label: 'Users' },
+                        { href: '/admin/users/active/', label: 'Active users' }
+                    ]}
+                />
+            }
         >
             <h1>User details</h1>
-        </Platform>,
+        </Dashboard>,
         async (output) => {
             // Assert
             expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
@@ -101,9 +135,9 @@ it('keeps mobile and desktop collapse preferences independent across viewport ch
 
     // Act
     await withMounted(
-        <Platform action={null} tabs={[{ href: '/admin', label: 'Overview' }]}>
+        <Dashboard sidebarHeader={<Home />} navigation={<Navigation tabs={[{ href: '/admin', label: 'Overview' }]} />}>
             <h1>Overview</h1>
-        </Platform>,
+        </Dashboard>,
         async (output) => {
             async function toggle(action: 'Expand' | 'Collapse') {
                 const button = output.querySelector<HTMLButtonElement>(`button[aria-label="${action} sidebar"]`);
@@ -131,13 +165,13 @@ it('retains focused content drafts when crossing the standard desktop breakpoint
     viewport.setViewport({ width: 768 });
 
     await withMounted(
-        <Platform
-            action={<input aria-label="Sidebar draft" defaultValue="Account note" />}
+        <Dashboard
+            sidebarFooter={<input aria-label="Sidebar draft" defaultValue="Account note" />}
             sidebarHeader={<button type="button">Workspace switcher</button>}
-            tabs={[{ href: '/admin', label: 'Overview' }]}
+            navigation={<Navigation tabs={[{ href: '/admin', label: 'Overview' }]} />}
         >
             <input aria-label="Unsaved name" defaultValue="Original" />
-        </Platform>,
+        </Dashboard>,
         async (output) => {
             const draft = await editDraft(output);
 
@@ -160,12 +194,15 @@ function NavigationPage() {
     const navigate = useNavigate();
 
     return (
-        <Platform
-            action={null}
-            tabs={[
-                { href: '/admin', label: 'Overview' },
-                { href: '/admin/users', label: 'Users' }
-            ]}
+        <Dashboard
+            navigation={
+                <Navigation
+                    tabs={[
+                        { href: '/admin', label: 'Overview' },
+                        { href: '/admin/users', label: 'Users' }
+                    ]}
+                />
+            }
         >
             <output>{pathname}</output>
             <button
@@ -176,11 +213,11 @@ function NavigationPage() {
             >
                 Back
             </button>
-        </Platform>
+        </Dashboard>
     );
 }
 
-it('supports keyboard SPA navigation and restores selection and breadcrumb after router back', async () => {
+it('supports keyboard SPA navigation and restores selection after router back', async () => {
     viewport.setViewport({ width: 1280 });
 
     await withMounted(
@@ -193,9 +230,6 @@ it('supports keyboard SPA navigation and restores selection and breadcrumb after
             await act(async () => output.querySelector<HTMLButtonElement>('main button:not([aria-controls])')?.click());
             expect(output.querySelector('output')?.textContent).toBe('/admin');
             expect(output.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe('/admin');
-            expect(output.querySelector('nav[aria-label="Breadcrumb"] [aria-current="page"]')?.textContent).toBe(
-                'Overview'
-            );
         },
         { path: '/admin' }
     );
@@ -212,12 +246,12 @@ function GuardedNavigation() {
                 if (guarded && event.target instanceof Element && event.target.closest('a')) event.preventDefault();
             }}
         >
-            <Platform action={null} tabs={[{ href: '/admin/users', label: 'Users' }]}>
+            <Dashboard navigation={<Navigation tabs={[{ href: '/admin/users', label: 'Users' }]} />}>
                 <output>{pathname}</output>
                 <button type="button" onClick={() => setGuarded(false)}>
                     Allow navigation
                 </button>
-            </Platform>
+            </Dashboard>
         </section>
     );
 }
@@ -251,15 +285,19 @@ it('opens mobile navigation by keyboard and restores focus after Escape', async 
     const user = userEvent.setup();
 
     await withMounted(
-        <Platform
-            action={null}
-            tabs={[
-                { href: '/solution', label: 'Solution view' },
-                { href: '/admin/users', icon: <Users aria-hidden="true" size={16} />, label: 'Users' }
-            ]}
+        <Dashboard
+            sidebarHeader={<Home />}
+            navigation={
+                <Navigation
+                    tabs={[
+                        { href: '/solution', label: 'Solution view' },
+                        { href: '/admin/users', icon: <Users aria-hidden="true" size={16} />, label: 'Users' }
+                    ]}
+                />
+            }
         >
             <input aria-label="Draft" defaultValue="Unsaved" />
-        </Platform>,
+        </Dashboard>,
         async (output) => {
             const trigger = output.querySelector<HTMLButtonElement>('button[aria-controls]');
             if (!trigger) throw new Error('Missing sidebar trigger');

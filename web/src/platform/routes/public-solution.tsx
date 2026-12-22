@@ -34,7 +34,7 @@ export default function PublicSolution() {
     return (
         <SolutionPage
             key={solution.id}
-            action={<PublicAccount />}
+            sidebarFooter={<PublicAccount />}
             breadcrumb={<Breadcrumbs items={[{ label: 'Explore', href: '/explore/' }, { label: solution.name }]} />}
             fallbackTitle={solution.name}
             navigationBaseUrl={`/${solution.organization.id}/${solution.id}`}

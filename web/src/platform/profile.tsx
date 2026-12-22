@@ -41,16 +41,7 @@ function useSignOut(setIsOpen: (open: boolean) => void) {
 
 const administration: DropdownItem[] = [
     { type: 'separator' },
-    {
-        type: 'group',
-        label: 'Administration',
-        items: adminNavigation.map(({ href, icon: Icon, label }) => ({
-            type: 'link',
-            href,
-            label,
-            icon: <Icon aria-hidden size={16} />
-        }))
-    }
+    { type: 'group', label: 'Administration', items: adminNavigation }
 ];
 
 function signOutItems({ failed, pending, signOut, label }: ReturnType<typeof useSignOut>) {

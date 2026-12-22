@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { Dashboard } from '@xlonglink/core/layouts';
 import { useEffect } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
-import Layout from '@/platform/layouts/admin';
+import { adminDashboard } from '@/platform/admin';
+import AdminAccess from '@/platform/layouts/admin-access';
 
 import { withMounted } from '../../render';
 import { TestAccountProvider, user } from '../render';
@@ -13,7 +15,11 @@ import { TestAccountProvider, user } from '../render';
 function ProtectedAdmin({ onMount }: { onMount: () => void }) {
     useEffect(onMount, [onMount]);
 
-    return <p>Protected administration</p>;
+    return (
+        <Dashboard {...adminDashboard}>
+            <p>Protected administration</p>
+        </Dashboard>
+    );
 }
 
 function expectHiddenAdmin(output: HTMLElement) {
@@ -33,7 +39,7 @@ it.each([false, true])(
             <TestAccountProvider account={{ ...user, administrator }}>
                 <ErrorBoundary fallback={<p>Unexpected error</p>}>
                     <Routes>
-                        <Route element={<Layout />}>
+                        <Route element={<AdminAccess />}>
                             <Route path="/admin/users" element={<ProtectedAdmin onMount={mounted} />} />
                         </Route>
                     </Routes>

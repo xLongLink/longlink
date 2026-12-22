@@ -119,37 +119,24 @@ export default [
                 ]
             },
             {
-                lazy: page(async () => await import('./layouts/brand')),
-                children: [
-                    {
-                        path: '404',
-                        handle: 'prerender',
-                        lazy: page(async () => await import('../components/layouts/not-found')),
-                        id: 'not-found'
-                    },
-                    {
-                        id: 'catch-all',
-                        path: '*',
-                        handle: 'not-found',
-                        lazy: page(async () => await import('../components/layouts/not-found'))
-                    }
-                ]
+                path: '404',
+                handle: 'prerender',
+                lazy: page(async () => await import('./routes/not-found')),
+                id: 'not-found'
+            },
+            {
+                id: 'catch-all',
+                path: '*',
+                handle: 'not-found',
+                lazy: page(async () => await import('./routes/not-found'))
             },
             {
                 lazy: page(async () => await import('./layouts/authenticated')),
                 children: [
+                    { path: 'user/organizations', lazy: page(async () => await import('./routes/user/organizations')) },
+                    { path: 'user/settings', lazy: page(async () => await import('./routes/user/settings')) },
                     {
-                        lazy: page(async () => await import('./layouts/user')),
-                        children: [
-                            {
-                                path: 'user/organizations',
-                                lazy: page(async () => await import('./routes/user/organizations'))
-                            },
-                            { path: 'user/settings', lazy: page(async () => await import('./routes/user/settings')) }
-                        ]
-                    },
-                    {
-                        lazy: page(async () => await import('./layouts/admin')),
+                        lazy: page(async () => await import('./layouts/admin-access')),
                         children: [
                             {
                                 id: 'admin-users',
@@ -182,18 +169,13 @@ export default [
                         lazy: page(async () => await import('./layouts/organization-access')),
                         children: [
                             {
-                                lazy: page(async () => await import('./layouts/organization')),
-                                children: [
-                                    {
-                                        path: 'orgs/:organization',
-                                        index: true,
-                                        lazy: page(async () => await import('./routes/orgs/organization'))
-                                    },
-                                    {
-                                        path: 'orgs/:organization/settings',
-                                        lazy: page(async () => await import('./routes/orgs/settings'))
-                                    }
-                                ]
+                                path: 'orgs/:organization',
+                                index: true,
+                                lazy: page(async () => await import('./routes/orgs/organization'))
+                            },
+                            {
+                                path: 'orgs/:organization/settings',
+                                lazy: page(async () => await import('./routes/orgs/settings'))
                             },
                             {
                                 path: 'orgs/:organization/solutions/:solution/*',

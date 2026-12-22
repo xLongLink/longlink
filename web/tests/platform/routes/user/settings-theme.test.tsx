@@ -9,7 +9,6 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { AccountProvider } from '@/platform/account';
 import Authenticated from '@/platform/layouts/authenticated';
-import UserLayout from '@/platform/layouts/user';
 import Page from '@/platform/routes/user/settings';
 
 import { withMounted } from '../../../render';
@@ -135,9 +134,7 @@ it('saves theme by keyboard without discarding the name draft, then resets the d
                     >
                         <Routes>
                             <Route element={<Authenticated />}>
-                                <Route element={<UserLayout />}>
-                                    <Route path="/user/settings" element={<Page />} />
-                                </Route>
+                                <Route path="/user/settings" element={<Page />} />
                             </Route>
                         </Routes>
                     </form>

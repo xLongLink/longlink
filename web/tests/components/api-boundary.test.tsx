@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { Dashboard } from '@xlonglink/core/layouts';
 import { act } from 'react';
 import { Link, Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
 import { ApiBoundary } from '@/components/api';
-import Platform from '@/components/layouts/platform';
 import { ApiErrorContext } from '@/lib/errors';
 import { useApi } from '@/lib/hooks/use-api';
 
@@ -36,11 +36,11 @@ it('keeps a pending read inside the existing shell and replaces its loader when 
         // Act
         await withMounted(
             <ApiErrorContext value={reportError}>
-                <Platform action={<button type="button">Account</button>}>
+                <Dashboard sidebarFooter={<button type="button">Account</button>}>
                     <ApiBoundary>
                         <Orders path="/api/orders" />
                     </ApiBoundary>
-                </Platform>
+                </Dashboard>
             </ApiErrorContext>,
             async (output) => {
                 // Assert

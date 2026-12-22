@@ -9,7 +9,6 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { AccountProvider } from '@/platform/account';
 import AuthenticatedLayout from '@/platform/layouts/authenticated';
-import BrandLayout from '@/platform/layouts/brand';
 import { AccountLayout } from '@/platform/root';
 import Page from '@/platform/routes/auth/login';
 import McpAuthorization from '@/platform/routes/auth/mcp';
@@ -231,8 +230,6 @@ it.each([
                         <Routes>
                             <Route element={<AccountLayout />}>
                                 <Route path="/login" element={<Page />} />
-                            </Route>
-                            <Route element={<BrandLayout />}>
                                 <Route path="/mcp/authorize" element={<McpAuthorization />} />
                             </Route>
                             <Route element={<AuthenticatedLayout />}>

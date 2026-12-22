@@ -5,7 +5,7 @@ import { act, Suspense } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
-import type { OrganizationContext } from '@/platform/layouts/organization';
+import type { OrganizationContext } from '@/platform/hooks/use-organization';
 import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 
 import { referencedElement, withMounted } from '../../../render';

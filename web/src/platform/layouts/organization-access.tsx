@@ -1,14 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
-import { Dashboard, DashboardLoading } from '@xlonglink/core/layouts';
+import { Dashboard } from '@xlonglink/core/layouts';
+import { Stack } from '@xlonglink/core/ui';
 import { Outlet, useParams } from 'react-router';
 
 import { ApiBoundary } from '@/components/api';
 import NotFoundLayout from '@/components/layouts/not-found';
+import { Home } from '@/components/ui/navigation';
 import { PageError } from '@/components/ui/utils';
 import { ApiError } from '@/lib/api';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
-import { OrganizationFrame } from '@/platform/layouts/organization';
+import { organizationControls } from '@/platform/hooks/use-organization';
 
 /** Resolves organization access before either organization or Solution pages mount. */
 export default function OrganizationAccess() {
@@ -26,9 +28,7 @@ export default function OrganizationAccess() {
                         <Dashboard loading="Loading solution" />
                     </>
                 ) : (
-                    <OrganizationFrame organization={{ id: organization }} sidebarHeader={null}>
-                        <DashboardLoading label="Loading organization" />
-                    </OrganizationFrame>
+                    <Dashboard {...organizationControls({ id: organization })} loading="Loading organization" />
                 )
             }
             fallbackRender={({ error }) => {
@@ -48,7 +48,11 @@ export default function OrganizationAccess() {
                 return solutionRoute ? (
                     content
                 ) : (
-                    <OrganizationFrame organization={{ id: organization }}>{content}</OrganizationFrame>
+                    <Dashboard {...organizationControls({ id: organization })} sidebarHeader={<Home />}>
+                        <Stack fill container={1056} gap={8} padding={2}>
+                            {content}
+                        </Stack>
+                    </Dashboard>
                 );
             }}
         >
