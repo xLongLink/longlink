@@ -1,4 +1,4 @@
-/* global AreaChart, Badge, Box, Button, ButtonGroup, Card, ChartLegend, Empty, Grid, Icon, Item, MapGeoJSON, PieChart, Stack, useApi, useEffect, useState */
+/* global AreaChart, Badge, Box, Button, ButtonGroup, Card, ChartLegend, Empty, Grid, Heading, Icon, Item, MapGeoJSON, PieChart, Stack, useApi, useEffect, useState */
 
 const compactNumber = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 const usageSeries = [
@@ -35,15 +35,17 @@ function Countries({ countries, summary }) {
             <Stack padding={4} gap={4}>
                 <Stack direction="horizontal" justify="between" align="center" wrap="wrap">
                     <Stack gap={0}>
-                        <h2 className="text-base leading-snug font-medium">Top countries this month</h2>
+                        <Heading level={2} size={6}>
+                            Top countries this month
+                        </Heading>
                         <Text size="sm" tone="muted">
                             Share of messages
                         </Text>
                     </Stack>
                     <Stack direction="horizontal" align="center" gap={2}>
-                        <span className="text-xs text-muted-foreground tabular-nums">
+                        <Text size="xs" tone="muted" tabularNums>
                             {countries.length > 0 ? countryIndex + 1 : 0} / {countries.length}
-                        </span>
+                        </Text>
                         <Button
                             type="button"
                             size="icon-sm"
@@ -82,15 +84,17 @@ function Countries({ countries, summary }) {
                                     onFocus={() => setCountryId(country.id)}
                                     onClick={() => setCountryId(country.id)}
                                 >
-                                    <span className="flex w-full min-w-0 items-center gap-3">
-                                        <span className="text-xl" aria-hidden="true">
-                                            {country.flag}
-                                        </span>
-                                        <span className="min-w-0 flex-1 truncate text-left">{country.name}</span>
-                                        <span className="text-xs text-muted-foreground tabular-nums">
-                                            {country.share}%
-                                        </span>
-                                    </span>
+                                    <Text size="xl" aria-hidden="true">
+                                        {country.flag}
+                                    </Text>
+                                    <Item size="fill">
+                                        <Text align="start" maxLines={1}>
+                                            {country.name}
+                                        </Text>
+                                    </Item>
+                                    <Text size="xs" tone="muted" tabularNums>
+                                        {country.share}%
+                                    </Text>
                                 </Button>
                             ))
                         ) : (
@@ -129,13 +133,13 @@ function Countries({ countries, summary }) {
                         </Box>
                         {selectedCountry && (
                             <Stack gap={1} align="start">
-                                <span className="text-sm font-medium">
+                                <Text size="sm" weight="medium">
                                     {selectedCountry.flag} #{countryIndex + 1} {selectedCountry.name}
-                                </span>
-                                <span className="text-xs text-muted-foreground">
+                                </Text>
+                                <Text size="xs" tone="muted">
                                     {compactNumber.format(selectedCountry.messages)} messages ·{' '}
                                     {selectedCountry.people.toLocaleString()} people
-                                </span>
+                                </Text>
                                 <Badge variant="info-light">Most used: {selectedCountry.model}</Badge>
                             </Stack>
                         )}
