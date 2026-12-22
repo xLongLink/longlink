@@ -7,6 +7,7 @@ import { Logo } from '@/views';
 import { RequestContext } from '@/views/capabilities';
 
 import { withMounted } from '../render';
+import { logoUrls } from './logo-fixture';
 
 async function loadSupplier(output: HTMLElement, variant: 'table' | 'detail') {
     const image = output.querySelector('img');
@@ -158,6 +159,30 @@ it('detects an image that failed before attachment and recovers with a new sourc
         complete.mockRestore();
         naturalWidth.mockRestore();
     }
+});
+
+it('loads dark artwork through the scoped request and releases its object URL', async () => {
+    // Arrange
+    using urls = logoUrls('blob:dark');
+    const request = vi.fn(async () => new Blob(['logo'], { type: 'image/svg+xml' }));
+
+    // Act
+    await withMounted(
+        <RequestContext value={request}>
+            <Logo src="blob:light" darkSrc="/dark.svg" alt="Supplier" />
+        </RequestContext>,
+        async (output) => {
+            await vi.waitFor(async () => {
+                await act(async () => noop());
+                expect(output.querySelector('img[src="blob:dark"]')).not.toBeNull();
+            });
+            expect(output.querySelector('img[src="blob:light"]')).not.toBeNull();
+        }
+    );
+
+    // Assert
+    expect(request).toHaveBeenCalledExactlyOnceWith('/dark.svg', { binary: true });
+    expect(urls.revoke).toHaveBeenCalledExactlyOnceWith('blob:dark');
 });
 
 it('uses a decorative unavailable fallback without exposing scoped file contents', async () => {

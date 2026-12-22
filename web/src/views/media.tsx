@@ -18,10 +18,15 @@ export function Image({ src, ...props }: Omit<ComponentProps<typeof core.Image>,
 
 export function Logo({
     src,
+    darkSrc,
     ...props
-}: Omit<ComponentProps<typeof core.Logo>, 'src' | 'loading'> & { src?: string | null }) {
+}: Omit<ComponentProps<typeof core.Logo>, 'src' | 'darkSrc' | 'loading'> & {
+    src?: string | null;
+    darkSrc?: string | null;
+}) {
     const source = useImageSource(src?.trim());
-    return <core.Logo {...props} loading={source === undefined} src={source} />;
+    const darkSource = useImageSource(darkSrc?.trim());
+    return <core.Logo {...props} loading={source === undefined} src={source} darkSrc={darkSource} />;
 }
 
 export function FileViewer({

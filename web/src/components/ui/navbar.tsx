@@ -1,7 +1,6 @@
+import { Wordmark } from '@xlonglink/core/brand';
 import * as Core from '@xlonglink/core/ui';
 import type { ComponentProps } from 'react';
-
-import { Wordmark } from '@/components/ui/wordmark';
 
 const publicLinks: Core.NavbarItem[] = [
     { href: '/solutions/', label: 'Solutions' },
@@ -13,5 +12,7 @@ const publicLinks: Core.NavbarItem[] = [
 ];
 
 export function Navbar(props: Pick<ComponentProps<typeof Core.Navbar>, 'controls' | 'bordered' | 'fixed'>) {
-    return <Core.Navbar brand={<Wordmark />} href="/" homeLabel="LongLink home" items={publicLinks} {...props} />;
+    return (
+        <Core.Navbar brand={<Wordmark size="md" />} href="/" homeLabel="LongLink home" items={publicLinks} {...props} />
+    );
 }

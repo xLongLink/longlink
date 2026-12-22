@@ -11,30 +11,17 @@ export const longlinkLogo = `data:image/svg+xml,${encodeURIComponent(lightLogo)}
 export const longlinkDarkLogo = `data:image/svg+xml,${encodeURIComponent(darkLogo)}`;
 
 export const suppliers = [
-    { name: 'LongLink', description: 'Business applications', logo: longlinkLogo },
+    { name: 'LongLink', description: 'Business applications', logo: longlinkLogo, darkLogo: longlinkDarkLogo },
     { name: 'Northwind', description: 'Food distribution', logo: null },
     { name: 'Contoso', description: 'Technology services', logo: 'data:image/png;base64,broken' }
 ];
-
-export function LongLinkLogoExample({ variant, padding }) {
-    return (
-        <>
-            <span className="inline-flex dark:hidden">
-                <Logo src={longlinkLogo} alt="" variant={variant} padding={padding} />
-            </span>
-            <span className="hidden dark:inline-flex">
-                <Logo src={longlinkDarkLogo} alt="" variant={variant} padding={padding} />
-            </span>
-        </>
-    );
-}
 
 export function Preview() {
     return (
         <Box width="80%">
             <Stack gap={6}>
                 <Stack direction="horizontal" align="center" gap={4}>
-                    <LongLinkLogoExample variant="detail" padding="default" />
+                    <Logo src={longlinkLogo} darkSrc={longlinkDarkLogo} alt="" variant="detail" padding="default" />
                     <Stack gap={1}>
                         <Text size="lg" weight="medium">
                             LongLink
@@ -48,11 +35,7 @@ export function Preview() {
                             <TableRow key={supplier.name}>
                                 <TableCell>
                                     <Stack direction="horizontal" align="center" gap={3}>
-                                        {supplier.logo === longlinkLogo ? (
-                                            <LongLinkLogoExample />
-                                        ) : (
-                                            <Logo src={supplier.logo} alt="" />
-                                        )}
+                                        <Logo src={supplier.logo} darkSrc={supplier.darkLogo} alt="" />
                                         <Stack gap={0}>
                                             <Text weight="medium">{supplier.name}</Text>
                                             <Text size="sm" tone="muted">
@@ -75,11 +58,9 @@ export function Preview() {
 <ExampleWindow title="Supplier logos" preview={<Preview />}>
 
 ```jsx
-import logo from '@xlonglink/core/assets/longlink-logo-light.svg?url';
-
 function Example() {
     const suppliers = [
-        { name: 'LongLink', description: 'Business applications', logo },
+        { name: 'LongLink', description: 'Business applications', logo: '/logo.svg', darkLogo: '/logo-dark.svg' },
         { name: 'Northwind', description: 'Food distribution', logo: null },
         { name: 'Contoso', description: 'Technology services', logo: null }
     ];
@@ -87,7 +68,13 @@ function Example() {
     return (
         <Stack gap={6}>
             <Stack direction="horizontal" align="center" gap={4}>
-                <Logo src={suppliers[0].logo} alt="" variant="detail" padding="default" />
+                <Logo
+                    src={suppliers[0].logo}
+                    darkSrc={suppliers[0].darkLogo}
+                    alt=""
+                    variant="detail"
+                    padding="default"
+                />
                 <Stack gap={1}>
                     <Text size="lg" weight="medium">
                         {suppliers[0].name}
@@ -101,7 +88,7 @@ function Example() {
                         <TableRow key={supplier.name}>
                             <TableCell>
                                 <Stack direction="horizontal" align="center" gap={3}>
-                                    <Logo src={supplier.logo} alt="" />
+                                    <Logo src={supplier.logo} darkSrc={supplier.darkLogo} alt="" />
                                     <Stack gap={0}>
                                         <Text weight="medium">{supplier.name}</Text>
                                         <Text size="sm" tone="muted">

@@ -1757,6 +1757,11 @@
                     "description": "Optional scoped Solution image path, or image data/blob URL. Missing, empty, and failed sources show a missing-image icon."
                 },
                 {
+                    "name": "darkSrc",
+                    "type": "string | null",
+                    "description": "Optional logo for dark themes. Accepts the same sources as src. Omit to use src in both themes."
+                },
+                {
                     "name": "alt",
                     "type": "string",
                     "description": "Required accessible description of the logo; use an empty string for decorative artwork."
