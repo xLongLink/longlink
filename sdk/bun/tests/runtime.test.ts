@@ -193,6 +193,36 @@ async function adminCookie(app: Pick<Elysia, 'handle'>) {
     return `longlink-development-user=${encodeURIComponent(JSON.stringify(admin))}`;
 }
 
+test('only the local web server can read credentialed development manifests', async () => {
+    const local = settings({ LONGLINK_ENV: 'development' });
+    const app = longlink(local, connection.database, await frontend(views, web));
+    const url = 'http://localhost:8000/views.json';
+    const origin = 'http://localhost:5173';
+
+    const manifest = await app.handle(new Request(url, { headers: { origin } }));
+    const other = await app.handle(new Request(url, { headers: { origin: 'https://example.org' } }));
+
+    expect(manifest.headers.get('Access-Control-Allow-Origin')).toBe(origin);
+    expect(manifest.headers.get('Access-Control-Allow-Credentials')).toBe('true');
+    expect(other.headers.has('Access-Control-Allow-Origin')).toBeFalse();
+});
+
+test('the development server accepts JSON write preflights before role checks', async () => {
+    const local = settings({ LONGLINK_ENV: 'development' });
+    const app = longlink(local, connection.database, await frontend(views, web));
+    const headers = {
+        origin: 'http://localhost:5173',
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'content-type'
+    };
+
+    const preflight = await app.handle(new Request('http://localhost:8000/api/items', { method: 'OPTIONS', headers }));
+
+    expect(preflight.status).toBe(204);
+    expect(preflight.headers.get('Access-Control-Allow-Methods')).toContain('POST');
+    expect(preflight.headers.get('Access-Control-Allow-Headers')).toContain('Content-Type');
+});
+
 test('grouped routes replace default grants and enforce the selected development role', async () => {
     const local = settings({ LONGLINK_ENV: 'development' });
     const app = longlink(local, connection.database, await frontend(views, web)).state('count', 0);

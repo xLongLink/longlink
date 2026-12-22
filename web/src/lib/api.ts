@@ -23,8 +23,11 @@ export class ApiError extends Error {
     }
 }
 
+export const apiOrigin = globalThis.document?.documentElement.dataset.apiOrigin;
+
 /** Configured HTTP client for API requests. */
 export const api = ky.create({
+    baseUrl: apiOrigin,
     credentials: 'include',
     headers: { Accept: 'application/json' },
     retry: 0,

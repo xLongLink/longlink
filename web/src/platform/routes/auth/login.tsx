@@ -8,7 +8,7 @@ import { z } from 'zod';
 
 import { GitHubIcon } from '@/components/svg/github';
 import { GoogleIcon } from '@/components/svg/google';
-import { api, ApiError } from '@/lib/api';
+import { api, ApiError, apiOrigin } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
@@ -154,7 +154,9 @@ function ProviderLogin({ providers, destination }: Pick<LoginState, 'providers' 
                     key={provider.availability}
                     type="button"
                     onClick={() =>
-                        window.location.assign(`${provider.path}?${new URLSearchParams({ return_to: destination })}`)
+                        window.location.assign(
+                            `${apiOrigin ?? ''}${provider.path}?${new URLSearchParams({ return_to: destination })}`
+                        )
                     }
                 >
                     <provider.icon aria-hidden />

@@ -2,7 +2,7 @@ import { type Query, QueryCache, QueryClient, queryOptions } from '@tanstack/rea
 import type { StandardSchemaV1 } from 'ky';
 import { z } from 'zod';
 
-import { api, ApiError } from '@/lib/api';
+import { api, ApiError, apiOrigin } from '@/lib/api';
 import { createErrorReporter, isCanceledRequest } from '@/lib/errors';
 
 const identitySchema = z.object({ id: z.string() });
@@ -91,7 +91,9 @@ function isPlatformUnauthorized(cause: unknown) {
     if (!(cause instanceof ApiError) || cause.status !== 401 || cause.url === '') return false;
     const url = new URL(cause.url);
     return (
-        typeof window !== 'undefined' && url.origin === window.location.origin && url.pathname.startsWith('/api/v1/')
+        typeof window !== 'undefined' &&
+        url.origin === (apiOrigin ?? window.location.origin) &&
+        url.pathname.startsWith('/api/v1/')
     );
 }
 

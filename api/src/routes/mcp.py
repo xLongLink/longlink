@@ -16,7 +16,7 @@ async def server_metadata() -> dict[str, str | list[str]]:
     """
     resource = mcp.resource()
     return {
-        "issuer": env.PUBLIC_URL,
+        "issuer": env.api_url,
         "authorization_endpoint": f"{resource}/authorize",
         "token_endpoint": f"{resource}/token",
         "registration_endpoint": f"{resource}/register",
@@ -39,4 +39,4 @@ async def resource_metadata() -> dict[str, str | list[str]]:
         The canonical MCP audience, authorization server, and supported scope.
 
     """
-    return {"resource": mcp.resource(), "authorization_servers": [env.PUBLIC_URL], "scopes_supported": ["mcp"]}
+    return {"resource": mcp.resource(), "authorization_servers": [env.api_url], "scopes_supported": ["mcp"]}

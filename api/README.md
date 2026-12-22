@@ -61,7 +61,7 @@ make mcp
 
 Open the URL printed by Inspector, including its session token.
 Choose **Add Servers → Add manually**, set the server ID to `longlink`,
-select **Streamable HTTP**, and enter `http://localhost:5173/api/v1/mcp`.
+select **Streamable HTTP**, and enter `http://localhost:8000/api/v1/mcp`.
 Add the server and connect, then complete OAuth in the browser.
 
 Sign in, choose one organization, and select the Solutions to authorize.

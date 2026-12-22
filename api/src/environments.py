@@ -13,6 +13,7 @@ class Env(BaseSettings):
 
     # Authentication
     PUBLIC_URL: str = Field(default="http://localhost:5173", pattern=r"^https?://")
+    DEV_SERVER: bool = False
     SESSION_KEY: str = Field(min_length=32)
     GITHUB_OAUTH_CLIENT_ID: str | None = Field(default=None, min_length=1)
     GOOGLE_OAUTH_CLIENT_ID: str | None = Field(default=None, min_length=1)
@@ -38,6 +39,13 @@ class Env(BaseSettings):
     DATABASE_URL: str
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", env_parse_none_str="null", extra="ignore")
+
+    @property
+    def api_url(self) -> str:
+        """Use the local API listener when Bun serves the frontend separately."""
+        if self.DEV_SERVER and self.PUBLIC_URL == "http://localhost:5173":
+            return "http://localhost:8000"
+        return self.PUBLIC_URL
 
     @property
     def stripe_enabled(self) -> bool:
