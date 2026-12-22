@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Button, Checkbox, Field, Form, Select, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { Button, CheckboxGroup, Field, Form, Select, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router';
 
@@ -108,24 +108,20 @@ function SolutionChoices({ consent, state }: ConsentProps) {
     const { organization, selected, setSelected, decision } = state;
     if (!organization) return null;
     return (
-        <fieldset className="flex flex-col gap-2">
-            <legend className="mb-2 text-sm font-medium">Solutions</legend>
-            {consent.solutions
-                .filter((solution) => solution.organization_id === organization)
-                .map((solution) => (
-                    <Field key={solution.id} label={solution.name}>
-                        <Checkbox
-                            value={selected.includes(solution.id)}
-                            disabled={decision.isPending || (selected.length >= 100 && !selected.includes(solution.id))}
-                            onChange={(checked) =>
-                                setSelected((current) =>
-                                    checked ? [...current, solution.id] : current.filter((id) => id !== solution.id)
-                                )
-                            }
-                        />
-                    </Field>
-                ))}
-        </fieldset>
+        <Field label="Solutions">
+            <CheckboxGroup
+                value={selected}
+                onChange={setSelected}
+                disabled={decision.isPending}
+                options={consent.solutions
+                    .filter((solution) => solution.organization_id === organization)
+                    .map(({ id, name }) => ({
+                        value: id,
+                        label: name,
+                        disabled: selected.length >= 100 && !selected.includes(id)
+                    }))}
+            />
+        </Field>
     );
 }
 
@@ -140,7 +136,7 @@ function ConsentForm({ consent, state }: ConsentProps) {
             }}
             aria-busy={decision.isPending}
         >
-            <fieldset disabled={decision.isPending} className="contents wrap-anywhere">
+            <fieldset disabled={decision.isPending}>
                 <Stack gap={4}>
                     <ConnectionDetails consent={consent} />
                     <OrganizationChoice consent={consent} state={state} />

@@ -34,6 +34,7 @@ export {
     Input,
     Textarea,
     Checkbox,
+    CheckboxGroup,
     Switch,
     Slider,
     Select,

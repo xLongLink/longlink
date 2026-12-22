@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
@@ -31,6 +32,45 @@ it('withholds approval actions until the server has validated the consent reques
                 );
                 expect(output.querySelector('button[name="decision"][value="deny"]')?.textContent).toBe('Deny');
             });
+        },
+        { path: '/mcp/authorize' }
+    );
+});
+
+it('limits consent to 100 Solutions while allowing the user to replace a selection', async () => {
+    // Arrange
+    const events = userEvent.setup({ delay: null });
+    const solutions = Array.from({ length: 101 }, (_, index) => ({
+        ...solution,
+        id: crypto.randomUUID(),
+        name: `Solution ${index}`
+    }));
+    using transport = consentRequests(() => consent(undefined, solutions));
+    await withMounted(
+        <AccountProvider>
+            <Page />
+        </AccountProvider>,
+        async (output) => {
+            await act(async () => {
+                await vi.waitFor(() => expect(output.querySelector('[role="combobox"]')).not.toBeNull());
+            });
+            await selectSolution(output);
+            const boxes = [...output.querySelectorAll<HTMLElement>('[role="checkbox"]')];
+            const first = boxes.at(0);
+            const last = boxes.at(100);
+            if (!first || !last) throw new Error('Missing Solution choices');
+
+            // Act
+            for (const box of boxes.slice(1, 100)) await act(async () => events.click(box));
+
+            // Assert
+            expect(output.querySelectorAll('[aria-checked="true"]')).toHaveLength(100);
+            await act(async () => events.click(last));
+            expect(last.getAttribute('aria-checked')).toBe('false');
+            await act(async () => events.click(first));
+            expect(first.getAttribute('aria-checked')).toBe('false');
+            await act(async () => events.click(last));
+            expect(last.getAttribute('aria-checked')).toBe('true');
         },
         { path: '/mcp/authorize' }
     );

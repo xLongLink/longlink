@@ -557,6 +557,27 @@
             "reference": "https://ui.shadcn.com/docs/components/checkbox"
         },
         {
+            "name": "CheckboxGroup",
+            "category": "Form",
+            "introduction": "Selects zero or more options as an array of string values.",
+            "guidance": "Use Field for the group label and form name. Give each option a unique value.",
+            "properties": [
+                {
+                    "name": "options",
+                    "type": "readonly FormOption[]",
+                    "description": "Each option has a value, label and optional disabled state."
+                },
+                { "name": "value", "type": "string[]" },
+                { "name": "defaultValue", "type": "string[]" },
+                { "name": "onChange", "type": "(value: string[]) => void" },
+                { "name": "disabled", "type": "boolean" },
+                { "name": "readOnly", "type": "boolean" }
+            ],
+            "source": "custom",
+            "justification": "Binds multiple checkboxes to a single form field.",
+            "reference": "https://base-ui.com/react/components/checkbox-group"
+        },
+        {
             "name": "Map",
             "category": "Maps",
             "source": "custom",

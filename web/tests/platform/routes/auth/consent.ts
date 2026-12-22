@@ -26,13 +26,8 @@ export async function selectSolution(output: HTMLElement) {
     await act(async () => events.click(checkbox));
 }
 
-export function consent(redirect = 'https://client.example/callback') {
-    return Response.json({
-        client_name: 'MCP client',
-        redirect_uri: redirect,
-        solutions: [solution],
-        expires_in: 2_592_000
-    });
+export function consent(redirect = 'https://client.example/callback', solutions = [solution]) {
+    return Response.json({ client_name: 'MCP client', redirect_uri: redirect, solutions, expires_in: 2_592_000 });
 }
 
 export function consentRequests(
