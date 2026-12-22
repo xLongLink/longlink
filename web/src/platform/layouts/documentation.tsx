@@ -32,6 +32,7 @@ import { ViewsSketch } from '@/components/svg/views';
 import { Page } from '@/components/ui/page';
 import { guides } from '@/lib/documentation';
 import {
+    componentDocumentation,
     documentationNavigation,
     documentationNavPath,
     documentationPages,
@@ -104,19 +105,34 @@ export default function DocumentationLayout() {
         const category = Object.entries(viewPaths).find(([name]) => `#${name.toLowerCase()}` === hash);
         if (category) return <Navigate replace to={`${category[1]}/${search}`} />;
     }
-    const page = pages.find(({ url }) => url === path);
+    const legacyHooks = path === `${viewsUrl}/react-hooks`;
+    const component = componentDocumentation.find(({ slug }) => path === `${viewsUrl}/${slug}`);
+    const page = pages.find(({ url }) => url === (legacyHooks ? viewPaths.Hooks : (component?.path ?? path)));
+    if (!component && page?.components.length) {
+        const anchor = hash.slice(1).toLowerCase();
+        const target = page.components.find(({ slug, name }) => slug === anchor || name.toLowerCase() === anchor);
+        if (target) return <Navigate replace to={`${viewsUrl}/${target.slug}/${search}`} />;
+        if (legacyHooks || anchor === 'react-hooks') return <Navigate replace to={`${viewPaths.Hooks}/${search}`} />;
+    }
+    const source = component ? `sdk/views/${component.slug}.mdx` : page?.source;
     return page ? (
-        <Page title={page.title} description={page.description}>
+        <Page
+            title={component ? `${component.name} | LongLink Views` : page.title}
+            description={component ? `${component.name} example and properties for LongLink Views.` : page.description}
+        >
             <Reader
                 navigation={documentationNavigation}
                 currentPath={documentationNavPath(path)}
                 updated={page.guide?.frontmatter.updated}
-                edit={`https://github.com/xLongLink/longlink/edit/main/web/src/platform/routes/docs/${page.source}`}
+                edit={`https://github.com/xLongLink/longlink/edit/main/web/src/platform/routes/docs/${source}`}
             >
-                <h1>{page.heading}</h1>
-                <div className="mb-6">
-                    <page.Sketch />
-                </div>
+                {component && <Link to={page.url}>{page.heading}</Link>}
+                <h1>{component?.name ?? page.heading}</h1>
+                {!component && (
+                    <div className="mb-6">
+                        <page.Sketch />
+                    </div>
+                )}
                 {path === viewsUrl && (
                     <nav aria-label="View categories" className="not-prose mb-8 flex flex-wrap gap-3">
                         {viewCategories.map(({ url, title }) => {
@@ -136,7 +152,7 @@ export default function DocumentationLayout() {
                         })}
                     </nav>
                 )}
-                <Outlet context={page.guide ?? page.components} />
+                <Outlet context={component ?? page.guide ?? page.components} />
             </Reader>
         </Page>
     ) : (

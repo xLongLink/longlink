@@ -68,7 +68,7 @@ export const viewPaths = {
     Maps: '/docs/sdk/views/maps'
 } as const;
 
-const componentPages: { name: string; category: keyof typeof viewPaths; label?: string; slug?: string }[] = [
+const componentPages: { name: string; category: keyof typeof viewPaths; slug?: string }[] = [
     { name: 'AreaChart', category: 'Charts' },
     { name: 'BarChart', category: 'Charts' },
     { name: 'LineChart', category: 'Charts' },
@@ -88,7 +88,7 @@ const componentPages: { name: string; category: keyof typeof viewPaths; label?: 
     { name: 'Avatar', category: 'Display' },
     { name: 'Badge', category: 'Display' },
     { name: 'Box', category: 'Layouts' },
-    { name: 'Button', category: 'Action', label: 'Buttons', slug: 'buttons' },
+    { name: 'Button', category: 'Action', slug: 'buttons' },
     { name: 'Card', category: 'Layouts' },
     { name: 'Form', category: 'Form' },
     { name: 'Checkbox', category: 'Form' },
@@ -108,8 +108,11 @@ const componentPages: { name: string; category: keyof typeof viewPaths; label?: 
     { name: 'useConfirm', category: 'Hooks' },
     { name: 'useForm', category: 'Hooks' },
     { name: 'useTable', category: 'Hooks' },
-    { name: 'ReactHooks', category: 'Hooks', label: 'React hooks' },
-    { name: 'Icon', category: 'Display', label: 'Icons', slug: 'icons' },
+    { name: 'useState', category: 'Hooks' },
+    { name: 'useEffect', category: 'Hooks' },
+    { name: 'useMemo', category: 'Hooks' },
+    { name: 'useRef', category: 'Hooks' },
+    { name: 'Icon', category: 'Display', slug: 'icons' },
     { name: 'Image', category: 'Display' },
     { name: 'Logo', category: 'Display' },
     { name: 'Input', category: 'Form' },
@@ -134,7 +137,6 @@ export const componentDocumentation = componentPages.map((component) => ({
     name: component.name,
     category: component.category,
     path: viewPaths[component.category],
-    label: component.label ?? component.name,
     slug:
         component.slug ??
         component.name

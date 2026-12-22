@@ -166,36 +166,31 @@ export default function ViewLayout(props: ViewLayoutProps) {
 
     const groups = propertyGroups(props);
     return (
-        <>
-            <h2 id={component.slug}>
-                <a href={`#${component.slug}`}>{component.label}</a>
-            </h2>
-            <Box>
-                <Stack gap={5}>
-                    <CodeBlock
-                        copyable
-                        code={`longlink docs component ${component.category === 'Hooks' ? 'Hooks' : name}`}
-                        language="bash"
-                        wrap
-                    />
-                    <Tabs
-                        key={name}
-                        variant="line"
-                        items={[
-                            {
-                                value: 'example',
-                                label: 'Example',
-                                content: (
-                                    <Stack gap={5} paddingBlock={3}>
-                                        {children}
-                                    </Stack>
-                                )
-                            },
-                            { value: 'properties', label: 'Properties', content: <PropertyTables groups={groups} /> }
-                        ]}
-                    />
-                </Stack>
-            </Box>
-        </>
+        <Box>
+            <Stack gap={5}>
+                <CodeBlock
+                    copyable
+                    code={`longlink docs component ${component.category === 'Hooks' ? 'Hooks' : name}`}
+                    language="bash"
+                    wrap
+                />
+                <Tabs
+                    key={name}
+                    variant="line"
+                    items={[
+                        {
+                            value: 'example',
+                            label: 'Example',
+                            content: (
+                                <Stack gap={5} paddingBlock={3}>
+                                    {children}
+                                </Stack>
+                            )
+                        },
+                        { value: 'properties', label: 'Properties', content: <PropertyTables groups={groups} /> }
+                    ]}
+                />
+            </Stack>
+        </Box>
     );
 }

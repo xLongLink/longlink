@@ -80,10 +80,11 @@ export default [
                                 ? page(async () => await import('./routes/docs/sdk/views'))
                                 : page(async () => await import('./routes/docs/index'))
                     })),
-                    ...componentDocumentation.map(({ slug }) => ({
+                    ...[...componentDocumentation, { slug: 'react-hooks' }].map(({ slug }) => ({
                         path: `docs/sdk/views/${slug}`,
                         id: `view-${slug}`,
-                        lazy: page(async () => await import('./routes/docs/redirect'))
+                        handle: slug === 'react-hooks' ? undefined : 'sitemap',
+                        lazy: page(async () => await import('./routes/docs/sdk/views'))
                     })),
                     {
                         path: 'docs/*',

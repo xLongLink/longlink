@@ -1,0 +1,23 @@
+import ViewLayout from './view-layout';
+
+<ViewLayout name="useRef" properties={[
+    { name: 'useRef.initial', type: 'T' },
+    { name: 'useRef.return', type: '{ current: T }' }
+]}>
+
+`useRef(initial)`
+
+```jsx
+export default function NameInput() {
+    const input = useRef(null);
+
+    return (
+        <Stack gap={3}>
+            <Input ref={input} aria-label="Name" />
+            <Button onClick={() => input.current?.focus()}>Focus name</Button>
+        </Stack>
+    );
+}
+```
+
+</ViewLayout>

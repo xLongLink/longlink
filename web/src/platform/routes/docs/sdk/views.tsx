@@ -1,34 +1,34 @@
 import { docsComponents } from '@xlonglink/core/docs';
-import { ConfirmationProvider, Stack } from '@xlonglink/core/ui';
+import { ConfirmationProvider } from '@xlonglink/core/ui';
 import { type ComponentType, lazy, Suspense } from 'react';
-import { useOutletContext } from 'react-router';
+import { Link, useOutletContext } from 'react-router';
 
-import { componentDocumentation } from '@/platform/publications';
+import { componentDocumentation, viewsUrl } from '@/platform/publications';
 
 const modules = import.meta.glob<{ default: ComponentType<{ components: typeof docsComponents }> }>('./views/*.mdx');
 const examples = Object.fromEntries(
     componentDocumentation.map(({ slug }) => [slug, lazy(modules[`./views/${slug}.mdx`])])
 );
 
-export default function ViewCategory() {
-    const components = useOutletContext<typeof componentDocumentation>();
-    return (
-        <>
-            <Stack as="nav" aria-label="On this page" direction="horizontal" wrap="wrap" gap={3}>
-                {components.map(({ slug, label }) => (
-                    <a key={slug} href={`#${slug}`}>
-                        {label}
-                    </a>
+export default function ViewReference() {
+    const entry = useOutletContext<typeof componentDocumentation | (typeof componentDocumentation)[number]>();
+    if (Array.isArray(entry)) {
+        return (
+            <nav aria-label={entry[0].category} className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+                {entry.map(({ slug, name }) => (
+                    <Link key={slug} to={`${viewsUrl}/${slug}`}>
+                        {name}
+                    </Link>
                 ))}
-            </Stack>
-            <Suspense>
-                <ConfirmationProvider>
-                    {components.map(({ slug }) => {
-                        const Example = examples[slug];
-                        return <Example key={slug} components={docsComponents} />;
-                    })}
-                </ConfirmationProvider>
-            </Suspense>
-        </>
+            </nav>
+        );
+    }
+    const Example = examples[entry.slug];
+    return (
+        <Suspense>
+            <ConfirmationProvider>
+                <Example components={docsComponents} />
+            </ConfirmationProvider>
+        </Suspense>
     );
 }
