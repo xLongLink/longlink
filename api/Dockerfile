@@ -7,6 +7,7 @@ RUN bun install --frozen-lockfile
 COPY --chown=bun:bun web/ ./
 COPY --chown=bun:bun sdk/python/ /repo/sdk/python/
 COPY --chown=bun:bun sdk/shared/jsx/ /repo/sdk/shared/jsx/
+RUN bun run tsc
 ARG VERSION=v0.0.0
 ENV VERSION=${VERSION}
 ARG SITE_URL=https://www.longlink.dev

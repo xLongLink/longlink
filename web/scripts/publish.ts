@@ -22,17 +22,29 @@ async function replace(destination: string, prepare: (next: string) => Promise<v
     const parent = path.dirname(destination);
     await mkdir(parent, { recursive: true });
     const directory = await mkdtemp(path.join(parent, '.publish-'));
-    const stage = {
-        next: path.join(directory, 'next'),
-        previous: path.join(directory, 'previous'),
-        retainBackup: false
-    };
+    const next = path.join(directory, 'next');
+    const previous = path.join(directory, 'previous');
+    let backedUp = false;
     try {
-        await prepare(stage.next);
-        await promote(stage, destination);
-    } finally {
-        if (!stage.retainBackup) await rm(directory, { recursive: true, force: true });
+        await prepare(next);
+        backedUp = await backup(destination, previous);
+        await rename(next, destination);
+    } catch (error) {
+        if (backedUp) {
+            try {
+                await rename(previous, destination);
+            } catch (rollbackError) {
+                throw new AggregateError(
+                    [error, rollbackError],
+                    `Asset publication and rollback failed; previous build retained at ${previous}`,
+                    { cause: rollbackError }
+                );
+            }
+        }
+        await rm(directory, { recursive: true, force: true });
+        throw error;
     }
+    await rm(directory, { recursive: true, force: true });
 }
 
 async function backup(destination: string, previous: string) {
@@ -41,26 +53,6 @@ async function backup(destination: string, previous: string) {
         return true;
     } catch (error) {
         if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return false;
-        throw error;
-    }
-}
-
-async function promote(stage: { next: string; previous: string; retainBackup: boolean }, destination: string) {
-    const replaced = await backup(destination, stage.previous);
-    try {
-        await rename(stage.next, destination);
-    } catch (error) {
-        if (!replaced) throw error;
-        try {
-            await rename(stage.previous, destination);
-        } catch (rollbackError) {
-            stage.retainBackup = true;
-            throw new AggregateError(
-                [error, rollbackError],
-                `Asset publication and rollback failed; previous build retained at ${stage.previous}`,
-                { cause: rollbackError }
-            );
-        }
         throw error;
     }
 }

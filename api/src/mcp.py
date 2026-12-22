@@ -1,6 +1,5 @@
 from starlette.types import Send, Scope, ASGIApp, Message, Receive
-from src.environments import env
-from starlette.datastructures import Headers, MutableHeaders
+from starlette.datastructures import MutableHeaders
 from starlette.middleware.cors import CORSMiddleware
 
 
@@ -8,17 +7,8 @@ class MCPMiddleware:
     """Separate public MCP access from credentialed browser requests."""
 
     def __init__(self, app: ASGIApp) -> None:
-        """Allow credentialed requests only from the local development frontend."""
+        """Allow public discovery, token exchange and MCP transport."""
         self.app = app
-        self.development = None
-        if env.api_url != env.PUBLIC_URL:
-            self.development = CORSMiddleware(
-                self._serve,
-                allow_origins=[env.PUBLIC_URL],
-                allow_credentials=True,
-                allow_methods=["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"],
-                allow_headers=["Content-Type"],
-            )
         self.cors = CORSMiddleware(
             self._serve,
             allow_origins=["*"],
@@ -50,9 +40,7 @@ class MCPMiddleware:
             "/.well-known/oauth-protected-resource",
             "/.well-known/oauth-protected-resource/api/v1/mcp",
         }
-        if self.development and scope["type"] == "http" and Headers(scope=scope).get("origin") == env.PUBLIC_URL:
-            await self.development(scope, receive, send)
-        elif scope["type"] == "http" and public:
+        if scope["type"] == "http" and public:
             await self.cors(scope, receive, send)
         else:
             await self._serve(scope, receive, send)

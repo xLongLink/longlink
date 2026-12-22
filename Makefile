@@ -117,7 +117,7 @@ up:
 # Build and push the local sample, preserving an existing development project.
 # Keep sample preparation explicit in image and sdk so each workflow remains standalone.
 image:
-	cd web && bun run build:sdk:bundle
+	cd web && bun run build:sdk
 	@if [ ! -d sdk/python/dev ]; then \
 		cd sdk/python && uv run --locked longlink init --folder dev --name sample && \
 		printf '\n\n[tool.uv.sources]\nlonglink = { path = "..", editable = true }\n' >> dev/pyproject.toml; \
@@ -198,7 +198,7 @@ web:
 # Recreate and run the local sample Solution from the current scaffold.
 sdk:
 	cd web && bun install --frozen-lockfile
-	cd web && bun run build:sdk:bundle
+	cd web && bun run build:sdk
 	# Remove only the generated sample, including its database, storage, and local edits.
 	rm -rf -- sdk/python/dev
 	cd sdk/python && uv run --locked longlink init --folder dev --name sample

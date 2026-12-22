@@ -2,11 +2,33 @@ import re
 from http import HTTPStatus
 from starlette.types import Send, Scope, ASGIApp, Message, Receive
 from starlette.datastructures import Headers, MutableHeaders
+from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.gzip import GZipResponder
 
 HASHED_ASSET_PATH = re.compile(r"^/_longlink/assets/.+-[A-Za-z0-9_-]{8,}\.[A-Za-z0-9]+$")
 INCOMPRESSIBLE_SUFFIXES = (".avif", ".gif", ".gz", ".ico", ".jpeg", ".jpg", ".png", ".webp", ".woff2", ".zip")
 CACHEABLE_RESPONSE_STATUSES = frozenset((200, 206, 304))
+
+
+class DevelopmentCORS(CORSMiddleware):
+    """Allow credentialed requests from the local Bun frontend."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        """Restrict browser access to the development origin."""
+        super().__init__(
+            app,
+            allow_origins=["http://localhost:5173"],
+            allow_credentials=True,
+            allow_methods=["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"],
+            allow_headers=["Content-Type"],
+        )
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        """Leave other origins to the application's own CORS policies."""
+        if scope["type"] == "http" and self.is_allowed_origin(Headers(scope=scope).get("origin", "")):
+            await super().__call__(scope, receive, send)
+        else:
+            await self.app(scope, receive, send)
 
 
 def accepts_gzip(value: str) -> bool:
