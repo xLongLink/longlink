@@ -14,12 +14,11 @@ Choose Bun (TypeScript, Elysia, Drizzle) or Python (FastAPI, SQLModel). Both SDK
 Install [Bun](https://bun.sh/) 1.5 or later. Create a project in a new or empty directory.
 
 ```bash
-bunx longlink init my-solution
+bun create xLongLink/sample my-solution
 cd my-solution
-bun install
 ```
 
-Commit `bun.lock` after installing dependencies.
+The [sample](https://github.com/xLongLink/sample) includes a GitHub Actions workflow. Commit `bun.lock` with your project.
 
 :::
 
@@ -31,11 +30,11 @@ Install Python 3.12 or later and [uv](https://docs.astral.sh/uv/). Run this comm
 uvx --from longlink longlink init --folder .
 ```
 
+Add `--ci github` to generate a GitHub Actions workflow.
+
 :::
 
 ::::
-
-Add `--ci github` to either `init` command to generate a GitHub Actions workflow.
 
 ## Local development
 

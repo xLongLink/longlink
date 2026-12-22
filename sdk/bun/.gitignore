@@ -3,4 +3,5 @@ node_modules/
 .storage/
 .database/
 dist/
-.env
+.env*
+!.env.example

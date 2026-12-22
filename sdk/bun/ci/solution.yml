@@ -53,4 +53,8 @@ jobs:
                   registry: ghcr.io
                   username: ${{ github.actor }}
                   password: ${{ secrets.GITHUB_TOKEN }}
-            - run: bun run push --image "ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_REF_NAME" --latest
+            - run: |
+                  image="ghcr.io/${GITHUB_REPOSITORY,,}"
+                  docker push "$image:$GITHUB_REF_NAME"
+                  docker tag "$image:$GITHUB_REF_NAME" "$image:latest"
+                  docker push "$image:latest"

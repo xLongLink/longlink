@@ -167,7 +167,12 @@ function solution<T extends TObject, S extends Schema>({ tabs, assets, env, sche
             await run(
                 'migrations',
                 async (config, database) => {
-                    const web = await frontend('src/views', 'dist/web', tabs);
+                    const local = config.mode === 'development' && !Bun.argv[2];
+                    const web = await frontend(
+                        'src/views',
+                        local ? `${import.meta.dir}/../dist/web` : 'dist/web',
+                        tabs
+                    );
                     if (assets !== undefined) {
                         for await (const file of new Bun.Glob('**/*').scan(assets)) {
                             web.files.set(`/assets/${file}`, `${assets}/${file}`);

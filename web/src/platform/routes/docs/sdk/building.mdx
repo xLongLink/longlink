@@ -1,5 +1,5 @@
 ---
-description: Build a Solution image and deploy it from Bun.
+description: Build and publish a Solution image.
 updated: '2026-12-22'
 ---
 
@@ -11,7 +11,9 @@ Package your Solution as a container image. Run the Bun example on Linux x64 wit
 image=ghcr.io/my-team/orders:v1.2.0
 bun run build --image "$image"
 docker login ghcr.io
-bun run push --image "$image" --latest
+docker push "$image"
+docker tag "$image" ghcr.io/my-team/orders:latest
+docker push ghcr.io/my-team/orders:latest
 ```
 
 ```bash title="Python"
@@ -37,33 +39,14 @@ The default image tag is `longlink-solution:local`. Use `bun run build --compile
 | Route permissions  | dev.longlink.permissions             |
 | Environment schema | dev.longlink.environments            |
 
-## Deploy from Bun
+## Deployment
 
-Use a Platform account with at least the `maintain` organization role. Set `EMAIL` to the account email and `PASSWORD_FILE` to a protected file outside the project containing the password.
-For self-hosting, add `--platform https://your-host`.
-
-Set `ORG_ID` to the organization UUID. Preview deployment of the image you pushed above:
-
-```bash
-bun run deploy --email "$EMAIL" --organization "$ORG_ID" \
-    --name Orders --image "$image" --dry-run < "$PASSWORD_FILE"
-```
-
-Remove `--dry-run` to queue deployment. Pass `--env API_KEY` to send the value of `API_KEY` from `Bun.env`. Repeat `--env` for each variable to set. Updates preserve other configured values.
-
-To update an existing Solution from the `latest` tag, set `SOLUTION_ID` to its UUID:
-
-```bash
-bun run deploy --email "$EMAIL" --solution "$SOLUTION_ID" < "$PASSWORD_FILE"
-```
-
-Check deployment status in the Platform. If the revision or image changes during an update, review the new image before retrying.
+Deploy the published image in the Platform. The build reads `src/env.ts` to label the image with variable names, descriptions and requirements. Set their values in the Platform.
 
 ## GitHub Actions
 
 The [generated workflow](/docs/sdk/#create-a-solution) tests pull requests and pushes to `main`.
 A tag such as `v1.2.0` on the default branch publishes `ghcr.io/owner/repository:v1.2.0` and `latest` using `GITHUB_TOKEN`.
-Deploy separately with the CLI or Platform.
 
 :::
 

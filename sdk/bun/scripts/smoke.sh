@@ -13,13 +13,12 @@ cleanup() {
 trap cleanup EXIT
 
 cd "$workspace"
-mkdir cli
-cd cli
-bun add "longlink@file:$archive"
-bun run longlink init ../orders --ci github
-cd ../orders
+tar -xzf "$archive" package/dist/sample package/package.json
+bun create "$workspace/package/dist/sample" orders --no-git --no-install
+cd orders
 test -s AGENTS.md
-test "$(jq -r .dependencies.longlink package.json)" = "$(jq -r .version ../cli/node_modules/longlink/package.json)"
+test -s .gitignore
+test "$(jq -r .dependencies.longlink package.json)" = "$(jq -r .version ../package/package.json)"
 bun add "longlink@file:$archive"
 test -s node_modules/longlink/dist/jsx/frontend.d.ts
 test -s node_modules/longlink/dist/jsx/components.json
@@ -31,6 +30,8 @@ test -s .github/workflows/solution.yml
 if [[ ${TEST_POSTGRES:-0} == 1 ]]; then
     image="longlink-smoke:$(basename "$workspace")"
     bun run build --image "$image"
+    docker image inspect --format '{{index .Config.Labels "dev.longlink.environments"}}' "$image" |
+        jq -e 'any(.name == "PROJECT_LIMIT" and .required == false)'
     (cd "$sdk" && SOLUTION_IMAGE="$image" bun test ./tests/projects.test.ts)
 else
     bun run build --compile-only

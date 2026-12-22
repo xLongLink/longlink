@@ -1,7 +1,7 @@
 {
     "name": "longlink",
     "version": "0.0.2",
-    "description": "Bun SDK and CLI for building LongLink Solutions.",
+    "description": "Bun SDK for building LongLink Solutions.",
     "homepage": "https://www.longlink.dev/docs/sdk/",
     "repository": {
         "type": "git",
@@ -12,43 +12,31 @@
         "bun": ">=1.5.0"
     },
     "license": "UNLICENSED",
-    "bin": {
-        "longlink": "bin/longlink.ts"
-    },
     "files": [
-        "bin",
-        "ci",
         "src",
-        "template/AGENTS.md",
-        "template/bunfig.toml",
-        "template/Dockerfile",
-        "template/*.ts",
-        "template/*.json",
-        "template/src",
-        "template/tests",
-        "template/migrations",
-        "template/.env.example",
-        "template/.dockerignore",
+        "dist/sample",
         "dist/web",
         "dist/jsx"
     ],
     "type": "module",
     "exports": {
         ".": "./src/index.ts",
+        "./build": "./src/build.ts",
         "./schema": "./src/schema.ts"
     },
     "scripts": {
         "check": "bun lint --quiet && bun fmt --check",
         "format": "bun lint --quiet --fix && bun fmt",
-        "prepack": "test -s dist/web/views/runtime.json && test -s dist/jsx/frontend.d.ts && test -s dist/jsx/components.json",
+        "prepack": "test -s dist/web/views/runtime.json && test -s dist/jsx/frontend.d.ts && test -s dist/jsx/components.json && bun scripts/sample.ts",
+        "postpack": "rm -rf dist/sample",
         "predev": "test -f dist/web/views/runtime.json || bun run frontend",
-        "dev": "cd template && bun ../bin/longlink.ts dev",
-        "migrate": "cd template && bun ../bin/longlink.ts migrate",
+        "dev": "cd template && LONGLINK_ENV=development bun --watch main.ts",
+        "migrate": "cd template && LONGLINK_ENV=development bun main.ts migrate",
         "generate": "cd template && drizzle-kit generate",
         "typecheck": "tsc --noEmit",
         "integration": "bun run frontend && bun test tests && bun pm pack --quiet --filename dist/longlink.tgz && TEST_POSTGRES=1 bash scripts/smoke.sh dist/longlink.tgz",
         "frontend": "bun run --cwd ../../web build:sdk:bundle bun",
-        "build": "cd template && bun ../bin/longlink.ts build",
+        "build": "cd template && bun build.ts",
         "image": "bun run frontend && bun run build"
     },
     "dependencies": {
