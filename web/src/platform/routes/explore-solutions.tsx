@@ -17,6 +17,7 @@ import {
 import { useState } from 'react';
 import type { z } from 'zod';
 
+import { Page, Section } from '@/components/ui/page';
 import { zPagePublicSolution } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
 
@@ -54,9 +55,20 @@ export default function ExploreSolutions() {
     }
 
     return (
-        <Stack as="section" container="3xl" gap={4} aria-label="Public solutions" aria-busy={isPending}>
-            {renderResults()}
-        </Stack>
+        <Page title="Explore | LongLink" description="Browse public solutions on LongLink.">
+            <Section>
+                <Stack
+                    as="section"
+                    container="3xl"
+                    padding={0}
+                    gap={4}
+                    aria-label="Public solutions"
+                    aria-busy={isPending}
+                >
+                    {renderResults()}
+                </Stack>
+            </Section>
+        </Page>
     );
 }
 
