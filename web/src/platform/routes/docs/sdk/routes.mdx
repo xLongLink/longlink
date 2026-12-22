@@ -16,11 +16,10 @@ Register Elysia plugins in `main.ts`. The `@/` alias points to `src/`.
 import { t } from 'elysia';
 import { longlink } from 'longlink';
 
-import { env } from '@/env';
 import { schema } from '@/models';
 import { projectRoutes } from '@/routes/projects';
 
-await longlink({ env, schema })
+await longlink({ schema })
     .use(projectRoutes)
     .use((app) =>
         app.get('/api/me', ({ user, status }) => (user ? user.name : status(401, 'Sign in')), {

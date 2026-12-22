@@ -1,8 +1,42 @@
 import { t } from 'elysia';
 import { Value } from '@sinclair/typebox/value';
-import type { TObject } from '@sinclair/typebox';
+import type { Static, TObject, TProperties } from '@sinclair/typebox';
 
-export function environment<T extends TObject>(schema: T, source: Record<string, string | undefined> = Bun.env) {
+export const environmentFields: { name: string; required: boolean; description?: string }[] = [];
+
+function inspectEnvironment(schema: TObject) {
+    for (const [name, field] of Object.entries(schema.properties)) {
+        environmentFields.push({
+            name,
+            required: schema.required?.includes(name) === true && field.default === undefined,
+            description: field.description
+        });
+    }
+}
+
+/** Validate Solution settings when the module loads, except during inspection and migrations. */
+export function environment<T extends TProperties>(
+    properties: T,
+    source?: Record<string, string | undefined>
+): Static<TObject<T>>;
+export function environment(properties: TProperties, source: Record<string, string | undefined> = Bun.env): unknown {
+    const schema = t.Object(properties);
+    const command = Bun.argv.at(2);
+    if (command === 'environments') inspectEnvironment(schema);
+    if (command === 'environments' || command === 'permissions' || command === 'migrate' || command === 'python') {
+        return new Proxy(
+            {},
+            {
+                get() {
+                    throw new Error('Environment unavailable during inspection or migration');
+                }
+            }
+        );
+    }
+    return validateEnvironment(schema, source);
+}
+
+function validateEnvironment(schema: TObject, source: Record<string, string | undefined>) {
     const values = Object.fromEntries(Object.keys(schema.properties).map((name) => [name, source[name]]));
     const converted = Value.Convert(schema, Value.Default(schema, values));
     if (!Value.Check(schema, converted)) {

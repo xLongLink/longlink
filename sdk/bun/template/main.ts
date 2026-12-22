@@ -1,10 +1,8 @@
 import { longlink } from 'longlink';
-import { env } from '@/env';
 import { schema } from '@/models';
 import { projectRoutes } from '@/routes/projects';
 
 await longlink({
-    env,
     schema,
     assets: 'src/assets',
     tabs: [

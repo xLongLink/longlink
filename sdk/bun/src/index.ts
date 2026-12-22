@@ -4,20 +4,18 @@ import { developmentIdentity, createCatalog, identity, isReadMethod } from './id
 import { storage } from './storage';
 import { synchronize, type Database, type Schema } from './database';
 import { actor } from './audit';
-import { environment, type Settings } from './settings';
+import { environmentFields, type Settings } from './settings';
 import { manifestSchema, frontend, type Tab } from './views';
 import { run } from './runtime';
-import type { TObject } from '@sinclair/typebox';
 
 export { connect, type Database } from './database';
-export { settings } from './settings';
+export { environment, settings } from './settings';
 export { permissions, User } from './identity';
 export { frontend } from './views';
 export { run } from './runtime';
 export { audit, users } from './audit';
 
 const ok = t.Object({ ok: t.Boolean() });
-const empty = t.Object({});
 type Frontend = Awaited<ReturnType<typeof frontend>>;
 
 async function authorize(
@@ -77,23 +75,15 @@ function developmentCors(app: Elysia) {
 }
 
 /** Create an Elysia application with LongLink services and signed endpoint grants. */
-function application<T extends TObject, S extends Schema>(
-    config: Settings,
-    database: Database<S>,
-    { web, schema }: { web: Frontend; schema: T }
-) {
+function application<S extends Schema>(config: Settings, database: Database<S>, web: Frontend) {
     const app = new Elysia({ strictPath: true, systemRouter: false });
     if (config.mode === 'development') developmentCors(app);
     const catalog = createCatalog(app);
     const files = storage(config);
-    const env = Bun.argv[2] === 'permissions' ? undefined : environment(schema);
     return app
         .wrap(actorScope)
         .macro({ roles: (roles: string[]) => ({ detail: { 'x-longlink-roles': roles } }) })
-        .derive({ as: 'global' }, () => {
-            if (env === undefined) throw new Error('Environment unavailable during inspection');
-            return { database, storage: files, env };
-        })
+        .derive({ as: 'global' }, () => ({ database, storage: files }))
         .derive({ as: 'global' }, async ({ request, route, cookie }) => {
             if (config.mode === 'production') {
                 return await authorize({ request, route }, config.env.LONGLINK_IDENTITY_SECRET, catalog);
@@ -130,38 +120,30 @@ function actorScope(handle: (...args: unknown[]) => unknown) {
     return (...args: unknown[]) => actor.run({}, handle, ...args);
 }
 
-interface Options<T extends TObject, S extends Schema> {
+interface Options<S extends Schema> {
     tabs?: Tab[];
     assets?: string;
-    env?: T;
     schema?: S;
 }
 
-export type Solution<T extends TObject = TObject, S extends Schema = Record<string, never>> = ReturnType<
-    typeof application<T, S>
->;
+export type Solution<S extends Schema = Record<string, never>> = ReturnType<typeof application<S>>;
 
-function solution<T extends TObject, S extends Schema>({ tabs, assets, env, schema }: Options<T, S>) {
-    const plugins: ((app: Solution<T, S>) => AnyElysia)[] = [];
+function solution<S extends Schema>({ tabs, assets, schema }: Options<S>) {
+    const plugins: ((app: Solution<S>) => AnyElysia)[] = [];
     function create(config: Settings, database: Database<S>, web: Frontend) {
-        const app = application(config, database, { web, schema: env ?? empty });
+        const app = application(config, database, web);
         for (const plugin of plugins) app.use(plugin);
         return app;
     }
     return {
         create,
-        use(plugin: (app: Solution<T, S>) => AnyElysia) {
+        use(plugin: (app: Solution<S>) => AnyElysia) {
             plugins.push(plugin);
             return this;
         },
         async start() {
             if (Bun.argv[2] === 'environments') {
-                const fields = Object.entries(env?.properties ?? {}).map(([name, field]) => ({
-                    name,
-                    required: env?.required?.includes(name) === true && field.default === undefined,
-                    description: field.description
-                }));
-                process.stdout.write(`${JSON.stringify(fields)}\n`);
+                process.stdout.write(`${JSON.stringify(environmentFields)}\n`);
                 return;
             }
             await run(
@@ -186,22 +168,18 @@ function solution<T extends TObject, S extends Schema>({ tabs, assets, env, sche
     };
 }
 
+export function longlink<S extends Schema>(config: Settings, database: Database<S>, web: Frontend): Solution<S>;
+export function longlink<S extends Schema = Record<string, never>>(
+    options?: Options<S>
+): ReturnType<typeof solution<S>>;
 export function longlink<S extends Schema>(
-    config: Settings,
-    database: Database<S>,
-    web: Frontend
-): Solution<typeof empty, S>;
-export function longlink<T extends TObject = typeof empty, S extends Schema = Record<string, never>>(
-    options?: Options<T, S>
-): ReturnType<typeof solution<T, S>>;
-export function longlink<T extends TObject, S extends Schema>(
-    options: Options<T, S> | Settings = {},
+    options: Options<S> | Settings = {},
     database?: Database<S>,
     web?: Frontend
 ) {
     if ('mode' in options) {
         if (!database || !web) throw new Error('Missing database or frontend');
-        return application(options, database, { web, schema: empty });
+        return application(options, database, web);
     }
     return solution(options);
 }
