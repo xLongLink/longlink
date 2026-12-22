@@ -50,7 +50,7 @@ const loaders = [
 export default function Solutions() {
     return (
         <Page title="Solutions | LongLink" description="New solutions are coming soon to LongLink.">
-            <main className="mx-auto flex w-full max-w-xl flex-col gap-10 pt-24 pb-16 text-left sm:pt-32 sm:pb-24 lg:max-w-(--page-width)">
+            <main className="flex flex-col gap-10">
                 <SketchDefs />
                 <header className="flex items-center justify-between gap-3">
                     <div>

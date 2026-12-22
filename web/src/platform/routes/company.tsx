@@ -209,7 +209,7 @@ export default function Company() {
             description={description || `Company and contact details for ${company.name}.`}
         >
             <link rel="canonical" href={new URL(`/ch/${encodeURIComponent(company.slug)}`, siteUrl).href} />
-            <Stack as="main" container="5xl" gap={6}>
+            <Stack as="main" gap={6}>
                 <Stack direction="horizontal" align="center" justify="between" gap={4}>
                     <Link href="/explore/companies/">
                         <ArrowLeft size={16} aria-hidden />

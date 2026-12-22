@@ -10,7 +10,7 @@ export function CompanyLoading() {
     const Root = pathname.startsWith('/explore/') ? 'div' : 'main';
 
     return (
-        <Stack as={Root} container="5xl" role="status">
+        <Stack as={Root} container={Root === 'div' ? '5xl' : undefined} role="status">
             Loading companies…
         </Stack>
     );
@@ -27,7 +27,7 @@ export function CompanyErrorBoundary() {
     if (isRouteErrorResponse(error) && error.status === 404) return <NotFoundLayout />;
 
     return (
-        <Stack as={Root} container="5xl" align="start" gap={6}>
+        <Stack as={Root} container={Root === 'div' ? '5xl' : undefined} align="start" gap={6}>
             <title>{notFound ? 'Company not found | LongLink' : 'Companies unavailable | LongLink'}</title>
             <meta name="robots" content="noindex" />
             <Heading level={1} size={2}>

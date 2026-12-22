@@ -73,7 +73,7 @@ export function Foundation() {
                 <MovingRow items={industryNames} label="Industries" />
                 <div
                     id="your-company"
-                    className="mx-auto grid w-full max-w-7xl scroll-mt-16 items-center gap-10 px-6 py-4 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-10"
+                    className="grid scroll-mt-16 items-center gap-10 py-4 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-10"
                 >
                     <div className="text-center lg:text-left">
                         <h2

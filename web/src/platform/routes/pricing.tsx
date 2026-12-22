@@ -66,7 +66,7 @@ const resources = [
 export default function Pricing() {
     return (
         <Page description="Monthly CPU, RAM, and storage capacity pricing for LongLink." title="Pricing | LongLink">
-            <main className="flex flex-col gap-10 mx-auto w-full max-w-(--page-width) pt-24 pb-16 sm:pt-32 sm:pb-24">
+            <main className="flex flex-col gap-10">
                 <Stack gap={2} align="center">
                     <h1 className="font-handwritten text-6xl leading-none font-bold sm:text-7xl">Pricing</h1>
                     <Text as="p" tone="muted">
