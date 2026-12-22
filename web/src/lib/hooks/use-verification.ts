@@ -1,7 +1,8 @@
-import { ApiError } from '@/lib/api';
-import { useLocation } from 'react-router';
-import { useErrorBoundary } from 'react-error-boundary';
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useErrorBoundary } from 'react-error-boundary';
+import { useLocation } from 'react-router';
+
+import { ApiError } from '@/lib/api';
 
 export interface VerificationRequest {
     signal: AbortSignal;

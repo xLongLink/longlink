@@ -1,4 +1,5 @@
 import { z } from 'zod';
+
 import { resolveRequestUrl } from '@/views/url';
 
 /** Returns whether a manifest route is a normalized supported React Router path. */

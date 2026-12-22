@@ -1,13 +1,15 @@
-import { api } from '@/lib/api';
-import { AuthLayout } from './auth-layout';
-import { useSearchParams } from 'react-router';
-import { useSubmit } from '@/lib/hooks/use-submit';
-import { useForm, useWatch } from 'react-hook-form';
-import { useNotification } from '@/lib/notifications';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Button, Field, Icon, Input, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { useForm, useWatch } from 'react-hook-form';
+import { useSearchParams } from 'react-router';
+
+import { api } from '@/lib/api';
+import { useSubmit } from '@/lib/hooks/use-submit';
+import { useNotification } from '@/lib/notifications';
 import { PlatformForm } from '@/platform/components/platform-form';
-import { emailPayloadSchema, type EmailPayload } from './validation';
-import { Field, Icon, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
+
+import { AuthLayout } from './auth-layout';
+import { type EmailPayload, emailPayloadSchema } from './validation';
 
 /** Starts stateless account registration with an email verification link. */
 export default function Register() {

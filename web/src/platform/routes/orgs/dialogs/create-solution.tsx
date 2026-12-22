@@ -1,11 +1,12 @@
-import { z } from 'zod';
-import { api } from '@/lib/api';
-import { useForm } from 'react-hook-form';
-import { useSubmit } from '@/lib/hooks/use-submit';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Field, Input, Stack, Button } from '@xlonglink/core/ui';
-import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { Button, Field, Input, Stack } from '@xlonglink/core/ui';
 import { useEffect, useRef, useState, useTransition } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+
+import { api } from '@/lib/api';
+import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 
 interface Props {

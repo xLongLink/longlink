@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
 import { useSidebar } from '@xlonglink/core/hooks';
-import Platform from '@/components/layouts/platform';
+import { Box, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, Skeleton, Stack } from '@xlonglink/core/ui';
+import type { ReactNode } from 'react';
+
 import { PageContainer } from '@/components/layouts/page-container';
-import { Box, Stack, Skeleton, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton } from '@xlonglink/core/ui';
+import Platform from '@/components/layouts/platform';
 
 export function SidebarIdentityLoading({ organization = false }: { organization?: boolean }) {
     const { isMobile, state } = useSidebar();

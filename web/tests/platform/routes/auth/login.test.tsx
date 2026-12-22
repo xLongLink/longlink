@@ -1,20 +1,22 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost","settings":{"navigation":{"disableChildPageNavigation":true}}}
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
-import { user } from '../../render';
-import { it, expect, vi } from 'vitest';
-import { LocationProbe } from './location';
 import { Route, Routes } from 'react-router';
+import { expect, it, vi } from 'vitest';
+
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import Page from '@/platform/routes/auth/login';
-import BrandLayout from '@/platform/layouts/brand';
-import userEvent from '@testing-library/user-event';
 import { AccountProvider } from '@/platform/account';
 import AccountLayout from '@/platform/layouts/account';
-import McpAuthorization from '@/platform/routes/auth/mcp';
-import { withMounted, referencedElement } from '../../../render';
 import AuthenticatedLayout from '@/platform/layouts/authenticated';
+import BrandLayout from '@/platform/layouts/brand';
+import Page from '@/platform/routes/auth/login';
+import McpAuthorization from '@/platform/routes/auth/mcp';
+
+import { referencedElement, withMounted } from '../../../render';
+import { user } from '../../render';
+import { LocationProbe } from './location';
 
 function consent(request: Request, consentRequests: string[]) {
     consentRequests.push(request.url);

@@ -1,7 +1,9 @@
-import { useContext } from 'react';
-import { RequestContext } from '../capabilities';
 import { useSuspenseQuery } from '@tanstack/react-query';
+import { useContext } from 'react';
+
 import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
+
+import { RequestContext } from '../capabilities';
 
 type ApiResult<T> = readonly [T, () => Promise<void>];
 

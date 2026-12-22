@@ -1,8 +1,10 @@
-import { ApiError } from '@/lib/api';
-import { load } from './host/transport';
-import { requestUrl } from '@/views/url';
 import { previewKind } from '@xlonglink/core/ui/file-viewer';
-import { responseSchema, type ViewData, type RequestCommand, type DownloadCommand } from './protocol';
+
+import { ApiError } from '@/lib/api';
+import { requestUrl } from '@/views/url';
+
+import { load } from './host/transport';
+import { type DownloadCommand, type RequestCommand, responseSchema, type ViewData } from './protocol';
 
 export { load } from './host/transport';
 

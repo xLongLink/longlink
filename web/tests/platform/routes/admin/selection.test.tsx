@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
+import { useQueryClient } from '@tanstack/react-query';
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
-import { withMounted } from '../../../render';
-import userEvent from '@testing-library/user-event';
-import { useQueryClient } from '@tanstack/react-query';
-import Solutions from '@/platform/routes/admin/solutions';
-import { ApiProvider, ApiBoundary } from '@/components/api';
-import Organizations from '@/platform/routes/admin/organizations';
-import { membership, user, TestAccountProvider } from '../../render';
+
+import { ApiBoundary, ApiProvider } from '@/components/api';
 import { zSolutionResponse } from '@/lib/generated/platform-api-v1/zod.gen';
+import Organizations from '@/platform/routes/admin/organizations';
+import Solutions from '@/platform/routes/admin/solutions';
+
+import { withMounted } from '../../../render';
+import { membership, TestAccountProvider, user } from '../../render';
 
 const { organization } = membership;
 const solution = zSolutionResponse.parse({

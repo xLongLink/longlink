@@ -1,7 +1,8 @@
-import { act } from 'react';
-import { vi } from 'vitest';
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
+import { act } from 'react';
+import { vi } from 'vitest';
+
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 
 export const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';

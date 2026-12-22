@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
-import * as React from 'react';
-import { it, expect, vi } from 'vitest';
-import { compileView } from '@/views/compiler';
-import { withMounted } from '../../../../../render';
 import userEvent from '@testing-library/user-event';
-import { RequestContext } from '@/views/capabilities';
+import * as React from 'react';
+import { expect, it, vi } from 'vitest';
+
 import UseConfirmPage from '@/platform/routes/docs/sdk/views/use-confirm.mdx';
+import { RequestContext } from '@/views/capabilities';
+import { compileView } from '@/views/compiler';
+
+import { withMounted } from '../../../../../render';
 
 async function confirmDeletion(output: HTMLElement, user: ReturnType<typeof userEvent.setup>) {
     const trigger = output.querySelector('button');

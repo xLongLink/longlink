@@ -1,8 +1,10 @@
 // @vitest-environment happy-dom
-import { it, expect } from 'vitest';
-import Page from '@/platform/routes/orgs/solution';
-import { renderPlatform, membership } from '../../render';
+import { expect, it } from 'vitest';
+
 import { zOrganizationSolutionSummary } from '@/lib/generated/platform-api-v1/zod.gen';
+import Page from '@/platform/routes/orgs/solution';
+
+import { membership, renderPlatform } from '../../render';
 
 it('does not mount the runtime while a resolved Solution is still deploying', () => {
     // Arrange

@@ -1,6 +1,4 @@
-import ViewLayout, { ExampleWindow } from './view-layout';
-import { useMemo, useState } from 'react';
-import { useTable, dataGridFeatures } from '@xlonglink/core/hooks';
+import { dataGridFeatures, useTable } from '@xlonglink/core/hooks';
 import {
     Box,
     Button,
@@ -13,6 +11,9 @@ import {
     Frame,
     Input
 } from '@xlonglink/core/ui';
+import { useMemo, useState } from 'react';
+
+import ViewLayout, { ExampleWindow } from './view-layout';
 
 export const files = [
     { name: 'purchase-order-871.pdf', type: 'PDF' },

@@ -1,7 +1,8 @@
+import type userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { vi } from 'vitest';
+
 import { referencedElement } from '../../../render';
-import type userEvent from '@testing-library/user-event';
 
 export const revision = '00000000-0000-4000-8000-000000000001';
 export const members = [

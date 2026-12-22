@@ -1,21 +1,22 @@
-import { useApi } from '@/lib/hooks/use-api';
-import { ApiBoundary } from '@/components/api';
-import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import {
-    Link,
-    Text,
     Badge,
+    Currency,
     Empty,
+    Heading,
+    Link,
+    Separator,
     Stack,
     Table,
-    Heading,
-    Currency,
-    TableRow,
-    Separator,
     TableBody,
     TableCell,
+    TableRow,
+    Text,
     Timestamp
 } from '@xlonglink/core/ui';
+
+import { ApiBoundary } from '@/components/api';
+import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useApi } from '@/lib/hooks/use-api';
 
 /** Keeps private invoice reads scoped to the active owner-only settings section. */
 export default function Invoices({ base, canManage }: { base: string; canManage: boolean }) {

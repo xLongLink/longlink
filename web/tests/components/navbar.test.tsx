@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { withMounted } from '../render';
-import Page from '@/platform/layouts/page';
-import { Navbar } from '@/components/ui/navbar';
 import userEvent from '@testing-library/user-event';
-import NotFound from '@/components/layouts/not-found';
+import { act } from 'react';
 import { Route, Routes, useNavigate } from 'react-router';
-import { it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
+import NotFound from '@/components/layouts/not-found';
+import { Navbar } from '@/components/ui/navbar';
+import Page from '@/platform/layouts/page';
+
+import { withMounted } from '../render';
 
 const initialWidth = window.innerWidth;
 

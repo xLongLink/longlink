@@ -1,13 +1,15 @@
 // @vitest-environment happy-dom
-import { Filters } from '@/views';
-import { noop } from 'es-toolkit';
-import { act, useState } from 'react';
-import { withMounted } from '../render';
-import { expect, it, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import type { FilterQuery } from '@xlonglink/core/ui';
+import { noop } from 'es-toolkit';
+import { act, useState } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { Filters } from '@/views';
 import { UrlStateContext } from '@/views/capabilities';
 import { parseFilterQuery, serializeFilterQuery } from '@/views/filter-url';
+
+import { withMounted } from '../render';
 
 async function addCity(output: HTMLElement) {
     const events = userEvent.setup();

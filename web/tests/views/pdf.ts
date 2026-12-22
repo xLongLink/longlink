@@ -1,6 +1,7 @@
-import { vi } from 'vitest';
 import { jest } from 'bun:test';
+
 import type { PDFDocumentProxy } from 'pdfjs-dist';
+import { vi } from 'vitest';
 
 export type TestDocument = Pick<PDFDocumentProxy, 'numPages'>;
 

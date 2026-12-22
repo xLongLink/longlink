@@ -1,6 +1,7 @@
+import { Box, SidebarMenuItem, SidebarMenuSkeleton, Skeleton, Stack, Tile } from '@xlonglink/core/ui';
 import { useLocation } from 'react-router';
+
 import { AppLoading, SidebarIdentityLoading, ViewLoading } from '@/components/layouts/loading';
-import { Stack, Box, Tile, Skeleton, SidebarMenuSkeleton, SidebarMenuItem } from '@xlonglink/core/ui';
 
 export function OrganizationHeaderLoading() {
     return <SidebarIdentityLoading organization />;

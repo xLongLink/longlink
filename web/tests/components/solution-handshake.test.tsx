@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { it, expect, vi } from 'vitest';
 import type { MessagePort } from 'node:worker_threads';
+
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
 import {
-    observeView,
     connectView,
-    renderPage,
-    stubFetch,
-    sourceResponse,
     manifestResponse,
+    observeView,
+    renderPage,
+    sourceResponse,
+    stubFetch,
     unmountPage
 } from './solution-fixture';
 

@@ -1,8 +1,10 @@
-import ViewLayout, { ExampleWindow } from './view-layout';
+import { Box, Button, Field, Select, Stack, Text } from '@xlonglink/core/ui';
 import { z } from 'zod';
-import { useForm, Form } from '@/views';
+
+import { Form, useForm } from '@/views';
 import { RequestContext } from '@/views/capabilities';
-import { Field, Box, Button, Select, Stack, Text } from '@xlonglink/core/ui';
+
+import ViewLayout, { ExampleWindow } from './view-layout';
 
 export const statusOptions = [
     { value: 'open', label: 'Open' },

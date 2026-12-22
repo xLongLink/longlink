@@ -1,5 +1,5 @@
-import { useLocation, useNavigate } from 'react-router';
 import { Menu, type MenuItem } from '@xlonglink/core/ui';
+import { useLocation, useNavigate } from 'react-router';
 
 export function SettingsMenu({ items }: { items: readonly MenuItem[] }) {
     const { pathname, search, hash } = useLocation();

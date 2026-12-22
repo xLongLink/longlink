@@ -1,7 +1,8 @@
-import { Page } from '@/components/ui/page';
+import { Outlet, useLocation } from 'react-router';
+
 import { Footer } from '@/components/ui/footer';
 import { Navbar } from '@/components/ui/navbar';
-import { Outlet, useLocation } from 'react-router';
+import { Page } from '@/components/ui/page';
 
 export default function Explore() {
     const { pathname } = useLocation();

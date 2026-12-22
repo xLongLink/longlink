@@ -1,22 +1,24 @@
-import { Tabs } from '@/views';
-import { useState, type ReactNode } from 'react';
-import { componentDocumentation } from '@/platform/publications';
-import viewCatalog from '../../../../../../../sdk/shared/jsx/components.json';
 import {
     Box,
     CodeBlock,
     Frame,
-    Stack,
-    Text,
-    Switch,
     InlineCode,
+    Stack,
+    Switch,
     Table,
-    TableHeader,
     TableBody,
-    TableRow,
+    TableCell,
     TableHead,
-    TableCell
+    TableHeader,
+    TableRow,
+    Text
 } from '@xlonglink/core/ui';
+import { type ReactNode, useState } from 'react';
+
+import { componentDocumentation } from '@/platform/publications';
+import { Tabs } from '@/views';
+
+import viewCatalog from '../../../../../../../sdk/shared/jsx/components.json';
 
 interface ViewProperty {
     name: string;

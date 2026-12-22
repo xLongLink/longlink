@@ -1,6 +1,6 @@
+import { createContext, useContext } from 'react';
 import { toast } from 'sonner';
 import type { ExternalToast } from 'sonner';
-import { createContext, useContext } from 'react';
 
 export const NotificationContext = createContext<((message: string) => void) | null>(null);
 

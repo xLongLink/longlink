@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
 import { Stack } from '@xlonglink/core/ui';
-import { Pyramid } from '@/platform/components/pyramid';
+import { useEffect, useRef } from 'react';
+
 import { industries, sharedUseCases } from '@/lib/industries';
+import { Pyramid } from '@/platform/components/pyramid';
 
 const industryNames = [...new Set(industries.flatMap((industry) => industry.name.split(' & ')))];
 

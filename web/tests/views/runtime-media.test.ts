@@ -1,8 +1,10 @@
 // @vitest-environment happy-dom
-import { noop } from 'es-toolkit';
-import { it, expect, vi } from 'vitest';
-import { commandSchema } from '@/views/protocol';
 import userEvent from '@testing-library/user-event';
+import { noop } from 'es-toolkit';
+import { expect, it, vi } from 'vitest';
+
+import { commandSchema } from '@/views/protocol';
+
 import { initializeRuntime } from './runtime-fixture';
 
 type Runtime = Awaited<ReturnType<typeof initializeRuntime>>;

@@ -1,13 +1,14 @@
-import type { z } from 'zod';
-import { api } from '@/lib/api';
-import { useEffect, useId } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useSubmit } from '@/lib/hooks/use-submit';
+import { Box, Button, Checkbox, Field, Icon, Input, Stack, Text } from '@xlonglink/core/ui';
+import { useEffect, useId } from 'react';
+import { Controller, type ResolverResult, useForm, useWatch } from 'react-hook-form';
+import type { z } from 'zod';
+
+import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import type { Solution } from '@/platform/hooks/use-organization-solutions';
-import { useForm, useWatch, Controller, type ResolverResult } from 'react-hook-form';
-import { Box, Field, Icon, Text, Input, Stack, Button, Checkbox } from '@xlonglink/core/ui';
 
 export type DeploymentSolution = Pick<Solution, 'id' | 'name'>;
 

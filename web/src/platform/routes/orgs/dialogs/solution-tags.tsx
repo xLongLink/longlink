@@ -1,10 +1,11 @@
-import type { z } from 'zod';
-import { api } from '@/lib/api';
-import { useSubmit } from '@/lib/hooks/use-submit';
-import { useForm, useWatch } from 'react-hook-form';
-import { Field, Combobox } from '@xlonglink/core/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Combobox, Field } from '@xlonglink/core/ui';
+import { useForm, useWatch } from 'react-hook-form';
+import type { z } from 'zod';
+
+import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import type { Solution } from '@/platform/hooks/use-organization-solutions';
 

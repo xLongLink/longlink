@@ -1,11 +1,14 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
-import { ApiErrorContext } from '@/lib/errors';
 import * as workers from 'node:worker_threads';
+
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { ApiErrorContext } from '@/lib/errors';
 import { JsxView } from '@/views/host/jsx-view';
-import { prepareFrame, connectFrame } from './sandbox-fixture';
+
+import { withMounted } from '../render';
+import { connectFrame, prepareFrame } from './sandbox-fixture';
 
 function previewTransport() {
     const text = '<script>window.previewExecuted = true</script><img src=x onerror="alert(1)">';

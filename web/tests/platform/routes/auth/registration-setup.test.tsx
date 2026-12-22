@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act } from 'react';
-import { user } from '../../render';
-import PlatformRoot from '@/platform/root';
-import { withMounted } from '../../../render';
-import { Link, Route, Routes } from 'react-router';
 import userEvent from '@testing-library/user-event';
-import { it, expect, vi, beforeEach } from 'vitest';
-import Page from '@/platform/routes/auth/verify-email';
+import { act } from 'react';
+import { Link, Route, Routes } from 'react-router';
+import { beforeEach, expect, it, vi } from 'vitest';
+
 import AuthenticatedLayout from '@/platform/layouts/authenticated';
+import PlatformRoot from '@/platform/root';
+import Page from '@/platform/routes/auth/verify-email';
+
+import { withMounted } from '../../../render';
+import { user } from '../../render';
 
 const storageKey = 'longlink.registration.token';
 

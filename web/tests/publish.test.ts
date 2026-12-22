@@ -1,7 +1,9 @@
-import path from 'node:path';
 import * as fs from 'node:fs/promises';
+import path from 'node:path';
+
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
 import { publish, publishSolution } from '../scripts/publish';
-import { it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 await vi.mock('node:fs/promises', async (original) => {
     const originalFs = await original<typeof import('node:fs/promises')>();

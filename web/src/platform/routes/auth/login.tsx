@@ -1,21 +1,23 @@
-import { z } from 'zod';
-import { api, ApiError } from '@/lib/api';
-import { AuthLayout } from './auth-layout';
-import { useApiError } from '@/lib/errors';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Button, Field, Icon, Input, Item, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { useEffect, useState } from 'react';
-import { useSubmit } from '@/lib/hooks/use-submit';
 import { useForm, useWatch } from 'react-hook-form';
+import { Navigate, useSearchParams } from 'react-router';
+import { z } from 'zod';
+
 import { GitHubIcon } from '@/components/svg/github';
 import { GoogleIcon } from '@/components/svg/google';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { clearSessionQueries } from '@/lib/react-query';
-import { Navigate, useSearchParams } from 'react-router';
-import { emailSchema, passwordSchema } from './validation';
-import { useCurrentUser } from '@/platform/hooks/use-user';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { PlatformForm } from '@/platform/components/platform-form';
+import { api, ApiError } from '@/lib/api';
+import { useApiError } from '@/lib/errors';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Field, Icon, Item, Link, Text, Input, Stack, Button, Separator } from '@xlonglink/core/ui';
+import { useSubmit } from '@/lib/hooks/use-submit';
+import { clearSessionQueries } from '@/lib/react-query';
+import { PlatformForm } from '@/platform/components/platform-form';
+import { useCurrentUser } from '@/platform/hooks/use-user';
+
+import { AuthLayout } from './auth-layout';
+import { emailSchema, passwordSchema } from './validation';
 
 const loginSchema = z.object({ email: emailSchema, password: passwordSchema });
 

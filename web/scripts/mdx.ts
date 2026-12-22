@@ -1,8 +1,8 @@
-import type { BunPlugin } from 'bun';
 import { compile } from '@mdx-js/mdx';
+import { markdown, rehypeHighlight } from '@xlonglink/core/markdown';
+import type { BunPlugin } from 'bun';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
-import { markdown, rehypeHighlight } from '@xlonglink/core/markdown';
 
 export default {
     name: 'mdx',

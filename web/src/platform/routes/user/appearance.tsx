@@ -1,9 +1,10 @@
-import { useContext } from 'react';
 import { amber, chalk } from '@xlonglink/core/brand';
-import { useUpdateUser } from '@/platform/hooks/use-user';
+import { Card, Heading, Stack, Text } from '@xlonglink/core/ui';
+import { useContext } from 'react';
+
 import { AppearanceContext } from '@/lib/hooks/use-appearance';
 import { SketchDefs } from '@/platform/components/sketch-cards';
-import { Card, Text, Stack, Heading } from '@xlonglink/core/ui';
+import { useUpdateUser } from '@/platform/hooks/use-user';
 
 const darkPaper = '#181819';
 

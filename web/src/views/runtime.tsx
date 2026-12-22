@@ -1,25 +1,27 @@
-import { z } from 'zod';
-import * as React from 'react';
-import * as components from './index';
-import { PendingRequests } from './pending';
-import { createRoot } from 'react-dom/client';
-import { ReportedError } from '@/lib/reported';
-import { appearanceSchema } from '@/lib/appearance';
-import { ErrorBoundary } from 'react-error-boundary';
-import { compileView, type CompileOptions } from './compiler';
-import { createMenuNavigation, createUrlState } from './navigation';
-import { observeLayout, updateLayout, renderAppearance } from './layout';
-import { Box, Empty, Spinner, ConfirmationProvider } from '@xlonglink/core/ui';
-import { RequestContext, LinkNavigationContext, DialogActivityContext } from './capabilities';
 import { QueryClient, QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
+import { Box, ConfirmationProvider, Empty, Spinner } from '@xlonglink/core/ui';
+import * as React from 'react';
+import { createRoot } from 'react-dom/client';
+import { ErrorBoundary } from 'react-error-boundary';
+import { z } from 'zod';
+
+import { appearanceSchema } from '@/lib/appearance';
+import { ReportedError } from '@/lib/reported';
+
+import { DialogActivityContext, LinkNavigationContext, RequestContext } from './capabilities';
+import { type CompileOptions, compileView } from './compiler';
+import * as components from './index';
+import { observeLayout, renderAppearance, updateLayout } from './layout';
+import { createMenuNavigation, createUrlState } from './navigation';
+import { PendingRequests } from './pending';
 import {
-    requestPayloadSchema,
+    downloadSchema,
+    MENU_HASH_MAX_LENGTH,
     parametersSchema,
     type RequestOptions,
-    downloadSchema,
-    type ViewData,
-    MENU_HASH_MAX_LENGTH,
-    runtimeMessageSchema
+    requestPayloadSchema,
+    runtimeMessageSchema,
+    type ViewData
 } from './protocol';
 
 declare global {

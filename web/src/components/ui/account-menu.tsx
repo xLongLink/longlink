@@ -1,7 +1,7 @@
-import { ChevronsUpDown } from 'lucide-react';
 import { useSidebar } from '@xlonglink/core/hooks';
-import type { ComponentProps, ReactNode } from 'react';
 import { Item, SidebarMenuButton, Text } from '@xlonglink/core/ui';
+import { ChevronsUpDown } from 'lucide-react';
+import type { ComponentProps, ReactNode } from 'react';
 
 export function AccountTrigger({
     avatar,

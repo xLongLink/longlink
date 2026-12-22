@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import Legal from '@/platform/layouts/legal';
-import { Route, Routes } from 'react-router';
-import { it, expect, afterEach } from 'vitest';
-import { HydrateFallback } from '@/platform/root';
-import Terms from '@/platform/routes/legal/terms';
 import userEvent from '@testing-library/user-event';
+import { act } from 'react';
+import { Route, Routes } from 'react-router';
+import { afterEach, expect, it } from 'vitest';
+
+import Legal from '@/platform/layouts/legal';
+import { HydrateFallback } from '@/platform/root';
 import Privacy from '@/platform/routes/legal/privacy';
+import Terms from '@/platform/routes/legal/terms';
+
 import { hasViewport, withMounted } from '../../render';
 
 if (!hasViewport(window)) throw new Error('Expected happy-dom');

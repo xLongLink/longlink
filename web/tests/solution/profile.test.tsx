@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import userEvent from '@testing-library/user-event';
+import { SidebarProvider } from '@xlonglink/core/ui/sidebar';
 import Cookies from 'js-cookie';
 import { act, useEffect } from 'react';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
-import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+
+import { developmentCookie, getDevelopmentUser, setDevelopmentUser } from '@/solution/development';
 import { DevelopmentProfile } from '@/solution/profile';
 import type { DevelopmentUser } from '@/views/manifest';
-import { SidebarProvider } from '@xlonglink/core/ui/sidebar';
-import { developmentCookie, getDevelopmentUser, setDevelopmentUser } from '@/solution/development';
+
+import { withMounted } from '../render';
 
 const users: DevelopmentUser[] = [
     { role: 'auditor', user: { id: 'audit-1', name: 'Audit user', email: 'audit@example.com', teams: ['finance'] } },

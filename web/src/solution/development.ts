@@ -1,4 +1,5 @@
 import Cookies from 'js-cookie';
+
 import type { DevelopmentUser } from '@/views/manifest';
 
 export const developmentCookie = 'longlink-development-user';

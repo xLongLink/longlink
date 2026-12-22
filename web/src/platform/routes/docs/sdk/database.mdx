@@ -11,8 +11,8 @@ Bun uses PGlite locally. Python uses SQLite. Both use a dedicated schema when de
 :::tabs
 
 ```typescript title="Bun"
-import type { Database } from 'longlink';
 import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
+import type { Database } from 'longlink';
 
 export const projects = pgTable('projects', { id: uuid().defaultRandom().primaryKey(), name: text().notNull() });
 
@@ -50,9 +50,9 @@ The starter registers the `users` table in `src/models/index.ts`. LongLink saves
 Spread `audit` into a Drizzle table to track `createdAt`, `updatedAt`, `createdBy`, and `updatedBy`. The user columns hold UUIDs. They can be null for existing rows or writes outside a user request.
 
 ```typescript
-import { audit, users } from 'longlink/schema';
 import { relations } from 'drizzle-orm';
 import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
+import { audit, users } from 'longlink/schema';
 
 export const projects = pgTable('projects', {
     id: uuid().defaultRandom().primaryKey(),

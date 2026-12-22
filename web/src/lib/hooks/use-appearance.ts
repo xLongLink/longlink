@@ -1,4 +1,5 @@
 import { createContext } from 'react';
-import { defaultAppearance, type Appearance } from '@/lib/appearance';
+
+import { type Appearance, defaultAppearance } from '@/lib/appearance';
 
 export const AppearanceContext = createContext<Appearance>(defaultAppearance);

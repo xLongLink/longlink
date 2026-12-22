@@ -1,8 +1,10 @@
 import { once } from 'node:events';
+import { createServer, type RequestListener } from 'node:http';
+
+import { afterEach, expect, it, vi } from 'vitest';
+
 import { load } from '@/views/host/transport';
 import { REQUEST_TIMEOUT } from '@/views/pending';
-import { afterEach, expect, it, vi } from 'vitest';
-import { createServer, type RequestListener } from 'node:http';
 
 afterEach(() => {
     vi.restoreAllMocks();

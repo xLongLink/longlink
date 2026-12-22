@@ -1,10 +1,11 @@
-import { api } from '@/lib/api';
-import { useApi } from '@/lib/hooks/use-api';
 import { useConfirm } from '@xlonglink/core/hooks';
-import { useSelection } from '@/lib/hooks/use-selection';
+import { Button, Empty, Heading, Separator, Stack, Table, TableBody, TableCell, TableRow } from '@xlonglink/core/ui';
+
+import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useApi } from '@/lib/hooks/use-api';
+import { useSelection } from '@/lib/hooks/use-selection';
 import { RegistryForm } from '@/platform/routes/orgs/dialogs/registry-form';
-import { Empty, Stack, Table, Button, Heading, TableRow, Separator, TableBody, TableCell } from '@xlonglink/core/ui';
 
 interface RegistryTableProps {
     base: string;

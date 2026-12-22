@@ -1,8 +1,9 @@
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { z } from 'zod';
+
+import { zOrganizationSolutionSummary } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
 import { apiQueryOptions } from '@/lib/react-query';
-import { useSuspenseQuery } from '@tanstack/react-query';
-import { zOrganizationSolutionSummary } from '@/lib/generated/platform-api-v1/zod.gen';
 
 export type Solution = z.output<typeof zOrganizationSolutionSummary>;
 

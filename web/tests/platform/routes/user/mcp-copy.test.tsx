@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act, Suspense } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
-import { ApiProvider } from '@/components/api';
 import userEvent from '@testing-library/user-event';
+import { act, Suspense } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { ApiProvider } from '@/components/api';
 import Connections from '@/platform/routes/user/connections';
+
+import { withMounted } from '../../../render';
 
 const mcpResource = 'https://platform.example/api/v1/mcp';
 

@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { CancelledError, QueryObserver } from '@tanstack/react-query';
+import { expect, it, vi } from 'vitest';
 import { z } from 'zod';
+
 import { ApiError } from '@/lib/api';
-import { it, expect, vi } from 'vitest';
-import { QueryObserver, CancelledError } from '@tanstack/react-query';
 import { apiQueryOptions, createQueryRuntime } from '@/lib/react-query';
 
 type Runtime = ReturnType<typeof createQueryRuntime>;

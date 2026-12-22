@@ -1,9 +1,10 @@
-import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { apiQueryOptions } from '@/lib/react-query';
+import { Avatar, Dropdown, type DropdownItem, Skeleton, Text } from '@xlonglink/core/ui';
+import { useState } from 'react';
+
 import { AccountTrigger } from '@/components/ui/account-menu';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
-import { Text, Dropdown, Avatar, Skeleton, type DropdownItem } from '@xlonglink/core/ui';
+import { apiQueryOptions } from '@/lib/react-query';
 
 export interface OrganizationIdentity {
     id: string;

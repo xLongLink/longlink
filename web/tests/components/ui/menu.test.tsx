@@ -1,11 +1,13 @@
-import { it, expect } from 'vitest';
+import userEvent from '@testing-library/user-event';
 // @vitest-environment happy-dom
 import { act, useState } from 'react';
-import { withMounted } from '../../render';
-import { compileView } from '@/views/compiler';
-import userEvent from '@testing-library/user-event';
+import { expect, it } from 'vitest';
+
 import { MenuNavigationContext } from '@/views/capabilities';
+import { compileView } from '@/views/compiler';
+
 import settingsSource from '../../../../sdk/python/longlink/.static/new/src/views/settings.jsx?raw';
+import { withMounted } from '../../render';
 
 async function editCompany(output: HTMLElement, user: ReturnType<typeof userEvent.setup>) {
     const company = output.querySelector<HTMLInputElement>('#company-name');

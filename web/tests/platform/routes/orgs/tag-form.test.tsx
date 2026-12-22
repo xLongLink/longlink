@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act } from 'react';
-import { tags } from './tag-fixture';
-import { it, expect, vi } from 'vitest';
-import { membership } from '../../render';
-import { withMounted } from '../../../render';
 import userEvent from '@testing-library/user-event';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
 import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
+
+import { withMounted } from '../../../render';
+import { membership } from '../../render';
+import { tags } from './tag-fixture';
 
 function tabDraft(mode: string) {
     const writes: unknown[] = [];

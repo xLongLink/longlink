@@ -1,10 +1,10 @@
+import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { Box } from '@xlonglink/core/ui/box';
-import { Stack } from '@xlonglink/core/ui/stack';
 import { Button } from '@xlonglink/core/ui/button';
 import { Spinner } from '@xlonglink/core/ui/spinner';
+import { Stack } from '@xlonglink/core/ui/stack';
+import { lazy, type ReactNode, Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import { lazy, Suspense, type ReactNode } from 'react';
-import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 
 class FamilyLoadError extends Error {
     public override name = 'FamilyLoadError';

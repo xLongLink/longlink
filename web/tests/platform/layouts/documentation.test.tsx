@@ -1,9 +1,11 @@
-import { it, expect } from 'vitest';
-// @vitest-environment happy-dom
-import { withMounted } from '../../render';
+import { Route, Routes, useLocation } from 'react-router';
+import { expect, it } from 'vitest';
+
 import Layout from '@/platform/layouts/documentation';
 import Redirect from '@/platform/routes/docs/redirect';
-import { Route, Routes, useLocation } from 'react-router';
+
+// @vitest-environment happy-dom
+import { withMounted } from '../../render';
 
 function Destination() {
     const { pathname, search, hash } = useLocation();

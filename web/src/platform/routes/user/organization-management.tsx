@@ -1,29 +1,30 @@
-import { api } from '@/lib/api';
-import { Plus } from 'lucide-react';
-import { apiQueryOptions } from '@/lib/react-query';
-import { useSelection } from '@/lib/hooks/use-selection';
 import { useSuspenseQueries } from '@tanstack/react-query';
+import {
+    Avatar,
+    Badge,
+    Button,
+    Empty,
+    Heading,
+    Link,
+    Separator,
+    Stack,
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+    Text
+} from '@xlonglink/core/ui';
+import { Plus } from 'lucide-react';
+
+import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
-import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
+import { useSelection } from '@/lib/hooks/use-selection';
+import { apiQueryOptions } from '@/lib/react-query';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
-import {
-    Link,
-    Text,
-    Stack,
-    Badge,
-    Empty,
-    Button,
-    Avatar,
-    Heading,
-    Separator,
-    Table,
-    TableHeader,
-    TableBody,
-    TableRow,
-    TableHead,
-    TableCell
-} from '@xlonglink/core/ui';
+import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 
 const membershipsPath = '/api/v1/me/organizations';
 const invitationsPath = '/api/v1/me/invitations';

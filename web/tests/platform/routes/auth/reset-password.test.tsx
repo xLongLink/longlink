@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { Link } from 'react-router';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
+import { expect, it, vi } from 'vitest';
+
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import userEvent from '@testing-library/user-event';
-import { observeAnnouncements } from './announcements';
 import Page from '@/platform/routes/auth/reset-password';
+
+import { withMounted } from '../../../render';
+import { observeAnnouncements } from './announcements';
 
 function resetSession(status: number) {
     const passwords: unknown[] = [];

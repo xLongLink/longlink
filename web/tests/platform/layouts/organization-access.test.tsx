@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { ApiError } from '@/lib/api';
 import { act, useEffect } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../render';
 import { Route, Routes } from 'react-router';
+import { expect, it, vi } from 'vitest';
+
+import { ApiError } from '@/lib/api';
 import { ApiErrorContext } from '@/lib/errors';
 import Organization from '@/platform/layouts/organization';
-import { membership, TestAccountProvider } from '../render';
 import Layout from '@/platform/layouts/organization-access';
+
+import { withMounted } from '../../render';
+import { membership, TestAccountProvider } from '../render';
 
 function ProtectedContent({ onMount, label }: { onMount: () => void; label: string }) {
     useEffect(onMount, [onMount]);

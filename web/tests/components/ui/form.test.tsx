@@ -1,11 +1,13 @@
+import { act, type ContextType } from 'react';
+import { expect, it, vi } from 'vitest';
+
 import { useForm } from '@/views';
+import { RequestContext } from '@/views/capabilities';
 // @vitest-environment happy-dom
 import * as host from '@/views/host';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../render';
-import { act, type ContextType } from 'react';
 import { requestSchema } from '@/views/protocol';
-import { RequestContext } from '@/views/capabilities';
+
+import { withMounted } from '../../render';
 
 async function expectFiles(received: FormData) {
     const uploaded = received.get('attachment');

@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
 import { noop } from 'es-toolkit';
 import { act, useState } from 'react';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
-import { Image, FileViewer } from '@/views';
-import { RefreshableFile } from './refreshable-file';
+import { expect, it, vi } from 'vitest';
+
+import { FileViewer, Image } from '@/views';
 import { RequestContext } from '@/views/capabilities';
+
+import { withMounted } from '../render';
+import { RefreshableFile } from './refreshable-file';
 
 it.each(['missing', 'rejected'] as const)('reports a %s file capability without remaining pending', async (result) => {
     // Arrange

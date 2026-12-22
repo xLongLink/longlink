@@ -1,11 +1,14 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import Cookies from 'js-cookie';
-import { noop } from 'es-toolkit';
-import { it, expect, vi } from 'vitest';
 import { createHash } from 'node:crypto';
+
+import { noop } from 'es-toolkit';
+import Cookies from 'js-cookie';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
 import { developmentCookie } from '@/solution/development';
-import { renderPage, stubFetch, sourceResponse, manifestResponse, pageClient } from './solution-fixture';
+
+import { manifestResponse, pageClient, renderPage, sourceResponse, stubFetch } from './solution-fixture';
 
 it.each([
     {

@@ -1,12 +1,14 @@
-import type * as host from '@/views/host';
-import type { ViewKernel } from './assets';
-import type { useApiError } from '@/lib/errors';
-import type { Appearance } from '@/lib/appearance';
-import type { ViewRuntime } from '@/views/manifest';
-import { serveAssets, serveCommands } from './commands';
-import { MENU_HASH_MAX_LENGTH } from '@/views/protocol';
+import type { Dispatch, RefObject, SetStateAction } from 'react';
 import type { Location, NavigateFunction } from 'react-router';
-import type { RefObject, Dispatch, SetStateAction } from 'react';
+
+import type { Appearance } from '@/lib/appearance';
+import type { useApiError } from '@/lib/errors';
+import type * as host from '@/views/host';
+import type { ViewRuntime } from '@/views/manifest';
+import { MENU_HASH_MAX_LENGTH } from '@/views/protocol';
+
+import type { ViewKernel } from './assets';
+import { serveAssets, serveCommands } from './commands';
 
 const BOOTSTRAP_TIMEOUT_MS = 10_000;
 

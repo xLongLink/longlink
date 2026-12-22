@@ -1,26 +1,27 @@
-import type { z } from 'zod';
-import { api } from '@/lib/api';
-import { useState } from 'react';
-import { useApiError } from '@/lib/errors';
-import { ApiBoundary } from '@/components/api';
-import { apiQueryOptions } from '@/lib/react-query';
-import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useMutation, useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
 import {
-    Text,
-    Stack,
-    Empty,
+    Avatar,
     Button,
     Dialog,
-    Avatar,
+    Empty,
     Select,
+    Stack,
     Table,
-    TableHeader,
     TableBody,
-    TableRow,
+    TableCell,
     TableHead,
-    TableCell
+    TableHeader,
+    TableRow,
+    Text
 } from '@xlonglink/core/ui';
+import { useState } from 'react';
+import type { z } from 'zod';
+
+import { ApiBoundary } from '@/components/api';
+import { api } from '@/lib/api';
+import { useApiError } from '@/lib/errors';
+import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { apiQueryOptions } from '@/lib/react-query';
 
 export function SolutionPermissionsDialog({
     solutionId,

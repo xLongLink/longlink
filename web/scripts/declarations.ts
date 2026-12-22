@@ -1,7 +1,8 @@
 import path from 'node:path';
-import * as ts from 'typescript';
+
 import { generateDtsBundle } from 'dts-bundle-generator';
 import iconImports from 'lucide-react/dynamicIconImports.mjs';
+import * as ts from 'typescript';
 
 export async function declarations() {
     const entry = path.join(import.meta.dirname, '../src/views/index.ts');

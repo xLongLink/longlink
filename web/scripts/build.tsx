@@ -1,14 +1,16 @@
-import mdx from './mdx';
-import path from 'node:path';
-import assetPlugin from './assets';
-import { siteUrl } from '../src/site';
-import { branding } from './branding';
 import { cp, rm } from 'node:fs/promises';
+import path from 'node:path';
+
 import tailwind from 'bun-plugin-tailwind';
 import { prerender } from 'react-dom/static';
-import { publish, publishSolution } from './publish';
+import { createStaticHandler, createStaticRouter, type RouteObject, StaticRouterProvider } from 'react-router';
+
 import { appearanceBootstrap, marketingPath } from '../src/lib/appearance';
-import { createStaticHandler, createStaticRouter, StaticRouterProvider, type RouteObject } from 'react-router';
+import { siteUrl } from '../src/site';
+import assetPlugin from './assets';
+import { branding } from './branding';
+import mdx from './mdx';
+import { publish, publishSolution } from './publish';
 
 const [target, destination = 'all'] = Bun.argv.slice(2);
 if (target !== 'api' && target !== 'sdk') throw new Error('Expected api or sdk');

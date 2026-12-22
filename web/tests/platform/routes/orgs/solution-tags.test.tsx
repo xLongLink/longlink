@@ -1,13 +1,15 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act } from 'react';
-import { noop } from 'es-toolkit';
-import { tags } from './tag-fixture';
-import { it, expect, vi } from 'vitest';
-import { membership } from '../../render';
-import { withMounted } from '../../../render';
 import userEvent from '@testing-library/user-event';
+import { noop } from 'es-toolkit';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
 import { SolutionTags } from '@/platform/routes/orgs/dialogs/solution-tags';
+
+import { withMounted } from '../../../render';
+import { membership } from '../../render';
+import { tags } from './tag-fixture';
 
 function assignments() {
     const writes: unknown[] = [];

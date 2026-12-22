@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
-import { CityDrawing } from './city-drawing';
 import { ChalkFilter } from '@xlonglink/core/brand/drawing';
+import { useEffect, useRef } from 'react';
+
+import { CityDrawing } from './city-drawing';
 
 /** Draw once and let the browser composite the city while scrolling. */
 export function City() {

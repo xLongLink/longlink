@@ -1,18 +1,19 @@
-import { ApiError } from '@/lib/api';
-import { ApiBoundary } from '@/components/api';
 import { useQuery } from '@tanstack/react-query';
 import { Outlet, useParams } from 'react-router';
-import { PageError } from '@/components/ui/utils';
-import { apiQueryOptions } from '@/lib/react-query';
+
+import { ApiBoundary } from '@/components/api';
 import { AppLoading } from '@/components/layouts/loading';
 import NotFoundLayout from '@/components/layouts/not-found';
-import { OrganizationFrame } from '@/platform/layouts/organization';
+import { PageError } from '@/components/ui/utils';
+import { ApiError } from '@/lib/api';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
+import { apiQueryOptions } from '@/lib/react-query';
 import {
     OrganizationHeaderLoading,
     OrganizationLoading,
     OrganizationNavigationLoading
 } from '@/platform/layouts/loading';
+import { OrganizationFrame } from '@/platform/layouts/organization';
 
 /** Resolves organization access before either organization or Solution pages mount. */
 export default function OrganizationAccess() {

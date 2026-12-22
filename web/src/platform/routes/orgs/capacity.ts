@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+
 import type * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 
 export const resources = [

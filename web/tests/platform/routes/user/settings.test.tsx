@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act } from 'react';
-import { user } from '../../render';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../../render';
-import { ApiErrorContext } from '@/lib/errors';
 import { useQuery } from '@tanstack/react-query';
-import Page from '@/platform/routes/user/settings';
 import userEvent from '@testing-library/user-event';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { ApiErrorContext } from '@/lib/errors';
 import { CurrentUserContext } from '@/platform/hooks/use-user';
+import Page from '@/platform/routes/user/settings';
+
+import { withMounted } from '../../../render';
+import { user } from '../../render';
 
 /** Publishes authoritative profile responses through the account observer. */
 function AccountSettings() {

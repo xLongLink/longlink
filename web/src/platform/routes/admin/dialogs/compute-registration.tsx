@@ -1,12 +1,13 @@
-import { z } from 'zod';
-import { api } from '@/lib/api';
-import { useSubmit } from '@/lib/hooks/use-submit';
-import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Button, Field, Input, Text, Textarea } from '@xlonglink/core/ui';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
+import { z } from 'zod';
+
+import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+import { useSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
-import { Field, Text, Input, Button, Textarea } from '@xlonglink/core/ui';
 
 const registrationSchema = schemas.zComputeRegistryCreate.extend({
     name: z.string().trim().pipe(schemas.zComputeRegistryCreate.shape.name),

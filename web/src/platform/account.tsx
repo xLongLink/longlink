@@ -1,13 +1,14 @@
-import type { z } from 'zod';
+import { useIsMutating, useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { useEffect } from 'react';
-import { ApiError } from '@/lib/api';
 import type { ReactNode } from 'react';
+import type { z } from 'zod';
+
 import { AppearanceProvider } from '@/components/appearance';
-import { CurrentUserContext } from '@/platform/hooks/use-user';
-import { apiQueryOptions, currentUserPath } from '@/lib/react-query';
-import { zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useQuery, useIsMutating, type UseQueryResult } from '@tanstack/react-query';
+import { ApiError } from '@/lib/api';
 import { appearanceCacheKey, clearAppearanceCache, defaultAppearance } from '@/lib/appearance';
+import { zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
+import { apiQueryOptions, currentUserPath } from '@/lib/react-query';
+import { CurrentUserContext } from '@/platform/hooks/use-user';
 
 type AccountQuery = UseQueryResult<z.output<typeof zCurrentUser> | null>;
 

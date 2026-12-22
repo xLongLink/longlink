@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { membership } from '../../render';
 import userEvent from '@testing-library/user-event';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
+
+import { membership } from '../../render';
 import { base, members, withOrganizationSettings } from './settings-fixture';
 
 function retryTransport() {

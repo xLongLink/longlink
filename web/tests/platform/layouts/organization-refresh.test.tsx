@@ -1,16 +1,18 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 
-import { act } from 'react';
-import { it, expect, vi } from 'vitest';
-import { withMounted } from '../../render';
-import { ApiErrorContext } from '@/lib/errors';
 import { QueryClient } from '@tanstack/react-query';
+import { act } from 'react';
 import { Route, Routes, useNavigate } from 'react-router';
+import { expect, it, vi } from 'vitest';
+
+import { ApiErrorContext } from '@/lib/errors';
 import Organization from '@/platform/layouts/organization';
-import { membership, TestAccountProvider } from '../render';
 import Layout from '@/platform/layouts/organization-access';
 import Solutions from '@/platform/routes/orgs/organization';
+
+import { withMounted } from '../../render';
+import { membership, TestAccountProvider } from '../render';
 
 const other = '00000000-0000-4000-8000-000000000005';
 const base = `/api/v1/organizations/${membership.organization.id}`;

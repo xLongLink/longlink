@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react';
 import { useMemo, useSyncExternalStore } from 'react';
+
+import {
+    type Appearance,
+    appearanceCacheKey,
+    appearanceSchema,
+    defaultAppearance,
+    uncachedAppearancePath
+} from '@/lib/appearance';
 import { AppearanceContext } from '@/lib/hooks/use-appearance';
 import { useDocumentAppearance } from '@/lib/hooks/use-document-appearance';
-import {
-    appearanceSchema,
-    appearanceCacheKey,
-    defaultAppearance,
-    uncachedAppearancePath,
-    type Appearance
-} from '@/lib/appearance';
 
 /** Observes optional startup data without sharing state between documents. */
 function subscribeToCache(notify: () => void) {

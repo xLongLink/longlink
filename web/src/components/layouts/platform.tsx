@@ -1,9 +1,9 @@
+import { Logo, Wordmark } from '@xlonglink/core/brand';
 import { useSidebar } from '@xlonglink/core/hooks';
 import { Dashboard } from '@xlonglink/core/layouts';
-import type { ReactElement, ReactNode } from 'react';
-import { Logo, Wordmark } from '@xlonglink/core/brand';
-import { Link as RouterLink, useLocation } from 'react-router';
 import { Breadcrumbs, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@xlonglink/core/ui';
+import type { ReactElement, ReactNode } from 'react';
+import { Link as RouterLink, useLocation } from 'react-router';
 
 interface NavigationTab {
     href: string;

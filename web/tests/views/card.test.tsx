@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
-import { Card } from '@/views';
-import { scriptUrl } from '../urls';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { Card } from '@/views';
 import { LinkNavigationContext } from '@/views/capabilities';
+
+import { withMounted } from '../render';
+import { scriptUrl } from '../urls';
 
 async function activateControls(controls: NodeListOf<HTMLElement>) {
     const user = userEvent.setup();

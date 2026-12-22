@@ -1,10 +1,11 @@
-import { ApiError } from '@/lib/api';
-import type { ReactNode } from 'react';
 import { Button } from '@xlonglink/core/ui';
-import Brand from '@/platform/layouts/brand';
+import type { ReactNode } from 'react';
 import { Navigate, Outlet } from 'react-router';
+
 import { PageError } from '@/components/ui/utils';
+import { ApiError } from '@/lib/api';
 import { useCurrentUser } from '@/platform/hooks/use-user';
+import Brand from '@/platform/layouts/brand';
 import { PlatformLoading } from '@/platform/layouts/loading';
 
 /** Guards all nested Platform routes behind the shared authentication UI. */

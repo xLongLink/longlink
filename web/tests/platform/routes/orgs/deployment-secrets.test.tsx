@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
+import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
-import userEvent from '@testing-library/user-event';
-import { button, withReview, solutionId, revisionId, candidate } from './deployment-fixture';
+
+import { button, candidate, revisionId, solutionId, withReview } from './deployment-fixture';
 
 const secretCandidate = {
     ...candidate,

@@ -1,22 +1,23 @@
-import type { z } from 'zod';
-import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { apiQueryOptions } from '@/lib/react-query';
-import { zPagePublicSolution } from '@/lib/generated/platform-api-v1/zod.gen';
 import {
+    Avatar,
+    Badge,
     Box,
+    Button,
     Card,
+    Empty,
     Heading,
     Item,
-    Stack,
-    Text,
-    Badge,
-    Empty,
-    Avatar,
     Pagination,
-    Button,
-    Skeleton
+    Skeleton,
+    Stack,
+    Text
 } from '@xlonglink/core/ui';
+import { useState } from 'react';
+import type { z } from 'zod';
+
+import { zPagePublicSolution } from '@/lib/generated/platform-api-v1/zod.gen';
+import { apiQueryOptions } from '@/lib/react-query';
 
 const pageSize = 25;
 

@@ -1,13 +1,15 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { act } from 'react';
-import { membership } from './render';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
-import { useLocation } from 'react-router';
 import userEvent from '@testing-library/user-event';
 import { SidebarProvider } from '@xlonglink/core/ui/sidebar';
+import { act } from 'react';
+import { useLocation } from 'react-router';
+import { expect, it, vi } from 'vitest';
+
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
+
+import { withMounted } from '../render';
+import { membership } from './render';
 
 /** Observes actual Router navigation. */
 function Location() {

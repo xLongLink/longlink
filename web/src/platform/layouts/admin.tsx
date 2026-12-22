@@ -1,11 +1,12 @@
-import { ProfileMenu } from '@/platform/profile';
-import { adminNavigation } from '@/platform/admin';
-import { Outlet, useLocation } from 'react-router';
-import Platform from '@/components/layouts/platform';
-import NotFoundLayout from '@/components/layouts/not-found';
-import { useAuthenticatedUser } from '@/platform/hooks/use-user';
-import { PageContainer } from '@/components/layouts/page-container';
 import { Breadcrumbs, ConfirmationProvider } from '@xlonglink/core/ui';
+import { Outlet, useLocation } from 'react-router';
+
+import NotFoundLayout from '@/components/layouts/not-found';
+import { PageContainer } from '@/components/layouts/page-container';
+import Platform from '@/components/layouts/platform';
+import { adminNavigation } from '@/platform/admin';
+import { useAuthenticatedUser } from '@/platform/hooks/use-user';
+import { ProfileMenu } from '@/platform/profile';
 
 /** Renders authorized administration within the shared application layouts. */
 export default function Admin() {

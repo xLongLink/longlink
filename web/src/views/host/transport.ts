@@ -1,5 +1,7 @@
-import { api } from '@/lib/api';
 import type { Options } from 'ky';
+
+import { api } from '@/lib/api';
+
 import { REQUEST_TIMEOUT } from '../pending';
 
 /** Loads a response without redirects within the request lifetime. */

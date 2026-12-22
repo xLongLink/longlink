@@ -1,9 +1,11 @@
 import * as core from '@xlonglink/core/ui';
-import { ReportedError } from '@/lib/reported';
+import { type ComponentProps, type MouseEvent, useContext } from 'react';
+
 import { isCanceledRequest } from '@/lib/errors';
-import { resolveExternalUrl, resolveScopedNavigationUrl } from './url';
-import { useContext, type ComponentProps, type MouseEvent } from 'react';
+import { ReportedError } from '@/lib/reported';
+
 import { DialogActivityContext, LinkNavigationContext } from './capabilities';
+import { resolveExternalUrl, resolveScopedNavigationUrl } from './url';
 
 function handleFailure(error: unknown) {
     if (error instanceof ReportedError || isCanceledRequest(error)) return;

@@ -1,9 +1,3 @@
-import { siteUrl } from '@/site';
-import { ArrowLeft } from 'lucide-react';
-import { api, ApiError } from '@/lib/api';
-import { Page } from '@/components/ui/page';
-import { zCompanyProfile } from '@/lib/generated/platform-api-v1/zod.gen';
-import { replace, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import {
     Avatar,
     Box,
@@ -15,11 +9,18 @@ import {
     Stack,
     Table,
     TableBody,
-    TableRow,
     TableCell,
+    TableRow,
     Tabs,
     Text
 } from '@xlonglink/core/ui';
+import { ArrowLeft } from 'lucide-react';
+import { type LoaderFunctionArgs, replace, useLoaderData } from 'react-router';
+
+import { Page } from '@/components/ui/page';
+import { api, ApiError } from '@/lib/api';
+import { zCompanyProfile } from '@/lib/generated/platform-api-v1/zod.gen';
+import { siteUrl } from '@/site';
 
 export {
     CompanyErrorBoundary as ErrorBoundary,

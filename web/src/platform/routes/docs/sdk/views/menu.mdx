@@ -1,8 +1,10 @@
-import ViewLayout, { ExampleWindow } from './view-layout';
-import { Menu } from '@/views';
 import { Stack } from '@xlonglink/core/ui';
 import { useLocation, useNavigate } from 'react-router';
+
+import { Menu } from '@/views';
 import { MenuNavigationContext } from '@/views/capabilities';
+
+import ViewLayout, { ExampleWindow } from './view-layout';
 
 export function MenuExample() {
     const location = useLocation();

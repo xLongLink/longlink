@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
-import { ApiError } from '@/lib/api';
 import { afterEach, expect, it, vi } from 'vitest';
+
+import { ApiError } from '@/lib/api';
 import { download, request, requestError } from '@/views/host';
 
 afterEach(() => {

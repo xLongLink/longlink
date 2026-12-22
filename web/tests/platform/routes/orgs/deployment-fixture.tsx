@@ -1,8 +1,10 @@
 import { noop } from 'es-toolkit';
-import { expect, vi } from 'vitest';
 import { act, useState } from 'react';
-import { withMounted } from '../../../render';
+import { expect, vi } from 'vitest';
+
 import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
+
+import { withMounted } from '../../../render';
 
 export const solutionId = '00000000-0000-4000-8000-000000000002';
 

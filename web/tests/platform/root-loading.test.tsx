@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
-import PlatformRoot from '@/platform/root';
-import { user, membership } from './render';
 import { Route, Routes } from 'react-router';
+import { expect, it, vi } from 'vitest';
+
 import Authenticated from '@/platform/layouts/authenticated';
-import Organization from '@/platform/routes/orgs/organization';
 import OrganizationLayout from '@/platform/layouts/organization';
 import OrganizationAccess from '@/platform/layouts/organization-access';
+import PlatformRoot from '@/platform/root';
+import Organization from '@/platform/routes/orgs/organization';
+
+import { withMounted } from '../render';
+import { membership, user } from './render';
 
 const base = `/api/v1/organizations/${membership.organization.id}`;
 

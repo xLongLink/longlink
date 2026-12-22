@@ -1,4 +1,5 @@
 import { Navigate, useLocation } from 'react-router';
+
 import { componentDocumentation } from '@/platform/publications';
 
 export default function ComponentRedirect() {

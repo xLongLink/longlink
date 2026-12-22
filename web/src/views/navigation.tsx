@@ -1,5 +1,6 @@
 import { noop } from 'es-toolkit';
-import { useSyncExternalStore, type ReactNode } from 'react';
+import { type ReactNode, useSyncExternalStore } from 'react';
+
 import { MenuNavigationContext, UrlStateContext } from './capabilities';
 import { menuSelectionSchema, urlSelectionSchema, urlSubscriptionSchema } from './protocol';
 

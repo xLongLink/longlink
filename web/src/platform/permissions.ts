@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 
 export const assignableRoleSchema = schemas.zOrganizationRoles.exclude(['owner']);

@@ -1,14 +1,16 @@
-import * as host from '@/views/host';
-import { useParams } from 'react-router';
-import { Button } from '@xlonglink/core/ui';
-import { JsxView } from '@/views/host/jsx-view';
-import { reportStartupFailure } from './sandbox';
-import { loadKernel } from '@/views/host/assets';
 import { useQuery } from '@tanstack/react-query';
+import { Button } from '@xlonglink/core/ui';
 import { useEffect, useEffectEvent } from 'react';
-import type { ViewRuntime } from '@/views/manifest';
-import { viewSourceOptions } from '@/views/host/queries';
+import { useParams } from 'react-router';
+
 import { PageError, PageLoading } from '@/components/ui/utils';
+import * as host from '@/views/host';
+import { loadKernel } from '@/views/host/assets';
+import { JsxView } from '@/views/host/jsx-view';
+import { viewSourceOptions } from '@/views/host/queries';
+import type { ViewRuntime } from '@/views/manifest';
+
+import { reportStartupFailure } from './sandbox';
 
 function useViewKernel(requestBaseUrl: string, runtime: ViewRuntime, routePath: string) {
     const {

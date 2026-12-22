@@ -1,5 +1,5 @@
+import { Box, Empty, Spinner, Stack } from '@xlonglink/core/ui';
 import type { ReactNode } from 'react';
-import { Box, Empty, Stack, Spinner } from '@xlonglink/core/ui';
 
 /** Renders a full-page loading indicator. */
 export function PageLoading({ label, fullscreen = false }: { label?: string; fullscreen?: boolean }) {

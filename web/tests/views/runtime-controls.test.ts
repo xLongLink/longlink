@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
-import { it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+
 import { initializeRuntime } from './runtime-fixture';
 
 type User = ReturnType<typeof userEvent.setup>;

@@ -1,8 +1,9 @@
-import { cn } from '@/lib/classes';
+import { Outlet, useLocation } from 'react-router';
+
 import { Footer } from '@/components/ui/footer';
 import { Navbar } from '@/components/ui/navbar';
 import { marketingPath } from '@/lib/appearance';
-import { Outlet, useLocation } from 'react-router';
+import { cn } from '@/lib/classes';
 
 /** Renders public page chrome around page-specific content. */
 export default function Page() {

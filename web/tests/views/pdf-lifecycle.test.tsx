@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
 import { noop } from 'es-toolkit';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
-import { RefreshableFile } from './refreshable-file';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
 import { RequestContext } from '@/views/capabilities';
-import { createWorker, getDocument, workerPorts, type TestDocument } from './pdf';
+
+import { withMounted } from '../render';
+import { createWorker, getDocument, type TestDocument, workerPorts } from './pdf';
+import { RefreshableFile } from './refreshable-file';
 
 function pdfRequest() {
     const first = new Blob(['first'], { type: 'application/pdf' });

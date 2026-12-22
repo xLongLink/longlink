@@ -1,8 +1,9 @@
+import { amber, chalk } from '@xlonglink/core/brand';
+import { Link, Stack, Text } from '@xlonglink/core/ui';
 import { ArrowRight } from 'lucide-react';
+
 import { Page } from '@/components/ui/page';
 import { capacityRates } from '@/lib/pricing';
-import { amber, chalk } from '@xlonglink/core/brand';
-import { Link, Text, Stack } from '@xlonglink/core/ui';
 import { SketchCards } from '@/platform/components/sketch-cards';
 
 const resources = [

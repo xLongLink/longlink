@@ -1,9 +1,10 @@
-import { it, expect } from 'vitest';
-// @vitest-environment happy-dom
-import { act, useState } from 'react';
-import { withMounted } from '../../render';
 import userEvent from '@testing-library/user-event';
 import { Dashboard } from '@xlonglink/core/layouts';
+// @vitest-environment happy-dom
+import { act, useState } from 'react';
+import { expect, it } from 'vitest';
+
+import { withMounted } from '../../render';
 
 function draftControls(output: HTMLElement) {
     const input = output.querySelector<HTMLInputElement>('input');

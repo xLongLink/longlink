@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
-import * as React from 'react';
-import { it, expect } from 'vitest';
-import { withMounted } from '../../render';
-import { compileView } from '@/views/compiler';
 import userEvent from '@testing-library/user-event';
+import * as React from 'react';
 import { Route, Routes, useParams } from 'react-router';
+import { expect, it } from 'vitest';
+
+import { compileView } from '@/views/compiler';
+
 import itemsSource from '../../../../sdk/python/longlink/.static/new/src/views/items.jsx?raw';
 import detailSource from '../../../../sdk/python/longlink/.static/new/src/views/items/[id].jsx?raw';
+import { withMounted } from '../../render';
 
 const Items = await compileView(itemsSource);
 const Item = await compileView(detailSource);

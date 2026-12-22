@@ -1,8 +1,9 @@
 import * as host from '@/views/host';
-import type { Session } from './sandbox';
-import { createModuleLoader } from './assets';
+import { commandSchema, type DownloadCommand, moduleMessageSchema, type RequestCommand } from '@/views/protocol';
 import { resolveScopedNavigationUrl } from '@/views/url';
-import { commandSchema, moduleMessageSchema, type RequestCommand, type DownloadCommand } from '@/views/protocol';
+
+import { createModuleLoader } from './assets';
+import type { Session } from './sandbox';
 
 /** Exposes only keys explicitly declared by this sandbox. */
 export function urlState(search: string, keys: readonly string[]) {

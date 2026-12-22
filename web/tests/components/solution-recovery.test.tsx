@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
 import { noop } from 'es-toolkit';
-import { it, expect, vi } from 'vitest';
-import { observeView, renderPage, stubFetch, sourceResponse, manifestResponse, pageClient } from './solution-fixture';
+import { act } from 'react';
+import { expect, it, vi } from 'vitest';
+
+import { manifestResponse, observeView, pageClient, renderPage, sourceResponse, stubFetch } from './solution-fixture';
 
 function pendingNavigation() {
     const previousSource = Promise.withResolvers<Response>();

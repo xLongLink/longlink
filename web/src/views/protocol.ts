@@ -1,4 +1,5 @@
 import { z } from 'zod';
+
 import { appearanceSchema } from '@/lib/appearance';
 
 const appearanceMessageSchema = z.object({ type: z.literal('appearance'), appearance: appearanceSchema }).strict();

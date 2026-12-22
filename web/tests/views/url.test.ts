@@ -1,12 +1,14 @@
-import { scriptUrl } from '../urls';
 import { describe, expect, it } from 'vitest';
+
 import {
     requestUrl,
     resolveExternalUrl,
     resolveNavigationUrl,
-    resolveScopedNavigationUrl,
-    resolveRequestUrl
+    resolveRequestUrl,
+    resolveScopedNavigationUrl
 } from '@/views/url';
+
+import { scriptUrl } from '../urls';
 
 describe('resolveExternalUrl', () => {
     it.each([

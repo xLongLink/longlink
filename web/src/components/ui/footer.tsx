@@ -1,9 +1,10 @@
+import { Box, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { Package } from 'lucide-react';
 import { Link as RouterLink } from 'react-router';
-import { Wordmark } from '@/components/ui/wordmark';
+
 import { GitHubIcon } from '@/components/svg/github';
 import { LinkedInIcon } from '@/components/svg/linkedin';
-import { Box, Link, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { Wordmark } from '@/components/ui/wordmark';
 
 const pages = [
     { href: '/docs/', label: 'Documentation' },

@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
-import { user } from './render';
 import { act, use } from 'react';
-import { withMounted } from '../render';
-import { it, expect, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { Link, MemoryRouter, Route, Routes } from 'react-router';
+import { expect, it, vi } from 'vitest';
+
 import PlatformRoot, { HydrateFallback } from '@/platform/root';
-import { Link, Route, Routes, MemoryRouter } from 'react-router';
 import { HydrateFallback as SolutionHydrateFallback } from '@/solution/root';
+
+import { withMounted } from '../render';
+import { user } from './render';
 
 function expectProtectedShell(output: HTMLElement) {
     expect(output.querySelectorAll('main')).toHaveLength(1);
