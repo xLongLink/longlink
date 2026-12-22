@@ -31,10 +31,8 @@ function pendingIdentity() {
 }
 
 function expectAccountLoading(output: HTMLElement) {
-    expect(output.querySelector('[role="status"]')).not.toBeNull();
-    expect(output.querySelectorAll('main')).toHaveLength(1);
-    expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
-    expect(output.querySelector('[aria-label="Loading account"] [data-slot="skeleton"]')).not.toBeNull();
+    expect(output.querySelector('nav')).toBeNull();
+    expect(output.querySelector('[role="status"][aria-label="Loading account"] svg')).not.toBeNull();
     expect(output.textContent).not.toContain(user.name);
 }
 

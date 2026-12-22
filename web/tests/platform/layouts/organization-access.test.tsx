@@ -19,10 +19,9 @@ function ProtectedContent({ onMount, label }: { onMount: () => void; label: stri
 }
 
 function expectSolutionLoading(output: HTMLElement) {
-    expect(output.querySelector('[aria-label="Loading solution"]')).not.toBeNull();
-    expect(output.querySelectorAll('main')).toHaveLength(1);
-    expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
-    expect(output.querySelector('nav a')).toBeNull();
+    expect(output.querySelector('[role="status"][aria-label="Loading solution"] svg')).not.toBeNull();
+    expect(output.querySelector('nav')).toBeNull();
+    expect(output.textContent).not.toContain('Protected solution content');
 }
 
 function expectSolutionBlocked(output: HTMLElement) {
@@ -120,14 +119,9 @@ function membershipRequest() {
 }
 
 function expectLoading(output: HTMLElement) {
-    expect(output.querySelector('[aria-label="Loading organization"]')).not.toBeNull();
-    expect(
-        output.querySelector(
-            '[data-sidebar="header"] [role="status"][aria-label="Loading organization"] [data-slot="skeleton"]'
-        )
-    ).not.toBeNull();
+    expect(output.querySelector('main [role="status"][aria-label="Loading organization"] svg')).not.toBeNull();
     expect(output.querySelector('[data-sidebar="header"] button')).toBeNull();
-    expect(output.querySelector('nav[aria-label="Section navigation"] [data-slot="skeleton"]')).not.toBeNull();
+    expect(output.querySelector('nav a')).toBeNull();
     expect(output.textContent).not.toContain('Protected organization content');
     expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
     expect(output.querySelectorAll('main')).toHaveLength(1);
@@ -138,8 +132,7 @@ function expectBlocked(output: HTMLElement, description: string) {
     expect(output.textContent).not.toContain('Protected organization content');
     expect(output.querySelector('[aria-label="Loading organization"]')).toBeNull();
     expect(output.querySelector('button[aria-label="Organization"]')).toBeNull();
-    expect(output.querySelector('[data-sidebar="header"] [data-slot="skeleton"]')).toBeNull();
-    expect(output.querySelector('nav[aria-label="Section navigation"] [data-slot="skeleton"]')).toBeNull();
+    expect(output.querySelector('nav a')).toBeNull();
     expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
     expect(output.querySelectorAll('main')).toHaveLength(1);
 }

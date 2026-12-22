@@ -1,20 +1,13 @@
-import { Box, Empty, Spinner, Stack } from '@xlonglink/core/ui';
+import { DashboardLoading } from '@xlonglink/core/layouts';
+import { Box, Empty } from '@xlonglink/core/ui';
 import type { ReactNode } from 'react';
 
 /** Renders a full-page loading indicator. */
-export function PageLoading({ label, fullscreen = false }: { label?: string; fullscreen?: boolean }) {
-    const spinner = <Spinner label={label} />;
-    if (fullscreen) {
-        return (
-            <Box minHeight="100dvh" align="center" justify="center">
-                {spinner}
-            </Box>
-        );
-    }
+export function PageLoading({ label }: { label?: string }) {
     return (
-        <Stack fill align="center" justify="center">
-            {spinner}
-        </Stack>
+        <Box minHeight="100dvh" align="center" justify="center">
+            <DashboardLoading label={label} />
+        </Box>
     );
 }
 

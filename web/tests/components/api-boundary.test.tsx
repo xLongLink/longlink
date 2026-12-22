@@ -23,12 +23,11 @@ function Orders({ path }: { path: string }) {
 function expectPending(output: HTMLElement) {
     expect(output.querySelectorAll('main')).toHaveLength(1);
     expect(output.querySelector('nav[aria-label="Section navigation"]')).not.toBeNull();
-    expect(output.querySelector('main [role="status"] [data-slot="skeleton"]')).not.toBeNull();
-    expect(output.querySelector('[data-slot="spinner"]')).toBeNull();
+    expect(output.querySelector('main [role="status"][aria-label="Loading page"] svg')).not.toBeNull();
     expect(output.textContent).toContain('Account');
 }
 
-it('keeps a pending read inside the existing shell and replaces its skeleton when data arrives', async () => {
+it('keeps a pending read inside the existing shell and replaces its loader when data arrives', async () => {
     // Arrange
     const { promise: pending, resolve: respond } = Promise.withResolvers<Response>();
     const transport = vi.spyOn(globalThis, 'fetch').mockReturnValue(pending);

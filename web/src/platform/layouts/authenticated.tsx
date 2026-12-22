@@ -1,3 +1,4 @@
+import { Dashboard } from '@xlonglink/core/layouts';
 import { Button } from '@xlonglink/core/ui';
 import type { ReactNode } from 'react';
 import { Navigate, Outlet } from 'react-router';
@@ -6,7 +7,6 @@ import { PageError } from '@/components/ui/utils';
 import { ApiError } from '@/lib/api';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 import Brand from '@/platform/layouts/brand';
-import { PlatformLoading } from '@/platform/layouts/loading';
 
 /** Guards all nested Platform routes behind the shared authentication UI. */
 export default function AuthenticatedLayout() {
@@ -18,7 +18,7 @@ export default function AuthenticatedLayout() {
         content = (
             <>
                 <title>LongLink</title>
-                <PlatformLoading label="Loading account" />
+                <Dashboard loading="Loading account" />
             </>
         );
     } else if (error && !(error instanceof ApiError && error.status === 401)) {

@@ -1,11 +1,11 @@
 import { type QueryClient, QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
+import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Button } from '@xlonglink/core/ui';
 import { type ReactNode, Suspense, useEffect, useId, useMemo, useRef } from 'react';
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 import { useLocation } from 'react-router';
 import { Toaster } from 'sonner';
 
-import { ViewLoading } from '@/components/layouts/loading';
 import { PageError } from '@/components/ui/utils';
 import { ApiErrorContext, useApiError } from '@/lib/errors';
 import { createNotifications, NotificationContext } from '@/lib/notifications';
@@ -55,7 +55,7 @@ export function ApiProvider({ children, platformSession }: { children: ReactNode
 /** Shares loading and recoverable errors, resetting failed reads on retry or navigation. */
 export function ApiBoundary({
     children,
-    fallback,
+    fallback = <DashboardLoading />,
     fallbackRender
 }: {
     children: ReactNode;
@@ -83,7 +83,7 @@ export function ApiBoundary({
                         ))
                     }
                 >
-                    <Suspense fallback={fallback === undefined ? <ViewLoading /> : fallback}>{children}</Suspense>
+                    <Suspense fallback={fallback}>{children}</Suspense>
                 </ErrorBoundary>
             )}
         </QueryErrorResetBoundary>

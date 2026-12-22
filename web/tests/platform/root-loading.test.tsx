@@ -40,19 +40,11 @@ function loadingRequests() {
 
 type Requests = ReturnType<typeof loadingRequests>;
 
-function expectLoadingTiles(output: HTMLElement) {
-    // Assert
-    const tiles = output.querySelector('main [role="status"] ul[aria-label="Solutions"]');
-    expect(tiles?.querySelector('[data-slot="skeleton"]')).toBeTruthy();
-    expect(tiles?.querySelector('a, button')).toBeNull();
-}
-
 function expectInitialLoading(output: HTMLElement) {
-    expectLoadingTiles(output);
-    expect(output.querySelectorAll('main')).toHaveLength(1);
+    expect(output.querySelector('[role="status"][aria-label="Loading account"] svg')).not.toBeNull();
+    expect(output.querySelector('nav')).toBeNull();
     expect(output.querySelector('[data-slot="avatar"]')).toBeNull();
     expect(output.textContent).not.toContain(user.name);
-    expect(output.querySelector('[data-sidebar="header"] [aria-label="Loading organization"]')).not.toBeNull();
     expect(output.querySelector('[aria-label="LongLink home"]')).toBeNull();
 }
 
@@ -70,14 +62,11 @@ async function loadAccount(output: HTMLElement, { respond }: Requests) {
         await respond(path, data);
 
         // Assert
-        expectLoadingTiles(output);
-        expect(output.querySelectorAll('main')).toHaveLength(1);
         await act(async () => {
             await vi.waitFor(() => {
-                expect(output.querySelector('nav [data-slot="skeleton"]') !== null).toBe(path !== `${base}/tags`);
-                expect(
-                    output.querySelector('[data-sidebar="header"] [aria-label="Loading organization"]') !== null
-                ).toBe(path === '/api/v1/me');
+                expect(output.querySelector('main [aria-label="Loading organization"] svg')).not.toBeNull();
+                expect(output.querySelector('nav a') !== null).toBe(path === `${base}/tags`);
+                expect(output.querySelector('[data-sidebar="header"] button') !== null).toBe(path !== '/api/v1/me');
             });
         });
         expect(output.querySelector('[aria-label="LongLink home"]')).toBeNull();
@@ -111,7 +100,7 @@ async function loadApps(output: HTMLElement, { respond }: Requests) {
     expect(output.querySelector('[data-slot="avatar"]')).not.toBeNull();
 }
 
-it('keeps the app tile loading shape through account, membership, tags, and apps requests', async () => {
+it('keeps the loader visible as account, membership, navigation and solutions become available', async () => {
     // Arrange
     using requests = loadingRequests();
     // Act

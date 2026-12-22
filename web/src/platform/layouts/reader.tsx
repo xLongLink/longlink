@@ -1,12 +1,12 @@
-import { Documentation, type DocumentationProps } from '@xlonglink/core/layouts';
-import { Box, Spinner } from '@xlonglink/core/ui';
+import { DashboardLoading, Documentation, type DocumentationProps } from '@xlonglink/core/layouts';
+import { Box } from '@xlonglink/core/ui';
 import { Suspense } from 'react';
 
 import { Navbar } from '@/components/ui/navbar';
 
 const loading = (
-    <Box minHeight="calc(100dvh - var(--header-height))" justify="center" paddingBlock={8}>
-        <Spinner />
+    <Box minHeight="calc(100dvh - var(--header-height))" align="center" justify="center" paddingBlock={8}>
+        <DashboardLoading />
     </Box>
 );
 

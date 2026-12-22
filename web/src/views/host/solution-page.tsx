@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Button, Icon } from '@xlonglink/core/ui';
 import { startCase } from 'es-toolkit/compat';
 import { FileText } from 'lucide-react';
@@ -7,7 +8,7 @@ import type { ReactNode } from 'react';
 import { matchRoutes, Navigate, useParams } from 'react-router';
 
 import Platform from '@/components/layouts/platform';
-import { PageError, PageLoading } from '@/components/ui/utils';
+import { PageError } from '@/components/ui/utils';
 import * as host from '@/views/host';
 import { viewSourceOptions } from '@/views/host/queries';
 import { SolutionView } from '@/views/host/solution-view';
@@ -164,7 +165,7 @@ function ViewContent({ route }: { route: SolutionRoute }) {
             />
         );
     }
-    return <PageLoading />;
+    return <DashboardLoading />;
 }
 
 /** Resolves the current manifest-defined View and renders its page frame. */

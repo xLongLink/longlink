@@ -1,14 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
+import { Dashboard, DashboardLoading } from '@xlonglink/core/layouts';
 import { Outlet, useParams } from 'react-router';
 
 import { ApiBoundary } from '@/components/api';
-import { AppLoading } from '@/components/layouts/loading';
 import NotFoundLayout from '@/components/layouts/not-found';
 import { PageError } from '@/components/ui/utils';
 import { ApiError } from '@/lib/api';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
-import { OrganizationLoading, organizationSidebarLoading } from '@/platform/layouts/loading';
 import { OrganizationFrame } from '@/platform/layouts/organization';
 
 /** Resolves organization access before either organization or Solution pages mount. */
@@ -24,11 +23,11 @@ export default function OrganizationAccess() {
                 solutionRoute ? (
                     <>
                         <title>Solution | LongLink</title>
-                        <AppLoading label="Loading solution" />
+                        <Dashboard loading="Loading solution" />
                     </>
                 ) : (
-                    <OrganizationFrame organization={{ id: organization }} {...organizationSidebarLoading}>
-                        <OrganizationLoading />
+                    <OrganizationFrame organization={{ id: organization }} sidebarHeader={null}>
+                        <DashboardLoading label="Loading organization" />
                     </OrganizationFrame>
                 )
             }
@@ -66,7 +65,7 @@ function OrganizationMembership({ organization, solutionRoute }: { organization:
         throwOnError: (_error, query) => query.state.data === undefined
     });
 
-    if (solutionRoute && !membership) return <AppLoading label="Loading solution" />;
+    if (solutionRoute && !membership) return <Dashboard loading="Loading solution" />;
 
     return <Outlet context={membership} />;
 }
