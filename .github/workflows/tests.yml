@@ -86,11 +86,13 @@ jobs:
                   version: '0.13.4'
                   python-version: '3.14.6'
 
-            - uses: oven-sh/setup-bun@v2.2.0
+            - &setup-bun
+              uses: oven-sh/setup-bun@v2.2.0
               with:
                   bun-version-file: web/package.json
 
-            - name: Install web dependencies
+            - &install-web
+              name: Install web dependencies
               working-directory: web
               run: bun install --frozen-lockfile
 
@@ -128,7 +130,7 @@ jobs:
 
             - name: Build API web bundle
               working-directory: web
-              run: bun run tsc && bun run build:api
+              run: bun run build:api
 
             - name: Run tests
               working-directory: api
@@ -142,13 +144,8 @@ jobs:
             - name: Checkout repository
               uses: actions/checkout@v7.0.1
 
-            - uses: oven-sh/setup-bun@v2.2.0
-              with:
-                  bun-version-file: web/package.json
-
-            - name: Install web dependencies
-              working-directory: web
-              run: bun install --frozen-lockfile
+            - *setup-bun
+            - *install-web
 
             - name: Build SDK web bundle
               working-directory: web
@@ -160,6 +157,10 @@ jobs:
                   bun run build:sdk shared
               env:
                   VERSION: v${{ env.SDK_VERSION }}
+
+            - name: Check generated View declarations
+              working-directory: web
+              run: bun run typecheck:views
 
             - name: Upload SDK browser assets
               uses: actions/upload-artifact@v7.0.2
@@ -337,6 +338,29 @@ jobs:
                   exit 1
 
     web-tests:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7.0.1
+
+            - *setup-bun
+            - *install-web
+
+            - name: Check web lint and formatting
+              working-directory: web
+              run: bun run check
+
+            - name: Run type checks
+              working-directory: web
+              run: bun run tsc
+
+            - name: Run tests
+              working-directory: web
+              run: bun run test
+
+    bun-sdk-tests:
         needs: sdk-assets
         runs-on: ubuntu-24.04
         timeout-minutes: 20
@@ -345,24 +369,17 @@ jobs:
             - name: Checkout repository
               uses: actions/checkout@v7.0.1
 
-            - uses: oven-sh/setup-bun@v2.2.0
-              with:
-                  bun-version-file: web/package.json
-
-            - name: Install web dependencies
-              working-directory: web
-              run: bun install --frozen-lockfile
+            - *setup-bun
 
             - name: Download SDK browser assets
               uses: actions/download-artifact@v8.0.2
               with:
                   name: sdk-assets
-                  path: sdk/shared/dist
+                  path: sdk/bun/dist
 
             - name: Check Bun SDK
               working-directory: sdk/bun
               run: |
-                  cp -R ../shared/dist dist
                   bun install --frozen-lockfile
                   bun run check
                   bun run typecheck
@@ -384,18 +401,6 @@ jobs:
                   name: bun-sdk
                   path: ${{ runner.temp }}/longlink.tgz
                   if-no-files-found: error
-
-            - name: Check web lint and formatting
-              working-directory: web
-              run: bun run check
-
-            - name: Run tests
-              working-directory: web
-              run: bun run test
-
-            - name: Run type checks
-              working-directory: web
-              run: bun run tsc && bun run typecheck:views
 
     # Verify Compute installation and removal on a fresh local Kubernetes cluster.
     compute-tests:
