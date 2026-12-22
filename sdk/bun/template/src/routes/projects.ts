@@ -1,18 +1,18 @@
 import { t } from 'elysia';
 import { eq } from 'drizzle-orm';
 import type { Solution } from 'longlink';
-import type { env } from '@/env';
+import { env } from '@/env';
 import { projects, type schema } from '@/models';
 import { Project, ProjectId, ProjectInput, Missing } from '@/schemas/projects';
 
 const fields = { id: projects.id, name: projects.name };
 
 /** Register the project's list and editing operations. */
-export function projectRoutes(app: Solution<typeof env, typeof schema>) {
+export function projectRoutes(app: Solution<typeof schema>) {
     return app.group('/api/projects', (router) => {
         router.get(
             '',
-            async ({ database, env }) =>
+            async ({ database }) =>
                 await database.query.projects.findMany({
                     columns: { id: true, name: true },
                     orderBy: projects.id,

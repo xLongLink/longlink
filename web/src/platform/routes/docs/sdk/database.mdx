@@ -66,7 +66,7 @@ export const projectRelations = relations(projects, ({ one }) => ({
 }));
 ```
 
-Export tables and relations from `src/models/index.ts` and include them in its `schema` object. Pass `schema` to `longlink({ env, schema })` and to `connect(config, schema)` in tests.
+Export tables and relations from `src/models/index.ts` and include them in its `schema` object. Pass `schema` to `longlink({ schema })` and to `connect(config, schema)` in tests.
 
 ```typescript
 const rows = await database.query.projects.findMany({ with: { creator: { columns: { name: true } } } });

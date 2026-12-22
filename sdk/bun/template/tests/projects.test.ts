@@ -1,6 +1,5 @@
 import { expect, test } from 'bun:test';
 import { connect, frontend, longlink, settings } from 'longlink';
-import { env } from '@/env';
 import { schema } from '@/models';
 import { projectRoutes } from '@/routes/projects';
 
@@ -14,7 +13,7 @@ test('new projects appear in the list', async () => {
     const connection = await connect(config, schema);
     try {
         await connection.migrate(`${root}/migrations`);
-        const app = longlink({ env, schema }).use(projectRoutes).create(config, connection.database, web);
+        const app = longlink({ schema }).use(projectRoutes).create(config, connection.database, web);
 
         const created = await app.handle(
             new Request(url, {

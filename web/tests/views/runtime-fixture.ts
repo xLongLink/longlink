@@ -1,6 +1,8 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { act } from 'react';
+
 let runtimeSequence = 0;
 
 // Happy DOM events cannot be dispatched on Bun's native message ports.
@@ -77,7 +79,20 @@ export function runtimeSession(session: string) {
         },
 
         [Symbol.dispose]() {
-            window.dispatchEvent(new Event('pagehide'));
+            const previous = Object.getOwnPropertyDescriptor(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+            Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', {
+                configurable: true,
+                writable: true,
+                value: true
+            });
+            try {
+                act(() => {
+                    window.dispatchEvent(new Event('pagehide'));
+                });
+            } finally {
+                if (previous) Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previous);
+                else Reflect.deleteProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+            }
             channel.port1.close();
             channel.port2.close();
             mount.remove();

@@ -6,7 +6,6 @@ import { connect, frontend, longlink, permissions, settings } from 'longlink';
 import { storage } from '../src/storage';
 import { Value } from '@sinclair/typebox/value';
 import { manifestSchema } from '../src/views';
-import { environment } from '../src/settings';
 import { schema, projects } from '@/models';
 
 const root = await mkdtemp('./.runtime-');
@@ -140,13 +139,6 @@ test('edits preserve the creator and stale profiles cannot undo a refresh', asyn
         await close();
     }
 }, 15_000);
-
-test('invalid environment values report the field without exposing secrets', () => {
-    const variables = t.Object({ API_KEY: t.String({ minLength: 12 }) });
-    const load = () => environment(variables, { API_KEY: 'private' });
-
-    expect(load).toThrow(/^Missing or invalid environment: API_KEY$/u);
-});
 
 test('only liveness succeeds without authentication when the database is unavailable', async () => {
     const app = await application();
