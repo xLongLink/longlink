@@ -1,7 +1,8 @@
+import { DashboardLoading } from '@xlonglink/core/layouts';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import { PageError, PageLoading } from '@/components/ui/utils';
+import { PageError } from '@/components/ui/utils';
 import type { Appearance } from '@/lib/appearance';
 import { useApiError } from '@/lib/errors';
 import { AppearanceContext } from '@/lib/hooks/use-appearance';
@@ -106,7 +107,7 @@ export function JsxView(props: JsxViewProps) {
         return <PageError title="Unable to load this View" description={host.STARTUP_FAILURES[bootstrapState.stage]} />;
 
     // Keep document preparation visible before mounting the sandbox.
-    if (bootstrapState.status === 'preparing') return <PageLoading label="Preparing View" />;
+    if (bootstrapState.status === 'preparing') return <DashboardLoading label="Preparing View" />;
 
     return (
         <div className="relative flex grow flex-col" style={{ height }}>

@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
+import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Button } from '@xlonglink/core/ui';
 import { useEffect, useEffectEvent } from 'react';
 import { useParams } from 'react-router';
 
-import { PageError, PageLoading } from '@/components/ui/utils';
+import { PageError } from '@/components/ui/utils';
 import * as host from '@/views/host';
 import { loadKernel } from '@/views/host/assets';
 import { JsxView } from '@/views/host/jsx-view';
@@ -107,5 +108,5 @@ export function SolutionView(props: SolutionViewProps) {
             />
         );
 
-    return <PageLoading label={source === undefined ? undefined : 'Preparing View'} />;
+    return <DashboardLoading label={source === undefined ? undefined : 'Preparing View'} />;
 }

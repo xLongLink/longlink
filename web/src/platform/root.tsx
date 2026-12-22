@@ -1,4 +1,4 @@
-import { Dashboard } from '@xlonglink/core/layouts';
+import { Dashboard, DashboardLoading } from '@xlonglink/core/layouts';
 import type { ReactNode } from 'react';
 import { Outlet, useLocation } from 'react-router';
 
@@ -7,7 +7,6 @@ import { AppearanceProvider } from '@/components/appearance';
 import { PageLoading } from '@/components/ui/utils';
 import { marketingPath } from '@/lib/appearance';
 import { AccountProvider } from '@/platform/account';
-import { PlatformLoading } from '@/platform/layouts/loading';
 
 import { Reader } from './layouts/reader';
 import { documentationNavigation, documentationNavPath, legalPages } from './publications';
@@ -29,15 +28,15 @@ export function HydrateFallback() {
     if (navigation.some(({ url }) => url === path)) {
         return <Reader navigation={navigation} currentPath={path} />;
     }
-    if (/^\/(?:user|admin|orgs)(?:\/|$)/u.test(pathname)) return <PlatformLoading />;
+    if (/^\/(?:user|admin|orgs)(?:\/|$)/u.test(pathname)) return <Dashboard loading />;
     if (/^\/(?:login|auth)(?:\/|$)/u.test(pathname) || pathname === '/mcp/authorize')
         return (
             <AccountLayout>
-                <PageLoading label="Loading" />
+                <DashboardLoading />
             </AccountLayout>
         );
     // The document's startup theme styles the fallback before providers mount.
-    return <PageLoading fullscreen label="Loading" />;
+    return <PageLoading />;
 }
 
 /** Provides the Platform runtime and native fonts. */

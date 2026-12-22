@@ -40,10 +40,7 @@ it.each([
 });
 
 function expectLoading(output: HTMLElement) {
-    const progress = output.querySelector('[data-slot="spinner"]');
-
-    expect(progress).not.toBeNull();
-    expect(progress?.getAttribute('aria-label')).toBe('Loading');
+    expect(output.querySelector('[role="status"][aria-label="Loading page"] svg')).not.toBeNull();
     expect(output.querySelector('iframe')).toBeNull();
 }
 
@@ -55,7 +52,7 @@ it('replaces a pending manifest indicator with the eventual failure without expo
     expectLoading(output);
     await act(async () => finish(Response.json({ detail: 'Unavailable' }, { status: 503 })));
     await vi.waitFor(() => expect(output.querySelector('h1')?.textContent).toBe('Unable to load this solution'));
-    expect(output.querySelector('[data-slot="spinner"]')).toBeNull();
+    expect(output.querySelector('[aria-label="Loading page"]')).toBeNull();
     expect(output.querySelector('iframe')).toBeNull();
 });
 

@@ -66,7 +66,7 @@ it('starts invitations before memberships resolve and waits for both responses',
                 // Assert
                 await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('Invited team'));
                 expect(output.querySelector('table')?.textContent).toContain('Acme');
-                expect(output.querySelector('[data-slot="spinner"]')).toBeNull();
+                expect(output.querySelector('[aria-label="Loading page"]')).toBeNull();
             }
         );
     } finally {

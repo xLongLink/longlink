@@ -20,7 +20,6 @@ interface PlatformProps {
     container?: 'standard' | 'wide';
     gap?: number;
     homeHref?: string;
-    navigationFallback?: ReactNode;
     sidebarHeader?: ReactNode;
     tabs?: readonly NavigationTab[];
     toolbarAction?: ReactNode;
@@ -55,19 +54,10 @@ function Home({ href }: { href: string }) {
     );
 }
 
-function Navigation({
-    tabs,
-    selected,
-    fallback
-}: {
-    tabs: readonly NavigationTab[];
-    selected?: NavigationTab;
-    fallback?: ReactNode;
-}) {
+function Navigation({ tabs, selected }: { tabs: readonly NavigationTab[]; selected?: NavigationTab }) {
     const { setOpenMobile } = useSidebar();
     return (
         <SidebarMenu>
-            {tabs.length === 0 && fallback}
             {tabs.map((tab) => (
                 <SidebarMenuItem key={tab.href}>
                     <SidebarMenuButton
@@ -108,8 +98,7 @@ export default function Platform({
     container,
     gap = 0,
     homeHref = '/',
-    navigationFallback,
-    sidebarHeader,
+    sidebarHeader = <Home href={homeHref} />,
     tabs = [],
     toolbarAction
 }: PlatformProps) {
@@ -119,8 +108,8 @@ export default function Platform({
 
     return (
         <Dashboard
-            sidebarHeader={sidebarHeader ?? <Home href={homeHref} />}
-            navigation={<Navigation tabs={tabs} selected={selected} fallback={navigationFallback} />}
+            sidebarHeader={sidebarHeader}
+            navigation={<Navigation tabs={tabs} selected={selected} />}
             sidebarFooter={action}
             breadcrumb={breadcrumb ?? <Breadcrumbs items={[{ label: selected?.label }]} />}
             actions={toolbarAction}

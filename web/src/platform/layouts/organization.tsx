@@ -1,4 +1,5 @@
 import { useIsFetching, useQuery } from '@tanstack/react-query';
+import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Button, Dropdown, Spinner, Stack } from '@xlonglink/core/ui';
 import { Settings } from 'lucide-react';
 import type { ComponentProps } from 'react';
@@ -11,7 +12,6 @@ import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb'
 import { type OrganizationIdentity, OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { zOrganizationTagResponse, type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
-import { OrganizationLoading, organizationSidebarLoading } from '@/platform/layouts/loading';
 import { organizationSettings } from '@/platform/organization-settings';
 import { ProfileMenu } from '@/platform/profile';
 import * as tabs from '@/platform/tabs';
@@ -23,7 +23,7 @@ export type OrganizationContext = z.output<typeof zUserOrganizationMembership> &
 
 type OrganizationFrameProps = Pick<
     ComponentProps<typeof Platform>,
-    'activeTab' | 'tabs' | 'children' | 'navigationFallback' | 'sidebarHeader'
+    'activeTab' | 'tabs' | 'children' | 'sidebarHeader'
 > & { organization: OrganizationIdentity };
 
 function OrganizationToolbar({ organization }: { organization: OrganizationIdentity }) {
@@ -113,25 +113,18 @@ export default function OrganizationLayout() {
         <OrganizationFrame
             organization={membership?.organization ?? { id: organization }}
             activeTab={activeTab}
-            sidebarHeader={
-                membership ? (
-                    <OrganizationSwitcher organization={membership.organization} />
-                ) : (
-                    organizationSidebarLoading.sidebarHeader
-                )
-            }
-            navigationFallback={tags === undefined ? organizationSidebarLoading.navigationFallback : undefined}
+            sidebarHeader={membership ? <OrganizationSwitcher organization={membership.organization} /> : null}
             tabs={tags?.map((tag) => {
                 const Icon = tabs.icons[tag.icon].component;
 
                 return { href: tabHref(tag), icon: <Icon aria-hidden="true" size={16} />, label: tag.name };
             })}
         >
-            <ApiBoundary fallback={<OrganizationLoading />}>
+            <ApiBoundary fallback={<DashboardLoading label="Loading organization" />}>
                 {membership && tags ? (
                     <Outlet context={{ ...membership, tags, activeTag } satisfies OrganizationContext} />
                 ) : (
-                    <OrganizationLoading />
+                    <DashboardLoading label="Loading organization" />
                 )}
             </ApiBoundary>
         </OrganizationFrame>
