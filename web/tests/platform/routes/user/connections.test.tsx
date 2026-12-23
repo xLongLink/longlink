@@ -89,7 +89,7 @@ it('loads access alongside discovery, updates grants and disconnects after remov
                 });
                 discovery.resolve(Response.json(metadata));
             });
-            await vi.waitFor(() => expect(output.textContent).toContain('Unavailable Solution'));
+            await waitForRender(() => expect(output.textContent).toContain('Unavailable Solution'));
             const unavailable = output.querySelector('[role="checkbox"]');
             const save = output.querySelector<HTMLButtonElement>('button[type="submit"]');
             if (!unavailable || !save) throw new Error('Missing access controls');
@@ -99,7 +99,7 @@ it('loads access alongside discovery, updates grants and disconnects after remov
             });
 
             // Assert
-            await vi.waitFor(() => expect(output.textContent).not.toContain('Unavailable Solution'));
+            await waitForRender(() => expect(output.textContent).not.toContain('Unavailable Solution'));
             expect(token.solution_ids).toEqual([solution.id]);
             expect(output.textContent).toContain('Orders');
 
@@ -108,7 +108,60 @@ it('loads access alongside discovery, updates grants and disconnects after remov
             if (!remaining || !submit) throw new Error('Missing remaining grant');
             await act(async () => events.click(remaining));
             await act(async () => events.click(submit));
-            await vi.waitFor(() => expect(output.textContent).toContain('No connected apps.'));
+            await waitForRender(() => expect(output.textContent).toContain('No connected apps.'));
+        }
+    );
+});
+
+it('lets another app save and finish while guarding the first app against duplicate saves', async () => {
+    // Arrange
+    const first = connection();
+    const second = { ...connection(), client_name: 'Calendar' };
+    const pending = Promise.withResolvers<Response>();
+    const writes: string[] = [];
+    const path = '/api/v1/mcp/tokens';
+    using transport = mockFetch((request, url) => {
+        if (url === '/.well-known/oauth-protected-resource/api/v1/mcp') return Response.json(metadata);
+        if (url === '/api/v1/mcp/solutions') return Response.json([solution]);
+        if (url === path) return Response.json([first, second]);
+        if (request.method === 'PATCH') {
+            writes.push(url);
+            if (url === `${path}/${first.id}`) return pending.promise;
+            if (url === `${path}/${second.id}`) return new Response(null, { status: 204 });
+        }
+        throw new Error(`Unexpected request: ${request.method} ${url}`);
+    });
+
+    await withMounted(
+        <ApiProvider platformSession>
+            <Suspense fallback={null}>
+                <Connections />
+            </Suspense>
+        </ApiProvider>,
+        async (output) => {
+            await waitForRender(() => expect(output.querySelectorAll('form')).toHaveLength(2));
+            const [saveFirst, saveSecond] = output.querySelectorAll<HTMLButtonElement>('button[type="submit"]');
+            if (!saveFirst || !saveSecond) throw new Error('Missing access controls');
+
+            // Act
+            try {
+                await act(async () => {
+                    saveFirst.click();
+                    saveFirst.click();
+                });
+                expect(saveFirst.disabled).toBe(true);
+                expect(saveSecond.disabled).toBe(false);
+                await act(async () => saveSecond.click());
+
+                // Assert
+                await waitForRender(() => expect(output.textContent).toContain('Access updated'));
+                expect(writes).toEqual([`${path}/${first.id}`, `${path}/${second.id}`]);
+                expect(saveSecond.disabled).toBe(false);
+                expect(saveFirst.disabled).toBe(true);
+            } finally {
+                await act(async () => pending.resolve(new Response(null, { status: 204 })));
+            }
+            await waitForRender(() => expect(saveFirst.disabled).toBe(false));
         }
     );
 });

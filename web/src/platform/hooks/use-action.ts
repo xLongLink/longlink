@@ -1,25 +1,25 @@
-import { useRef, useTransition } from 'react';
+import { useRef, useState } from 'react';
 
 import { useApiError } from '@/lib/errors';
 
-export function useAction() {
+export function useAction<Args extends unknown[]>(action: (...args: Args) => Promise<void>) {
     const reportError = useApiError();
     const inFlight = useRef(false);
-    const [isPending, startTransition] = useTransition();
+    const [isPending, setPending] = useState(false);
 
-    function runAction(action: () => void | Promise<void>) {
+    async function execute(...args: Args) {
         if (inFlight.current) return;
         inFlight.current = true;
-        startTransition(async () => {
-            try {
-                await action();
-            } catch (error) {
-                reportError(error);
-            } finally {
-                inFlight.current = false;
-            }
-        });
+        setPending(true);
+        try {
+            await action(...args);
+        } catch (error) {
+            reportError(error);
+        } finally {
+            inFlight.current = false;
+            setPending(false);
+        }
     }
 
-    return { isPending, inFlight, run: runAction };
+    return { isPending, inFlight, run: (...args: Args) => void execute(...args) };
 }

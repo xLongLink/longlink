@@ -10,7 +10,7 @@ import { ApiErrorContext } from '@/lib/errors';
 import Management from '@/platform/routes/user/organization-management';
 
 import { mockFetch } from '../../../http';
-import { withMounted } from '../../../render';
+import { waitForRender, withMounted } from '../../../render';
 import { membership } from '../../render';
 import { invitation, openInvitation } from './invitation-fixture';
 
@@ -64,13 +64,13 @@ async function expectExpired(output: HTMLElement, { finishRefresh, errors }: Ret
     await act(async () => finishRefresh(Response.json([])));
 
     // Assert
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(document.querySelector('[role="dialog"], [role="alertdialog"]')).toBeNull();
         expect(errors).toHaveLength(1);
+        expect(output.querySelector('table')?.textContent).not.toContain('Invited team');
     });
     expect(errors[0]).toBeInstanceOf(ApiError);
     expect(errors[0]).toMatchObject({ status: 410, message: 'Invitation expired' });
-    expect(output.querySelector('table')?.textContent).not.toContain('Invited team');
     expect(output.querySelector('table')?.textContent).toContain('Acme');
 }
 
