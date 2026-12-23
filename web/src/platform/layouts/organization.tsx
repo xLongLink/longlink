@@ -17,7 +17,7 @@ import * as tabs from '@/platform/tabs';
 
 type Membership = z.output<typeof zUserOrganizationMembership>;
 export type OrganizationContext = Membership & {
-    tags: z.output<typeof zOrganizationTagResponse>[];
+    tags: z.output<typeof zOrganizationTagResponse>[] | undefined;
     activeTag: z.output<typeof zOrganizationTagResponse> | undefined;
 };
 
@@ -96,7 +96,7 @@ export function OrganizationDashboard({ organization, membership }: { organizati
         return { href: tabHref(tag), icon: <Icon aria-hidden size={16} />, label: tag.name };
     });
 
-    const context = membership && tags ? { ...membership, tags, activeTag } : undefined;
+    const context = membership && { ...membership, tags, activeTag };
     return (
         <CardLayout
             {...organizationControls(membership?.organization ?? { id: organization })}

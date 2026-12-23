@@ -140,8 +140,10 @@ it('hides saved cards and checkout when registration is disabled for an owner', 
     // Arrange
     await using section = cardSection();
     const { client, output, render, cards } = section;
+    client.setQueryData(['api', `${base}/usage`], usage, { updatedAt: Date.now() - 10_000 });
     await render(true);
     await waitForRender(() => expect(output.querySelector('table')?.textContent).toContain(card.last4));
+    expect(cards.requests).toEqual([`GET ${base}/cards`]);
 
     // Act
     await act(async () => {

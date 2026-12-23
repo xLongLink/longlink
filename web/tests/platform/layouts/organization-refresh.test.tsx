@@ -118,14 +118,17 @@ async function switchOrganization(output: HTMLElement, { respond, pending }: Ses
     expect(output.querySelectorAll('main')).toHaveLength(1);
 }
 
-async function loadOther(output: HTMLElement, { respond }: Session) {
+async function loadOther(output: HTMLElement, { respond, pending }: Session) {
     // Act
     await respond(`/api/v1/organizations/${other}`, {
         ...membership,
         organization: { ...membership.organization, id: other, name: 'Other company' }
     });
-    await respond(`/api/v1/organizations/${other}/tags`, tags);
+    await waitForRender(() => expect(pending.has(`/api/v1/organizations/${other}/tags`)).toBe(true));
     await respond(`/api/v1/organizations/${other}/solutions`, []);
+    expect(output.querySelector('[aria-label="Loading organization"]')).not.toBeNull();
+    expect(output.textContent).not.toContain('No tabs configured');
+    await respond(`/api/v1/organizations/${other}/tags`, tags);
 
     // Assert
     await waitForRender(() => expect(output.textContent).toContain('Your Solutions'));

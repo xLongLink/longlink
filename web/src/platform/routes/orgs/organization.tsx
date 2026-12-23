@@ -1,3 +1,4 @@
+import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Button, Empty, Heading, Link, Stack, Tile } from '@xlonglink/core/ui';
 import { Plus } from 'lucide-react';
 import { useOutletContext } from 'react-router';
@@ -92,9 +93,11 @@ function OrganizationContent({
 
 /** Lists the organization's solutions for the selected category. */
 export default function Organization() {
-    const { organization, activeTag, role } = useOutletContext<OrganizationContext>();
+    const { organization, tags, activeTag, role } = useOutletContext<OrganizationContext>();
     const [solutions, invalidateSolutions] = useOrganizationSolutions(organization.id);
     const creation = useDialog();
+
+    if (!tags) return <DashboardLoading label="Loading organization" />;
 
     const content = (
         <OrganizationContent

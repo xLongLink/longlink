@@ -9,7 +9,7 @@ import { useAction } from '@/platform/hooks/use-action';
 
 /** Owns card registration and saved-card reads only while Payment Methods is active. */
 export default function PaymentMethods({ base, canManage }: { base: string; canManage: boolean }) {
-    const [usage] = useApi(`${base}/usage`, schemas.zOrganizationUsage);
+    const [usage] = useApi(`${base}/usage`, schemas.zOrganizationUsage, { staleTime: 60_000 });
     const available = usage.stripe_enabled && canManage;
     const checkout = useAction(async () => {
         const response = await api.post(`${base}/cards/checkout`).json(schemas.zPaymentRedirect);

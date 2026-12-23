@@ -77,7 +77,15 @@ it('reports a failed publication once and lets the owner retry without changing 
 
     await withOrganizationSettings(
         { access: membership, memberRows: [], fragment: 'solutions', expectedErrors: [expect.any(Error)] },
-        async (output) => {
+        async (output, client) => {
+            const path = `/api/v1/public/solutions/${solution.id}`;
+            const page = ['api', '/api/v1/public/solutions?page=2'];
+            const source = ['api', 'solution-view', `${path}/proxy/views.json`, 'orders.jsx'];
+            const unrelated = ['api', 'solution-view', `${path}0/proxy/views.json`, 'orders.jsx'];
+            for (const key of [page, source, unrelated]) {
+                client.setQueryDefaults(key, { gcTime: Infinity });
+                client.setQueryData(key, 'cached');
+            }
             await waitForRender(() => expect(output.querySelector('[role="switch"]')).not.toBeNull());
             const toggle = output.querySelector<HTMLElement>('[role="switch"]');
             if (!toggle) throw new Error('Missing visibility switch');
@@ -97,6 +105,9 @@ it('reports a failed publication once and lets the owner retry without changing 
             await act(async () => confirm.click());
             await waitForRender(() => expect(toggle.getAttribute('aria-checked')).toBe('true'));
             expect(document.querySelector('[role="alertdialog"]')).toBeNull();
+            expect(client.getQueryState(page)?.isInvalidated).toBe(true);
+            expect(client.getQueryState(source)?.isInvalidated).toBe(true);
+            expect(client.getQueryState(unrelated)?.isInvalidated).toBe(false);
         }
     );
 });

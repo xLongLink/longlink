@@ -141,10 +141,13 @@ function isCurrentUserQuery({ queryKey }: { queryKey: readonly unknown[] }) {
 }
 
 /** Identifies anonymous Solution reads, including manifest and JSX source queries. */
-export function isPublicSolutionQuery({ queryKey }: { queryKey: readonly unknown[] }): boolean {
+export function isPublicSolutionQuery({ queryKey }: { queryKey: readonly unknown[] }, solutionId?: string): boolean {
     const path = queryKey[1] === 'solution-view' ? queryKey[2] : queryKey[1];
-
-    return queryKey[0] === 'api' && typeof path === 'string' && /^\/api\/v1\/public\/solutions(?:[/?]|$)/u.test(path);
+    if (queryKey[0] !== 'api' || typeof path !== 'string') return false;
+    const match = /^\/api\/v1\/public\/solutions(?:\/(?<id>[^/?]*)|\?|$)/u.exec(path);
+    if (!match) return false;
+    const id = match.groups?.id;
+    return !solutionId || !id || id.toLowerCase() === solutionId.toLowerCase();
 }
 
 /** Cancels and removes session-bound API data from the previous identity. */
