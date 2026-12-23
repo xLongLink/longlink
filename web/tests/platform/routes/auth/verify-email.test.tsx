@@ -10,6 +10,7 @@ import { AccountProvider } from '@/platform/account';
 import { AccountLayout } from '@/platform/root';
 import Page from '@/platform/routes/auth/verify-email';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 
 const storageKey = 'longlink.registration.token';
@@ -30,16 +31,14 @@ function exchange() {
 
     const { promise: verificationResponse, resolve: resolveVerification } = Promise.withResolvers<Response>();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (new URL(request.url).pathname === '/api/v1/me') {
+    const transport = mockFetch((request, path) => {
+        if (path === '/api/v1/me') {
             return Response.json({ detail: 'Not authenticated' }, { status: 401 });
         }
 
         requests.push(request);
 
-        if (request.method === 'POST' && new URL(request.url).pathname === '/api/v1/auth/verify') {
+        if (request.method === 'POST' && path === '/api/v1/auth/verify') {
             return verificationResponse;
         }
 
@@ -175,10 +174,7 @@ function retryExchange(failure: string) {
     const errors: unknown[] = [];
     sessionStorage.setItem(storageKey, 'retry-proof');
 
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    mockFetch(async (request, path) => {
         if (path === '/api/v1/me') return Response.json({ detail: 'Not authenticated' }, { status: 401 });
 
         if (path === '/api/v1/auth/verify' && request.method === 'POST') {

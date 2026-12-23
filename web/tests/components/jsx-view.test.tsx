@@ -1,5 +1,4 @@
 // @vitest-environment happy-dom
-import { noop } from 'es-toolkit';
 import { act } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { expect, it, vi } from 'vitest';
@@ -7,7 +6,7 @@ import { expect, it, vi } from 'vitest';
 import { ApiErrorContext } from '@/lib/errors';
 import { JsxView } from '@/views/host/jsx-view';
 
-import { withMounted } from '../render';
+import { waitForRender, withMounted } from '../render';
 import { connectFrame, prepareFrame } from './sandbox-fixture';
 
 function observeChannels() {
@@ -103,8 +102,7 @@ it('navigates within the Solution', async () => {
             port.postMessage({ type: 'navigate', path: '/invoices' });
 
             // Assert
-            await vi.waitFor(async () => {
-                await act(async () => noop());
+            await waitForRender(() => {
                 expect(mounted.querySelector('output')?.textContent).toBe('/solutions/orders/invoices');
             });
         }
@@ -175,17 +173,17 @@ async function subscribe({ port, states }: HistoryEvents) {
 
 async function updateFilters({ mounted, port, states }: HistoryEvents) {
     port.postMessage({ type: 'url-select', key: 'section', value: 'activity' });
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(mounted.querySelector('output')?.textContent).toBe(
             '/solutions/orders/?filter=open&section=activity#details'
         )
     );
     port.postMessage({ type: 'url-select', key: 'inventory', value: '{"type":"group","rules":[]}' });
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(new URLSearchParams(states.at(-1)?.search).get('inventory')).toBe('{"type":"group","rules":[]}')
     );
     port.postMessage({ type: 'url-select', key: 'section', value: null });
-    await vi.waitFor(() => expect(new URLSearchParams(states.at(-1)?.search).has('section')).toBe(false));
+    await waitForRender(() => expect(new URLSearchParams(states.at(-1)?.search).has('section')).toBe(false));
     expect(new URLSearchParams(states.at(-1)?.search).has('filter')).toBe(false);
     expect(mounted.querySelector('output')?.textContent).toContain('filter=open');
 }
@@ -209,7 +207,7 @@ async function changeMenu({ mounted, port, hashes }: HistoryEvents) {
     port.postMessage({ type: 'menu', slug: '../admin?filter=private' });
     port.postMessage({ type: 'menu', slug: 'a'.repeat(257) });
     port.postMessage({ type: 'menu', slug: 'approvals' });
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(mounted.querySelector('output')?.textContent).toBe(previousUrl.replace('#details', '#approvals'));
         expect(hashes.at(-1)).toBe('#approvals');
     });

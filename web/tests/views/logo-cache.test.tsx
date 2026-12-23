@@ -1,18 +1,16 @@
 // @vitest-environment happy-dom
 import { QueryClient } from '@tanstack/react-query';
-import { noop } from 'es-toolkit';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { Logo } from '@/views';
 import { RequestContext } from '@/views/capabilities';
 
-import { withMounted } from '../render';
+import { waitForRender, withMounted } from '../render';
 import { logoUrls } from './logo-fixture';
 
 async function decode(output: HTMLElement, event: string) {
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:first');
     });
     const image = output.querySelector('img');
@@ -32,8 +30,7 @@ async function replaceBlob(client: QueryClient, { image, frame, output, event }:
     await act(async () => {
         client.setQueryData(['api', '/logo', 'binary'], new Blob(['replacement'], { type: 'image/svg+xml' }));
     });
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:replacement');
     });
 

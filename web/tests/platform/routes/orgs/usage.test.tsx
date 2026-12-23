@@ -6,7 +6,7 @@ import { expect, it, vi } from 'vitest';
 import { ApiErrorContext } from '@/lib/errors';
 import Usage from '@/platform/routes/orgs/usage';
 
-import { withMounted } from '../../../render';
+import { waitForRender, withMounted } from '../../../render';
 import { base, capacitySession, usage } from './capacity-fixture';
 
 type Session = ReturnType<typeof capacitySession>;
@@ -84,7 +84,7 @@ async function failCompute({ dialog, cpu }: Compute, session: Session, { compute
     expect(cpu.value).toBe('0.5');
     expect(session.reportError).toHaveBeenCalledOnce();
     await session.updateCapacity();
-    await vi.waitFor(() => expect(compute?.textContent).toContain('- / 2 vCPU'));
+    await waitForRender(() => expect(compute?.textContent).toContain('- / 2 vCPU'));
     expect(cpu.value).toBe('0.5');
 }
 
@@ -94,7 +94,7 @@ async function retryCompute({ save, dialog }: Compute, session: Session) {
     expect(document.querySelector('[role="dialog"]')).toBe(dialog);
     expect(save.disabled).toBe(true);
     await act(async () => session.refresh.resolve?.(Response.json(session.saved)));
-    await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+    await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
     const { saved, requests } = session;
     const computeUpdate = {
         compute_cpu_millicores: 500,
@@ -151,7 +151,7 @@ async function updateDatabase(cards: Cards, { events, requests }: Session, compu
         await events.type(databaseDisk, '20');
         saveDatabase.click();
     });
-    await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+    await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
     expect(requests[2]).toEqual({
         ...computeUpdate,
         database_cpu_millicores: 4000,
@@ -209,7 +209,7 @@ async function updateStorage(cards: Cards, session: Session, computeUpdate: Upda
     const { saveStorage } = fields;
     const { requests } = session;
     await act(async () => saveStorage.click());
-    await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+    await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
     expect(requests[3]).toEqual({
         ...computeUpdate,
         storage_bytes: 3_221_225_472,

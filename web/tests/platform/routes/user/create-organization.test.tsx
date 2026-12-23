@@ -7,6 +7,7 @@ import { expect, it, vi } from 'vitest';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 import OrganizationManagement from '@/platform/routes/user/organization-management';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { membership } from '../../render';
 
@@ -43,10 +44,9 @@ function pendingCreation() {
     client.setQueryData(['api', path], []);
     client.setQueryData(['api', '/api/v1/me/invitations'], []);
     const user = userEvent.setup();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        if (request.method === 'POST' && new URL(request.url).pathname === '/api/v1/organizations') return response;
-        if (request.method === 'GET' && new URL(request.url).pathname === path) return refresh;
+    const transport = mockFetch((request, pathname) => {
+        if (request.method === 'POST' && pathname === '/api/v1/organizations') return response;
+        if (request.method === 'GET' && pathname === path) return refresh;
         throw new Error(`Unexpected request: ${request.method} ${request.url}`);
     });
     return { client, path, user, transport, finishRequest, finishRefresh };
@@ -88,9 +88,8 @@ it('validates and retries organization creation without losing the name', async 
     const complete = vi.fn<() => void>();
     const refresh = vi.fn<() => Promise<void>>().mockResolvedValue();
     const user = userEvent.setup();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        if (request.method !== 'POST' || new URL(request.url).pathname !== '/api/v1/organizations') {
+    const transport = mockFetch(async (request, path) => {
+        if (request.method !== 'POST' || path !== '/api/v1/organizations') {
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }
         writes.push(await request.json());

@@ -7,7 +7,8 @@ import { expect, it, vi } from 'vitest';
 import { ApiProvider } from '@/components/api';
 import Connections from '@/platform/routes/user/connections';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 
 const mcpResource = 'https://platform.example/api/v1/mcp';
 
@@ -16,9 +17,7 @@ function copySession() {
     const { promise: failed, reject: failCopy }: PromiseWithResolvers<void> = Promise.withResolvers();
     const { promise: copied, resolve: finishCopy }: PromiseWithResolvers<void> = Promise.withResolvers();
     const clipboard = vi.spyOn(navigator.clipboard, 'writeText').mockReturnValueOnce(failed).mockReturnValue(copied);
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch((_, path) => {
         if (path === '/.well-known/oauth-protected-resource/api/v1/mcp') {
             return Response.json({
                 resource: mcpResource,
@@ -45,7 +44,7 @@ function copySession() {
 type Session = ReturnType<typeof copySession>;
 
 async function copyTwice(output: HTMLElement, { clipboard }: Session) {
-    await vi.waitFor(() => expect(output.textContent).toContain('Copy MCP server URL'));
+    await waitForRender(() => expect(output.textContent).toContain('Copy MCP server URL'));
 
     const copy = [...document.querySelectorAll('button')].find(
         (button) => button.textContent === 'Copy MCP server URL'
@@ -75,7 +74,7 @@ async function failClipboard(copy: HTMLButtonElement, { failCopy }: Session) {
     );
 
     // Assert
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(copy.disabled).toBe(false);
         expect(copy.getAttribute('aria-busy')).toBeNull();
         expect(document.querySelector('[data-sonner-toast]')?.textContent).toBe(
@@ -99,7 +98,7 @@ async function retryClipboard(copy: HTMLButtonElement, { clipboard, events, fini
     await act(async () => finishCopy());
 
     // Assert
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(document.querySelector('[data-sonner-toaster]')?.textContent).toContain('Copied');
         expect(copy.disabled).toBe(false);
     });

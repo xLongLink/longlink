@@ -11,7 +11,7 @@ import { ApiError } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
 import { apiQueryOptions } from '@/lib/react-query';
 
-import { mountRoot, withMounted } from '../render';
+import { mountRoot, waitForRender, withMounted } from '../render';
 
 /** Reports a workflow failure discovered by an initial mounted effect. */
 function InitialFailure({ failure }: { failure: ApiError }) {
@@ -38,7 +38,7 @@ it('keeps pending feedback and its dismissal when document appearance and direct
                 <InitialFailure failure={new ApiError('Update rejected', 403)} />
             </ApiProvider>,
             async () => {
-                await vi.waitFor(() =>
+                await waitForRender(() =>
                     expect(document.querySelector('[data-sonner-toast]')?.textContent).toContain('Update rejected')
                 );
                 const notification = document.querySelector('[data-sonner-toast]');
@@ -48,15 +48,13 @@ it('keeps pending feedback and its dismissal when document appearance and direct
                         html.dataset.theme = theme;
                         html.dir = theme === 'dark' ? 'rtl' : 'ltr';
                     });
-                    await vi.waitFor(() => {
-                        expect(document.querySelector('[data-sonner-toast]')).toBe(notification);
-                    });
+                    expect(document.querySelector('[data-sonner-toast]')).toBe(notification);
                 }
 
                 await act(async () =>
                     notification?.querySelector<HTMLButtonElement>('[aria-label="Close toast"]')?.click()
                 );
-                await vi.waitFor(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
+                await waitForRender(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
             }
         );
     } finally {
@@ -80,7 +78,7 @@ it('keeps initial direct-error feedback through the document StrictMode effect r
                 </ApiProvider>
             </StrictMode>
         );
-        await vi.waitFor(() => {
+        await waitForRender(() => {
             expect(document.querySelectorAll('[data-sonner-toast]')).toHaveLength(1);
             expect(document.querySelector('[data-sonner-toast]')?.textContent).toContain('Initial write rejected');
         });
@@ -186,7 +184,7 @@ function Orders() {
 
 async function expectSharedFailure(output: HTMLElement) {
     // Assert
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(document.querySelectorAll('[data-sonner-toast]')).toHaveLength(1);
         expect(document.querySelector('[data-sonner-toast]')?.textContent).toContain('Orders unavailable');
         expect(Array.from(output.querySelectorAll('p'), (element) => element.textContent)).toEqual([
@@ -203,13 +201,13 @@ async function retryOrders(output: HTMLElement) {
     await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="Close toast"]')?.click());
 
     // Assert
-    await vi.waitFor(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
+    await waitForRender(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
 
     // Act
     await act(async () => output.querySelector<HTMLButtonElement>('button')?.click());
 
     // Assert
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(Array.from(output.querySelectorAll('p'), (element) => element.textContent)).toEqual([
             'Recovered orders',
             'Recovered orders'

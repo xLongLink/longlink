@@ -1,23 +1,23 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import { act, Suspense } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
-import type { OrganizationContext } from '@/platform/hooks/use-organization';
+import { ApiErrorContext } from '@/lib/errors';
+import type { OrganizationContext } from '@/platform/layouts/organization';
 import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 
-import { referencedElement, withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { referencedElement, waitForRender, withMounted } from '../../../render';
 import { membership } from '../../render';
 import { solution } from './solution-fixture';
 
 /** Loads a populated settings table through the real query and response schema. */
 async function withSolutions(role: OrganizationContext['role'], check: (output: HTMLElement) => Promise<void>) {
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    using transport = mockFetch((request, path) => {
         if (request.method === 'GET' && path === `/api/v1/organizations/${membership.organization.id}/solutions`) {
             return Response.json([solution]);
         }
@@ -25,21 +25,17 @@ async function withSolutions(role: OrganizationContext['role'], check: (output: 
         throw new Error(`Unexpected request: ${request.method} ${path}`);
     });
 
-    try {
-        await withMounted(
-            <ApiProvider platformSession>
-                <Suspense fallback={<p>Loading solutions</p>}>
-                    <SolutionSettings membership={{ ...membership, role, tags: [], activeTag: undefined }} />
-                </Suspense>
-            </ApiProvider>,
-            async (output) => {
-                await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
-                await check(output);
-            }
-        );
-    } finally {
-        transport.mockRestore();
-    }
+    await withMounted(
+        <ApiProvider platformSession>
+            <Suspense fallback={<p>Loading solutions</p>}>
+                <SolutionSettings membership={{ ...membership, role, tags: [], activeTag: undefined }} />
+            </Suspense>
+        </ApiProvider>,
+        async (output) => {
+            await waitForRender(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
+            await check(output);
+        }
+    );
 }
 
 it('shows existing solutions without creation or row actions to readers', async () => {
@@ -69,10 +65,7 @@ function tagTransport() {
     const writes: unknown[] = [];
     let tagIds = [tagId];
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch(async (request, path) => {
         if (request.method === 'GET' && path === `${base}/solutions`) {
             if (writes.length > 0) return refresh;
             return Response.json([{ ...solution, tag_ids: tagIds }]);
@@ -100,7 +93,7 @@ function tagTransport() {
 type User = ReturnType<typeof userEvent.setup>;
 
 async function openTags(output: HTMLElement, events: User) {
-    await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
+    await waitForRender(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
     const trigger = output.querySelector<HTMLButtonElement>('tbody tr button[aria-haspopup="menu"]');
     if (!trigger) throw new Error('Missing Solution actions');
 
@@ -150,8 +143,38 @@ it('opens row tags with the existing assignment and saves edits before closing',
             // Act
             await act(async () => session.refresh());
             // Assert
-            await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+            await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
         }
+    );
+});
+
+it('discards the tag editor when a refreshed solution list no longer contains its target', async () => {
+    // Arrange
+    const client = new QueryClient({ defaultOptions: { queries: { refetchOnMount: false } } });
+    const key = ['api', `/api/v1/organizations/${membership.organization.id}/solutions`];
+    client.setQueryData(key, [solution]);
+    await withMounted(
+        <ApiErrorContext
+            value={(error) => {
+                throw error;
+            }}
+        >
+            <SolutionSettings membership={{ ...membership, tags: [], activeTag: undefined }} />
+        </ApiErrorContext>,
+        async (output) => {
+            await openTags(output, userEvent.setup());
+            expect(document.querySelector('[role="dialog"]')?.textContent).toContain(`Tags for ${solution.name}`);
+
+            // Act
+            await act(async () => {
+                client.setQueryData(key, []);
+            });
+
+            // Assert
+            await waitForRender(() => expect(output.textContent).not.toContain(solution.name));
+            expect(document.querySelector('[role="dialog"]')).toBeNull();
+        },
+        { client }
     );
 });
 

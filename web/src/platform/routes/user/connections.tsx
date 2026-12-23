@@ -1,6 +1,16 @@
 import { useSuspenseQueries } from '@tanstack/react-query';
 import { useConfirm } from '@xlonglink/core/hooks';
-import { Button, CheckboxGroup, Field, Form, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
+import {
+    Button,
+    CheckboxGroup,
+    ConfirmationProvider,
+    Field,
+    Form,
+    Heading,
+    Separator,
+    Stack,
+    Text
+} from '@xlonglink/core/ui';
 
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
@@ -18,7 +28,17 @@ const queries = [
 
 type Connection = ReturnType<typeof schemas.zTokenSummary.parse>;
 
-function ConnectionHeader({ isPending, onCopy }: { isPending: boolean; onCopy: () => void }) {
+function ConnectionHeader({ resource }: { resource: string }) {
+    const { isPending, run } = useAction();
+    const notify = useNotification();
+
+    function copyUrl() {
+        run(async () => {
+            await navigator.clipboard.writeText(resource);
+            notify('Copied');
+        });
+    }
+
     return (
         <Stack gap={4}>
             <Stack direction="horizontal" wrap="wrap" align="center" justify="between">
@@ -30,7 +50,7 @@ function ConnectionHeader({ isPending, onCopy }: { isPending: boolean; onCopy: (
                     size="sm"
                     disabled={isPending}
                     aria-busy={isPending || undefined}
-                    onClick={onCopy}
+                    onClick={copyUrl}
                 >
                     Copy MCP server URL
                 </Button>
@@ -43,83 +63,72 @@ function ConnectionHeader({ isPending, onCopy }: { isPending: boolean; onCopy: (
     );
 }
 
-function ConnectedApp({
-    connection,
-    isPending,
-    onDisconnect
-}: {
-    connection: Connection;
-    isPending: boolean;
-    onDisconnect: () => Promise<void>;
-}) {
-    const confirm = useConfirm();
-    return (
-        <Stack direction="horizontal" wrap="wrap" justify="between" align="center">
-            <Stack gap={1}>
-                <Heading level={3} size={4}>
-                    {connection.client_name}
-                </Heading>
-                <Text size="xs" tone="muted">
-                    Expires {new Date(connection.expires_at).toLocaleDateString()}
-                </Text>
-            </Stack>
-            <Button
-                variant="outline"
-                size="sm"
-                disabled={isPending}
-                onClick={() =>
-                    confirm({
-                        title: 'Disconnect app',
-                        description: `Revoke ${connection.client_name}'s access to LongLink?`,
-                        actionLabel: 'Disconnect',
-                        actionVariant: 'destructive',
-                        onAction: onDisconnect
-                    })
-                }
-            >
-                Disconnect
-            </Button>
-        </Stack>
-    );
-}
-
-interface AppAccessProps {
+interface ConnectedAppProps {
     connection: Connection;
     names: ReadonlyMap<string, string>;
     isPending: boolean;
+    onDisconnect: () => Promise<void>;
     onSave: (ids: FormDataEntryValue[]) => void;
 }
 
-function AppAccess({ connection, names, isPending, onSave }: AppAccessProps) {
+function ConnectedApp({ connection, names, isPending, onDisconnect, onSave }: ConnectedAppProps) {
+    const confirm = useConfirm();
+
+    function disconnect() {
+        confirm({
+            title: 'Disconnect app',
+            description: `Revoke ${connection.client_name}'s access to LongLink?`,
+            actionLabel: 'Disconnect',
+            actionVariant: 'destructive',
+            onAction: onDisconnect
+        });
+    }
+
     return (
-        <Form
-            key={connection.solution_ids.join(',')}
-            onSubmit={(event) => {
-                event.preventDefault();
-                const data = new FormData(event.currentTarget);
-                onSave(data.getAll('solution'));
-            }}
-        >
-            <Stack>
-                <Field name="solution" label="Allowed Solutions" disabled={isPending}>
-                    <CheckboxGroup
-                        defaultValue={connection.solution_ids}
-                        options={connection.solution_ids.map((id) => ({
-                            value: id,
-                            label: names.get(id) ?? 'Unavailable Solution'
-                        }))}
-                    />
-                </Field>
-                <Stack direction="horizontal" align="center" gap={3} wrap="wrap">
-                    <Button type="submit" variant="outline" size="sm" disabled={isPending}>
-                        Save access
-                    </Button>
+        <Stack gap={3}>
+            <Stack direction="horizontal" wrap="wrap" justify="between" align="center">
+                <Stack gap={1}>
+                    <Heading level={3} size={4}>
+                        {connection.client_name}
+                    </Heading>
                     <Text size="xs" tone="muted">
-                        Reconnect in your AI client to add Solutions.
+                        Expires {new Date(connection.expires_at).toLocaleDateString()}
                     </Text>
                 </Stack>
+                <Button variant="outline" size="sm" disabled={isPending} onClick={disconnect}>
+                    Disconnect
+                </Button>
             </Stack>
-        </Form>
+            <Form
+                key={connection.solution_ids.join(',')}
+                onSubmit={(event) => {
+                    event.preventDefault();
+                    const data = new FormData(event.currentTarget);
+                    onSave(data.getAll('solution'));
+                }}
+            >
+                <Stack>
+                    <Field name="solution" label="Allowed Solutions" disabled={isPending}>
+                        <CheckboxGroup
+                            defaultValue={connection.solution_ids}
+                            options={connection.solution_ids.map((id) => ({
+                                value: id,
+                                label: names.get(id) ?? 'Unavailable Solution'
+                            }))}
+                        />
+                    </Field>
+                    <Stack direction="horizontal" align="center" gap={3} wrap="wrap">
+                        <Button type="submit" variant="outline" size="sm" disabled={isPending}>
+                            Save access
+                        </Button>
+                        <Text size="xs" tone="muted">
+                            Reconnect in your AI client to add Solutions.
+                        </Text>
+                    </Stack>
+                </Stack>
+            </Form>
+            <Separator />
+        </Stack>
     );
 }
 
@@ -130,13 +139,6 @@ export default function Connections() {
     const invalidate = useApiInvalidation(tokensPath);
     const { isPending, run } = useAction();
     const notify = useNotification();
-
-    function copyUrl() {
-        run(async () => {
-            await navigator.clipboard.writeText(metadata.resource);
-            notify('Copied');
-        });
-    }
 
     async function updateAccess(id: string, ids: FormDataEntryValue[]) {
         const endpoint = `${tokensPath}/${id}`;
@@ -153,23 +155,18 @@ export default function Connections() {
 
     return (
         <Stack gap={6}>
-            <ConnectionHeader isPending={isPending} onCopy={copyUrl} />
+            <ConnectionHeader resource={metadata.resource} />
             {connections.length === 0 ? <Text size="sm">No connected apps.</Text> : null}
             {connections.map((connection) => (
-                <Stack key={connection.id} gap={3}>
+                <ConfirmationProvider key={connection.id}>
                     <ConnectedApp
-                        connection={connection}
-                        isPending={isPending}
-                        onDisconnect={async () => await updateAccess(connection.id, [])}
-                    />
-                    <AppAccess
                         connection={connection}
                         names={names}
                         isPending={isPending}
+                        onDisconnect={async () => await updateAccess(connection.id, [])}
                         onSave={(ids) => saveAccess(connection.id, ids)}
                     />
-                    <Separator />
-                </Stack>
+                </ConfirmationProvider>
             ))}
         </Stack>
     );

@@ -1,48 +1,34 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import { noop } from 'es-toolkit';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
-import { z } from 'zod';
 
-import { apiQueryOptions } from '@/lib/react-query';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 
 const image = 'ghcr.io/xlonglink/sample:latest';
 const metadata = { image, description: 'Sample Solution', environments: [{ name: 'API_KEY', required: true }] };
 const path = '/api/v1/organizations/organization/solutions';
-function observeSolutions() {
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
-    client.setQueryData(['api', path], []);
-    const query = apiQueryOptions(path, z.array(z.unknown()));
-    const observer = new QueryObserver(client, { ...query, refetchOnMount: false });
-    const unsubscribe = observer.subscribe(noop);
-    return { client, observer, unsubscribe };
-}
 
 function creation() {
-    const completions: string[] = [];
+    const onClose = vi.fn<() => void>();
     const requests: Request[] = [];
     const submissions: unknown[] = [];
-    const { client, observer, unsubscribe } = observeSolutions();
-    const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
-
+    const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<void>();
+    const onSaved = vi.fn(async () => await refresh);
     const { promise: inspectionResponse, resolve: resolveInspection } = Promise.withResolvers<Response>();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
+    const transport = mockFetch(async (request, pathname) => {
         requests.push(request);
-        if (request.method === 'GET' && new URL(request.url).pathname === path) return refresh;
-
-        if (request.method === 'GET' && new URL(request.url).pathname === '/api/v1/organizations/organization/image') {
+        if (request.method === 'GET' && pathname === '/api/v1/organizations/organization/image') {
             return inspectionResponse;
         }
 
-        if (request.method === 'POST' && new URL(request.url).pathname === path) {
+        if (request.method === 'POST' && pathname === path) {
             submissions.push(await request.json());
             return submissions.length === 1
                 ? Response.json({ detail: 'Unavailable' }, { status: 503 })
@@ -54,15 +40,13 @@ function creation() {
     return {
         requests,
         submissions,
-        completions,
-        client,
-        observer,
+        onClose,
+        onSaved,
         finishRefresh,
         resolveInspection,
         [Symbol.dispose]() {
             resolveInspection(Response.json(metadata));
-            finishRefresh(Response.json([]));
-            unsubscribe();
+            finishRefresh();
             transport.mockRestore();
         }
     };
@@ -88,7 +72,7 @@ async function inspectImage() {
 
 type Inspection = Awaited<ReturnType<typeof inspectImage>>;
 
-async function expectInspecting({ input, dialog }: Inspection, { requests, completions }: Session) {
+async function expectInspecting({ input, dialog }: Inspection, { requests, onClose }: Session) {
     await vi.waitFor(() => expect(requests).toHaveLength(1));
     expect(requests.map((request) => `${request.method} ${new URL(request.url).pathname}`)).toEqual([
         'GET /api/v1/organizations/organization/image'
@@ -97,19 +81,19 @@ async function expectInspecting({ input, dialog }: Inspection, { requests, compl
     expect(input.disabled || input.closest('fieldset')?.disabled).toBe(true);
     expect(dialog?.querySelector('[aria-busy="true"]')).not.toBeNull();
     expect(dialog?.querySelector('input[name="name"]')).toBeNull();
-    expect(completions).toEqual([]);
+    expect(onClose).not.toHaveBeenCalled();
 }
 
-async function finishInspection({ dialog }: Inspection, { resolveInspection, requests, completions }: Session) {
+async function finishInspection({ dialog }: Inspection, { resolveInspection, requests, onClose }: Session) {
     await act(async () => resolveInspection(Response.json(metadata)));
 
     // Assert
-    await vi.waitFor(() => expect(dialog?.querySelector('input[name="name"]')).not.toBeNull());
+    await waitForRender(() => expect(dialog?.querySelector('input[name="name"]')).not.toBeNull());
     expect(dialog?.querySelector('[aria-busy="true"]')).toBeNull();
     expect(dialog?.querySelector('input[name="image"]')).toBeNull();
     expect(dialog?.querySelector<HTMLInputElement>('input[name="description"]')?.value).toBe('Sample Solution');
     expect(requests).toHaveLength(1);
-    expect(completions).toEqual([]);
+    expect(onClose).not.toHaveBeenCalled();
 }
 
 function controls({ dialog }: Inspection) {
@@ -167,11 +151,12 @@ type Draft = ReturnType<typeof retainedDraft>;
 async function submitDraft(
     { events, dialog }: Inspection,
     { retry, retainedName, retainedSecret }: Draft,
-    { completions, submissions }: Session
+    { onClose, onSaved, submissions }: Session
 ) {
     await act(async () => events.click(retry));
-    await vi.waitFor(() => expect(dialog?.textContent).toContain('Could not create the Solution.'));
-    expect(completions).toEqual([]);
+    await waitForRender(() => expect(dialog?.textContent).toContain('Could not create the Solution.'));
+    expect(onClose).not.toHaveBeenCalled();
+    expect(onSaved).not.toHaveBeenCalled();
     expect(retainedName.value).toBe('Sample');
     expect(retainedSecret.value).toBe('fixture-api-key');
     expect(submissions).toEqual([
@@ -179,15 +164,15 @@ async function submitDraft(
     ]);
 }
 
-async function retryDraft({ dialog }: Inspection, { retry }: Draft, { observer, completions }: Session) {
+async function retryDraft({ dialog }: Inspection, { retry }: Draft, { onSaved, onClose }: Session) {
     const { form } = retry;
     if (!form) throw new Error('Expected the creation form');
     await act(async () => {
         form.requestSubmit(retry);
         form.requestSubmit(retry);
     });
-    await vi.waitFor(() => expect(observer.getCurrentResult().isFetching).toBe(true));
-    expect(completions).toEqual([]);
+    await waitForRender(() => expect(onSaved).toHaveBeenCalledOnce());
+    expect(onClose).not.toHaveBeenCalled();
     expect(dialog?.querySelector('fieldset')?.disabled).toBe(true);
 }
 
@@ -206,24 +191,51 @@ async function createSolution(session: Session) {
 it('gates creation on inspection and validation, retaining configuration through Back and a failed submission', async () => {
     // Arrange
     using session = creation();
-    const { client, completions, finishRefresh, submissions } = session;
+    const { onSaved, onClose, finishRefresh, submissions } = session;
     await withMounted(
-        <CreateSolution
-            organizationId="organization"
-            onSaved={async () => {
-                await client.invalidateQueries({ queryKey: ['api', path], exact: true });
-            }}
-            onClose={() => {
-                completions.push('created');
-            }}
-        />,
+        <CreateSolution organizationId="organization" onSaved={onSaved} onClose={onClose} />,
         async () => {
             await createSolution(session);
-            await act(async () => finishRefresh(Response.json([{ id: 'created' }])));
-            await vi.waitFor(() => expect(completions).toEqual(['created']));
-            expect(client.getQueryData(['api', path])).toEqual([{ id: 'created' }]);
+            await act(async () => finishRefresh());
+            expect(onClose).toHaveBeenCalledOnce();
             expect(submissions).toHaveLength(2);
-        },
-        { client }
+        }
+    );
+});
+
+it('never submits secrets from a previously inspected image after switching images', async () => {
+    // Arrange
+    const nextImage = `${image}-v2`;
+    const submissions: unknown[] = [];
+    using transport = mockFetch(async (request, pathname) => {
+        if (request.method === 'GET' && pathname === '/api/v1/organizations/organization/image') {
+            const source = new URL(request.url).searchParams.get('image');
+            return Response.json(source === image ? metadata : { image: nextImage });
+        }
+        if (request.method !== 'POST' || pathname !== path) throw new Error(`Unexpected request: ${request.url}`);
+        submissions.push(await request.json());
+        return new Response(null, { status: 204 });
+    });
+    await withMounted(
+        <CreateSolution organizationId="organization" onSaved={async () => noop()} onClose={noop} />,
+        async () => {
+            const inspection = await inspectImage();
+            const { events, dialog } = inspection;
+            const { name, secret, back } = controls(inspection);
+            await act(async () => events.type(name, 'Sample'));
+            await act(async () => events.type(secret, 'old-secret'));
+
+            // Act
+            await act(async () => events.click(back));
+            const input = dialog?.querySelector<HTMLInputElement>('input[name="image"]');
+            if (!input) throw new Error('Expected the image field');
+            await act(async () => events.type(input, '-v2{Enter}'));
+            const create = dialog?.querySelector<HTMLButtonElement>('button[type="submit"]');
+            if (!create) throw new Error('Expected the creation action');
+            await act(async () => events.click(create));
+
+            // Assert
+            expect(submissions).toEqual([{ image: nextImage, name: 'Sample', description: null, envs: {} }]);
+        }
     );
 });

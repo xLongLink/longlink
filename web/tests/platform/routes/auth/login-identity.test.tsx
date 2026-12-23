@@ -1,7 +1,6 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost","settings":{"navigation":{"disableChildPageNavigation":true}}}
 import userEvent from '@testing-library/user-event';
-import { noop } from 'es-toolkit';
 import { act } from 'react';
 import { Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
@@ -11,7 +10,8 @@ import { ApiErrorContext } from '@/lib/errors';
 import { AccountProvider } from '@/platform/account';
 import Page from '@/platform/routes/auth/login';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 import { user } from '../../render';
 import { LocationProbe } from './location';
 
@@ -26,10 +26,7 @@ function identityRefresh() {
 
         return Response.json(user);
     }
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch(async (request, path) => {
         if (path === '/api/v1/me') {
             return identity();
         }
@@ -110,7 +107,7 @@ it('reports a failed identity refresh without redirecting and lets the retained 
             await act(async () => events.click(submit));
 
             // Assert
-            await vi.waitFor(() => expect(output.querySelector('output')?.textContent).toBe('/user/organizations'));
+            await waitForRender(() => expect(output.querySelector('output')?.textContent).toBe('/user/organizations'));
             expect(output.textContent).toContain('Organizations');
             expect(errors).toHaveLength(1);
         },
@@ -120,10 +117,7 @@ it('reports a failed identity refresh without redirecting and lets the retained 
 
 it('retains the complete MCP approval query when the persistent identity is already authenticated', async () => {
     // Resolve the real identity observer before the sign-in page redirects.
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch(async (request, path) => {
         if (path === '/api/v1/me') return Response.json(user);
 
         if (path === '/api/v1/auth/oauth') return Response.json({ google: false, github: false });
@@ -147,8 +141,7 @@ it('retains the complete MCP approval query when the persistent identity is alre
                 </AccountProvider>
             </ApiErrorContext>,
             async (output) => {
-                await vi.waitFor(async () => {
-                    await act(async () => noop());
+                await waitForRender(() => {
                     expect(output.querySelector('output')?.textContent).toBe(destination);
                 });
                 expect(output.querySelector('form')).toBeNull();
@@ -180,10 +173,7 @@ async function startOAuth(output: HTMLElement) {
 }
 
 function oauthTransport() {
-    return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    return mockFetch(async (request, path) => {
         if (path === '/api/v1/me') return Response.json({ detail: 'Not authenticated' }, { status: 401 });
 
         if (path === '/api/v1/auth/oauth') return Response.json({ google: true, github: false });

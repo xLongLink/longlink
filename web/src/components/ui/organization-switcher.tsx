@@ -1,25 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
-import { Avatar, Dropdown, type DropdownItem, Skeleton, Text } from '@xlonglink/core/ui';
+import { Avatar, Dropdown, type DropdownItem, SidebarDropdownTrigger, Skeleton, Text } from '@xlonglink/core/ui';
 import { useState } from 'react';
 
-import { AccountTrigger } from '@/components/ui/account-menu';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
 
-export interface OrganizationIdentity {
-    id: string;
-    name?: string;
-}
-
 /** Switches Organizations from the sidebar account row. */
-export function OrganizationSwitcher({ organization }: { organization: OrganizationIdentity }) {
+export function OrganizationSwitcher({ organization }: { organization: { id: string; name: string } }) {
     const [isOpen, setIsOpen] = useState(false);
-
     const query = useMemberships(isOpen);
-    const resolvedName =
-        organization.name ?? query.data?.find((item) => item.organization.id === organization.id)?.organization.name;
-    const name = resolvedName ?? 'Organization';
-
+    const { name } = organization;
     const options = organizationOptions(query, organization.id);
 
     return (
@@ -27,10 +17,13 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
             open={isOpen}
             onOpenChange={setIsOpen}
             trigger={
-                <AccountTrigger aria-label={name} avatar={<Avatar shape="rounded" name={name} />}>
-                    {resolvedName !== undefined && resolvedName !== '' ? (
+                <SidebarDropdownTrigger
+                    aria-label={name || 'Switch organization'}
+                    avatar={<Avatar shape="rounded" name={name} />}
+                >
+                    {name !== '' ? (
                         <Text maxLines={1} size="sm">
-                            {resolvedName}
+                            {name}
                         </Text>
                     ) : (
                         <Skeleton />
@@ -38,7 +31,7 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
                     <Text maxLines={1} size="xs" tone="muted">
                         Organization
                     </Text>
-                </AccountTrigger>
+                </SidebarDropdownTrigger>
             }
             side="top"
             aria-label="Switch organization"

@@ -1,23 +1,33 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import { act, Suspense } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
+import { ApiErrorContext } from '@/lib/errors';
+import { NotificationContext } from '@/lib/notifications';
 import Connections from '@/platform/routes/user/connections';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 
-function connectionSession() {
-    const discovery = Promise.withResolvers<Response>();
-    const solution = {
-        id: crypto.randomUUID(),
-        name: 'Orders',
-        organization_id: crypto.randomUUID(),
-        organization_name: 'Shop'
-    };
-    const token = {
+const metadata = {
+    resource: 'https://platform.example/api/v1/mcp',
+    scopes_supported: ['mcp'],
+    authorization_servers: ['https://platform.example']
+};
+
+const solution = {
+    id: '00000000-0000-4000-8000-000000000004',
+    name: 'Orders',
+    organization_id: '00000000-0000-4000-8000-000000000002',
+    organization_name: 'Shop'
+};
+
+function connection() {
+    return {
         id: crypto.randomUUID(),
         client_id: crypto.randomUUID(),
         client_name: 'Assistant',
@@ -25,11 +35,14 @@ function connectionSession() {
         organization_id: solution.organization_id,
         solution_ids: [crypto.randomUUID(), solution.id]
     };
+}
+
+function connectionSession() {
+    const discovery = Promise.withResolvers<Response>();
+    const token = connection();
     const reads = new Set<string>();
     const tokens = [token];
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch(async (request, path) => {
         reads.add(path);
         if (path === '/.well-known/oauth-protected-resource/api/v1/mcp') return await discovery.promise;
         if (path === '/api/v1/mcp/solutions') return Response.json([solution]);
@@ -48,7 +61,6 @@ function connectionSession() {
     return {
         reads,
         token,
-        solution,
         discovery,
         [Symbol.dispose]() {
             discovery.resolve(new Response());
@@ -61,7 +73,7 @@ it('loads access alongside discovery, updates grants and disconnects after remov
     // Arrange
     const events = userEvent.setup();
     using session = connectionSession();
-    const { reads, discovery, token, solution } = session;
+    const { reads, discovery, token } = session;
     await withMounted(
         <ApiProvider platformSession>
             <Suspense fallback={null}>
@@ -75,13 +87,7 @@ it('loads access alongside discovery, updates grants and disconnects after remov
                     expect(reads.has('/api/v1/mcp/tokens')).toBe(true);
                     expect(reads.has('/api/v1/mcp/solutions')).toBe(true);
                 });
-                discovery.resolve(
-                    Response.json({
-                        resource: 'https://platform.example/api/v1/mcp',
-                        scopes_supported: ['mcp'],
-                        authorization_servers: ['https://platform.example']
-                    })
-                );
+                discovery.resolve(Response.json(metadata));
             });
             await vi.waitFor(() => expect(output.textContent).toContain('Unavailable Solution'));
             const unavailable = output.querySelector('[role="checkbox"]');
@@ -104,5 +110,47 @@ it('loads access alongside discovery, updates grants and disconnects after remov
             await act(async () => events.click(submit));
             await vi.waitFor(() => expect(output.textContent).toContain('No connected apps.'));
         }
+    );
+});
+
+it('keeps disconnect available during clipboard access and dismisses it when the app disappears', async () => {
+    // Arrange
+    const copy = Promise.withResolvers<void>();
+    using clipboard = vi.spyOn(navigator.clipboard, 'writeText').mockReturnValue(copy.promise);
+    const client = new QueryClient({ defaultOptions: { queries: { refetchOnMount: false } } });
+    const key = ['api', '/api/v1/mcp/tokens'];
+    client.setQueryData(key, [connection()]);
+    client.setQueryData(['api', '/api/v1/mcp/solutions'], [solution]);
+    client.setQueryData(['api', '/.well-known/oauth-protected-resource/api/v1/mcp'], metadata);
+    await withMounted(
+        <ApiErrorContext value={vi.fn()}>
+            <NotificationContext value={vi.fn()}>
+                <Connections />
+            </NotificationContext>
+        </ApiErrorContext>,
+        async (output) => {
+            const buttons = [...output.querySelectorAll('button')];
+            const copyUrl = buttons.find((button) => button.textContent === 'Copy MCP server URL');
+            const disconnect = buttons.find((button) => button.textContent === 'Disconnect');
+            if (!copyUrl || !disconnect) throw new Error('Expected connected app actions');
+
+            // Act
+            try {
+                await act(async () => copyUrl.click());
+                expect(copyUrl.disabled).toBe(true);
+                await act(async () => disconnect.click());
+                expect(document.querySelector('[role="alertdialog"]')?.textContent).toContain('Assistant');
+            } finally {
+                await act(async () => copy.resolve());
+            }
+            await act(async () => {
+                client.setQueryData(key, []);
+            });
+
+            // Assert
+            await waitForRender(() => expect(output.textContent).toContain('No connected apps.'));
+            expect(document.querySelector('[role="alertdialog"]')).toBeNull();
+        },
+        { client }
     );
 });

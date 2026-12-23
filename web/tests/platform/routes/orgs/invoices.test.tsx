@@ -1,14 +1,14 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MemoryRouter } from 'react-router';
+import { QueryClient } from '@tanstack/react-query';
+import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
-import { AppearanceProvider } from '@/components/appearance';
 import { ApiErrorContext } from '@/lib/errors';
 import Invoices from '@/platform/routes/orgs/invoices';
 
-import { mountRoot } from '../../../render';
+import { mockFetch } from '../../../http';
+import { mountRoot, providers, waitForRender } from '../../../render';
 
 const invoice = {
     id: 'in_acme',
@@ -21,55 +21,37 @@ const invoice = {
     hosted_invoice_url: 'https://example.com/invoices/acme'
 };
 
-/** Mounts the section with real providers and an isolated HTTP API boundary. */
 const base = '/api/v1/organizations/acme';
 
 async function withInvoices(
-    respond: (request: Request) => Response | Promise<Response>,
+    respond: Parameters<typeof mockFetch>[0],
     check: (output: HTMLElement, render: (canManage: boolean) => Promise<void>, errors: unknown[]) => Promise<void>
 ) {
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        return respond(request);
-    });
-
-    const root = mountRoot({ onCaughtError: vi.fn<() => void>() });
-
+    using transport = mockFetch(respond);
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
     const errors: unknown[] = [];
 
-    // Keep all request and rendering state local to this mounted section.
-    async function render(canManage: boolean) {
-        await root.render(
-            <MemoryRouter>
-                <AppearanceProvider preference={{ theme: 'dark' }}>
-                    <QueryClientProvider client={client}>
-                        <ApiErrorContext
-                            value={(error) => {
-                                errors.push(error);
-                            }}
-                        >
-                            <Invoices base={base} canManage={canManage} />
-                        </ApiErrorContext>
-                    </QueryClientProvider>
-                </AppearanceProvider>
-            </MemoryRouter>
-        );
-    }
-
     try {
+        await using root = mountRoot({ onCaughtError: vi.fn<() => void>() });
+        async function render(canManage: boolean) {
+            await root.render(
+                providers(
+                    <ApiErrorContext value={(error) => errors.push(error)}>
+                        <Invoices base={base} canManage={canManage} />
+                    </ApiErrorContext>,
+                    client
+                )
+            );
+        }
         await check(root.output, render, errors);
     } finally {
-        await root.unmount();
         client.clear();
-        transport.mockRestore();
     }
 }
 
 async function expectInvoice(output: HTMLElement) {
     // Assert
-    await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('ACME-001'));
+    await waitForRender(() => expect(output.querySelector('table')?.textContent).toContain('ACME-001'));
     expect(output.querySelector('a[href="https://example.com/invoices/acme"]')?.textContent).toContain('ACME-001');
     expect(
         output.querySelector('a[href$="/api/v1/organizations/acme/invoices/in_acme/pdf"]')?.getAttribute('target')
@@ -86,10 +68,10 @@ async function retryInvoices(output: HTMLElement) {
     // Act
     const retry = output.querySelector('button');
     expect(retry?.textContent).toBe('Retry');
-    retry?.click();
+    await act(async () => retry?.click());
 
     // Assert
-    await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('ACME-001'));
+    await waitForRender(() => expect(output.querySelector('table')?.textContent).toContain('ACME-001'));
     expect(output.querySelector('button')).toBeNull();
 }
 
@@ -101,8 +83,8 @@ it('loads private invoices only with owner access and hides them when access is 
 
     try {
         await withInvoices(
-            async (request) => {
-                requests.push(`${request.method} ${new URL(request.url).pathname}`);
+            async (request, path) => {
+                requests.push(`${request.method} ${path}`);
                 await pending;
 
                 return Response.json([invoice]);
@@ -145,8 +127,8 @@ it('keeps a failed invoice read inside the section and retries it successfully',
     const requests: string[] = [];
 
     await withInvoices(
-        (request) => {
-            requests.push(`${request.method} ${new URL(request.url).pathname}`);
+        (request, path) => {
+            requests.push(`${request.method} ${path}`);
             const failed = requests.length === 1;
 
             return Response.json(failed ? { detail: 'Invoice provider unavailable' } : [invoice], {
@@ -158,7 +140,7 @@ it('keeps a failed invoice read inside the section and retries it successfully',
             await render(true);
 
             // Assert
-            await vi.waitFor(() => expect(output.textContent).toContain('Unable to load this page.'));
+            await waitForRender(() => expect(output.textContent).toContain('Unable to load this page.'));
             expect(output.querySelector('h2')).not.toBeNull();
             expect(output.querySelector('table')).toBeNull();
             expect(requests).toEqual(['GET /api/v1/organizations/acme/invoices']);
@@ -191,7 +173,7 @@ it('displays invoice minor units with each currency’s precision and keeps UTC 
             await render(true);
 
             // Assert
-            await vi.waitFor(() => expect(output.querySelectorAll('[data-slot="currency"]')).toHaveLength(3));
+            await waitForRender(() => expect(output.querySelectorAll('[data-slot="currency"]')).toHaveLength(3));
             const amounts = Array.from(
                 output.querySelectorAll('[data-slot="currency"]'),
                 (amount) => amount.textContent

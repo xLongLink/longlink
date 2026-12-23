@@ -14,7 +14,7 @@ const columns = [
 
 export default function ItemsGrid() {
     const [items] = useApi('/api/items');
-    const table = useTable({ data: items, columns, features: dataGridFeatures });
+    const table = useTable({ data: items, columns });
 
     return <DataGrid table={table} />;
 }

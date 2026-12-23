@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
-import { noop } from 'es-toolkit';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { FileViewer } from '@/views';
 import { RequestContext } from '@/views/capabilities';
 
-import { withMounted } from '../render';
+import { waitForRender, withMounted } from '../render';
 import { createWorker, getDocument, workerPorts } from './pdf';
 
 type ResizeCallback = (entries: { contentRect: { width: number; height: number } }[]) => void;
@@ -55,8 +54,7 @@ function renderPages() {
 type Layout = ReturnType<typeof observePages> & ReturnType<typeof renderPages> & { fit?: 'page' };
 
 async function checkPortrait(output: HTMLElement, { resize, renders, fit }: Layout) {
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.querySelector('[role="group"]')).not.toBeNull();
     });
 
@@ -142,8 +140,7 @@ it('keeps PDF bytes out of text rendering and embedded documents despite a text 
         </RequestContext>,
         async (output) => {
             // Assert
-            await vi.waitFor(async () => {
-                await act(async () => noop());
+            await waitForRender(() => {
                 expect(output.querySelector('[role="status"]')?.textContent).toBe('Unable to display this PDF.');
             });
             expect(output.querySelector('pre, iframe, object, embed')).toBeNull();

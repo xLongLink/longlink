@@ -2,12 +2,13 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { act } from 'react';
 import { Route, Routes } from 'react-router';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 
 import PlatformRoot from '@/platform/root';
 import Page from '@/platform/routes/public-solution';
 
-import { withMounted } from '../../render';
+import { mockFetch } from '../../http';
+import { waitForRender, withMounted } from '../../render';
 
 function publicMetadata(solutionId: string) {
     return Response.json({
@@ -25,9 +26,7 @@ function publicRequests() {
     const solutionId = '00000000-0000-4000-8000-000000000003';
     let available = false;
     const requests: string[] = [];
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch(async (request, path) => {
         requests.push(path);
 
         if (path === '/api/v1/me') return Response.json({ detail: 'Not authenticated' }, { status: 401 });
@@ -64,7 +63,7 @@ it('recovers a failed public metadata read through the root boundary without req
                 </Route>
             </Routes>,
             async (output) => {
-                await vi.waitFor(() => expect(output.textContent).toContain('Unable to load this page.'));
+                await waitForRender(() => expect(output.textContent).toContain('Unable to load this page.'));
                 const retry = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Retry');
                 if (!retry) throw new Error('Expected a retry action');
 
@@ -73,7 +72,7 @@ it('recovers a failed public metadata read through the root boundary without req
                 await act(async () => retry.click());
 
                 // Assert
-                await vi.waitFor(() => {
+                await waitForRender(() => {
                     expect(output.textContent).toContain('Public orders');
                     expect(output.querySelector('a[href="/login/"]')?.textContent).toContain('Sign In');
                     expect(output.textContent).toContain('The solution did not expose any views to render.');
@@ -98,9 +97,7 @@ it.each(['missing', 'wrong organization', 'invalid UUID'])(
         const solutionId = '00000000-0000-4000-8000-000000000003';
         const organizationId = '00000000-0000-4000-8000-000000000004';
         const requests: string[] = [];
-        const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-            const request = input instanceof Request ? input : new Request(input, options);
-            const path = new URL(request.url).pathname;
+        const transport = mockFetch(async (request, path) => {
             requests.push(path);
 
             if (path === `/api/v1/public/solutions/${solutionId}`) {
@@ -128,7 +125,7 @@ it.each(['missing', 'wrong organization', 'invalid UUID'])(
                 </Routes>,
                 async (output) => {
                     // Assert
-                    await vi.waitFor(() => expect(output.textContent).toContain("We can't find that page"));
+                    await waitForRender(() => expect(output.textContent).toContain("We can't find that page"));
                     expect(requests.some((path) => path.includes('/proxy/'))).toBe(false);
                     if (failure === 'invalid UUID') {
                         expect(requests.some((path) => path.includes('/public/solutions/'))).toBe(false);

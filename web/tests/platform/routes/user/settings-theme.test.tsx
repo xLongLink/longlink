@@ -11,7 +11,8 @@ import { AccountProvider } from '@/platform/account';
 import Authenticated from '@/platform/layouts/authenticated';
 import Page from '@/platform/routes/user/settings';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 import { user } from '../../render';
 
 const appearanceKey = 'longlink:appearance';
@@ -22,10 +23,8 @@ function themeSession() {
     const submitted = vi.fn();
     const cached = localStorage.getItem(appearanceKey);
     const { promise: save, resolve: resolveSave } = Promise.withResolvers<Response>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (new URL(request.url).pathname !== '/api/v1/me') throw new Error(`Unexpected request: ${request.url}`);
+    const transport = mockFetch(async (request, path) => {
+        if (path !== '/api/v1/me') throw new Error(`Unexpected request: ${request.url}`);
         if (request.method === 'GET') return Response.json(account);
         if (request.method !== 'PATCH') throw new Error(`Unexpected method: ${request.method}`);
         writes.push(await request.json());
@@ -63,7 +62,7 @@ type ThemeSession = ReturnType<typeof themeSession>;
 
 async function selectDark(output: HTMLElement, { writes }: ThemeSession) {
     const events = userEvent.setup();
-    await vi.waitFor(() => expect(output.querySelector('#account-name')).not.toBeNull());
+    await waitForRender(() => expect(output.querySelector('#account-name')).not.toBeNull());
     const name = output.querySelector<HTMLInputElement>('#account-name');
     const dark = output.querySelector<HTMLInputElement>('input[aria-label="Dark"]');
     const light = output.querySelector<HTMLInputElement>('input[aria-label="Light"]');
@@ -73,7 +72,7 @@ async function selectDark(output: HTMLElement, { writes }: ThemeSession) {
         dark.focus();
         await events.keyboard('{Enter}');
     });
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(dark.getAttribute('aria-disabled')).toBe('true');
         expect(document.documentElement.dataset.theme).toBe('dark');
     });
@@ -96,7 +95,7 @@ async function editDraft({ events, light, name }: Controls, { writes, submitted 
 
 async function saveTheme({ name, dark, light, output }: Controls, { resolveSave }: ThemeSession) {
     await act(async () => resolveSave(Response.json(savedAccount)));
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(dark.getAttribute('aria-disabled')).toBeNull();
         expect(light.checked).toBe(true);
         expect(localStorage.getItem(appearanceKey)).toBe(JSON.stringify({ theme: 'light' }));
@@ -108,7 +107,7 @@ async function saveTheme({ name, dark, light, output }: Controls, { resolveSave 
 
 async function switchOwner(output: HTMLElement, session: ThemeSession) {
     await session.switchAccount();
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(output.querySelector<HTMLInputElement>('#account-name')?.value).toBe('Another Owner');
         expect(output.textContent).toContain('another@example.com');
         expect(localStorage.getItem(appearanceKey)).toBe(JSON.stringify({ theme: 'light' }));

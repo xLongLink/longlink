@@ -6,7 +6,7 @@ import {
     Empty,
     Heading,
     Link,
-    Separator,
+    SettingsTable,
     Stack,
     Table,
     TableBody,
@@ -21,7 +21,7 @@ import { Plus } from 'lucide-react';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
-import { useSelection } from '@/lib/hooks/use-selection';
+import { useDialog, useSelection } from '@/lib/hooks/use-selection';
 import { apiQueryOptions } from '@/lib/react-query';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
@@ -33,190 +33,145 @@ const queries = [
     apiQueryOptions(invitationsPath, schemas.zUserOrganizationInvitation.array())
 ] as const;
 
-type Selection = { type: 'create' } | { type: 'accept' | 'decline'; id: string; name: string };
-type Row =
-    | ReturnType<typeof schemas.zUserOrganizationInvitation.parse>
-    | ReturnType<typeof schemas.zUserOrganizationMembership.parse>;
-interface ListProps {
-    settings: boolean;
-    rows: Row[];
-    hasInvitations: boolean;
-    setSelected: (selection: Selection) => void;
-}
+type Invitation = ReturnType<typeof schemas.zUserOrganizationInvitation.parse>;
+type Membership = ReturnType<typeof schemas.zUserOrganizationMembership.parse>;
 
-function OrganizationName({ row, settings }: { row: Row; settings: boolean }) {
-    if ('id' in row) {
-        return <Text>{row.organization.name}</Text>;
-    }
-    if (settings) {
-        return (
-            <Stack direction="horizontal" gap={1} align="center">
-                <Link href={`/orgs/${row.organization.id}`}>{row.organization.name}</Link>
-                <Badge variant="secondary">{row.role}</Badge>
-            </Stack>
-        );
-    }
-
-    return <Link href={`/orgs/${row.organization.id}`}>{row.organization.name}</Link>;
-}
-
-function InvitationActions({
-    row,
-    setSelected
-}: {
-    row: Extract<Row, { id: string }>;
-    setSelected: ListProps['setSelected'];
-}) {
-    function choose(type: 'accept' | 'decline') {
-        setSelected({ type, id: row.id, name: row.organization.name });
-    }
-    return (
-        <Stack direction="horizontal" gap={2} justify="end">
-            <Button size="sm" variant="outline" onClick={() => choose('decline')}>
-                Decline
-            </Button>
-            <Button size="sm" variant="primary" onClick={() => choose('accept')}>
-                Accept
-            </Button>
-        </Stack>
-    );
-}
-
-function OrganizationRows({ settings, rows, setSelected, hasInvitations }: ListProps) {
-    return (
-        <TableBody>
-            {rows.map((row) => {
-                const isInvitation = 'id' in row;
-                return (
-                    <TableRow key={isInvitation ? row.id : row.organization.id}>
-                        <TableCell>
-                            <Stack direction="horizontal" gap={3} align="center">
-                                <Avatar shape="rounded" name={row.organization.name} />
-                                <Stack align="start" gap={0}>
-                                    <OrganizationName row={row} settings={settings} />
-                                    <Text size="xs" tone="muted">
-                                        {isInvitation ? `Invitation · ${row.role}` : 'Organization'}
-                                    </Text>
-                                </Stack>
-                            </Stack>
-                        </TableCell>
-                        {hasInvitations && (
-                            <TableCell align="end">
-                                {isInvitation ? <InvitationActions row={row} setSelected={setSelected} /> : null}
-                            </TableCell>
-                        )}
-                    </TableRow>
-                );
-            })}
-            {rows.length === 0 && (
-                <TableRow>
-                    <TableCell colSpan={hasInvitations ? 2 : 1} align="center">
-                        <Empty title="No data" />
-                    </TableCell>
-                </TableRow>
-            )}
-        </TableBody>
-    );
-}
-
-function OrganizationList(props: ListProps) {
-    const { settings, setSelected, hasInvitations } = props;
-    return (
-        <Stack gap={settings ? 0 : 4}>
-            <Stack gap={4}>
-                <Stack direction="horizontal" wrap="wrap" align={settings ? 'end' : 'center'} justify="between">
-                    <Heading level={settings ? 2 : 1} trim={settings}>
-                        Organizations
-                    </Heading>
-                    <Button size={settings ? 'sm' : 'default'} onClick={() => setSelected({ type: 'create' })}>
-                        Create Organization
-                    </Button>
-                </Stack>
-                {settings && <Separator />}
-            </Stack>
-            <Table wrap>
-                {!settings && (
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Name</TableHead>
-                            {hasInvitations && <TableHead align="end" />}
-                        </TableRow>
-                    </TableHeader>
-                )}
-                <OrganizationRows {...props} />
-            </Table>
-        </Stack>
-    );
-}
-
-function MembershipDialog({ selected, onClose }: { selected: Selection; onClose: () => void }) {
+function InvitationActions({ row }: { row: Invitation }) {
+    const [action, select, close] = useSelection<{ accept: boolean }>();
     const invalidateMemberships = useApiInvalidation(membershipsPath);
     const invalidateInvitations = useApiInvalidation(invitationsPath);
-    if (selected.type === 'create') {
-        return <CreateOrganization onSaved={invalidateMemberships} onClose={onClose} />;
-    }
+    const accept = action?.accept;
+    const { name } = row.organization;
 
-    const accept = selected.type === 'accept';
-    const path = `${invitationsPath}/${selected.id}`;
     async function confirm() {
+        const path = `${invitationsPath}/${row.id}`;
         try {
             await (accept ? api.post(`${path}/accept`) : api.delete(path));
         } finally {
             // Refresh even when the invitation expired or was revoked before confirmation.
             const refresh = invalidateInvitations();
             await (accept ? Promise.all([refresh, invalidateMemberships()]) : refresh);
-            onClose();
+            close();
         }
     }
+
     return (
-        <MembershipConfirmation
-            destructive={!accept}
-            title={accept ? 'Accept invitation' : 'Decline invitation'}
-            description={
-                accept
-                    ? `Accept the invitation to join ${selected.name}?`
-                    : `Decline the invitation to ${selected.name}? You will need a new invitation to join.`
-            }
-            actionLabel={accept ? 'Accept' : 'Decline'}
-            onClose={onClose}
-            onConfirm={confirm}
-        />
+        <Stack direction="horizontal" gap={2} justify="end">
+            <Button size="sm" variant="outline" onClick={() => select({ accept: false })}>
+                Decline
+            </Button>
+            <Button size="sm" variant="primary" onClick={() => select({ accept: true })}>
+                Accept
+            </Button>
+            {action && (
+                <MembershipConfirmation
+                    destructive={!accept}
+                    title={accept ? 'Accept invitation' : 'Decline invitation'}
+                    description={
+                        accept
+                            ? `Accept the invitation to join ${name}?`
+                            : `Decline the invitation to ${name}? You will need a new invitation to join.`
+                    }
+                    actionLabel={accept ? 'Accept' : 'Decline'}
+                    onClose={close}
+                    onConfirm={confirm}
+                />
+            )}
+        </Stack>
+    );
+}
+
+function OrganizationList({ presentation, create }: { presentation: 'overview' | 'settings'; create: () => void }) {
+    const [{ data: memberships }, { data: invitations }] = useSuspenseQueries({ queries });
+    const hasInvitations = invitations.length > 0;
+    const rows = [...invitations, ...memberships].map((row: Invitation | Membership) => {
+        const { organization, role } = row;
+        const invited = 'id' in row;
+        return (
+            <TableRow key={invited ? row.id : organization.id}>
+                <TableCell>
+                    <Stack direction="horizontal" gap={3} align="center">
+                        <Avatar shape="rounded" name={organization.name} />
+                        <Stack align="start" gap={0}>
+                            {invited ? (
+                                <Text>{organization.name}</Text>
+                            ) : (
+                                <Stack direction="horizontal" gap={1} align="center">
+                                    <Link href={`/orgs/${organization.id}`}>{organization.name}</Link>
+                                    {presentation === 'settings' && <Badge variant="secondary">{role}</Badge>}
+                                </Stack>
+                            )}
+                            <Text size="xs" tone="muted">
+                                {invited ? `Invitation · ${role}` : 'Organization'}
+                            </Text>
+                        </Stack>
+                    </Stack>
+                </TableCell>
+                {hasInvitations && <TableCell align="end">{invited && <InvitationActions row={row} />}</TableCell>}
+            </TableRow>
+        );
+    });
+    if (presentation === 'settings') {
+        return (
+            <SettingsTable
+                title="Organizations"
+                columns={hasInvitations ? 2 : 1}
+                action={
+                    <Button size="sm" onClick={create}>
+                        Create Organization
+                    </Button>
+                }
+            >
+                {rows}
+            </SettingsTable>
+        );
+    }
+    if (!rows.length) {
+        return (
+            <Stack fill align="center" justify="center">
+                <Empty
+                    icon="building-2"
+                    title={<h1>Your Organizations</h1>}
+                    description="Create an organization or accept an invitation to join one."
+                >
+                    <Link variant="outline" href="/docs/" isExternalLink>
+                        Read the docs
+                    </Link>
+                    <Button onClick={create}>
+                        <Plus size="1rem" aria-hidden="true" />
+                        Create organization
+                    </Button>
+                </Empty>
+            </Stack>
+        );
+    }
+    return (
+        <Stack gap={4}>
+            <Stack direction="horizontal" wrap="wrap" align="center" justify="between">
+                <Heading level={1}>Organizations</Heading>
+                <Button onClick={create}>Create Organization</Button>
+            </Stack>
+            <Table wrap>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Name</TableHead>
+                        {hasInvitations && <TableHead align="end" />}
+                    </TableRow>
+                </TableHeader>
+                <TableBody>{rows}</TableBody>
+            </Table>
+        </Stack>
     );
 }
 
 /** Owns membership loading, pending invitations, and organization creation for the overview and account settings. */
 export default function OrganizationManagement({ presentation }: { presentation: 'overview' | 'settings' }) {
-    const [selected, setSelected, closeSelected] = useSelection<Selection>();
-    const [{ data: memberships }, { data: invitations }] = useSuspenseQueries({ queries });
-    const rows = [...invitations, ...memberships];
-    const settings = presentation === 'settings';
+    const { isOpen, open, close } = useDialog();
+    const refresh = useApiInvalidation(membershipsPath);
     return (
         <>
-            {!settings && rows.length === 0 ? (
-                <Stack fill align="center" justify="center">
-                    <Empty
-                        icon="building-2"
-                        title={<h1>Your Organizations</h1>}
-                        description="Create an organization or accept an invitation to join one."
-                    >
-                        <Link variant="outline" href="/docs/" isExternalLink>
-                            Read the docs
-                        </Link>
-                        <Button onClick={() => setSelected({ type: 'create' })}>
-                            <Plus size="1rem" aria-hidden="true" />
-                            Create organization
-                        </Button>
-                    </Empty>
-                </Stack>
-            ) : (
-                <OrganizationList
-                    settings={settings}
-                    rows={rows}
-                    setSelected={setSelected}
-                    hasInvitations={invitations.length > 0}
-                />
-            )}
-            {selected && <MembershipDialog selected={selected} onClose={closeSelected} />}
+            <OrganizationList presentation={presentation} create={open} />
+            {isOpen && <CreateOrganization onSaved={refresh} onClose={close} />}
         </>
     );
 }

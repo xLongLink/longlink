@@ -1,10 +1,9 @@
 import { type QueryClient, QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
 import { DashboardLoading } from '@xlonglink/core/layouts';
-import { Button } from '@xlonglink/core/ui';
+import { Button, Toaster } from '@xlonglink/core/ui';
 import { type ReactNode, Suspense, useEffect, useId, useMemo, useRef } from 'react';
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 import { useLocation } from 'react-router';
-import { Toaster } from 'sonner';
 
 import { PageError } from '@/components/ui/utils';
 import { ApiErrorContext, useApiError } from '@/lib/errors';

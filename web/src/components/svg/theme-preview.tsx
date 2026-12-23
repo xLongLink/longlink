@@ -1,6 +1,5 @@
 import { amber, chalk } from '@xlonglink/core/brand';
-
-import { useTexture } from './use-texture';
+import { useSketchTexture } from '@xlonglink/core/brand/drawing';
 
 const darkPaper = '#181819';
 
@@ -23,7 +22,7 @@ function DashboardSketch({ dark = false }: { dark?: boolean }) {
 }
 
 export function ThemePreview({ theme }: { theme: 'light' | 'dark' | 'system' }) {
-    const texture = useTexture();
+    const texture = useSketchTexture('graphite');
     return (
         <svg style={texture.style} aria-hidden="true" viewBox="0 0 180 120" className="w-40 max-w-full rounded-md">
             {texture.defs}

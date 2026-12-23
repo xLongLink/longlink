@@ -8,6 +8,7 @@ import * as React from 'react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
+import cantons from '@/platform/routes/docs/sdk/views/switzerland.json';
 import { RequestContext } from '@/views/capabilities';
 import { compileView } from '@/views/compiler';
 import { responseSchema } from '@/views/protocol';
@@ -205,29 +206,35 @@ it('coordinates the composed starter country panel and recovers its map without 
     );
 });
 
-const ringSchema = z.array(z.array(z.number()));
-const polygonCoordinates = z.array(ringSchema);
+const coordinate = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).rest(z.number());
+const ringSchema = z.array(coordinate).min(4);
+const polygonCoordinates = z.array(ringSchema).min(1);
 const geometrySchema = z.discriminatedUnion('type', [
     z.object({ type: z.literal('Polygon'), coordinates: polygonCoordinates }),
-    z.object({ type: z.literal('MultiPolygon'), coordinates: polygonCoordinates.array() })
+    z.object({ type: z.literal('MultiPolygon'), coordinates: polygonCoordinates.array().min(1) })
 ]);
 
-it('keeps bundled country boundaries from stretching across the map at the date line', () => {
-    expect(atlas.features.length).toBeGreaterThan(0);
+it.each([atlas, cantons])(
+    'keeps bundled map boundaries closed without stretching across the date line (%#)',
+    (collection) => {
+        expect(collection.type).toBe('FeatureCollection');
+        expect(collection.features.length).toBeGreaterThan(0);
 
-    // Planar renderers require date-line splits; only a pole connector can span the world.
-    for (const feature of atlas.features) {
-        const geometry = geometrySchema.parse(feature.geometry);
-        const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
-        for (const polygon of polygons) {
-            for (const ring of polygon) {
-                expect(new Set(ring.map((point) => `${point[0]},${point[1]}`)).size).toBeGreaterThanOrEqual(3);
-                expect(ring[0]).toEqual(ring.at(-1));
-                assertLongitudeSteps(ring, feature.properties.name);
+        // Planar renderers require date-line splits; only a pole connector can span the world.
+        for (const feature of collection.features) {
+            expect(feature.type).toBe('Feature');
+            const geometry = geometrySchema.parse(feature.geometry);
+            const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+            for (const polygon of polygons) {
+                for (const ring of polygon) {
+                    expect(new Set(ring.map((point) => `${point[0]},${point[1]}`)).size).toBeGreaterThanOrEqual(3);
+                    expect(ring[0]).toEqual(ring.at(-1));
+                    assertLongitudeSteps(ring, feature.properties.name);
+                }
             }
         }
     }
-});
+);
 
 function assertLongitudeSteps(ring: number[][], name: string) {
     for (let index = 1; index < ring.length; index += 1) {

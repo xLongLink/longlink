@@ -6,7 +6,7 @@
             "source": "reui",
             "reference": "https://reui.io/docs/components/base/data-grid",
             "introduction": "Use <DataGrid data={rows} /> for local records. It infers columns from the first row, scrolls horizontally, and paginates automatically. For example, <DataGrid data={orders} columns={[{ key: 'customer' }, { key: 'total', align: 'end', render: value => <Currency value={value} currency=\"USD\" /> }]} searchable sortable />. For server-side data or custom composition, use the advanced table API instead.",
-            "guidance": "Pass all local records to data. Use columns to choose visible fields and their order. Use accessor for computed values and render for formatting or actions. Keep numbers numeric for sorting. Set searchable and sortable to enable local controls. Use selectable with a stable rowKey for selection across pages. Use isLoading for skeleton rows and emptyMessage for recovery actions.\n\n<DataGrid data={items} searchable sortable columns={[\n  { key: 'name', label: 'Item' },\n  { key: 'actions', label: '', sortable: false, searchable: false, align: 'end', render: (_, item) => <Button type=\"button\" onClick={() => setEditing(item)}>Edit</Button> }\n]} />\n\nFor server pagination, use useTable({ features: dataGridFeatures, data, columns, getRowId, manualPagination: true, rowCount: total, state: { pagination }, onPaginationChange: setPagination }) with TanStack column definitions. Pass the result to <DataGrid table={table} />. Sort and filter on the server with manualSorting and manualFiltering. Reset pagination on filter changes and clamp invalid pages after total changes. Supply children only for custom layouts, including DataGridTable and DataGridPagination.",
+            "guidance": "Pass all local records to data. Use columns to choose visible fields and their order. Use accessor for computed values and render for formatting or actions. Keep numbers numeric for sorting. Set searchable and sortable to enable local controls. Use selectable with a stable rowKey for selection across pages. Use isLoading for skeleton rows and emptyMessage for recovery actions.\n\n<DataGrid data={items} searchable sortable columns={[\n  { key: 'name', label: 'Item' },\n  { key: 'actions', label: '', sortable: false, searchable: false, align: 'end', render: (_, item) => <Button type=\"button\" onClick={() => setEditing(item)}>Edit</Button> }\n]} />\n\nFor server pagination, use useTable({ data, columns, getRowId, manualPagination: true, rowCount: total, state: { pagination }, onPaginationChange: setPagination }) with TanStack column definitions. Pass the result to <DataGrid table={table} />. Sort and filter on the server with manualSorting and manualFiltering. Reset pagination on filter changes and clamp invalid pages after total changes. Supply children only for custom layouts, including DataGridTable and DataGridPagination.",
             "properties": [
                 { "name": "data", "type": "T[]", "description": "All local records. Use either data or table." },
                 {
@@ -1082,7 +1082,7 @@
                 },
                 {
                     "name": "variant",
-                    "type": "\"primary\" | \"secondary\" | \"destructive\" | \"outline\"",
+                    "type": "\"primary\" | \"secondary\" | \"destructive\" | \"outline\" | \"info\" | \"warning\" | \"success\"",
                     "description": "Badge color variant.",
                     "default": "primary"
                 }
@@ -1694,7 +1694,7 @@
                 { "name": "icon", "type": "IconName", "description": "Lucide kebab-case icon name." },
                 {
                     "name": "size",
-                    "type": "\"sm\" | \"lg\" | \"md\"",
+                    "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
                     "description": "Glyph size and optional tile size.",
                     "default": "md"
                 },

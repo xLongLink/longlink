@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Button } from '@xlonglink/core/ui';
 import { useEffect, useEffectEvent } from 'react';
-import { useParams } from 'react-router';
 
 import { PageError } from '@/components/ui/utils';
 import * as host from '@/views/host';
@@ -53,6 +52,7 @@ function ViewFailure({ title, description, retry }: { title: string; description
 }
 
 interface SolutionViewProps {
+    routePath: string;
     path: string;
     viewsUrl: string;
     runtime: ViewRuntime;
@@ -63,8 +63,7 @@ interface SolutionViewProps {
 
 /** Loads one routed View using its Solution's verified runtime. */
 export function SolutionView(props: SolutionViewProps) {
-    const { path, viewsUrl, runtime, requestBaseUrl, params, navigationBaseUrl } = props;
-    const { '*': routePath = '' } = useParams();
+    const { path, routePath, viewsUrl, runtime, requestBaseUrl, params, navigationBaseUrl } = props;
 
     const { kernel, runtimeError, refetchRuntime } = useViewKernel(requestBaseUrl, runtime, routePath);
     const {

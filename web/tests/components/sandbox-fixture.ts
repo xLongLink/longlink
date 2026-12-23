@@ -1,14 +1,12 @@
 import * as workers from 'node:worker_threads';
 
-import { noop } from 'es-toolkit';
 import { act } from 'react';
 import { expect, vi } from 'vitest';
 
+import { waitForRender } from '../render';
+
 export async function prepareFrame(mounted: HTMLElement, failTransfer = false) {
-    await vi.waitFor(async () => {
-        await act(async () => noop());
-        expect(mounted.querySelector('iframe')).not.toBeNull();
-    });
+    await waitForRender(() => expect(mounted.querySelector('iframe')).not.toBeNull());
     const frame = mounted.querySelector('iframe');
     const contentWindow = frame?.contentWindow;
 
