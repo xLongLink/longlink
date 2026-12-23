@@ -1,26 +1,4 @@
-import { useSidebar } from '@xlonglink/core/hooks';
-import { Item, SidebarMenuButton, Text } from '@xlonglink/core/ui';
-import { ChevronsUpDown } from 'lucide-react';
-import type { ComponentProps, ReactNode } from 'react';
-
-export function AccountTrigger({
-    avatar,
-    children,
-    ...props
-}: ComponentProps<typeof SidebarMenuButton> & { avatar: ReactNode }) {
-    const { isMobile, state } = useSidebar();
-    return (
-        <SidebarMenuButton {...props} size="lg" type="button">
-            {avatar}
-            {(isMobile || state === 'expanded') && (
-                <>
-                    <Item size="fill">{children}</Item>
-                    <ChevronsUpDown aria-hidden size={16} />
-                </>
-            )}
-        </SidebarMenuButton>
-    );
-}
+import { Text } from '@xlonglink/core/ui';
 
 export function ProfileLabel({ name, email }: { name: string; email: string }) {
     return (

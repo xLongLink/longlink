@@ -1,11 +1,10 @@
 import { useConfirm } from '@xlonglink/core/hooks';
-import { Button, TableCell, TableRow } from '@xlonglink/core/ui';
+import { Button, SettingsTable, TableCell, TableRow } from '@xlonglink/core/ui';
 
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
 import { useDialog } from '@/lib/hooks/use-selection';
-import { SettingsTable } from '@/platform/components/settings-table';
 import { RegistryForm } from '@/platform/routes/orgs/dialogs/registry-form';
 
 type Registry = ReturnType<typeof schemas.zRegistryResponse.parse>;

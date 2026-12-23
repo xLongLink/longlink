@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { Avatar, Button, Dropdown, Icon, Stack, TableCell, TableRow, Text } from '@xlonglink/core/ui';
+import { Avatar, Button, Dropdown, Icon, SettingsTable, Stack, TableCell, TableRow, Text } from '@xlonglink/core/ui';
 import { useNavigate } from 'react-router';
 
 import { api } from '@/lib/api';
@@ -8,7 +8,6 @@ import { useApi } from '@/lib/hooks/use-api';
 import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
-import { SettingsTable } from '@/platform/components/settings-table';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import * as permissions from '@/platform/permissions';

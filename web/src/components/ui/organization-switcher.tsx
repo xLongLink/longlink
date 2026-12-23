@@ -1,8 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { Avatar, Dropdown, type DropdownItem, Skeleton, Text } from '@xlonglink/core/ui';
+import { Avatar, Dropdown, type DropdownItem, SidebarDropdownTrigger, Skeleton, Text } from '@xlonglink/core/ui';
 import { useState } from 'react';
 
-import { AccountTrigger } from '@/components/ui/account-menu';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
 
@@ -18,7 +17,10 @@ export function OrganizationSwitcher({ organization }: { organization: { id: str
             open={isOpen}
             onOpenChange={setIsOpen}
             trigger={
-                <AccountTrigger aria-label={name} avatar={<Avatar shape="rounded" name={name} />}>
+                <SidebarDropdownTrigger
+                    aria-label={name || 'Switch organization'}
+                    avatar={<Avatar shape="rounded" name={name} />}
+                >
                     {name !== '' ? (
                         <Text maxLines={1} size="sm">
                             {name}
@@ -29,7 +31,7 @@ export function OrganizationSwitcher({ organization }: { organization: { id: str
                     <Text maxLines={1} size="xs" tone="muted">
                         Organization
                     </Text>
-                </AccountTrigger>
+                </SidebarDropdownTrigger>
             }
             side="top"
             aria-label="Switch organization"

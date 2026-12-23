@@ -1,4 +1,4 @@
-import { Dashboard } from '@xlonglink/core/layouts';
+import { CardLayout } from '@xlonglink/core/layouts';
 import { Box, CodeBlock, Empty, Heading, Stack, Text } from '@xlonglink/core/ui';
 import { useOutletContext, useParams } from 'react-router';
 import type { z } from 'zod';
@@ -69,9 +69,9 @@ export default function OrganizationSolution() {
 
     if (solutionAccess.status === 'creating' || solutionAccess.status === 'failed') {
         return (
-            <Dashboard {...navigation} sidebarHeader={<Home />}>
+            <CardLayout {...navigation} sidebarHeader={<Home />}>
                 <DeploymentStatus solutionAccess={solutionAccess} membership={membership} />
-            </Dashboard>
+            </CardLayout>
         );
     }
 

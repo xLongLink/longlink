@@ -1,9 +1,9 @@
-import { Dashboard } from '@xlonglink/core/layouts';
-import { Button, Link } from '@xlonglink/core/ui';
-import { type ReactNode, useRef } from 'react';
+import { CardLayout } from '@xlonglink/core/layouts';
+import { Button, Link, SidebarProvider } from '@xlonglink/core/ui';
+import type { ReactNode } from 'react';
 import { Navigate, Outlet } from 'react-router';
 
-import { Home, SidebarPreference } from '@/components/ui/navigation';
+import { Home } from '@/components/ui/navigation';
 import { PageError } from '@/components/ui/utils';
 import { ApiError } from '@/lib/api';
 import { useCurrentUser } from '@/platform/hooks/use-user';
@@ -11,11 +11,10 @@ import { useCurrentUser } from '@/platform/hooks/use-user';
 /** Guards all nested Platform routes behind the shared authentication UI. */
 export default function AuthenticatedLayout() {
     const { data: user, isLoading, isFetching, error, refetch } = useCurrentUser();
-    const sidebarOpen = useRef(true);
     let content: ReactNode = (
-        <SidebarPreference value={sidebarOpen}>
-            <Outlet key={user?.id} />
-        </SidebarPreference>
+        <SidebarProvider key={user?.id}>
+            <Outlet />
+        </SidebarProvider>
     );
 
     // Wait for profile loading before deciding access.
@@ -23,13 +22,13 @@ export default function AuthenticatedLayout() {
         content = (
             <>
                 <title>LongLink</title>
-                <Dashboard loading="Loading account" />
+                <CardLayout loading="Loading account" />
             </>
         );
     } else if (error && !(error instanceof ApiError && error.status === 401)) {
         // Keep authenticated users from seeing a sign-in prompt during profile API failures.
         content = (
-            <Dashboard
+            <CardLayout
                 sidebarHeader={<Home />}
                 sidebarFooter={
                     <Link href="/docs/" isExternalLink>
@@ -52,7 +51,7 @@ export default function AuthenticatedLayout() {
                         Retry
                     </Button>
                 </PageError>
-            </Dashboard>
+            </CardLayout>
         );
     } else if (!user) {
         // Keep protected routes focused on authenticated application content.

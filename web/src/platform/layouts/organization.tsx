@@ -1,5 +1,5 @@
 import { useIsFetching, useQuery } from '@tanstack/react-query';
-import { Dashboard, DashboardLoading } from '@xlonglink/core/layouts';
+import { CardLayout, DashboardLoading } from '@xlonglink/core/layouts';
 import { Button, Dropdown, Spinner, Stack } from '@xlonglink/core/ui';
 import { Settings } from 'lucide-react';
 import { Outlet, useLocation } from 'react-router';
@@ -98,7 +98,7 @@ export function OrganizationDashboard({ organization, membership }: { organizati
 
     const context = membership && tags ? { ...membership, tags, activeTag } : undefined;
     return (
-        <Dashboard
+        <CardLayout
             {...organizationControls(membership?.organization ?? { id: organization })}
             sidebarHeader={membership && <OrganizationSwitcher organization={membership.organization} />}
             navigation={<Navigation tabs={links ?? []} activeTab={activeTab} />}
@@ -109,6 +109,6 @@ export function OrganizationDashboard({ organization, membership }: { organizati
                     {context && <Outlet key={context.role} context={context} />}
                 </ApiBoundary>
             </Stack>
-        </Dashboard>
+        </CardLayout>
     );
 }

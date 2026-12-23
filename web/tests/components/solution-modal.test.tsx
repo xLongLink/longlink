@@ -4,10 +4,20 @@ import * as timers from 'node:timers/promises';
 import { Dialog } from '@xlonglink/core/ui';
 import { pick } from 'es-toolkit/compat';
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
 import { mountRoot, waitForRender } from '../render';
-import { connectView, manifestResponse, renderPage, sourceResponse, stubFetch, unmountPage } from './solution-fixture';
+import {
+    cleanupPage,
+    connectView,
+    manifestResponse,
+    renderPage,
+    sourceResponse,
+    stubFetch,
+    unmountPage
+} from './solution-fixture';
+
+afterEach(cleanupPage);
 
 function stubHome() {
     stubFetch((url) =>

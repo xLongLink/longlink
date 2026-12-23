@@ -2,10 +2,12 @@
 import { createHash } from 'node:crypto';
 
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
 import { waitForRender } from '../render';
-import { connectView, pageClient, renderPage, sourceResponse, stubFetch } from './solution-fixture';
+import { cleanupPage, connectView, pageClient, renderPage, sourceResponse, stubFetch } from './solution-fixture';
+
+afterEach(cleanupPage);
 
 function trackModules(initial: string) {
     let source = 'export const value = 1;';
