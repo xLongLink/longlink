@@ -3,12 +3,22 @@ import { createHash } from 'node:crypto';
 
 import Cookies from 'js-cookie';
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
 import { developmentCookie } from '@/solution/development';
 
 import { waitForRender } from '../render';
-import { manifestResponse, pageClient, renderPage, sourceResponse, stubFetch, waitForView } from './solution-fixture';
+import {
+    cleanupPage,
+    manifestResponse,
+    pageClient,
+    renderPage,
+    sourceResponse,
+    stubFetch,
+    waitForView
+} from './solution-fixture';
+
+afterEach(cleanupPage);
 
 it.each([
     {

@@ -1,4 +1,4 @@
-import { Dashboard } from '@xlonglink/core/layouts';
+import { CardLayout } from '@xlonglink/core/layouts';
 import { Breadcrumbs, Stack } from '@xlonglink/core/ui';
 import { Building2, Settings2 } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -13,7 +13,7 @@ const tabs = [
 
 export function UserDashboard({ label, children }: { label: (typeof tabs)[number]['label']; children: ReactNode }) {
     return (
-        <Dashboard
+        <CardLayout
             sidebarHeader={<Home href="/user/organizations" />}
             navigation={<Navigation tabs={tabs} />}
             sidebarFooter={<ProfileMenu />}
@@ -22,6 +22,6 @@ export function UserDashboard({ label, children }: { label: (typeof tabs)[number
             <Stack fill container={1056} gap={0} padding={2}>
                 {children}
             </Stack>
-        </Dashboard>
+        </CardLayout>
     );
 }

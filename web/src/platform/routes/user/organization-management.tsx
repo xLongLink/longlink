@@ -6,6 +6,7 @@ import {
     Empty,
     Heading,
     Link,
+    SettingsTable,
     Stack,
     Table,
     TableBody,
@@ -23,7 +24,6 @@ import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import { useDialog, useSelection } from '@/lib/hooks/use-selection';
 import { apiQueryOptions } from '@/lib/react-query';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
-import { SettingsTable } from '@/platform/components/settings-table';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 
 const membershipsPath = '/api/v1/me/organizations';

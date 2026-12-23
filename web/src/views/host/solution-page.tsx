@@ -1,10 +1,10 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Dashboard, DashboardLoading, type DashboardProps } from '@xlonglink/core/layouts';
+import { isIconName } from '@xlonglink/core/icons';
+import { CardLayout, type CardLayoutProps, DashboardLoading } from '@xlonglink/core/layouts';
 import { Button, Icon, Stack } from '@xlonglink/core/ui';
 import { noop } from 'es-toolkit';
 import { startCase } from 'es-toolkit/compat';
 import { FileText } from 'lucide-react';
-import { dynamicIconImports, type IconName } from 'lucide-react/dynamic';
 import type { ReactNode } from 'react';
 import { matchRoutes, Navigate, useParams } from 'react-router';
 
@@ -16,10 +16,6 @@ import { SolutionView } from '@/views/host/solution-view';
 import { manifestSchema } from '@/views/manifest';
 import type { DevelopmentUser } from '@/views/manifest';
 import { resolveNavigationUrl } from '@/views/url';
-
-function isIconName(name: string): name is IconName {
-    return Object.hasOwn(dynamicIconImports, name);
-}
 
 /** Formats a View filename, including dynamic parameter files, as its display title. */
 function viewLabel(path: string): string {
@@ -85,7 +81,7 @@ function useSolutionTabs({ manifest, viewsUrl, requestBaseUrl, navigationBaseUrl
                 ) : (
                     <FileText aria-hidden="true" size={16} />
                 ),
-            handlePrefetch: () => {
+            onPrefetch: () => {
                 // Navigation handles failures when the user opens the view.
                 void client.query(viewSourceOptions(viewsUrl, requestBaseUrl, tab.path)).catch(noop);
             }
@@ -154,7 +150,7 @@ function ViewContent({ route }: { route: SolutionRoute }) {
     return <DashboardLoading />;
 }
 
-type SolutionPageProps = Pick<DashboardProps, 'sidebarHeader' | 'sidebarFooter' | 'breadcrumb'> & {
+type SolutionPageProps = Pick<CardLayoutProps, 'sidebarHeader' | 'sidebarFooter' | 'breadcrumb'> & {
     developmentFooter?: (users: readonly DevelopmentUser[]) => ReactNode;
     fallbackTitle?: string;
     navigationBaseUrl?: string;
@@ -185,7 +181,7 @@ export function SolutionPage({
     }
 
     return (
-        <Dashboard
+        <CardLayout
             sidebarFooter={
                 developmentUsers.length > 0 && developmentFooter ? developmentFooter(developmentUsers) : sidebarFooter
             }
@@ -197,6 +193,6 @@ export function SolutionPage({
             <Stack fill container={match?.route.view.width === 'wide' ? 'full' : 1056} gap={0} padding={2}>
                 <ViewContent route={route} />
             </Stack>
-        </Dashboard>
+        </CardLayout>
     );
 }

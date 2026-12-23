@@ -28,7 +28,7 @@ function PasswordField() {
     const [isPasswordVisible, setIsPasswordVisible] = useState(false);
     return (
         <Stack gap={1}>
-            <Stack direction="horizontal" gap={0} align="center" justify="between">
+            <Stack direction="horizontal" gap={0} align="center" justify="between" wrap="wrap">
                 <label htmlFor="login-password">
                     <Text size="sm" weight="medium">
                         Password

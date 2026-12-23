@@ -2,10 +2,11 @@
 import { createHash } from 'node:crypto';
 
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
 import { waitForRender } from '../render';
 import {
+    cleanupPage,
     manifestResponse,
     pageClient,
     renderPage,
@@ -14,6 +15,8 @@ import {
     unmountPage,
     waitForView
 } from './solution-fixture';
+
+afterEach(cleanupPage);
 
 function mismatchedAssets() {
     // Arrange

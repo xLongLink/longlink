@@ -2,10 +2,11 @@
 import type { MessagePort } from 'node:worker_threads';
 
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
 import { waitForRender } from '../render';
 import {
+    cleanupPage,
     connectView,
     manifestResponse,
     observeView,
@@ -15,6 +16,8 @@ import {
     unmountPage,
     waitForView
 } from './solution-fixture';
+
+afterEach(cleanupPage);
 
 function issueRequests() {
     const fetchView = vi.fn((url: string) => {

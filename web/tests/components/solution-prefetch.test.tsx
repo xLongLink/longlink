@@ -1,9 +1,19 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
 import { waitForRender } from '../render';
-import { observeView, pageClient, renderPage, sourceResponse, stubNavigation, waitForView } from './solution-fixture';
+import {
+    cleanupPage,
+    observeView,
+    pageClient,
+    renderPage,
+    sourceResponse,
+    stubNavigation,
+    waitForView
+} from './solution-fixture';
+
+afterEach(cleanupPage);
 
 const source = 'export default function Settings() { return <Text>Settings</Text>; }';
 

@@ -1,10 +1,9 @@
-import { Button, TableCell, TableRow, Text } from '@xlonglink/core/ui';
+import { Button, SettingsTable, TableCell, TableRow, Text } from '@xlonglink/core/ui';
 
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
 import { useDialog } from '@/lib/hooks/use-selection';
-import { SettingsTable } from '@/platform/components/settings-table';
 import { useAction } from '@/platform/hooks/use-action';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import * as permissions from '@/platform/permissions';

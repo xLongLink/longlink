@@ -1,11 +1,10 @@
-import { Badge, Button, TableCell, TableRow, Text } from '@xlonglink/core/ui';
+import { Badge, Button, SettingsSection, SettingsTable, TableCell, TableRow, Text } from '@xlonglink/core/ui';
 import { startCase } from 'es-toolkit/compat';
 
 import { ApiBoundary } from '@/components/api';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
-import { SettingsRows, SettingsSection } from '@/platform/components/settings-table';
 import { useAction } from '@/platform/hooks/use-action';
 
 /** Owns card registration and saved-card reads only while Payment Methods is active. */
@@ -55,7 +54,7 @@ function RegisteredCards({ base }: { base: string }) {
     const [cards] = useApi(`${base}/cards`, schemas.zPaymentCard.array());
 
     return (
-        <SettingsRows columns={3}>
+        <SettingsTable columns={3}>
             {cards.map((row) => (
                 <TableRow key={row.id}>
                     <TableCell>
@@ -65,6 +64,6 @@ function RegisteredCards({ base }: { base: string }) {
                     <TableCell>{row.is_default ? <Badge variant="secondary">Default</Badge> : null}</TableCell>
                 </TableRow>
             ))}
-        </SettingsRows>
+        </SettingsTable>
     );
 }

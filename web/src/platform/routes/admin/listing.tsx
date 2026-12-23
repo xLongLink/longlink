@@ -1,5 +1,5 @@
-import { type ColumnDef, type DataGridFeatures, dataGridFeatures, useTable } from '@xlonglink/core/hooks';
-import { Dashboard } from '@xlonglink/core/layouts';
+import { type ColumnDef, type DataGridFeatures, useTable } from '@xlonglink/core/hooks';
+import { CardLayout } from '@xlonglink/core/layouts';
 import {
     Button,
     ConfirmationProvider,
@@ -10,12 +10,12 @@ import {
     Frame,
     Heading,
     Icon,
-    Input,
+    SearchInput,
     Stack,
     Text
 } from '@xlonglink/core/ui';
 import type { StandardSchemaV1 } from 'ky';
-import { type ComponentType, useRef } from 'react';
+import type { ComponentType } from 'react';
 
 import { useApi } from '@/lib/hooks/use-api';
 import { useSelection } from '@/lib/hooks/use-selection';
@@ -36,39 +36,6 @@ interface ListingProps<Row extends { id: string }> {
 }
 
 export type ListingColumns<Row extends { id: string }> = ListingProps<Row>['columns'];
-
-function ListingSearch({
-    title,
-    filters,
-    placeholder
-}: {
-    title: string;
-    placeholder: string;
-    filters: ReturnType<typeof useFilters>;
-}) {
-    const { search, setSearch } = filters;
-    const input = useRef<HTMLInputElement>(null);
-    const searchLabel = `Search ${title.toLowerCase()}`;
-    return (
-        <Stack direction="horizontal" gap={1} align="center">
-            <Input ref={input} aria-label={searchLabel} placeholder={placeholder} value={search} onChange={setSearch} />
-            {search !== '' && (
-                <Button
-                    size="icon"
-                    variant="ghost"
-                    aria-label={`Clear ${searchLabel}`}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => {
-                        setSearch('');
-                        input.current?.focus({ preventScroll: true });
-                    }}
-                >
-                    <Icon icon="x" size="sm" />
-                </Button>
-            )}
-        </Stack>
-    );
-}
 
 export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
     const { title, placeholder, path, schema, columns, action, metadata } = props;
@@ -97,7 +64,6 @@ export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
     }
 
     const table = useTable({
-        features: dataGridFeatures,
         data: data.items,
         columns: tableColumns,
         getRowId: (row) => row.id,
@@ -110,7 +76,7 @@ export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
     const row = dialog?.kind === 'metadata' ? data.items.find((item) => item.id === dialog.id) : undefined;
     if (dialog?.kind === 'metadata' && !row) setDialog(null);
     return (
-        <Dashboard {...adminDashboard} sidebarFooter={<ProfileMenu />}>
+        <CardLayout {...adminDashboard} sidebarFooter={<ProfileMenu />}>
             <Stack fill container={1056} gap={2} padding={2}>
                 <ConfirmationProvider>
                     <title>{`${title} | LongLink`}</title>
@@ -128,7 +94,14 @@ export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
                             dense
                             spacing="sm"
                             padding="none"
-                            action={<ListingSearch title={title} filters={filters} placeholder={placeholder} />}
+                            action={
+                                <SearchInput
+                                    aria-label={`Search ${title.toLowerCase()}`}
+                                    placeholder={placeholder}
+                                    value={filters.search}
+                                    onChange={filters.setSearch}
+                                />
+                            }
                             footer={<DataGridPagination sizes={[pagination.pageSize]} />}
                         >
                             <DataGridScrollArea orientation="horizontal">
@@ -148,6 +121,6 @@ export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
                     )}
                 </ConfirmationProvider>
             </Stack>
-        </Dashboard>
+        </CardLayout>
     );
 }

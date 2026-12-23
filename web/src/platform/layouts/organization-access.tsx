@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Dashboard } from '@xlonglink/core/layouts';
+import { CardLayout } from '@xlonglink/core/layouts';
 import { Stack } from '@xlonglink/core/ui';
 import { Outlet, useParams } from 'react-router';
 
@@ -26,10 +26,10 @@ export default function OrganizationAccess() {
                 solutionRoute ? (
                     <>
                         <title>Solution | LongLink</title>
-                        <Dashboard loading="Loading solution" />
+                        <CardLayout loading="Loading solution" />
                     </>
                 ) : (
-                    <Dashboard {...organizationControls({ id: organization })} loading="Loading organization" />
+                    <CardLayout {...organizationControls({ id: organization })} loading="Loading organization" />
                 )
             }
             fallbackRender={({ error }) => {
@@ -49,11 +49,11 @@ export default function OrganizationAccess() {
                 return solutionRoute ? (
                     content
                 ) : (
-                    <Dashboard {...organizationControls({ id: organization })} sidebarHeader={<Home />}>
+                    <CardLayout {...organizationControls({ id: organization })} sidebarHeader={<Home />}>
                         <Stack fill container={1056} gap={8} padding={2}>
                             {content}
                         </Stack>
-                    </Dashboard>
+                    </CardLayout>
                 );
             }}
         >
@@ -72,5 +72,5 @@ function OrganizationMembership({ organization, solutionRoute }: { organization:
 
     if (!solutionRoute) return <OrganizationDashboard organization={organization} membership={membership} />;
 
-    return membership ? <Outlet context={membership} /> : <Dashboard loading="Loading solution" />;
+    return membership ? <Outlet context={membership} /> : <CardLayout loading="Loading solution" />;
 }

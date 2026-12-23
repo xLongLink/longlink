@@ -1,12 +1,13 @@
 import userEvent from '@testing-library/user-event';
 import { Dashboard } from '@xlonglink/core/layouts';
+import { SidebarProvider } from '@xlonglink/core/ui';
 // @vitest-environment happy-dom
 import { Users } from 'lucide-react';
 import { act, useState } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router';
 import { expect, it } from 'vitest';
 
-import { Home, Navigation, SidebarPreference } from '@/components/ui/navigation';
+import { Home, Navigation } from '@/components/ui/navigation';
 
 import { withMounted } from '../../render';
 import { setupViewport } from './viewport';
@@ -18,7 +19,7 @@ it('keeps the desktop sidebar collapsed when a new route mounts its own dashboar
     const tabs = [{ href: '/admin/users', label: 'Users' }];
 
     await withMounted(
-        <SidebarPreference value={{ current: true }}>
+        <SidebarProvider>
             <Routes>
                 <Route path="/admin" element={<Dashboard key="admin" navigation={<Navigation tabs={tabs} />} />} />
                 <Route
@@ -30,7 +31,7 @@ it('keeps the desktop sidebar collapsed when a new route mounts its own dashboar
                     }
                 />
             </Routes>
-        </SidebarPreference>,
+        </SidebarProvider>,
         async (output) => {
             await act(async () =>
                 output.querySelector<HTMLButtonElement>('button[aria-label="Collapse sidebar"]')?.click()

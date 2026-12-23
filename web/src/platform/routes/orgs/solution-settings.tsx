@@ -1,9 +1,19 @@
 import { useConfirm } from '@xlonglink/core/hooks';
-import { Button, Dropdown, type DropdownItem, Icon, Link, Stack, TableCell, TableRow, Text } from '@xlonglink/core/ui';
+import {
+    Button,
+    Dropdown,
+    type DropdownItem,
+    Icon,
+    Link,
+    SettingsTable,
+    Stack,
+    TableCell,
+    TableRow,
+    Text
+} from '@xlonglink/core/ui';
 
 import { api } from '@/lib/api';
 import { useDialog, useSelection } from '@/lib/hooks/use-selection';
-import { SettingsTable } from '@/platform/components/settings-table';
 import { isDeploying, type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import * as permissions from '@/platform/permissions';

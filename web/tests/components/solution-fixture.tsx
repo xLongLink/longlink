@@ -2,8 +2,9 @@ import { createHash } from 'node:crypto';
 import { MessagePort } from 'node:worker_threads';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Router } from '@xlonglink/core/router';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
-import { afterEach, expect, vi } from 'vitest';
+import { expect, vi } from 'vitest';
 
 import { ApiErrorContext, createErrorReporter } from '@/lib/errors';
 import { DevelopmentProfile } from '@/solution/profile';
@@ -25,7 +26,7 @@ export async function unmountPage() {
     root = null;
 }
 
-afterEach(async () => {
+export async function cleanupPage() {
     await unmountPage();
     // Restore transport observers after the runtime has released its capabilities.
     vi.restoreAllMocks();
@@ -35,7 +36,7 @@ afterEach(async () => {
     mountedClient = null;
     vi.unstubAllGlobals();
     vi.useRealTimers();
-});
+}
 
 export async function waitForView(output: HTMLElement) {
     await waitForRender(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
@@ -84,7 +85,7 @@ export async function renderPage(initialPath = '/', viewsUrl = '/views.json', fa
                     <Routes>
                         <Route
                             element={
-                                <>
+                                <Router>
                                     <Location />
                                     <SolutionPage
                                         developmentFooter={(users) => <DevelopmentProfile users={users} />}
@@ -92,7 +93,7 @@ export async function renderPage(initialPath = '/', viewsUrl = '/views.json', fa
                                         fallbackTitle={fallbackTitle}
                                         viewsUrl={viewsUrl}
                                     />
-                                </>
+                                </Router>
                             }
                             path="*"
                         />

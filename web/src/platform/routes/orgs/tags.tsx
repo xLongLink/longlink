@@ -1,12 +1,21 @@
 import { useConfirm } from '@xlonglink/core/hooks';
-import { Button, Dropdown, type DropdownItem, Icon, Stack, TableCell, TableRow, Text } from '@xlonglink/core/ui';
+import {
+    Button,
+    Dropdown,
+    type DropdownItem,
+    Icon,
+    SettingsTable,
+    Stack,
+    TableCell,
+    TableRow,
+    Text
+} from '@xlonglink/core/ui';
 import type { z } from 'zod';
 
 import { api } from '@/lib/api';
 import type { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { SettingsTable } from '@/platform/components/settings-table';
 import { useAction } from '@/platform/hooks/use-action';
 import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
 

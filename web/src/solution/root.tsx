@@ -1,4 +1,4 @@
-import { Dashboard } from '@xlonglink/core/layouts';
+import { CardLayout } from '@xlonglink/core/layouts';
 import { Outlet } from 'react-router';
 
 import { ApiBoundary, ApiProvider } from '@/components/api';
@@ -7,7 +7,7 @@ import { CachedAppearanceProvider } from '@/components/appearance';
 /** Shows the themed loading state while the initial route modules load. */
 export function HydrateFallback() {
     // The document's startup theme styles the fallback before providers mount.
-    return <Dashboard loading="Loading solution" />;
+    return <CardLayout loading="Loading solution" />;
 }
 
 /** Provides isolated runtime state around the active Solution route. */

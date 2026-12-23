@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
 import { waitForRender } from '../render';
 import {
+    cleanupPage,
     manifestResponse,
     observeView,
     pageClient,
@@ -13,6 +14,8 @@ import {
     stubNavigation,
     waitForView
 } from './solution-fixture';
+
+afterEach(cleanupPage);
 
 function pendingNavigation() {
     const previousSource = Promise.withResolvers<Response>();
