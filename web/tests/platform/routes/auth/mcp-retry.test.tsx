@@ -100,13 +100,14 @@ async function retryDenial({ deny, form, output }: Controls, { decisions }: Sess
     expect(output.querySelector('[role="alert"]')).toBeNull();
 }
 
-async function confirmDenial({ decisions, reportError, navigation, url }: Session) {
+async function confirmDenial({ form }: Controls, { decisions, reportError, navigation, url }: Session) {
     const succeed = decisions.at(1)?.respond;
 
     if (!succeed) throw new Error('Expected the retry decision');
 
     await act(async () => succeed(Response.json({ url })));
-    await vi.waitFor(() => expect(navigation).toHaveBeenCalledExactlyOnceWith(url));
+    await waitForRender(() => expect(form.getAttribute('aria-busy')).toBe('false'));
+    expect(navigation).toHaveBeenCalledExactlyOnceWith(url);
     expect(decisions).toHaveLength(2);
     expect(reportError).toHaveBeenCalledOnce();
 }
@@ -125,7 +126,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
             await submitBoth(controls, session);
             await rejectRedirect(controls, session);
             await retryDenial(controls, session);
-            await confirmDenial(session);
+            await confirmDenial(controls, session);
         },
         { path: '/mcp/authorize' }
     );

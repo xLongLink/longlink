@@ -160,27 +160,30 @@ it.each([
     'submits %s with the authorization parameters and follows the server redirect',
     async (label, approve, url) => {
         // Arrange
+        const decision = Promise.withResolvers<Response>();
         using transport = consentRequests(
             () => consent(authorization.redirect_uri),
-            () => Response.json({ url })
+            () => decision.promise
         );
-        const navigation = vi.spyOn(window.location, 'assign').mockReturnValue();
+        using navigation = vi.spyOn(window.location, 'assign').mockReturnValue();
 
-        try {
-            await withMounted(
-                <AccountProvider>
-                    <Page />
-                </AccountProvider>,
-                async (output) => {
-                    await submitDecision(output, approve, label);
-                    // Assert
-                    await vi.waitFor(() => expect(navigation).toHaveBeenCalledExactlyOnceWith(url));
-                    await expectDecision(transport.requests, approve);
-                },
-                { path: `/mcp/authorize?${new URLSearchParams(authorization)}` }
-            );
-        } finally {
-            navigation.mockRestore();
-        }
+        await withMounted(
+            <AccountProvider>
+                <Page />
+            </AccountProvider>,
+            async (output) => {
+                await submitDecision(output, approve, label);
+                const form = output.querySelector('form');
+                await waitForRender(() => expect(form?.getAttribute('aria-busy')).toBe('true'));
+                expect(navigation).not.toHaveBeenCalled();
+                await act(async () => decision.resolve(Response.json({ url })));
+
+                // Assert
+                await waitForRender(() => expect(form?.getAttribute('aria-busy')).toBe('false'));
+                expect(navigation).toHaveBeenCalledExactlyOnceWith(url);
+                await expectDecision(transport.requests, approve);
+            },
+            { path: `/mcp/authorize?${new URLSearchParams(authorization)}` }
+        );
     }
 );
