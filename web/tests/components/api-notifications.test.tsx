@@ -8,7 +8,7 @@ import { expect, it, vi } from 'vitest';
 import { ApiProvider } from '@/components/api';
 import { useApiError } from '@/lib/errors';
 
-import { mountRoot } from '../render';
+import { mountRoot, waitForRender } from '../render';
 import { post } from './api-request';
 
 /** Exercises the reporter used by imperative API workflows. */
@@ -44,36 +44,31 @@ async function switchOwner(output: HTMLElement) {
     await act(async () => output.querySelectorAll('button')[1]?.click());
 
     // Assert
-    await vi.waitFor(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
+    await waitForRender(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
 }
 
 it('reports direct API failures without a legacy toast provider and clears prior-account notifications', async () => {
     // Arrange
-    const transport = vi
+    using transport = vi
         .spyOn(globalThis, 'fetch')
         .mockResolvedValue(Response.json({ detail: 'Change rejected' }, { status: 403 }));
 
-    const root = mountRoot();
-    try {
-        // Act
-        await root.render(
-            <ApiProvider platformSession>
-                <ChangeOrder />
-            </ApiProvider>
-        );
-        await act(async () => root.output.querySelector<HTMLButtonElement>('button')?.click());
+    await using root = mountRoot();
+    // Act
+    await root.render(
+        <ApiProvider platformSession>
+            <ChangeOrder />
+        </ApiProvider>
+    );
+    await act(async () => root.output.querySelector<HTMLButtonElement>('button')?.click());
 
-        // Assert
-        await vi.waitFor(() =>
-            expect(document.querySelector('[data-sonner-toast]')?.textContent).toContain('Change rejected')
-        );
-        expect(transport).toHaveBeenCalledTimes(1);
+    // Assert
+    await waitForRender(() =>
+        expect(document.querySelector('[data-sonner-toast]')?.textContent).toContain('Change rejected')
+    );
+    expect(transport).toHaveBeenCalledTimes(1);
 
-        await switchOwner(root.output);
-    } finally {
-        await root.unmount();
-        transport.mockRestore();
-    }
+    await switchOwner(root.output);
 });
 
 function directRequest() {
@@ -136,7 +131,7 @@ async function showFailure(output: HTMLElement) {
     await act(async () => output.querySelector<HTMLButtonElement>('button')?.click());
 
     // Assert
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(document.body.textContent).toContain('Unrelated notice');
         expect(document.body.textContent).toContain('Old account failure');
     });
@@ -144,7 +139,7 @@ async function showFailure(output: HTMLElement) {
 
 async function expectNextAccount(unrelatedId: string | number) {
     // Assert
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(document.body.textContent).toContain('Unrelated notice');
         expect(document.body.textContent).toContain('Next account');
         expect(document.body.textContent).not.toContain('Old account failure');

@@ -8,7 +8,7 @@ import { expect, it, vi } from 'vitest';
 import { FileViewer, Image } from '@/views';
 import { RequestContext } from '@/views/capabilities';
 
-import { withMounted } from '../render';
+import { waitForRender, withMounted } from '../render';
 
 function Invoice() {
     const [title, setTitle] = useState('Invoice');
@@ -47,8 +47,7 @@ function mediaResponses(type: string) {
 type Media = ReturnType<typeof mediaResponses>;
 
 async function renameInvoice(output: HTMLElement, tag: string, { load }: Media) {
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.querySelector(tag)?.getAttribute('src')).toBe('blob:image');
     });
     const image = output.querySelector(tag);
@@ -68,8 +67,7 @@ type InvoicePreview = Awaited<ReturnType<typeof renameInvoice>>;
 
 async function refreshInvoice({ output, tag, image }: InvoicePreview, { load, create, revoke }: Media) {
     await act(async () => output.querySelectorAll('button')[1]?.click());
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(load).toHaveBeenCalledTimes(2);
     });
     expect(output.querySelector(tag)).toBe(image);
@@ -80,8 +78,7 @@ async function refreshInvoice({ output, tag, image }: InvoicePreview, { load, cr
 
 async function replaceMedia({ output, tag, image }: InvoicePreview, { create, revoke }: Media) {
     await act(async () => output.querySelectorAll('button')[1]?.click());
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(image.getAttribute('src')).toBe('blob:replacement');
     });
     expect(output.querySelector(tag)).toBe(image);
@@ -133,8 +130,7 @@ function SharedImage() {
 async function showSharedImage(output: HTMLElement, finish: (body: Blob) => void) {
     // Act
     await act(async () => finish(new Blob(['image'], { type: 'image/png' })));
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.querySelectorAll('img')).toHaveLength(2);
     });
     const toggle = output.querySelector('button');
@@ -171,8 +167,7 @@ it('shares a pending binary request across images and files and reloads after bo
                 // Assert
                 expect(revoke.mock.calls).toEqual([['blob:first'], ['blob:second']]);
                 await act(async () => user.click(toggle));
-                await vi.waitFor(async () => {
-                    await act(async () => noop());
+                await waitForRender(() => {
                     expect(output.querySelectorAll('img[src="blob:replacement"]')).toHaveLength(2);
                 });
                 expect(request).toHaveBeenCalledTimes(2);

@@ -1,4 +1,5 @@
 import { useContext } from 'react';
+import type { FieldValues, UseFormReturn } from 'react-hook-form';
 
 import { ApiErrorContext } from '@/lib/errors';
 import { useSingleFlight } from '@/lib/hooks/use-single-flight';
@@ -22,4 +23,16 @@ export function useSubmit<T = void>(
             await onError?.(failure);
         }
     });
+}
+
+export function useFormSubmit<T extends FieldValues, U extends FieldValues>(
+    form: UseFormReturn<T, unknown, U>,
+    action: (data: U) => Promise<void>,
+    errorMessage: string | ((error: Error) => string) = (error) => error.message
+) {
+    const submit = useSubmit(action, (error) => {
+        const message = typeof errorMessage === 'string' ? errorMessage : errorMessage(error);
+        form.setError('root', { message });
+    });
+    return form.handleSubmit(submit);
 }

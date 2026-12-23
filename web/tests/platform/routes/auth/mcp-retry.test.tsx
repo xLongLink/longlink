@@ -7,7 +7,7 @@ import { ApiErrorContext } from '@/lib/errors';
 import { AccountProvider } from '@/platform/account';
 import Page from '@/platform/routes/auth/mcp';
 
-import { withMounted } from '../../../render';
+import { waitForRender, withMounted } from '../../../render';
 import { consent, consentRequests, selectSolution, solution } from './consent';
 
 function decisionSession() {
@@ -38,9 +38,7 @@ function decisionSession() {
 type Session = ReturnType<typeof decisionSession>;
 
 async function decisionForm(output: HTMLElement) {
-    await act(async () => {
-        await vi.waitFor(() => expect(output.textContent).toContain('Allow access'));
-    });
+    await waitForRender(() => expect(output.textContent).toContain('Allow access'));
 
     const form = output.querySelector('form');
     const fieldset = form?.querySelector('fieldset');
@@ -60,8 +58,8 @@ async function submitBoth({ allow, deny, form, fieldset }: Controls, { decisions
         allow.click();
         deny.click();
     });
-    await vi.waitFor(() => expect(decisions).toHaveLength(1));
-    await vi.waitFor(() => expect(form.getAttribute('aria-busy')).toBe('true'));
+    await waitForRender(() => expect(decisions).toHaveLength(1));
+    expect(form.getAttribute('aria-busy')).toBe('true');
     expect(await decisions[0]?.request.clone().json()).toEqual({
         approve: true,
         organization_id: solution.organization_id,
@@ -78,7 +76,7 @@ async function rejectRedirect({ output, form, fieldset }: Controls, { decisions,
     if (!fail) throw new Error('Expected the pending decision');
 
     await act(async () => fail(Response.json({ url: 42 })));
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(output.querySelector('[role="alert"]')?.textContent).toBe(
             'Could not submit the decision. Please try again.'
         )
@@ -92,8 +90,8 @@ async function rejectRedirect({ output, form, fieldset }: Controls, { decisions,
 async function retryDenial({ deny, form, output }: Controls, { decisions }: Session) {
     // Retry with the other decision and clear the previous error while pending.
     await act(async () => deny.click());
-    await vi.waitFor(() => expect(decisions).toHaveLength(2));
-    await vi.waitFor(() => expect(form.getAttribute('aria-busy')).toBe('true'));
+    await waitForRender(() => expect(decisions).toHaveLength(2));
+    expect(form.getAttribute('aria-busy')).toBe('true');
     expect(await decisions[1]?.request.clone().json()).toEqual({
         approve: false,
         organization_id: null,
@@ -102,13 +100,14 @@ async function retryDenial({ deny, form, output }: Controls, { decisions }: Sess
     expect(output.querySelector('[role="alert"]')).toBeNull();
 }
 
-async function confirmDenial({ decisions, reportError, navigation, url }: Session) {
+async function confirmDenial({ form }: Controls, { decisions, reportError, navigation, url }: Session) {
     const succeed = decisions.at(1)?.respond;
 
     if (!succeed) throw new Error('Expected the retry decision');
 
     await act(async () => succeed(Response.json({ url })));
-    await vi.waitFor(() => expect(navigation).toHaveBeenCalledExactlyOnceWith(url));
+    await waitForRender(() => expect(form.getAttribute('aria-busy')).toBe('false'));
+    expect(navigation).toHaveBeenCalledExactlyOnceWith(url);
     expect(decisions).toHaveLength(2);
     expect(reportError).toHaveBeenCalledOnce();
 }
@@ -127,7 +126,7 @@ it('prevents duplicate decisions while pending and permits retry after a reporte
             await submitBoth(controls, session);
             await rejectRedirect(controls, session);
             await retryDenial(controls, session);
-            await confirmDenial(session);
+            await confirmDenial(controls, session);
         },
         { path: '/mcp/authorize' }
     );

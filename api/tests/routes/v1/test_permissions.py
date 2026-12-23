@@ -11,7 +11,7 @@ from tests.conftest import create_client
 from src.models.roles import OrganizationRoles
 from longlink.permissions import Catalog
 from src.database.session import session_scope
-from src.database.services import permissions
+from src.database.services import permissions, organizations
 from src.database.models.users import User
 from src.database.models.solutions import Revision, Solution
 from src.database.models.association import UserOrganization
@@ -430,8 +430,9 @@ async def test_runtime_catalog_validation_precedes_assignment_denial(
     # Act
     expected_error = HTTPException if invalid == "legacy" else ValidationError
     async with session_scope() as session:
+        _, _, deployed, role = await organizations.solution_runtime_access(session, member.id, solution.id)
         with pytest.raises(expected_error) as error:
-            await permissions.runtime_role(session, solution, member.id)
+            permissions.resolve_runtime_access(deployed, role)
         with pytest.raises(expected_error):
             await permissions.member(session, solution, member.id)
 
@@ -477,8 +478,9 @@ async def test_deployed_catalog_rejects_only_endpoint_legacy_fields_as_redeploym
     # Act
     expected_error = HTTPException if legacy else ValidationError
     async with session_scope() as session:
+        _, _, deployed, role = await organizations.solution_runtime_access(session, member.id, solution.id)
         with pytest.raises(expected_error) as error:
-            await permissions.runtime_role(session, solution, member.id)
+            permissions.resolve_runtime_access(deployed, role)
         with pytest.raises(expected_error) as member_error:
             await permissions.member(session, solution, member.id)
 
@@ -525,6 +527,7 @@ async def test_runtime_requires_deployed_catalog_and_exact_caller_assignment(
             )
         if missing == "revision":
             solution.deployed_revision_id = None
+            session.add(solution)
         elif missing == "catalog":
             record = await session.get(PermissionCatalog, solution.deployed_revision_id)
             assert record is not None
@@ -533,8 +536,9 @@ async def test_runtime_requires_deployed_catalog_and_exact_caller_assignment(
 
     # Act
     async with session_scope() as session:
+        _, _, deployed, role = await organizations.solution_runtime_access(session, member.id, solution.id)
         with pytest.raises(HTTPException) as error:
-            await permissions.runtime_role(session, solution, member.id)
+            permissions.resolve_runtime_access(deployed, role)
 
     # Assert
     assert error.value.status_code == HTTPStatus.FORBIDDEN
@@ -560,12 +564,11 @@ async def test_permission_reads_use_deployed_catalog_instead_of_pending_revision
 
     # Act
     async with session_scope() as session:
-        current = await session.get(Solution, solution.id)
-        assert current is not None
-        catalog, role = await permissions.runtime_role(session, current, member.id)
-        access = await permissions.member(session, current, member.id)
+        _, _, deployed, role = await organizations.solution_runtime_access(session, member.id, solution.id)
+        catalog, grants = permissions.resolve_runtime_access(deployed, role)
+        access = await permissions.member(session, persisted, member.id)
 
     # Assert
     assert role == "approver"
-    assert "approver" in catalog.roles
+    assert [catalog.endpoints[index].path for index in grants.endpoints] == ["/api/approve"]
     assert access == {"role": "approver", "revision_id": solution.deployed_revision_id}

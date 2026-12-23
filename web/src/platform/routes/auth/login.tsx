@@ -4,23 +4,20 @@ import { Button, Field, Form, Icon, Input, Item, Link, Separator, Stack, Text } 
 import { useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { Navigate, useSearchParams } from 'react-router';
-import { z } from 'zod';
 
 import { GitHubIcon } from '@/components/svg/github';
 import { GoogleIcon } from '@/components/svg/google';
 import { api, ApiError, apiOrigin } from '@/lib/api';
 import { useApiError } from '@/lib/errors';
 import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useSubmit } from '@/lib/hooks/use-submit';
+import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { clearSessionQueries } from '@/lib/react-query';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 
 import { AuthLayout } from './auth-layout';
-import { emailSchema, passwordSchema } from './validation';
+import { emailPayloadSchema, emailSearch, passwordSchema } from './validation';
 
-const loginSchema = z.object({ email: emailSchema, password: passwordSchema });
-
-type LoginValues = z.infer<typeof loginSchema>;
+const loginSchema = emailPayloadSchema.extend({ password: passwordSchema });
 
 const oauthProviders = [
     { availability: 'google', label: 'Continue with Google', path: '/api/v1/auth/oauth/google', icon: GoogleIcon },
@@ -31,7 +28,7 @@ function PasswordField() {
     const [isPasswordVisible, setIsPasswordVisible] = useState(false);
     return (
         <Stack gap={1}>
-            <Stack direction="horizontal" gap={0} align="center" justify="between">
+            <Stack direction="horizontal" gap={0} align="center" justify="between" wrap="wrap">
                 <label htmlFor="login-password">
                     <Text size="sm" weight="medium">
                         Password
@@ -62,18 +59,6 @@ function PasswordField() {
     );
 }
 
-function useOAuthProviders(enabled: boolean) {
-    const { data: oauthAvailability } = useQuery({
-        queryKey: ['public-api', '/api/v1/auth/oauth'],
-        queryFn: async ({ signal }) => await api('/api/v1/auth/oauth', { signal }).json(zOAuthAvailability),
-        enabled,
-        staleTime: Infinity
-    });
-
-    // Resolve enabled providers once for both section visibility and button rendering.
-    return oauthProviders.filter((provider) => oauthAvailability?.[provider.availability] === true);
-}
-
 function useLoginParams() {
     const [searchParams] = useSearchParams();
     const reportApiError = useApiError();
@@ -93,47 +78,13 @@ function useLoginParams() {
     return { destination, email: searchParams.get('email') ?? '' };
 }
 
-function useLogin() {
-    const { destination, email } = useLoginParams();
-    const queryClient = useQueryClient();
-    const { data: user, refetch } = useCurrentUser();
-    const providers = useOAuthProviders(!user);
-    const form = useForm<LoginValues>({ defaultValues: { email, password: '' }, resolver: zodResolver(loginSchema) });
-
-    const trimmedEmail = useWatch({ control: form.control, name: 'email' }).trim();
-    const registerSearch = trimmedEmail ? `?${new URLSearchParams({ email: trimmedEmail })}` : '';
-
-    const save = useSubmit(
-        async (payload: LoginValues) => {
-            await api('/api/v1/auth/password/login', { json: payload, method: 'POST' });
-            await clearSessionQueries(queryClient);
-            await refetch({ throwOnError: true });
-        },
-        (cause) => form.setError('root', { message: cause.message })
-    );
-    return { user, form, save, providers, registerSearch, destination };
-}
-
-type LoginState = ReturnType<typeof useLogin>;
-
-function PasswordLogin({ form, save }: Pick<LoginState, 'form' | 'save'>) {
-    return (
-        <Form form={form} noValidate onSubmit={form.handleSubmit(save)}>
-            <Stack gap={2}>
-                <Field name="email" label="Email">
-                    <Input autoComplete="username" type="email" />
-                </Field>
-                <PasswordField />
-                <Button type="submit">
-                    <Icon icon="log-in" size="sm" />
-                    Sign In
-                </Button>
-            </Stack>
-        </Form>
-    );
-}
-
-function ProviderLogin({ providers, destination }: Pick<LoginState, 'providers' | 'destination'>) {
+function ProviderLogin({ destination }: { destination: string }) {
+    const { data } = useQuery({
+        queryKey: ['public-api', '/api/v1/auth/oauth'],
+        queryFn: async ({ signal }) => await api('/api/v1/auth/oauth', { signal }).json(zOAuthAvailability),
+        staleTime: Infinity
+    });
+    const providers = oauthProviders.filter((provider) => data?.[provider.availability]);
     if (providers.length === 0) return null;
     return (
         <Stack gap={2}>
@@ -168,8 +119,17 @@ function ProviderLogin({ providers, destination }: Pick<LoginState, 'providers' 
 
 /** Renders the standalone account sign-in page. */
 export default function Login() {
-    const { user, form, save, providers, registerSearch, destination } = useLogin();
-    // Keep authenticated users out of the sign-in page.
+    const { destination, email } = useLoginParams();
+    const queryClient = useQueryClient();
+    const { data: user, refetch } = useCurrentUser();
+    const form = useForm({ defaultValues: { email, password: '' }, resolver: zodResolver(loginSchema) });
+    const currentEmail = useWatch({ control: form.control, name: 'email' });
+    const submit = useFormSubmit(form, async (json) => {
+        await api.post('/api/v1/auth/password/login', { json });
+        await clearSessionQueries(queryClient);
+        await refetch({ throwOnError: true });
+    });
+
     if (user) {
         return (
             <>
@@ -185,12 +145,23 @@ export default function Login() {
             <Stack gap={4}>
                 <Separator />
                 <Stack gap={2}>
-                    <PasswordLogin form={form} save={save} />
-                    <ProviderLogin providers={providers} destination={destination} />
+                    <Form form={form} noValidate onSubmit={submit}>
+                        <Stack gap={2}>
+                            <Field name="email" label="Email">
+                                <Input autoComplete="username" type="email" />
+                            </Field>
+                            <PasswordField />
+                            <Button type="submit">
+                                <Icon icon="log-in" size="sm" />
+                                Sign In
+                            </Button>
+                        </Stack>
+                    </Form>
+                    <ProviderLogin destination={destination} />
                 </Stack>
 
                 <Text size="sm" align="center" tone="muted">
-                    New to LongLink? <Link href={`/auth/register${registerSearch}`}>Create account</Link>
+                    New to LongLink? <Link href={`/auth/register${emailSearch(currentEmail)}`}>Create account</Link>
                 </Text>
             </Stack>
         </AuthLayout>

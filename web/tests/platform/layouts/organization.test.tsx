@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 import { QueryClient } from '@tanstack/react-query';
 import { act } from 'react';
-import { Outlet, Route, Routes } from 'react-router';
+import { Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
-import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
+import OrganizationAccess from '@/platform/layouts/organization-access';
 import Organization from '@/platform/routes/orgs/organization';
 
 import { withMounted } from '../../render';
@@ -24,6 +24,7 @@ function categoryNavigation() {
 
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0, refetchOnMount: false } } });
 
+    client.setQueryData(['api', `/api/v1/organizations/${membership.organization.id}`], membership);
     client.setQueryData(['api', `/api/v1/organizations/${membership.organization.id}/tags`], tags);
     client.setQueryData(['api', `/api/v1/organizations/${membership.organization.id}/solutions`], []);
     return { base, tags, categoryHref, client };
@@ -38,15 +39,8 @@ it('selects the query category and updates it when following organization links'
         <ApiErrorContext value={vi.fn<() => void>()}>
             <TestAccountProvider>
                 <Routes>
-                    <Route element={<Outlet context={membership} />}>
-                        <Route
-                            path="/orgs/:organization"
-                            element={
-                                <ApiBoundary>
-                                    <Organization />
-                                </ApiBoundary>
-                            }
-                        />
+                    <Route element={<OrganizationAccess />}>
+                        <Route path="/orgs/:organization" element={<Organization />} />
                     </Route>
                 </Routes>
             </TestAccountProvider>

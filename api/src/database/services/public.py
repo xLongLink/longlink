@@ -9,6 +9,7 @@ from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
+from src.database.models.permissions import PermissionCatalog
 from src.database.models.organizations import Organization
 
 
@@ -57,12 +58,14 @@ async def fetch(session: AsyncSession, pagination: Pagination) -> tuple[Sequence
 
     """
     # Apply pagination only after the shared publication and metadata restrictions.
-    query = _metadata_query()
     statement = (
-        query.order_by(col(Solution.created_at).desc(), col(Solution.id).desc()).offset(pagination.offset).limit(pagination.page_size)
+        _metadata_query()
+        .order_by(col(Solution.created_at).desc(), col(Solution.id).desc())
+        .offset(pagination.offset)
+        .limit(pagination.page_size)
     )
     result = await session.scalars(statement)
-    count_result = await session.execute(query.with_only_columns(func.count(), maintain_column_froms=True))
+    count_result = await session.execute(_publication_query().with_only_columns(func.count(), maintain_column_froms=True))
     return result.all(), count_result.scalar_one()
 
 
@@ -102,11 +105,11 @@ async def is_published(session: AsyncSession, organization_id: UUID, solution_id
     return result is not None
 
 
-async def runtime(session: AsyncSession, solution_id: UUID) -> tuple[Solution, ComputeRegistry]:
+async def runtime(session: AsyncSession, solution_id: UUID) -> tuple[Solution, ComputeRegistry, dict[str, object] | None]:
     """Resolve a published runtime without borrowing any member's authority.
 
     Returns:
-        The published Solution and its assigned compute registry.
+        The published Solution, compute registry, and deployed catalog.
 
     Raises:
         HTTPException: With status 404 if no published runtime matches.
@@ -115,7 +118,8 @@ async def runtime(session: AsyncSession, solution_id: UUID) -> tuple[Solution, C
     # Recheck publication on every request, including requests from logged-in viewers.
     statement = (
         _publication_query()
-        .with_only_columns(Solution, ComputeRegistry)
+        .with_only_columns(Solution, ComputeRegistry, col(PermissionCatalog.catalog))
+        .outerjoin(PermissionCatalog, col(PermissionCatalog.revision_id) == col(Solution.deployed_revision_id))
         .join(ComputeRegistry, col(ComputeRegistry.id) == col(Organization.compute_id))
         .options(
             load_only(
@@ -123,7 +127,6 @@ async def runtime(session: AsyncSession, solution_id: UUID) -> tuple[Solution, C
                 attr(Solution.organization_id),
                 attr(Solution.secrets),
                 attr(Solution.status),
-                attr(Solution.deployed_revision_id),
             ),
             load_only(attr(ComputeRegistry.id), attr(ComputeRegistry.gateway_url), attr(ComputeRegistry.gateway_certificate)),
         )

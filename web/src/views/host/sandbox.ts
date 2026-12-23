@@ -17,6 +17,12 @@ export type BootstrapState =
     | { status: 'prepared'; document: string }
     | { status: 'failed'; stage: keyof typeof host.STARTUP_FAILURES };
 
+export interface ViewContext {
+    appearance: Appearance;
+    location: Location;
+    connection: { port: MessagePort; urlKeys: readonly string[] } | null;
+}
+
 interface SandboxOptions {
     source: string;
     parameters: string;
@@ -24,10 +30,7 @@ interface SandboxOptions {
     navigationBaseUrl: string;
     runtime: ViewRuntime;
     kernel: ViewKernel;
-    currentAppearance: RefObject<Appearance>;
-    currentLocation: RefObject<Location>;
-    urlKeys: RefObject<readonly string[]>;
-    viewPort: RefObject<MessagePort | null>;
+    context: ViewContext;
     frame: RefObject<HTMLIFrameElement | null>;
     reportError: ReturnType<typeof useApiError>;
     navigate: NavigateFunction;
@@ -64,7 +67,7 @@ function transfer(attempt: Session, target: Window) {
         session,
         channel,
         assets,
-        options: { source, parameters, navigationBaseUrl, currentAppearance, currentLocation, viewPort }
+        options: { source, parameters, navigationBaseUrl, context }
     } = attempt;
     target.postMessage(
         {
@@ -72,20 +75,20 @@ function transfer(attempt: Session, target: Window) {
             source,
             params: JSON.parse(parameters) as unknown,
             navigationBaseUrl: new URL(navigationBaseUrl, window.location.origin).href,
-            appearance: currentAppearance.current,
-            hash: currentLocation.current.hash.length <= MENU_HASH_MAX_LENGTH ? currentLocation.current.hash : ''
+            appearance: context.appearance,
+            hash: context.location.hash.length <= MENU_HASH_MAX_LENGTH ? context.location.hash : ''
         },
         '*',
         [channel.port2, assets.port2]
     );
-    viewPort.current = channel.port1;
+    context.connection = { port: channel.port1, urlKeys: [] };
 
     clearTimeout(attempt.handshakeTimer);
 }
 
 function handshake(attempt: Session) {
     const { controller, channel, assets, options } = attempt;
-    const { setModalOpen, viewPort, setBootstrapState, frame } = options;
+    const { setModalOpen, context, setBootstrapState, frame } = options;
 
     /** Revokes the attempt's capabilities and startup deadline on failure or unmount. */
     function dispose(): void {
@@ -94,7 +97,7 @@ function handshake(attempt: Session) {
         clearTimeout(attempt.handshakeTimer);
         window.removeEventListener('message', ready);
 
-        if (viewPort.current === channel.port1) viewPort.current = null;
+        if (context.connection?.port === channel.port1) context.connection = null;
         channel.port1.close();
         channel.port2.close();
         assets.port1.close();
@@ -138,7 +141,7 @@ async function sandboxDocument({
     session,
     options: {
         kernel: { script, styles },
-        currentAppearance
+        context
     }
 }: Session) {
     const code = `window.__VIEW_SESSION__=${JSON.stringify(session)};\n${script}`.replaceAll(
@@ -151,7 +154,7 @@ async function sandboxDocument({
     // Bundle map and PDF workers locally; external requests remain limited to CARTO assets.
     const mapSources = 'https://basemaps.cartocdn.com https://tiles.basemaps.cartocdn.com';
     const policy = `default-src 'none'; script-src 'sha256-${hash}' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob: ${mapSources}; media-src blob:; font-src data: blob:; connect-src data: ${mapSources}; frame-src 'none'; worker-src data:; object-src 'none'; base-uri 'none'; form-action 'none'`;
-    const appearance = currentAppearance.current;
+    const { appearance } = context;
     const mode = appearance.theme === 'system' ? '' : ` data-theme="${appearance.theme}"`;
     return `<!doctype html><html class="overflow-hidden [scrollbar-gutter:auto]"${mode}><head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><style>${styles.replaceAll(/<\/[sS][tT][yY][lL][eE]/gu, String.raw`<\/style`)}</style></head><body class="overflow-hidden bg-transparent text-foreground"><main id="view"></main><script>${code}</script></body></html>`;
 }
@@ -176,7 +179,6 @@ async function bootstrap(attempt: Session, fail: (stage: keyof typeof host.START
 
 export function startSession(options: SandboxOptions) {
     const attempt = createSession(options);
-    options.urlKeys.current = [];
     const { dispose, fail } = handshake(attempt);
     serveAssets(attempt, () => fail('assets'));
     serveCommands(attempt);

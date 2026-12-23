@@ -4,6 +4,7 @@ import { expect, vi } from 'vitest';
 
 import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 
 export const solutionId = '00000000-0000-4000-8000-000000000002';
@@ -27,10 +28,7 @@ export async function withReview(
     }: { onClose?: () => void; deploy?: () => Response } = {}
 ) {
     const submissions: { path: string; body: unknown }[] = [];
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (resource, init) => {
-        const request = resource instanceof Request ? resource : new Request(resource, init);
-        const path = new URL(request.url).pathname;
-
+    using transport = mockFetch(async (request, path) => {
         if (path !== `/api/v1/solutions/${solutionId}/update`)
             throw new Error(`Unexpected request ${request.method} ${path}`);
 
@@ -42,16 +40,12 @@ export async function withReview(
 
         return inspect();
     });
-    try {
-        await withMounted(<ReviewHost onClose={onClose} />, async () => {
-            await act(async () =>
-                vi.waitFor(() => expect(document.body.textContent).not.toContain('Checking for updates…'))
-            );
-            await check(submissions);
-        });
-    } finally {
-        transport.mockRestore();
-    }
+    await withMounted(<ReviewHost onClose={onClose} />, async () => {
+        await act(async () =>
+            vi.waitFor(() => expect(document.body.textContent).not.toContain('Checking for updates…'))
+        );
+        await check(submissions);
+    });
 }
 
 /** Find the named native action without replacing UI components. */

@@ -1,4 +1,4 @@
-import { Dashboard, DashboardLoading } from '@xlonglink/core/layouts';
+import { CardLayout, DashboardLoading } from '@xlonglink/core/layouts';
 import type { ReactNode } from 'react';
 import { Outlet, useLocation } from 'react-router';
 
@@ -12,10 +12,10 @@ import { documentationNavigation, documentationNavPath, legalPages } from './pub
 
 export function AccountLayout({ children = <Outlet /> }: { children?: ReactNode }) {
     return (
-        <Dashboard>
+        <CardLayout>
             <meta name="robots" content="noindex, nofollow" />
             {children}
-        </Dashboard>
+        </CardLayout>
     );
 }
 
@@ -27,7 +27,7 @@ export function HydrateFallback() {
     if (navigation.some(({ url }) => url === path)) {
         return <Reader navigation={navigation} currentPath={path} />;
     }
-    if (/^\/(?:user|admin|orgs)(?:\/|$)/u.test(pathname)) return <Dashboard loading />;
+    if (/^\/(?:user|admin|orgs)(?:\/|$)/u.test(pathname)) return <CardLayout loading />;
     if (/^\/(?:login|auth)(?:\/|$)/u.test(pathname) || pathname === '/mcp/authorize')
         return (
             <AccountLayout>

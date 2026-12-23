@@ -5,6 +5,7 @@ import { beforeAll, expect, it, vi } from 'vitest';
 
 import { commandSchema } from '@/views/protocol';
 
+import { actEnvironment } from '../act';
 import { initializeRuntime } from './runtime-fixture';
 
 // Finish cold module loading before any test can replace the session.
@@ -201,6 +202,7 @@ it('rejects an upload that finishes reading after pagehide without sending it to
     await vi.waitFor(() => expect(upload.read).toHaveBeenCalled());
 
     // Act
+    using environment = actEnvironment();
     await act(async () => {
         window.dispatchEvent(new Event('pagehide'));
         upload.finishRead(new ArrayBuffer(8));

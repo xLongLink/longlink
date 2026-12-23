@@ -9,9 +9,10 @@ import { ApiError } from '@/lib/api';
 import { ApiErrorContext } from '@/lib/errors';
 import Management from '@/platform/routes/user/organization-management';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { membership } from '../../render';
-import { invitation } from './invitation-fixture';
+import { invitation, openInvitation } from './invitation-fixture';
 
 function expiredInvitation(method: string, suffix: string) {
     const requests: string[] = [];
@@ -19,9 +20,7 @@ function expiredInvitation(method: string, suffix: string) {
     const user = userEvent.setup();
     let attempted = false;
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch(async (request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === method && path === `/api/v1/me/invitations/${invitation.id}${suffix}`) {
@@ -44,21 +43,6 @@ function expiredInvitation(method: string, suffix: string) {
             transport.mockRestore();
         }
     };
-}
-
-async function confirmInvitation(output: HTMLElement, action: string) {
-    // Act
-    await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('Invited team'));
-    const actionButton = [...output.querySelectorAll('button')].find((button) => button.textContent === action);
-    if (!actionButton) throw new Error('Expected the invitation action');
-    await act(async () => actionButton.click());
-
-    const confirm = [
-        ...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button, [role="alertdialog"] button')
-    ].find((button) => button.textContent === action);
-    if (!confirm) throw new Error('Expected the confirmation action');
-    await act(async () => confirm.click());
-    return confirm;
 }
 
 async function tryCancel(user: ReturnType<typeof userEvent.setup>) {
@@ -98,17 +82,15 @@ it.each([
     using session = expiredInvitation(method, suffix);
     const { errors, user, requests } = session;
     await withMounted(
-        <ApiErrorContext
-            value={(error) => {
-                errors.push(error);
-            }}
-        >
+        <ApiErrorContext value={(error) => errors.push(error)}>
             <ApiBoundary>
                 <Management presentation="settings" />
             </ApiBoundary>
         </ApiErrorContext>,
         async (output) => {
-            const confirm = await confirmInvitation(output, action);
+            // Act
+            const confirm = await openInvitation(output, action);
+            await act(async () => confirm.click());
             // Assert
             await vi.waitFor(() =>
                 expect(requests.filter((request) => request === 'GET /api/v1/me/invitations')).toHaveLength(2)

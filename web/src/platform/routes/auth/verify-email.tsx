@@ -7,13 +7,13 @@ import { z } from 'zod';
 
 import { api, ApiError } from '@/lib/api';
 import { zEmailPayload } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useSubmit } from '@/lib/hooks/use-submit';
+import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { useVerification } from '@/lib/hooks/use-verification';
 import { clearSessionQueries } from '@/lib/react-query';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 
 import { AuthLayout } from './auth-layout';
-import { passwordSchema } from './validation';
+import { emailSearch, passwordSchema } from './validation';
 
 const REGISTRATION_TOKEN_KEY = 'longlink.registration.token';
 
@@ -22,19 +22,14 @@ const registrationCompleteSchema = z.object({
     password: passwordSchema
 });
 
-type RegistrationCompleteValues = z.infer<typeof registrationCompleteSchema>;
-
 /** Verifies an emailed registration link before collecting account credentials. */
 export default function VerifyEmail() {
-    const { verification, startVerification } = useVerification(
-        REGISTRATION_TOKEN_KEY,
-        async ({ signal, token: registrationToken }) =>
-            registrationToken
-                ? await api('/api/v1/auth/verify', { json: { token: registrationToken }, method: 'POST', signal }).json(
-                      zEmailPayload
-                  )
-                : await api('/api/v1/auth/register/setup', { signal }).json(zEmailPayload)
-    );
+    const { verification, startVerification } = useVerification(REGISTRATION_TOKEN_KEY, async ({ signal, token }) => {
+        const request = token
+            ? api.post('/api/v1/auth/verify', { json: { token }, signal })
+            : api('/api/v1/auth/register/setup', { signal });
+        return await request.json(zEmailPayload);
+    });
 
     if (verification?.status === 'verified') {
         return (
@@ -70,47 +65,37 @@ export default function VerifyEmail() {
     );
 }
 
-function useRegistration(onExpired: () => void) {
+function RegistrationForm({ email, onExpired }: { email: string; onExpired: () => void }) {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { refetch } = useCurrentUser();
-    const form = useForm<RegistrationCompleteValues>({
+    const form = useForm({
         defaultValues: { name: '', password: '' },
         resolver: zodResolver(registrationCompleteSchema)
     });
 
-    /** Creates the account and clears the previous session's cached data. */
-    async function handleComplete(payload: RegistrationCompleteValues) {
-        // Recover only expected account-creation transport failures.
+    const submit = useFormSubmit(form, async (json) => {
         try {
-            await api('/api/v1/auth/register/complete', { json: payload, method: 'POST' });
-        } catch (error: unknown) {
-            if (!(error instanceof ApiError) || ![400, 409].includes(error.status)) throw error;
-
-            if (error.status === 409) form.setError('root.accountConflict', { type: 'conflict' });
-
-            // Expired setup cookies require recovering or replacing the registration link.
-            if (error.status === 400) onExpired();
-
-            return;
+            await api.post('/api/v1/auth/register/complete', { json });
+        } catch (error) {
+            if (error instanceof ApiError) {
+                if (error.status === 400) return onExpired();
+                if (error.status === 409) return form.setError('root.accountConflict', { type: 'conflict' });
+            }
+            throw error;
         }
 
         // Refresh the persistent identity observer after replacing the previous session.
         await clearSessionQueries(queryClient);
         await refetch();
         void navigate('/user/organizations', { replace: true });
-    }
-    const save = useSubmit(handleComplete, (cause) => form.setError('root', { message: cause.message }));
-    return { form, save };
-}
+    });
 
-function RegistrationForm({ email, onExpired }: { email: string; onExpired: () => void }) {
-    const { form, save } = useRegistration(onExpired);
     if (form.formState.errors.root?.accountConflict) {
         return (
             <AuthLayout title="Complete your account" description="Request a new registration link to continue.">
                 <title>Verify Your Email | LongLink</title>
-                <Link href={`/auth/register?${new URLSearchParams({ email })}`} variant="primary">
+                <Link href={`/auth/register${emailSearch(email)}`} variant="primary">
                     Request a new registration link
                 </Link>
             </AuthLayout>
@@ -121,7 +106,7 @@ function RegistrationForm({ email, onExpired }: { email: string; onExpired: () =
             <title>Verify Your Email | LongLink</title>
             <Stack gap={3}>
                 <Separator />
-                <Form form={form} noValidate onSubmit={form.handleSubmit(save)}>
+                <Form form={form} noValidate onSubmit={submit}>
                     <Stack gap={2}>
                         <Field name="name" required label="Name">
                             <Input aria-required="true" autoComplete="name" />

@@ -7,15 +7,13 @@ import type { z } from 'zod';
 import { ContainerSketch } from '@/components/svg/container';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import type { Solution } from '@/platform/hooks/use-organization-solutions';
 
-export type DeploymentSolution = Pick<Solution, 'id' | 'name'>;
 type Candidate = z.output<typeof schemas.zSolutionUpdateCheck>;
 
 interface DeploymentReviewProps {
-    item: DeploymentSolution;
+    item: Pick<Solution, 'id' | 'name'>;
     onSaved: () => Promise<void>;
     onClose: () => void;
 }
@@ -26,9 +24,9 @@ interface DeploymentDraft {
 
 function deploymentEdits(candidate: Candidate, envs: DeploymentDraft['envs']) {
     const edits: [string, string | null][] = [];
-    for (const [name, { value, removed }] of Object.entries(envs)) {
-        if (removed === true) edits.push([name, null]);
-        else if (value !== undefined) edits.push([name, value]);
+    for (const [name, draft] of Object.entries(envs)) {
+        const value = draft.removed ? null : draft.value;
+        if (value !== undefined) edits.push([name, value]);
     }
     if (edits.length === 0 && candidate.metadata.image === candidate.current_image) return null;
     return Object.fromEntries(edits);
@@ -104,8 +102,7 @@ function useDeploymentForm(candidate: Candidate | undefined) {
     }, [candidate, trigger]);
     const envs = useWatch({ control: form.control, name: 'envs' });
 
-    const hasChanges = candidate !== undefined && deploymentEdits(candidate, envs) !== null;
-    return { form, envs, hasChanges, configuredNames };
+    return { form, envs, configuredNames };
 }
 
 type DeploymentForm = ReturnType<typeof useDeploymentForm>;
@@ -136,13 +133,12 @@ function secretPlaceholder(configured: boolean, isRemoved: boolean, description:
 
 interface EnvironmentFieldProps {
     environment: z.output<typeof schemas.zEnvironmentMetadata>;
-    state: DeploymentForm;
+    form: DeploymentForm['form'];
+    configured: boolean;
+    isRemoved: boolean;
 }
 
-function EnvironmentField({ environment, state }: EnvironmentFieldProps) {
-    const { form, envs } = state;
-    const configured = state.configuredNames.has(environment.name);
-    const isRemoved = envs[environment.name]?.removed === true;
+function EnvironmentField({ environment, form, configured, isRemoved }: EnvironmentFieldProps) {
     const required = environment.required && (!configured || isRemoved);
     const description = environment.description ?? '';
 
@@ -189,21 +185,10 @@ function EnvironmentField({ environment, state }: EnvironmentFieldProps) {
     );
 }
 
-function ReviewFields({ candidate, state }: { candidate: Candidate; state: DeploymentForm }) {
-    return (
-        <>
-            <VersionChange candidate={candidate} />
-            {candidate.metadata.environments?.map((environment) => (
-                <EnvironmentField key={environment.name} environment={environment} state={state} />
-            ))}
-        </>
-    );
-}
-
 /** Owns fresh inspection, the deployment draft, and submission for one review attempt. */
 export default function DeploymentReview({ item, onSaved, onClose }: DeploymentReviewProps) {
     const { candidate, isPending, retry, path } = useCandidate(item.id);
-    const state = useDeploymentForm(candidate);
+    const { form, configuredNames, envs } = useDeploymentForm(candidate);
 
     async function updateSolution(values: DeploymentDraft) {
         if (!candidate) return;
@@ -216,20 +201,20 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
         onClose();
     }
 
-    const submit = useSubmit<DeploymentDraft>(updateSolution, () =>
-        state.form.setError('root', { message: 'Could not update the Solution. Please try again.' })
-    );
-
     return (
         <IllustratedForm
-            form={state.form}
+            form={form}
             title={`Update ${item.name}`}
             onClose={onClose}
             illustration={<ContainerSketch />}
-            onSubmit={state.form.handleSubmit(submit)}
+            onSubmit={updateSolution}
+            errorMessage="Could not update the Solution. Please try again."
             action={
                 candidate ? (
-                    <Button type="submit" disabled={!state.form.formState.isValid || !state.hasChanges}>
+                    <Button
+                        type="submit"
+                        disabled={!form.formState.isValid || deploymentEdits(candidate, envs) === null}
+                    >
                         Update solution
                     </Button>
                 ) : (
@@ -242,7 +227,18 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
             }
         >
             {candidate ? (
-                <ReviewFields candidate={candidate} state={state} />
+                <>
+                    <VersionChange candidate={candidate} />
+                    {candidate.metadata.environments?.map((environment) => (
+                        <EnvironmentField
+                            key={environment.name}
+                            environment={environment}
+                            form={form}
+                            configured={configuredNames.has(environment.name)}
+                            isRemoved={envs[environment.name]?.removed === true}
+                        />
+                    ))}
+                </>
             ) : (
                 <Text as="p" role="status">
                     {isPending ? 'Checking for updates…' : 'Could not check for updates.'}

@@ -103,7 +103,6 @@ async def solution_runtime_access(
                 attr(Solution.organization_id),
                 attr(Solution.secrets),
                 attr(Solution.status),
-                attr(Solution.deployed_revision_id),
             ),
             load_only(attr(ComputeRegistry.id), attr(ComputeRegistry.gateway_url), attr(ComputeRegistry.gateway_certificate)),
         )

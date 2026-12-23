@@ -5,15 +5,21 @@ import { expect, it, vi } from 'vitest';
 
 import { commandSchema } from '@/views/protocol';
 
+import { actEnvironment } from '../act';
 import { initializeRuntime } from './runtime-fixture';
 
 type Runtime = Awaited<ReturnType<typeof initializeRuntime>>;
 
+async function sendState(runtime: Runtime, keys: string[], search: string) {
+    using environment = actEnvironment();
+    await act(async () => runtime.send({ type: 'url-state', keys, search }));
+}
+
 async function restoreHistory(runtime: Runtime, search: string) {
     await vi.waitFor(() => expect(runtime.mount.querySelector('[role="tab"]')).not.toBeNull());
-    runtime.send({ type: 'url-state', keys: ['section'], search });
-    await vi.waitFor(() => expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('History panel'));
-    await vi.waitFor(() => expect(runtime.mount.querySelector('output')?.textContent).toBe(search ? '1' : '0'));
+    await sendState(runtime, ['section'], search);
+    expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('History panel');
+    expect(runtime.mount.querySelector('output')?.textContent).toBe(search ? '1' : '0');
     const overview = runtime.mount.querySelector<HTMLButtonElement>('[role="tab"]');
     if (!overview) throw new Error('Expected overview tab');
     return overview;
@@ -40,17 +46,13 @@ it.each(['', 'section=history'])(
         const overview = await restoreHistory(runtime, search);
         // Act
         await userEvent.setup().click(overview);
-        runtime.send({ type: 'url-state', keys: ['section'], search: '' });
+        await sendState(runtime, ['section'], '');
 
         // Assert
-        await vi.waitFor(() =>
-            expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('Overview panel')
-        );
+        expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('Overview panel');
         expect(runtime.mount.querySelector('output')?.textContent).toBe(search ? '2' : '1');
-        runtime.send({ type: 'url-state', keys: ['section'], search: 'section=history' });
-        await vi.waitFor(() =>
-            expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('History panel')
-        );
+        await sendState(runtime, ['section'], 'section=history');
+        expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('History panel');
         expect(runtime.mount.querySelector('output')?.textContent).toBe(search ? '3' : '2');
     }
 );
@@ -124,60 +126,44 @@ async function selectOverview(runtime: Runtime, { commands, changes }: Selection
     await vi.waitFor(() => expect(commands).toContainEqual({ type: 'url-subscribe', keys: ['section'] }));
 
     // Act
-    await act(async () => {
-        runtime.send({ type: 'url-state', keys: ['inventory'], search: 'section=overview' });
-    });
+    await sendState(runtime, ['inventory'], 'section=overview');
     expect(changes()).toEqual([]);
-    await act(async () => {
-        runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: '' });
-    });
+    await sendState(runtime, ['section', 'inventory'], '');
     expect(changes()).toEqual([]);
     const overview = runtime.mount.querySelector<HTMLButtonElement>('[role="tab"]');
     if (!overview) throw new Error('Expected overview tab');
     await userEvent.setup().click(overview);
-    await act(async () => {
-        runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: '' });
-    });
+    await sendState(runtime, ['section', 'inventory'], '');
 }
 
 async function changeInventory(runtime: Runtime, { changes, send }: Selections) {
     // Assert
-    await vi.waitFor(() => expect(changes()).toEqual(['overview']));
+    expect(changes()).toEqual(['overview']);
     expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('History panel');
-    await act(async () => {
-        runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: 'inventory=changed' });
-    });
+    await sendState(runtime, ['section', 'inventory'], 'inventory=changed');
     expect(send.mock.calls.some(([message]) => commandSchema.parse(message).type === 'url-select')).toBe(false);
     expect(changes()).toEqual(['overview']);
 }
 
 async function switchGroupId(runtime: Runtime, { changes, commands }: Selections) {
     // Act
-    runtime.send({ type: 'url-state', keys: ['section', 'inventory'], search: 'section=overview' });
-    await vi.waitFor(() => expect(changes()).toEqual(['overview', 'overview']));
-    await act(async () => {
-        runtime.send({
-            type: 'url-state',
-            keys: ['section', 'inventory'],
-            search: 'section=overview&inventory=changed'
-        });
-    });
+    await sendState(runtime, ['section', 'inventory'], 'section=overview');
+    expect(changes()).toEqual(['overview', 'overview']);
+    await sendState(runtime, ['section', 'inventory'], 'section=overview&inventory=changed');
     const switchGroup = runtime.mount.querySelector('button');
     if (!switchGroup) throw new Error('Expected group switch');
     await userEvent.setup().click(switchGroup);
     await vi.waitFor(() => expect(commands).toContainEqual({ type: 'url-subscribe', keys: ['billing'] }));
-    runtime.send({ type: 'url-state', keys: ['billing'], search: '' });
+    await sendState(runtime, ['billing'], '');
 }
 
 async function clearBilling(runtime: Runtime, { changes }: Selections) {
     // Assert
     await vi.waitFor(() => expect(runtime.mount.querySelector('[data-slot="tabs"]')?.id).toBe('billing'));
     expect(changes()).toEqual(['overview', 'overview']);
-    await act(async () => {
-        runtime.send({ type: 'url-state', keys: ['billing'], search: 'billing=history' });
-    });
-    runtime.send({ type: 'url-state', keys: ['billing'], search: '' });
-    await vi.waitFor(() => expect(changes()).toEqual(['overview', 'overview', 'overview']));
+    await sendState(runtime, ['billing'], 'billing=history');
+    await sendState(runtime, ['billing'], '');
+    expect(changes()).toEqual(['overview', 'overview', 'overview']);
     expect(runtime.mount.querySelector('[role="tabpanel"]')?.textContent).toBe('History panel');
 }
 

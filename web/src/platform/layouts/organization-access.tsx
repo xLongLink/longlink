@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Dashboard } from '@xlonglink/core/layouts';
+import { CardLayout } from '@xlonglink/core/layouts';
 import { Stack } from '@xlonglink/core/ui';
 import { Outlet, useParams } from 'react-router';
 
@@ -10,7 +10,8 @@ import { PageError } from '@/components/ui/utils';
 import { ApiError } from '@/lib/api';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
-import { organizationControls } from '@/platform/hooks/use-organization';
+
+import { organizationControls, OrganizationDashboard } from './organization';
 
 /** Resolves organization access before either organization or Solution pages mount. */
 export default function OrganizationAccess() {
@@ -25,10 +26,10 @@ export default function OrganizationAccess() {
                 solutionRoute ? (
                     <>
                         <title>Solution | LongLink</title>
-                        <Dashboard loading="Loading solution" />
+                        <CardLayout loading="Loading solution" />
                     </>
                 ) : (
-                    <Dashboard {...organizationControls({ id: organization })} loading="Loading organization" />
+                    <CardLayout {...organizationControls({ id: organization })} loading="Loading organization" />
                 )
             }
             fallbackRender={({ error }) => {
@@ -48,11 +49,11 @@ export default function OrganizationAccess() {
                 return solutionRoute ? (
                     content
                 ) : (
-                    <Dashboard {...organizationControls({ id: organization })} sidebarHeader={<Home />}>
+                    <CardLayout {...organizationControls({ id: organization })} sidebarHeader={<Home />}>
                         <Stack fill container={1056} gap={8} padding={2}>
                             {content}
                         </Stack>
-                    </Dashboard>
+                    </CardLayout>
                 );
             }}
         >
@@ -69,7 +70,7 @@ function OrganizationMembership({ organization, solutionRoute }: { organization:
         throwOnError: (_error, query) => query.state.data === undefined
     });
 
-    if (solutionRoute && !membership) return <Dashboard loading="Loading solution" />;
+    if (!solutionRoute) return <OrganizationDashboard organization={organization} membership={membership} />;
 
-    return <Outlet context={membership} />;
+    return membership ? <Outlet context={membership} /> : <CardLayout loading="Loading solution" />;
 }

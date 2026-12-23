@@ -8,7 +8,7 @@ import { expect, it, vi } from 'vitest';
 import { ApiProvider } from '@/components/api';
 import { useApiError } from '@/lib/errors';
 
-import { withMounted } from '../render';
+import { waitForRender, withMounted } from '../render';
 import { post } from './api-request';
 
 /** Opens the same modal primitives used by the account and settings workflows. */
@@ -64,7 +64,7 @@ async function rejectChange({ events, modal }: Membership) {
 
     if (!change) throw new Error('Missing membership action');
     await act(async () => events.click(change));
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(document.querySelector('[data-sonner-toast]')?.textContent).toContain('Membership change rejected')
     );
 
@@ -79,12 +79,12 @@ async function reopenDialog({ events, modal, opener }: Membership, notification:
 
     if (!keep) throw new Error('Missing modal close action');
     await act(async () => events.click(keep));
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(document.querySelector('[role="dialog"][data-open]')).toBeNull();
         expect(document.querySelector('[data-sonner-toast]')).toBe(notification);
     });
     await act(async () => events.click(opener));
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         const activeModal = document.querySelector('[role="dialog"]');
 
         expect(activeModal).not.toBeNull();
@@ -93,7 +93,7 @@ async function reopenDialog({ events, modal, opener }: Membership, notification:
     });
 
     await act(async () => events.keyboard('{Escape}'));
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(document.querySelector('[role="dialog"][data-open]')).toBeNull();
         expect(document.activeElement).toBe(opener);
     });
@@ -106,28 +106,24 @@ async function dismissToast({ events }: Membership) {
     await act(async () => dismiss.focus());
     expect(document.activeElement).toBe(dismiss);
     await act(async () => events.keyboard('{Enter}'));
-    await vi.waitFor(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
+    await waitForRender(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull());
 }
 
 it('keeps API failures in Sonner’s live region while a real dialog opens and closes', async () => {
-    const transport = vi
+    using transport = vi
         .spyOn(globalThis, 'fetch')
         .mockResolvedValue(Response.json({ detail: 'Membership change rejected' }, { status: 403 }));
 
-    try {
-        await withMounted(
-            <ApiProvider platformSession>
-                <MembershipDialog />
-            </ApiProvider>,
-            async (output) => {
-                const dialog = await openDialog(output);
-                const notification = await rejectChange(dialog);
-                await reopenDialog(dialog, notification);
-                await dismissToast(dialog);
-                expect(transport).toHaveBeenCalledTimes(1);
-            }
-        );
-    } finally {
-        transport.mockRestore();
-    }
+    await withMounted(
+        <ApiProvider platformSession>
+            <MembershipDialog />
+        </ApiProvider>,
+        async (output) => {
+            const dialog = await openDialog(output);
+            const notification = await rejectChange(dialog);
+            await reopenDialog(dialog, notification);
+            await dismissToast(dialog);
+            expect(transport).toHaveBeenCalledTimes(1);
+        }
+    );
 });

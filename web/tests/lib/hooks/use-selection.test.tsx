@@ -2,7 +2,7 @@
 import { act } from 'react';
 import { expect, it } from 'vitest';
 
-import { useSelection } from '@/lib/hooks/use-selection';
+import { useDialog, useSelection } from '@/lib/hooks/use-selection';
 
 import { withMounted } from '../../render';
 
@@ -37,28 +37,29 @@ it('keeps replacement attempts open when an older render closes, including an em
     });
 });
 
-it('retains attempt identity through functional updates and closes it from an earlier render', async () => {
+it('ignores repeated opens but protects a reopened dialog from the previous close callback', async () => {
     // Arrange
-    const view: { selection?: ReturnType<typeof useSelection<symbol>> } = {};
+    const view: { dialog?: ReturnType<typeof useDialog> } = {};
 
-    function Selection() {
-        view.selection = useSelection<symbol>();
-
+    function Dialog() {
+        view.dialog = useDialog();
         return null;
     }
 
-    await withMounted(<Selection />, async () => {
-        const attempt = Symbol('selection');
-        await act(async () => view.selection?.[1](attempt));
-        if (!view.selection) throw new Error('Expected mounted selection');
-        const [, update, closeAttempt] = view.selection;
+    await withMounted(<Dialog />, async () => {
+        await act(async () => view.dialog?.open());
+        if (!view.dialog) throw new Error('Expected mounted dialog');
+        const { open, close } = view.dialog;
+        expect(view.dialog.isOpen).toBe(true);
 
         // Act
-        await act(async () => update((current) => current ?? Symbol('selection')));
+        await act(async () => open());
+        await act(async () => close());
 
         // Assert
-        expect(view.selection[0]).toBe(attempt);
-        await act(async () => closeAttempt());
-        expect(view.selection[0]).toBeNull();
+        expect(view.dialog.isOpen).toBe(false);
+        await act(async () => open());
+        await act(async () => close());
+        expect(view.dialog.isOpen).toBe(true);
     });
 });

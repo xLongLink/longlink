@@ -1532,16 +1532,6 @@
         "operationId": "member_access_api_v1_solutions__solution_id__members__member_id__access_get",
         "parameters": [
           {
-            "name": "solution_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Solution Id"
-            }
-          },
-          {
             "name": "member_id",
             "in": "path",
             "required": true,
@@ -1549,6 +1539,16 @@
               "type": "string",
               "format": "uuid",
               "title": "Member Id"
+            }
+          },
+          {
+            "name": "solution_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Solution Id"
             }
           },
           {
@@ -1597,16 +1597,6 @@
         "operationId": "update_access_api_v1_solutions__solution_id__members__member_id__access_put",
         "parameters": [
           {
-            "name": "solution_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Solution Id"
-            }
-          },
-          {
             "name": "member_id",
             "in": "path",
             "required": true,
@@ -1614,6 +1604,16 @@
               "type": "string",
               "format": "uuid",
               "title": "Member Id"
+            }
+          },
+          {
+            "name": "solution_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Solution Id"
             }
           },
           {

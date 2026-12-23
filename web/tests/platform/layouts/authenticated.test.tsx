@@ -1,6 +1,5 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { noop } from 'es-toolkit';
 import { act, useEffect } from 'react';
 import { Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
@@ -9,7 +8,8 @@ import { ApiProvider } from '@/components/api';
 import { AccountProvider } from '@/platform/account';
 import Layout from '@/platform/layouts/authenticated';
 
-import { withMounted } from '../../render';
+import { mockFetch } from '../../http';
+import { waitForRender, withMounted } from '../../render';
 import { user } from '../render';
 
 function ProtectedOrganizations({ onMount }: { onMount: () => void }) {
@@ -20,10 +20,8 @@ function ProtectedOrganizations({ onMount }: { onMount: () => void }) {
 
 function pendingIdentity() {
     const { promise: response, resolve: respond } = Promise.withResolvers<Response>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (new URL(request.url).pathname !== '/api/v1/me') throw new Error(`Unexpected request: ${request.url}`);
+    const transport = mockFetch(async (request, path) => {
+        if (path !== '/api/v1/me') throw new Error(`Unexpected request: ${request.url}`);
 
         return await response;
     });
@@ -41,10 +39,8 @@ function identityRefresh() {
     let recovery: Promise<Response> | null = null;
     let requests = 0;
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (new URL(request.url).pathname !== '/api/v1/me') throw new Error(`Unexpected request: ${request.url}`);
+    const transport = mockFetch(async (request, path) => {
+        if (path !== '/api/v1/me') throw new Error(`Unexpected request: ${request.url}`);
 
         requests += 1;
 
@@ -75,9 +71,7 @@ function identityRefresh() {
 type Refresh = ReturnType<typeof identityRefresh>;
 
 async function failRefresh(output: HTMLElement, status: number, session: Refresh) {
-    await act(async () => {
-        await vi.waitFor(() => expect(output.textContent).toContain('Private organizations'));
-    });
+    await waitForRender(() => expect(output.textContent).toContain('Private organizations'));
 
     // Revalidate through the provider's real cross-tab subscription.
     await act(async () => {
@@ -86,8 +80,7 @@ async function failRefresh(output: HTMLElement, status: number, session: Refresh
     });
 
     // Distinguish session loss from a recoverable API failure.
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.textContent).toContain(status === 401 ? 'Sign in again' : 'Unable to load your account.');
     });
     expect(output.textContent).not.toContain('Private organizations');
@@ -115,8 +108,7 @@ async function finishRecovery(
     session: Refresh,
     { retry, previousRequests, resolveRecovery }: Awaited<ReturnType<typeof retryTwice>>
 ) {
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(session.requests).toBe(previousRequests + 1);
         expect(retry.getAttribute('aria-busy')).toBe('true');
     });
@@ -125,10 +117,8 @@ async function finishRecovery(
 
     // Retry the same observer without returning to the sign-in form.
 
-    await act(async () => {
-        resolveRecovery(Response.json(user));
-        await vi.waitFor(() => expect(output.textContent).toContain('Private organizations'));
-    });
+    await act(async () => resolveRecovery(Response.json(user)));
+    await waitForRender(() => expect(output.textContent).toContain('Private organizations'));
     expect(session.requests).toBe(previousRequests + 1);
 }
 
@@ -163,7 +153,7 @@ it('mounts protected content only after the identity request succeeds', async ()
                 await act(async () => respond(Response.json(user)));
 
                 // Assert
-                await vi.waitFor(() => expect(mounted).toHaveBeenCalledOnce());
+                await waitForRender(() => expect(mounted).toHaveBeenCalledOnce());
                 expect(output.querySelector('output')?.textContent).toBe('Private organizations');
                 expect(output.querySelector('[role="status"]')).toBeNull();
             },

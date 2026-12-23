@@ -1,9 +1,9 @@
-import { Avatar, Dropdown, type DropdownItem, Stack, Text } from '@xlonglink/core/ui';
+import { Avatar, Dropdown, type DropdownItem, SidebarDropdownTrigger, Stack, Text } from '@xlonglink/core/ui';
 import { isNetworkError, isTimeoutError } from 'ky';
 import { useState } from 'react';
 import { useErrorBoundary } from 'react-error-boundary';
 
-import { AccountTrigger, ProfileLabel } from '@/components/ui/account-menu';
+import { ProfileLabel } from '@/components/ui/account-menu';
 import { api, ApiError } from '@/lib/api';
 import { clearAppearanceCache } from '@/lib/appearance';
 import { useSingleFlight } from '@/lib/hooks/use-single-flight';
@@ -105,9 +105,9 @@ export function ProfileMenu() {
             open={isOpen}
             onOpenChange={setIsOpen}
             trigger={
-                <AccountTrigger aria-label={user.name} avatar={avatar}>
+                <SidebarDropdownTrigger aria-label={user.name} avatar={avatar}>
                     {profile}
-                </AccountTrigger>
+                </SidebarDropdownTrigger>
             }
             side="top"
             aria-label={user.name}

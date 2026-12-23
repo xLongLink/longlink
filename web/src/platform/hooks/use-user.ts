@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
+import { CancelledError, useMutation, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
 import { createContext, useContext } from 'react';
 import type { z } from 'zod';
 
@@ -7,61 +7,72 @@ import { useApiError } from '@/lib/errors';
 import { zCurrentUser, zUserUpdate } from '@/lib/generated/platform-api-v1/zod.gen';
 import { currentUserKey, currentUserPath } from '@/lib/react-query';
 
-// Share the account provider's identity observer across public and protected routes.
-export const CurrentUserContext = createContext<UseQueryResult<z.output<typeof zCurrentUser> | null> | undefined>(
-    undefined
-);
+type User = z.output<typeof zCurrentUser>;
+export type AccountQuery = UseQueryResult<User | null>;
+
+export function currentUserMutationKey(id: string | undefined) {
+    return ['current-user', id] as const;
+}
+
+export const CurrentUserContext = createContext<AccountQuery | undefined>(undefined);
 
 /** Reads the account provider's identity query without creating another observer. */
 export function useCurrentUser() {
     const user = useContext(CurrentUserContext);
 
-    // Keep identity ownership at the account provider rather than silently adding a query.
-    if (user === undefined) {
-        throw new Error('useCurrentUser must be used within AccountProvider');
-    }
+    if (user === undefined) throw new Error('useCurrentUser must be used within AccountProvider');
 
     return user;
 }
 
 /** Serializes profile writes and caches their validated responses across account controls. */
 export function useUpdateUser() {
+    const { id } = useAuthenticatedUser();
     const queryClient = useQueryClient();
     const reportError = useApiError();
 
-    // Share a scope so overlapping controls cannot publish older profile snapshots out of order.
+    function identity() {
+        return queryClient.getQueryCache().find<User | null>({ queryKey: currentUserKey });
+    }
+
+    function currentAccount() {
+        const account = identity()?.state;
+        if (account?.status !== 'success' || account.data?.id !== id) return;
+        return account.data;
+    }
+
     return useMutation({
-        scope: { id: 'current-user' },
-        mutationKey: ['current-user'],
+        scope: { id: `current-user:${id}` },
+        mutationKey: currentUserMutationKey(id),
         networkMode: 'always',
         mutationFn: async (payload: z.input<typeof zUserUpdate>) => {
             const update = zUserUpdate.parse(payload);
-            await queryClient.cancelQueries({ queryKey: currentUserKey, exact: true });
-
-            // Preview appearance only when this serialized write starts, leaving other profile fields unchanged.
-            const previous = queryClient.getQueryData<z.output<typeof zCurrentUser>>(currentUserKey);
-
-            const preview =
-                previous && update.theme
-                    ? queryClient.setQueryData(currentUserKey, { ...previous, theme: update.theme })
-                    : undefined;
+            // Let an in-flight identity check finish before sending or publishing a profile change.
+            await identity()?.promise;
+            const previous = currentAccount();
+            if (!previous) throw new CancelledError();
+            const preview = update.theme
+                ? queryClient.setQueryData(currentUserKey, { ...previous, theme: update.theme })
+                : undefined;
 
             try {
-                return await api.patch(currentUserPath, { json: update }).json(zCurrentUser);
+                const user = await api.patch(currentUserPath, { json: update }).json(zCurrentUser);
+                await identity()?.promise;
+                if (user.id !== id || !currentAccount()) throw new CancelledError();
+                queryClient.setQueryData(currentUserKey, user);
+                return user;
             } catch (error) {
                 // A newer account response must not be replaced by this attempt's rollback.
-                if (preview !== undefined && queryClient.getQueryData(currentUserKey) === preview) {
+                if (preview !== undefined && currentAccount() === preview) {
                     queryClient.setQueryData(currentUserKey, previous);
                 }
 
                 throw error;
             }
         },
-        onSuccess: async (user) => {
-            await queryClient.cancelQueries({ queryKey: currentUserKey, exact: true });
-            queryClient.setQueryData(currentUserKey, user);
-        },
-        onError: reportError
+        onError: (error) => {
+            if (currentAccount()) reportError(error);
+        }
     });
 }
 

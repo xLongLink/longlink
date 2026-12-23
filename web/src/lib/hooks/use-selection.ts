@@ -10,3 +10,13 @@ export function useSelection<T>() {
 
     return [selection, setSelection, closeSelection] as const;
 }
+
+export function useDialog() {
+    const [attempt, select, close] = useSelection<symbol>();
+
+    function open() {
+        select((current) => current ?? Symbol());
+    }
+
+    return { isOpen: attempt !== null, open, close };
+}
