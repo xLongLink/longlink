@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Field, Input, Stack } from '@xlonglink/core/ui';
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { type SyntheticEvent, useEffect, useRef, useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -103,17 +103,23 @@ function useCreation({ organizationId, onSaved, onClose }: Props) {
         () => form.setError('root', { message })
     );
 
-    return { form, stage, inspection, setStage, submit };
-}
+    const [pending, startSubmission] = useTransition();
+    function onSubmit(event: SyntheticEvent<HTMLFormElement>) {
+        event.preventDefault();
+        startSubmission(submit);
+    }
 
-type Draft = ReturnType<typeof useCreation>;
-
-function CreationActions({ draft, pending }: { draft: Draft; pending: boolean }) {
-    const { stage, form, setStage } = draft;
     function back() {
         form.clearErrors('root');
         setStage('image');
     }
+
+    return { form, stage, metadata: inspection?.metadata, back, pending, onSubmit };
+}
+
+type Creation = ReturnType<typeof useCreation>;
+
+function CreationActions({ stage, pending, back }: Pick<Creation, 'stage' | 'pending' | 'back'>) {
     return (
         <Stack direction="horizontal" align="center" gap={2}>
             {stage === 'configure' && (
@@ -128,8 +134,7 @@ function CreationActions({ draft, pending }: { draft: Draft; pending: boolean })
     );
 }
 
-function CreationFields({ draft, pending }: { draft: Draft; pending: boolean }) {
-    const { stage, form, inspection } = draft;
+function CreationFields({ stage, form, metadata, pending }: Pick<Creation, 'stage' | 'form' | 'metadata' | 'pending'>) {
     if (stage === 'image') {
         return (
             <Stack gap={2} align="start">
@@ -154,7 +159,7 @@ function CreationFields({ draft, pending }: { draft: Draft; pending: boolean }) 
             <Field name="description" label="Description" id="solution-description">
                 <Input />
             </Field>
-            {inspection?.metadata.environments?.map((environment) => (
+            {metadata?.environments?.map((environment) => (
                 <Field
                     key={environment.name}
                     name={`envs.${environment.name}`}
@@ -170,9 +175,7 @@ function CreationFields({ draft, pending }: { draft: Draft; pending: boolean }) 
 
 /** Owns image inspection and configuration for one creation attempt. */
 export default function CreateSolution(props: Props) {
-    const draft = useCreation(props);
-    const { stage, form, submit } = draft;
-    const [pending, startSubmission] = useTransition();
+    const { stage, form, metadata, back, pending, onSubmit } = useCreation(props);
     return (
         <IllustratedForm
             form={form}
@@ -181,13 +184,10 @@ export default function CreateSolution(props: Props) {
             onClose={props.onClose}
             pending={pending}
             illustration={stage === 'image' ? <ContainerSketch /> : <SettingsSketch />}
-            onSubmit={(event) => {
-                event.preventDefault();
-                startSubmission(submit);
-            }}
-            action={<CreationActions draft={draft} pending={pending} />}
+            onSubmit={onSubmit}
+            action={<CreationActions stage={stage} back={back} pending={pending} />}
         >
-            <CreationFields draft={draft} pending={pending} />
+            <CreationFields stage={stage} form={form} metadata={metadata} pending={pending} />
         </IllustratedForm>
     );
 }

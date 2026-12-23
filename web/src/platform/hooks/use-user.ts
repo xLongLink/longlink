@@ -7,10 +7,10 @@ import { useApiError } from '@/lib/errors';
 import { zCurrentUser, zUserUpdate } from '@/lib/generated/platform-api-v1/zod.gen';
 import { currentUserKey, currentUserPath } from '@/lib/react-query';
 
+export type AccountQuery = UseQueryResult<z.output<typeof zCurrentUser> | null>;
+
 // Share the account provider's identity observer across public and protected routes.
-export const CurrentUserContext = createContext<UseQueryResult<z.output<typeof zCurrentUser> | null> | undefined>(
-    undefined
-);
+export const CurrentUserContext = createContext<AccountQuery | undefined>(undefined);
 
 /** Reads the account provider's identity query without creating another observer. */
 export function useCurrentUser() {

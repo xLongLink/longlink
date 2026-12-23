@@ -42,7 +42,17 @@ function useFileReader(onClose: () => void, setContents: (contents: string) => v
         onClose();
     }
 
-    async function load(selected: File, attempt: symbol) {
+    async function selectKubeconfig(selected: File | undefined) {
+        const attempt = Symbol('read-config');
+        readAttempt.current = attempt;
+        setContents('');
+
+        if (!selected) return setFileRead({ kind: 'idle' });
+        if (!/\.ya?ml$/iu.test(selected.name)) {
+            setFileRead({ kind: 'error', message: `"${selected.name}" is not an accepted file type` });
+            return;
+        }
+
         setFileRead({ kind: 'reading' });
         const contents = await readKubeconfig(selected);
         if (attempt !== readAttempt.current) return;
@@ -58,35 +68,14 @@ function useFileReader(onClose: () => void, setContents: (contents: string) => v
         setFileRead({ kind: 'idle' });
     }
 
-    async function selectKubeconfig(selected: File | undefined) {
-        const attempt = Symbol('read-config');
-        readAttempt.current = attempt;
-        setContents('');
-
-        if (!selected) return setFileRead({ kind: 'idle' });
-        if (!/\.ya?ml$/iu.test(selected.name)) {
-            setFileRead({ kind: 'error', message: `"${selected.name}" is not an accepted file type` });
-            return;
-        }
-
-        await load(selected, attempt);
-    }
-
     return { fileRead, close, selectKubeconfig };
 }
 
-function useKubeconfig(onClose: () => void) {
-    const form = useForm({
-        resolver: zodResolver(registrationSchema),
-        defaultValues: { name: '', gateway_url: '', storage_endpoint: '', kubeconfig: '' }
-    });
-    const kubeconfig = useWatch({ control: form.control, name: 'kubeconfig' });
-    const reader = useFileReader(onClose, (contents) => form.setValue('kubeconfig', contents));
-    return { form, kubeconfig, ...reader };
-}
-
-function KubeconfigFields({ form, fileRead, selectKubeconfig }: ReturnType<typeof useKubeconfig>) {
-    const { isSubmitting } = form.formState;
+function KubeconfigFields({
+    fileRead,
+    selectKubeconfig,
+    isSubmitting
+}: Pick<ReturnType<typeof useFileReader>, 'fileRead' | 'selectKubeconfig'> & { isSubmitting: boolean }) {
     const reading = fileRead.kind === 'reading';
     return (
         <>
@@ -123,8 +112,14 @@ function KubeconfigFields({ form, fileRead, selectKubeconfig }: ReturnType<typeo
 }
 
 export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => void; onSuccess: () => Promise<void> }) {
-    const config = useKubeconfig(onClose);
-    const { form, fileRead, kubeconfig, close } = config;
+    const form = useForm({
+        resolver: zodResolver(registrationSchema),
+        defaultValues: { name: '', gateway_url: '', storage_endpoint: '', kubeconfig: '' }
+    });
+    const kubeconfig = useWatch({ control: form.control, name: 'kubeconfig' });
+    const { fileRead, close, selectKubeconfig } = useFileReader(onClose, (contents) =>
+        form.setValue('kubeconfig', contents)
+    );
     async function registerCompute(data: z.output<typeof registrationSchema>) {
         if (fileRead.kind === 'reading') return;
 
@@ -160,7 +155,11 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
             <Field name="storage_endpoint" label="Storage endpoint">
                 <Input />
             </Field>
-            <KubeconfigFields {...config} />
+            <KubeconfigFields
+                fileRead={fileRead}
+                selectKubeconfig={selectKubeconfig}
+                isSubmitting={form.formState.isSubmitting}
+            />
         </IllustratedForm>
     );
 }
