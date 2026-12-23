@@ -6,7 +6,6 @@ import { z } from 'zod';
 import { GaugeSketch } from '@/components/svg/gauge';
 import { api, ApiError } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 
 import { type CapacitySection, type OrganizationUsage, sections } from './capacity';
@@ -60,20 +59,16 @@ interface EditorProps {
 
 export function CapacityEditor({ base, usage, section, onSaved, onClose }: EditorProps) {
     const form = useCapacityForm(section, usage);
-    const submit = useFormSubmit(
-        form,
-        async (capacity) => {
-            const allocation = { ...usage };
-            for (const { key, scale, field } of sections[section].fields) {
-                allocation[field] = capacity[key] * scale;
-            }
-            const json = schemas.zOrganizationUsageUpdate.parse(allocation);
-            await api.patch(`${base}/usage`, { json });
-            await onSaved();
-            onClose();
-        },
-        (cause) => (cause instanceof ApiError ? cause.message : 'Could not save capacity. Please try again.')
-    );
+    async function save(capacity: Record<string, number>) {
+        const allocation = { ...usage };
+        for (const { key, scale, field } of sections[section].fields) {
+            allocation[field] = capacity[key] * scale;
+        }
+        const json = schemas.zOrganizationUsageUpdate.parse(allocation);
+        await api.patch(`${base}/usage`, { json });
+        await onSaved();
+        onClose();
+    }
 
     return (
         <IllustratedForm
@@ -81,7 +76,10 @@ export function CapacityEditor({ base, usage, section, onSaved, onClose }: Edito
             dismissible={!form.formState.isSubmitting}
             title={`Edit ${sections[section].title.toLowerCase()} capacity`}
             illustration={<GaugeSketch />}
-            onSubmit={submit}
+            onSubmit={save}
+            errorMessage={(cause) =>
+                cause instanceof ApiError ? cause.message : 'Could not save capacity. Please try again.'
+            }
             onClose={onClose}
             action="Save capacity"
         >

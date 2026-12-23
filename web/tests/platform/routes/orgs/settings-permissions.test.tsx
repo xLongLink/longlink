@@ -1,7 +1,5 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import * as timers from 'node:timers/promises';
-
 import { QueryClient } from '@tanstack/react-query';
 import { act } from 'react';
 import { Outlet, Route, Routes } from 'react-router';
@@ -141,16 +139,19 @@ it.each([
     expect(memberActions(output, email)).not.toBeNull();
 });
 
-it('revokes an open member confirmation when its target becomes an owner', async () => {
+it('discards a member confirmation even if its target becomes manageable again', async () => {
     // Arrange
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0, refetchOnMount: false } } });
-    client.setQueryData(
-        ['api', `${base}/members`],
-        [
-            { user: caller, role: 'admin' },
-            { user: owner, role: 'write' }
-        ]
-    );
+    function setTargetRole(role: 'write' | 'owner') {
+        client.setQueryData(
+            ['api', `${base}/members`],
+            [
+                { user: caller, role: 'admin' },
+                { user: owner, role }
+            ]
+        );
+    }
+    setTargetRole('write');
 
     await withMounted(
         settingsFor('admin'),
@@ -171,20 +172,14 @@ it('revokes an open member confirmation when its target becomes an owner', async
             await act(async () => remove.click());
             expect(document.querySelector('[role="alertdialog"]')?.textContent).toContain(owner.name);
 
-            await act(async () => {
-                client.setQueryData(
-                    ['api', `${base}/members`],
-                    [
-                        { user: caller, role: 'admin' },
-                        { user: owner, role: 'owner' }
-                    ]
-                );
-                await timers.setTimeout(0);
-            });
+            await act(async () => setTargetRole('owner'));
 
             // Assert
+            await waitForRender(() => expect(memberActions(output, owner.email)).toBeNull());
             expect(document.querySelector('[role="alertdialog"]')).toBeNull();
-            expect(memberActions(output, owner.email)).toBeNull();
+            await act(async () => setTargetRole('write'));
+            await waitForRender(() => expect(memberActions(output, owner.email)).not.toBeNull());
+            expect(document.querySelector('[role="alertdialog"]')).toBeNull();
         },
         { path: `${path}#members`, client }
     );

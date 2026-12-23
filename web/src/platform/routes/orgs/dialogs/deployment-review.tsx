@@ -7,15 +7,13 @@ import type { z } from 'zod';
 import { ContainerSketch } from '@/components/svg/container';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import type { Solution } from '@/platform/hooks/use-organization-solutions';
 
-export type DeploymentSolution = Pick<Solution, 'id' | 'name'>;
 type Candidate = z.output<typeof schemas.zSolutionUpdateCheck>;
 
 interface DeploymentReviewProps {
-    item: DeploymentSolution;
+    item: Pick<Solution, 'id' | 'name'>;
     onSaved: () => Promise<void>;
     onClose: () => void;
 }
@@ -203,15 +201,14 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
         onClose();
     }
 
-    const submit = useFormSubmit(form, updateSolution, 'Could not update the Solution. Please try again.');
-
     return (
         <IllustratedForm
             form={form}
             title={`Update ${item.name}`}
             onClose={onClose}
             illustration={<ContainerSketch />}
-            onSubmit={submit}
+            onSubmit={updateSolution}
+            errorMessage="Could not update the Solution. Please try again."
             action={
                 candidate ? (
                     <Button

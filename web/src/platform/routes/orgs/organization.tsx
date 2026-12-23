@@ -2,7 +2,7 @@ import { Button, Empty, Heading, Link, Stack, Tile } from '@xlonglink/core/ui';
 import { Plus } from 'lucide-react';
 import { useOutletContext } from 'react-router';
 
-import { useSelection } from '@/lib/hooks/use-selection';
+import { useDialog } from '@/lib/hooks/use-selection';
 import { StatusBadge } from '@/platform/components/status-badge';
 import { type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
 import type { OrganizationContext } from '@/platform/layouts/organization';
@@ -94,18 +94,14 @@ function OrganizationContent({
 export default function Organization() {
     const { organization, activeTag, role } = useOutletContext<OrganizationContext>();
     const [solutions, invalidateSolutions] = useOrganizationSolutions(organization.id);
-    const [creation, setCreation, closeCreation] = useSelection<symbol>();
-
-    function openCreate() {
-        setCreation((current) => current ?? Symbol('create-solution'));
-    }
+    const creation = useDialog();
 
     const content = (
         <OrganizationContent
             organizationId={organization.id}
             activeTag={activeTag}
             solutions={solutions}
-            openCreate={permissions.canMaintain(role) ? openCreate : undefined}
+            openCreate={permissions.canMaintain(role) ? creation.open : undefined}
         />
     );
     return (
@@ -123,11 +119,11 @@ export default function Organization() {
                     {content}
                 </Stack>
             )}
-            {creation && (
+            {creation.isOpen && (
                 <CreateSolution
                     organizationId={organization.id}
                     onSaved={invalidateSolutions}
-                    onClose={closeCreation}
+                    onClose={creation.close}
                 />
             )}
         </>

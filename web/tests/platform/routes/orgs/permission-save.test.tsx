@@ -58,8 +58,11 @@ async function clearRole({ trigger, save }: Controls, { user, writes, close }: W
     await chooseRole(user, trigger, 'No access');
     expect(trigger.textContent).toBe('No access');
     expect(writes).toEqual([]);
-    await act(async () => user.click(save));
-    await vi.waitFor(() => expect(writes).toEqual([{ role: null, revision_id: revision }]));
+    await act(async () => {
+        save.click();
+        save.click();
+    });
+    await waitForRender(() => expect(writes).toEqual([{ role: null, revision_id: revision }]));
     expect(trigger.disabled).toBe(true);
     await act(async () => user.click(trigger));
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
@@ -80,7 +83,7 @@ async function retryWrite({ trigger, save }: Controls, { user, finishFirstWrite,
     ]);
 }
 
-it('retains an explicit no-access draft after save failure and retries against the deployed revision', async () => {
+it('submits a no-access draft once while pending and retains it for retry against the deployed revision', async () => {
     // Only transport is replaced: queries, selection, disabled save state, and retry stay real.
     using session = failedWrite();
     const { reportError, close } = session;
