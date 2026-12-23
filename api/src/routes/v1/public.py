@@ -66,12 +66,12 @@ async def proxy_solution(
 
     # Resolve fresh publication state rather than inheriting a logged-in member's authority.
     await session.commit()
-    solution, registry = await public.runtime(session, solution_id)
+    solution, registry, catalog = await public.runtime(session, solution_id)
     if solution.status != Status.running:
         raise HTTPException(status_code=503, detail="Solution is not ready yet", headers={"cache-control": "no-store"})
-    definition = await permissions.catalog(session, solution)
-    if definition is None:
+    if catalog is None:
         raise HTTPException(status_code=403, detail="Solution read access unavailable")
+    definition = permissions.parse_catalog(catalog)
     access = definition.access("read")
     access.endpoints = [index for index in access.endpoints if definition.endpoints[index].method in READ_ONLY_METHODS]
     await session.commit()
