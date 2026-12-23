@@ -8,6 +8,7 @@ import { zCurrentUser, zUserUpdate } from '@/lib/generated/platform-api-v1/zod.g
 import { currentUserKey, currentUserPath } from '@/lib/react-query';
 
 export type AccountQuery = UseQueryResult<z.output<typeof zCurrentUser> | null>;
+export const currentUserMutationKey = ['current-user'] as const;
 
 // Share the account provider's identity observer across public and protected routes.
 export const CurrentUserContext = createContext<AccountQuery | undefined>(undefined);
@@ -32,7 +33,7 @@ export function useUpdateUser() {
     // Share a scope so overlapping controls cannot publish older profile snapshots out of order.
     return useMutation({
         scope: { id: 'current-user' },
-        mutationKey: ['current-user'],
+        mutationKey: currentUserMutationKey,
         networkMode: 'always',
         mutationFn: async (payload: z.input<typeof zUserUpdate>) => {
             const update = zUserUpdate.parse(payload);

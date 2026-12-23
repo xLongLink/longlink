@@ -1,19 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import {
-    Avatar,
-    Button,
-    Dropdown,
-    Empty,
-    Heading,
-    Icon,
-    Separator,
-    Stack,
-    Table,
-    TableBody,
-    TableCell,
-    TableRow,
-    Text
-} from '@xlonglink/core/ui';
+import { Avatar, Button, Dropdown, Icon, Stack, TableCell, TableRow, Text } from '@xlonglink/core/ui';
 import { useNavigate } from 'react-router';
 
 import { api } from '@/lib/api';
@@ -26,6 +12,10 @@ import type { OrganizationContext } from '@/platform/hooks/use-organization';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
 import * as permissions from '@/platform/permissions';
 
+import { SettingsTable } from './settings-table';
+
+type MemberAction = { kind: 'remove'; id: string } | { kind: 'role'; id: string; role: permissions.AssignableRole };
+
 function useMembers(base: string) {
     const user = useAuthenticatedUser();
     const client = useQueryClient();
@@ -33,10 +23,7 @@ function useMembers(base: string) {
     const refreshOrganization = useApiInvalidation(base);
     const refreshMemberships = useApiInvalidation('/api/v1/me/organizations');
 
-    const [member, setMember, closeMember] = useSelection<{
-        id: string;
-        action: { kind: 'role'; role: permissions.AssignableRole } | { kind: 'remove' };
-    }>();
+    const [member, setMember, closeMember] = useSelection<MemberAction>();
 
     // Load and invalidate members independently of pending invitations.
     const [members, invalidateMembers] = useApi(`${base}/members`, schemas.zOrganizationMemberAccessResponse.array());
@@ -50,13 +37,13 @@ function useMembers(base: string) {
     async function confirmChange() {
         if (!member) return;
         const self = member.id === user.id;
-        if (member.action.kind === 'remove') {
+        if (member.kind === 'remove') {
             await api.delete(`${base}/members/${member.id}`);
 
             // Leave before clearing revoked access, without refetching an inaccessible member list.
             if (self) return await leaveOrganization();
         } else {
-            await api.patch(`${base}/members/${member.id}`, { json: { role: member.action.role } });
+            await api.patch(`${base}/members/${member.id}`, { json: { role: member.role } });
         }
 
         await (self
@@ -83,9 +70,9 @@ function MemberActions({ row, setMember }: { row: Members['members'][number]; se
                     .filter((candidate) => candidate !== row.role)
                     .map((candidate) => ({
                         label: `Set as ${candidate[0].toUpperCase() + candidate.slice(1)}`,
-                        onClick: () => setMember({ id: row.user.id, action: { kind: 'role', role: candidate } })
+                        onClick: () => setMember({ id: row.user.id, kind: 'role', role: candidate })
                     })),
-                { label: 'Remove member', onClick: () => setMember({ id: row.user.id, action: { kind: 'remove' } }) }
+                { label: 'Remove member', onClick: () => setMember({ id: row.user.id, kind: 'remove' }) }
             ]}
         />
     );
@@ -96,50 +83,35 @@ type MemberTableProps = Pick<Members, 'members' | 'setMember'> & { role: Organiz
 function MemberTable({ members, role, setMember }: MemberTableProps) {
     const canAdminister = permissions.canAdminister(role);
     return (
-        <Stack gap={0}>
-            <Stack gap={4}>
-                <Heading level={2}>Members</Heading>
-                <Separator />
-            </Stack>
-            <Table wrap>
-                <TableBody>
-                    {members.map((row) => (
-                        <TableRow key={row.user.id}>
-                            <TableCell>
-                                <Stack direction="horizontal" gap={3} align="center">
-                                    <Avatar name={row.user.name} src={row.user.avatar} />
-                                    <Stack gap={0} align="start">
-                                        <Stack direction="horizontal" gap={1} align="center">
-                                            <Text>{row.user.name}</Text>
-                                            <Text size="xs" tone="muted">
-                                                {row.role}
-                                            </Text>
-                                        </Stack>
-                                        <Text size="xs" tone="muted">
-                                            {row.user.email}
-                                        </Text>
-                                    </Stack>
+        <SettingsTable title="Members" columns={canAdminister ? 2 : 1}>
+            {members.map((row) => (
+                <TableRow key={row.user.id}>
+                    <TableCell>
+                        <Stack direction="horizontal" gap={3} align="center">
+                            <Avatar name={row.user.name} src={row.user.avatar} />
+                            <Stack gap={0} align="start">
+                                <Stack direction="horizontal" gap={1} align="center">
+                                    <Text>{row.user.name}</Text>
+                                    <Text size="xs" tone="muted">
+                                        {row.role}
+                                    </Text>
                                 </Stack>
-                            </TableCell>
-                            {canAdminister && (
-                                <TableCell align="end">
-                                    {permissions.canManageMember(role, row.role) && (
-                                        <MemberActions row={row} setMember={setMember} />
-                                    )}
-                                </TableCell>
+                                <Text size="xs" tone="muted">
+                                    {row.user.email}
+                                </Text>
+                            </Stack>
+                        </Stack>
+                    </TableCell>
+                    {canAdminister && (
+                        <TableCell align="end">
+                            {permissions.canManageMember(role, row.role) && (
+                                <MemberActions row={row} setMember={setMember} />
                             )}
-                        </TableRow>
-                    ))}
-                    {members.length === 0 && (
-                        <TableRow>
-                            <TableCell colSpan={canAdminister ? 2 : 1} align="center">
-                                <Empty title="No data" />
-                            </TableCell>
-                        </TableRow>
+                        </TableCell>
                     )}
-                </TableBody>
-            </Table>
-        </Stack>
+                </TableRow>
+            ))}
+        </SettingsTable>
     );
 }
 
@@ -147,19 +119,18 @@ function MemberTable({ members, role, setMember }: MemberTableProps) {
 export default function MembersSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
     const { members, member, setMember, closeMember, confirmChange } = useMembers(base);
     const selectedMember = member ? members.find((row) => row.user.id === member.id) : undefined;
-    const action = member?.action;
-    const removing = action?.kind === 'remove';
+    const removing = member?.kind === 'remove';
     return (
         <>
             <MemberTable members={members} role={role} setMember={setMember} />
-            {selectedMember && permissions.canManageMember(role, selectedMember.role) && action && (
+            {selectedMember && permissions.canManageMember(role, selectedMember.role) && member && (
                 <MembershipConfirmation
                     destructive={removing}
                     title={removing ? 'Remove member' : 'Change role'}
                     description={
                         removing
                             ? `Remove ${selectedMember.user.name} from this organization? Access is revoked immediately.`
-                            : `Change ${selectedMember.user.name} to ${action.role}?`
+                            : `Change ${selectedMember.user.name} to ${member.role}?`
                     }
                     actionLabel={removing ? 'Remove member' : 'Confirm'}
                     onClose={closeMember}
