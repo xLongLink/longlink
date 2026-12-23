@@ -2,6 +2,7 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import userEvent from '@testing-library/user-event';
 import { act } from 'react';
+import { Link } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
 import { AccountProvider } from '@/platform/account';
@@ -32,6 +33,39 @@ it('withholds approval actions until the server has validated the consent reques
                 );
                 expect(output.querySelector('button[name="decision"][value="deny"]')?.textContent).toBe('Deny');
             });
+        },
+        { path: '/mcp/authorize' }
+    );
+});
+
+it('requires a fresh selection when the authorization request changes', async () => {
+    // Arrange
+    const next = 'https://second.example/callback';
+    using transport = consentRequests((request) =>
+        consent(new URL(request.url).searchParams.get('redirect_uri') ?? undefined)
+    );
+    await withMounted(
+        <AccountProvider>
+            <Link to={`?${new URLSearchParams({ redirect_uri: next })}`}>Next request</Link>
+            <Page />
+        </AccountProvider>,
+        async (output) => {
+            const allow = () => output.querySelector<HTMLButtonElement>('button[value="allow"]');
+            await act(async () => {
+                await vi.waitFor(() => expect(allow()?.disabled).toBe(true));
+            });
+            await selectSolution(output);
+            expect(allow()?.disabled).toBe(false);
+
+            // Act
+            await act(async () => output.querySelector('a')?.click());
+
+            // Assert
+            await act(async () => {
+                await vi.waitFor(() => expect(output.textContent).toContain(next));
+            });
+            expect(allow()?.disabled).toBe(true);
+            expect(output.querySelector('[role="checkbox"]')).toBeNull();
         },
         { path: '/mcp/authorize' }
     );

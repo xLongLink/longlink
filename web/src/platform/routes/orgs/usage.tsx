@@ -6,14 +6,7 @@ import { ApiBoundary } from '@/components/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
 
-import {
-    type CapacityField,
-    type CapacitySection,
-    type OrganizationUsage,
-    type ResourceKey,
-    resources,
-    sections
-} from './capacity';
+import { type CapacitySection, type OrganizationUsage, sections } from './capacity';
 import { CapacityEditor } from './capacity-editor';
 
 const capacityFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
@@ -76,13 +69,17 @@ function UsageDetails({ section, usage, base }: UsageProps) {
     );
 }
 
-interface CapacityProps extends UsageProps {
-    canManage: boolean;
-    editable: boolean;
-    setEditor: (section: CapacitySection) => void;
+function canEdit(section: CapacitySection, usage: OrganizationUsage) {
+    return section === 'database' || usage.has_payment_method;
 }
 
-function CapacityActions({ section, canManage, editable, usage, setEditor }: CapacityProps) {
+interface CapacityActionsProps {
+    section: CapacitySection;
+    usage: OrganizationUsage;
+    onEdit?: (section: CapacitySection) => void;
+}
+
+function CapacityActions({ section, usage, onEdit }: CapacityActionsProps) {
     return (
         <Stack direction="horizontal" wrap="wrap" justify="end" gap={2}>
             {section === 'compute' && (
@@ -91,32 +88,31 @@ function CapacityActions({ section, canManage, editable, usage, setEditor }: Cap
                     <ExternalLink size="1rem" aria-hidden="true" />
                 </Link>
             )}
-            {canManage && !editable && (
-                <Link href="#payment-methods" variant="primary" size="sm">
-                    Add Card
-                </Link>
-            )}
-            {editable && (
-                <Button
-                    type="button"
-                    variant="primary"
-                    size="sm"
-                    disabled={usage.status === 'creating'}
-                    onClick={() => setEditor(section)}
-                >
-                    Edit
-                </Button>
-            )}
+            {onEdit &&
+                (canEdit(section, usage) ? (
+                    <Button
+                        type="button"
+                        variant="primary"
+                        size="sm"
+                        disabled={usage.status === 'creating'}
+                        onClick={() => onEdit(section)}
+                    >
+                        Edit
+                    </Button>
+                ) : (
+                    <Link href="#payment-methods" variant="primary" size="sm">
+                        Add Card
+                    </Link>
+                ))}
         </Stack>
     );
 }
 
-function CapacityCard(props: CapacityProps) {
-    const { section, usage, base } = props;
-    const { title } = sections[section];
-    const cardFields: Partial<Record<ResourceKey, CapacityField>> = sections[section].fields;
+function CapacityCard({ base, ...actions }: CapacityActionsProps & { base: string }) {
+    const { section, usage } = actions;
+    const { title, fields } = sections[section];
     return (
-        <Card title={title} action={<CapacityActions {...props} />}>
+        <Card title={title} action={<CapacityActions {...actions} />}>
             <Stack gap={4}>
                 {section === 'compute' && (
                     <Progress
@@ -127,9 +123,8 @@ function CapacityCard(props: CapacityProps) {
                         valueText={`${usage.solutions} / ${usage.max_solutions}`}
                     />
                 )}
-                {resources.map(({ key, label, scale, unit }) => {
-                    const field = cardFields[key];
-                    if (!field || key === 'storage') return null;
+                {fields.map(({ key, label, scale, unit, field }) => {
+                    if (key === 'storage') return null;
                     return (
                         <Progress
                             key={key}
@@ -154,8 +149,6 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
     });
     const [editor, setEditor] = useState<CapacitySection | null>(null);
 
-    const canEdit = (section: CapacitySection) => canManage && (section === 'database' || usage.has_payment_method);
-
     return (
         <Stack gap={4}>
             <Heading level={2}>Usage</Heading>
@@ -167,9 +160,7 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                         section={section}
                         base={base}
                         usage={usage}
-                        canManage={canManage}
-                        editable={canEdit(section)}
-                        setEditor={setEditor}
+                        onEdit={canManage ? setEditor : undefined}
                     />
                 ))}
                 {usage.status === 'creating' && (
@@ -182,7 +173,7 @@ export default function Usage({ base, canManage }: { base: string; canManage: bo
                         Capacity update failed.
                     </Text>
                 )}
-                {editor && canEdit(editor) && (
+                {editor && canManage && canEdit(editor, usage) && (
                     <CapacityEditor
                         key={editor}
                         base={base}

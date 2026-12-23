@@ -3,7 +3,15 @@ import { noop } from 'es-toolkit';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
-import { manifestResponse, observeView, pageClient, renderPage, sourceResponse, stubFetch } from './solution-fixture';
+import {
+    manifestResponse,
+    observeView,
+    pageClient,
+    renderPage,
+    sourceResponse,
+    stubFetch,
+    stubNavigation
+} from './solution-fixture';
 
 function pendingNavigation() {
     const previousSource = Promise.withResolvers<Response>();
@@ -11,13 +19,8 @@ function pendingNavigation() {
     const assets: Request[] = [];
     const observed: { previousRequest?: Request } = {};
     const source = 'export default function Settings() { return null; }';
-    stubFetch(
+    stubNavigation(
         async (url, request) => {
-            if (url.endsWith('/views.json'))
-                return manifestResponse([
-                    { path: 'home.jsx', route: '/home' },
-                    { path: 'settings.jsx', route: '/settings' }
-                ]);
             if (url.endsWith('/home.jsx')) {
                 observed.previousRequest = request;
 
@@ -77,16 +80,7 @@ it('keeps pending runtime requests alive across tab navigation without retaining
 function failedRuntime() {
     let available = false;
     const runtimeResponse = vi.fn(() => (available ? sourceResponse('') : new Response(null, { status: 503 })));
-    stubFetch(
-        (url) =>
-            url.endsWith('/views.json')
-                ? manifestResponse([
-                      { path: 'home.jsx', route: '/home' },
-                      { path: 'settings.jsx', route: '/settings' }
-                  ])
-                : sourceResponse('export default () => null;'),
-        runtimeResponse
-    );
+    stubNavigation(() => sourceResponse('export default () => null;'), runtimeResponse);
     return {
         runtimeResponse,
         restore: () => {

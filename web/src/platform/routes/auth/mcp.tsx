@@ -12,23 +12,6 @@ import { AuthLayout } from './auth-layout';
 
 type Consent = ReturnType<typeof zConsent.parse>;
 
-function useConsentRequest() {
-    const [params] = useSearchParams();
-    const { data: user, isLoading: loadingUser } = useCurrentUser();
-    const query = params.toString();
-    const {
-        data: consent,
-        isLoading,
-        error
-    } = useQuery({
-        queryKey: ['api', '/api/v1/mcp/consent', query, user?.id],
-        queryFn: async ({ signal }) => await api(`/api/v1/mcp/consent?${query}`, { signal }).json(zConsent),
-        enabled: Boolean(user),
-        retry: false
-    });
-    return { params, query, user, loadingUser, consent, isLoading, error };
-}
-
 function useDecision(params: URLSearchParams) {
     const [organization, setOrganization] = useState('');
     const [selected, setSelected] = useState<string[]>([]);
@@ -39,14 +22,14 @@ function useDecision(params: URLSearchParams) {
 
             if (choice !== 'allow' && choice !== 'deny') throw new Error('An explicit consent decision is required');
 
-            // Preserve the validated request parameters and redirect contract.
+            const approve = choice === 'allow';
             const result = await api
                 .post('/api/v1/mcp/consent', {
                     json: {
                         ...Object.fromEntries(params),
-                        approve: choice === 'allow',
-                        organization_id: choice === 'allow' ? organization : null,
-                        solution_ids: choice === 'allow' ? selected : []
+                        approve,
+                        organization_id: approve ? organization : null,
+                        solution_ids: approve ? selected : []
                     }
                 })
                 .json(zAuthorizationRedirect);
@@ -55,13 +38,11 @@ function useDecision(params: URLSearchParams) {
         }
     });
     const submit = useSubmit(decision.mutateAsync);
-    return { organization, setOrganization, selected, setSelected, decision, submit };
-}
-
-type Decision = ReturnType<typeof useDecision>;
-interface ConsentProps {
-    consent: Consent;
-    state: Decision;
+    function chooseOrganization(value: string | null) {
+        setOrganization(value ?? '');
+        setSelected([]);
+    }
+    return { organization, chooseOrganization, selected, setSelected, decision, submit };
 }
 
 function ConnectionDetails({ consent }: { consent: Consent }) {
@@ -81,51 +62,47 @@ function ConnectionDetails({ consent }: { consent: Consent }) {
     );
 }
 
-function OrganizationChoice({ consent, state }: ConsentProps) {
-    const { organization, setOrganization, setSelected, decision } = state;
+function AccessFields({ consent, state }: { consent: Consent; state: ReturnType<typeof useDecision> }) {
+    const { organization, chooseOrganization, selected, setSelected, decision } = state;
     const organizations = new Map(
         consent.solutions.map((solution) => [solution.organization_id, solution.organization_name])
     );
+    const options = consent.solutions
+        .filter((solution) => solution.organization_id === organization)
+        .map(({ id, name }) => ({
+            value: id,
+            label: name,
+            disabled: selected.length >= 100 && !selected.includes(id)
+        }));
     return (
-        <Field id="mcp-organization" label="Organization">
-            <Select
-                disabled={decision.isPending}
-                options={[
-                    { value: '', label: 'Select an organization' },
-                    ...Array.from(organizations, ([value, label]) => ({ value, label }))
-                ]}
-                value={organization}
-                onChange={(value) => {
-                    setOrganization(value ?? '');
-                    setSelected([]);
-                }}
-            />
-        </Field>
+        <>
+            <Field id="mcp-organization" label="Organization">
+                <Select
+                    disabled={decision.isPending}
+                    options={[
+                        { value: '', label: 'Select an organization' },
+                        ...Array.from(organizations, ([value, label]) => ({ value, label }))
+                    ]}
+                    value={organization}
+                    onChange={chooseOrganization}
+                />
+            </Field>
+            {organization && (
+                <Field label="Solutions">
+                    <CheckboxGroup
+                        value={selected}
+                        onChange={setSelected}
+                        disabled={decision.isPending}
+                        options={options}
+                    />
+                </Field>
+            )}
+        </>
     );
 }
 
-function SolutionChoices({ consent, state }: ConsentProps) {
-    const { organization, selected, setSelected, decision } = state;
-    if (!organization) return null;
-    return (
-        <Field label="Solutions">
-            <CheckboxGroup
-                value={selected}
-                onChange={setSelected}
-                disabled={decision.isPending}
-                options={consent.solutions
-                    .filter((solution) => solution.organization_id === organization)
-                    .map(({ id, name }) => ({
-                        value: id,
-                        label: name,
-                        disabled: selected.length >= 100 && !selected.includes(id)
-                    }))}
-            />
-        </Field>
-    );
-}
-
-function ConsentForm({ consent, state }: ConsentProps) {
+function ConsentForm({ consent, params }: { consent: Consent; params: URLSearchParams }) {
+    const state = useDecision(params);
     const { decision, submit, selected } = state;
     return (
         <Form
@@ -139,8 +116,7 @@ function ConsentForm({ consent, state }: ConsentProps) {
             <fieldset disabled={decision.isPending}>
                 <Stack gap={4}>
                     <ConnectionDetails consent={consent} />
-                    <OrganizationChoice consent={consent} state={state} />
-                    <SolutionChoices consent={consent} state={state} />
+                    <AccessFields consent={consent} state={state} />
                     {consent.solutions.length === 0 ? (
                         <Text as="p" size="sm">
                             No Solutions are available with your current permissions.
@@ -167,8 +143,20 @@ function ConsentForm({ consent, state }: ConsentProps) {
 
 /** Reuses browser login before granting selected Solutions to an account-level connector. */
 export default function McpAuthorization() {
-    const { params, query, user, loadingUser, consent, isLoading, error } = useConsentRequest();
-    const state = useDecision(params);
+    const [params] = useSearchParams();
+    const { data: user, isLoading: loadingUser } = useCurrentUser();
+    const query = params.toString();
+    const {
+        data: consent,
+        isLoading,
+        error
+    } = useQuery({
+        queryKey: ['api', '/api/v1/mcp/consent', query, user?.id],
+        queryFn: async ({ signal }) => await api(`/api/v1/mcp/consent?${query}`, { signal }).json(zConsent),
+        enabled: Boolean(user),
+        retry: false
+    });
+
     // Preserve only this first-party approval route across password or provider login.
     if (loadingUser) return <title>Authorize MCP | LongLink</title>;
 
@@ -182,7 +170,7 @@ export default function McpAuthorization() {
             <Separator />
             {isLoading ? <Text as="p">Loading authorization request…</Text> : null}
             {error ? <Text as="p">This authorization request is invalid.</Text> : null}
-            {consent ? <ConsentForm consent={consent} state={state} /> : null}
+            {consent && <ConsentForm key={`${user.id}:${query}`} consent={consent} params={params} />}
         </AuthLayout>
     );
 }

@@ -90,20 +90,22 @@ export const manifestSchema = z
         tabs: z.array(tabSchema),
         development_users: z.array(developmentUserSchema).optional()
     })
-    .superRefine((manifest, context) => {
-        const routes = new Set(manifest.views.map((view) => view.route));
-        const tabs = new Set<string>();
+    .transform((manifest, context) => {
+        const paths = new Map(manifest.views.map((view) => [view.route, view.path]));
 
         // Explicit tabs must reference unique routes from the full View catalog.
-        for (const [index, tab] of manifest.tabs.entries()) {
-            if (!routes.has(tab.route) || tabs.has(tab.route)) {
+        const tabs = manifest.tabs.map((tab, index) => {
+            const path = paths.get(tab.route);
+            if (path === undefined) {
                 context.addIssue({
                     code: 'custom',
                     message: 'Tabs must reference unique Views',
                     path: ['tabs', index, 'route']
                 });
+                return z.NEVER;
             }
-
-            tabs.add(tab.route);
-        }
+            paths.delete(tab.route);
+            return { ...tab, path };
+        });
+        return { ...manifest, tabs };
     });

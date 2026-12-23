@@ -7,26 +7,12 @@ import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
-import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import Usage from '@/platform/routes/orgs/usage';
 
 import { withMounted } from '../../../render';
+import { base, usage } from './capacity-fixture';
 
-const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
-const available = schemas.zOrganizationUsage.parse({
-    status: 'running',
-    database_state: 'available',
-    solutions: 1,
-    max_solutions: 10,
-    stripe_enabled: true,
-    has_payment_method: false,
-    compute_cpu_millicores: 1000,
-    compute_ram_bytes: 1_073_741_824,
-    storage_bytes: 1_073_741_824,
-    database_cpu_millicores: 1000,
-    database_ram_bytes: 1_073_741_824,
-    database_storage_bytes: 1_073_741_824
-});
+const available = { ...usage, has_payment_method: false, database_storage_bytes: 2_147_483_648 };
 
 async function databaseEditor(output: HTMLElement) {
     await vi.waitFor(() => expect(output.textContent).toContain('Database usage unavailable.'));
@@ -62,9 +48,8 @@ async function reopenDatabase(edit: HTMLButtonElement) {
 }
 
 function metricsSession() {
-    const usage = available;
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
-    client.setQueryData(['api', `${base}/usage`], usage);
+    client.setQueryData(['api', `${base}/usage`], available);
     let metricsAvailable = false;
     const patches = vi.fn();
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
@@ -113,23 +98,9 @@ it('keeps database editing available with failed metrics and cancels without sav
     );
 });
 
-const usage = schemas.zOrganizationUsage.parse({
-    status: 'running',
-    database_state: 'sleeping',
-    solutions: 1,
-    max_solutions: 10,
-    stripe_enabled: true,
-    has_payment_method: false,
-    compute_cpu_millicores: 1000,
-    compute_ram_bytes: 1_073_741_824,
-    storage_bytes: 10_737_418_240,
-    database_cpu_millicores: 1000,
-    database_ram_bytes: 1_073_741_824,
-    database_storage_bytes: 2_147_483_648
-});
 function sleepingDatabase() {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnMount: false } } });
-    client.setQueryData(['api', `${base}/usage`], usage);
+    client.setQueryData(['api', `${base}/usage`], { ...available, database_state: 'sleeping' });
     client.setQueryData(['api', `${base}/storage`], { space_used: 1_073_741_824, quota_bytes: 10_737_418_240 });
     const measurements = vi.fn();
     const polls = vi.fn();
@@ -139,7 +110,7 @@ function sleepingDatabase() {
         if (request.method !== 'GET') throw new Error('Unexpected method');
         if (path === `${base}/usage`) {
             polls();
-            return Response.json({ ...usage, database_state: 'available' });
+            return Response.json(available);
         }
         if (path !== `${base}/database`) throw new Error('Unexpected request');
         measurements();
@@ -175,7 +146,7 @@ async function wakeDatabase(database: Database, { client, measurements }: Sessio
 
     // Act
     await act(async () => {
-        client.setQueryData(['api', `${base}/usage`], { ...usage, database_state: 'waking' });
+        client.setQueryData(['api', `${base}/usage`], { ...available, database_state: 'waking' });
     });
 
     // Assert
@@ -196,7 +167,7 @@ async function expectPollingStopped({ polls }: Session) {
 
 async function failDatabase(database: Database, { client }: Session) {
     await act(async () => {
-        client.setQueryData(['api', `${base}/usage`], { ...usage, database_state: 'failed' });
+        client.setQueryData(['api', `${base}/usage`], { ...available, database_state: 'failed' });
     });
     await vi.waitFor(() =>
         expect(database?.querySelector('[role="alert"]')?.textContent).toBe('Database unavailable.')

@@ -98,13 +98,16 @@ export function SettingsSections({ membership }: { membership: OrganizationConte
 
     const { solutions } = organizationSettings;
     const general = (
-        <GeneralSection
-            base={base}
-            tags={tags}
-            name={organization.name}
-            canMaintain={canMaintain}
-            canDelete={isOwner}
-        />
+        <Stack gap={4}>
+            <Box minHeight="2rem" align="end">
+                <Heading level={2} trim>
+                    General
+                </Heading>
+            </Box>
+            <Separator />
+            <TabsSection base={base} tags={tags} canMaintain={canMaintain} />
+            {isOwner && <DeleteOrganization base={base} name={organization.name} />}
+        </Stack>
     );
 
     return (
@@ -171,33 +174,6 @@ function DeleteOrganization({ name, base }: { name: string; base: string }) {
                     </Button>
                 }
             />
-        </Stack>
-    );
-}
-
-function GeneralSection({
-    base,
-    tags,
-    name,
-    canMaintain,
-    canDelete
-}: {
-    base: string;
-    tags: OrganizationContext['tags'];
-    name: string;
-    canMaintain: boolean;
-    canDelete: boolean;
-}) {
-    return (
-        <Stack gap={4}>
-            <Box minHeight="2rem" align="end">
-                <Heading level={2} trim>
-                    General
-                </Heading>
-            </Box>
-            <Separator />
-            <TabsSection base={base} tags={tags} canMaintain={canMaintain} />
-            {canDelete && <DeleteOrganization base={base} name={name} />}
         </Stack>
     );
 }

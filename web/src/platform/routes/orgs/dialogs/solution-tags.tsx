@@ -6,7 +6,7 @@ import type { z } from 'zod';
 import { TagsSketch } from '@/components/svg/tags';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useSubmit } from '@/lib/hooks/use-submit';
+import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import type { Solution } from '@/platform/hooks/use-organization-solutions';
 
@@ -26,13 +26,14 @@ export function SolutionTags({ organizationId, tags, solution, onSaved, onClose 
         defaultValues: { tag_ids: solution.tag_ids ?? [] }
     });
     const selected = useWatch({ control: form.control, name: 'tag_ids' });
-    const submit = useSubmit(
-        async (data: z.output<typeof schemas.zSolutionTagsWrite>) => {
-            await api.patch(`/api/v1/organizations/${organizationId}/solutions/${solution.id}/tags`, { json: data });
+    const submit = useFormSubmit(
+        form,
+        async (json) => {
+            await api.patch(`/api/v1/organizations/${organizationId}/solutions/${solution.id}/tags`, { json });
             await onSaved();
             onClose();
         },
-        () => form.setError('root', { message: 'Could not save the tags. Please try again.' })
+        'Could not save the tags. Please try again.'
     );
 
     return (
@@ -40,7 +41,7 @@ export function SolutionTags({ organizationId, tags, solution, onSaved, onClose 
             form={form}
             title={`Tags for ${solution.name}`}
             illustration={<TagsSketch />}
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={submit}
             onClose={onClose}
             action="Save"
         >

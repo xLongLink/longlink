@@ -31,7 +31,7 @@ export function consent(redirect = 'https://client.example/callback', solutions 
 }
 
 export function consentRequests(
-    read: () => Promise<Response> | Response,
+    read: (request: Request) => Promise<Response> | Response,
     decide?: (request: Request) => Promise<Response> | Response
 ) {
     const requests: Request[] = [];
@@ -44,7 +44,7 @@ export function consentRequests(
         if (request.method === 'GET' && pathname === '/api/v1/me') return Response.json(user);
 
         if (pathname === '/api/v1/mcp/consent') {
-            if (request.method === 'GET') return await read();
+            if (request.method === 'GET') return await read(request);
             if (request.method === 'POST' && decide) return await decide(request);
         }
         throw new Error(`Unexpected request: ${request.method} ${request.url}`);

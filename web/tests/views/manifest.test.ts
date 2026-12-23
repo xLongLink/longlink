@@ -37,6 +37,18 @@ describe('viewsSchema', () => {
 
 describe('manifestSchema', () => {
     it.each([
+        { tabs: [{ route: '/missing' }], index: 0 },
+        { tabs: [{ route: '/home' }, { route: '/home' }], index: 1 }
+    ])('rejects an unresolved or repeated tab at index $index', ({ tabs, index }) => {
+        const views = [{ path: 'home.jsx', route: '/home' }];
+        const runtime = { version: 'a'.repeat(64), modules: {} };
+
+        const result = manifestSchema.safeParse({ views, runtime, tabs });
+
+        expect(result).toMatchObject({ success: false, error: { issues: [{ path: ['tabs', index, 'route'] }] } });
+    });
+
+    it.each([
         { runtime: { version: 'a'.repeat(64) }, tabs: [] },
         { runtime: { version: 'a'.repeat(64), modules: {} } }
     ])('rejects a catalog missing required runtime or navigation metadata: %j', (metadata) => {
