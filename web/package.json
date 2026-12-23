@@ -62,7 +62,7 @@
         "remark-frontmatter": "^5.0.0",
         "remark-mdx-frontmatter": "^6.0.0",
         "tailwindcss": "^4.3.5",
-        "typescript": "6.0.3",
+        "typescript": "7.1.2",
         "typescript7": "npm:typescript@7.1.2"
     },
     "patchedDependencies": {
