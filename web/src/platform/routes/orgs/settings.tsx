@@ -1,9 +1,9 @@
 import { useConfirm } from '@xlonglink/core/hooks';
-import { Avatar, Box, Button, Card, ConfirmationProvider, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { Avatar, Box, Button, Card, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
 import type { ReactNode } from 'react';
 import { useOutletContext } from 'react-router';
 
-import { ApiBoundary } from '@/components/api';
+import { ApiBoundary, ApiConfirmationProvider } from '@/components/api';
 import { api } from '@/lib/api';
 import { SettingsMenu } from '@/platform/components/settings-menu';
 import type { OrganizationContext } from '@/platform/layouts/organization';
@@ -25,7 +25,7 @@ function panel(value: string, label: string, content: ReactNode) {
         label,
         content: (
             <ApiBoundary key={value}>
-                <ConfirmationProvider>{content}</ConfirmationProvider>
+                <ApiConfirmationProvider>{content}</ApiConfirmationProvider>
             </ApiBoundary>
         )
     };

@@ -5,6 +5,7 @@ import { act } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { expect, it, vi } from 'vitest';
 
+import { ApiErrorContext } from '@/lib/errors';
 import Page from '@/platform/routes/admin/compute';
 
 import { mockFetch } from '../../../http';
@@ -191,11 +192,17 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
 
     try {
         await withMounted(
-            <TestAccountProvider>
-                <ErrorBoundary fallback="Failed to load compute">
-                    <Page />
-                </ErrorBoundary>
-            </TestAccountProvider>,
+            <ApiErrorContext
+                value={(error) => {
+                    throw error;
+                }}
+            >
+                <TestAccountProvider>
+                    <ErrorBoundary fallback="Failed to load compute">
+                        <Page />
+                    </ErrorBoundary>
+                </TestAccountProvider>
+            </ApiErrorContext>,
             async (output) => {
                 const finishDismissed = await reopenRegistration(output, user, writes);
                 await fillMetadata(user);

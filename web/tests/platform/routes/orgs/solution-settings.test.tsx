@@ -13,6 +13,7 @@ import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 import { mockFetch } from '../../../http';
 import { referencedElement, waitForRender, withMounted } from '../../../render';
 import { membership } from '../../render';
+import { base, withOrganizationSettings } from './settings-fixture';
 import { solution } from './solution-fixture';
 
 /** Loads a populated settings table through the real query and response schema. */
@@ -57,11 +58,53 @@ it('shows existing solutions without creation or row actions to readers', async 
     });
 });
 
+it('reports a failed publication once and lets the owner retry without changing visibility early', async () => {
+    // Arrange
+    let published = false;
+    let attempts = 0;
+    using transport = mockFetch(async (request, path) => {
+        if (request.method === 'GET' && path === `${base}/solutions`) {
+            return Response.json([{ ...solution, public: published }]);
+        }
+        if (request.method === 'PATCH' && path === `/api/v1/solutions/${solution.id}/visibility`) {
+            attempts += 1;
+            if (attempts === 1) throw new Error('Transport details');
+            published = (await request.json()).public;
+            return new Response(null, { status: 204 });
+        }
+        throw new Error(`Unexpected request: ${request.method} ${path}`);
+    });
+
+    await withOrganizationSettings(
+        { access: membership, memberRows: [], fragment: 'solutions', expectedErrors: [expect.any(Error)] },
+        async (output) => {
+            await waitForRender(() => expect(output.querySelector('[role="switch"]')).not.toBeNull());
+            const toggle = output.querySelector<HTMLElement>('[role="switch"]');
+            if (!toggle) throw new Error('Missing visibility switch');
+
+            // Act
+            await act(async () => toggle.click());
+            const confirm = [...document.querySelectorAll<HTMLButtonElement>('[role="alertdialog"] button')].find(
+                (button) => button.textContent === 'Make public'
+            );
+            if (!confirm) throw new Error('Missing publication confirmation');
+            await act(async () => confirm.click());
+
+            // Assert
+            await waitForRender(() => expect(confirm.disabled).toBe(false));
+            expect(toggle.getAttribute('aria-checked')).toBe('false');
+            expect(document.querySelector('[role="alertdialog"] [role="alert"]')).toBeNull();
+            await act(async () => confirm.click());
+            await waitForRender(() => expect(toggle.getAttribute('aria-checked')).toBe('true'));
+            expect(document.querySelector('[role="alertdialog"]')).toBeNull();
+        }
+    );
+});
+
 const tagId = '00000000-0000-4000-8000-000000000005';
 
 function tagTransport() {
     const events = userEvent.setup();
-    const base = `/api/v1/organizations/${membership.organization.id}`;
     const writes: unknown[] = [];
     let tagIds = [tagId];
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();

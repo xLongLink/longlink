@@ -1,17 +1,8 @@
 import { useSuspenseQueries } from '@tanstack/react-query';
 import { useConfirm } from '@xlonglink/core/hooks';
-import {
-    Button,
-    CheckboxGroup,
-    ConfirmationProvider,
-    Field,
-    Form,
-    Heading,
-    Separator,
-    Stack,
-    Text
-} from '@xlonglink/core/ui';
+import { Button, CheckboxGroup, Field, Form, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
 
+import { ApiConfirmationProvider } from '@/components/api';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
@@ -158,7 +149,7 @@ export default function Connections() {
             <ConnectionHeader resource={metadata.resource} />
             {connections.length === 0 ? <Text size="sm">No connected apps.</Text> : null}
             {connections.map((connection) => (
-                <ConfirmationProvider key={connection.id}>
+                <ApiConfirmationProvider key={connection.id}>
                     <ConnectedApp
                         connection={connection}
                         names={names}
@@ -166,7 +157,7 @@ export default function Connections() {
                         onDisconnect={async () => await updateAccess(connection.id, [])}
                         onSave={(ids) => saveAccess(connection.id, ids)}
                     />
-                </ConfirmationProvider>
+                </ApiConfirmationProvider>
             ))}
         </Stack>
     );

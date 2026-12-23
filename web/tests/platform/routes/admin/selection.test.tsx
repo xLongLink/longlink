@@ -151,6 +151,7 @@ for (const { name, Page, item } of [
         await vi.waitFor(() =>
             expect(dialog?.querySelector('[role="alert"]')?.textContent).toContain('Deletion unavailable')
         );
+        expect(document.querySelector('[data-sonner-toast][data-type="error"]')).toBeNull();
         expect(document.querySelector('[role="alertdialog"]')).toBe(dialog);
         expect(deletions).toEqual([`/api/v1/${name}/${item.id}`]);
     }
