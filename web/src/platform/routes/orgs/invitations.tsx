@@ -15,14 +15,10 @@ export default function InvitationsSection({ base, role }: { base: string; role:
     const canMaintain = permissions.canMaintain(role);
     const path = `${base}/invitations`;
     const [invitations, invalidateInvitations] = useApi(path, schemas.zOrganizationInvitationResponse.array());
-    const { isPending: revoking, run } = useAction();
-
-    function revokeInvitation(id: string) {
-        run(async () => {
-            await api.delete(`${path}/${id}`);
-            await invalidateInvitations();
-        });
-    }
+    const revoke = useAction(async (id: string) => {
+        await api.delete(`${path}/${id}`);
+        await invalidateInvitations();
+    });
 
     return (
         <>
@@ -49,9 +45,9 @@ export default function InvitationsSection({ base, role }: { base: string; role:
                             <TableCell align="end">
                                 <Button
                                     variant="destructive"
-                                    disabled={revoking}
-                                    aria-busy={revoking || undefined}
-                                    onClick={() => revokeInvitation(row.id)}
+                                    disabled={revoke.isPending}
+                                    aria-busy={revoke.isPending || undefined}
+                                    onClick={() => revoke.run(row.id)}
                                 >
                                     Revoke
                                 </Button>

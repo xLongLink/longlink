@@ -11,24 +11,22 @@ import { useAction } from '@/platform/hooks/use-action';
 export default function PaymentMethods({ base, canManage }: { base: string; canManage: boolean }) {
     const [usage] = useApi(`${base}/usage`, schemas.zOrganizationUsage);
     const available = usage.stripe_enabled && canManage;
-    const { isPending: pending, run } = useAction();
-
-    /** Opens owner-authorized Stripe card registration without an immediate payment. */
-    function registerCard() {
-        run(async () => {
-            const response = await api.post(`${base}/cards/checkout`).json(schemas.zPaymentRedirect);
-
-            // Redirect only after validating the API's hosted URL.
-            window.location.assign(response.url);
-        });
-    }
+    const checkout = useAction(async () => {
+        const response = await api.post(`${base}/cards/checkout`).json(schemas.zPaymentRedirect);
+        window.location.assign(response.url);
+    });
 
     return (
         <SettingsSection
             title="Payment Methods"
             action={
                 available && (
-                    <Button size="sm" disabled={pending} aria-busy={pending || undefined} onClick={registerCard}>
+                    <Button
+                        size="sm"
+                        disabled={checkout.isPending}
+                        aria-busy={checkout.isPending || undefined}
+                        onClick={checkout.run}
+                    >
                         Add card
                     </Button>
                 )

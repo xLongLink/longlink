@@ -27,14 +27,10 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
     const path = `${base}/tags`;
     const refreshTags = useApiInvalidation(path);
     const refreshSolutions = useApiInvalidation(`${base}/solutions`);
-    const { isPending, run } = useAction();
-
-    function move(id: string, direction: 'up' | 'down') {
-        run(async () => {
-            await api.post(`${path}/${id}/move`, { json: { direction } });
-            await refreshTags();
-        });
-    }
+    const move = useAction(async (id: string, direction: 'up' | 'down') => {
+        await api.post(`${path}/${id}/move`, { json: { direction } });
+        await refreshTags();
+    });
 
     function deleteTab(tag: Tag) {
         confirm({
@@ -50,15 +46,15 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
     }
 
     function actions(tag: Tag, index: number): DropdownItem[] {
-        if (isPending) return [];
+        if (move.isPending) return [];
         return [
             { label: 'Edit', icon: 'pencil', onClick: () => edit({ tag }) },
-            { label: 'Move Up', icon: 'arrow-up', disabled: index === 0, onClick: () => move(tag.id, 'up') },
+            { label: 'Move Up', icon: 'arrow-up', disabled: index === 0, onClick: () => move.run(tag.id, 'up') },
             {
                 label: 'Move Down',
                 icon: 'arrow-down',
                 disabled: index === tags.length - 1,
-                onClick: () => move(tag.id, 'down')
+                onClick: () => move.run(tag.id, 'down')
             },
             { label: 'Delete', icon: 'trash', variant: 'destructive', onClick: () => deleteTab(tag) }
         ];

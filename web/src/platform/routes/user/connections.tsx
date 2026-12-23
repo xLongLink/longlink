@@ -20,15 +20,11 @@ const queries = [
 type Connection = ReturnType<typeof schemas.zTokenSummary.parse>;
 
 function ConnectionHeader({ resource }: { resource: string }) {
-    const { isPending, run } = useAction();
     const notify = useNotification();
-
-    function copyUrl() {
-        run(async () => {
-            await navigator.clipboard.writeText(resource);
-            notify('Copied');
-        });
-    }
+    const copy = useAction(async () => {
+        await navigator.clipboard.writeText(resource);
+        notify('Copied');
+    });
 
     return (
         <Stack gap={4}>
@@ -39,9 +35,9 @@ function ConnectionHeader({ resource }: { resource: string }) {
                 <Button
                     variant="outline"
                     size="sm"
-                    disabled={isPending}
-                    aria-busy={isPending || undefined}
-                    onClick={copyUrl}
+                    disabled={copy.isPending}
+                    aria-busy={copy.isPending || undefined}
+                    onClick={copy.run}
                 >
                     Copy MCP server URL
                 </Button>
@@ -54,16 +50,21 @@ function ConnectionHeader({ resource }: { resource: string }) {
     );
 }
 
-interface ConnectedAppProps {
-    connection: Connection;
-    names: ReadonlyMap<string, string>;
-    isPending: boolean;
-    onDisconnect: () => Promise<void>;
-    onSave: (ids: FormDataEntryValue[]) => void;
-}
-
-function ConnectedApp({ connection, names, isPending, onDisconnect, onSave }: ConnectedAppProps) {
+function ConnectedApp({ connection, names }: { connection: Connection; names: ReadonlyMap<string, string> }) {
     const confirm = useConfirm();
+    const invalidate = useApiInvalidation(tokensPath);
+    const notify = useNotification();
+
+    async function updateAccess(ids: FormDataEntryValue[]) {
+        const endpoint = `${tokensPath}/${connection.id}`;
+        await (ids.length === 0 ? api.delete(endpoint) : api.patch(endpoint, { json: { solution_ids: ids } }));
+        await invalidate();
+    }
+
+    const { run, isPending } = useAction(async (ids: FormDataEntryValue[]) => {
+        await updateAccess(ids);
+        notify(ids.length === 0 ? 'Disconnected' : 'Access updated');
+    });
 
     function disconnect() {
         confirm({
@@ -71,7 +72,7 @@ function ConnectedApp({ connection, names, isPending, onDisconnect, onSave }: Co
             description: `Revoke ${connection.client_name}'s access to LongLink?`,
             actionLabel: 'Disconnect',
             actionVariant: 'destructive',
-            onAction: onDisconnect
+            onAction: () => updateAccess([])
         });
     }
 
@@ -94,8 +95,7 @@ function ConnectedApp({ connection, names, isPending, onDisconnect, onSave }: Co
                 key={connection.solution_ids.join(',')}
                 onSubmit={(event) => {
                     event.preventDefault();
-                    const data = new FormData(event.currentTarget);
-                    onSave(data.getAll('solution'));
+                    run(new FormData(event.currentTarget).getAll('solution'));
                 }}
             >
                 <Stack>
@@ -109,7 +109,13 @@ function ConnectedApp({ connection, names, isPending, onDisconnect, onSave }: Co
                         />
                     </Field>
                     <Stack direction="horizontal" align="center" gap={3} wrap="wrap">
-                        <Button type="submit" variant="outline" size="sm" disabled={isPending}>
+                        <Button
+                            type="submit"
+                            variant="outline"
+                            size="sm"
+                            disabled={isPending}
+                            aria-busy={isPending || undefined}
+                        >
                             Save access
                         </Button>
                         <Text size="xs" tone="muted">
@@ -127,22 +133,6 @@ function ConnectedApp({ connection, names, isPending, onDisconnect, onSave }: Co
 export default function Connections() {
     const [{ data: metadata }, { data: connections }, { data: solutions }] = useSuspenseQueries({ queries });
     const names = new Map(solutions.map(({ id, name }) => [id, name]));
-    const invalidate = useApiInvalidation(tokensPath);
-    const { isPending, run } = useAction();
-    const notify = useNotification();
-
-    async function updateAccess(id: string, ids: FormDataEntryValue[]) {
-        const endpoint = `${tokensPath}/${id}`;
-        await (ids.length === 0 ? api.delete(endpoint) : api.patch(endpoint, { json: { solution_ids: ids } }));
-        await invalidate();
-    }
-
-    function saveAccess(id: string, ids: FormDataEntryValue[]) {
-        run(async () => {
-            await updateAccess(id, ids);
-            notify(ids.length === 0 ? 'Disconnected' : 'Access updated');
-        });
-    }
 
     return (
         <Stack gap={6}>
@@ -150,13 +140,7 @@ export default function Connections() {
             {connections.length === 0 ? <Text size="sm">No connected apps.</Text> : null}
             {connections.map((connection) => (
                 <ApiConfirmationProvider key={connection.id}>
-                    <ConnectedApp
-                        connection={connection}
-                        names={names}
-                        isPending={isPending}
-                        onDisconnect={async () => await updateAccess(connection.id, [])}
-                        onSave={(ids) => saveAccess(connection.id, ids)}
-                    />
+                    <ConnectedApp connection={connection} names={names} />
                 </ApiConfirmationProvider>
             ))}
         </Stack>

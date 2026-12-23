@@ -87,7 +87,6 @@ function accessPath(base: string, userId: string) {
 
 function usePermissions({ base, members, settings, onClose }: MemberProps) {
     const client = useQueryClient();
-    const { run, isPending } = useAction();
     const [roles, setRoles] = useState(() => new Map<string, string>());
 
     // Load independent assignments together so every member appears in the table.
@@ -115,17 +114,15 @@ function usePermissions({ base, members, settings, onClose }: MemberProps) {
     }
 
     // Acknowledge each saved assignment before proceeding so failed saves can be retried safely.
-    function save() {
-        run(async () => {
-            for (const { user } of members) {
-                const selected = roles.get(user.id);
-                if (selected !== undefined) await saveRole(user.id, selected);
-            }
-            onClose();
-        });
-    }
+    const { run, isPending } = useAction(async () => {
+        for (const { user } of members) {
+            const selected = roles.get(user.id);
+            if (selected !== undefined) await saveRole(user.id, selected);
+        }
+        onClose();
+    });
 
-    return { roles, setDraft, isPending, save, assignments };
+    return { roles, setDraft, isPending, save: run, assignments };
 }
 
 type PermissionRowsProps = ReturnType<typeof usePermissions> & Pick<MemberProps, 'members' | 'settings'>;
