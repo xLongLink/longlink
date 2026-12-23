@@ -2,7 +2,6 @@ import { type ColumnDef, type DataGridFeatures, useTable } from '@xlonglink/core
 import { CardLayout } from '@xlonglink/core/layouts';
 import {
     Button,
-    ConfirmationProvider,
     DataGrid,
     DataGridPagination,
     DataGridScrollArea,
@@ -17,6 +16,7 @@ import {
 import type { StandardSchemaV1 } from 'ky';
 import type { ComponentType } from 'react';
 
+import { ApiConfirmationProvider } from '@/components/api';
 import { useApi } from '@/lib/hooks/use-api';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { adminDashboard } from '@/platform/admin';
@@ -78,7 +78,7 @@ export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
     return (
         <CardLayout {...adminDashboard} sidebarFooter={<ProfileMenu />}>
             <Stack fill container={1056} gap={2} padding={2}>
-                <ConfirmationProvider>
+                <ApiConfirmationProvider>
                     <title>{`${title} | LongLink`}</title>
                     <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
                         <Heading level={1}>{title}</Heading>
@@ -119,7 +119,7 @@ export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
                             invalidate={invalidate}
                         />
                     )}
-                </ConfirmationProvider>
+                </ApiConfirmationProvider>
             </Stack>
         </CardLayout>
     );

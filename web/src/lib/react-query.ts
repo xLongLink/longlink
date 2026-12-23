@@ -53,7 +53,7 @@ export function createQueryRuntime(
     function reportError(cause: unknown, shouldNotify = true) {
         if (isCanceledRequest(cause)) return;
         if (platformSession && isPlatformUnauthorized(cause)) void refreshIdentity(client, notifyError);
-        if (shouldNotify) notifyError(cause);
+        notifyError(cause, shouldNotify);
     }
 
     if (platformSession) {

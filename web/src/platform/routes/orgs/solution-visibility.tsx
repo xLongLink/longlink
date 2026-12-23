@@ -22,7 +22,9 @@ function useVisibility({ solution, invalidate }: VisibilityProps) {
         onSuccess: async () => {
             await Promise.all([invalidate(), client.invalidateQueries({ predicate: isPublicSolutionQuery })]);
         },
-        onError: reportError
+        onError: (error, isPublic) => {
+            if (!isPublic) reportError(error);
+        }
     });
 }
 
