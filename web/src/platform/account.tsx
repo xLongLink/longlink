@@ -12,14 +12,9 @@ import { type AccountQuery, CurrentUserContext, currentUserMutationKey } from '@
 function useAccountAppearance(currentUser: AccountQuery) {
     const { data: user, error } = currentUser;
     const accountId = user?.id;
-    const isSaving = useIsMutating({ mutationKey: currentUserMutationKey }) > 0;
+    const theme = user?.theme;
+    const isSaving = useIsMutating({ mutationKey: currentUserMutationKey(accountId) }) > 0;
     const isAnonymous = !user && (user === null || (error instanceof ApiError && error.status === 401));
-
-    // Derive previews and saved preferences directly from the authoritative user query.
-    const fallback = isAnonymous ? defaultAppearance : undefined;
-    const preference = user ? { theme: user.theme } : fallback;
-
-    const cachedPreference = preference && JSON.stringify(preference);
 
     // Never carry one account's cached theme into an anonymous or different account session.
     useEffect(() => {
@@ -30,16 +25,18 @@ function useAccountAppearance(currentUser: AccountQuery) {
         }
 
         // Keep previews local until the profile write settles.
-        if (accountId === undefined || accountId === '' || cachedPreference === undefined || isSaving) return;
+        if (!accountId || !theme || isSaving || error) return;
 
         try {
-            if (localStorage.getItem(appearanceCacheKey) !== cachedPreference)
-                localStorage.setItem(appearanceCacheKey, cachedPreference);
+            const preference = JSON.stringify({ theme });
+            if (localStorage.getItem(appearanceCacheKey) !== preference)
+                localStorage.setItem(appearanceCacheKey, preference);
         } catch {
             // Saving to the account does not depend on browser storage.
         }
-    }, [accountId, cachedPreference, isAnonymous, isSaving]);
-    return preference;
+    }, [accountId, theme, isAnonymous, isSaving, error]);
+    if (isAnonymous) return defaultAppearance;
+    return theme ? { theme } : undefined;
 }
 
 function useSessionRefresh(refetch: AccountQuery['refetch']) {

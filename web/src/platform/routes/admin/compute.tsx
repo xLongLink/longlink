@@ -22,25 +22,6 @@ const columns: ListingColumns<ComputeRow> = [
     }
 ];
 
-function ComputeDetails({ metadata }: { metadata: ComputeRow }) {
-    return (
-        <Stack gap={2}>
-            <Text>
-                <Text weight="bold">Gateway</Text> {metadata.gateway_url}
-            </Text>
-            <Text>
-                <Text weight="bold">Database storage class</Text> {metadata.database_storage_class}
-            </Text>
-            <Text>
-                <Text weight="bold">ID</Text> {metadata.id}
-            </Text>
-            <Text>
-                <Text weight="bold">Storage endpoint</Text> {metadata.storage_endpoint}
-            </Text>
-        </Stack>
-    );
-}
-
 export default function Compute() {
     return (
         <Listing
@@ -52,7 +33,12 @@ export default function Compute() {
             action={{ label: 'Register Compute', dialog: ComputeRegistration }}
             metadata={{
                 title: 'Compute metadata',
-                details: ComputeDetails,
+                details: (compute) => ({
+                    Gateway: compute.gateway_url,
+                    'Database storage class': compute.database_storage_class,
+                    ID: compute.id,
+                    'Storage endpoint': compute.storage_endpoint
+                }),
                 deletion: {
                     title: 'Delete compute',
                     description: (metadata) =>

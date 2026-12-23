@@ -1,9 +1,10 @@
-import { Avatar, Badge, Link, Stack, Text, Timestamp } from '@xlonglink/core/ui';
+import { Avatar, Link, Stack, Text, Timestamp } from '@xlonglink/core/ui';
 
 import { zPageSolutionResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import { StatusBadge } from '@/platform/components/status-badge';
 
 import { Listing, type ListingColumns } from './listing';
+import { MetadataStatus } from './metadata';
 
 type SolutionRow = ReturnType<typeof zPageSolutionResponse.parse>['items'][number];
 
@@ -54,40 +55,6 @@ const columns: ListingColumns<SolutionRow> = [
     }
 ];
 
-function SolutionDetails({ metadata }: { metadata: SolutionRow }) {
-    return (
-        <Stack gap={2}>
-            <Text>
-                <Text weight="bold">Status</Text>{' '}
-                <Badge variant={metadata.status === 'failed' ? 'destructive' : 'secondary'}>{metadata.status}</Badge>
-            </Text>
-            <Text>
-                <Text weight="bold">Organization</Text> {metadata.organization.name}
-            </Text>
-            <Text>
-                <Text weight="bold">Desired image</Text> {metadata.image_desired}
-            </Text>
-            <Text>
-                <Text weight="bold">Desired revision</Text> {metadata.desired_revision_id ?? 'Not selected'}
-            </Text>
-            <Text>
-                <Text weight="bold">Last deployed revision</Text> {metadata.deployed_revision_id ?? 'Never deployed'}
-            </Text>
-            <Text>
-                <Text weight="bold">ID</Text> {metadata.id}
-            </Text>
-            {Boolean(metadata.description) && (
-                <Text>
-                    <Text weight="bold">Description</Text> {metadata.description}
-                </Text>
-            )}
-            <Text>
-                <Text weight="bold">Created</Text> <Timestamp value={metadata.created_at} />
-            </Text>
-        </Stack>
-    );
-}
-
 export default function Solutions() {
     return (
         <Listing
@@ -98,7 +65,16 @@ export default function Solutions() {
             columns={columns}
             metadata={{
                 title: 'Solution metadata',
-                details: SolutionDetails,
+                details: (solution) => ({
+                    Status: <MetadataStatus status={solution.status} />,
+                    Organization: solution.organization.name,
+                    'Desired image': solution.image_desired,
+                    'Desired revision': solution.desired_revision_id ?? 'Not selected',
+                    'Last deployed revision': solution.deployed_revision_id ?? 'Never deployed',
+                    ID: solution.id,
+                    Description: solution.description,
+                    Created: <Timestamp value={solution.created_at} />
+                }),
                 deletion: { title: 'Delete solution', description: (metadata) => `Delete solution ${metadata.name}?` }
             }}
         />

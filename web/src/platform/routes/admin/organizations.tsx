@@ -1,9 +1,10 @@
-import { Avatar, Badge, Link, Stack, Text } from '@xlonglink/core/ui';
+import { Avatar, Link, Stack } from '@xlonglink/core/ui';
 
 import { zPageOrganizationIdentity } from '@/lib/generated/platform-api-v1/zod.gen';
 import { StatusBadge } from '@/platform/components/status-badge';
 
 import { Listing, type ListingColumns } from './listing';
+import { MetadataStatus } from './metadata';
 
 type OrganizationRow = ReturnType<typeof zPageOrganizationIdentity.parse>['items'][number];
 
@@ -23,20 +24,6 @@ const columns: ListingColumns<OrganizationRow> = [
     }
 ];
 
-function OrganizationDetails({ metadata }: { metadata: OrganizationRow }) {
-    return (
-        <Stack gap={2}>
-            <Text>
-                <Text weight="bold">Status</Text>{' '}
-                <Badge variant={metadata.status === 'failed' ? 'destructive' : 'secondary'}>{metadata.status}</Badge>
-            </Text>
-            <Text>
-                <Text weight="bold">ID</Text> {metadata.id}
-            </Text>
-        </Stack>
-    );
-}
-
 export default function Organizations() {
     return (
         <Listing
@@ -47,7 +34,7 @@ export default function Organizations() {
             columns={columns}
             metadata={{
                 title: 'Organization metadata',
-                details: OrganizationDetails,
+                details: ({ id, status }) => ({ Status: <MetadataStatus status={status} />, ID: id }),
                 deletion: {
                     title: 'Delete organization',
                     description: (metadata) => `Delete organization ${metadata.name}?`

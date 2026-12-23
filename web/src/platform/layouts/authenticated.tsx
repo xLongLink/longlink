@@ -14,7 +14,7 @@ export default function AuthenticatedLayout() {
     const sidebarOpen = useRef(true);
     let content: ReactNode = (
         <SidebarPreference value={sidebarOpen}>
-            <Outlet />
+            <Outlet key={user?.id} />
         </SidebarPreference>
     );
 

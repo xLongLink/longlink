@@ -1,9 +1,7 @@
-import { Avatar, Box, ConfirmationProvider, Field, Heading, Input, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { Avatar, Box, Field, Heading, Input, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { useState } from 'react';
-import type { z } from 'zod';
 
 import { ApiBoundary } from '@/components/api';
-import type * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { SettingsMenu } from '@/platform/components/settings-menu';
 import { useAuthenticatedUser, useUpdateUser } from '@/platform/hooks/use-user';
 
@@ -12,29 +10,21 @@ import Connections from './connections';
 import { UserDashboard } from './dashboard';
 import OrganizationManagement from './organization-management';
 
-/** Renders account metadata and resets drafts when the authenticated identity changes. */
 export default function Settings() {
     const user = useAuthenticatedUser();
-
-    return (
-        <UserDashboard label="Settings">
-            <title>Account Settings | LongLink</title>
-            <SettingsPage key={user.id} user={user} />
-        </UserDashboard>
-    );
-}
-
-/** Edits the authenticated profile and manages owned organizations. */
-function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> }) {
-    const [name, setName] = useState(user.name);
+    const [draft, setDraft] = useState<string>();
+    const name = draft ?? user.name;
     const userUpdate = useUpdateUser();
 
-    /** Saves the validated account name and refreshes the profile. */
     function saveAccount() {
         const trimmed = name.trim();
-        if (userUpdate.isPending || !trimmed || trimmed === user.name) return;
+        if (userUpdate.isPending || !trimmed) return;
+        if (trimmed === user.name) {
+            setDraft(undefined);
+            return;
+        }
 
-        userUpdate.mutate({ name: trimmed }, { onSuccess: (updatedUser) => setName(updatedUser.name) });
+        userUpdate.mutate({ name: trimmed }, { onSuccess: () => setDraft(undefined) });
     }
 
     // Keep account editing independent of organization loading and failures.
@@ -52,7 +42,7 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
                         value={name}
                         aria-required
                         readOnly={userUpdate.isPending}
-                        onChange={setName}
+                        onChange={setDraft}
                         onBlur={saveAccount}
                     />
                 </Field>
@@ -62,45 +52,46 @@ function SettingsPage({ user }: { user: z.output<typeof schemas.zCurrentUser> })
     );
 
     return (
-        <Stack gap={8}>
-            <Stack direction="horizontal" align="center" gap={3}>
-                <Avatar name={name} src={user.avatar} />
-                <Stack gap={0}>
-                    <Heading level={1} size={4}>
-                        {name}
-                    </Heading>
-                    <Text size="xs" tone="muted">
-                        {user.email}
-                    </Text>
+        <UserDashboard label="Settings">
+            <title>Account Settings | LongLink</title>
+            <Stack gap={8}>
+                <Stack direction="horizontal" align="center" gap={3}>
+                    <Avatar name={name} src={user.avatar} />
+                    <Stack gap={0}>
+                        <Heading level={1} size={4}>
+                            {name}
+                        </Heading>
+                        <Text size="xs" tone="muted">
+                            {user.email}
+                        </Text>
+                    </Stack>
                 </Stack>
-            </Stack>
-            <SettingsMenu
-                items={[
-                    { value: 'account', label: 'Account', icon: 'user-round', content: account },
-                    {
-                        value: 'organizations',
-                        label: 'Organizations',
-                        icon: 'building-2',
-                        content: (
-                            <ApiBoundary>
-                                <OrganizationManagement presentation="settings" />
-                            </ApiBoundary>
-                        )
-                    },
-                    {
-                        value: 'connections',
-                        label: 'Connected apps',
-                        icon: 'plug',
-                        content: (
-                            <ApiBoundary>
-                                <ConfirmationProvider>
+                <SettingsMenu
+                    items={[
+                        { value: 'account', label: 'Account', icon: 'user-round', content: account },
+                        {
+                            value: 'organizations',
+                            label: 'Organizations',
+                            icon: 'building-2',
+                            content: (
+                                <ApiBoundary>
+                                    <OrganizationManagement presentation="settings" />
+                                </ApiBoundary>
+                            )
+                        },
+                        {
+                            value: 'connections',
+                            label: 'Connected apps',
+                            icon: 'plug',
+                            content: (
+                                <ApiBoundary>
                                     <Connections />
-                                </ConfirmationProvider>
-                            </ApiBoundary>
-                        )
-                    }
-                ]}
-            />
-        </Stack>
+                                </ApiBoundary>
+                            )
+                        }
+                    ]}
+                />
+            </Stack>
+        </UserDashboard>
     );
 }

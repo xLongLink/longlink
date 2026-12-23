@@ -1,31 +1,18 @@
-import type { OnChangeFn, PaginationState } from '@tanstack/react-table';
 import { useDeferredValue, useState } from 'react';
 
+const initialPagination = { pageIndex: 0, pageSize: 25 };
+
 export function useFilters() {
-    const pageSize = 25;
-    const [filters, setFilters] = useState({ search: '', pageIndex: 0 });
-    const { search, pageIndex } = useDeferredValue(filters);
-    const suffix = `?page=${pageIndex + 1}&page_size=${pageSize}&search=${encodeURIComponent(search.trim())}`;
+    const [search, setSearchText] = useState('');
+    const [pagination, setPagination] = useState(initialPagination);
+    const suffix = useDeferredValue(
+        `?page=${pagination.pageIndex + 1}&page_size=${pagination.pageSize}&search=${encodeURIComponent(search.trim())}`
+    );
 
-    const setSearch = (value: string) => {
-        setFilters({ search: value, pageIndex: 0 });
-    };
+    function setSearch(value: string) {
+        setSearchText(value);
+        setPagination(initialPagination);
+    }
 
-    const setPagination: OnChangeFn<PaginationState> = (updater) => {
-        setFilters((current) => ({
-            ...current,
-            pageIndex:
-                typeof updater === 'function'
-                    ? updater({ pageIndex: current.pageIndex, pageSize }).pageIndex
-                    : updater.pageIndex
-        }));
-    };
-
-    return {
-        search: filters.search,
-        pagination: { pageIndex: filters.pageIndex, pageSize },
-        suffix,
-        setSearch,
-        setPagination
-    };
+    return { search, pagination, suffix, setSearch, setPagination };
 }
