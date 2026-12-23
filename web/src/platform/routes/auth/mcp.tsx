@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Button, CheckboxGroup, Field, Form, Select, Separator, Stack, Text } from '@xlonglink/core/ui';
+import { Button, Field, Form, Select, Separator, Stack, Text } from '@xlonglink/core/ui';
 import { useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router';
 
@@ -9,6 +9,7 @@ import { useSubmit } from '@/lib/hooks/use-submit';
 import { useCurrentUser } from '@/platform/hooks/use-user';
 
 import { AuthLayout } from './auth-layout';
+import { SolutionChoices } from './solution-choices';
 
 type Consent = ReturnType<typeof zConsent.parse>;
 
@@ -82,18 +83,12 @@ function ConsentForm({ consent, params }: { consent: Consent; params: URLSearchP
                         />
                     </Field>
                     {organization && (
-                        <Field label="Solutions">
-                            <CheckboxGroup
-                                value={selected}
-                                onChange={setSelected}
-                                disabled={decision.isPending}
-                                options={Array.from(choices, ([id, name]) => ({
-                                    value: id,
-                                    label: name,
-                                    disabled: selected.length >= 100 && !selected.includes(id)
-                                }))}
-                            />
-                        </Field>
+                        <SolutionChoices
+                            choices={choices}
+                            value={selected}
+                            onChange={setSelected}
+                            disabled={decision.isPending}
+                        />
                     )}
                     {consent.solutions.length === 0 ? (
                         <Text as="p" size="sm">

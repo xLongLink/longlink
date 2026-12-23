@@ -2,12 +2,13 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
-import { act } from 'react';
+import { act, useState } from 'react';
 import { Link } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
 import { AccountProvider } from '@/platform/account';
 import Page from '@/platform/routes/auth/mcp';
+import { SolutionChoices } from '@/platform/routes/auth/solution-choices';
 
 import { waitForRender, withMounted } from '../../../render';
 import { consent, consentRequests, selectSolution, solution } from './consent';
@@ -112,38 +113,34 @@ it('withdraws approval when a refresh removes access or invalidates the consent 
 it('limits consent to 100 Solutions while allowing the user to replace a selection', async () => {
     // Arrange
     const events = userEvent.setup({ delay: null });
-    const solutions = Array.from({ length: 101 }, (_, index) => ({
-        ...solution,
-        id: crypto.randomUUID(),
-        name: `Solution ${index}`
-    }));
-    using transport = consentRequests(() => consent(undefined, solutions));
-    await withMounted(
-        <AccountProvider>
-            <Page />
-        </AccountProvider>,
-        async (output) => {
-            await waitForRender(() => expect(output.querySelector('[role="combobox"]')).not.toBeNull());
-            await selectSolution(output);
-            const boxes = [...output.querySelectorAll<HTMLElement>('[role="checkbox"]')];
-            const first = boxes.at(0);
-            const last = boxes.at(100);
-            if (!first || !last) throw new Error('Missing Solution choices');
+    const ids = Array.from({ length: 101 }, (_, index) => String(index));
+    const choices = new Map(ids.map((id) => [id, `Solution ${id}`]));
 
-            // Act
-            for (const box of boxes.slice(1, 100)) await act(async () => events.click(box));
+    function Selection() {
+        const [selected, setSelected] = useState(() => ids.slice(0, 99));
+        return <SolutionChoices choices={choices} value={selected} onChange={setSelected} />;
+    }
 
-            // Assert
-            expect(output.querySelectorAll('[aria-checked="true"]')).toHaveLength(100);
-            await act(async () => events.click(last));
-            expect(last.getAttribute('aria-checked')).toBe('false');
-            await act(async () => events.click(first));
-            expect(first.getAttribute('aria-checked')).toBe('false');
-            await act(async () => events.click(last));
-            expect(last.getAttribute('aria-checked')).toBe('true');
-        },
-        { path: '/mcp/authorize' }
-    );
+    await withMounted(<Selection />, async (output) => {
+        const boxes = output.querySelectorAll<HTMLElement>('[role="checkbox"]');
+        const first = boxes[0];
+        const hundredth = boxes[99];
+        const last = boxes[100];
+        if (!first || !hundredth || !last) throw new Error('Missing Solution choices');
+
+        // Act
+        await act(async () => events.click(hundredth));
+        await act(async () => events.click(last));
+
+        // Assert
+        expect(output.querySelectorAll('[aria-checked="true"]')).toHaveLength(100);
+        expect(last.getAttribute('aria-checked')).toBe('false');
+        await act(async () => events.click(first));
+        await act(async () => events.click(last));
+        expect(first.getAttribute('aria-checked')).toBe('false');
+        expect(last.getAttribute('aria-checked')).toBe('true');
+        expect(output.querySelectorAll('[aria-checked="true"]')).toHaveLength(100);
+    });
 });
 
 const authorization = {
