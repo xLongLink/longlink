@@ -4,7 +4,16 @@ import { createHash } from 'node:crypto';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
-import { manifestResponse, pageClient, renderPage, sourceResponse, stubFetch, unmountPage } from './solution-fixture';
+import { waitForRender } from '../render';
+import {
+    manifestResponse,
+    pageClient,
+    renderPage,
+    sourceResponse,
+    stubFetch,
+    unmountPage,
+    waitForView
+} from './solution-fixture';
 
 function mismatchedAssets() {
     // Arrange
@@ -42,11 +51,9 @@ it('rejects runtime assets that load successfully but do not match the manifest 
     const output = await renderPage('/home');
 
     // Assert
-    await act(async () =>
-        vi.waitFor(() =>
-            expect(output.textContent).toContain(
-                'The View runtime assets could not be loaded or did not match the manifest.'
-            )
+    await waitForRender(() =>
+        expect(output.textContent).toContain(
+            'The View runtime assets could not be loaded or did not match the manifest.'
         )
     );
     expect(output.textContent).toContain('Unable to load this View');
@@ -89,7 +96,7 @@ async function resolveFirst(
     { source, script, styles, requests }: ReturnType<typeof pendingAssets>
 ) {
     // Assert
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(requests).toEqual(expect.arrayContaining(['/home.jsx', '/views/runtime.js', '/views/runtime.css']))
     );
     expect(output.querySelector('iframe')).toBeNull();
@@ -98,7 +105,7 @@ async function resolveFirst(
         if (first === 'source') source.resolve(sourceResponse('export default () => null;'));
         else styles.resolve(sourceResponse(''));
     });
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(
             pageClient().getQueryState(
                 first === 'source'
@@ -126,7 +133,7 @@ it.each(['source', 'runtime'])(
             if (first === 'source') styles.resolve(sourceResponse(''));
             else source.resolve(sourceResponse('export default () => null;'));
         });
-        await vi.waitFor(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
+        await waitForView(output);
     }
 );
 
@@ -152,7 +159,7 @@ it('aborts source and runtime requests when the page unmounts during startup', a
     // Arrange
     const { requests, response } = captureStartup();
     const output = await renderPage('/home');
-    await vi.waitFor(() => expect(requests).toHaveLength(3));
+    await waitForRender(() => expect(requests).toHaveLength(3));
     expect(requests.every((request) => !request.signal.aborted)).toBe(true);
 
     // Act
@@ -175,7 +182,7 @@ it('renders a startup failure when the isolated View never becomes ready', async
 
     // Wait until the isolated frame has started before advancing its readiness deadline.
     const output = await renderPage('/home');
-    await vi.waitFor(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
+    await waitForView(output);
 
     // Missing bootstrap readiness fails visibly instead of leaving a blank sandbox indefinitely.
     await act(async () => vi.advanceTimersByTimeAsync(10_000));

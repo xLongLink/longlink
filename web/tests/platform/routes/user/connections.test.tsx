@@ -7,6 +7,7 @@ import { expect, it, vi } from 'vitest';
 import { ApiProvider } from '@/components/api';
 import Connections from '@/platform/routes/user/connections';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 
 function connectionSession() {
@@ -27,9 +28,7 @@ function connectionSession() {
     };
     const reads = new Set<string>();
     const tokens = [token];
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch(async (request, path) => {
         reads.add(path);
         if (path === '/.well-known/oauth-protected-resource/api/v1/mcp') return await discovery.promise;
         if (path === '/api/v1/mcp/solutions') return Response.json([solution]);

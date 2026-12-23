@@ -9,13 +9,14 @@ import { expect, it, vi } from 'vitest';
 import { ApiErrorContext } from '@/lib/errors';
 import Usage from '@/platform/routes/orgs/usage';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 import { base, usage } from './capacity-fixture';
 
 const available = { ...usage, has_payment_method: false, database_storage_bytes: 2_147_483_648 };
 
 async function databaseEditor(output: HTMLElement) {
-    await vi.waitFor(() => expect(output.textContent).toContain('Database usage unavailable.'));
+    await waitForRender(() => expect(output.textContent).toContain('Database usage unavailable.'));
     const edit = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Edit');
     if (!edit) throw new Error('Expected database editor');
     return edit;
@@ -52,8 +53,7 @@ function metricsSession() {
     client.setQueryData(['api', `${base}/usage`], available);
     let metricsAvailable = false;
     const patches = vi.fn();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
+    const transport = mockFetch((request) => {
         if (request.method === 'PATCH') patches();
         return metricsAvailable
             ? Response.json({ space_used: 0, quota_bytes: 1_073_741_824 })
@@ -89,7 +89,7 @@ it('keeps database editing available with failed metrics and cancels without sav
             await act(async () => retry?.click());
 
             // Assert
-            await vi.waitFor(() => expect(output.textContent).not.toContain('Database usage unavailable.'));
+            await waitForRender(() => expect(output.textContent).not.toContain('Database usage unavailable.'));
             expect(document.querySelector('[role="dialog"]')).toBeNull();
             expect(patches).not.toHaveBeenCalled();
             expect(client.getQueryData(['api', `${base}/usage`])).toEqual(available);
@@ -104,9 +104,7 @@ function sleepingDatabase() {
     client.setQueryData(['api', `${base}/storage`], { space_used: 1_073_741_824, quota_bytes: 10_737_418_240 });
     const measurements = vi.fn();
     const polls = vi.fn();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch((request, path) => {
         if (request.method !== 'GET') throw new Error('Unexpected method');
         if (path === `${base}/usage`) {
             polls();
@@ -150,11 +148,11 @@ async function wakeDatabase(database: Database, { client, measurements }: Sessio
     });
 
     // Assert
-    await vi.waitFor(() => expect(database?.textContent).toContain('Database waking…'));
+    await waitForRender(() => expect(database?.textContent).toContain('Database waking…'));
     expect(database?.textContent).toContain('- / 2 GiB');
     expect(measurements).not.toHaveBeenCalled();
     await act(async () => vi.advanceTimersByTimeAsync(5000));
-    await vi.waitFor(() => expect(database?.textContent).toContain('0.5 / 2 GiB'));
+    await waitForRender(() => expect(database?.textContent).toContain('0.5 / 2 GiB'));
     expect(measurements).toHaveBeenCalled();
     expect(database?.textContent).not.toContain('Database waking…');
 }
@@ -169,7 +167,7 @@ async function failDatabase(database: Database, { client }: Session) {
     await act(async () => {
         client.setQueryData(['api', `${base}/usage`], { ...available, database_state: 'failed' });
     });
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(database?.querySelector('[role="alert"]')?.textContent).toBe('Database unavailable.')
     );
     expect(database?.textContent).toContain('- / 2 GiB');

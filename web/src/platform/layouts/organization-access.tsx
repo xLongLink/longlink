@@ -10,7 +10,8 @@ import { PageError } from '@/components/ui/utils';
 import { ApiError } from '@/lib/api';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
-import { organizationControls } from '@/platform/hooks/use-organization';
+
+import { organizationControls, OrganizationDashboard } from './organization';
 
 /** Resolves organization access before either organization or Solution pages mount. */
 export default function OrganizationAccess() {
@@ -69,7 +70,7 @@ function OrganizationMembership({ organization, solutionRoute }: { organization:
         throwOnError: (_error, query) => query.state.data === undefined
     });
 
-    if (solutionRoute && !membership) return <Dashboard loading="Loading solution" />;
+    if (!solutionRoute) return <OrganizationDashboard organization={organization} membership={membership} />;
 
-    return <Outlet context={membership} />;
+    return membership ? <Outlet context={membership} /> : <Dashboard loading="Loading solution" />;
 }

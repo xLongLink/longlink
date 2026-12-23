@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// @vitest-environment-options {"settings":{"navigation":{"disableChildPageNavigation":true}}}
 import { act, use } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Link, MemoryRouter, Route, Routes } from 'react-router';
@@ -8,7 +9,7 @@ import PlatformRoot, { HydrateFallback } from '@/platform/root';
 import NotFoundPage from '@/platform/routes/not-found';
 import { HydrateFallback as SolutionHydrateFallback } from '@/solution/root';
 
-import { withMounted } from '../render';
+import { waitForRender, withMounted } from '../render';
 import { user } from './render';
 
 it('opens documentation from the missing page in a separate tab', async () => {
@@ -178,7 +179,7 @@ it('restores account appearance when navigating between the homepage and account
                 await act(async () => output.querySelector<HTMLAnchorElement>('a')?.click());
 
                 // Assert
-                await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'));
+                await waitForRender(() => expect(document.documentElement.dataset.theme).toBe('light'));
                 expect(output.textContent).toBe('Home');
 
                 // Act
@@ -192,7 +193,7 @@ it('restores account appearance when navigating between the homepage and account
                 await act(async () => output.querySelector<HTMLAnchorElement>('a')?.click());
 
                 // Assert
-                await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'));
+                await waitForRender(() => expect(document.documentElement.dataset.theme).toBe('light'));
                 expect(output.textContent).toBe('Home');
             }
         );

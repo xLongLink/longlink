@@ -1,6 +1,7 @@
 import { Avatar, Badge, Link, Stack, Text } from '@xlonglink/core/ui';
 
 import { zPageOrganizationIdentity } from '@/lib/generated/platform-api-v1/zod.gen';
+import { StatusBadge } from '@/platform/components/status-badge';
 
 import { Listing, type ListingColumns } from './listing';
 
@@ -15,11 +16,7 @@ const columns: ListingColumns<OrganizationRow> = [
                 <Avatar shape="rounded" name={organization.name} />
                 <Stack direction="horizontal" gap={1} align="center">
                     <Link href={`/orgs/${organization.id}`}>{organization.name}</Link>
-                    {organization.status !== 'running' && (
-                        <Badge variant={organization.status === 'creating' ? 'secondary' : 'destructive'}>
-                            {organization.status === 'creating' ? 'Creating' : 'Failed'}
-                        </Badge>
-                    )}
+                    <StatusBadge status={organization.status} />
                 </Stack>
             </Stack>
         )

@@ -9,7 +9,8 @@ import { ApiErrorContext } from '@/lib/errors';
 import Layout from '@/platform/layouts/organization-access';
 import Organization from '@/platform/routes/orgs/organization';
 
-import { withMounted } from '../../render';
+import { mockFetch } from '../../http';
+import { waitForRender, withMounted } from '../../render';
 import { membership, TestAccountProvider } from '../render';
 
 function ProtectedContent({ onMount, label }: { onMount: () => void; label: string }) {
@@ -32,13 +33,8 @@ function expectSolutionBlocked(output: HTMLElement) {
 
 function solutionRequest() {
     const { promise: response, resolve: respond } = Promise.withResolvers<Response>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (
-            request.method !== 'GET' ||
-            new URL(request.url).pathname !== `/api/v1/organizations/${membership.organization.id}`
-        ) {
+    const transport = mockFetch(async (request, path) => {
+        if (request.method !== 'GET' || path !== `/api/v1/organizations/${membership.organization.id}`) {
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }
 
@@ -82,7 +78,7 @@ it.each([
                 await act(async () => respond(Response.json({ detail: 'Denied' }, { status })));
 
                 // Assert
-                await vi.waitFor(() => expect(output.querySelector('h1')?.textContent).toBe(title));
+                await waitForRender(() => expect(output.querySelector('h1')?.textContent).toBe(title));
                 expect(mounted).not.toHaveBeenCalled();
                 expectSolutionBlocked(output);
                 expect(errors).toHaveLength(1);
@@ -101,9 +97,7 @@ function membershipRequest() {
     const errors: unknown[] = [];
     const { promise: response, resolve: respond } = Promise.withResolvers<Response>();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch(async (request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'GET' && path === base) {
@@ -170,7 +164,7 @@ it.each([
                 expect(requests).toEqual([`GET ${base}`]);
                 await denyAccess(status, respond);
                 // Assert
-                await vi.waitFor(() => expect(output.querySelector('h1')?.textContent).toBe(title));
+                await waitForRender(() => expect(output.querySelector('h1')?.textContent).toBe(title));
                 expectBlocked(output, description);
                 expect(requests).toEqual([`GET ${base}`]);
                 expect(errors).toHaveLength(1);
@@ -213,7 +207,7 @@ it('mounts nested solution content only after membership is admitted', async () 
                 await act(async () => respond(Response.json(membership)));
 
                 // Assert
-                await vi.waitFor(() => expect(mounted).toHaveBeenCalledOnce());
+                await waitForRender(() => expect(mounted).toHaveBeenCalledOnce());
                 expect(output.querySelector('h1')?.textContent).toBe('Protected solution content');
                 expect(output.querySelector('[aria-label="Loading solution"]')).toBeNull();
                 expect(reportError).not.toHaveBeenCalled();

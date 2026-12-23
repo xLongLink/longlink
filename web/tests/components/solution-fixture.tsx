@@ -9,7 +9,8 @@ import { ApiErrorContext, createErrorReporter } from '@/lib/errors';
 import { DevelopmentProfile } from '@/solution/profile';
 import { SolutionPage } from '@/views/host/solution-page';
 
-import { mountRoot } from '../render';
+import { mockFetch } from '../http';
+import { mountRoot, waitForRender } from '../render';
 
 let root: ReturnType<typeof mountRoot> | null = null;
 let mountedClient: QueryClient | null = null;
@@ -36,9 +37,13 @@ afterEach(async () => {
     vi.useRealTimers();
 });
 
+export async function waitForView(output: HTMLElement) {
+    await waitForRender(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
+}
+
 /** Observes the ready frame's capability transfer without dispatching a handshake. */
 export async function observeView(output: HTMLElement) {
-    await vi.waitFor(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
+    await waitForView(output);
     const frame = output.querySelector('iframe');
 
     if (!frame?.contentWindow) throw new Error('Missing isolated frame');
@@ -114,12 +119,8 @@ export function stubFetch(
     response: ResponseHandler,
     runtimeResponse: ResponseHandler = () => sourceResponse('')
 ): void {
-    vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
-        // Normalize standard fetch inputs without depending on Ky's argument representation.
-        const request = input instanceof Request ? input : new Request(input, init);
+    mockFetch((request, pathname) => {
         const { url } = request;
-
-        const { pathname } = new URL(url);
 
         if (pathname.endsWith('/views/runtime.js') || pathname.endsWith('/views/runtime.css'))
             return runtimeResponse(url, request);

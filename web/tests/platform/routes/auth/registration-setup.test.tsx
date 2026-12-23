@@ -9,6 +9,7 @@ import AuthenticatedLayout from '@/platform/layouts/authenticated';
 import PlatformRoot from '@/platform/root';
 import Page from '@/platform/routes/auth/verify-email';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { user } from '../../render';
 
@@ -26,9 +27,7 @@ beforeEach(() => {
 });
 
 function registrationRequests(handler: (request: Request, path: string) => Promise<Response>) {
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    mockFetch(async (request, path) => {
         return await handler(request, path);
     });
 }

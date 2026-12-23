@@ -24,14 +24,10 @@ interface DeploymentDraft {
     envs: Record<string, { value?: string; removed?: boolean }>;
 }
 
-function editValue(draft: DeploymentDraft['envs'][string]) {
-    return draft.removed ? null : draft.value;
-}
-
 function deploymentEdits(candidate: Candidate, envs: DeploymentDraft['envs']) {
     const edits: [string, string | null][] = [];
     for (const [name, draft] of Object.entries(envs)) {
-        const value = editValue(draft);
+        const value = draft.removed ? null : draft.value;
         if (value !== undefined) edits.push([name, value]);
     }
     if (edits.length === 0 && candidate.metadata.image === candidate.current_image) return null;
@@ -108,11 +104,7 @@ function useDeploymentForm(candidate: Candidate | undefined) {
     }, [candidate, trigger]);
     const envs = useWatch({ control: form.control, name: 'envs' });
 
-    const hasChanges =
-        candidate !== undefined &&
-        (candidate.metadata.image !== candidate.current_image ||
-            Object.values(envs).some((draft) => editValue(draft) !== undefined));
-    return { form, envs, hasChanges, configuredNames };
+    return { form, envs, configuredNames };
 }
 
 type DeploymentForm = ReturnType<typeof useDeploymentForm>;
@@ -198,7 +190,7 @@ function EnvironmentField({ environment, form, configured, isRemoved }: Environm
 /** Owns fresh inspection, the deployment draft, and submission for one review attempt. */
 export default function DeploymentReview({ item, onSaved, onClose }: DeploymentReviewProps) {
     const { candidate, isPending, retry, path } = useCandidate(item.id);
-    const { form, configuredNames, envs, hasChanges } = useDeploymentForm(candidate);
+    const { form, configuredNames, envs } = useDeploymentForm(candidate);
 
     async function updateSolution(values: DeploymentDraft) {
         if (!candidate) return;
@@ -222,7 +214,10 @@ export default function DeploymentReview({ item, onSaved, onClose }: DeploymentR
             onSubmit={submit}
             action={
                 candidate ? (
-                    <Button type="submit" disabled={!form.formState.isValid || !hasChanges}>
+                    <Button
+                        type="submit"
+                        disabled={!form.formState.isValid || deploymentEdits(candidate, envs) === null}
+                    >
                         Update solution
                     </Button>
                 ) : (

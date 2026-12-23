@@ -1,7 +1,7 @@
 import userEvent from '@testing-library/user-event';
 import { act } from 'react';
-import { vi } from 'vitest';
 
+import { mockFetch } from '../../../http';
 import { user } from '../../render';
 
 export const solution = {
@@ -36,9 +36,7 @@ export function consentRequests(
 ) {
     const requests: Request[] = [];
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const { pathname } = new URL(request.url);
+    const transport = mockFetch(async (request, pathname) => {
         requests.push(request);
 
         if (request.method === 'GET' && pathname === '/api/v1/me') return Response.json(user);

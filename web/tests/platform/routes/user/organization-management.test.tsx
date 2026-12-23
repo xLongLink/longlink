@@ -8,6 +8,7 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import Management from '@/platform/routes/user/organization-management';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { membership } from '../../render';
 import { invitation } from './invitation-fixture';
@@ -19,9 +20,7 @@ function pendingLists() {
 
     const { promise: invitationsResponse, resolve: resolveInvitations } = Promise.withResolvers<Response>();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch((request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (path === '/api/v1/me/organizations') return membershipsResponse;
@@ -80,10 +79,7 @@ function respondToInvitation(method: string, suffix: string, membershipsAfter: u
     const errors: unknown[] = [];
     let resolved = false;
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch((request, path) => {
         if (request.method === method && path === `/api/v1/me/invitations/${invitation.id}${suffix}`) {
             resolved = true;
 
@@ -194,9 +190,7 @@ it.each(['Cancel', 'Escape'])('discards a creation draft on %s and opens a fresh
     // Arrange
     const user = userEvent.setup();
     const writes: string[] = [];
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch(async (request, path) => {
         if (request.method !== 'GET') writes.push(request.method);
         if (path === '/api/v1/me/organizations') return Response.json([membership]);
         if (path === '/api/v1/me/invitations') return Response.json([]);

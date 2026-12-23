@@ -5,9 +5,8 @@ import { ApiBoundary } from '@/components/api';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
+import { SettingsRows, SettingsSection } from '@/platform/components/settings-table';
 import { useAction } from '@/platform/hooks/use-action';
-
-import { SettingsRows, SettingsSection } from './settings-table';
 
 /** Owns card registration and saved-card reads only while Payment Methods is active. */
 export default function PaymentMethods({ base, canManage }: { base: string; canManage: boolean }) {

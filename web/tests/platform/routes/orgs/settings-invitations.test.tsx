@@ -4,6 +4,8 @@ import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
+import { mockFetch } from '../../../http';
+import { waitForRender } from '../../../render';
 import { membership } from '../../render';
 import { base, members, withOrganizationSettings } from './settings-fixture';
 
@@ -16,9 +18,7 @@ const invitation = {
 
 function invitationTransport(role: string, ...responses: (Response | Promise<Response>)[]) {
     const requests: string[] = [];
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch(async (request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'POST') expect(await request.json()).toEqual({ email: invitation.email, role });
@@ -66,14 +66,14 @@ async function inviteAdmin({ events, email, role, submit }: InviteForm) {
 
 async function expectDraft(output: HTMLElement, { email, submit }: InviteForm) {
     // Assert
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(document.querySelector('[role="dialog"]')?.textContent).toContain(
             'Could not send the invitation. Please try again.'
         )
     );
     expect(email.value).toBe(invitation.email);
     expect(submit.disabled).toBe(false);
-    await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain(invitation.email));
+    await waitForRender(() => expect(output.querySelector('table')?.textContent).toContain(invitation.email));
 }
 
 it('retains a failed invitation draft, refreshes saved invitations, and retries successfully', async () => {
@@ -98,14 +98,15 @@ it('retains a failed invitation draft, refreshes saved invitations, and retries 
             await act(async () => form.events.click(form.submit));
 
             // Assert
-            await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
-            await vi.waitFor(() => expect(requests).toHaveLength(4));
-            expect(requests).toEqual([
-                `POST ${base}/invitations`,
-                `GET ${base}/invitations`,
-                `POST ${base}/invitations`,
-                `GET ${base}/invitations`
-            ]);
+            await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+            await vi.waitFor(() =>
+                expect(requests).toEqual([
+                    `POST ${base}/invitations`,
+                    `GET ${base}/invitations`,
+                    `POST ${base}/invitations`,
+                    `GET ${base}/invitations`
+                ])
+            );
             await act(async () => refresh.resolve(Response.json([admin])));
         }
     );
@@ -132,7 +133,7 @@ async function reopenDraft(open: HTMLButtonElement) {
     if (!close) throw new Error('Expected the pending form to remain dismissible');
 
     await act(async () => close.click());
-    await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+    await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
     await act(async () => open.click());
     expect(document.querySelector('[role="dialog"]')?.textContent).toContain('Invite user');
     expect(document.querySelector<HTMLInputElement>('[role="dialog"] input[name="email"]')?.value).toBe('');
@@ -153,12 +154,12 @@ it('does not dismiss a reopened invitation dialog when an earlier submission com
             await act(async () => pending.resolve(new Response(null, { status: 204 })));
 
             // Assert
-            await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain(invitation.email));
+            await waitForRender(() => expect(output.querySelector('table')?.textContent).toContain(invitation.email));
 
             const replacement = document.querySelector('[role="dialog"]');
             expect(replacement).not.toBeNull();
             expect(replacement?.textContent).toContain('Invite user');
-            await vi.waitFor(() =>
+            await waitForRender(() =>
                 expect(document.querySelector<HTMLFieldSetElement>('[role="dialog"] fieldset')?.disabled).toBe(false)
             );
             expect(requests).toEqual([`POST ${base}/invitations`, `GET ${base}/invitations`]);

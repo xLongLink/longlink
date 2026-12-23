@@ -1,6 +1,7 @@
 import { Avatar, Badge, Link, Stack, Text, Timestamp } from '@xlonglink/core/ui';
 
 import { zPageSolutionResponse } from '@/lib/generated/platform-api-v1/zod.gen';
+import { StatusBadge } from '@/platform/components/status-badge';
 
 import { Listing, type ListingColumns } from './listing';
 
@@ -14,11 +15,7 @@ const columns: ListingColumns<SolutionRow> = [
             <Stack gap={0} align="start">
                 <Stack direction="horizontal" gap={1} align="center">
                     <Link href={`/orgs/${solution.organization.id}/solutions/${solution.id}`}>{solution.name}</Link>
-                    {solution.status !== 'running' && (
-                        <Badge variant={solution.status === 'creating' ? 'secondary' : 'destructive'}>
-                            {solution.status === 'creating' ? 'Creating' : 'Failed'}
-                        </Badge>
-                    )}
+                    <StatusBadge status={solution.status} />
                 </Stack>
                 {Boolean(solution.description) && (
                     <Text size="xs" tone="muted">

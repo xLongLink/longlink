@@ -81,25 +81,25 @@ function requestHandler({ controller, channel, options: { requestBaseUrl, report
 
 export function serveCommands(session: Session) {
     const { channel, controller, options } = session;
-    const { currentLocation, urlKeys, navigate, navigationBaseUrl } = options;
+    const { context, navigate, navigationBaseUrl } = options;
     const execute = requestHandler(session);
 
     async function selectMenu(slug: string) {
-        const { current } = currentLocation;
+        const { location } = context;
         const hash = `#${slug}`;
-        if (current.hash === hash) return;
-        currentLocation.current = { ...current, hash };
-        await navigate(`${current.pathname}${current.search}${hash}`, { preventScrollReset: true });
+        if (location.hash === hash) return;
+        context.location = { ...location, hash };
+        await navigate(`${location.pathname}${location.search}${hash}`, { preventScrollReset: true });
     }
 
     async function selectUrlKey(key: string, value: string | null) {
-        if (!urlKeys.current.includes(key)) return;
-        const { current } = currentLocation;
-        const url = new URL(`${current.pathname}${current.search}${current.hash}`, window.location.origin);
+        const { connection, location } = context;
+        if (!connection?.urlKeys.includes(key)) return;
+        const url = new URL(`${location.pathname}${location.search}${location.hash}`, window.location.origin);
         if (url.searchParams.get(key) === value) return;
         if (value === null) url.searchParams.delete(key);
         else url.searchParams.set(key, value);
-        currentLocation.current = { ...current, search: url.search };
+        context.location = { ...location, search: url.search };
         await navigate(`${url.pathname}${url.search}${url.hash}`, { preventScrollReset: true });
     }
 
@@ -124,10 +124,13 @@ export function serveCommands(session: Session) {
                 return options.setModalOpen(command.open);
             case 'menu':
                 return await selectMenu(command.slug);
-            case 'url-subscribe':
-                urlKeys.current = [...new Set(command.keys)];
-                channel.port1.postMessage(urlState(currentLocation.current.search, urlKeys.current));
+            case 'url-subscribe': {
+                const { connection, location } = context;
+                if (!connection) return;
+                connection.urlKeys = [...new Set(command.keys)];
+                connection.port.postMessage(urlState(location.search, connection.urlKeys));
                 return;
+            }
             case 'url-select':
                 return await selectUrlKey(command.key, command.value);
             case 'navigate':

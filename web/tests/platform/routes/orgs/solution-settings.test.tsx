@@ -5,19 +5,17 @@ import { act, Suspense } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
-import type { OrganizationContext } from '@/platform/hooks/use-organization';
+import type { OrganizationContext } from '@/platform/layouts/organization';
 import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 
+import { mockFetch } from '../../../http';
 import { referencedElement, withMounted } from '../../../render';
 import { membership } from '../../render';
 import { solution } from './solution-fixture';
 
 /** Loads a populated settings table through the real query and response schema. */
 async function withSolutions(role: OrganizationContext['role'], check: (output: HTMLElement) => Promise<void>) {
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    using transport = mockFetch((request, path) => {
         if (request.method === 'GET' && path === `/api/v1/organizations/${membership.organization.id}/solutions`) {
             return Response.json([solution]);
         }
@@ -25,21 +23,17 @@ async function withSolutions(role: OrganizationContext['role'], check: (output: 
         throw new Error(`Unexpected request: ${request.method} ${path}`);
     });
 
-    try {
-        await withMounted(
-            <ApiProvider platformSession>
-                <Suspense fallback={<p>Loading solutions</p>}>
-                    <SolutionSettings membership={{ ...membership, role, tags: [], activeTag: undefined }} />
-                </Suspense>
-            </ApiProvider>,
-            async (output) => {
-                await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
-                await check(output);
-            }
-        );
-    } finally {
-        transport.mockRestore();
-    }
+    await withMounted(
+        <ApiProvider platformSession>
+            <Suspense fallback={<p>Loading solutions</p>}>
+                <SolutionSettings membership={{ ...membership, role, tags: [], activeTag: undefined }} />
+            </Suspense>
+        </ApiProvider>,
+        async (output) => {
+            await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
+            await check(output);
+        }
+    );
 }
 
 it('shows existing solutions without creation or row actions to readers', async () => {
@@ -69,10 +63,7 @@ function tagTransport() {
     const writes: unknown[] = [];
     let tagIds = [tagId];
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch(async (request, path) => {
         if (request.method === 'GET' && path === `${base}/solutions`) {
             if (writes.length > 0) return refresh;
             return Response.json([{ ...solution, tag_ids: tagIds }]);

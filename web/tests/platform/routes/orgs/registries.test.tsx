@@ -10,7 +10,8 @@ import { ApiErrorContext } from '@/lib/errors';
 import { zRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import Registries from '@/platform/routes/orgs/registries';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 import { renderPlatform } from '../../render';
 
 const connection = zRegistryResponse.parse({
@@ -56,10 +57,7 @@ function registrySession() {
     const { promise: pendingRefresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     const reads: string[] = [];
     const client = registryClient(errors);
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const { pathname } = new URL(request.url);
-
+    const transport = mockFetch(async (request, pathname) => {
         if (request.method === 'POST' && pathname === path) {
             credentials.push(await request.json());
 
@@ -131,7 +129,7 @@ async function replaceCredential({ open, events }: Awaited<ReturnType<typeof con
     if (!close) throw new Error('Expected the pending form to remain dismissible');
 
     await act(async () => close.click());
-    await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+    await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
     await act(async () => open.click());
 
     const replacementCredential = document.querySelector<HTMLInputElement>('[role="dialog"] input[name="credential"]');
@@ -146,7 +144,7 @@ async function refreshRegistry(output: HTMLElement, { finishRefresh, credentials
     await act(async () => finishRefresh(Response.json([connection])));
 
     // Assert
-    await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).toContain('ghcr.io'));
+    await waitForRender(() => expect(output.querySelector('tbody')?.textContent).toContain('ghcr.io'));
     expect(output.querySelector('tbody')?.textContent).toContain('acme');
 
     const replacement = document.querySelector('[role="dialog"]');

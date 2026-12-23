@@ -6,6 +6,7 @@ import { expect, it, vi } from 'vitest';
 
 import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { membership } from '../../render';
 import { tags } from './tag-fixture';
@@ -16,12 +17,10 @@ function tabDraft(mode: string) {
     const events = userEvent.setup();
     const tag = mode === 'edit' ? tags[1] : null;
     const path = `/api/v1/organizations/${membership.organization.id}/tags`;
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
+    const transport = mockFetch(async (request, pathname) => {
         if (
             request.method !== (mode === 'edit' ? 'PATCH' : 'POST') ||
-            new URL(request.url).pathname !== (tag ? `${path}/${tag.id}` : path)
+            pathname !== (tag ? `${path}/${tag.id}` : path)
         ) {
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }

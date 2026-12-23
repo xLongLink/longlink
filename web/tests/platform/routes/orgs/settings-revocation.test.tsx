@@ -6,6 +6,8 @@ import { expect, it, vi } from 'vitest';
 
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 
+import { mockFetch } from '../../../http';
+import { waitForRender } from '../../../render';
 import { membership } from '../../render';
 import { base, members, withOrganizationSettings } from './settings-fixture';
 
@@ -30,9 +32,7 @@ function revocations() {
     const { promise: pendingDeletion, resolve: finishDeletion } = Promise.withResolvers<Response>();
     const { promise: pendingRefresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch((request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'DELETE' && path === `${base}/invitations/${invitations[0].id}`) {
@@ -77,7 +77,7 @@ async function revokeOffline(buttons: HTMLButtonElement[], requests: string[]) {
     });
     // Assert
     expect(requests).toEqual([`DELETE ${base}/invitations/${invitations[0].id}`]);
-    await vi.waitFor(() => expect(buttons.every((button) => button.disabled)).toBe(true));
+    await waitForRender(() => expect(buttons.every((button) => button.disabled)).toBe(true));
     await act(async () => buttons[1].click());
     expect(requests).toHaveLength(1);
 }
@@ -102,12 +102,12 @@ async function finishRemoval(
 async function revokeRemaining(output: HTMLElement, { requests, finishRefresh }: Revocations) {
     // A refreshed row remains actionable after the first submission settles.
     await act(async () => finishRefresh(Response.json([invitations[1]])));
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(output.querySelector('tbody')?.textContent).not.toContain(invitations[0].email);
         expect(output.querySelector<HTMLButtonElement>('tbody button')?.disabled).toBe(false);
     });
     await act(async () => output.querySelector<HTMLButtonElement>('tbody button')?.click());
-    await vi.waitFor(() => expect(output.querySelector('tbody')?.textContent).not.toContain('@example.com'));
+    await waitForRender(() => expect(output.querySelector('tbody')?.textContent).not.toContain('@example.com'));
     expect(requests).toEqual([
         `DELETE ${base}/invitations/${invitations[0].id}`,
         `GET ${base}/invitations`,
@@ -123,7 +123,7 @@ it('attempts revocation offline and serializes rapid revocations until refresh c
         { access: membership, memberRows: members, fragment: 'invitations' },
         async (output, client) => {
             await act(async () => client.setQueryData(['api', `${base}/invitations`], invitations));
-            await vi.waitFor(() => expect(output.querySelectorAll('tbody button')).toHaveLength(2));
+            await waitForRender(() => expect(output.querySelectorAll('tbody button')).toHaveLength(2));
             const buttons = [...output.querySelectorAll<HTMLButtonElement>('tbody button')];
 
             await revokeOffline(buttons, session.requests);

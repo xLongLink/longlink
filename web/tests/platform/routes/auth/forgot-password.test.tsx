@@ -7,6 +7,7 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import Page from '@/platform/routes/auth/forgot-password';
 
+import { mockFetch } from '../../../http';
 import { referencedElement, withMounted } from '../../../render';
 import { observeAnnouncements } from './announcements';
 
@@ -17,10 +18,8 @@ function resetRequest() {
     const { promise: response, resolve: completeRequest } = Promise.withResolvers<Response>();
 
     // Keep the real submission pending to distinguish a confirmed request from an optimistic banner.
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (request.method !== 'POST' || new URL(request.url).pathname !== '/api/v1/auth/forgot-password') {
+    const transport = mockFetch(async (request, path) => {
+        if (request.method !== 'POST' || path !== '/api/v1/auth/forgot-password') {
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }
 

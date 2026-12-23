@@ -3,7 +3,8 @@
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
-import { referencedElement } from '../../../render';
+import { mockFetch } from '../../../http';
+import { referencedElement, waitForRender } from '../../../render';
 import { membership, user } from '../../render';
 import {
     base,
@@ -62,9 +63,7 @@ function demotion() {
 
         return new Response(null, { status: 204 });
     }
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch(async (request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'PATCH' && path === `${base}/members/${user.id}`) {
@@ -104,11 +103,11 @@ it('refreshes current membership and account permissions after self-demotion', a
 
         await confirmChange();
         // Assert
-        await vi.waitFor(() =>
-            expect(output.querySelector('output[aria-label="Account organization role"]')?.textContent).toBe('read')
-        );
-        await vi.waitFor(() => expect(output.querySelector('table button[aria-haspopup="menu"]')).toBeNull());
-        await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+        await waitForRender(() => {
+            expect(output.querySelector('output[aria-label="Account organization role"]')?.textContent).toBe('read');
+            expect(output.querySelector('table button[aria-haspopup="menu"]')).toBeNull();
+            expect(document.querySelector('[role="dialog"]')).toBeNull();
+        });
         expect(requests).toEqual(
             expect.arrayContaining([
                 `PATCH ${base}/members/${user.id}`,
@@ -135,13 +134,13 @@ async function replaceConfirmation(output: HTMLElement) {
 
 async function checkReplacement(output: HTMLElement, requests: string[]) {
     // Assert
-    await vi.waitFor(() => expect(requests).toContain(`GET ${base}/members`));
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(
             [...output.querySelectorAll('tbody tr')].find((row) => row.textContent?.includes('Mina'))?.textContent
         ).toContain('write')
     );
 
+    expect(requests).toContain(`GET ${base}/members`);
     const replacement = document.querySelector('[role="dialog"]');
     expect(replacement).not.toBeNull();
     expect(replacement?.textContent).toContain('Change Noah to read?');
@@ -156,9 +155,7 @@ it('keeps a replacement member confirmation open when an older action completes'
 
     const { promise: pendingChange, resolve: finishChange } = Promise.withResolvers<Response>();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch(async (request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'PATCH' && path === `${base}/members/${members[1].user.id}`) return pendingChange;
@@ -213,9 +210,7 @@ it.each(['admin', 'owner'] as const)('leaves revoked organization access after s
 
     const requests: string[] = [];
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch(async (request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'DELETE' && path === `${base}/members/${user.id}`) {
@@ -232,7 +227,7 @@ it.each(['admin', 'owner'] as const)('leaves revoked organization access after s
             // Act
             await removeSelf(output);
             // Assert
-            await vi.waitFor(() => expect(output.querySelector('h1')?.textContent).toBe('Organizations overview'));
+            await waitForRender(() => expect(output.querySelector('h1')?.textContent).toBe('Organizations overview'));
             await vi.waitFor(() =>
                 expect(output.querySelector('output[aria-label="Account organization role"]')?.textContent).toBe('')
             );

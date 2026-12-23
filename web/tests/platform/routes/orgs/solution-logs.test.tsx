@@ -2,12 +2,13 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import userEvent from '@testing-library/user-event';
 import { act, useState } from 'react';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
 import { SolutionLogsDialog } from '@/platform/routes/orgs/dialogs/solution-logs';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 import { solution } from './solution-fixture';
 
 /** Mounts each logs attempt using the same visibility ownership as Solution settings. */
@@ -27,10 +28,8 @@ function logTransport() {
     const events = userEvent.setup();
     let requests = 0;
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (request.method !== 'GET' || new URL(request.url).pathname !== `/api/v1/solutions/${solution.id}/logs`) {
+    const transport = mockFetch((request, path) => {
+        if (request.method !== 'GET' || path !== `/api/v1/solutions/${solution.id}/logs`) {
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }
 
@@ -55,7 +54,7 @@ function logTransport() {
 type LogsSession = ReturnType<typeof logTransport>;
 
 async function refreshLogs(session: LogsSession) {
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(document.querySelector('[aria-label="Deployment logs"]')?.textContent).toContain('Deployment started')
     );
     const button = [...document.querySelectorAll('button')].find((element) => element.textContent === 'Refresh logs');
@@ -67,7 +66,7 @@ async function refreshLogs(session: LogsSession) {
         button.click();
         button.click();
     });
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(session.requests).toBe(2);
         expect(button.disabled).toBe(true);
         expect(button.getAttribute('aria-busy')).toBe('true');
@@ -78,7 +77,7 @@ async function refreshLogs(session: LogsSession) {
 async function retryRefresh(button: HTMLButtonElement, session: LogsSession) {
     const { events, finishRefresh } = session;
     await act(async () => finishRefresh(Response.json({ detail: 'Logs unavailable' }, { status: 503 })));
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(button.disabled).toBe(false);
         expect(document.querySelector('[data-sonner-toast]')?.textContent).toContain('Logs unavailable');
     });
@@ -86,7 +85,7 @@ async function retryRefresh(button: HTMLButtonElement, session: LogsSession) {
     expect(document.querySelectorAll('[data-sonner-toast]')).toHaveLength(1);
 
     await act(async () => events.click(button));
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(document.querySelector('[aria-label="Deployment logs"]')?.textContent).toContain('Deployment recovered')
     );
     expect(session.requests).toBe(3);
@@ -97,12 +96,12 @@ async function reopenLogs({ events }: LogsSession) {
 
     if (!close) throw new Error('Missing logs close');
     await act(async () => events.click(close));
-    await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+    await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
     const reopen = [...document.querySelectorAll('button')].find((element) => element.textContent === 'Open logs');
 
     if (!reopen) throw new Error('Missing logs opener');
     await act(async () => events.click(reopen));
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(document.querySelector('[aria-label="Deployment logs"]')?.textContent).toContain('Deployment recovered')
     );
 }

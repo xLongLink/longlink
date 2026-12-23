@@ -61,9 +61,10 @@ async function focusUsers(output: HTMLElement) {
 
     if (!users) throw new Error('Missing Users link');
     const user = userEvent.setup();
-    users.focus();
-
-    await act(async () => user.keyboard('{Enter}'));
+    await act(async () => {
+        users.focus();
+        await user.keyboard('{Enter}');
+    });
     return users;
 }
 

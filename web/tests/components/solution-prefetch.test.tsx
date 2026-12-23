@@ -2,7 +2,8 @@
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
-import { observeView, pageClient, renderPage, sourceResponse, stubNavigation } from './solution-fixture';
+import { waitForRender } from '../render';
+import { observeView, pageClient, renderPage, sourceResponse, stubNavigation, waitForView } from './solution-fixture';
 
 const source = 'export default function Settings() { return <Text>Settings</Text>; }';
 
@@ -24,7 +25,7 @@ type Navigation = Awaited<ReturnType<typeof prefetchSettings>>;
 
 async function openSettings({ output, link, homeFrame }: Navigation) {
     await act(async () => link.click());
-    await vi.waitFor(() => expect(output.querySelector('iframe')).not.toBe(homeFrame));
+    await waitForRender(() => expect(output.querySelector('iframe')).not.toBe(homeFrame));
     const { frame, session, transfer } = await observeView(output);
     window.dispatchEvent(new MessageEvent('message', { source: frame.contentWindow, origin: 'null', data: session }));
 
@@ -77,7 +78,7 @@ it('reuses verified runtime assets across View navigation', async () => {
     const runtimeResponse = vi.fn(() => sourceResponse(''));
     stubNavigation(() => sourceResponse('export default () => null;'), runtimeResponse);
     const output = await renderPage('/home');
-    await vi.waitFor(() => expect(output.querySelector('iframe')).not.toBeNull());
+    await waitForView(output);
     const initialFrame = output.querySelector('iframe');
     const link = output.querySelector<HTMLAnchorElement>('a[href="/settings"]');
 
@@ -87,7 +88,7 @@ it('reuses verified runtime assets across View navigation', async () => {
     await act(async () => link.click());
 
     // Assert
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(output.querySelector<HTMLElement>('[data-path]')?.dataset.path).toBe('/settings');
         expect(output.querySelector('iframe')).not.toBeNull();
         expect(output.querySelector('iframe')).not.toBe(initialFrame);

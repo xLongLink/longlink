@@ -10,7 +10,8 @@ import { ApiErrorContext } from '@/lib/errors';
 import Layout from '@/platform/layouts/organization-access';
 import Solutions from '@/platform/routes/orgs/organization';
 
-import { withMounted } from '../../render';
+import { mockFetch } from '../../http';
+import { waitForRender, withMounted } from '../../render';
 import { membership, TestAccountProvider } from '../render';
 
 const other = '00000000-0000-4000-8000-000000000005';
@@ -41,14 +42,13 @@ function Navigation() {
 function organizationRequests() {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
     const pending = new Map<string, (response: Response) => void>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
+    const transport = mockFetch((_, path) => {
         const { promise, resolve } = Promise.withResolvers<Response>();
-        pending.set(new URL(request.url).pathname, resolve);
-        return await promise;
+        pending.set(path, resolve);
+        return promise;
     });
     async function respond(path: string, data: object) {
-        await vi.waitFor(() => expect(pending.has(path)).toBe(true));
+        await waitForRender(() => expect(pending.has(path)).toBe(true));
         await act(async () => {
             pending.get(path)?.(Response.json(data));
             pending.delete(path);
@@ -88,13 +88,13 @@ async function loadShell(output: HTMLElement, { respond }: Session) {
 async function refreshOrders(output: HTMLElement, { respond, client }: Session, main: HTMLElement | null) {
     // Act
     await respond(`${base}/solutions`, [solution]);
-    await vi.waitFor(() => expect(output.textContent).toContain('Orders'));
+    await waitForRender(() => expect(output.textContent).toContain('Orders'));
     await act(async () => {
         void client.invalidateQueries({ queryKey: ['api', `${base}/solutions`] });
     });
 
     // Assert
-    await vi.waitFor(() => expect(output.querySelector('[aria-label="Refreshing organization"]')).not.toBeNull());
+    await waitForRender(() => expect(output.querySelector('[aria-label="Refreshing organization"]')).not.toBeNull());
     expect(output.textContent).toContain('Orders');
     expect(output.querySelector('[aria-label="Loading organization"]')).toBeNull();
     expect(output.querySelector('main')).toBe(main);
@@ -103,7 +103,7 @@ async function refreshOrders(output: HTMLElement, { respond, client }: Session, 
 async function switchOrganization(output: HTMLElement, { respond, pending }: Session) {
     // Act
     await respond(`${base}/solutions`, [{ ...solution, name: 'Updated orders' }]);
-    await vi.waitFor(() => expect(output.textContent).toContain('Updated orders'));
+    await waitForRender(() => expect(output.textContent).toContain('Updated orders'));
     await act(async () =>
         [...output.querySelectorAll('button')]
             .find((button) => button.textContent === 'Switch test organization')
@@ -111,7 +111,7 @@ async function switchOrganization(output: HTMLElement, { respond, pending }: Ses
     );
 
     // Assert
-    await vi.waitFor(() => expect(pending.has(`/api/v1/organizations/${other}`)).toBe(true));
+    await waitForRender(() => expect(pending.has(`/api/v1/organizations/${other}`)).toBe(true));
     expect(output.textContent).not.toContain('Updated orders');
     expect(output.textContent).not.toContain('Acme');
     expect(output.querySelector('[aria-label="Loading organization"]')).not.toBeNull();
@@ -128,7 +128,7 @@ async function loadOther(output: HTMLElement, { respond }: Session) {
     await respond(`/api/v1/organizations/${other}/solutions`, []);
 
     // Assert
-    await vi.waitFor(() => expect(output.textContent).toContain('Your Solutions'));
+    await waitForRender(() => expect(output.textContent).toContain('Your Solutions'));
     expect(output.textContent).not.toContain('Updated orders');
     expect(output.textContent).toContain('Other company');
 }

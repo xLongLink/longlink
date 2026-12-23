@@ -1,9 +1,11 @@
 import { useIsFetching, useQuery } from '@tanstack/react-query';
+import { Dashboard, DashboardLoading } from '@xlonglink/core/layouts';
 import { Button, Dropdown, Spinner, Stack } from '@xlonglink/core/ui';
 import { Settings } from 'lucide-react';
-import { useLocation, useOutletContext, useParams } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import type { z } from 'zod';
 
+import { ApiBoundary } from '@/components/api';
 import { Navigation } from '@/components/ui/navigation';
 import { OrganizationBreadcrumb, type OrganizationIdentity } from '@/components/ui/organization-breadcrumb';
 import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
@@ -13,7 +15,8 @@ import { organizationSettings } from '@/platform/organization-settings';
 import { ProfileMenu } from '@/platform/profile';
 import * as tabs from '@/platform/tabs';
 
-export type OrganizationContext = z.output<typeof zUserOrganizationMembership> & {
+type Membership = z.output<typeof zUserOrganizationMembership>;
+export type OrganizationContext = Membership & {
     tags: z.output<typeof zOrganizationTagResponse>[];
     activeTag: z.output<typeof zOrganizationTagResponse> | undefined;
 };
@@ -64,9 +67,7 @@ export function organizationControls(organization: OrganizationIdentity) {
     };
 }
 
-export function useOrganization() {
-    const membership = useOutletContext<z.output<typeof zUserOrganizationMembership> | undefined>();
-    const { organization = '' } = useParams();
+export function OrganizationDashboard({ organization, membership }: { organization: string; membership?: Membership }) {
     const { data: tags } = useQuery({
         ...apiQueryOptions(
             `/api/v1/organizations/${encodeURIComponent(organization)}/tags`,
@@ -95,12 +96,19 @@ export function useOrganization() {
         return { href: tabHref(tag), icon: <Icon aria-hidden size={16} />, label: tag.name };
     });
 
-    return {
-        membership: membership && tags ? { ...membership, tags, activeTag } : undefined,
-        dashboard: {
-            ...organizationControls(membership?.organization ?? { id: organization }),
-            sidebarHeader: membership && <OrganizationSwitcher organization={membership.organization} />,
-            navigation: <Navigation tabs={links ?? []} activeTab={activeTab} />
-        }
-    };
+    const context = membership && tags ? { ...membership, tags, activeTag } : undefined;
+    return (
+        <Dashboard
+            {...organizationControls(membership?.organization ?? { id: organization })}
+            sidebarHeader={membership && <OrganizationSwitcher organization={membership.organization} />}
+            navigation={<Navigation tabs={links ?? []} activeTab={activeTab} />}
+            loading={!context && 'Loading organization'}
+        >
+            <Stack fill container={1056} gap={8} padding={2}>
+                <ApiBoundary fallback={<DashboardLoading label="Loading organization" />}>
+                    {context && <Outlet key={context.role} context={context} />}
+                </ApiBoundary>
+            </Stack>
+        </Dashboard>
+    );
 }

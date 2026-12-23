@@ -1,11 +1,11 @@
-import { Dashboard, DashboardLoading } from '@xlonglink/core/layouts';
-import { Badge, Button, Empty, Heading, Link, Stack, Tile } from '@xlonglink/core/ui';
+import { Button, Empty, Heading, Link, Stack, Tile } from '@xlonglink/core/ui';
 import { Plus } from 'lucide-react';
+import { useOutletContext } from 'react-router';
 
-import { ApiBoundary } from '@/components/api';
 import { useSelection } from '@/lib/hooks/use-selection';
-import { type OrganizationContext, useOrganization } from '@/platform/hooks/use-organization';
+import { StatusBadge } from '@/platform/components/status-badge';
 import { type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
+import type { OrganizationContext } from '@/platform/layouts/organization';
 import * as permissions from '@/platform/permissions';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 
@@ -26,11 +26,7 @@ function SolutionList({ organizationId, solutions, openCreate }: SolutionListPro
                         label={solution.name}
                         title={(solution.description ?? '') || undefined}
                     >
-                        {solution.status !== 'running' && (
-                            <Badge variant={solution.status === 'creating' ? 'secondary' : 'destructive'}>
-                                {solution.status === 'creating' ? 'Creating' : 'Failed'}
-                            </Badge>
-                        )}
+                        <StatusBadge status={solution.status} />
                     </Tile>
                 </li>
             ))}
@@ -96,20 +92,7 @@ function OrganizationContent({
 
 /** Lists the organization's solutions for the selected category. */
 export default function Organization() {
-    const { membership, dashboard } = useOrganization();
-    return (
-        <Dashboard {...dashboard} loading={!membership && 'Loading organization'}>
-            <Stack fill container={1056} gap={8} padding={2}>
-                <ApiBoundary fallback={<DashboardLoading label="Loading organization" />}>
-                    {membership && <OrganizationSolutions membership={membership} />}
-                </ApiBoundary>
-            </Stack>
-        </Dashboard>
-    );
-}
-
-export function OrganizationSolutions({ membership }: { membership: OrganizationContext }) {
-    const { organization, activeTag, role } = membership;
+    const { organization, activeTag, role } = useOutletContext<OrganizationContext>();
     const [solutions, invalidateSolutions] = useOrganizationSolutions(organization.id);
     const [creation, setCreation, closeCreation] = useSelection<symbol>();
 

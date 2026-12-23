@@ -9,6 +9,7 @@ import { ApiError } from '@/lib/api';
 import { ApiErrorContext } from '@/lib/errors';
 import Management from '@/platform/routes/user/organization-management';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { membership } from '../../render';
 import { invitation } from './invitation-fixture';
@@ -19,9 +20,7 @@ function expiredInvitation(method: string, suffix: string) {
     const user = userEvent.setup();
     let attempted = false;
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch(async (request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === method && path === `/api/v1/me/invitations/${invitation.id}${suffix}`) {
