@@ -9,12 +9,12 @@
         "build:api": "bun scripts/build.tsx api",
         "build:sdk": "bun scripts/build.tsx sdk",
         "check": "bun lint --quiet && bun fmt --check",
-        "tsc": "bun node_modules/typescript7/bin/tsc",
+        "tsc": "bun node_modules/typescript/bin/tsc",
         "typecheck": "bun run tsc && bun scripts/declarations.ts && bun run typecheck:views --types ../../../build/types/frontend",
         "typecheck:views": "bun run tsc -p tests/views/fixtures/tsconfig.json",
         "export:platform-api": "uv --directory ../api run --env-file .env.sample python -m scripts.openapi",
         "format": "bun fmt",
-        "generate:platform-api": "bun run export:platform-api && bun --bun openapi-ts --file openapi-ts.config.ts",
+        "generate:platform-api": "bun run export:platform-api && bun scripts/openapi.ts",
         "check:platform-api": "bun run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
         "dev": "bun src/platform/index.html --port=5173",
         "dev:sdk": "bun src/solution/index.html --port=5173",
@@ -62,7 +62,7 @@
         "remark-mdx-frontmatter": "^6.0.0",
         "tailwindcss": "^4.3.5",
         "typescript": "7.1.2",
-        "typescript7": "npm:typescript@7.1.2"
+        "typescript6": "npm:typescript@6.0.3"
     },
     "patchedDependencies": {
         "dts-bundle-generator@10.0.0": "patches/dts-bundle-generator@10.0.0.patch"

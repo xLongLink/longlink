@@ -2,7 +2,7 @@ import path from 'node:path';
 
 import { iconNames } from '@xlonglink/core/icons';
 import { generateDtsBundle } from 'dts-bundle-generator';
-import * as ts from 'typescript';
+import * as ts from 'typescript6';
 
 if (import.meta.main) await Bun.write('build/types/frontend.d.ts', await declarations());
 
