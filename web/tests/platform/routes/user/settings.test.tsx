@@ -1,271 +1,173 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { expect, it } from 'vitest';
 
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import { useAuthenticatedUser } from '@/platform/hooks/use-user';
+import { currentUserKey } from '@/lib/react-query';
 import Page from '@/platform/routes/user/settings';
 
 import { mockFetch } from '../../../http';
 import { waitForRender, withMounted } from '../../../render';
 import { TestAccountProvider, user } from '../../render';
 
-function AccountName() {
-    const account = useAuthenticatedUser();
-    return <output aria-label="Authenticated account name">{account.name}</output>;
-}
-
-function AccountSettings() {
-    return (
-        <TestAccountProvider>
-            <ApiBoundary>
-                <Page />
-            </ApiBoundary>
-            <AccountName />
-        </TestAccountProvider>
-    );
-}
-
-async function editName(output: HTMLElement) {
+function accountSettings() {
+    const client = new QueryClient();
     const events = userEvent.setup();
-    const input = output.querySelector('input');
-
-    if (!input) throw new Error('Username input is missing');
-    expect(input.value).toBe('Owner');
-    expect(output.textContent).toContain('owner@example.com');
-
-    // Act
-    await act(async () => {
-        await events.clear(input);
-        await events.type(input, '  Updated Owner  ');
-    });
-    return { events, input, output };
-}
-
-type NameDraft = Awaited<ReturnType<typeof editName>>;
-
-async function blurDraft({ events, input, output }: NameDraft, requests: Request[]) {
-    // Act
-    await act(async () => events.tab());
-
-    // Assert
-    await waitForRender(() => expect(input.readOnly).toBe(true));
-    expect(requests.map((request) => `${request.method} ${new URL(request.url).pathname}`)).toEqual([
-        'PATCH /api/v1/me'
-    ]);
-    expect(await requests[0]?.clone().json()).toEqual({ name: 'Updated Owner' });
-    expect(output.querySelector('output')?.textContent).toBe('Owner');
-
-    await act(async () => {
-        await events.click(input);
-        await events.tab();
-    });
-    expect(requests).toHaveLength(1);
-}
-
-async function expectSavedName({ events, input, output }: NameDraft) {
-    // Assert
-    await waitForRender(() => {
-        expect(input.readOnly).toBe(false);
-        expect(input.value).toBe('Canonical Owner');
-        expect(output.querySelector('output')?.textContent).toBe('Canonical Owner');
-    });
-    expect(output.querySelector('h1')?.textContent).toBe('Canonical Owner');
-
-    // Act
-    await act(async () => {
-        await events.click(input);
-        await events.tab();
-    });
-}
-
-it('trims blur saves, locks the pending field, and publishes the canonical account name', async () => {
-    // Arrange
     const errors: unknown[] = [];
-    const requests: Request[] = [];
-
-    const { promise: saveResponse, resolve: resolveSave } = Promise.withResolvers<Response>();
-
-    const canonicalUser = { ...user, name: 'Canonical Owner' };
-
-    const transport = mockFetch((request, path) => {
-        requests.push(request);
-
-        if (request.method === 'PATCH' && path === '/api/v1/me') return saveResponse;
-
-        throw new Error(`Unexpected request: ${request.method} ${request.url}`);
-    });
-
-    try {
-        await withMounted(
-            <ApiErrorContext
-                value={(error) => {
-                    errors.push(error);
-                }}
-            >
-                <AccountSettings />
-            </ApiErrorContext>,
-            async (output) => {
-                const draft = await editName(output);
-                // Assert
-                expect(requests).toEqual([]);
-                await blurDraft(draft, requests);
-                // Act
-                await act(async () => resolveSave(Response.json(canonicalUser)));
-                await expectSavedName(draft);
-                // Assert
-                expect(requests).toHaveLength(1);
-                expect(errors).toEqual([]);
-            },
-            { path: '/user/settings' }
-        );
-    } finally {
-        resolveSave(Response.json(user));
-        transport.mockRestore();
-    }
-});
-
-function rejectedName() {
-    const errors: unknown[] = [];
-    const requests: Request[] = [];
-
-    const { promise: saveResponse, resolve: resolveSave } = Promise.withResolvers<Response>();
-
-    const transport = mockFetch((request, path) => {
-        if (request.method === 'PATCH' && path === '/api/v1/me') {
-            requests.push(request);
-
-            return requests.length === 1 ? saveResponse : Response.json({ ...user, name: 'Rejected Owner' });
+    const writes: unknown[] = [];
+    const { promise, resolve } = Promise.withResolvers<Response>();
+    const transport = mockFetch(async (request, path) => {
+        if (request.method !== 'PATCH' || path !== '/api/v1/me') {
+            throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }
-
-        throw new Error(`Unexpected request: ${request.method} ${request.url}`);
+        const update = await request.json();
+        writes.push(update);
+        return writes.length === 1 ? promise : Response.json({ ...user, name: update.name });
     });
+
     return {
+        client,
         errors,
-        requests,
-        resolveSave,
+        writes,
+        resolve,
+        async mount(check: (input: HTMLInputElement, output: HTMLElement) => Promise<void>) {
+            await withMounted(
+                <ApiErrorContext value={(error) => errors.push(error)}>
+                    <TestAccountProvider>
+                        <ApiBoundary>
+                            <Page />
+                        </ApiBoundary>
+                    </TestAccountProvider>
+                </ApiErrorContext>,
+                async (output) => {
+                    const input = output.querySelector<HTMLInputElement>('#account-name');
+                    if (!input) throw new Error('Username input is missing');
+                    await check(input, output);
+                },
+                { client, path: '/user/settings' }
+            );
+        },
+        async edit(input: HTMLInputElement, name: string) {
+            await act(async () => {
+                await events.clear(input);
+                await events.type(input, name);
+            });
+        },
+        async blur(input: HTMLInputElement) {
+            await act(async () => {
+                await events.click(input);
+                await events.tab();
+            });
+        },
         [Symbol.dispose]() {
-            resolveSave(Response.json(user));
+            resolve(Response.json(user));
             transport.mockRestore();
         }
     };
 }
 
-async function submitName(output: HTMLElement) {
-    const events = userEvent.setup();
-    const input = output.querySelector('input');
+it('trims blur saves, locks the pending field, and publishes the canonical account name', async () => {
+    // Arrange
+    using session = accountSettings();
+    const canonical = { ...user, name: 'Canonical Owner' };
+    await session.mount(async (input, output) => {
+        expect(input.value).toBe('Owner');
+        expect(output.textContent).toContain('owner@example.com');
 
-    if (!input) throw new Error('Username input is missing');
-    expect(input.value).toBe('Owner');
+        // Act
+        await session.edit(input, '  Updated Owner  ');
+        expect(session.writes).toEqual([]);
+        await session.blur(input);
+        await waitForRender(() => expect(input.readOnly).toBe(true));
+        await session.blur(input);
 
-    // Act
-    await act(async () => {
-        await events.clear(input);
-        await events.type(input, 'Rejected Owner');
-        await events.tab();
+        // Assert
+        expect(session.writes).toEqual([{ name: 'Updated Owner' }]);
+        expect(session.client.getQueryData(currentUserKey)).toEqual(user);
+        await act(async () => session.resolve(Response.json(canonical)));
+        await waitForRender(() => {
+            expect(input.readOnly).toBe(false);
+            expect(input.value).toBe(canonical.name);
+        });
+        expect(output.querySelector('h1')?.textContent).toBe(canonical.name);
+        expect(session.client.getQueryData(currentUserKey)).toEqual(canonical);
+        await session.blur(input);
+        expect(session.writes).toHaveLength(1);
+        expect(session.errors).toEqual([]);
     });
-
-    // Assert
-    await waitForRender(() => expect(input.readOnly).toBe(true));
-    return { input, events, output };
-}
-
-async function rejectDraft({ input, output }: NameDraft, { errors, resolveSave }: ReturnType<typeof rejectedName>) {
-    // Act
-    await act(async () => resolveSave(Response.json({ detail: 'Profile could not be saved' }, { status: 500 })));
-
-    // Assert
-    await waitForRender(() => {
-        expect(input.readOnly).toBe(false);
-        expect(input.value).toBe('Rejected Owner');
-        expect(errors).toHaveLength(1);
-    });
-    expect(output.querySelector('h1')?.textContent).toBe('Rejected Owner');
-    expect(output.querySelector('output')?.textContent).toBe('Owner');
-    expect(errors[0]).toMatchObject({ message: 'Profile could not be saved', status: 500 });
-}
-
-async function retryDraft({ events, input, output }: NameDraft, { errors, requests }: ReturnType<typeof rejectedName>) {
-    // Act
-    await act(async () => {
-        await events.click(input);
-        await events.tab();
-    });
-
-    // Assert
-    await waitForRender(() => {
-        expect(requests).toHaveLength(2);
-        expect(input.readOnly).toBe(false);
-        expect(output.querySelector('output')?.textContent).toBe('Rejected Owner');
-    });
-    expect(await requests[1]?.clone().json()).toEqual({ name: 'Rejected Owner' });
-    expect(input.value).toBe('Rejected Owner');
-    expect(errors).toHaveLength(1);
-}
+});
 
 it('keeps a failed name draft and saves it successfully on retry', async () => {
     // Arrange
-    using session = rejectedName();
-    await withMounted(
-        <ApiErrorContext
-            value={(error) => {
-                session.errors.push(error);
-            }}
-        >
-            <AccountSettings />
-        </ApiErrorContext>,
-        async (output) => {
-            const draft = await submitName(output);
-            await rejectDraft(draft, session);
-            await retryDraft(draft, session);
-        },
-        { path: '/user/settings' }
-    );
+    using session = accountSettings();
+    await session.mount(async (input, output) => {
+        await session.edit(input, 'Rejected Owner');
+        await session.blur(input);
+        await waitForRender(() => expect(input.readOnly).toBe(true));
+
+        // Act
+        await act(async () =>
+            session.resolve(Response.json({ detail: 'Profile could not be saved' }, { status: 500 }))
+        );
+
+        // Assert
+        await waitForRender(() => expect(input.readOnly).toBe(false));
+        expect(input.value).toBe('Rejected Owner');
+        expect(output.querySelector('h1')?.textContent).toBe('Rejected Owner');
+        expect(session.client.getQueryData(currentUserKey)).toEqual(user);
+        expect(session.errors).toMatchObject([{ message: 'Profile could not be saved', status: 500 }]);
+
+        // Act
+        await session.blur(input);
+
+        // Assert
+        await waitForRender(() => {
+            expect(input.readOnly).toBe(false);
+            expect(session.client.getQueryData(currentUserKey)).toMatchObject({ name: 'Rejected Owner' });
+        });
+        expect(session.writes).toEqual([{ name: 'Rejected Owner' }, { name: 'Rejected Owner' }]);
+        expect(input.value).toBe('Rejected Owner');
+        expect(session.errors).toHaveLength(1);
+    });
+});
+
+it('follows refreshed account names until the user starts editing', async () => {
+    // Arrange
+    using session = accountSettings();
+    await session.mount(async (input) => {
+        // Act
+        await act(async () => {
+            session.client.setQueryData(currentUserKey, { ...user, name: 'Refreshed Owner' });
+        });
+        await waitForRender(() => expect(input.value).toBe('Refreshed Owner'));
+        await session.blur(input);
+        await session.edit(input, 'My draft');
+        await act(async () => {
+            session.client.setQueryData(currentUserKey, user);
+        });
+
+        // Assert
+        await waitForRender(() => expect(input.value).toBe('My draft'));
+        expect(session.writes).toEqual([]);
+    });
 });
 
 it.each(['  Owner  ', '   '])('does not save an unchanged or blank name on blur: %j', async (name) => {
     // Arrange
-    const errors: unknown[] = [];
+    using session = accountSettings();
+    await session.mount(async (input) => {
+        // Act
+        await session.edit(input, name);
+        await session.blur(input);
 
-    const transport = mockFetch(async (request) => {
-        throw new Error(`Unexpected request: ${request.method} ${request.url}`);
+        // Assert
+        expect(session.writes).toEqual([]);
+        expect(session.client.getQueryData(currentUserKey)).toEqual(user);
+        expect(input.readOnly).toBe(false);
+        expect(session.errors).toEqual([]);
     });
-
-    try {
-        await withMounted(
-            <ApiErrorContext
-                value={(error) => {
-                    errors.push(error);
-                }}
-            >
-                <AccountSettings />
-            </ApiErrorContext>,
-            async (output) => {
-                const events = userEvent.setup();
-                const input = output.querySelector('input');
-
-                if (!input) throw new Error('Username input is missing');
-                expect(input.value).toBe('Owner');
-
-                // Act
-                await act(async () => {
-                    await events.clear(input);
-                    await events.type(input, name);
-                    await events.tab();
-                });
-
-                // Assert
-                expect(transport).not.toHaveBeenCalled();
-                expect(output.querySelector('output')?.textContent).toBe('Owner');
-                expect(input.readOnly).toBe(false);
-                expect(errors).toEqual([]);
-            },
-            { path: '/user/settings' }
-        );
-    } finally {
-        transport.mockRestore();
-    }
 });

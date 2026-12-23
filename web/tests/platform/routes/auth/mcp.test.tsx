@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { Link } from 'react-router';
@@ -36,11 +37,15 @@ it('withholds approval actions until the server has validated the consent reques
     );
 });
 
-it('requires a fresh selection when the authorization request changes', async () => {
+it('discards pending redirects and selections when the authorization request changes', async () => {
     // Arrange
     const next = 'https://second.example/callback';
-    using transport = consentRequests((request) =>
-        consent(new URL(request.url).searchParams.get('redirect_uri') ?? undefined)
+    const client = new QueryClient();
+    const decision = Promise.withResolvers<Response>();
+    using navigation = vi.spyOn(window.location, 'assign').mockReturnValue();
+    using transport = consentRequests(
+        (request) => consent(new URL(request.url).searchParams.get('redirect_uri') ?? undefined),
+        () => decision.promise
     );
     await withMounted(
         <AccountProvider>
@@ -54,14 +59,53 @@ it('requires a fresh selection when the authorization request changes', async ()
             expect(allow()?.disabled).toBe(false);
 
             // Act
+            await act(async () => allow()?.click());
+            await waitForRender(() => expect(transport.requests.at(-1)?.method).toBe('POST'));
             await act(async () => output.querySelector('a')?.click());
+            await waitForRender(() => expect(output.textContent).toContain(next));
+            await act(async () => decision.resolve(Response.json({ url: 'https://client.example/callback?code=old' })));
 
             // Assert
-            await waitForRender(() => expect(output.textContent).toContain(next));
+            await waitForRender(() => expect(client.isMutating()).toBe(0));
+            expect(navigation).not.toHaveBeenCalled();
             expect(allow()?.disabled).toBe(true);
             expect(output.querySelector('[role="checkbox"]')).toBeNull();
         },
-        { path: '/mcp/authorize' }
+        { path: '/mcp/authorize', client }
+    );
+});
+
+it('withdraws approval when a refresh removes access or invalidates the consent request', async () => {
+    // Arrange
+    const client = new QueryClient();
+    const other = { ...solution, id: crypto.randomUUID(), name: 'Orders' };
+    const responses = [consent(), consent(undefined, [other]), new Response(null, { status: 400 })];
+    using transport = consentRequests(() => responses.shift() ?? new Response(null, { status: 500 }));
+    await withMounted(
+        <AccountProvider>
+            <Page />
+        </AccountProvider>,
+        async (output) => {
+            const allow = () => output.querySelector<HTMLButtonElement>('button[value="allow"]');
+            const refresh = async () => {
+                await act(async () => client.invalidateQueries({ queryKey: ['api', '/api/v1/mcp/consent'] }));
+            };
+            await waitForRender(() => expect(allow()?.disabled).toBe(true));
+            await selectSolution(output);
+            expect(allow()?.disabled).toBe(false);
+
+            // Act
+            await refresh();
+            await waitForRender(() => expect(output.textContent).toContain('Orders'));
+            expect(allow()?.disabled).toBe(true);
+            await refresh();
+
+            // Assert
+            await waitForRender(() => expect(output.textContent).toContain('authorization request is invalid'));
+            expect(output.querySelector('[name="decision"]')).toBeNull();
+            expect(transport.requests.every((request) => request.method === 'GET')).toBe(true);
+        },
+        { path: '/mcp/authorize', client }
     );
 });
 

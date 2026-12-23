@@ -7,7 +7,6 @@ import {
     DataGridPagination,
     DataGridScrollArea,
     DataGridTable,
-    Dialog,
     Frame,
     Heading,
     Icon,
@@ -23,7 +22,7 @@ import { useSelection } from '@/lib/hooks/use-selection';
 import { adminDashboard } from '@/platform/admin';
 import { ProfileMenu } from '@/platform/profile';
 
-import { DeleteResource } from './delete-resource';
+import { type Metadata, MetadataDialog } from './metadata';
 import { useFilters } from './use-filters';
 
 interface ListingProps<Row extends { id: string }> {
@@ -32,11 +31,7 @@ interface ListingProps<Row extends { id: string }> {
     path: string;
     schema: StandardSchemaV1<unknown, { items: Row[]; total: number }>;
     columns: ColumnDef<DataGridFeatures, Row>[];
-    metadata?: {
-        title: string;
-        details: ComponentType<{ metadata: Row }>;
-        deletion?: { title: string; description: (row: Row) => string };
-    };
+    metadata?: Metadata<Row>;
     action?: { label: string; dialog: ComponentType<{ onClose: () => void; onSuccess: () => Promise<void> }> };
 }
 
@@ -143,26 +138,13 @@ export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
                     </DataGrid>
                     {dialog?.kind === 'action' && action && <action.dialog onClose={close} onSuccess={invalidate} />}
                     {row && metadata && (
-                        <Dialog
-                            open
-                            title={metadata.title}
-                            onOpenChange={(open) => {
-                                if (!open) close();
-                            }}
-                            footer={
-                                metadata.deletion && (
-                                    <DeleteResource
-                                        title={metadata.deletion.title}
-                                        description={metadata.deletion.description(row)}
-                                        path={`${path}/${row.id}`}
-                                        onClose={close}
-                                        invalidate={invalidate}
-                                    />
-                                )
-                            }
-                        >
-                            <metadata.details metadata={row} />
-                        </Dialog>
+                        <MetadataDialog
+                            metadata={metadata}
+                            row={row}
+                            path={`${path}/${row.id}`}
+                            onClose={close}
+                            invalidate={invalidate}
+                        />
                     )}
                 </ConfirmationProvider>
             </Stack>

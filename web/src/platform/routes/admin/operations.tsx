@@ -3,6 +3,7 @@ import { Avatar, Badge, Icon, Stack, Text, Timestamp } from '@xlonglink/core/ui'
 import { zPageOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 
 import { Listing, type ListingColumns } from './listing';
+import { MetadataStatus } from './metadata';
 
 const kinds = {
     'solution.deploy': 'Solution deployment',
@@ -26,9 +27,7 @@ const columns: ListingColumns<OperationRow> = [
                     <Badge variant={operation.status === 'failed' ? 'destructive' : 'secondary'}>
                         {statuses[operation.status]}
                     </Badge>
-                    {operation.finished_at !== null && operation.finished_at !== '' && (
-                        <Timestamp value={operation.finished_at} />
-                    )}
+                    {operation.finished_at && <Timestamp value={operation.finished_at} />}
                 </Stack>
             </Stack>
         )
@@ -61,39 +60,6 @@ const columns: ListingColumns<OperationRow> = [
     }
 ];
 
-function OperationDetails({ metadata }: { metadata: OperationRow }) {
-    return (
-        <Stack gap={2}>
-            <Text>
-                <Text weight="bold">Operation</Text> {metadata.kind}
-            </Text>
-            <Text>
-                <Text weight="bold">Status</Text>{' '}
-                <Badge variant={metadata.status === 'failed' ? 'destructive' : 'secondary'}>{metadata.status}</Badge>
-            </Text>
-            <Text>
-                <Text weight="bold">ID</Text> {metadata.id}
-            </Text>
-            <Text>
-                <Text weight="bold">Target</Text> {metadata.target_id}
-            </Text>
-            <Text>
-                <Text weight="bold">Created</Text> <Timestamp value={metadata.created_at} />
-            </Text>
-            {metadata.finished_at !== null && metadata.finished_at !== '' && (
-                <Text>
-                    <Text weight="bold">Finished</Text> <Timestamp value={metadata.finished_at} />
-                </Text>
-            )}
-            {Boolean(metadata.failed) && (
-                <Text>
-                    <Text weight="bold">Reason</Text> {metadata.failed}
-                </Text>
-            )}
-        </Stack>
-    );
-}
-
 export default function Operations() {
     return (
         <Listing
@@ -102,7 +68,18 @@ export default function Operations() {
             path="/api/v1/operations"
             schema={zPageOperationResponse}
             columns={columns}
-            metadata={{ title: 'Operation metadata', details: OperationDetails }}
+            metadata={{
+                title: 'Operation metadata',
+                details: (operation) => ({
+                    Operation: operation.kind,
+                    Status: <MetadataStatus status={operation.status} />,
+                    ID: operation.id,
+                    Target: operation.target_id,
+                    Created: <Timestamp value={operation.created_at} />,
+                    Finished: operation.finished_at && <Timestamp value={operation.finished_at} />,
+                    Reason: operation.failed
+                })
+            }}
         />
     );
 }
