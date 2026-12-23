@@ -6,20 +6,11 @@ import { AccountTrigger } from '@/components/ui/account-menu';
 import { zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
 
-export interface OrganizationIdentity {
-    id: string;
-    name?: string;
-}
-
 /** Switches Organizations from the sidebar account row. */
-export function OrganizationSwitcher({ organization }: { organization: OrganizationIdentity }) {
+export function OrganizationSwitcher({ organization }: { organization: { id: string; name: string } }) {
     const [isOpen, setIsOpen] = useState(false);
-
     const query = useMemberships(isOpen);
-    const resolvedName =
-        organization.name ?? query.data?.find((item) => item.organization.id === organization.id)?.organization.name;
-    const name = resolvedName ?? 'Organization';
-
+    const { name } = organization;
     const options = organizationOptions(query, organization.id);
 
     return (
@@ -28,9 +19,9 @@ export function OrganizationSwitcher({ organization }: { organization: Organizat
             onOpenChange={setIsOpen}
             trigger={
                 <AccountTrigger aria-label={name} avatar={<Avatar shape="rounded" name={name} />}>
-                    {resolvedName !== undefined && resolvedName !== '' ? (
+                    {name !== '' ? (
                         <Text maxLines={1} size="sm">
-                            {resolvedName}
+                            {name}
                         </Text>
                     ) : (
                         <Skeleton />

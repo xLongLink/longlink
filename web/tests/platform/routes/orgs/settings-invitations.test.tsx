@@ -4,49 +4,31 @@ import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
-import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-
 import { membership } from '../../render';
 import { base, members, withOrganizationSettings } from './settings-fixture';
 
-function retryTransport() {
-    const invitation = schemas.zOrganizationInvitationResponse.parse({
-        id: '00000000-0000-4000-8000-000000000005',
-        email: 'first@example.com',
-        role: 'admin',
-        created_at: '2026-10-02T00:00:00Z'
-    });
+const invitation = {
+    id: '00000000-0000-4000-8000-000000000005',
+    email: 'first@example.com',
+    role: 'write',
+    created_at: '2026-10-02T00:00:00Z'
+};
 
-    let attempts = 0;
+function invitationTransport(role: string, ...responses: (Response | Promise<Response>)[]) {
     const requests: string[] = [];
-    const { promise: pendingRefresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
-
     const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
         const request = input instanceof Request ? input : new Request(input, options);
         const path = new URL(request.url).pathname;
         requests.push(`${request.method} ${path}`);
 
-        if (request.method === 'POST' && path === `${base}/invitations`) {
-            expect(await request.json()).toEqual({ email: invitation.email, role: invitation.role });
-            attempts += 1;
-
-            return attempts === 1
-                ? Response.json({ detail: 'Invitation email unavailable' }, { status: 503 })
-                : new Response(null, { status: 204 });
-        }
-
-        if (request.method === 'GET' && path === `${base}/invitations`) {
-            return attempts === 1 ? Response.json([invitation]) : pendingRefresh;
-        }
-
-        throw new Error(`Unexpected request: ${request.method} ${path}`);
+        if (request.method === 'POST') expect(await request.json()).toEqual({ email: invitation.email, role });
+        const response = responses.shift();
+        if (!response) throw new Error(`Unexpected request: ${request.method} ${path}`);
+        return await response;
     });
     return {
-        invitation,
         requests,
-        finishRefresh,
         [Symbol.dispose]() {
-            finishRefresh(Response.json([invitation]));
             transport.mockRestore();
         }
     };
@@ -65,15 +47,12 @@ async function openInvitation(output: HTMLElement) {
     const submit = document.querySelector<HTMLButtonElement>('[role="dialog"] button[type="submit"]');
 
     if (!email || !role || !submit) throw new Error('Expected the invitation form');
-    return { events, email, role, submit };
+    return { open, events, email, role, submit };
 }
 
 type InviteForm = Awaited<ReturnType<typeof openInvitation>>;
 
-async function inviteAdmin(
-    { events, email, role, submit }: InviteForm,
-    { invitation }: ReturnType<typeof retryTransport>
-) {
+async function inviteAdmin({ events, email, role, submit }: InviteForm) {
     await act(async () => events.type(email, invitation.email));
     await act(async () => events.click(role));
     const admin = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(
@@ -85,11 +64,7 @@ async function inviteAdmin(
     await act(async () => events.click(submit));
 }
 
-async function expectDraft(
-    output: HTMLElement,
-    { email, submit }: InviteForm,
-    { invitation }: ReturnType<typeof retryTransport>
-) {
+async function expectDraft(output: HTMLElement, { email, submit }: InviteForm) {
     // Assert
     await vi.waitFor(() =>
         expect(document.querySelector('[role="dialog"]')?.textContent).toContain(
@@ -103,14 +78,22 @@ async function expectDraft(
 
 it('retains a failed invitation draft, refreshes saved invitations, and retries successfully', async () => {
     // Arrange
-    using session = retryTransport();
-    const { requests, finishRefresh, invitation } = session;
+    const refresh = Promise.withResolvers<Response>();
+    const admin = { ...invitation, role: 'admin' };
+    using session = invitationTransport(
+        admin.role,
+        Response.json({ detail: 'Invitation email unavailable' }, { status: 503 }),
+        Response.json([admin]),
+        new Response(null, { status: 204 }),
+        refresh.promise
+    );
+    const { requests } = session;
     await withOrganizationSettings(
         { access: membership, memberRows: members, fragment: 'invitations', expectedErrors: [expect.any(Error)] },
         async (output) => {
             const form = await openInvitation(output);
-            await inviteAdmin(form, session);
-            await expectDraft(output, form, session);
+            await inviteAdmin(form);
+            await expectDraft(output, form);
             // Act
             await act(async () => form.events.click(form.submit));
 
@@ -123,67 +106,12 @@ it('retains a failed invitation draft, refreshes saved invitations, and retries 
                 `POST ${base}/invitations`,
                 `GET ${base}/invitations`
             ]);
-            await act(async () => finishRefresh(Response.json([invitation])));
+            await act(async () => refresh.resolve(Response.json([admin])));
         }
     );
 });
 
-function pendingTransport() {
-    const invitation = schemas.zOrganizationInvitationResponse.parse({
-        id: '00000000-0000-4000-8000-000000000005',
-        email: 'first@example.com',
-        role: 'write',
-        created_at: '2026-10-02T00:00:00Z'
-    });
-
-    const requests: string[] = [];
-
-    const { promise: pendingInvitation, resolve: finishInvitation } = Promise.withResolvers<Response>();
-
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-        requests.push(`${request.method} ${path}`);
-
-        if (request.method === 'POST' && path === `${base}/invitations`) {
-            expect(await request.json()).toEqual({ email: 'first@example.com', role: 'write' });
-
-            return pendingInvitation;
-        }
-
-        if (request.method === 'GET' && path === `${base}/invitations`) return Response.json([invitation]);
-
-        throw new Error(`Unexpected request: ${request.method} ${path}`);
-    });
-    return {
-        requests,
-        finishInvitation,
-        [Symbol.dispose]() {
-            finishInvitation(new Response(null, { status: 204 }));
-            transport.mockRestore();
-        }
-    };
-}
-
-async function openDraft(output: HTMLElement) {
-    const events = userEvent.setup();
-
-    const open = [...output.querySelectorAll('button')].find((button) => button.textContent === 'Invite');
-
-    if (!open) throw new Error('Expected the invitation action');
-
-    // Act
-    await act(async () => open.click());
-
-    const form = document.querySelector<HTMLFormElement>('[role="dialog"] form');
-    const email = form?.querySelector<HTMLInputElement>('input[name="email"]');
-    const submit = document.querySelector<HTMLButtonElement>('[role="dialog"] button[type="submit"]');
-
-    if (!form || !email || !submit) throw new Error('Expected the invitation form');
-    return { open, events, email, submit };
-}
-
-async function validateDraft({ events, email, submit }: Awaited<ReturnType<typeof openDraft>>, requests: string[]) {
+async function validateDraft({ events, email, submit }: InviteForm, requests: string[]) {
     // Invalid input must not reach the write and must retain validation focus.
     await act(async () => events.click(submit));
     expect(requests).toEqual([]);
@@ -191,7 +119,7 @@ async function validateDraft({ events, email, submit }: Awaited<ReturnType<typeo
     expect(document.activeElement).toBe(email);
 
     await act(async () => {
-        await events.type(email, 'first@example.com');
+        await events.type(email, invitation.email);
         await events.click(submit);
     });
 
@@ -213,18 +141,19 @@ async function reopenDraft(open: HTMLButtonElement) {
 
 it('does not dismiss a reopened invitation dialog when an earlier submission completes', async () => {
     // Arrange
-    using session = pendingTransport();
-    const { requests, finishInvitation } = session;
+    const pending = Promise.withResolvers<Response>();
+    using session = invitationTransport(invitation.role, pending.promise, Response.json([invitation]));
+    const { requests } = session;
     await withOrganizationSettings(
         { access: membership, memberRows: members, fragment: 'invitations' },
         async (output) => {
-            const draft = await openDraft(output);
+            const draft = await openInvitation(output);
             await validateDraft(draft, requests);
             await reopenDraft(draft.open);
-            await act(async () => finishInvitation(new Response(null, { status: 204 })));
+            await act(async () => pending.resolve(new Response(null, { status: 204 })));
 
             // Assert
-            await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('first@example.com'));
+            await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain(invitation.email));
 
             const replacement = document.querySelector('[role="dialog"]');
             expect(replacement).not.toBeNull();

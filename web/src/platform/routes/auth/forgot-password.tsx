@@ -3,20 +3,17 @@ import { Button, Field, Form, Icon, Input, Link, Stack, Text } from '@xlonglink/
 import { useForm } from 'react-hook-form';
 
 import { api } from '@/lib/api';
-import { useSubmit } from '@/lib/hooks/use-submit';
+import { useFormSubmit } from '@/lib/hooks/use-submit';
 
 import { AuthLayout, PasswordConfirmation } from './auth-layout';
-import { type EmailPayload, emailPayloadSchema } from './validation';
+import { emailPayloadSchema } from './validation';
 
 /** Requests a password reset email without disclosing whether an account exists. */
 export default function ForgotPassword() {
-    const form = useForm<EmailPayload>({ defaultValues: { email: '' }, resolver: zodResolver(emailPayloadSchema) });
-    const save = useSubmit(
-        async (payload: EmailPayload) => {
-            await api('/api/v1/auth/forgot-password', { json: payload, method: 'POST' });
-        },
-        (cause) => form.setError('root', { message: cause.message })
-    );
+    const form = useForm({ defaultValues: { email: '' }, resolver: zodResolver(emailPayloadSchema) });
+    const submit = useFormSubmit(form, async (json) => {
+        await api.post('/api/v1/auth/forgot-password', { json });
+    });
 
     return (
         <AuthLayout title="Reset your password">
@@ -30,7 +27,7 @@ export default function ForgotPassword() {
                     <Text align="center">
                         <Link href="/login">Back to sign in</Link>
                     </Text>
-                    <Form form={form} noValidate onSubmit={form.handleSubmit(save)}>
+                    <Form form={form} noValidate onSubmit={submit}>
                         <Stack gap={4}>
                             <Field name="email" required label="Email">
                                 <Input aria-required="true" autoComplete="email" type="email" />

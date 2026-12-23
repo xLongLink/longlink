@@ -6,42 +6,25 @@ import { z } from 'zod';
 import { GaugeSketch } from '@/components/svg/gauge';
 import { api, ApiError } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useSubmit } from '@/lib/hooks/use-submit';
+import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 
-import {
-    type CapacityField,
-    type CapacitySection,
-    type OrganizationUsage,
-    type ResourceKey,
-    resources,
-    sections
-} from './capacity';
-
-function capacityMinimum(field: CapacityField, step: number, scale: number) {
-    const schema = schemas.zOrganizationUsageUpdate.shape[field];
-    return Math.max(1, Math.ceil((schema.minValue ?? 0) / (scale * step))) * step;
-}
+import { type CapacitySection, type OrganizationUsage, sections } from './capacity';
 
 function useCapacityForm(section: CapacitySection, usage: OrganizationUsage) {
-    const fields: Partial<Record<ResourceKey, CapacityField>> = sections[section].fields;
-    const activeResources = resources.flatMap((resource) => {
-        const field = fields[resource.key];
-        if (!field) return [];
-        return [{ ...resource, field, minimum: capacityMinimum(field, resource.step, resource.scale) }];
-    });
+    const { fields } = sections[section];
     const capacitySchema = z.object(
         Object.fromEntries(
-            activeResources.map(({ key, label }) => [
+            fields.map(({ key, label }) => [
                 key,
                 z.number({ error: `Enter a valid ${key === 'storage' ? 'storage' : label} amount.` })
             ])
         )
     );
-    const form = useForm({
+    return useForm({
         resolver: zodResolver(
             capacitySchema.superRefine((values, context) => {
-                for (const { key, label, unit, step, scale, field, minimum } of activeResources) {
+                for (const { key, label, unit, step, scale, field, minimum } of fields) {
                     const schema = schemas.zOrganizationUsageUpdate.shape[field];
                     const value = values[key];
                     if (value < minimum) {
@@ -59,13 +42,12 @@ function useCapacityForm(section: CapacitySection, usage: OrganizationUsage) {
             })
         ),
         defaultValues: Object.fromEntries(
-            activeResources.map(({ key, field, minimum, scale, step }) => [
+            fields.map(({ key, field, minimum, scale, step }) => [
                 key,
                 Math.max(minimum, Math.ceil(usage[field] / (scale * step)) * step)
             ])
         )
     });
-    return { activeResources, form };
 }
 
 interface EditorProps {
@@ -76,12 +58,13 @@ interface EditorProps {
     onClose: () => void;
 }
 
-function useCapacityEditor({ base, usage, section, onSaved, onClose }: EditorProps) {
-    const { form, activeResources } = useCapacityForm(section, usage);
-    const submit = useSubmit(
-        async (capacity: Record<string, number>) => {
+export function CapacityEditor({ base, usage, section, onSaved, onClose }: EditorProps) {
+    const form = useCapacityForm(section, usage);
+    const submit = useFormSubmit(
+        form,
+        async (capacity) => {
             const allocation = { ...usage };
-            for (const { key, scale, field } of activeResources) {
+            for (const { key, scale, field } of sections[section].fields) {
                 allocation[field] = capacity[key] * scale;
             }
             const json = schemas.zOrganizationUsageUpdate.parse(allocation);
@@ -89,41 +72,28 @@ function useCapacityEditor({ base, usage, section, onSaved, onClose }: EditorPro
             await onSaved();
             onClose();
         },
-        (cause) =>
-            form.setError('root', {
-                message: cause instanceof ApiError ? cause.message : 'Could not save capacity. Please try again.'
-            })
+        (cause) => (cause instanceof ApiError ? cause.message : 'Could not save capacity. Please try again.')
     );
 
-    return { form, activeResources, submit };
-}
-
-export function CapacityEditor(props: EditorProps) {
-    const { section, onClose } = props;
-    const { form, activeResources, submit } = useCapacityEditor(props);
     return (
         <IllustratedForm
             form={form}
             dismissible={!form.formState.isSubmitting}
             title={`Edit ${sections[section].title.toLowerCase()} capacity`}
             illustration={<GaugeSketch />}
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={submit}
             onClose={onClose}
             action="Save capacity"
         >
-            <CapacityFields section={section} form={form} activeResources={activeResources} />
+            <CapacityFields section={section} form={form} />
         </IllustratedForm>
     );
 }
 
-function CapacityFields({
-    form,
-    section,
-    activeResources
-}: ReturnType<typeof useCapacityForm> & { section: CapacitySection }) {
+function CapacityFields({ form, section }: { form: ReturnType<typeof useCapacityForm>; section: CapacitySection }) {
     return (
         <>
-            {activeResources.map(({ key, label, unit, step, minimum }) => (
+            {sections[section].fields.map(({ key, label, unit, step, minimum }) => (
                 <Controller
                     key={key}
                     name={key}

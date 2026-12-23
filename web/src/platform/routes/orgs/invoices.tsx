@@ -1,31 +1,15 @@
-import {
-    Badge,
-    Currency,
-    Empty,
-    Heading,
-    Link,
-    Separator,
-    Stack,
-    Table,
-    TableBody,
-    TableCell,
-    TableRow,
-    Text,
-    Timestamp
-} from '@xlonglink/core/ui';
+import { Badge, Currency, Link, TableCell, TableRow, Text, Timestamp } from '@xlonglink/core/ui';
 
 import { ApiBoundary } from '@/components/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
 
+import { SettingsRows, SettingsSection } from './settings-table';
+
 /** Keeps private invoice reads scoped to the active owner-only settings section. */
 export default function Invoices({ base, canManage }: { base: string; canManage: boolean }) {
     return (
-        <Stack gap={0}>
-            <Stack gap={4}>
-                <Heading level={2}>Invoices</Heading>
-                <Separator />
-            </Stack>
+        <SettingsSection title="Invoices">
             {canManage ? (
                 <ApiBoundary fallback={<Text tone="muted">Loading invoices…</Text>}>
                     <InvoiceTable base={base} />
@@ -35,7 +19,7 @@ export default function Invoices({ base, canManage }: { base: string; canManage:
                     An organization owner can view invoices.
                 </Text>
             )}
-        </Stack>
+        </SettingsSection>
     );
 }
 
@@ -81,19 +65,10 @@ function InvoiceTable({ base }: { base: string }) {
     const [invoices] = useApi(`${base}/invoices`, schemas.zPaymentInvoice.array());
 
     return (
-        <Table wrap>
-            <TableBody>
-                {invoices.map((row) => (
-                    <InvoiceRow key={row.id} row={row} base={base} />
-                ))}
-                {invoices.length === 0 && (
-                    <TableRow>
-                        <TableCell colSpan={5} align="center">
-                            <Empty title="No data" />
-                        </TableCell>
-                    </TableRow>
-                )}
-            </TableBody>
-        </Table>
+        <SettingsRows columns={5}>
+            {invoices.map((row) => (
+                <InvoiceRow key={row.id} row={row} base={base} />
+            ))}
+        </SettingsRows>
     );
 }

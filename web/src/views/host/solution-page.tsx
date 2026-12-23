@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Dashboard, DashboardLoading, type DashboardProps } from '@xlonglink/core/layouts';
 import { Button, Icon, Stack } from '@xlonglink/core/ui';
+import { noop } from 'es-toolkit';
 import { startCase } from 'es-toolkit/compat';
 import { FileText } from 'lucide-react';
 import { dynamicIconImports, type IconName } from 'lucide-react/dynamic';
@@ -15,8 +16,6 @@ import { SolutionView } from '@/views/host/solution-view';
 import { manifestSchema } from '@/views/manifest';
 import type { DevelopmentUser } from '@/views/manifest';
 import { resolveNavigationUrl } from '@/views/url';
-
-const EMPTY_VIEWS = [] as const;
 
 function isIconName(name: string): name is IconName {
     return Object.hasOwn(dynamicIconImports, name);
@@ -46,12 +45,8 @@ function useSolutionRoute(viewsUrl: string, navigationBaseUrl: string) {
         }
     });
 
-    const views = manifest?.views ?? EMPTY_VIEWS;
-
-    const match = matchRoutes(
-        views.map((view) => ({ path: view.route, view })),
-        `/${routePath}`
-    )?.[0];
+    const routes = manifest?.views.map((view) => ({ path: view.route, view }));
+    const match = routes && matchRoutes(routes, `/${routePath}`)?.[0];
     const isNotFound = manifest !== undefined && routePath.length > 0 && match === undefined;
     return {
         manifest,
@@ -76,35 +71,25 @@ function assetBase(viewsUrl: string) {
 
 function useSolutionTabs({ manifest, viewsUrl, requestBaseUrl, navigationBaseUrl }: SolutionRoute) {
     const client = useQueryClient();
-    async function prefetchView(path: string) {
-        try {
-            await client.query(viewSourceOptions(viewsUrl, requestBaseUrl, path));
-        } catch {
-            // Navigation handles failures when the user opens the view.
-        }
-    }
 
     // Build one static navigation target per solution tab.
     return (
-        manifest?.tabs.map((tab) => {
-            const view = manifest.views.find((candidate) => candidate.route === tab.route);
-            return {
-                route: tab.route,
-                href: resolveNavigationUrl(navigationBaseUrl, tab.route),
-                label: tab.label ?? viewLabel(view?.path ?? tab.route),
-                // SAFETY: The icon loader checks manifest names against Lucide's catalog and falls back for unknown names.
-                icon:
-                    tab.icon !== undefined && isIconName(tab.icon) ? (
-                        <Icon icon={tab.icon} size="sm" />
-                    ) : (
-                        <FileText aria-hidden="true" size={16} />
-                    ),
-                handlePrefetch: () => {
-                    if (!view) return;
-                    void prefetchView(view.path);
-                }
-            };
-        }) ?? []
+        manifest?.tabs.map((tab) => ({
+            route: tab.route,
+            href: resolveNavigationUrl(navigationBaseUrl, tab.route),
+            label: tab.label ?? viewLabel(tab.path),
+            // SAFETY: The icon loader checks manifest names against Lucide's catalog and falls back for unknown names.
+            icon:
+                tab.icon !== undefined && isIconName(tab.icon) ? (
+                    <Icon icon={tab.icon} size="sm" />
+                ) : (
+                    <FileText aria-hidden="true" size={16} />
+                ),
+            handlePrefetch: () => {
+                // Navigation handles failures when the user opens the view.
+                void client.query(viewSourceOptions(viewsUrl, requestBaseUrl, tab.path)).catch(noop);
+            }
+        })) ?? []
     );
 }
 
@@ -146,6 +131,7 @@ function ViewContent({ route }: { route: SolutionRoute }) {
     if (match && manifest) {
         return (
             <SolutionView
+                routePath={route.routePath}
                 path={match.route.view.path}
                 viewsUrl={viewsUrl}
                 navigationBaseUrl={navigationBaseUrl}

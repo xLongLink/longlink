@@ -1,15 +1,18 @@
 import { Empty, Heading, Separator, Stack, Table, TableBody, TableCell, TableRow } from '@xlonglink/core/ui';
 import type { ReactElement } from 'react';
 
-interface SettingsTableProps {
+interface SectionProps {
     title: string;
     level?: 2 | 3;
     action?: ReactElement | false;
+}
+
+interface RowsProps {
     columns: number;
     children: ReactElement[];
 }
 
-export function SettingsTable({ title, level = 2, action, columns, children }: SettingsTableProps) {
+export function SettingsSection({ title, level = 2, action, children }: SectionProps & { children: ReactElement }) {
     const nested = level === 3;
     return (
         <Stack gap={0}>
@@ -26,19 +29,33 @@ export function SettingsTable({ title, level = 2, action, columns, children }: S
                 </Stack>
                 <Separator />
             </Stack>
-            <Table wrap>
-                <TableBody>
-                    {children.length ? (
-                        children
-                    ) : (
-                        <TableRow>
-                            <TableCell colSpan={columns} align="center">
-                                <Empty title="No data" />
-                            </TableCell>
-                        </TableRow>
-                    )}
-                </TableBody>
-            </Table>
+            {children}
         </Stack>
+    );
+}
+
+export function SettingsRows({ columns, children }: RowsProps) {
+    return (
+        <Table wrap>
+            <TableBody>
+                {children.length ? (
+                    children
+                ) : (
+                    <TableRow>
+                        <TableCell colSpan={columns} align="center">
+                            <Empty title="No data" />
+                        </TableCell>
+                    </TableRow>
+                )}
+            </TableBody>
+        </Table>
+    );
+}
+
+export function SettingsTable({ columns, children, ...section }: SectionProps & RowsProps) {
+    return (
+        <SettingsSection {...section}>
+            <SettingsRows columns={columns}>{children}</SettingsRows>
+        </SettingsSection>
     );
 }

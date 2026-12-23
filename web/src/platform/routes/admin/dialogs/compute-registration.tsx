@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { RegistrationSketch } from '@/components/svg/registration';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useSubmit } from '@/lib/hooks/use-submit';
+import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 
 const registrationSchema = schemas.zComputeRegistryCreate.extend({
@@ -120,25 +120,24 @@ export function ComputeRegistration({ onSuccess, onClose }: { onClose: () => voi
     const { fileRead, close, selectKubeconfig } = useFileReader(onClose, (contents) =>
         form.setValue('kubeconfig', contents)
     );
-    async function registerCompute(data: z.output<typeof registrationSchema>) {
-        if (fileRead.kind === 'reading') return;
-
-        await api.post('/api/v1/computes', { json: data });
-        await onSuccess();
-        onClose();
-    }
-
-    const submit = useSubmit(registerCompute, () =>
-        form.setError('root', { message: 'Could not register the Compute. Please try again.' })
-    );
     const reading = fileRead.kind === 'reading';
+    const submit = useFormSubmit(
+        form,
+        async (json) => {
+            if (reading) return;
+            await api.post('/api/v1/computes', { json });
+            await onSuccess();
+            onClose();
+        },
+        'Could not register the Compute. Please try again.'
+    );
 
     return (
         <IllustratedForm
             form={form}
             title="Register Compute"
             illustration={<RegistrationSketch />}
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={submit}
             onClose={close}
             action={
                 <Button type="submit" disabled={reading || !kubeconfig.trim()}>

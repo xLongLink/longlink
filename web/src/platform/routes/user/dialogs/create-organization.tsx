@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { OrganizationSketch } from '@/components/svg/organization';
 import { api } from '@/lib/api';
 import { zOrganizationCreate } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useSubmit } from '@/lib/hooks/use-submit';
+import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 
 const organizationSchema = zOrganizationCreate.extend({
@@ -22,14 +22,14 @@ export default function CreateOrganization({
 }) {
     const form = useForm({ resolver: zodResolver(organizationSchema), defaultValues: { name: '' } });
 
-    async function createOrganization(data: z.output<typeof organizationSchema>) {
-        await api.post('/api/v1/organizations', { json: data });
-        await onSaved();
-        onClose();
-    }
-
-    const submit = useSubmit(createOrganization, () =>
-        form.setError('root', { message: 'Could not create the organization. Please try again.' })
+    const submit = useFormSubmit(
+        form,
+        async (json) => {
+            await api.post('/api/v1/organizations', { json });
+            await onSaved();
+            onClose();
+        },
+        'Could not create the organization. Please try again.'
     );
 
     return (
@@ -37,7 +37,7 @@ export default function CreateOrganization({
             form={form}
             title="New organization"
             illustration={<OrganizationSketch />}
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={submit}
             onClose={onClose}
             action="Create organization"
         >

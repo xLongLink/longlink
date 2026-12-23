@@ -1,29 +1,30 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { useQuery } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
-import { CurrentUserContext } from '@/platform/hooks/use-user';
+import { useAuthenticatedUser } from '@/platform/hooks/use-user';
 import Page from '@/platform/routes/user/settings';
 
 import { withMounted } from '../../../render';
-import { user } from '../../render';
+import { TestAccountProvider, user } from '../../render';
 
-/** Publishes authoritative profile responses through the account observer. */
+function AccountName() {
+    const account = useAuthenticatedUser();
+    return <output aria-label="Authenticated account name">{account.name}</output>;
+}
+
 function AccountSettings() {
-    const currentUser = useQuery({ queryKey: ['api', '/api/v1/me'], initialData: user, enabled: false });
-
     return (
-        <CurrentUserContext value={currentUser}>
+        <TestAccountProvider>
             <ApiBoundary>
                 <Page />
             </ApiBoundary>
-            <output aria-label="Authenticated account name">{currentUser.data.name}</output>
-        </CurrentUserContext>
+            <AccountName />
+        </TestAccountProvider>
     );
 }
 

@@ -28,12 +28,6 @@ function useMembers(base: string) {
     // Load and invalidate members independently of pending invitations.
     const [members, invalidateMembers] = useApi(`${base}/members`, schemas.zOrganizationMemberAccessResponse.array());
 
-    async function leaveOrganization() {
-        await navigate('/user/organizations', { replace: true });
-        client.removeQueries({ queryKey: ['api', base], exact: true });
-        await refreshMemberships();
-    }
-
     async function confirmChange() {
         if (!member) return;
         const self = member.id === user.id;
@@ -41,7 +35,12 @@ function useMembers(base: string) {
             await api.delete(`${base}/members/${member.id}`);
 
             // Leave before clearing revoked access, without refetching an inaccessible member list.
-            if (self) return await leaveOrganization();
+            if (self) {
+                await navigate('/user/organizations', { replace: true });
+                client.removeQueries({ queryKey: ['api', base], exact: true });
+                await refreshMemberships();
+                return;
+            }
         } else {
             await api.patch(`${base}/members/${member.id}`, { json: { role: member.role } });
         }

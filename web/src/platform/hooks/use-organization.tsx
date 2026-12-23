@@ -5,8 +5,8 @@ import { useLocation, useOutletContext, useParams } from 'react-router';
 import type { z } from 'zod';
 
 import { Navigation } from '@/components/ui/navigation';
-import { OrganizationBreadcrumb } from '@/components/ui/organization-breadcrumb';
-import { type OrganizationIdentity, OrganizationSwitcher } from '@/components/ui/organization-switcher';
+import { OrganizationBreadcrumb, type OrganizationIdentity } from '@/components/ui/organization-breadcrumb';
+import { OrganizationSwitcher } from '@/components/ui/organization-switcher';
 import { zOrganizationTagResponse, type zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions } from '@/lib/react-query';
 import { organizationSettings } from '@/platform/organization-settings';

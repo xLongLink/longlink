@@ -1,20 +1,5 @@
 import { useConfirm } from '@xlonglink/core/hooks';
-import {
-    Button,
-    Dropdown,
-    type DropdownItem,
-    Empty,
-    Heading,
-    Icon,
-    Link,
-    Separator,
-    Stack,
-    Table,
-    TableBody,
-    TableCell,
-    TableRow,
-    Text
-} from '@xlonglink/core/ui';
+import { Button, Dropdown, type DropdownItem, Icon, Link, Stack, TableCell, TableRow, Text } from '@xlonglink/core/ui';
 
 import { api } from '@/lib/api';
 import { useSelection } from '@/lib/hooks/use-selection';
@@ -27,6 +12,7 @@ import { SolutionLogsDialog } from '@/platform/routes/orgs/dialogs/solution-logs
 import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
 import { SolutionTags, type TagSolution } from '@/platform/routes/orgs/dialogs/solution-tags';
 
+import { SettingsTable } from './settings-table';
 import { SolutionVisibility } from './solution-visibility';
 
 type SolutionAction =
@@ -87,25 +73,16 @@ function useSolutionActions(
     };
 }
 
-interface SolutionRowsProps {
-    solutions: Solution[];
+interface SolutionRowProps {
+    row: Solution;
     organizationId: string;
     invalidateSolutions: () => Promise<void>;
-    actions?: (solution: Solution) => DropdownItem[];
+    actions?: DropdownItem[];
 }
 
-function SolutionRows({ solutions, actions, organizationId, invalidateSolutions }: SolutionRowsProps) {
-    if (solutions.length === 0) {
-        return (
-            <TableRow>
-                <TableCell colSpan={actions ? 4 : 3} align="center">
-                    <Empty title="No data" />
-                </TableCell>
-            </TableRow>
-        );
-    }
-    return solutions.map((row) => (
-        <TableRow key={row.id}>
+function SolutionRow({ row, actions, organizationId, invalidateSolutions }: SolutionRowProps) {
+    return (
+        <TableRow>
             <TableCell>
                 <Stack gap={0} align="start">
                     <Link href={`/orgs/${organizationId}/solutions/${row.id}`}>{row.name}</Link>
@@ -133,12 +110,12 @@ function SolutionRows({ solutions, actions, organizationId, invalidateSolutions 
                                 <Icon icon="ellipsis" size="sm" />
                             </Button>
                         }
-                        items={actions(row)}
+                        items={actions}
                     />
                 </TableCell>
             )}
         </TableRow>
-    ));
+    );
 }
 
 interface SolutionDialogProps {
@@ -187,29 +164,27 @@ export default function SolutionSettings({ membership }: { membership: Organizat
     }
     return (
         <>
-            <Stack gap={0}>
-                <Stack gap={4}>
-                    <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
-                        <Heading level={2}>Solutions</Heading>
-                        {canMaintain && (
-                            <Button size="sm" onClick={openCreate}>
-                                New Solution
-                            </Button>
-                        )}
-                    </Stack>
-                    <Separator />
-                </Stack>
-                <Table wrap>
-                    <TableBody>
-                        <SolutionRows
-                            solutions={solutions}
-                            organizationId={organization.id}
-                            invalidateSolutions={invalidateSolutions}
-                            actions={canMaintain ? actions : undefined}
-                        />
-                    </TableBody>
-                </Table>
-            </Stack>
+            <SettingsTable
+                title="Solutions"
+                columns={canMaintain ? 4 : 3}
+                action={
+                    canMaintain && (
+                        <Button size="sm" onClick={openCreate}>
+                            New Solution
+                        </Button>
+                    )
+                }
+            >
+                {solutions.map((row) => (
+                    <SolutionRow
+                        key={row.id}
+                        row={row}
+                        organizationId={organization.id}
+                        invalidateSolutions={invalidateSolutions}
+                        actions={canMaintain ? actions(row) : undefined}
+                    />
+                ))}
+            </SettingsTable>
             {selected && (
                 <SolutionDialog
                     selected={selected}
