@@ -15,49 +15,6 @@
     }
 }
 
-@keyframes foundation-drift {
-    from {
-        transform: translateX(calc(-100% / 6));
-    }
-    to {
-        transform: translateX(-50%);
-    }
-}
-
-@utility foundation-scroll {
-    transform: translateX(var(--foundation-scroll, 0px));
-
-    @media (prefers-reduced-motion: reduce) {
-        transform: none;
-    }
-}
-
-@utility foundation-scroll-reverse {
-    transform: translateX(calc(var(--foundation-scroll, 0px) * -1));
-
-    @media (prefers-reduced-motion: reduce) {
-        transform: none;
-    }
-}
-
-@utility foundation-track {
-    width: max-content;
-    animation: foundation-drift var(--foundation-drift-duration, 168s) linear infinite;
-
-    [data-paused='true'] &,
-    [data-paused]:focus-within & {
-        animation-play-state: paused;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
-    }
-}
-
-@utility foundation-track-reverse {
-    animation-direction: reverse;
-}
-
 @keyframes float-tip {
     to {
         transform: translateY(-7px);

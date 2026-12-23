@@ -1,6 +1,8 @@
 import { type ColumnDef, type DataGridFeatures, dataGridFeatures, useTable } from '@xlonglink/core/hooks';
+import { Dashboard } from '@xlonglink/core/layouts';
 import {
     Button,
+    ConfirmationProvider,
     DataGrid,
     DataGridPagination,
     DataGridScrollArea,
@@ -13,24 +15,29 @@ import {
     Stack,
     Text
 } from '@xlonglink/core/ui';
-import { type ComponentType, type ReactNode, useRef } from 'react';
+import type { StandardSchemaV1 } from 'ky';
+import { type ComponentType, useRef } from 'react';
 
+import { useApi } from '@/lib/hooks/use-api';
 import { useSelection } from '@/lib/hooks/use-selection';
+import { adminDashboard } from '@/platform/admin';
+import { ProfileMenu } from '@/platform/profile';
 
-import type { useFilters } from './use-filters';
+import { DeleteResource } from './delete-resource';
+import { useFilters } from './use-filters';
 
 interface ListingProps<Row extends { id: string }> {
     title: string;
     placeholder: string;
-    filters: ReturnType<typeof useFilters>;
-    data: { items: Row[]; total: number };
+    path: string;
+    schema: StandardSchemaV1<unknown, { items: Row[]; total: number }>;
     columns: ColumnDef<DataGridFeatures, Row>[];
     metadata?: {
         title: string;
         details: ComponentType<{ metadata: Row }>;
-        footer?: (row: Row, close: () => void) => ReactNode;
+        deletion?: { title: string; description: (row: Row) => string };
     };
-    action?: { label: string; dialog: (close: () => void) => ReactNode };
+    action?: { label: string; dialog: ComponentType<{ onClose: () => void; onSuccess: () => Promise<void> }> };
 }
 
 export type ListingColumns<Row extends { id: string }> = ListingProps<Row>['columns'];
@@ -39,7 +46,11 @@ function ListingSearch({
     title,
     filters,
     placeholder
-}: Pick<ListingProps<{ id: string }>, 'title' | 'filters' | 'placeholder'>) {
+}: {
+    title: string;
+    placeholder: string;
+    filters: ReturnType<typeof useFilters>;
+}) {
     const { search, setSearch } = filters;
     const input = useRef<HTMLInputElement>(null);
     const searchLabel = `Search ${title.toLowerCase()}`;
@@ -64,10 +75,11 @@ function ListingSearch({
     );
 }
 
-function useListingTable<Row extends { id: string }>(
-    { columns, metadata, data, filters }: ListingProps<Row>,
-    onMetadata: (id: string) => void
-) {
+export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
+    const { title, placeholder, path, schema, columns, action, metadata } = props;
+    const filters = useFilters();
+    const [data, invalidate] = useApi(`${path}${filters.suffix}`, schema);
+    const [dialog, setDialog, close] = useSelection<{ kind: 'action' } | { kind: 'metadata'; id: string }>();
     const { pagination, setPagination } = filters;
     const tableColumns = [...columns];
     if (metadata) {
@@ -80,7 +92,7 @@ function useListingTable<Row extends { id: string }>(
                         size="icon"
                         variant="ghost"
                         aria-label="Metadata"
-                        onClick={() => onMetadata(row.original.id)}
+                        onClick={() => setDialog({ kind: 'metadata', id: row.original.id })}
                     >
                         <Icon icon="info" size="sm" />
                     </Button>
@@ -89,7 +101,7 @@ function useListingTable<Row extends { id: string }>(
         });
     }
 
-    return useTable({
+    const table = useTable({
         features: dataGridFeatures,
         data: data.items,
         columns: tableColumns,
@@ -100,52 +112,60 @@ function useListingTable<Row extends { id: string }>(
         onPaginationChange: setPagination,
         enableSorting: false
     });
-}
-
-export function Listing<Row extends { id: string }>(props: ListingProps<Row>) {
-    const { title, filters, placeholder, action, metadata, data } = props;
-    const [dialog, setDialog, close] = useSelection<{ kind: 'action' } | { kind: 'metadata'; id: string }>();
-    const table = useListingTable(props, (id) => setDialog({ kind: 'metadata', id }));
     const row = dialog?.kind === 'metadata' ? data.items.find((item) => item.id === dialog.id) : undefined;
     if (dialog?.kind === 'metadata' && !row) setDialog(null);
     return (
-        <Stack gap={2}>
-            <title>{`${title} | LongLink`}</title>
-            <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
-                <Heading level={1}>{title}</Heading>
-                {action && <Button onClick={() => setDialog({ kind: 'action' })}>{action.label}</Button>}
+        <Dashboard {...adminDashboard} sidebarFooter={<ProfileMenu />}>
+            <Stack fill container={1056} gap={2} padding={2}>
+                <ConfirmationProvider>
+                    <title>{`${title} | LongLink`}</title>
+                    <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
+                        <Heading level={1}>{title}</Heading>
+                        {action && <Button onClick={() => setDialog({ kind: 'action' })}>{action.label}</Button>}
+                    </Stack>
+                    <DataGrid
+                        table={table}
+                        tableLayout={{ dense: true, headerBackground: false, rowBorder: true }}
+                        emptyMessage="No data"
+                    >
+                        <Frame
+                            variant="ghost"
+                            dense
+                            spacing="sm"
+                            padding="none"
+                            action={<ListingSearch title={title} filters={filters} placeholder={placeholder} />}
+                            footer={<DataGridPagination sizes={[pagination.pageSize]} />}
+                        >
+                            <DataGridScrollArea orientation="horizontal">
+                                <DataGridTable />
+                            </DataGridScrollArea>
+                        </Frame>
+                    </DataGrid>
+                    {dialog?.kind === 'action' && action && <action.dialog onClose={close} onSuccess={invalidate} />}
+                    {row && metadata && (
+                        <Dialog
+                            open
+                            title={metadata.title}
+                            onOpenChange={(open) => {
+                                if (!open) close();
+                            }}
+                            footer={
+                                metadata.deletion && (
+                                    <DeleteResource
+                                        title={metadata.deletion.title}
+                                        description={metadata.deletion.description(row)}
+                                        path={`${path}/${row.id}`}
+                                        onClose={close}
+                                        invalidate={invalidate}
+                                    />
+                                )
+                            }
+                        >
+                            <metadata.details metadata={row} />
+                        </Dialog>
+                    )}
+                </ConfirmationProvider>
             </Stack>
-            <DataGrid
-                table={table}
-                tableLayout={{ dense: true, headerBackground: false, rowBorder: true }}
-                emptyMessage="No data"
-            >
-                <Frame
-                    variant="ghost"
-                    dense
-                    spacing="sm"
-                    padding="none"
-                    action={<ListingSearch title={title} filters={filters} placeholder={placeholder} />}
-                    footer={<DataGridPagination sizes={[filters.pagination.pageSize]} />}
-                >
-                    <DataGridScrollArea orientation="horizontal">
-                        <DataGridTable />
-                    </DataGridScrollArea>
-                </Frame>
-            </DataGrid>
-            {dialog?.kind === 'action' && action?.dialog(close)}
-            {row && metadata && (
-                <Dialog
-                    open
-                    title={metadata.title}
-                    onOpenChange={(open) => {
-                        if (!open) close();
-                    }}
-                    footer={metadata.footer?.(row, close)}
-                >
-                    <metadata.details metadata={row} />
-                </Dialog>
-            )}
-        </Stack>
+        </Dashboard>
     );
 }

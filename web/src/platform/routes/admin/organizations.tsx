@@ -1,14 +1,8 @@
-import { Dashboard } from '@xlonglink/core/layouts';
-import { Avatar, Badge, ConfirmationProvider, Link, Stack, Text } from '@xlonglink/core/ui';
+import { Avatar, Badge, Link, Stack, Text } from '@xlonglink/core/ui';
 
 import { zPageOrganizationIdentity } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useApi } from '@/lib/hooks/use-api';
-import { adminDashboard } from '@/platform/admin';
-import { ProfileMenu } from '@/platform/profile';
 
-import { DeleteResource } from './delete-resource';
 import { Listing, type ListingColumns } from './listing';
-import { useFilters } from './use-filters';
 
 type OrganizationRow = ReturnType<typeof zPageOrganizationIdentity.parse>['items'][number];
 
@@ -47,35 +41,21 @@ function OrganizationDetails({ metadata }: { metadata: OrganizationRow }) {
 }
 
 export default function Organizations() {
-    const filters = useFilters();
-    const [organizations, invalidate] = useApi(`/api/v1/organizations${filters.suffix}`, zPageOrganizationIdentity);
-
     return (
-        <Dashboard {...adminDashboard} sidebarFooter={<ProfileMenu />}>
-            <Stack fill container={1056} gap={8} padding={2}>
-                <ConfirmationProvider>
-                    <Listing
-                        title="Organizations"
-                        placeholder="Search by name"
-                        filters={filters}
-                        data={organizations}
-                        columns={columns}
-                        metadata={{
-                            title: 'Organization metadata',
-                            details: OrganizationDetails,
-                            footer: (metadata, close) => (
-                                <DeleteResource
-                                    title="Delete organization"
-                                    description={`Delete organization ${metadata.name}?`}
-                                    path={`/api/v1/organizations/${metadata.id}`}
-                                    onClose={close}
-                                    invalidate={invalidate}
-                                />
-                            )
-                        }}
-                    />
-                </ConfirmationProvider>
-            </Stack>
-        </Dashboard>
+        <Listing
+            title="Organizations"
+            placeholder="Search by name"
+            path="/api/v1/organizations"
+            schema={zPageOrganizationIdentity}
+            columns={columns}
+            metadata={{
+                title: 'Organization metadata',
+                details: OrganizationDetails,
+                deletion: {
+                    title: 'Delete organization',
+                    description: (metadata) => `Delete organization ${metadata.name}?`
+                }
+            }}
+        />
     );
 }

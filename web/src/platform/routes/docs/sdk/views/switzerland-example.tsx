@@ -1,6 +1,7 @@
 import { Box, Map as ViewMap, MapControls, MapGeoJSON } from '@xlonglink/core/ui';
+import type { FeatureCollection } from 'geojson';
 
-import { switzerland, switzerlandAttribution } from './switzerland';
+import switzerland from './switzerland.json';
 
 /** Shows detailed Swiss canton boundaries without street tiles. */
 export function SwitzerlandExample({ showControls = false }: { showControls?: boolean }) {
@@ -10,9 +11,9 @@ export function SwitzerlandExample({ showControls = false }: { showControls?: bo
                 blank
                 center={[8.23, 46.8]}
                 zoom={6}
-                attributionControl={{ customAttribution: switzerlandAttribution }}
+                attributionControl={{ customAttribution: switzerland.attribution }}
             >
-                <MapGeoJSON data={switzerland} linePaint={{ 'line-width': 1 }} />
+                <MapGeoJSON data={switzerland as FeatureCollection} linePaint={{ 'line-width': 1 }} />
                 {showControls && <MapControls position="top-right" showCompass showLocate showFullscreen />}
             </ViewMap>
         </Box>

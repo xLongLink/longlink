@@ -1,13 +1,8 @@
-import { Dashboard } from '@xlonglink/core/layouts';
 import { Avatar, Badge, Icon, Stack, Text, Timestamp } from '@xlonglink/core/ui';
 
 import { zPageOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useApi } from '@/lib/hooks/use-api';
-import { adminDashboard } from '@/platform/admin';
-import { ProfileMenu } from '@/platform/profile';
 
 import { Listing, type ListingColumns } from './listing';
-import { useFilters } from './use-filters';
 
 const kinds = {
     'solution.deploy': 'Solution deployment',
@@ -100,21 +95,14 @@ function OperationDetails({ metadata }: { metadata: OperationRow }) {
 }
 
 export default function Operations() {
-    const filters = useFilters();
-    const [operations] = useApi(`/api/v1/operations${filters.suffix}`, zPageOperationResponse);
-
     return (
-        <Dashboard {...adminDashboard} sidebarFooter={<ProfileMenu />}>
-            <Stack fill container={1056} gap={8} padding={2}>
-                <Listing
-                    title="Operations"
-                    placeholder="Search by operation kind or resource name"
-                    filters={filters}
-                    data={operations}
-                    columns={columns}
-                    metadata={{ title: 'Operation metadata', details: OperationDetails }}
-                />
-            </Stack>
-        </Dashboard>
+        <Listing
+            title="Operations"
+            placeholder="Search by operation kind or resource name"
+            path="/api/v1/operations"
+            schema={zPageOperationResponse}
+            columns={columns}
+            metadata={{ title: 'Operation metadata', details: OperationDetails }}
+        />
     );
 }

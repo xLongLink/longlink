@@ -1,0 +1,7 @@
+.city-artwork {
+    background: url('./artwork/city.webp') center / cover no-repeat;
+}
+
+.google-artwork {
+    background: url('./artwork/google.svg') center / contain no-repeat;
+}

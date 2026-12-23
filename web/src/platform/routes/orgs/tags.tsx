@@ -1,20 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { useConfirm } from '@xlonglink/core/hooks';
-import {
-    Button,
-    Dropdown,
-    type DropdownItem,
-    Empty,
-    Heading,
-    Icon,
-    Separator,
-    Stack,
-    Table,
-    TableBody,
-    TableCell,
-    TableRow,
-    Text
-} from '@xlonglink/core/ui';
+import { Button, Dropdown, type DropdownItem, Icon, Stack, TableCell, TableRow, Text } from '@xlonglink/core/ui';
 import type { z } from 'zod';
 
 import { api } from '@/lib/api';
@@ -24,12 +10,19 @@ import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
 
+import { SettingsTable } from './settings-table';
+
 type Tag = z.output<typeof zOrganizationTagResponse>;
 type TagAction = { kind: 'create' } | { kind: 'edit'; tag: Tag };
 
-function useMoveTab(path: string, refreshTags: () => Promise<void>) {
+function useTabActions(base: string, tagCount: number) {
+    const confirm = useConfirm();
+    const [action, setAction, closeAction] = useSelection<TagAction>();
+    const path = `${base}/tags`;
+    const refreshTags = useApiInvalidation(path);
+    const refreshSolutions = useApiInvalidation(`${base}/solutions`);
     const reportError = useApiError();
-    return useMutation({
+    const move = useMutation({
         mutationFn: async ({ id, direction }: { id: string; direction: 'up' | 'down' }) => {
             await api.post(`${path}/${id}/move`, { json: { direction } });
             await refreshTags();
@@ -38,15 +31,6 @@ function useMoveTab(path: string, refreshTags: () => Promise<void>) {
         retry: false,
         networkMode: 'always'
     });
-}
-
-function useTabActions(base: string, tagCount: number) {
-    const confirm = useConfirm();
-    const [action, setAction, closeAction] = useSelection<TagAction>();
-    const path = `${base}/tags`;
-    const refreshTags = useApiInvalidation(path);
-    const refreshSolutions = useApiInvalidation(`${base}/solutions`);
-    const move = useMoveTab(path, refreshTags);
 
     function actions(tag: Tag, index: number): DropdownItem[] {
         if (move.isPending) return [];
@@ -86,10 +70,22 @@ function useTabActions(base: string, tagCount: number) {
     return { action, setAction, closeAction, actions, refreshTags, path };
 }
 
-function TabTable({ tags, actions }: { tags: Tag[]; actions?: (tag: Tag, index: number) => DropdownItem[] }) {
+export default function TabsSection({ base, tags, canMaintain }: { base: string; tags: Tag[]; canMaintain: boolean }) {
+    const { action, setAction, closeAction, refreshTags, actions, path } = useTabActions(base, tags.length);
     return (
-        <Table wrap>
-            <TableBody>
+        <>
+            <SettingsTable
+                title="Tabs"
+                level={3}
+                columns={canMaintain ? 2 : 1}
+                action={
+                    canMaintain && (
+                        <Button size="sm" onClick={() => setAction({ kind: 'create' })}>
+                            New tab
+                        </Button>
+                    )
+                }
+            >
                 {tags.map((tag, index) => (
                     <TableRow key={tag.id}>
                         <TableCell>
@@ -98,7 +94,7 @@ function TabTable({ tags, actions }: { tags: Tag[]; actions?: (tag: Tag, index: 
                                 <Text>{tag.name}</Text>
                             </Stack>
                         </TableCell>
-                        {actions && (
+                        {canMaintain && (
                             <TableCell align="end">
                                 <Dropdown
                                     align="end"
@@ -113,36 +109,7 @@ function TabTable({ tags, actions }: { tags: Tag[]; actions?: (tag: Tag, index: 
                         )}
                     </TableRow>
                 ))}
-                {tags.length === 0 && (
-                    <TableRow>
-                        <TableCell colSpan={actions ? 2 : 1} align="center">
-                            <Empty title="No data" />
-                        </TableCell>
-                    </TableRow>
-                )}
-            </TableBody>
-        </Table>
-    );
-}
-
-export default function TabsSection({ base, tags, canMaintain }: { base: string; tags: Tag[]; canMaintain: boolean }) {
-    const { action, setAction, closeAction, refreshTags, actions, path } = useTabActions(base, tags.length);
-    return (
-        <Stack gap={0}>
-            <Stack gap={3}>
-                <Stack gap={2} direction="horizontal" justify="between" align="center" wrap="wrap">
-                    <Heading level={3} size={4}>
-                        Tabs
-                    </Heading>
-                    {canMaintain && (
-                        <Button size="sm" onClick={() => setAction({ kind: 'create' })}>
-                            New tab
-                        </Button>
-                    )}
-                </Stack>
-                <Separator />
-            </Stack>
-            <TabTable tags={tags} actions={canMaintain ? actions : undefined} />
+            </SettingsTable>
             {action && (
                 <TagForm
                     key={action.kind === 'create' ? 'create' : action.tag.id}
@@ -152,6 +119,6 @@ export default function TabsSection({ base, tags, canMaintain }: { base: string;
                     onSaved={refreshTags}
                 />
             )}
-        </Stack>
+        </>
     );
 }

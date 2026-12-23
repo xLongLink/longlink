@@ -7,12 +7,12 @@ import { ApiError } from '@/lib/api';
 import { appearanceCacheKey, clearAppearanceCache, defaultAppearance } from '@/lib/appearance';
 import { zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
 import { apiQueryOptions, currentUserPath } from '@/lib/react-query';
-import { type AccountQuery, CurrentUserContext } from '@/platform/hooks/use-user';
+import { type AccountQuery, CurrentUserContext, currentUserMutationKey } from '@/platform/hooks/use-user';
 
 function useAccountAppearance(currentUser: AccountQuery) {
     const { data: user, error } = currentUser;
     const accountId = user?.id;
-    const isSaving = useIsMutating({ mutationKey: ['current-user'] }) > 0;
+    const isSaving = useIsMutating({ mutationKey: currentUserMutationKey }) > 0;
     const isAnonymous = !user && (user === null || (error instanceof ApiError && error.status === 401));
 
     // Derive previews and saved preferences directly from the authoritative user query.
@@ -42,7 +42,7 @@ function useAccountAppearance(currentUser: AccountQuery) {
     return preference;
 }
 
-function useSessionRefresh({ refetch }: AccountQuery) {
+function useSessionRefresh(refetch: AccountQuery['refetch']) {
     // Revalidate the account rather than trusting another tab's cached identity.
     useEffect(() => {
         const refresh = (event: StorageEvent) => {
@@ -64,7 +64,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     });
 
     const preference = useAccountAppearance(currentUser);
-    useSessionRefresh(currentUser);
+    useSessionRefresh(currentUser.refetch);
     return (
         <CurrentUserContext value={currentUser}>
             <AppearanceProvider preference={preference}>{children}</AppearanceProvider>
