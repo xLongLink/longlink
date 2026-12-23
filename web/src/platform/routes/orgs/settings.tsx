@@ -1,4 +1,5 @@
 import { useConfirm } from '@xlonglink/core/hooks';
+import { DashboardLoading } from '@xlonglink/core/layouts';
 import { Avatar, Box, Button, Card, Heading, Separator, Stack, Text } from '@xlonglink/core/ui';
 import type { ReactNode } from 'react';
 import { useOutletContext } from 'react-router';
@@ -93,7 +94,11 @@ export default function OrganizationSettings() {
                 </Heading>
             </Box>
             <Separator />
-            <TabsSection base={base} tags={tags} canMaintain={canMaintain} />
+            {tags ? (
+                <TabsSection base={base} tags={tags} canMaintain={canMaintain} />
+            ) : (
+                <DashboardLoading label="Loading tabs" />
+            )}
             {isOwner && <DeleteOrganization base={base} name={organization.name} />}
         </Stack>
     );

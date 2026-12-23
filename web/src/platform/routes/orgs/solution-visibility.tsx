@@ -20,7 +20,10 @@ function useVisibility({ solution, invalidate }: VisibilityProps) {
             await api.patch(`/api/v1/solutions/${solution.id}/visibility`, { json: { public: isPublic } });
         },
         onSuccess: async () => {
-            await Promise.all([invalidate(), client.invalidateQueries({ predicate: isPublicSolutionQuery })]);
+            await Promise.all([
+                invalidate(),
+                client.invalidateQueries({ predicate: (query) => isPublicSolutionQuery(query, solution.id) })
+            ]);
         },
         onError: (error, isPublic) => {
             if (!isPublic) reportError(error);

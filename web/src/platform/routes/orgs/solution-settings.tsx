@@ -60,7 +60,7 @@ function SolutionActions({ row, membership, invalidate }: SolutionRowProps) {
     if (permissions.canAdminister(role)) {
         items.push({ label: 'Permissions', icon: 'shield', onClick: () => open('permissions') });
     }
-    items.push({ label: 'Tags', icon: 'tags', onClick: () => open('tags') });
+    items.push({ label: 'Tags', icon: 'tags', disabled: !tags, onClick: () => open('tags') });
     if (row.desired_revision_id && !isDeploying(row)) {
         items.push({ label: 'Update', icon: 'refresh-cw', onClick: () => open('update') });
     }
@@ -83,7 +83,7 @@ function SolutionActions({ row, membership, invalidate }: SolutionRowProps) {
             {action?.kind === 'permissions' && (
                 <SolutionPermissionsDialog solutionId={id} organizationId={organization.id} onClose={close} />
             )}
-            {action?.kind === 'tags' && (
+            {action?.kind === 'tags' && tags && (
                 <SolutionTags
                     organizationId={organization.id}
                     tags={tags}
