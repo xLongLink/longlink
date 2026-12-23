@@ -26,7 +26,7 @@
                     "default": false,
                     "description": "Enable sorting unless overridden on a column."
                 },
-                { "name": "pageSize", "type": "number", "default": 10, "description": "Initial local page size." },
+                { "name": "pageSize", "type": "number", "default": 10, "description": "Rows per page. Changing this value preserves the search." },
                 {
                     "name": "selectable",
                     "type": "boolean | \"single\" | \"multiple\"",
@@ -42,7 +42,7 @@
                 {
                     "name": "onSelectionChange",
                     "type": "(rows: T[]) => void",
-                    "description": "Receives selected records across pages in input order."
+                    "description": "Receives selected records across pages in input order. Removed records leave the selection when loading finishes."
                 },
                 {
                     "name": "table",
