@@ -3,7 +3,7 @@
 import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { Route, Routes } from 'react-router';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
@@ -13,7 +13,8 @@ import { AccountLayout } from '@/platform/root';
 import Page from '@/platform/routes/auth/login';
 import McpAuthorization from '@/platform/routes/auth/mcp';
 
-import { referencedElement, withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { referencedElement, waitForRender, withMounted } from '../../../render';
 import { user } from '../../render';
 import { LocationProbe } from './location';
 
@@ -50,10 +51,7 @@ function loginSession() {
             : Response.json({ detail: 'Not authenticated' }, { status: 401 });
     }
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch(async (request, path) => {
         if (path === '/api/v1/me') return identity();
         if (path === '/api/v1/auth/oauth') return Response.json({ google: false, github: false });
 
@@ -165,8 +163,9 @@ async function rejectDraft({ events, password, submit, output, session: { errors
     });
 
     // Keep the editable form in place and report the backend message once.
-    await vi.waitFor(() => expect(errors).toHaveLength(1));
-    expect(errors).toEqual([expect.objectContaining({ status: 400, message: 'Invalid email or password.' })]);
+    await waitForRender(() =>
+        expect(errors).toEqual([expect.objectContaining({ status: 400, message: 'Invalid email or password.' })])
+    );
     expect(output.textContent).not.toContain('Unable to load this page.');
     expect(output.querySelector('input[name="password"]')).toBe(password);
     expect(output.querySelector<HTMLInputElement>('input[name="email"]')?.value).toBe('owner@example.com');
@@ -191,7 +190,7 @@ async function retryLogin(
         await events.type(password, ' Correct-password-123 ');
         await events.click(submit);
     });
-    await vi.waitFor(() => expect(output.textContent).toContain(content));
+    await waitForRender(() => expect(output.textContent).toContain(content));
     expect(output.querySelector('output')?.textContent).toBe(destination);
     expect(session.consentRequests).toEqual(
         destination.startsWith('/mcp/authorize?')

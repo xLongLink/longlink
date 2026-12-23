@@ -8,7 +8,7 @@ import { expect, it, vi } from 'vitest';
 import { AccountProvider } from '@/platform/account';
 import Page from '@/platform/routes/auth/mcp';
 
-import { withMounted } from '../../../render';
+import { waitForRender, withMounted } from '../../../render';
 import { consent, consentRequests, selectSolution, solution } from './consent';
 
 it('withholds approval actions until the server has validated the consent request', async () => {
@@ -20,14 +20,12 @@ it('withholds approval actions until the server has validated the consent reques
             <Page />
         </AccountProvider>,
         async (output) => {
-            await act(async () => {
-                await vi.waitFor(() => expect(transport.requests.at(1)?.url).toContain('/api/v1/mcp/consent'));
-            });
+            await waitForRender(() => expect(transport.requests.at(1)?.url).toContain('/api/v1/mcp/consent'));
             expect(output.querySelector('[name="decision"]')).toBeNull();
 
             await act(async () => pending.resolve(consent()));
             // Assert
-            await vi.waitFor(() => {
+            await waitForRender(() => {
                 expect(output.querySelector('button[name="decision"][value="allow"]')?.textContent).toBe(
                     'Allow access'
                 );
@@ -51,9 +49,7 @@ it('requires a fresh selection when the authorization request changes', async ()
         </AccountProvider>,
         async (output) => {
             const allow = () => output.querySelector<HTMLButtonElement>('button[value="allow"]');
-            await act(async () => {
-                await vi.waitFor(() => expect(allow()?.disabled).toBe(true));
-            });
+            await waitForRender(() => expect(allow()?.disabled).toBe(true));
             await selectSolution(output);
             expect(allow()?.disabled).toBe(false);
 
@@ -61,9 +57,7 @@ it('requires a fresh selection when the authorization request changes', async ()
             await act(async () => output.querySelector('a')?.click());
 
             // Assert
-            await act(async () => {
-                await vi.waitFor(() => expect(output.textContent).toContain(next));
-            });
+            await waitForRender(() => expect(output.textContent).toContain(next));
             expect(allow()?.disabled).toBe(true);
             expect(output.querySelector('[role="checkbox"]')).toBeNull();
         },
@@ -85,9 +79,7 @@ it('limits consent to 100 Solutions while allowing the user to replace a selecti
             <Page />
         </AccountProvider>,
         async (output) => {
-            await act(async () => {
-                await vi.waitFor(() => expect(output.querySelector('[role="combobox"]')).not.toBeNull());
-            });
+            await waitForRender(() => expect(output.querySelector('[role="combobox"]')).not.toBeNull());
             await selectSolution(output);
             const boxes = [...output.querySelectorAll<HTMLElement>('[role="checkbox"]')];
             const first = boxes.at(0);
@@ -122,9 +114,7 @@ const authorization = {
 };
 
 async function submitDecision(output: HTMLElement, approve: boolean, label: string) {
-    await act(async () => {
-        await vi.waitFor(() => expect(output.textContent).toContain('MCP client requests access to LongLink.'));
-    });
+    await waitForRender(() => expect(output.textContent).toContain('MCP client requests access to LongLink.'));
 
     if (approve) {
         expect(output.querySelector<HTMLButtonElement>('button[value="allow"]')?.disabled).toBe(true);
@@ -170,27 +160,30 @@ it.each([
     'submits %s with the authorization parameters and follows the server redirect',
     async (label, approve, url) => {
         // Arrange
+        const decision = Promise.withResolvers<Response>();
         using transport = consentRequests(
             () => consent(authorization.redirect_uri),
-            () => Response.json({ url })
+            () => decision.promise
         );
-        const navigation = vi.spyOn(window.location, 'assign').mockReturnValue();
+        using navigation = vi.spyOn(window.location, 'assign').mockReturnValue();
 
-        try {
-            await withMounted(
-                <AccountProvider>
-                    <Page />
-                </AccountProvider>,
-                async (output) => {
-                    await submitDecision(output, approve, label);
-                    // Assert
-                    await vi.waitFor(() => expect(navigation).toHaveBeenCalledExactlyOnceWith(url));
-                    await expectDecision(transport.requests, approve);
-                },
-                { path: `/mcp/authorize?${new URLSearchParams(authorization)}` }
-            );
-        } finally {
-            navigation.mockRestore();
-        }
+        await withMounted(
+            <AccountProvider>
+                <Page />
+            </AccountProvider>,
+            async (output) => {
+                await submitDecision(output, approve, label);
+                const form = output.querySelector('form');
+                await waitForRender(() => expect(form?.getAttribute('aria-busy')).toBe('true'));
+                expect(navigation).not.toHaveBeenCalled();
+                await act(async () => decision.resolve(Response.json({ url })));
+
+                // Assert
+                await waitForRender(() => expect(form?.getAttribute('aria-busy')).toBe('false'));
+                expect(navigation).toHaveBeenCalledExactlyOnceWith(url);
+                await expectDecision(transport.requests, approve);
+            },
+            { path: `/mcp/authorize?${new URLSearchParams(authorization)}` }
+        );
     }
 );

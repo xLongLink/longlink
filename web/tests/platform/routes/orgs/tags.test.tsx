@@ -3,14 +3,15 @@
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
 import { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
 import TabsSection from '@/platform/routes/orgs/tags';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 import { membership } from '../../render';
 import { tags } from './tag-fixture';
 
@@ -28,10 +29,7 @@ function tabOrder(id: string) {
     const events = userEvent.setup();
     const requests: { method: string; path: string; body?: unknown }[] = [];
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch(async (request, path) => {
         if (request.method === 'POST' && path === `${base}/tags/${id}/move`) {
             requests.push({ method: request.method, path, body: await request.json() });
             return new Response(null, { status: 204 });
@@ -105,7 +103,7 @@ function expectPending(output: HTMLElement) {
 async function refreshOrder(output: HTMLElement, action: Action, { finishRefresh }: Session) {
     const triggers = expectPending(output);
     await act(async () => finishRefresh(Response.json([tags[1], tags[0], tags[2]])));
-    await vi.waitFor(() => expect(triggers.every((trigger) => !trigger.disabled)).toBe(true));
+    await waitForRender(() => expect(triggers.every((trigger) => !trigger.disabled)).toBe(true));
     expect([...output.querySelectorAll('tbody tr')].map((row) => row.textContent)).toEqual([
         'Operations',
         'Purchases',
@@ -135,7 +133,7 @@ it.each([
             await checkLimits(action, session);
             const item = await action(move.target, move.label);
             await act(async () => events.click(item));
-            await vi.waitFor(() =>
+            await waitForRender(() =>
                 expect(requests).toEqual([
                     { method: 'POST', path: `${base}/tags/${move.id}/move`, body: { direction: move.direction } },
                     { method: 'GET', path: `${base}/tags` }

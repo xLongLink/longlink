@@ -8,8 +8,9 @@ import { ApiErrorContext } from '@/lib/errors';
 import { zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useAuthenticatedUser, useUpdateUser } from '@/platform/hooks/use-user';
 
+import { mockFetch } from '../../http';
 import { TestAccountProvider } from '../../platform/render';
-import { withMounted } from '../../render';
+import { waitForRender, withMounted } from '../../render';
 
 const userKey = ['api', '/api/v1/me'];
 
@@ -66,10 +67,8 @@ function accountUpdates() {
         if (event.type === 'updated' && event.action.type === 'success') snapshots.push(event.query.state.data);
     });
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (request.method !== 'PATCH' || new URL(request.url).pathname !== '/api/v1/me') {
+    const transport = mockFetch(async (request, path) => {
+        if (request.method !== 'PATCH' || path !== '/api/v1/me') {
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }
 
@@ -99,11 +98,11 @@ type Updates = ReturnType<typeof accountUpdates>;
 async function queueAppearance(output: HTMLElement, { client, requests, snapshots }: Updates) {
     // Act
     await act(async () => output.querySelector<HTMLButtonElement>('button[name="profile"]')?.click());
-    await vi.waitFor(() => expect(requests).toHaveLength(1));
+    await waitForRender(() => expect(requests).toHaveLength(1));
     await act(async () => output.querySelector<HTMLButtonElement>('button[name="appearance"]')?.click());
 
     // Assert
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe('pending:queued')
     );
     expect(requests).toHaveLength(1);
@@ -116,13 +115,13 @@ async function queueAppearance(output: HTMLElement, { client, requests, snapshot
 async function publishName(output: HTMLElement, { client, requests, snapshots, nameResponse }: Updates) {
     // Act
     await act(async () => nameResponse.resolve(Response.json(canonicalName)));
-    await vi.waitFor(() => expect(requests).toHaveLength(2));
+    await waitForRender(() => expect(requests).toHaveLength(2));
 
     // Assert
     expect(await requests[1]?.clone().json()).toEqual({ theme: 'dark' });
     expect(snapshots).toEqual([canonicalName, preview]);
     expect(client.getQueryData(userKey)).toEqual(preview);
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(preview))
     );
 }
@@ -132,7 +131,7 @@ async function publishAppearance(output: HTMLElement, { client, requests, snapsh
     await act(async () => appearanceResponse.resolve(Response.json(canonicalAppearance)));
 
     // Assert
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe('success:active')
     );
     expect(client.isMutating()).toBe(0);
@@ -168,12 +167,12 @@ it('serializes independent account controls and publishes canonical responses be
 async function previewAppearance(output: HTMLElement, client: QueryClient, requests: Request[]) {
     // Act
     await act(async () => output.querySelector<HTMLButtonElement>('button[name="appearance"]')?.click());
-    await vi.waitFor(() => expect(requests).toHaveLength(1));
+    await waitForRender(() => expect(requests).toHaveLength(1));
 
     // Assert
     const draft = { ...user, theme: 'dark' };
     expect(client.getQueryData(userKey)).toEqual(draft);
-    await vi.waitFor(() =>
+    await waitForRender(() =>
         expect(output.querySelector('[aria-label="Account"]')?.textContent).toBe(JSON.stringify(draft))
     );
 }
@@ -181,9 +180,8 @@ async function previewAppearance(output: HTMLElement, client: QueryClient, reque
 function appearanceWrite() {
     const response = Promise.withResolvers<Response>();
     const requests: Request[] = [];
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        if (request.method !== 'PATCH' || new URL(request.url).pathname !== '/api/v1/me') {
+    const transport = mockFetch(async (request, path) => {
+        if (request.method !== 'PATCH' || path !== '/api/v1/me') {
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }
         requests.push(request);
@@ -219,7 +217,7 @@ it.each([
                     });
 
                     // Assert
-                    await vi.waitFor(() =>
+                    await waitForRender(() =>
                         expect(output.querySelector('[aria-label="Appearance status"]')?.textContent).toBe(
                             'error:active'
                         )

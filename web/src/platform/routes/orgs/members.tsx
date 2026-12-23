@@ -8,11 +8,10 @@ import { useApi } from '@/lib/hooks/use-api';
 import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import { useSelection } from '@/lib/hooks/use-selection';
 import { MembershipConfirmation } from '@/platform/components/membership-confirmation';
-import type { OrganizationContext } from '@/platform/hooks/use-organization';
+import { SettingsTable } from '@/platform/components/settings-table';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
+import type { OrganizationContext } from '@/platform/layouts/organization';
 import * as permissions from '@/platform/permissions';
-
-import { SettingsTable } from './settings-table';
 
 type MemberAction = { kind: 'remove'; id: string } | { kind: 'role'; id: string; role: permissions.AssignableRole };
 

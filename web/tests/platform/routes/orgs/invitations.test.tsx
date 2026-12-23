@@ -9,6 +9,7 @@ import { ApiErrorContext } from '@/lib/errors';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import InvitationsSection from '@/platform/routes/orgs/invitations';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 
 const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
@@ -46,9 +47,7 @@ function failedRefresh() {
         if (reads === 2) return refresh;
         return Response.json([]);
     }
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch((request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'GET' && path === `${base}/invitations`) {
@@ -153,9 +152,7 @@ function revocation() {
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     const requests: string[] = [];
     let deletes = 0;
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch((request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'DELETE' && path === `${base}/invitations/${invitations[0].id}`) {

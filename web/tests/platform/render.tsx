@@ -7,8 +7,8 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { zCurrentUser, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { currentUserKey } from '@/lib/react-query';
-import type { OrganizationContext } from '@/platform/hooks/use-organization';
 import { CurrentUserContext } from '@/platform/hooks/use-user';
+import type { OrganizationContext } from '@/platform/layouts/organization';
 
 import { renderStatic } from '../render';
 

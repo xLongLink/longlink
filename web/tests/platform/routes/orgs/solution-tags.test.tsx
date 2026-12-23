@@ -7,6 +7,7 @@ import { expect, it, vi } from 'vitest';
 
 import { SolutionTags } from '@/platform/routes/orgs/dialogs/solution-tags';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { membership } from '../../render';
 import { tags } from './tag-fixture';
@@ -16,12 +17,10 @@ function assignments() {
     const completed = vi.fn<() => void>();
     const user = userEvent.setup();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
+    const transport = mockFetch(async (request, pathname) => {
         if (
             request.method !== 'PATCH' ||
-            new URL(request.url).pathname !==
+            pathname !==
                 `/api/v1/organizations/${membership.organization.id}/solutions/00000000-0000-4000-8000-000000000004/tags`
         ) {
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);

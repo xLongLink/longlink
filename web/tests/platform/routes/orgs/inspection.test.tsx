@@ -8,6 +8,7 @@ import { expect, it, vi } from 'vitest';
 import { ApiErrorContext } from '@/lib/errors';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 
 const image = 'ghcr.io/xlonglink/sample:latest';
@@ -15,10 +16,8 @@ function inspections() {
     const responses: ((response: Response) => void)[] = [];
     const reportError = vi.fn<(error: unknown) => void>();
     const onClose = vi.fn<() => void>();
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (request.method !== 'GET' || new URL(request.url).pathname !== '/api/v1/organizations/organization/image') {
+    const transport = mockFetch(async (request, path) => {
+        if (request.method !== 'GET' || path !== '/api/v1/organizations/organization/image') {
             throw new Error(`Unexpected request: ${request.method} ${request.url}`);
         }
 
@@ -113,8 +112,7 @@ it('cancels inspection when its creation attempt unmounts without reporting an e
     const reportError = vi.fn<(error: unknown) => void>();
     const onClose = vi.fn<() => void>();
     const requests: Request[] = [];
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
+    const transport = mockFetch(async (request) => {
         requests.push(request);
         const { promise, reject } = Promise.withResolvers<Response>();
         request.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), {

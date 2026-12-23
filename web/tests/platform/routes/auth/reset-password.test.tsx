@@ -9,6 +9,7 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import Page from '@/platform/routes/auth/reset-password';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { observeAnnouncements } from './announcements';
 
@@ -17,10 +18,7 @@ function resetSession(status: number) {
     const errors: unknown[] = [];
     const { promise: verificationResponse, resolve: resolveVerification } = Promise.withResolvers<Response>();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch(async (request, path) => {
         if (request.method === 'GET' && path === '/api/v1/auth/reset-password/setup') {
             return new Response(null, { status: 204 });
         }
@@ -165,11 +163,10 @@ function tokenExchange() {
 
     const { promise: verificationResponse, resolve: resolveVerification } = Promise.withResolvers<Response>();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
+    const transport = mockFetch((request, path) => {
         requests.push(request);
 
-        if (request.method === 'POST' && new URL(request.url).pathname === '/api/v1/auth/reset-password/verify') {
+        if (request.method === 'POST' && path === '/api/v1/auth/reset-password/verify') {
             return verificationResponse;
         }
 

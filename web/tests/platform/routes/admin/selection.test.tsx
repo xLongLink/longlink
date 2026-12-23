@@ -9,6 +9,7 @@ import { zSolutionResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import Organizations from '@/platform/routes/admin/organizations';
 import Solutions from '@/platform/routes/admin/solutions';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { membership, TestAccountProvider, user } from '../../render';
 
@@ -50,10 +51,7 @@ for (const { name, Page, item } of [
         const deletions: string[] = [];
         let present = true;
 
-        const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-            const request = input instanceof Request ? input : new Request(input, options);
-            const path = new URL(request.url).pathname;
-
+        const transport = mockFetch(async (request, path) => {
             if (request.method === 'DELETE') {
                 deletions.push(path);
                 if (deletions.length === 1) return Response.json({ detail: 'Deletion unavailable' }, { status: 503 });

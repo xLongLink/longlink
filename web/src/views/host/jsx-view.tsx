@@ -4,7 +4,6 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { AppearanceContext } from '@/components/appearance';
 import { PageError } from '@/components/ui/utils';
-import type { Appearance } from '@/lib/appearance';
 import { useApiError } from '@/lib/errors';
 import * as host from '@/views/host';
 import type { ViewRuntime } from '@/views/manifest';
@@ -12,7 +11,7 @@ import { MENU_HASH_MAX_LENGTH } from '@/views/protocol';
 
 import type { ViewKernel } from './assets';
 import { urlState } from './commands';
-import { type BootstrapState, startSession } from './sandbox';
+import { type BootstrapState, startSession, type ViewContext } from './sandbox';
 import { useModalFrame } from './use-modal-frame';
 
 interface JsxViewProps {
@@ -26,37 +25,37 @@ interface JsxViewProps {
 
 function useViewContext() {
     const { theme } = useContext(AppearanceContext);
-    const currentAppearance = useRef<Appearance>({ theme });
-    const viewPort = useRef<MessagePort | null>(null);
-    const urlKeys = useRef<readonly string[]>([]);
-    const navigate = useNavigate();
     const location = useLocation();
-    const currentLocation = useRef(location);
+    const context = useRef<ViewContext>({ appearance: { theme }, location, connection: null });
 
     useEffect(() => {
-        currentLocation.current = location;
-        viewPort.current?.postMessage({
+        context.current.location = location;
+        const { connection } = context.current;
+        if (!connection) return;
+        connection.port.postMessage({
             type: 'menu',
             hash: location.hash.length <= MENU_HASH_MAX_LENGTH ? location.hash : ''
         });
-        viewPort.current?.postMessage(urlState(location.search, urlKeys.current));
+        connection.port.postMessage(urlState(location.search, connection.urlKeys));
     }, [location]);
 
     // Update the mounted View without replacing its document or losing authored state.
     useEffect(() => {
-        currentAppearance.current = { theme };
-        viewPort.current?.postMessage({ type: 'appearance', appearance: currentAppearance.current });
+        const appearance = { theme };
+        context.current.appearance = appearance;
+        context.current.connection?.port.postMessage({ type: 'appearance', appearance });
     }, [theme]);
 
-    return { currentAppearance, currentLocation, navigate, urlKeys, viewPort };
+    return context;
 }
 
 function useSandbox({ source, params, requestBaseUrl, navigationBaseUrl, runtime, kernel }: JsxViewProps) {
-    const { currentAppearance, currentLocation, navigate, urlKeys, viewPort } = useViewContext();
+    const context = useViewContext();
+    const navigate = useNavigate();
     const reportError = useApiError();
     const [height, setHeight] = useState(1);
     const [modalOpen, setModalOpen] = useState(false);
-    const frame = useModalFrame(modalOpen, viewPort);
+    const frame = useModalFrame(modalOpen, context);
     const [bootstrapState, setBootstrapState] = useState<BootstrapState>({ status: 'preparing' });
     const parameters = JSON.stringify(params);
 
@@ -69,32 +68,15 @@ function useSandbox({ source, params, requestBaseUrl, navigationBaseUrl, runtime
                 navigationBaseUrl,
                 runtime,
                 kernel,
-                currentAppearance,
-                currentLocation,
+                context: context.current,
                 navigate,
-                urlKeys,
-                viewPort,
                 frame,
                 reportError,
                 setHeight,
                 setModalOpen,
                 setBootstrapState
             }),
-        [
-            source,
-            parameters,
-            requestBaseUrl,
-            navigationBaseUrl,
-            navigate,
-            reportError,
-            kernel,
-            runtime,
-            frame,
-            currentAppearance,
-            currentLocation,
-            urlKeys,
-            viewPort
-        ]
+        [source, parameters, requestBaseUrl, navigationBaseUrl, navigate, reportError, kernel, runtime, frame, context]
     );
 
     return { frame, height, modalOpen, bootstrapState };

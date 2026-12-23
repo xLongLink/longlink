@@ -1,17 +1,16 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
-import { onlineManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { onlineManager, QueryClient } from '@tanstack/react-query';
 import { noop } from 'es-toolkit';
 import { act } from 'react';
-import { MemoryRouter } from 'react-router';
 import { expect, it, vi } from 'vitest';
 
 import { ApiBoundary } from '@/components/api';
-import { AppearanceProvider } from '@/components/appearance';
 import { ApiErrorContext } from '@/lib/errors';
 import PaymentMethods from '@/platform/routes/orgs/payment-methods';
 
-import { mountRoot, withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { mountRoot, providers, waitForRender, withMounted } from '../../../render';
 import { base, usage } from './capacity-fixture';
 
 const card = { id: 'pm_private', brand: 'visa', last4: '4242', exp_month: 12, exp_year: 2030, is_default: true };
@@ -20,9 +19,7 @@ function cardRequests() {
     const requests: string[] = [];
     const { promise: refresh, resolve: finishRefresh } = Promise.withResolvers<Response>();
     let cardReads = 0;
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    const transport = mockFetch((request, path) => {
         requests.push(`${request.method} ${path}`);
 
         if (request.method === 'GET' && path === `${base}/usage`) return Response.json(usage);
@@ -52,17 +49,14 @@ function cardSection() {
     /** Changes access without replacing the section's query cache or component lifetime. */
     async function render(canManage: boolean) {
         await root.render(
-            <MemoryRouter>
-                <AppearanceProvider preference={{ theme: 'dark' }}>
-                    <QueryClientProvider client={client}>
-                        <ApiErrorContext value={reportError}>
-                            <ApiBoundary>
-                                <PaymentMethods base={base} canManage={canManage} />
-                            </ApiBoundary>
-                        </ApiErrorContext>
-                    </QueryClientProvider>
-                </AppearanceProvider>
-            </MemoryRouter>
+            providers(
+                <ApiErrorContext value={reportError}>
+                    <ApiBoundary>
+                        <PaymentMethods base={base} canManage={canManage} />
+                    </ApiBoundary>
+                </ApiErrorContext>,
+                client
+            )
         );
     }
     return {
@@ -87,7 +81,9 @@ async function grantAccess({ render, output, cards: { requests } }: Section) {
     await render(false);
 
     // Assert
-    await vi.waitFor(() => expect(output.textContent).toContain('An organization owner can view and register cards.'));
+    await waitForRender(() =>
+        expect(output.textContent).toContain('An organization owner can view and register cards.')
+    );
     expect(requests).toEqual([`GET ${base}/usage`]);
     expect(output.querySelector('button')).toBeNull();
     expect(output.querySelector('table')).toBeNull();
@@ -96,7 +92,7 @@ async function grantAccess({ render, output, cards: { requests } }: Section) {
     await render(true);
 
     // Assert
-    await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain('4242'));
+    await waitForRender(() => expect(output.querySelector('table')?.textContent).toContain('4242'));
     expect(output.textContent).toContain('12/2030');
     expect(output.querySelector('button')?.textContent).toBe('Add card');
     expect(requests).toEqual([`GET ${base}/usage`, `GET ${base}/cards`]);
@@ -130,7 +126,9 @@ it('loads cards only with management access and hides them even when a refresh f
     await grantAccess(section);
     await revokeAccess(section);
     // Assert
-    await vi.waitFor(() => expect(output.textContent).toContain('An organization owner can view and register cards.'));
+    await waitForRender(() =>
+        expect(output.textContent).toContain('An organization owner can view and register cards.')
+    );
     expect(output.textContent).not.toContain('9876');
     expect(output.querySelector('table')).toBeNull();
     expect(output.querySelector('button')).toBeNull();
@@ -143,7 +141,7 @@ it('hides saved cards and checkout when registration is disabled for an owner', 
     await using section = cardSection();
     const { client, output, render, cards } = section;
     await render(true);
-    await vi.waitFor(() => expect(output.querySelector('table')?.textContent).toContain(card.last4));
+    await waitForRender(() => expect(output.querySelector('table')?.textContent).toContain(card.last4));
 
     // Act
     await act(async () => {
@@ -151,7 +149,7 @@ it('hides saved cards and checkout when registration is disabled for an owner', 
     });
 
     // Assert
-    await vi.waitFor(() => expect(output.textContent).toContain('Card registration is not enabled'));
+    await waitForRender(() => expect(output.textContent).toContain('Card registration is not enabled'));
     expect(output.querySelector('table')).toBeNull();
     expect(output.querySelector('button')).toBeNull();
     expect(cards.cardReads).toBe(1);
@@ -165,10 +163,7 @@ function checkoutSession() {
     const wasOnline = onlineManager.isOnline();
 
     // Keep the real checkout transport and submission lifecycle behind a controlled HTTP response.
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
-
+    const transport = mockFetch((request, path) => {
         if (request.method !== 'POST' || path !== `${base}/cards/checkout`) {
             throw new Error(`Unexpected request: ${request.method} ${path}`);
         }
@@ -204,8 +199,8 @@ async function offlineCheckout(output: HTMLElement, { requests, navigate }: Retu
         register.click();
     });
     // Assert
-    await vi.waitFor(() => expect(requests).toHaveLength(1));
-    await vi.waitFor(() => expect(register.disabled).toBe(true));
+    await waitForRender(() => expect(register.disabled).toBe(true));
+    expect(requests).toHaveLength(1);
     expect(navigate).not.toHaveBeenCalled();
     return register;
 }
@@ -225,7 +220,7 @@ it('attempts checkout offline, guards rapid activation, and permits retry after 
             const register = await offlineCheckout(output, session);
             // A failed checkout must report once, release the guard, and leave registration usable.
             await act(async () => finish(Response.json({ detail: 'Checkout unavailable' }, { status: 503 })));
-            await vi.waitFor(() => expect(register.disabled).toBe(false));
+            await waitForRender(() => expect(register.disabled).toBe(false));
             expect(reportError).toHaveBeenCalledOnce();
             expect(navigate).not.toHaveBeenCalled();
 

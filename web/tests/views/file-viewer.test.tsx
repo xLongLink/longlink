@@ -6,7 +6,7 @@ import { expect, it, vi } from 'vitest';
 import { FileViewer, Image } from '@/views';
 import { RequestContext } from '@/views/capabilities';
 
-import { withMounted } from '../render';
+import { waitForRender, withMounted } from '../render';
 import { RefreshableFile } from './refreshable-file';
 
 it.each(['missing', 'rejected'] as const)('reports a %s file capability without remaining pending', async (result) => {
@@ -22,8 +22,7 @@ it.each(['missing', 'rejected'] as const)('reports a %s file capability without 
         </RequestContext>,
         async (output) => {
             // Assert
-            await vi.waitFor(async () => {
-                await act(async () => noop());
+            await waitForRender(() => {
                 expect(output.querySelector('[role="status"]')?.textContent).toBe(
                     result === 'missing' ? 'File preview unavailable' : 'File request denied'
                 );
@@ -62,8 +61,7 @@ it('ignores a pending response after replacing the file and releases the display
             async (output) => {
                 expect(output.querySelector('[role="progressbar"]')).not.toBeNull();
                 await act(async () => output.querySelector('button')?.click());
-                await vi.waitFor(async () => {
-                    await act(async () => noop());
+                await waitForRender(() => {
                     expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:replacement');
                 });
                 await act(async () => {
@@ -94,8 +92,7 @@ it('displays active text documents as inert text without creating nested frames'
                     <FileViewer src="/api/report" title="Report" />
                 </RequestContext>,
                 async (output) => {
-                    await vi.waitFor(async () => {
-                        await act(async () => noop());
+                    await waitForRender(() => {
                         expect(output.querySelector('pre')?.textContent).toBe('<script>active()</script>');
                     });
                     expect(output.querySelector('iframe, script, object, embed, button')).toBeNull();
@@ -120,8 +117,7 @@ it('does not embed or interpret unsupported SVG files', async () => {
                 <FileViewer src="/api/file" title="Attachment" />
             </RequestContext>,
             async (output) => {
-                await vi.waitFor(async () => {
-                    await act(async () => noop());
+                await waitForRender(() => {
                     expect(output.querySelector('[role="status"]')?.textContent).toContain('Preview unavailable');
                 });
                 expect(output.querySelector('img, script, iframe, object, embed')).toBeNull();
@@ -147,8 +143,7 @@ it('resets text on same-source replacement and ignores a superseded decoder comp
             <RefreshableFile />
         </RequestContext>,
         async (output) => {
-            await vi.waitFor(async () => {
-                await act(async () => noop());
+            await waitForRender(() => {
                 expect(output.querySelector('pre')?.textContent).toBe('first');
             });
 
@@ -156,15 +151,13 @@ it('resets text on same-source replacement and ignores a superseded decoder comp
             const refresh = output.querySelector('button');
             if (!refresh) throw new Error('Missing refresh control');
             await act(async () => refresh.click());
-            await vi.waitFor(async () => {
-                await act(async () => noop());
+            await waitForRender(() => {
                 expect(decode).toHaveBeenCalledTimes(1);
                 expect(output.querySelector('pre')).toBeNull();
                 expect(output.querySelector('[role="progressbar"]')).not.toBeNull();
             });
             await act(async () => refresh.click());
-            await vi.waitFor(async () => {
-                await act(async () => noop());
+            await waitForRender(() => {
                 expect(output.querySelector('pre')?.textContent).toBe('<script>replacement()</script>');
             });
             await act(async () => pending.resolve('obsolete'));

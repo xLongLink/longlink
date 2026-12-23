@@ -2,14 +2,15 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import userEvent from '@testing-library/user-event';
 import { act } from 'react';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { useAuthenticatedUser } from '@/platform/hooks/use-user';
 import Page from '@/platform/routes/user/settings';
 
-import { withMounted } from '../../../render';
+import { mockFetch } from '../../../http';
+import { waitForRender, withMounted } from '../../../render';
 import { TestAccountProvider, user } from '../../render';
 
 function AccountName() {
@@ -51,7 +52,7 @@ async function blurDraft({ events, input, output }: NameDraft, requests: Request
     await act(async () => events.tab());
 
     // Assert
-    await vi.waitFor(() => expect(input.readOnly).toBe(true));
+    await waitForRender(() => expect(input.readOnly).toBe(true));
     expect(requests.map((request) => `${request.method} ${new URL(request.url).pathname}`)).toEqual([
         'PATCH /api/v1/me'
     ]);
@@ -67,7 +68,7 @@ async function blurDraft({ events, input, output }: NameDraft, requests: Request
 
 async function expectSavedName({ events, input, output }: NameDraft) {
     // Assert
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(input.readOnly).toBe(false);
         expect(input.value).toBe('Canonical Owner');
         expect(output.querySelector('output')?.textContent).toBe('Canonical Owner');
@@ -90,11 +91,10 @@ it('trims blur saves, locks the pending field, and publishes the canonical accou
 
     const canonicalUser = { ...user, name: 'Canonical Owner' };
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
+    const transport = mockFetch((request, path) => {
         requests.push(request);
 
-        if (request.method === 'PATCH' && new URL(request.url).pathname === '/api/v1/me') return saveResponse;
+        if (request.method === 'PATCH' && path === '/api/v1/me') return saveResponse;
 
         throw new Error(`Unexpected request: ${request.method} ${request.url}`);
     });
@@ -134,10 +134,8 @@ function rejectedName() {
 
     const { promise: saveResponse, resolve: resolveSave } = Promise.withResolvers<Response>();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (request.method === 'PATCH' && new URL(request.url).pathname === '/api/v1/me') {
+    const transport = mockFetch((request, path) => {
+        if (request.method === 'PATCH' && path === '/api/v1/me') {
             requests.push(request);
 
             return requests.length === 1 ? saveResponse : Response.json({ ...user, name: 'Rejected Owner' });
@@ -171,7 +169,7 @@ async function submitName(output: HTMLElement) {
     });
 
     // Assert
-    await vi.waitFor(() => expect(input.readOnly).toBe(true));
+    await waitForRender(() => expect(input.readOnly).toBe(true));
     return { input, events, output };
 }
 
@@ -180,7 +178,7 @@ async function rejectDraft({ input, output }: NameDraft, { errors, resolveSave }
     await act(async () => resolveSave(Response.json({ detail: 'Profile could not be saved' }, { status: 500 })));
 
     // Assert
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(input.readOnly).toBe(false);
         expect(input.value).toBe('Rejected Owner');
         expect(errors).toHaveLength(1);
@@ -198,7 +196,7 @@ async function retryDraft({ events, input, output }: NameDraft, { errors, reques
     });
 
     // Assert
-    await vi.waitFor(() => {
+    await waitForRender(() => {
         expect(requests).toHaveLength(2);
         expect(input.readOnly).toBe(false);
         expect(output.querySelector('output')?.textContent).toBe('Rejected Owner');
@@ -232,9 +230,7 @@ it.each(['  Owner  ', '   '])('does not save an unchanged or blank name on blur:
     // Arrange
     const errors: unknown[] = [];
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
+    const transport = mockFetch(async (request) => {
         throw new Error(`Unexpected request: ${request.method} ${request.url}`);
     });
 

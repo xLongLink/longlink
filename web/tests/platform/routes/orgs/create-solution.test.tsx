@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { apiQueryOptions } from '@/lib/react-query';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 
 const image = 'ghcr.io/xlonglink/sample:latest';
@@ -33,16 +34,15 @@ function creation() {
 
     const { promise: inspectionResponse, resolve: resolveInspection } = Promise.withResolvers<Response>();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
+    const transport = mockFetch(async (request, pathname) => {
         requests.push(request);
-        if (request.method === 'GET' && new URL(request.url).pathname === path) return refresh;
+        if (request.method === 'GET' && pathname === path) return refresh;
 
-        if (request.method === 'GET' && new URL(request.url).pathname === '/api/v1/organizations/organization/image') {
+        if (request.method === 'GET' && pathname === '/api/v1/organizations/organization/image') {
             return inspectionResponse;
         }
 
-        if (request.method === 'POST' && new URL(request.url).pathname === path) {
+        if (request.method === 'POST' && pathname === path) {
             submissions.push(await request.json());
             return submissions.length === 1
                 ? Response.json({ detail: 'Unavailable' }, { status: 503 })

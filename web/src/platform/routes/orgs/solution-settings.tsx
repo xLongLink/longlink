@@ -3,8 +3,9 @@ import { Button, Dropdown, type DropdownItem, Icon, Link, Stack, TableCell, Tabl
 
 import { api } from '@/lib/api';
 import { useSelection } from '@/lib/hooks/use-selection';
-import type { OrganizationContext } from '@/platform/hooks/use-organization';
+import { SettingsTable } from '@/platform/components/settings-table';
 import { isDeploying, type Solution, useOrganizationSolutions } from '@/platform/hooks/use-organization-solutions';
+import type { OrganizationContext } from '@/platform/layouts/organization';
 import * as permissions from '@/platform/permissions';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 import DeploymentReview, { type DeploymentSolution } from '@/platform/routes/orgs/dialogs/deployment-review';
@@ -12,7 +13,6 @@ import { SolutionLogsDialog } from '@/platform/routes/orgs/dialogs/solution-logs
 import { SolutionPermissionsDialog } from '@/platform/routes/orgs/dialogs/solution-permissions';
 import { SolutionTags, type TagSolution } from '@/platform/routes/orgs/dialogs/solution-tags';
 
-import { SettingsTable } from './settings-table';
 import { SolutionVisibility } from './solution-visibility';
 
 type SolutionAction =

@@ -7,7 +7,8 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import ExploreSolutions from '@/platform/routes/explore-solutions';
 
-import { withMounted } from '../../render';
+import { mockFetch } from '../../http';
+import { waitForRender, withMounted } from '../../render';
 
 const banner = 'https://example.com/banner.png';
 const bannerSelector = `img[src="${banner}"]`;
@@ -37,9 +38,7 @@ let solutions = initialSolutions;
 
 beforeEach(() => {
     solutions = initialSolutions;
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        const path = new URL(request.url).pathname;
+    mockFetch(async (request, path) => {
         if (path === '/api/v1/public/solutions') {
             return Response.json({ items: solutions, total: solutions.length });
         }
@@ -71,7 +70,7 @@ function ExplorePage() {
 }
 
 async function failFirstBanner(output: HTMLElement) {
-    await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
+    await waitForRender(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
     const images = output.querySelectorAll(bannerSelector);
 
     // Act
@@ -88,7 +87,7 @@ async function failedBanner(output: HTMLElement) {
 
 async function failReplacement(output: HTMLElement) {
     const replacementSelector = 'li:first-child img[src="https://example.com/replacement.png"]';
-    await vi.waitFor(() => expect(output.querySelector(replacementSelector)).not.toBeNull());
+    await waitForRender(() => expect(output.querySelector(replacementSelector)).not.toBeNull());
     const replacement = output.querySelector(replacementSelector);
     if (!replacement) throw new Error('Expected a replacement banner');
     await act(async () => replacement.dispatchEvent(new Event('error')));
@@ -136,7 +135,7 @@ it('retries a replaced banner, including a previously failed URL', async () => {
 
         solutions = initialSolutions;
         await act(async () => reload.click());
-        await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
+        await waitForRender(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
         expect(output.querySelector(bannerSelector)).not.toBe(failedImage);
     });
 });
@@ -149,12 +148,12 @@ it('retries the same banner after its card is removed and remounted', async () =
         // Act
         solutions = initialSolutions.slice(1);
         await act(async () => reload.click());
-        await vi.waitFor(() => expect(output.querySelectorAll('li')).toHaveLength(1));
+        await waitForRender(() => expect(output.querySelectorAll('li')).toHaveLength(1));
         solutions = initialSolutions;
         await act(async () => reload.click());
 
         // Assert
-        await vi.waitFor(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
+        await waitForRender(() => expect(output.querySelectorAll(bannerSelector)).toHaveLength(2));
         expect(output.querySelector(bannerSelector)).not.toBe(failedImage);
     });
 });

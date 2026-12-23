@@ -8,6 +8,7 @@ import { ApiBoundary, ApiProvider } from '@/components/api';
 import { zOperationResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import Page from '@/platform/routes/admin/operations';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { TestAccountProvider } from '../../render';
 
@@ -91,8 +92,7 @@ function expectMetadata(operation: ReturnType<typeof operationHistory>['operatio
 function searchTransport() {
     const requests: { page: number; search: string }[] = [];
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
+    const transport = mockFetch(async (request) => {
         const url = new URL(request.url);
 
         if (url.pathname !== '/api/v1/operations') throw new Error(`Unexpected request: ${url.pathname}`);
@@ -152,8 +152,7 @@ it('advances again while the previous result page is still loading', async () =>
 
     const { promise: second, resolve: finishSecond } = Promise.withResolvers<Response>();
 
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
+    const transport = mockFetch(async (request) => {
         const url = new URL(request.url);
 
         if (url.pathname !== '/api/v1/operations') throw new Error(`Unexpected request: ${url.pathname}`);

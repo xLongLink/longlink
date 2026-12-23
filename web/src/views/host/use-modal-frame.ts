@@ -3,6 +3,8 @@ import { type RefObject, useLayoutEffect, useRef } from 'react';
 
 import { modalAxes } from '@/views/protocol';
 
+import type { ViewContext } from './sandbox';
+
 function disableBackground(element: HTMLElement) {
     const overscroll = new Map<HTMLElement, string>();
 
@@ -37,10 +39,10 @@ function disableSiblings(element: HTMLElement) {
     return siblings;
 }
 
-function promote(element: HTMLIFrameElement, container: HTMLElement, port: MessagePort | null) {
+function promote(element: HTMLIFrameElement, container: HTMLElement, port: MessagePort) {
     const updateLayout = () => {
         const rect = container.getBoundingClientRect();
-        port?.postMessage({
+        port.postMessage({
             type: 'modal-layout',
             bounds: { [modalAxes.horizontal]: rect.x, [modalAxes.vertical]: rect.y, width: rect.width }
         });
@@ -53,14 +55,14 @@ function promote(element: HTMLIFrameElement, container: HTMLElement, port: Messa
 
     return () => {
         window.removeEventListener('resize', updateLayout);
-        port?.postMessage({ type: 'modal-layout', bounds: null });
+        port.postMessage({ type: 'modal-layout', bounds: null });
         if (element.matches(':popover-open')) element.hidePopover();
 
         restoreBackground();
     };
 }
 
-export function useModalFrame(modalOpen: boolean, viewPort: RefObject<MessagePort | null>) {
+export function useModalFrame(modalOpen: boolean, context: RefObject<ViewContext>) {
     const frame = useRef<HTMLIFrameElement>(null);
 
     // Share scroll-lock ownership with native Base UI overlays covering the Platform.
@@ -69,13 +71,13 @@ export function useModalFrame(modalOpen: boolean, viewPort: RefObject<MessagePor
     // Promote the existing frame without reparenting it, which would reload its document and lose View state.
     useLayoutEffect(() => {
         const element = frame.current;
-        const port = viewPort.current;
+        const { connection } = context.current;
 
-        if (!modalOpen || !element) return;
+        if (!modalOpen || !element || !connection) return;
         const container = element.parentElement;
         if (!container) return;
-        return promote(element, container, port);
-    }, [modalOpen, viewPort]);
+        return promote(element, container, connection.port);
+    }, [modalOpen, context]);
 
     return frame;
 }

@@ -8,9 +8,8 @@ import { useApiError } from '@/lib/errors';
 import type { zOrganizationTagResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import { useSelection } from '@/lib/hooks/use-selection';
+import { SettingsTable } from '@/platform/components/settings-table';
 import { TagForm } from '@/platform/routes/orgs/dialogs/tag-form';
-
-import { SettingsTable } from './settings-table';
 
 type Tag = z.output<typeof zOrganizationTagResponse>;
 type TagAction = { kind: 'create' } | { kind: 'edit'; tag: Tag };

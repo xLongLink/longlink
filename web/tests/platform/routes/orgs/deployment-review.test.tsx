@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { apiQueryOptions } from '@/lib/react-query';
 import DeploymentReview from '@/platform/routes/orgs/dialogs/deployment-review';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { button, candidate, solutionId, withReview } from './deployment-fixture';
 
@@ -21,10 +22,9 @@ function observeRefresh() {
     const observer = new QueryObserver(client, { ...options, refetchOnMount: false });
     const unsubscribe = observer.subscribe(vi.fn<() => void>());
     const deploy = vi.fn(() => new Response(null, { status: 204 }));
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (resource, init) => {
-        const request = resource instanceof Request ? resource : new Request(resource, init);
-        if (request.method === 'GET' && new URL(request.url).pathname === path) return await refresh;
-        if (new URL(request.url).pathname !== `/api/v1/solutions/${solutionId}/update`) {
+    const transport = mockFetch(async (request, pathname) => {
+        if (request.method === 'GET' && pathname === path) return await refresh;
+        if (pathname !== `/api/v1/solutions/${solutionId}/update`) {
             throw new Error(`Unexpected request ${request.method} ${request.url}`);
         }
         return request.method === 'POST' ? deploy() : Response.json(candidate);

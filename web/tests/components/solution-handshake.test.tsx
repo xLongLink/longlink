@@ -4,6 +4,7 @@ import type { MessagePort } from 'node:worker_threads';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
+import { waitForRender } from '../render';
 import {
     connectView,
     manifestResponse,
@@ -11,7 +12,8 @@ import {
     renderPage,
     sourceResponse,
     stubFetch,
-    unmountPage
+    unmountPage,
+    waitForView
 } from './solution-fixture';
 
 function issueRequests() {
@@ -117,7 +119,7 @@ it.each([{ type: 'failed' }, { id: -1, path: 'entry.js' }])(
             port.postMessage(message);
 
             // Assert
-            await vi.waitFor(() => {
+            await waitForRender(() => {
                 expect(output.textContent).toContain('Unable to load this View');
                 expect(output.querySelector('iframe')).toBeNull();
                 expect(closed).toHaveBeenCalled();
@@ -259,7 +261,7 @@ it('keeps a custom manifest URL and fetches JSX beside it without executing it i
     const output = await renderPage('/home', '/proxy/views.json?version=1#manifest');
 
     // Assert
-    await vi.waitFor(() => expect(output.querySelector('iframe')?.srcdoc).toContain('Content-Security-Policy'));
+    await waitForView(output);
 
     expectProxyRequests(requests);
     expect(output.querySelector('iframe')?.getAttribute('sandbox')).toBe(

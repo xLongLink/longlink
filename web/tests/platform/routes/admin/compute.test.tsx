@@ -7,6 +7,7 @@ import { expect, it, vi } from 'vitest';
 
 import Page from '@/platform/routes/admin/compute';
 
+import { mockFetch } from '../../../http';
 import { withMounted } from '../../../render';
 import { TestAccountProvider } from '../../render';
 
@@ -175,10 +176,8 @@ it('submits exact secret YAML and metadata after file-read recovery without acce
 
     client.setQueryData(['api', '/api/v1/computes?page=1&page_size=25&search='], { items: [], total: 0 });
     const writes: unknown[] = [];
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-
-        if (new URL(request.url).pathname === '/api/v1/computes') {
+    const transport = mockFetch(async (request, path) => {
+        if (path === '/api/v1/computes') {
             if (request.method === 'POST') {
                 writes.push(await request.json());
                 return new Response(null, { status: 204 });

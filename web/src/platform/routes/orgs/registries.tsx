@@ -5,9 +5,8 @@ import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
 import { useSelection } from '@/lib/hooks/use-selection';
+import { SettingsTable } from '@/platform/components/settings-table';
 import { RegistryForm } from '@/platform/routes/orgs/dialogs/registry-form';
-
-import { SettingsTable } from './settings-table';
 
 type Registry = ReturnType<typeof schemas.zRegistryResponse.parse>;
 

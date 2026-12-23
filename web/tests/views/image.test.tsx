@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
-import { noop } from 'es-toolkit';
 import { act, createRef, useState } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { Image } from '@/views';
 import { RequestContext } from '@/views/capabilities';
 
-import { renderStatic, withMounted } from '../render';
+import { renderStatic, waitForRender, withMounted } from '../render';
 
 it('rejects alternate network sources supplied by untyped Views', () => {
     // Arrange
@@ -35,8 +34,7 @@ it('keeps whitespace in scoped image paths rather than treating them as caller U
             <Image src=" blob:caller-photo " alt="Photo" />
         </RequestContext>,
         async (output) => {
-            await vi.waitFor(async () => {
-                await act(async () => noop());
+            await waitForRender(() => {
                 expect(output.textContent).toContain('Photo unavailable');
             });
 
@@ -93,8 +91,7 @@ async function loadFirst(output: HTMLElement, { pending, revoke }: Pending) {
     // Act
     expect(output.querySelector('img')).toBeNull();
     await act(async () => pending.get('/first')?.(new Blob(['first'], { type: 'image/svg+xml' })));
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:first');
     });
 
@@ -106,8 +103,7 @@ async function loadFirst(output: HTMLElement, { pending, revoke }: Pending) {
 async function loadLast(output: HTMLElement, { pending, create }: Pending) {
     await act(async () => output.querySelectorAll('button')[1]?.click());
     await act(async () => pending.get('/last')?.(new Blob(['last'], { type: 'image/svg+xml' })));
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:last');
     });
     await act(async () => pending.get('/pending')?.(new Blob(['stale'], { type: 'image/svg+xml' })));
@@ -148,8 +144,7 @@ it.each(['rejected', 'non-image', 'missing', 'empty'] as const)(
                 <Image src={result === 'empty' ? '' : 'https://untrusted.example/photo.png'} alt="Photo" />
             </RequestContext>,
             async (output) => {
-                await vi.waitFor(async () => {
-                    await act(async () => noop());
+                await waitForRender(() => {
                     expect(output.textContent).toContain('Photo unavailable');
                 });
                 expect(requests).toEqual(
@@ -244,8 +239,7 @@ function scopedPhoto() {
 type Scoped = ReturnType<typeof scopedPhoto>;
 
 async function failDecode(output: HTMLElement, { imageRef, onError }: Scoped) {
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.querySelector('img')).not.toBeNull();
     });
     const image = output.querySelector('img');
@@ -267,8 +261,7 @@ async function failDecode(output: HTMLElement, { imageRef, onError }: Scoped) {
 async function recoverDecode(output: HTMLElement, { imageRef, request, revoke }: Scoped) {
     // Act
     await act(async () => output.querySelector('button')?.click());
-    await vi.waitFor(async () => {
-        await act(async () => noop());
+    await waitForRender(() => {
         expect(output.querySelector('img')?.getAttribute('src')).toBe('blob:replacement');
     });
     // Assert

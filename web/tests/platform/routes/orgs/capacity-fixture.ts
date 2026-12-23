@@ -5,6 +5,8 @@ import { vi } from 'vitest';
 
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 
+import { mockFetch } from '../../../http';
+
 export const base = '/api/v1/organizations/00000000-0000-4000-8000-000000000002';
 export const usage = schemas.zOrganizationUsage.parse({
     status: 'running',
@@ -44,9 +46,8 @@ export function capacitySession() {
         }
         return Response.json(saved);
     }
-    const transport = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
-        const request = input instanceof Request ? input : new Request(input, options);
-        if (new URL(request.url).pathname !== `${base}/usage`) throw new Error('Unexpected request');
+    const transport = mockFetch(async (request, path) => {
+        if (path !== `${base}/usage`) throw new Error('Unexpected request');
         if (request.method === 'GET') return await readUsage();
         if (request.method !== 'PATCH') throw new Error('Unexpected method');
         const json = schemas.zOrganizationUsageUpdate.parse(await request.json());
