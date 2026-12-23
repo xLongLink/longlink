@@ -13,25 +13,21 @@ import { useAuthenticatedUser } from '@/platform/hooks/use-user';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import * as permissions from '@/platform/permissions';
 
-type MemberAction = { kind: 'remove'; id: string } | { kind: 'role'; id: string; role: permissions.AssignableRole };
+type Member = ReturnType<typeof schemas.zOrganizationMemberAccessResponse.parse>;
+type MemberAction = { kind: 'remove' } | { kind: 'role'; role: permissions.AssignableRole };
 
-function useMembers(base: string) {
+function useMemberChange(base: string, invalidateMembers: () => Promise<void>) {
     const user = useAuthenticatedUser();
     const client = useQueryClient();
     const navigate = useNavigate();
     const refreshOrganization = useApiInvalidation(base);
     const refreshMemberships = useApiInvalidation('/api/v1/me/organizations');
 
-    const [member, setMember, closeMember] = useSelection<MemberAction>();
-
-    // Load and invalidate members independently of pending invitations.
-    const [members, invalidateMembers] = useApi(`${base}/members`, schemas.zOrganizationMemberAccessResponse.array());
-
-    async function confirmChange() {
-        if (!member) return;
-        const self = member.id === user.id;
-        if (member.kind === 'remove') {
-            await api.delete(`${base}/members/${member.id}`);
+    return async (id: string, action: MemberAction) => {
+        const self = id === user.id;
+        const path = `${base}/members/${id}`;
+        if (action.kind === 'remove') {
+            await api.delete(path);
 
             // Leave before clearing revoked access, without refetching an inaccessible member list.
             if (self) {
@@ -41,44 +37,62 @@ function useMembers(base: string) {
                 return;
             }
         } else {
-            await api.patch(`${base}/members/${member.id}`, { json: { role: member.role } });
+            await api.patch(path, { json: { role: action.role } });
         }
 
         await (self
             ? Promise.all([invalidateMembers(), refreshOrganization(), refreshMemberships()])
             : invalidateMembers());
-        closeMember();
-    }
-
-    return { members, member, setMember, closeMember, confirmChange };
+    };
 }
 
-type Members = ReturnType<typeof useMembers>;
-function MemberActions({ row, setMember }: { row: Members['members'][number]; setMember: Members['setMember'] }) {
+function MemberActions({ row, change }: { row: Member; change: ReturnType<typeof useMemberChange> }) {
+    const [action, select, close] = useSelection<MemberAction>();
+    const removing = action?.kind === 'remove';
+    const { id, name } = row.user;
     return (
-        <Dropdown
-            align="end"
-            trigger={
-                <Button variant="ghost" size="icon" aria-label={`Actions for ${row.user.name}`}>
-                    <Icon icon="ellipsis" size="sm" />
-                </Button>
-            }
-            items={[
-                ...permissions.assignableRoleSchema.options
-                    .filter((candidate) => candidate !== row.role)
-                    .map((candidate) => ({
-                        label: `Set as ${candidate[0].toUpperCase() + candidate.slice(1)}`,
-                        onClick: () => setMember({ id: row.user.id, kind: 'role', role: candidate })
-                    })),
-                { label: 'Remove member', onClick: () => setMember({ id: row.user.id, kind: 'remove' }) }
-            ]}
-        />
+        <>
+            <Dropdown
+                align="end"
+                trigger={
+                    <Button variant="ghost" size="icon" aria-label={`Actions for ${name}`}>
+                        <Icon icon="ellipsis" size="sm" />
+                    </Button>
+                }
+                items={[
+                    ...permissions.assignableRoleSchema.options
+                        .filter((role) => role !== row.role)
+                        .map((role) => ({
+                            label: `Set as ${role[0].toUpperCase() + role.slice(1)}`,
+                            onClick: () => select({ kind: 'role', role })
+                        })),
+                    { label: 'Remove member', onClick: () => select({ kind: 'remove' }) }
+                ]}
+            />
+            {action && (
+                <MembershipConfirmation
+                    destructive={removing}
+                    title={removing ? 'Remove member' : 'Change role'}
+                    description={
+                        removing
+                            ? `Remove ${name} from this organization? Access is revoked immediately.`
+                            : `Change ${name} to ${action.role}?`
+                    }
+                    actionLabel={removing ? 'Remove member' : 'Confirm'}
+                    onClose={close}
+                    onConfirm={async () => {
+                        await change(id, action);
+                        close();
+                    }}
+                />
+            )}
+        </>
     );
 }
 
-type MemberTableProps = Pick<Members, 'members' | 'setMember'> & { role: OrganizationContext['role'] };
-
-function MemberTable({ members, role, setMember }: MemberTableProps) {
+export default function MembersSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
+    const [members, invalidate] = useApi(`${base}/members`, schemas.zOrganizationMemberAccessResponse.array());
+    const change = useMemberChange(base, invalidate);
     const canAdminister = permissions.canAdminister(role);
     return (
         <SettingsTable title="Members" columns={canAdminister ? 2 : 1}>
@@ -102,39 +116,11 @@ function MemberTable({ members, role, setMember }: MemberTableProps) {
                     </TableCell>
                     {canAdminister && (
                         <TableCell align="end">
-                            {permissions.canManageMember(role, row.role) && (
-                                <MemberActions row={row} setMember={setMember} />
-                            )}
+                            {permissions.canManageMember(role, row.role) && <MemberActions row={row} change={change} />}
                         </TableCell>
                     )}
                 </TableRow>
             ))}
         </SettingsTable>
-    );
-}
-
-/** Owns role-change and seat-removal confirmations only while the members section is active. */
-export default function MembersSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
-    const { members, member, setMember, closeMember, confirmChange } = useMembers(base);
-    const selectedMember = member ? members.find((row) => row.user.id === member.id) : undefined;
-    const removing = member?.kind === 'remove';
-    return (
-        <>
-            <MemberTable members={members} role={role} setMember={setMember} />
-            {selectedMember && permissions.canManageMember(role, selectedMember.role) && member && (
-                <MembershipConfirmation
-                    destructive={removing}
-                    title={removing ? 'Remove member' : 'Change role'}
-                    description={
-                        removing
-                            ? `Remove ${selectedMember.user.name} from this organization? Access is revoked immediately.`
-                            : `Change ${selectedMember.user.name} to ${member.role}?`
-                    }
-                    actionLabel={removing ? 'Remove member' : 'Confirm'}
-                    onClose={closeMember}
-                    onConfirm={confirmChange}
-                />
-            )}
-        </>
     );
 }

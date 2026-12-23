@@ -3,7 +3,7 @@ import { Button, TableCell, TableRow, Text } from '@xlonglink/core/ui';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
-import { useSelection } from '@/lib/hooks/use-selection';
+import { useDialog } from '@/lib/hooks/use-selection';
 import { SettingsTable } from '@/platform/components/settings-table';
 import { useAction } from '@/platform/hooks/use-action';
 import type { OrganizationContext } from '@/platform/layouts/organization';
@@ -12,7 +12,7 @@ import { InviteMember } from '@/platform/routes/orgs/dialogs/invite-member';
 
 /** Owns invitation drafts and actions only while their section is active. */
 export default function InvitationsSection({ base, role }: { base: string; role: OrganizationContext['role'] }) {
-    const [invitationAttempt, setInvitationAttempt, closeInvitation] = useSelection<symbol>();
+    const invitation = useDialog();
     const canMaintain = permissions.canMaintain(role);
     const path = `${base}/invitations`;
     const [invitations, invalidateInvitations] = useApi(path, schemas.zOrganizationInvitationResponse.array());
@@ -32,7 +32,7 @@ export default function InvitationsSection({ base, role }: { base: string; role:
                 columns={canMaintain ? 3 : 2}
                 action={
                     canMaintain && (
-                        <Button size="sm" onClick={() => setInvitationAttempt(Symbol('invite-member'))}>
+                        <Button size="sm" onClick={invitation.open}>
                             Invite
                         </Button>
                     )
@@ -61,12 +61,12 @@ export default function InvitationsSection({ base, role }: { base: string; role:
                     </TableRow>
                 ))}
             </SettingsTable>
-            {invitationAttempt !== null && (
+            {invitation.isOpen && (
                 <InviteMember
                     path={path}
                     canInviteAdmin={permissions.canAdminister(role)}
                     onSettled={invalidateInvitations}
-                    onClose={closeInvitation}
+                    onClose={invitation.close}
                 />
             )}
         </>

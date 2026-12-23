@@ -6,7 +6,6 @@ import { z } from 'zod';
 import { TagsSketch } from '@/components/svg/tags';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import * as tabs from '@/platform/tabs';
 
@@ -28,22 +27,17 @@ export function TagForm({ path, tag, onSaved, onClose }: TagFormProps) {
         defaultValues: { name: tag?.name ?? '', icon: tag?.icon ?? 'tag' }
     });
 
-    const submit = useFormSubmit(
-        form,
-        async (json) => {
-            await (tag ? api.patch(`${path}/${tag.id}`, { json }) : api.post(path, { json }));
-            await onSaved();
-            onClose();
-        },
-        'Could not save the tab. Please try again.'
-    );
-
     return (
         <IllustratedForm
             form={form}
             title={tag ? 'Edit tab' : 'New tab'}
             illustration={<TagsSketch />}
-            onSubmit={submit}
+            onSubmit={async (json) => {
+                await (tag ? api.patch(`${path}/${tag.id}`, { json }) : api.post(path, { json }));
+                await onSaved();
+                onClose();
+            }}
+            errorMessage="Could not save the tab. Please try again."
             onClose={onClose}
             action={tag ? 'Save' : 'Create tab'}
         >

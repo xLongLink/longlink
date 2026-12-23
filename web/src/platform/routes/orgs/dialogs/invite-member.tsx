@@ -6,7 +6,6 @@ import { z } from 'zod';
 import { InviteSketch } from '@/components/svg/invite';
 import { api } from '@/lib/api';
 import { zOrganizationInvitationCreate } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 import * as permissions from '@/platform/permissions';
 
@@ -40,14 +39,13 @@ export function InviteMember({ path, canInviteAdmin, onSettled, onClose }: Invit
         }
     }
 
-    const submit = useFormSubmit(form, inviteMember, 'Could not send the invitation. Please try again.');
-
     return (
         <IllustratedForm
             form={form}
             title="Invite user"
             illustration={<InviteSketch />}
-            onSubmit={submit}
+            onSubmit={inviteMember}
+            errorMessage="Could not send the invitation. Please try again."
             onClose={onClose}
             action="Invite"
         >

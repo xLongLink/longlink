@@ -4,7 +4,7 @@ import { Button, TableCell, TableRow } from '@xlonglink/core/ui';
 import { api } from '@/lib/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
-import { useSelection } from '@/lib/hooks/use-selection';
+import { useDialog } from '@/lib/hooks/use-selection';
 import { SettingsTable } from '@/platform/components/settings-table';
 import { RegistryForm } from '@/platform/routes/orgs/dialogs/registry-form';
 
@@ -30,8 +30,7 @@ function RegistryRow({ row, onDelete }: { row: Registry; onDelete?: (registry: R
 export default function Registries({ base, canMaintain }: { base: string; canMaintain: boolean }) {
     const path = `${base}/registries`;
     const [connections, invalidate] = useApi(path, schemas.zRegistryResponse.array());
-    const [action, setAction, closeAction] = useSelection<symbol>();
-
+    const registration = useDialog();
     const confirm = useConfirm();
 
     function deleteRegistry(row: Registry) {
@@ -54,7 +53,7 @@ export default function Registries({ base, canMaintain }: { base: string; canMai
                 columns={canMaintain ? 3 : 2}
                 action={
                     canMaintain && (
-                        <Button size="sm" onClick={() => setAction((current) => current ?? Symbol('registry'))}>
+                        <Button size="sm" onClick={registration.open}>
                             Add registry
                         </Button>
                     )
@@ -64,7 +63,7 @@ export default function Registries({ base, canMaintain }: { base: string; canMai
                     <RegistryRow key={row.id} row={row} onDelete={canMaintain ? deleteRegistry : undefined} />
                 ))}
             </SettingsTable>
-            {action && <RegistryForm path={path} onSaved={invalidate} onClose={closeAction} />}
+            {registration.isOpen && <RegistryForm path={path} onSaved={invalidate} onClose={registration.close} />}
         </>
     );
 }

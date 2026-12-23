@@ -1,15 +1,17 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 import { act, Suspense } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
+import { ApiErrorContext } from '@/lib/errors';
 import type { OrganizationContext } from '@/platform/layouts/organization';
 import SolutionSettings from '@/platform/routes/orgs/solution-settings';
 
 import { mockFetch } from '../../../http';
-import { referencedElement, withMounted } from '../../../render';
+import { referencedElement, waitForRender, withMounted } from '../../../render';
 import { membership } from '../../render';
 import { solution } from './solution-fixture';
 
@@ -30,7 +32,7 @@ async function withSolutions(role: OrganizationContext['role'], check: (output: 
             </Suspense>
         </ApiProvider>,
         async (output) => {
-            await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
+            await waitForRender(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
             await check(output);
         }
     );
@@ -91,7 +93,7 @@ function tagTransport() {
 type User = ReturnType<typeof userEvent.setup>;
 
 async function openTags(output: HTMLElement, events: User) {
-    await vi.waitFor(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
+    await waitForRender(() => expect(output.querySelector('tbody tr')?.textContent).toContain(solution.name));
     const trigger = output.querySelector<HTMLButtonElement>('tbody tr button[aria-haspopup="menu"]');
     if (!trigger) throw new Error('Missing Solution actions');
 
@@ -141,8 +143,38 @@ it('opens row tags with the existing assignment and saves edits before closing',
             // Act
             await act(async () => session.refresh());
             // Assert
-            await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
+            await waitForRender(() => expect(document.querySelector('[role="dialog"]')).toBeNull());
         }
+    );
+});
+
+it('discards the tag editor when a refreshed solution list no longer contains its target', async () => {
+    // Arrange
+    const client = new QueryClient({ defaultOptions: { queries: { refetchOnMount: false } } });
+    const key = ['api', `/api/v1/organizations/${membership.organization.id}/solutions`];
+    client.setQueryData(key, [solution]);
+    await withMounted(
+        <ApiErrorContext
+            value={(error) => {
+                throw error;
+            }}
+        >
+            <SolutionSettings membership={{ ...membership, tags: [], activeTag: undefined }} />
+        </ApiErrorContext>,
+        async (output) => {
+            await openTags(output, userEvent.setup());
+            expect(document.querySelector('[role="dialog"]')?.textContent).toContain(`Tags for ${solution.name}`);
+
+            // Act
+            await act(async () => {
+                client.setQueryData(key, []);
+            });
+
+            // Assert
+            await waitForRender(() => expect(output.textContent).not.toContain(solution.name));
+            expect(document.querySelector('[role="dialog"]')).toBeNull();
+        },
+        { client }
     );
 });
 

@@ -1,15 +1,17 @@
 import { Button, Dialog, Form, Heading, Stack, Text } from '@xlonglink/core/ui';
-import type { ReactNode, SyntheticEvent } from 'react';
+import type { ReactNode } from 'react';
 import type { FieldValues, UseFormReturn } from 'react-hook-form';
+
+import { useFormSubmit } from '@/lib/hooks/use-submit';
 
 interface IllustratedFormProps<T extends FieldValues, U extends FieldValues> {
     form: UseFormReturn<T, unknown, U>;
-    onSubmit: (event: SyntheticEvent<HTMLFormElement>) => void | Promise<void>;
+    onSubmit: (values: U) => Promise<void>;
+    errorMessage: string | ((error: Error) => string);
     children: ReactNode;
     title: string;
     heading?: string;
     illustration: ReactNode;
-    pending?: boolean;
     dismissible?: boolean;
     onClose: () => void;
     action: ReactNode;
@@ -17,7 +19,8 @@ interface IllustratedFormProps<T extends FieldValues, U extends FieldValues> {
 
 export function IllustratedForm<T extends FieldValues, U extends FieldValues>(props: IllustratedFormProps<T, U>) {
     const { form, title, heading = title, illustration, dismissible, onSubmit, onClose, action, children } = props;
-    const pending = props.pending ?? form.formState.isSubmitting;
+    const submit = useFormSubmit(form, onSubmit, props.errorMessage);
+    const pending = form.formState.isSubmitting;
     const error = form.formState.errors.root?.message;
 
     return (
@@ -32,7 +35,7 @@ export function IllustratedForm<T extends FieldValues, U extends FieldValues>(pr
             }}
         >
             <div className="grid min-h-full grid-cols-1 items-center sm:grid-cols-2">
-                <Form form={form} noValidate onSubmit={onSubmit}>
+                <Form form={form} noValidate onSubmit={submit}>
                     <fieldset
                         aria-label={title}
                         aria-busy={pending}

@@ -5,7 +5,6 @@ import { useForm } from 'react-hook-form';
 import { DeploymentSketch } from '@/components/svg/deployment';
 import { api } from '@/lib/api';
 import { zRegistryCreateWritable } from '@/lib/generated/platform-api-v1/zod.gen';
-import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { IllustratedForm } from '@/platform/components/illustrated-form';
 
 export function RegistryForm({
@@ -19,23 +18,18 @@ export function RegistryForm({
 }) {
     const form = useForm({ resolver: zodResolver(zRegistryCreateWritable), defaultValues: { credential: '' } });
 
-    const submit = useFormSubmit(
-        form,
-        async (json) => {
-            await api.post(path, { json });
-            await onSaved();
-            onClose();
-        },
-        'Could not save the registry. Please try again.'
-    );
-
     return (
         <IllustratedForm
             form={form}
             title="Connect a registry"
             heading="GitHub Container Registry (ghcr.io)"
             illustration={<DeploymentSketch />}
-            onSubmit={submit}
+            onSubmit={async (json) => {
+                await api.post(path, { json });
+                await onSaved();
+                onClose();
+            }}
+            errorMessage="Could not save the registry. Please try again."
             onClose={onClose}
             action="Save"
         >
