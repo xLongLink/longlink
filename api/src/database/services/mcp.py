@@ -141,12 +141,12 @@ async def choices(session: AsyncSession, user_id: UUID) -> list[mcp.SolutionChoi
     available = []
     for row in result:
         try:
-            definition, role = permissions.validate_runtime_role(row.catalog, row.role)
+            _, access = permissions.resolve_runtime_access(row.catalog, row.role)
         except HTTPException as exc:
             if exc.status_code not in {403, 409}:
                 raise
             continue
-        if not definition.access(role).endpoints:
+        if not access.endpoints:
             continue
         available.append(
             mcp.SolutionChoice(id=row.id, name=row.name, organization_id=row.organization_id, organization_name=row.organization_name),

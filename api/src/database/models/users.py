@@ -1,6 +1,8 @@
 from uuid import UUID, uuid4
 from typing import ClassVar
+from datetime import UTC
 from sqlmodel import Field
+from longlink.database import users
 from src.database.models.base import AuditTable
 
 
@@ -27,3 +29,12 @@ class User(AuditTable, table=True):
 
     # State
     administrator: bool = Field(default=False)
+
+    def runtime_profile(self) -> users.User:
+        """Build the signed runtime profile.
+
+        Returns:
+            The SDK user with a UTC update timestamp.
+
+        """
+        return users.User.model_validate(self, update={"updated_at": self.updated_at.replace(tzinfo=UTC)})

@@ -7,17 +7,16 @@ from http import HTTPStatus
 from uuid import UUID
 from typing import Annotated
 from fastapi import Depends, Request, Response, APIRouter, HTTPException
-from datetime import UTC
 from longlink import identity
 from contextlib import AsyncExitStack
 from dataclasses import dataclass
 from urllib.parse import quote
 from src.kubernetes import namespace
 from src.operations import hibernation
+from collections.abc import Mapping
 from starlette.types import Send
 from src.dependencies import RequestScope
 from fastapi.responses import JSONResponse, StreamingResponse
-from longlink.database import users
 from src.models.statuses import Status
 from longlink.permissions import METHODS, Access
 from src.database.services import permissions, organizations
@@ -38,6 +37,11 @@ class ProxyRequest:
     request: Request
     runtime: RequestScope
     path: str = ""
+
+    @property
+    def is_mcp(self) -> bool:
+        """Whether the request targets the MCP transport."""
+        return self.path.rstrip("/") == "mcp"
 
 
 @router.api_route("/solutions/{solution_id}/proxy", methods=sorted(METHODS), include_in_schema=False)
@@ -72,8 +76,7 @@ async def proxy_solution_request(
             detail="Solution is not ready yet. Please try again shortly.",
             headers={"cache-control": "no-store"},
         )
-    definition, role = permissions.validate_runtime_role(catalog, role)
-    access = definition.access(role)
+    _, access = permissions.resolve_runtime_access(catalog, role)
     await session.commit()
 
     # Share the transport boundary without changing authenticated member identity or grants.
@@ -98,8 +101,6 @@ async def forward(
             504 for a request timeout, or 502 for an unsupported response content type.
 
     """
-    # Preserve protocol metadata only for authenticated MCP transports.
-    is_mcp = proxy.path.rstrip("/") == "mcp"
     identity_secret = solution.secrets.get("LONGLINK_IDENTITY_SECRET")
     if not identity_secret:
         raise HTTPException(status_code=503, detail="Solution gateway is not ready")
@@ -108,22 +109,18 @@ async def forward(
     await hibernation.ensure_ready(solution.organization_id)
 
     # Anonymous requests never persist a synthetic user profile in the runtime.
-    profile = None
-    if user is not None:
-        profile = users.User.model_validate(user, update={"updated_at": user.updated_at.replace(tzinfo=UTC)})
+    profile = user.runtime_profile() if user is not None else None
 
     # Proxy authenticated API requests through the trusted HTTPS compute gateway boundary.
     try:
         async with asyncio.timeout(PROXY_REQUEST_TIMEOUT_SECONDS):
             upstream = await _acquire_response(
-                proxy.request,
+                proxy,
                 registry,
-                path=proxy.path,
                 headers={
                     "host": namespace.solution_hostname(solution.organization_id, solution.id),
                     "x-longlink-identity": identity.create_identity_token(profile, identity_secret, access),
                 },
-                runtime=proxy.runtime,
             )
 
     # Keep transport failures behind stable browser-facing errors.
@@ -132,16 +129,14 @@ async def forward(
     except httpx2.HTTPError as exc:
         raise HTTPException(status_code=503, detail="Solution proxy request failed") from exc
 
-    return await _proxy_response(proxy.request, upstream, is_mcp=is_mcp)
+    return await _proxy_response(proxy, upstream)
 
 
 async def _acquire_response(
-    request: Request,
+    proxy: ProxyRequest,
     registry: ComputeRegistry,
     *,
-    path: str,
     headers: dict[str, str],
-    runtime: AsyncExitStack,
 ) -> httpx2.Response:
     """Acquire a streamed gateway response and transfer cleanup only after success.
 
@@ -157,20 +152,27 @@ async def _acquire_response(
             verify=ssl.create_default_context(cadata=registry.gateway_certificate),
         )
         acquisition.push_async_callback(client.aclose)
-        upstream_request = _gateway_request(client, request, registry, path=path, headers=headers)
+        upstream_request = _gateway_request(client, proxy, registry, headers=headers)
         upstream = await client.send(upstream_request, stream=True)
         acquisition.push_async_callback(upstream.aclose)
         resources = acquisition.pop_all()
-        runtime.push_async_callback(resources.aclose)
+        proxy.runtime.push_async_callback(resources.aclose)
     return upstream
+
+
+def _copy_headers(source: Mapping[str, str], target: dict[str, str], names: tuple[str, ...]) -> None:
+    """Copy only present, explicitly allowed headers."""
+    for name in names:
+        value = source.get(name)
+        if value is not None:
+            target[name] = value
 
 
 def _gateway_request(
     client: httpx2.AsyncClient,
-    request: Request,
+    proxy: ProxyRequest,
     registry: ComputeRegistry,
     *,
-    path: str,
     headers: dict[str, str],
 ) -> httpx2.Request:
     """Filter browser metadata and keep the request target within the trusted gateway.
@@ -179,23 +181,23 @@ def _gateway_request(
         The streamed request carrying the platform-signed identity.
 
     """
+    request = proxy.request
     # Preserve body encoding without forwarding arbitrary browser headers.
     content_type = request.headers.get("content-type")
     if content_type is not None:
         headers["content-type"] = content_type
 
     # Keep negotiated sessions intact without forwarding bearer tokens or browser credentials.
-    if path.rstrip("/") == "mcp":
+    if proxy.is_mcp:
         # MCP forwards an explicit allowlist, never arbitrary browser credentials.
-        for name in ("accept", "mcp-session-id", "mcp-protocol-version", "mcp-method", "mcp-name", "last-event-id"):
-            value = request.headers.get(name)
-
-            # Missing optional negotiation headers remain absent upstream.
-            if value is not None:
-                headers[name] = value
+        _copy_headers(
+            request.headers,
+            headers,
+            ("accept", "mcp-session-id", "mcp-protocol-version", "mcp-method", "mcp-name", "last-event-id"),
+        )
 
     # Quote the decoded path so filename characters cannot become URL delimiters.
-    suffix = quote(path, safe="/").encode("ascii")
+    suffix = quote(proxy.path, safe="/").encode("ascii")
 
     # Preserve raw query bytes while keeping the trusted gateway authority fixed.
     query = request.scope.get("query_string", b"")
@@ -206,7 +208,7 @@ def _gateway_request(
     return client.build_request(request.method, url, content=request.stream(), headers=headers)
 
 
-async def _proxy_response(request: Request, upstream: httpx2.Response, *, is_mcp: bool) -> Response:
+async def _proxy_response(proxy: ProxyRequest, upstream: httpx2.Response) -> Response:
     """Apply browser response policy while leaving cleanup to the request scope.
 
     Returns:
@@ -221,15 +223,11 @@ async def _proxy_response(request: Request, upstream: httpx2.Response, *, is_mcp
     }
 
     # Return only explicitly allowed MCP negotiation metadata to the authenticated client.
-    if is_mcp:
-        for name in ("mcp-session-id", "mcp-protocol-version"):
-            value = upstream.headers.get(name)
-            if value is not None:
-                # Preserve only the negotiated protocol response header.
-                response_headers[name] = value
+    if proxy.is_mcp:
+        _copy_headers(upstream.headers, response_headers, ("mcp-session-id", "mcp-protocol-version"))
 
     if upstream.status_code >= HTTPStatus.BAD_REQUEST:
-        return await _error_response(request, upstream, response_headers, is_mcp=is_mcp)
+        return await _error_response(proxy, upstream, response_headers)
 
     return _streaming_response(upstream, response_headers)
 
@@ -257,18 +255,16 @@ def _streaming_response(upstream: httpx2.Response, response_headers: dict[str, s
 
     # Preserve browser file behavior without forwarding control characters or unknown dispositions.
     disposition = upstream.headers.get("content-disposition")
-    if (
-        disposition is not None
-        and disposition.isascii()
-        and disposition.isprintable()
-        and disposition.partition(";")[0].strip().lower() in {"inline", "attachment"}
-    ):
-        response_headers["content-disposition"] = disposition
+    disposition_type = None
+    if disposition is not None and disposition.isascii() and disposition.isprintable():
+        disposition_type = disposition.partition(";")[0].strip().lower()
+        if disposition_type in {"inline", "attachment"}:
+            response_headers["content-disposition"] = disposition
 
     # Keep active previews blocked and serve explicit active-document attachments only as inert bytes.
     if response_content_type is not None:
         if any(value.partition(";")[0].strip() in BLOCKED_PROXY_CONTENT_TYPES for value in response_content_type.lower().split(",")):
-            if response_headers.get("content-disposition", "").partition(";")[0].strip().lower() != "attachment":
+            if disposition_type != "attachment":
                 raise HTTPException(status_code=502, detail="Solution proxy returned an unsupported content type")
             response_content_type = "application/octet-stream"
         response_headers["content-type"] = response_content_type
@@ -289,18 +285,17 @@ async def _public_error_detail(upstream: httpx2.Response) -> str | None:
             return None
         body.extend(chunk)
     payload = json.loads(body)
-    if isinstance(payload, dict) and isinstance(payload.get("detail"), str) and payload["detail"].strip():
-        payload["detail"].encode("utf-8")
-        return payload["detail"]
-    return None
+    detail = payload.get("detail") if isinstance(payload, dict) else None
+    if not isinstance(detail, str) or not detail.strip():
+        return None
+    detail.encode("utf-8")
+    return detail
 
 
 async def _error_response(
-    request: Request,
+    proxy: ProxyRequest,
     upstream: httpx2.Response,
     response_headers: dict[str, str],
-    *,
-    is_mcp: bool,
 ) -> JSONResponse:
     """Sanitize upstream errors without taking ownership of their resources.
 
@@ -311,7 +306,13 @@ async def _error_response(
     detail = "The Solution could not complete the request. Please try again later."
 
     # Explain browser navigation failures without exposing raw JSON-RPC diagnostics.
-    if is_mcp and request.method == "GET" and upstream.status_code == HTTPStatus.BAD_REQUEST and not request.headers.get("mcp-session-id"):
+    request = proxy.request
+    if (
+        proxy.is_mcp
+        and request.method == "GET"
+        and upstream.status_code == HTTPStatus.BAD_REQUEST
+        and not request.headers.get("mcp-session-id")
+    ):
         detail = "This is an MCP endpoint, not a browser page. Connect using an MCP client to initialize a session."
 
     # Only explicitly public JSON details cross the boundary; never forward raw diagnostics.
@@ -327,8 +328,5 @@ async def _error_response(
             detail = public_detail
 
     # Preserve actionable HTTP metadata, not upstream cookies or body-specific headers.
-    for name in ("retry-after", "www-authenticate", "allow"):
-        value = upstream.headers.get(name)
-        if value is not None:
-            response_headers[name] = value
+    _copy_headers(upstream.headers, response_headers, ("retry-after", "www-authenticate", "allow"))
     return JSONResponse(status_code=upstream.status_code, content={"detail": detail}, headers=response_headers)
