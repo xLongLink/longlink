@@ -172,7 +172,7 @@ export const zEmailPayload = z.object({
  */
 export const zEndpoint = z.object({
     path: z.string().max(512).regex(/^\//),
-    roles: z.array(z.string()).max(64),
+    roles: z.array(z.string().regex(/^[a-z][a-z0-9_-]{0,63}$/)).max(64),
     method: z.enum([
         'GET',
         'POST',
