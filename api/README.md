@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../banner.png" alt="LongLink banner" />
+<img src="../dev/readme/banner.png" alt="LongLink banner" />
 
 </div>
 
@@ -26,8 +26,6 @@ Registry.
 | ------ | ---------------------------- | -------------------------- |
 | Stable | `ghcr.io/xlonglink/longlink` | `v<major>.<minor>.<patch>` |
 
-
-
 <br />
 
 ## Develop the Platform
@@ -38,15 +36,14 @@ Registry.
 make stripe         # From the root folder
 ```
 
-Use any future expiry, such as `12/30`, any three-digit CVC, such as `123`, and any test name and address. 
+Use any future expiry, such as `12/30`, any three-digit CVC, such as `123`, and any test name and address.
 See [Stripe's testing documentation](https://docs.stripe.com/testing) for more scenarios.
 
-| Card number           |                                          |
+| Card number           |                                                  |
 | --------------------- | ------------------------------------------------ |
 | `4242 4242 4242 4242` | Visa: successful registration and payments       |
 | `5555 5555 5555 4444` | Mastercard: successful registration and payments |
 | `4000 0000 0000 0341` | Can be saved, but subsequent payments decline    |
-
 
 ### MCP
 
@@ -70,7 +67,6 @@ assigned to your user. Use Inspector to list tools and call an operation.
 
 In **Account Settings → Connected apps**, remove a Solution or disconnect
 the app to verify that access is revoked.
-
 
 <br />
 

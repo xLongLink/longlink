@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/xLongLink/longlink/main/banner.png" alt="LongLink banner" />
+<img src="https://raw.githubusercontent.com/xLongLink/longlink/main/dev/readme/banner.png" alt="LongLink banner" />
 
 [![PyPI version](https://img.shields.io/pypi/v/longlink)](https://pypi.org/project/longlink/)
 [![Python versions](https://img.shields.io/pypi/pyversions/longlink)](https://pypi.org/project/longlink/)
@@ -47,7 +47,9 @@ authored implementation guidance and relevant APIs, not code or templates.
 ## Development
 
 ```bash
-make sdk
+make sample
+cd sdk/python/dev
+uv run longlink dev
 ```
 
 > Requirements: Python 3.12 or newer, `uv`, and Docker if you want to build an image. See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for more details.
