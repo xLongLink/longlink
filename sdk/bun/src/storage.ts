@@ -1,5 +1,5 @@
 import { S3Client } from 'bun';
-import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Settings } from './settings';
 
@@ -13,6 +13,14 @@ function key(name: string) {
 
 function localStorage(root: string) {
     return {
+        async exists(name: string) {
+            return await Bun.file(path.join(root, key(name))).exists();
+        },
+        async open(name: string) {
+            const file = Bun.file(path.join(root, key(name)));
+            await file.stat();
+            return file.stream();
+        },
         async read(name: string) {
             return await readFile(path.join(root, key(name)));
         },
@@ -22,15 +30,12 @@ function localStorage(root: string) {
             await writeFile(file, data);
         },
         async delete(name: string) {
-            await unlink(path.join(root, key(name)));
+            await rm(path.join(root, key(name)), { force: true });
         }
     };
 }
 
-/** Use a local directory in development and scoped S3 requests in production. */
-export function storage(config: Settings, root = '.storage') {
-    if (config.mode !== 'production') return localStorage(root);
-    const { env } = config;
+function objectStore(env: Extract<Settings, { mode: 'production' }>['env']) {
     const prefix = key(env.LONGLINK_STORAGE_PREFIX.replace(/\/$/u, ''));
     const client = new S3Client({
         accessKeyId: env.LONGLINK_STORAGE_USERNAME,
@@ -40,7 +45,7 @@ export function storage(config: Settings, root = '.storage') {
         endpoint: env.LONGLINK_STORAGE_ENDPOINT_URL
     });
 
-    async function request(method: 'GET' | 'PUT' | 'DELETE', name: string, body?: Uint8Array) {
+    return async function request(method: 'GET' | 'HEAD' | 'PUT' | 'DELETE', name: string, body?: Uint8Array) {
         const url = client.presign(`${prefix}/${key(name)}`, { method, expiresIn: 60 });
         const response = await fetch(url, {
             method,
@@ -48,21 +53,40 @@ export function storage(config: Settings, root = '.storage') {
             redirect: 'error',
             tls: { ca: env.LONGLINK_STORAGE_CERTIFICATE }
         });
+        if (response.status === 404 && method === 'HEAD') return response;
+        if (response.ok) return response;
+        await response.body?.cancel();
         if (response.status === 404 && method === 'GET')
             throw Object.assign(new Error('File not found'), { code: 'ENOENT' });
-        if (!response.ok) throw new Error(`Storage ${method} failed (${response.status})`);
-        return await response.bytes();
-    }
+        throw new Error(`Storage ${method} failed (${response.status})`);
+    };
+}
 
+/** Use a local directory in development and scoped S3 requests in production. */
+export function storage(config: Settings, root = '.storage') {
+    if (config.mode !== 'production') return localStorage(root);
+    const request = objectStore(config.env);
     return {
+        async exists(name: string) {
+            const response = await request('HEAD', name);
+            return response.ok;
+        },
+        async open(name: string) {
+            const response = await request('GET', name);
+            if (!response.body) throw new Error('Missing storage response body');
+            return response.body;
+        },
         async read(name: string) {
-            return await request('GET', name);
+            const response = await request('GET', name);
+            return await response.bytes();
         },
         async write(name: string, data: Uint8Array) {
-            await request('PUT', name, data);
+            const response = await request('PUT', name, data);
+            await response.body?.cancel();
         },
         async delete(name: string) {
-            await request('DELETE', name);
+            const response = await request('DELETE', name);
+            await response.body?.cancel();
         }
     };
 }
