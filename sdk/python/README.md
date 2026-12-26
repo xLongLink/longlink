@@ -47,8 +47,12 @@ authored implementation guidance and relevant APIs, not code or templates.
 ## Development
 
 ```bash
-make sample
-cd sdk/python/dev
+make web-deps
+cd web && bun run build:sdk
+cd ../sdk/python
+uv run --locked longlink init --folder dev --name sample
+cd dev
+uv add --editable ..
 uv run longlink dev
 ```
 

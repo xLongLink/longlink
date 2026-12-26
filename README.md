@@ -9,6 +9,7 @@ Our **goal** is to reduce repetitive work, lower administrative costs and simpli
 
 [![Website: longlink.dev](https://img.shields.io/badge/Website-longlink.dev-ffb020)](https://www.longlink.dev/)
 [![Why? Docs](https://img.shields.io/badge/Why%3F-Docs-ffb020)](https://www.longlink.dev/docs/)
+[![npm version](https://img.shields.io/npm/v/longlink)](https://www.npmjs.com/package/longlink)
 [![Tests](https://github.com/xLongLink/longlink/actions/workflows/tests.yml/badge.svg)](https://github.com/xLongLink/longlink/actions/workflows/tests.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
