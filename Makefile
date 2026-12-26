@@ -37,7 +37,7 @@ apt:
 # Install all development dependencies.
 install: api/.env web-deps
 	cd api && uv sync --locked --extra dev
-	cd sdk/bun && bun install --frozen-lockfile
+	cd sdk && bun install --frozen-lockfile
 
 api/.env:
 	@umask 077; cp --update=none api/.env.sample api/.env
@@ -58,8 +58,8 @@ main:
 check:
 	cd api && uv run --locked ruff check .
 	cd api && uv run --locked --extra dev ty check
-	cd sdk/bun && bun run check
-	cd sdk/bun && bun run typecheck
+	cd sdk && bun run check
+	cd sdk && bun run typecheck
 	cd web && bun run check
 	cd web && bun run check:platform-api
 	cd web && bun run typecheck
@@ -68,7 +68,7 @@ check:
 # Format Python imports, web code, repository documentation, and plain YAML.
 format:
 	cd api && uv run --locked ruff check --select I --fix .
-	cd sdk/bun && bun run format
+	cd sdk && bun run format
 	cd web && bun run format
 	cd web && bun fmt $$(git -C .. ls-files '*.md' '*.mdx' '*.yml' '*.yaml' ':!web/**' ':!k8s/chart/templates/**' ':!k8s/chart/charts/**/templates/**' | sed 's#^#../#')
 
@@ -82,7 +82,7 @@ build:
 test: build
 	cd web && bun run typecheck:views
 	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
-	cd sdk/bun && bun test tests
+	cd sdk && bun test tests
 	cd web && bun run test
 
 
@@ -116,11 +116,11 @@ up:
 
 # Prepare the same Bun sample for development and deployment.
 sample: web-deps
-	cd sdk/bun && bun install --frozen-lockfile
-	cd sdk/bun && bun run frontend
+	cd sdk && bun install --frozen-lockfile
+	cd sdk && bun run frontend
 
 image: sample
-	cd sdk/bun && bun run build --image "$(SAMPLE_IMAGE)"
+	cd sdk && bun run build --image "$(SAMPLE_IMAGE)"
 	docker push "$(SAMPLE_IMAGE)"
 
 
@@ -186,7 +186,7 @@ web: web-deps
 
 
 sdk: sample
-	cd sdk/bun && bun run dev
+	cd sdk && bun run dev
 
 
 seed: api/.env image

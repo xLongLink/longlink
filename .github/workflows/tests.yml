@@ -245,7 +245,7 @@ jobs:
               run: bun run typecheck:views
 
             - name: Check Bun SDK
-              working-directory: sdk/bun
+              working-directory: sdk
               run: |
                   bun install --frozen-lockfile
                   bun run check
@@ -253,7 +253,7 @@ jobs:
                   bun test tests
 
             - name: Verify the installable Bun SDK
-              working-directory: sdk/bun
+              working-directory: sdk
               run: |
                   set -euo pipefail
                   bun pm pkg set version="$SDK_VERSION"

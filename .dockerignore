@@ -3,9 +3,8 @@
 !api/
 !api/**
 !sdk/
-!sdk/shared/
-!sdk/shared/jsx/
-!sdk/shared/jsx/components.json
+!sdk/jsx/
+!sdk/jsx/components.json
 !web/
 !web/**
 

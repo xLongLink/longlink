@@ -16,7 +16,7 @@ import { type ReactNode, useState } from 'react';
 
 import { Tabs } from '@/views';
 
-import viewCatalog from '../../../../../../../sdk/shared/jsx/components.json';
+import viewCatalog from '../../../../../../../sdk/jsx/components.json';
 
 interface ViewProperty {
     name: string;

@@ -57,7 +57,7 @@ LongLink is currently in beta and under active development. APIs may change befo
 
 ## Learn from an example
 
-- [Bun starter](https://github.com/xLongLink/longlink/tree/main/sdk/bun/template): Follow project creation, editing, and deletion from the JSX View through Elysia routes to Drizzle.
+- [Bun starter](https://github.com/xLongLink/longlink/tree/main/sdk/template): Follow project creation, editing, and deletion from the JSX View through Elysia routes to Drizzle.
 - [Sample Solution](https://github.com/xLongLink/sample): Check the release tag and AGENTS.md for the matching SDK.
 
 ## Operate and evaluate

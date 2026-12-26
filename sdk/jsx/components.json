@@ -26,7 +26,12 @@
                     "default": false,
                     "description": "Enable sorting unless overridden on a column."
                 },
-                { "name": "pageSize", "type": "number", "default": 10, "description": "Rows per page. Changing this value preserves the search." },
+                {
+                    "name": "pageSize",
+                    "type": "number",
+                    "default": 10,
+                    "description": "Rows per page. Changing this value preserves the search."
+                },
                 {
                     "name": "selectable",
                     "type": "boolean | \"single\" | \"multiple\"",
@@ -1510,7 +1515,11 @@
                     "description": "Scoped Solution operation path returning the file to preview."
                 },
                 { "name": "title", "type": "string", "description": "Accessible name for the embedded file." },
-                { "name": "fit", "type": "\"width\" | \"page\"", "description": "Fit PDF content to the available width or show the entire page." }
+                {
+                    "name": "fit",
+                    "type": "\"width\" | \"page\"",
+                    "description": "Fit PDF content to the available width or show the entire page."
+                }
             ],
             "source": "custom",
             "justification": "Loads scoped attachment bytes and renders supported media inline without exposing host credentials or weakening the Solution sandbox."
@@ -1888,11 +1897,7 @@
                     "type": "string",
                     "description": "Stable, unique URL fragment. Use lowercase letters and digits separated by single hyphens, up to 256 characters."
                 },
-                {
-                    "name": "item.label",
-                    "type": "string",
-                    "description": "Navigation label."
-                },
+                { "name": "item.label", "type": "string", "description": "Navigation label." },
                 {
                     "name": "submenu",
                     "type": "{ type: 'submenu', label, icon?, defaultOpen?, items }",

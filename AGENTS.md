@@ -62,7 +62,7 @@ TYPESCRIPT:
 - DO inline simple, single-use prop types and `className` expressions.
 - DO run `bun run check`, `bun run typecheck`, and relevant tests in each affected TypeScript package.
 - DO use `bun run format` for enforced fixes and `bun lint` to review advisory rules.
-- DO keep formatting and stable Bun lint categories aligned in `web` and `sdk/bun`.
+- DO keep formatting and stable Bun lint categories aligned in `web` and `sdk`.
 - DO scope lint exceptions to the framework or file type that requires them.
 - Unless extraction improves reuse, readability, or separation of concerns, PREFER inline logic.
 - DO keep each lookup and its immediate existence check together, with the block comment before the lookup.

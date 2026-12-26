@@ -3,7 +3,7 @@ updates:
     - package-ecosystem: 'github-actions'
       directories:
           - '/'
-          - '/sdk/bun/ci'
+          - '/sdk/ci'
       schedule:
           interval: 'weekly'
       cooldown:
@@ -65,7 +65,7 @@ updates:
     - package-ecosystem: 'bun'
       directories:
           - '/web'
-          - '/sdk/bun'
+          - '/sdk'
       schedule:
           interval: 'weekly'
       cooldown:
@@ -121,7 +121,7 @@ updates:
     - package-ecosystem: 'docker'
       directories:
           - '/api'
-          - '/sdk/bun/docker'
+          - '/sdk/docker'
       schedule:
           interval: 'weekly'
       cooldown:
