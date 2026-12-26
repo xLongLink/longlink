@@ -28,6 +28,7 @@ bun test
 bun run generate
 bun run migrate
 test -s .github/workflows/solution.yml
+test -s .gitlab-ci.yml
 bun run build --image "$image"
 docker image inspect --format '{{index .Config.Labels "dev.longlink.environments"}}' "$image" |
     jq -e 'any(.name == "PROJECT_LIMIT" and .required == false)'
