@@ -17,12 +17,12 @@ from src.models.roles import OrganizationRoles
 from src.models.types import Image
 from sqlalchemy.engine import URL
 from src.models.metadata import LongLinkMetadata
-from longlink.permissions import Catalog
 from src.database.session import session_scope
 from src.models.solutions import SolutionCreate
 from src.database.services import solutions, organizations
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import create_async_engine
+from src.models.permissions import Catalog
 from src.database.models.users import User
 from src.database.models.solutions import Revision, Solution
 from src.database.models.association import UserOrganization

@@ -3,8 +3,8 @@ from uuid import UUID
 from datetime import datetime
 from pydantic import Field, BaseModel, ConfigDict, model_validator
 from src.models import pricing
-from longlink.types import Email
 from src.models.roles import OrganizationRoles
+from src.models.types import Email
 from src.models.users import UserIdentity
 from src.models.statuses import Status
 

@@ -1,8 +1,8 @@
 import contextlib
 from uuid import UUID
+from src.utils import tls
 from sqlalchemy import String, text
 from collections.abc import AsyncGenerator
-from longlink.storage import tls
 from sqlalchemy.engine import URL
 from sqlalchemy.schema import CreateSchema
 from sqlalchemy.ext.asyncio import AsyncConnection, create_async_engine

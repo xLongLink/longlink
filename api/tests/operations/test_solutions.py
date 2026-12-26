@@ -17,11 +17,11 @@ from src.models.types import Image
 from src.database.types import attr
 from src.models.metadata import LongLinkMetadata
 from src.models.statuses import Status
-from longlink.permissions import Catalog
 from src.database.session import session_scope
 from src.database.services import solutions
 from src.models.operations import OperationKind, OperationStatus
 from kubernetes.aio.dynamic import DynamicClient
+from src.models.permissions import Catalog
 from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry

@@ -1,6 +1,6 @@
 from typing import Annotated
 from pydantic import Field, BaseModel
-from longlink.types import Email
+from src.models.types import Email
 
 Password = Annotated[str, Field(min_length=1, max_length=1024)]
 

@@ -9,9 +9,9 @@ from pydantic import ValidationError
 from factories import add_member, create_solution, create_organization
 from tests.conftest import create_client
 from src.models.roles import OrganizationRoles
-from longlink.permissions import Catalog
 from src.database.session import session_scope
 from src.database.services import permissions, organizations
+from src.models.permissions import Catalog
 from src.database.models.users import User
 from src.database.models.solutions import Revision, Solution
 from src.database.models.association import UserOrganization

@@ -5,10 +5,10 @@ from fastapi import Depends, Response, APIRouter, HTTPException
 from collections.abc import Sequence
 from src.models.statuses import Status
 from src.routes.v1.proxy import ProxyRequest, forward
-from longlink.permissions import METHODS, READ_ONLY_METHODS
 from src.models.solutions import PublicSolution
 from src.database.services import public, permissions
 from src.models.pagination import Page, Pagination
+from src.models.permissions import METHODS, READ_ONLY_METHODS
 from src.database.models.solutions import Solution
 
 router = APIRouter(prefix="/public")

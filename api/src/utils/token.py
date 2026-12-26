@@ -5,9 +5,9 @@ from datetime import UTC, datetime, timedelta
 from pydantic import TypeAdapter, ValidationError
 from sqlmodel import col
 from sqlalchemy import select
-from longlink.types import Email
 from src.utils.oauth import OAuthProvider
 from src.environments import env
+from src.models.types import Email
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.database.models.users import User
 

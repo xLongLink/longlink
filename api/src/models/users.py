@@ -2,8 +2,8 @@ from uuid import UUID
 from typing import Literal
 from datetime import datetime
 from pydantic import Field, BaseModel, ConfigDict
-from longlink.types import Email
 from src.models.roles import OrganizationRoles
+from src.models.types import Email
 from src.models.resources import OrganizationIdentity
 
 ThemeMode = Literal["system", "light", "dark"]

@@ -1,6 +1,6 @@
 from typing import Self, Literal
 from pydantic import Field, HttpUrl, field_validator, model_validator
-from longlink.types import Email
+from src.models.types import Email
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 

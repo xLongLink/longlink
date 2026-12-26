@@ -5027,7 +5027,8 @@
           },
           "roles": {
             "items": {
-              "type": "string"
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
             },
             "type": "array",
             "maxItems": 64,

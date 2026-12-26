@@ -7,12 +7,12 @@ from src.models.roles import OrganizationRoles
 from src.models.types import Image
 from src.models.metadata import LongLinkMetadata
 from src.models.statuses import Status
-from longlink.permissions import Catalog
 from src.database.session import session_scope
 from src.models.solutions import SolutionCreate
 from src.database.services import solutions, invitations, organizations
 from src.models.operations import OperationKind
 from src.models.pagination import Pagination
+from src.models.permissions import Catalog
 from src.models.organizations import OrganizationUsageUpdate, OrganizationInvitationCreate
 from src.database.models.users import User
 from src.database.models.solutions import Solution
