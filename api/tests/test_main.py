@@ -289,6 +289,33 @@ def test_static_web_bundle_serves_root() -> None:
     assert "text/html" in response.headers["content-type"]
 
 
+def test_content_hashed_asset_is_cached_as_immutable() -> None:
+    """Let browsers keep content-hashed Platform assets without revalidation."""
+    # Arrange
+    client = TestClient(main.app)
+    asset = next((main.static_dir / "assets").glob("main-*.js"))
+
+    # Act
+    response = client.get(f"/assets/{asset.name}")
+
+    # Assert
+    assert response.status_code == HTTPStatus.OK
+    assert response.headers["cache-control"] == "public, max-age=31536000, immutable"
+
+
+def test_missing_asset_is_not_cached() -> None:
+    """Keep a missing asset uncached so a later deployment can provide it."""
+    # Arrange
+    client = TestClient(main.app)
+
+    # Act
+    response = client.get("/assets/missing.js")
+
+    # Assert
+    assert response.status_code == HTTPStatus.NOT_FOUND
+    assert response.headers["cache-control"] == "no-store"
+
+
 @pytest.mark.parametrize(
     ("path", "status"),
     [
