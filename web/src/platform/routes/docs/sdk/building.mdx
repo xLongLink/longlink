@@ -1,13 +1,11 @@
 ---
 description: Build and publish a Solution image.
-updated: '2026-12-22'
+updated: '2026-12-26'
 ---
 
-Package your Solution as a container image. Run the Bun example on Linux x64 with Docker.
+Package your Solution as a container image. Run the build on Linux x64 with Docker.
 
-:::tabs
-
-```bash title="Bun"
+```bash
 image=ghcr.io/my-team/orders:v1.2.0
 bun run build --image "$image"
 docker login ghcr.io
@@ -16,17 +14,7 @@ docker tag "$image" ghcr.io/my-team/orders:latest
 docker push ghcr.io/my-team/orders:latest
 ```
 
-```bash title="Python"
-uv run longlink build --tag dev
-```
-
-:::
-
 ## Metadata
-
-::::tabs
-
-:::tab{label="Bun"}
 
 Set the version in `package.json` or pass `--version 1.2.0` when building.
 The default image tag is `longlink-solution:local`. Use `bun run build --compile-only` to produce only `dist/solution`.
@@ -38,30 +26,3 @@ The default image tag is `longlink-solution:local`. Use `bun run build --compile
 | longlink.banner    | dev.longlink.banner                  |
 | Route permissions  | dev.longlink.permissions             |
 | Environment schema | dev.longlink.environments            |
-
-:::
-
-:::tab{label="Python"}
-
-`pyproject.toml`
-
-```toml
-[project]
-name = "orders"
-version = "1.2.0"
-description = "Order workflow service"
-
-[tool.longlink]
-banner = "https://example.com/banner.webp"
-environments = "src.envs:Env"
-```
-
-| Metadata           | Image label                          |
-| ------------------ | ------------------------------------ |
-| banner (HTTPS URL) | dev.longlink.banner                  |
-| description        | org.opencontainers.image.description |
-| environments       | dev.longlink.environments            |
-
-:::
-
-::::

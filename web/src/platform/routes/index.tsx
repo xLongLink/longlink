@@ -11,7 +11,6 @@ import { LicenseSketch } from '@/components/svg/license';
 import { PostgreSQLSketch } from '@/components/svg/postgresql';
 import { ProjectSketch } from '@/components/svg/project';
 import { Pyramid } from '@/components/svg/pyramid';
-import { PythonSketch } from '@/components/svg/python';
 import { ReactSketch } from '@/components/svg/react';
 import { SwissFlag } from '@/components/svg/swiss-flag';
 import { TailwindSketch } from '@/components/svg/tailwind';
@@ -20,7 +19,7 @@ import { Page, Section } from '@/components/ui/page';
 import { SketchCards } from '@/platform/components/sketch-cards';
 
 const homeDescription =
-    'Build, deploy, and operate business software with TypeScript on Bun or with Python on the open-source LongLink platform.';
+    'Build, deploy, and run business software with TypeScript and Bun on the open-source LongLink platform.';
 
 const industries = ['Architecture', 'Construction', 'Engineering', 'Manufacturing', 'Logistics', 'Healthcare'];
 const useCases = ['Design approvals', 'Maintenance dispatch', 'Inventory planning', 'Customer onboarding'];
@@ -108,7 +107,7 @@ export default function Home() {
                     <Box paddingBlock={3}>
                         <div className="flex flex-col items-center gap-6 relative mx-auto w-full max-w-5xl py-32 text-center sm:py-40">
                             <div className="absolute size-10 motion-safe:technology-float sm:size-14 top-6 left-2 sm:top-16 sm:left-10">
-                                <PythonSketch />
+                                <TypeScriptSketch />
                             </div>
                             <div className="absolute size-10 motion-safe:technology-float sm:size-14 top-6 right-2 sm:top-10 sm:right-16">
                                 <BunSketch />
@@ -125,10 +124,7 @@ export default function Home() {
                             <div className="absolute size-10 motion-safe:technology-float sm:size-14 top-6 right-1/3 sm:top-0 sm:right-1/4">
                                 <KubernetesSketch />
                             </div>
-                            <div className="absolute size-10 motion-safe:technology-float sm:size-14 bottom-6 left-1/3 sm:bottom-0 sm:left-1/3">
-                                <TypeScriptSketch />
-                            </div>
-                            <div className="absolute size-10 motion-safe:technology-float sm:size-14 right-1/3 bottom-6 sm:right-1/4 sm:bottom-0">
+                            <div className="absolute size-10 motion-safe:technology-float sm:size-14 bottom-6 sm:bottom-0">
                                 <TailwindSketch />
                             </div>
                             <SwissFlag />

@@ -7,7 +7,6 @@ const files = [
     'example.webp',
     'example.pdf',
     'example.txt',
-    'example.py',
     'example.json',
     'example.tsx',
     'example.yaml'

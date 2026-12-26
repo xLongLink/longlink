@@ -6,8 +6,8 @@ import { expect, it } from 'vitest';
 
 import { compileView } from '@/views/compiler';
 
-import itemsSource from '../../../../sdk/python/longlink/.static/new/src/views/items.jsx?raw';
-import detailSource from '../../../../sdk/python/longlink/.static/new/src/views/items/[id].jsx?raw';
+import itemsSource from '../../../../sdk/bun/template/src/views/items.jsx?raw';
+import detailSource from '../../../../sdk/bun/template/src/views/items/[id].jsx?raw';
 import { withMounted } from '../../render';
 
 const Items = await compileView(itemsSource);

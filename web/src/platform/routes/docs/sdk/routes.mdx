@@ -1,14 +1,10 @@
 ---
 description: Define Solution routes and control which roles can call them.
-updated: '2026-12-22'
+updated: '2026-12-26'
 ---
 
-Define routes with Elysia on Bun or [FastAPI](https://fastapi.tiangolo.com/tutorial/) in Python.
+Define routes with Elysia on Bun.
 LongLink supplies the current user, database, and storage in the request context.
-
-::::tabs
-
-:::tab{label="Bun"}
 
 Register Elysia plugins in `main.ts`. The `@/` alias points to `src/`.
 
@@ -29,28 +25,6 @@ await longlink({ schema })
     .start();
 ```
 
-:::
-
-:::tab{label="Python"}
-
-`main.py`
-
-```python
-from longlink import Context, LongLink
-
-
-app = LongLink()
-
-
-@app.get("/api/me")
-async def current_user_name(ctx: Context) -> str:
-    return ctx.user.name
-```
-
-:::
-
-::::
-
 ## Permissions
 
 LongLink stores route permissions in the Solution image.
@@ -63,10 +37,6 @@ LongLink stores route permissions in the Solution image.
 Set `roles` to replace the defaults. An empty list grants no roles.
 The following route allows only the Solution role `admin`. This role grants no Platform privileges.
 
-::::tabs
-
-:::tab{label="Bun"}
-
 Register routes under `/api/`. In development, select a role from the user menu to test access.
 
 ```typescript
@@ -77,31 +47,6 @@ app.post('/api/invoices/:id/approve', ({ params }) => ({ approved: params.id }),
 });
 ```
 
-:::
-
-:::tab{label="Python"}
-
-Use `LongLink` or `longlink.APIRouter` decorators with lowercase role names.
-
-```python
-from longlink import APIRouter
-
-router = APIRouter(prefix="/api/invoices")
-
-@router.post("/{id}/approve", roles=["admin"])
-async def approve_invoice(id: int) -> dict[str, int]:
-    return {"approved": id}
-```
-
-Register routes when importing `main:app`. Keep methods, paths, summaries, and roles independent of environment settings and startup hooks.
-The build compares two imports. The runtime rejects requests if the route catalog differs from the image.
-
-Permissions also apply to routes hidden from OpenAPI. Custom mounts are unsupported for business operations.
-
-:::
-
-::::
-
 After deployment, [assign Solution roles](/docs/api/solutions/#user-permissions). Local development uses a test identity.
 
 LongLink checks the caller’s role before running dependencies and handlers, including MCP calls.
@@ -111,17 +56,6 @@ Check record and field access in the handler. For example, verify invoice owners
 
 Return a status code and a public error message when a project is missing.
 
-:::tabs
-
-```typescript title="Bun"
+```typescript
 return status(404, { detail: 'Project not found' });
 ```
-
-```python title="Python"
-from fastapi import HTTPException
-
-
-raise HTTPException(status_code=404, detail="Project not found")
-```
-
-:::

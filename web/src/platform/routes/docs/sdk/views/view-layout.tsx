@@ -1,6 +1,5 @@
 import {
     Box,
-    CodeBlock,
     Frame,
     InlineCode,
     Stack,
@@ -15,7 +14,6 @@ import {
 } from '@xlonglink/core/ui';
 import { type ReactNode, useState } from 'react';
 
-import { componentDocumentation } from '@/platform/publications';
 import { Tabs } from '@/views';
 
 import viewCatalog from '../../../../../../../sdk/shared/jsx/components.json';
@@ -159,38 +157,25 @@ function PropertyTables({ groups }: { groups: Map<string, ViewProperty[]> }) {
 /** Provides an example and property references for an independently authored View page. */
 export default function ViewLayout(props: ViewLayoutProps) {
     const { name, children } = props;
-    // Resolve navigation metadata for this explicit page.
-    const component = componentDocumentation.find((entry) => entry.name === name);
-
-    if (!component) throw new Error(`Missing View documentation: ${name}`);
-
     const groups = propertyGroups(props);
     return (
         <Box>
-            <Stack gap={5}>
-                <CodeBlock
-                    copyable
-                    code={`longlink docs component ${component.category === 'Hooks' ? 'Hooks' : name}`}
-                    language="bash"
-                    wrap
-                />
-                <Tabs
-                    key={name}
-                    variant="line"
-                    items={[
-                        {
-                            value: 'example',
-                            label: 'Example',
-                            content: (
-                                <Stack gap={5} paddingBlock={3}>
-                                    {children}
-                                </Stack>
-                            )
-                        },
-                        { value: 'properties', label: 'Properties', content: <PropertyTables groups={groups} /> }
-                    ]}
-                />
-            </Stack>
+            <Tabs
+                key={name}
+                variant="line"
+                items={[
+                    {
+                        value: 'example',
+                        label: 'Example',
+                        content: (
+                            <Stack gap={5} paddingBlock={3}>
+                                {children}
+                            </Stack>
+                        )
+                    },
+                    { value: 'properties', label: 'Properties', content: <PropertyTables groups={groups} /> }
+                ]}
+            />
         </Box>
     );
 }

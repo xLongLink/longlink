@@ -23,7 +23,7 @@ export function environment(properties: TProperties, source: Record<string, stri
     const schema = t.Object(properties);
     const command = Bun.argv.at(2);
     if (command === 'environments') inspectEnvironment(schema);
-    if (command === 'environments' || command === 'permissions' || command === 'migrate' || command === 'python') {
+    if (command === 'environments' || command === 'permissions' || command === 'migrate') {
         return new Proxy(
             {},
             {

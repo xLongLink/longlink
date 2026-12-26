@@ -3,7 +3,6 @@ updates:
     - package-ecosystem: 'github-actions'
       directories:
           - '/'
-          - '/sdk/python/longlink/.static/ci/github/.github/workflows'
           - '/sdk/bun/ci'
       schedule:
           interval: 'weekly'
@@ -18,9 +17,7 @@ updates:
                   - 'patch'
 
     - package-ecosystem: 'uv'
-      directories:
-          - '/api'
-          - '/sdk/python'
+      directory: '/api'
       schedule:
           interval: 'weekly'
       cooldown:
@@ -30,8 +27,6 @@ updates:
               patterns:
                   - 'aiobotocore'
                   - 'botocore'
-                  - 's3fs'
-                  - 'fsspec'
               update-types:
                   - 'minor'
                   - 'patch'
@@ -68,7 +63,9 @@ updates:
                   - 'patch'
 
     - package-ecosystem: 'bun'
-      directory: '/web'
+      directories:
+          - '/web'
+          - '/sdk/bun'
       schedule:
           interval: 'weekly'
       cooldown:
@@ -124,7 +121,7 @@ updates:
     - package-ecosystem: 'docker'
       directories:
           - '/api'
-          - '/sdk/python/longlink/.static/docker'
+          - '/sdk/bun/docker'
       schedule:
           interval: 'weekly'
       cooldown:

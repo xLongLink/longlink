@@ -132,7 +132,7 @@ function Countries({ countries, summary }) {
                             </Map>
                         </Box>
                         {selectedCountry && (
-                            <Stack gap={1} align="start">
+                            <Stack gap={1} align="start" aria-live="polite">
                                 <Text size="sm" weight="medium">
                                     {selectedCountry.flag} #{countryIndex + 1} {selectedCountry.name}
                                 </Text>
