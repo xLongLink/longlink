@@ -1,4 +1,5 @@
 {
+    "git.branchProtection": ["main"],
     "npm.scriptRunner": "bun",
     "python.defaultInterpreterPath": "${workspaceFolder}/api/.venv/bin/python",
     "python.analysis.typeCheckingMode": "basic",

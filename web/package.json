@@ -31,7 +31,7 @@
         "es-toolkit": "^1.54.0",
         "js-cookie": "^3.0.8",
         "ky": "^2.3.0",
-        "lucide-react": "1.94.0",
+        "lucide-react": "1.96.0",
         "maplibre-gl": "^6",
         "pdfjs-dist": "^6.5.438",
         "react": "^19.3.1",
