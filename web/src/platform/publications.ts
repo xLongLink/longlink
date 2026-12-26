@@ -82,7 +82,10 @@ export const viewCategories = [
         'useConfirm',
         'useForm',
         'useTable',
-        { name: 'ReactHooks', label: 'React hooks' }
+        'useState',
+        'useEffect',
+        'useMemo',
+        'useRef'
     ]),
     viewCategory('Layouts', ['Box', 'Card', 'Dialog', 'Frame', 'Grid', 'Menu', 'Stack', 'Tabs']),
     viewCategory('Action', [{ name: 'Button', label: 'Buttons', slug: 'buttons' }, 'Dropdown', 'Pagination', 'Link']),

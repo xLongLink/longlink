@@ -1,0 +1,26 @@
+import ViewLayout from './view-layout';
+
+<ViewLayout name="useMemo" properties={[
+    { name: 'useMemo.factory', type: '() => T' },
+    { name: 'useMemo.dependencies', type: 'readonly unknown[]' },
+    { name: 'useMemo.return', type: 'T' }
+]}>
+
+`useMemo(factory, dependencies)`
+
+```jsx
+export default function SortedItems() {
+    const [items] = useApi('/api/items');
+    const sorted = useMemo(() => [...items].sort((a, b) => a.name.localeCompare(b.name)), [items]);
+
+    return (
+        <Stack>
+            {sorted.map((item) => (
+                <Text key={item.id}>{item.name}</Text>
+            ))}
+        </Stack>
+    );
+}
+```
+
+</ViewLayout>

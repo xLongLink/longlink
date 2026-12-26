@@ -3,10 +3,6 @@ description: Define required environment variables and defaults for a Solution.
 updated: '2026-12-22'
 ---
 
-::::tabs
-
-:::tab{label="Bun"}
-
 Bun loads `.env` automatically. Define your variables in `src/env.ts`. On first import, `environment()` converts and validates the values and applies defaults.
 
 ```typescript
@@ -28,26 +24,3 @@ export function requestTimeout() {
     return AbortSignal.timeout(env.TIMEOUT * 1000);
 }
 ```
-
-:::
-
-:::tab{label="Python"}
-
-[Pydantic Settings](https://github.com/pydantic/pydantic-settings) loads `.env.sample`, `.env`, and process variables.
-
-```python
-from pydantic import Field
-from longlink import Environments
-
-
-class Env(Environments):
-    API_KEY: str = Field(min_length=1)
-    TIMEOUT: int = Field(default=30, ge=1, description="Timeout in seconds")
-
-
-env = Env()
-```
-
-:::
-
-::::
