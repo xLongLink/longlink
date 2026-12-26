@@ -1,7 +1,14 @@
 from uuid import UUID
+from typing import ClassVar
 from datetime import UTC, datetime
-from longlink import PlatformModel
-from sqlmodel import Field
+from sqlmodel import Field, SQLModel
+from sqlalchemy import MetaData
+
+
+class PlatformModel(SQLModel):
+    """Base SQLModel that owns the Platform database metadata."""
+
+    metadata: ClassVar[MetaData] = MetaData()
 
 
 class AuditTable(PlatformModel):

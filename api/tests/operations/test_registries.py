@@ -10,9 +10,9 @@ from sqlalchemy.orm import object_session
 from src.operations import registries
 from src.models.types import Image
 from src.models.metadata import LongLinkMetadata
-from longlink.permissions import Catalog
 from src.database.session import session_scope
 from kubernetes.aio.dynamic import DynamicClient
+from src.models.permissions import Catalog
 from src.database.models.users import User
 from src.database.models.registries import RegistryConnection
 

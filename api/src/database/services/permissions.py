@@ -1,9 +1,8 @@
 from uuid import UUID
 from fastapi import HTTPException
-from longlink import permissions
 from sqlmodel import col
 from sqlalchemy import select
-from src.models import permissions as models
+from src.models import permissions
 from sqlalchemy.orm import load_only
 from src.models.roles import OrganizationRoles
 from src.database.types import attr
@@ -117,7 +116,7 @@ async def member(session: AsyncSession, solution: Solution, user_id: UUID) -> di
     return {"role": access.role, "revision_id": access.revision_id}
 
 
-async def update_member(session: AsyncSession, solution: Solution, member_id: UUID, payload: models.AccessUpdate) -> None:
+async def update_member(session: AsyncSession, solution: Solution, member_id: UUID, payload: permissions.AccessUpdate) -> None:
     """Save a reviewed assignment atomically under the Solution management lock.
 
     Raises:

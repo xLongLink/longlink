@@ -1,9 +1,13 @@
 import re
 import urllib.parse
 from typing import Annotated
-from longlink import images
-from pydantic import ValidateAs, WrapValidator, PlainSerializer, ValidatorFunctionWrapHandler
+from pydantic import EmailStr, ValidateAs, WrapValidator, AfterValidator, PlainSerializer, ValidatorFunctionWrapHandler
 from dataclasses import dataclass
+
+Email = Annotated[EmailStr, AfterValidator(str.lower)]
+
+DOCKER_NAME_COMPONENT_PATTERN = re.compile(r"^[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*$")
+DOCKER_TAG_PATTERN = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$")
 
 # Match disjoint algorithm and digest segments without backtracking on untrusted values.
 IMAGE_DIGEST_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9]*+(?:[+._-][A-Za-z][A-Za-z0-9]*+)*+:[A-Za-z0-9=_+.-]++")
@@ -32,7 +36,7 @@ def _selector(remainder: str) -> tuple[str, str]:
         if not separator:
             msg = "Image reference tag or digest is required"
             raise ValueError(msg)
-        if not images.DOCKER_TAG_PATTERN.fullmatch(tag_or_digest):
+        if not DOCKER_TAG_PATTERN.fullmatch(tag_or_digest):
             msg = "Image tag is invalid"
             raise ValueError(msg)
     return repository, tag_or_digest
@@ -104,7 +108,7 @@ class Image:
         _validate_registry(registry)
 
         # Require valid repository path components.
-        if any(not images.DOCKER_NAME_COMPONENT_PATTERN.fullmatch(component) for component in repository.split("/")):
+        if any(not DOCKER_NAME_COMPONENT_PATTERN.fullmatch(component) for component in repository.split("/")):
             msg = "Image repository is invalid"
             raise ValueError(msg)
 

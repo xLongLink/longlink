@@ -7,7 +7,6 @@ from uuid import UUID, uuid4
 from alembic import command
 from pathlib import Path
 from datetime import UTC, datetime, timedelta
-from longlink import PlatformModel
 from sqlmodel import col
 from factories import create_compute
 from src.utils import urls
@@ -22,6 +21,7 @@ from src.environments import env
 from sqlalchemy.engine import URL
 from sqlmodel.sql.sqltypes import UTCDateTime
 from sqlalchemy.ext.asyncio import create_async_engine
+from src.database.models.base import PlatformModel
 from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Revision, Solution
 from src.database.models.registries import RegistryConnection

@@ -1,11 +1,10 @@
 from typing import Protocol
 from functools import cache
 from src.utils import urls
-from sqlalchemy import event
+from sqlalchemy import orm, event
+from src.database import audit
 from src.environments import env
-from longlink.database import audit
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
-from src.database.models.base import AuditTable
 
 
 class SQLiteConnection(Protocol):
@@ -83,5 +82,4 @@ def session_scope() -> AsyncSession:
     return session_factory()
 
 
-# Register shared audit listeners after the Platform audit models are available.
-audit.install_listener(AuditTable)
+event.listen(orm.Session, "before_flush", audit.apply_audit_fields)

@@ -6,8 +6,7 @@ from factories import create_organization
 from src.utils import images
 from unittest.mock import AsyncMock
 from src.models.types import Image
-from longlink.metadata import EnvironmentMetadata
-from src.models.metadata import LongLinkMetadata
+from src.models.metadata import LongLinkMetadata, EnvironmentMetadata
 from src.database.models.users import User
 from src.database.models.organizations import Organization
 

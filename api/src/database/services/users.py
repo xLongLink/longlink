@@ -4,11 +4,11 @@ from datetime import UTC, datetime
 from sqlmodel import col
 from src.utils import oauth, passwords
 from sqlalchemy import or_, func, select, update
-from longlink.types import Email
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import load_only
 from collections.abc import Sequence
 from src.environments import env
+from src.models.types import Email
 from src.database.types import attr
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession

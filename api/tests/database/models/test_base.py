@@ -1,4 +1,4 @@
-from longlink.database import audit
+from src.database import audit
 from src.database.session import session_scope
 from src.database.models.users import User
 

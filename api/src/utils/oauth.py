@@ -2,8 +2,8 @@ import httpx2
 from typing import Literal
 from pydantic import TypeAdapter, ValidationError
 from dataclasses import dataclass
-from longlink.types import Email
 from src.environments import env
+from src.models.types import Email
 from authlib.oauth2.auth import encode_client_secret_post
 from authlib.oauth2.client import OAuth2Client
 from authlib.integrations.base_client import OAuthError

@@ -3,9 +3,9 @@ from uuid import UUID
 from typing import Annotated
 from fastapi import Cookie, Depends, Request, HTTPException
 from src.utils import roles, token
+from src.database import audit
 from src.dependencies import RequestScope
 from src.models.roles import OrganizationRoles
-from longlink.database import audit
 from src.utils.cookies import AUTH_COOKIE
 from src.database.session import session_scope
 from src.database.services import solutions, organizations

@@ -2,6 +2,7 @@ import ssl
 import httpx2
 import pytest
 import asyncio
+import gateway
 import pytest_asyncio
 from src import dependencies
 from http import HTTPStatus
@@ -10,7 +11,6 @@ from types import SimpleNamespace
 from httpx2 import AsyncClient
 from fastapi import Request
 from datetime import UTC, datetime, timedelta
-from longlink import identity
 from pydantic import ValidationError
 from factories import create_compute, create_solution, create_organization
 from contextlib import AsyncExitStack, asynccontextmanager
@@ -20,10 +20,10 @@ from tests.conftest import UNTRUSTED_ORIGINS, assert_origin_rejected, untrusted_
 from collections.abc import Callable, Sequence, AsyncGenerator
 from src.models.roles import OrganizationRoles
 from src.models.statuses import Status
-from longlink.permissions import Catalog, Endpoint
 from src.database.session import session_scope
 from kubernetes.aio.dynamic import DynamicClient
 from sqlalchemy.ext.asyncio import AsyncSession
+from src.models.permissions import Catalog, Endpoint
 from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry
@@ -227,7 +227,7 @@ async def signed_proxy(
         captured["content"] = await request.aread()
         captured["content_type"] = request.headers.get("content-type")
         captured["has_content_type"] = "content-type" in request.headers
-        principal, access = identity.identity_token_data(request.headers["x-longlink-identity"], "test-identity-secret-01234567890")
+        principal, access = gateway.identity_token_data(request.headers["x-longlink-identity"], "test-identity-secret-01234567890")
         captured["user_id"] = str(principal.id) if principal is not None else None
         captured["access"] = access
 
@@ -499,7 +499,7 @@ async def test_solution_proxy_preserves_mcp_transport_metadata(
     assert captured["mcp-method"] == "tools/list"
     assert captured["mcp-name"] == "list_tools"
     assert captured["last-event-id"] == "caller-event"
-    profile, _access = identity.identity_token_data(captured["x-longlink-identity"], "test-identity-secret-01234567890")
+    profile, _access = gateway.identity_token_data(captured["x-longlink-identity"], "test-identity-secret-01234567890")
     assert profile is not None
     assert profile.id == users[0].id
 
@@ -901,7 +901,7 @@ async def test_solution_proxy_allows_organization_read_members(
             A successful empty JSON response after recording the signed request.
 
         """
-        _, access = identity.identity_token_data(request.headers["x-longlink-identity"], "test-identity-secret-01234567890")
+        _, access = gateway.identity_token_data(request.headers["x-longlink-identity"], "test-identity-secret-01234567890")
         assert access is not None
         assert access.catalog == definition.digest
         grants.append(access.endpoints)
@@ -1535,7 +1535,7 @@ async def test_gateway_request_forwards_identity_and_defers_cleanup(
         assert captured_request is not None
         request = captured_request
         identity_token = request.headers["x-longlink-identity"]
-        profile, _access = proxy_routes.identity.identity_token_data(identity_token, "test-identity-secret-01234567890")
+        profile, _access = gateway.identity_token_data(identity_token, "test-identity-secret-01234567890")
         assert profile is not None
         assert profile.id == request_scope.user.id
         assert request.method == "POST"

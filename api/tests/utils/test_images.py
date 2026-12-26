@@ -6,8 +6,7 @@ from fastapi import HTTPException
 from src.utils import images
 from collections.abc import Callable, AsyncIterator
 from src.models.types import Image
-from longlink.metadata import EnvironmentMetadata
-from src.models.metadata import LongLinkMetadata
+from src.models.metadata import LongLinkMetadata, EnvironmentMetadata
 
 
 def mock_async_client(monkeypatch: pytest.MonkeyPatch, respond: Callable[[httpx2.Request], httpx2.Response]) -> None:

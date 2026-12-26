@@ -2,12 +2,11 @@ import ssl
 import json
 import httpx2
 import asyncio
-from src import auth
+from src import auth, identity
 from http import HTTPStatus
 from uuid import UUID
 from typing import Annotated
 from fastapi import Depends, Request, Response, APIRouter, HTTPException
-from longlink import identity
 from contextlib import AsyncExitStack
 from dataclasses import dataclass
 from urllib.parse import quote
@@ -18,8 +17,8 @@ from starlette.types import Send
 from src.dependencies import RequestScope
 from fastapi.responses import JSONResponse, StreamingResponse
 from src.models.statuses import Status
-from longlink.permissions import METHODS, Access
 from src.database.services import permissions, organizations
+from src.models.permissions import METHODS, Access
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry
 from src.database.models.solutions import Solution
